@@ -7048,11 +7048,11 @@ window.addEventListener('hashchange',route);route();
   const SAMPLES={
     idcard:'11010519491231002X',bankcard:'4111111111111111',uscc:'91350100M000100Y43',
     imei:'490154203237518',contacts:'13800138000\nabc@example.com\n12345',
-    isbn:'978-7-111-12806-9',vin:'1HGCM82633A004352',orgcode:'58314591-7',
+    isbn:'978-7-111-12806-9',vin:'1HGCM82633A004352',orgcode:'58314591-3',
     phone:'13800138000',plate:'京A12345',postcode:'100000',passport:'E12345678',
-    email:'a.b@example.com',phonenorm:'+8613800138000\n138 0013 8000\n123'
+    email:'a.b@example.com',phonenorm:'+8613800138000\n138-0013-8000\n13800138000\n123'
   };
-  const LABELS={contacts:'每行一个手机号或邮箱',phonenorm:'每行一个手机号'};
+  const LABELS={contacts:'每行一个手机号或邮箱',phonenorm:'每行一个手机号（也支持空格/逗号分隔）'};
   function compose(){INP.value=DATA.value}
   DATA.addEventListener('input',compose);
   DATA.addEventListener('change',compose);
