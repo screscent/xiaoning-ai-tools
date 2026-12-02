@@ -34,3 +34,103 @@
     min-height: 32px;
   }
 }
+
+/* ---------- R1485 人用友好增强：暖色安全主题 + 进度 + 持久化提示 ---------- */
+body {
+  background:
+    radial-gradient(820px 420px at 6% -8%, rgba(239, 68, 68, .10), transparent 62%),
+    radial-gradient(760px 380px at 98% 0%, rgba(245, 158, 11, .10), transparent 64%),
+    linear-gradient(170deg, #fff7f5 0%, #f8fafc 46%, #fffaf0 100%) !important;
+  background-attachment: fixed !important;
+}
+#root h1 {
+  background: linear-gradient(100deg, #7f1d1d 0%, #dc2626 55%, #ea580c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  letter-spacing: -0.02em;
+}
+
+/* 顶部标签：胶囊 + 当前项暖红底 */
+#root nav a[href^="#/"] {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: #475569;
+  font-weight: 600;
+  transition: all .15s ease;
+}
+#root nav a[href^="#/"]:hover { background: #fef2f2; color: #b91c1c; }
+#root nav a[href^="#/"][aria-current="page"] {
+  background: linear-gradient(135deg, #dc2626, #ea580c) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 16px -8px rgba(220, 38, 38, .7);
+}
+
+/* 勾选项：44px 触控 + 选中暖底 */
+#root button.xn-check {
+  min-height: 52px;
+  border-radius: 12px;
+  transition: background .15s ease, box-shadow .15s ease;
+}
+#root button.xn-check:hover { background: #fff7f5 !important; }
+#root button.xn-check[aria-checked="true"] {
+  background: linear-gradient(135deg, #fff7f5, #fef2f2) !important;
+  box-shadow: inset 3px 0 0 #dc2626;
+}
+
+/* 分组计数 */
+#root .xn-count {
+  min-width: 38px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #64748b !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+#root .xn-count.is-done {
+  background: #dcfce7;
+  color: #15803d !important;
+}
+
+/* 总进度条 */
+#root .xn-progress {
+  width: 100%;
+  height: 10px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: #fee2e2;
+  overflow: hidden;
+}
+#root .xn-progress > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #dc2626, #f97316);
+  transition: width .25s ease;
+}
+
+/* 卡片与按钮 */
+#root .rounded-2xl.border,
+#root .rounded-xl.border {
+  border-radius: 18px !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, .05), 0 1px 0 rgba(255, 255, 255, .9) inset;
+}
+#root button[class*="bg-red-6"],
+#root button[class*="bg-red-500"] {
+  box-shadow: 0 8px 18px -12px rgba(220, 38, 38, .8);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  #root button.xn-check { min-height: 56px; }
+  #root nav a[href^="#/"] { min-height: 44px; }
+}

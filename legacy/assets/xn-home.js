@@ -63,14 +63,100 @@
     });
   }
 
+  /* ---------- 勾选持久化（刷新不丢自查进度） ---------- */
+  var STORE = "xn-home-checks-v1";
+  function keyOf(b) { return (b.textContent || "").trim().replace(/\s+/g, " ").slice(0, 90); }
+  function readStore() { try { return JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { return {}; } }
+  function writeStore(m) { try { localStorage.setItem(STORE, JSON.stringify(m)); } catch (e) {} }
+  function saveState() {
+    var m = readStore();
+    [].slice.call(document.querySelectorAll('#root button[role="checkbox"]')).forEach(function (b) {
+      var k = keyOf(b);
+      if (b.getAttribute("aria-checked") === "true") m[k] = 1;
+      else delete m[k];
+    });
+    writeStore(m);
+  }
+  var restored = {};
+  function restoreState() {
+    if (window.__xnClearing) return;
+    var m = readStore();
+    [].slice.call(document.querySelectorAll('#root button[role="checkbox"]')).forEach(function (b) {
+      var k = keyOf(b);
+      if (!m[k] || b.getAttribute("aria-checked") === "true" || restored[k]) return;
+      restored[k] = 1;
+      b.click();
+    });
+  }
+  function bindSave() {
+    [].slice.call(document.querySelectorAll('#root button[role="checkbox"]')).forEach(function (b) {
+      if (b.__xnSave) return;
+      b.__xnSave = true;
+      b.addEventListener("click", function () { setTimeout(saveState, 90); });
+      b.classList.add("xn-check");
+    });
+    [].slice.call(document.querySelectorAll("#root button")).forEach(function (b) {
+      if (b.__xnClear || txt(b) !== "清空") return;
+      b.__xnClear = true;
+      b.addEventListener("click", function () {
+        window.__xnClearing = true;
+        setTimeout(saveState, 320);
+        setTimeout(function () { window.__xnClearing = false; }, 900);
+      });
+    });
+  }
+
+  /* ---------- 总进度条 ---------- */
+  function progressBar() {
+    var el = [].slice.call(document.querySelectorAll("#root div, #root span")).find(function (x) {
+      var t = txt(x);
+      return /^\d+\s*\/\s*\d+\s*项/.test(t) && t.length < 30;
+    });
+    if (!el) return;
+    var m = txt(el).match(/(\d+)\s*\/\s*(\d+)/);
+    if (!m) return;
+    var done = +m[1], total = +m[2];
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    var host = el.parentElement;
+    if (!host) return;
+    var bar = host.querySelector(".xn-progress");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.className = "xn-progress";
+      bar.innerHTML = '<i></i>';
+      host.appendChild(bar);
+    }
+    var fill = bar.querySelector("i");
+    if (fill) fill.style.width = pct + "%";
+    bar.setAttribute("aria-label", "已完成 " + done + " / " + total + " 项（" + pct + "%）");
+  }
+
+  /* ---------- 分组计数强调 ---------- */
+  function groupCounts() {
+    [].slice.call(document.querySelectorAll("#root div, #root span")).forEach(function (el) {
+      if (el.children.length) return;
+      if (!/^\d+\/\d+$/.test(txt(el))) return;
+      el.classList.add("xn-count");
+      var m = txt(el).match(/^(\d+)\/(\d+)$/);
+      el.classList.toggle("is-done", !!m && m[1] === m[2] && m[2] !== "0");
+    });
+  }
+
   function updateAll() {
     if (!document.getElementById("root")) return;
+    if (!location.hash) {
+      try { history.replaceState(null, "", "#/fire"); } catch (e) { location.hash = "#/fire"; }
+    }
     hideRouteHints();
     [].slice.call(document.querySelectorAll("#root span, #root div")).forEach(function (el) {
       if (el.children.length) return;
       if (/^\d+\/\d+$/.test(txt(el))) ensureToggle(el);
     });
     syncToggles();
+    bindSave();
+    restoreState();
+    progressBar();
+    groupCounts();
   }
 
   var scheduled = false;
