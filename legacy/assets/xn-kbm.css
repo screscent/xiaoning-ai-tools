@@ -72,3 +72,96 @@ body {
     min-height: 44px !important;
   }
 }
+
+/* ---------- R1484 人用友好增强 ---------- */
+/* 浅色面板里 legend 仍是深色主题的浅色文字，会“隐身” */
+#root legend {
+  color: #334155 !important;
+}
+#root h1 {
+  background: linear-gradient(100deg, #0f172a 0%, #0e7490 58%, #0891b2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  letter-spacing: -0.02em;
+}
+
+/* 常用值胶囊 */
+#root .xn-kbm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+#root .xn-kbm-chips button {
+  min-height: 30px;
+  padding: 3px 11px;
+  border: 1px solid #cffafe;
+  border-radius: 999px;
+  background: #f0fdff;
+  color: #0e7490;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: all .12s ease;
+}
+#root .xn-kbm-chips button:hover {
+  border-color: #67e8f9;
+  background: #cffafe;
+}
+#root .xn-kbm-chips button.is-on {
+  border-color: transparent;
+  background: linear-gradient(135deg, #0e7490, #06b6d4);
+  color: #fff;
+  box-shadow: 0 4px 12px -6px rgba(8, 145, 178, .9);
+}
+
+/* 开始计算：主按钮层次（保留原绿色，增强阴影与字重） */
+#root button {
+  font-variant-numeric: tabular-nums;
+}
+#root button[class*="bg-emerald-"] {
+  box-shadow: 0 8px 20px -12px rgba(4, 120, 87, .9);
+  font-weight: 600;
+}
+#root button[class*="bg-emerald-"]:hover { filter: brightness(1.05); }
+
+/* 结果数字：深青色、tabular */
+#root .tabular-nums { color: #0e7490; }
+#root .text-2xl.tabular-nums,
+#root .text-3xl.tabular-nums { letter-spacing: -0.02em; }
+
+/* 卡片层次 */
+#root .rounded-2xl.border,
+#root .rounded-xl.border {
+  border-radius: 16px !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, .05), 0 1px 0 rgba(255, 255, 255, .9) inset;
+}
+
+@media (max-width: 640px) {
+  #root .xn-kbm-chips button { min-height: 34px; }
+}
+
+/* 结果面板原本按深色主题写死近白文字（bg-white/[0.04]），浅色皮肤下不可读 */
+#root div.rounded-2xl.border-white\/10 {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #334155 !important;
+}
+#root div.rounded-2xl.border-white\/10 *:not(button) {
+  color: #334155 !important;
+}
+#root div.rounded-2xl.border-white\/10 h3,
+#root div.rounded-2xl.border-white\/10 h4 {
+  color: #0f172a !important;
+}
+#root div.rounded-2xl.border-white\/10 .tabular-nums {
+  color: #0e7490 !important;
+}
+#root div.rounded-2xl.border-white\/10 button {
+  border-color: #bae6fd !important;
+  background: #f0fdff !important;
+  color: #0e7490 !important;
+}
+#root div.rounded-2xl.border-white\/10 button:hover { background: #cffafe !important; }

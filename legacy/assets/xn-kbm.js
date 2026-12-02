@@ -129,11 +129,144 @@
     });
   }
 
+  /* ---------- 常用值胶囊 ---------- */
+  var CHIP_RULES = [
+    { re: /^鼠标 DPI/, vals: [400, 800, 1600, 3200], unit: "" },
+    { re: /^游戏内灵敏度/, vals: [0.5, 1, 1.5, 2], unit: "" },
+    { re: /^鼠标垫宽度/, vals: [30, 45, 60], unit: "cm" },
+    { re: /^显示器刷新率/, vals: [60, 144, 165, 240], unit: "Hz" },
+    { re: /^网络延迟/, vals: [10, 30, 60], unit: "ms" },
+    { re: /^手长/, vals: [17, 18, 19], unit: "cm" },
+    { re: /^宏数量/, vals: [3, 5, 8], unit: "个" },
+    { re: /^按键层数/, vals: [1, 2, 3], unit: "层" }
+  ];
+
+  function setVal(el, v) {
+    var proto = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+    proto.set.call(el, String(v));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  function syncChips(input, wrap, rule) {
+    var cur = parseFloat(input.value);
+    [].slice.call(wrap.children).forEach(function (b, i) {
+      var on = !isNaN(cur) && cur === rule.vals[i];
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function presets() {
+    [].slice.call(document.querySelectorAll("#root input")).forEach(function (el) {
+      if (!VIS(el) || el.__xnKbmChips) return;
+      var label = el.getAttribute("aria-label") || "";
+      var rule = null;
+      for (var i = 0; i < CHIP_RULES.length; i++) if (CHIP_RULES[i].re.test(label)) { rule = CHIP_RULES[i]; break; }
+      if (!rule) return;
+      var host = el.closest("label") || (el.parentElement && el.parentElement.parentElement);
+      if (!host) return;
+      var wrap = document.createElement("div");
+      wrap.className = "xn-kbm-chips";
+      rule.vals.forEach(function (v) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = v + rule.unit;
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () { setVal(el, v); setTimeout(function () { syncChips(el, wrap, rule); }, 40); });
+        wrap.appendChild(b);
+      });
+      host.appendChild(wrap);
+      el.__xnKbmChips = true;
+      el.addEventListener("input", function () { syncChips(el, wrap, rule); });
+      syncChips(el, wrap, rule);
+    });
+  }
+
+  /* ---------- 范围文案去重（输入框右侧已有单位） ---------- */
+  function rangeLabels() {
+    [].slice.call(document.querySelectorAll("#root span")).forEach(function (el) {
+      if (el.children.length) return;
+      var t = TXT(el);
+      if (!/^范围\s/.test(t)) return;
+      var next = t.replace(/\s?(cm|mm|ms|Hz|hz|个|层)$/, "");
+      if (next !== t) el.textContent = next;
+    });
+  }
+
+  /* ---------- 即改即算：输入或选项变化后自动点「开始计算」 ---------- */
+  var calcTimer = null;
+  function clickCompute() {
+    var btn = [].slice.call(document.querySelectorAll("#root button")).find(function (b) {
+      return VIS(b) && /^开始计算/.test(TXT(b));
+    });
+    if (btn) btn.click();
+  }
+  function scheduleCalc() {
+    if (calcTimer) clearTimeout(calcTimer);
+    calcTimer = setTimeout(clickCompute, 320);
+  }
+  function autoCalc() {
+    [].slice.call(document.querySelectorAll("#root input")).forEach(function (el) {
+      if (!VIS(el) || el.__xnKbmCalc) return;
+      el.__xnKbmCalc = true;
+      el.addEventListener("input", scheduleCalc);
+      el.addEventListener("change", scheduleCalc);
+    });
+    [].slice.call(document.querySelectorAll("#root button[role='radio']")).forEach(function (b) {
+      if (b.__xnKbmCalc) return;
+      b.__xnKbmCalc = true;
+      b.addEventListener("click", scheduleCalc);
+    });
+    [].slice.call(document.querySelectorAll("#root button")).forEach(function (b) {
+      if (!VIS(b) || b.__xnKbmTabCalc) return;
+      if (!/^(DPI 灵敏度|回报率延迟|键位布局|宏键冲突|eDPI 换算)$/.test(TXT(b))) return;
+      b.__xnKbmTabCalc = true;
+      b.addEventListener("click", function () { setTimeout(clickCompute, 650); });
+    });
+  }
+
+  /* ---------- 默认选项：打开标签即有一组可用组合，直接出结果 ---------- */
+  var PREFS = {
+    "回报率": "1000Hz",
+    "键盘配列": "87 键",
+    "使用场景": "游戏",
+    "是否使用组合键": "否",
+    "是否开启 ADS 倍率": "否"
+  };
+  function defaultSelections() {
+    [].slice.call(document.querySelectorAll("#root [role='group']")).forEach(function (g) {
+      if (!VIS(g)) return;
+      if (g.querySelector('button[aria-checked="true"]')) return;
+      var legend = g.parentElement && g.parentElement.querySelector("legend");
+      var name = legend ? TXT(legend) : "";
+      var pref = null;
+      Object.keys(PREFS).forEach(function (k) { if (name.indexOf(k) >= 0) pref = PREFS[k]; });
+      if (!pref) return;
+      var b = [].slice.call(g.querySelectorAll("button")).find(function (x) { return TXT(x) === pref; });
+      if (b) {
+        b.click();
+        scheduleCalc();
+      }
+    });
+  }
+
   function run() {
+    if (!location.hash) {
+      try { history.replaceState(null, "", "#/dpi"); } catch (e) { location.hash = "#/dpi"; }
+    }
     tabs();
     options();
     inputs();
     headings();
+    presets();
+    rangeLabels();
+    autoCalc();
+    defaultSelections();
+    if (!window.__xnKbmFirstCalc) {
+      window.__xnKbmFirstCalc = true;
+      setTimeout(clickCompute, 900);
+    }
   }
 
   var timer = null;
