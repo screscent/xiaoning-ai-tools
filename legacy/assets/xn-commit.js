@@ -77,11 +77,14 @@
 
   function spy() {
     var y = window.scrollY + 120;
-    var cur = null;
+    var cur = SECTIONS[0][0];
     SECTIONS.forEach(function (s) {
       var el = document.getElementById(s[0]);
       if (el && el.offsetTop <= y) cur = s[0];
     });
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 6) {
+      cur = SECTIONS[SECTIONS.length - 1][0];
+    }
     if (bar) {
       [].slice.call(bar.querySelectorAll("button")).forEach(function (b) {
         if (b.getAttribute("data-target") === cur) b.setAttribute("aria-current", "true");
@@ -151,6 +154,37 @@
     });
   }
 
+  /* 6. 首屏示例值：避免“空白 + 复制禁用”的空状态 */
+  function setVal(el, val) {
+    var proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    var d = Object.getOwnPropertyDescriptor(proto, "value");
+    if (d && d.set) d.set.call(el, val);
+    else el.value = val;
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  function seedDefaults() {
+    if (window.__XN_COMMIT_SEEDED__) return;
+    var inputs = [].slice.call(root.querySelectorAll("input"));
+    var by = function (pre) {
+      return inputs.filter(function (i) { return (i.getAttribute("aria-label") || "").indexOf(pre) === 0; })[0];
+    };
+    var scope = by("作用范围"), desc = by("一行描述"), ver = by("版本号"), impact = by("影响范围");
+    var commits = document.getElementById("changelog-commits");
+    if (!scope || !desc || !ver || !impact || !commits) return;
+    window.__XN_COMMIT_SEEDED__ = true;
+    if (!scope.value) setVal(scope, "auth");
+    if (!desc.value) setVal(desc, "修复登录超时后未自动刷新");
+    if (!ver.value) setVal(ver, "1.2.0");
+    if (!impact.value) setVal(impact, "登录超时");
+    if (!commits.value) setVal(commits, "- feat(auth): 支持手机号登录\n- fix(api): 修复分页越界报错\n- docs: 补充部署说明\n- perf(ui): 优化首屏加载");
+  }
+
+  /* 7. 默认深链 */
+  function defaultHash() {
+    if (location.hash) return;
+    try { history.replaceState(null, "", "#/commit"); } catch (e) {}
+  }
+
   function run() {
     try {
       buildBar();
@@ -158,6 +192,8 @@
       chips();
       numbers();
       tweaks();
+      seedDefaults();
+      defaultHash();
       spy();
     } catch (e) {}
   }
