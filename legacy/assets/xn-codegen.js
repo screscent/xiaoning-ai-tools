@@ -89,8 +89,59 @@
     document.body.appendChild(topBtn);
   }
 
+  /* 6. 默认深链 + 五工具固定切换条 */
+  var KEYS = ["go", "java", "python", "keys", "swift"];
+  var NAMES = ["Go", "Java", "Python", "键名", "Swift"];
+  function cards() {
+    return [].slice.call(document.querySelectorAll('#root a[href^="#/"]')).filter(function (a) {
+      return /^#\/(go|java|python|keys|swift)$/.test(a.getAttribute("href") || "") && vis(a);
+    });
+  }
+  function defaultHash() {
+    if (location.hash) return;
+    try { history.replaceState(null, "", "#/go"); } catch (e) {}
+  }
+  function bindBar() {
+    var cs = cards();
+    if (cs.length < 5) return;
+    var bar = document.getElementById("xn-cg-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "xn-cg-bar";
+      bar.className = "xn-cg-bar";
+      document.body.appendChild(bar);
+      KEYS.forEach(function (k, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = ("0" + (i + 1)).slice(-2) + " " + NAMES[i];
+        b.addEventListener("click", function () {
+          var cur = cards();
+          if (cur[i]) cur[i].click();
+          else {
+            var el = document.getElementById("tool-" + k);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          window.setTimeout(syncBar, 260);
+        });
+        bar.appendChild(b);
+      });
+    }
+    syncBar();
+  }
+  function syncBar() {
+    var bar = document.getElementById("xn-cg-bar");
+    if (!bar) return;
+    var idx = 0;
+    KEYS.forEach(function (k, i) {
+      var el = document.getElementById("tool-" + k);
+      if (el && el.getBoundingClientRect().top <= 160) idx = i;
+    });
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 6) idx = KEYS.length - 1;
+    [].slice.call(bar.children).forEach(function (b, i) { b.classList.toggle("on", i === idx); });
+  }
+
   function tick() {
-    try { markHeads(); markCards(); markInputs(); markCode(); markNotes(); ensureTop(); } catch (e) {}
+    try { markHeads(); markCards(); markInputs(); markCode(); markNotes(); ensureTop(); defaultHash(); bindBar(); } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tick, { once: true });
   else tick();
@@ -103,7 +154,9 @@
   function schedule() { if (pending) return; pending = true; window.setTimeout(function () { pending = false; tick(); }, 120); }
   new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true });
   window.addEventListener("scroll", function () {
-    if (!topBtn) return;
-    if (window.scrollY > 620) topBtn.classList.add("is-on"); else topBtn.classList.remove("is-on");
+    if (topBtn) {
+      if (window.scrollY > 620) topBtn.classList.add("is-on"); else topBtn.classList.remove("is-on");
+    }
+    syncBar();
   }, { passive: true });
 })();
