@@ -100,8 +100,34 @@
 }
 
 @media (max-width: 640px) {
-  #root .xn-chips .xn-chip { min-height: 34px; padding: 6px 12px; }
+  #root .xn-chips .xn-chip { min-height: 42px; padding: 8px 14px; }
   #root button.xn-copy { min-height: 44px !important; }
   #root .xn-val { font-size: 16px !important; }
   #root .xn-val-primary { font-size: 21px !important; }
+}
+
+/* 底部六工具固定切换条 */
+body { padding-bottom: 72px; }
+.xn-fish-bar {
+  position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 70;
+  display: flex; gap: 4px; width: min(760px, 100vw);
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, .93); backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(13, 148, 136, .16);
+  box-shadow: 0 -8px 24px -18px rgba(6, 78, 59, .5);
+}
+.xn-fish-bar button {
+  flex: 1 1 0; min-width: 0; height: 40px; border: 1px solid transparent; border-radius: 12px;
+  background: transparent; color: #475569; font-size: 11.5px; font-weight: 600;
+  letter-spacing: .2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  cursor: pointer; transition: all .16s ease;
+}
+.xn-fish-bar button:hover { background: #ecfdf5; color: #0f766e; }
+.xn-fish-bar button.on {
+  background: linear-gradient(135deg, #0f766e, #10b981); color: #fff;
+  box-shadow: 0 4px 12px -6px rgba(15, 118, 110, .75);
+}
+@media (max-width: 640px) {
+  .xn-fish-bar { gap: 3px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
+  .xn-fish-bar button { height: 40px; font-size: 10.5px; }
 }

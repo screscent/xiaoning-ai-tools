@@ -115,6 +115,50 @@
     });
   }
 
+  /* ---------- 6. 默认深链 + 底部六工具切换条 ---------- */
+  var KEYS = ["rig", "bait", "gear", "pressure", "line", "knot"];
+  var NAMES = ["线组", "饵料", "装备", "鱼口", "线号", "绑法"];
+  function links() {
+    return [].slice.call(document.querySelectorAll('#root a[href^="#/"]')).filter(visible);
+  }
+  function currentHref() {
+    return KEYS.some(function (k) { return location.hash === "#/" + k; }) ? location.hash : "#/rig";
+  }
+  function defaultHash() {
+    if (location.hash) return;
+    try { history.replaceState(null, "", "#/rig"); } catch (e) {}
+  }
+  function bindBar() {
+    var ls = links();
+    if (ls.length < 6) return;
+    var bar = document.getElementById("xn-fish-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "xn-fish-bar";
+      bar.className = "xn-fish-bar";
+      document.body.appendChild(bar);
+      KEYS.forEach(function (k, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = ("0" + (i + 1)).slice(-2) + " " + NAMES[i];
+        b.addEventListener("click", function () {
+          var a = links().filter(function (x) { return x.getAttribute("href") === "#/" + k; })[0];
+          if (a) a.click();
+          else location.hash = "#/" + k;
+          setTimeout(syncBar, 220);
+        });
+        bar.appendChild(b);
+      });
+    }
+    syncBar();
+  }
+  function syncBar() {
+    var bar = document.getElementById("xn-fish-bar");
+    if (!bar) return;
+    var idx = Math.max(0, KEYS.indexOf(currentHref().slice(2)));
+    [].slice.call(bar.children).forEach(function (b, i) { b.classList.toggle("on", i === idx); });
+  }
+
   function updateAll() {
     if (!document.getElementById("root")) return;
     markTabs();
@@ -122,6 +166,8 @@
     fixSelects();
     markCopy();
     markResult();
+    defaultHash();
+    bindBar();
   }
 
   var scheduled = false;
