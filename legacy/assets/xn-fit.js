@@ -119,12 +119,94 @@
     });
   }
 
+  /* ---------- 范围文案去掉重复单位（输入框右侧已有单位） ---------- */
+  function rangeLabels() {
+    [].slice.call(document.querySelectorAll('#root span[class*="text-slate-400"]')).forEach(function (el) {
+      if (el.children.length) return;
+      var t = TXT(el);
+      if (!/^范围\s/.test(t)) return;
+      var next = t.replace(/\s(cm|kg|mm)$/, "");
+      if (next !== t) el.textContent = next;
+    });
+  }
+
+  /* ---------- 常用值胶囊 ---------- */
+  var CHIP_RULES = [
+    { re: /^身高/, unit: "cm", vals: [165, 175, 185] },
+    { re: /^胸围/, unit: "cm", vals: [88, 96, 104] },
+    { re: /^腰围/, unit: "cm", vals: [74, 82, 90] },
+    { re: /^颈围/, unit: "cm", vals: [37, 39, 41] },
+    { re: /^体重/, unit: "kg", vals: [60, 70, 80] },
+    { re: /^脚长/, unit: "mm", vals: [240, 255, 270] }
+  ];
+
+  function setVal(el, v) {
+    var proto = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+    proto.set.call(el, String(v));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  function syncChips(input, wrap, rule) {
+    var cur = parseFloat(input.value);
+    [].slice.call(wrap.children).forEach(function (b, i) {
+      var on = !isNaN(cur) && cur === rule.vals[i];
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function chips() {
+    [].slice.call(document.querySelectorAll("#root input")).forEach(function (el) {
+      if (!VIS(el) || el.__xnFitChips) return;
+      var label = el.getAttribute("aria-label") || "";
+      var rule = null;
+      for (var i = 0; i < CHIP_RULES.length; i++) if (CHIP_RULES[i].re.test(label)) { rule = CHIP_RULES[i]; break; }
+      if (!rule) return;
+      var host = el.closest("div.flex") || el.parentElement;
+      var field = host && host.parentElement;
+      if (!field) return;
+      var wrap = document.createElement("div");
+      wrap.className = "xn-fit-chips";
+      rule.vals.forEach(function (v) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = v + rule.unit;
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () { setVal(el, v); setTimeout(function () { syncChips(el, wrap, rule); }, 40); });
+        wrap.appendChild(b);
+      });
+      field.appendChild(wrap);
+      el.__xnFitChips = true;
+      el.addEventListener("input", function () { syncChips(el, wrap, rule); });
+      syncChips(el, wrap, rule);
+    });
+  }
+
+  /* ---------- 文案纠偏 ---------- */
+  function copyText() {
+    var walker = document.createTreeWalker(document.getElementById("root"), NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      var v = node.nodeValue || "";
+      if (v.indexOf("尺寸/重量/水量等参数") >= 0) {
+        node.nodeValue = v.replace("尺寸/重量/水量等参数", "身高 / 胸围 / 脚长等尺寸");
+      }
+    }
+  }
+
   function run() {
+    if (!location.hash) {
+      try { history.replaceState(null, "", "#/suit"); } catch (e) { location.hash = "#/suit"; }
+    }
     tabs();
     options();
     inputs();
     copies();
     headings();
+    rangeLabels();
+    chips();
+    copyText();
   }
 
   var timer = null;

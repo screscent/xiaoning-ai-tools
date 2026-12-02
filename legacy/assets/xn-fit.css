@@ -67,3 +67,90 @@
     min-height: 44px !important;
   }
 }
+
+/* ---------- R1483 视觉与交互增强 ---------- */
+#root h1 {
+  background: linear-gradient(100deg, #0f172a 0%, #1e3a8a 62%, #334155 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  letter-spacing: -0.02em;
+}
+
+/* 标签：当前项深色渐变胶囊，未选 hover 反馈 */
+#root .xn-fit-tab {
+  border-radius: 999px !important;
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+#root .xn-fit-tab[aria-current="page"] {
+  background: linear-gradient(135deg, #0f172a, #1e3a8a) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+  box-shadow: 0 8px 20px -12px rgba(15, 23, 42, .9);
+}
+#root .xn-fit-tab:not([aria-current="page"]):hover {
+  background: #eef2ff !important;
+  color: #1e3a8a !important;
+}
+
+/* 常用值胶囊 */
+#root .xn-fit-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+#root .xn-fit-chips button {
+  min-height: 30px;
+  padding: 3px 11px;
+  border: 1px solid #dbe3f3;
+  border-radius: 999px;
+  background: #f8faff;
+  color: #475569;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: all .12s ease;
+}
+#root .xn-fit-chips button:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+#root .xn-fit-chips button.is-on {
+  border-color: transparent;
+  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+  color: #fff;
+  box-shadow: 0 4px 12px -6px rgba(30, 58, 138, .8);
+}
+
+/* 一键复制：主按钮化 */
+#root button.xn-fit-copy {
+  min-height: 40px !important;
+  border: 0 !important;
+  background: linear-gradient(135deg, #0f172a, #1e3a8a) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 6px 16px -10px rgba(15, 23, 42, .9);
+}
+#root button.xn-fit-copy:hover { filter: brightness(1.08); }
+#root button.xn-fit-copy:focus-visible { outline: 2px solid #1e3a8a; outline-offset: 2px; }
+
+/* 结果数字：深蓝强调，tabular 对齐 */
+#root .tabular-nums.text-lg,
+#root .tabular-nums.text-xl {
+  color: #1e3a8a !important;
+  letter-spacing: -0.01em;
+}
+
+/* 卡片层次 */
+#root .rounded-2xl.border,
+#root .rounded-xl.border {
+  border-radius: 16px !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, .05), 0 1px 0 rgba(255, 255, 255, .9) inset;
+}
+
+@media (max-width: 640px) {
+  #root .xn-fit-chips button { min-height: 34px; }
+}
