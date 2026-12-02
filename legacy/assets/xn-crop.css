@@ -236,3 +236,30 @@
   #root section.rounded-xl { padding: 14px !important; }
   #root button.xn-download { padding: 12px 14px !important; }
 }
+
+/* ---------- 触控目标 / 焦点态 / 数字层级（保留原皮肤可访问性） ---------- */
+#root .xn-tabs a { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+#root button.xn-seg { min-height: 36px; font-weight: 600; }
+#root button.xn-size { min-height: 40px; font-weight: 600; }
+#root button.xn-download { min-height: 44px !important; }
+#root button.xn-reset { min-height: 40px !important; font-weight: 600; }
+#root button.xn-note-copy { min-height: 44px !important; font-weight: 600; }
+#root .xn-tabs a:focus-visible,
+#root button:focus-visible {
+  outline: 2px solid #4338ca;
+  outline-offset: 2px;
+}
+#root .xn-dim {
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  color: #3730a3 !important;
+}
+#root tr.xn-dim-row td { color: #3730a3 !important; font-weight: 700 !important; }
+#root .xn-kpi-card [class*="text-[11px]"] { font-size: 12px !important; color: #64748b !important; }
+#root .xn-kpi-card [class*="text-lg"] { color: #312e81 !important; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  #root .xn-tabs a { min-height: 44px; }
+  #root button.xn-seg { min-height: 40px; }
+  #root button.xn-size { min-height: 44px; }
+  #root .xn-dim { font-size: 17px !important; }
+}
