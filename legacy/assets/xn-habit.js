@@ -18,7 +18,10 @@
 
   /* ---------- tab 当前态 ---------- */
   function markTabs() {
-    var hash = (location.hash || "").replace(/^#/, "") || "habit";
+    if (!location.hash) {
+      try { location.hash = "#/habit"; } catch (e) {}
+    }
+    var hash = (location.hash || "").replace(/^#\//, "") || "habit";
     var links = document.querySelectorAll('#root a[href^="#/"]');
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
@@ -26,6 +29,64 @@
       if (target === hash) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     }
+    var bar = document.getElementById("xn-habit-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "xn-habit-bar";
+      bar.className = "xn-habit-bar";
+      document.body.appendChild(bar);
+    }
+    var NAMES = ["打卡", "连续", "挑战", "复盘", "目标", "提醒"];
+    if (bar.children.length !== links.length) {
+      bar.innerHTML = "";
+      for (var k = 0; k < links.length; k++) {
+        var b = document.createElement("a");
+        b.href = links[k].getAttribute("href");
+        b.textContent = ("0" + (k + 1)).slice(-2) + " " + (NAMES[k] || "");
+        bar.appendChild(b);
+      }
+    }
+    [].slice.call(bar.children).forEach(function (b, k) {
+      b.classList.toggle("on", (b.getAttribute("href") || "").slice(2) === hash);
+    });
+  }
+
+  /* 空状态：一键添加 3 个示例习惯，立刻看到日历与统计 */
+  function seedDemo() {
+    if (!/^#?\/?habit/.test(location.hash || "#/habit") && location.hash !== "#/habit") return;
+    var input = [].slice.call(document.querySelectorAll("#root input")).find(function (i) {
+      return /习惯名称/.test(i.getAttribute("aria-label") || "");
+    });
+    var add = [].slice.call(document.querySelectorAll("#root button")).find(function (b) {
+      return txt(b) === "添加习惯" && b.getBoundingClientRect().height > 0;
+    });
+    if (!input || !add) return;
+    var rootText = (document.getElementById("root") || document.body).textContent.replace(/\s+/g, " ");
+    var has = /共\s*[1-9]\d*\s*个/.test(rootText);
+    var old = document.querySelector(".xn-habit-seed");
+    if (has) {
+      if (old) old.remove();
+      return;
+    }
+    if (old) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "xn-habit-seed";
+    btn.textContent = "添加 3 个示例习惯（喝水 / 早睡 / 运动）";
+    btn.addEventListener("click", function () {
+      var names = ["喝水 8 杯", "早睡 23:00", "运动 30 分钟"];
+      var i = 0;
+      function next() {
+        if (i >= names.length) return;
+        setVal(input, names[i++]);
+        setTimeout(function () {
+          add.click();
+          setTimeout(next, 420);
+        }, 120);
+      }
+      next();
+    });
+    add.parentElement.appendChild(btn);
   }
 
   /* ---------- 占位标题 ---------- */
@@ -208,6 +269,7 @@
   }
 
   function updateAll() {
+    seedDemo();
     if (!document.getElementById("root")) return;
     markTabs();
     fixPlaceholders();
