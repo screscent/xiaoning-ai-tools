@@ -24,7 +24,10 @@
 
   /* ---------- tab 当前态 ---------- */
   function markTabs() {
-    var hash = (location.hash || "").replace(/^#/, "");
+    if (!location.hash) {
+      try { location.hash = "#/full"; } catch (e) {}
+    }
+    var hash = (location.hash || "").replace(/^#\//, "");
     var links = document.querySelectorAll('#root a[href^="#/"]');
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
@@ -244,6 +247,9 @@
     });
     window.addEventListener("hashchange", schedule);
   }
+
+  window.addEventListener("hashchange", function () { setTimeout(function () { try { markTabs(); } catch (e) {} }, 220); });
+  setInterval(function () { try { markTabs(); } catch (e) {} }, 1200);
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

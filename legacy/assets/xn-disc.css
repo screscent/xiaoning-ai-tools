@@ -140,3 +140,58 @@
   }
   #root .xn-disc-hero { font-size: 24px !important; }
 }
+
+/* ---------- R1488 人用友好增强 ---------- */
+#root h1 {
+  background: linear-gradient(100deg, #0f172a 0%, #be123c 58%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  letter-spacing: -0.02em;
+}
+
+/* 示例按钮：从灰边小按钮升级为可见的辅助操作 */
+#root button.xn-disc-demo {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid #c7d2fe !important;
+  border-radius: 999px !important;
+  background: #eef2ff !important;
+  color: #4338ca !important;
+  font-weight: 600;
+  transition: all .15s ease;
+}
+#root button.xn-disc-demo:hover {
+  background: #e0e7ff !important;
+  border-color: #818cf8 !important;
+}
+#root button.xn-disc-demo:active { transform: translateY(1px); }
+
+/* 结果卡与复制按钮 */
+#root .rounded-2xl.border,
+#root .rounded-xl.border {
+  border-radius: 16px !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, .055), 0 1px 0 rgba(255, 255, 255, .9) inset;
+}
+#root button[class*="bg-slate-100"] {
+  font-weight: 600;
+  border: 1px solid #e2e8f0;
+  transition: all .15s ease;
+}
+#root button[class*="bg-slate-100"]:hover { border-color: #c7d2fe; color: #4338ca; }
+
+/* 输入聚焦 */
+#root input, #root textarea, #root select {
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+#root input:focus, #root textarea:focus, #root select:focus {
+  border-color: #818cf8 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, .14) !important;
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  #root button.xn-disc-demo { min-height: 44px; }
+  #root .xn-chips button { min-height: 40px; }
+  #root button { min-height: 40px; }
+}
