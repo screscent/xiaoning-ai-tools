@@ -63,3 +63,56 @@
   #root pre, #root pre code { font-size: 12px !important; }
   #root a[href^="#/"].xn-net-tab { padding: 6px 10px; }
 }
+
+/* ---------- R1492 人用友好增强 ---------- */
+#root h1 {
+  background: linear-gradient(100deg, #0f172a 0%, #0369a1 55%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  letter-spacing: -0.02em;
+}
+#root .rounded-2xl.border,
+#root .rounded-xl.border {
+  border-radius: 16px !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, .05), 0 1px 0 rgba(255, 255, 255, .9) inset;
+}
+.xn-net-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  gap: 6px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 12px 30px -12px rgba(15, 23, 42, .35);
+  backdrop-filter: blur(10px);
+  scrollbar-width: none;
+}
+.xn-net-bar::-webkit-scrollbar { display: none; }
+.xn-net-bar a {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border-radius: 9px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.xn-net-bar a:hover { background: #e0f2fe; color: #0369a1; }
+.xn-net-bar a.on {
+  background: linear-gradient(135deg, #0369a1, #4f46e5);
+  color: #fff;
+}
+@media (max-width: 640px) {
+  .xn-net-bar { bottom: 10px; }
+  .xn-net-bar a { min-height: 36px; display: inline-flex; align-items: center; }
+  #root button { min-height: 42px; }
+}
