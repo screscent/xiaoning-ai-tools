@@ -36,12 +36,27 @@
   }
 
   var RULES = [
-    { re: /^屏幕尺寸/, unit: "英寸", vals: [13, 15, 24, 27] },
-    { re: /^当前使用距离/, unit: "cm", vals: [40, 50, 60, 70] },
-    { re: /^每日屏幕时长/, unit: "小时", vals: [2, 4, 6, 8] },
-    { re: /^年龄/, unit: "岁", vals: [12, 18, 30, 45] },
-    { re: /^度数（球镜）/, unit: "", vals: [-200, -400, -600, -800] }
+    { re: /^屏幕尺寸/, unit: "英寸", vals: [13, 15, 24, 27], fmt: function (v) { return v + "″"; } },
+    { re: /^当前使用距离/, unit: "cm", vals: [40, 50, 60, 70], fmt: function (v) { return v + "cm"; } },
+    { re: /^每日屏幕时长/, unit: "小时", vals: [2, 4, 6, 8], fmt: function (v) { return v + "h"; } },
+    { re: /^年龄/, unit: "岁", vals: [12, 18, 30, 45], fmt: function (v) { return v + "岁"; } },
+    { re: /^度数（球镜）/, unit: "", vals: [-200, -400, -600, -800], fmt: function (v) { return (v / 100).toFixed(2) + "D"; } }
   ];
+
+  /* 首次进入「屏幕距离与休息」时给一组可用默认值，打开即出结果 */
+  function defaultInputs() {
+    if (window.__xnEyeDefaultsDone) return;
+    var size = null, dist = null;
+    [].slice.call(document.querySelectorAll("#root input")).forEach(function (el) {
+      var label = el.getAttribute("aria-label") || "";
+      if (/^屏幕尺寸/.test(label)) size = el;
+      if (/^当前使用距离/.test(label)) dist = el;
+    });
+    if (!size || !dist) return;
+    window.__xnEyeDefaultsDone = true;
+    if (!String(size.value).trim()) setVal(size, 15);
+    if (!String(dist.value).trim()) setVal(dist, 50);
+  }
 
   function addChips(input) {
     if (!visible(input)) return;
@@ -59,7 +74,7 @@
     rule.vals.forEach(function (v) {
       var b = document.createElement("button");
       b.type = "button";
-      b.textContent = v;
+      b.textContent = rule.fmt ? rule.fmt(v) : v;
       b.onclick = function () { setVal(input, v); setTimeout(updateAll, 40); };
       wrap.appendChild(b);
     });
@@ -79,9 +94,13 @@
 
   function updateAll() {
     if (!document.getElementById("root")) return;
+    if (!location.hash) {
+      try { history.replaceState(null, "", "#/lens"); } catch (e) { location.hash = "#/lens"; }
+    }
     fixPlaceholders();
     markIndex();
     [].slice.call(document.querySelectorAll("#root input")).forEach(addChips);
+    defaultInputs();
   }
 
   var scheduled = false;

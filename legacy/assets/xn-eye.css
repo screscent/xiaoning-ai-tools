@@ -60,3 +60,88 @@
   outline: 2px solid rgba(15, 118, 110, .3);
   outline-offset: 1px;
 }
+
+/* ---------- R1482 人用友好增强：标题 / 标签 / 选项 / 结果可读性 ---------- */
+#root h1 {
+  background: linear-gradient(100deg, #0f172a 0%, #0f766e 55%, #0d9488 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  letter-spacing: -0.02em;
+}
+
+/* 顶部工具标签：当前项软底 + 圆角 */
+#root .xn-vision-tab {
+  border-radius: 12px !important;
+  padding: 6px 10px !important;
+  transition: background .15s ease, color .15s ease;
+}
+#root .xn-vision-tab[aria-current="page"] {
+  background: linear-gradient(135deg, #ecfdf5, #ccfbf1) !important;
+}
+#root .xn-vision-tab:not([aria-current="page"]):hover {
+  background: #f0fdfa !important;
+}
+
+/* 选项：卡片式、选中 teal 渐变 */
+#root button[aria-pressed] {
+  min-height: 46px !important;
+  border-radius: 12px !important;
+  border-color: #e2e8e4 !important;
+  background: #fff !important;
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+#root button[aria-pressed]:hover {
+  border-color: #5eead4 !important;
+  background: #f0fdfa !important;
+}
+#root button[aria-pressed="true"] {
+  border-color: #0f766e !important;
+  background: linear-gradient(135deg, #f0fdfa, #ccfbf1) !important;
+  box-shadow: 0 4px 14px rgba(15, 118, 110, .14);
+}
+
+/* 复制结果：主按钮化 */
+#root button.xn-vision-copy {
+  min-height: 38px !important;
+  padding: 0 16px !important;
+  border: 0 !important;
+  background: linear-gradient(135deg, #0f766e, #0d9488) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 6px 16px rgba(15, 118, 110, .26);
+}
+#root button.xn-vision-copy:hover { filter: brightness(1.06); }
+#root button.xn-vision-copy:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+
+/* 结果正文：提高字号与行距，长文不再挤成一片 */
+#root .rounded-2xl p,
+#root .rounded-2xl li,
+#root .rounded-xl p,
+#root .rounded-xl li {
+  font-size: 12.8px !important;
+  line-height: 1.68 !important;
+  color: #334155;
+}
+#root .xn-idx {
+  color: #0f766e !important;
+}
+
+/* 常用值胶囊：带单位后加宽，触控更稳 */
+#root .xn-chips button {
+  min-width: 52px;
+  min-height: 32px;
+  font-weight: 600;
+}
+
+/* 卡片层次 */
+#root .rounded-2xl.border,
+#root .rounded-xl.border {
+  border-radius: 18px !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, .06), 0 1px 0 rgba(255, 255, 255, .9) inset;
+}
+
+@media (max-width: 640px) {
+  #root .xn-chips button { min-height: 36px; min-width: 54px; }
+  #root button[aria-pressed] { min-height: 48px !important; }
+}
