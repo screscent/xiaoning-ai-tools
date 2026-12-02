@@ -58,6 +58,50 @@
     });
   }
 
+  /* 默认深链 + 底部六工具切换条 */
+  var KEYS = ["scale", "interval", "chord", "rhythm", "bpm", "transpose"];
+  var NAMES = ["音阶", "音程", "和弦", "节奏", "BPM", "移调"];
+  function navCards() {
+    return q("a[href^='#/']").filter(vis);
+  }
+  function currentHref() {
+    return KEYS.some(function (k) { return location.hash === "#/" + k; }) ? location.hash : "#/scale";
+  }
+  function defaultHash() {
+    if (location.hash) return;
+    try { history.replaceState(null, "", "#/scale"); } catch (e) {}
+  }
+  function bindBar() {
+    var cs = navCards();
+    if (cs.length < 6) return;
+    var bar = document.getElementById("xn-music-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "xn-music-bar";
+      bar.className = "xn-music-bar";
+      document.body.appendChild(bar);
+      KEYS.forEach(function (k, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = ("0" + (i + 1)).slice(-2) + " " + NAMES[i];
+        b.addEventListener("click", function () {
+          var a = navCards().filter(function (x) { return x.getAttribute("href") === "#/" + k; })[0];
+          if (a) a.click();
+          else location.hash = "#/" + k;
+          setTimeout(syncBar, 220);
+        });
+        bar.appendChild(b);
+      });
+    }
+    syncBar();
+  }
+  function syncBar() {
+    var bar = document.getElementById("xn-music-bar");
+    if (!bar) return;
+    var idx = Math.max(0, KEYS.indexOf(currentHref().slice(2)));
+    [].slice.call(bar.children).forEach(function (b, i) { b.classList.toggle("on", i === idx); });
+  }
+
   var busy = false;
   function enhance() {
     if (busy) return;
@@ -68,6 +112,8 @@
       normalize(root);
       cards(root);
       actions(root);
+      defaultHash();
+      bindBar();
     } catch (e) {
       /* 静默 */
     } finally {
