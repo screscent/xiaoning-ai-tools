@@ -133,6 +133,59 @@
     else btn.classList.remove("on");
   }
 
+  /* ---------- 默认深链 + 底部六工具切换条 ---------- */
+  var KEYS = ["score", "angle", "gear", "table", "power", "rack"];
+  var NAMES = ["计分", "角度", "杆具", "球台", "力度", "开球"];
+  function secs() {
+    return Array.prototype.filter.call(document.querySelectorAll("#root section.scroll-mt-36"), vis);
+  }
+  function navLinks() {
+    return Array.prototype.filter.call(
+      document.querySelectorAll('#root nav.flex a[href^="#/"]'),
+      function (a) { return vis(a) && a.getBoundingClientRect().height < 60; }
+    );
+  }
+  function defaultHash() {
+    if (location.hash) return;
+    try { history.replaceState(null, "", "#/score"); } catch (e) {}
+  }
+  function bindBar() {
+    var ss = secs();
+    if (ss.length < 6) return;
+    var bar = document.getElementById("xn-bd-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "xn-bd-bar";
+      bar.className = "xn-bd-bar";
+      document.body.appendChild(bar);
+      KEYS.forEach(function (k, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = ("0" + (i + 1)).slice(-2) + " " + NAMES[i];
+        b.addEventListener("click", function () {
+          var a = navLinks()[i];
+          if (a) a.click();
+          else if (ss[i]) ss[i].scrollIntoView({ behavior: "smooth", block: "start" });
+          window.setTimeout(syncBar, 260);
+        });
+        bar.appendChild(b);
+      });
+    }
+    syncBar();
+  }
+  function syncBar() {
+    var bar = document.getElementById("xn-bd-bar");
+    if (!bar) return;
+    var ss = secs();
+    if (!ss.length) return;
+    var idx = 0;
+    ss.forEach(function (s, i) {
+      if (s.getBoundingClientRect().top <= 160) idx = i;
+    });
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 6) idx = ss.length - 1;
+    Array.prototype.forEach.call(bar.children, function (b, i) { b.classList.toggle("on", i === idx); });
+  }
+
   function tick() {
     try {
       markTabs();
@@ -141,6 +194,8 @@
       markInputs();
       markButtons();
       ensureTop();
+      defaultHash();
+      bindBar();
     } catch (e) {}
   }
 
@@ -154,9 +209,11 @@
   window.addEventListener("hashchange", tick);
   window.addEventListener("scroll", function () {
     var btn = document.querySelector("#root .xn-bd-top");
-    if (!btn) return;
-    if (window.scrollY > 600) btn.classList.add("on");
-    else btn.classList.remove("on");
+    if (btn) {
+      if (window.scrollY > 600) btn.classList.add("on");
+      else btn.classList.remove("on");
+    }
+    syncBar();
   }, { passive: true });
 
   var pending = false;
