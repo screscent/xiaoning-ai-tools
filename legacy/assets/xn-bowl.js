@@ -63,12 +63,82 @@
     });
   }
 
+  /* 默认深链 / 计分示例 / 底部六工具切换条 */
+  var KEYS = ["score", "handicap", "convert", "lane", "consistency", "oil"];
+  var NAMES = ["计分", "让分", "换算", "瓶位", "均分", "油型"];
+  function toolSecs() {
+    return [].slice.call(document.querySelectorAll("#root h2")).filter(VIS).map(function (h) {
+      return h.closest("section");
+    }).filter(Boolean);
+  }
+  function navLinks() {
+    return [].slice.call(document.querySelectorAll('#root a[href^="#/"]')).filter(VIS);
+  }
+  function defaultHash() {
+    if (location.hash) return;
+    try { history.replaceState(null, "", "#/score"); } catch (e) {}
+  }
+  function seedScore() {
+    if (window.__XN_BOWL_SEEDED__) return;
+    var btn = [].slice.call(document.querySelectorAll("#root button")).filter(function (b) {
+      return /^填入示例/.test(TXT(b));
+    })[0];
+    if (!btn) return;
+    window.__XN_BOWL_SEEDED__ = true;
+    btn.click();
+  }
+  function bindBar() {
+    var ss = toolSecs();
+    if (ss.length < 6) return;
+    var bar = document.getElementById("xn-bowl-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "xn-bowl-bar";
+      bar.className = "xn-bowl-bar";
+      document.body.appendChild(bar);
+      KEYS.forEach(function (k, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = ("0" + (i + 1)).slice(-2) + " " + NAMES[i];
+        b.addEventListener("click", function () {
+          var a = navLinks().filter(function (x) { return x.getAttribute("href") === "#/" + k; })[0];
+          if (a) a.click();
+          else if (ss[i]) ss[i].scrollIntoView({ behavior: "smooth", block: "start" });
+          window.setTimeout(syncBar, 260);
+        });
+        bar.appendChild(b);
+      });
+    }
+    syncBar();
+  }
+  function syncBar() {
+    var bar = document.getElementById("xn-bowl-bar");
+    if (!bar) return;
+    var ss = toolSecs();
+    if (!ss.length) return;
+    var idx = 0;
+    ss.forEach(function (s, i) {
+      if (s.getBoundingClientRect().top <= 160) idx = i;
+    });
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 6) idx = ss.length - 1;
+    [].slice.call(bar.children).forEach(function (b, i) { b.classList.toggle("on", i === idx); });
+  }
+
   function run() {
     pins();
     inputs();
     codes();
     hints();
+    seedScore();
+    defaultHash();
+    bindBar();
   }
+
+  var raf = 0;
+  window.addEventListener("scroll", function () {
+    if (raf) return;
+    raf = requestAnimationFrame(function () { raf = 0; syncBar(); });
+  }, { passive: true });
 
   var timer = null;
   function schedule() {
