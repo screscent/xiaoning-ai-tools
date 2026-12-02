@@ -51,7 +51,91 @@
 }
 @media (max-width: 640px) {
   #root .xn-chips button {
-    min-height: 34px;
+    min-height: 36px;
     padding: 4px 12px;
   }
+}
+
+/* ---------- R1486 人用友好增强：即改即算 + 生产力蓝主题 ---------- */
+body {
+  background:
+    radial-gradient(860px 420px at 4% -10%, rgba(79, 70, 229, .12), transparent 62%),
+    radial-gradient(760px 380px at 98% 0%, rgba(14, 165, 233, .10), transparent 64%),
+    linear-gradient(170deg, #f4f6ff 0%, #f8fafc 48%, #eef6ff 100%) !important;
+  background-attachment: fixed !important;
+}
+#root h1 {
+  background: linear-gradient(100deg, #1e1b4b 0%, #4f46e5 58%, #0284c7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  letter-spacing: -0.02em;
+}
+
+/* 顶部工具标签 & 总览卡片 */
+#root nav a[href^="#/"] {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #475569;
+  font-weight: 600;
+  transition: all .15s ease;
+}
+#root nav a[href^="#/"]:hover {
+  border-color: #a5b4fc;
+  background: #eef2ff;
+  color: #4338ca;
+}
+#root nav a[href^="#/"][aria-current="page"],
+#root nav a[href^="#/"].bg-indigo-600 {
+  background: linear-gradient(135deg, #4f46e5, #0284c7) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px -10px rgba(79, 70, 229, .8);
+}
+#root a[href^="#/"]:hover { text-decoration: none; }
+
+/* 卡片层次 */
+#root .rounded-2xl.border,
+#root .rounded-xl.border {
+  border-radius: 16px !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, .05), 0 1px 0 rgba(255, 255, 255, .9) inset;
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+#root .rounded-2xl.border:hover,
+#root .rounded-xl.border:hover {
+  box-shadow: 0 14px 34px rgba(79, 70, 229, .10);
+}
+
+/* 主按钮（整理 / 评分 / 生成排期…） */
+#root button[class*="bg-indigo-"],
+#root button[class*="bg-blue-"],
+#root button[class*="bg-sky-"] {
+  font-weight: 600;
+  box-shadow: 0 8px 18px -12px rgba(79, 70, 229, .85);
+}
+#root button[class*="bg-indigo-"]:hover,
+#root button[class*="bg-blue-"]:hover { filter: brightness(1.06); }
+
+/* 输入 / 下拉 */
+#root input, #root select, #root textarea {
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+#root input:focus, #root select:focus, #root textarea:focus {
+  border-color: #818cf8 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, .14) !important;
+  outline: none;
+}
+
+/* 量化数字 */
+#root .xn-cnt { color: #4338ca !important; }
+#root .xn-pct { color: #0284c7 !important; }
+#root .xn-score { color: #1e293b !important; }
+
+@media (max-width: 640px) {
+  #root nav a[href^="#/"] { min-height: 42px; }
 }

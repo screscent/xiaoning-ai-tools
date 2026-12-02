@@ -70,10 +70,83 @@
     }
   }
 
+  /* ---------- 表单持久化（任务清单刷新不丢） ---------- */
+  var STORE = "xn-quad-form-v1:";
+  function fkey(el, i) {
+    var l = el.getAttribute("aria-label") || el.getAttribute("placeholder") || el.name || ("f" + i);
+    return l.trim().replace(/\s+/g, " ").slice(0, 60);
+  }
+  function fields() {
+    return [].slice.call(document.querySelectorAll("#root input, #root select, #root textarea")).filter(visible);
+  }
+  function saveForm() {
+    var obj = {};
+    fields().forEach(function (el, i) { obj[fkey(el, i)] = el.value; });
+    try { localStorage.setItem(STORE + location.hash, JSON.stringify(obj)); } catch (e) {}
+  }
+  function restoreForm() {
+    var hash = location.hash;
+    var raw = null;
+    try { raw = localStorage.getItem(STORE + hash); } catch (e) {}
+    if (!raw) return;
+    var obj;
+    try { obj = JSON.parse(raw); } catch (e) { return; }
+    fields().forEach(function (el, i) {
+      if (el.dataset.xnQuadRestored === hash) return;
+      el.dataset.xnQuadRestored = hash;
+      var k = fkey(el, i);
+      if (!(k in obj) || String(el.value) === String(obj[k])) return;
+      if (el.tagName === "SELECT") {
+        el.value = obj[k];
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      } else {
+        var proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+        var setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+        setter.call(el, String(obj[k]));
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    });
+  }
+
+  /* ---------- 即改即算：自动点主按钮 ---------- */
+  var RUN_LABELS = ["整理", "评分", "生成排期", "生成导出", "生成复盘", "生成分类"];
+  var runTimer = null;
+  function clickRun() {
+    var b = [].slice.call(document.querySelectorAll("#root button")).find(function (x) {
+      return visible(x) && RUN_LABELS.indexOf(txt(x)) >= 0;
+    });
+    if (b) b.click();
+  }
+  function scheduleRun() {
+    if (runTimer) clearTimeout(runTimer);
+    runTimer = setTimeout(clickRun, 340);
+  }
+  function bindAuto() {
+    fields().forEach(function (el) {
+      if (el.__xnQuadAuto) return;
+      el.__xnQuadAuto = true;
+      el.addEventListener("input", scheduleRun);
+      el.addEventListener("change", function () { saveForm(); scheduleRun(); });
+      el.addEventListener("input", saveForm);
+    });
+    [].slice.call(document.querySelectorAll("#root button")).forEach(function (b) {
+      if (!visible(b)) return;
+      var t = txt(b);
+      if (b.__xnQuadOpt) return;
+      if (/^\d+(\.\d+)?$/.test(t) && b.getBoundingClientRect().height <= 44) {
+        b.__xnQuadOpt = true;
+        b.addEventListener("click", scheduleRun);
+      }
+    });
+  }
+
   function updateAll() {
     if (!document.getElementById("root")) return;
     [].slice.call(document.querySelectorAll("#root input")).forEach(addChips);
     markNumbers();
+    restoreForm();
+    bindAuto();
   }
 
   var scheduled = false;
@@ -86,11 +159,18 @@
   function boot() {
     var root = document.getElementById("root");
     if (!root) { setTimeout(boot, 300); return; }
+    if (!location.hash) {
+      location.hash = "#/matrix";
+    }
     updateAll();
     new MutationObserver(schedule).observe(root, {
       childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class"]
     });
-    window.addEventListener("hashchange", schedule);
+    window.addEventListener("hashchange", function () {
+      schedule();
+      setTimeout(clickRun, 700);
+    });
+    setTimeout(clickRun, 900);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
