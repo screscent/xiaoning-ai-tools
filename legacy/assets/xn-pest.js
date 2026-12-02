@@ -42,22 +42,27 @@
   }
 
   /* ---------- 顶部工具切换当前态 ---------- */
-  function markSwitcher() {
-    var h2 = document.querySelector("#root h2");
-    if (!h2) return;
-    var title = txt(h2).replace(/^工具 \d{2}\s*/, "").replace(/^工具[EF]\s*/, "").trim();
-    if (!title) return;
-    /* 顶部切换卡：文本以工具名开头 */
-    var btns = document.querySelectorAll("#root button");
-    for (var i = 0; i < btns.length; i++) {
-      var b = btns[i];
+  var KEYS = ["mosquito", "roach", "rat", "termite", "repellent", "dose"];
+  function topBtns() {
+    var out = [];
+    for (var i = 0; i < KEYS.length; i++) {
+      var b = document.getElementById("tab-" + KEYS[i]);
+      if (b) out.push(b);
+    }
+    if (out.length === 6) return out;
+    return [].slice.call(document.querySelectorAll("#root button")).filter(function (b) {
       var t = txt(b);
-      if (!/^(蚊虫防护|蟑蚁清巢|老鼠封堵|白蚁防治|工具\s?0?[56]|工具[EF])/.test(t)) continue;
-      var name = t.replace(/^工具\s?0?\d\s*/, "").replace(/^工具[EF]\s*/, "");
-      var on = name.indexOf(title) === 0;
+      return /^(蚊虫防护|蟑蚁清巢|老鼠封堵|白蚁防治|工具\s?0?[56]|工具[EF])/.test(t);
+    }).slice(0, 6);
+  }
+  function markSwitcher() {
+    var tops = topBtns();
+    if (!tops.length) return;
+    tops.forEach(function (b) {
+      var on = b.getAttribute("aria-selected") === "true";
       b.classList.add("xn-pest-tab");
       b.setAttribute("aria-pressed", on ? "true" : "false");
-    }
+    });
   }
 
   /* ---------- 关键数字 ---------- */
@@ -92,12 +97,66 @@
     sync();
   }
 
+  /* ---------- 底部六工具切换条 ---------- */
+  var NAMES = ["蚊虫防护", "蟑蚁清巢", "老鼠封堵", "白蚁防治", "驱蚊剂", "驱虫剂"];
+  function stripCardPrefix() {
+    [].slice.call(document.querySelectorAll("#root button, #root h2")).forEach(function (el) {
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      var n;
+      while ((n = w.nextNode())) {
+        if (n.nodeValue && /^\s*工具\s?0?\d+\s*/.test(n.nodeValue)) {
+          n.nodeValue = n.nodeValue.replace(/^\s*工具\s?0?\d+\s*/, "");
+        }
+      }
+    });
+  }
+  function bindBar() {
+    var tops = topBtns();
+    if (tops.length < 6) return;
+    if (!location.hash) {
+      try { history.replaceState(null, "", "#/mosquito"); } catch (e) {}
+    }
+    var bar = document.getElementById("xn-pest-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "xn-pest-bar";
+      bar.className = "xn-pest-bar";
+      document.body.appendChild(bar);
+      NAMES.forEach(function (n, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = ("0" + (i + 1)).slice(-2) + " " + n;
+        b.addEventListener("click", function () {
+          var cur = topBtns();
+          if (cur[i]) cur[i].click();
+          setTimeout(syncBar, 180);
+        });
+        bar.appendChild(b);
+      });
+    }
+    syncBar();
+  }
+  function syncBar() {
+    var tops = topBtns();
+    if (!tops.length) return;
+    var on = 0;
+    tops.forEach(function (b, i) { if (b.getAttribute("aria-pressed") === "true") on = i; });
+    var bar = document.getElementById("xn-pest-bar");
+    if (bar) [].slice.call(bar.children).forEach(function (b, i) { b.classList.toggle("on", i === on); });
+    var h = "#/" + (KEYS[on] || "mosquito");
+    if (location.hash !== h) {
+      try { history.replaceState(null, "", h); } catch (e) {}
+    }
+  }
+
   function updateAll() {
     if (!document.getElementById("root")) return;
     fixPlaceholders();
     markSwitcher();
     markNumbers();
+    stripCardPrefix();
     addBackTop();
+    bindBar();
   }
 
   var scheduled = false;
