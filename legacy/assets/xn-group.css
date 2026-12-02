@@ -72,3 +72,55 @@
   }
   #root .xn-group-hero { font-size: 24px !important; }
 }
+
+/* ---------- R1489 人用友好增强 ---------- */
+#root h1 {
+  background: linear-gradient(100deg, #064e3b 0%, #047857 55%, #b45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  letter-spacing: -0.02em;
+}
+
+/* 底部悬浮工具切换条 */
+.xn-group-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  gap: 6px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  overflow-x: auto;
+  border: 1px solid #e7e5e4;
+  border-radius: 14px;
+  background: rgba(255, 253, 248, .97);
+  box-shadow: 0 12px 30px -12px rgba(15, 23, 42, .35);
+  backdrop-filter: blur(10px);
+  scrollbar-width: none;
+}
+.xn-group-bar::-webkit-scrollbar { display: none; }
+.xn-group-bar a {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border-radius: 9px;
+  color: #57534e;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.xn-group-bar a:hover { background: #fef3c7; color: #92400e; }
+.xn-group-bar a.on {
+  background: linear-gradient(135deg, #047857, #0f766e);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .xn-group-bar { bottom: 10px; }
+  .xn-group-bar a { min-height: 36px; display: inline-flex; align-items: center; }
+  #root .xn-chips button { min-height: 40px; }
+  #root button { min-height: 42px; }
+}

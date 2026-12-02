@@ -18,13 +18,34 @@
 
   /* ---------- tab 当前态 ---------- */
   function markTabs() {
-    var hash = (location.hash || "").replace(/^#/, "") || "cost";
+    if (!location.hash) {
+      try { location.hash = "#/cost"; } catch (e) {}
+    }
+    var hash = (location.hash || "").replace(/^#\//, "") || "cost";
     var links = document.querySelectorAll('#root a[href^="#/"]');
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       var target = (a.getAttribute("href") || "").slice(2);
       if (target === hash) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
+    }
+    /* 底部悬浮切换条 */
+    var bar = document.getElementById("xn-group-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "xn-group-bar";
+      bar.className = "xn-group-bar";
+      document.body.appendChild(bar);
+    }
+    var NAMES = ["开团", "自提", "佣金", "售后", "毛利", "招募"];
+    bar.innerHTML = "";
+    for (var k = 0; k < links.length; k++) {
+      var href = links[k].getAttribute("href");
+      var b = document.createElement("a");
+      b.href = href;
+      b.textContent = ("0" + (k + 1)).slice(-2) + " " + (NAMES[k] || "");
+      if ((href || "").slice(2) === hash) b.className = "on";
+      bar.appendChild(b);
     }
   }
 
