@@ -142,12 +142,80 @@
     }
   }
 
+  /* ---------- 导航吸顶 + 滚动高亮（6 个工具长页） ---------- */
+  function bindNav() {
+    if (!location.hash) {
+      try { location.hash = "#/salary"; } catch (e) {}
+    }
+    var tabs = [].slice.call(document.querySelectorAll('#root a[href^="#/"]'));
+    if (!tabs.length) return;
+    var nav = tabs[0].parentElement;
+    if (nav) nav.classList.add("xn-tax-nav");
+    var secs = [].slice.call(document.querySelectorAll("#root section")).slice(0, tabs.length);
+    var bar = document.getElementById("xn-tax-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "xn-tax-bar";
+      bar.className = "xn-tax-bar";
+      document.body.appendChild(bar);
+    }
+    bar.innerHTML = "";
+    tabs.forEach(function (a, i) {
+      var NAMES = ["工资", "年终奖", "专项扣除", "五险一金", "汇算", "副业"];
+      var label = NAMES[i] || ("工具" + (i + 1));
+      var b = document.createElement("a");
+      b.href = a.getAttribute("href");
+      b.textContent = ("0" + (i + 1)).slice(-2) + " " + label;
+      b.addEventListener("click", function () { setTimeout(function () { activate(i); }, 60); });
+      bar.appendChild(b);
+    });
+    function activate(i) {
+      tabs.forEach(function (a, k) {
+        var on = k === i;
+        if (on) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+        a.classList.toggle("xn-tax-tab-on", on);
+      });
+      [].slice.call(bar.children).forEach(function (b, k) { b.classList.toggle("on", k === i); });
+      var h = tabs[i] && tabs[i].getAttribute("href");
+      if (h && location.hash !== h && !window.__xnTaxJumping) {
+        try { history.replaceState(null, "", h); } catch (e) {}
+      }
+    }
+    function spy() {
+      if (!secs.length) return;
+      var pick = 0;
+      secs.forEach(function (s, i) {
+        if (s.getBoundingClientRect().top <= 150) pick = i;
+      });
+      activate(pick);
+    }
+    if (!window.__xnTaxSpy) {
+      window.__xnTaxSpy = true;
+      var ticking = false;
+      window.addEventListener("scroll", function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () { ticking = false; spy(); });
+      }, { passive: true });
+      window.addEventListener("hashchange", function () {
+        window.__xnTaxJumping = true;
+        setTimeout(function () { window.__xnTaxJumping = false; spy(); }, 600);
+      });
+      tabs.forEach(function (a, i) {
+        a.addEventListener("click", function () { setTimeout(function () { activate(i); }, 30); });
+      });
+    }
+    setTimeout(spy, 500);
+  }
+
   function updateAll() {
     if (!document.getElementById("root")) return;
     fixPlaceholders();
     markResults();
     [].slice.call(document.querySelectorAll("#root input[type=number]")).forEach(addChips);
     labelSwitches();
+    bindNav();
   }
 
   var scheduled = false;

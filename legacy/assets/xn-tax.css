@@ -94,3 +94,89 @@
   }
   #root .xn-tax-hero { font-size: 24px !important; }
 }
+
+/* ---------- R1487 导航吸顶与滚动高亮 ---------- */
+#root .xn-tax-nav {
+  position: relative;
+  z-index: 1;
+  padding: 8px 10px;
+  margin: 0 -10px;
+  border-bottom: 1px solid #e2e8f0;
+  background: rgba(248, 250, 252, .94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+#root .xn-tax-nav a[href^="#/"] {
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12px;
+  line-height: 1.28;
+  color: #475569;
+  transition: background .15s ease, color .15s ease;
+}
+#root .xn-tax-nav a[href^="#/"]:hover {
+  background: #eef2ff;
+  color: #4338ca;
+}
+#root .xn-tax-nav a[href^="#/"][aria-current="page"] {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #fff !important;
+  box-shadow: 0 6px 16px -10px rgba(37, 99, 235, .85);
+}
+#root .xn-tax-nav a[href^="#/"][aria-current="page"] * {
+  color: #fff !important;
+}
+
+/* 移动端：标签横向滑动，按钮触控 44 */
+@media (max-width: 640px) {
+  #root .xn-tax-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    scrollbar-width: none;
+  }
+  #root .xn-tax-nav::-webkit-scrollbar { display: none; }
+  #root .xn-tax-nav a[href^="#/"] { flex: 0 0 auto; max-width: 210px; white-space: normal; }
+  #root button:not([role="switch"]) { min-height: 44px; }
+}
+
+/* 底部悬浮工具切换条（长页始终可达） */
+.xn-tax-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  gap: 6px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 12px 30px -12px rgba(15, 23, 42, .35);
+  backdrop-filter: blur(10px);
+  scrollbar-width: none;
+}
+.xn-tax-bar::-webkit-scrollbar { display: none; }
+.xn-tax-bar a {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border-radius: 9px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.xn-tax-bar a:hover { background: #eef2ff; color: #4338ca; }
+.xn-tax-bar a.on {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #fff;
+}
+@media (max-width: 640px) {
+  .xn-tax-bar { bottom: 10px; }
+  .xn-tax-bar a { min-height: 36px; display: inline-flex; align-items: center; }
+}
