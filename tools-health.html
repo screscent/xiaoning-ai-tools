@@ -34,7 +34,7 @@ footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 <nav class="tabs" id="tabs"></nav>
 <main><section id="home" class="cardgrid"></section>
 <section id="tool" class="panel" hidden><h2 id="tname">—</h2><div class="hint" id="thint"></div>
-<div class="cols"><div><textarea id="inp" spellcheck="false"></textarea>
+<div class="cols"><div><div id="xnParams" class="xn-params"></div><label class="xn-lbl" id="xnLbl" for="xnData">输入</label><textarea id="xnData" spellcheck="false"></textarea><textarea id="inp" spellcheck="false"></textarea>
 <div class="row"><button id="run" class="primary">转换</button><button id="copy">复制输出</button><button id="pick">导入文件</button><input type="file" id="file" accept=".txt,.csv,.tsv,.json,.md,.markdown,.xml,.yaml,.yml,.ini,.log,.sql,.html,.css,.js,.ts,.py,.sh,.conf,.env" hidden><span class="hint" id="fname"></span></div>
 <div class="err" id="err"></div></div><div><pre id="out"></pre></div></div></section>
 <div id="empty" class="hint" hidden>没有匹配的工具，换个关键词</div></main>
@@ -5971,4 +5971,117 @@ r.onerror=()=>{{$('#err').textContent='文件读取失败'}};
 r.readAsText(f,'utf-8')}};
 $('#q').oninput=()=>{const v=$('#q').value.trim().toLowerCase();let n=0;document.querySelectorAll('#home .card').forEach(c=>{const hit=!v||c.dataset.search.includes(v);c.hidden=!hit;if(hit)n++});$('#empty').hidden=n>0;$('#cnt').textContent=n+' / '+TOOLS.length};
 window.addEventListener('hashchange',route);route();
-</script><link rel="stylesheet" href="legacy/assets/xn-set.css?v=20261127j" data-xn-set="1"><script src="legacy/assets/xn-set.js?v=20261127e" defer data-xn-set="1"></script></body></html>
+</script><link rel="stylesheet" href="legacy/assets/xn-set.css?v=20261127j" data-xn-set="1"><script src="legacy/assets/xn-set.js?v=20261127e" defer data-xn-set="1"></script>
+<style data-xn-hl="1">
+#inp{display:none}
+#xn-set-sum{display:none!important}
+.xn-lbl{display:block;font-size:13px;font-weight:700;color:#334155;margin:8px 0 6px}
+#xnData{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.7;background:#f8fafc;color:#0f172a;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;height:170px;resize:vertical}
+#xnData:focus{outline:2px solid #4338ca33;border-color:#4338ca;background:#fff}
+.xn-params{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:4px 0 2px}
+.xn-fld{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#475569;font-weight:600}
+.xn-fld input,.xn-fld select{height:44px;border:1px solid #cbd5e1;border-radius:9px;padding:0 10px;font-size:14px;background:#fff;color:#0f172a;min-width:130px;font-family:inherit}
+.xn-fld input:focus,.xn-fld select:focus{outline:2px solid #4338ca33;border-color:#4338ca}
+.xn-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+.xn-bar button:not(.primary){border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;font-size:13px;font-weight:700;border-radius:9px;padding:8px 14px;min-height:44px;cursor:pointer}
+.xn-bar button:not(.primary):hover{background:#e0e7ff}
+#tool .cols{min-width:0}#tool .cols>div{min-width:0}
+@media(max-width:820px){#tool .cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){#xnData{height:140px}.xn-fld input,.xn-fld select{min-width:110px}}
+</style>
+<script data-xn-hl="1">
+(function(){
+  const INP=document.getElementById('inp');
+  const DATA=document.getElementById('xnData');
+  const P=document.getElementById('xnParams');
+  const LBL=document.getElementById('xnLbl');
+  if(!INP||!DATA||!P||!LBL)return;
+  const KEY=()=>(location.hash||'').replace(/^#\//,'');
+  const SEX=[['m','男'],['f','女']];
+  const ACT=[['1.2','久坐 1.2'],['1.375','轻度 1.375'],['1.55','中度 1.55'],['1.725','高度 1.725'],['1.9','极高 1.9']];
+  const MET=[['走路','走路'],['快走','快走'],['慢跑','慢跑'],['跑步','跑步'],['骑行','骑行'],['游泳','游泳'],['跳绳','跳绳'],['瑜伽','瑜伽'],['力量训练','力量训练'],['羽毛球','羽毛球'],['篮球','篮球'],['爬楼','爬楼']];
+  const N=(k,l,v,min,step)=>({k:k,l:l,t:'number',v:String(v),min:min,step:step});
+  const S=(k,l,v,opts)=>({k:k,l:l,t:'select',v:v,opts:opts});
+  const T=(k,l,v)=>({k:k,l:l,t:'text',v:v});
+  const CFG={
+    bmi:{f:[N('w','体重 kg',70),N('h','身高 cm',175)],j:','},
+    bmr:{f:[S('sex','性别','m',SEX),N('w','体重 kg',70),N('h','身高 cm',175),N('age','年龄',30)],j:','},
+    tdee:{f:[S('sex','性别','m',SEX),N('w','体重 kg',70),N('h','身高 cm',175),N('age','年龄',30),S('act','活动系数','1.55',ACT)],j:','},
+    water:{f:[N('w','体重 kg',70),N('min','运动分钟',30)],j:','},
+    fat:{f:[S('sex','性别','m',SEX),N('h','身高 cm',175),N('waist','腰围 cm',80),N('neck','颈围 cm',38),N('hip','臀围 cm（女性必填）',0)],j:','},
+    ideal:{f:[N('h','身高 cm',170)],j:''},
+    macro:{f:[N('w','体重 kg',70),N('kcal','每日热量 kcal',2000)],j:','},
+    hrzone:{f:[N('age','年龄',30)],j:''},
+    bp:{f:[N('sbp','收缩压 mmHg',120),N('dbp','舒张压 mmHg',80)],j:'/'},
+    glucose:{f:[N('v','数值',5.6,0,0.1),S('u','单位','mmol/l',[['mmol/l','mmol/L'],['mg/dl','mg/dL']])],j:' '},
+    pace:{f:[N('d','距离',5,0,0.1),S('u','单位','km',[['km','公里'],['mi','英里'],['m','米']]),T('t','用时（时:分:秒）','30:00')],j:' '},
+    waist:{f:[N('w','腰围 cm',80),N('h','身高 cm',175),N('hip','臀围 cm（可选）',0)],j:','},
+    orm:{f:[N('w','重量 kg',80),N('r','次数',5,1,1)],j:','},
+    burn:{f:[S('act','运动项目','跑步',MET),N('w','体重 kg',70),N('min','时长 分钟',30)],j:','},
+    bpavg:{data:'120/80\n135/88\n128/82',lbl:'每行一条血压（收缩/舒张）'},
+    sleepdebt:{data:'7 6.5 8 6 7.5',lbl:'每天睡眠小时（空格或换行分隔）'},
+    bac:{f:[N('w','体重 kg',70),N('vol','饮酒量 ml',500),N('abv','酒精度 %',5,0,0.1),N('h','经过小时',2,0,0.5)],j:','},
+    steps:{f:[N('steps','步数',8000),N('w','体重 kg',70),N('stride','步幅 cm（可选）',70)],j:','},
+    hrr:{f:[N('age','年龄',30),N('rest','静息心率',60),N('max','最大心率（可选）',0)],j:','},
+    waterplan:{f:[N('w','体重 kg',70),{k:'t',l:'起床时间',t:'time',v:'07:00'}],j:','}
+  };
+  function val(id){const e=document.getElementById(id);return e?e.value:''}
+  function compose(){
+    const cfg=CFG[KEY()]||{};
+    if(cfg.f)INP.value=cfg.f.map(f=>val('xnP_'+f.k)).join(cfg.j||',');
+    else INP.value=DATA.value;
+  }
+  function mk(f){
+    const wrap=document.createElement('label');wrap.className='xn-fld';
+    const cap=document.createElement('span');cap.textContent=f.l;wrap.appendChild(cap);
+    let el;
+    if(f.opts){
+      el=document.createElement('select');el.id='xnP_'+f.k;
+      f.opts.forEach(o=>{const op=document.createElement('option');op.value=o[0];op.textContent=o[1];el.appendChild(op);});
+      el.value=f.v;
+    }else{
+      el=document.createElement('input');el.type=f.t||'number';el.value=f.v||'';el.id='xnP_'+f.k;
+      if(f.min!==undefined)el.min=f.min;if(f.step!==undefined)el.step=f.step;
+    }
+    wrap.appendChild(el);return wrap;
+  }
+  function build(){
+    const key=KEY(),cfg=CFG[key]||{};
+    P.innerHTML='';
+    (cfg.f||[]).forEach(f=>P.appendChild(mk(f)));
+    P.style.display=cfg.f?'flex':'none';
+    const isData=!cfg.f;
+    LBL.style.display=isData?'block':'none';
+    DATA.style.display=isData?'block':'none';
+    if(isData){LBL.textContent=cfg.lbl||'输入';DATA.value=cfg.data||'';}
+    compose();
+  }
+  DATA.addEventListener('input',compose);
+  DATA.addEventListener('change',compose);
+  P.addEventListener('input',compose);
+  P.addEventListener('change',compose);
+  const bar=document.createElement('div');bar.className='xn-bar';bar.dataset.xnHl='1';
+  const oldRow=document.querySelector('#tool .row');
+  if(oldRow){
+    ['run','copy','pick'].forEach(id=>{const b=document.getElementById(id);if(b)bar.appendChild(b);});
+    oldRow.style.display='none';
+  }
+  const demo=document.createElement('button');demo.type='button';demo.textContent='示例';
+  demo.addEventListener('click',()=>{build();const r=document.getElementById('run');r&&r.click();});
+  bar.appendChild(demo);
+  const colsEl=document.querySelector('#tool .cols');if(colsEl)colsEl.insertAdjacentElement('afterend',bar);
+  const XHOME=document.getElementById('home');if(XHOME)XHOME.style.display='none';
+  document.querySelectorAll('#home .card .chip').forEach(c=>c.remove());
+  const XTABS=[...document.querySelectorAll('nav.tabs a')];
+  if(!location.hash&&XTABS.length)location.replace(XTABS[0].getAttribute('href'));
+  const XQ=document.getElementById('q');
+  if(XQ)XQ.addEventListener('input',()=>{
+    const v=XQ.value.trim().toLowerCase();let n=0;
+    XTABS.forEach(a=>{const hit=!v||(a.textContent||'').toLowerCase().includes(v);if(hit){a.style.removeProperty('display');n++;}else{a.style.setProperty('display','none','important');}});
+    const c=document.getElementById('cnt');if(c)c.textContent=n+' / '+XTABS.length;
+  });
+  window.addEventListener('hashchange',build);
+  build();
+})();
+</script>
+</body></html>
