@@ -169,7 +169,11 @@
       b.addEventListener("click", function () { setTimeout(function () { activate(i); }, 60); });
       bar.appendChild(b);
     });
+    if (typeof window.__xnTaxActive === "number") {
+      [].slice.call(bar.children).forEach(function (b, k) { b.classList.toggle("on", k === window.__xnTaxActive); });
+    }
     function activate(i) {
+      window.__xnTaxActive = i;
       tabs.forEach(function (a, k) {
         var on = k === i;
         if (on) a.setAttribute("aria-current", "page");
