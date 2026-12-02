@@ -180,6 +180,79 @@
     });
   }
 
+  /* ---------- 9. 裁剪工具示例图（本地 Canvas 生成） ---------- */
+  function sampleFile(cb) {
+    var c = document.createElement("canvas");
+    c.width = 1200; c.height = 800;
+    var g = c.getContext("2d");
+    var sky = g.createLinearGradient(0, 0, 1200, 800);
+    sky.addColorStop(0, "#6366f1"); sky.addColorStop(0.5, "#8b5cf6"); sky.addColorStop(1, "#38bdf8");
+    g.fillStyle = sky; g.fillRect(0, 0, 1200, 800);
+    g.fillStyle = "rgba(255,255,255,0.18)";
+    g.beginPath(); g.arc(980, 160, 120, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "rgba(255,255,255,0.12)";
+    g.beginPath(); g.arc(220, 640, 180, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "rgba(255,255,255,0.9)";
+    g.font = "700 64px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+    g.textAlign = "center";
+    g.fillText("小凝示例图", 600, 400);
+    g.font = "400 28px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+    g.fillStyle = "rgba(255,255,255,0.82)";
+    g.fillText("1200 × 800 · 本地生成，可直接裁剪", 600, 460);
+    c.toBlob(function (blob) {
+      if (!blob) return cb(null);
+      cb(new File([blob], "xiaoning-sample.png", { type: "image/png" }));
+    }, "image/png");
+  }
+
+  function markDemo() {
+    var input = document.querySelector('#root input[type="file"]');
+    if (!input) return;
+    var box = input.closest("div.space-y-2") || input.parentElement;
+    if (!box) return;
+    if (box.querySelector(".xn-demo")) return;
+    if (txt(box).indexOf("使用示例图片") >= 0) return; // 页面已自带示例按钮
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "xn-demo";
+    btn.textContent = "使用示例图片（本地生成）";
+    btn.setAttribute("aria-label", "生成一张 1200×800 示例图并填入上传区");
+    btn.addEventListener("click", function () {
+      btn.disabled = true;
+      btn.textContent = "正在生成示例图…";
+      sampleFile(function (file) {
+        if (file) {
+          try {
+            var dt = new DataTransfer();
+            dt.items.add(file);
+            input.files = dt.files;
+            input.dispatchEvent(new Event("change", { bubbles: true }));
+          } catch (e) {}
+        }
+        btn.disabled = false;
+        btn.textContent = "使用示例图片（本地生成）";
+      });
+    });
+    box.appendChild(btn);
+  }
+
+  /* ---------- 10. 默认深链 + 文案纠偏 ---------- */
+  function markHero() {
+    if (!location.hash) {
+      try { history.replaceState(null, "", "#/crop"); } catch (e) { location.hash = "#/crop"; }
+    }
+    var map = {
+      "② 填写文本 / 图片 / 编码等参数": "② 上传图片或点「使用示例图片」，再选比例 / 尺寸",
+      "③ 查看结果与建议": "③ 在预览区确认框内保留、框外去除"
+    };
+    var walker = document.createTreeWalker(document.getElementById("root"), NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      var t = (node.nodeValue || "").trim();
+      if (map[t]) node.nodeValue = (node.nodeValue || "").replace(t, map[t]);
+    }
+  }
+
   function updateAll() {
     if (!document.getElementById("root")) return;
     markTabs();
@@ -190,6 +263,8 @@
     markActions();
     markAvatarSizes();
     markKpi();
+    markDemo();
+    markHero();
   }
 
   var scheduled = false;
