@@ -40,6 +40,7 @@
       if (h.children.length) return;
       var t = txt(h);
       var n = t.replace(/^工具E\s*/, "工具 05 ").replace(/^工具F\s*/, "工具 06 ");
+      if (h.tagName === "H2") n = n.replace(/^工具\s?0?[56]\s*/, "");
       if (n !== t) h.textContent = n;
     });
   }
@@ -65,6 +66,14 @@
         var h = document.getElementById(target.slice(1));
         var name = h ? txt(h.querySelector("h2")) : "";
         a.setAttribute("aria-label", "跳到工具 " + (i + 1 < 10 ? "0" : "") + (i + 1) + (name ? " " + name : ""));
+        if (!a.getAttribute("data-xn-scroll")) {
+          a.setAttribute("data-xn-scroll", "1");
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            var sec = document.getElementById(target.slice(1));
+            if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        }
       }
       var go = card.querySelector("span");
       if (go && /查看工具/.test(txt(go))) add(go, "xn-swim-go");
@@ -87,7 +96,6 @@
       a.addEventListener("click", function (e) {
         e.preventDefault();
         s.scrollIntoView({ behavior: "smooth", block: "start" });
-        history.replaceState(null, "", "#" + s.id);
       });
       nav.appendChild(a);
     });
@@ -153,6 +161,35 @@
     });
   }
 
+  /* 首屏默认值：避免多工具空输入导致结果空白、复制禁用 */
+  function setVal(el, val) {
+    var d = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+    if (d && d.set) d.set.call(el, val);
+    else el.value = val;
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  var SEED = [
+    ["趟数", "20"], ["分钟", "10"], ["秒", "0"], ["总划水次数", "400"],
+    ["要游多少趟", "24"], ["50 米用时", "45"], ["50 米划水次数", "40"]
+  ];
+  function seedDefaults(root) {
+    if (window.__XN_SWIM_SEEDED__) return;
+    var inputs = q("input", root).filter(vis);
+    var found = 0, todo = [];
+    SEED.forEach(function (pair) {
+      var el = inputs.filter(function (i) { return (i.getAttribute("aria-label") || "").indexOf(pair[0]) === 0; })[0];
+      if (!el) return;
+      found++;
+      if (!el.value) todo.push([el, pair[1]]);
+    });
+    if (found < 6) return;
+    window.__XN_SWIM_SEEDED__ = true;
+    todo.forEach(function (x) { setVal(x[0], x[1]); });
+  }
+
+  /* 注意：本页路由把任何非 #/ 的 hash 当作未知路由渲染 404，
+     因此不写锚点式默认 hash；子导航与入口卡均改为 preventDefault + 平滑滚动。 */
+
   var busy = false;
   function enhance() {
     if (busy) return;
@@ -166,6 +203,7 @@
       subnav(root);
       chips(root);
       buttons(root);
+      seedDefaults(root);
       spy();
     } catch (e) {
       /* 静默 */
