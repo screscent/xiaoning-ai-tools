@@ -73,14 +73,84 @@
     });
   }
 
+  /* 默认深链 + 底部六工具切换条 */
+  var KEYS = ["temp", "lux", "cri", "layout", "watt", "plan"];
+  var BAR_NAMES = ["色温", "照度", "显色", "灯位", "功率", "布灯"];
+  var TITLES = ["色温与灯泡选择", "照度与灯位估算", "显色与护眼自查", "灯位与回路规划", "照明功率与电费", "灯具数量与布灯间距"];
+  function navLinks() {
+    return [].slice.call(root.querySelectorAll("a[href^='#/']")).filter(function (a) {
+      return vis(a) && (a.getAttribute("href") || "").length > 2;
+    });
+  }
+  function toolHeads() {
+    var hs = [].slice.call(root.querySelectorAll("h2")).filter(vis);
+    var out = [];
+    TITLES.forEach(function (t) {
+      var cand = hs.filter(function (x) { return txt(x).indexOf(t) >= 0; });
+      if (!cand.length) return;
+      var best = cand[0], bestTop = best.getBoundingClientRect().top + window.scrollY;
+      cand.forEach(function (h) {
+        var top = h.getBoundingClientRect().top + window.scrollY;
+        if (top > bestTop) { best = h; bestTop = top; }
+      });
+      out.push(best);
+    });
+    return out;
+  }
+  function defaultHash() {
+    if (location.hash) return;
+    try { history.replaceState(null, "", "#/temp"); } catch (e) {}
+  }
+  function bindBar() {
+    var hs = toolHeads();
+    if (hs.length < 6) return;
+    var bar = document.getElementById("xn-lamp-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "xn-lamp-bar";
+      bar.className = "xn-lamp-bar";
+      document.body.appendChild(bar);
+      KEYS.forEach(function (k, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = ("0" + (i + 1)).slice(-2) + " " + BAR_NAMES[i];
+        b.addEventListener("click", function () {
+          var a = navLinks().filter(function (x) { return x.getAttribute("href") === "#/" + k; })[0];
+          if (a) a.click();
+          else if (hs[i]) hs[i].scrollIntoView({ behavior: "smooth", block: "start" });
+          window.setTimeout(syncBar, 260);
+        });
+        bar.appendChild(b);
+      });
+    }
+    syncBar();
+  }
+  function syncBar() {
+    var bar = document.getElementById("xn-lamp-bar");
+    if (!bar) return;
+    var hs = toolHeads();
+    if (!hs.length) return;
+    var idx = 0;
+    hs.forEach(function (h, i) {
+      if (h.getBoundingClientRect().top <= 160) idx = i;
+    });
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 6) idx = hs.length - 1;
+    [].slice.call(bar.children).forEach(function (b, i) { b.classList.toggle("on", i === idx); });
+  }
+
   function run() {
-    try { grid(); pills(); checks(); cleanHeadings(); back(); } catch (e) {}
+    try { grid(); pills(); checks(); cleanHeadings(); back(); defaultHash(); bindBar(); } catch (e) {}
   }
 
   root.addEventListener("click", function () { [80, 360, 900].forEach(function (ms) { setTimeout(run, ms); }); }, true);
   root.addEventListener("input", function () { setTimeout(run, 120); }, true);
   root.addEventListener("change", function () { setTimeout(run, 120); }, true);
   window.addEventListener("load", function () { setTimeout(run, 300); });
+  var raf = 0;
+  window.addEventListener("scroll", function () {
+    if (raf) return;
+    raf = requestAnimationFrame(function () { raf = 0; syncBar(); });
+  }, { passive: true });
   run();
   [200, 600, 1400].forEach(function (ms) { setTimeout(run, ms); });
   setInterval(function () { if (!document.hidden) run(); }, 1500);
