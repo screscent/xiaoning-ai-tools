@@ -101,6 +101,63 @@
     });
   }
 
+  /* 球速示例值：默认方向 mph→km/h，120 mph ≈ 193.1 km/h */
+  function setVal(el, val) {
+    var d = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+    if (d && d.set) d.set.call(el, val);
+    else el.value = val;
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  function seedCourt() {
+    if (window.__XN_TENNIS_SEEDED__) return;
+    var inp = [].slice.call(root.querySelectorAll("input")).filter(function (i) {
+      return (i.getAttribute("aria-label") || "").indexOf("球速数值") === 0;
+    })[0];
+    if (!inp) return;
+    window.__XN_TENNIS_SEEDED__ = true;
+    if (!inp.value) setVal(inp, "120");
+  }
+
+  /* 底部五工具固定切换条（hash 路由 + 高亮） */
+  var KEYS = ["score", "court", "gear", "train", "serve"];
+  var NAMES = ["计分", "场地", "装备", "训练", "发球"];
+  function currentHref() {
+    return KEYS.some(function (k) { return location.hash === "#/" + k; }) ? location.hash : "#/score";
+  }
+  function navLinks() {
+    return [].slice.call(root.querySelectorAll("a[href^='#/']")).filter(vis);
+  }
+  function bindBar() {
+    var links = navLinks();
+    if (links.length < 5) return;
+    var bar = document.getElementById("xn-tennis-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "xn-tennis-bar";
+      bar.className = "xn-tennis-bar";
+      document.body.appendChild(bar);
+      KEYS.forEach(function (k, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = ("0" + (i + 1)).slice(-2) + " " + NAMES[i];
+        b.addEventListener("click", function () {
+          var a = navLinks().filter(function (x) { return x.getAttribute("href") === "#/" + k; })[0];
+          if (a) a.click();
+          else location.hash = "#/" + k;
+          setTimeout(syncBar, 220);
+        });
+        bar.appendChild(b);
+      });
+    }
+    syncBar();
+  }
+  function syncBar() {
+    var bar = document.getElementById("xn-tennis-bar");
+    if (!bar) return;
+    var idx = Math.max(0, KEYS.indexOf(currentHref().slice(2)));
+    [].slice.call(bar.children).forEach(function (b, i) { b.classList.toggle("on", i === idx); });
+  }
+
   function back() {
     [].slice.call(root.querySelectorAll("a")).forEach(function (a) {
       if (!/返回/.test(txt(a))) return;
@@ -111,7 +168,7 @@
   }
 
   function run() {
-    try { nav(); groups(); directions(); actions(); branches(); state(); court(); back(); } catch (e) {}
+    try { nav(); groups(); directions(); actions(); branches(); state(); court(); back(); seedCourt(); bindBar(); } catch (e) {}
   }
 
   root.addEventListener("click", function (ev) {
