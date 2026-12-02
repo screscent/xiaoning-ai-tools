@@ -114,6 +114,68 @@
     else btn.classList.remove("on");
   }
 
+  /* ---------- 默认深链 + 六区块固定切换条 ---------- */
+  var KEYS = ["og", "card", "jsonld", "length", "ogsize", "preview"];
+  var NAMES = ["OG 标签", "分享卡片", "JSON-LD", "长度校验", "图片尺寸", "平台预览"];
+  function secEls() {
+    return Array.prototype.filter.call(document.querySelectorAll("#root section.mt-10"), function (s) {
+      return !!s.querySelector("h2.xn-mt-h2");
+    });
+  }
+  function cards() {
+    return Array.prototype.filter.call(
+      document.querySelectorAll('#root section[aria-label="工具入口"] a[href^="#/"]'),
+      vis
+    );
+  }
+  function defaultHash() {
+    if (location.hash) return;
+    try { history.replaceState(null, "", "#/og"); } catch (e) {}
+  }
+  function maybeIds() {
+    secEls().forEach(function (s, i) {
+      if (!s.id) s.id = "xn-mt-sec-" + ("0" + (i + 1)).slice(-2);
+    });
+  }
+  function bindBar() {
+    var secs = secEls();
+    if (secs.length < 6) return;
+    maybeIds();
+    var bar = document.getElementById("xn-mt-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "xn-mt-bar";
+      bar.className = "xn-mt-bar";
+      document.body.appendChild(bar);
+      KEYS.forEach(function (k, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = ("0" + (i + 1)).slice(-2) + " " + NAMES[i];
+        b.addEventListener("click", function () {
+          var cs = cards();
+          if (cs[i]) cs[i].click();
+          else if (secs[i]) secs[i].scrollIntoView({ behavior: "smooth", block: "start" });
+          window.setTimeout(syncBar, 260);
+        });
+        bar.appendChild(b);
+      });
+    }
+    syncBar();
+  }
+  function syncBar() {
+    var bar = document.getElementById("xn-mt-bar");
+    if (!bar) return;
+    var secs = secEls();
+    if (!secs.length) return;
+    var idx = 0;
+    secs.forEach(function (s, i) {
+      if (s.getBoundingClientRect().top <= 160) idx = i;
+    });
+    Array.prototype.forEach.call(bar.children, function (b, i) {
+      b.classList.toggle("on", i === idx);
+    });
+  }
+
   function tick() {
     try {
       markCards();
@@ -123,6 +185,8 @@
       markSegs();
       hideStray();
       ensureTop();
+      defaultHash();
+      bindBar();
     } catch (e) {}
   }
 
@@ -135,9 +199,11 @@
   window.setTimeout(tick, 2200);
   window.addEventListener("scroll", function () {
     var btn = document.querySelector("#root .xn-mt-top");
-    if (!btn) return;
-    if (window.scrollY > 600) btn.classList.add("on");
-    else btn.classList.remove("on");
+    if (btn) {
+      if (window.scrollY > 600) btn.classList.add("on");
+      else btn.classList.remove("on");
+    }
+    syncBar();
   }, { passive: true });
 
   var pending = false;
