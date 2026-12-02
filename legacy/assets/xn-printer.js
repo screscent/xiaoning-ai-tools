@@ -94,6 +94,64 @@
     }
   }
 
+  /* ---------- 标签当前态 / 默认深链 / 底部切换条 ---------- */
+  var KEYS = ["printer", "cost", "paper", "fault", "share", "photo"];
+  var NAMES = ["选型", "成本", "纸张", "故障", "共享", "照片"];
+  var HREF_RE = /^#\/(printer|cost|paper|fault|share|photo)$/;
+  function tabs() {
+    return [].slice.call(document.querySelectorAll('#root a[href^="#/"]')).filter(function (a) {
+      return HREF_RE.test(a.getAttribute("href") || "");
+    });
+  }
+  function markActive() {
+    tabs().forEach(function (a) {
+      var on = /(^|\s)bg-teal-600(\s|$)/.test(a.className || "");
+      if (on) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+      a.classList.add("xn-prn-tab");
+    });
+  }
+  function defaultHash() {
+    if (location.hash) return;
+    try { history.replaceState(null, "", "#/printer"); } catch (e) {}
+  }
+  function bindBar() {
+    var ts = tabs();
+    if (ts.length < 6) return;
+    var bar = document.getElementById("xn-prn-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "xn-prn-bar";
+      bar.className = "xn-prn-bar";
+      document.body.appendChild(bar);
+      KEYS.forEach(function (k, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = ("0" + (i + 1)).slice(-2) + " " + NAMES[i];
+        b.addEventListener("click", function () {
+          var cur = tabs();
+          if (cur[i]) cur[i].click();
+          setTimeout(syncBar, 220);
+        });
+        bar.appendChild(b);
+      });
+      setInterval(syncBar, 1500);
+    }
+    syncBar();
+  }
+  function syncBar() {
+    var ts = tabs();
+    if (!ts.length) return;
+    var on = 0;
+    ts.forEach(function (a, i) { if (a.getAttribute("aria-current") === "page") on = i; });
+    var bar = document.getElementById("xn-prn-bar");
+    if (bar) [].slice.call(bar.children).forEach(function (b, i) { b.classList.toggle("on", i === on); });
+    var h = "#/" + (KEYS[on] || "printer");
+    if (location.hash !== h) {
+      try { history.replaceState(null, "", h); } catch (e) {}
+    }
+  }
+
   function updateAll() {
     if (!document.getElementById("root")) return;
     cleanupHints();
@@ -101,6 +159,9 @@
     markChoices();
     fixAria();
     markNumbers();
+    markActive();
+    defaultHash();
+    bindBar();
   }
 
   var scheduled = false;
