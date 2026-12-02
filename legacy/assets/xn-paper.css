@@ -67,5 +67,31 @@
   color: #fff;
 }
 @media (max-width: 640px) {
-  #root .xn-chips .xn-chip { min-height: 32px; padding: 4px 11px; font-size: 12.5px; }
+  #root .xn-chips .xn-chip { min-height: 40px; padding: 8px 13px; font-size: 13px; }
+}
+
+/* 底部六工具固定切换条 */
+body { padding-bottom: 72px; }
+.xn-paper-bar {
+  position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 70;
+  display: flex; gap: 4px; width: min(760px, 100vw);
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, .93); backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(180, 83, 9, .16);
+  box-shadow: 0 -8px 24px -18px rgba(69, 26, 3, .45);
+}
+.xn-paper-bar button {
+  flex: 1 1 0; min-width: 0; height: 40px; border: 1px solid transparent; border-radius: 12px;
+  background: transparent; color: #475569; font-size: 11.5px; font-weight: 600;
+  letter-spacing: .2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  cursor: pointer; transition: all .16s ease;
+}
+.xn-paper-bar button:hover { background: #fffbeb; color: #b45309; }
+.xn-paper-bar button.on {
+  background: linear-gradient(135deg, #b45309, #f59e0b); color: #fff;
+  box-shadow: 0 4px 12px -6px rgba(180, 83, 9, .75);
+}
+@media (max-width: 640px) {
+  .xn-paper-bar { gap: 3px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
+  .xn-paper-bar button { height: 40px; font-size: 10.5px; }
 }

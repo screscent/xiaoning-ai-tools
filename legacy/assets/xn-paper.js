@@ -42,7 +42,8 @@
         if (n.nodeType !== 3) continue;
         var nt = (n.nodeValue || "").trim();
         var nm = /^工具([DEF])(\s*)(.*)$/.exec(nt);
-        if (nm) n.nodeValue = "工具 " + TOOL_NO[nm[1]] + (nm[3] ? " " + nm[3] : "");
+        if (nm) { n.nodeValue = nm[3] || ""; continue; }
+        if (/^工具\s?0?[456]\s*/.test(nt)) n.nodeValue = nt.replace(/^工具\s?0?[456]\s*/, "");
       }
     }
   }
@@ -163,6 +164,72 @@
     }
   }
 
+  /* ---------- 默认深链 + 底部六工具切换条 ---------- */
+  var KEYS = ["paper", "bleed", "dpi", "fold", "sheet", "qty"];
+  var BAR_NAMES = ["纸张", "出血", "分辨率", "折页", "开数", "成本"];
+  var TITLES = ["纸张尺寸速查", "出血与安全边距计算", "分辨率换算", "折页与拼版规划", "开数与印张换算", "印量与成本估算"];
+  function navLinks() {
+    return [].slice.call(document.querySelectorAll('#root a[href^="#/"]')).filter(function (a) {
+      return visible(a) && (a.getAttribute("href") || "").length > 2;
+    });
+  }
+  function toolSecs() {
+    var hs = [].slice.call(document.querySelectorAll("#root h2")).filter(visible);
+    var out = [];
+    TITLES.forEach(function (t) {
+      var cand = hs.filter(function (x) { return txt(x).indexOf(t) >= 0; });
+      if (!cand.length) return;
+      var best = cand[0];
+      var bestTop = best.getBoundingClientRect().top + window.scrollY;
+      cand.forEach(function (h) {
+        var top = h.getBoundingClientRect().top + window.scrollY;
+        if (top > bestTop) { best = h; bestTop = top; }
+      });
+      out.push(best);
+    });
+    return out;
+  }
+  function defaultHash() {
+    if (location.hash) return;
+    try { history.replaceState(null, "", "#/paper"); } catch (e) {}
+  }
+  function bindBar() {
+    var ss = toolSecs();
+    if (ss.length < 6) return;
+    var bar = document.getElementById("xn-paper-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "xn-paper-bar";
+      bar.className = "xn-paper-bar";
+      document.body.appendChild(bar);
+      KEYS.forEach(function (k, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = ("0" + (i + 1)).slice(-2) + " " + BAR_NAMES[i];
+        b.addEventListener("click", function () {
+          var a = navLinks().filter(function (x) { return x.getAttribute("href") === "#/" + k; })[0];
+          if (a) a.click();
+          else if (ss[i]) ss[i].scrollIntoView({ behavior: "smooth", block: "start" });
+          window.setTimeout(syncBar, 260);
+        });
+        bar.appendChild(b);
+      });
+    }
+    syncBar();
+  }
+  function syncBar() {
+    var bar = document.getElementById("xn-paper-bar");
+    if (!bar) return;
+    var ss = toolSecs();
+    if (!ss.length) return;
+    var idx = 0;
+    ss.forEach(function (s, i) {
+      if (s.getBoundingClientRect().top <= 160) idx = i;
+    });
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 6) idx = ss.length - 1;
+    [].slice.call(bar.children).forEach(function (b, i) { b.classList.toggle("on", i === idx); });
+  }
+
   function updateAll() {
     if (!document.getElementById("root")) return;
     fixPlaceholders();
@@ -170,6 +237,8 @@
     [].slice.call(document.querySelectorAll("#root input")).forEach(addChips);
     paintTables();
     markPanels();
+    defaultHash();
+    bindBar();
   }
 
   var scheduled = false;
@@ -187,6 +256,11 @@
       childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class"]
     });
     window.addEventListener("hashchange", schedule);
+    var raf = 0;
+    window.addEventListener("scroll", function () {
+      if (raf) return;
+      raf = requestAnimationFrame(function () { raf = 0; syncBar(); });
+    }, { passive: true });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
