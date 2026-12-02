@@ -86,3 +86,64 @@
     padding: 4px 11px;
   }
 }
+
+/* ---------- R1490 人用友好增强 ---------- */
+#root h1 {
+  background: linear-gradient(100deg, #0f172a 0%, #0f766e 58%, #2563eb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  letter-spacing: -0.02em;
+}
+
+/* 隐藏每个区块底部重复的「顶部 ↑」 */
+#root a[href="#/"] { display: none !important; }
+
+/* 卡片层次 */
+#root .rounded-2xl.border,
+#root .rounded-xl.border {
+  border-radius: 16px !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, .05), 0 1px 0 rgba(255, 255, 255, .9) inset;
+}
+
+/* 底部悬浮切换条 */
+.xn-chem-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  gap: 6px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: rgba(248, 250, 252, .96);
+  box-shadow: 0 12px 30px -12px rgba(15, 23, 42, .35);
+  backdrop-filter: blur(10px);
+  scrollbar-width: none;
+}
+.xn-chem-bar::-webkit-scrollbar { display: none; }
+.xn-chem-bar a {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border-radius: 9px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.xn-chem-bar a:hover { background: #ccfbf1; color: #0f766e; }
+.xn-chem-bar a.on {
+  background: linear-gradient(135deg, #0f766e, #2563eb);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .xn-chem-bar { bottom: 10px; }
+  .xn-chem-bar a { min-height: 36px; display: inline-flex; align-items: center; }
+  #root .xn-chips button { min-height: 36px; }
+}

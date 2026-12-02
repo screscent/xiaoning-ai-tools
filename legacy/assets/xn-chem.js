@@ -176,12 +176,72 @@
     }
   }
 
+  /* ---------- 底部工具切换条 + 滚动高亮 ---------- */
+  var NAV = [
+    ["element", "元素"], ["molar", "摩尔"], ["solution", "溶液"],
+    ["gas", "气体"], ["ph", "pH"], ["dilute", "配液"]
+  ];
+  var navTimer = null;
+  function navMark() {
+    if (!location.hash) {
+      try { location.hash = "#/element"; } catch (e) {}
+    }
+    var hash = (location.hash || "").replace(/^#\//, "") || "element";
+    var bar = document.getElementById("xn-chem-bar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "xn-chem-bar";
+      bar.className = "xn-chem-bar";
+      document.body.appendChild(bar);
+    }
+    if (!bar.children.length) {
+      NAV.forEach(function (n, i) {
+        var a = document.createElement("a");
+        a.href = "#/" + n[0];
+        a.textContent = ("0" + (i + 1)).slice(-2) + " " + n[1];
+        bar.appendChild(a);
+      });
+    }
+    var on = 0;
+    NAV.forEach(function (n, i) {
+      var sec = document.getElementById("tool-" + n[0]);
+      if (sec && sec.getBoundingClientRect().top <= 150) on = i;
+    });
+    [].slice.call(bar.children).forEach(function (a, i) { a.classList.toggle("on", i === on); });
+    if (location.hash !== "#/" + NAV[on][0]) {
+      try { history.replaceState(null, "", "#/" + NAV[on][0]); } catch (e) {}
+    }
+  }
+  function bindNav() {
+    [].slice.call(document.querySelectorAll('#root a[href="#/"]')).forEach(function (a) { a.style.display = "none"; });
+    [].slice.call(document.querySelectorAll('#root a[href^="#/"]')).forEach(function (a) {
+      if (!a.__xnChemTab) {
+        a.__xnChemTab = true;
+        a.addEventListener("click", function () { setTimeout(navMark, 80); });
+      }
+    });
+    if (!window.__xnChemSpy) {
+      window.__xnChemSpy = true;
+      var ticking = false;
+      window.addEventListener("scroll", function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () { ticking = false; navMark(); });
+      }, { passive: true });
+      window.addEventListener("hashchange", function () { setTimeout(navMark, 100); });
+      if (navTimer) clearInterval(navTimer);
+      navTimer = setInterval(navMark, 1500);
+    }
+    navMark();
+  }
+
   function updateAll() {
     if (!document.getElementById("root")) return;
     fixPlaceholders();
     fixAria();
     [].slice.call(document.querySelectorAll("#root input")).forEach(addChips);
     paintTable();
+    bindNav();
   }
 
   var scheduled = false;
