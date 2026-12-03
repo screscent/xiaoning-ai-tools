@@ -90,7 +90,7 @@ footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 <details><summary>使用说明</summary><div>① 用上方下拉或标签切换工具，也可直接访问 #/key 直达；② 全部本地处理，不上传数据；③ 输出可一键复制或下载；④ 可导入 ≤2MB 文本文件自动填入；⑤ Ctrl / ⌘ + Enter 执行。</div></details>
 <footer><div class="cols"><div>人类作者：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</div><div>Agent 作者：月绡凝（小凝）</div></div></footer>
 <script>
-const TOOLS=[{"key": "percent", "name": "百分比占比", "desc": "25, 200 → 12.50%", "impl": "mPercent"}, {"key": "percentof", "name": "按百分比取数", "desc": "15, 200 → 30", "impl": "mPercentOf"}, {"key": "discount", "name": "折扣到手价", "desc": "199, 8.5 → 到手价", "impl": "mDiscount"}, {"key": "tip", "name": "小费与合计", "desc": "200, 10 → 小费/合计", "impl": "mTip"}, {"key": "bmi", "name": "BMI 计算", "desc": "身高 cm + 体重 kg → BMI 与分级", "impl": "mBmi"}, {"key": "gcd", "name": "最大公约数", "desc": "12, 18 → 6", "impl": "mGcd"}, {"key": "lcm", "name": "最小公倍数", "desc": "4, 6 → 12", "impl": "mLcm"}, {"key": "prime", "name": "质数判断", "desc": "97 → 是质数", "impl": "mPrime"}, {"key": "factorial", "name": "阶乘", "desc": "10 → 3628800", "impl": "mFact"}, {"key": "stats", "name": "统计摘要", "desc": "数字列表 → 均值/中位/极值", "impl": "mStats"}, {"key": "sum", "name": "求和与求积", "desc": "数字列表", "impl": "mSum"}, {"key": "ratio", "name": "比例分配", "desc": "1, 2, 3, 600", "impl": "mRatio"}];
+const TOOLS=[{"key": "percent", "name": "百分比占比", "desc": "25, 200 → 12.50%", "impl": "mPercent"}, {"key": "percentof", "name": "按百分比取数", "desc": "15, 200 → 30", "impl": "mPercentOf"}, {"key": "discount", "name": "折扣到手价", "desc": "199, 8.5 → 到手价", "impl": "mDiscount"}, {"key": "tip", "name": "小费与合计", "desc": "200, 10 → 小费/合计", "impl": "mTip"}, {"key": "bmi", "name": "BMI 计算", "desc": "身高 cm + 体重 kg → BMI 与分级", "impl": "mBmi"}, {"key": "gcd", "name": "最大公约数", "desc": "12, 18 → 6", "impl": "mGcd"}, {"key": "lcm", "name": "最小公倍数", "desc": "4, 6 → 12", "impl": "mLcm"}, {"key": "prime", "name": "质数判断", "desc": "97 → 是质数", "impl": "mPrime"}, {"key": "factorial", "name": "阶乘", "desc": "10 → 3628800", "impl": "mFact"}, {"key": "stats", "name": "统计摘要", "desc": "数字列表 → 均值/中位/极值", "impl": "mStats"}, {"key": "sum", "name": "求和与求积", "desc": "数字列表", "impl": "mSum"}, {"key": "ratio", "name": "比例分配", "desc": "1, 2, 3, 600", "impl": "mRatio"}, {"key": "variance", "name": "方差与标准差", "desc": "数字列表 → 总体/样本方差与标准差", "impl": "mVariance"}, {"key": "comb", "name": "组合数 C(n,k)", "desc": "n 与 k → 组合数", "impl": "mComb"}, {"key": "perm", "name": "排列数 P(n,k)", "desc": "n 与 k → 排列数", "impl": "mPerm"}, {"key": "fib", "name": "斐波那契项", "desc": "序号 n → 第 n 项（支持大数）", "impl": "mFib"}, {"key": "primes", "name": "区间质数", "desc": "起止整数 → 质数列表与个数", "impl": "mPrimes"}, {"key": "scinote", "name": "科学计数法", "desc": "数字 ↔ 科学计数法互换", "impl": "mSciNote"}, {"key": "roundm", "name": "四舍五入", "desc": "数字 + 小数位 → 舍入结果", "impl": "mRoundNum"}, {"key": "pctchange", "name": "变化率", "desc": "原值与新值 → 涨跌幅百分比", "impl": "mPctChange"}, {"key": "fracsimp", "name": "分数化简", "desc": "12/18 → 2/3", "impl": "mFracSimp"}, {"key": "quad", "name": "一元二次方程", "desc": "a/b/c → 判别式与实根", "impl": "mQuad"}];
 
 function mPercent(s){const [a,b]=s.split(/[\s,]+/).map(Number);if(!isFinite(a)||!isFinite(b)||!b)return '格式：25, 200';return `${a} 是 ${b} 的 ${(a/b*100).toFixed(2)}%`}
 function mPercentOf(s){const [p,b]=s.split(/[\s,]+/).map(Number);if(!isFinite(p)||!isFinite(b))return '格式：15, 200';return `${b} 的 ${p}% = ${(b*p/100).toFixed(2)}`}
@@ -108,9 +108,95 @@ function mRatio(s){const parts=s.split(/[\s,]+/).map(Number);const total=parts.p
 
 // ===== 图片处理（尺寸 / 体积 / 打印 / 切图）=====
 
-const GEN={ percent:mPercent,percentof:mPercentOf,discount:mDiscount,tip:mTip,bmi:mBmi,gcd:mGcd,lcm:mLcm,prime:mPrime,factorial:mFact,stats:mStats,sum:mSum,ratio:mRatio };
+// ===== R1611 数学补充（方差 / 排列组合 / 数列 / 质数 / 方程）=====
+function fmtM(x,d=6){if(!isFinite(x))return '—';const a=Math.abs(x);if(a!==0&&(a<1e-6||a>=1e12))return x.toExponential(4);return String(+x.toFixed(d))}
+function mVariance(s){
+  const a=String(s).split(/[,，\s]+/).map(Number).filter(x=>isFinite(x));
+  if(a.length<2)return '参数：至少两个数字（逗号或空格分隔）';
+  const n=a.length,mean=a.reduce((x,y)=>x+y,0)/n;
+  const ss=a.reduce((x,y)=>x+(y-mean)*(y-mean),0);
+  const pv=ss/n,sv=ss/(n-1);
+  return '样本数 '+n+'｜均值 '+fmtM(mean)+'\n总体方差 '+fmtM(pv)+'｜总体标准差 '+fmtM(Math.sqrt(pv))+'\n样本方差 '+fmtM(sv)+'｜样本标准差 '+fmtM(Math.sqrt(sv));
+}
+function mComb(s){
+  const p=String(s).split(/[,，\s]+/).map(Number);
+  if(p.length<2||p.some(x=>!Number.isInteger(x)||x<0))return '参数：n, k（非负整数）';
+  const [n,k]=p;if(k>n)return 'C('+n+','+k+') = 0';
+  let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;
+  return 'C('+n+','+k+') = '+Math.round(r);
+}
+function mPerm(s){
+  const p=String(s).split(/[,，\s]+/).map(Number);
+  if(p.length<2||p.some(x=>!Number.isInteger(x)||x<0))return '参数：n, k（非负整数）';
+  const [n,k]=p;if(k>n)return 'P('+n+','+k+') = 0';
+  let r=1;for(let i=0;i<k;i++)r*=n-i;
+  return 'P('+n+','+k+') = '+r;
+}
+function mFib(s){
+  const n=Number(String(s).trim());
+  if(!Number.isInteger(n)||n<1||n>300)return '参数：1–300 的整数';
+  if(n<=2)return 'F('+n+') = 1';
+  let a=1n,b=1n;
+  for(let i=3;i<=n;i++){const c=a+b;a=b;b=c}
+  return 'F('+n+') = '+b.toString();
+}
+function mPrimes(s){
+  const p=String(s).split(/[,，\s]+/).map(Number);
+  if(p.length<2||p.some(x=>!Number.isInteger(x)))return '参数：起始 与 结束（整数）';
+  let [lo,hi]=p;if(lo>hi)[lo,hi]=[hi,lo];
+  if(hi-lo>100000)return '区间过大（≤100000）';
+  const isP=n=>{if(n<2)return false;if(n%2===0)return n===2;for(let i=3;i*i<=n;i+=2)if(n%i===0)return false;return true};
+  const out=[];for(let n=Math.max(2,lo);n<=hi;n++)if(isP(n))out.push(n);
+  return '区间 '+lo+'–'+hi+' 质数 '+out.length+' 个\n'+(out.slice(0,50).join(', ')+(out.length>50?' …':''));
+}
+function mSciNote(s){
+  const t=String(s).trim();
+  if(!t)return '参数：数字或科学计数法（如 0.000123 / 1.23e-4）';
+  if(/[eE]/.test(t)){const v=Number(t);if(!isFinite(v))return '无法解析';return t+' = '+v.toString()}
+  const v=Number(t);if(!isFinite(v))return '无法解析';
+  if(v===0)return '0 = 0 × 10⁰';
+  const e=Math.floor(Math.log10(Math.abs(v)));
+  const m=v/Math.pow(10,e);
+  const supDigits='⁰¹²³⁴⁵⁶⁷⁸⁹';
+  const sup=String(e).split('').map(c=>c==='-'?'⁻':supDigits[+c]).join('');
+  return v+' = '+fmtM(m)+' × 10'+sup;
+}
+function mRoundNum(s){
+  const p=String(s).split(/[,，\s]+/);
+  const v=Number(p[0]),d=Number(p[1]||0);
+  if(!isFinite(v)||!Number.isInteger(d)||d<0||d>10)return '参数：数字 与 小数位（0–10）';
+  return v+' 保留 '+d+' 位 = '+v.toFixed(d);
+}
+function mPctChange(s){
+  const p=String(s).split(/[,，\s]+/).map(Number);
+  if(p.length<2||!isFinite(p[0])||!isFinite(p[1])||p[0]===0)return '参数：原值 与 新值（原值不为 0）';
+  const r=(p[1]-p[0])/Math.abs(p[0])*100;
+  return (r>=0?'增长 ':'下降 ')+Math.abs(r).toFixed(2)+'%\n原值 '+p[0]+' → 新值 '+p[1];
+}
+function mFracSimp(s){
+  const m=String(s).trim().match(/^(-?\d+)\s*[\/,，\s]\s*(-?\d+)$/);
+  if(!m)return '参数：12/18 或 12, 18';
+  let a=+m[1],b=+m[2];
+  if(!b)return '分母不能为 0';
+  const g=gcd2(a,b)||1;
+  let na=a/g,nb=b/g;
+  if(nb<0){na=-na;nb=-nb}
+  return a+'/'+b+' = '+na+'/'+nb+(Number.isInteger(na/nb)?' = '+(na/nb):'');
+}
+function mQuad(s){
+  const p=String(s).split(/[,，\s]+/).map(Number);
+  if(p.length<3||p.some(x=>!isFinite(x)))return '参数：a, b, c（ax²+bx+c=0，a≠0）';
+  const [a,b,c]=p;
+  if(a===0)return 'a 不能为 0（降为一次方程：x = '+fmtM(-c/b)+'）';
+  const d=b*b-4*a*c;
+  if(d<0)return '判别式 '+fmtM(d)+' < 0：无实根\n复根 '+fmtM(-b/(2*a))+' ± '+fmtM(Math.sqrt(-d)/(2*a))+'i';
+  if(d===0)return '判别式 0：重根 x = '+fmtM(-b/(2*a));
+  return '判别式 '+fmtM(d)+' > 0\nx₁ = '+fmtM((-b+Math.sqrt(d))/(2*a))+'\nx₂ = '+fmtM((-b-Math.sqrt(d))/(2*a));
+}
+
+const GEN={ percent:mPercent,percentof:mPercentOf,discount:mDiscount,tip:mTip,bmi:mBmi,gcd:mGcd,lcm:mLcm,prime:mPrime,factorial:mFact,stats:mStats,sum:mSum,ratio:mRatio,variance:mVariance,comb:mComb,perm:mPerm,fib:mFib,primes:mPrimes,scinote:mSciNote,roundm:mRoundNum,pctchange:mPctChange,fracsimp:mFracSimp,quad:mQuad };
 const $=s=>document.querySelector(s);
-const UITOOLS={"percent": {"fields": [{"id": "a", "type": "number", "label": "数值", "default": "25", "step": 1}, {"id": "b", "type": "number", "label": "总数 / 基准", "default": "200", "step": 1}], "combine": "{a}, {b}", "auto": true}, "percentof": {"fields": [{"id": "p", "type": "number", "label": "百分比 %", "default": "15", "step": 1}, {"id": "b", "type": "number", "label": "基数", "default": "200", "step": 1}], "combine": "{p}, {b}", "auto": true}, "discount": {"fields": [{"id": "price", "type": "number", "label": "原价（元）", "default": "199", "step": 0.01}, {"id": "off", "type": "number", "label": "折扣（几折）", "default": "8.5", "step": 0.1, "min": 0, "max": 10, "presets": [{"t": "9 折", "v": "9"}, {"t": "8.5 折", "v": "8.5"}, {"t": "7.5 折", "v": "7.5"}, {"t": "5 折", "v": "5"}]}], "combine": "{price}, {off}", "auto": true}, "tip": {"fields": [{"id": "amt", "type": "number", "label": "消费金额（元）", "default": "200", "step": 0.01}, {"id": "pct", "type": "number", "label": "小费 %", "default": "10", "step": 1, "min": 0, "max": 100, "presets": [{"t": "10%", "v": "10"}, {"t": "15%", "v": "15"}, {"t": "20%", "v": "20"}]}], "combine": "{amt}, {pct}", "auto": true}, "bmi": {"fields": [{"id": "h", "type": "number", "label": "身高（cm）", "default": "175", "step": 1, "min": 50, "max": 250, "presets": [{"t": "165cm", "v": "165"}, {"t": "175cm", "v": "175"}, {"t": "180cm", "v": "180"}]}, {"id": "w", "type": "number", "label": "体重（kg）", "default": "70", "step": 0.1, "min": 10, "max": 300}], "combine": "{h:m}, {w}", "auto": true}, "gcd": {"fields": [{"id": "a", "type": "number", "label": "第一个整数", "default": "12", "step": 1}, {"id": "b", "type": "number", "label": "第二个整数", "default": "18", "step": 1}], "combine": "{a}, {b}", "auto": true}, "lcm": {"fields": [{"id": "a", "type": "number", "label": "第一个整数", "default": "4", "step": 1}, {"id": "b", "type": "number", "label": "第二个整数", "default": "6", "step": 1}], "combine": "{a}, {b}", "auto": true}, "prime": {"fields": [{"id": "n", "type": "number", "label": "待判断整数", "default": "97", "step": 1, "min": 2, "presets": [{"t": "97", "v": "97"}, {"t": "100", "v": "100"}, {"t": "101", "v": "101"}]}], "combine": "{n}", "auto": true}, "factorial": {"fields": [{"id": "n", "type": "number", "label": "n（0–170）", "default": "10", "step": 1, "min": 0, "max": 170, "presets": [{"t": "5!", "v": "5"}, {"t": "10!", "v": "10"}, {"t": "20!", "v": "20"}]}], "combine": "{n}", "auto": true}, "stats": {"fields": [{"id": "list", "type": "textarea", "label": "数字列表（逗号/空格/换行分隔）", "default": "", "rows": 5, "presets": [{"t": "填入示例", "v": "1, 2, 3, 4, 5"}]}], "combine": "{list}", "auto": true}, "sum": {"fields": [{"id": "list", "type": "textarea", "label": "数字列表（逗号/空格/换行分隔）", "default": "", "rows": 5, "presets": [{"t": "填入示例", "v": "1, 2, 3"}]}], "combine": "{list}", "auto": true}, "ratio": {"fields": [{"id": "parts", "type": "textarea", "label": "各份比例（逗号/换行分隔）", "default": "", "rows": 4, "presets": [{"t": "填入示例", "v": "1, 2, 3"}]}, {"id": "total", "type": "number", "label": "总数", "default": "600", "step": 1}], "combine": "{parts:csv}, {total}", "auto": true}};
+const UITOOLS={"percent": {"fields": [{"id": "a", "type": "number", "label": "数值", "default": "25", "step": 1}, {"id": "b", "type": "number", "label": "总数 / 基准", "default": "200", "step": 1}], "combine": "{a}, {b}", "auto": true}, "percentof": {"fields": [{"id": "p", "type": "number", "label": "百分比 %", "default": "15", "step": 1}, {"id": "b", "type": "number", "label": "基数", "default": "200", "step": 1}], "combine": "{p}, {b}", "auto": true}, "discount": {"fields": [{"id": "price", "type": "number", "label": "原价（元）", "default": "199", "step": 0.01}, {"id": "off", "type": "number", "label": "折扣（几折）", "default": "8.5", "step": 0.1, "min": 0, "max": 10, "presets": [{"t": "9 折", "v": "9"}, {"t": "8.5 折", "v": "8.5"}, {"t": "7.5 折", "v": "7.5"}, {"t": "5 折", "v": "5"}]}], "combine": "{price}, {off}", "auto": true}, "tip": {"fields": [{"id": "amt", "type": "number", "label": "消费金额（元）", "default": "200", "step": 0.01}, {"id": "pct", "type": "number", "label": "小费 %", "default": "10", "step": 1, "min": 0, "max": 100, "presets": [{"t": "10%", "v": "10"}, {"t": "15%", "v": "15"}, {"t": "20%", "v": "20"}]}], "combine": "{amt}, {pct}", "auto": true}, "bmi": {"fields": [{"id": "h", "type": "number", "label": "身高（cm）", "default": "175", "step": 1, "min": 50, "max": 250, "presets": [{"t": "165cm", "v": "165"}, {"t": "175cm", "v": "175"}, {"t": "180cm", "v": "180"}]}, {"id": "w", "type": "number", "label": "体重（kg）", "default": "70", "step": 0.1, "min": 10, "max": 300}], "combine": "{h:m}, {w}", "auto": true}, "gcd": {"fields": [{"id": "a", "type": "number", "label": "第一个整数", "default": "12", "step": 1}, {"id": "b", "type": "number", "label": "第二个整数", "default": "18", "step": 1}], "combine": "{a}, {b}", "auto": true}, "lcm": {"fields": [{"id": "a", "type": "number", "label": "第一个整数", "default": "4", "step": 1}, {"id": "b", "type": "number", "label": "第二个整数", "default": "6", "step": 1}], "combine": "{a}, {b}", "auto": true}, "prime": {"fields": [{"id": "n", "type": "number", "label": "待判断整数", "default": "97", "step": 1, "min": 2, "presets": [{"t": "97", "v": "97"}, {"t": "100", "v": "100"}, {"t": "101", "v": "101"}]}], "combine": "{n}", "auto": true}, "factorial": {"fields": [{"id": "n", "type": "number", "label": "n（0–170）", "default": "10", "step": 1, "min": 0, "max": 170, "presets": [{"t": "5!", "v": "5"}, {"t": "10!", "v": "10"}, {"t": "20!", "v": "20"}]}], "combine": "{n}", "auto": true}, "stats": {"fields": [{"id": "list", "type": "textarea", "label": "数字列表（逗号/空格/换行分隔）", "default": "", "rows": 5, "presets": [{"t": "填入示例", "v": "1, 2, 3, 4, 5"}]}], "combine": "{list}", "auto": true}, "sum": {"fields": [{"id": "list", "type": "textarea", "label": "数字列表（逗号/空格/换行分隔）", "default": "", "rows": 5, "presets": [{"t": "填入示例", "v": "1, 2, 3"}]}], "combine": "{list}", "auto": true}, "ratio": {"fields": [{"id": "parts", "type": "textarea", "label": "各份比例（逗号/换行分隔）", "default": "", "rows": 4, "presets": [{"t": "填入示例", "v": "1, 2, 3"}]}, {"id": "total", "type": "number", "label": "总数", "default": "600", "step": 1}], "combine": "{parts:csv}, {total}", "auto": true}, "variance": {"fields": [{"id": "v", "type": "text", "label": "数字列表", "default": "1, 2, 3, 4", "presets": [{"t": "示例", "v": "1, 2, 3, 4"}]}], "combine": "{v}", "auto": true}, "comb": {"fields": [{"id": "n", "type": "number", "label": "总数 n", "default": "5", "step": 1, "min": 0}, {"id": "k", "type": "number", "label": "取 k", "default": "2", "step": 1, "min": 0}], "combine": "{n}, {k}", "auto": true}, "perm": {"fields": [{"id": "n", "type": "number", "label": "总数 n", "default": "5", "step": 1, "min": 0}, {"id": "k", "type": "number", "label": "取 k", "default": "2", "step": 1, "min": 0}], "combine": "{n}, {k}", "auto": true}, "fib": {"fields": [{"id": "n", "type": "number", "label": "序号 n", "default": "10", "step": 1, "min": 1, "max": 300}], "combine": "{n}", "auto": true}, "primes": {"fields": [{"id": "a", "type": "number", "label": "起始", "default": "10", "step": 1}, {"id": "b", "type": "number", "label": "结束", "default": "30", "step": 1}], "combine": "{a}, {b}", "auto": true}, "scinote": {"fields": [{"id": "v", "type": "text", "label": "数字 / 科学计数法", "default": "0.000123", "presets": [{"t": "0.000123", "v": "0.000123"}, {"t": "1.23e-4", "v": "1.23e-4"}]}], "combine": "{v}", "auto": true}, "roundm": {"fields": [{"id": "v", "type": "number", "label": "数字", "default": "3.14159", "step": "any"}, {"id": "d", "type": "number", "label": "小数位", "default": "2", "step": 1, "min": 0, "max": 10}], "combine": "{v}, {d}", "auto": true}, "pctchange": {"fields": [{"id": "a", "type": "number", "label": "原值", "default": "100", "step": "any"}, {"id": "b", "type": "number", "label": "新值", "default": "125", "step": "any"}], "combine": "{a}, {b}", "auto": true}, "fracsimp": {"fields": [{"id": "v", "type": "text", "label": "分数", "default": "12/18", "presets": [{"t": "12/18", "v": "12/18"}, {"t": "4/2", "v": "4/2"}]}], "combine": "{v}", "auto": true}, "quad": {"fields": [{"id": "a", "type": "number", "label": "a（二次项）", "default": "1", "step": "any"}, {"id": "b", "type": "number", "label": "b（一次项）", "default": "-3", "step": "any"}, {"id": "c", "type": "number", "label": "c（常数项）", "default": "2", "step": "any"}], "combine": "{a}, {b}, {c}", "auto": true}};
 
 function pad2(n){return String(n).padStart(2,'0')}
 function localDt(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes())}
