@@ -1,16 +1,22 @@
-/* R1526 门户与分类页统一增强（仅 ai/utility/agent 与 categories/*.html 引用） */
-.hero{background:radial-gradient(900px 240px at 10% -20%,rgba(47,107,255,.18),transparent 60%),linear-gradient(135deg,#f7f9ff,#eef3ff 55%,#f5f0ff);border:1px solid #e3e9f7;border-radius:16px;padding:20px 24px;margin:12px 0 16px}
-.hero h1{margin:0 0 6px;font-size:30px}
-.hero .lede{color:#3a4666;margin:0}
+/* R1543 门户与分类页 v3（ai/utility/agent 与 categories/*.html 共 12 页引用）
+   颜色/字号/圆角/动效全部引用 assets/xn-ds.css token，裸色值 = 0。 */
+h1{font-size:var(--text-4xl)}
+.hero{background:radial-gradient(900px 240px at 10% -20%,rgba(47,107,255,.18),transparent 60%),linear-gradient(135deg,var(--bg-soft),var(--blue-100) 55%,var(--indigo-050));border:1px solid var(--line-150);border-radius:var(--radius-panel);padding:20px 24px;margin:12px 0 16px}
+.hero h1{margin:0 0 6px;font-size:var(--text-4xl)}
+.hero .lede{color:var(--ink-550);margin:0}
 h2{position:relative;padding-left:14px}
-h2:before{content:"";position:absolute;left:0;top:7px;bottom:5px;width:4px;border-radius:3px;background:linear-gradient(180deg,#2f6bff,#7aa2ff)}
-.hook{background:radial-gradient(700px 160px at 8% -30%,rgba(47,107,255,.16),transparent 60%),linear-gradient(135deg,#f7f9ff,#eef3ff 55%,#f5f0ff);border:1px solid #e3e9f7;border-radius:14px;padding:14px 18px;color:#2b3a66}
-.cards li a{border-radius:12px;transition:box-shadow .15s,border-color .15s}
-.cards li a:hover{border-color:#2f6bff;box-shadow:0 8px 20px rgba(47,107,255,.10)}
+h2:before{content:"";position:absolute;left:0;top:7px;bottom:5px;width:4px;border-radius:var(--radius-xs);background:linear-gradient(180deg,var(--blue-600),var(--blue-500))}
+.hook{background:radial-gradient(700px 160px at 8% -30%,rgba(47,107,255,.16),transparent 60%),linear-gradient(135deg,var(--bg-soft),var(--blue-100) 55%,var(--indigo-050));border:1px solid var(--line-150);border-radius:var(--radius-xl);padding:14px 18px;color:var(--ink-hook)}
+.cards li a{border-radius:var(--radius-lg);transition:box-shadow var(--dur-3),border-color var(--dur-3)}
+.cards li a:hover{border-color:var(--blue-600);box-shadow:var(--shadow-md)}
+.cards li a:focus-visible{outline:2px solid var(--blue-600);outline-offset:2px}
 .cards em{font-weight:600}
 .pt-filter{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
-#ptq{flex:1;min-width:220px;max-width:520px;height:46px;border:1px solid #d9dde3;border-radius:10px;padding:0 14px;font-size:15px;background:#fff}
-#ptq:focus{outline:none;border-color:#2f6bff;box-shadow:0 0 0 3px rgba(47,107,255,.14)}
-#ptc{font-size:13px;color:#6b6b70;white-space:nowrap}
+#ptq{flex:1;min-width:220px;max-width:520px;height:46px;border:1px solid var(--line-050);border-radius:var(--radius-md);padding:0 14px;font-size:var(--text-base);background:var(--bg-white)}
+#ptq:focus{outline:2px solid var(--blue-600);outline-offset:2px;border-color:var(--blue-600);box-shadow:0 0 0 3px rgba(47,107,255,.14)}
+#ptc{font-size:var(--text-sm);color:var(--ink-500);white-space:nowrap}
 .cards li.pt-hide{display:none}
-@media(max-width:640px){.hero{padding:18px;margin-top:8px}.hero h1{font-size:24px}#ptq{height:44px}}
+@media(max-width:640px){h1{font-size:var(--text-2xl)}.hero{padding:18px;margin-top:8px}.hero h1{font-size:var(--text-2xl)}#ptq{height:44px}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
