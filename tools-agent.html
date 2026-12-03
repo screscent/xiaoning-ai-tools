@@ -41,7 +41,7 @@ footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 <details><summary>使用说明</summary><div>① 选工具或直接访问 #/key 直达；② 全部本地处理，不上传数据；③ 输出可一键复制；④ 可导入 ≤2MB 文本文件自动填入。</div></details>
 <footer><div class="cols"><div>人类作者：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</div><div>Agent 作者：月绡凝（小凝）</div></div></footer>
 <script>
-const TOOLS=[{"key": "outline", "name": "Markdown 标题大纲", "desc": "从长文提取标题层级，输出缩进大纲与各级数量", "impl": "agentOutline"}, {"key": "md2html", "name": "Markdown 转 HTML", "desc": "把 Markdown 报告转成可嵌入的 HTML 片段", "impl": "agentMd2Html"}, {"key": "keyword", "name": "关键词提取", "desc": "中文/英文段落 → Top10 高频词与权重", "impl": "agentKeywords"}, {"key": "linechart", "name": "SVG 折线图生成", "desc": "输入一组数值，生成折线图与最大最小值", "impl": "agentLineChart"}, {"key": "chart", "name": "SVG 图表生成", "desc": "每行一个标签与数值，生成柱状图", "impl": "agentSvgChart"}, {"key": "batchlist", "name": "批量裁剪清单", "desc": "每行一个条目 → 带检查点与进度的清单", "impl": "agentBatchTrim"}, {"key": "casestyle", "name": "命名风格转换", "desc": "英文词组 → camel/Pascal/snake/kebab/CONST 五种风格", "impl": "agentNameCase"}, {"key": "recovery", "name": "恢复码生成", "desc": "设置组数与每组位数，生成恢复码", "impl": "agentRecovery"}, {"key": "headers", "name": "HTTP 头速查", "desc": "状态码、常用请求/响应头与排查顺序", "impl": "agentHeaders"}, {"key": "zod", "name": "JSON 转 Zod Schema", "desc": "JSON 对象 → z.object 嵌套 schema 代码", "impl": "agentZod"}, {"key": "structdiff", "name": "JSON 结构对比", "desc": "两段 JSON 分区填写，按路径列出差异", "impl": "agentStructDiff"}, {"key": "hmac", "name": "HMAC 与加盐哈希", "desc": "设置密钥与消息，生成 HMAC 与加盐哈希", "impl": "agentHmac"}, {"key": "jwt", "name": "JWT 解码", "desc": "JWT → header / payload / 过期时间", "impl": "agentJwt"}, {"key": "j2yaml", "name": "JSON 转 YAML", "desc": "JSON 对象 → YAML 文本", "impl": "agentJ2Yaml"}, {"key": "ring", "name": "环形进度生成", "desc": "设置百分比/尺寸/线宽/颜色，生成环形进度 SVG", "impl": "agentRing"}, {"key": "table2json", "name": "表格转 JSON", "desc": "Markdown 表格 → JSON 数组", "impl": "agentTable2Json"}];
+const TOOLS=[{"key": "outline", "name": "Markdown 标题大纲", "desc": "从长文提取标题层级，输出缩进大纲与各级数量", "impl": "agentOutline"}, {"key": "md2html", "name": "Markdown 转 HTML", "desc": "把 Markdown 报告转成可嵌入的 HTML 片段", "impl": "agentMd2Html"}, {"key": "keyword", "name": "关键词提取", "desc": "中文/英文段落 → Top10 高频词与权重", "impl": "agentKeywords"}, {"key": "linechart", "name": "SVG 折线图生成", "desc": "输入一组数值，生成折线图与最大最小值", "impl": "agentLineChart"}, {"key": "chart", "name": "SVG 图表生成", "desc": "每行一个标签与数值，生成柱状图", "impl": "agentSvgChart"}, {"key": "batchlist", "name": "批量裁剪清单", "desc": "每行一个条目 → 带检查点与进度的清单", "impl": "agentBatchTrim"}, {"key": "casestyle", "name": "命名风格转换", "desc": "英文词组 → camel/Pascal/snake/kebab/CONST 五种风格", "impl": "agentNameCase"}, {"key": "recovery", "name": "恢复码生成", "desc": "设置组数与每组位数，生成恢复码", "impl": "agentRecovery"}, {"key": "headers", "name": "HTTP 头速查", "desc": "状态码、常用请求/响应头与排查顺序", "impl": "agentHeaders"}, {"key": "zod", "name": "JSON 转 Zod Schema", "desc": "JSON 对象 → z.object 嵌套 schema 代码", "impl": "agentZod"}, {"key": "structdiff", "name": "JSON 结构对比", "desc": "两段 JSON 分区填写，按路径列出差异", "impl": "agentStructDiff"}, {"key": "hmac", "name": "HMAC 与加盐哈希", "desc": "设置密钥与消息，生成 HMAC 与加盐哈希", "impl": "agentHmac"}, {"key": "jwt", "name": "JWT 解码", "desc": "JWT → header / payload / 过期时间", "impl": "agentJwt"}, {"key": "j2yaml", "name": "JSON 转 YAML", "desc": "JSON 对象 → YAML 文本", "impl": "agentJ2Yaml"}, {"key": "ring", "name": "环形进度生成", "desc": "设置百分比/尺寸/线宽/颜色，生成环形进度 SVG", "impl": "agentRing"}, {"key": "table2json", "name": "表格转 JSON", "desc": "Markdown 表格 → JSON 数组", "impl": "agentTable2Json"}, {"key": "promptcheck", "name": "Prompt 结构检查", "desc": "粘贴 Prompt → 五项结构评分与缺失建议", "impl": "agentPromptCheck"}, {"key": "tokenbudget", "name": "上下文 Token 预算", "desc": "分段文本 → 各段 token 估算与预算余量", "impl": "agentTokenBudget"}, {"key": "tooldesc", "name": "工具描述生成", "desc": "工具名与参数 → function calling JSON Schema", "impl": "agentToolDesc"}, {"key": "ragchunk", "name": "RAG 分块预览", "desc": "块大小与正文 → 分块数量、重叠与片段预览", "impl": "agentRagChunk"}, {"key": "jsonschema", "name": "JSON Schema 校验", "desc": "schema 与数据 → 类型/必填/枚举校验结果", "impl": "agentJsonSchema"}, {"key": "sysprompt", "name": "系统提示拼装", "desc": "角色/任务/约束/输出 → 结构化系统提示", "impl": "agentSysPrompt"}, {"key": "citeformat", "name": "引用清单生成", "desc": "链接列表 → 编号引用与 Markdown 脚注", "impl": "agentCiteFormat"}, {"key": "fewshot", "name": "Few-shot 样例生成", "desc": "每行「输入=>输出」→ JSON 样例数组", "impl": "agentFewShot"}, {"key": "regexexplain", "name": "正则表达式解释", "desc": "输入正则 → 逐段含义与语法检查", "impl": "agentRegexExplain"}, {"key": "costcalc", "name": "模型成本估算", "desc": "tokens 与单价 → 单次调用费用明细", "impl": "agentCostCalc"}];
 
 function hexD(s){const a=s.trim().replace(/\s+/g,'').match(/.{1,2}/g)||[];return new TextDecoder().decode(new Uint8Array(a.map(h=>parseInt(h,16))))}
 function binE(s){return [...new TextEncoder().encode(s)].map(b=>b.toString(2).padStart(8,'0')).join(' ')}
@@ -571,6 +571,167 @@ function agentTable2Json(s){
   const head=cells(rows[0]);
   const arr=rows.slice(2).map(cells).map(r=>{const o={};head.forEach((h,i)=>o[h]=r[i]??'');return o});
   return JSON.stringify(arr,null,2)
+}
+
+// ===== R1605 Agent 扩展（Prompt / 上下文 / RAG / 引用 / 成本）=====
+function agentPromptCheck(s){
+  const t=String(s);
+  if(!t.trim())return '粘贴 Prompt 文本，检查结构完整度';
+  const has=(re)=>re.test(t);
+  const items=[
+    ['角色设定',has(/(你是|您是一位|作为一个|扮演|You are|Act as)/i),'补充「你是一名…」的角色设定'],
+    ['任务目标',has(/(任务|目标|请|需要|帮我|要求|Task|Goal)/i),'写清要完成的具体任务'],
+    ['约束条件',has(/(约束|限制|不要|必须|禁止|只能|不超过|不得|avoid|must)/i),'补充长度/范围/禁止项等约束'],
+    ['输出格式',has(/(输出格式|格式为|返回|JSON|Markdown|表格|列表|format|output)/i),'说明期望输出结构（如 JSON/表格）'],
+    ['示例',has(/(示例|例如|比如|样例|example|e\.g\.)/i),'给 1 个输入→输出示例'],
+  ];
+  const score=items.filter(x=>x[1]).length*20;
+  const miss=items.filter(x=>!x[1]);
+  return 'Prompt 结构得分 '+score+'/100（'+items.filter(x=>x[1]).length+'/5 项）\n'+
+    items.map(([n,ok])=>(ok?'✓ ':'✗ ')+n).join('\n')+
+    (miss.length?'\n\n建议补全：\n'+miss.map(x=>'- '+x[0]+'：'+x[2]).join('\n'):'\n\n结构完整，可直接使用')
+}
+function agentTokenBudget(s){
+  const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length)return '首行可写「预算:8000」，其后每行「标签:文本」';
+  let budget=0;
+  const m0=lines[0].match(/^(预算|budget)\s*[:：]\s*(\d+)$/i);
+  if(m0){budget=+m0[2];lines.shift()}
+  const est=x=>{const cjk=(x.match(/[\u4e00-\u9fa5]/g)||[]).length;const words=(x.replace(/[\u4e00-\u9fa5]/g,' ').match(/[A-Za-z0-9_]+/g)||[]).length;return cjk+Math.ceil(words*1.3)};
+  let total=0;const rows=[];
+  for(const ln of lines){
+    const i=ln.search(/[:：]/);
+    const label=i>0?ln.slice(0,i):('段'+(rows.length+1));
+    const text=i>0?ln.slice(i+1):ln;
+    const n=est(text);total+=n;rows.push([label,n]);
+  }
+  const out=['估算 Token（中文按 1 字≈1 token，英文按 1 词≈1.3 token）','总计 '+total+' tokens｜'+rows.length+' 段'];
+  rows.forEach(([l,n])=>out.push('- '+l+'：'+n+' tokens（占比 '+(total?Math.round(n/total*100):0)+'%）'));
+  if(budget)out.push('\n预算 '+budget+'｜'+(total<=budget?'剩余 '+(budget-total):'超出 '+(total-budget))+' tokens');
+  return out.join('\n');
+}
+function agentToolDesc(s){
+  const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length)return '首行工具名，其后每行「参数:类型:说明」，可选行尾 @必填';
+  const fn=lines.shift().replace(/[^\w\-.]/g,'_');
+  const props={},required=[];
+  for(const ln of lines){
+    const m=ln.match(/^([\w.-]+)\s*[:：]\s*(string|number|integer|boolean|array|object)\s*[:：]\s*(.*)$/i);
+    if(!m)continue;
+    const desc=m[3].replace(/\s*@必填\s*$/,'').trim();
+    const req=/@必填\s*$/.test(m[3]);
+    const type=m[2].toLowerCase();
+    props[m[1]]={type,description:desc||m[1]};
+    if(type==='array')props[m[1]].items={type:'string'};
+    if(req)required.push(m[1]);
+  }
+  const obj={name:fn||'tool_name',description:'（在此填写工具用途）',parameters:{type:'object',properties:props,required}};
+  return JSON.stringify({type:'function',function:obj},null,2)+'\n\n参数 '+Object.keys(props).length+' 个｜必填 '+required.length+' 个';
+}
+function agentRagChunk(s){
+  const lines=String(s).split(/\r?\n/);
+  const m=(lines[0]||'').trim().match(/^(\d+)\s*[,，\s]\s*(\d+)$/);
+  if(!m)return '首行「块大小,重叠」，其后为正文；如 300,50';
+  const size=Math.min(Math.max(+m[1],50),4000),overlap=Math.min(Math.max(+m[2],0),Math.floor(size/2));
+  const text=lines.slice(1).join('\n').trim();
+  if(!text)return '请在首行后粘贴正文';
+  const step=Math.max(1,size-overlap);const chunks=[];
+  for(let i=0;i<text.length;i+=step){chunks.push(text.slice(i,i+size));if(i+size>=text.length)break}
+  const out=['分块 '+chunks.length+' 个｜块大小 '+size+'｜重叠 '+overlap+'｜正文 '+text.length+' 字'];
+  chunks.slice(0,8).forEach((c,i)=>out.push('#'+(i+1)+' ['+c.length+' 字] '+c.replace(/\s+/g,' ').slice(0,40)+(c.length>40?'…':'')));
+  if(chunks.length>8)out.push('… 其余 '+(chunks.length-8)+' 块省略');
+  return out.join('\n');
+}
+function agentJsonSchema(s){
+  const i=s.indexOf('\n===\n');if(i<0)return '用一行 === 分隔：第一段 schema，第二段数据';
+  let schema,data;
+  try{schema=JSON.parse(s.slice(0,i))}catch(e){return 'Schema 解析失败：'+e.message}
+  try{data=JSON.parse(s.slice(i+5))}catch(e){return '数据解析失败：'+e.message}
+  const errs=[];
+  const typeOf=v=>v===null?'null':Array.isArray(v)?'array':typeof v;
+  const check=(sc,v,p)=>{
+    if(!sc||typeof sc!=='object')return;
+    if(sc.type){const t=typeOf(v);const ok=t===sc.type||(sc.type==='integer'&&t==='number'&&Number.isInteger(v));if(!ok){errs.push(p+'：期望 '+sc.type+'，实际 '+t);return}}
+    if(sc.enum&&!sc.enum.some(x=>JSON.stringify(x)===JSON.stringify(v)))errs.push(p+'：不在枚举值内');
+    if(sc.type==='object'&&v&&typeof v==='object'){
+      for(const r of (sc.required||[]))if(!(r in v))errs.push(p+'.'+r+'：缺少必填字段');
+      for(const [k,sub] of Object.entries(sc.properties||{}))if(k in v)check(sub,v[k],p+'.'+k);
+    }
+    if(sc.type==='array'&&Array.isArray(v)&&sc.items)v.forEach((x,idx)=>check(sc.items,x,p+'['+idx+']'));
+  };
+  check(schema,data,'$');
+  return errs.length?'校验未通过，'+errs.length+' 处问题：\n'+errs.join('\n'):'校验通过：数据符合 schema';
+}
+function agentSysPrompt(s){
+  const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length)return '每行「角色:…」「任务:…」「约束:…」「输出:…」';
+  const g={};
+  for(const ln of lines){
+    const m=ln.match(/^(角色|任务|约束|输出|风格|role|task|rule|output)\s*[:：]\s*(.+)$/i);
+    if(!m)continue;
+    const k=m[1].toLowerCase().replace(/^role$/,'角色').replace(/^task$/,'任务').replace(/^rule$/,'约束').replace(/^output$/,'输出');
+    (g[k]=g[k]||[]).push(m[2].trim());
+  }
+  const sec=(k)=>g[k]?g[k].join('\n'):null;
+  const out=['# 系统提示','## 角色\n'+(sec('角色')||'（待补充：你是一名…）'),'## 任务\n'+(sec('任务')||'（待补充：具体目标）')];
+  if(sec('风格'))out.push('## 风格\n'+sec('风格'));
+  out.push('## 约束\n'+(sec('约束')||'- 不编造事实\n- 不确定时说明'));
+  out.push('## 输出格式\n'+(sec('输出')||'（待补充：JSON/Markdown/表格）'));
+  const miss=['角色','任务','输出'].filter(k=>!g[k]);
+  return out.join('\n\n')+(miss.length?'\n\n待补全：'+miss.join('、'):'');
+}
+function agentCiteFormat(s){
+  const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length)return '每行一个链接或「标题|链接」，生成编号引用';
+  const items=lines.map((ln,i)=>{
+    const p=ln.split('|');
+    const url=(p[1]||p[0]).trim();
+    const title=(p[1]?p[0]:'').trim()||url.replace(/^https?:\/\//,'').split('/')[0];
+    return {n:i+1,title,url};
+  });
+  const out=['引用清单（'+items.length+' 条）'];
+  items.forEach(it=>out.push('['+it.n+'] '+it.title+' — '+it.url));
+  out.push('\nMarkdown 脚注');
+  items.forEach(it=>out.push('['+it.n+']: '+it.title+'. '+it.url));
+  return out.join('\n');
+}
+function agentFewShot(s){
+  const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length)return '每行「输入=>输出」，生成 few-shot JSON 数组';
+  const arr=[];const bad=[];
+  lines.forEach((ln,i)=>{const j=ln.indexOf('=>');if(j<0){bad.push(i+1);return}arr.push({input:ln.slice(0,j).trim(),output:ln.slice(j+2).trim()})});
+  if(!arr.length)return '未找到「=>」分隔（示例：把 3 加 5=>8）';
+  return JSON.stringify(arr,null,2)+'\n\n样例 '+arr.length+' 条｜输入 '+arr.reduce((a,b)=>a+b.input.length,0)+' 字｜输出 '+arr.reduce((a,b)=>a+b.output.length,0)+' 字'+(bad.length?'\n忽略无 => 的行：'+bad.join(','):'');
+}
+function agentRegexExplain(s){
+  const src=String(s).trim().replace(/^\/|\/[gimsuy]*$/g,'');
+  if(!src)return '输入正则表达式，如 ^\\d{3}-[a-z]+$';
+  const map=[['^','匹配开头'],['$','匹配结尾'],['\\d','数字 0-9'],['\\w','字母/数字/下划线'],['\\s','空白字符'],['.','任意单字符（换行除外）'],['*','前一项 0 次或多次'],['+','前一项 1 次或多次'],['?','前一项 0 或 1 次'],['|','或'],['[]','字符集合']];
+  const toks=[];let i=0;
+  while(i<src.length){
+    const c=src[i];
+    if(c==='\\'&&i+1<src.length){
+      const two=src.slice(i,i+2);const hit=map.find(m=>m[0]===two);
+      toks.push([two,hit?hit[1]:'转义字符 '+src[i+1]]);i+=2;continue;
+    }
+    if(c==='['){const end=src.indexOf(']',i+1);const seg=end>0?src.slice(i,end+1):'[';toks.push([seg,'字符集合：任一字符']);i=end>0?end+1:i+1;continue}
+    if(c==='{'){const end=src.indexOf('}',i+1);const seg=end>0?src.slice(i,end+1):'{';toks.push([seg,'前一项重复次数']);i=end>0?end+1:i+1;continue}
+    if(c==='('){toks.push(['(','分组开始']);i++;continue}
+    if(c===')'){toks.push([')','分组结束']);i++;continue}
+    const hit=map.find(m=>m[0]===c);
+    toks.push([c,hit?hit[1]:'字面量 '+c]);i++;
+  }
+  const out=['正则解释（'+toks.length+' 段）'];
+  toks.forEach(t=>out.push(t[0]+' → '+t[1]));
+  try{new RegExp(src)}catch(e){out.push('\n语法错误：'+e.message)}
+  return out.join('\n');
+}
+function agentCostCalc(s){
+  const p=String(s).split(/[,，\s]+/).map(Number).filter(x=>isFinite(x));
+  if(p.length<4)return '格式：输入token,输出token,输入单价,输出单价（元/百万token）';
+  const [inTok,outTok,inPrice,outPrice]=p;
+  const cin=inTok/1e6*inPrice,cout=outTok/1e6*outPrice;
+  return '输入 '+inTok+' tokens → '+cin.toFixed(4)+' 元\n输出 '+outTok+' tokens → '+cout.toFixed(4)+' 元\n合计 '+(cin+cout).toFixed(4)+' 元\n总 tokens '+(inTok+outTok)
 }
 
 // ===== 号码与单据校验（身份证 / 银行卡 / 信用代码 / IMEI / 批量联系方式）=====
@@ -2479,7 +2640,7 @@ function mdTasks(s){
 }
 
 
-const GEN={ outline:agentOutline,md2html:agentMd2Html,keyword:agentKeywords,linechart:agentLineChart,chart:agentSvgChart,batchlist:agentBatchTrim,casestyle:agentNameCase,recovery:agentRecovery,headers:agentHeaders,zod:agentZod,structdiff:agentStructDiff,hmac:agentHmac,jwt:agentJwt,j2yaml:agentJ2Yaml,ring:agentRing,table2json:agentTable2Json };
+const GEN={ outline:agentOutline,md2html:agentMd2Html,keyword:agentKeywords,linechart:agentLineChart,chart:agentSvgChart,batchlist:agentBatchTrim,casestyle:agentNameCase,recovery:agentRecovery,headers:agentHeaders,zod:agentZod,structdiff:agentStructDiff,hmac:agentHmac,jwt:agentJwt,j2yaml:agentJ2Yaml,ring:agentRing,table2json:agentTable2Json,promptcheck:agentPromptCheck,tokenbudget:agentTokenBudget,tooldesc:agentToolDesc,ragchunk:agentRagChunk,jsonschema:agentJsonSchema,sysprompt:agentSysPrompt,citeformat:agentCiteFormat,fewshot:agentFewShot,regexexplain:agentRegexExplain,costcalc:agentCostCalc };
 const $=s=>document.querySelector(s);
 const IMGMODE=false;const IMG={list:[]};
 function route(){const k=(location.hash||'').replace(/^#\//,'');const t=TOOLS.find(x=>x.key===k);
