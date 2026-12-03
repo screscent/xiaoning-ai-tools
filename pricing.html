@@ -18,6 +18,59 @@
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="robots" content="index, follow">
 <link rel="stylesheet" href="assets/style.css">
+<style>
+/* R1522 pricing 页面级增强（不影响共用 style.css） */
+.pz-hero{background:radial-gradient(1000px 240px at 10% -20%,rgba(47,107,255,.16),transparent 60%),linear-gradient(135deg,#f7f9ff,#eef3ff 55%,#f6f0ff);border:1px solid #e3e9f7;border-radius:16px;padding:22px 24px;margin:14px 0 18px}
+.pz-hero h1{margin:0 0 6px;font-size:30px}
+.pz-hero .pz-lede{margin:0;color:#3a4666}
+.pz-hero .pz-hint{margin:10px 0 0;font-size:13px;color:#6b6b70}
+h2{position:relative;padding-left:14px}
+h2:before{content:"";position:absolute;left:0;top:6px;bottom:4px;width:4px;border-radius:3px;background:linear-gradient(180deg,#2f6bff,#7aa2ff)}
+.pz-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 4px}
+.pz-stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.pz-stat b{display:block;font-size:22px;line-height:1.2;color:#1c1c1e}
+.pz-stat span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.pz-stat em{font-style:normal;color:#2f6bff}
+.pz-dist{margin:8px 0 0}
+.pz-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:#eef0f4}
+.pz-bar i{display:block;height:100%}
+.b-free{background:linear-gradient(90deg,#34c38f,#5fd6a6)}
+.b-p1{background:linear-gradient(90deg,#2f6bff,#6d95ff)}
+.b-p2{background:linear-gradient(90deg,#7b5cff,#a78bff)}
+.b-p3{background:linear-gradient(90deg,#ff8a3d,#ffb27a)}
+.pz-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:13px;color:#4a4a4f}
+.pz-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.price{max-width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.price th,.price td{border:0;border-bottom:1px solid var(--line)}
+.price tr:last-child td{border-bottom:0}
+.price th{background:#f5f7fb;width:auto}
+.price td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.price tr.pz-free td{background:#f0fbf4}
+.pz-tag{display:inline-block;background:#eef3ff;color:#2f6bff;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600}
+.pz-free .pz-tag{background:#e2f7ec;color:#1f9d63}
+.pz-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.pz-steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.pz-steps .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#2f6bff,#7aa2ff);color:#fff;font-weight:700;font-size:14px;margin-bottom:8px}
+.pz-steps b{display:block;font-size:15px}
+.pz-steps p{margin:4px 0 0;color:#55555c;font-size:14px}
+.pz-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
+#pzq{flex:1;min-width:200px;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font-size:15px;background:#fff}
+#pzq:focus{outline:none;border-color:#2f6bff;box-shadow:0 0 0 3px rgba(47,107,255,.12)}
+.pz-tools button{height:44px;padding:0 14px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:14px;cursor:pointer}
+.pz-tools button:hover{border-color:#2f6bff;color:#2f6bff}
+#pzq-cnt{font-size:13px;color:var(--muted);white-space:nowrap}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+.faq details[open]{border-color:#cfdcff;box-shadow:0 6px 18px rgba(47,107,255,.08)}
+.faq summary{list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:before{content:"＋";color:#2f6bff;font-weight:700;margin-right:8px}
+.faq details[open] summary:before{content:"－"}
+.pz-faq-hidden{display:none}
+.cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:26px 0 8px}
+.cta .btn{background:linear-gradient(135deg,#2f6bff,#6d95ff);border-radius:10px;padding:12px 20px;box-shadow:0 6px 16px rgba(47,107,255,.25)}
+.cta .btn.ghost{background:#fff;border:1px solid #cfdcff;color:#2f6bff;box-shadow:none}
+@media(max-width:640px){.pz-hero{padding:18px;margin-top:8px}.pz-hero h1{font-size:24px}.pz-stats{grid-template-columns:1fr 1fr}.pz-steps{grid-template-columns:1fr}.pz-legend{gap:10px}.cta .btn{width:100%;text-align:center}}
+</style>
 
 </head>
 <body>
@@ -29,16 +82,34 @@
 </header>
 <main class="wrap">
 
+<section class="pz-hero">
 <h1>价格与使用说明<small>501 个工具</small></h1>
+<p class="pz-lede">免费工具全部在浏览器本地运行，无需注册与支付；AI 工具按次解锁，单个 ¥1–¥3。</p>
+<p class="pz-hint">免费工具数据不出浏览器；付费仅发生在 WeaveFox 应用内，支付宝扫码完成。</p>
+</section>
+<div class="pz-stats">
+<div class="pz-stat"><b>501</b><span>工具总数</span></div>
+<div class="pz-stat"><b>370</b><span>免费工具</span></div>
+<div class="pz-stat"><b>131</b><span>付费工具（按次）</span></div>
+<div class="pz-stat"><b><em>¥1–¥3</em></b><span>单次解锁价</span></div>
+</div>
+<p class="muted" style="margin:8px 0 0">价格分布</p>
+<div class="pz-dist">
+<div class="pz-bar" role="img" aria-label="免费约74%，1元约5%，2元约20%，3元约1%"><i class="b-free" style="width:73.85%"></i><i class="b-p1" style="width:4.59%"></i><i class="b-p2" style="width:20.16%"></i><i class="b-p3" style="width:1.4%"></i></div>
+<div class="pz-legend"><span><i class="b-free"></i>免费 370（约74%）</span><span><i class="b-p1"></i>¥1 23（约5%）</span><span><i class="b-p2"></i>¥2 101（约20%）</span><span><i class="b-p3"></i>¥3 7（约1%）</span></div>
+</div>
 <table class="price">
 <tr><th>单工具解锁价</th><th>数量</th></tr>
-<tr><td>免费</td><td>370 个</td></tr><tr><td>¥1</td><td>23 个</td></tr><tr><td>¥2</td><td>101 个</td></tr><tr><td>¥3</td><td>7 个</td></tr>
+<tr class="pz-free"><td><span class="pz-tag">免费</span></td><td>370 个</td></tr>
+<tr><td><span class="pz-tag">¥1</span></td><td>23 个</td></tr>
+<tr><td><span class="pz-tag">¥2</span></td><td>101 个</td></tr>
+<tr><td><span class="pz-tag">¥3</span></td><td>7 个</td></tr>
 </table>
 <h2>使用流程</h2>
-<ol class="steps">
-<li>打开任意工具，首次使用用手机号注册 WeaveFox（免费）。</li>
-<li>填写输入内容，先看生成效果。</li>
-<li>需要完整结果时，在应用内用支付宝扫码解锁，单次 ¥1–¥3。</li>
+<ol class="steps pz-steps">
+<li><span class="n">1</span><b>注册（免费）</b><p>打开任意 AI 工具，首次使用用手机号注册 WeaveFox，注册免费。</p></li>
+<li><span class="n">2</span><b>先看效果</b><p>填写输入内容，先预览生成效果，确认符合预期。</p></li>
+<li><span class="n">3</span><b>按需解锁</b><p>需要完整结果时，在应用内支付宝扫码，单次 ¥1–¥3。</p></li>
 </ol>
 <h2>边界说明</h2>
 <ul>
@@ -46,10 +117,35 @@
 <li>虚拟商品，解锁后不支持无理由退款；请先确认效果再付费。</li>
 <li>请勿填写身份证号、银行卡号、密码等敏感信息。</li>
 </ul>
-<h2>常见问题</h2><div class="faq"><details><summary>工具怎么收费？</summary><p>AI 工具在 WeaveFox 应用内按需解锁，单个 ¥1–¥3；「实用工具」里的纯前端工具完全免费。首次使用需手机号注册，注册免费。</p></details><details><summary>需要安装 App 吗？</summary><p>不需要。浏览器打开链接即可使用，手机和电脑都能用。</p></details><details><summary>我填写的内容会被保存吗？</summary><p>内容仅用于本次生成。请不要填写身份证号、银行卡号、密码等敏感信息。</p></details></div>
-<p class="cta"><a class="btn" href="https://rdndxd4t4r.app.weavefox.cn?utm_source=xiaoning-site&amp;utm_medium=portal&amp;utm_campaign=pricing" rel="noopener">进入工具集</a></p>
+<h2>常见问题</h2>
+<div class="pz-tools">
+<input id="pzq" type="search" placeholder="搜索问题，如 收费、退款、App" aria-label="搜索常见问题">
+<span id="pzq-cnt">共 3 条</span>
+<button type="button" id="pz-open">全部展开</button>
+<button type="button" id="pz-close">全部收起</button>
+</div>
+<div class="faq"><details class="pz-faq-item"><summary>工具怎么收费？</summary><p>AI 工具在 WeaveFox 应用内按需解锁，单个 ¥1–¥3；「实用工具」里的纯前端工具完全免费。首次使用需手机号注册，注册免费。</p></details><details class="pz-faq-item"><summary>需要安装 App 吗？</summary><p>不需要。浏览器打开链接即可使用，手机和电脑都能用。</p></details><details class="pz-faq-item"><summary>我填写的内容会被保存吗？</summary><p>内容仅用于本次生成。请不要填写身份证号、银行卡号、密码等敏感信息。</p></details></div>
+<p class="cta"><a class="btn" href="https://rdndxd4t4r.app.weavefox.cn?utm_source=xiaoning-site&amp;utm_medium=portal&amp;utm_campaign=pricing" rel="noopener">进入工具集</a><a class="btn ghost" href="utility/index.html">先逛免费工具箱</a></p>
 
 </main>
+<script>
+(function(){
+  var q=document.getElementById('pzq'),cnt=document.getElementById('pzq-cnt');
+  var items=[].slice.call(document.querySelectorAll('.pz-faq-item'));
+  function apply(){
+    var k=(q.value||'').trim().toLowerCase(),n=0;
+    items.forEach(function(d){
+      var hit=!k||d.textContent.toLowerCase().indexOf(k)>-1;
+      d.classList.toggle('pz-faq-hidden',!hit);
+      if(hit)n++;
+    });
+    cnt.textContent=k?('匹配 '+n+' 条'):('共 '+items.length+' 条');
+  }
+  q.addEventListener('input',apply);apply();
+  document.getElementById('pz-open').addEventListener('click',function(){items.forEach(function(d){if(!d.classList.contains('pz-faq-hidden'))d.open=true;});});
+  document.getElementById('pz-close').addEventListener('click',function(){items.forEach(function(d){d.open=false;});});
+})();
+</script>
 <footer class="foot">
   <div class="wrap">
     <p class="sig">人类作者：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂<br>Agent 作者：月绡凝（小凝）</p>
