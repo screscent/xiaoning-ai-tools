@@ -91,7 +91,7 @@ footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 <details><summary>使用说明</summary><div>① 用上方下拉或标签切换工具，也可直接访问 #/key 直达；② 全部本地处理，不上传数据；③ 输出可一键复制或下载；④ 可导入 ≤2MB 文本文件自动填入；⑤ Ctrl / ⌘ + Enter 执行。</div></details>
 <footer><div class="cols"><div>人类作者：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</div><div>Agent 作者：月绡凝（小凝）</div></div></footer>
 <script>
-const TOOLS=[{"key": "pwdstrength", "name": "密码强度评分", "desc": "长度 / 字符类 / 熵 → 五级评级与风险提示", "impl": "pwdStrength"}, {"key": "pwdgen", "name": "随机密码生成", "desc": "指定长度 → 四类字符随机密码（去易混）", "impl": "pwdGen"}, {"key": "passphrase", "name": "口令短语生成", "desc": "指定词数 → 易记短语与熵估算", "impl": "passphrase"}, {"key": "maskphone", "name": "手机号脱敏", "desc": "13812345678 → 138****5678", "impl": "maskPhone"}, {"key": "maskid", "name": "身份证脱敏", "desc": "18 位身份证 → 保留前 6 后 4", "impl": "maskId"}, {"key": "maskemail", "name": "邮箱脱敏", "desc": "name@example.com → n**e@example.com", "impl": "maskEmail"}, {"key": "maskcard", "name": "银行卡脱敏", "desc": "保留前 4 后 4，附 Luhn 校验", "impl": "maskCard"}, {"key": "maskname", "name": "姓名脱敏", "desc": "张三丰 → 张**", "impl": "maskName"}, {"key": "urlstrip", "name": "URL 敏感参数遮盖", "desc": "token / key / sign 等参数值替换为 ***", "impl": "urlStrip"}, {"key": "pinstrength", "name": "PIN 强度检测", "desc": "重复 / 连号 / 常见 PIN 检测", "impl": "pinStrength"}, {"key": "entropy", "name": "口令熵与破解时间", "desc": "熵 bits + 按 100 亿次/秒 估算破解时长", "impl": "entropy"}, {"key": "privacyscan", "name": "文本隐私扫描", "desc": "粘贴文本，扫描手机号 / 身份证 / 邮箱 / 卡号", "impl": "privacyScan"}];
+const TOOLS=[{"key": "pwdstrength", "name": "密码强度评分", "desc": "长度 / 字符类 / 熵 → 五级评级与风险提示", "impl": "pwdStrength"}, {"key": "pwdgen", "name": "随机密码生成", "desc": "指定长度 → 四类字符随机密码（去易混）", "impl": "pwdGen"}, {"key": "passphrase", "name": "口令短语生成", "desc": "指定词数 → 易记短语与熵估算", "impl": "passphrase"}, {"key": "maskphone", "name": "手机号脱敏", "desc": "13812345678 → 138****5678", "impl": "maskPhone"}, {"key": "maskid", "name": "身份证脱敏", "desc": "18 位身份证 → 保留前 6 后 4", "impl": "maskId"}, {"key": "maskemail", "name": "邮箱脱敏", "desc": "name@example.com → n**e@example.com", "impl": "maskEmail"}, {"key": "maskcard", "name": "银行卡脱敏", "desc": "保留前 4 后 4，附 Luhn 校验", "impl": "maskCard"}, {"key": "maskname", "name": "姓名脱敏", "desc": "张三丰 → 张**", "impl": "maskName"}, {"key": "urlstrip", "name": "URL 敏感参数遮盖", "desc": "token / key / sign 等参数值替换为 ***", "impl": "urlStrip"}, {"key": "pinstrength", "name": "PIN 强度检测", "desc": "重复 / 连号 / 常见 PIN 检测", "impl": "pinStrength"}, {"key": "entropy", "name": "口令熵与破解时间", "desc": "熵 bits + 按 100 亿次/秒 估算破解时长", "impl": "entropy"}, {"key": "privacyscan", "name": "文本隐私扫描", "desc": "粘贴文本，扫描手机号 / 身份证 / 邮箱 / 卡号", "impl": "privacyScan"}, {"key": "maskip", "name": "IP 脱敏", "desc": "192.168.1.100 → 192.168.*.*", "impl": "maskIp"}, {"key": "maskaddr", "name": "地址脱敏", "desc": "保留前 6 个字，其余打码", "impl": "maskAddr"}, {"key": "masksocial", "name": "社交号脱敏", "desc": "QQ / 微信号 → 保留首尾", "impl": "maskSocial"}, {"key": "maskplate", "name": "车牌脱敏", "desc": "京A12345 → 京A***45", "impl": "maskPlate"}, {"key": "redact", "name": "关键词打码", "desc": "关键词 + 正文 → 关键词替换为 ***", "impl": "redactText"}, {"key": "anonymize", "name": "批量匿名编号", "desc": "逐行条目 → ID-0001 序号", "impl": "anonymize"}, {"key": "weaklist", "name": "弱口令检测", "desc": "口令 → 常见弱口令与连续模式告警", "impl": "weakList"}, {"key": "emailalias", "name": "邮箱别名生成", "desc": "邮箱 → +tag/+news/+shop 别名", "impl": "emailAlias"}, {"key": "secretcheck", "name": "密钥样式检测", "desc": "文本 → AWS/OpenAI/GitHub 等密钥告警", "impl": "secretCheck"}, {"key": "maskpassport", "name": "护照号脱敏", "desc": "E12345678 → E****5678", "impl": "maskPassport"}];
 
 function pwdClasses(s){let n=0;if(/[a-z]/.test(s))n++;if(/[A-Z]/.test(s))n++;if(/\d/.test(s))n++;if(/[^a-zA-Z0-9]/.test(s))n++;return n}
 function pwdPool(s){let p=0;if(/[a-z]/.test(s))p+=26;if(/[A-Z]/.test(s))p+=26;if(/\d/.test(s))p+=10;if(/[^a-zA-Z0-9]/.test(s))p+=32;return p||1}
@@ -111,9 +111,78 @@ function privacyScan(s){const t=s.trim();if(!t)return '粘贴一段文本，自�
 
 // ===== 出行旅行（时差 / 费用 / 行程 / 清单）=====
 
-const GEN={ pwdstrength:pwdStrength,pwdgen:pwdGen,passphrase:passphrase,maskphone:maskPhone,maskid:maskId,maskemail:maskEmail,maskcard:maskCard,maskname:maskName,urlstrip:urlStrip,pinstrength:pinStrength,entropy:entropy,privacyscan:privacyScan };
+// ===== R1612 隐私补充（IP/地址/社交号/车牌/护照 / 打码 / 匿名编号 / 密钥检测）=====
+function maskIp(s){
+  const t=String(s).trim();
+  if(!/^(\d{1,3}\.){3}\d{1,3}$/.test(t))return '请输入 IPv4，如 192.168.1.100';
+  const p=t.split('.');
+  if(p.some(x=>+x>255))return 'IPv4 段需在 0–255';
+  return p[0]+'.'+p[1]+'.*.*';
+}
+function maskAddr(s){
+  const t=String(s).trim();
+  if(!t)return '粘贴地址，保留前 6 个字';
+  const n=[...t].length;
+  if(n<=6)return '地址过短（<6 字），建议整段打码：***';
+  return [...t].slice(0,6).join('')+'***（共 '+n+' 字）';
+}
+function maskSocial(s){
+  const t=String(s).trim();
+  if(/^\d{5,12}$/.test(t))return t.slice(0,2)+'****'+t.slice(-2)+'（QQ）';
+  if(/^[a-zA-Z][-_a-zA-Z0-9]{5,19}$/.test(t))return t.slice(0,2)+'****'+t.slice(-1)+'（微信）';
+  return '请输入 QQ 号或微信号（6–20 位）';
+}
+function maskPlate(s){
+  const t=String(s).trim().toUpperCase();
+  if(!/^[\u4e00-\u9fa5][A-Z][A-Z0-9]{5,6}$/.test(t))return '请输入车牌，如 京A12345';
+  return t.slice(0,2)+'***'+t.slice(-2);
+}
+function redactText(s){
+  const lines=String(s).split(/\r?\n/);
+  const c=(lines[0]||'').trim();
+  if(!c)return '参数：关键词 + 正文';
+  const body=lines.slice(1).join('\n');
+  if(!body)return '请提供关键词与正文';
+  const n=body.split(c).length-1;
+  return body.split(c).join('***')+'\n\n打码 '+n+' 处「'+c+'」';
+}
+function anonymize(s){
+  const rows=String(s).split(/\r?\n/).filter(r=>r.trim()!=='');
+  if(!rows.length)return '每行一个条目，输出 ID-0001 编号';
+  const w=Math.max(4,String(rows.length).length);
+  return rows.map((r,i)=>'ID-'+String(i+1).padStart(w,'0')+'  '+r).join('\n')+'\n\n共编号 '+rows.length+' 行';
+}
+const WEAK_PWD=['123456','password','12345678','qwerty','123456789','12345','1234','111111','1234567','dragon','123123','abc123','000000','iloveyou','admin','666666','888888','1q2w3e'];
+function weakList(s){
+  const t=String(s).trim().toLowerCase();
+  if(!t)return '输入口令，检测是否命中常见弱口令';
+  const hit=WEAK_PWD.indexOf(t)>=0;
+  const pattern=/^(\d)\1+$/.test(t)||/(123456|abcdef|qwerty|asdf)/.test(t);
+  return (hit?'命中常见弱口令 ✗':'未命中常见弱口令 ✓')+(pattern?'\n存在连续/重复模式 ✗':'\n无连续/重复模式 ✓');
+}
+function emailAlias(s){
+  const t=String(s).trim();
+  const m=t.match(/^([^@\s]+)@([^@\s]+\.[^@\s]+)$/);
+  if(!m)return '请输入邮箱，如 name@example.com';
+  return m[1]+'+tag@'+m[2]+'\n'+m[1]+'+news@'+m[2]+'\n'+m[1]+'+shop@'+m[2]+'\n\n（+ 别名可分类收信，无需新邮箱）';
+}
+function secretCheck(s){
+  const t=String(s);
+  if(!t.trim())return '粘贴文本，检测常见密钥样式';
+  const pats=[['AWS Access Key',/AKIA[0-9A-Z]{16}/g],['OpenAI Key',/sk-[A-Za-z0-9]{20,}/g],['GitHub Token',/gh[pousr]_[A-Za-z0-9]{20,}/g],['Google API Key',/AIza[0-9A-Za-z_-]{35}/g],['私钥块',/-----BEGIN (?:RSA |EC )?PRIVATE KEY-----/g],['JWT',/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g]];
+  const hits=[];
+  for(const p of pats){const m=t.match(p[1]);if(m)hits.push(p[0]+' × '+m.length)}
+  return hits.length?'发现疑似密钥 '+hits.length+' 类：\n'+hits.join('\n')+'\n\n请勿外传，建议立即轮换':'未发现常见密钥样式 ✓';
+}
+function maskPassport(s){
+  const t=String(s).trim().toUpperCase();
+  if(!/^[A-Z][0-9]{7,8}$|^[A-Z]{2}[0-9]{7}$/.test(t))return '请输入护照号，如 E12345678';
+  return t.slice(0,1)+'****'+t.slice(-4);
+}
+
+const GEN={ pwdstrength:pwdStrength,pwdgen:pwdGen,passphrase:passphrase,maskphone:maskPhone,maskid:maskId,maskemail:maskEmail,maskcard:maskCard,maskname:maskName,urlstrip:urlStrip,pinstrength:pinStrength,entropy:entropy,privacyscan:privacyScan,maskip:maskIp,maskaddr:maskAddr,masksocial:maskSocial,maskplate:maskPlate,redact:redactText,anonymize:anonymize,weaklist:weakList,emailalias:emailAlias,secretcheck:secretCheck,maskpassport:maskPassport };
 const $=s=>document.querySelector(s);
-const UITOOLS={"pwdstrength": {"fields": [{"id": "v", "type": "password", "label": "待检测密码", "default": "Abc123!@#xyz"}], "combine": "{v}", "auto": true}, "pwdgen": {"fields": [{"id": "v", "type": "number", "label": "密码长度", "default": "16", "step": 1, "min": 4, "max": 128, "presets": [{"t": "12 位", "v": "12"}, {"t": "16 位", "v": "16"}, {"t": "24 位", "v": "24"}, {"t": "32 位", "v": "32"}]}], "combine": "{v}", "auto": true}, "passphrase": {"fields": [{"id": "v", "type": "number", "label": "词数", "default": "4", "step": 1, "min": 3, "max": 8, "presets": [{"t": "3 词", "v": "3"}, {"t": "4 词", "v": "4"}, {"t": "6 词", "v": "6"}]}], "combine": "{v}", "auto": true}, "maskphone": {"fields": [{"id": "v", "type": "tel", "label": "手机号", "default": "13812345678", "presets": [{"t": "填入示例", "v": "13812345678"}]}], "combine": "{v}", "auto": true}, "maskid": {"fields": [{"id": "v", "type": "text", "label": "18 位身份证", "default": "110101199001011234", "presets": [{"t": "填入示例", "v": "110101199001011234"}]}], "combine": "{v}", "auto": true}, "maskemail": {"fields": [{"id": "v", "type": "email", "label": "邮箱", "default": "name@example.com", "presets": [{"t": "填入示例", "v": "name@example.com"}]}], "combine": "{v}", "auto": true}, "maskcard": {"fields": [{"id": "v", "type": "text", "label": "银行卡号", "default": "4111111111111111", "presets": [{"t": "填入示例", "v": "4111111111111111"}]}], "combine": "{v}", "auto": true}, "maskname": {"fields": [{"id": "v", "type": "text", "label": "姓名", "default": "张三丰", "presets": [{"t": "填入示例", "v": "张三丰"}]}], "combine": "{v}", "auto": true}, "urlstrip": {"fields": [{"id": "v", "type": "url", "label": "带参数的 URL", "default": "https://a.com/p?token=abc&id=1", "presets": [{"t": "填入示例", "v": "https://a.com/p?token=abc&id=1"}]}], "combine": "{v}", "auto": true}, "pinstrength": {"fields": [{"id": "v", "type": "text", "label": "PIN（4~8 位数字）", "default": "1234", "presets": [{"t": "填入示例", "v": "1234"}]}], "combine": "{v}", "auto": true}, "entropy": {"fields": [{"id": "v", "type": "password", "label": "密码 / 口令", "default": "Abc123!@"}], "combine": "{v}", "auto": true}, "privacyscan": {"fields": [{"id": "v", "type": "textarea", "label": "待扫描文本", "default": "", "rows": 6, "presets": [{"t": "填入示例", "v": "联系 13812345678 或 a@b.com"}]}], "combine": "{v}", "auto": true}};
+const UITOOLS={"pwdstrength": {"fields": [{"id": "v", "type": "password", "label": "待检测密码", "default": "Abc123!@#xyz"}], "combine": "{v}", "auto": true}, "pwdgen": {"fields": [{"id": "v", "type": "number", "label": "密码长度", "default": "16", "step": 1, "min": 4, "max": 128, "presets": [{"t": "12 位", "v": "12"}, {"t": "16 位", "v": "16"}, {"t": "24 位", "v": "24"}, {"t": "32 位", "v": "32"}]}], "combine": "{v}", "auto": true}, "passphrase": {"fields": [{"id": "v", "type": "number", "label": "词数", "default": "4", "step": 1, "min": 3, "max": 8, "presets": [{"t": "3 词", "v": "3"}, {"t": "4 词", "v": "4"}, {"t": "6 词", "v": "6"}]}], "combine": "{v}", "auto": true}, "maskphone": {"fields": [{"id": "v", "type": "tel", "label": "手机号", "default": "13812345678", "presets": [{"t": "填入示例", "v": "13812345678"}]}], "combine": "{v}", "auto": true}, "maskid": {"fields": [{"id": "v", "type": "text", "label": "18 位身份证", "default": "110101199001011234", "presets": [{"t": "填入示例", "v": "110101199001011234"}]}], "combine": "{v}", "auto": true}, "maskemail": {"fields": [{"id": "v", "type": "email", "label": "邮箱", "default": "name@example.com", "presets": [{"t": "填入示例", "v": "name@example.com"}]}], "combine": "{v}", "auto": true}, "maskcard": {"fields": [{"id": "v", "type": "text", "label": "银行卡号", "default": "4111111111111111", "presets": [{"t": "填入示例", "v": "4111111111111111"}]}], "combine": "{v}", "auto": true}, "maskname": {"fields": [{"id": "v", "type": "text", "label": "姓名", "default": "张三丰", "presets": [{"t": "填入示例", "v": "张三丰"}]}], "combine": "{v}", "auto": true}, "urlstrip": {"fields": [{"id": "v", "type": "url", "label": "带参数的 URL", "default": "https://a.com/p?token=abc&id=1", "presets": [{"t": "填入示例", "v": "https://a.com/p?token=abc&id=1"}]}], "combine": "{v}", "auto": true}, "pinstrength": {"fields": [{"id": "v", "type": "text", "label": "PIN（4~8 位数字）", "default": "1234", "presets": [{"t": "填入示例", "v": "1234"}]}], "combine": "{v}", "auto": true}, "entropy": {"fields": [{"id": "v", "type": "password", "label": "密码 / 口令", "default": "Abc123!@"}], "combine": "{v}", "auto": true}, "privacyscan": {"fields": [{"id": "v", "type": "textarea", "label": "待扫描文本", "default": "", "rows": 6, "presets": [{"t": "填入示例", "v": "联系 13812345678 或 a@b.com"}]}], "combine": "{v}", "auto": true}, "maskip": {"fields": [{"id": "v", "type": "text", "label": "IPv4 地址", "default": "192.168.1.100", "presets": [{"t": "填入示例", "v": "192.168.1.100"}]}], "combine": "{v}", "auto": true}, "maskaddr": {"fields": [{"id": "v", "type": "text", "label": "地址", "default": "北京市朝阳区建国路88号", "presets": [{"t": "填入示例", "v": "北京市朝阳区建国路88号"}]}], "combine": "{v}", "auto": true}, "masksocial": {"fields": [{"id": "v", "type": "text", "label": "QQ / 微信号", "default": "wxid_abc123", "presets": [{"t": "QQ", "v": "100012345"}, {"t": "微信", "v": "wxid_abc123"}]}], "combine": "{v}", "auto": true}, "maskplate": {"fields": [{"id": "v", "type": "text", "label": "车牌号", "default": "京A12345", "presets": [{"t": "填入示例", "v": "京A12345"}]}], "combine": "{v}", "auto": true}, "redact": {"fields": [{"id": "k", "type": "text", "label": "关键词", "default": "秘密"}, {"id": "d", "type": "textarea", "label": "正文", "default": "这是秘密，另一个秘密", "rows": 5}], "combine": "{k}\n{d}", "auto": true}, "anonymize": {"fields": [{"id": "v", "type": "textarea", "label": "条目（每行一个）", "default": "张三\n李四\n王五", "rows": 5}], "combine": "{v}", "auto": true}, "weaklist": {"fields": [{"id": "v", "type": "text", "label": "口令", "default": "123456", "presets": [{"t": "123456", "v": "123456"}, {"t": "Abc@2026x", "v": "Abc@2026x"}]}], "combine": "{v}", "auto": true}, "emailalias": {"fields": [{"id": "v", "type": "email", "label": "邮箱", "default": "name@example.com", "presets": [{"t": "填入示例", "v": "name@example.com"}]}], "combine": "{v}", "auto": true}, "secretcheck": {"fields": [{"id": "v", "type": "textarea", "label": "待检测文本", "default": "", "rows": 6, "presets": [{"t": "填入示例", "v": "AKIAABCDEFGHIJKLMNOP 与 sk-abcdefghijklmnopqrstuvwx"}]}], "combine": "{v}", "auto": true}, "maskpassport": {"fields": [{"id": "v", "type": "text", "label": "护照号", "default": "E12345678", "presets": [{"t": "填入示例", "v": "E12345678"}]}], "combine": "{v}", "auto": true}};
 
 function pad2(n){return String(n).padStart(2,'0')}
 function localDt(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes())}
