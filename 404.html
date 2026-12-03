@@ -8,25 +8,30 @@
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/">
 <link rel="stylesheet" href="/xiaoning-ai-tools/assets/style.css">
+<link rel="stylesheet" href="/xiaoning-ai-tools/assets/xn-ds.css?v=20261203" data-xn-ds="1">
 <style>
 /* R1524 404 页面级增强（不影响共用 style.css） */
-.xn-404{position:relative;overflow:hidden;background:radial-gradient(900px 260px at 15% -20%,rgba(47,107,255,.20),transparent 60%),linear-gradient(135deg,#f7f9ff,#eef3ff 55%,#f6f0ff);border:1px solid #e3e9f7;border-radius:18px;padding:30px 24px;margin:16px 0 8px}
+.xn-404{position:relative;overflow:hidden;background:radial-gradient(900px 260px at 15% -20%,rgba(47,107,255,.20),transparent 60%),linear-gradient(135deg,var(--bg-soft),var(--blue-100) 55%,var(--indigo-050));border:1px solid var(--line-150);border-radius:18px;padding:30px 24px;margin:16px 0 8px}
 .xn-404:after{content:"404";position:absolute;right:-8px;top:-26px;font-size:132px;font-weight:800;letter-spacing:-6px;color:rgba(47,107,255,.10);line-height:1;pointer-events:none}
-.xn-404 h1{margin:0 0 8px;font-size:30px}
-.xn-404 .lede{margin:0;color:#3a4666;position:relative;z-index:1}
+.xn-404 h1{margin:0 0 8px;font-size:var(--text-4xl)}
+.xn-404 .lede{margin:0;color:var(--ink-550);position:relative;z-index:1}
 .xn-search{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1}
-#s{flex:1;height:48px;border:1px solid #d9dde3;border-radius:10px;padding:0 14px;font-size:16px;background:#fff}
-#s:focus{outline:none;border-color:#2f6bff;box-shadow:0 0 0 3px rgba(47,107,255,.14)}
-.xn-search button{height:48px;padding:0 20px;border:0;border-radius:10px;background:linear-gradient(135deg,#2f6bff,#6d95ff);color:#fff;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 6px 14px rgba(47,107,255,.25)}
-.xn-hot404{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:13px;color:#6b6b70;position:relative;z-index:1}
-.xn-hot404 a{border:1px solid #e3e9f7;background:rgba(255,255,255,.9);border-radius:999px;padding:4px 12px;font-size:13px;color:#3a4666;text-decoration:none}
-.xn-hot404 a:hover{border-color:#2f6bff;color:#2f6bff}
+#s{flex:1;height:48px;border:1px solid var(--line-050);border-radius:10px;padding:0 14px;font-size:var(--text-base);background:var(--bg-white)}
+#s:focus{outline:2px solid var(--blue-600);outline-offset:2px;border-color:var(--blue-600);box-shadow:0 0 0 3px rgba(47,107,255,.14)}
+.xn-search button{height:48px;padding:0 20px;border:0;border-radius:10px;background:linear-gradient(135deg,var(--blue-600),var(--blue-500));color:var(--bg-white);font-size:var(--text-base);font-weight:600;cursor:pointer;box-shadow:0 6px 14px rgba(47,107,255,.25)}
+.xn-hot404{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:var(--text-sm);color:var(--ink-500);position:relative;z-index:1}
+.xn-hot404 a{border:1px solid var(--line-150);background:rgba(255,255,255,.9);border-radius:999px;padding:4px 12px;font-size:var(--text-sm);color:var(--ink-550);text-decoration:none}
+.xn-hot404 a:hover{border-color:var(--blue-600);color:var(--blue-600)}
 .xn-404 .cards li a:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(47,107,255,.10)}
 .xn-404 .cards em{font-weight:600}
-@media(max-width:640px){.xn-404{padding:20px 18px;margin-top:8px}.xn-404 h1{font-size:24px}.xn-404:after{font-size:96px;top:-14px}#s,.xn-search button{height:46px}}
+@media(max-width:640px){.xn-404{padding:20px 18px;margin-top:8px}.xn-404 h1{font-size:var(--text-2xl)}.xn-404:after{font-size:96px;top:-14px}#s,.xn-search button{height:46px}}
+
+/* R1544：焦点可见 + 减少动效（页面级） */
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--blue-600);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
+<body data-round="R1544">
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/xiaoning-ai-tools/index.html">小凝 AI 工具集</a>

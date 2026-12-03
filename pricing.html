@@ -18,62 +18,67 @@
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="robots" content="index, follow">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/xn-ds.css?v=20261203" data-xn-ds="1">
 <style>
 /* R1522 pricing 页面级增强（不影响共用 style.css） */
-.pz-hero{background:radial-gradient(1000px 240px at 10% -20%,rgba(47,107,255,.16),transparent 60%),linear-gradient(135deg,#f7f9ff,#eef3ff 55%,#f6f0ff);border:1px solid #e3e9f7;border-radius:16px;padding:22px 24px;margin:14px 0 18px}
-.pz-hero h1{margin:0 0 6px;font-size:30px}
-.pz-hero .pz-lede{margin:0;color:#3a4666}
-.pz-hero .pz-hint{margin:10px 0 0;font-size:13px;color:#6b6b70}
+.pz-hero{background:radial-gradient(1000px 240px at 10% -20%,rgba(47,107,255,.16),transparent 60%),linear-gradient(135deg,var(--bg-soft),var(--blue-100) 55%,var(--indigo-050));border:1px solid var(--line-150);border-radius:16px;padding:22px 24px;margin:14px 0 18px}
+.pz-hero h1{margin:0 0 6px;font-size:var(--text-4xl)}
+.pz-hero .pz-lede{margin:0;color:var(--ink-550)}
+.pz-hero .pz-hint{margin:10px 0 0;font-size:var(--text-sm);color:var(--ink-500)}
 h2{position:relative;padding-left:14px}
-h2:before{content:"";position:absolute;left:0;top:6px;bottom:4px;width:4px;border-radius:3px;background:linear-gradient(180deg,#2f6bff,#7aa2ff)}
+h2:before{content:"";position:absolute;left:0;top:6px;bottom:4px;width:4px;border-radius:3px;background:linear-gradient(180deg,var(--blue-600),var(--blue-500))}
 .pz-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 4px}
-.pz-stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.pz-stat b{display:block;font-size:22px;line-height:1.2;color:#1c1c1e}
-.pz-stat span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-.pz-stat em{font-style:normal;color:#2f6bff}
+.pz-stat{background:var(--bg-white);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.pz-stat b{display:block;font-size:var(--text-xl);line-height:1.2;color:var(--ink-900)}
+.pz-stat span{display:block;font-size:var(--text-xs);color:var(--muted);margin-top:2px}
+.pz-stat em{font-style:normal;color:var(--blue-600)}
 .pz-dist{margin:8px 0 0}
-.pz-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:#eef0f4}
+.pz-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--line-075)}
 .pz-bar i{display:block;height:100%}
-.b-free{background:linear-gradient(90deg,#34c38f,#5fd6a6)}
-.b-p1{background:linear-gradient(90deg,#2f6bff,#6d95ff)}
-.b-p2{background:linear-gradient(90deg,#7b5cff,#a78bff)}
-.b-p3{background:linear-gradient(90deg,#ff8a3d,#ffb27a)}
-.pz-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:13px;color:#4a4a4f}
+.b-free{background:linear-gradient(90deg,var(--teal-700),var(--teal-600))}
+.b-p1{background:linear-gradient(90deg,var(--blue-600),var(--blue-500))}
+.b-p2{background:linear-gradient(90deg,var(--indigo-600),var(--indigo-500))}
+.b-p3{background:linear-gradient(90deg,var(--amber-600),var(--amber-500))}
+.pz-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:var(--text-sm);color:var(--ink-600)}
 .pz-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 .price{max-width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .price th,.price td{border:0;border-bottom:1px solid var(--line)}
 .price tr:last-child td{border-bottom:0}
-.price th{background:#f5f7fb;width:auto}
+.price th{background:var(--bg-table);width:auto}
 .price td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-.price tr.pz-free td{background:#f0fbf4}
-.pz-tag{display:inline-block;background:#eef3ff;color:#2f6bff;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600}
-.pz-free .pz-tag{background:#e2f7ec;color:#1f9d63}
+.price tr.pz-free td{background:var(--teal-050)}
+.pz-tag{display:inline-block;background:var(--blue-100);color:var(--blue-600);border-radius:999px;padding:1px 10px;font-size:var(--text-sm);font-weight:600}
+.pz-free .pz-tag{background:var(--teal-100);color:var(--teal-700)}
 .pz-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
-.pz-steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.pz-steps .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#2f6bff,#7aa2ff);color:#fff;font-weight:700;font-size:14px;margin-bottom:8px}
-.pz-steps b{display:block;font-size:15px}
-.pz-steps p{margin:4px 0 0;color:#55555c;font-size:14px}
+.pz-steps li{background:var(--bg-white);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.pz-steps .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--blue-600),var(--blue-500));color:var(--bg-white);font-weight:700;font-size:var(--text-md);margin-bottom:8px}
+.pz-steps b{display:block;font-size:var(--text-base)}
+.pz-steps p{margin:4px 0 0;color:var(--ink-600);font-size:var(--text-md)}
 .pz-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
-#pzq{flex:1;min-width:200px;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font-size:15px;background:#fff}
-#pzq:focus{outline:none;border-color:#2f6bff;box-shadow:0 0 0 3px rgba(47,107,255,.12)}
-.pz-tools button{height:44px;padding:0 14px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:14px;cursor:pointer}
-.pz-tools button:hover{border-color:#2f6bff;color:#2f6bff}
-#pzq-cnt{font-size:13px;color:var(--muted);white-space:nowrap}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
-.faq details[open]{border-color:#cfdcff;box-shadow:0 6px 18px rgba(47,107,255,.08)}
+#pzq{flex:1;min-width:200px;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font-size:var(--text-base);background:var(--bg-white)}
+#pzq:focus{outline:2px solid var(--blue-600);outline-offset:2px;border-color:var(--blue-600);box-shadow:0 0 0 3px rgba(47,107,255,.12)}
+.pz-tools button{height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg-white);border-radius:10px;font-size:var(--text-md);cursor:pointer}
+.pz-tools button:hover{border-color:var(--blue-600);color:var(--blue-600)}
+#pzq-cnt{font-size:var(--text-sm);color:var(--muted);white-space:nowrap}
+.faq details{background:var(--bg-white);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+.faq details[open]{border-color:var(--blue-200);box-shadow:0 6px 18px rgba(47,107,255,.08)}
 .faq summary{list-style:none}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary:before{content:"＋";color:#2f6bff;font-weight:700;margin-right:8px}
+.faq summary:before{content:"＋";color:var(--blue-600);font-weight:700;margin-right:8px}
 .faq details[open] summary:before{content:"－"}
 .pz-faq-hidden{display:none}
 .cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:26px 0 8px}
-.cta .btn{background:linear-gradient(135deg,#2f6bff,#6d95ff);border-radius:10px;padding:12px 20px;box-shadow:0 6px 16px rgba(47,107,255,.25)}
-.cta .btn.ghost{background:#fff;border:1px solid #cfdcff;color:#2f6bff;box-shadow:none}
-@media(max-width:640px){.pz-hero{padding:18px;margin-top:8px}.pz-hero h1{font-size:24px}.pz-stats{grid-template-columns:1fr 1fr}.pz-steps{grid-template-columns:1fr}.pz-legend{gap:10px}.cta .btn{width:100%;text-align:center}}
+.cta .btn{background:linear-gradient(135deg,var(--blue-600),var(--blue-500));border-radius:10px;padding:12px 20px;box-shadow:0 6px 16px rgba(47,107,255,.25)}
+.cta .btn.ghost{background:var(--bg-white);border:1px solid var(--blue-200);color:var(--blue-600);box-shadow:none}
+@media(max-width:640px){.pz-hero{padding:18px;margin-top:8px}.pz-hero h1{font-size:var(--text-2xl)}.pz-stats{grid-template-columns:1fr 1fr}.pz-steps{grid-template-columns:1fr}.pz-legend{gap:10px}.cta .btn{width:100%;text-align:center}}
+
+/* R1544：焦点可见 + 减少动效（页面级） */
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--blue-600);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 
 </head>
-<body>
+<body data-round="R1544">
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html">小凝 AI 工具集</a>
