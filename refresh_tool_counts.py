@@ -87,10 +87,17 @@ def main():
         t = open(p, encoding="utf-8").read()
         o = t
         if rel.startswith("utility/"):
-            t = t.replace("1041", str(total)).replace("671", str(n_local))
+            t = re.sub(r"（\d+ 个免费工具）", f"（{total} 个免费工具）", t)
+            t = re.sub(r"共 \d+ 个：", f"共 {total} 个：", t)
+            t = re.sub(r"<small>\d+ 个 · 免费</small>", f"<small>{total} 个 · 免费</small>", t)
+            t = re.sub(r"在 \d+ 个工具中搜索", f"在 {total} 个工具中搜索", t)
+            t = re.sub(r"本地工具集（\d+ 组 / \d+ 个工具", f"本地工具集（42 组 / {n_local} 个工具", t)
+            t = re.sub(r"还含 \d+ 个 GitHub 自建工具集", f"还含 {n_local} 个 GitHub 自建工具集", t)
+            t = re.sub(r'"name": "实用工具箱（\d+ 个 · 免费）"', f'"name": "实用工具箱（{total} 个 · 免费）"', t)
+            t = re.sub(r"工具（\d+ 个 · 免费）", f"工具（{total} 个 · 免费）", t)
             t = replace_card_counts(t, counts, "../")
         elif rel == "index.html":
-            t = t.replace(">1041<small>个工具", f">{total}<small>个工具")
+            t = re.sub(r"(<b>)\d+(<small>个工具</small></b><span>实用)", lambda m: m.group(1)+str(total)+m.group(2), t)
             t = replace_card_counts(t, counts, "")
         elif rel == "search.html":
             t, n = rebuild_search(t, counts)
