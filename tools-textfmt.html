@@ -41,7 +41,7 @@ footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 <details><summary>使用说明</summary><div>① 选工具或直接访问 #/key 直达；② 全部本地处理，不上传数据；③ 输出可一键复制；④ 可导入 ≤2MB 文本文件自动填入。</div></details>
 <footer><div class="cols"><div>人类作者：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</div><div>Agent 作者：月绡凝（小凝）</div></div></footer>
 <script>
-const TOOLS=[{"key": "en2cn", "name": "英文标点转中文", "desc": "中文语境里的 , . ! ? : ; ( ) → 全角标点", "impl": "enPunctToCn"}, {"key": "cn2en", "name": "中文标点转英文", "desc": "，。！？：；（）“” → 半角标点", "impl": "cnPunctToEn"}, {"key": "space", "name": "中英文加空格", "desc": "中文与英文/数字之间补空格，顺带压缩多余空格", "impl": "cjkSpace"}, {"key": "cipher", "name": "轻量文本混淆", "desc": "ROT47 / Atbash / 反转，三种结果并列输出", "impl": "cipherMix"}, {"key": "strip", "name": "去 HTML / Markdown 标记", "desc": "粘贴富文本，输出纯文本（保留换行结构）", "impl": "stripMarks"}, {"key": "ini", "name": "INI 与 JSON 互转", "desc": "以 { 开头按 JSON→INI，否则 INI→JSON", "impl": "iniJson"}, {"key": "case", "name": "大小写与命名风格", "desc": "选择命名风格，转换文本大小写与词形", "impl": "tfCase"}, {"key": "width", "name": "全角半角互转", "desc": "选择方向，转换全角/半角字符", "impl": "tfWidth"}, {"key": "bytes", "name": "字符与字节统计", "desc": "字符数、UTF-8/UTF-16 字节、微博与短信长度提示", "impl": "tfBytes"}, {"key": "punctrepeat", "name": "重复标点压缩", "desc": "！！！ / 。。。 → 单个标点", "impl": "punctSqueeze"}, {"key": "denumber", "name": "去除行首编号", "desc": "去掉 1. / - / • / （1） 等行首符号", "impl": "stripListNo"}, {"key": "wrap", "name": "批量行包裹", "desc": "设置前缀与后缀，逐行包裹文本", "impl": "lineWrap"}];
+const TOOLS=[{"key": "en2cn", "name": "英文标点转中文", "desc": "中文语境里的 , . ! ? : ; ( ) → 全角标点", "impl": "enPunctToCn"}, {"key": "cn2en", "name": "中文标点转英文", "desc": "，。！？：；（）“” → 半角标点", "impl": "cnPunctToEn"}, {"key": "space", "name": "中英文加空格", "desc": "中文与英文/数字之间补空格，顺带压缩多余空格", "impl": "cjkSpace"}, {"key": "cipher", "name": "轻量文本混淆", "desc": "ROT47 / Atbash / 反转，三种结果并列输出", "impl": "cipherMix"}, {"key": "strip", "name": "去 HTML / Markdown 标记", "desc": "粘贴富文本，输出纯文本（保留换行结构）", "impl": "stripMarks"}, {"key": "ini", "name": "INI 与 JSON 互转", "desc": "以 { 开头按 JSON→INI，否则 INI→JSON", "impl": "iniJson"}, {"key": "case", "name": "大小写与命名风格", "desc": "选择命名风格，转换文本大小写与词形", "impl": "tfCase"}, {"key": "width", "name": "全角半角互转", "desc": "选择方向，转换全角/半角字符", "impl": "tfWidth"}, {"key": "bytes", "name": "字符与字节统计", "desc": "字符数、UTF-8/UTF-16 字节、微博与短信长度提示", "impl": "tfBytes"}, {"key": "punctrepeat", "name": "重复标点压缩", "desc": "！！！ / 。。。 → 单个标点", "impl": "punctSqueeze"}, {"key": "denumber", "name": "去除行首编号", "desc": "去掉 1. / - / • / （1） 等行首符号", "impl": "stripListNo"}, {"key": "wrap", "name": "批量行包裹", "desc": "设置前缀与后缀，逐行包裹文本", "impl": "lineWrap"}, {"key": "uniqlines", "name": "行去重", "desc": "重复行只保留首次出现，附删除条数", "impl": "tfUniqLines"}, {"key": "sortlines", "name": "行排序", "desc": "按字典序或长度排序，附排序方式", "impl": "tfSortLines"}, {"key": "trimlines", "name": "批量去空白", "desc": "逐行清理首尾空格与全角空格，附清理行数", "impl": "tfTrimLines"}, {"key": "rmblank", "name": "删除空行", "desc": "移除空行与纯空白行，附删除条数", "impl": "tfRmBlank"}, {"key": "blank2one", "name": "空行压缩", "desc": "连续空行压缩为一行，附压缩处数", "impl": "tfBlankToOne"}, {"key": "squeezespace", "name": "连续空格压缩", "desc": "连续空格与全角空格压缩为单个", "impl": "tfSqueezeSpace"}, {"key": "quoteall", "name": "批量加引号", "desc": "逐行加双引号并转义，生成 CSV 字段", "impl": "tfQuoteAll"}, {"key": "unquote", "name": "批量去引号", "desc": "剥离逐行成对双引号并还原转义", "impl": "tfUnquote"}, {"key": "linenum", "name": "添加行号", "desc": "逐行加右对齐序号，附行数", "impl": "tfLineNum"}, {"key": "subst", "name": "批量替换", "desc": "设置查找与替换词，正文批量替换", "impl": "tfSubst"}];
 
 function hexD(s){const a=s.trim().replace(/\s+/g,'').match(/.{1,2}/g)||[];return new TextDecoder().decode(new Uint8Array(a.map(h=>parseInt(h,16))))}
 function binE(s){return [...new TextEncoder().encode(s)].map(b=>b.toString(2).padStart(8,'0')).join(' ')}
@@ -4302,7 +4302,72 @@ function mdTableTranspose(s){
 }
 
 
-const GEN={ en2cn:enPunctToCn,cn2en:cnPunctToEn,space:cjkSpace,cipher:cipherMix,strip:stripMarks,ini:iniJson,case:tfCase,width:tfWidth,bytes:tfBytes,punctrepeat:punctSqueeze,denumber:stripListNo,wrap:lineWrap };
+// ===== R1608 文本整理补充（去重 / 排序 / 空白 / 引号 / 替换）=====
+function tfUniqLines(s){
+  const rows=String(s).split(/\r?\n/);
+  const seen=new Set();const out=[];let n=0;
+  for(const r of rows){
+    const k=r.trim();
+    if(seen.has(k)){n++;continue}
+    seen.add(k);out.push(r);
+  }
+  return out.join('\n')+'\n\n去重 '+n+' 行，剩余 '+out.length+' 行';
+}
+function tfSortLines(s){
+  const lines=String(s).split(/\r?\n/);
+  const mode=(lines[0]||'').trim().toLowerCase();
+  const modes=['asc','desc','len'];
+  const body=modes.includes(mode)?lines.slice(1):lines;
+  const arr=[...body];
+  if(mode==='desc')arr.sort((a,b)=>b.localeCompare(a,'zh'));
+  else if(mode==='len')arr.sort((a,b)=>a.length-b.length||a.localeCompare(b,'zh'));
+  else arr.sort((a,b)=>a.localeCompare(b,'zh'));
+  return arr.join('\n')+'\n\n排序方式 '+(modes.includes(mode)?mode:'asc')+'，共 '+arr.length+' 行';
+}
+function tfTrimLines(s){
+  const rows=String(s).split(/\r?\n/);let n=0;
+  const out=rows.map(r=>{const t=r.replace(/^[\s\u3000]+|[\s\u3000]+$/g,'');if(t!==r)n++;return t});
+  return out.join('\n')+'\n\n清理 '+n+' 行首尾空白';
+}
+function tfRmBlank(s){
+  const rows=String(s).split(/\r?\n/);const out=rows.filter(r=>r.trim()!=='');
+  return out.join('\n')+'\n\n删除空行 '+(rows.length-out.length)+' 行，剩余 '+out.length+' 行';
+}
+function tfBlankToOne(s){
+  let n=0;
+  const out=String(s).replace(/(?:\r?\n[ \u3000]*){2,}/g,m=>{n++;return '\n\n'});
+  return out+'\n\n压缩连续空行 '+n+' 处';
+}
+function tfSqueezeSpace(s){
+  let n=0;
+  const out=String(s).split(/\r?\n/).map(l=>l.replace(/[ \u3000]{2,}/g,m=>{n++;return ' '})).join('\n');
+  return out+'\n\n压缩连续空格 '+n+' 处';
+}
+function tfQuoteAll(s){
+  const rows=String(s).split(/\r?\n/);
+  return rows.map(r=>'"'+r.replace(/"/g,'""')+'"').join('\n')+'\n\n已加引号 '+rows.length+' 行';
+}
+function tfUnquote(s){
+  const rows=String(s).split(/\r?\n/);let n=0;
+  const out=rows.map(r=>{const m=r.match(/^"(.*)"$/);if(!m)return r;n++;return m[1].replace(/""/g,'"')});
+  return out.join('\n')+'\n\n去除成对引号 '+n+' 行';
+}
+function tfLineNum(s){
+  const rows=String(s).split(/\r?\n/);const w=String(rows.length).length;
+  return rows.map((r,i)=>String(i+1).padStart(w,' ')+'. '+r).join('\n')+'\n\n已加行号 '+rows.length+' 行';
+}
+function tfSubst(s){
+  const lines=String(s).split(/\r?\n/);
+  const m=(lines[0]||'').match(/^(.*?)[|｜](.*)$/);
+  if(!m)return '参数：设置「查找」与「替换」，正文批量替换';
+  const from=m[1],to=m[2];
+  if(!from)return '查找内容不能为空';
+  const body=lines.slice(1).join('\n');
+  const n=body.split(from).length-1;
+  return body.split(from).join(to)+'\n\n替换 '+n+' 处：「'+from+'」→「'+to+'」';
+}
+
+const GEN={ en2cn:enPunctToCn,cn2en:cnPunctToEn,space:cjkSpace,cipher:cipherMix,strip:stripMarks,ini:iniJson,case:tfCase,width:tfWidth,bytes:tfBytes,punctrepeat:punctSqueeze,denumber:stripListNo,wrap:lineWrap,uniqlines:tfUniqLines,sortlines:tfSortLines,trimlines:tfTrimLines,rmblank:tfRmBlank,blank2one:tfBlankToOne,squeezespace:tfSqueezeSpace,quoteall:tfQuoteAll,unquote:tfUnquote,linenum:tfLineNum,subst:tfSubst };
 const $=s=>document.querySelector(s);
 const IMGMODE=false;const IMG={list:[]};
 function route(){const k=(location.hash||'').replace(/^#\//,'');const t=TOOLS.find(x=>x.key===k);
@@ -4394,7 +4459,9 @@ body{padding-bottom:78px}
   const CFG={
     case:{sel:{k:'mode',l:'命名风格',v:'lower',opts:[['lower','小写 lower'],['upper','大写 UPPER'],['title','首字母大写 Title'],['sentence','句首大写 Sentence'],['snake','蛇形 snake_case'],['kebab','短横 kebab-case'],['camel','驼峰 camelCase']]}},
     width:{sel:{k:'dir',l:'转换方向',v:'f2h',opts:[['f2h','全角 → 半角'],['h2f','半角 → 全角']]}},
-    wrap:{pre:{k:'pre',t:'text',l:'前缀',v:'「'},suf:{k:'suf',t:'text',l:'后缀',v:'」'}}
+    wrap:{pre:{k:'pre',t:'text',l:'前缀',v:'「'},suf:{k:'suf',t:'text',l:'后缀',v:'」'}},
+    sortlines:{sel:{k:'mode',l:'排序方式',v:'asc',opts:[['asc','字典序 A→Z'],['desc','字典序 Z→A'],['len','按长度']]}},
+    subst:{pre:{k:'from',t:'text',l:'查找',v:'旧词'},suf:{k:'to',t:'text',l:'替换为',v:'新词'}}
   };
   const SAMPLES={
     en2cn:'这是测试, 包含 English. 和 (括号)',
@@ -4408,7 +4475,17 @@ body{padding-bottom:78px}
     bytes:'hello你好',
     punctrepeat:'太棒了！！！真的吗？？？',
     denumber:'1. 第一项\n- 第二项\n（3）第三项',
-    wrap:'第一行\n第二行'
+    wrap:'第一行\n第二行',
+    uniqlines:'苹果\n香蕉\n苹果\n香蕉',
+    sortlines:'banana\napple\ncherry',
+    trimlines:'  第一行  \n　第二行　',
+    rmblank:'第一行\n\n第二行\n\n\n第三行',
+    blank2one:'第一段\n\n\n\n第二段',
+    squeezespace:'中文    English　　混排',
+    quoteall:'a,b\nc"d',
+    unquote:'"a,b"\n"c""d"',
+    linenum:'第一行\n第二行\n第三行',
+    subst:'这是旧词，旧词出现两次'
   };
   let lastKey='';
   function val(id){const e=document.getElementById(id);return e?e.value:''}
