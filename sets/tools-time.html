@@ -82,7 +82,7 @@ footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 <details><summary>使用说明</summary><div>① 用上方下拉或标签切换工具，也可直接访问 #/key 直达；② 全部本地处理，不上传数据；③ 输出可一键复制或下载；④ 可导入 ≤2MB 文本文件自动填入；⑤ Ctrl / ⌘ + Enter 执行。</div></details>
 <footer><div class="cols"><div>人类作者：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</div><div>Agent 作者：月绡凝（小凝）</div></div></footer>
 <script>
-const TOOLS=[{"key": "ts2iso", "name": "时间戳转日期", "desc": "秒/毫秒时间戳或日期 → ISO/本地/秒", "impl": "ts2iso"}, {"key": "date2ts", "name": "日期转时间戳", "desc": "日期时间 → 秒/毫秒时间戳", "impl": "date2ts"}, {"key": "daysbetween", "name": "日期相差", "desc": "选择起始与结束日期，计算相差天数", "impl": "daysBetween"}, {"key": "adddays", "name": "日期加减", "desc": "选择基准日期与增减天数，输出新日期与星期", "impl": "addDays"}, {"key": "weekno", "name": "ISO 周数", "desc": "日期 → ISO 周数", "impl": "weekNo"}, {"key": "weekday", "name": "星期几", "desc": "日期 → 周几", "impl": "weekday"}, {"key": "age", "name": "精确年龄", "desc": "生日 → 年龄与累计天数", "impl": "age"}, {"key": "countdown", "name": "倒计时", "desc": "目标日期 → 剩余天/小时", "impl": "countdown"}, {"key": "workdays", "name": "月度工作日", "desc": "选择年月，统计工作日数", "impl": "workdays"}, {"key": "duration", "name": "时长格式化", "desc": "秒 → 时/分/秒", "impl": "duration"}, {"key": "tz", "name": "时区换算", "desc": "选择时间与源/目标时区，换算目标时间", "impl": "tz"}, {"key": "monthdays", "name": "月度天数", "desc": "选择年月，查看当月天数", "impl": "monthdays"}];
+const TOOLS=[{"key": "ts2iso", "name": "时间戳转日期", "desc": "秒/毫秒时间戳或日期 → ISO/本地/秒", "impl": "ts2iso"}, {"key": "date2ts", "name": "日期转时间戳", "desc": "日期时间 → 秒/毫秒时间戳", "impl": "date2ts"}, {"key": "daysbetween", "name": "日期相差", "desc": "选择起始与结束日期，计算相差天数", "impl": "daysBetween"}, {"key": "adddays", "name": "日期加减", "desc": "选择基准日期与增减天数，输出新日期与星期", "impl": "addDays"}, {"key": "weekno", "name": "ISO 周数", "desc": "日期 → ISO 周数", "impl": "weekNo"}, {"key": "weekday", "name": "星期几", "desc": "日期 → 周几", "impl": "weekday"}, {"key": "age", "name": "精确年龄", "desc": "生日 → 年龄与累计天数", "impl": "age"}, {"key": "countdown", "name": "倒计时", "desc": "目标日期 → 剩余天/小时", "impl": "countdown"}, {"key": "workdays", "name": "月度工作日", "desc": "选择年月，统计工作日数", "impl": "workdays"}, {"key": "duration", "name": "时长格式化", "desc": "秒 → 时/分/秒", "impl": "duration"}, {"key": "tz", "name": "时区换算", "desc": "选择时间与源/目标时区，换算目标时间", "impl": "tz"}, {"key": "monthdays", "name": "月度天数", "desc": "选择年月，查看当月天数", "impl": "monthdays"}, {"key": "weeksbetween", "name": "周数相差", "desc": "两个日期 → 相差周数与余天", "impl": "weeksBetween"}, {"key": "monthadd", "name": "月份加减", "desc": "基准日期 + 月数 → 新日期（自动月末对齐）", "impl": "monthAdd"}, {"key": "quarterly", "name": "季度信息", "desc": "日期 → 第几季度与季度进度", "impl": "quarterly"}, {"key": "leapyear", "name": "闰年判断", "desc": "年份 → 是否闰年与 2 月天数", "impl": "leapYear"}, {"key": "nthweekday", "name": "当月第 N 个周几", "desc": "年月 + 序号 + 周几 → 具体日期", "impl": "nthWeekday"}, {"key": "nextworkday", "name": "N 个工作日后", "desc": "起始日期 + 工作日数 → 新日期（跳过周末）", "impl": "nextWorkday"}, {"key": "businessdays", "name": "工作日天数", "desc": "两个日期 → 区间工作日数（含首尾）", "impl": "businessDays"}, {"key": "easter", "name": "复活节日期", "desc": "年份 → 西方复活节日期", "impl": "easter"}, {"key": "fmtconvert", "name": "日期格式转换", "desc": "日期 → 斜杠/短横/中文/紧凑多格式", "impl": "fmtConvert"}, {"key": "zodiacsign", "name": "生肖与星座", "desc": "出生日期 → 生肖与星座", "impl": "zodiacSign"}];
 
 function ts2iso(s){const t=s.trim();const n=/^\d+$/.test(t)?Number(t):NaN;const d=isNaN(n)?new Date(t):new Date(t.length>=13?n:n*1000);if(isNaN(d))return '(无法解析)';return `ISO: ${d.toISOString()}\n本地: ${d.toLocaleString('zh-CN')}\n秒: ${Math.floor(d.getTime()/1000)}`}
 function date2ts(s){const d=new Date(s.trim());if(isNaN(d))return '(无法解析)';return `秒: ${Math.floor(d.getTime()/1000)}\n毫秒: ${d.getTime()}`}
@@ -98,9 +98,98 @@ function tz(s){const m=s.trim().match(/^(.+?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*,\s*(
 
 function workdays(s){const m=s.trim().match(/^(\d{4})-(\d{2})$/);if(!m)return '格式：2026-11';const y=+m[1],mo=+m[2]-1;const days=new Date(Date.UTC(y,mo+1,0)).getUTCDate();let n=0;for(let d=1;d<=days;d++){const wd=new Date(Date.UTC(y,mo,d)).getUTCDay();if(wd>=1&&wd<=5)n++}return y+'-'+String(mo+1).padStart(2,'0')+' 工作日 '+n+' 天（周一~周五，未扣法定节假日）'}
 
-const GEN={ ts2iso:ts2iso,date2ts:date2ts,daysbetween:daysBetween,adddays:addDays,weekno:weekNo,weekday:weekday,age:age,countdown:countdown,workdays:workdays,duration:duration,tz:tz,monthdays:monthdays };
+// ===== R1610 日期补充（周数 / 月份加减 / 季度 / 闰年 / 工作日 / 生肖）=====
+function dtOf(s){const m=String(s).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(!m)return null;const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));return isNaN(d)?null:d}
+function isoD(d){return d.toISOString().slice(0,10)}
+function addMonths(d,n){const y=d.getUTCFullYear(),m=d.getUTCMonth()+n,day=d.getUTCDate();const last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(day,last)))}
+function weeksBetween(s){
+  const p=String(s).split(/[,，\s]+/).filter(Boolean);
+  if(p.length<2)return '参数：起始日期 与 结束日期';
+  const a=dtOf(p[0]),b=dtOf(p[1]);if(!a||!b)return '日期需为 YYYY-MM-DD';
+  const days=Math.round((b-a)/86400000);
+  return '相差 '+Math.floor(days/7)+' 周 '+(((days%7)+7)%7)+' 天（共 '+Math.abs(days)+' 天）';
+}
+function monthAdd(s){
+  const p=String(s).split(/[,，\s]+/).filter(Boolean);
+  if(p.length<2)return '参数：基准日期 与 月数';
+  const d=dtOf(p[0]);if(!d)return '日期需为 YYYY-MM-DD';
+  const n=Number(p[1]);if(!isFinite(n))return '月数需为数字';
+  const nd=addMonths(d,Math.round(n));
+  return isoD(nd)+' '+['周日','周一','周二','周三','周四','周五','周六'][nd.getUTCDay()];
+}
+function quarterly(s){
+  const d=dtOf(s);if(!d)return '日期需为 YYYY-MM-DD';
+  const y=d.getUTCFullYear(),q=Math.floor(d.getUTCMonth()/3)+1;
+  const start=new Date(Date.UTC(y,(q-1)*3,1)),end=new Date(Date.UTC(y,q*3,1));
+  const idx=Math.floor((d-start)/86400000)+1,total=Math.round((end-start)/86400000);
+  const remain=Math.round((end-d)/86400000);
+  return y+' 年第 '+q+' 季度（'+(q*3-2)+'–'+(q*3)+' 月）\n季度第 '+idx+' 天 / 共 '+total+' 天\n距季度结束 '+remain+' 天';
+}
+function leapYear(s){
+  const y=Number(String(s).trim());
+  if(!Number.isInteger(y)||y<1||y>9999)return '请输入年份，如 2026';
+  const leap=(y%4===0&&y%100!==0)||y%400===0;
+  return y+' 年：'+(leap?'闰年（366 天，2 月 29 天）':'平年（365 天，2 月 28 天）');
+}
+function nthWeekday(s){
+  const p=String(s).split(/[,，\s]+/).filter(Boolean);
+  if(p.length<3)return '参数：年-月、第几个、周几（1=周一 … 7=周日）';
+  const m=p[0].match(/^(\d{4})-(\d{1,2})$/);if(!m)return '年月需为 YYYY-MM';
+  const y=+m[1],mo=+m[2]-1,n=Number(p[1]),wd=Number(p[2]);
+  if(!(n>=1&&n<=5)||!(wd>=1&&wd<=7))return '序号 1–5，周几 1–7';
+  const first=new Date(Date.UTC(y,mo,1));
+  const firstWd=first.getUTCDay()||7;
+  const day=1+((wd-firstWd+7)%7)+(n-1)*7;
+  const last=new Date(Date.UTC(y,mo+1,0)).getUTCDate();
+  if(day>last)return y+'-'+String(mo+1).padStart(2,'0')+' 没有第 '+n+' 个周'+['一','二','三','四','五','六','日'][wd-1];
+  const d=new Date(Date.UTC(y,mo,day));
+  return isoD(d)+' 周'+['一','二','三','四','五','六','日'][wd-1];
+}
+function nextWorkday(s){
+  const p=String(s).split(/[,，\s]+/).filter(Boolean);
+  if(p.length<2)return '参数：起始日期 与 工作日数';
+  const d=dtOf(p[0]);if(!d)return '日期需为 YYYY-MM-DD';
+  let n=Math.round(Number(p[1]));if(!isFinite(n))return '工作日数需为数字';
+  const dir=n>=0?1:-1;n=Math.abs(n);
+  let cur=new Date(d.getTime()),left=n;
+  while(left>0){cur.setUTCDate(cur.getUTCDate()+dir);const wd=cur.getUTCDay();if(wd!==0&&wd!==6)left--}
+  return isoD(cur)+' '+['周日','周一','周二','周三','周四','周五','周六'][cur.getUTCDay()]+'（'+(dir>0?'之后':'之前')+' '+n+' 个工作日）';
+}
+function businessDays(s){
+  const p=String(s).split(/[,，\s]+/).filter(Boolean);
+  if(p.length<2)return '参数：起始日期 与 结束日期';
+  const a=dtOf(p[0]),b=dtOf(p[1]);if(!a||!b)return '日期需为 YYYY-MM-DD';
+  const lo=a<=b?a:b,hi=a<=b?b:a;let n=0;
+  const cur=new Date(lo.getTime());
+  while(cur<=hi){const wd=cur.getUTCDay();if(wd!==0&&wd!==6)n++;cur.setUTCDate(cur.getUTCDate()+1)}
+  return '区间 '+isoD(lo)+' ~ '+isoD(hi)+'\n工作日 '+n+' 天（周一~周五，含首尾，未扣节假日）';
+}
+function easter(s){
+  const y=Number(String(s).trim());
+  if(!Number.isInteger(y)||y<1583||y>4099)return '请输入 1583–4099 之间的年份';
+  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
+  const mo=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;
+  return y+' 年复活节：'+y+'-'+String(mo).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+}
+function fmtConvert(s){
+  const d=dtOf(s);if(!d)return '日期需为 YYYY-MM-DD';
+  const y=d.getUTCFullYear(),m=String(d.getUTCMonth()+1).padStart(2,'0'),day=String(d.getUTCDate()).padStart(2,'0');
+  return ['YYYY/MM/DD: '+y+'/'+m+'/'+day,'MM-DD-YYYY: '+m+'-'+day+'-'+y,'中文: '+y+'年'+m+'月'+day+'日','紧凑: '+y+m+day,'星期: '+['周日','周一','周二','周三','周四','周五','周六'][d.getUTCDay()]].join('\n');
+}
+function zodiacSign(s){
+  const d=dtOf(s);if(!d)return '日期需为 YYYY-MM-DD';
+  const y=d.getUTCFullYear(),m=d.getUTCMonth()+1,day=d.getUTCDate();
+  const animals=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
+  const animal=animals[((y-4)%12+12)%12];
+  const signs=[[1,20,'水瓶座'],[2,19,'双鱼座'],[3,21,'白羊座'],[4,20,'金牛座'],[5,21,'双子座'],[6,22,'巨蟹座'],[7,23,'狮子座'],[8,23,'处女座'],[9,23,'天秤座'],[10,24,'天蝎座'],[11,23,'射手座'],[12,22,'摩羯座']];
+  let sign='摩羯座';
+  for(const [mm,dd,name] of signs){if(m>mm||(m===mm&&day>=dd))sign=name}
+  return '生肖 '+animal+'\n星座 '+sign;
+}
+
+const GEN={ ts2iso:ts2iso,date2ts:date2ts,daysbetween:daysBetween,adddays:addDays,weekno:weekNo,weekday:weekday,age:age,countdown:countdown,workdays:workdays,duration:duration,tz:tz,monthdays:monthdays,weeksbetween:weeksBetween,monthadd:monthAdd,quarterly:quarterly,leapyear:leapYear,nthweekday:nthWeekday,nextworkday:nextWorkday,businessdays:businessDays,easter:easter,fmtconvert:fmtConvert,zodiacsign:zodiacSign };
 const $=s=>document.querySelector(s);
-const UITOOLS={"ts2iso": {"fields": [{"id": "v", "type": "text", "label": "时间戳 / 日期时间", "default": "now", "presets": [{"t": "现在", "v": "now"}, {"t": "当前秒", "v": "nowts"}, {"t": "当前毫秒", "v": "nowms"}]}], "combine": "{v}", "auto": true}, "date2ts": {"fields": [{"id": "v", "type": "datetime", "label": "日期时间", "default": "now", "presets": [{"t": "现在", "v": "now"}]}], "combine": "{v}", "auto": true}, "daysbetween": {"fields": [{"id": "a", "type": "date", "label": "起始日期", "default": "today"}, {"id": "b", "type": "date", "label": "结束日期", "default": "today+30"}], "combine": "{a},{b}", "auto": true}, "adddays": {"fields": [{"id": "d", "type": "date", "label": "基准日期", "default": "today"}, {"id": "n", "type": "number", "label": "加减天数", "default": "30", "step": 1, "presets": [{"t": "+7", "v": "7"}, {"t": "+30", "v": "30"}, {"t": "-7", "v": "-7"}, {"t": "+90", "v": "90"}]}], "combine": "{d} {n:sign}", "auto": true}, "weekno": {"fields": [{"id": "d", "type": "date", "label": "日期", "default": "today", "presets": [{"t": "今天", "v": "nowdate"}]}], "combine": "{d}", "auto": true}, "weekday": {"fields": [{"id": "d", "type": "date", "label": "日期", "default": "today", "presets": [{"t": "今天", "v": "nowdate"}]}], "combine": "{d}", "auto": true}, "age": {"fields": [{"id": "d", "type": "date", "label": "出生日期", "default": "1990-01-01"}], "combine": "{d}", "auto": true}, "countdown": {"fields": [{"id": "d", "type": "date", "label": "目标日期", "default": "today+30", "presets": [{"t": "今天", "v": "nowdate"}]}], "combine": "{d}", "auto": true}, "workdays": {"fields": [{"id": "m", "type": "month", "label": "月份", "default": "thismonth"}], "combine": "{m}", "auto": true}, "duration": {"fields": [{"id": "s", "type": "number", "label": "秒数", "default": "3725", "step": 1, "min": 0, "presets": [{"t": "1 分钟", "v": "60"}, {"t": "10 分钟", "v": "600"}, {"t": "1 小时", "v": "3600"}, {"t": "1 天", "v": "86400"}]}], "combine": "{s}", "auto": true}, "tz": {"fields": [{"id": "dt", "type": "datetime", "label": "源日期时间", "default": "now", "presets": [{"t": "现在", "v": "now"}]}, {"id": "src", "type": "select", "label": "源时区", "default": "+8", "options": [{"v": "-8", "t": "UTC-8 洛杉矶"}, {"v": "-5", "t": "UTC-5 纽约"}, {"v": "+0", "t": "UTC+0 伦敦"}, {"v": "+1", "t": "UTC+1 巴黎"}, {"v": "+8", "t": "UTC+8 北京"}, {"v": "+9", "t": "UTC+9 东京"}, {"v": "+10", "t": "UTC+10 悉尼"}]}, {"id": "dst", "type": "select", "label": "目标时区", "default": "-5", "options": [{"v": "-8", "t": "UTC-8 洛杉矶"}, {"v": "-5", "t": "UTC-5 纽约"}, {"v": "+0", "t": "UTC+0 伦敦"}, {"v": "+1", "t": "UTC+1 巴黎"}, {"v": "+8", "t": "UTC+8 北京"}, {"v": "+9", "t": "UTC+9 东京"}, {"v": "+10", "t": "UTC+10 悉尼"}]}], "combine": "{dt:space}, {src}, {dst}", "auto": true}, "monthdays": {"fields": [{"id": "m", "type": "month", "label": "月份", "default": "thismonth"}], "combine": "{m}", "auto": true}};
+const UITOOLS={"ts2iso": {"fields": [{"id": "v", "type": "text", "label": "时间戳 / 日期时间", "default": "now", "presets": [{"t": "现在", "v": "now"}, {"t": "当前秒", "v": "nowts"}, {"t": "当前毫秒", "v": "nowms"}]}], "combine": "{v}", "auto": true}, "date2ts": {"fields": [{"id": "v", "type": "datetime", "label": "日期时间", "default": "now", "presets": [{"t": "现在", "v": "now"}]}], "combine": "{v}", "auto": true}, "daysbetween": {"fields": [{"id": "a", "type": "date", "label": "起始日期", "default": "today"}, {"id": "b", "type": "date", "label": "结束日期", "default": "today+30"}], "combine": "{a},{b}", "auto": true}, "adddays": {"fields": [{"id": "d", "type": "date", "label": "基准日期", "default": "today"}, {"id": "n", "type": "number", "label": "加减天数", "default": "30", "step": 1, "presets": [{"t": "+7", "v": "7"}, {"t": "+30", "v": "30"}, {"t": "-7", "v": "-7"}, {"t": "+90", "v": "90"}]}], "combine": "{d} {n:sign}", "auto": true}, "weekno": {"fields": [{"id": "d", "type": "date", "label": "日期", "default": "today", "presets": [{"t": "今天", "v": "nowdate"}]}], "combine": "{d}", "auto": true}, "weekday": {"fields": [{"id": "d", "type": "date", "label": "日期", "default": "today", "presets": [{"t": "今天", "v": "nowdate"}]}], "combine": "{d}", "auto": true}, "age": {"fields": [{"id": "d", "type": "date", "label": "出生日期", "default": "1990-01-01"}], "combine": "{d}", "auto": true}, "countdown": {"fields": [{"id": "d", "type": "date", "label": "目标日期", "default": "today+30", "presets": [{"t": "今天", "v": "nowdate"}]}], "combine": "{d}", "auto": true}, "workdays": {"fields": [{"id": "m", "type": "month", "label": "月份", "default": "thismonth"}], "combine": "{m}", "auto": true}, "duration": {"fields": [{"id": "s", "type": "number", "label": "秒数", "default": "3725", "step": 1, "min": 0, "presets": [{"t": "1 分钟", "v": "60"}, {"t": "10 分钟", "v": "600"}, {"t": "1 小时", "v": "3600"}, {"t": "1 天", "v": "86400"}]}], "combine": "{s}", "auto": true}, "tz": {"fields": [{"id": "dt", "type": "datetime", "label": "源日期时间", "default": "now", "presets": [{"t": "现在", "v": "now"}]}, {"id": "src", "type": "select", "label": "源时区", "default": "+8", "options": [{"v": "-8", "t": "UTC-8 洛杉矶"}, {"v": "-5", "t": "UTC-5 纽约"}, {"v": "+0", "t": "UTC+0 伦敦"}, {"v": "+1", "t": "UTC+1 巴黎"}, {"v": "+8", "t": "UTC+8 北京"}, {"v": "+9", "t": "UTC+9 东京"}, {"v": "+10", "t": "UTC+10 悉尼"}]}, {"id": "dst", "type": "select", "label": "目标时区", "default": "-5", "options": [{"v": "-8", "t": "UTC-8 洛杉矶"}, {"v": "-5", "t": "UTC-5 纽约"}, {"v": "+0", "t": "UTC+0 伦敦"}, {"v": "+1", "t": "UTC+1 巴黎"}, {"v": "+8", "t": "UTC+8 北京"}, {"v": "+9", "t": "UTC+9 东京"}, {"v": "+10", "t": "UTC+10 悉尼"}]}], "combine": "{dt:space}, {src}, {dst}", "auto": true}, "monthdays": {"fields": [{"id": "m", "type": "month", "label": "月份", "default": "thismonth"}], "combine": "{m}", "auto": true}, "weeksbetween": {"fields": [{"id": "a", "type": "date", "label": "起始日期", "default": "today"}, {"id": "b", "type": "date", "label": "结束日期", "default": "today+30"}], "combine": "{a},{b}", "auto": true}, "monthadd": {"fields": [{"id": "d", "type": "date", "label": "基准日期", "default": "today", "presets": [{"t": "今天", "v": "nowdate"}]}, {"id": "n", "type": "number", "label": "加/减月数", "default": "1", "step": 1, "presets": [{"t": "+1", "v": "1"}, {"t": "+3", "v": "3"}, {"t": "+6", "v": "6"}, {"t": "-1", "v": "-1"}, {"t": "+12", "v": "12"}]}], "combine": "{d} {n:sign}", "auto": true}, "quarterly": {"fields": [{"id": "d", "type": "date", "label": "日期", "default": "today", "presets": [{"t": "今天", "v": "nowdate"}]}], "combine": "{d}", "auto": true}, "leapyear": {"fields": [{"id": "y", "type": "number", "label": "年份", "default": "2026", "step": 1, "min": 1, "max": 9999}], "combine": "{y}", "auto": true}, "nthweekday": {"fields": [{"id": "m", "type": "month", "label": "年月", "default": "thismonth"}, {"id": "n", "type": "number", "label": "第几个", "default": "1", "step": 1, "min": 1, "max": 5}, {"id": "wd", "type": "select", "label": "周几", "default": "1", "options": [{"v": "1", "t": "周一"}, {"v": "2", "t": "周二"}, {"v": "3", "t": "周三"}, {"v": "4", "t": "周四"}, {"v": "5", "t": "周五"}, {"v": "6", "t": "周六"}, {"v": "7", "t": "周日"}]}], "combine": "{m}, {n}, {wd}", "auto": true}, "nextworkday": {"fields": [{"id": "d", "type": "date", "label": "起始日期", "default": "today", "presets": [{"t": "今天", "v": "nowdate"}]}, {"id": "n", "type": "number", "label": "工作日数", "default": "5", "step": 1, "presets": [{"t": "+1", "v": "1"}, {"t": "+3", "v": "3"}, {"t": "+5", "v": "5"}, {"t": "+10", "v": "10"}]}], "combine": "{d} {n}", "auto": true}, "businessdays": {"fields": [{"id": "a", "type": "date", "label": "起始日期", "default": "today"}, {"id": "b", "type": "date", "label": "结束日期", "default": "today+30"}], "combine": "{a},{b}", "auto": true}, "easter": {"fields": [{"id": "y", "type": "number", "label": "年份", "default": "2026", "step": 1, "min": 1583, "max": 4099}], "combine": "{y}", "auto": true}, "fmtconvert": {"fields": [{"id": "d", "type": "date", "label": "日期", "default": "today", "presets": [{"t": "今天", "v": "nowdate"}]}], "combine": "{d}", "auto": true}, "zodiacsign": {"fields": [{"id": "d", "type": "date", "label": "出生日期", "default": "1990-05-20"}], "combine": "{d}", "auto": true}};
 
 function pad2(n){return String(n).padStart(2,'0')}
 function localDt(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes())}
