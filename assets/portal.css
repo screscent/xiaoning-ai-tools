@@ -1,0 +1,16 @@
+/* R1526 门户与分类页统一增强（仅 ai/utility/agent 与 categories/*.html 引用） */
+.hero{background:radial-gradient(900px 240px at 10% -20%,rgba(47,107,255,.18),transparent 60%),linear-gradient(135deg,#f7f9ff,#eef3ff 55%,#f5f0ff);border:1px solid #e3e9f7;border-radius:16px;padding:20px 24px;margin:12px 0 16px}
+.hero h1{margin:0 0 6px;font-size:30px}
+.hero .lede{color:#3a4666;margin:0}
+h2{position:relative;padding-left:14px}
+h2:before{content:"";position:absolute;left:0;top:7px;bottom:5px;width:4px;border-radius:3px;background:linear-gradient(180deg,#2f6bff,#7aa2ff)}
+.hook{background:radial-gradient(700px 160px at 8% -30%,rgba(47,107,255,.16),transparent 60%),linear-gradient(135deg,#f7f9ff,#eef3ff 55%,#f5f0ff);border:1px solid #e3e9f7;border-radius:14px;padding:14px 18px;color:#2b3a66}
+.cards li a{border-radius:12px;transition:box-shadow .15s,border-color .15s}
+.cards li a:hover{border-color:#2f6bff;box-shadow:0 8px 20px rgba(47,107,255,.10)}
+.cards em{font-weight:600}
+.pt-filter{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
+#ptq{flex:1;min-width:220px;max-width:520px;height:46px;border:1px solid #d9dde3;border-radius:10px;padding:0 14px;font-size:15px;background:#fff}
+#ptq:focus{outline:none;border-color:#2f6bff;box-shadow:0 0 0 3px rgba(47,107,255,.14)}
+#ptc{font-size:13px;color:#6b6b70;white-space:nowrap}
+.cards li.pt-hide{display:none}
+@media(max-width:640px){.hero{padding:18px;margin-top:8px}.hero h1{font-size:24px}#ptq{height:44px}}
