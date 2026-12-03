@@ -34,7 +34,7 @@ footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 <nav class="tabs" id="tabs"></nav>
 <main><section id="home" class="cardgrid"></section>
 <section id="tool" class="panel" hidden><h2 id="tname">—</h2><div class="hint" id="thint"></div>
-<div class="cols"><div><textarea id="inp" spellcheck="false"></textarea>
+<div class="cols"><div><div id="xnParams" class="xn-params"></div><textarea id="inp" spellcheck="false"></textarea>
 <div class="row"><button id="run" class="primary">转换</button><button id="copy">复制输出</button><button id="pick">导入文件</button><input type="file" id="file" accept=".txt,.csv,.tsv,.json,.md,.markdown,.xml,.yaml,.yml,.ini,.log,.sql,.html,.css,.js,.ts,.py,.sh,.conf,.env" hidden><span class="hint" id="fname"></span></div>
 <div class="err" id="err"></div></div><div><pre id="out"></pre></div></div></section>
 <div id="empty" class="hint" hidden>没有匹配的工具，换个关键词</div></main>
@@ -6733,6 +6733,10 @@ nav.tabs a{min-height:40px;display:inline-flex;align-items:center}
 button{cursor:pointer;border:1px solid #d9dde3;background:#fff;border-radius:9px;padding:8px 14px;font-size:13px;min-height:44px}
 button.primary{background:linear-gradient(135deg,#4f46e5,#4338ca);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(67,56,202,.25)}
 #tool textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.7;background:#f8fafc;color:#0f172a;height:150px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.xn-params{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:4px 0 8px}
+.xn-fld{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#475569;font-weight:600}
+.xn-fld input,.xn-fld select{height:44px;border:1px solid #cbd5e1;border-radius:9px;padding:0 10px;font-size:14px;background:#fff;color:#0f172a;min-width:120px;font-family:inherit}
+.xn-fld input:focus,.xn-fld select:focus{outline:2px solid #4338ca33;border-color:#4338ca}
 .xn-clean-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:8px;max-width:1180px;margin:0 auto;padding:8px 14px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid #e5e7eb;box-shadow:0 -6px 20px rgba(15,23,42,.08)}
 .xn-clean-bar select{flex:1;min-width:0;height:44px;border:1px solid #d9dde3;border-radius:10px;padding:0 10px;font-size:14px;background:#fff;color:#1f2329}
 .xn-clean-bar button{width:44px;min-width:44px;height:44px;padding:0;font-size:20px;line-height:1;color:#4338ca}
@@ -6746,8 +6750,73 @@ body{padding-bottom:78px}
   var INP=document.getElementById('inp');if(!INP)return;
   var RUN=document.getElementById('run');
   var KEY=function(){return (location.hash||'').replace(/^#\//,'');};
-  var S={ing:'面粉,2',oven:'180C',chore:'2026-01-01,7,5',vol:'40,30,20',dil:'5,0.05,500',food:'米饭 200\n鸡蛋 50',sleep:'07:00',water:'60',caffeine:'200,6',bill:'1000 5 0.6 30',alcohol:'70 3',pet:'猫,3',ac:'20,2.8',sugar:'500,10.6',volweight:'40,30,20,3',coin:'87.6',tipsplit:'480,4,10',paint:'5,4,3,2',rice:'150',box:'2'};
-  function fill(){var k=KEY(),v=S[k]||'';INP.value=v;INP.placeholder=v||'按提示输入';if(RUN)RUN.click();}
+  var F={
+    ing:[["name","食材","select",["面粉","糖","米","水","牛奶","油","蜂蜜","盐","可可粉","燕麦"]],["n","数量","number","2"],["unit","单位","select",["杯","g","ml"]]],
+    oven:[["n","温度","number","180"],["unit","单位","select",["C","F"]]],
+    chore:[["d","起始日","date","2026-01-01"],["step","间隔天数","number","7"],["times","次数","number","5"]],
+    vol:[["l","长 cm","number","40"],["w","宽 cm","number","30"],["h","高 cm","number","20"]],
+    dil:[["c0","原液浓度 %","number","5"],["c1","目标浓度 %","number","0.05"],["v","目标体积 ml","number","500"]],
+    sleep:[["t","起床时间","time","07:00"]],
+    water:[["kg","体重 kg","number","60"]],
+    caffeine:[["mg","摄入 mg","number","200"],["h","经过小时","number","6"]],
+    bill:[["w","功率 W","number","1000"],["h","每日小时","number","5"],["p","电价 元/度","number","0.6"],["d","天数","number","30"]],
+    alcohol:[["kg","体重 kg","number","70"],["cups","标准杯","number","3"]],
+    pet:[["kind","种类","select",["猫","狗","大型犬","小型犬"]],["age","年龄","number","3"]],
+    ac:[["area","面积 ㎡","number","20"],["h","层高 m","number","2.8"]],
+    sugar:[["ml","毫升","number","500"],["per","每100ml糖g","number","10.6"]],
+    volweight:[["l","长 cm","number","40"],["w","宽 cm","number","30"],["h","高 cm","number","20"],["real","实重 kg","number","3"]],
+    coin:[["amount","金额 元","number","87.6"]],
+    tipsplit:[["total","总额","number","480"],["n","人数","number","4"],["tip","小费 %","number","10"],["disc","折扣 %","number","0"]],
+    paint:[["L","长 m","number","5"],["W","宽 m","number","4"],["H","高 m","number","3"],["coats","遍数","number","2"]],
+    rice:[["n","数量","number","150"],["unit","单位","select",["g","碗","杯"]]],
+    box:[["rooms","居室数","number","2"],["factor","人均系数","number","1"]]
+  };
+  var C={
+    ing:function(v){return v.name+','+v.n+(v.unit?' '+v.unit:'');},
+    oven:function(v){return v.n+v.unit;},
+    chore:function(v){return v.d+','+v.step+','+v.times;},
+    vol:function(v){return v.l+','+v.w+','+v.h;},
+    dil:function(v){return v.c0+','+v.c1+','+v.v;},
+    sleep:function(v){return v.t;},
+    water:function(v){return v.kg;},
+    caffeine:function(v){return v.mg+','+v.h;},
+    bill:function(v){return v.w+' '+v.h+' '+v.p+' '+v.d;},
+    alcohol:function(v){return v.kg+' '+v.cups;},
+    pet:function(v){return v.kind+','+v.age;},
+    ac:function(v){return v.area+','+v.h;},
+    sugar:function(v){return v.ml+','+v.per;},
+    volweight:function(v){return v.l+','+v.w+','+v.h+','+v.real;},
+    coin:function(v){return v.amount;},
+    tipsplit:function(v){return v.total+','+v.n+','+v.tip+','+v.disc;},
+    paint:function(v){return v.L+','+v.W+','+v.H+','+v.coats;},
+    rice:function(v){return v.n+v.unit;},
+    box:function(v){return v.rooms+','+v.factor;}
+  };
+  var S={food:'米饭 200\n鸡蛋 50'};
+  var P=document.getElementById('xnParams');
+  function vals(){var o={},k=KEY();(F[k]||[]).forEach(function(f){var e=document.getElementById('xp_'+f[0]);o[f[0]]=e?e.value:f[3];});return o;}
+  function compose(){var k=KEY();if(C[k])INP.value=C[k](vals());else INP.value=S[k]||'';}
+  function fill(){
+    var k=KEY();
+    if(P){P.innerHTML='';P.style.display=F[k]?'flex':'none';}
+    (F[k]||[]).forEach(function(f){
+      if(!P)return;
+      var w=document.createElement('label');w.className='xn-fld';
+      var c=document.createElement('span');c.textContent=f[1];w.appendChild(c);
+      var e;
+      if(f[2]==='select'){
+        e=document.createElement('select');
+        f[3].forEach(function(o){var op=document.createElement('option');op.value=o;op.textContent=o;e.appendChild(op);});
+        e.value=f[3][0];
+      }else{
+        e=document.createElement('input');e.type=f[2];e.value=f[3];if(f[2]==='number')e.step='any';
+      }
+      e.id='xp_'+f[0];w.appendChild(e);P.appendChild(w);
+      e.addEventListener('input',function(){compose();if(RUN)RUN.click();});
+      e.addEventListener('change',function(){compose();if(RUN)RUN.click();});
+    });
+    compose();INP.placeholder=INP.value||'按提示输入';if(RUN)RUN.click();
+  }
   var row=RUN?RUN.closest('.row'):null;
   if(row){
     var demo=document.createElement('button');demo.type='button';demo.textContent='填入示例';
