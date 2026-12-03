@@ -40,6 +40,8 @@
 | Component | `--card-hover-border` | `#cfdcff` | 卡片 hover |
 | Component | `--grad-hero` | 三段径向 + 线性渐变 | 主门户头图底色 |
 | Component | `--grad-card` / `--grad-card-ai` / `--grad-card-agent` / `--grad-card-post` | 160deg 白→浅色 | 四类语义卡片底色 |
+| Component | `--grad-hook` / `--grad-example` / `--grad-who` / `--grad-step` | 落地页 4 类渐变 | hook / 案例 / 人群 / 步骤序号 |
+| Component | `--ink-hook` / `--ink-example` / `--line-amber` / `--bg-table` / `--bg-glass` | 落地页语义色 | hook / 案例 / 表格 / 底部条 |
 
 ### 3.2 字体
 
@@ -81,6 +83,8 @@
 | STEP 标签 | 12px 蓝底胶囊，置于章节 h2 前置 | 编号连续（01→05），搜索过滤时随 h2 隐藏 |
 | 数据条 | 3 栏统计，数字 20px + 蓝/青/金语义色 | hover 边框变浅蓝 |
 | 文章条 | 3 卡，min-h 150，日期胶囊金色 | hover 金边 + 上浮 2px |
+| 落地页 CTA | 主按钮 44+ 渐变 + 次按钮 ghost 44+（锚点 `#peers`） | 移动端底部固定条复用主 CTA |
+| 落地页表格/步骤 | io 表圆角 12；步骤卡圆角 12 + 序号 22 方 | 移动端单列 |
 
 ## 5. 布局与栅格
 
