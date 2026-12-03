@@ -1,0 +1,34 @@
+/* R1525 工具落地页统一增强（仅 tools/*.html 引用，不影响其他页面） */
+article>h1{font-size:30px;letter-spacing:.2px}
+article>h1 small{display:inline-block;background:#eef3ff;color:#2f6bff;border-radius:999px;padding:1px 10px;font-size:13px;vertical-align:middle}
+article>.hook{margin:10px 0 16px;background:radial-gradient(700px 160px at 8% -30%,rgba(47,107,255,.18),transparent 60%),linear-gradient(135deg,#f7f9ff,#eef3ff 55%,#f5f0ff);border:1px solid #e3e9f7;border-radius:14px;padding:16px 18px;color:#2b3a66;font-size:16px}
+article h2{position:relative;padding-left:14px}
+article h2:before{content:"";position:absolute;left:0;top:7px;bottom:5px;width:4px;border-radius:3px;background:linear-gradient(180deg,#2f6bff,#7aa2ff)}
+article .who li{background:linear-gradient(135deg,#eef3ff,#f6f0ff);color:#2b3a66;border:1px solid #e3e9f7}
+article table.io{border:1px solid var(--line);border-radius:12px;overflow:hidden;border-collapse:separate;border-spacing:0}
+article table.io th{background:#f5f7fb;border:0;border-bottom:1px solid var(--line);width:120px}
+article table.io td{border:0;border-bottom:1px solid var(--line)}
+article table.io tr:last-child th,article table.io tr:last-child td{border-bottom:0}
+article .example{background:linear-gradient(135deg,#fffdf5,#fff7e8);border:1px solid #f2e3c0;color:#5a4a1f}
+article .steps{list-style:none;padding:0;counter-reset:st;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+article .steps li{counter-increment:st;position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 44px;font-size:14px;color:#3a3a3e}
+article .steps li:before{content:counter(st);position:absolute;left:12px;top:12px;width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#2f6bff,#7aa2ff);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+article .cta .btn{background:linear-gradient(135deg,#2f6bff,#6d95ff);border-radius:10px;padding:12px 22px;box-shadow:0 8px 18px rgba(47,107,255,.22)}
+article .cta .btn:hover{filter:brightness(1.05)}
+article .faq details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;background:#fff}
+article .faq details[open]{border-color:#cfdcff;box-shadow:0 6px 18px rgba(47,107,255,.08)}
+article .faq summary{list-style:none}
+article .faq summary::-webkit-details-marker{display:none}
+article .faq summary:before{content:"＋";color:#2f6bff;font-weight:700;margin-right:8px}
+article .faq details[open] summary:before{content:"－"}
+article .peers li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;border-bottom:1px solid var(--line)}
+article .peers li:hover{border-color:#cfdcff;box-shadow:0 8px 18px rgba(47,107,255,.08)}
+article .peers li a{display:inline-block}
+.landing-bar{display:none}
+@media(max-width:899px){
+ body{padding-bottom:74px}
+ .landing-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-top:1px solid #e3e9f7;padding:8px 14px}
+ .landing-bar .btn{flex:1;margin:0;text-align:center;background:linear-gradient(135deg,#2f6bff,#6d95ff);border-radius:10px;padding:11px 16px;box-shadow:0 6px 16px rgba(47,107,255,.25)}
+ article>h1{font-size:25px}
+ article table.io th{width:96px}
+}
