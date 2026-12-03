@@ -60,6 +60,17 @@
   --grad-hero:radial-gradient(1200px 220px at -10% -60%,rgba(99,102,241,.18),transparent 60%),radial-gradient(900px 200px at 110% -40%,rgba(14,165,233,.16),transparent 60%),linear-gradient(135deg,#eef2ff,#f8fafc 55%,#f0f9ff);
   --grad-page:linear-gradient(180deg,#fbfcff 0,#fff 360px);
   --grad-page-soft:linear-gradient(180deg,#f4f6ff 0,#ffffff 340px);
+
+  /* ===== Component：落地页组件（R1541，仅 landing.css 引用） ===== */
+  --grad-hook:radial-gradient(700px 160px at 8% -30%,rgba(47,107,255,.18),transparent 60%),linear-gradient(135deg,#f7f9ff,#eef3ff 55%,#f5f0ff);
+  --grad-example:linear-gradient(135deg,#fffdf5,#fff7e8);
+  --grad-who:linear-gradient(135deg,#eef3ff,#f6f0ff);
+  --grad-step:linear-gradient(135deg,#2f6bff,#7aa2ff);
+  --ink-hook:#2b3a66;
+  --ink-example:#5a4a1f;
+  --line-amber:#f2e3c0;
+  --bg-table:#f5f7fb;
+  --bg-glass:rgba(255,255,255,.95);
 }
 
 /* ===== 基线：主/次按钮（页面可覆盖，不改变既有 class 语义） ===== */
