@@ -36,7 +36,7 @@ footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 <nav class="tabs" id="tabs"></nav>
 <main><section id="home" class="cardgrid"></section>
 <section id="tool" class="panel" hidden><h2 id="tname">—</h2><div class="hint" id="thint"></div>
-<div class="cols"><div><textarea id="inp" spellcheck="false"></textarea>
+<div class="cols"><div><div id="xnParams" class="xn-params"></div><textarea id="inp" spellcheck="false"></textarea>
 <div class="row"><button id="run" class="primary">转换</button><button id="copy">复制输出</button><button id="pick">导入文件</button><input type="file" id="file" accept=".txt,.csv,.tsv,.json,.md,.markdown,.xml,.yaml,.yml,.ini,.log,.sql,.html,.css,.js,.ts,.py,.sh,.conf,.env" hidden><span class="hint" id="fname"></span></div>
 <div class="err" id="err"></div></div><div><pre id="out"></pre></div></div></section>
 <div id="empty" class="hint" hidden>没有匹配的工具，换个关键词</div></main>
@@ -5065,36 +5065,57 @@ body{padding-bottom:78px}
   var INP=document.getElementById('inp');if(!INP)return;
   var RUN=document.getElementById('run');
   var KEY=function(){return (location.hash||'').replace(/^#\//,'');};
-  var U={
-    press:[['pa','Pa'],['kpa','kPa'],['mpa','MPa'],['bar','bar'],['psi','psi'],['atm','atm'],['mmhg','mmHg'],['kgf_cm2','kgf/cm²']],
-    power:[['w','W'],['kw','kW'],['mw','MW'],['hp','hp'],['ps','PS'],['btu_h','BTU/h'],['kcal_h','kcal/h']],
-    energy:[['j','J'],['kj','kJ'],['cal','cal'],['kcal','kcal'],['wh','Wh'],['kwh','kWh'],['btu','BTU']],
-    torque:[['nm','N·m'],['kgf_m','kgf·m'],['lbf_ft','lbf·ft'],['lbf_in','lbf·in']],
-    flow:[['l_min','L/min'],['l_s','L/s'],['m3_h','m³/h'],['m3_s','m³/s'],['gpm_us','GPM'],['gph_us','GPH']],
-    density:[['kg/m3','kg/m³'],['g/cm3','g/cm³'],['lb/ft3','lb/ft³'],['lb/gal','lb/gal'],['t/m3','t/m³']],
-    viscosity:[['pa.s','Pa·s'],['cp','cP'],['mpa.s','mPa·s'],['p','P'],['poise','poise'],['lbf.s/ft2','lbf·s/ft²']],
-    thermal:[['w','W/(m²·K)'],['kcal','kcal/(h·m²·°C)'],['btu','BTU/(h·ft²·°F)']],
-    speed:[['m/s','m/s'],['km/h','km/h'],['mph','mph'],['kn','kn'],['ft/s','ft/s']],
-    rpm:[['rpm','rpm'],['hz','Hz'],['rad/s','rad/s'],['deg/s','deg/s']],
-    massflow:[['kg/s','kg/s'],['kg/h','kg/h'],['t/h','t/h'],['lb/h','lb/h']]
+  var SPEC={
+    press:{kind:'q',units:[['pa','Pa'],['kpa','kPa'],['mpa','MPa'],['bar','bar'],['psi','psi'],['atm','atm'],['mmhg','mmHg'],['kgf_cm2','kgf/cm²']],def:['101.3','kpa']},
+    power:{kind:'q',units:[['w','W'],['kw','kW'],['mw','MW'],['hp','hp'],['ps','PS'],['btu_h','BTU/h'],['kcal_h','kcal/h']],def:['1.5','kw']},
+    energy:{kind:'q',units:[['j','J'],['kj','kJ'],['cal','cal'],['kcal','kcal'],['wh','Wh'],['kwh','kWh'],['btu','BTU']],def:['100','kcal']},
+    torque:{kind:'q',units:[['nm','N·m'],['kgf_m','kgf·m'],['lbf_ft','lbf·ft'],['lbf_in','lbf·in']],def:['10','nm']},
+    flow:{kind:'q',units:[['l_min','L/min'],['l_s','L/s'],['m3_h','m³/h'],['m3_s','m³/s'],['gpm_us','GPM'],['gph_us','GPH']],def:['60','l_min']},
+    density:{kind:'q',units:[['kg/m3','kg/m³'],['g/cm3','g/cm³'],['lb/ft3','lb/ft³'],['lb/gal','lb/gal'],['t/m3','t/m³']],def:['1000','kg/m3']},
+    viscosity:{kind:'q',units:[['pa.s','Pa·s'],['cp','cP'],['mpa.s','mPa·s'],['p','P'],['poise','poise'],['lbf.s/ft2','lbf·s/ft²']],def:['1','cp']},
+    thermal:{kind:'q',units:[['w','W/(m²·K)'],['kcal','kcal/(h·m²·°C)'],['btu','BTU/(h·ft²·°F)']],def:['1','kcal']},
+    speed:{kind:'q',units:[['m/s','m/s'],['km/h','km/h'],['mph','mph'],['kn','kn'],['ft/s','ft/s']],def:['100','km/h']},
+    rpm:{kind:'q',units:[['rpm','rpm'],['hz','Hz'],['rad/s','rad/s'],['deg/s','deg/s']],def:['3000','rpm']},
+    massflow:{kind:'q',units:[['kg/s','kg/s'],['kg/h','kg/h'],['t/h','t/h'],['lb/h','lb/h']],def:['100','kg/h']},
+    accel:{kind:'q',units:[['m/s2','m/s²'],['g','g'],['ft/s2','ft/s²'],['gal','Gal'],['in/s2','in/s²']],def:['9.80665','m/s2']},
+    kinevis:{kind:'q',units:[['m2/s','m²/s'],['st','St'],['cst','cSt'],['mm2/s','mm²/s'],['ft2/s','ft²/s']],def:['1','cst']},
+    mesh:{kind:'q',units:[['mesh','目'],['mm','mm'],['um','µm']],def:['200','mesh']},
+    tpn:{kind:'n',fields:[['功率 kW','7.5'],['转速 rpm','1450']]},
+    pipeflow:{kind:'n',fields:[['流量 m³/h','36'],['内径 mm','100'],['粘度 cSt（可选）','']]},
+    heatload:{kind:'n',fields:[['流量 kg/s','2'],['比热 kJ/(kg·K)','4.18'],['温差 K','20']]},
+    fanpower:{kind:'n',fields:[['风量 m³/h','10000'],['全压 Pa','500'],['效率 0–1','0.7']]},
+    thermalexp:{kind:'n',fields:[['长度 mm','1000'],['α ×10⁻⁶/°C','12'],['温差 K','50']]},
+    gear:{kind:'n',fields:[['模数 mm','2'],['齿数','30']]},
+    bolttorque:{kind:'n',fields:[['扭矩 N·m','100'],['直径 mm','12'],['K（空=0.2）','']]}
   };
-  var DEF={press:['101.3','kpa'],power:['1.5','kw'],energy:['100','kcal'],torque:['10','nm'],flow:['60','l_min'],density:['1000','kg/m3'],viscosity:['1','cp'],thermal:['1','kcal'],speed:['100','km/h'],rpm:['3000','rpm'],massflow:['100','kg/h']};
-  var P=document.createElement('div');P.id='xnParams';P.className='xn-params';
-  INP.parentNode.insertBefore(P,INP);
+  var P=document.getElementById('xnParams');
+  if(!P){P=document.createElement('div');P.id='xnParams';P.className='xn-params';INP.parentNode.insertBefore(P,INP);}
   function field(l,el){var w=document.createElement('label');w.className='xn-fld';var c=document.createElement('span');c.textContent=l;w.appendChild(c);w.appendChild(el);return w;}
-  var vIn=document.createElement('input');vIn.type='number';vIn.id='xnP_v';vIn.step='any';vIn.value='101.3';
-  var uSel=document.createElement('select');uSel.id='xnP_u';
-  P.appendChild(field('数值',vIn));P.appendChild(field('单位',uSel));
-  function compose(){INP.value=(vIn.value||'')+' '+(uSel.value||'');}
+  var qv=null,qu=null,nums=[];
+  function compose(){
+    if(qv)INP.value=(qv.value||'')+' '+(qu.value||'');
+    else INP.value=nums.map(function(x){return x.value.trim();}).filter(Boolean).join(',');
+  }
   function run(){compose();if(RUN)RUN.click();}
   function build(){
-    var k=KEY(),list=U[k]||U.press,d=DEF[k]||DEF.press;
-    uSel.innerHTML='';
-    list.forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];uSel.appendChild(op);});
-    vIn.value=d[0];uSel.value=d[1];
+    var k=KEY(),sp=SPEC[k]||SPEC.press;
+    P.innerHTML='';qv=null;qu=null;nums=[];
+    if(sp.kind==='q'){
+      qv=document.createElement('input');qv.type='number';qv.step='any';qv.value=sp.def[0];
+      qu=document.createElement('select');
+      sp.units.forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];qu.appendChild(op);});
+      qu.value=sp.def[1];
+      P.appendChild(field('数值',qv));P.appendChild(field('单位',qu));
+      qv.addEventListener('input',run);qu.addEventListener('change',run);
+    }else{
+      sp.fields.forEach(function(f){
+        var el=document.createElement('input');el.type='number';el.step='any';el.value=f[1];
+        el.addEventListener('input',run);nums.push(el);
+        P.appendChild(field(f[0],el));
+      });
+    }
     run();
   }
-  vIn.addEventListener('input',run);uSel.addEventListener('change',run);
   var tabs=[].slice.call(document.querySelectorAll('nav.tabs a[href^="#/"]'));
   var bar=document.createElement('div');bar.id='xn-eu-bar';bar.className='xn-clean-bar';
   var prev=document.createElement('button');prev.type='button';prev.textContent='\u2039';prev.setAttribute('aria-label','上一个工具');
