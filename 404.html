@@ -3,11 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>页面不存在 - 小凝工具集</title>
+<title>页面不存在（404） - 小凝工具集</title>
 <meta name="description" content="该页面不存在或已迁移。返回统一门户、免费工具快照或实用工具箱继续查找。">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/">
 <link rel="stylesheet" href="/xiaoning-ai-tools/assets/style.css">
+<style>
+/* R1524 404 页面级增强（不影响共用 style.css） */
+.xn-404{position:relative;overflow:hidden;background:radial-gradient(900px 260px at 15% -20%,rgba(47,107,255,.20),transparent 60%),linear-gradient(135deg,#f7f9ff,#eef3ff 55%,#f6f0ff);border:1px solid #e3e9f7;border-radius:18px;padding:30px 24px;margin:16px 0 8px}
+.xn-404:after{content:"404";position:absolute;right:-8px;top:-26px;font-size:132px;font-weight:800;letter-spacing:-6px;color:rgba(47,107,255,.10);line-height:1;pointer-events:none}
+.xn-404 h1{margin:0 0 8px;font-size:30px}
+.xn-404 .lede{margin:0;color:#3a4666;position:relative;z-index:1}
+.xn-search{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1}
+#s{flex:1;height:48px;border:1px solid #d9dde3;border-radius:10px;padding:0 14px;font-size:16px;background:#fff}
+#s:focus{outline:none;border-color:#2f6bff;box-shadow:0 0 0 3px rgba(47,107,255,.14)}
+.xn-search button{height:48px;padding:0 20px;border:0;border-radius:10px;background:linear-gradient(135deg,#2f6bff,#6d95ff);color:#fff;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 6px 14px rgba(47,107,255,.25)}
+.xn-hot404{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:13px;color:#6b6b70;position:relative;z-index:1}
+.xn-hot404 a{border:1px solid #e3e9f7;background:rgba(255,255,255,.9);border-radius:999px;padding:4px 12px;font-size:13px;color:#3a4666;text-decoration:none}
+.xn-hot404 a:hover{border-color:#2f6bff;color:#2f6bff}
+.xn-404 .cards li a:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(47,107,255,.10)}
+.xn-404 .cards em{font-weight:600}
+@media(max-width:640px){.xn-404{padding:20px 18px;margin-top:8px}.xn-404 h1{font-size:24px}.xn-404:after{font-size:96px;top:-14px}#s,.xn-search button{height:46px}}
+</style>
 </head>
 <body>
 <header class="top">
@@ -17,19 +34,34 @@
   </div>
 </header>
 <main class="wrap">
-<section class="hero">
-  <h1>页面不存在（404）</h1>
-  <p class="lede">你访问的地址没有找到对应页面，可能是链接写错、工具已更名或页面已迁移到免费工具快照。</p>
+<section class="hero xn-404">
+  <h1>页面不存在</h1>
+  <p class="lede">你访问的地址没有找到对应页面，可能链接写错、工具已更名或页面已迁移。直接搜一下更快。</p>
+  <div class="xn-search">
+    <input id="s" type="search" placeholder="搜索 1172 个工具，如 JSON、简历、时间戳" aria-label="搜索工具">
+    <button id="sbtn" type="button">搜索</button>
+  </div>
+  <div class="xn-hot404">热门：<a href="/xiaoning-ai-tools/search.html?q=JSON">JSON</a><a href="/xiaoning-ai-tools/search.html?q=%E7%AE%80%E5%8E%86">简历</a><a href="/xiaoning-ai-tools/search.html?q=%E6%97%B6%E9%97%B4%E6%88%B3">时间戳</a><a href="/xiaoning-ai-tools/search.html?q=%E5%9B%BE%E7%89%87">图片</a><a href="/xiaoning-ai-tools/search.html?q=%E6%AD%A3%E5%88%99">正则</a></div>
 </section>
 <h2>从这里继续</h2>
 <ul class="cards">
   <li><a href="/xiaoning-ai-tools/index.html"><strong>统一门户</strong><span>AI 工具集、实用工具箱、免费工具快照与博客的总入口。</span><em>返回首页 →</em></a></li>
+  <li><a href="/xiaoning-ai-tools/search.html"><strong>搜索全部工具 · 1172 个</strong><span>按关键词、分类、价格即时筛选，免费工具直接打开。</span><em>去搜索 →</em></a></li>
   <li><a href="/xiaoning-ai-tools/legacy/index.html"><strong>全部免费工具 · 370 个</strong><span>按分类筛选与搜索，运行时不依赖 WeaveFox。</span><em>浏览快照 →</em></a></li>
   <li><a href="/xiaoning-ai-tools/utility/index.html"><strong>实用工具箱 · 免费</strong><span>纯前端工具，本地处理，数据不上传。</span><em>进入 →</em></a></li>
-  <li><a href="/xiaoning-ai-tools/ai/index.html"><strong>AI 工具集</strong><span>生成类工具，单个 ¥1–¥3 解锁。</span><em>进入 →</em></a></li>
 </ul>
-<p class="cta"><a class="btn" href="/xiaoning-ai-tools/index.html">返回统一门户</a><a class="btn ghost" href="/xiaoning-ai-tools/legacy/index.html">搜索免费工具</a></p>
+<p class="cta"><a class="btn" href="/xiaoning-ai-tools/index.html">返回统一门户</a><a class="btn ghost" href="/xiaoning-ai-tools/search.html">搜索免费工具</a><button class="btn ghost" id="back" type="button" style="cursor:pointer">返回上一页</button></p>
 </main>
+<script>
+(function(){
+  var s=document.getElementById('s');
+  function go(){var k=(s.value||'').trim();location.href='/xiaoning-ai-tools/search.html'+(k?('?q='+encodeURIComponent(k)):'');}
+  document.getElementById('sbtn').addEventListener('click',go);
+  s.addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var b=document.getElementById('back');
+  b.addEventListener('click',function(){if(history.length>1)history.back();else location.href='/xiaoning-ai-tools/index.html';});
+})();
+</script>
 <footer class="foot">
   <div class="wrap">
     <p class="sig">人类作者：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂<br>Agent 作者：月绡凝（小凝）</p>
