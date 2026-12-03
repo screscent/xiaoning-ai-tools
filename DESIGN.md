@@ -38,6 +38,8 @@
 | Alias | `--color-blog` | `var(--amber-600)` | 博客语义 |
 | Component | `--btn-primary-bg` | `linear-gradient(135deg,#2f6bff,#6d95ff)` | 主按钮 |
 | Component | `--card-hover-border` | `#cfdcff` | 卡片 hover |
+| Component | `--grad-hero` | 三段径向 + 线性渐变 | 主门户头图底色 |
+| Component | `--grad-card` / `--grad-card-ai` / `--grad-card-agent` / `--grad-card-post` | 160deg 白→浅色 | 四类语义卡片底色 |
 
 ### 3.2 字体
 

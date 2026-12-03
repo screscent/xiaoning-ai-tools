@@ -1,0 +1,84 @@
+/* xn-ds.css — 小凝设计系统 v2（R1539）
+   定位：Design Token 三层（Global → Alias → Component）+ 通用组件基线。
+   约束：本文件只提供 token 与低特异性基线；页面级视觉仍由各页样式隔离。
+   接入：<link rel="stylesheet" href="assets/xn-ds.css"> 置于 style.css 之后。 */
+
+:root{
+  /* ===== Global：色彩 ===== */
+  --blue-600:#2f6bff; --blue-700:#1d4ed8; --blue-500:#6d95ff; --blue-300:#c7d2fe; --blue-200:#cfdcff; --blue-100:#eef3ff; --blue-050:#f7f9ff;
+  --indigo-600:#4338ca; --indigo-500:#6366f1; --indigo-900:#312e81; --indigo-100:#eef2ff; --indigo-050:#f4f1ff;
+  --teal-600:#0ea5a3; --teal-500:#0ea5e9; --teal-700:#0b7a6d; --teal-200:#d7f2ea; --teal-100:#e6f7f3; --teal-050:#f0fbf7;
+  --amber-600:#c8921a; --amber-500:#f0c46a; --amber-700:#a8721a; --amber-100:#fff6e0; --amber-050:#fffdf7;
+  --ink-900:#1c1c1e; --ink-800:#2b2b2f; --ink-750:#1f2329; --ink-700:#3a3a3e; --ink-650:#374151; --ink-600:#4a4a4f; --ink-550:#3a4666; --ink-500:#6b6b70;
+  --line-200:#e6e6ea; --line-150:#e3e9f7; --line-120:#e4e8f5; --line-100:#e0e4f0; --line-075:#ececf5; --line-050:#d9dde3;
+  --bg-white:#ffffff; --bg-050:#fafafa; --bg-soft:#f7f9ff; --bg-page-a:#fbfcff; --bg-page-b:#f8fafc;
+  --focus-soft:rgba(67,56,202,.2);
+
+  /* ===== Global：字号阶梯（12/13/14/16/18/20/24/28/32） ===== */
+  --text-xs:12px; --text-sm:13px; --text-md:14px; --text-base:16px; --text-lg:18px;
+  --text-xl:20px; --text-2xl:24px; --text-3xl:28px; --text-4xl:32px;
+
+  /* ===== Global：间距（8pt 基准） ===== */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:40px;
+
+  /* ===== Global：圆角 ===== */
+  --radius-xs:4px; --radius-sm:8px; --radius-md:10px; --radius-lg:12px; --radius-xl:14px; --radius-panel:16px; --radius-pill:999px;
+
+  /* ===== Global：阴影 ===== */
+  --shadow-sm:0 1px 2px rgba(28,28,30,.04);
+  --shadow-md:0 8px 20px rgba(47,107,255,.12);
+  --shadow-lg:0 10px 24px rgba(47,107,255,.16);
+  --shadow-card:0 8px 22px rgba(67,56,202,.10);
+  --shadow-teal:0 10px 24px rgba(14,165,163,.12);
+  --shadow-amber:0 10px 22px rgba(240,196,106,.18);
+  --shadow-header:0 1px 0 #ececf5;
+  --shadow-btn:0 6px 16px rgba(47,107,255,.22);
+  --shadow-fab:0 8px 20px rgba(47,107,255,.18);
+
+  /* ===== Global：动效 ===== */
+  --dur-1:120ms; --dur-2:150ms; --dur-3:180ms; --dur-4:200ms; --dur-5:220ms;
+  --ease: cubic-bezier(.4,0,.2,1);
+
+  /* ===== Alias：语义 ===== */
+  --color-action:var(--blue-600);
+  --color-link:var(--blue-700);
+  --color-free:var(--teal-600);
+  --color-blog:var(--amber-600);
+  --color-text:var(--ink-900);
+  --color-muted:var(--ink-500);
+  --color-border:var(--line-200);
+
+  /* ===== Component：组件级（页面按需引用，禁止页面自造同类 token） ===== */
+  --btn-primary-bg:linear-gradient(135deg,#2f6bff,#6d95ff);
+  --btn-primary-shadow:var(--shadow-btn);
+  --card-hover-border:var(--blue-200);
+  --grad-accent:linear-gradient(135deg,#6366f1,#0ea5e9);
+  --grad-card:linear-gradient(160deg,#fff,#f7f9ff);
+  --grad-card-ai:linear-gradient(160deg,#fff,#f4f1ff);
+  --grad-card-agent:linear-gradient(160deg,#fff,#f0fbf7);
+  --grad-card-post:linear-gradient(160deg,#fff,#fffdf7);
+  --grad-hero:radial-gradient(1200px 220px at -10% -60%,rgba(99,102,241,.18),transparent 60%),radial-gradient(900px 200px at 110% -40%,rgba(14,165,233,.16),transparent 60%),linear-gradient(135deg,#eef2ff,#f8fafc 55%,#f0f9ff);
+  --grad-page:linear-gradient(180deg,#fbfcff 0,#fff 360px);
+  --grad-page-soft:linear-gradient(180deg,#f4f6ff 0,#ffffff 340px);
+}
+
+/* ===== 基线：主/次按钮（页面可覆盖，不改变既有 class 语义） ===== */
+main .btn{
+  min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:var(--radius-md);background:var(--btn-primary-bg);
+  box-shadow:var(--btn-primary-shadow);border:0;color:var(--bg-white);
+}
+main .btn.ghost{background:var(--bg-white);border:1px solid var(--card-hover-border);color:var(--blue-600);box-shadow:none}
+main .btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+main .btn:active{transform:none;box-shadow:none}
+
+/* ===== 基线：焦点可见（2px + offset2，禁止不可见焦点） ===== */
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue-600);outline-offset:2px}
+
+/* ===== 基线：sticky 头部下锚点不被遮挡 ===== */
+[id]{scroll-margin-top:80px}
+
+/* ===== 基线：减少动效偏好降级 ===== */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}

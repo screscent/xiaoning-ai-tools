@@ -18,68 +18,67 @@
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="robots" content="index, follow">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/xn-ds.css">
 <style>
-/* R1521 统一入口首页：渐变 hero / 搜索过滤 / 快捷入口 / 卡片浮起 */
-body{background:linear-gradient(180deg,#f4f6ff 0,#ffffff 340px)}
-.top{box-shadow:0 1px 0 #ececf5}
-.hero{background:radial-gradient(1200px 220px at -10% -60%,rgba(99,102,241,.18),transparent 60%),radial-gradient(900px 200px at 110% -40%,rgba(14,165,233,.16),transparent 60%),linear-gradient(135deg,#eef2ff,#f8fafc 55%,#f0f9ff);border:1px solid #e4e8f5;border-radius:18px;padding:26px 24px 18px;margin-top:18px}
-.hero h1{font-size:30px;color:#312e81;margin:0 0 8px;letter-spacing:.4px}
-.hero h1:before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,#6366f1,#0ea5e9);margin-right:10px;vertical-align:middle}
-.hero .lede{margin:6px 0 0}
-.xn-hero-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
-#xnq{flex:1;min-width:220px;height:46px;border:1px solid #d9dde3;border-radius:12px;padding:0 14px;font-size:15px;background:#fff;color:#1f2329}
-#xnq:focus{outline:2px solid #4338ca33;border-color:#4338ca}
-#xnq-cnt{font-size:13px;color:#4338ca;background:#eef2ff;border-radius:999px;padding:5px 11px;white-space:nowrap}
-.xn-quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.xn-quick a{font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid #e0e4f0;background:#fff;color:#374151;text-decoration:none;min-height:38px;display:inline-flex;align-items:center}
-.xn-quick a:hover{border-color:#4338ca;color:#4338ca}
-main h2{padding-left:12px;position:relative}
-main h2:before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:4px;border-radius:2px;background:linear-gradient(180deg,#6366f1,#0ea5e9)}
-.cards li a{transition:box-shadow .18s,transform .18s,border-color .18s;border-radius:12px}
-.cards li a:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(67,56,202,.10);border-color:#c7d2fe}
-.cards em{background:#eef2ff;display:inline-block;padding:3px 9px;border-radius:999px}
+/* R1521 统一入口首页；R1539 设计系统 v2 token 化（颜色/字号/圆角/间距/阴影统一引用 assets/xn-ds.css） */
+body{background:var(--grad-page-soft)}
+.top{box-shadow:var(--shadow-header)}
+.hero{background:var(--grad-hero);border:1px solid var(--line-120);border-radius:var(--radius-panel);padding:var(--space-5) var(--space-5) var(--space-4);margin-top:var(--space-4)}
+.hero h1{font-size:var(--text-4xl);color:var(--indigo-900);margin:0 0 var(--space-2);letter-spacing:.4px}
+.hero h1:before{content:"";display:inline-block;width:12px;height:12px;border-radius:var(--radius-xs);background:var(--grad-accent);margin-right:var(--space-2);vertical-align:middle}
+.hero .lede{margin:var(--space-1) 0 0}
+.xn-hero-tools{display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap;margin-top:var(--space-3)}
+#xnq{flex:1;min-width:220px;height:46px;border:1px solid var(--line-050);border-radius:var(--radius-lg);padding:0 var(--space-3);font-size:var(--text-base);background:var(--bg-white);color:var(--ink-750)}
+#xnq:focus{outline:2px solid var(--focus-soft);border-color:var(--indigo-600)}
+#xnq-cnt{font-size:var(--text-sm);color:var(--indigo-600);background:var(--indigo-100);border-radius:var(--radius-pill);padding:5px 11px;white-space:nowrap}
+.xn-quick{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-top:var(--space-2)}
+.xn-quick a{font-size:var(--text-sm);padding:var(--space-1) var(--space-2);border-radius:var(--radius-pill);border:1px solid var(--line-100);background:var(--bg-white);color:var(--ink-650);text-decoration:none;min-height:38px;display:inline-flex;align-items:center}
+.xn-quick a:hover{border-color:var(--indigo-600);color:var(--indigo-600)}
+main h2{padding-left:var(--space-2);position:relative}
+main h2:before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:var(--space-1);border-radius:var(--radius-xs);background:var(--grad-accent)}
+.cards li a{transition:box-shadow var(--dur-3),transform var(--dur-3),border-color var(--dur-3);border-radius:var(--radius-lg)}
+.cards li a:hover{transform:translateY(-2px);box-shadow:var(--shadow-card);border-color:var(--blue-300)}
+.cards em{background:var(--indigo-100);display:inline-block;padding:3px 9px;border-radius:var(--radius-pill)}
 .xn-hidden{display:none!important}
-.xn-tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 6px}
-.xn-track{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--fg);border:1px solid #e3e9f7;border-radius:14px;padding:16px 18px;background:linear-gradient(160deg,#fff,#f7f9ff);transition:box-shadow .15s,transform .15s,border-color .15s}
-.xn-track:hover{border-color:#2f6bff;box-shadow:0 10px 24px rgba(47,107,255,.12);transform:translateY(-2px)}
-.xn-track b{font-size:26px;line-height:1.1;color:#1c1c1e}
-.xn-track b small{font-size:13px;color:#6b6b70;font-weight:500;margin-left:4px}
-.xn-track span{font-size:14px;color:#3a4666;font-weight:600}
-.xn-track em{font-style:normal;font-size:13px;color:#6b6b70;line-height:1.6}
-.xn-track i{font-style:normal;font-size:13px;color:#2f6bff;font-weight:600;margin-top:2px}
-.xn-track.t-ai{background:linear-gradient(160deg,#fff,#f4f1ff)}
-.xn-track.t-agent{background:linear-gradient(160deg,#fff,#f0fbf7)}
-.xn-more{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px;font-size:13px;color:#6b6b70;align-items:center}
-.xn-more a{color:#2f6bff;text-decoration:none;border:1px solid #cfdcff;background:#f7f9ff;border-radius:999px;padding:3px 12px}
-.xn-more a:hover{border-color:#2f6bff;background:#eef3ff}
-@media(max-width:640px){.hero{padding:20px 16px 14px}.hero h1{font-size:24px}#xnq{min-width:0;width:100%}.xn-tracks{grid-template-columns:1fr}.xn-track b{font-size:22px}}
+.xn-tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2);margin:var(--space-3) 0 var(--space-1)}
+.xn-track{display:flex;flex-direction:column;gap:var(--space-1);text-decoration:none;color:var(--color-text);border:1px solid var(--line-150);border-radius:var(--radius-xl);padding:var(--space-3);background:var(--grad-card);transition:box-shadow var(--dur-2),transform var(--dur-2),border-color var(--dur-2)}
+.xn-track:hover{border-color:var(--blue-600);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.xn-track b{font-size:var(--text-2xl);line-height:1.1;color:var(--ink-900)}
+.xn-track b small{font-size:var(--text-sm);color:var(--ink-500);font-weight:500;margin-left:var(--space-1)}
+.xn-track span{font-size:var(--text-md);color:var(--ink-550);font-weight:600}
+.xn-track em{font-style:normal;font-size:var(--text-sm);color:var(--ink-500);line-height:1.6}
+.xn-track i{font-style:normal;font-size:var(--text-sm);color:var(--blue-600);font-weight:600;margin-top:2px}
+.xn-track.t-ai{background:var(--grad-card-ai)}
+.xn-track.t-agent{background:var(--grad-card-agent)}
+.xn-more{display:flex;gap:var(--space-2);flex-wrap:wrap;margin:var(--space-1) 0 var(--space-1);font-size:var(--text-sm);color:var(--ink-500);align-items:center}
+.xn-more a{color:var(--blue-600);text-decoration:none;border:1px solid var(--blue-200);background:var(--blue-050);border-radius:var(--radius-pill);padding:3px var(--space-2)}
+.xn-more a:hover{border-color:var(--blue-600);background:var(--blue-100)}
+@media(max-width:640px){.hero{padding:var(--space-4) var(--space-3) var(--space-3)}.hero h1{font-size:var(--text-2xl)}#xnq{min-width:0;width:100%}.xn-tracks{grid-template-columns:1fr}.xn-track b{font-size:var(--text-xl)}}
 /* R1533 主门户二次排版 */
-body{background:linear-gradient(180deg,#fbfcff 0,#fff 360px) no-repeat,#fff}
-main h2{margin:40px 0 14px}
-#tool-sets+ul.cards li a{border-top:3px solid #dbe6ff;box-shadow:0 1px 2px rgba(28,28,30,.04)}
-#tool-sets+ul.cards li a:hover{border-top-color:#2f6bff;box-shadow:0 10px 24px rgba(47,107,255,.12);transform:translateY(-2px)}
-#self-tools+ul.cards li a{border-top:3px solid #d7f2ea;box-shadow:0 1px 2px rgba(28,28,30,.04)}
-#self-tools+ul.cards li a:hover{border-top-color:#0ea5a3;box-shadow:0 10px 24px rgba(14,165,163,.12);transform:translateY(-2px)}
-#self-tools+ul.cards em{background:#e6f7f3;color:#0b7a6d}
-main .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:linear-gradient(135deg,#2f6bff,#6d95ff);box-shadow:0 6px 16px rgba(47,107,255,.22);border:0}
-main .btn.ghost{background:#fff;border:1px solid #cfdcff;color:#2f6bff;box-shadow:none}
-main .btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
-.xn-posts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 0}
-.xn-post{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--fg);border:1px solid #e3e9f7;border-radius:12px;padding:14px 16px;background:linear-gradient(160deg,#fff,#fffdf7);transition:box-shadow .15s,transform .15s,border-color .15s}
-.xn-post:hover{border-color:#f0c46a;box-shadow:0 10px 22px rgba(240,196,106,.18);transform:translateY(-2px)}
-.xn-post .d{font-size:12px;color:#a8721a;background:#fff6e0;border-radius:999px;padding:1px 9px;align-self:flex-start}
-.xn-post strong{font-size:14px;line-height:1.5}
-.xn-post em{font-style:normal;font-size:13px;color:#2f6bff;font-weight:600;margin-top:auto}
-.xn-posts-more{margin:12px 0 0}
-#xnTop{position:fixed;right:18px;bottom:18px;z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid #cfdcff;background:#fff;color:#2f6bff;font-size:18px;cursor:pointer;box-shadow:0 8px 20px rgba(47,107,255,.18);opacity:0;pointer-events:none;transition:opacity .2s}
+body{background:var(--grad-page) no-repeat,var(--bg-white)}
+main h2{margin:var(--space-7) 0 var(--space-3)}
+#tool-sets+ul.cards li a{border-top:3px solid var(--blue-200);box-shadow:var(--shadow-sm)}
+#tool-sets+ul.cards li a:hover{border-top-color:var(--blue-600);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+#self-tools+ul.cards li a{border-top:3px solid var(--teal-200);box-shadow:var(--shadow-sm)}
+#self-tools+ul.cards li a:hover{border-top-color:var(--teal-600);box-shadow:var(--shadow-teal);transform:translateY(-2px)}
+#self-tools+ul.cards em{background:var(--teal-100);color:var(--teal-700)}
+/* 主/次按钮基线已下沉至 xn-ds.css（token 驱动） */
+.xn-posts{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2);margin:var(--space-3) 0 0}
+.xn-post{display:flex;flex-direction:column;gap:var(--space-1);text-decoration:none;color:var(--color-text);border:1px solid var(--line-150);border-radius:var(--radius-lg);padding:var(--space-3);background:var(--grad-card-post);transition:box-shadow var(--dur-2),transform var(--dur-2),border-color var(--dur-2)}
+.xn-post:hover{border-color:var(--amber-500);box-shadow:var(--shadow-amber);transform:translateY(-2px)}
+.xn-post .d{font-size:var(--text-xs);color:var(--amber-700);background:var(--amber-100);border-radius:var(--radius-pill);padding:1px var(--space-1);align-self:flex-start}
+.xn-post strong{font-size:var(--text-md);line-height:1.5}
+.xn-post em{font-style:normal;font-size:var(--text-sm);color:var(--blue-600);font-weight:600;margin-top:auto}
+.xn-posts-more{margin:var(--space-2) 0 0}
+#xnTop{position:fixed;right:18px;bottom:18px;z-index:40;width:44px;height:44px;border-radius:var(--radius-pill);border:1px solid var(--blue-200);background:var(--bg-white);color:var(--blue-600);font-size:var(--text-lg);cursor:pointer;box-shadow:var(--shadow-fab);opacity:0;pointer-events:none;transition:opacity var(--dur-4)}
 #xnTop.on{opacity:1;pointer-events:auto}
 /* R1537 按钮体系统一与可达性 */
 .top nav a{display:inline-flex;align-items:center;min-height:40px}
-.xn-quick a{min-height:44px;padding:10px 14px}
-.xn-more a{min-height:40px;padding:7px 14px;display:inline-flex;align-items:center;color:#1d4ed8}
+.xn-quick a{min-height:44px;padding:var(--space-1) var(--space-2)}
+.xn-more a{min-height:40px;padding:var(--space-1) var(--space-2);display:inline-flex;align-items:center;color:var(--blue-700)}
 .xn-quick a:active,.xn-more a:active,.xn-track:active,.xn-post:active,main .btn:active{transform:translateY(0);box-shadow:none}
-a:focus,button:focus{outline:2px solid #2f6bff;outline-offset:2px}
-@media(max-width:640px){.xn-posts{grid-template-columns:1fr}main h2{margin:34px 0 12px}.top nav a{min-height:44px;padding:4px 0}}
+a:focus,button:focus{outline:2px solid var(--blue-600);outline-offset:2px}
+@media(max-width:640px){.xn-posts{grid-template-columns:1fr}main h2{margin:var(--space-6) 0 var(--space-2)}.top nav a{min-height:44px;padding:var(--space-1) 0}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "小凝 AI 工具集", "url": "https://screscent.github.io/xiaoning-ai-tools/", "inLanguage": "zh-CN", "description": "统一入口：AI 工具集、免费实用工具箱与博客。"}</script>
 </head>
