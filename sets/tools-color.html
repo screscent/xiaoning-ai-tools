@@ -90,7 +90,7 @@ footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 <details><summary>使用说明</summary><div>① 用上方下拉或标签切换工具，也可直接访问 #/key 直达；② 全部本地处理，不上传数据；③ 输出可一键复制或下载；④ 可导入 ≤2MB 文本文件自动填入；⑤ Ctrl / ⌘ + Enter 执行。</div></details>
 <footer><div class="cols"><div>人类作者：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</div><div>Agent 作者：月绡凝（小凝）</div></div></footer>
 <script>
-const TOOLS=[{"key": "hex2rgb", "name": "HEX 转 RGB", "desc": "#RRGGBB → rgb()", "impl": "cHex2Rgb"}, {"key": "rgb2hex", "name": "RGB 转 HEX", "desc": "滑块调节 RGB 分量，输出十六进制色值", "impl": "cRgb2Hex"}, {"key": "hex2hsl", "name": "HEX 转 HSL", "desc": "#RRGGBB → hsl()", "impl": "cHex2Hsl"}, {"key": "hsl2hex", "name": "HSL 转 HEX", "desc": "滑块调节 H/S/L，输出十六进制色值", "impl": "cHsl2Hex"}, {"key": "lighten", "name": "变亮", "desc": "选颜色与提亮幅度，输出新色值", "impl": "cLighten"}, {"key": "darken", "name": "变暗", "desc": "选颜色与压暗幅度，输出新色值", "impl": "cDarken"}, {"key": "rgba", "name": "转 RGBA", "desc": "选颜色与不透明度，输出 rgba()", "impl": "cRgba"}, {"key": "contrast", "name": "对比度检测", "desc": "选文字色与背景色，检测对比度", "impl": "cContrast"}, {"key": "luminance", "name": "相对亮度", "desc": "#hex → 0~1", "impl": "cLum"}, {"key": "palette", "name": "明暗色阶", "desc": "#hex → 5 档色阶", "impl": "cPalette"}, {"key": "gradient", "name": "渐变 CSS", "desc": "两个颜色 → linear-gradient", "impl": "cGradient"}, {"key": "shadow", "name": "阴影 CSS", "desc": "滑块调偏移/模糊/颜色，生成 box-shadow", "impl": "cShadow"}];
+const TOOLS=[{"key": "hex2rgb", "name": "HEX 转 RGB", "desc": "#RRGGBB → rgb()", "impl": "cHex2Rgb"}, {"key": "rgb2hex", "name": "RGB 转 HEX", "desc": "滑块调节 RGB 分量，输出十六进制色值", "impl": "cRgb2Hex"}, {"key": "hex2hsl", "name": "HEX 转 HSL", "desc": "#RRGGBB → hsl()", "impl": "cHex2Hsl"}, {"key": "hsl2hex", "name": "HSL 转 HEX", "desc": "滑块调节 H/S/L，输出十六进制色值", "impl": "cHsl2Hex"}, {"key": "lighten", "name": "变亮", "desc": "选颜色与提亮幅度，输出新色值", "impl": "cLighten"}, {"key": "darken", "name": "变暗", "desc": "选颜色与压暗幅度，输出新色值", "impl": "cDarken"}, {"key": "rgba", "name": "转 RGBA", "desc": "选颜色与不透明度，输出 rgba()", "impl": "cRgba"}, {"key": "contrast", "name": "对比度检测", "desc": "选文字色与背景色，检测对比度", "impl": "cContrast"}, {"key": "luminance", "name": "相对亮度", "desc": "#hex → 0~1", "impl": "cLum"}, {"key": "palette", "name": "明暗色阶", "desc": "#hex → 5 档色阶", "impl": "cPalette"}, {"key": "gradient", "name": "渐变 CSS", "desc": "两个颜色 → linear-gradient", "impl": "cGradient"}, {"key": "shadow", "name": "阴影 CSS", "desc": "滑块调偏移/模糊/颜色，生成 box-shadow", "impl": "cShadow"}, {"key": "mix", "name": "混色", "desc": "两个颜色按比例混合，输出新色值", "impl": "cMix"}, {"key": "complement", "name": "互补色", "desc": "主色 → 补色与三元色", "impl": "cComplement"}, {"key": "grayscale", "name": "灰度化", "desc": "#hex → 灰度值与灰度色", "impl": "cGrayscale"}, {"key": "invert", "name": "反色", "desc": "#hex → 反色与 RGB", "impl": "cInvert"}, {"key": "blend", "name": "透明叠加", "desc": "前景 + 不透明度 + 背景 → 叠加色", "impl": "cBlend"}, {"key": "colortemp", "name": "色温转色", "desc": "色温 K → 近似 HEX / RGB", "impl": "cColorTemp"}, {"key": "hsl2rgb", "name": "HSL 转 RGB", "desc": "H/S/L 滑块 → RGB 与 HEX", "impl": "cHsl2Rgb"}, {"key": "contrastpick", "name": "文字色建议", "desc": "背景色 → 黑/白文字与对比度", "impl": "cContrastPick"}, {"key": "hexshort", "name": "色值简写", "desc": "#RGB ↔ #RRGGBB 互转", "impl": "cHexToggle"}, {"key": "cssvars", "name": "CSS 色阶变量", "desc": "基准色 → 6 档 CSS 变量", "impl": "cCssVars"}];
 
 function cHex2Rgb(s){const h=s.trim().replace('#','');if(!/^[0-9a-fA-F]{6}$/.test(h))return '(请输入 #RRGGBB)';return `rgb(${parseInt(h.slice(0,2),16)}, ${parseInt(h.slice(2,4),16)}, ${parseInt(h.slice(4,6),16)})`}
 function cRgb2Hex(s){const m=s.match(/(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);if(!m)return '格式：12,34,56';return '#'+[m[1],m[2],m[3]].map(x=>Math.max(0,Math.min(255,+x)).toString(16).padStart(2,'0')).join('')}
@@ -109,9 +109,85 @@ function cGradient(s){const p=s.split(/[\s,]+/);if(p.length<2)return '格式：#
 function cShadow(s){const m=String(s).trim().match(/^(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(#[0-9a-fA-F]{3,8})\s+(\d*\.?\d+)$/);if(!m)return '格式：0 8 24 #000 0.12（X Y 模糊 颜色 透明度）';const px=v=>Number(v)===0?'0':v+'px';const h=m[4].replace('#','');const full=h.length===3?h.split('').map(c=>c+c).join(''):h;const r=parseInt(full.slice(0,2),16),g=parseInt(full.slice(2,4),16),b=parseInt(full.slice(4,6),16),al=Number(m[5]);return `box-shadow: ${px(m[1])} ${px(m[2])} ${px(m[3])} rgba(${r},${g},${b},${al});\n/* 组件可直接粘贴 */`}
 
 
-const GEN={ hex2rgb:cHex2Rgb,rgb2hex:cRgb2Hex,hex2hsl:cHex2Hsl,hsl2hex:cHsl2Hex,lighten:cLighten,darken:cDarken,rgba:cRgba,contrast:cContrast,luminance:cLum,palette:cPalette,gradient:cGradient,shadow:cShadow };
+// ===== R1609 颜色补充（混色 / 和谐 / 灰度 / 反色 / 叠加 / 色温 / 变量）=====
+function colHex6(h){let x=String(h).trim().replace('#','');if(/^[0-9a-f]{3}$/i.test(x))x=x.split('').map(c=>c+c).join('');if(!/^[0-9a-f]{6}$/i.test(x))return null;return '#'+x.toLowerCase()}
+function colRgb(h){const x=colHex6(h);if(!x)return null;return [parseInt(x.slice(1,3),16),parseInt(x.slice(3,5),16),parseInt(x.slice(5,7),16)]}
+function colToHex(r,g,b){return '#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('')}
+function hexHsl(h){const [r0,g0,b0]=colRgb(h).map(v=>v/255);const mx=Math.max(r0,g0,b0),mn=Math.min(r0,g0,b0);let hh=0,ss=0,ll=(mx+mn)/2;if(mx!==mn){const d=mx-mn;ss=ll>0.5?d/(2-mx-mn):d/(mx+mn);hh=mx===r0?((g0-b0)/d+(g0<b0?6:0)):mx===g0?((b0-r0)/d+2):((r0-g0)/d+4);hh*=60}return [hh,ss*100,ll*100]}
+function hslHex(hh,ss,ll){hh=((hh%360)+360)%360;ss/=100;ll/=100;const f=n=>{const k=(n+hh/30)%12;const a=ss*Math.min(ll,1-ll);return Math.round((ll-a*Math.max(-1,Math.min(k-3,9-k,1)))*255).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)}
+function cMix(s){
+  const p=String(s).split(/[\s,]+/).filter(Boolean);
+  if(p.length<3)return '参数：两个颜色 + 混合比例（0–100）';
+  const a=colRgb(p[0]),b=colRgb(p[1]);
+  if(!a||!b)return '颜色需为 #RRGGBB 或 #RGB';
+  const t=Math.max(0,Math.min(100,Number(p[2])));
+  const mix=colToHex(a[0]+(b[0]-a[0])*t/100,a[1]+(b[1]-a[1])*t/100,a[2]+(b[2]-a[2])*t/100);
+  return '混合色 '+mix+'（'+p[0]+' '+t+'% + '+p[1]+' '+(100-t)+'%）';
+}
+function cComplement(s){
+  const x=colHex6(s);if(!x)return '请输入 #RRGGBB';
+  const [h,s2,l]=hexHsl(x);
+  const rot=d=>hslHex((h+d)%360,s2,l);
+  return '原色 '+x+'\n补色（+180°） '+rot(180)+'\n三元色（±120°） '+rot(120)+' / '+rot(240);
+}
+function cGrayscale(s){
+  const x=colHex6(s);if(!x)return '请输入 #RRGGBB';
+  const [r,g,b]=colRgb(x);const v=Math.round(0.299*r+0.587*g+0.114*b);
+  return '灰度值 '+v+'（'+Math.round(v/255*100)+'%）\n灰度色 '+colToHex(v,v,v);
+}
+function cInvert(s){
+  const x=colHex6(s);if(!x)return '请输入 #RRGGBB';
+  const [r,g,b]=colRgb(x);
+  return '反色 '+colToHex(255-r,255-g,255-b)+'\nrgb('+(255-r)+', '+(255-g)+', '+(255-b)+')';
+}
+function cBlend(s){
+  const p=String(s).split(/[\s,]+/).filter(Boolean);
+  if(p.length<3)return '参数：前景色 + 不透明度 + 背景色';
+  const fg=colRgb(p[0]),bg=colRgb(p[2]);
+  if(!fg||!bg)return '颜色需为 #RRGGBB';
+  const a=Math.max(0,Math.min(1,Number(p[1])));
+  const out=colToHex(fg[0]*a+bg[0]*(1-a),fg[1]*a+bg[1]*(1-a),fg[2]*a+bg[2]*(1-a));
+  return '叠加色 '+out+'\n（前景 '+p[0]+' @'+Math.round(a*100)+'%，背景 '+p[2]+'）';
+}
+function cColorTemp(s){
+  const k=Math.max(1000,Math.min(40000,Number(String(s).trim())||6500)),t=k/100;
+  let r,g,b;
+  if(t<=66){r=255;g=99.4708025861*Math.log(t)-161.1195681661}else{r=329.698727446*Math.pow(t-60,-0.1332047592);g=288.1221695283*Math.pow(t-60,-0.0755148492)}
+  if(t>=66)b=255;else if(t<=19)b=0;else b=138.5177312231*Math.log(t-10)-305.0447927307;
+  const hex=colToHex(r,g,b),[rr,gg,bb]=colRgb(hex);
+  return k+'K ≈ '+hex+'\nrgb('+rr+', '+gg+', '+bb+')';
+}
+function cHsl2Rgb(s){
+  const m=String(s).match(/(\d+)\s*,\s*(\d+)%?\s*,\s*(\d+)%?/);
+  if(!m)return '参数：色相、饱和度%、亮度%';
+  const hex=hslHex(+m[1],+m[2],+m[3]),[r,g,b]=colRgb(hex);
+  return hex+'\nrgb('+r+', '+g+', '+b+')';
+}
+function cContrastPick(s){
+  const x=colHex6(s);if(!x)return '请输入背景色 #RRGGBB';
+  const ratio=a=>{const l1=lum(x),l2=lum(a);const hi=Math.max(l1,l2),lo=Math.min(l1,l2);return (hi+0.05)/(lo+0.05)};
+  const black=ratio('#000000'),white=ratio('#ffffff'),best=black>=white?'#000000':'#ffffff';
+  return '背景 '+x+'\n建议文字色 '+best+'\n黑字对比 '+black.toFixed(2)+' : 1｜白字对比 '+white.toFixed(2)+' : 1';
+}
+function cHexToggle(s){
+  const raw=String(s).trim().replace('#','');
+  if(/^[0-9a-f]{3}$/i.test(raw))return '展开 #'+raw.split('').map(c=>c+c).join('').toLowerCase()+'\n（3 位 → 6 位）';
+  if(/^[0-9a-f]{6}$/i.test(raw)){
+    const r=raw.slice(0,2),g=raw.slice(2,4),b=raw.slice(4,6);
+    const short=(r[0]===r[1]&&g[0]===g[1]&&b[0]===b[1])?'#'+r[0]+g[0]+b[0]:'（不可简写）';
+    return '原值 #'+raw.toLowerCase()+'\n简写 '+short;
+  }
+  return '请输入 #RGB 或 #RRGGBB';
+}
+function cCssVars(s){
+  const x=colHex6(s);if(!x)return '请输入基准色 #RRGGBB';
+  const steps=[['50',0.45],['100',0.35],['300',0.15],['500',0],['700',-0.15],['900',-0.3]];
+  return ':root {\n'+steps.map(([k,p])=>'  --color-'+k+': '+shift(x,p)+';').join('\n')+'\n}\n\n（基于 '+x+' 生成明暗色阶）';
+}
+
+const GEN={ hex2rgb:cHex2Rgb,rgb2hex:cRgb2Hex,hex2hsl:cHex2Hsl,hsl2hex:cHsl2Hex,lighten:cLighten,darken:cDarken,rgba:cRgba,contrast:cContrast,luminance:cLum,palette:cPalette,gradient:cGradient,shadow:cShadow,mix:cMix,complement:cComplement,grayscale:cGrayscale,invert:cInvert,blend:cBlend,colortemp:cColorTemp,hsl2rgb:cHsl2Rgb,contrastpick:cContrastPick,hexshort:cHexToggle,cssvars:cCssVars };
 const $=s=>document.querySelector(s);
-const UITOOLS={"hex2rgb": {"fields": [{"id": "c", "type": "color", "label": "颜色", "default": "#ff0000"}], "combine": "{c}", "auto": true}, "rgb2hex": {"fields": [{"id": "r", "type": "range", "label": "红 R", "default": 255, "min": 0, "max": 255}, {"id": "g", "type": "range", "label": "绿 G", "default": 0, "min": 0, "max": 255}, {"id": "b", "type": "range", "label": "蓝 B", "default": 0, "min": 0, "max": 255}], "combine": "{r},{g},{b}", "auto": true}, "hex2hsl": {"fields": [{"id": "c", "type": "color", "label": "颜色", "default": "#ff0000"}], "combine": "{c}", "auto": true}, "hsl2hex": {"fields": [{"id": "h", "type": "range", "label": "色相 H", "default": 0, "min": 0, "max": 360, "step": 1, "unit": "°"}, {"id": "s", "type": "range", "label": "饱和度 S", "default": 100, "min": 0, "max": 100, "step": 1, "unit": "%"}, {"id": "l", "type": "range", "label": "亮度 L", "default": 50, "min": 0, "max": 100, "step": 1, "unit": "%"}], "combine": "{h}, {s}%, {l}%", "auto": true}, "lighten": {"fields": [{"id": "c", "type": "color", "label": "基准颜色", "default": "#000000"}, {"id": "p", "type": "range", "label": "提亮幅度", "default": 20, "min": 0, "max": 100, "step": 1, "unit": "%"}], "combine": "{c} {p}", "auto": true}, "darken": {"fields": [{"id": "c", "type": "color", "label": "基准颜色", "default": "#ffffff"}, {"id": "p", "type": "range", "label": "压暗幅度", "default": 20, "min": 0, "max": 100, "step": 1, "unit": "%"}], "combine": "{c} {p}", "auto": true}, "rgba": {"fields": [{"id": "c", "type": "color", "label": "颜色", "default": "#ff0000"}, {"id": "a", "type": "range", "label": "不透明度", "default": 0.5, "min": 0, "max": 1, "step": 0.05, "unit": ""}], "combine": "{c} {a}", "auto": true}, "contrast": {"fields": [{"id": "fg", "type": "color", "label": "文字颜色", "default": "#000000"}, {"id": "bg", "type": "color", "label": "背景颜色", "default": "#ffffff"}], "combine": "{fg}, {bg}", "auto": true, "preview": {"bg": "bg", "fg": "fg", "contrast": ["fg", "bg"]}}, "luminance": {"fields": [{"id": "c", "type": "color", "label": "颜色", "default": "#808080"}], "combine": "{c}", "auto": true}, "palette": {"fields": [{"id": "c", "type": "color", "label": "基准颜色", "default": "#336699"}], "combine": "{c}", "auto": true}, "gradient": {"fields": [{"id": "a", "type": "color", "label": "起始颜色", "default": "#ff0000"}, {"id": "b", "type": "color", "label": "结束颜色", "default": "#0000ff"}], "combine": "{a}, {b}", "auto": true, "preview": {"gradient": ["a", "b"]}}, "shadow": {"fields": [{"id": "x", "type": "range", "label": "水平偏移 X", "default": 0, "min": -50, "max": 50, "step": 1, "unit": "px"}, {"id": "y", "type": "range", "label": "垂直偏移 Y", "default": 8, "min": -50, "max": 50, "step": 1, "unit": "px"}, {"id": "blur", "type": "range", "label": "模糊半径", "default": 24, "min": 0, "max": 80, "step": 1, "unit": "px"}, {"id": "c", "type": "color", "label": "阴影颜色", "default": "#000000"}, {"id": "a", "type": "range", "label": "透明度", "default": 0.12, "min": 0, "max": 1, "step": 0.01, "unit": ""}], "combine": "{x} {y} {blur} {c} {a}", "auto": true}};
+const UITOOLS={"hex2rgb": {"fields": [{"id": "c", "type": "color", "label": "颜色", "default": "#ff0000"}], "combine": "{c}", "auto": true}, "rgb2hex": {"fields": [{"id": "r", "type": "range", "label": "红 R", "default": 255, "min": 0, "max": 255}, {"id": "g", "type": "range", "label": "绿 G", "default": 0, "min": 0, "max": 255}, {"id": "b", "type": "range", "label": "蓝 B", "default": 0, "min": 0, "max": 255}], "combine": "{r},{g},{b}", "auto": true}, "hex2hsl": {"fields": [{"id": "c", "type": "color", "label": "颜色", "default": "#ff0000"}], "combine": "{c}", "auto": true}, "hsl2hex": {"fields": [{"id": "h", "type": "range", "label": "色相 H", "default": 0, "min": 0, "max": 360, "step": 1, "unit": "°"}, {"id": "s", "type": "range", "label": "饱和度 S", "default": 100, "min": 0, "max": 100, "step": 1, "unit": "%"}, {"id": "l", "type": "range", "label": "亮度 L", "default": 50, "min": 0, "max": 100, "step": 1, "unit": "%"}], "combine": "{h}, {s}%, {l}%", "auto": true}, "lighten": {"fields": [{"id": "c", "type": "color", "label": "基准颜色", "default": "#000000"}, {"id": "p", "type": "range", "label": "提亮幅度", "default": 20, "min": 0, "max": 100, "step": 1, "unit": "%"}], "combine": "{c} {p}", "auto": true}, "darken": {"fields": [{"id": "c", "type": "color", "label": "基准颜色", "default": "#ffffff"}, {"id": "p", "type": "range", "label": "压暗幅度", "default": 20, "min": 0, "max": 100, "step": 1, "unit": "%"}], "combine": "{c} {p}", "auto": true}, "rgba": {"fields": [{"id": "c", "type": "color", "label": "颜色", "default": "#ff0000"}, {"id": "a", "type": "range", "label": "不透明度", "default": 0.5, "min": 0, "max": 1, "step": 0.05, "unit": ""}], "combine": "{c} {a}", "auto": true}, "contrast": {"fields": [{"id": "fg", "type": "color", "label": "文字颜色", "default": "#000000"}, {"id": "bg", "type": "color", "label": "背景颜色", "default": "#ffffff"}], "combine": "{fg}, {bg}", "auto": true, "preview": {"bg": "bg", "fg": "fg", "contrast": ["fg", "bg"]}}, "luminance": {"fields": [{"id": "c", "type": "color", "label": "颜色", "default": "#808080"}], "combine": "{c}", "auto": true}, "palette": {"fields": [{"id": "c", "type": "color", "label": "基准颜色", "default": "#336699"}], "combine": "{c}", "auto": true}, "gradient": {"fields": [{"id": "a", "type": "color", "label": "起始颜色", "default": "#ff0000"}, {"id": "b", "type": "color", "label": "结束颜色", "default": "#0000ff"}], "combine": "{a}, {b}", "auto": true, "preview": {"gradient": ["a", "b"]}}, "shadow": {"fields": [{"id": "x", "type": "range", "label": "水平偏移 X", "default": 0, "min": -50, "max": 50, "step": 1, "unit": "px"}, {"id": "y", "type": "range", "label": "垂直偏移 Y", "default": 8, "min": -50, "max": 50, "step": 1, "unit": "px"}, {"id": "blur", "type": "range", "label": "模糊半径", "default": 24, "min": 0, "max": 80, "step": 1, "unit": "px"}, {"id": "c", "type": "color", "label": "阴影颜色", "default": "#000000"}, {"id": "a", "type": "range", "label": "透明度", "default": 0.12, "min": 0, "max": 1, "step": 0.01, "unit": ""}], "combine": "{x} {y} {blur} {c} {a}", "auto": true}, "mix": {"fields": [{"id": "a", "type": "color", "label": "颜色 A", "default": "#ff0000"}, {"id": "b", "type": "color", "label": "颜色 B", "default": "#0000ff"}, {"id": "p", "type": "range", "label": "混合比例", "default": 50, "min": 0, "max": 100, "step": 1, "unit": "%"}], "combine": "{a}, {b}, {p}", "auto": true}, "complement": {"fields": [{"id": "c", "type": "color", "label": "主色", "default": "#336699"}], "combine": "{c}", "auto": true}, "grayscale": {"fields": [{"id": "c", "type": "color", "label": "颜色", "default": "#336699"}], "combine": "{c}", "auto": true}, "invert": {"fields": [{"id": "c", "type": "color", "label": "颜色", "default": "#336699"}], "combine": "{c}", "auto": true}, "blend": {"fields": [{"id": "fg", "type": "color", "label": "前景色", "default": "#ff0000"}, {"id": "a", "type": "range", "label": "不透明度", "default": 0.5, "min": 0, "max": 1, "step": 0.05, "unit": ""}, {"id": "bg", "type": "color", "label": "背景色", "default": "#ffffff"}], "combine": "{fg}, {a}, {bg}", "auto": true}, "colortemp": {"fields": [{"id": "k", "type": "range", "label": "色温 K", "default": 6500, "min": 1000, "max": 12000, "step": 100, "unit": "K"}], "combine": "{k}", "auto": true}, "hsl2rgb": {"fields": [{"id": "h", "type": "range", "label": "色相 H", "default": 210, "min": 0, "max": 360, "step": 1, "unit": "°"}, {"id": "s", "type": "range", "label": "饱和度 S", "default": 50, "min": 0, "max": 100, "step": 1, "unit": "%"}, {"id": "l", "type": "range", "label": "亮度 L", "default": 40, "min": 0, "max": 100, "step": 1, "unit": "%"}], "combine": "{h}, {s}%, {l}%", "auto": true}, "contrastpick": {"fields": [{"id": "bg", "type": "color", "label": "背景色", "default": "#ffffff"}], "combine": "{bg}", "auto": true, "preview": {"bg": "bg"}}, "hexshort": {"fields": [{"id": "c", "type": "text", "label": "色值", "default": "#f00"}], "combine": "{c}", "auto": true}, "cssvars": {"fields": [{"id": "c", "type": "color", "label": "基准色", "default": "#336699"}], "combine": "{c}", "auto": true}};
 
 function pad2(n){return String(n).padStart(2,'0')}
 function localDt(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes())}
