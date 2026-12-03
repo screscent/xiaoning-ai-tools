@@ -75,6 +75,7 @@ def main():
     counts = page_counts()
     n_local = sum(v["count"] for v in counts.values())
     n_catalog = catalog_count()
+    n_apps_all = len(json.load(open(os.path.join(HERE, "data", "apps.json"), encoding="utf-8")))
     total = n_catalog + n_local
     sets_total = sum(v["count"] for k, v in counts.items() if k.startswith("sets/"))
     self_total = sum(v["count"] for k, v in counts.items() if not k.startswith("sets/"))
@@ -107,6 +108,8 @@ def main():
             t = re.sub(r"42 组 / \d+ 个工具", f"42 组 / {n_local} 个工具", t)
             t = re.sub(r"33 组 / \d+ 个免费工具", f"33 组 / {self_total} 个免费工具", t)
             t = re.sub(r"9 组 / \d+ 个免费工具", f"9 组 / {sets_total} 个免费工具", t)
+            t = re.sub(r"目录 \d+ 个工具，另含本地工具集内单个小工具 \d+ 个，站内搜索合计 \d+ 条",
+                       f"目录 {n_apps_all} 个工具，另含本地工具集内单个小工具 {n_local} 个，站内搜索合计 {n_apps_all + n_local} 条", t)
             t = t.replace("1041", str(total))
         if t != o:
             changes[rel] = True
