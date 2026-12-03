@@ -43,7 +43,7 @@ footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 <details><summary>使用说明</summary><div>① 选工具或直接访问 #/key 直达；② 全部本地处理，不上传数据；③ 输出可一键复制；④ 可导入 ≤2MB 文本文件自动填入。</div></details>
 <footer><div class="cols"><div>人类作者：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</div><div>Agent 作者：月绡凝（小凝）</div></div></footer>
 <script>
-const TOOLS=[{"key": "press", "name": "压力换算", "desc": "Pa / kPa / MPa / bar / psi / atm / mmHg / kgf·cm²", "impl": "pressConv"}, {"key": "power", "name": "功率换算", "desc": "W / kW / MW / hp / PS / BTU·h / kcal·h", "impl": "powerConv"}, {"key": "energy", "name": "能量换算", "desc": "J / kJ / cal / kcal / Wh / kWh / BTU", "impl": "energyConv"}, {"key": "torque", "name": "扭矩换算", "desc": "N·m / kgf·m / lbf·ft / lbf·in", "impl": "torqueConv"}, {"key": "flow", "name": "流量换算", "desc": "L/min / L/s / m³/h / m³/s / GPM / GPH", "impl": "flowConv"}, {"key": "density", "name": "密度换算", "desc": "kg/m³ / g/cm³ / lb/ft³ / lb/gal / t/m³", "impl": "densityConv"}, {"key": "viscosity", "name": "动力粘度换算", "desc": "Pa·s / mPa·s(cP) / P / lbf·s/ft²", "impl": "viscosityConv"}, {"key": "thermal", "name": "传热系数换算", "desc": "W/(m²·K) / kcal/(h·m²·°C) / BTU/(h·ft²·°F)", "impl": "thermalConv"}, {"key": "speed", "name": "速度换算", "desc": "m/s / km/h / mph / kn / ft/s", "impl": "speedConv"}, {"key": "rpm", "name": "转速换算", "desc": "rpm / Hz / rad/s / deg/s / deg/min", "impl": "rpmConv"}, {"key": "massflow", "name": "质量流量换算", "desc": "kg/s / kg/h / t/h / lb/h", "impl": "massFlowConv"}];
+const TOOLS=[{"key": "press", "name": "压力换算", "desc": "Pa / kPa / MPa / bar / psi / atm / mmHg / kgf·cm²", "impl": "pressConv"}, {"key": "power", "name": "功率换算", "desc": "W / kW / MW / hp / PS / BTU·h / kcal·h", "impl": "powerConv"}, {"key": "energy", "name": "能量换算", "desc": "J / kJ / cal / kcal / Wh / kWh / BTU", "impl": "energyConv"}, {"key": "torque", "name": "扭矩换算", "desc": "N·m / kgf·m / lbf·ft / lbf·in", "impl": "torqueConv"}, {"key": "flow", "name": "流量换算", "desc": "L/min / L/s / m³/h / m³/s / GPM / GPH", "impl": "flowConv"}, {"key": "density", "name": "密度换算", "desc": "kg/m³ / g/cm³ / lb/ft³ / lb/gal / t/m³", "impl": "densityConv"}, {"key": "viscosity", "name": "动力粘度换算", "desc": "Pa·s / mPa·s(cP) / P / lbf·s/ft²", "impl": "viscosityConv"}, {"key": "thermal", "name": "传热系数换算", "desc": "W/(m²·K) / kcal/(h·m²·°C) / BTU/(h·ft²·°F)", "impl": "thermalConv"}, {"key": "speed", "name": "速度换算", "desc": "m/s / km/h / mph / kn / ft/s", "impl": "speedConv"}, {"key": "rpm", "name": "转速换算", "desc": "rpm / Hz / rad/s / deg/s / deg/min", "impl": "rpmConv"}, {"key": "massflow", "name": "质量流量换算", "desc": "kg/s / kg/h / t/h / lb/h", "impl": "massFlowConv"}, {"key": "accel", "name": "加速度换算", "desc": "m/s² / g / ft/s² / Gal / in/s² 互转", "impl": "accelConv"}, {"key": "kinevis", "name": "运动粘度换算", "desc": "m²/s / St / cSt / mm²/s / ft²/s 互转", "impl": "kinevisConv"}, {"key": "mesh", "name": "筛目与粒径", "desc": "目数 ↔ 毫米/微米（近似式）", "impl": "meshConv"}, {"key": "tpn", "name": "扭矩功率转速", "desc": "功率 kW + 转速 rpm → 扭矩 N·m", "impl": "tpnCalc"}, {"key": "pipeflow", "name": "管径流量流速", "desc": "流量 + 内径 → 流速，可选雷诺数", "impl": "pipeflowCalc"}, {"key": "heatload", "name": "换热量估算", "desc": "流量 + 比热 + 温差 → kW / kcal·h", "impl": "heatloadCalc"}, {"key": "fanpower", "name": "风机轴功率", "desc": "风量 + 全压 + 效率 → 轴功率 kW", "impl": "fanpowerCalc"}, {"key": "thermalexp", "name": "线膨胀量", "desc": "长度 + 膨胀系数 + 温差 → 伸长量", "impl": "thermalexpCalc"}, {"key": "gear", "name": "齿轮模数换算", "desc": "模数 + 齿数 → 分度圆/齿顶圆/齿距", "impl": "gearCalc"}, {"key": "bolttorque", "name": "螺栓预紧力矩", "desc": "扭矩 + 直径 + K → 预紧力 kN", "impl": "boltTorqueCalc"}];
 
 function hexD(s){const a=s.trim().replace(/\s+/g,'').match(/.{1,2}/g)||[];return new TextDecoder().decode(new Uint8Array(a.map(h=>parseInt(h,16))))}
 function binE(s){return [...new TextEncoder().encode(s)].map(b=>b.toString(2).padStart(8,'0')).join(' ')}
@@ -4892,7 +4892,105 @@ function mdTableTranspose(s){
 }
 
 
-const GEN={ press:pressConv,power:powerConv,energy:energyConv,torque:torqueConv,flow:flowConv,density:densityConv,viscosity:viscosityConv,thermal:thermalConv,speed:speedConv,rpm:rpmConv,massflow:massFlowConv };
+// ===== R1607 工程补充（加速度 / 运动粘度 / 筛目 / 传动 / 流体 / 热工）=====
+function engNums(s,n){
+  const p=String(s).split(/[,，\s]+/).map(Number).filter(x=>isFinite(x));
+  return p.length>=n?p:null;
+}
+function accelConv(s){
+  const m=String(s).trim().match(/^(-?[\d.]+)\s*(.*)$/);
+  if(!m)return '格式：9.80665 m/s2（m/s2、g、ft/s2、gal、in/s2）';
+  const v=+m[1], u=(m[2]||'m/s2').toLowerCase().replace(/\s/g,'');
+  const F={'m/s2':1,'m/s²':1,ms2:1,g:9.80665,'ft/s2':0.3048,gal:0.01,'in/s2':0.0254};
+  const f=F[u];
+  if(!f)return '单位可选：m/s2 / g / ft/s2 / gal / in/s2';
+  const base=v*f;
+  return ['m/s2','g','ft/s2','gal','in/s2'].map(k=>k+' = '+fmtNum(base/F[k])).join('\n')+'\n\n（g=9.80665 m/s²，Gal=0.01 m/s²）';
+}
+function kinevisConv(s){
+  const m=String(s).trim().match(/^(-?[\d.]+)\s*(.*)$/);
+  if(!m)return '格式：1 cSt（m2/s、St、cSt、mm2/s、ft2/s）';
+  const v=+m[1], u=(m[2]||'cst').toLowerCase().replace(/\s/g,'');
+  const F={'m2/s':1,st:1e-4,cst:1e-6,'mm2/s':1e-6,'ft2/s':0.09290304};
+  const f=F[u];
+  if(!f)return '单位可选：m2/s / St / cSt / mm2/s / ft2/s';
+  const base=v*f;
+  return Object.keys(F).map(k=>k+' = '+fmtNum(base/F[k])).join('\n')+'\n\n（1 St = 100 cSt = 1 cm²/s）';
+}
+function meshConv(s){
+  const m=String(s).trim().match(/^(-?[\d.]+)\s*(mesh|目|mm|um|µm)?$/i);
+  if(!m)return '格式：200 mesh 或 0.075 mm';
+  const v=+m[1], u=(m[2]||'mesh').toLowerCase();
+  if(u==='mm'||u==='um'||u==='µm'){
+    const mm=u==='mm'?v:v/1000;
+    if(!(mm>0))return '粒径需大于 0';
+    return mm+' mm ≈ '+Math.round(15/mm)+' 目\n\n（近似式：目数 ≈ 15 / 粒径(mm)）';
+  }
+  if(!(v>0))return '目数需大于 0';
+  const mm=15/v;
+  return v+' 目 ≈ '+fmtNum(mm)+' mm（≈ '+Math.round(mm*1000)+' µm）\n\n（近似式：粒径(mm) ≈ 15 / 目数）';
+}
+function tpnCalc(s){
+  const p=engNums(s,2);
+  if(!p)return '格式：7.5,1450（功率kW, 转速rpm）';
+  const [kw,n]=p;
+  if(!(n>0))return '转速需大于 0';
+  return '功率 '+kw+' kW｜转速 '+n+' rpm\n扭矩 ≈ '+fmtNum(9550*kw/n)+' N·m\n\n（T = 9550 × P / n）';
+}
+function pipeflowCalc(s){
+  const p=engNums(s,2);
+  if(!p)return '格式：36,100[,1]（流量m³/h, 内径mm, 运动粘度cSt）';
+  const [Q,D,cst]=p;
+  if(!(D>0))return '内径需大于 0';
+  const A=Math.PI*Math.pow(D/1000,2)/4;
+  const v=(Q/3600)/A;
+  let out='流量 '+Q+' m³/h｜内径 '+D+' mm\n流速 ≈ '+fmtNum(v)+' m/s\n截面积 '+fmtNum(A*1e6)+' mm²';
+  if(cst&&cst>0){
+    const Re=v*(D/1000)/(cst*1e-6);
+    out+='\n雷诺数 ≈ '+fmtNum(Re)+'（'+(Re<2320?'层流':Re<4000?'过渡':'湍流')+'）';
+  }
+  return out+'\n\n（v = Q / 3600 / A）';
+}
+function heatloadCalc(s){
+  const p=engNums(s,3);
+  if(!p)return '格式：2,4.18,20（质量流量kg/s, 比热kJ/(kg·K), 温差K）';
+  const [m,cp,dT]=p;
+  const kW=m*cp*dT;
+  return '质量流量 '+m+' kg/s｜比热 '+cp+' kJ/(kg·K)｜温差 '+dT+' K\n热负荷 ≈ '+fmtNum(kW)+' kW\n≈ '+fmtNum(kW*859.845)+' kcal/h\n\n（Q = m × cp × ΔT）';
+}
+function fanpowerCalc(s){
+  const p=engNums(s,3);
+  if(!p)return '格式：10000,500,0.7（风量m³/h, 全压Pa, 效率）';
+  const [Q,pt,eta]=p;
+  if(!(eta>0&&eta<=1))return '效率需在 0–1 之间，如 0.7';
+  const kW=(Q/3600)*pt/1000/eta;
+  return '风量 '+Q+' m³/h｜全压 '+pt+' Pa｜效率 '+eta+'\n轴功率 ≈ '+fmtNum(kW)+' kW\n电机建议 ≥ '+fmtNum(kW*1.15)+' kW（1.15 余量）\n\n（P = Q × p / 3600 / 1000 / η）';
+}
+function thermalexpCalc(s){
+  const p=engNums(s,3);
+  if(!p)return '格式：1000,12,50（长度mm, 线膨胀系数×10⁻⁶/°C, 温差K）';
+  const [L,alpha,dT]=p;
+  const dL=L*alpha*1e-6*dT;
+  return '长度 '+L+' mm｜α '+alpha+'×10⁻⁶/°C｜温差 '+dT+' K\n伸长量 ≈ '+fmtNum(dL)+' mm\n伸长后 '+fmtNum(L+dL)+' mm\n\n（ΔL = L × α × ΔT）';
+}
+function gearCalc(s){
+  const p=engNums(s,2);
+  if(!p)return '格式：2,30（模数mm, 齿数）';
+  const [m,z]=p;
+  if(!(m>0&&z>0))return '模数与齿数需大于 0';
+  return '模数 '+m+' mm｜齿数 '+z+'\n分度圆直径 '+fmtNum(m*z)+' mm\n齿顶圆 ≈ '+fmtNum(m*(z+2))+' mm\n齿根圆 ≈ '+fmtNum(m*(z-2.5))+' mm\n齿距 '+fmtNum(Math.PI*m)+' mm\n径节 DP ≈ '+fmtNum(25.4/m)+'\n\n（d = m × z）';
+}
+function boltTorqueCalc(s){
+  const p=engNums(s,2);
+  if(!p)return '格式：100,12[,0.2]（拧紧扭矩N·m, 螺纹公称直径mm, 摩擦系数K）';
+  const [T,d,K=0.2]=p;
+  if(!(d>0))return '直径需大于 0';
+  if(!(K>0))return '摩擦系数 K 需大于 0';
+  const F=T/(K*(d/1000));
+  return '扭矩 '+T+' N·m｜直径 '+d+' mm｜K '+K+'\n预紧力 ≈ '+fmtNum(F/1000)+' kN\n\n（F = T / (K × d)，K 常取 0.2）';
+}
+
+const GEN={ press:pressConv,power:powerConv,energy:energyConv,torque:torqueConv,flow:flowConv,density:densityConv,viscosity:viscosityConv,thermal:thermalConv,speed:speedConv,rpm:rpmConv,massflow:massFlowConv,accel:accelConv,kinevis:kinevisConv,mesh:meshConv,tpn:tpnCalc,pipeflow:pipeflowCalc,heatload:heatloadCalc,fanpower:fanpowerCalc,thermalexp:thermalexpCalc,gear:gearCalc,bolttorque:boltTorqueCalc };
 const $=s=>document.querySelector(s);
 const IMGMODE=false;const IMG={list:[]};
 function route(){const k=(location.hash||'').replace(/^#\//,'');const t=TOOLS.find(x=>x.key===k);
