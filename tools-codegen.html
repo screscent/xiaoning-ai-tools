@@ -42,7 +42,7 @@ footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 <details><summary>使用说明</summary><div>① 选工具或直接访问 #/key 直达；② 全部本地处理，不上传数据；③ 输出可一键复制；④ 可导入 ≤2MB 文本文件自动填入。</div></details>
 <footer><div class="cols"><div>人类作者：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</div><div>Agent 作者：月绡凝（小凝）</div></div></footer>
 <script>
-const TOOLS=[{"key": "ts", "name": "JSON 转 TypeScript", "desc": "按 JSON 结构生成 interface，数组自动合并字段", "impl": "cgTs"}, {"key": "go", "name": "JSON 转 Go 结构体", "desc": "生成带 json tag 的 struct，嵌套对象自动拆类型", "impl": "cgGo"}, {"key": "py", "name": "JSON 转 Python 数据类", "desc": "生成 dataclass，字段名自动转 snake_case", "impl": "cgPy"}, {"key": "java", "name": "JSON 转 Java 类", "desc": "生成 public 字段类，嵌套对象为静态内部类", "impl": "cgJava"}, {"key": "sql", "name": "JSON 转 SQL 建表", "desc": "对象数组推断列类型，输出 CREATE TABLE", "impl": "cgSql"}, {"key": "rust", "name": "JSON 转 Rust 结构体", "desc": "serde 派生 + rename，数组为 Vec<T>", "impl": "cgRust"}, {"key": "zod", "name": "JSON 转 Zod Schema", "desc": "生成 z.object 校验器与类型推断", "impl": "cgZod"}, {"key": "csharp", "name": "JSON 转 C# 类", "desc": "生成 public 属性类，嵌套为独立类", "impl": "cgCsharp"}, {"key": "kotlin", "name": "JSON 转 Kotlin", "desc": "data class，字段可空并带默认值", "impl": "cgKotlin"}, {"key": "swift", "name": "JSON 转 Swift", "desc": "Codable struct，嵌套对象独立声明", "impl": "cgSwift"}, {"key": "dart", "name": "JSON 转 Dart", "desc": "class + 命名构造 + fromJson 工厂", "impl": "cgDart"}, {"key": "php", "name": "JSON 转 PHP 类", "desc": "强类型属性类，嵌套对象拆子类，数组默认空数组", "impl": "cgPhp"}, {"key": "pydantic", "name": "JSON 转 Pydantic 模型", "desc": "BaseModel + Optional 默认 None，字段转 snake_case", "impl": "cgPyd"}, {"key": "proto", "name": "JSON 转 Protobuf", "desc": "proto3 message，自动编号并识别 repeated / 嵌套", "impl": "cgProto"}];
+const TOOLS=[{"key": "ts", "name": "JSON 转 TypeScript", "desc": "按 JSON 结构生成 interface，数组自动合并字段", "impl": "cgTs"}, {"key": "go", "name": "JSON 转 Go 结构体", "desc": "生成带 json tag 的 struct，嵌套对象自动拆类型", "impl": "cgGo"}, {"key": "py", "name": "JSON 转 Python 数据类", "desc": "生成 dataclass，字段名自动转 snake_case", "impl": "cgPy"}, {"key": "java", "name": "JSON 转 Java 类", "desc": "生成 public 字段类，嵌套对象为静态内部类", "impl": "cgJava"}, {"key": "sql", "name": "JSON 转 SQL 建表", "desc": "对象数组推断列类型，输出 CREATE TABLE", "impl": "cgSql"}, {"key": "rust", "name": "JSON 转 Rust 结构体", "desc": "serde 派生 + rename，数组为 Vec<T>", "impl": "cgRust"}, {"key": "zod", "name": "JSON 转 Zod Schema", "desc": "生成 z.object 校验器与类型推断", "impl": "cgZod"}, {"key": "csharp", "name": "JSON 转 C# 类", "desc": "生成 public 属性类，嵌套为独立类", "impl": "cgCsharp"}, {"key": "kotlin", "name": "JSON 转 Kotlin", "desc": "data class，字段可空并带默认值", "impl": "cgKotlin"}, {"key": "swift", "name": "JSON 转 Swift", "desc": "Codable struct，嵌套对象独立声明", "impl": "cgSwift"}, {"key": "dart", "name": "JSON 转 Dart", "desc": "class + 命名构造 + fromJson 工厂", "impl": "cgDart"}, {"key": "php", "name": "JSON 转 PHP 类", "desc": "强类型属性类，嵌套对象拆子类，数组默认空数组", "impl": "cgPhp"}, {"key": "pydantic", "name": "JSON 转 Pydantic 模型", "desc": "BaseModel + Optional 默认 None，字段转 snake_case", "impl": "cgPyd"}, {"key": "proto", "name": "JSON 转 Protobuf", "desc": "proto3 message，自动编号并识别 repeated / 嵌套", "impl": "cgProto"}, {"key": "graphql", "name": "GraphQL 类型", "desc": "JSON → GraphQL type 定义（数组方括号）", "impl": "cgGraphql"}, {"key": "jsonschemagen", "name": "JSON Schema 生成", "desc": "JSON → draft-07 Schema（含 required）", "impl": "cgJsonSchema"}, {"key": "mongoose", "name": "Mongoose Schema", "desc": "JSON → Mongoose Schema 与 model 导出", "impl": "cgMongoose"}, {"key": "gorm", "name": "GORM 结构体", "desc": "JSON → Go struct，带 gorm/json tag", "impl": "cgGorm"}, {"key": "sqlalchemy", "name": "SQLAlchemy 模型", "desc": "JSON → declarative_base 模型类", "impl": "cgSqlAlchemy"}, {"key": "openapi", "name": "OpenAPI Schema", "desc": "JSON → OpenAPI 3 components.schemas YAML", "impl": "cgOpenapi"}, {"key": "avro", "name": "Avro Schema", "desc": "JSON → Avro record / array schema", "impl": "cgAvro"}, {"key": "esmapping", "name": "ES Mapping", "desc": "JSON → Elasticsearch mappings 属性", "impl": "cgEsMapping"}, {"key": "prisma", "name": "Prisma 模型", "desc": "JSON → Prisma model 定义", "impl": "cgPrisma"}, {"key": "typeorm", "name": "TypeORM 实体", "desc": "JSON → @Entity 类与 @Column 装饰器", "impl": "cgTypeorm"}];
 
 function hexD(s){const a=s.trim().replace(/\s+/g,'').match(/.{1,2}/g)||[];return new TextDecoder().decode(new Uint8Array(a.map(h=>parseInt(h,16))))}
 function binE(s){return [...new TextEncoder().encode(s)].map(b=>b.toString(2).padStart(8,'0')).join(' ')}
@@ -7150,7 +7150,138 @@ function mdTableSort(s){
 }
 
 
-const GEN={ ts:cgTs,go:cgGo,py:cgPy,java:cgJava,sql:cgSql,rust:cgRust,zod:cgZod,csharp:cgCsharp,kotlin:cgKotlin,swift:cgSwift,dart:cgDart,php:cgPhp,pydantic:cgPyd,proto:cgProto };
+// ===== R1616 代码生成补充（GraphQL / JSON Schema / ORM / OpenAPI / Avro / ES）=====
+function cgGraphql(s){
+  const r=cgRoot(s);if(r.err)return r.err;
+  const out=[];const uniq=cgUniq();
+  const ty=(node,nm)=>{
+    if(node.t==='string')return 'String';
+    if(node.t==='number')return 'Float';
+    if(node.t==='boolean')return 'Boolean';
+    if(node.t==='null'||node.t==='any')return 'JSON';
+    if(node.t==='array')return '['+ty(node.of,nm+'Item')+']';
+    const u=uniq(nm);
+    out.push('type '+u+' {\n'+Object.keys(node.f).map(k=>'  '+k+': '+ty(node.f[k],cgName(k,''))).join('\n')+'\n}');
+    return u;
+  };
+  const t=ty(cgInfer(r.v),'Root');
+  return out.length?out.join('\n\n')+(t==='Root'?'':'\n\n# 顶层类型：'+t):'# 顶层类型：'+t;
+}
+function cgJsonSchema(s){
+  const r=cgRoot(s);if(r.err)return r.err;
+  const sch=node=>{
+    if(node.t==='string')return {type:'string'};
+    if(node.t==='number')return {type:'number'};
+    if(node.t==='boolean')return {type:'boolean'};
+    if(node.t==='null')return {type:'null'};
+    if(node.t==='any')return {};
+    if(node.t==='array')return {type:'array',items:sch(node.of)};
+    const props={};for(const k of Object.keys(node.f))props[k]=sch(node.f[k]);
+    return {type:'object',properties:props,required:Object.keys(node.f)};
+  };
+  return JSON.stringify(Object.assign({$schema:'http://json-schema.org/draft-07/schema#'},sch(cgInfer(r.v))),null,2);
+}
+function cgMongoose(s){
+  const r=cgRoot(s);if(r.err)return r.err;
+  const root=cgInfer(r.v);const node=root.t==='array'?root.of:root;
+  if(node.t!=='object')return '// 顶层需为对象或对象数组';
+  const field=n=>{
+    if(n.t==='string')return 'String';
+    if(n.t==='number')return 'Number';
+    if(n.t==='boolean')return 'Boolean';
+    if(n.t==='array')return '['+field(n.of)+']';
+    if(n.t==='object')return 'new mongoose.Schema({'+Object.keys(n.f).map(k=>k+': '+field(n.f[k])).join(', ')+'}, {_id:false})';
+    return 'mongoose.Schema.Types.Mixed';
+  };
+  return 'const mongoose = require("mongoose");\n\nconst RootSchema = new mongoose.Schema({\n'+Object.keys(node.f).map(k=>'  '+k+': '+field(node.f[k])).join(',\n')+'\n}, {timestamps: true});\n\nmodule.exports = mongoose.model("Root", RootSchema);';
+}
+function cgGorm(s){
+  const r=cgRoot(s);if(r.err)return r.err;
+  const root=cgInfer(r.v);const node=root.t==='array'?root.of:root;
+  if(node.t!=='object')return '// 顶层需为对象或对象数组';
+  const go=n=>n.t==='string'?'string':n.t==='number'?'float64':n.t==='boolean'?'bool':n.t==='array'?'[]'+go(n.of):'map[string]interface{}';
+  const keys=Object.keys(node.f),hasId=keys.indexOf('id')>=0;
+  const body=keys.map(k=>'  '+cgName(k,'')+' '+go(node.f[k])+' `gorm:"column:'+cgName(k,'snake')+((hasId&&k==='id')?';primaryKey':'')+'" json:"'+k+'"`');
+  return 'type Root struct {\n'+(hasId?'':'  ID uint `gorm:"primaryKey" json:"id"`\n')+body.join('\n')+'\n}';
+}
+function cgSqlAlchemy(s){
+  const r=cgRoot(s);if(r.err)return r.err;
+  const root=cgInfer(r.v);const node=root.t==='array'?root.of:root;
+  if(node.t!=='object')return '# 顶层需为对象或对象数组';
+  const col=n=>n.t==='string'?'String':n.t==='number'?'Float':n.t==='boolean'?'Boolean':'JSON';
+  const keys=Object.keys(node.f),hasId=keys.indexOf('id')>=0;
+  const idLine=hasId?('    id = Column('+(node.f.id.t==='string'?'String':'Integer')+', primary_key=True)'):'    id = Column(Integer, primary_key=True, autoincrement=True)';
+  const body=keys.filter(k=>!(hasId&&k==='id')).map(k=>'    '+cgName(k,'snake')+' = Column('+col(node.f[k])+')');
+  return 'from sqlalchemy import Column, Integer, String, Float, Boolean, JSON\nfrom sqlalchemy.orm import declarative_base\n\nBase = declarative_base()\n\n\nclass Root(Base):\n    __tablename__ = "root"\n\n'+idLine+(body.length?'\n'+body.join('\n'):'');
+}
+function cgOpenapi(s){
+  const r=cgRoot(s);if(r.err)return r.err;
+  const lines=(n,ind)=>{
+    const p=' '.repeat(ind);
+    if(n.t==='array')return [p+'type: array',p+'items:'].concat(lines(n.of,ind+2));
+    if(n.t==='object'){
+      const out=[p+'type: object',p+'properties:'];
+      for(const k of Object.keys(n.f)){out.push(' '.repeat(ind+2)+k+':');out.push(...lines(n.f[k],ind+4));}
+      return out;
+    }
+    if(n.t==='string')return [p+'type: string'];
+    if(n.t==='number')return [p+'type: number'];
+    if(n.t==='boolean')return [p+'type: boolean'];
+    return [p+'type: object'];
+  };
+  return 'openapi: 3.0.3\ninfo:\n  title: API\n  version: 1.0.0\npaths: {}\ncomponents:\n  schemas:\n    Root:\n'+lines(cgInfer(r.v),6).join('\n');
+}
+function cgAvro(s){
+  const r=cgRoot(s);if(r.err)return r.err;
+  const av=(n,nm)=>{
+    if(n.t==='string')return 'string';
+    if(n.t==='number')return 'double';
+    if(n.t==='boolean')return 'boolean';
+    if(n.t==='null')return 'null';
+    if(n.t==='any')return 'string';
+    if(n.t==='array')return {type:'array',items:av(n.of,nm+'Item')};
+    return {type:'record',name:nm,fields:Object.keys(n.f).map(k=>({name:k,type:av(n.f[k],cgName(k,''))}))};
+  };
+  const root=cgInfer(r.v);
+  return JSON.stringify(root.t==='array'?{type:'array',items:av(root.of,'Item')}:av(root,'Root'),null,2);
+}
+function cgEsMapping(s){
+  const r=cgRoot(s);if(r.err)return r.err;
+  const root=cgInfer(r.v);const node=root.t==='array'?root.of:root;
+  if(node.t!=='object')return '// 顶层需为对象或对象数组';
+  const props=n=>{
+    const o={};
+    for(const k of Object.keys(n.f)){
+      const c=n.f[k];
+      o[k]=c.t==='string'?{type:'text'}:c.t==='number'?{type:'double'}:c.t==='boolean'?{type:'boolean'}:c.t==='object'?{properties:props(c)}:c.t==='array'?{type:'nested',properties:c.of.t==='object'?props(c.of):{}}:{type:'keyword'};
+    }
+    return o;
+  };
+  return JSON.stringify({mappings:{properties:props(node)}},null,2);
+}
+function cgPrisma(s){
+  const r=cgRoot(s);if(r.err)return r.err;
+  const root=cgInfer(r.v);const node=root.t==='array'?root.of:root;
+  if(node.t!=='object')return '// 顶层需为对象或对象数组';
+  const map=n=>n.t==='string'?'String':n.t==='number'?'Float':n.t==='boolean'?'Boolean':n.t==='array'?'String[]':'Json';
+  const keys=Object.keys(node.f),hasId=keys.indexOf('id')>=0;
+  const idLine=hasId?('  id '+(node.f.id.t==='number'?'Int':'String')+' @id'):'  id Int @id @default(autoincrement())';
+  const body=keys.filter(k=>!(hasId&&k==='id')).map(k=>'  '+cgName(k,'camel')+' '+map(node.f[k]));
+  return 'model Root {\n'+idLine+(body.length?'\n'+body.join('\n'):'')+'\n}';
+}
+function cgTypeorm(s){
+  const r=cgRoot(s);if(r.err)return r.err;
+  const root=cgInfer(r.v);const node=root.t==='array'?root.of:root;
+  if(node.t!=='object')return '// 顶层需为对象或对象数组';
+  const ts=n=>n.t==='string'?'string':n.t==='number'?'number':n.t==='boolean'?'boolean':n.t==='array'?'any[]':'Record<string, any>';
+  const col=n=>n.t==='string'?'varchar':n.t==='number'?'double precision':n.t==='boolean'?'boolean':(n.t==='array'||n.t==='object')?'jsonb':'text';
+  const keys=Object.keys(node.f),hasId=keys.indexOf('id')>=0;
+  const idBlock=hasId?('  @PrimaryColumn()\n  id: '+ts(node.f.id)+';'):'  @PrimaryGeneratedColumn()\n  id: number;';
+  const body=keys.filter(k=>!(hasId&&k==='id')).map(k=>'  @Column({ type: "'+col(node.f[k])+'" })\n  '+cgName(k,'camel')+': '+ts(node.f[k])+';');
+  return 'import { Entity, PrimaryGeneratedColumn, PrimaryColumn, Column } from "typeorm";\n\n@Entity()\nexport class Root {\n'+idBlock+(body.length?'\n\n'+body.join('\n\n'):'')+'\n}';
+}
+
+const GEN={ ts:cgTs,go:cgGo,py:cgPy,java:cgJava,sql:cgSql,rust:cgRust,zod:cgZod,csharp:cgCsharp,kotlin:cgKotlin,swift:cgSwift,dart:cgDart,php:cgPhp,pydantic:cgPyd,proto:cgProto,graphql:cgGraphql,jsonschemagen:cgJsonSchema,mongoose:cgMongoose,gorm:cgGorm,sqlalchemy:cgSqlAlchemy,openapi:cgOpenapi,avro:cgAvro,esmapping:cgEsMapping,prisma:cgPrisma,typeorm:cgTypeorm };
 const $=s=>document.querySelector(s);
 const IMGMODE=false;const IMG={list:[]};
 function route(){const k=(location.hash||'').replace(/^#\//,'');const t=TOOLS.find(x=>x.key===k);
