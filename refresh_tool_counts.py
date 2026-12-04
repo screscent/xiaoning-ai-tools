@@ -32,6 +32,16 @@ def page_counts():
     return out
 
 
+PAGE_LOCAL_PATTERNS = [
+    (r"（(\d+) 个工具）", r"（{n} 个工具）"),
+    (r">(\d+) 个工具 ·", r">{n} 个工具 ·"),
+    (r"· (\d+) 个工具 ·", r"· {n} 个工具 ·"),
+    (r"共 (\d+) 个工具", r"共 {n} 个工具"),
+    (r"(\d+) 个本地([^\s，。·]{0,12}?)工具", r"{n} 个本地\2工具"),
+    (r'<span class="pill">(\d+) 个工具</span>', r'<span class="pill">{n} 个工具</span>'),
+]
+
+
 def catalog_count():
     apps = json.load(open(os.path.join(HERE, "data", "apps.json"), encoding="utf-8"))
     return sum(1 for a in apps if a.get("cat") == "实用工具")
@@ -115,6 +125,19 @@ def main():
             changes[rel] = True
             if not args.dry_run:
                 open(p, "w", encoding="utf-8").write(t)
+    page_local = []
+    for rel, info in counts.items():
+        p = os.path.join(HERE, rel)
+        t = open(p, encoding="utf-8").read()
+        o = t
+        for pat, rep in PAGE_LOCAL_PATTERNS:
+            t = re.sub(pat, rep.format(n=info["count"]), t)
+        if t != o:
+            page_local.append(rel)
+            if not args.dry_run:
+                open(p, "w", encoding="utf-8").write(t)
+    if page_local:
+        changes["page_local"] = page_local
     print(("DRY-RUN " if args.dry_run else "") + f"catalog={n_catalog} local={n_local} total={total} sets={sets_total} self={self_total} changed={list(changes)}")
 
 
