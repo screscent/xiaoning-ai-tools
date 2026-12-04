@@ -78,6 +78,36 @@ def rebuild_search(text, counts):
     return text.replace(m.group(1), new, 1), len(local)
 
 
+def sync_meta(text, count, items):
+    """同步页面 meta 描述与 ld+json CollectionPage 的工具数/清单。"""
+    text = re.sub(r"共 \d+ 个免费工具", f"共 {count} 个免费工具", text)
+
+    def fix_json(m):
+        try:
+            data = json.loads(m.group(1))
+        except Exception:
+            return m.group(0)
+        if not isinstance(data, dict) or not isinstance(data.get("hasPart"), dict):
+            return m.group(0)
+        hp = data["hasPart"]
+        old = hp.get("itemListElement")
+        if not isinstance(old, list) or not old or not isinstance(old[0], dict):
+            return m.group(0)
+        base = str(old[0].get("url", "")).split("#/")[0]
+        if not base:
+            return m.group(0)
+        hp["numberOfItems"] = count
+        hp["itemListElement"] = [
+            {"@type": "ListItem", "position": i + 1, "name": n, "url": f"{base}#/{k}"}
+            for i, (k, n) in enumerate(items)
+        ]
+        if isinstance(data.get("description"), str):
+            data["description"] = re.sub(r"共 \d+ 个免费工具", f"共 {count} 个免费工具", data["description"])
+        return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
+
+    return re.sub(r'<script type="application/ld\+json">([\s\S]*?)</script>', fix_json, text)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -132,6 +162,7 @@ def main():
         o = t
         for pat, rep in PAGE_LOCAL_PATTERNS:
             t = re.sub(pat, rep.format(n=info["count"]), t)
+        t = sync_meta(t, info["count"], info["items"])
         if t != o:
             page_local.append(rel)
             if not args.dry_run:
