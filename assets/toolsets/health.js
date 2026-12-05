@@ -2602,7 +2602,7 @@ function bpClass(s){
   const m=String(s).trim().match(/^(\d{2,3})\s*[\/,，]\s*(\d{2,3})$/);
   if(!m)return '格式：收缩压/舒张压，如 120/80';
   const sbp=+m[1],dbp=+m[2];
-  if(sbp<50||sbp>260||dbp<30||dbp>160)return '数值超出合理范围';
+  if(sbp<50||sbp>260||dbp<30||dbp>160)return '参数无效：数值超出合理范围';
   let lv;
   if(sbp<90||dbp<60)lv='偏低血压';
   else if(sbp<120&&dbp<80)lv='正常';

@@ -1878,6 +1878,69 @@
           }
         }
       ]
+    },
+    "bp": {
+      "toolset": "health",
+      "fields": [
+        {
+          "id": "s",
+          "type": "number",
+          "label": "收缩压（mmHg）",
+          "default": "120",
+          "min": 50,
+          "max": 260,
+          "step": 1,
+          "placeholder": "例如 120"
+        },
+        {
+          "id": "d",
+          "type": "number",
+          "label": "舒张压（mmHg）",
+          "default": "80",
+          "min": 30,
+          "max": 160,
+          "step": 1,
+          "placeholder": "例如 80"
+        }
+      ],
+      "compose": "{s}/{d}",
+      "example": "120/80",
+      "submitLabel": "计算",
+      "hint": "填写收缩压与舒张压，按中国高血压指南（诊室血压）分级。",
+      "empty": "填写收缩压与舒张压后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "110/70",
+          "values": {
+            "s": "110",
+            "d": "70"
+          }
+        },
+        {
+          "label": "125/82",
+          "values": {
+            "s": "125",
+            "d": "82"
+          }
+        },
+        {
+          "label": "145/92",
+          "values": {
+            "s": "145",
+            "d": "92"
+          }
+        },
+        {
+          "label": "165/100",
+          "values": {
+            "s": "165",
+            "d": "100"
+          }
+        }
+      ]
     }
   }
 }
