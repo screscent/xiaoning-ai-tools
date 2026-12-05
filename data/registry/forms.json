@@ -3264,6 +3264,83 @@
           }
         }
       ]
+    },
+    "petfood": {
+      "toolset": "life",
+      "fields": [
+        {
+          "id": "w",
+          "type": "number",
+          "label": "体重（kg）",
+          "default": "5",
+          "min": 0.5,
+          "max": 100,
+          "step": 0.1,
+          "placeholder": "例如 5"
+        },
+        {
+          "id": "kcal",
+          "type": "number",
+          "label": "粮热量（kcal/100g）",
+          "default": "350",
+          "min": 200,
+          "max": 800,
+          "step": 10,
+          "placeholder": "例如 350"
+        },
+        {
+          "id": "f",
+          "type": "number",
+          "label": "活动系数",
+          "default": "1.6",
+          "min": 1,
+          "max": 3,
+          "step": 0.1,
+          "placeholder": "1.6=普通"
+        }
+      ],
+      "compose": "{w},{kcal},{f}",
+      "example": "5,350,1.6",
+      "submitLabel": "计算",
+      "hint": "填写体重、粮热量与活动系数（1.6=普通，室内可 1.2），点击计算得到每日 kcal 与喂食克数。",
+      "empty": "填写体重、粮热量与活动系数后点击「计算」",
+      "result": {
+        "primaryIndex": 3
+      },
+      "presets": [
+        {
+          "label": "猫 4kg 室内",
+          "values": {
+            "w": "4",
+            "kcal": "350",
+            "f": "1.2"
+          }
+        },
+        {
+          "label": "猫 5kg 普通",
+          "values": {
+            "w": "5",
+            "kcal": "350",
+            "f": "1.4"
+          }
+        },
+        {
+          "label": "小型犬 8kg",
+          "values": {
+            "w": "8",
+            "kcal": "350",
+            "f": "1.6"
+          }
+        },
+        {
+          "label": "大型犬 30kg",
+          "values": {
+            "w": "30",
+            "kcal": "350",
+            "f": "1.6"
+          }
+        }
+      ]
     }
   }
 }

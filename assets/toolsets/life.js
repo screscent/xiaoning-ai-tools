@@ -6641,7 +6641,7 @@ function mdTableSort(s){
 
 
 function washCalc(s){const a=String(s).split(/[,\s]+/).map(Number);const kg=a[0],d=a[1]==null?2:a[1];if(!(kg>=1&&kg<=20))return '参数无效：衣物重量需在 1~20 kg';if(!(d>=1&&d<=3))return '参数无效：脏污程度需在 1~3';const water=Math.round(kg*12+d*3);const soap=(kg*7+d*5).toFixed(0);return `衣物: ${kg} kg\n脏污: ${d}/3\n用水: ${water} L\n洗涤剂: ${soap} ml`}
-function petFood(s){const a=s.split(/[,\s]+/).map(Number);const w=a[0]||5,kcal=a[1]||350,f=a[2]||1.6;const need=70*Math.pow(w,0.75)*f;const g=need/(kcal/100);return `体重: ${w} kg\n粮热量: ${kcal} kcal/100g\n每日需求: ${Math.round(need)} kcal\n每日喂食: ${Math.round(g)} g（分 2 餐）`}
+function petFood(s){const a=String(s).split(/[,\s]+/).map(Number);const w=a[0],kcal=a[1]==null?350:a[1],f=a[2]==null?1.6:a[2];if(!(w>=0.5&&w<=100))return '参数无效：体重需在 0.5~100 kg';if(!(kcal>=200&&kcal<=800))return '参数无效：粮热量需在 200~800 kcal/100g';if(!(f>=1&&f<=3))return '参数无效：活动系数需在 1~3';const need=70*Math.pow(w,0.75)*f;const g=need/(kcal/100);return `体重: ${w} kg\n粮热量: ${kcal} kcal/100g\n每日需求: ${Math.round(need)} kcal\n每日喂食: ${Math.round(g)} g（分 2 餐）`}
 function emWater(s){const a=s.split(/[,\s]+/).map(Number);const p=a[0]||3,d=a[1]||3;const drink=p*3*d,hyg=p*2*d;return `人数: ${p}\n天数: ${d}\n饮用: ${drink} L\n卫生: ${hyg} L\n合计: ${drink+hyg} L（约 ${Math.ceil((drink+hyg)/5)} 桶 5L）`}
 function fridgeCalc(s){const a=s.split(/[,\s]+/).map(Number);const L=a[0]||50,W=a[1]||50,H=a[2]||100;const liter=(L*W*H)/1000;const use=liter*0.8;return `内胆: ${L}×${W}×${H} cm\n容积: ${liter.toFixed(0)} L\n可用: ${use.toFixed(0)} L（80%）\n收纳份数: 约 ${Math.round(use/10)} 份`}
 function brewCalc(s){const a=s.split(/[,\s]+/).map(Number);const g=a[0]||15,r=a[1]||15;return `咖啡粉: ${g} g\n粉水比: 1:${r}\n注水: ${Math.round(g*r)} ml\n水温: 92℃\n总时长: 2:30（闷蒸 30s + 分段注水）`}
