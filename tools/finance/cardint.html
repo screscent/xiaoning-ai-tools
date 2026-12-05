@@ -9,19 +9,44 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/finance/index.html">财务与职场</a> / <a href="../../tools/finance/index.html">贷款与理财计算</a> / 信用卡循环利息</div>
-<h1>信用卡循环利息</h1><p class="lead">账单、已还、日利率 → 循环利息估算</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">财务与职场 · 贷款与理财计算</div>
+  <h1>信用卡循环利息</h1>
+  <p class="lead">账单、已还、日利率 → 循环利息估算</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="cardint">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写账单、已还与日利率，点击计算未还部分的循环利息的每日成本。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">计算</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">填写账单、已还与日利率后点击「计算」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/finance/pmt.html">等额本息月供</a><a class="chip" href="../../tools/finance/principal.html">等额本金月供</a><a class="chip" href="../../tools/finance/compound.html">复利终值</a><a class="chip" href="../../tools/finance/sip.html">定投终值</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：5000,0,0.05。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "cardint"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "bill", "type": "number", "label": "账单金额（元）", "default": "5000", "min": 1, "max": 100000000, "step": 100, "placeholder": "例如 5000"}, {"id": "paid", "type": "number", "label": "已还金额（元）", "default": "0", "min": 0, "max": 100000000, "step": 100, "placeholder": "例如 0"}, {"id": "rate", "type": "number", "label": "日利率（%）", "default": "0.05", "min": 0, "max": 1, "step": 0.005, "placeholder": "例如 0.05"}], "compose": "{bill},{paid},{rate}", "example": "5000,0,0.05", "submitLabel": "计算", "hint": "填写账单、已还与日利率，点击计算未还部分的循环利息的每日成本。", "empty": "填写账单、已还与日利率后点击「计算」", "result": {"primaryIndex": 4}, "presets": [{"label": "账单8000 / 已还2000", "values": {"bill": "8000", "paid": "2000", "rate": "0.05"}}, {"label": "账单12000 / 未还", "values": {"bill": "12000", "paid": "0", "rate": "0.05"}}, {"label": "账单3000 / 已还1000", "values": {"bill": "3000", "paid": "1000", "rate": "0.05"}}, {"label": "账单20000 / 已还15000", "values": {"bill": "20000", "paid": "15000", "rate": "0.05"}}], "key": "cardint"};</script>
 <script src="../../assets/toolsets/finance.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

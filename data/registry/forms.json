@@ -4900,6 +4900,83 @@
           }
         }
       ]
+    },
+    "cardint": {
+      "toolset": "finance",
+      "fields": [
+        {
+          "id": "bill",
+          "type": "number",
+          "label": "账单金额（元）",
+          "default": "5000",
+          "min": 1,
+          "max": 100000000,
+          "step": 100,
+          "placeholder": "例如 5000"
+        },
+        {
+          "id": "paid",
+          "type": "number",
+          "label": "已还金额（元）",
+          "default": "0",
+          "min": 0,
+          "max": 100000000,
+          "step": 100,
+          "placeholder": "例如 0"
+        },
+        {
+          "id": "rate",
+          "type": "number",
+          "label": "日利率（%）",
+          "default": "0.05",
+          "min": 0,
+          "max": 1,
+          "step": 0.005,
+          "placeholder": "例如 0.05"
+        }
+      ],
+      "compose": "{bill},{paid},{rate}",
+      "example": "5000,0,0.05",
+      "submitLabel": "计算",
+      "hint": "填写账单、已还与日利率，点击计算未还部分的循环利息的每日成本。",
+      "empty": "填写账单、已还与日利率后点击「计算」",
+      "result": {
+        "primaryIndex": 4
+      },
+      "presets": [
+        {
+          "label": "账单8000 / 已还2000",
+          "values": {
+            "bill": "8000",
+            "paid": "2000",
+            "rate": "0.05"
+          }
+        },
+        {
+          "label": "账单12000 / 未还",
+          "values": {
+            "bill": "12000",
+            "paid": "0",
+            "rate": "0.05"
+          }
+        },
+        {
+          "label": "账单3000 / 已还1000",
+          "values": {
+            "bill": "3000",
+            "paid": "1000",
+            "rate": "0.05"
+          }
+        },
+        {
+          "label": "账单20000 / 已还15000",
+          "values": {
+            "bill": "20000",
+            "paid": "15000",
+            "rate": "0.05"
+          }
+        }
+      ]
     }
   }
 }
