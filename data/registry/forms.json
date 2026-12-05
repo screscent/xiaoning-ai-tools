@@ -8203,6 +8203,61 @@
         }
       ]
     },
+    "age": {
+      "toolset": "time",
+      "fields": [
+        {
+          "id": "birth",
+          "type": "date",
+          "label": "出生日期",
+          "default": "1990-01-01"
+        },
+        {
+          "id": "ref",
+          "type": "date",
+          "label": "参考日期",
+          "default": "2026-12-07"
+        }
+      ],
+      "compose": "{birth}, {ref}",
+      "example": "1990-01-01, 2026-12-07",
+      "submitLabel": "计算",
+      "hint": "选择出生日期与参考日期，点击计算精确年龄结果。",
+      "empty": "选择出生日期与参考日期后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "1990 元旦",
+          "values": {
+            "birth": "1990-01-01",
+            "ref": "2026-12-07"
+          }
+        },
+        {
+          "label": "2000 年中",
+          "values": {
+            "birth": "2000-06-15",
+            "ref": "2026-12-07"
+          }
+        },
+        {
+          "label": "1985 年末",
+          "values": {
+            "birth": "1985-12-31",
+            "ref": "2026-12-07"
+          }
+        },
+        {
+          "label": "闰日 2024-02-29",
+          "values": {
+            "birth": "2024-02-29",
+            "ref": "2026-12-07"
+          }
+        }
+      ]
+    },
     "batchts": {
       "toolset": "date",
       "fields": [
