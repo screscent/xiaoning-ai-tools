@@ -767,6 +767,8 @@ function unitData(s){return unitConv('data',s)}
 function pressureCalc(s){
   const m=String(s).trim().match(/^(-?[\d.]+)\s*(pa|kpa|mpa|bar|psi|atm|mmhg)?$/i);
   if(!m)return '格式：101.3 kPa（支持 Pa/kPa/MPa/bar/psi/atm/mmHg）';
+  const raw=+m[1];
+  if(!(raw>=0&&raw<=1e12))return '参数无效：数值需在 0~1e12';
   const f={pa:1,kpa:1e3,mpa:1e6,bar:1e5,psi:6894.757,atm:101325,mmhg:133.322};
   const u=(m[2]||'kpa').toLowerCase(),v=+m[1]*f[u];
   return m[1]+' '+u+' =\n  '+(v/1e3).toFixed(4)+' kPa\n  '+(v/1e5).toFixed(4)+' bar\n  '+(v/6894.757).toFixed(4)+' psi\n  '+(v/101325).toFixed(6)+' atm\n  '+(v/133.322).toFixed(2)+' mmHg';

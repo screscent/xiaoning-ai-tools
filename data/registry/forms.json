@@ -5848,6 +5848,95 @@
           }
         }
       ]
+    },
+    "pressure": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值",
+          "default": "101.3",
+          "min": 0,
+          "max": 1000000000000,
+          "step": 0.1,
+          "placeholder": "例如 101.3"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "单位",
+          "default": "kpa",
+          "options": [
+            {
+              "value": "pa",
+              "label": "帕（Pa）"
+            },
+            {
+              "value": "kpa",
+              "label": "千帕（kPa）"
+            },
+            {
+              "value": "mpa",
+              "label": "兆帕（MPa）"
+            },
+            {
+              "value": "bar",
+              "label": "巴（bar）"
+            },
+            {
+              "value": "psi",
+              "label": "磅力每平方英寸（psi）"
+            },
+            {
+              "value": "atm",
+              "label": "标准大气压（atm）"
+            },
+            {
+              "value": "mmhg",
+              "label": "毫米汞柱（mmHg）"
+            }
+          ]
+        }
+      ],
+      "compose": "{value} {unit}",
+      "example": "101.3 kpa",
+      "submitLabel": "计算",
+      "hint": "选择压力单位并填写数值，点击计算压力单位的互转结果。",
+      "empty": "选择单位并填写数值后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "101.3 kPa",
+          "values": {
+            "value": "101.3",
+            "unit": "kpa"
+          }
+        },
+        {
+          "label": "1 bar",
+          "values": {
+            "value": "1",
+            "unit": "bar"
+          }
+        },
+        {
+          "label": "14.7 psi",
+          "values": {
+            "value": "14.7",
+            "unit": "psi"
+          }
+        },
+        {
+          "label": "1 atm",
+          "values": {
+            "value": "1",
+            "unit": "atm"
+          }
+        }
+      ]
     }
   }
 }
