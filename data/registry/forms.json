@@ -8258,6 +8258,71 @@
         }
       ]
     },
+    "time::countdown": {
+      "toolset": "time",
+      "fields": [
+        {
+          "id": "tdate",
+          "type": "date",
+          "label": "目标日期",
+          "default": "2026-12-25"
+        },
+        {
+          "id": "ttime",
+          "type": "time",
+          "label": "目标时间",
+          "default": "18:00"
+        },
+        {
+          "id": "rdate",
+          "type": "date",
+          "label": "参考日期",
+          "default": "2026-12-07"
+        }
+      ],
+      "compose": "{tdate} {ttime}, {rdate} 00:00",
+      "example": "2026-12-25 18:00, 2026-12-07 00:00",
+      "submitLabel": "计算",
+      "hint": "选择目标与参考日期时间，点击计算倒计时结果。",
+      "empty": "选择目标与参考日期后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "圣诞 18:00",
+          "values": {
+            "tdate": "2026-12-25",
+            "ttime": "18:00",
+            "rdate": "2026-12-07"
+          }
+        },
+        {
+          "label": "元旦 2027",
+          "values": {
+            "tdate": "2027-01-01",
+            "ttime": "00:00",
+            "rdate": "2026-12-07"
+          }
+        },
+        {
+          "label": "已过 12/01",
+          "values": {
+            "tdate": "2026-12-01",
+            "ttime": "00:00",
+            "rdate": "2026-12-07"
+          }
+        },
+        {
+          "label": "今晚 12:30",
+          "values": {
+            "tdate": "2026-12-07",
+            "ttime": "12:30",
+            "rdate": "2026-12-07"
+          }
+        }
+      ]
+    },
     "batchts": {
       "toolset": "date",
       "fields": [
