@@ -12445,6 +12445,52 @@
           }
         }
       ]
+    },
+    "ceilfloor": {
+      "toolset": "num",
+      "fields": [
+        {
+          "id": "n",
+          "type": "number",
+          "label": "数字",
+          "default": "3.7",
+          "placeholder": "例如 3.7"
+        }
+      ],
+      "compose": "{n}",
+      "example": "3.7",
+      "submitLabel": "计算",
+      "hint": "输入一个数字，点击「计算」得到取整对比计算结果。",
+      "empty": "输入数字后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "正小数",
+          "values": {
+            "n": "3.7"
+          }
+        },
+        {
+          "label": "负小数",
+          "values": {
+            "n": "-3.7"
+          }
+        },
+        {
+          "label": "半值",
+          "values": {
+            "n": "2.5"
+          }
+        },
+        {
+          "label": "整数",
+          "values": {
+            "n": "2"
+          }
+        }
+      ]
     }
   }
 }
