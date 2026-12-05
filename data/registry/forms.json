@@ -11976,6 +11976,74 @@
           }
         }
       ]
+    },
+    "loan": {
+      "toolset": "num",
+      "fields": [
+        {
+          "id": "principal",
+          "type": "number",
+          "label": "本金（元）",
+          "default": "100000",
+          "placeholder": "例如 100000"
+        },
+        {
+          "id": "rate",
+          "type": "number",
+          "label": "年利率（%）",
+          "default": "4.9",
+          "placeholder": "例如 4.9"
+        },
+        {
+          "id": "months",
+          "type": "number",
+          "label": "期数（月）",
+          "default": "360",
+          "placeholder": "例如 360"
+        }
+      ],
+      "compose": "{principal},{rate},{months}",
+      "example": "100000,4.9,360",
+      "submitLabel": "计算",
+      "hint": "输入本金、年利率与期数（月），点击「计算」得到等额本息计算结果。",
+      "empty": "输入本金、年利率与期数后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "30年",
+          "values": {
+            "principal": "100000",
+            "rate": "4.9",
+            "months": "360"
+          }
+        },
+        {
+          "label": "20年",
+          "values": {
+            "principal": "500000",
+            "rate": "3.5",
+            "months": "240"
+          }
+        },
+        {
+          "label": "零利率",
+          "values": {
+            "principal": "100000",
+            "rate": "0",
+            "months": "12"
+          }
+        },
+        {
+          "label": "短期",
+          "values": {
+            "principal": "12000",
+            "rate": "4.9",
+            "months": "36"
+          }
+        }
+      ]
     }
   }
 }
