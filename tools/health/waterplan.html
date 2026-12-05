@@ -18,12 +18,12 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="waterplan">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">调整体重与起床时间，点击生成每日目标与 6 个时段的饮水计划。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写体重与起床时间，按每 kg 35ml 生成每日目标与 6 个时段的饮水量。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
   <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">生成计划</button>
+    <button id="formRun" class="primary" type="button">计算</button>
     <button id="formReset" class="ghost" type="button">重置</button>
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
@@ -31,7 +31,7 @@
 </section>
 <section class="panel result-panel">
   <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">调整体重与起床时间后点击「生成计划」</p></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">填写体重与起床时间后点击「计算」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/health/bmi.html">BMI 与体型</a><a class="chip" href="../../tools/health/bmr.html">基础代谢 BMR</a><a class="chip" href="../../tools/health/tdee.html">每日消耗 TDEE</a><a class="chip" href="../../tools/health/water.html">每日饮水</a></div></section>
 <details class="advanced-input">
@@ -42,7 +42,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "waterplan"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "kg", "type": "stepper", "label": "体重（kg）", "default": "70", "min": 20, "max": 250, "step": 1, "placeholder": "20–250"}, {"id": "wake", "type": "time", "label": "起床时间", "default": "07:00"}], "compose": "{kg},{wake}", "example": "70,07:00", "submitLabel": "生成计划", "hint": "调整体重与起床时间，点击生成每日目标与 6 个时段的饮水计划。", "empty": "调整体重与起床时间后点击「生成计划」", "result": {"primaryIndex": 0}, "presets": [{"label": "60kg 07:00", "values": {"kg": "60", "wake": "07:00"}}, {"label": "70kg 07:00", "values": {"kg": "70", "wake": "07:00"}}, {"label": "80kg 06:30", "values": {"kg": "80", "wake": "06:30"}}, {"label": "55kg 08:00", "values": {"kg": "55", "wake": "08:00"}}], "key": "waterplan"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "kg", "type": "number", "label": "体重（kg）", "default": "70", "min": 20, "max": 250, "step": 0.1, "placeholder": "例如 70"}, {"id": "wake", "type": "time", "label": "起床时间", "default": "07:00"}], "compose": "{kg},{wake}", "example": "70,07:00", "submitLabel": "计算", "hint": "填写体重与起床时间，按每 kg 35ml 生成每日目标与 6 个时段的饮水量。", "empty": "填写体重与起床时间后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "70kg 07:00", "values": {"kg": "70", "wake": "07:00"}}, {"label": "60kg 06:30", "values": {"kg": "60", "wake": "06:30"}}, {"label": "80kg 08:00", "values": {"kg": "80", "wake": "08:00"}}, {"label": "55kg 07:30", "values": {"kg": "55", "wake": "07:30"}}], "key": "waterplan"};</script>
 <script src="../../assets/toolsets/health.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

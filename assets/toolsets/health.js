@@ -2539,7 +2539,7 @@ function waterPlan(s){
   if(p.length<2)return '格式：体重kg,起床时间，如 70,07:00';
   const kg=Number(p[0]);
   const m=String(p[1]).match(/^(\d{1,2}):(\d{2})$/);
-  if(!(kg>0)||!m)return '体重需为正数，时间格式 07:00';
+  if(!(kg>0)||!m)return '参数无效：体重需为正数，时间格式 07:00';
   const total=Math.round(kg*35);
   const per=Math.round(total/6);
   const slots=[[0,'起床后'],[2,'上午'],[4,'午餐前'],[6,'下午'],[8,'晚餐前'],[10,'睡前1小时']];
