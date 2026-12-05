@@ -5435,6 +5435,91 @@
           }
         }
       ]
+    },
+    "area": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值",
+          "default": "1",
+          "min": 0,
+          "max": 1000000000000,
+          "step": 0.1,
+          "placeholder": "例如 1"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "单位",
+          "default": "m2",
+          "options": [
+            {
+              "value": "cm2",
+              "label": "平方厘米（cm²）"
+            },
+            {
+              "value": "m2",
+              "label": "平方米（m²）"
+            },
+            {
+              "value": "km2",
+              "label": "平方千米（km²）"
+            },
+            {
+              "value": "ha",
+              "label": "公顷（ha）"
+            },
+            {
+              "value": "mu",
+              "label": "亩"
+            },
+            {
+              "value": "ft2",
+              "label": "平方英尺（ft²）"
+            }
+          ]
+        }
+      ],
+      "compose": "{value} {unit}",
+      "example": "1 m2",
+      "submitLabel": "计算",
+      "hint": "选择面积单位并填写数值，点击计算面积单位的互转结果。",
+      "empty": "选择面积单位并填写数值后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "1 平方米",
+          "values": {
+            "value": "1",
+            "unit": "m2"
+          }
+        },
+        {
+          "label": "1 亩",
+          "values": {
+            "value": "1",
+            "unit": "mu"
+          }
+        },
+        {
+          "label": "100 平方米",
+          "values": {
+            "value": "100",
+            "unit": "m2"
+          }
+        },
+        {
+          "label": "1 公顷",
+          "values": {
+            "value": "1",
+            "unit": "ha"
+          }
+        }
+      ]
     }
   }
 }
