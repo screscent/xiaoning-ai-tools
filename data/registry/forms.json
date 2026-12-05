@@ -10700,6 +10700,55 @@
           }
         }
       ]
+    },
+    "text::squeeze": {
+      "toolset": "text",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "text",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "文本（每行独立处理）",
+          "default": "a   b\nc    d",
+          "placeholder": "粘贴含多余空格/Tab 的文本"
+        }
+      ],
+      "compose": "{text}",
+      "example": "a   b\nc    d",
+      "submitLabel": "合并空格",
+      "hint": "粘贴文本，点击「合并空格」把连续空格/Tab 合并为一个并去掉行首尾空白，文本合并空格结果即时展示。",
+      "empty": "粘贴文本后点击「合并空格」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "多空格",
+          "values": {
+            "text": "a   b\nc    d"
+          }
+        },
+        {
+          "label": "首尾空格",
+          "values": {
+            "text": "  你好  世界  "
+          }
+        },
+        {
+          "label": "Tab 混合",
+          "values": {
+            "text": "a\t\tb   c"
+          }
+        },
+        {
+          "label": "单空格不变",
+          "values": {
+            "text": "hello world"
+          }
+        }
+      ]
     }
   }
 }
