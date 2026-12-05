@@ -12584,6 +12584,44 @@
         }
       ]
     },
+    "crc8": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "s",
+          "type": "text",
+          "label": "文本",
+          "default": "123456789",
+          "placeholder": "例如 123456789 / hello"
+        }
+      ],
+      "compose": "{s}",
+      "example": "123456789",
+      "submitLabel": "计算",
+      "hint": "粘贴文本，点击「计算」查看 CRC-8 计算结果（poly 0x07）。",
+      "empty": "输入文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "标准样本",
+          "values": { "s": "123456789" }
+        },
+        {
+          "label": "hello",
+          "values": { "s": "hello" }
+        },
+        {
+          "label": "A",
+          "values": { "s": "A" }
+        },
+        {
+          "label": "中文",
+          "values": { "s": "中文" }
+        }
+      ]
+    },
     "cp": {
       "toolset": "base",
       "fields": [

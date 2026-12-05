@@ -7100,7 +7100,7 @@ function ipv6Full(s){
 }
 function crc8Hex(s){
   const b=[...new TextEncoder().encode(String(s))];
-  if(!b.length)return '粘贴文本，计算 CRC-8（poly 0x07）';
+  if(!b.length)return '请输入文本，计算 CRC-8（poly 0x07）';
   let crc=0;
   for(const x of b){crc^=x;for(let i=0;i<8;i++)crc=(crc&0x80)?((crc<<1)^0x07)&0xff:(crc<<1)&0xff}
   return 'CRC-8 0x'+crc.toString(16).padStart(2,'0')+'（'+crc+'）\n字节数 '+b.length;
