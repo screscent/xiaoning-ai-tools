@@ -2373,6 +2373,69 @@
           }
         }
       ]
+    },
+    "orm": {
+      "toolset": "health",
+      "fields": [
+        {
+          "id": "w",
+          "type": "number",
+          "label": "重量（kg）",
+          "default": "80",
+          "min": 1,
+          "max": 500,
+          "step": 0.5,
+          "placeholder": "例如 80"
+        },
+        {
+          "id": "r",
+          "type": "number",
+          "label": "次数（次）",
+          "default": "5",
+          "min": 1,
+          "max": 15,
+          "step": 1,
+          "placeholder": "1–15"
+        }
+      ],
+      "compose": "{w},{r}",
+      "example": "80,5",
+      "submitLabel": "计算",
+      "hint": "填写一组训练的重量与次数，按 Epley/Brzycki 估算 1RM 与 70/80/90% 参考重量。",
+      "empty": "填写训练重量与次数后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "80kg×5",
+          "values": {
+            "w": "80",
+            "r": "5"
+          }
+        },
+        {
+          "label": "100kg×3",
+          "values": {
+            "w": "100",
+            "r": "3"
+          }
+        },
+        {
+          "label": "60kg×10",
+          "values": {
+            "w": "60",
+            "r": "10"
+          }
+        },
+        {
+          "label": "50kg×12",
+          "values": {
+            "w": "50",
+            "r": "12"
+          }
+        }
+      ]
     }
   }
 }

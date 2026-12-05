@@ -2661,7 +2661,7 @@ function oneRmCalc(s){
   const p=String(s).trim().split(/[\s,，]+/).map(Number);
   if(p.length<2||p.some(x=>isNaN(x)))return '格式：重量,次数，如 80,5';
   const w=p[0],r=p[1];
-  if(!(w>0&&r>=1&&r<=15))return '重量 >0，次数 1~15';
+  if(!(w>0&&r>=1&&r<=15))return '参数无效：重量需 >0，次数 1~15';
   const epley=w*(1+r/30),brzycki=w*36/(37-r);
   const ref=[0.7,0.8,0.9].map(x=>(epley*x).toFixed(1)+' kg（'+Math.round(x*100)+'%）').join('，');
   return '举重 '+w+' kg × '+r+' 次\n1RM（Epley）'+epley.toFixed(1)+' kg\n1RM（Brzycki）'+brzycki.toFixed(1)+
