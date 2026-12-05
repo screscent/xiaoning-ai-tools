@@ -3761,6 +3761,83 @@
           }
         }
       ]
+    },
+    "sip": {
+      "toolset": "finance",
+      "fields": [
+        {
+          "id": "M",
+          "type": "number",
+          "label": "每月投入（元）",
+          "default": "1000",
+          "min": 100,
+          "max": 100000,
+          "step": 100,
+          "placeholder": "例如 1000"
+        },
+        {
+          "id": "rate",
+          "type": "number",
+          "label": "年化（%）",
+          "default": "5",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "placeholder": "例如 5"
+        },
+        {
+          "id": "years",
+          "type": "number",
+          "label": "年数",
+          "default": "10",
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "placeholder": "例如 10"
+        }
+      ],
+      "compose": "{M},{rate},{years}",
+      "example": "1000,5,10",
+      "submitLabel": "计算",
+      "hint": "填写每月投入、年化与年数，点击计算得到按月定投（月末投入）的期末总值、累计投入与收益。",
+      "empty": "填写每月投入、年化与年数后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "1000 5% 10年",
+          "values": {
+            "M": "1000",
+            "rate": "5",
+            "years": "10"
+          }
+        },
+        {
+          "label": "2000 4% 20年",
+          "values": {
+            "M": "2000",
+            "rate": "4",
+            "years": "20"
+          }
+        },
+        {
+          "label": "500 3% 5年",
+          "values": {
+            "M": "500",
+            "rate": "3",
+            "years": "5"
+          }
+        },
+        {
+          "label": "3000 6% 15年",
+          "values": {
+            "M": "3000",
+            "rate": "6",
+            "years": "15"
+          }
+        }
+      ]
     }
   }
 }
