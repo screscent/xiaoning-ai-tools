@@ -3716,14 +3716,14 @@ function workdayShift(s){
   const m=String(s).trim().match(/^(\d{4}-\d{2}-\d{2})\s*,\s*([+-]?\d+)$/);
   if(!m)return '格式：2026-11-13,+3（正数向后，负数向前）';
   const n=Number(m[2]),d=new Date(m[1]+'T00:00:00Z');
-  if(isNaN(d))return '日期无效';
+  if(isNaN(d))return '参数无效：日期无效';
   const dir=n<0?-1:1;
   let left=Math.abs(n),guard=0;
   while(left>0){
     d.setUTCDate(d.getUTCDate()+dir);
     const wd=d.getUTCDay();
     if(wd!==0&&wd!==6)left--;
-    if(++guard>20000)return '偏移过大（上限 20000 天）';
+    if(++guard>20000)return '参数无效：偏移过大（上限 20000 天）';
   }
   return m[1]+' '+(n>=0?'+':'')+n+' 个工作日 → '+d.toISOString().slice(0,10)+'（周'+'日一二三四五六'[d.getUTCDay()]+'）\n提示：仅跳过周六周日，未扣法定节假日';
 }

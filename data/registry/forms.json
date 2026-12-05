@@ -8390,6 +8390,52 @@
           "values": { "year": "2026", "month": "12", "n": "23" }
         }
       ]
+    },
+    "workdayadd": {
+      "toolset": "date",
+      "fields": [
+        {
+          "id": "date",
+          "type": "date",
+          "label": "起始日期",
+          "default": "2026-11-13"
+        },
+        {
+          "id": "days",
+          "type": "number",
+          "label": "工作日数",
+          "default": "3",
+          "min": -9999,
+          "max": 9999,
+          "step": 1
+        }
+      ],
+      "compose": "{date},{days}",
+      "example": "2026-11-13,3",
+      "submitLabel": "查询",
+      "hint": "填写起始日期与工作日数，点击查询工作日加减结果。",
+      "empty": "填写起始日期与工作日数后点击「查询」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "2026-11-13 +3",
+          "values": { "date": "2026-11-13", "days": "3" }
+        },
+        {
+          "label": "2026-11-13 -3",
+          "values": { "date": "2026-11-13", "days": "-3" }
+        },
+        {
+          "label": "2026-01-01 +1",
+          "values": { "date": "2026-01-01", "days": "1" }
+        },
+        {
+          "label": "2026-12-31 +1",
+          "values": { "date": "2026-12-31", "days": "1" }
+        }
+      ]
     }
   }
 }
