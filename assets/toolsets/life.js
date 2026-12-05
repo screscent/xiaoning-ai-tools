@@ -4431,10 +4431,12 @@ function coinChange(s){
     '\n提示：按人民币面额贪心组合，张数最少';
 }
 function tipSplit(s){
-  const p=String(s).split(/[\s,，]+/).map(Number);
+  const raw=String(s).trim();
+  const parts=(raw.includes(',')||raw.includes('，'))?raw.split(/[,，]/):raw.split(/\s+/);
+  const p=parts.map(x=>{const t=x.trim();return t===''?0:Number(t)});
   if(p.length<2||p.some(x=>!isFinite(x)))return '格式：总额,人数[,小费%][,折扣%]，如 480,4,10';
   const [total,n,tip=0,disc=0]=p;
-  if(!(n>0))return '人数需大于 0';
+  if(!(n>0))return '参数无效：人数需大于 0';
   const base=total*(1-disc/100);
   const sum=base*(1+tip/100);
   return '原价 '+total.toFixed(2)+' 元'+(disc?'（折扣 '+disc+'%）':'')+

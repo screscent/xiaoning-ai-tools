@@ -2873,6 +2873,97 @@
           }
         }
       ]
+    },
+    "tipsplit": {
+      "toolset": "life",
+      "fields": [
+        {
+          "id": "total",
+          "type": "number",
+          "label": "消费总额（元）",
+          "default": "480",
+          "min": 0,
+          "max": 100000,
+          "step": 0.01,
+          "placeholder": "例如 480"
+        },
+        {
+          "id": "n",
+          "type": "number",
+          "label": "人数",
+          "default": "4",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "placeholder": "例如 4"
+        },
+        {
+          "id": "tip",
+          "type": "number",
+          "label": "小费（%）",
+          "default": "10",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "placeholder": "例如 10"
+        },
+        {
+          "id": "disc",
+          "type": "number",
+          "label": "折扣（%）",
+          "default": "0",
+          "min": 0,
+          "max": 90,
+          "step": 1,
+          "placeholder": "例如 10"
+        }
+      ],
+      "compose": "{total},{n},{tip},{disc}",
+      "example": "480,4,10,0",
+      "submitLabel": "计算",
+      "hint": "填写总额与人数，可选小费/折扣，点击计算得到合计与每人应付（按人数均摊）。",
+      "empty": "填写总额与人数（可选小费/折扣）后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "4人480/小费10%",
+          "values": {
+            "total": "480",
+            "n": "4",
+            "tip": "10",
+            "disc": "0"
+          }
+        },
+        {
+          "label": "3人600/9折+10%",
+          "values": {
+            "total": "600",
+            "n": "3",
+            "tip": "10",
+            "disc": "10"
+          }
+        },
+        {
+          "label": "2人300/无小费",
+          "values": {
+            "total": "300",
+            "n": "2",
+            "tip": "0",
+            "disc": "0"
+          }
+        },
+        {
+          "label": "6人368/小费5%",
+          "values": {
+            "total": "368",
+            "n": "6",
+            "tip": "5",
+            "disc": "0"
+          }
+        }
+      ]
     }
   }
 }
