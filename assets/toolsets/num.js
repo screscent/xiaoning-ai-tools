@@ -168,7 +168,7 @@ function numRatio(s){
   const p=String(s).split(/[,，:：=\s]+/).map(Number).filter(x=>!isNaN(x));
   if(p.length<3)return '格式：2,3,4（表示 a:b = c:?）';
   const [a,b,c]=p;
-  if(!a||!b)return 'a 与 b 不能为 0';
+  if(!a||!b)return '参数无效：a 与 b 不能为 0';
   const x=b*c/a;
   return '比例 '+a+':'+b+' = '+c+':'+(+x.toFixed(4))+
     '\n交叉相乘：'+b+'×'+c+' ÷ '+a+' = '+(+x.toFixed(4));

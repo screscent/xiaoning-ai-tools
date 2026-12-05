@@ -11908,6 +11908,74 @@
           }
         }
       ]
+    },
+    "ratio": {
+      "toolset": "num",
+      "fields": [
+        {
+          "id": "a",
+          "type": "number",
+          "label": "a",
+          "default": "2",
+          "placeholder": "例如 2"
+        },
+        {
+          "id": "b",
+          "type": "number",
+          "label": "b",
+          "default": "3",
+          "placeholder": "例如 3"
+        },
+        {
+          "id": "c",
+          "type": "number",
+          "label": "c",
+          "default": "4",
+          "placeholder": "例如 4"
+        }
+      ],
+      "compose": "{a},{b},{c}",
+      "example": "2,3,4",
+      "submitLabel": "计算",
+      "hint": "输入 a、b、c 三个数值（a:b = c:?），点击「计算」得到比例计算结果。",
+      "empty": "输入 a、b、c 后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "2,3,4",
+          "values": {
+            "a": "2",
+            "b": "3",
+            "c": "4"
+          }
+        },
+        {
+          "label": "1,2,10",
+          "values": {
+            "a": "1",
+            "b": "2",
+            "c": "10"
+          }
+        },
+        {
+          "label": "3,4,9",
+          "values": {
+            "a": "3",
+            "b": "4",
+            "c": "9"
+          }
+        },
+        {
+          "label": "零分母",
+          "values": {
+            "a": "0",
+            "b": "3",
+            "c": "4"
+          }
+        }
+      ]
     }
   }
 }
