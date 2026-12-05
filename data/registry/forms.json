@@ -10231,6 +10231,54 @@
           }
         }
       ]
+    },
+    "text::noempty": {
+      "toolset": "text",
+      "fields": [
+        {
+          "id": "text",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "文本（每行独立处理）",
+          "default": "a\n\nb",
+          "placeholder": "粘贴多行文本，自动删除所有空白行"
+        }
+      ],
+      "compose": "{text}",
+      "example": "a\n\nb",
+      "submitLabel": "去空行",
+      "hint": "粘贴文本，点击「去空行」删除所有空白行，文本去空行结果即时展示。",
+      "empty": "粘贴文本后点击「去空行」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "空行夹心",
+          "values": {
+            "text": "a\n\nb"
+          }
+        },
+        {
+          "label": "连续空行",
+          "values": {
+            "text": "a\n\n\n\nb"
+          }
+        },
+        {
+          "label": "空白字符行",
+          "values": {
+            "text": "a\n   \n\t\nb"
+          }
+        },
+        {
+          "label": "多处空行",
+          "values": {
+            "text": "a\n\nb\n\nc"
+          }
+        }
+      ]
     }
   }
 }
