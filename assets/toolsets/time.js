@@ -28,9 +28,9 @@ function weeksBetween(s){
 }
 function monthAdd(s){
   const p=String(s).split(/[,，\s]+/).filter(Boolean);
-  if(p.length<2)return '参数：基准日期 与 月数';
-  const d=dtOf(p[0]);if(!d)return '日期需为 YYYY-MM-DD';
-  const n=Number(p[1]);if(!isFinite(n))return '月数需为数字';
+  if(p.length<2)return '请输入日期与月数（如 2026-01-31 1）';
+  const d=dtOf(p[0]);if(!d)return '参数无效：日期无效';
+  const n=Number(p[1]);if(!isFinite(n))return '参数无效：月数需为数字';
   const nd=addMonths(d,Math.round(n));
   return isoD(nd)+' '+['周日','周一','周二','周三','周四','周五','周六'][nd.getUTCDay()];
 }

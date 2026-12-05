@@ -8776,6 +8776,65 @@
         }
       ]
     },
+    "time::monthadd": {
+      "toolset": "time",
+      "fields": [
+        {
+          "id": "date",
+          "type": "date",
+          "label": "基准日期",
+          "default": "2026-01-31"
+        },
+        {
+          "id": "months",
+          "type": "number",
+          "label": "月数（负=向前）",
+          "default": "1",
+          "min": -1200,
+          "max": 1200,
+          "step": 1,
+          "placeholder": "例如 1"
+        }
+      ],
+      "compose": "{date} {months}",
+      "example": "2026-01-31 1",
+      "submitLabel": "计算",
+      "hint": "选择基准日期并填写月数，点击计算月份加减结果。",
+      "empty": "选择基准日期与月数后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "月末 +1",
+          "values": {
+            "date": "2026-01-31",
+            "months": "1"
+          }
+        },
+        {
+          "label": "季末 +3",
+          "values": {
+            "date": "2026-11-30",
+            "months": "3"
+          }
+        },
+        {
+          "label": "回退 -2",
+          "values": {
+            "date": "2026-12-15",
+            "months": "-2"
+          }
+        },
+        {
+          "label": "月末 -1",
+          "values": {
+            "date": "2026-03-31",
+            "months": "-1"
+          }
+        }
+      ]
+    },
     "batchts": {
       "toolset": "date",
       "fields": [
