@@ -75,8 +75,8 @@ function nextWorkday(s){
 }
 function businessDays(s){
   const p=String(s).split(/[,，\s]+/).filter(Boolean);
-  if(p.length<2)return '参数：起始日期 与 结束日期';
-  const a=dtOf(p[0]),b=dtOf(p[1]);if(!a||!b)return '日期需为 YYYY-MM-DD';
+  if(p.length<2)return '请输入起始日期与结束日期';
+  const a=dtOf(p[0]),b=dtOf(p[1]);if(!a||!b)return '参数无效：日期无效';
   const lo=a<=b?a:b,hi=a<=b?b:a;let n=0;
   const cur=new Date(lo.getTime());
   while(cur<=hi){const wd=cur.getUTCDay();if(wd!==0&&wd!==6)n++;cur.setUTCDate(cur.getUTCDate()+1)}
