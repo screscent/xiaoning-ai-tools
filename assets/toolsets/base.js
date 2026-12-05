@@ -1557,11 +1557,11 @@ function baseCalc(s){
   const m=t.match(/^([0-9a-zA-Z]+)\s*(<<|>>>|>>|\+|-|\*|\/|%|&|\||\^)\s*([0-9a-zA-Z]+)$/);
   if(!m)return '格式：0xff + 0b1010 / 0x10 * 8 / 255 >> 2';
   const a=parseNumToken(m[1]),b=parseNumToken(m[3]);
-  if(isNaN(a)||isNaN(b))return '无法解析操作数，支持 0x / 0b / 0o / 十进制';
+  if(isNaN(a)||isNaN(b))return '参数无效：无法解析操作数，支持 0x / 0b / 0o / 十进制';
   const op=m[2];let r;
   if(op==='+')r=a+b;else if(op==='-')r=a-b;else if(op==='*')r=a*b;
-  else if(op==='/'){if(!b)return '除数不能为 0';r=a/b}
-  else if(op==='%'){if(!b)return '除数不能为 0';r=a%b}
+  else if(op==='/'){if(!b)return '参数无效：除数不能为 0';r=a/b}
+  else if(op==='%'){if(!b)return '参数无效：除数不能为 0';r=a%b}
   else if(op==='&')r=a&b;else if(op==='|')r=a|b;else if(op==='^')r=a^b;
   else if(op==='<<')r=a<<b;else if(op==='>>')r=a>>b;else r=a>>>b;
   const shown=Number.isInteger(r)?String(r):String(Number(r.toFixed(4)));

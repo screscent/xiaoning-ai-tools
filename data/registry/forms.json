@@ -12584,6 +12584,44 @@
         }
       ]
     },
+    "expr": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "表达式（A op B，支持 0x/0b/0o/十进制）",
+          "default": "0xff + 0b1010",
+          "placeholder": "例如 0xff + 0b1010 / 255 >> 2"
+        }
+      ],
+      "compose": "{value}",
+      "example": "0xff + 0b1010",
+      "submitLabel": "计算",
+      "hint": "输入二元表达式（支持 0x/0b/0o/十进制），点击「计算」查看表达式计算结果。",
+      "empty": "输入表达式后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "十六+二",
+          "values": { "value": "0xff + 0b1010" }
+        },
+        {
+          "label": "十六乘",
+          "values": { "value": "0x10 * 8" }
+        },
+        {
+          "label": "移位",
+          "values": { "value": "255 >> 2" }
+        },
+        {
+          "label": "取模",
+          "values": { "value": "7 % 4" }
+        }
+      ]
+    },
     "endian": {
       "toolset": "base",
       "fields": [
