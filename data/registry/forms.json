@@ -10931,6 +10931,69 @@
           }
         }
       ]
+    },
+    "text::fold": {
+      "toolset": "text",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "width",
+          "type": "number",
+          "label": "每行宽度（列，1–80）",
+          "default": "20",
+          "min": 1,
+          "max": 80,
+          "step": 1,
+          "placeholder": "例如 20"
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "multiline": true,
+          "rows": 6,
+          "label": "文本（每行独立折行）",
+          "default": "这是一段用于测试按宽度折行的中文文本",
+          "placeholder": "粘贴需要折行的文本"
+        }
+      ],
+      "compose": "{width}\n{text}",
+      "example": "20\n这是一段用于测试按宽度折行的中文文本",
+      "submitLabel": "折行",
+      "hint": "设置每行宽度并粘贴文本，点击「折行」，文本按宽度折行结果即时展示（中文按 2 列）。",
+      "empty": "设置宽度并粘贴文本后点击「折行」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "宽度 6",
+          "values": {
+            "width": "6",
+            "text": "abcdefgh"
+          }
+        },
+        {
+          "label": "中文 8",
+          "values": {
+            "width": "8",
+            "text": "中文中文中文中"
+          }
+        },
+        {
+          "label": "英文 10",
+          "values": {
+            "width": "10",
+            "text": "hello world"
+          }
+        },
+        {
+          "label": "中文 20",
+          "values": {
+            "width": "20",
+            "text": "这是一段用于测试按宽度折行的中文文本"
+          }
+        }
+      ]
     }
   }
 }
