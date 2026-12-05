@@ -3731,12 +3731,12 @@ function dateSpan(s){
 }
 function ageCalc(s){
   const p=String(s).split(/[\s,，]+/).map(x=>x.trim()).filter(Boolean);
-  if(!p.length)return '格式：出生日期[,参考日期]，如 1990-08-15,2026-11-15';
+  if(!p.length)return '请输入 出生日期[,参考日期]，如 1990-08-15,2026-11-15';
   const birth=new Date(p[0]);
-  if(isNaN(birth))return '(出生日期无效)';
+  if(isNaN(birth))return '参数无效：出生日期无效';
   const ref=p[1]?new Date(p[1]):new Date();
-  if(isNaN(ref))return '(参考日期无效)';
-  if(birth>ref)return '出生日期晚于参考日期';
+  if(isNaN(ref))return '参数无效：参考日期无效';
+  if(birth>ref)return '参数无效：出生日期晚于参考日期';
   let years=ref.getUTCFullYear()-birth.getUTCFullYear();
   let months=ref.getUTCMonth()-birth.getUTCMonth();
   let days=ref.getUTCDate()-birth.getUTCDate();
