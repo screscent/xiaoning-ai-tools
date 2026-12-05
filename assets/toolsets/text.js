@@ -7,7 +7,7 @@ function tDedupe(s){const t=String(s);if(!t.trim())return '请输入要处理的
 function tSort(s){const t=String(s);if(!t.trim())return '请输入要处理的文本';return t.split(/\r?\n/).sort((a,b)=>a.localeCompare(b,'zh')).join('\n')}
 function tLineNo(s){const t=String(s);if(!t.trim())return '请输入要处理的文本';return t.split(/\r?\n/).map((x,i)=>`${i+1}. ${x}`).join('\n')}
 function tAffix(s){const t=String(s);const lines=t.split(/\r?\n/);const [pre,suf]=(lines.shift()||'|').split('|');const body=lines.join('\n');if(!body.trim())return '请输入要处理的文本';return lines.map(x=>pre+x+(suf||'')).join('\n')}
-function tUpper(s){return s.toUpperCase()}
+function tUpper(s){const t=String(s);if(!t.trim())return '请输入要处理的文本';return t.toUpperCase()}
 function tLower(s){return s.toLowerCase()}
 function tTab(s){const lines=s.split(/\r?\n/);const n=Number((lines.shift()||'4').trim())||4;return lines.map(x=>x.replace(/\t/g,' '.repeat(n))).join('\n')}
 function tFull2Half(s){return s.replace(/[\uFF01-\uFF5E]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/\u3000/g,' ')}

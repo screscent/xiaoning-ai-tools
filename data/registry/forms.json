@@ -10493,6 +10493,54 @@
           }
         }
       ]
+    },
+    "text::upper": {
+      "toolset": "text",
+      "fields": [
+        {
+          "id": "text",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "文本（每行独立处理）",
+          "default": "hello world\n你好 trae",
+          "placeholder": "粘贴多行文本，全部字母转为大写"
+        }
+      ],
+      "compose": "{text}",
+      "example": "hello world\n你好 trae",
+      "submitLabel": "转大写",
+      "hint": "粘贴文本，点击「转大写」把所有字母转为大写，文本转大写结果即时展示。",
+      "empty": "粘贴文本后点击「转大写」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "全小写",
+          "values": {
+            "text": "hello world\n你好 trae"
+          }
+        },
+        {
+          "label": "混合大小写",
+          "values": {
+            "text": "Hello World\nTrae AI"
+          }
+        },
+        {
+          "label": "邮箱",
+          "values": {
+            "text": "user@example.com"
+          }
+        },
+        {
+          "label": "中文不变",
+          "values": {
+            "text": "中文 english 混合"
+          }
+        }
+      ]
     }
   }
 }
