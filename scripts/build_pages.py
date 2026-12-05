@@ -192,10 +192,11 @@ IMG_PARAMS = {
 }
 
 
-def build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html):
+def build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html, schema_key=None):
     cfg = dict(form)
     cfg.pop("toolset", None)
     cfg["key"] = tool["id"]
+    form_marker = schema_key or tool["id"]
     kicker = f"{cat['name']} · {toolset['name']}"
     submit = form.get("submitLabel") or "运行"
     hint = form.get("hint") or "填写参数后点击运行。"
@@ -209,7 +210,7 @@ def build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html):
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="{esc(tool['id'])}">
+<section class="panel tool-form-panel" data-form="{esc(form_marker)}">
   <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">{esc(hint)}</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
@@ -247,11 +248,13 @@ def build_tool_page(tool, toolset, cat, rel):
     rel_html = "".join(f'<a class="chip" href="{rel}tools/{toolset["id"]}/{t["id"]}.html">{esc(t["name"])}</a>' for t in related if t["status"] == "migrated")
     crumb = f'\n<div class="crumb"><a href="{rel}index.html">首页</a> / <a href="{rel}c/{cat["id"]}/index.html">{esc(cat["name"])}</a> / <a href="{rel}tools/{toolset["id"]}/index.html">{esc(toolset["name"])}</a> / {esc(tool["name"])}</div>\n'
     head = f"<h1>{esc(tool['name'])}</h1><p class=\"lead\">{esc(tool['desc'])}</p>\n<p class=\"author-line\">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>\n"
-    form = FORM_SCHEMAS.get(tool["id"])
+    ns_key = toolset["id"] + "::" + tool["id"]
+    schema_key = ns_key if ns_key in FORM_SCHEMAS else tool["id"]
+    form = FORM_SCHEMAS.get(schema_key)
     if form and form.get("toolset") and form["toolset"] != tool.get("toolset"):
         form = None
     if form:
-        body = build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html)
+        body = build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html, schema_key)
         return page_shell(tool["name"] + " · 小凝 AI 工具集", tool["desc"], rel, body, f"tools/{toolset['id']}/{tool['id']}.html")
     if tool.get("runtime") == "image":
         cfg = IMG_PARAMS.get(tool["id"], {})

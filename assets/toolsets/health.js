@@ -2506,7 +2506,9 @@ function tdeeCalc(s){
 }
 function waterCalc(s){
   const p=nums4(s);if(p.length<1||p.some(x=>!isFinite(x)))return '格式：体重kg,运动分钟（可选），如 70,30';
-  const [w,min=0]=p;if(!(w>0))return '(体重需大于 0)';
+  const [w,min=0]=p;
+  if(!(w>=20&&w<=250))return '参数无效：体重需在 20~250 kg';
+  if(!(min>=0&&min<=300))return '参数无效：运动分钟需在 0~300';
   const ml=w*35+min*12;
   return '建议饮水 '+ml.toFixed(0)+' ml/天（约 '+(ml/1000).toFixed(1)+' L）\n构成：体重 '+w+'kg × 35ml + 运动 '+min+'min × 12ml\n提示：高温、哺乳期需额外增加'
 }
