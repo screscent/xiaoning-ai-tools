@@ -5601,6 +5601,87 @@
           }
         }
       ]
+    },
+    "speed": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值",
+          "default": "60",
+          "min": 0,
+          "max": 1000000000000,
+          "step": 0.1,
+          "placeholder": "例如 60"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "单位",
+          "default": "kmh",
+          "options": [
+            {
+              "value": "ms",
+              "label": "米每秒（m/s）"
+            },
+            {
+              "value": "kmh",
+              "label": "千米每小时（km/h）"
+            },
+            {
+              "value": "mph",
+              "label": "英里每小时（mph）"
+            },
+            {
+              "value": "kn",
+              "label": "节（kn）"
+            },
+            {
+              "value": "fts",
+              "label": "英尺每秒（ft/s）"
+            }
+          ]
+        }
+      ],
+      "compose": "{value} {unit}",
+      "example": "60 kmh",
+      "submitLabel": "计算",
+      "hint": "选择速度单位并填写数值，点击计算速度单位的互转结果。",
+      "empty": "选择单位并填写数值后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "60 km/h",
+          "values": {
+            "value": "60",
+            "unit": "kmh"
+          }
+        },
+        {
+          "label": "10 m/s",
+          "values": {
+            "value": "10",
+            "unit": "ms"
+          }
+        },
+        {
+          "label": "20 mph",
+          "values": {
+            "value": "20",
+            "unit": "mph"
+          }
+        },
+        {
+          "label": "5 节",
+          "values": {
+            "value": "5",
+            "unit": "kn"
+          }
+        }
+      ]
     }
   }
 }

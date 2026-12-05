@@ -839,6 +839,7 @@ function freqConv(s){
 }
 function unitSpeed(s){
   const q=parseUnitQ(s);if(!q)return '格式：60 kmh（或 10 ms / 20 mph / 5 kn）';
+  if(!(q.v>=0&&q.v<=1e12))return '参数无效：数值需在 0~1e12';
   const T={ms:1,kmh:1/3.6,mph:0.44704,kn:0.514444,fts:0.3048};
   const u=q.u.replace('/','');
   const f=T[u];if(!f)return '单位可选：ms / kmh / mph / kn / fts';
