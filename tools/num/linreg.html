@@ -9,19 +9,44 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/format/index.html">格式与编码</a> / <a href="../../tools/num/index.html">折扣与数字统计</a> / 线性回归</div>
-<h1>线性回归</h1><p class="lead">x,y;x,y → 斜率/截距/相关系数</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">格式与编码 · 折扣与数字统计</div>
+  <h1>线性回归</h1>
+  <p class="lead">x,y;x,y → 斜率/截距/相关系数</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="linreg">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入多组 x,y（用分号或换行分隔），点击「计算」得到线性回归计算结果。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">计算</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入至少 2 组 x,y 后点击「计算」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/num/pct.html">百分比</a><a class="chip" href="../../tools/num/disc.html">折扣价</a><a class="chip" href="../../tools/num/avg.html">平均与中位数</a><a class="chip" href="../../tools/num/round.html">四舍五入</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：1,2;2,4;3,5。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "linreg"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "rows", "type": "text", "label": "数据（分号或换行分隔）", "default": "1,2;2,4;3,5", "placeholder": "例如 1,2;2,4;3,5"}], "compose": "{rows}", "example": "1,2;2,4;3,5", "submitLabel": "计算", "hint": "输入多组 x,y（用分号或换行分隔），点击「计算」得到线性回归计算结果。", "empty": "输入至少 2 组 x,y 后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "三组", "values": {"rows": "1,2;2,4;3,5"}}, {"label": "完美", "values": {"rows": "1,1;2,2;3,3"}}, {"label": "过原点", "values": {"rows": "0,0;1,2;2,4"}}, {"label": "x 全相同", "values": {"rows": "1,2;1,3"}}], "key": "linreg"};</script>
 <script src="../../assets/toolsets/num.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

@@ -12285,6 +12285,52 @@
           }
         }
       ]
+    },
+    "linreg": {
+      "toolset": "num",
+      "fields": [
+        {
+          "id": "rows",
+          "type": "text",
+          "label": "数据（分号或换行分隔）",
+          "default": "1,2;2,4;3,5",
+          "placeholder": "例如 1,2;2,4;3,5"
+        }
+      ],
+      "compose": "{rows}",
+      "example": "1,2;2,4;3,5",
+      "submitLabel": "计算",
+      "hint": "输入多组 x,y（用分号或换行分隔），点击「计算」得到线性回归计算结果。",
+      "empty": "输入至少 2 组 x,y 后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "三组",
+          "values": {
+            "rows": "1,2;2,4;3,5"
+          }
+        },
+        {
+          "label": "完美",
+          "values": {
+            "rows": "1,1;2,2;3,3"
+          }
+        },
+        {
+          "label": "过原点",
+          "values": {
+            "rows": "0,0;1,2;2,4"
+          }
+        },
+        {
+          "label": "x 全相同",
+          "values": {
+            "rows": "1,2;1,3"
+          }
+        }
+      ]
     }
   }
 }
