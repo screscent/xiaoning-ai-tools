@@ -1651,6 +1651,121 @@
           }
         }
       ]
+    },
+    "fat": {
+      "toolset": "health",
+      "fields": [
+        {
+          "id": "sex",
+          "type": "segment",
+          "label": "性别",
+          "default": "m",
+          "options": [
+            {
+              "value": "m",
+              "label": "男"
+            },
+            {
+              "value": "f",
+              "label": "女"
+            }
+          ]
+        },
+        {
+          "id": "h",
+          "type": "number",
+          "label": "身高（cm）",
+          "default": "175",
+          "min": 120,
+          "max": 230,
+          "step": 1,
+          "placeholder": "例如 175"
+        },
+        {
+          "id": "waist",
+          "type": "number",
+          "label": "腰围（cm）",
+          "default": "85",
+          "min": 50,
+          "max": 200,
+          "step": 1,
+          "placeholder": "例如 85"
+        },
+        {
+          "id": "neck",
+          "type": "number",
+          "label": "颈围（cm）",
+          "default": "38",
+          "min": 20,
+          "max": 80,
+          "step": 1,
+          "placeholder": "例如 38"
+        },
+        {
+          "id": "hip",
+          "type": "number",
+          "label": "臀围（cm，女必填）",
+          "default": "",
+          "min": 50,
+          "max": 200,
+          "step": 1,
+          "placeholder": "女性填写，男性可留空",
+          "requiredWhen": {
+            "field": "sex",
+            "value": "f"
+          }
+        }
+      ],
+      "compose": "{sex},{h},{waist},{neck},{hip}",
+      "example": "m,175,85,38",
+      "submitLabel": "计算",
+      "hint": "选择性别并填写身高与围度；女性需填臀围。结果为 US Navy 公式估算值。",
+      "empty": "选择性别并填写身高与围度后点击「计算」；女性需填臀围",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "男 175/85/38",
+          "values": {
+            "sex": "m",
+            "h": "175",
+            "waist": "85",
+            "neck": "38",
+            "hip": ""
+          }
+        },
+        {
+          "label": "女 165/75/32/95",
+          "values": {
+            "sex": "f",
+            "h": "165",
+            "waist": "75",
+            "neck": "32",
+            "hip": "95"
+          }
+        },
+        {
+          "label": "男 180/95/40",
+          "values": {
+            "sex": "m",
+            "h": "180",
+            "waist": "95",
+            "neck": "40",
+            "hip": ""
+          }
+        },
+        {
+          "label": "女 160/70/30/90",
+          "values": {
+            "sex": "f",
+            "h": "160",
+            "waist": "70",
+            "neck": "30",
+            "hip": "90"
+          }
+        }
+      ]
     }
   }
 }

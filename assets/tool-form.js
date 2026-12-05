@@ -104,6 +104,10 @@
             bad = f.label + "不能大于 " + (ol ? ol.label : f.maxField);
           }
         }
+        if (f.requiredWhen) {
+          var dep = inputs[f.requiredWhen.field];
+          if (dep && dep.value === f.requiredWhen.value && el.value === "") bad = f.label + "不能为空";
+        }
       });
       if (bad) { setError(bad); return; }
       var input = compose(cfg.compose, values());

@@ -2555,12 +2555,12 @@ function bodyfatCalc(s){
   const [h,waist,neck,hip]=n;
   if(sex==='m'){
     const v=1.0324-0.19077*Math.log10(waist-neck)+0.15456*Math.log10(h);
-    if(!(v>0))return '(围度数据不合理)';
+    if(!(v>0))return '参数无效：围度数据不合理';
     return '体脂率 '+(495/v-450).toFixed(2)+'%\n公式 US Navy（男）\n提示：估算值，仅作趋势参考'
   }
   if(!(hip>0))return '女性需提供臀围：性别,身高,腰围,颈围,臀围';
   const v=1.29579-0.35004*Math.log10(waist+hip-neck)+0.221*Math.log10(h);
-  if(!(v>0))return '(围度数据不合理)';
+  if(!(v>0))return '参数无效：围度数据不合理';
   return '体脂率 '+(495/v-450).toFixed(2)+'%\n公式 US Navy（女）\n提示：估算值，仅作趋势参考'
 }
 function idealWeight(s){
