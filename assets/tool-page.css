@@ -97,8 +97,8 @@ footer{border-top:1px solid var(--line-200);margin-top:32px;padding:18px 0 40px;
 }
 .tool-kicker{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--teal-600);display:flex;align-items:center;gap:6px}
 .tool-kicker::before{content:"";width:7px;height:7px;border-radius:2px;background:linear-gradient(135deg,var(--blue-600),var(--teal-600))}
-.tool-hero h1{font-size:34px;line-height:1.25;margin:8px 0 6px;letter-spacing:-.02em}
-.tool-hero .lead{font-size:15px;margin:0 0 12px;color:var(--ink-500)}
+.tool-hero h1{font-size:32px;line-height:1.25;margin:8px 0 6px;letter-spacing:-.02em}
+.tool-hero .lead{font-size:14px;margin:0 0 12px;color:var(--ink-500)}
 .tool-badges{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .tool-badge{font-size:12px;font-weight:600;color:var(--blue-700);background:var(--blue-050);border:1px solid var(--line-blue);border-radius:999px;padding:4px 10px}
 .tool-badge:nth-child(2){color:var(--teal-700);background:var(--teal-050);border-color:var(--line-teal)}
@@ -147,7 +147,7 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .advanced-input pre{margin:6px 16px 16px}
 @media(max-width:640px){
   .tool-hero{padding:20px 16px;border-radius:12px}
-  .tool-hero h1{font-size:26px}
+  .tool-hero h1{font-size:24px}
   .form-grid{grid-template-columns:1fr}
   .form-field input,.form-field select{height:48px}
   .form-actions{gap:8px}
