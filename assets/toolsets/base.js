@@ -7140,9 +7140,9 @@ function signExtend(s){
 }
 function bitSet(s){
   const parts=String(s).trim().split(/[,，\s]+/).filter(Boolean);
-  if(!parts.length)return '输入位号列表，如 0,3,7';
+  if(!parts.length)return '请输入位号列表，如 0,3,7';
   let v=0;
-  for(const x of parts){const b=Number(x);if(!Number.isInteger(b)||b<0||b>31)return '位号需为 0~31 的整数：'+x;v=(v|(1<<b))>>>0}
+  for(const x of parts){const b=Number(x);if(!Number.isInteger(b)||b<0||b>31)return '参数无效：位号需为 0~31 的整数：'+x;v=(v|(1<<b))>>>0}
   const uniq=new Set(parts.map(Number));
   return '置位 '+uniq.size+' 个\n十进制 '+v+'\n十六进制 0x'+v.toString(16).toUpperCase()+'\n二进制 0b'+v.toString(2);
 }

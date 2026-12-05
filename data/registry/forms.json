@@ -12584,6 +12584,44 @@
         }
       ]
     },
+    "bitset": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "n",
+          "type": "text",
+          "label": "位号列表（0~31，逗号或空格分隔）",
+          "default": "0,3,7",
+          "placeholder": "例如 0,3,7"
+        }
+      ],
+      "compose": "{n}",
+      "example": "0,3,7",
+      "submitLabel": "合成",
+      "hint": "输入 0~31 的位号列表（逗号或空格分隔），点击「合成」查看位列表结果。",
+      "empty": "输入位号列表后点击「合成」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "三个位",
+          "values": { "n": "0,3,7" }
+        },
+        {
+          "label": "单比特",
+          "values": { "n": "0" }
+        },
+        {
+          "label": "去重",
+          "values": { "n": "1,1,2" }
+        },
+        {
+          "label": "最高位",
+          "values": { "n": "31" }
+        }
+      ]
+    },
     "bits": {
       "toolset": "base",
       "fields": [
