@@ -6184,6 +6184,83 @@
           }
         }
       ]
+    },
+    "force": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值",
+          "default": "1",
+          "min": 0,
+          "max": 1000000000000,
+          "step": 0.1,
+          "placeholder": "例如 1"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "单位",
+          "default": "kgf",
+          "options": [
+            {
+              "value": "n",
+              "label": "牛（N）"
+            },
+            {
+              "value": "kn",
+              "label": "千牛（kN）"
+            },
+            {
+              "value": "kgf",
+              "label": "公斤力（kgf）"
+            },
+            {
+              "value": "lbf",
+              "label": "磅力（lbf）"
+            }
+          ]
+        }
+      ],
+      "compose": "{value} {unit}",
+      "example": "1 kgf",
+      "submitLabel": "计算",
+      "hint": "选择力的单位并填写数值，点击计算力单位的互转结果。",
+      "empty": "选择单位并填写数值后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "1 kgf",
+          "values": {
+            "value": "1",
+            "unit": "kgf"
+          }
+        },
+        {
+          "label": "1 N",
+          "values": {
+            "value": "1",
+            "unit": "n"
+          }
+        },
+        {
+          "label": "1 lbf",
+          "values": {
+            "value": "1",
+            "unit": "lbf"
+          }
+        },
+        {
+          "label": "100 kgf",
+          "values": {
+            "value": "100",
+            "unit": "kgf"
+          }
+        }
+      ]
     }
   }
 }

@@ -803,6 +803,8 @@ function angleConv(s){
 function forceConv(s){
   const m=String(s).trim().match(/^(-?[\d.]+)\s*(n|kn|kgf|kg|lbf|lb)?$/i);
   if(!m)return '格式：1 kgf（支持 N/kN/kgf/lbf）';
+  const raw=+m[1];
+  if(!(raw>=0&&raw<=1e12))return '参数无效：数值需在 0~1e12';
   const f={n:1,kn:1e3,kgf:9.80665,kg:9.80665,lbf:4.448222,lb:4.448222};
   const u=(m[2]||'n').toLowerCase(),v=+m[1]*f[u];
   return m[1]+' '+u+' =\n  '+v.toFixed(4)+' N\n  '+(v/1e3).toFixed(6)+' kN\n  '+(v/9.80665).toFixed(4)+' kgf\n  '+(v/4.448222).toFixed(4)+' lbf';
