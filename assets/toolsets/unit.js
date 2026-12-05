@@ -5439,7 +5439,9 @@ function unitAltitude(s){
   return '气压 '+p+' hPa；海平面 '+p0+' hPa\n估算海拔 '+h.toFixed(1)+' 米\n（国际标准大气近似）';
 }
 function unitWind(s){
-  const v=Number(String(s).trim()); if(isNaN(v))return '输入风速 m/s（如 10.8）';
+  const raw=String(s).trim(); if(raw==='')return '请输入风速 m/s（如 10.8）';
+  const v=Number(raw); if(isNaN(v))return '请输入风速 m/s（如 10.8）';
+  if(!(v>=0&&v<=120))return '参数无效：风速需在 0~120 m/s 之间';
   const T=[[0.3,'0 级','无风'],[1.6,'1 级','软风'],[3.4,'2 级','轻风'],[5.5,'3 级','微风'],[8.0,'4 级','和风'],[10.8,'5 级','清风'],[13.9,'6 级','强风'],[17.2,'7 级','疾风'],[20.8,'8 级','大风'],[24.5,'9 级','烈风'],[28.5,'10 级','狂风'],[32.7,'11 级','暴风'],[999,'12 级','飓风']];
   const hit=T.find(x=>v<x[0])||T[T.length-1];
   return '风速 '+v+' m/s\n蒲福风级 '+hit[1]+'（'+hit[2]+'）\n（按 0–12 级风速区间）';

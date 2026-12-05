@@ -7176,6 +7176,55 @@
           }
         }
       ]
+    },
+    "wind": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "v",
+          "type": "number",
+          "label": "风速(m/s)",
+          "default": "10.8",
+          "min": 0,
+          "max": 120,
+          "step": 0.1,
+          "placeholder": "例如 10.8"
+        }
+      ],
+      "compose": "{v}",
+      "example": "10.8",
+      "submitLabel": "判断",
+      "hint": "填写风速，点击判断蒲福风级结果。",
+      "empty": "填写风速后点击「判断」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "软风 1.0",
+          "values": {
+            "v": "1.0"
+          }
+        },
+        {
+          "label": "微风 5.0",
+          "values": {
+            "v": "5.0"
+          }
+        },
+        {
+          "label": "强风 10.8",
+          "values": {
+            "v": "10.8"
+          }
+        },
+        {
+          "label": "暴风 30.0",
+          "values": {
+            "v": "30.0"
+          }
+        }
+      ]
     }
   }
 }
