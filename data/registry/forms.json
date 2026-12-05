@@ -7999,6 +7999,61 @@
         }
       ]
     },
+    "daysbetween": {
+      "toolset": "time",
+      "fields": [
+        {
+          "id": "start",
+          "type": "date",
+          "label": "起始日期",
+          "default": "2026-01-01"
+        },
+        {
+          "id": "end",
+          "type": "date",
+          "label": "结束日期",
+          "default": "2026-12-31"
+        }
+      ],
+      "compose": "{start}, {end}",
+      "example": "2026-01-01, 2026-12-31",
+      "submitLabel": "计算",
+      "hint": "选择起始与结束日期，点击计算日期相差结果。",
+      "empty": "选择起始与结束日期后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "2026 全年",
+          "values": {
+            "start": "2026-01-01",
+            "end": "2026-12-31"
+          }
+        },
+        {
+          "label": "2026-11 月",
+          "values": {
+            "start": "2026-11-01",
+            "end": "2026-11-30"
+          }
+        },
+        {
+          "label": "跨年 2025→2026",
+          "values": {
+            "start": "2025-01-01",
+            "end": "2026-01-01"
+          }
+        },
+        {
+          "label": "反向示例",
+          "values": {
+            "start": "2026-12-31",
+            "end": "2026-01-01"
+          }
+        }
+      ]
+    },
     "batchts": {
       "toolset": "date",
       "fields": [
