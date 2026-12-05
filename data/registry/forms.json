@@ -7612,6 +7612,65 @@
           }
         }
       ]
+    },
+    "add": {
+      "toolset": "date",
+      "fields": [
+        {
+          "id": "start",
+          "type": "date",
+          "label": "起始日期",
+          "default": "2026-01-01"
+        },
+        {
+          "id": "days",
+          "type": "number",
+          "label": "天数(负=向前)",
+          "default": "30",
+          "min": -100000,
+          "max": 100000,
+          "step": 1,
+          "placeholder": "例如 30"
+        }
+      ],
+      "compose": "{start}, {days}",
+      "example": "2026-01-01, 30",
+      "submitLabel": "计算",
+      "hint": "选择起始日期与天数，点击计算日期加减结果。",
+      "empty": "选择起始日期与天数后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "2026-01-01 +30",
+          "values": {
+            "start": "2026-01-01",
+            "days": "30"
+          }
+        },
+        {
+          "label": "2026-12-25 -7",
+          "values": {
+            "start": "2026-12-25",
+            "days": "-7"
+          }
+        },
+        {
+          "label": "2026-02-28 +1",
+          "values": {
+            "start": "2026-02-28",
+            "days": "1"
+          }
+        },
+        {
+          "label": "2026-11-15 +90",
+          "values": {
+            "start": "2026-11-15",
+            "days": "90"
+          }
+        }
+      ]
     }
   }
 }
