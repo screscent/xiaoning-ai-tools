@@ -6577,6 +6577,89 @@
           }
         }
       ]
+    },
+    "paper": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "size",
+          "type": "select",
+          "label": "纸张规格",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A0",
+              "label": "A0（841×1189）"
+            },
+            {
+              "value": "A1",
+              "label": "A1（594×841）"
+            },
+            {
+              "value": "A2",
+              "label": "A2（420×594）"
+            },
+            {
+              "value": "A3",
+              "label": "A3（297×420）"
+            },
+            {
+              "value": "A4",
+              "label": "A4（210×297）"
+            },
+            {
+              "value": "A5",
+              "label": "A5（148×210）"
+            },
+            {
+              "value": "A6",
+              "label": "A6（105×148）"
+            },
+            {
+              "value": "B5",
+              "label": "B5（176×250）"
+            },
+            {
+              "value": "LETTER",
+              "label": "Letter（216×279）"
+            }
+          ]
+        }
+      ],
+      "compose": "{size}",
+      "example": "A4",
+      "submitLabel": "计算",
+      "hint": "选择纸张规格，点击查看纸张尺寸与像素结果。",
+      "empty": "选择纸张规格后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "A4",
+          "values": {
+            "size": "A4"
+          }
+        },
+        {
+          "label": "A3",
+          "values": {
+            "size": "A3"
+          }
+        },
+        {
+          "label": "Letter",
+          "values": {
+            "size": "LETTER"
+          }
+        },
+        {
+          "label": "B5",
+          "values": {
+            "size": "B5"
+          }
+        }
+      ]
     }
   }
 }
