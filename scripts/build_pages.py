@@ -13,6 +13,11 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REG = os.path.join(HERE, "data", "registry")
 PILOT = ["fmt", "min", "lint", "esc", "keys", "flat", "unflat", "sortkeys", "uniq", "jsonnum"]
 
+AUTHOR_HTML = """<div class="author-block">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>"""
+
 CATS = [
     ("dev", "开发与代码", "写代码、查规范、处理文本差异"),
     ("format", "格式与编码", "编码、进制、哈希、URL/路径/XML"),
@@ -161,24 +166,25 @@ def page_shell(title, desc, rel, body, canonical=""):
 <header class="top"><div class="wrap"><a class="brand" href="{rel}index.html">小凝 AI 工具集</a>
 <nav><a href="{rel}index.html">门户</a><a href="{rel}search.html">搜索</a></nav></div></header>
 <main class="wrap">{body}</main>
-<footer class="wrap"><p>纯前端本地运行 · 数据不上传 · 免费使用</p></footer>
+<footer class="wrap site-footer">{AUTHOR_HTML}<p class="muted">纯前端本地运行 · 数据不上传 · 免费使用</p></footer>
 </body></html>"""
 
 
-def build_tool_page(tool, toolset, rel):
+def build_tool_page(tool, toolset, cat, rel):
     related = [t for t in load("tools.json") if t["toolset"] == toolset["id"] and t["id"] != tool["id"]][:4]
     rel_html = "".join(f'<a class="chip" href="{rel}tools/{toolset["id"]}/{t["id"]}.html">{esc(t["name"])}</a>' for t in related if t["status"] == "migrated")
     body = f"""
-<div class="crumb"><a href="{rel}index.html">首页</a> / <a href="{rel}c/json/index.html">JSON 与数据</a> / <a href="{rel}tools/jsonx/index.html">JSON 工具</a> / {esc(tool['name'])}</div>
+<div class="crumb"><a href="{rel}index.html">首页</a> / <a href="{rel}c/{cat['id']}/index.html">{esc(cat['name'])}</a> / <a href="{rel}tools/{toolset['id']}/index.html">{esc(toolset['name'])}</a> / {esc(tool['name'])}</div>
 <h1>{esc(tool['name'])}</h1><p class="lead">{esc(tool['desc'])}</p>
+<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 <section class="panel">
   <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行"></textarea>
+  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
   <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
   <label for="out">结果</label><pre id="out"></pre>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips">{rel_html or '<span class="muted">暂无</span>'}</div></section>
-<script src="{rel}assets/toolsets/jsonx.js"></script>
+<script src="{rel}assets/toolsets/{toolset['id']}.js"></script>
 <script src="{rel}assets/tool-runtime.js"></script>
 <script>window.TOOL_PAGE={json.dumps({'key': tool['id']}, ensure_ascii=False)};</script>
 """
@@ -220,6 +226,20 @@ def build_category_page(cat, toolsets, rel):
     return page_shell(cat["name"] + " · 分类", f"{cat['name']}：{cat['desc']}", rel, body, f"c/{cat['id']}/index.html")
 
 
+def build_portal_preview(cats, toolsets):
+    counts = {cid: sum(ts["count"] for ts in toolsets if ts["category"] == cid) for cid in cats}
+    cards = "".join(
+        f'<a class="card" href="../c/{c["id"]}/index.html"><h3>{esc(c["name"])}</h3><p>{esc(c["desc"])}</p><span class="more">{counts[c["id"]]} 个工具 →</span></a>'
+        for c in cats.values())
+    body = f"""
+<div class="hero"><h1>小凝 AI 工具集</h1><p class="lead">免费、纯前端、本地运行：12 个分类 / 42 个工具集 / 1087 个工具。</p>
+<form class="search" action="../search.html" method="get"><input name="q" placeholder="搜索工具，如 JSON / 编码 / 单位"><button class="primary" type="submit">搜索</button></form></div>
+<section class="group"><h2>工具分类</h2><div class="grid">{cards}</div></section>
+<section class="group"><h2>博客</h2><div class="card"><h3>月牙寂的博客</h3><p>工具更新、工程实践与生活记录。</p><a class="more" href="../blog/">进入博客 →</a></div></section>
+"""
+    return page_shell("小凝 AI 工具集 · 新版门户预览", "免费纯前端工具集：12 分类 / 42 工具集 / 1087 工具", "../", body, "v3/index.html")
+
+
 def build():
     cats = {c["id"]: c for c in load("categories.json")}
     toolsets = load("toolsets.json")
@@ -234,14 +254,16 @@ def build():
         for t in ts_tools:
             if t["status"] == "migrated":
                 open(os.path.join(d, t["id"] + ".html"), "w", encoding="utf-8").write(
-                    build_tool_page(t, ts, "../../"))
+                    build_tool_page(t, ts, cats[ts["category"]], "../../"))
                 tool_pages += 1
     for c in cats.values():
         d = os.path.join(HERE, "c", c["id"])
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(
             build_category_page(c, toolsets, "../../"))
-    print(f"built: {len(toolsets)} toolset pages, {len(cats)} category pages, {tool_pages} tool pages")
+    os.makedirs(os.path.join(HERE, "v3"), exist_ok=True)
+    open(os.path.join(HERE, "v3", "index.html"), "w", encoding="utf-8").write(build_portal_preview(cats, toolsets))
+    print(f"built: {len(toolsets)} toolset pages, {len(cats)} category pages, {tool_pages} tool pages, v3 portal preview")
 
 
 def check():
