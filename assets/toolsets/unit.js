@@ -5413,7 +5413,9 @@ function unitCoord(s){
 }
 function unitPPI(s){
   const a=uniNums(s); if(a.length<3)return '输入：宽像素,高像素,对角线英寸（如 2560,1440,27）';
-  const w=a[0],h=a[1],d=a[2],ppi=Math.sqrt(w*w+h*h)/d;
+  const w=a[0],h=a[1],d=a[2];
+  if(!(w>=1&&w<=100000&&h>=1&&h<=100000&&d>=0.1&&d<=1000))return '参数无效：宽/高像素需 1~100000，对角线需 0.1~1000 英寸';
+  const ppi=Math.sqrt(w*w+h*h)/d;
   return '分辨率 '+w+'×'+h+'；对角线 '+d+' 英寸\nPPI '+ppi.toFixed(2)+'\n像素间距 '+(25.4/ppi).toFixed(3)+' mm';
 }
 function unitAperture(s){

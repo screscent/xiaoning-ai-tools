@@ -6881,6 +6881,83 @@
           }
         }
       ]
+    },
+    "ppi": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "w",
+          "type": "number",
+          "label": "宽像素",
+          "default": "2560",
+          "min": 1,
+          "max": 100000,
+          "step": 1,
+          "placeholder": "例如 2560"
+        },
+        {
+          "id": "h",
+          "type": "number",
+          "label": "高像素",
+          "default": "1440",
+          "min": 1,
+          "max": 100000,
+          "step": 1,
+          "placeholder": "例如 1440"
+        },
+        {
+          "id": "d",
+          "type": "number",
+          "label": "对角线英寸",
+          "default": "27",
+          "min": 0.1,
+          "max": 1000,
+          "step": 0.1,
+          "placeholder": "例如 27"
+        }
+      ],
+      "compose": "{w}, {h}, {d}",
+      "example": "2560, 1440, 27",
+      "submitLabel": "计算",
+      "hint": "填写宽/高像素与对角线英寸，点击计算屏幕 PPI 与像素间距结果。",
+      "empty": "填写宽/高像素与对角线后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "2560×1440@27",
+          "values": {
+            "w": "2560",
+            "h": "1440",
+            "d": "27"
+          }
+        },
+        {
+          "label": "1920×1080@24",
+          "values": {
+            "w": "1920",
+            "h": "1080",
+            "d": "24"
+          }
+        },
+        {
+          "label": "4K@27",
+          "values": {
+            "w": "3840",
+            "h": "2160",
+            "d": "27"
+          }
+        },
+        {
+          "label": "1440×900@14",
+          "values": {
+            "w": "1440",
+            "h": "900",
+            "d": "14"
+          }
+        }
+      ]
     }
   }
 }
