@@ -6500,6 +6500,83 @@
           }
         }
       ]
+    },
+    "freq": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值",
+          "default": "100",
+          "min": 0,
+          "max": 1000000000000,
+          "step": 0.1,
+          "placeholder": "例如 100"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "单位",
+          "default": "mhz",
+          "options": [
+            {
+              "value": "hz",
+              "label": "赫兹（Hz）"
+            },
+            {
+              "value": "khz",
+              "label": "千赫（kHz）"
+            },
+            {
+              "value": "mhz",
+              "label": "兆赫（MHz）"
+            },
+            {
+              "value": "ghz",
+              "label": "吉赫（GHz）"
+            }
+          ]
+        }
+      ],
+      "compose": "{value} {unit}",
+      "example": "100 mhz",
+      "submitLabel": "计算",
+      "hint": "选择频率单位并填写数值，点击计算频率与周期的互转结果。",
+      "empty": "选择单位并填写数值后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "100 MHz",
+          "values": {
+            "value": "100",
+            "unit": "mhz"
+          }
+        },
+        {
+          "label": "1 GHz",
+          "values": {
+            "value": "1",
+            "unit": "ghz"
+          }
+        },
+        {
+          "label": "50 Hz",
+          "values": {
+            "value": "50",
+            "unit": "hz"
+          }
+        },
+        {
+          "label": "1 kHz",
+          "values": {
+            "value": "1",
+            "unit": "khz"
+          }
+        }
+      ]
     }
   }
 }

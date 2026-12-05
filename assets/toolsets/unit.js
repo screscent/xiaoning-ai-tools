@@ -843,7 +843,8 @@ function freqConv(s){
   const m=String(s).trim().match(/^([\d.]+)\s*(hz|khz|mhz|ghz)?$/i);
   if(!m)return '格式：100 mhz（支持 Hz/kHz/MHz/GHz）';
   const v=+m[1],u=(m[2]||'hz').toLowerCase();
-  if(!(v>0))return '数值需大于 0';
+  if(!(v>0))return '参数无效：数值需大于 0';
+  if(v>1e12)return '参数无效：数值不能超过 1e12';
   const hz=v*{hz:1,khz:1e3,mhz:1e6,ghz:1e9}[u];
   const per=1/hz;
   const fmt=x=>x>=1?x.toFixed(4)+' s':x>=1e-3?(x*1e3).toFixed(4)+' ms':x>=1e-6?(x*1e6).toFixed(4)+' µs':(x*1e9).toFixed(4)+' ns';
