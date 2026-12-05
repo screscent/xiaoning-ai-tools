@@ -1498,7 +1498,7 @@ function bitRotate(s){
   const r=k===0?v:(left?((v<<k)|(v>>>(32-k))):((v>>>k)|(v<<(32-k))))>>>0;
   return m[0]+' = '+r+'（0x'+r.toString(16).toUpperCase()+'）';
 }
-function codePoints(s){if(!s)return '输入文本以查看码点';const cps=[...s].map(c=>c.codePointAt(0));return '字符数: '+cps.length+'\n码点(十进制): '+cps.join(' ')+'\n码点(十六进制): '+cps.map(c=>'U+'+c.toString(16).toUpperCase().padStart(4,'0')).join(' ')+'\nUTF-8 字节: '+[...new TextEncoder().encode(s)].join(' ')}
+function codePoints(s){if(!s)return '请输入文本以查看码点';const cps=[...s].map(c=>c.codePointAt(0));return '字符数: '+cps.length+'\n码点(十进制): '+cps.join(' ')+'\n码点(十六进制): '+cps.map(c=>'U+'+c.toString(16).toUpperCase().padStart(4,'0')).join(' ')+'\nUTF-8 字节: '+[...new TextEncoder().encode(s)].join(' ')}
 function chmodCalc(s){
   const t=String(s).trim().toLowerCase();
   const tri=v=>((v[0]==='r'?4:0)|(v[1]==='w'?2:0)|(v[2]==='x'?1:0));
