@@ -2674,7 +2674,7 @@ function burnCalc(s){
   const act=m[1],kg=+m[2],min=+m[3];
   const met=MET_TABLE[act];
   if(!met)return '未收录项目：'+act+'\n可选：'+Object.keys(MET_TABLE).join('/');
-  if(!(kg>20&&kg<300&&min>0&&min<600))return '体重 20~300 kg，时长 1~600 分钟';
+  if(!(kg>20&&kg<300&&min>0&&min<600))return '参数无效：体重 20~300 kg，时长 1~600 分钟';
   const kcal=met*3.5*kg/200*min;
   return act+'（MET '+met+'）'+kg+' kg × '+min+' 分钟\n消耗约 '+Math.round(kcal)+' kcal'+
     '\n≈ 米饭 '+(kcal/232).toFixed(1)+' 碗（1 碗 232 kcal）\n\n注：MET 估算，实际因强度与体型而异';

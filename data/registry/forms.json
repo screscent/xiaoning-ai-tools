@@ -2436,6 +2436,129 @@
           }
         }
       ]
+    },
+    "burn": {
+      "toolset": "health",
+      "fields": [
+        {
+          "id": "act",
+          "type": "select",
+          "label": "运动项目",
+          "default": "跑步",
+          "options": [
+            {
+              "value": "走路",
+              "label": "走路（MET 3.5）"
+            },
+            {
+              "value": "快走",
+              "label": "快走（MET 4.3）"
+            },
+            {
+              "value": "慢跑",
+              "label": "慢跑（MET 7）"
+            },
+            {
+              "value": "跑步",
+              "label": "跑步（MET 9.8）"
+            },
+            {
+              "value": "骑行",
+              "label": "骑行（MET 7.5）"
+            },
+            {
+              "value": "游泳",
+              "label": "游泳（MET 8）"
+            },
+            {
+              "value": "跳绳",
+              "label": "跳绳（MET 12.3）"
+            },
+            {
+              "value": "瑜伽",
+              "label": "瑜伽（MET 2.5）"
+            },
+            {
+              "value": "力量训练",
+              "label": "力量训练（MET 5）"
+            },
+            {
+              "value": "羽毛球",
+              "label": "羽毛球（MET 5.5）"
+            },
+            {
+              "value": "篮球",
+              "label": "篮球（MET 8）"
+            },
+            {
+              "value": "爬楼",
+              "label": "爬楼（MET 8.8）"
+            }
+          ]
+        },
+        {
+          "id": "kg",
+          "type": "number",
+          "label": "体重（kg）",
+          "default": "70",
+          "min": 21,
+          "max": 299,
+          "step": 0.1,
+          "placeholder": "例如 70"
+        },
+        {
+          "id": "min",
+          "type": "number",
+          "label": "时长（分钟）",
+          "default": "30",
+          "min": 1,
+          "max": 599,
+          "step": 1,
+          "placeholder": "例如 30"
+        }
+      ],
+      "compose": "{act},{kg},{min}",
+      "example": "跑步,70,30",
+      "submitLabel": "计算",
+      "hint": "选择运动项目并填写体重与时长，按 MET 估算消耗热量与米饭换算。",
+      "empty": "选择项目并填写体重与时长后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "跑步 70/30",
+          "values": {
+            "act": "跑步",
+            "kg": "70",
+            "min": "30"
+          }
+        },
+        {
+          "label": "快走 60/60",
+          "values": {
+            "act": "快走",
+            "kg": "60",
+            "min": "60"
+          }
+        },
+        {
+          "label": "游泳 75/45",
+          "values": {
+            "act": "游泳",
+            "kg": "75",
+            "min": "45"
+          }
+        },
+        {
+          "label": "骑行 70/60",
+          "values": {
+            "act": "骑行",
+            "kg": "70",
+            "min": "60"
+          }
+        }
+      ]
     }
   }
 }
