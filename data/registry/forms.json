@@ -8635,6 +8635,39 @@
           "values": { "date": "2026-06-15", "time": "12:00" }
         }
       ]
+    },
+    "workrange": {
+      "toolset": "date",
+      "fields": [
+        { "id": "start", "type": "date", "label": "起始日期", "default": "2026-01-01" },
+        { "id": "end", "type": "date", "label": "结束日期", "default": "2026-12-31" }
+      ],
+      "compose": "{start},{end}",
+      "example": "2026-01-01,2026-12-31",
+      "submitLabel": "查询",
+      "hint": "填写起止日期，点击查询区间工作日结果。",
+      "empty": "填写起止日期后点击「查询」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "2026 全年",
+          "values": { "start": "2026-01-01", "end": "2026-12-31" }
+        },
+        {
+          "label": "2026-11 一周",
+          "values": { "start": "2026-11-02", "end": "2026-11-06" }
+        },
+        {
+          "label": "2026-12 跨年",
+          "values": { "start": "2026-12-28", "end": "2027-01-03" }
+        },
+        {
+          "label": "反向示例（2026-11-06→11-02）",
+          "values": { "start": "2026-11-06", "end": "2026-11-02" }
+        }
+      ]
     }
   }
 }

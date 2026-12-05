@@ -3535,7 +3535,8 @@ function batchTs(s){
 }
 function workdaysBetween(s){
   const p=s.split(/[\s,，]+/);if(p.length<2)return '格式：2026-01-01,2026-12-31';
-  const a=new Date(p[0]),b=new Date(p[1]);if(isNaN(a)||isNaN(b))return '(日期无效)';
+  if(!p[0]||!p[1])return '请输入两个日期（如 2026-01-01,2026-12-31）';
+  const a=new Date(p[0]),b=new Date(p[1]);if(isNaN(a)||isNaN(b))return '参数无效：日期无效';
   const lo=a<b?a:b,hi=a<b?b:a;let total=0,week=0;
   for(let d=new Date(lo);d<=hi;d.setDate(d.getDate()+1)){total++;const wd=d.getDay();if(wd===0||wd===6)week++}
   return '总天数 '+total+'\n工作日 '+(total-week)+'\n周末 '+week+'\n提示：未扣法定节假日'
