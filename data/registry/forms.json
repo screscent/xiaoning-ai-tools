@@ -9064,6 +9064,65 @@
         }
       ]
     },
+    "time::nextworkday": {
+      "toolset": "time",
+      "fields": [
+        {
+          "id": "date",
+          "type": "date",
+          "label": "起始日期",
+          "default": "2026-12-04"
+        },
+        {
+          "id": "workdays",
+          "type": "number",
+          "label": "工作日数（负=向前）",
+          "default": "1",
+          "min": -260,
+          "max": 260,
+          "step": 1,
+          "placeholder": "例如 1"
+        }
+      ],
+      "compose": "{date} {workdays}",
+      "example": "2026-12-04 1",
+      "submitLabel": "计算",
+      "hint": "选择起始日期并填写工作日数，点击计算N个工作日后结果。",
+      "empty": "选择起始日期与工作日数后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "周五 +1",
+          "values": {
+            "date": "2026-12-04",
+            "workdays": "1"
+          }
+        },
+        {
+          "label": "周一 +5",
+          "values": {
+            "date": "2026-12-07",
+            "workdays": "5"
+          }
+        },
+        {
+          "label": "月末 +10",
+          "values": {
+            "date": "2026-11-30",
+            "workdays": "10"
+          }
+        },
+        {
+          "label": "周一 -3",
+          "values": {
+            "date": "2026-12-07",
+            "workdays": "-3"
+          }
+        }
+      ]
+    },
     "batchts": {
       "toolset": "date",
       "fields": [

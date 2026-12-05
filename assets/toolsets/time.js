@@ -65,9 +65,9 @@ function nthWeekday(s){
 }
 function nextWorkday(s){
   const p=String(s).split(/[,，\s]+/).filter(Boolean);
-  if(p.length<2)return '参数：起始日期 与 工作日数';
-  const d=dtOf(p[0]);if(!d)return '日期需为 YYYY-MM-DD';
-  let n=Math.round(Number(p[1]));if(!isFinite(n))return '工作日数需为数字';
+  if(p.length<2)return '请输入起始日期与工作日数';
+  const d=dtOf(p[0]);if(!d)return '参数无效：日期无效';
+  let n=Math.round(Number(p[1]));if(!isFinite(n))return '参数无效：工作日数需为数字';
   const dir=n>=0?1:-1;n=Math.abs(n);
   let cur=new Date(d.getTime()),left=n;
   while(left>0){cur.setUTCDate(cur.getUTCDate()+dir);const wd=cur.getUTCDay();if(wd!==0&&wd!==6)left--}
