@@ -3750,7 +3750,7 @@ function dateSpan(s){
   const p=String(s).split(/[\s,，]+/).map(x=>x.trim()).filter(Boolean);
   if(p.length<4)return '格式：起1,止1,起2,止2，如 2026-01-01,2026-01-31,2026-01-15,2026-02-10';
   const d=p.slice(0,4).map(x=>new Date(x));
-  if(d.some(x=>isNaN(x)))return '(日期无效)';
+  if(d.some(x=>isNaN(x)))return '参数无效：日期无效';
   const s1=Math.min(d[0],d[1]),e1=Math.max(d[0],d[1]);
   const s2=Math.min(d[2],d[3]),e2=Math.max(d[2],d[3]);
   const iso=x=>new Date(x).toISOString().slice(0,10);
