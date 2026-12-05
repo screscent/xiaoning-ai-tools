@@ -10,7 +10,7 @@ function tAffix(s){const t=String(s);const lines=t.split(/\r?\n/);const [pre,suf
 function tUpper(s){const t=String(s);if(!t.trim())return '请输入要处理的文本';return t.toUpperCase()}
 function tLower(s){const t=String(s);if(!t.trim())return '请输入要处理的文本';return t.toLowerCase()}
 function tTab(s){const t=String(s);const lines=t.split(/\r?\n/);const n=Number((lines.shift()||'4').trim())||4;const body=lines.join('\n');if(!body.trim())return '请输入要处理的文本';return lines.map(x=>x.replace(/\t/g,' '.repeat(n))).join('\n')}
-function tFull2Half(s){return s.replace(/[\uFF01-\uFF5E]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/\u3000/g,' ')}
+function tFull2Half(s){const t=String(s);if(!t.trim())return '请输入要处理的文本';return t.replace(/[\uFF01-\uFF5E]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/\u3000/g,' ')}
 function tSqueeze(s){return s.split(/\r?\n/).map(x=>x.replace(/[ \t]+/g,' ').trim()).join('\n')}
 function tJoin(s){const lines=s.split(/\r?\n/);const sep=lines.shift()||',';return lines.filter(x=>x.trim()).join(sep)}
 function tCrlf(s){const lines=s.split(/\r?\n/);const mode=(lines.shift()||'LF').trim().toUpperCase();const body=lines.join('\n');const eol=mode==='CRLF'?'\r\n':(mode==='CR'?'\r':'\n');return body.replace(/\n/g,eol)}
