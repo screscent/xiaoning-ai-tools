@@ -3838,6 +3838,83 @@
           }
         }
       ]
+    },
+    "inflation": {
+      "toolset": "finance",
+      "fields": [
+        {
+          "id": "P",
+          "type": "number",
+          "label": "金额（元）",
+          "default": "1000000",
+          "min": 1000,
+          "max": 100000000,
+          "step": 10000,
+          "placeholder": "例如 1000000"
+        },
+        {
+          "id": "i",
+          "type": "number",
+          "label": "通胀率（%）",
+          "default": "3",
+          "min": 0,
+          "max": 20,
+          "step": 0.1,
+          "placeholder": "例如 3"
+        },
+        {
+          "id": "y",
+          "type": "number",
+          "label": "年数",
+          "default": "10",
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "placeholder": "例如 10"
+        }
+      ],
+      "compose": "{P},{i},{y}",
+      "example": "1000000,3,10",
+      "submitLabel": "计算",
+      "hint": "填写金额、通胀率与年数，点击计算得到按年复利折现后的现在购买力与缩水额。",
+      "empty": "填写金额、通胀率与年数后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "100万 3% 10年",
+          "values": {
+            "P": "1000000",
+            "i": "3",
+            "y": "10"
+          }
+        },
+        {
+          "label": "50万 2% 20年",
+          "values": {
+            "P": "500000",
+            "i": "2",
+            "y": "20"
+          }
+        },
+        {
+          "label": "200万 4% 15年",
+          "values": {
+            "P": "2000000",
+            "i": "4",
+            "y": "15"
+          }
+        },
+        {
+          "label": "10万 1.5% 5年",
+          "values": {
+            "P": "100000",
+            "i": "1.5",
+            "y": "5"
+          }
+        }
+      ]
     }
   }
 }
