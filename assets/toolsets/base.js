@@ -7215,7 +7215,7 @@ function zigzag(s){
   const p=String(s).trim().split(/[\s,，]+/);
   const mode=(p[0]||'enc').toLowerCase();
   const n=Number(p[1]);
-  if(!Number.isInteger(n))return '参数：enc|dec 数值';
+  if(!Number.isInteger(n))return '参数无效：enc|dec 数值';
   if(mode==='enc'||mode==='编码'){
     const u=((n<<1)^(n>>31))>>>0;
     return 'ZigZag 编码\n'+n+' → '+u+'\n十六进制 0x'+u.toString(16).toUpperCase();

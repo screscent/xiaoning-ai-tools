@@ -13469,6 +13469,55 @@
         }
       ]
     },
+    "zigzag": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "mode",
+          "type": "select",
+          "label": "模式",
+          "default": "enc",
+          "options": [
+            { "value": "enc", "label": "编码：有符号 → 无符号" },
+            { "value": "dec", "label": "解码：无符号 → 有符号" }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值（编码允许负数）",
+          "default": "-1",
+          "step": "1",
+          "placeholder": "例如 -1 / 1 / -2 / 3"
+        }
+      ],
+      "compose": "{mode} {value}",
+      "example": "enc -1",
+      "submitLabel": "计算",
+      "hint": "选择编码/解码，输入有符号或无符号整数，点击「计算」查看 ZigZag 编码结果。",
+      "empty": "输入数值后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "enc -1",
+          "values": { "mode": "enc", "value": "-1" }
+        },
+        {
+          "label": "enc 1",
+          "values": { "mode": "enc", "value": "1" }
+        },
+        {
+          "label": "enc -2",
+          "values": { "mode": "enc", "value": "-2" }
+        },
+        {
+          "label": "dec 3",
+          "values": { "mode": "dec", "value": "3" }
+        }
+      ]
+    },
     "clz": {
       "toolset": "base",
       "fields": [
