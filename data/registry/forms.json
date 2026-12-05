@@ -2080,6 +2080,54 @@
           }
         }
       ]
+    },
+    "sleepdebt": {
+      "toolset": "health",
+      "fields": [
+        {
+          "id": "v",
+          "type": "text",
+          "multiline": true,
+          "rows": 5,
+          "label": "每日睡眠（每行一天，单位小时）",
+          "default": "7\n6.5\n8",
+          "placeholder": "每行一天，如 7"
+        }
+      ],
+      "compose": "{v}",
+      "example": "7\n6.5\n8",
+      "submitLabel": "计算",
+      "hint": "每行输入一天的睡眠小时数，按 8 小时目标计算平均值、累计睡眠债与补觉建议。",
+      "empty": "每行输入一天睡眠小时数后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "3 天记录",
+          "values": {
+            "v": "7\n6.5\n8"
+          }
+        },
+        {
+          "label": "7 天不足",
+          "values": {
+            "v": "6\n6\n6.5\n7\n6\n5.5\n7"
+          }
+        },
+        {
+          "label": "7 天达标",
+          "values": {
+            "v": "8\n8\n8\n8\n8\n8\n8"
+          }
+        },
+        {
+          "label": "周末补觉",
+          "values": {
+            "v": "7\n7\n6\n6\n7\n9\n9"
+          }
+        }
+      ]
     }
   }
 }
