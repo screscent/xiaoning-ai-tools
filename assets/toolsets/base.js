@@ -7108,7 +7108,7 @@ function crc8Hex(s){
 function bitField(s){
   const p=String(s).split(/[,，\s]+/);
   const n=intOf(p[0]),shift=Number(p[1]),width=Number(p[2]);
-  if(!Number.isInteger(n)||!(shift>=0)||!(width>=1&&width<=32))return '参数：数值, 起始位, 位宽';
+  if(!Number.isInteger(n)||!(shift>=0)||!(width>=1&&width<=32))return '参数无效：数值, 起始位, 位宽';
   const mask=(1<<width)-1,v=(n>>>shift)&mask;
   return '字段值 '+v+'（0x'+v.toString(16)+'）\n二进制 '+v.toString(2).padStart(width,'0')+'\n掩码 0x'+mask.toString(16);
 }

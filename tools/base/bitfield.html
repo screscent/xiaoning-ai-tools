@@ -9,19 +9,44 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/format/index.html">格式与编码</a> / <a href="../../tools/base/index.html">进制与位运算</a> / 位域提取</div>
-<h1>位域提取</h1><p class="lead">数值 + 起始位 + 位宽 → 字段值</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">格式与编码 · 进制与位运算</div>
+  <h1>位域提取</h1>
+  <p class="lead">数值 + 起始位 + 位宽 → 字段值</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="bitfield">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入数值、起始位与位宽（1~32），点击「提取」查看位字段提取结果。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">提取</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入数值、起始位与位宽后点击「提取」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/base/conv.html">任意进制互转</a><a class="chip" href="../../tools/base/all.html">多进制视图</a><a class="chip" href="../../tools/base/bits.html">32 位展开</a><a class="chip" href="../../tools/base/ops.html">位运算</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：0x1234 4 8。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "bitfield"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "n", "type": "text", "label": "数值（支持 0x/0b）", "default": "0x1234", "placeholder": "例如 0x1234 / 4660 / 0b1001000110100"}, {"id": "shift", "type": "number", "label": "起始位", "default": "4", "min": 0, "step": 1, "placeholder": "例如 4"}, {"id": "width", "type": "number", "label": "位宽（1~32）", "default": "8", "min": 1, "max": 32, "step": 1, "placeholder": "例如 8"}], "compose": "{n} {shift} {width}", "example": "0x1234 4 8", "submitLabel": "提取", "hint": "输入数值、起始位与位宽（1~32），点击「提取」查看位字段提取结果。", "empty": "输入数值、起始位与位宽后点击「提取」", "result": {"primaryIndex": 0}, "presets": [{"label": "提取字节", "values": {"n": "0x1234", "shift": "4", "width": "8"}}, {"label": "低字节", "values": {"n": "255", "shift": "0", "width": "8"}}, {"label": "半字节", "values": {"n": "0xff", "shift": "4", "width": "4"}}, {"label": "单比特", "values": {"n": "1", "shift": "0", "width": "1"}}], "key": "bitfield"};</script>
 <script src="../../assets/toolsets/base.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

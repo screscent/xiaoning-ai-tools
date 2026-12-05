@@ -12584,6 +12584,79 @@
         }
       ]
     },
+    "bitfield": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "n",
+          "type": "text",
+          "label": "数值（支持 0x/0b）",
+          "default": "0x1234",
+          "placeholder": "例如 0x1234 / 4660 / 0b1001000110100"
+        },
+        {
+          "id": "shift",
+          "type": "number",
+          "label": "起始位",
+          "default": "4",
+          "min": 0,
+          "step": 1,
+          "placeholder": "例如 4"
+        },
+        {
+          "id": "width",
+          "type": "number",
+          "label": "位宽（1~32）",
+          "default": "8",
+          "min": 1,
+          "max": 32,
+          "step": 1,
+          "placeholder": "例如 8"
+        }
+      ],
+      "compose": "{n} {shift} {width}",
+      "example": "0x1234 4 8",
+      "submitLabel": "提取",
+      "hint": "输入数值、起始位与位宽（1~32），点击「提取」查看位字段提取结果。",
+      "empty": "输入数值、起始位与位宽后点击「提取」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "提取字节",
+          "values": {
+            "n": "0x1234",
+            "shift": "4",
+            "width": "8"
+          }
+        },
+        {
+          "label": "低字节",
+          "values": {
+            "n": "255",
+            "shift": "0",
+            "width": "8"
+          }
+        },
+        {
+          "label": "半字节",
+          "values": {
+            "n": "0xff",
+            "shift": "4",
+            "width": "4"
+          }
+        },
+        {
+          "label": "单比特",
+          "values": {
+            "n": "1",
+            "shift": "0",
+            "width": "1"
+          }
+        }
+      ]
+    },
     "bitdiff": {
       "toolset": "base",
       "fields": [
