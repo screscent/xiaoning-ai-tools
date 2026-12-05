@@ -12756,6 +12756,63 @@
         }
       ]
     },
+    "rotate": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值（32 位整数）",
+          "default": "5",
+          "step": "1",
+          "placeholder": "例如 5 / 2147483648"
+        },
+        {
+          "id": "op",
+          "type": "select",
+          "label": "方向",
+          "default": "rol",
+          "options": [
+            { "value": "rol", "label": "循环左移 rol" },
+            { "value": "ror", "label": "循环右移 ror" }
+          ]
+        },
+        {
+          "id": "bits",
+          "type": "number",
+          "label": "移位数（自动 %32）",
+          "default": "1",
+          "step": "1",
+          "placeholder": "例如 1 / 8"
+        }
+      ],
+      "compose": "{value} {op} {bits}",
+      "example": "5 rol 1",
+      "submitLabel": "计算",
+      "hint": "输入数值、选择方向与位数，点击「计算」查看循环移位结果。",
+      "empty": "输入数值后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "5 rol 1",
+          "values": { "value": "5", "op": "rol", "bits": "1" }
+        },
+        {
+          "label": "1 ror 1",
+          "values": { "value": "1", "op": "ror", "bits": "1" }
+        },
+        {
+          "label": "高位左移",
+          "values": { "value": "2147483648", "op": "rol", "bits": "1" }
+        },
+        {
+          "label": "零值",
+          "values": { "value": "0", "op": "rol", "bits": "5" }
+        }
+      ]
+    },
     "endian": {
       "toolset": "base",
       "fields": [
