@@ -184,8 +184,10 @@ function numRangeStat(s){
     '\n平均 '+(sum/a.length).toFixed(4);
 }
 function numStd(s){
-  const a=String(s).split(/[\s,，]+/).map(Number).filter(x=>!isNaN(x));
-  if(a.length<2)return '至少需要 2 个数字';
+  const t=String(s).trim();
+  if(!t)return '参数无效：至少需要 2 个数字';
+  const a=t.split(/[\s,，]+/).map(Number).filter(x=>!isNaN(x));
+  if(a.length<2)return '参数无效：至少需要 2 个数字';
   const n=a.length,mean=a.reduce((x,y)=>x+y,0)/n;
   const v=a.reduce((x,y)=>x+(y-mean)**2,0);
   return '个数 '+n+'｜平均 '+mean.toFixed(4)+'\n总体标准差 '+Math.sqrt(v/n).toFixed(4)+
