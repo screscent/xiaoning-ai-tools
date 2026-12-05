@@ -10809,6 +10809,79 @@
           }
         }
       ]
+    },
+    "text::crlf": {
+      "toolset": "text",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "mode",
+          "type": "select",
+          "label": "目标换行符",
+          "default": "LF",
+          "options": [
+            {
+              "value": "LF",
+              "label": "LF（\\n，Unix/macOS）"
+            },
+            {
+              "value": "CRLF",
+              "label": "CRLF（\\r\\n，Windows）"
+            },
+            {
+              "value": "CR",
+              "label": "CR（\\r，旧 Mac）"
+            }
+          ]
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "文本（每行独立处理）",
+          "default": "第一行\n第二行",
+          "placeholder": "粘贴多行文本，统一换行符"
+        }
+      ],
+      "compose": "{mode}\n{text}",
+      "example": "LF\n第一行\n第二行",
+      "submitLabel": "转换",
+      "hint": "选择目标换行符并粘贴文本，点击「转换」，文本换行符转换结果即时展示。",
+      "empty": "选择换行符并粘贴文本后点击「转换」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "LF",
+          "values": {
+            "mode": "LF",
+            "text": "第一行\n第二行"
+          }
+        },
+        {
+          "label": "CRLF",
+          "values": {
+            "mode": "CRLF",
+            "text": "第一行\n第二行"
+          }
+        },
+        {
+          "label": "CR",
+          "values": {
+            "mode": "CR",
+            "text": "第一行\n第二行"
+          }
+        },
+        {
+          "label": "三行 CRLF",
+          "values": {
+            "mode": "CRLF",
+            "text": "x\ny\nz"
+          }
+        }
+      ]
     }
   }
 }
