@@ -776,6 +776,8 @@ function pressureCalc(s){
 function energyCalc(s){
   const m=String(s).trim().match(/^(-?[\d.]+)\s*(j|kj|cal|kcal|wh|kwh|btu)?$/i);
   if(!m)return '格式：100 kcal（支持 J/kJ/cal/kcal/Wh/kWh/BTU）';
+  const raw=+m[1];
+  if(!(raw>=0&&raw<=1e12))return '参数无效：数值需在 0~1e12';
   const f={j:1,kj:1e3,cal:4.184,kcal:4184,wh:3600,kwh:3.6e6,btu:1055.06};
   const u=(m[2]||'kcal').toLowerCase(),v=+m[1]*f[u];
   return m[1]+' '+u+' =\n  '+v.toFixed(0)+' J\n  '+(v/1e3).toFixed(3)+' kJ\n  '+(v/4184).toFixed(3)+' kcal\n  '+(v/3.6e6).toFixed(6)+' kWh';

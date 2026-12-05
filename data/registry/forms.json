@@ -5937,6 +5937,95 @@
           }
         }
       ]
+    },
+    "energy": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值",
+          "default": "100",
+          "min": 0,
+          "max": 1000000000000,
+          "step": 0.1,
+          "placeholder": "例如 100"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "单位",
+          "default": "kcal",
+          "options": [
+            {
+              "value": "j",
+              "label": "焦耳（J）"
+            },
+            {
+              "value": "kj",
+              "label": "千焦（kJ）"
+            },
+            {
+              "value": "cal",
+              "label": "卡（cal）"
+            },
+            {
+              "value": "kcal",
+              "label": "千卡（kcal）"
+            },
+            {
+              "value": "wh",
+              "label": "瓦时（Wh）"
+            },
+            {
+              "value": "kwh",
+              "label": "千瓦时（kWh）"
+            },
+            {
+              "value": "btu",
+              "label": "英热单位（BTU）"
+            }
+          ]
+        }
+      ],
+      "compose": "{value} {unit}",
+      "example": "100 kcal",
+      "submitLabel": "计算",
+      "hint": "选择能量单位并填写数值，点击计算能量单位的互转结果。",
+      "empty": "选择单位并填写数值后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "100 kcal",
+          "values": {
+            "value": "100",
+            "unit": "kcal"
+          }
+        },
+        {
+          "label": "1 kJ",
+          "values": {
+            "value": "1",
+            "unit": "kj"
+          }
+        },
+        {
+          "label": "1 kWh",
+          "values": {
+            "value": "1",
+            "unit": "kwh"
+          }
+        },
+        {
+          "label": "1 cal",
+          "values": {
+            "value": "1",
+            "unit": "cal"
+          }
+        }
+      ]
     }
   }
 }
