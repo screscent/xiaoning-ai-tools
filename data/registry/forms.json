@@ -12239,6 +12239,52 @@
           }
         }
       ]
+    },
+    "zscore": {
+      "toolset": "num",
+      "fields": [
+        {
+          "id": "nums",
+          "type": "text",
+          "label": "数值（逗号或空格分隔）",
+          "default": "1,2,3",
+          "placeholder": "例如 1,2,3 或 10 12 14 16"
+        }
+      ],
+      "compose": "{nums}",
+      "example": "1,2,3",
+      "submitLabel": "计算",
+      "hint": "输入一组数字（逗号或空格分隔），点击「计算」得到标准分计算结果。",
+      "empty": "输入至少 2 个数字后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "三数",
+          "values": {
+            "nums": "1,2,3"
+          }
+        },
+        {
+          "label": "四数",
+          "values": {
+            "nums": "10,12,14,16"
+          }
+        },
+        {
+          "label": "全相同",
+          "values": {
+            "nums": "5,5,5"
+          }
+        },
+        {
+          "label": "0,10",
+          "values": {
+            "nums": "0,10"
+          }
+        }
+      ]
     }
   }
 }
