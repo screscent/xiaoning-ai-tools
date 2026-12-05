@@ -12491,6 +12491,52 @@
           }
         }
       ]
+    },
+    "fraction": {
+      "toolset": "num",
+      "fields": [
+        {
+          "id": "n",
+          "type": "number",
+          "label": "小数",
+          "default": "0.75",
+          "placeholder": "例如 0.75"
+        }
+      ],
+      "compose": "{n}",
+      "example": "0.75",
+      "submitLabel": "计算",
+      "hint": "输入一个小数，点击「计算」得到小数转分数计算结果。",
+      "empty": "输入小数后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "常用小数",
+          "values": {
+            "n": "0.75"
+          }
+        },
+        {
+          "label": "半值",
+          "values": {
+            "n": "0.5"
+          }
+        },
+        {
+          "label": "循环近似",
+          "values": {
+            "n": "0.333"
+          }
+        },
+        {
+          "label": "整数",
+          "values": {
+            "n": "2"
+          }
+        }
+      ]
     }
   }
 }
