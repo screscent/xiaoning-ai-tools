@@ -9275,6 +9275,51 @@
         }
       ]
     },
+    "time::zodiacsign": {
+      "toolset": "time",
+      "fields": [
+        {
+          "id": "date",
+          "type": "date",
+          "label": "日期",
+          "default": "1990-01-01"
+        }
+      ],
+      "compose": "{date}",
+      "example": "1990-01-01",
+      "submitLabel": "查询",
+      "hint": "选择日期，点击查询生肖星座结果。",
+      "empty": "选择日期后点击「查询」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "1990 元旦",
+          "values": {
+            "date": "1990-01-01"
+          }
+        },
+        {
+          "label": "2000 年中",
+          "values": {
+            "date": "2000-06-15"
+          }
+        },
+        {
+          "label": "2026 双十一",
+          "values": {
+            "date": "2026-11-14"
+          }
+        },
+        {
+          "label": "闰日 2024-02-29",
+          "values": {
+            "date": "2024-02-29"
+          }
+        }
+      ]
+    },
     "batchts": {
       "toolset": "date",
       "fields": [

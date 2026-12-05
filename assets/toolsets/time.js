@@ -96,7 +96,8 @@ function fmtConvert(s){
   return ['YYYY/MM/DD: '+y+'/'+m+'/'+day,'MM-DD-YYYY: '+m+'-'+day+'-'+y,'中文: '+y+'年'+m+'月'+day+'日','紧凑: '+y+m+day,'星期: '+['周日','周一','周二','周三','周四','周五','周六'][d.getUTCDay()]].join('\n');
 }
 function zodiacSign(s){
-  const d=dtOf(s);if(!d)return '日期需为 YYYY-MM-DD';
+  const t=String(s).trim();if(!t)return '请输入日期';
+  const d=dtOf(t);if(!d)return '参数无效：日期无效';
   const y=d.getUTCFullYear(),m=d.getUTCMonth()+1,day=d.getUTCDate();
   const animals=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
   const animal=animals[((y-4)%12+12)%12];
