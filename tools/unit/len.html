@@ -9,19 +9,44 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/matheng/index.html">数学与工程</a> / <a href="../../tools/unit/index.html">单位换算</a> / 长度换算</div>
-<h1>长度换算</h1><p class="lead">1 km → mm/cm/m/in/ft/yd/mi</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">数学与工程 · 单位换算</div>
+  <h1>长度换算</h1>
+  <p class="lead">1 km → mm/cm/m/in/ft/yd/mi</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="len">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选择单位并填写数值，点击计算长度单位的互转结果。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">计算</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">选择单位并填写数值后点击「计算」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/unit/mass.html">重量换算</a><a class="chip" href="../../tools/unit/temp.html">温度换算</a><a class="chip" href="../../tools/unit/area.html">面积换算</a><a class="chip" href="../../tools/unit/data.html">数据体积换算</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：1 km。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "len"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "number", "label": "数值", "default": "1", "min": 0, "max": 1000000000000, "step": 0.1, "placeholder": "例如 1"}, {"id": "unit", "type": "select", "label": "单位", "default": "km", "options": [{"value": "mm", "label": "毫米（mm）"}, {"value": "cm", "label": "厘米（cm）"}, {"value": "m", "label": "米（m）"}, {"value": "km", "label": "千米（km）"}, {"value": "in", "label": "英寸（in）"}, {"value": "ft", "label": "英尺（ft）"}, {"value": "yd", "label": "码（yd）"}, {"value": "mi", "label": "英里（mi）"}]}], "compose": "{value} {unit}", "example": "1 km", "submitLabel": "计算", "hint": "选择单位并填写数值，点击计算长度单位的互转结果。", "empty": "选择单位并填写数值后点击「计算」", "result": {"primaryIndex": 2}, "presets": [{"label": "1 千米", "values": {"value": "1", "unit": "km"}}, {"label": "1 英里", "values": {"value": "1", "unit": "mi"}}, {"label": "100 厘米", "values": {"value": "100", "unit": "cm"}}, {"label": "12 英寸", "values": {"value": "12", "unit": "in"}}], "key": "len"};</script>
 <script src="../../assets/toolsets/unit.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

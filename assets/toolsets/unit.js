@@ -753,7 +753,13 @@ const UNIT_TABLES={
 };
 function fmtNum(x){if(!isFinite(x))return '—';const a=Math.abs(x);if(a!==0&&(a<1e-4||a>=1e13))return x.toExponential(4);return String(+x.toFixed(6))}
 function parseUnitQ(s){const t=s.trim();const m=t.match(/^(-?[\d.]+(?:[eE][-+]?\d+)?)\s*([^\s]+)?$/);if(!m)return null;return {v:Number(m[1]),u:(m[2]||'').toLowerCase()}}
-function unitConv(cat,s){const q=parseUnitQ(s);if(!q)return '格式：数值 + 单位，如 1 km';const U=UNIT_TABLES[cat];const f=U[q.u];if(!f)return '单位可选：'+Object.keys(U).join(' / ');const base=q.v*f;return Object.keys(U).map(k=>k+' = '+fmtNum(base/U[k])).join('\n')}
+function unitConv(cat,s){
+  const q=parseUnitQ(s);if(!q)return '格式：数值 + 单位，如 1 km';
+  if(!(q.v>=0&&q.v<=1e12))return '参数无效：数值需在 0~1e12';
+  const U=UNIT_TABLES[cat];const f=U[q.u];if(!f)return '单位可选：'+Object.keys(U).join(' / ');
+  const base=q.v*f;
+  return Object.keys(U).map(k=>k+' = '+fmtNum(base/U[k])).join('\n');
+}
 function unitLen(s){return unitConv('len',s)}
 function unitMass(s){return unitConv('mass',s)}
 function unitArea(s){return unitConv('area',s)}

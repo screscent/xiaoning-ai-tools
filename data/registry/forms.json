@@ -5180,6 +5180,99 @@
           }
         }
       ]
+    },
+    "len": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值",
+          "default": "1",
+          "min": 0,
+          "max": 1000000000000,
+          "step": 0.1,
+          "placeholder": "例如 1"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "单位",
+          "default": "km",
+          "options": [
+            {
+              "value": "mm",
+              "label": "毫米（mm）"
+            },
+            {
+              "value": "cm",
+              "label": "厘米（cm）"
+            },
+            {
+              "value": "m",
+              "label": "米（m）"
+            },
+            {
+              "value": "km",
+              "label": "千米（km）"
+            },
+            {
+              "value": "in",
+              "label": "英寸（in）"
+            },
+            {
+              "value": "ft",
+              "label": "英尺（ft）"
+            },
+            {
+              "value": "yd",
+              "label": "码（yd）"
+            },
+            {
+              "value": "mi",
+              "label": "英里（mi）"
+            }
+          ]
+        }
+      ],
+      "compose": "{value} {unit}",
+      "example": "1 km",
+      "submitLabel": "计算",
+      "hint": "选择单位并填写数值，点击计算长度单位的互转结果。",
+      "empty": "选择单位并填写数值后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "1 千米",
+          "values": {
+            "value": "1",
+            "unit": "km"
+          }
+        },
+        {
+          "label": "1 英里",
+          "values": {
+            "value": "1",
+            "unit": "mi"
+          }
+        },
+        {
+          "label": "100 厘米",
+          "values": {
+            "value": "100",
+            "unit": "cm"
+          }
+        },
+        {
+          "label": "12 英寸",
+          "values": {
+            "value": "12",
+            "unit": "in"
+          }
+        }
+      ]
     }
   }
 }
