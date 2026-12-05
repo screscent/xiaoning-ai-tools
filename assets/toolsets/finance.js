@@ -4469,7 +4469,16 @@ function realRate(s){
   const real=((1+r/100)/(1+f/100)-1)*100;
   return `名义年化: ${r}%\n手续费: ${f}%\n期限: ${n} 月\n真实年化: ${real.toFixed(2)}%\n总手续费: 约 ${(f*n/12).toFixed(2)}%`;
 }
-function targetInfl(s){const a=s.split(/[,\s]+/).map(Number);const cur=a[0]||5000,i=a[1]||3,n=a[2]||10;const fv=cur*Math.pow(1+i/100,n);return `当前支出: ${cur}/月\n通胀: ${i}%\n年数: ${n}\n未来月支出: ${Math.round(fv)} 元\n未来年支出: ${Math.round(fv*12)} 元`}
+function targetInfl(s){
+  const a=String(s).trim().split(/[\s,，]+/).map(Number);
+  if(a.length<3||a.some(x=>!isFinite(x)))return '格式：5000,3,10（当前支出,通胀%,年数）';
+  const cur=a[0],i=a[1],n=a[2];
+  if(!(cur>=100&&cur<=10000000))return '参数无效：当前支出需在 100~1000万';
+  if(!(i>=0&&i<=20))return '参数无效：通胀率需在 0~20%';
+  if(!(n>=1&&n<=50)||!Number.isInteger(n))return '参数无效：年数需为 1~50 的整数';
+  const fv=cur*Math.pow(1+i/100,n);
+  return `当前支出: ${cur}/月\n通胀: ${i}%\n年数: ${n}\n未来月支出: ${Math.round(fv)} 元\n未来年支出: ${Math.round(fv*12)} 元`;
+}
 
 const GEN={ pmt:loanPmt,principal:loanPrincipal,compound:compound,sip:sip,inflation:inflation,simple:simpleVsCompound,early:depositEarly,prepay:prepaySave,prepayterm:prepaySave,apr:installmentApr,compare:compareLoan,irr:irrCalc,npv:npvCalc,roi:roiCalc,rental:rentalYield,deposit:depositTotal,goal:saveGoal,rentyield:rentYield,cardint:cardInterest,ladder:depositLadder,realrate:realRate,targetinfl:targetInfl};
 
