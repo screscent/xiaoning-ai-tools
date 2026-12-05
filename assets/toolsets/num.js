@@ -136,7 +136,7 @@ function numChange(s){
   const p=String(s).trim().split(/[\s,，]+/).map(Number);
   if(p.length<2||p.some(x=>isNaN(x)))return '格式：原值,新值，如 100,120';
   const a=p[0],b=p[1];
-  if(a===0)return '原值为 0，无法计算变化率';
+  if(a===0)return '参数无效：原值为 0，无法计算变化率';
   const ch=(b-a)/Math.abs(a)*100;
   return '原值 '+a+' → 新值 '+b+'\n变化量 '+(b-a)+'\n变化率 '+(ch>=0?'+':'')+ch.toFixed(2)+'%\n'+
     (ch>0?'增长':ch<0?'下降':'持平');

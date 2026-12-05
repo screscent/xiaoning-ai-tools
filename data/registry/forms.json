@@ -11667,6 +11667,63 @@
           }
         }
       ]
+    },
+    "change": {
+      "toolset": "num",
+      "fields": [
+        {
+          "id": "a",
+          "type": "number",
+          "label": "原值",
+          "default": "100",
+          "placeholder": "例如 100"
+        },
+        {
+          "id": "b",
+          "type": "number",
+          "label": "新值",
+          "default": "120",
+          "placeholder": "例如 120"
+        }
+      ],
+      "compose": "{a},{b}",
+      "example": "100,120",
+      "submitLabel": "计算",
+      "hint": "输入原值与新值，点击「计算」得到变化率计算结果。",
+      "empty": "输入原值与新值后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "增长",
+          "values": {
+            "a": "100",
+            "b": "120"
+          }
+        },
+        {
+          "label": "下降",
+          "values": {
+            "a": "200",
+            "b": "150"
+          }
+        },
+        {
+          "label": "持平",
+          "values": {
+            "a": "50",
+            "b": "50"
+          }
+        },
+        {
+          "label": "零原值",
+          "values": {
+            "a": "0",
+            "b": "80"
+          }
+        }
+      ]
     }
   }
 }
