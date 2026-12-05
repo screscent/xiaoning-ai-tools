@@ -159,7 +159,7 @@ def page_shell(title, desc, rel, body, canonical=""):
 <link rel="stylesheet" href="{css}">
 </head><body>
 <header class="top"><div class="wrap"><a class="brand" href="{rel}index.html">小凝 AI 工具集</a>
-<nav><a href="{rel}index.html">门户</a><a href="{rel}c/json/index.html">JSON 与数据</a><a href="{rel}tools/jsonx/index.html">JSON 工具</a></nav></div></header>
+<nav><a href="{rel}index.html">门户</a><a href="{rel}search.html">搜索</a></nav></div></header>
 <main class="wrap">{body}</main>
 <footer class="wrap"><p>纯前端本地运行 · 数据不上传 · 免费使用</p></footer>
 </body></html>"""
@@ -209,10 +209,7 @@ def build_category_page(cat, toolsets, rel):
         groups.setdefault(ts["scenario"], {"name": ts["scenario_name"], "items": []})["items"].append(ts)
     blocks = []
     for g in sorted(groups.values(), key=lambda x: min(i["order"] for i in x["items"])):
-        cards = "".join((f'<a class="card" href="{rel}tools/{ts["id"]}/index.html"><h3>{esc(ts["name"])}</h3><p>{ts["count"]} 个工具</p><span class="more">进入 →</span></a>'
-                         if ts["id"] == "jsonx" else
-                         f'<a class="card" href="{rel}{ts["legacy"]}"><h3>{esc(ts["name"])}</h3><p>{ts["count"]} 个工具 · 旧版</p><span class="more">进入 →</span></a>')
-                        for ts in g["items"])
+        cards = "".join(f'<a class="card" href="{rel}tools/{ts["id"]}/index.html"><h3>{esc(ts["name"])}</h3><p>{ts["count"]} 个工具</p><span class="more">进入 →</span></a>' for ts in g["items"])
         blocks.append(f'<section class="group"><h2>{esc(g["name"])}</h2><div class="grid">{cards}</div></section>')
     total = sum(ts["count"] for ts in toolsets if ts["category"] == cat["id"])
     body = f"""
@@ -227,17 +224,24 @@ def build():
     cats = {c["id"]: c for c in load("categories.json")}
     toolsets = load("toolsets.json")
     tools = load("tools.json")
-    # R1 只生成 jsonx 试点 + json 分类
-    os.makedirs(os.path.join(HERE, "tools", "jsonx"), exist_ok=True)
-    os.makedirs(os.path.join(HERE, "c", "json"), exist_ok=True)
-    ts = next(x for x in toolsets if x["id"] == "jsonx")
-    ts_tools = [t for t in tools if t["toolset"] == "jsonx"]
-    open(os.path.join(HERE, "tools", "jsonx", "index.html"), "w", encoding="utf-8").write(build_toolset_page(ts, ts_tools, cats["json"], "../../"))
-    for t in ts_tools:
-        if t["status"] == "migrated":
-            open(os.path.join(HERE, "tools", "jsonx", t["id"] + ".html"), "w", encoding="utf-8").write(build_tool_page(t, ts, "../../"))
-    open(os.path.join(HERE, "c", "json", "index.html"), "w", encoding="utf-8").write(build_category_page(cats["json"], toolsets, "../../"))
-    print("built: tools/jsonx/index.html,", sum(1 for t in ts_tools if t["status"] == "migrated"), "tool pages, c/json/index.html")
+    tool_pages = 0
+    for ts in toolsets:
+        d = os.path.join(HERE, "tools", ts["id"])
+        os.makedirs(d, exist_ok=True)
+        ts_tools = [t for t in tools if t["toolset"] == ts["id"]]
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(
+            build_toolset_page(ts, ts_tools, cats[ts["category"]], "../../"))
+        for t in ts_tools:
+            if t["status"] == "migrated":
+                open(os.path.join(d, t["id"] + ".html"), "w", encoding="utf-8").write(
+                    build_tool_page(t, ts, "../../"))
+                tool_pages += 1
+    for c in cats.values():
+        d = os.path.join(HERE, "c", c["id"])
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(
+            build_category_page(c, toolsets, "../../"))
+    print(f"built: {len(toolsets)} toolset pages, {len(cats)} category pages, {tool_pages} tool pages")
 
 
 def check():
