@@ -8158,6 +8158,51 @@
         }
       ]
     },
+    "weekday": {
+      "toolset": "time",
+      "fields": [
+        {
+          "id": "date",
+          "type": "date",
+          "label": "日期",
+          "default": "2026-01-01"
+        }
+      ],
+      "compose": "{date}",
+      "example": "2026-01-01",
+      "submitLabel": "查询",
+      "hint": "选择日期，点击查询星期几查询结果。",
+      "empty": "选择日期后点击「查询」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "元旦 2026-01-01",
+          "values": {
+            "date": "2026-01-01"
+          }
+        },
+        {
+          "label": "年中 6/15",
+          "values": {
+            "date": "2026-06-15"
+          }
+        },
+        {
+          "label": "年末 12/31",
+          "values": {
+            "date": "2026-12-31"
+          }
+        },
+        {
+          "label": "情人节 2/14",
+          "values": {
+            "date": "2026-02-14"
+          }
+        }
+      ]
+    },
     "batchts": {
       "toolset": "date",
       "fields": [
