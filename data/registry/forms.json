@@ -1219,6 +1219,55 @@
           }
         }
       ]
+    },
+    "sleepneed": {
+      "toolset": "health",
+      "fields": [
+        {
+          "id": "age",
+          "type": "number",
+          "label": "年龄（岁）",
+          "default": "30",
+          "min": 1,
+          "max": 120,
+          "step": 1,
+          "placeholder": "例如 30"
+        }
+      ],
+      "compose": "{age}",
+      "example": "30",
+      "submitLabel": "计算",
+      "hint": "填写年龄，点击计算得到该年龄段建议的睡眠时长区间。",
+      "empty": "填写年龄后点击「计算」查看建议睡眠",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "3 岁",
+          "values": {
+            "age": "3"
+          }
+        },
+        {
+          "label": "10 岁",
+          "values": {
+            "age": "10"
+          }
+        },
+        {
+          "label": "30 岁",
+          "values": {
+            "age": "30"
+          }
+        },
+        {
+          "label": "70 岁",
+          "values": {
+            "age": "70"
+          }
+        }
+      ]
     }
   }
 }
