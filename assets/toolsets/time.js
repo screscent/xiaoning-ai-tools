@@ -35,11 +35,12 @@ function monthAdd(s){
   return isoD(nd)+' '+['周日','周一','周二','周三','周四','周五','周六'][nd.getUTCDay()];
 }
 function quarterly(s){
-  const d=dtOf(s);if(!d)return '日期需为 YYYY-MM-DD';
+  const t=String(s).trim();if(!t)return '请输入日期';
+  const d=dtOf(t);if(!d)return '参数无效：日期无效';
   const y=d.getUTCFullYear(),q=Math.floor(d.getUTCMonth()/3)+1;
   const start=new Date(Date.UTC(y,(q-1)*3,1)),end=new Date(Date.UTC(y,q*3,1));
   const idx=Math.floor((d-start)/86400000)+1,total=Math.round((end-start)/86400000);
-  const remain=Math.round((end-d)/86400000);
+  const remain=total-idx;
   return y+' 年第 '+q+' 季度（'+(q*3-2)+'–'+(q*3)+' 月）\n季度第 '+idx+' 天 / 共 '+total+' 天\n距季度结束 '+remain+' 天';
 }
 function leapYear(s){

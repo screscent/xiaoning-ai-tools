@@ -8835,6 +8835,51 @@
         }
       ]
     },
+    "time::quarterly": {
+      "toolset": "time",
+      "fields": [
+        {
+          "id": "date",
+          "type": "date",
+          "label": "日期",
+          "default": "2026-01-01"
+        }
+      ],
+      "compose": "{date}",
+      "example": "2026-01-01",
+      "submitLabel": "查询",
+      "hint": "选择日期，点击查询季度信息结果。",
+      "empty": "选择日期后点击「查询」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "Q1 首日",
+          "values": {
+            "date": "2026-01-01"
+          }
+        },
+        {
+          "label": "Q2 年中",
+          "values": {
+            "date": "2026-06-15"
+          }
+        },
+        {
+          "label": "Q3 季末",
+          "values": {
+            "date": "2026-09-30"
+          }
+        },
+        {
+          "label": "Q4 年末",
+          "values": {
+            "date": "2026-12-31"
+          }
+        }
+      ]
+    },
     "batchts": {
       "toolset": "date",
       "fields": [
