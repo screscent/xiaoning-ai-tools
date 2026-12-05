@@ -1551,8 +1551,11 @@ function compareLoan(s){
 }
 function financeCF(s){return (String(s).match(/-?\d+(?:\.\d+)?/g)||[]).map(Number)}
 function irrCalc(s){
-  const cf=financeCF(s);
-  if(cf.length<2)return '每行一个现金流（首期为负），如 -1000 / 500 / 600';
+  const text=String(s);
+  if(/[^\d\s.,，+\-]/.test(text))return '参数无效：现金流只能包含数字与分隔符';
+  const cf=financeCF(text);
+  if(cf.length<2||cf.length>60)return '参数无效：现金流需为 2~60 期';
+  if(!cf.some(v=>v>0)||!cf.some(v=>v<0))return '参数无效：现金流需至少一次正负变化';
   const npv=r=>cf.reduce((a,v,i)=>a+v/Math.pow(1+r,i),0);
   let lo=-0.9999,hi=10,mid=0;
   if(npv(lo)*npv(hi)>0)return '未找到 IRR（现金流方向需至少一次正负变化）';
