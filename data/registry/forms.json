@@ -8483,6 +8483,133 @@
         }
       ]
     },
+    "time::tz": {
+      "toolset": "time",
+      "fields": [
+        {
+          "id": "date",
+          "type": "date",
+          "label": "源日期",
+          "default": "2026-12-07"
+        },
+        {
+          "id": "time",
+          "type": "time",
+          "label": "源时间",
+          "default": "10:00"
+        },
+        {
+          "id": "src",
+          "type": "select",
+          "label": "源时区",
+          "default": "+08:00",
+          "options": [
+            {
+              "value": "+08:00",
+              "label": "北京 UTC+8"
+            },
+            {
+              "value": "+09:00",
+              "label": "东京 UTC+9"
+            },
+            {
+              "value": "+00:00",
+              "label": "伦敦 UTC+0"
+            },
+            {
+              "value": "-05:00",
+              "label": "纽约 UTC-5"
+            },
+            {
+              "value": "-08:00",
+              "label": "洛杉矶 UTC-8"
+            },
+            {
+              "value": "+01:00",
+              "label": "巴黎/柏林 UTC+1"
+            }
+          ]
+        },
+        {
+          "id": "dst",
+          "type": "select",
+          "label": "目标时区",
+          "default": "-05:00",
+          "options": [
+            {
+              "value": "+08:00",
+              "label": "北京 UTC+8"
+            },
+            {
+              "value": "+09:00",
+              "label": "东京 UTC+9"
+            },
+            {
+              "value": "+00:00",
+              "label": "伦敦 UTC+0"
+            },
+            {
+              "value": "-05:00",
+              "label": "纽约 UTC-5"
+            },
+            {
+              "value": "-08:00",
+              "label": "洛杉矶 UTC-8"
+            },
+            {
+              "value": "+01:00",
+              "label": "巴黎/柏林 UTC+1"
+            }
+          ]
+        }
+      ],
+      "compose": "{date} {time}, {src}, {dst}",
+      "example": "2026-12-07 10:00, +08:00, -05:00",
+      "submitLabel": "换算",
+      "hint": "选择时间与源/目标时区，点击换算时区换算结果。",
+      "empty": "选择时间与源/目标时区后点击「换算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "北京→纽约",
+          "values": {
+            "date": "2026-12-07",
+            "time": "10:00",
+            "src": "+08:00",
+            "dst": "-05:00"
+          }
+        },
+        {
+          "label": "北京→东京",
+          "values": {
+            "date": "2026-12-07",
+            "time": "10:00",
+            "src": "+08:00",
+            "dst": "+09:00"
+          }
+        },
+        {
+          "label": "伦敦→北京",
+          "values": {
+            "date": "2026-12-07",
+            "time": "09:00",
+            "src": "+00:00",
+            "dst": "+08:00"
+          }
+        },
+        {
+          "label": "纽约→洛杉矶",
+          "values": {
+            "date": "2026-12-07",
+            "time": "20:00",
+            "src": "-05:00",
+            "dst": "-08:00"
+          }
+        }
+      ]
+    },
     "batchts": {
       "toolset": "date",
       "fields": [
