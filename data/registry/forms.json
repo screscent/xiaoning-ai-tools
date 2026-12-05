@@ -12584,6 +12584,63 @@
         }
       ]
     },
+    "bitdiff": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "a",
+          "type": "text",
+          "label": "数值 A（支持 0x/0b）",
+          "default": "255",
+          "placeholder": "例如 255 / 0xff / 0b1111"
+        },
+        {
+          "id": "b",
+          "type": "text",
+          "label": "数值 B（支持 0x/0b）",
+          "default": "15",
+          "placeholder": "例如 15 / 0x0f / 0b1111"
+        }
+      ],
+      "compose": "{a} {b}",
+      "example": "255 15",
+      "submitLabel": "对比",
+      "hint": "输入两个数值（支持 0x/0b），点击「对比」查看差异位计算结果。",
+      "empty": "输入 A、B 两个数值后点击「对比」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "十进制",
+          "values": {
+            "a": "255",
+            "b": "15"
+          }
+        },
+        {
+          "label": "十六进制",
+          "values": {
+            "a": "0xff",
+            "b": "0x0f"
+          }
+        },
+        {
+          "label": "二进制",
+          "values": {
+            "a": "0b1010",
+            "b": "0b0011"
+          }
+        },
+        {
+          "label": "相同值",
+          "values": {
+            "a": "1",
+            "b": "1"
+          }
+        }
+      ]
+    },
     "bcd": {
       "toolset": "base",
       "fields": [

@@ -7272,7 +7272,7 @@ function dataSize(s){
 function bitDiff(s){
   const p=String(s).trim().split(/[\s,，]+/);
   const a=intOf(p[0]),b=intOf(p[1]);
-  if(!Number.isInteger(a)||!Number.isInteger(b))return '参数：数值A 数值B（支持 0x/0b）';
+  if(!Number.isInteger(a)||!Number.isInteger(b))return '参数无效：数值A 数值B（支持 0x/0b）';
   const x=(a^b)>>>0,pos=[];
   for(let i=0;i<32;i++)if((x>>>i)&1)pos.push(i);
   return 'A 0x'+(a>>>0).toString(16).toUpperCase()+'｜B 0x'+(b>>>0).toString(16).toUpperCase()+'\nXOR 0x'+x.toString(16).toUpperCase()+'（'+x+'）\n差异位 '+pos.length+' 个'+(pos.length?'：'+pos.join(', '):'')+'\n二进制 '+x.toString(2).padStart(32,'0');
