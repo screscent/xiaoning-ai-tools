@@ -5520,6 +5520,87 @@
           }
         }
       ]
+    },
+    "data": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值",
+          "default": "1",
+          "min": 0,
+          "max": 1000000000000,
+          "step": 0.1,
+          "placeholder": "例如 1"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "单位",
+          "default": "gb",
+          "options": [
+            {
+              "value": "b",
+              "label": "字节（B）"
+            },
+            {
+              "value": "kb",
+              "label": "千字节（KB）"
+            },
+            {
+              "value": "mb",
+              "label": "兆字节（MB）"
+            },
+            {
+              "value": "gb",
+              "label": "吉字节（GB）"
+            },
+            {
+              "value": "tb",
+              "label": "太字节（TB）"
+            }
+          ]
+        }
+      ],
+      "compose": "{value} {unit}",
+      "example": "1 gb",
+      "submitLabel": "计算",
+      "hint": "按 1024 进制选择单位并填写数值，点击计算数据体积的互转结果。",
+      "empty": "选择单位并填写数值后点击「计算」",
+      "result": {
+        "primaryIndex": 3
+      },
+      "presets": [
+        {
+          "label": "1 GB",
+          "values": {
+            "value": "1",
+            "unit": "gb"
+          }
+        },
+        {
+          "label": "500 MB",
+          "values": {
+            "value": "500",
+            "unit": "mb"
+          }
+        },
+        {
+          "label": "1 TB",
+          "values": {
+            "value": "1",
+            "unit": "tb"
+          }
+        },
+        {
+          "label": "2 GB",
+          "values": {
+            "value": "2",
+            "unit": "gb"
+          }
+        }
+      ]
     }
   }
 }
