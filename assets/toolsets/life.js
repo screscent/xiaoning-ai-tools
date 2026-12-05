@@ -4364,7 +4364,7 @@ function alcohol(s){
   const p=String(s).trim().split(/[\s,，]+/).map(Number);
   if(!p.length||p.some(x=>isNaN(x)))return '格式：体重kg 标准杯数 [酒精度% 毫升]，如 70 3';
   const kg=p[0],cups=p.length>1?p[1]:1,abv=p[2],ml=p[3];
-  if(kg<=0||kg>300||cups<0)return '体重 1~300 kg，杯数 ≥0';
+  if(kg<=0||kg>300||cups<0)return '参数无效：体重 1~300 kg，杯数 ≥0';
   const grams=(abv&&ml)?ml*(abv/100)*0.789:cups*14;
   const bac=grams/(kg*0.68);
   return '估算摄入酒精 '+grams.toFixed(1)+' g\n血液酒精约 '+bac.toFixed(2)+'‰（Widmark 粗略）\n代谢约需 '+(grams/10).toFixed(1)+' 小时（按 10 g/h）\n提示：仅供了解，切勿据此驾车；各国法定限值不同';

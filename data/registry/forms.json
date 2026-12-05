@@ -2607,6 +2607,69 @@
           }
         }
       ]
+    },
+    "alcohol": {
+      "toolset": "life",
+      "fields": [
+        {
+          "id": "kg",
+          "type": "stepper",
+          "label": "体重（kg）",
+          "default": "70",
+          "min": 20,
+          "max": 200,
+          "step": 1,
+          "placeholder": "20–200"
+        },
+        {
+          "id": "cups",
+          "type": "number",
+          "label": "标准杯数",
+          "default": "3",
+          "min": 0,
+          "max": 20,
+          "step": 0.5,
+          "placeholder": "例如 3"
+        }
+      ],
+      "compose": "{kg},{cups}",
+      "example": "70,3",
+      "submitLabel": "计算",
+      "hint": "调整体重与标准杯数，点击计算得到血液酒精与代谢时长（1 标准杯 ≈ 14g 纯酒精）。",
+      "empty": "调整体重与标准杯数后点击「计算」查看估算结果",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "70kg 啤酒 2 杯",
+          "values": {
+            "kg": "70",
+            "cups": "2"
+          }
+        },
+        {
+          "label": "70kg 红酒 3 杯",
+          "values": {
+            "kg": "70",
+            "cups": "3"
+          }
+        },
+        {
+          "label": "80kg 白酒 4 杯",
+          "values": {
+            "kg": "80",
+            "cups": "4"
+          }
+        },
+        {
+          "label": "60kg 清醒 0 杯",
+          "values": {
+            "kg": "60",
+            "cups": "0"
+          }
+        }
+      ]
     }
   }
 }
