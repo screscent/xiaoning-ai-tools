@@ -51,15 +51,15 @@ function leapYear(s){
 }
 function nthWeekday(s){
   const p=String(s).split(/[,，\s]+/).filter(Boolean);
-  if(p.length<3)return '参数：年-月、第几个、周几（1=周一 … 7=周日）';
-  const m=p[0].match(/^(\d{4})-(\d{1,2})$/);if(!m)return '年月需为 YYYY-MM';
+  if(p.length<3)return '请选择年月、序号与周几';
+  const m=p[0].match(/^(\d{4})-(\d{1,2})$/);if(!m)return '参数无效：年月需为 YYYY-MM';
   const y=+m[1],mo=+m[2]-1,n=Number(p[1]),wd=Number(p[2]);
-  if(!(n>=1&&n<=5)||!(wd>=1&&wd<=7))return '序号 1–5，周几 1–7';
+  if(!(n>=1&&n<=5)||!(wd>=1&&wd<=7))return '参数无效：序号 1–5，周几 1–7';
   const first=new Date(Date.UTC(y,mo,1));
   const firstWd=first.getUTCDay()||7;
   const day=1+((wd-firstWd+7)%7)+(n-1)*7;
   const last=new Date(Date.UTC(y,mo+1,0)).getUTCDate();
-  if(day>last)return y+'-'+String(mo+1).padStart(2,'0')+' 没有第 '+n+' 个周'+['一','二','三','四','五','六','日'][wd-1];
+  if(day>last)return '参数无效：'+y+'-'+String(mo+1).padStart(2,'0')+' 没有第 '+n+' 个周'+['一','二','三','四','五','六','日'][wd-1];
   const d=new Date(Date.UTC(y,mo,day));
   return isoD(d)+' 周'+['一','二','三','四','五','六','日'][wd-1];
 }

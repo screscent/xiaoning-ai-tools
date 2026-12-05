@@ -8932,6 +8932,138 @@
         }
       ]
     },
+    "time::nthweekday": {
+      "toolset": "time",
+      "fields": [
+        {
+          "id": "year",
+          "type": "select",
+          "label": "年份",
+          "default": "2026",
+          "options": [
+            "2025",
+            "2026",
+            "2027",
+            "2028"
+          ]
+        },
+        {
+          "id": "month",
+          "type": "select",
+          "label": "月份",
+          "default": "01",
+          "options": [
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10",
+            "11",
+            "12"
+          ]
+        },
+        {
+          "id": "nth",
+          "type": "select",
+          "label": "第几个",
+          "default": "1",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "id": "wd",
+          "type": "select",
+          "label": "周几",
+          "default": "4",
+          "options": [
+            {
+              "value": "1",
+              "label": "周一"
+            },
+            {
+              "value": "2",
+              "label": "周二"
+            },
+            {
+              "value": "3",
+              "label": "周三"
+            },
+            {
+              "value": "4",
+              "label": "周四"
+            },
+            {
+              "value": "5",
+              "label": "周五"
+            },
+            {
+              "value": "6",
+              "label": "周六"
+            },
+            {
+              "value": "7",
+              "label": "周日"
+            }
+          ]
+        }
+      ],
+      "compose": "{year}-{month}, {nth}, {wd}",
+      "example": "2026-11, 4, 4",
+      "submitLabel": "计算",
+      "hint": "选择年月、序号与周几，点击计算第N个周几结果。",
+      "empty": "选择年月、序号与周几后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "元旦第 1 个周四",
+          "values": {
+            "year": "2026",
+            "month": "01",
+            "nth": "1",
+            "wd": "4"
+          }
+        },
+        {
+          "label": "感恩节第 4 个周四",
+          "values": {
+            "year": "2026",
+            "month": "11",
+            "nth": "4",
+            "wd": "4"
+          }
+        },
+        {
+          "label": "母亲节第 2 个周日",
+          "values": {
+            "year": "2026",
+            "month": "05",
+            "nth": "2",
+            "wd": "7"
+          }
+        },
+        {
+          "label": "月末第 5 个周五",
+          "values": {
+            "year": "2026",
+            "month": "07",
+            "nth": "5",
+            "wd": "5"
+          }
+        }
+      ]
+    },
     "batchts": {
       "toolset": "date",
       "fields": [
