@@ -3631,7 +3631,7 @@ function isoWeekToDate(s){
   const m=String(s).trim().match(/^(\d{4})-?W(\d{1,2})(?:-(\d))?$/i);
   if(!m)return '格式：2026-W07-3（年-W周-星期，1=周一）';
   const y=+m[1],wk=+m[2],wd=+(m[3]||1);
-  if(wk<1||wk>53||wd<1||wd>7)return '周 1~53，星期 1~7';
+  if(wk<1||wk>53||wd<1||wd>7)return '参数无效：周 1~53，星期 1~7';
   const jan4=new Date(Date.UTC(y,0,4));
   const dow=(jan4.getUTCDay()+6)%7;
   const d=new Date(jan4);d.setUTCDate(4-dow+(wk-1)*7+(wd-1));

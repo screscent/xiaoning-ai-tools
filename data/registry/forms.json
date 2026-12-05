@@ -8160,6 +8160,70 @@
           }
         }
       ]
+    },
+    "isoweek": {
+      "toolset": "date",
+      "fields": [
+        {
+          "id": "year",
+          "type": "number",
+          "label": "年",
+          "default": "2026",
+          "min": 1970,
+          "max": 2100,
+          "step": 1
+        },
+        {
+          "id": "week",
+          "type": "number",
+          "label": "周",
+          "default": "7",
+          "min": 1,
+          "max": 53,
+          "step": 1
+        },
+        {
+          "id": "weekday",
+          "type": "select",
+          "label": "星期",
+          "default": "3",
+          "options": [
+            { "value": "1", "label": "周一" },
+            { "value": "2", "label": "周二" },
+            { "value": "3", "label": "周三" },
+            { "value": "4", "label": "周四" },
+            { "value": "5", "label": "周五" },
+            { "value": "6", "label": "周六" },
+            { "value": "7", "label": "周日" }
+          ]
+        }
+      ],
+      "compose": "{year}-W{week}-{weekday}",
+      "example": "2026-W07-3",
+      "submitLabel": "查询",
+      "hint": "填写年/周/星期，点击查询 ISO 周反查日期结果。",
+      "empty": "填写年、周、星期后点击「查询」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "2026-W07-3 示例",
+          "values": { "year": "2026", "week": "7", "weekday": "3" }
+        },
+        {
+          "label": "2026-W01-1 年初",
+          "values": { "year": "2026", "week": "1", "weekday": "1" }
+        },
+        {
+          "label": "2024-W09-4 闰日",
+          "values": { "year": "2024", "week": "9", "weekday": "4" }
+        },
+        {
+          "label": "2020-W53-5 53周",
+          "values": { "year": "2020", "week": "53", "weekday": "5" }
+        }
+      ]
     }
   }
 }
