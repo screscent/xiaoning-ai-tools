@@ -919,6 +919,7 @@ function illuminanceConv(s){
   const m=String(s).trim().match(/^([\d.]+)\s*(lux|lx|fc|footcandle)?$/i);
   if(!m)return '格式：500 lux（支持 lx / fc 英尺烛光）';
   const u=(m[2]||'lux').toLowerCase(),v=+m[1];
+  if(!(v>=0&&v<=1e12))return '参数无效：数值需在 0~1e12';
   const lux=(u==='fc'||u==='footcandle')?v*10.7639:v;
   return m[1]+' '+m[2]+' =\n  '+lux.toFixed(2)+' lux\n  '+(lux/10.7639).toFixed(2)+' fc\n'+
     '参考：办公室 300~500 lux｜阅读 500｜阴天室外 1000~10000｜晴天 100000+';

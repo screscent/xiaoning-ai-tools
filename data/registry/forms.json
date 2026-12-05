@@ -6749,6 +6749,75 @@
           }
         }
       ]
+    },
+    "lux": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值",
+          "default": "500",
+          "min": 0,
+          "max": 1000000000000,
+          "step": 0.1,
+          "placeholder": "例如 500"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "单位",
+          "default": "lux",
+          "options": [
+            {
+              "value": "lux",
+              "label": "勒克斯（lux）"
+            },
+            {
+              "value": "fc",
+              "label": "英尺烛光（fc）"
+            }
+          ]
+        }
+      ],
+      "compose": "{value} {unit}",
+      "example": "500 lux",
+      "submitLabel": "计算",
+      "hint": "选择光照度单位并填写数值，点击计算光照度单位的互转结果。",
+      "empty": "选择单位并填写数值后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "500 lux",
+          "values": {
+            "value": "500",
+            "unit": "lux"
+          }
+        },
+        {
+          "label": "100 fc",
+          "values": {
+            "value": "100",
+            "unit": "fc"
+          }
+        },
+        {
+          "label": "300 lux",
+          "values": {
+            "value": "300",
+            "unit": "lux"
+          }
+        },
+        {
+          "label": "10000 lux",
+          "values": {
+            "value": "10000",
+            "unit": "lux"
+          }
+        }
+      ]
     }
   }
 }
