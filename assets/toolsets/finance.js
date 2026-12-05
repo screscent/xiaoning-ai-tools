@@ -4459,7 +4459,16 @@ function depositLadder(s){
   const parts=[0.3,0.3,0.4];
   return `总额: ${amt}\n1年期: ${Math.round(amt*parts[0])}\n2年期: ${Math.round(amt*parts[1])}\n3年期: ${Math.round(amt*parts[2])}\n（每年到期一笔，兼顾流动性与利率）`;
 }
-function realRate(s){const a=s.split(/[,\s]+/).map(Number);const r=a[0]||4,f=a[1]||1,n=a[2]||12;const real=((1+r/100)/(1+f/100)-1)*100;return `名义年化: ${r}%\n手续费: ${f}%\n期限: ${n} 月\n真实年化: ${real.toFixed(2)}%\n总手续费: 约 ${(f*n/12).toFixed(2)}%`}
+function realRate(s){
+  const a=String(s).trim().split(/[\s,，]+/).map(Number);
+  if(a.length<3||a.some(x=>!isFinite(x)))return '格式：4,1,12（名义年化%,手续费%,期限月）';
+  const r=a[0],f=a[1],n=a[2];
+  if(!(r>=0&&r<=30))return '参数无效：名义年化需在 0~30%';
+  if(!(f>=0&&f<=10))return '参数无效：手续费率需在 0~10%';
+  if(!(n>=1&&n<=60)||!Number.isInteger(n))return '参数无效：期限需为 1~60 的整数';
+  const real=((1+r/100)/(1+f/100)-1)*100;
+  return `名义年化: ${r}%\n手续费: ${f}%\n期限: ${n} 月\n真实年化: ${real.toFixed(2)}%\n总手续费: 约 ${(f*n/12).toFixed(2)}%`;
+}
 function targetInfl(s){const a=s.split(/[,\s]+/).map(Number);const cur=a[0]||5000,i=a[1]||3,n=a[2]||10;const fv=cur*Math.pow(1+i/100,n);return `当前支出: ${cur}/月\n通胀: ${i}%\n年数: ${n}\n未来月支出: ${Math.round(fv)} 元\n未来年支出: ${Math.round(fv*12)} 元`}
 
 const GEN={ pmt:loanPmt,principal:loanPrincipal,compound:compound,sip:sip,inflation:inflation,simple:simpleVsCompound,early:depositEarly,prepay:prepaySave,prepayterm:prepaySave,apr:installmentApr,compare:compareLoan,irr:irrCalc,npv:npvCalc,roi:roiCalc,rental:rentalYield,deposit:depositTotal,goal:saveGoal,rentyield:rentYield,cardint:cardInterest,ladder:depositLadder,realrate:realRate,targetinfl:targetInfl};

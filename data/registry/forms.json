@@ -5026,6 +5026,83 @@
           }
         }
       ]
+    },
+    "realrate": {
+      "toolset": "finance",
+      "fields": [
+        {
+          "id": "rate",
+          "type": "number",
+          "label": "名义年化（%）",
+          "default": "4",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "placeholder": "例如 4"
+        },
+        {
+          "id": "fee",
+          "type": "number",
+          "label": "手续费率（%）",
+          "default": "1",
+          "min": 0,
+          "max": 10,
+          "step": 0.1,
+          "placeholder": "例如 1"
+        },
+        {
+          "id": "n",
+          "type": "number",
+          "label": "期限（月）",
+          "default": "12",
+          "min": 1,
+          "max": 60,
+          "step": 1,
+          "placeholder": "例如 12"
+        }
+      ],
+      "compose": "{rate},{fee},{n}",
+      "example": "4,1,12",
+      "submitLabel": "计算",
+      "hint": "填写名义年化、手续费率与期限，点击计算含手续费的真实年化。",
+      "empty": "填写名义年化、手续费率与期限后点击「计算」",
+      "result": {
+        "primaryIndex": 3
+      },
+      "presets": [
+        {
+          "label": "4% / 1% / 12月",
+          "values": {
+            "rate": "4",
+            "fee": "1",
+            "n": "12"
+          }
+        },
+        {
+          "label": "6% / 2% / 24月",
+          "values": {
+            "rate": "6",
+            "fee": "2",
+            "n": "24"
+          }
+        },
+        {
+          "label": "8% / 1.5% / 36月",
+          "values": {
+            "rate": "8",
+            "fee": "1.5",
+            "n": "36"
+          }
+        },
+        {
+          "label": "5% / 0.5% / 12月",
+          "values": {
+            "rate": "5",
+            "fee": "0.5",
+            "n": "12"
+          }
+        }
+      ]
     }
   }
 }
