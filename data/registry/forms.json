@@ -4837,6 +4837,69 @@
           }
         }
       ]
+    },
+    "rentyield": {
+      "toolset": "finance",
+      "fields": [
+        {
+          "id": "rent",
+          "type": "number",
+          "label": "月租（元）",
+          "default": "3000",
+          "min": 1,
+          "max": 10000000,
+          "step": 100,
+          "placeholder": "例如 3000"
+        },
+        {
+          "id": "price",
+          "type": "number",
+          "label": "总价（元）",
+          "default": "1000000",
+          "min": 1000,
+          "max": 1000000000,
+          "step": 10000,
+          "placeholder": "例如 1000000"
+        }
+      ],
+      "compose": "{rent},{price}",
+      "example": "3000,1000000",
+      "submitLabel": "计算",
+      "hint": "填写月租与总价，点击计算月租总价的年租售比与静态回本。",
+      "empty": "填写月租与总价后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "月租3000 / 总价100万",
+          "values": {
+            "rent": "3000",
+            "price": "1000000"
+          }
+        },
+        {
+          "label": "月租5000 / 总价200万",
+          "values": {
+            "rent": "5000",
+            "price": "2000000"
+          }
+        },
+        {
+          "label": "月租8000 / 总价300万",
+          "values": {
+            "rent": "8000",
+            "price": "3000000"
+          }
+        },
+        {
+          "label": "月租4500 / 总价150万",
+          "values": {
+            "rent": "4500",
+            "price": "1500000"
+          }
+        }
+      ]
     }
   }
 }

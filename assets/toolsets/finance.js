@@ -4431,7 +4431,15 @@ function mdTableTranspose(s){
 
 
 
-function rentYield(s){const a=s.split(/[,\s]+/).map(Number);const rent=a[0]||3000,price=a[1]||1000000;const ratio=rent*12/price*100,years=price/(rent*12);return `月租: ${rent}\n总价: ${price}\n年租售比: ${ratio.toFixed(2)}%\n静态回本: ${years.toFixed(1)} 年`}
+function rentYield(s){
+  const a=String(s).trim().split(/[\s,，]+/).map(Number);
+  if(a.length<2||a.some(x=>!isFinite(x)))return '格式：3000,1000000（月租,总价）';
+  const rent=a[0],price=a[1];
+  if(!(rent>=1&&rent<=10000000))return '参数无效：月租需在 1~1000万';
+  if(!(price>=1000&&price<=1000000000))return '参数无效：总价需在 1000~10亿';
+  const ratio=rent*12/price*100,years=price/(rent*12);
+  return `月租: ${rent}\n总价: ${price}\n年租售比: ${ratio.toFixed(2)}%\n静态回本: ${years.toFixed(1)} 年`;
+}
 function cardInterest(s){const a=s.split(/[,\s]+/).map(Number);const bill=a[0]||5000,paid=a[1]||0,rate=a[2]||0.05;const base=Math.max(0,bill-paid);const daily=base*rate/100;return `账单: ${bill}\n已还: ${paid}\n日利率: ${rate}%\n计息基数: ${base}\n每日利息: ${daily.toFixed(2)} 元\n30 天: ${(daily*30).toFixed(2)} 元`}
 function depositLadder(s){const a=s.split(/[,\s]+/).map(Number);const amt=a[0]||30000;const p=[0.3,0.3,0.4];return `总额: ${amt}\n1年期: ${Math.round(amt*p[0])}\n2年期: ${Math.round(amt*p[1])}\n3年期: ${Math.round(amt*p[2])}\n（每年到期一笔，兼顾流动性与利率）`}
 function realRate(s){const a=s.split(/[,\s]+/).map(Number);const r=a[0]||4,f=a[1]||1,n=a[2]||12;const real=((1+r/100)/(1+f/100)-1)*100;return `名义年化: ${r}%\n手续费: ${f}%\n期限: ${n} 月\n真实年化: ${real.toFixed(2)}%\n总手续费: 约 ${(f*n/12).toFixed(2)}%`}
