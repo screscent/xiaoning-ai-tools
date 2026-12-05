@@ -12399,6 +12399,52 @@
           }
         }
       ]
+    },
+    "unitprice": {
+      "toolset": "num",
+      "fields": [
+        {
+          "id": "rows",
+          "type": "text",
+          "label": "商品（分号或换行分隔）",
+          "default": "A,10,2;B,18,3",
+          "placeholder": "例如 A,10,2;B,18,3"
+        }
+      ],
+      "compose": "{rows}",
+      "example": "A,10,2;B,18,3",
+      "submitLabel": "计算",
+      "hint": "输入多行「名称,价格,数量」（用分号或换行分隔），点击「计算」得到单价比较计算结果。",
+      "empty": "输入至少 2 行商品后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "两组",
+          "values": {
+            "rows": "A,10,2;B,18,3"
+          }
+        },
+        {
+          "label": "三品",
+          "values": {
+            "rows": "甲,12,3;乙,20,4;丙,9,1"
+          }
+        },
+        {
+          "label": "乱序",
+          "values": {
+            "rows": "大包,30,5;小包,8,2"
+          }
+        },
+        {
+          "label": "单品",
+          "values": {
+            "rows": "5,100,1"
+          }
+        }
+      ]
     }
   }
 }
