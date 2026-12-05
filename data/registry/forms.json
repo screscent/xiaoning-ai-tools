@@ -8321,6 +8321,75 @@
           "values": { "date": "2026-08-08" }
         }
       ]
+    },
+    "nthworkday": {
+      "toolset": "date",
+      "fields": [
+        {
+          "id": "year",
+          "type": "number",
+          "label": "年",
+          "default": "2026",
+          "min": 1970,
+          "max": 2100,
+          "step": 1
+        },
+        {
+          "id": "month",
+          "type": "select",
+          "label": "月",
+          "default": "11",
+          "options": [
+            { "value": "1", "label": "1 月" },
+            { "value": "2", "label": "2 月" },
+            { "value": "3", "label": "3 月" },
+            { "value": "4", "label": "4 月" },
+            { "value": "5", "label": "5 月" },
+            { "value": "6", "label": "6 月" },
+            { "value": "7", "label": "7 月" },
+            { "value": "8", "label": "8 月" },
+            { "value": "9", "label": "9 月" },
+            { "value": "10", "label": "10 月" },
+            { "value": "11", "label": "11 月" },
+            { "value": "12", "label": "12 月" }
+          ]
+        },
+        {
+          "id": "n",
+          "type": "number",
+          "label": "第 N 个",
+          "default": "3",
+          "min": 1,
+          "max": 23,
+          "step": 1
+        }
+      ],
+      "compose": "{year}-{month},{n}",
+      "example": "2026-11,3",
+      "submitLabel": "查询",
+      "hint": "填写年/月/第 N 个，点击查询第 N 个工作日查询结果。",
+      "empty": "填写年、月、N 后点击「查询」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "2026-11 第3个",
+          "values": { "year": "2026", "month": "11", "n": "3" }
+        },
+        {
+          "label": "2026-01 第1个",
+          "values": { "year": "2026", "month": "1", "n": "1" }
+        },
+        {
+          "label": "2024-02 第10个",
+          "values": { "year": "2024", "month": "2", "n": "10" }
+        },
+        {
+          "label": "2026-12 第23个",
+          "values": { "year": "2026", "month": "12", "n": "23" }
+        }
+      ]
     }
   }
 }

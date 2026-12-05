@@ -3698,8 +3698,8 @@ function nthWorkday(s){
   const m=String(s).trim().match(/^(\d{4})-(\d{1,2})\s*,\s*(\d{1,2})$/);
   if(!m)return '格式：2026-11,3（年-月,第几个工作日）';
   const y=+m[1],mo=+m[2],n=+m[3];
-  if(mo<1||mo>12)return '月份 1~12';
-  if(n<1||n>23)return '第 N 个工作日取 1~23';
+  if(mo<1||mo>12)return '参数无效：月份 1~12';
+  if(n<1||n>23)return '参数无效：第 N 个工作日取 1~23';
   const days=new Date(Date.UTC(y,mo,0)).getUTCDate();
   let k=0,total=0,hit=null;
   for(let d=1;d<=days;d++){
@@ -3708,7 +3708,7 @@ function nthWorkday(s){
     total++;
     if(++k===n)hit={d,wd};
   }
-  if(!hit)return y+'-'+String(mo).padStart(2,'0')+' 只有 '+total+' 个工作日，N='+n+' 超范围';
+  if(!hit)return '参数无效：'+y+'-'+String(mo).padStart(2,'0')+' 只有 '+total+' 个工作日，N='+n+' 超范围';
   const p=x=>String(x).padStart(2,'0');
   return y+'-'+p(mo)+'-'+p(hit.d)+'（周'+'日一二三四五六'[hit.wd]+'）\n当月工作日共 '+total+' 天（未扣法定节假日）';
 }
