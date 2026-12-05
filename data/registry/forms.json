@@ -12813,6 +12813,44 @@
         }
       ]
     },
+    "popcount": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "整数（支持 0x / 0b / 0o / 十进制）",
+          "default": "255",
+          "placeholder": "例如 255 / 0xFFFF / 0b1010"
+        }
+      ],
+      "compose": "{value}",
+      "example": "255",
+      "submitLabel": "计算",
+      "hint": "输入非负整数（支持 0x / 0b / 0o），点击「计算」查看位计数结果。",
+      "empty": "输入整数后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "255",
+          "values": { "value": "255" }
+        },
+        {
+          "label": "0xFFFF",
+          "values": { "value": "0xFFFF" }
+        },
+        {
+          "label": "0b1010",
+          "values": { "value": "0b1010" }
+        },
+        {
+          "label": "1",
+          "values": { "value": "1" }
+        }
+      ]
+    },
     "endian": {
       "toolset": "base",
       "fields": [

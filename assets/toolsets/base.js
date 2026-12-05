@@ -7053,7 +7053,7 @@ function intOf(s){
 }
 function popCount(s){
   const n=intOf(s);
-  if(!Number.isInteger(n)||n<0)return '参数：非负整数（支持 0x / 0b / 0o）';
+  if(!Number.isInteger(n)||n<0)return '参数无效：非负整数（支持 0x / 0b / 0o）';
   const bin=n.toString(2),pos=[];
   for(let i=0;i<bin.length;i++)if(bin[bin.length-1-i]==='1')pos.push(i);
   return '二进制 '+bin+'\n置位 '+pos.length+' 个｜位置 '+pos.join(', ')+'\n十六进制 0x'+n.toString(16);
