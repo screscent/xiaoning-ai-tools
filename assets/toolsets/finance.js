@@ -1482,8 +1482,13 @@ function simpleVsCompound(s){
     '\n单利终值 '+(P+si).toFixed(2)+'\n复利终值 '+(P+cf).toFixed(2)
 }
 function depositEarly(s){
-  const p=nums4(s);if(p.length<3||p.some(x=>!isFinite(x)))return '格式：本金,定期年利率%,定期月数,已存月数,活期年利率%（默认0.2）';
+  const p=parseNums(s);if(p.length<4||p.some(x=>!isFinite(x)))return '格式：100000,2.1,36,12,0.2（本金,定期年利率%,定期月数,已存月数,活期年利率%）';
   const [P,term,months,held,demand=0.2]=p;
+  if(!(P>=1000&&P<=100000000))return '参数无效：本金需在 1000~1亿';
+  if(!(term>=0&&term<=10))return '参数无效：定期年利率需在 0~10%';
+  if(!(months>=1&&months<=60))return '参数无效：定期月数需在 1~60';
+  if(!(held>=1&&held<=months))return '参数无效：已存月数需在 1~定期月数';
+  if(!(demand>=0&&demand<=1))return '参数无效：活期年利率需在 0~1%';
   const matured=P*term/100*months/12;
   const early=P*demand/100*held/12;
   return '到期利息 '+matured.toFixed(2)+'\n提前支取利息 '+early.toFixed(2)+

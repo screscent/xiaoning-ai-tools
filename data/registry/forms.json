@@ -3992,6 +3992,111 @@
           }
         }
       ]
+    },
+    "early": {
+      "toolset": "finance",
+      "fields": [
+        {
+          "id": "P",
+          "type": "number",
+          "label": "本金（元）",
+          "default": "100000",
+          "min": 1000,
+          "max": 100000000,
+          "step": 1000,
+          "placeholder": "例如 100000"
+        },
+        {
+          "id": "termRate",
+          "type": "number",
+          "label": "定期年利率（%）",
+          "default": "2.1",
+          "min": 0,
+          "max": 10,
+          "step": 0.1,
+          "placeholder": "例如 2.1"
+        },
+        {
+          "id": "termMonths",
+          "type": "number",
+          "label": "定期月数",
+          "default": "36",
+          "min": 1,
+          "max": 60,
+          "step": 1,
+          "placeholder": "例如 36"
+        },
+        {
+          "id": "held",
+          "type": "number",
+          "label": "已存月数",
+          "default": "12",
+          "min": 1,
+          "max": 60,
+          "step": 1,
+          "placeholder": "例如 12"
+        },
+        {
+          "id": "demandRate",
+          "type": "number",
+          "label": "活期年利率（%）",
+          "default": "0.2",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "placeholder": "例如 0.2"
+        }
+      ],
+      "compose": "{P},{termRate},{termMonths},{held},{demandRate}",
+      "example": "100000,2.1,36,12,0.2",
+      "submitLabel": "计算",
+      "hint": "填写本金、定期利率与已存月数，点击计算提前支取按活期计息的利息损失。",
+      "empty": "填写本金、定期利率、定期月数与已存月数后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "10万 2.1% 36月存12月",
+          "values": {
+            "P": "100000",
+            "termRate": "2.1",
+            "termMonths": "36",
+            "held": "12",
+            "demandRate": "0.2"
+          }
+        },
+        {
+          "label": "5万 1.95% 12月存6月",
+          "values": {
+            "P": "50000",
+            "termRate": "1.95",
+            "termMonths": "12",
+            "held": "6",
+            "demandRate": "0.2"
+          }
+        },
+        {
+          "label": "20万 2.6% 60月存24月",
+          "values": {
+            "P": "200000",
+            "termRate": "2.6",
+            "termMonths": "60",
+            "held": "24",
+            "demandRate": "0.25"
+          }
+        },
+        {
+          "label": "3万 1.5% 24月存18月",
+          "values": {
+            "P": "30000",
+            "termRate": "1.5",
+            "termMonths": "24",
+            "held": "18",
+            "demandRate": "0.2"
+          }
+        }
+      ]
     }
   }
 }
