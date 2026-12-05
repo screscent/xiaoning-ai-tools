@@ -12584,6 +12584,71 @@
         }
       ]
     },
+    "bitinsert": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "n",
+          "type": "text",
+          "label": "原值（支持 0x/0b）",
+          "default": "0",
+          "placeholder": "例如 0 / 0xff / 0b1010"
+        },
+        {
+          "id": "val",
+          "type": "text",
+          "label": "字段值（支持 0x/0b）",
+          "default": "5",
+          "placeholder": "例如 5 / 0xF / 0b101"
+        },
+        {
+          "id": "shift",
+          "type": "number",
+          "label": "起始位（0~31）",
+          "default": "4",
+          "min": 0,
+          "max": 31,
+          "step": 1,
+          "placeholder": "例如 4"
+        },
+        {
+          "id": "width",
+          "type": "number",
+          "label": "位宽（1~32）",
+          "default": "4",
+          "min": 1,
+          "max": 32,
+          "step": 1,
+          "placeholder": "例如 4"
+        }
+      ],
+      "compose": "{n} {val} {shift} {width}",
+      "example": "0 5 4 4",
+      "submitLabel": "写入",
+      "hint": "输入原值、字段值、起始位与位宽，点击「写入」查看位插入结果。",
+      "empty": "输入原值、字段值、起始位与位宽后点击「写入」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "默认写入",
+          "values": { "n": "0", "val": "5", "shift": "4", "width": "4" }
+        },
+        {
+          "label": "清低半字节",
+          "values": { "n": "0xff", "val": "0", "shift": "0", "width": "4" }
+        },
+        {
+          "label": "高位字节",
+          "values": { "n": "0", "val": "0xF", "shift": "8", "width": "8" }
+        },
+        {
+          "label": "二进制写入",
+          "values": { "n": "0b0", "val": "0b101", "shift": "2", "width": "3" }
+        }
+      ]
+    },
     "bitflip": {
       "toolset": "base",
       "fields": [

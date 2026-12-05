@@ -7161,7 +7161,7 @@ function bitFlip(s){
 function bitInsert(s){
   const p=String(s).trim().split(/[\s,，]+/);
   const n=intOf(p[0]),f=intOf(p[1]),sh=Number(p[2]),w=Number(p[3]);
-  if(!Number.isInteger(n)||!Number.isInteger(f)||!(sh>=0&&sh<32)||!(w>=1&&w<=32-sh))return '参数：原值, 字段值, 起始位, 位宽';
+  if(!Number.isInteger(n)||!Number.isInteger(f)||!(sh>=0&&sh<32)||!(w>=1&&w<=32-sh))return '参数无效：原值, 字段值, 起始位, 位宽';
   const mask=w===32?0xffffffff:((1<<w)-1);
   const put=((f&mask)<<sh)>>>0;
   const clear=(~(mask<<sh))>>>0;
