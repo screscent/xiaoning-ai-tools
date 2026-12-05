@@ -4356,7 +4356,7 @@ function powerBill(s){
   const p=String(s).trim().split(/[\s,，]+/).map(Number);
   if(p.length<3||p.some(x=>isNaN(x)))return '格式：功率W 每日小时 电价 元/度 [天数]，如 1000 5 0.6 30';
   const w=p[0],hd=p[1],price=p[2],days=p.length>3?p[3]:30;
-  if(w<=0||hd<=0||hd>24||price<=0||days<=0)return '功率/小时/电价/天数需为正（小时 ≤24）';
+  if(w<=0||hd<=0||hd>24||price<=0||days<=0)return '参数无效：功率/小时/电价/天数需为正（小时 ≤24）';
   const kwh=w*hd*days/1000;
   return '功率 '+w+' W｜每天 '+hd+' 小时｜'+days+' 天\n耗电 '+kwh.toFixed(2)+' 度（kWh）\n电费约 '+(kwh*price).toFixed(2)+' 元（'+price+' 元/度）';
 }
