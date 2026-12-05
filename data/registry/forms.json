@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-05",
+  "updated": "2026-12-09",
   "forms": {
     "ing": {
       "toolset": "life",
@@ -11458,6 +11458,63 @@
           "values": {
             "a": "0",
             "b": "100"
+          }
+        }
+      ]
+    },
+    "disc": {
+      "toolset": "num",
+      "fields": [
+        {
+          "id": "price",
+          "type": "number",
+          "label": "原价（元）",
+          "default": "200",
+          "placeholder": "例如 200"
+        },
+        {
+          "id": "discount",
+          "type": "number",
+          "label": "折扣（折）",
+          "default": "8",
+          "placeholder": "例如 8 或 8.5"
+        }
+      ],
+      "compose": "{price},{discount}",
+      "example": "200,8",
+      "submitLabel": "计算",
+      "hint": "输入原价与折扣（单位：折，如 8.5），点击「计算」得到折扣价计算结果。",
+      "empty": "输入原价与折扣后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "8.5折",
+          "values": {
+            "price": "100",
+            "discount": "8.5"
+          }
+        },
+        {
+          "label": "9折",
+          "values": {
+            "price": "200",
+            "discount": "9"
+          }
+        },
+        {
+          "label": "7.5折",
+          "values": {
+            "price": "99",
+            "discount": "7.5"
+          }
+        },
+        {
+          "label": "零价",
+          "values": {
+            "price": "0",
+            "discount": "8"
           }
         }
       ]
