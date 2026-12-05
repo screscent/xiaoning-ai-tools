@@ -9230,6 +9230,51 @@
         }
       ]
     },
+    "time::fmtconvert": {
+      "toolset": "time",
+      "fields": [
+        {
+          "id": "date",
+          "type": "date",
+          "label": "日期",
+          "default": "2026-01-01"
+        }
+      ],
+      "compose": "{date}",
+      "example": "2026-01-01",
+      "submitLabel": "转换",
+      "hint": "选择日期，点击转换日期格式转换结果。",
+      "empty": "选择日期后点击「转换」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "元旦",
+          "values": {
+            "date": "2026-01-01"
+          }
+        },
+        {
+          "label": "双十一",
+          "values": {
+            "date": "2026-11-14"
+          }
+        },
+        {
+          "label": "年末",
+          "values": {
+            "date": "2025-12-31"
+          }
+        },
+        {
+          "label": "闰日 2024-02-29",
+          "values": {
+            "date": "2024-02-29"
+          }
+        }
+      ]
+    },
     "batchts": {
       "toolset": "date",
       "fields": [

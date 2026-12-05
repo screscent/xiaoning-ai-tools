@@ -90,7 +90,8 @@ function easter(s){
   return y+' 年复活节：'+y+'-'+String(mo).padStart(2,'0')+'-'+String(day).padStart(2,'0');
 }
 function fmtConvert(s){
-  const d=dtOf(s);if(!d)return '日期需为 YYYY-MM-DD';
+  const t=String(s).trim();if(!t)return '请输入日期';
+  const d=dtOf(t);if(!d)return '参数无效：日期无效';
   const y=d.getUTCFullYear(),m=String(d.getUTCMonth()+1).padStart(2,'0'),day=String(d.getUTCDate()).padStart(2,'0');
   return ['YYYY/MM/DD: '+y+'/'+m+'/'+day,'MM-DD-YYYY: '+m+'-'+day+'-'+y,'中文: '+y+'年'+m+'月'+day+'日','紧凑: '+y+m+day,'星期: '+['周日','周一','周二','周三','周四','周五','周六'][d.getUTCDay()]].join('\n');
 }
