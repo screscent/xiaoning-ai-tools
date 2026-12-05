@@ -5467,9 +5467,11 @@ function unitPaperWeight(s){
   return '克重 '+g+' g/m²；尺寸 '+w+'×'+h+' mm；'+n+' 张\n单张重 '+per.toFixed(3)+' g\n总重 '+(per*n/1000).toFixed(2)+' kg';
 }
 function unitMapScale(s){
-  const a=uniNums(s); if(a.length<2)return '输入：图上距离cm,比例分母（如 5,50000）';
-  const cm=a[0],scale=a[1],real=cm*scale;
-  return '图上 '+cm+' cm；比例 1:'+scale+'\n实际 '+real+' cm\n= '+(real/100000).toFixed(3)+' km';
+  const a=uniNums(s); if(a.length<2)return '请输入 图上距离cm,比例分母（如 5,50000）';
+  const cm=a[0],scale=a[1];
+  if(!(cm>=0.1&&cm<=10000)||!(scale>=1&&scale<=100000000))return '参数无效：图上距离需在 0.1~10000 cm，比例分母需在 1~100000000';
+  const real=cm*scale;
+  return '图上 '+cm+' cm；比例 1:'+scale+'\n实际 '+real+' cm\n实际距离 '+(real/100000).toFixed(3)+' km';
 }
 function unitSlope(s){
   const a=uniNums(s); if(a.length<2)return '输入：水平距离m,爬升m（如 1000,80）';
