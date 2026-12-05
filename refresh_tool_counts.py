@@ -75,7 +75,19 @@ def rebuild_search(text, counts):
                 local.append({"n": n, "d": f"{page}里的本地小工具", "c": "实用工具",
                               "g": f"工具集 · {page}", "u": f"{rel}#/{k}", "p": "免费"})
     new = json.dumps(apps + local, ensure_ascii=False).replace("</", "<\\/")
-    return text.replace(m.group(1), new, 1), len(local)
+    text = text.replace(m.group(1), new, 1)
+    # 标题/头图/统计卡计数同源刷新（R1638 修复：此处曾长期停留在 1172/1041）
+    total = len(apps) + len(local)
+    free = sum(1 for x in apps + local if str(x.get("p", "")) == "免费")
+    paid = total - free
+    text = re.sub(r"搜索全部工具（\d+ 个）", f"搜索全部工具（{total} 个）", text)
+    text = re.sub(r"在 \d+ 个工具中", f"在 {total} 个工具中", text)
+    text = re.sub(r"<h1>搜索工具<small>\d+ 个</small></h1>", f"<h1>搜索工具<small>{total} 个</small></h1>", text)
+    text = re.sub(r"<b>\d+</b><span>工具总数</span>", f"<b>{total}</b><span>工具总数</span>", text)
+    text = re.sub(r"<b>\d+</b><span>免费工具</span>", f"<b>{free}</b><span>免费工具</span>", text)
+    text = re.sub(r"<b>\d+</b><span>付费工具</span>", f"<b>{paid}</b><span>付费工具</span>", text)
+    text = re.sub(r'<option value="实用工具">实用工具（\d+）</option>', f'<option value="实用工具">实用工具（{free}）</option>', text)
+    return text, len(local)
 
 
 def sync_meta(text, count, items):
