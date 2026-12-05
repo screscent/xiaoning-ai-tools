@@ -1537,9 +1537,12 @@ function installmentApr(s){
     '\n总手续费 '+(P*fee/100*n).toFixed(2)+'\n提示：手续费按期初全额计，真实资金成本高于名义值'
 }
 function compareLoan(s){
-  const p=nums4(s);if(p.length<3||p.some(x=>!isFinite(x)))return '格式：本金,年利率%,年数，如 1000000,4.2,30';
-  const [P,annual,y]=p;const n=Math.round(y*12);const r=annual/100/12;
-  if(!(n>0))return '(年数需大于 0)';
+  const p=parseNums(s);if(p.length<3||p.some(x=>!isFinite(x)))return '格式：1000000,4.2,30（本金,年利率%,年数）';
+  const [P,annual,y0]=p;
+  if(!(P>=1000&&P<=100000000))return '参数无效：本金需在 1000~1亿';
+  if(!(annual>=0&&annual<=10))return '参数无效：年利率需在 0~10%';
+  if(!(y0>=1&&y0<=30)||!Number.isInteger(y0))return '参数无效：年数需为 1~30 的整数';
+  const y=y0;const n=Math.round(y*12);const r=annual/100/12;
   const M=monthlyPay(P,annual,n);const totalA=M*n-P;
   const totalB=P*r*(n+1)/2;
   return '等额本息：月供 '+M.toFixed(2)+'｜总利息 '+totalA.toFixed(2)+

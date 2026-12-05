@@ -4356,6 +4356,83 @@
           }
         }
       ]
+    },
+    "compare": {
+      "toolset": "finance",
+      "fields": [
+        {
+          "id": "P",
+          "type": "number",
+          "label": "贷款本金（元）",
+          "default": "1000000",
+          "min": 1000,
+          "max": 100000000,
+          "step": 10000,
+          "placeholder": "例如 1000000"
+        },
+        {
+          "id": "rate",
+          "type": "number",
+          "label": "年利率（%）",
+          "default": "4.2",
+          "min": 0,
+          "max": 10,
+          "step": 0.1,
+          "placeholder": "例如 4.2"
+        },
+        {
+          "id": "years",
+          "type": "number",
+          "label": "年数",
+          "default": "30",
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "placeholder": "例如 30"
+        }
+      ],
+      "compose": "{P},{rate},{years}",
+      "example": "1000000,4.2,30",
+      "submitLabel": "计算",
+      "hint": "填写贷款本金、年利率与年数，点击计算两种还款方式的总利息差。",
+      "empty": "填写贷款本金、年利率与年数后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "100万 4.2% 30年",
+          "values": {
+            "P": "1000000",
+            "rate": "4.2",
+            "years": "30"
+          }
+        },
+        {
+          "label": "100万 4.2% 20年",
+          "values": {
+            "P": "1000000",
+            "rate": "4.2",
+            "years": "20"
+          }
+        },
+        {
+          "label": "200万 3.5% 25年",
+          "values": {
+            "P": "2000000",
+            "rate": "3.5",
+            "years": "25"
+          }
+        },
+        {
+          "label": "50万 4.5% 10年",
+          "values": {
+            "P": "500000",
+            "rate": "4.5",
+            "years": "10"
+          }
+        }
+      ]
     }
   }
 }
