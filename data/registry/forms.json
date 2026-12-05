@@ -8434,6 +8434,55 @@
         }
       ]
     },
+    "time::duration": {
+      "toolset": "time",
+      "fields": [
+        {
+          "id": "sec",
+          "type": "number",
+          "label": "秒数",
+          "default": "3661",
+          "min": 0,
+          "max": 99999999,
+          "step": 1,
+          "placeholder": "例如 3661"
+        }
+      ],
+      "compose": "{sec}",
+      "example": "3661",
+      "submitLabel": "换算",
+      "hint": "填写秒数，点击换算时长格式化结果。",
+      "empty": "填写秒数后点击「换算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "1 小时 1 分",
+          "values": {
+            "sec": "3661"
+          }
+        },
+        {
+          "label": "23:59:59",
+          "values": {
+            "sec": "86399"
+          }
+        },
+        {
+          "label": "0 秒",
+          "values": {
+            "sec": "0"
+          }
+        },
+        {
+          "label": "跨天 25h",
+          "values": {
+            "sec": "90061"
+          }
+        }
+      ]
+    },
     "batchts": {
       "toolset": "date",
       "fields": [
