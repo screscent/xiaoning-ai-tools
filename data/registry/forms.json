@@ -1511,6 +1511,69 @@
           }
         }
       ]
+    },
+    "pregain": {
+      "toolset": "health",
+      "fields": [
+        {
+          "id": "b",
+          "type": "number",
+          "label": "孕前 BMI",
+          "default": "21",
+          "min": 10,
+          "max": 50,
+          "step": 0.1,
+          "placeholder": "例如 21"
+        },
+        {
+          "id": "w",
+          "type": "number",
+          "label": "当前孕周",
+          "default": "20",
+          "min": 1,
+          "max": 42,
+          "step": 1,
+          "placeholder": "1–42"
+        }
+      ],
+      "compose": "{b},{w}",
+      "example": "21,20",
+      "submitLabel": "计算",
+      "hint": "填写孕前 BMI 与当前孕周，点击计算得到全孕期推荐增重与当前周参考。",
+      "empty": "填写孕前 BMI 与孕周后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "BMI21 20周",
+          "values": {
+            "b": "21",
+            "w": "20"
+          }
+        },
+        {
+          "label": "BMI19 12周",
+          "values": {
+            "b": "19",
+            "w": "12"
+          }
+        },
+        {
+          "label": "BMI23 30周",
+          "values": {
+            "b": "23",
+            "w": "30"
+          }
+        },
+        {
+          "label": "BMI27 28周",
+          "values": {
+            "b": "27",
+            "w": "28"
+          }
+        }
+      ]
     }
   }
 }
