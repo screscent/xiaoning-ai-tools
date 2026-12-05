@@ -1471,8 +1471,12 @@ function thermalConv(s){
 // ===== 贷款与信用成本（补册）=====
 function monthlyPay(P,annual,n){const r=annual/100/12;if(!(P>0)||!(n>0))return 0;return r===0?P/n:P*r/(1-Math.pow(1+r,-n))}
 function simpleVsCompound(s){
-  const p=nums4(s);if(p.length<3||p.some(x=>!isFinite(x)))return '格式：本金,年利率%,年数，如 10000,3,5';
-  const [P,rate,y]=p;const r=rate/100;
+  const p=parseNums(s);if(p.length<3||p.some(x=>!isFinite(x)))return '格式：10000,5,10（本金,年利率%,年数）';
+  const [P,rate,y]=p;
+  if(!(P>=1000&&P<=100000000))return '参数无效：本金需在 1000~1亿';
+  if(!(rate>=0&&rate<=30))return '参数无效：年利率需在 0~30%';
+  if(!(y>=1&&y<=60))return '参数无效：年数需在 1~60';
+  const r=rate/100;
   const si=P*r*y,cf=P*(Math.pow(1+r,y)-1);
   return '单利利息 '+si.toFixed(2)+'\n复利利息 '+cf.toFixed(2)+'\n差额 '+(cf-si).toFixed(2)+
     '\n单利终值 '+(P+si).toFixed(2)+'\n复利终值 '+(P+cf).toFixed(2)
