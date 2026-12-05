@@ -1489,16 +1489,16 @@ function floatBits(s){
 }
 function grayCode(s){
   const t=String(s).trim();
-  if(!t)return '输入十进制数，或 g: 开头的格雷码';
+  if(!t)return '请输入十进制数，或 g: 开头的格雷码';
   if(/^g:/i.test(t)){
     const g=parseInt(t.slice(2),10);
-    if(isNaN(g)||g<0)return '格雷码需为非负整数';
+    if(isNaN(g)||g<0)return '参数无效：格雷码需为非负整数';
     let n=g;
     for(let sh=1;sh<32;sh<<=1)n^=n>>>sh;
     return '格雷码 '+g+' → 二进制 '+n.toString(2);
   }
   const n=parseInt(t,10);
-  if(isNaN(n)||n<0)return '输入非负整数';
+  if(isNaN(n)||n<0)return '参数无效：需输入非负整数';
   const g=n^(n>>>1);
   return '二进制 '+n.toString(2)+'\n格雷码 '+g+'（0b'+g.toString(2)+'）';
 }

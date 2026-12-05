@@ -12708,6 +12708,54 @@
         }
       ]
     },
+    "gray": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "dir",
+          "type": "select",
+          "label": "方向",
+          "default": "",
+          "options": [
+            { "value": "", "label": "二进制 → 格雷码" },
+            { "value": "g:", "label": "格雷码 → 二进制" }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "label": "数值（非负整数）",
+          "default": "5",
+          "placeholder": "例如 5 / 31 / 7"
+        }
+      ],
+      "compose": "{dir}{value}",
+      "example": "5",
+      "submitLabel": "换算",
+      "hint": "选择方向，输入非负整数，点击「换算」查看格雷码互转结果。",
+      "empty": "输入数值后点击「换算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "5",
+          "values": { "dir": "", "value": "5" }
+        },
+        {
+          "label": "0",
+          "values": { "dir": "", "value": "0" }
+        },
+        {
+          "label": "31",
+          "values": { "dir": "", "value": "31" }
+        },
+        {
+          "label": "解码 7",
+          "values": { "dir": "g:", "value": "7" }
+        }
+      ]
+    },
     "endian": {
       "toolset": "base",
       "fields": [
