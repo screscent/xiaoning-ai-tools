@@ -12584,6 +12584,80 @@
         }
       ]
     },
+    "conv": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "数值",
+          "default": "ff",
+          "placeholder": "例如 ff 或 255"
+        },
+        {
+          "id": "from",
+          "type": "number",
+          "label": "源进制（2~36）",
+          "default": "16",
+          "min": 2,
+          "max": 36,
+          "step": 1,
+          "placeholder": "例如 16"
+        },
+        {
+          "id": "to",
+          "type": "number",
+          "label": "目标进制（2~36）",
+          "default": "10",
+          "min": 2,
+          "max": 36,
+          "step": 1,
+          "placeholder": "例如 10"
+        }
+      ],
+      "compose": "{value} {from} {to}",
+      "example": "ff 16 10",
+      "submitLabel": "转换",
+      "hint": "输入数值与源/目标进制，点击「转换」得到进制转换计算结果。",
+      "empty": "输入数值与进制后点击「转换」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "十六转十",
+          "values": {
+            "value": "ff",
+            "from": "16",
+            "to": "10"
+          }
+        },
+        {
+          "label": "十转十六",
+          "values": {
+            "value": "255",
+            "from": "10",
+            "to": "16"
+          }
+        },
+        {
+          "label": "二转十",
+          "values": {
+            "value": "1111",
+            "from": "2",
+            "to": "10"
+          }
+        },
+        {
+          "label": "非法值",
+          "values": {
+            "value": "zz",
+            "from": "10",
+            "to": "2"
+          }
+        }
+      ]
+    },
     "cv": {
       "toolset": "num",
       "fields": [
