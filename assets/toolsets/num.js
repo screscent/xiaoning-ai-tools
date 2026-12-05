@@ -174,7 +174,9 @@ function numRatio(s){
     '\n交叉相乘：'+b+'×'+c+' ÷ '+a+' = '+(+x.toFixed(4));
 }
 function numRangeStat(s){
-  const a=String(s).split(/[\s,，]+/).map(Number).filter(x=>!isNaN(x));
+  const t=String(s).trim();
+  if(!t)return '请输入数字，逗号或空格分隔';
+  const a=t.split(/[\s,，]+/).map(Number).filter(x=>!isNaN(x));
   if(!a.length)return '请输入数字，逗号或空格分隔';
   const min=Math.min(...a),max=Math.max(...a);
   const sum=a.reduce((x,y)=>x+y,0);
