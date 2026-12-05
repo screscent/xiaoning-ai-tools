@@ -2589,9 +2589,9 @@ function macroCalc(s){
 }
 function hrZone(s){
   const m=String(s).trim().match(/^(\d{2})$/);
-  if(!m)return '输入年龄（10-99），如 30';
+  if(!m)return '参数无效：请输入年龄（10-99），如 30';
   const age=+m[1];
-  if(age<10||age>99)return '年龄范围 10-99';
+  if(age<10||age>99)return '参数无效：年龄范围 10-99';
   const max=220-age;
   const rows=[[50,60,'热身'],[60,70,'燃脂'],[70,80,'有氧'],[80,90,'无氧'],[90,100,'极限']]
     .map(([a,b,n])=>n+' '+Math.round(max*a/100)+'–'+Math.round(max*b/100)+' bpm');

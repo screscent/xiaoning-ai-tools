@@ -1829,6 +1829,55 @@
           }
         }
       ]
+    },
+    "hrzone": {
+      "toolset": "health",
+      "fields": [
+        {
+          "id": "age",
+          "type": "number",
+          "label": "年龄（岁）",
+          "default": "30",
+          "min": 10,
+          "max": 99,
+          "step": 1,
+          "placeholder": "10–99"
+        }
+      ],
+      "compose": "{age}",
+      "example": "30",
+      "submitLabel": "计算",
+      "hint": "填写年龄，按 220-年龄 估算最大心率，并给出五个训练心率区间。",
+      "empty": "填写年龄后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "20 岁",
+          "values": {
+            "age": "20"
+          }
+        },
+        {
+          "label": "30 岁",
+          "values": {
+            "age": "30"
+          }
+        },
+        {
+          "label": "40 岁",
+          "values": {
+            "age": "40"
+          }
+        },
+        {
+          "label": "50 岁",
+          "values": {
+            "age": "50"
+          }
+        }
+      ]
     }
   }
 }
