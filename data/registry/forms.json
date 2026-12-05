@@ -12136,6 +12136,63 @@
           }
         }
       ]
+    },
+    "sigfig": {
+      "toolset": "num",
+      "fields": [
+        {
+          "id": "n",
+          "type": "number",
+          "label": "数字",
+          "default": "12.3456",
+          "placeholder": "例如 12.3456"
+        },
+        {
+          "id": "digits",
+          "type": "number",
+          "label": "有效位数（1-15）",
+          "default": "3",
+          "placeholder": "例如 3"
+        }
+      ],
+      "compose": "{n},{digits}",
+      "example": "12.3456,3",
+      "submitLabel": "计算",
+      "hint": "输入数字与要保留的有效位数（1-15），点击「计算」得到有效数字计算结果。",
+      "empty": "输入数字与有效位数后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "常规",
+          "values": {
+            "n": "12.3456",
+            "digits": "3"
+          }
+        },
+        {
+          "label": "极小数",
+          "values": {
+            "n": "0.00012345",
+            "digits": "2"
+          }
+        },
+        {
+          "label": "四位",
+          "values": {
+            "n": "1.23456",
+            "digits": "4"
+          }
+        },
+        {
+          "label": "工程计数",
+          "values": {
+            "n": "100",
+            "digits": "2"
+          }
+        }
+      ]
     }
   }
 }
