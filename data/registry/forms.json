@@ -12090,6 +12090,52 @@
           }
         }
       ]
+    },
+    "weighted": {
+      "toolset": "num",
+      "fields": [
+        {
+          "id": "rows",
+          "type": "text",
+          "label": "记录（分号或换行分隔）",
+          "default": "80,2;90,3",
+          "placeholder": "例如 80,2;90,3"
+        }
+      ],
+      "compose": "{rows}",
+      "example": "80,2;90,3",
+      "submitLabel": "计算",
+      "hint": "输入多行「值,权重」（用分号或换行分隔），点击「计算」得到加权平均计算结果。",
+      "empty": "输入多行 值,权重 后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "两科",
+          "values": {
+            "rows": "80,2;90,3"
+          }
+        },
+        {
+          "label": "三科",
+          "values": {
+            "rows": "60,1;70,1;100,8"
+          }
+        },
+        {
+          "label": "等权",
+          "values": {
+            "rows": "5,5;5,5"
+          }
+        },
+        {
+          "label": "零权重",
+          "values": {
+            "rows": "90,0"
+          }
+        }
+      ]
     }
   }
 }

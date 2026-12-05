@@ -224,7 +224,7 @@ function numWeighted(s){
   }
   if(!pairs.length)return '格式：值,权重;值,权重，如 80,2;90,3';
   const sw=pairs.reduce((t,x)=>t+x[1],0);
-  if(!sw)return '权重合计为 0，无法计算';
+  if(!sw)return '参数无效：权重合计为 0，无法计算';
   const sx=pairs.reduce((t,x)=>t+x[0]*x[1],0);
   return '加权平均 '+(sx/sw).toFixed(2)+'\n权重合计 '+sw+'\n项数 '+pairs.length;
 }
