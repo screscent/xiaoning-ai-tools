@@ -13175,6 +13175,47 @@
         }
       ]
     },
+    "mask": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "位宽（1~53）",
+          "default": "8",
+          "min": "1",
+          "max": "53",
+          "step": "1",
+          "placeholder": "例如 8 / 16 / 32 / 53"
+        }
+      ],
+      "compose": "{value}",
+      "example": "8",
+      "submitLabel": "计算",
+      "hint": "输入位宽（1~53），点击「计算」查看掩码、取值范围与二进制。",
+      "empty": "输入位宽后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "8",
+          "values": { "value": "8" }
+        },
+        {
+          "label": "16",
+          "values": { "value": "16" }
+        },
+        {
+          "label": "32",
+          "values": { "value": "32" }
+        },
+        {
+          "label": "53",
+          "values": { "value": "53" }
+        }
+      ]
+    },
     "clz": {
       "toolset": "base",
       "fields": [
