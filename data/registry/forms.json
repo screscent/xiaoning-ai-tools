@@ -6261,6 +6261,91 @@
           }
         }
       ]
+    },
+    "rate": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值",
+          "default": "100",
+          "min": 0,
+          "max": 1000000000000,
+          "step": 0.1,
+          "placeholder": "例如 100"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "单位",
+          "default": "mbps",
+          "options": [
+            {
+              "value": "mbps",
+              "label": "Mbps（兆比特/秒）"
+            },
+            {
+              "value": "gbps",
+              "label": "Gbps（吉比特/秒）"
+            },
+            {
+              "value": "kbps",
+              "label": "Kbps（千比特/秒）"
+            },
+            {
+              "value": "mb/s",
+              "label": "MB/s（兆字节/秒）"
+            },
+            {
+              "value": "kb/s",
+              "label": "KB/s（千字节/秒）"
+            },
+            {
+              "value": "gb/s",
+              "label": "GB/s（吉字节/秒）"
+            }
+          ]
+        }
+      ],
+      "compose": "{value} {unit}",
+      "example": "100 mbps",
+      "submitLabel": "计算",
+      "hint": "选择速率单位并填写数值，点击计算数据速率的互转结果。",
+      "empty": "选择单位并填写数值后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "100 Mbps",
+          "values": {
+            "value": "100",
+            "unit": "mbps"
+          }
+        },
+        {
+          "label": "1 Gbps",
+          "values": {
+            "value": "1",
+            "unit": "gbps"
+          }
+        },
+        {
+          "label": "1 MB/s",
+          "values": {
+            "value": "1",
+            "unit": "mb/s"
+          }
+        },
+        {
+          "label": "100 KB/s",
+          "values": {
+            "value": "100",
+            "unit": "kb/s"
+          }
+        }
+      ]
     }
   }
 }

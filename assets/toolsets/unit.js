@@ -813,6 +813,7 @@ function rateConv(s){
   const m=String(s).trim().toLowerCase().match(/^([\d.]+)\s*(mbps|gbps|kbps|mb\/s|kb\/s|gb\/s|b\/s)?$/);
   if(!m)return '格式：100 Mbps（支持 Mbps/Gbps/Kbps、MB/s/KB/s）';
   const u=m[2]||'mbps',v=+m[1];
+  if(!(v>=0&&v<=1e12))return '参数无效：数值需在 0~1e12';
   const MB={'mbps':0.125,'gbps':125,'kbps':0.000125,'mb/s':1,'kb/s':0.001,'gb/s':1000,'b/s':0.000000125}[u]||0.125;
   const mbs=v*MB;
   return m[1]+' '+u+' =\n  '+mbs.toFixed(4)+' MB/s\n  '+(mbs*8).toFixed(2)+' Mbps\n  '+(mbs*1000).toFixed(1)+' KB/s';
