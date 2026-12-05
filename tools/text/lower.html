@@ -9,19 +9,45 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/text/index.html">文本与内容</a> / <a href="../../tools/text/index.html">文本清洗工具集</a> / 转小写</div>
-<h1>转小写</h1><p class="lead">全部字母小写</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">文本与内容 · 文本清洗工具集</div>
+  <h1>转小写</h1>
+  <p class="lead">全部字母小写</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="text::lower">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">粘贴文本，点击「转小写」把所有字母转为小写，文本转小写结果即时展示。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">转小写</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴文本后点击「转小写」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/text/trim.html">去首尾空白</a><a class="chip" href="../../tools/text/noempty.html">去空行</a><a class="chip" href="../../tools/text/dedupe.html">行去重</a><a class="chip" href="../../tools/text/sort.html">行排序</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：HELLO WORLD
+你好 TRAE。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "lower"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "text", "type": "text", "multiline": true, "rows": 8, "label": "文本（每行独立处理）", "default": "HELLO WORLD\n你好 TRAE", "placeholder": "粘贴多行文本，全部字母转为小写"}], "compose": "{text}", "example": "HELLO WORLD\n你好 TRAE", "submitLabel": "转小写", "hint": "粘贴文本，点击「转小写」把所有字母转为小写，文本转小写结果即时展示。", "empty": "粘贴文本后点击「转小写」", "result": {"primaryIndex": 0}, "presets": [{"label": "全大写", "values": {"text": "HELLO WORLD\n你好 TRAE"}}, {"label": "混合大小写", "values": {"text": "Hello World\nTrae AI"}}, {"label": "邮箱", "values": {"text": "USER@EXAMPLE.COM"}}, {"label": "中文不变", "values": {"text": "中文 ENGLISH 混合"}}], "key": "lower"};</script>
 <script src="../../assets/toolsets/text.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
