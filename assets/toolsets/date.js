@@ -3617,7 +3617,7 @@ function cronNext(s){
 function tzAbbr(s){
   const t=String(s).trim().toUpperCase();
   const MAP={CST:['Asia/Shanghai','America/Chicago'],EST:['America/New_York'],EDT:['America/New_York'],PST:['America/Los_Angeles'],PDT:['America/Los_Angeles'],GMT:['Etc/GMT'],UTC:['UTC'],JST:['Asia/Tokyo'],KST:['Asia/Seoul'],BST:['Europe/London'],CET:['Europe/Paris'],CEST:['Europe/Paris'],IST:['Asia/Kolkata'],AEST:['Australia/Sydney'],AEDT:['Australia/Sydney'],MSK:['Europe/Moscow'],SGT:['Asia/Singapore'],HKT:['Asia/Hong_Kong']};
-  if(!t)return '输入时区缩写，如 CST / EST / JST';
+  if(!t)return '请输入时区缩写（如 CST / EST / JST）';
   const list=MAP[t];
   if(!list)return '未收录：'+t+'（可试 '+Object.keys(MAP).join(' / ')+'）';
   const rows=list.map(zn=>{
@@ -3625,7 +3625,7 @@ function tzAbbr(s){
     try{const p=new Intl.DateTimeFormat('en-US',{timeZone:zn,timeZoneName:'shortOffset'}).formatToParts(new Date()).find(x=>x.type==='timeZoneName');off=p?p.value:off}catch(e){}
     return zn+'  当前偏移 '+off;
   });
-  return t+' 对应:\n'+rows.join('\n')+(list.length>1?'\n注意：该缩写存在多义，按目标地区选择':'');
+  return t+' 对应 '+list.length+' 个时区\n'+rows.join('\n')+(list.length>1?'\n注意：该缩写存在多义，按目标地区选择':'');
 }
 function isoWeekToDate(s){
   const m=String(s).trim().match(/^(\d{4})-?W(\d{1,2})(?:-(\d))?$/i);

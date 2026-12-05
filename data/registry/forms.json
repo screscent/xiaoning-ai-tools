@@ -8069,6 +8069,52 @@
           }
         }
       ]
+    },
+    "tzabbr": {
+      "toolset": "date",
+      "fields": [
+        {
+          "id": "abbr",
+          "type": "text",
+          "label": "时区缩写",
+          "default": "JST",
+          "placeholder": "例如 CST / EST / JST"
+        }
+      ],
+      "compose": "{abbr}",
+      "example": "JST",
+      "submitLabel": "查询",
+      "hint": "填写时区缩写，点击查询时区缩写速查结果。",
+      "empty": "填写时区缩写后点击「查询」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "JST 日本",
+          "values": {
+            "abbr": "JST"
+          }
+        },
+        {
+          "label": "UTC 协调世界时",
+          "values": {
+            "abbr": "UTC"
+          }
+        },
+        {
+          "label": "CST 多义（中/美）",
+          "values": {
+            "abbr": "CST"
+          }
+        },
+        {
+          "label": "HKT 香港",
+          "values": {
+            "abbr": "HKT"
+          }
+        }
+      ]
     }
   }
 }
