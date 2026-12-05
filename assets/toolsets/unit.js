@@ -5421,6 +5421,7 @@ function unitPPI(s){
 function unitAperture(s){
   const a=uniNums(s); if(a.length<3)return '输入：焦距mm,光圈f,裁切系数（如 50,1.8,1.5）';
   const f=a[0],n=a[1],c=a[2];
+  if(!(f>=1&&f<=10000&&n>=0.5&&n<=100&&c>=0.1&&c<=10))return '参数无效：焦距 1~10000mm，光圈 0.5~100，裁切 0.1~10';
   return '实际 '+f+'mm f/'+n+'；裁切系数 '+c+'\n等效焦距 '+(f*c).toFixed(1)+' mm\n等效光圈 f/'+(n*c).toFixed(1)+'\n（等效值用于跨画幅比较）';
 }
 function unitDbAdd(s){

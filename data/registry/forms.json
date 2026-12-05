@@ -6958,6 +6958,83 @@
           }
         }
       ]
+    },
+    "aperture": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "f",
+          "type": "number",
+          "label": "焦距(mm)",
+          "default": "50",
+          "min": 1,
+          "max": 10000,
+          "step": 0.1,
+          "placeholder": "例如 50"
+        },
+        {
+          "id": "n",
+          "type": "number",
+          "label": "光圈(f值)",
+          "default": "1.8",
+          "min": 0.5,
+          "max": 100,
+          "step": 0.1,
+          "placeholder": "例如 1.8"
+        },
+        {
+          "id": "c",
+          "type": "number",
+          "label": "裁切系数",
+          "default": "1.5",
+          "min": 0.1,
+          "max": 10,
+          "step": 0.1,
+          "placeholder": "例如 1.5"
+        }
+      ],
+      "compose": "{f}, {n}, {c}",
+      "example": "50, 1.8, 1.5",
+      "submitLabel": "计算",
+      "hint": "填写焦距、光圈与裁切系数，点击计算等效焦距与光圈结果。",
+      "empty": "填写焦距、光圈与裁切系数后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "50mm f/1.8 ×1.5",
+          "values": {
+            "f": "50",
+            "n": "1.8",
+            "c": "1.5"
+          }
+        },
+        {
+          "label": "24mm f/2.8 ×1",
+          "values": {
+            "f": "24",
+            "n": "2.8",
+            "c": "1"
+          }
+        },
+        {
+          "label": "35mm f/1.4 ×2",
+          "values": {
+            "f": "35",
+            "n": "1.4",
+            "c": "2"
+          }
+        },
+        {
+          "label": "200mm f/4 ×1.5",
+          "values": {
+            "f": "200",
+            "n": "4",
+            "c": "1.5"
+          }
+        }
+      ]
     }
   }
 }
