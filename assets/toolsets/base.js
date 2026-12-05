@@ -7126,9 +7126,9 @@ function bitField(s){
 }
 function xorText(s){
   const i=String(s).indexOf('|');
-  if(i<0)return '参数：密钥|文本';
+  if(i<0)return '参数无效：密钥|文本';
   const key=String(s).slice(0,i),text=String(s).slice(i+1);
-  if(!key)return '密钥不能为空';
+  if(!key)return '参数无效：密钥不能为空';
   const kb=[...new TextEncoder().encode(key)],tb=[...new TextEncoder().encode(text)];
   const out=tb.map((x,idx)=>x^kb[idx%kb.length]);
   let res='HEX '+out.map(x=>x.toString(16).padStart(2,'0')).join(' ');

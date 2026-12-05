@@ -13422,6 +13422,53 @@
         }
       ]
     },
+    "xorstr": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "key",
+          "type": "text",
+          "label": "密钥（不能为空）",
+          "default": "k",
+          "placeholder": "例如 k / secret / A"
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "multiline": true,
+          "rows": 4,
+          "label": "文本（按 UTF-8 字节循环 XOR）",
+          "default": "hello",
+          "placeholder": "输入要加密的文本，可多行"
+        }
+      ],
+      "compose": "{key}|{text}",
+      "example": "k|hello",
+      "submitLabel": "计算",
+      "hint": "输入密钥与文本，点击「计算」查看文本 XOR 的 HEX 与 Base64 密文。",
+      "empty": "输入密钥与文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "k/hello",
+          "values": { "key": "k", "text": "hello" }
+        },
+        {
+          "label": "k/hi",
+          "values": { "key": "k", "text": "hi" }
+        },
+        {
+          "label": "secret/中文",
+          "values": { "key": "secret", "text": "小凝 AI" }
+        },
+        {
+          "label": "A/A",
+          "values": { "key": "A", "text": "A" }
+        }
+      ]
+    },
     "clz": {
       "toolset": "base",
       "fields": [
