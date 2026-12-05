@@ -4458,7 +4458,7 @@ function riceCook(s){
   const m=String(s).trim().match(/^([\d.]+)\s*(g|克|碗|杯)?$/);
   if(!m)return '格式：150（克）或 1碗 或 1杯';
   const n=Number(m[1]);
-  if(!(n>0))return '请输入大于 0 的数量';
+  if(!(n>0))return '参数无效：数量需大于 0';
   const unit=m[2]||'g';
   const raw=unit==='碗'?n*150:unit==='杯'?n*180:n;
   const cooked=raw*2.3;

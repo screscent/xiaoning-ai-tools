@@ -3055,6 +3055,79 @@
           }
         }
       ]
+    },
+    "rice": {
+      "toolset": "life",
+      "fields": [
+        {
+          "id": "amount",
+          "type": "number",
+          "label": "生米量",
+          "default": "150",
+          "min": 1,
+          "max": 5000,
+          "step": 10,
+          "placeholder": "例如 150"
+        },
+        {
+          "id": "unit",
+          "type": "segment",
+          "label": "单位",
+          "default": "g",
+          "options": [
+            {
+              "value": "g",
+              "label": "g"
+            },
+            {
+              "value": "碗",
+              "label": "碗"
+            },
+            {
+              "value": "杯",
+              "label": "杯"
+            }
+          ]
+        }
+      ],
+      "compose": "{amount}{unit}",
+      "example": "150g",
+      "submitLabel": "计算",
+      "hint": "填写生米量与单位，点击计算得到熟饭克数、碗数与加水量（230g/碗、米水比 1:1.2）。",
+      "empty": "填写生米量与单位后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "150 g",
+          "values": {
+            "amount": "150",
+            "unit": "g"
+          }
+        },
+        {
+          "label": "1 碗",
+          "values": {
+            "amount": "1",
+            "unit": "碗"
+          }
+        },
+        {
+          "label": "1 杯",
+          "values": {
+            "amount": "1",
+            "unit": "杯"
+          }
+        },
+        {
+          "label": "2 碗",
+          "values": {
+            "amount": "2",
+            "unit": "碗"
+          }
+        }
+      ]
     }
   }
 }
