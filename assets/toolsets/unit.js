@@ -5426,6 +5426,7 @@ function unitAperture(s){
 }
 function unitDbAdd(s){
   const a=uniNums(s); if(!a.length)return '输入多个分贝值（如 60,60,70）';
+  if(a.length>10||a.some(x=>!(x>=-200&&x<=400)))return '参数无效：请输入 1~10 个 -200~400 的 dB 值';
   const sum=a.reduce((p,x)=>p+Math.pow(10,x/10),0);
   return '分贝值 '+a.join(' + ')+'\n叠加结果 '+(10*Math.log10(sum)).toFixed(2)+' dB\n（能量相加：10·log10 Σ10^(dB/10)）';
 }

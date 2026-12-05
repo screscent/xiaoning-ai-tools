@@ -7035,6 +7035,83 @@
           }
         }
       ]
+    },
+    "dbadd": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "a",
+          "type": "number",
+          "label": "声源1(dB)",
+          "default": "60",
+          "min": -200,
+          "max": 400,
+          "step": 0.1,
+          "placeholder": "例如 60"
+        },
+        {
+          "id": "b",
+          "type": "number",
+          "label": "声源2(dB)",
+          "default": "60",
+          "min": -200,
+          "max": 400,
+          "step": 0.1,
+          "placeholder": "例如 60"
+        },
+        {
+          "id": "c",
+          "type": "number",
+          "label": "声源3(可选)",
+          "default": "",
+          "min": -200,
+          "max": 400,
+          "step": 0.1,
+          "placeholder": "留空表示两个声源"
+        }
+      ],
+      "compose": "{a}, {b}, {c}",
+      "example": "60, 60",
+      "submitLabel": "计算",
+      "hint": "填写 2~3 个声源的分贝值，点击计算分贝叠加结果。",
+      "empty": "填写声源分贝后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "60+60",
+          "values": {
+            "a": "60",
+            "b": "60",
+            "c": ""
+          }
+        },
+        {
+          "label": "60+60+70",
+          "values": {
+            "a": "60",
+            "b": "60",
+            "c": "70"
+          }
+        },
+        {
+          "label": "70+70",
+          "values": {
+            "a": "70",
+            "b": "70",
+            "c": ""
+          }
+        },
+        {
+          "label": "80+74",
+          "values": {
+            "a": "80",
+            "b": "74",
+            "c": ""
+          }
+        }
+      ]
     }
   }
 }
