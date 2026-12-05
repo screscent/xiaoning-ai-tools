@@ -907,6 +907,7 @@ function radiationConv(s){
   const m=String(s).trim().match(/^([\d.]+)\s*(gy|mgy|rad|sv|msv|μsv|usv|rem)?$/i);
   if(!m)return '格式：1 mSv（支持 Gy/mGy/rad/Sv/mSv/µSv/rem）';
   const u=(m[2]||'msv').toLowerCase(),v=+m[1];
+  if(!(v>=0&&v<=1e12))return '参数无效：数值需在 0~1e12';
   const K={gy:1,mgy:0.001,rad:0.01,sv:1,msv:0.001,'μsv':0.000001,usv:0.000001,rem:0.01};
   const f=K[u];if(!f)return '不支持单位：'+u;
   const g=v*f;

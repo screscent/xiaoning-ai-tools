@@ -6660,6 +6660,95 @@
           }
         }
       ]
+    },
+    "radiation": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值",
+          "default": "1",
+          "min": 0,
+          "max": 1000000000000,
+          "step": 0.1,
+          "placeholder": "例如 1"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "单位",
+          "default": "msv",
+          "options": [
+            {
+              "value": "gy",
+              "label": "戈瑞（Gy）"
+            },
+            {
+              "value": "mgy",
+              "label": "毫戈瑞（mGy）"
+            },
+            {
+              "value": "rad",
+              "label": "拉德（rad）"
+            },
+            {
+              "value": "sv",
+              "label": "西弗（Sv）"
+            },
+            {
+              "value": "msv",
+              "label": "毫西弗（mSv）"
+            },
+            {
+              "value": "μsv",
+              "label": "微西弗（µSv）"
+            },
+            {
+              "value": "rem",
+              "label": "雷姆（rem）"
+            }
+          ]
+        }
+      ],
+      "compose": "{value} {unit}",
+      "example": "1 msv",
+      "submitLabel": "计算",
+      "hint": "选择剂量单位并填写数值，点击计算辐射剂量单位的互转结果。",
+      "empty": "选择单位并填写数值后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "1 mSv",
+          "values": {
+            "value": "1",
+            "unit": "msv"
+          }
+        },
+        {
+          "label": "1 Gy",
+          "values": {
+            "value": "1",
+            "unit": "gy"
+          }
+        },
+        {
+          "label": "100 µSv",
+          "values": {
+            "value": "100",
+            "unit": "μsv"
+          }
+        },
+        {
+          "label": "1 rem",
+          "values": {
+            "value": "1",
+            "unit": "rem"
+          }
+        }
+      ]
     }
   }
 }
