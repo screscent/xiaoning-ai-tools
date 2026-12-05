@@ -5682,6 +5682,103 @@
           }
         }
       ]
+    },
+    "volume": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值",
+          "default": "1",
+          "min": 0,
+          "max": 1000000000000,
+          "step": 0.1,
+          "placeholder": "例如 1"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "单位",
+          "default": "l",
+          "options": [
+            {
+              "value": "ml",
+              "label": "毫升（ml）"
+            },
+            {
+              "value": "l",
+              "label": "升（L）"
+            },
+            {
+              "value": "m3",
+              "label": "立方米（m³）"
+            },
+            {
+              "value": "cm3",
+              "label": "立方厘米（cm³）"
+            },
+            {
+              "value": "tsp",
+              "label": "茶匙（tsp）"
+            },
+            {
+              "value": "tbsp",
+              "label": "汤匙（tbsp）"
+            },
+            {
+              "value": "cup",
+              "label": "杯（cup）"
+            },
+            {
+              "value": "floz",
+              "label": "液体盎司（fl oz）"
+            },
+            {
+              "value": "gal",
+              "label": "加仑（gal）"
+            }
+          ]
+        }
+      ],
+      "compose": "{value} {unit}",
+      "example": "1 l",
+      "submitLabel": "计算",
+      "hint": "选择容积单位并填写数值，点击计算容积单位的互转结果。",
+      "empty": "选择单位并填写数值后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "1 升",
+          "values": {
+            "value": "1",
+            "unit": "l"
+          }
+        },
+        {
+          "label": "500 毫升",
+          "values": {
+            "value": "500",
+            "unit": "ml"
+          }
+        },
+        {
+          "label": "1 加仑",
+          "values": {
+            "value": "1",
+            "unit": "gal"
+          }
+        },
+        {
+          "label": "2 杯",
+          "values": {
+            "value": "2",
+            "unit": "cup"
+          }
+        }
+      ]
     }
   }
 }

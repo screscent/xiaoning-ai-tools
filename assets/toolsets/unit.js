@@ -848,6 +848,7 @@ function unitSpeed(s){
 }
 function unitVolume(s){
   const q=parseUnitQ(s);if(!q)return '格式：500 ml（或 1 l / 1 gal / 2 cup）';
+  if(!(q.v>=0&&q.v<=1e12))return '参数无效：数值需在 0~1e12';
   const T={ml:1,l:1000,m3:1e6,cm3:1,tsp:4.92892,tbsp:14.7868,cup:236.588,floz:29.5735,pt:473.176,qt:946.353,gal:3785.41};
   const alias={毫升:'ml',升:'l',杯:'cup',加仑:'gal',克:'ml'};
   const u=alias[q.u]||q.u;
