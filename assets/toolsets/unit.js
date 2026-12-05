@@ -5432,7 +5432,10 @@ function unitDbAdd(s){
 }
 function unitAltitude(s){
   const a=uniNums(s); if(a.length<2)return '输入：气压hPa,海平面气压hPa（如 900,1013.25）';
-  const p=a[0],p0=a[1],h=44330*(1-Math.pow(p/p0,1/5.255));
+  const p=a[0],p0=a[1];
+  if(!(p>=1&&p<=2000)||!(p0>=1&&p0<=2000))return '参数无效：气压需在 1~2000 hPa 之间';
+  if(p>p0)return '参数无效：当前气压不能高于海平面气压';
+  const h=44330*(1-Math.pow(p/p0,1/5.255));
   return '气压 '+p+' hPa；海平面 '+p0+' hPa\n估算海拔 '+h.toFixed(1)+' 米\n（国际标准大气近似）';
 }
 function unitWind(s){

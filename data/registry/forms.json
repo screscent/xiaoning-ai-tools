@@ -7112,6 +7112,70 @@
           }
         }
       ]
+    },
+    "altitude": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "p",
+          "type": "number",
+          "label": "当前气压(hPa)",
+          "default": "900",
+          "min": 1,
+          "max": 2000,
+          "maxField": "p0",
+          "step": 0.1,
+          "placeholder": "例如 900"
+        },
+        {
+          "id": "p0",
+          "type": "number",
+          "label": "海平面气压(hPa)",
+          "default": "1013.25",
+          "min": 1,
+          "max": 2000,
+          "step": 0.1,
+          "placeholder": "一般为 1013.25"
+        }
+      ],
+      "compose": "{p}, {p0}",
+      "example": "900, 1013.25",
+      "submitLabel": "计算",
+      "hint": "填写当前气压与海平面气压，点击计算气压估算海拔结果。",
+      "empty": "填写气压后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "平原 900",
+          "values": {
+            "p": "900",
+            "p0": "1013.25"
+          }
+        },
+        {
+          "label": "高原 800",
+          "values": {
+            "p": "800",
+            "p0": "1013.25"
+          }
+        },
+        {
+          "label": "高山 500",
+          "values": {
+            "p": "500",
+            "p0": "1013.25"
+          }
+        },
+        {
+          "label": "海平面 1013.25",
+          "values": {
+            "p": "1013.25",
+            "p0": "1013.25"
+          }
+        }
+      ]
     }
   }
 }
