@@ -11,7 +11,7 @@
       var v = values[k] == null ? "" : String(values[k]);
       if (pad && /^\d+$/.test(v)) v = v.length < Number(pad) ? ("0".repeat(Number(pad) - v.length) + v) : v;
       return v;
-    }).replace(/,\s*$/, "").replace(/\s+/g, " ").trim();
+    }).replace(/,\s*$/, "").replace(/[ \t]+/g, " ").trim();
   }
   function isBad(text) {
     return /^(格式[:：]|未收录|\(参数无效\)|参数无效|失败[:：]|请输入)/.test(String(text || "").trim());
@@ -129,7 +129,7 @@
 
     cfg.fields.forEach(function (f) {
       var wrap = document.createElement("label");
-      wrap.className = "form-field" + (f.type === "number" ? " is-number" : "");
+      wrap.className = "form-field" + (f.type === "number" ? " is-number" : "") + (f.multiline ? " is-wide" : "");
       wrap.setAttribute("for", "ff_" + f.id);
       var cap = document.createElement("span");
       cap.className = "field-label";
@@ -235,8 +235,13 @@
         });
         el.value = f.default != null ? f.default : ((selOpts[0] || { value: "" }).value);
       } else {
-        el = document.createElement("input");
-        el.type = f.type === "number" ? "number" : (f.type === "date" ? "date" : (f.type === "time" ? "time" : "text"));
+        if (f.type === "text" && f.multiline) {
+          el = document.createElement("textarea");
+          el.rows = f.rows || 4;
+        } else {
+          el = document.createElement("input");
+          el.type = f.type === "number" ? "number" : (f.type === "date" ? "date" : (f.type === "time" ? "time" : "text"));
+        }
         var dv = defaultValue(f);
         if (dv !== "") el.value = dv;
         if (f.placeholder) el.placeholder = f.placeholder;
