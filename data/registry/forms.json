@@ -546,11 +546,26 @@
           "label": "活动强度",
           "default": "1.2",
           "options": [
-            { "value": "1.2", "label": "久坐（很少运动）" },
-            { "value": "1.375", "label": "轻度（每周 1-3 次）" },
-            { "value": "1.55", "label": "中度（每周 3-5 次）" },
-            { "value": "1.725", "label": "活跃（每周 6-7 次）" },
-            { "value": "1.9", "label": "非常活跃（体力工作/每日训练）" }
+            {
+              "value": "1.2",
+              "label": "久坐（很少运动）"
+            },
+            {
+              "value": "1.375",
+              "label": "轻度（每周 1-3 次）"
+            },
+            {
+              "value": "1.55",
+              "label": "中度（每周 3-5 次）"
+            },
+            {
+              "value": "1.725",
+              "label": "活跃（每周 6-7 次）"
+            },
+            {
+              "value": "1.9",
+              "label": "非常活跃（体力工作/每日训练）"
+            }
           ]
         }
       ],
@@ -1174,10 +1189,22 @@
           "label": "活动强度",
           "default": "1.2",
           "options": [
-            { "value": "1", "label": "基础（久坐少运动，系数 1.0）" },
-            { "value": "1.2", "label": "日常（一般活动，系数 1.2）" },
-            { "value": "1.6", "label": "增肌（规律训练，系数 1.6）" },
-            { "value": "2", "label": "高强度（大量训练/体力工作，系数 2.0）" }
+            {
+              "value": "1",
+              "label": "基础（久坐少运动，系数 1.0）"
+            },
+            {
+              "value": "1.2",
+              "label": "日常（一般活动，系数 1.2）"
+            },
+            {
+              "value": "1.6",
+              "label": "增肌（规律训练，系数 1.6）"
+            },
+            {
+              "value": "2",
+              "label": "高强度（大量训练/体力工作，系数 2.0）"
+            }
           ]
         }
       ],
@@ -1363,6 +1390,75 @@
           "label": "10 g",
           "values": {
             "g": "10"
+          }
+        }
+      ]
+    },
+    "glucose": {
+      "toolset": "health",
+      "fields": [
+        {
+          "id": "v",
+          "type": "number",
+          "label": "血糖值",
+          "default": "5.6",
+          "min": 0.1,
+          "max": 1000,
+          "step": 0.1,
+          "placeholder": "例如 5.6"
+        },
+        {
+          "id": "unit",
+          "type": "segment",
+          "label": "单位",
+          "default": "mmol/L",
+          "options": [
+            {
+              "value": "mmol/L",
+              "label": "mmol/L"
+            },
+            {
+              "value": "mg/dL",
+              "label": "mg/dL"
+            }
+          ]
+        }
+      ],
+      "compose": "{v} {unit}",
+      "example": "5.6 mmol/L",
+      "submitLabel": "换算",
+      "hint": "输入血糖值并选择单位，点击换算得到另一单位数值与空腹参考。",
+      "empty": "输入血糖值并选择单位后点击「换算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "4.0 mmol/L",
+          "values": {
+            "v": "4",
+            "unit": "mmol/L"
+          }
+        },
+        {
+          "label": "5.6 mmol/L",
+          "values": {
+            "v": "5.6",
+            "unit": "mmol/L"
+          }
+        },
+        {
+          "label": "7.0 mmol/L",
+          "values": {
+            "v": "7",
+            "unit": "mmol/L"
+          }
+        },
+        {
+          "label": "100 mg/dL",
+          "values": {
+            "v": "100",
+            "unit": "mg/dL"
           }
         }
       ]
