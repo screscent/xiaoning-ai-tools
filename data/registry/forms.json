@@ -12584,6 +12584,54 @@
         }
       ]
     },
+    "batch": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "v",
+          "type": "text",
+          "multiline": true,
+          "rows": 5,
+          "label": "首行目标进制，其后每行一个值",
+          "default": "16\n255\n0x10\n0b1111",
+          "placeholder": "例如 16\n255\n0x10"
+        }
+      ],
+      "compose": "{v}",
+      "example": "16\n255\n0x10\n0b1111",
+      "submitLabel": "转换",
+      "hint": "首行写目标进制（2~36），其后每行一个值；点击「转换」查看批量进制转换结果。",
+      "empty": "首行写目标进制，其后每行填一个值后点击「转换」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "十六进制",
+          "values": {
+            "v": "16\n255\n0x10\n0b1111"
+          }
+        },
+        {
+          "label": "二进制",
+          "values": {
+            "v": "2\n255\n15"
+          }
+        },
+        {
+          "label": "八进制",
+          "values": {
+            "v": "8\n255\n64"
+          }
+        },
+        {
+          "label": "十进制",
+          "values": {
+            "v": "10\n0xff\n0b1010"
+          }
+        }
+      ]
+    },
     "all": {
       "toolset": "base",
       "fields": [

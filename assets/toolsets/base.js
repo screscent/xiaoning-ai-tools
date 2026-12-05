@@ -1538,9 +1538,9 @@ function baseBatch(s){
   const lines=String(s).split('\n').map(x=>x.trim()).filter(Boolean);
   if(!lines.length)return '格式：首行目标进制（2~36），其后每行一个值，如\n16\n255\n0x10';
   const to=parseInt(lines[0],10);
-  if(!(to>=2&&to<=36))return '首行需为目标进制（2~36），如\n16\n255';
+  if(!(to>=2&&to<=36))return '参数无效：首行需为目标进制（2~36），如 16';
   const vals=lines.slice(1);
-  if(!vals.length)return '请在目标进制后每行写一个值';
+  if(!vals.length)return '参数无效：请在目标进制后每行写一个值';
   const rows=vals.map(v=>{const n=parseNumToken(v);return isNaN(n)?v+' → (无法解析)':v+' → '+n.toString(to)});
   return '目标 '+to+' 进制（'+vals.length+' 个）：\n'+rows.join('\n');
 }
