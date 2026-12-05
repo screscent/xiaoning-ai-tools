@@ -2670,6 +2670,69 @@
           }
         }
       ]
+    },
+    "ac": {
+      "toolset": "life",
+      "fields": [
+        {
+          "id": "area",
+          "type": "number",
+          "label": "房间面积（㎡）",
+          "default": "20",
+          "min": 5,
+          "max": 200,
+          "step": 1,
+          "placeholder": "例如 20"
+        },
+        {
+          "id": "h",
+          "type": "number",
+          "label": "层高（m）",
+          "default": "2.8",
+          "min": 1.8,
+          "max": 6,
+          "step": 0.1,
+          "placeholder": "例如 2.8"
+        }
+      ],
+      "compose": "{area},{h}",
+      "example": "20,2.8",
+      "submitLabel": "计算",
+      "hint": "填写房间面积与层高，点击计算得到冷负荷与空调匹数（1 匹≈2500W；西晒/顶楼建议加 10~20%）。",
+      "empty": "填写房间面积（可选层高）后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "卧室 15㎡",
+          "values": {
+            "area": "15",
+            "h": "2.8"
+          }
+        },
+        {
+          "label": "客厅 30㎡",
+          "values": {
+            "area": "30",
+            "h": "2.8"
+          }
+        },
+        {
+          "label": "层高 3.2 25㎡",
+          "values": {
+            "area": "25",
+            "h": "3.2"
+          }
+        },
+        {
+          "label": "大客厅 40㎡",
+          "values": {
+            "area": "40",
+            "h": "2.8"
+          }
+        }
+      ]
     }
   }
 }

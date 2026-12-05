@@ -4387,7 +4387,8 @@ function acSize(s){
   const m=String(s).trim().match(/^([\d.]+)(?:\s*[,，]\s*([\d.]+))?$/);
   if(!m)return '格式：20（房间面积 ㎡）或 20,2.8（面积,层高 m）';
   const area=+m[1],h=+(m[2]||2.8);
-  if(!(area>4&&area<200))return '面积范围 5~200 ㎡';
+  if(!(area>=5&&area<=200))return '参数无效：面积范围 5~200 ㎡';
+  if(!(h>=1.8&&h<=6))return '参数无效：层高范围 1.8~6 m';
   const base=area*150*(h>3?1.15:1);
   return '面积 '+area+' ㎡｜层高 '+h+' m\n冷负荷估算 '+Math.round(base)+' W\n约合 '+(base/2500).toFixed(2)+
     ' 匹（1 匹≈2500W）\nBTU/h '+Math.round(base*3.412)+'\n建议：西晒/顶楼再加 10~20%';
