@@ -5460,8 +5460,10 @@ function unitTimecode(s){
   return '时间码 '+m[0]+' @ '+fps+' fps\n总帧数 '+total+'\n总秒数 '+(total/fps).toFixed(3)+' 秒';
 }
 function unitPaperWeight(s){
-  const a=uniNums(s); if(a.length<4)return '输入：克重g/m²,宽mm,高mm,张数（如 80,210,297,500）';
-  const g=a[0],w=a[1],h=a[2],n=a[3],per=g*((w/1000)*(h/1000));
+  const a=uniNums(s); if(a.length<4)return '请输入 克重g/m²,宽mm,高mm,张数（如 80,210,297,500）';
+  const g=a[0],w=a[1],h=a[2],n=a[3];
+  if(!(g>=1&&g<=500)||!(w>=10&&w<=3000)||!(h>=10&&h<=3000)||!(n>=1&&n<=100000))return '参数无效：克重 1~500、宽高 10~3000 mm、张数 1~100000';
+  const per=g*((w/1000)*(h/1000));
   return '克重 '+g+' g/m²；尺寸 '+w+'×'+h+' mm；'+n+' 张\n单张重 '+per.toFixed(3)+' g\n总重 '+(per*n/1000).toFixed(2)+' kg';
 }
 function unitMapScale(s){

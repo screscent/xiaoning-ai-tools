@@ -7285,6 +7285,97 @@
           }
         }
       ]
+    },
+    "paperweight": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "g",
+          "type": "number",
+          "label": "克重(g/m²)",
+          "default": "80",
+          "min": 1,
+          "max": 500,
+          "step": 1,
+          "placeholder": "例如 80"
+        },
+        {
+          "id": "w",
+          "type": "number",
+          "label": "宽(mm)",
+          "default": "210",
+          "min": 10,
+          "max": 3000,
+          "step": 1,
+          "placeholder": "例如 210"
+        },
+        {
+          "id": "h",
+          "type": "number",
+          "label": "高(mm)",
+          "default": "297",
+          "min": 10,
+          "max": 3000,
+          "step": 1,
+          "placeholder": "例如 297"
+        },
+        {
+          "id": "n",
+          "type": "number",
+          "label": "张数",
+          "default": "500",
+          "min": 1,
+          "max": 100000,
+          "step": 1,
+          "placeholder": "例如 500"
+        }
+      ],
+      "compose": "{g}, {w}, {h}, {n}",
+      "example": "80, 210, 297, 500",
+      "submitLabel": "计算",
+      "hint": "填写克重与纸张尺寸、张数，点击计算纸张总重结果。",
+      "empty": "填写克重与尺寸后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "A4 80g 500张",
+          "values": {
+            "g": "80",
+            "w": "210",
+            "h": "297",
+            "n": "500"
+          }
+        },
+        {
+          "label": "A4 70g 500张",
+          "values": {
+            "g": "70",
+            "w": "210",
+            "h": "297",
+            "n": "500"
+          }
+        },
+        {
+          "label": "A3 80g 500张",
+          "values": {
+            "g": "80",
+            "w": "297",
+            "h": "420",
+            "n": "500"
+          }
+        },
+        {
+          "label": "16开 70g 1000张",
+          "values": {
+            "g": "70",
+            "w": "185",
+            "h": "260",
+            "n": "1000"
+          }
+        }
+      ]
     }
   }
 }
