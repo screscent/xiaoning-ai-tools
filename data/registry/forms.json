@@ -12622,6 +12622,44 @@
         }
       ]
     },
+    "float": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "十进制小数，或 0x 位模式（8/16 位十六进制）",
+          "default": "3.14159",
+          "placeholder": "例如 3.14159 / 0.1 / -2.5 / 0x40490fdb"
+        }
+      ],
+      "compose": "{value}",
+      "example": "3.14159",
+      "submitLabel": "换算",
+      "hint": "输入十进制小数，或 0x 位模式，点击「换算」查看 IEEE754 位模式结果。",
+      "empty": "输入数值或位模式后点击「换算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "π 小数",
+          "values": { "value": "3.14159" }
+        },
+        {
+          "label": "0.1",
+          "values": { "value": "0.1" }
+        },
+        {
+          "label": "负小数",
+          "values": { "value": "-2.5" }
+        },
+        {
+          "label": "π 位模式",
+          "values": { "value": "0x40490fdb" }
+        }
+      ]
+    },
     "endian": {
       "toolset": "base",
       "fields": [

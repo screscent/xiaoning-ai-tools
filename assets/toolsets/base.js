@@ -1452,28 +1452,40 @@ function bitOps(s){const t=s.trim();let m=t.match(/^(-?\d+)\s*(<<|>>>|>>|\^|&|\|
 // ===== 进制/位运算补充（IEEE754 / 格雷码 / 循环移位）=====
 function floatBits(s){
   const t=String(s).trim();
-  if(!t)return '输入十进制小数，或 0x 开头的 8/16 位十六进制位模式';
-  if(/^0x[0-9a-fA-F]{8}$/.test(t)){
-    const b=new DataView(new ArrayBuffer(4));
-    b.setUint32(0,parseInt(t.slice(2),16));
-    return '单精度 float32 = '+b.getFloat32(0);
-  }
-  if(/^0x[0-9a-fA-F]{16}$/.test(t)){
-    const b=new DataView(new ArrayBuffer(8));
-    b.setUint32(0,parseInt(t.slice(2,10),16));
-    b.setUint32(4,parseInt(t.slice(10),16));
-    return '双精度 float64 = '+b.getFloat64(0);
+  if(!t)return '请输入十进制小数，或 0x 开头的 8/16 位十六进制位模式';
+  if(/^0x/i.test(t)){
+    const hx=t.slice(2);
+    if(/^[0-9a-fA-F]{8}$/.test(hx)){
+      const u=parseInt(hx,16);
+      const b=new DataView(new ArrayBuffer(4));
+      b.setUint32(0,u);
+      const sign=u>>>31,exp=(u>>>23)&0xff,mant=u&0x7fffff;
+      return '位模式 0x'+hx.toUpperCase()+'\n单精度 float32 = '+b.getFloat32(0)+
+        '\nfloat32 段：符号 '+sign+'｜指数 0x'+exp.toString(16).toUpperCase()+'（'+exp+'）｜尾数 0x'+mant.toString(16).toUpperCase().padStart(6,'0');
+    }
+    if(/^[0-9a-fA-F]{16}$/.test(hx)){
+      const u=BigInt('0x'+hx);
+      const b=new DataView(new ArrayBuffer(8));
+      b.setUint32(0,Number(u>>32n));
+      b.setUint32(4,Number(u&0xffffffffn));
+      const sign=Number(u>>63n),exp=Number((u>>52n)&0x7ffn),mant=u&0xfffffffffffffn;
+      return '位模式 0x'+hx.toUpperCase()+'\n双精度 float64 = '+b.getFloat64(0)+
+        '\nfloat64 段：符号 '+sign+'｜指数 0x'+exp.toString(16).toUpperCase()+'（'+exp+'）｜尾数 0x'+mant.toString(16).toUpperCase().padStart(13,'0');
+    }
+    return '参数无效：位模式需 8 位（float32）或 16 位（float64）十六进制';
   }
   const n=Number(t);
-  if(!isFinite(n))return '无法解析为数字';
+  if(!isFinite(n))return '参数无效：无法解析为数字，请输入十进制小数或 0x 位模式';
   const f=new DataView(new ArrayBuffer(4));
   f.setFloat32(0,n);
   const fHex=[0,1,2,3].map(i=>f.getUint8(i).toString(16).padStart(2,'0')).join('').toUpperCase();
   const d=new DataView(new ArrayBuffer(8));
   d.setFloat64(0,n);
   const dHex=[0,1,2,3,4,5,6,7].map(i=>d.getUint8(i).toString(16).padStart(2,'0')).join('').toUpperCase();
+  const u=BigInt('0x'+dHex);
+  const sign=Number(u>>63n),exp=Number((u>>52n)&0x7ffn),mant=u&0xfffffffffffffn;
   return 'float32 0x'+fHex+'（还原 '+f.getFloat32(0)+'）\nfloat64 0x'+dHex+
-    '\nfloat64 段：符号 0x'+dHex.slice(0,1)+'｜指数 0x'+dHex.slice(1,4)+'｜尾数 0x'+dHex.slice(4);
+    '\nfloat64 段：符号 '+sign+'｜指数 0x'+exp.toString(16).toUpperCase()+'（'+exp+'）｜尾数 0x'+mant.toString(16).toUpperCase().padStart(13,'0');
 }
 function grayCode(s){
   const t=String(s).trim();
