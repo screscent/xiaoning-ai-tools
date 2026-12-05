@@ -1154,6 +1154,71 @@
           }
         }
       ]
+    },
+    "protein": {
+      "toolset": "health",
+      "fields": [
+        {
+          "id": "w",
+          "type": "stepper",
+          "label": "体重（kg）",
+          "default": "60",
+          "min": 20,
+          "max": 250,
+          "step": 1,
+          "placeholder": "20–250"
+        },
+        {
+          "id": "f",
+          "type": "select",
+          "label": "活动强度",
+          "default": "1.2",
+          "options": [
+            { "value": "1", "label": "基础（久坐少运动，系数 1.0）" },
+            { "value": "1.2", "label": "日常（一般活动，系数 1.2）" },
+            { "value": "1.6", "label": "增肌（规律训练，系数 1.6）" },
+            { "value": "2", "label": "高强度（大量训练/体力工作，系数 2.0）" }
+          ]
+        }
+      ],
+      "compose": "{w},{f}",
+      "example": "60,1.2",
+      "submitLabel": "计算",
+      "hint": "调整体重并选择活动强度，点击计算得到每日蛋白质克数与区间。",
+      "empty": "调整体重并选择活动强度后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "60kg 日常",
+          "values": {
+            "w": "60",
+            "f": "1.2"
+          }
+        },
+        {
+          "label": "70kg 增肌",
+          "values": {
+            "w": "70",
+            "f": "1.6"
+          }
+        },
+        {
+          "label": "55kg 基础",
+          "values": {
+            "w": "55",
+            "f": "1"
+          }
+        },
+        {
+          "label": "80kg 高强度",
+          "values": {
+            "w": "80",
+            "f": "2"
+          }
+        }
+      ]
     }
   }
 }
