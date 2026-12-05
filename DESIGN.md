@@ -42,6 +42,12 @@
 | Component | `--grad-card` / `--grad-card-ai` / `--grad-card-agent` / `--grad-card-post` | 160deg 白→浅色 | 四类语义卡片底色 |
 | Component | `--grad-hook` / `--grad-example` / `--grad-who` / `--grad-step` | 落地页 4 类渐变 | hook / 案例 / 人群 / 步骤序号 |
 | Component | `--ink-hook` / `--ink-example` / `--line-amber` / `--bg-table` / `--bg-glass` | 落地页语义色 | hook / 案例 / 表格 / 底部条 |
+| Component | `--field-h` | `44px` | 工具表单控件高度（移动 48） |
+| Component | `--radius-14` | `14px` | 工具 Hero / 大面板圆角 |
+| Component | `--blue-050` | `#eef4ff` | 预设/表单浅蓝底 |
+| Component | `--teal-050` | `#ecfdfb` | 成功结果卡底 |
+| Component | `--amber-050` | `#fff8e8` | 错误结果卡底 |
+| Component | `--ink-400` | `#8b8b92` | 弱提示文本 |
 
 ### 3.2 字体
 
@@ -85,6 +91,11 @@
 | 文章条 | 3 卡，min-h 150，日期胶囊金色 | hover 金边 + 上浮 2px |
 | 落地页 CTA | 主按钮 44+ 渐变 + 次按钮 ghost 44+（锚点 `#peers`） | 移动端底部固定条复用主 CTA |
 | 落地页表格/步骤 | io 表圆角 12；步骤卡圆角 12 + 序号 22 方 | 移动端单列 |
+| 工具 Hero | 圆角 14，双层浅径向（蓝/青）+ 浅线底；h1 34/26；信任徽标胶囊 | 全页仅此一处渐变；正文不加渐变 |
+| 工具表单卡 | 白卡 + 表单网格（桌面 3 列 / 移动 1 列）；控件高 44/48 | label 13/600；focus 2px 蓝环 |
+| 预设胶囊 | 高 40（移动 44），白底，hover 浅蓝底 | 点击即填入并计算 |
+| 结果卡 | 四态：空（虚线）/加载/成功（浅青）/错误（琥珀左边框 4） | 成功主值 20/700，明细 14/1.7 |
+| 高级输入 | `<details>` 折叠，保留 textarea + 原始运行/复制 | 不作为主输入 |
 
 ## 5. 布局与栅格
 

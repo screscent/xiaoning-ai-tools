@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "updated": "2026-12-05",
+  "forms": {
+    "ing": {
+      "fields": [
+        {
+          "id": "name",
+          "type": "select",
+          "label": "食材",
+          "default": "面粉",
+          "options": [
+            "面粉",
+            "白砂糖",
+            "大米",
+            "水",
+            "牛奶",
+            "食用油",
+            "蜂蜜",
+            "盐",
+            "可可粉",
+            "燕麦"
+          ]
+        },
+        {
+          "id": "n",
+          "type": "number",
+          "label": "数量",
+          "default": "2",
+          "min": 0,
+          "step": "any",
+          "placeholder": "例如 2"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "换算单位",
+          "default": "杯",
+          "options": [
+            "杯",
+            "g",
+            "ml"
+          ]
+        }
+      ],
+      "compose": "{name},{n} {unit}",
+      "example": "面粉,2 杯",
+      "submitLabel": "换算",
+      "hint": "选择食材与单位，输入数量；点「换算」查看杯 / 克 / 毫升结果。",
+      "empty": "选择上方食材与数量，点击「换算」查看结果",
+      "presets": [
+        {
+          "label": "面粉 2 杯",
+          "values": {
+            "name": "面粉",
+            "n": "2",
+            "unit": "杯"
+          }
+        },
+        {
+          "label": "牛奶 250 ml",
+          "values": {
+            "name": "牛奶",
+            "n": "250",
+            "unit": "ml"
+          }
+        },
+        {
+          "label": "大米 1 杯",
+          "values": {
+            "name": "大米",
+            "n": "1",
+            "unit": "杯"
+          }
+        },
+        {
+          "label": "白砂糖 100 g",
+          "values": {
+            "name": "白砂糖",
+            "n": "100",
+            "unit": "g"
+          }
+        }
+      ]
+    }
+  }
+}

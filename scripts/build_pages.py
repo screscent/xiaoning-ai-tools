@@ -11,6 +11,17 @@ import argparse, glob, json, os, re, html, hashlib, shutil
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REG = os.path.join(HERE, "data", "registry")
+FORM_SCHEMAS = {}
+
+
+def load_forms():
+    p = os.path.join(REG, "forms.json")
+    if not os.path.exists(p):
+        return {}
+    try:
+        return json.load(open(p, encoding="utf-8")).get("forms", {})
+    except Exception:
+        return {}
 PILOT = ["fmt", "min", "lint", "esc", "keys", "flat", "unflat", "sortkeys", "uniq", "jsonnum"]
 
 AUTHOR_HTML = """<div class="author-block">
@@ -181,17 +192,67 @@ IMG_PARAMS = {
 }
 
 
+def build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html):
+    cfg = dict(form)
+    cfg["key"] = tool["id"]
+    kicker = f"{cat['name']} · {toolset['name']}"
+    submit = form.get("submitLabel") or "运行"
+    hint = form.get("hint") or "填写参数后点击运行。"
+    empty = form.get("empty") or "填写参数后点击运行查看结果"
+    example = form.get("example") or ""
+    return crumb + f"""
+<section class="tool-hero">
+  <div class="tool-kicker">{esc(kicker)}</div>
+  <h1>{esc(tool['name'])}</h1>
+  <p class="lead">{esc(tool['desc'])}</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="{esc(tool['id'])}">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">{esc(hint)}</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">{esc(submit)}</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">{esc(empty)}</p></div>
+</section>
+<section class="panel"><h2>相关工具</h2><div class="chips">{rel_html or '<span class="muted">暂无</span>'}</div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：{esc(example)}。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
+<script>window.TOOL_PAGE={json.dumps({'key': tool['id']}, ensure_ascii=False)};</script>
+<script>window.TOOL_FORM={json.dumps(cfg, ensure_ascii=False)};</script>
+<script src="{rel}assets/toolsets/{toolset['id']}.js"></script>
+<script src="{rel}assets/tool-runtime.js"></script>
+<script src="{rel}assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
+"""
+
+
 def build_tool_page(tool, toolset, cat, rel):
     related = [t for t in load("tools.json") if t["toolset"] == toolset["id"] and t["id"] != tool["id"]][:4]
     rel_html = "".join(f'<a class="chip" href="{rel}tools/{toolset["id"]}/{t["id"]}.html">{esc(t["name"])}</a>' for t in related if t["status"] == "migrated")
-    crumb = f"""
-<div class="crumb"><a href="{rel}index.html">首页</a> / <a href="{rel}c/{cat['id']}/index.html">{esc(cat['name'])}</a> / <a href="{rel}tools/{toolset['id']}/index.html">{esc(toolset['name'])}</a> / {esc(tool['name'])}</div>
-<h1>{esc(tool['name'])}</h1><p class="lead">{esc(tool['desc'])}</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
-"""
+    crumb = f'\n<div class="crumb"><a href="{rel}index.html">首页</a> / <a href="{rel}c/{cat["id"]}/index.html">{esc(cat["name"])}</a> / <a href="{rel}tools/{toolset["id"]}/index.html">{esc(toolset["name"])}</a> / {esc(tool["name"])}</div>\n'
+    head = f"<h1>{esc(tool['name'])}</h1><p class=\"lead\">{esc(tool['desc'])}</p>\n<p class=\"author-line\">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>\n"
+    form = FORM_SCHEMAS.get(tool["id"])
+    if form:
+        body = build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html)
+        return page_shell(tool["name"] + " · 小凝 AI 工具集", tool["desc"], rel, body, f"tools/{toolset['id']}/{tool['id']}.html")
     if tool.get("runtime") == "image":
         cfg = IMG_PARAMS.get(tool["id"], {})
-        body = crumb + f"""
+        body = crumb + head + f"""
 <section class="panel">
   <label>选择图片（可多选；单张 ≤10MB，数据仅在本机处理）</label>
   <div class="actions"><button id="pick" class="primary" type="button">选择图片</button><input type="file" id="file" accept="image/*" multiple hidden><span id="fname" class="msg"></span></div>
@@ -205,7 +266,7 @@ def build_tool_page(tool, toolset, cat, rel):
 <script>XN_IMAGE_TOOL.init({json.dumps({'key': tool['id'], 'params': cfg}, ensure_ascii=False)});</script>
 """
         return page_shell(tool["name"] + " · 小凝 AI 工具集", tool["desc"], rel, body, f"tools/{toolset['id']}/{tool['id']}.html")
-    body = crumb + f"""
+    body = crumb + head + f"""
 <section class="panel">
   <label for="in">输入</label>
   <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
@@ -390,6 +451,8 @@ def scrub_weavefox():
 
 
 def build():
+    global FORM_SCHEMAS
+    FORM_SCHEMAS = load_forms()
     cats = {c["id"]: c for c in load("categories.json")}
     toolsets = load("toolsets.json")
     tools = load("tools.json")

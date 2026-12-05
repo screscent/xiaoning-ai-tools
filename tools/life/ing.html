@@ -9,19 +9,44 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/life/index.html">健康与生活</a> / <a href="../../tools/life/index.html">生活计算</a> / 食材单位换算</div>
-<h1>食材单位换算</h1><p class="lead">杯 ↔ 克/毫升，按 10 种常见食材密度</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">健康与生活 · 生活计算</div>
+  <h1>食材单位换算</h1>
+  <p class="lead">杯 ↔ 克/毫升，按 10 种常见食材密度</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="ing">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选择食材与单位，输入数量；点「换算」查看杯 / 克 / 毫升结果。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">换算</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">选择上方食材与数量，点击「换算」查看结果</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/life/oven.html">烤箱温度换算</a><a class="chip" href="../../tools/life/chore.html">家务周期排期</a><a class="chip" href="../../tools/life/vol.html">收纳容量换算</a><a class="chip" href="../../tools/life/dil.html">消毒液配比</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：面粉,2 杯。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "ing"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "name", "type": "select", "label": "食材", "default": "面粉", "options": ["面粉", "白砂糖", "大米", "水", "牛奶", "食用油", "蜂蜜", "盐", "可可粉", "燕麦"]}, {"id": "n", "type": "number", "label": "数量", "default": "2", "min": 0, "step": "any", "placeholder": "例如 2"}, {"id": "unit", "type": "select", "label": "换算单位", "default": "杯", "options": ["杯", "g", "ml"]}], "compose": "{name},{n} {unit}", "example": "面粉,2 杯", "submitLabel": "换算", "hint": "选择食材与单位，输入数量；点「换算」查看杯 / 克 / 毫升结果。", "empty": "选择上方食材与数量，点击「换算」查看结果", "presets": [{"label": "面粉 2 杯", "values": {"name": "面粉", "n": "2", "unit": "杯"}}, {"label": "牛奶 250 ml", "values": {"name": "牛奶", "n": "250", "unit": "ml"}}, {"label": "大米 1 杯", "values": {"name": "大米", "n": "1", "unit": "杯"}}, {"label": "白砂糖 100 g", "values": {"name": "白砂糖", "n": "100", "unit": "g"}}], "key": "ing"};</script>
 <script src="../../assets/toolsets/life.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

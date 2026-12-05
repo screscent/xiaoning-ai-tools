@@ -20,7 +20,7 @@
 | 新版门户预览 | `v3/index.html` | 1 | 12 分类 + 搜索 + 博客 | 搜索 / 进分类 / 读博客 |
 | 新分类页 | `c/<category>/index.html` | 12 | 二级场景 + 工具集 | 选工具集 |
 | 新工具集目录 | `tools/<toolset>/index.html` | 42 | 工具卡片目录 | 选工具 |
-| 新工具页 | `tools/<toolset>/<key>.html` | 1087 | 单工具运行 | 输入 → 运行 → 复制 |
+| 新工具页 | `tools/<toolset>/<key>.html` | 1087 | 单工具运行 | 填参数 → 运行 → 复制（R1 起逐页表单化，无 schema 页保持 textarea） |
 | root 工具集页 | `tools-*.html` | 33 | 旧容器（迁移期回退） | 选工具 / 调参 / 运行 |
 | sets 合集页 | `sets/*.html` | 9 | 旧套装（迁移期回退） | 选子工具 |
 | 站点级 | `search.html`、`pricing.html`、`404.html` | 3 | 全站搜索 / 价格 / 兜底 | 搜索 / 了解价格 / 找路 |

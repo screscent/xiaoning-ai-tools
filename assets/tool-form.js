@@ -1,0 +1,177 @@
+/* 小凝 AI 工具集 · 工具表单运行时（schema 驱动，渐进增强） */
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c];
+    });
+  }
+  function compose(tpl, values) {
+    return String(tpl || "").replace(/\{(\w+)\}/g, function (_, k) {
+      return values[k] == null ? "" : String(values[k]);
+    }).replace(/\s+/g, " ").trim();
+  }
+  function isBad(text) {
+    return /^(格式[:：]|未收录|\(参数无效\)|参数无效|失败[:：]|请输入)/.test(String(text || "").trim());
+  }
+
+  function init(cfg) {
+    if (!cfg || !cfg.fields || !cfg.fields.length) return;
+    var root = $("toolFormFields");
+    var run = $("formRun"), reset = $("formReset"), copy = $("formCopy");
+    var msg = $("formMsg"), card = $("resultCard"), state = $("resultState"), preview = $("composePreview");
+    if (!root || !run || !card) return;
+    var gen = window.TOOLSET_GEN || {};
+    var inputs = {};
+
+    function values() {
+      var o = {};
+      cfg.fields.forEach(function (f) { o[f.id] = inputs[f.id] ? inputs[f.id].value : f.default; });
+      return o;
+    }
+    function updatePreview() {
+      var v = compose(cfg.compose, values());
+      if (preview) preview.textContent = v || "…";
+      var raw = $("in");
+      if (raw && !raw.dataset.userEdited) raw.value = v;
+    }
+    function setEmpty() {
+      card.className = "result-card is-empty";
+      card.innerHTML = '<p class="result-empty">' + esc(cfg.empty || "输入参数后点击运行") + "</p>";
+      if (state) state.textContent = "等待输入";
+      var out = $("out"); if (out) out.textContent = "";
+    }
+    function setLoading() {
+      card.className = "result-card is-loading";
+      card.innerHTML = '<p class="result-empty">计算中…</p>';
+      if (state) state.textContent = "计算中";
+    }
+    function setError(text) {
+      card.className = "result-card is-error";
+      card.innerHTML = '<p class="result-error">' + esc(text) + "</p>";
+      if (state) state.textContent = "需要调整";
+      var out = $("out"); if (out) out.textContent = String(text || "");
+    }
+    function setResult(text) {
+      var raw = String(text == null ? "" : text);
+      var lines = raw.split(/\r?\n/);
+      var head = lines.shift() || "";
+      var rest = lines.join("\n").trim();
+      card.className = "result-card is-success";
+      card.innerHTML = '<p class="result-primary">' + esc(head) + "</p>" +
+        (rest ? '<p class="result-details">' + esc(rest).replace(/\n/g, "<br>") + "</p>" : "");
+      card.dataset.raw = raw;
+      if (state) state.textContent = "已完成";
+      var out = $("out"); if (out) out.textContent = raw;
+    }
+    function submit() {
+      var key = cfg.key;
+      var fn = gen[key];
+      if (typeof fn !== "function") { setError("工具实现未加载：" + key); return; }
+      var bad = null;
+      cfg.fields.forEach(function (f) {
+        if (f.type !== "number") return;
+        var el = inputs[f.id];
+        if (!el) return;
+        if (el.value !== "" && isNaN(Number(el.value))) bad = f.label + "需要填写数字";
+        if (f.min != null && el.value !== "" && Number(el.value) < f.min) bad = f.label + "不能小于 " + f.min;
+      });
+      if (bad) { setError(bad); return; }
+      var input = compose(cfg.compose, values());
+      var raw = $("in"); if (raw) { raw.value = input; raw.dataset.userEdited = ""; }
+      if (msg) msg.textContent = "";
+      run.disabled = true;
+      setLoading();
+      Promise.resolve().then(function () { return fn(input); }).then(function (v) {
+        var text = String(v == null ? "" : v);
+        if (isBad(text)) setError(text); else setResult(text);
+      }).catch(function (e) {
+        setError("运行失败：" + (e && e.message ? e.message : e));
+      }).then(function () {
+        run.disabled = false;
+      });
+    }
+
+    cfg.fields.forEach(function (f) {
+      var wrap = document.createElement("label");
+      wrap.className = "form-field" + (f.type === "number" ? " is-number" : "");
+      wrap.setAttribute("for", "ff_" + f.id);
+      var cap = document.createElement("span");
+      cap.className = "field-label";
+      cap.textContent = f.label;
+      wrap.appendChild(cap);
+      var el;
+      if (f.type === "select") {
+        el = document.createElement("select");
+        (f.options || []).forEach(function (o) {
+          var op = document.createElement("option");
+          op.value = o; op.textContent = o; el.appendChild(op);
+        });
+        el.value = f.default != null ? f.default : (f.options || [""])[0];
+      } else {
+        el = document.createElement("input");
+        el.type = f.type === "number" ? "number" : (f.type === "date" ? "date" : (f.type === "time" ? "time" : "text"));
+        if (f.default != null) el.value = f.default;
+        if (f.placeholder) el.placeholder = f.placeholder;
+        if (f.min != null) el.min = f.min;
+        if (f.max != null) el.max = f.max;
+        if (f.step != null) el.step = f.step;
+      }
+      el.id = "ff_" + f.id;
+      el.name = f.id;
+      inputs[f.id] = el;
+      wrap.appendChild(el);
+      root.appendChild(wrap);
+      el.addEventListener("input", updatePreview);
+      el.addEventListener("change", updatePreview);
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); submit(); }
+      });
+    });
+
+    var presets = $("presets");
+    if (presets && cfg.presets) {
+      cfg.presets.forEach(function (p) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip preset-chip";
+        b.textContent = p.label;
+        b.addEventListener("click", function () {
+          Object.keys(p.values || {}).forEach(function (k) {
+            if (inputs[k]) inputs[k].value = p.values[k];
+          });
+          updatePreview();
+          submit();
+        });
+        presets.appendChild(b);
+      });
+    }
+
+    run.addEventListener("click", submit);
+    if (reset) reset.addEventListener("click", function () {
+      cfg.fields.forEach(function (f) {
+        if (!inputs[f.id]) return;
+        inputs[f.id].value = f.default != null ? f.default : "";
+      });
+      var raw = $("in"); if (raw) { raw.dataset.userEdited = ""; }
+      updatePreview();
+      setEmpty();
+      if (msg) msg.textContent = "已重置";
+    });
+    if (copy) copy.addEventListener("click", function () {
+      var text = (card.dataset.raw || "").trim();
+      if (!text) { if (msg) msg.textContent = "还没有结果"; return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { if (msg) msg.textContent = "已复制"; })
+          .catch(function () { if (msg) msg.textContent = "复制失败"; });
+      } else if (msg) msg.textContent = "复制不可用";
+    });
+    var raw = $("in");
+    if (raw) raw.addEventListener("input", function () { raw.dataset.userEdited = "1"; });
+
+    updatePreview();
+    setEmpty();
+  }
+
+  window.XN_TOOL_FORM = { init: init };
+})();
