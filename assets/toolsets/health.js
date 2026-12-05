@@ -2578,7 +2578,7 @@ function macroCalc(s){
   const p=String(s).split(/[\s,，]+/).map(Number);
   if(p.length<2||p.some(x=>!isFinite(x)))return '格式：体重kg,每日热量kcal，如 70,2000';
   const [w,kcal]=p;
-  if(!(w>=20&&w<=250&&kcal>=800&&kcal<=6000))return '(体重 20-250kg / 热量 800-6000kcal)';
+  if(!(w>=20&&w<=250&&kcal>=800&&kcal<=6000))return '参数无效：体重 20-250kg / 热量 800-6000kcal';
   const protein=w*1.6, fatKcal=kcal*0.25, fat=fatKcal/9;
   const carbKcal=kcal-protein*4-fatKcal, carb=carbKcal/4;
   return '体重 '+w+' kg｜目标 '+kcal+' kcal\n'+
