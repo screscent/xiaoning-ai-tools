@@ -393,6 +393,103 @@
           }
         }
       ]
+    },
+    "bmr": {
+      "toolset": "health",
+      "fields": [
+        {
+          "id": "sex",
+          "type": "segment",
+          "label": "性别",
+          "default": "m",
+          "options": [
+            {
+              "value": "m",
+              "label": "男"
+            },
+            {
+              "value": "f",
+              "label": "女"
+            }
+          ]
+        },
+        {
+          "id": "w",
+          "type": "stepper",
+          "label": "体重（kg）",
+          "default": "70",
+          "min": 20,
+          "max": 250,
+          "step": 1,
+          "placeholder": "20–250"
+        },
+        {
+          "id": "h",
+          "type": "stepper",
+          "label": "身高（cm）",
+          "default": "175",
+          "min": 100,
+          "max": 250,
+          "step": 1,
+          "placeholder": "100–250"
+        },
+        {
+          "id": "age",
+          "type": "number",
+          "label": "年龄（岁）",
+          "default": "30",
+          "min": 10,
+          "max": 120,
+          "step": 1,
+          "placeholder": "例如 30"
+        }
+      ],
+      "compose": "{sex},{w},{h},{age}",
+      "example": "m,70,175,30",
+      "submitLabel": "计算",
+      "hint": "选择性别并填写体重、身高、年龄，点击计算得到 Mifflin-St Jeor 基础代谢。",
+      "empty": "选择性别并填写体重/身高/年龄后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "男 70/175/30",
+          "values": {
+            "sex": "m",
+            "w": "70",
+            "h": "175",
+            "age": "30"
+          }
+        },
+        {
+          "label": "女 55/165/28",
+          "values": {
+            "sex": "f",
+            "w": "55",
+            "h": "165",
+            "age": "28"
+          }
+        },
+        {
+          "label": "男 80/180/35",
+          "values": {
+            "sex": "m",
+            "w": "80",
+            "h": "180",
+            "age": "35"
+          }
+        },
+        {
+          "label": "女 48/160/25",
+          "values": {
+            "sex": "f",
+            "w": "48",
+            "h": "160",
+            "age": "25"
+          }
+        }
+      ]
     }
   }
 }

@@ -23,6 +23,10 @@
     if (!root || !run || !card) return;
     var gen = window.TOOLSET_GEN || {};
     var inputs = {};
+    var syncers = {};
+    function syncAll() {
+      Object.keys(syncers).forEach(function (k) { syncers[k](); });
+    }
 
     function values() {
       var o = {};
@@ -159,26 +163,35 @@
         hidden.type = "hidden";
         hidden.id = "ff_" + f.id;
         hidden.name = f.id;
-        hidden.value = f.default != null ? f.default : (f.options || [""])[0];
+        var opts = (f.options || []).map(function (o) {
+          return typeof o === "string" ? { value: o, label: o } : o;
+        });
+        hidden.value = f.default != null ? f.default : (opts[0] || { value: "" }).value;
         inputs[f.id] = hidden;
         box.appendChild(hidden);
-        (f.options || []).forEach(function (o) {
+        function syncSeg() {
+          [].slice.call(box.querySelectorAll(".segment-btn")).forEach(function (x) {
+            var on = x.dataset.value === hidden.value;
+            x.classList.toggle("active", on);
+            x.setAttribute("aria-checked", on ? "true" : "false");
+          });
+        }
+        opts.forEach(function (o) {
           var b = document.createElement("button");
           b.type = "button";
-          b.className = "segment-btn" + (o === hidden.value ? " active" : "");
-          b.textContent = o;
+          b.className = "segment-btn" + (o.value === hidden.value ? " active" : "");
+          b.textContent = o.label;
+          b.dataset.value = o.value;
           b.setAttribute("role", "radio");
-          b.setAttribute("aria-checked", o === hidden.value ? "true" : "false");
+          b.setAttribute("aria-checked", o.value === hidden.value ? "true" : "false");
           b.addEventListener("click", function () {
-            hidden.value = o;
-            [].slice.call(box.querySelectorAll(".segment-btn")).forEach(function (x) {
-              x.classList.toggle("active", x === b);
-              x.setAttribute("aria-checked", x === b ? "true" : "false");
-            });
+            hidden.value = o.value;
+            syncSeg();
             updatePreview();
           });
           box.appendChild(b);
         });
+        syncers[f.id] = syncSeg;
         wrap.appendChild(box);
         root.appendChild(wrap);
         return;
@@ -222,6 +235,7 @@
           Object.keys(p.values || {}).forEach(function (k) {
             if (inputs[k]) inputs[k].value = p.values[k];
           });
+          syncAll();
           updatePreview();
           submit();
         });
@@ -235,6 +249,7 @@
         if (!inputs[f.id]) return;
         inputs[f.id].value = f.default != null ? f.default : "";
       });
+      syncAll();
       var raw = $("in"); if (raw) { raw.dataset.userEdited = ""; }
       updatePreview();
       setEmpty();
