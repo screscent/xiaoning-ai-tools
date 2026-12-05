@@ -6346,6 +6346,87 @@
           }
         }
       ]
+    },
+    "time": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值",
+          "default": "3600",
+          "min": 0,
+          "max": 1000000000000,
+          "step": 0.1,
+          "placeholder": "例如 3600"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "单位",
+          "default": "s",
+          "options": [
+            {
+              "value": "s",
+              "label": "秒（s）"
+            },
+            {
+              "value": "min",
+              "label": "分钟（min）"
+            },
+            {
+              "value": "h",
+              "label": "小时（h）"
+            },
+            {
+              "value": "d",
+              "label": "天（d）"
+            },
+            {
+              "value": "w",
+              "label": "周（w）"
+            }
+          ]
+        }
+      ],
+      "compose": "{value} {unit}",
+      "example": "3600 s",
+      "submitLabel": "计算",
+      "hint": "选择时长单位并填写数值，点击计算时长单位的互转结果。",
+      "empty": "选择单位并填写数值后点击「计算」",
+      "result": {
+        "primaryIndex": 3
+      },
+      "presets": [
+        {
+          "label": "3600 秒",
+          "values": {
+            "value": "3600",
+            "unit": "s"
+          }
+        },
+        {
+          "label": "90 分钟",
+          "values": {
+            "value": "90",
+            "unit": "min"
+          }
+        },
+        {
+          "label": "1 天",
+          "values": {
+            "value": "1",
+            "unit": "d"
+          }
+        },
+        {
+          "label": "1 周",
+          "values": {
+            "value": "1",
+            "unit": "w"
+          }
+        }
+      ]
     }
   }
 }

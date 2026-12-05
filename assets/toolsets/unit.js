@@ -823,6 +823,7 @@ function timeConv(s){
   const m=String(s).trim().match(/^(-?[\d.]+)\s*(s|sec|秒|min|分钟|h|hr|小时|d|天|w|周)?$/i);
   if(!m)return '格式：3600 s（支持 s/秒、min/分钟、h/小时、d/天、w/周）';
   const u=(m[2]||'s').toLowerCase(),v=+m[1];
+  if(!(v>=0&&v<=1e12))return '参数无效：数值需在 0~1e12';
   const sec={s:1,sec:1,'秒':1,min:60,'分钟':60,h:3600,hr:3600,'小时':3600,d:86400,'天':86400,w:604800,'周':604800}[u];
   if(!sec)return '不支持的单位：'+u;
   const t=v*sec;
