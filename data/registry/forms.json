@@ -10882,6 +10882,55 @@
           }
         }
       ]
+    },
+    "text::spchars": {
+      "toolset": "text",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "text",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "文本（每行独立处理）",
+          "default": "a b\nc　d",
+          "placeholder": "粘贴含不间断空格/零宽字符/全角空格的文本"
+        }
+      ],
+      "compose": "{text}",
+      "example": "a b\nc　d",
+      "submitLabel": "清理空白",
+      "hint": "粘贴文本，点击「清理空白」清除不间断空格、零宽字符与全角空格，文本特殊空白清理结果即时展示。",
+      "empty": "粘贴文本后点击「清理空白」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "不间断空格",
+          "values": {
+            "text": "a b"
+          }
+        },
+        {
+          "label": "零宽字符",
+          "values": {
+            "text": "a​b‍c﻿d"
+          }
+        },
+        {
+          "label": "全角空格",
+          "values": {
+            "text": "a　b"
+          }
+        },
+        {
+          "label": "混合",
+          "values": {
+            "text": "姓 名​　值"
+          }
+        }
+      ]
     }
   }
 }
