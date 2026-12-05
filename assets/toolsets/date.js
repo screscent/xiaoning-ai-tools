@@ -3641,7 +3641,7 @@ function monthCal(s){
   const m=String(s).trim().match(/^(\d{4})-(\d{1,2})$/);
   if(!m)return '格式：2026-11';
   const y=+m[1],mo=+m[2];
-  if(mo<1||mo>12)return '月份 1~12';
+  if(mo<1||mo>12)return '参数无效：月份 1~12';
   const first=new Date(Date.UTC(y,mo-1,1));
   const days=new Date(Date.UTC(y,mo,0)).getUTCDate();
   const start=(first.getUTCDay()+6)%7;
@@ -3651,7 +3651,7 @@ function monthCal(s){
     if((start+d)%7===0){out+=line.replace(/\s+$/,'')+'\n';line=''}
   }
   if(line.trim())out+=line.replace(/\s+$/,'')+'\n';
-  return out+'共 '+days+' 天｜月首星期'+'一二三四五六日'[start];
+  return y+'-'+String(mo).padStart(2,'0')+' 月历｜共 '+days+' 天｜月首星期'+'一二三四五六日'[start]+'\n\n'+out.replace(/\n$/,'');
 }
 const ZODIAC_SIGNS=[[1,20,'水瓶座'],[2,19,'双鱼座'],[3,21,'白羊座'],[4,20,'金牛座'],[5,21,'双子座'],[6,21,'巨蟹座'],[7,23,'狮子座'],[8,23,'处女座'],[9,23,'天秤座'],[10,24,'天蝎座'],[11,23,'射手座'],[12,22,'摩羯座']];
 function zodiacInfo(s){
