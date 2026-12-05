@@ -5,7 +5,7 @@
 只做“实现抽取”，页面仍由 build_pages.py 生成。
 用法：python3 scripts/migrate_toolsets.py
 """
-import json, os, re
+import json, os, re, sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REG = os.path.join(HERE, "data", "registry")
@@ -14,7 +14,9 @@ TARGETS = ["jsonx", "jsonyaml", "json-codegen", "csv", "csvx",
            "regex", "diff", "codegen", "devref",
            "math", "unit", "engunit", "finance", "salary",
            "color", "health", "life", "travel",
-           "sec", "verify", "privacy", "date", "time", "netcalc", "agent"]
+           "sec", "verify", "privacy", "date", "time", "netcalc", "agent",
+           "image", "imageproc"]
+IMAGE_RUNTIME = {"imageproc"}
 UI_PATS = ["const $=", "const IMGMODE=", "function route(", "async function run(", "function run(", "document.querySelector"]
 
 
@@ -61,7 +63,8 @@ def main():
     tools = json.load(open(os.path.join(REG, "tools.json"), encoding="utf-8"))
     by_id = {t["id"]: t for t in toolsets}
     total = 0
-    for tid in TARGETS:
+    targets = sys.argv[1:] or TARGETS
+    for tid in targets:
         ts = by_id[tid]
         html = open(os.path.join(HERE, ts["legacy"]), encoding="utf-8", errors="replace").read()
         js = extract_script(html)
@@ -83,6 +86,8 @@ def main():
         for t in tools:
             if t["toolset"] == tid and t["status"] != "migrated":
                 t["status"] = "migrated"; n += 1
+            if t["toolset"] == tid and tid in IMAGE_RUNTIME:
+                t["runtime"] = "image"
         total += n
         print(f"{tid}: {n} tools, js {len(code)//1024}KB")
     json.dump(tools, open(os.path.join(REG, "tools.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生成缩略图 · 小凝 AI 工具集</title><meta name="description" content="最长边压到 1280px（不放大），输出 JPEG">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/tools/imageproc/thumb.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/tool-page.css">
+</head><body data-xn-ux data-xn-portal>
+<header class="top"><div class="wrap"><a class="brand" href="../../index.html">小凝 AI 工具集</a>
+<nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
+<main class="wrap">
+<div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/design/index.html">图像与设计</a> / <a href="../../tools/imageproc/index.html">图片处理（本地）</a> / 生成缩略图</div>
+<h1>生成缩略图</h1><p class="lead">最长边压到 1280px（不放大），输出 JPEG</p>
+<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+
+<section class="panel">
+  <label>选择图片（可多选；单张 ≤10MB，数据仅在本机处理）</label>
+  <div class="actions"><button id="pick" class="primary" type="button">选择图片</button><input type="file" id="file" accept="image/*" multiple hidden><span id="fname" class="msg"></span></div>
+  <div id="imgParams" class="img-params"></div>
+  <div class="actions"><button id="run" class="primary" type="button">运行</button><span id="msg" class="msg"></span></div>
+  <div id="results" class="img-results"></div>
+</section>
+<section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/imageproc/info.html">图片信息</a><a class="chip" href="../../tools/imageproc/jpeg.html">压缩为 JPEG</a><a class="chip" href="../../tools/imageproc/png.html">转换为 PNG</a><a class="chip" href="../../tools/imageproc/webp.html">转换为 WebP</a></div></section>
+<script src="../../assets/toolsets/imageproc.js"></script>
+<script src="../../assets/image-runtime.js"></script>
+<script>XN_IMAGE_TOOL.init({"key": "thumb", "params": {}});</script>
+</main>
+<footer class="wrap site-footer"><div class="author-block">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div><p class="muted">纯前端本地运行 · 数据不上传 · 免费使用</p></footer>
+</body></html>

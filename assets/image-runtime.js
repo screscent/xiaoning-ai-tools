@@ -1,0 +1,93 @@
+/* 小凝 AI 工具集 · 图像工具运行时（文件输入 + canvas 输出） */
+(function () {
+  var files = [];
+
+  function el(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c];
+    });
+  }
+
+  function readFile(f) {
+    return new Promise(function (res, rej) {
+      var r = new FileReader();
+      r.onload = function () { res({ name: f.name, src: String(r.result) }); };
+      r.onerror = function () { rej(new Error("读取失败：" + f.name)); };
+      r.readAsDataURL(f);
+    });
+  }
+
+  window.XN_IMAGE_TOOL = {
+    init: function (cfg) {
+      var pick = el("pick"), file = el("file"), run = el("run");
+      var msg = el("msg"), fname = el("fname"), results = el("results"), params = el("imgParams");
+      if (!pick || !file || !run || !msg || !results) return;
+      var paramInput = null;
+      if (cfg.params) {
+        var p = cfg.params;
+        var wrap = document.createElement("label");
+        wrap.className = "img-field";
+        var cap = document.createElement("span");
+        cap.textContent = p.label;
+        var input = document.createElement("input");
+        input.type = p.k === "p" ? "text" : "number";
+        input.value = p.default || "";
+        if (p.min != null) input.min = p.min;
+        if (p.max != null) input.max = p.max;
+        if (p.step) input.step = p.step;
+        input.id = "imgParam";
+        wrap.appendChild(cap); wrap.appendChild(input);
+        params.appendChild(wrap);
+        paramInput = input;
+      }
+      pick.addEventListener("click", function () { file.click(); });
+      file.addEventListener("change", function () {
+        var fs = [].slice.call(file.files || []);
+        if (!fs.length) return;
+        var big = fs.filter(function (f) { return f.size > 10485760; })[0];
+        if (big) { msg.textContent = "图片超过 10MB：" + big.name; return; }
+        Promise.all(fs.map(readFile)).then(function (list) {
+          files = list;
+          fname.textContent = list.length + " 张 · 首张 " + list[0].name;
+          msg.textContent = "";
+          results.innerHTML = "";
+        }).catch(function (e) { msg.textContent = e.message; });
+      });
+      run.addEventListener("click", function () {
+        var fn = (window.TOOLSET_GEN || {})[cfg.key];
+        if (!fn) { msg.textContent = "工具实现未加载"; return; }
+        if (!files.length) { msg.textContent = "请先选择图片"; return; }
+        msg.textContent = "处理中…";
+        results.innerHTML = "";
+        var param = paramInput ? paramInput.value : "";
+        var chain = Promise.resolve();
+        files.forEach(function (it) {
+          chain = chain.then(function () {
+            return Promise.resolve(fn({ src: it.src, param: param })).then(function (v) {
+              var card = document.createElement("div");
+              card.className = "img-card";
+              if (v && v.dataUrl) {
+                var base = (it.name.replace(/\.[^.]+$/, "") || "img");
+                var dn = base + "_" + v.name;
+                card.innerHTML = '<img src="' + v.dataUrl + '" alt="结果">' +
+                  '<p>' + esc(it.name) + " → " + esc(v.name) + "</p>" +
+                  '<a download="' + esc(dn) + '" href="' + v.dataUrl + '">下载</a>';
+              } else {
+                card.innerHTML = "<p>" + esc(it.name) + "</p><pre>" + esc(v) + "</pre>";
+              }
+              results.appendChild(card);
+            }).catch(function (e) {
+              var card = document.createElement("div");
+              card.className = "img-card";
+              card.innerHTML = "<p>" + esc(it.name) + "</p><pre>失败：" + esc(e.message) + "</pre>";
+              results.appendChild(card);
+            });
+          });
+        });
+        chain.then(function () { msg.textContent = "完成"; });
+      });
+    }
+  };
+})();

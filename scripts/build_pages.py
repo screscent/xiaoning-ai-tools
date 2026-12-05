@@ -171,13 +171,41 @@ def page_shell(title, desc, rel, body, canonical=""):
 </body></html>"""
 
 
+IMG_PARAMS = {
+    "jpeg": {"k": "q", "label": "质量（1~100）", "default": "80", "min": 1, "max": 100, "step": 5},
+    "quality": {"k": "q", "label": "质量（1~100）", "default": "80", "min": 1, "max": 100, "step": 5},
+    "resize": {"k": "w", "label": "目标宽度（px）", "default": "800", "min": 1, "max": 8000},
+    "square": {"k": "s", "label": "边长（px，留空取短边）", "default": "", "min": 1, "max": 8000},
+    "radius": {"k": "r", "label": "圆角半径（px）", "default": "12", "min": 0, "max": 1000},
+    "name": {"k": "p", "label": "文件名前缀", "default": "image"},
+}
+
+
 def build_tool_page(tool, toolset, cat, rel):
     related = [t for t in load("tools.json") if t["toolset"] == toolset["id"] and t["id"] != tool["id"]][:4]
     rel_html = "".join(f'<a class="chip" href="{rel}tools/{toolset["id"]}/{t["id"]}.html">{esc(t["name"])}</a>' for t in related if t["status"] == "migrated")
-    body = f"""
+    crumb = f"""
 <div class="crumb"><a href="{rel}index.html">首页</a> / <a href="{rel}c/{cat['id']}/index.html">{esc(cat['name'])}</a> / <a href="{rel}tools/{toolset['id']}/index.html">{esc(toolset['name'])}</a> / {esc(tool['name'])}</div>
 <h1>{esc(tool['name'])}</h1><p class="lead">{esc(tool['desc'])}</p>
 <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+"""
+    if tool.get("runtime") == "image":
+        cfg = IMG_PARAMS.get(tool["id"], {})
+        body = crumb + f"""
+<section class="panel">
+  <label>选择图片（可多选；单张 ≤10MB，数据仅在本机处理）</label>
+  <div class="actions"><button id="pick" class="primary" type="button">选择图片</button><input type="file" id="file" accept="image/*" multiple hidden><span id="fname" class="msg"></span></div>
+  <div id="imgParams" class="img-params"></div>
+  <div class="actions"><button id="run" class="primary" type="button">运行</button><span id="msg" class="msg"></span></div>
+  <div id="results" class="img-results"></div>
+</section>
+<section class="panel"><h2>相关工具</h2><div class="chips">{rel_html or '<span class="muted">暂无</span>'}</div></section>
+<script src="{rel}assets/toolsets/imageproc.js"></script>
+<script src="{rel}assets/image-runtime.js"></script>
+<script>XN_IMAGE_TOOL.init({json.dumps({'key': tool['id'], 'params': cfg}, ensure_ascii=False)});</script>
+"""
+        return page_shell(tool["name"] + " · 小凝 AI 工具集", tool["desc"], rel, body, f"tools/{toolset['id']}/{tool['id']}.html")
+    body = crumb + f"""
 <section class="panel">
   <label for="in">输入</label>
   <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
@@ -185,9 +213,9 @@ def build_tool_page(tool, toolset, cat, rel):
   <label for="out">结果</label><pre id="out"></pre>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips">{rel_html or '<span class="muted">暂无</span>'}</div></section>
+<script>window.TOOL_PAGE={json.dumps({'key': tool['id']}, ensure_ascii=False)};</script>
 <script src="{rel}assets/toolsets/{toolset['id']}.js"></script>
 <script src="{rel}assets/tool-runtime.js"></script>
-<script>window.TOOL_PAGE={json.dumps({'key': tool['id']}, ensure_ascii=False)};</script>
 """
     return page_shell(tool["name"] + " · 小凝 AI 工具集", tool["desc"], rel, body, f"tools/{toolset['id']}/{tool['id']}.html")
 
@@ -307,9 +335,11 @@ def build_sitemap(cats, toolsets, tools):
 
 def build_llms(cats, toolsets, tools):
     migrated = sum(1 for t in tools if t["status"] == "migrated")
+    pending = len(tools) - migrated
+    progress = f"全部 {migrated} 个已独立成页" if pending == 0 else f"{migrated} 个已独立成页，{pending} 个图像工具待 IA-R7"
     lines = ["# 小凝 AI 工具集", "",
              f"> 免费、纯前端、本地运行的在线工具库：{len(cats)} 个分类 / {len(toolsets)} 个工具集 / {len(tools)} 个工具"
-             f"（{migrated} 个已独立成页，{len(tools) - migrated} 个图像工具待 IA-R7）。",
+             f"（{progress}）。",
              "> 数据全部在浏览器本地处理，不上传服务器。",
              "> 人类作者：月牙寂（龚浩华）｜Agent 作者：月绡凝（小凝）", "",
              f"> 入口：{SITE_BASE} ｜ 搜索：{SITE_BASE}search.html ｜ 博客：{SITE_BASE}blog/", "",
