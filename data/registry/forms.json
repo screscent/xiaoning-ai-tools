@@ -10327,6 +10327,54 @@
           }
         }
       ]
+    },
+    "text::sort": {
+      "toolset": "text",
+      "fields": [
+        {
+          "id": "text",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "文本（每行独立处理）",
+          "default": "香蕉\n苹果\n橙子",
+          "placeholder": "粘贴多行文本，按中文拼音/字母升序排序"
+        }
+      ],
+      "compose": "{text}",
+      "example": "香蕉\n苹果\n橙子",
+      "submitLabel": "排序",
+      "hint": "粘贴文本，点击「排序」按中文拼音/字母升序排列，文本排序结果即时展示。",
+      "empty": "粘贴文本后点击「排序」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "中文排序",
+          "values": {
+            "text": "香蕉\n苹果\n橙子"
+          }
+        },
+        {
+          "label": "字母排序",
+          "values": {
+            "text": "banana\nApple\ncherry"
+          }
+        },
+        {
+          "label": "数字字符串",
+          "values": {
+            "text": "10\n2\n30"
+          }
+        },
+        {
+          "label": "混合中英",
+          "values": {
+            "text": "apple\n苹果\nbanana"
+          }
+        }
+      ]
     }
   }
 }

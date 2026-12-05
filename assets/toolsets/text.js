@@ -4,7 +4,7 @@ const TOOLS=[{"key": "trim", "name": "去首尾空白", "desc": "每行 trim", "
 function tTrim(s){const t=String(s);if(!t.trim())return '请输入要处理的文本';return t.split(/\r?\n/).map(x=>x.trim()).join('\n')}
 function tNoEmpty(s){const t=String(s);if(!t.trim())return '请输入要处理的文本';return t.split(/\r?\n/).filter(x=>x.trim()).join('\n')}
 function tDedupe(s){const t=String(s);if(!t.trim())return '请输入要处理的文本';const seen=new Set();return t.split(/\r?\n/).filter(x=>{if(seen.has(x))return false;seen.add(x);return true}).join('\n')}
-function tSort(s){return s.split(/\r?\n/).sort((a,b)=>a.localeCompare(b,'zh')).join('\n')}
+function tSort(s){const t=String(s);if(!t.trim())return '请输入要处理的文本';return t.split(/\r?\n/).sort((a,b)=>a.localeCompare(b,'zh')).join('\n')}
 function tLineNo(s){return s.split(/\r?\n/).map((x,i)=>`${i+1}. ${x}`).join('\n')}
 function tAffix(s){const lines=s.split(/\r?\n/);const [pre,suf]=(lines.shift()||'|').split('|');return lines.map(x=>pre+x+(suf||'')).join('\n')}
 function tUpper(s){return s.toUpperCase()}
