@@ -13051,6 +13051,44 @@
         }
       ]
     },
+    "grouphex": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "HEX 串（可含 0x 或空格/冒号/下划线）",
+          "default": "deadbeef",
+          "placeholder": "例如 deadbeef / 0x1234 5678 / FF:00:AA"
+        }
+      ],
+      "compose": "{value}",
+      "example": "deadbeef",
+      "submitLabel": "计算",
+      "hint": "粘贴 HEX 串（可含 0x 或空格/冒号/下划线），点击「计算」查看十六进制分组。",
+      "empty": "输入 HEX 串后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "deadbeef",
+          "values": { "value": "deadbeef" }
+        },
+        {
+          "label": "0x1234 5678",
+          "values": { "value": "0x1234 5678" }
+        },
+        {
+          "label": "奇数位",
+          "values": { "value": "abc" }
+        },
+        {
+          "label": "冒号分隔",
+          "values": { "value": "FF:00:AA" }
+        }
+      ]
+    },
     "clz": {
       "toolset": "base",
       "fields": [

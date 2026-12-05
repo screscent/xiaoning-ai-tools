@@ -7095,7 +7095,7 @@ function hexDump(s){
 }
 function groupHex(s){
   const h=String(s).trim().replace(/^0x/i,'').replace(/[\s:_-]/g,'').toLowerCase();
-  if(!/^[0-9a-f]+$/.test(h))return '参数：十六进制串（可含 0x 或分隔符）';
+  if(!/^[0-9a-f]+$/.test(h))return '参数无效：十六进制串（可含 0x 或分隔符）';
   const even=h.length%2?'0'+h:h;
   const pairs=even.match(/.{2}/g);
   return '分组 '+pairs.join(' ')+'\n共 '+pairs.length+' 字节';
