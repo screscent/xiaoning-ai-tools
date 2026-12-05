@@ -1621,9 +1621,11 @@ function depositTotal(s){
 }
 function saveGoal(s){
   const p=String(s).trim().split(/[\s,，]+/).map(Number);
-  if(p.length<3||p.some(x=>isNaN(x)))return '格式：目标金额,年化%,年数，如 100000,3,5';
+  if(p.length<3||p.some(x=>isNaN(x)))return '格式：100000,3,5（目标金额,年化%,年数）';
   const F=p[0],rate=p[1],y=p[2];
-  if(!(F>0&&y>0))return '目标金额与年数需 >0';
+  if(!(F>=1000&&F<=100000000))return '参数无效：目标金额需在 1000~1亿';
+  if(!(rate>=0&&rate<=30))return '参数无效：年化需在 0~30%';
+  if(!(y>=1&&y<=50)||!Number.isInteger(y))return '参数无效：年数需为 1~50 的整数';
   const r=rate/100/12,n=y*12;
   const factor=r===0?n:(Math.pow(1+r,n)-1)/r;
   const monthly=F/factor;

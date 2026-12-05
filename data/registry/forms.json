@@ -4760,6 +4760,83 @@
           }
         }
       ]
+    },
+    "goal": {
+      "toolset": "finance",
+      "fields": [
+        {
+          "id": "F",
+          "type": "number",
+          "label": "目标金额（元）",
+          "default": "100000",
+          "min": 1000,
+          "max": 100000000,
+          "step": 1000,
+          "placeholder": "例如 100000"
+        },
+        {
+          "id": "rate",
+          "type": "number",
+          "label": "年化（%）",
+          "default": "3",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "placeholder": "例如 3"
+        },
+        {
+          "id": "y",
+          "type": "number",
+          "label": "年数",
+          "default": "5",
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "placeholder": "例如 5"
+        }
+      ],
+      "compose": "{F},{rate},{y}",
+      "example": "100000,3,5",
+      "submitLabel": "计算",
+      "hint": "填写目标金额、年化与年数，点击计算储蓄目标每月需存。",
+      "empty": "填写目标金额、年化与年数后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "10万 3% 5年",
+          "values": {
+            "F": "100000",
+            "rate": "3",
+            "y": "5"
+          }
+        },
+        {
+          "label": "50万 4% 10年",
+          "values": {
+            "F": "500000",
+            "rate": "4",
+            "y": "10"
+          }
+        },
+        {
+          "label": "100万 5% 20年",
+          "values": {
+            "F": "1000000",
+            "rate": "5",
+            "y": "20"
+          }
+        },
+        {
+          "label": "5万 2.5% 3年",
+          "values": {
+            "F": "50000",
+            "rate": "2.5",
+            "y": "3"
+          }
+        }
+      ]
     }
   }
 }
