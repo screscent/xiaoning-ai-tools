@@ -3542,12 +3542,26 @@ function workdaysBetween(s){
   return '总天数 '+total+'\n工作日 '+(total-week)+'\n周末 '+week+'\n提示：未扣法定节假日'
 }
 function dateAddBatch(s){
-  const rows=s.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!rows.length)return '每行「日期,偏移天数」，如 2026-01-01,+30';
-  return rows.slice(0,200).map(line=>{
-    const m=line.match(/^(\d{4}-\d{2}-\d{2})\s*,\s*([+-]?\d+)$/);
-    if(!m)return line+' → (格式错误)';
-    const d=new Date(m[1]+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+Number(m[2]));
+  const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!rows.length)return '请输入日期清单（每行一个日期）和偏移天数';
+  const last=rows[rows.length-1];
+  if(/^#\s*$/.test(last))return '请输入偏移天数（整数，负=向前）';
+  let offset=null,dates=rows;
+  const head=last.match(/^#\s*([+-]?\d+)$/);
+  if(head){offset=Number(head[1]);dates=rows.slice(0,-1)}
+  if(offset!==null&&!dates.length)return '请输入日期清单（每行一个日期）';
+  return dates.slice(0,200).map(line=>{
+    let ds=line,n=offset;
+    if(n===null){
+      const m=line.match(/^(\d{4}-\d{2}-\d{2})\s*,\s*([+-]?\d+)$/);
+      if(!m)return line+' → 参数无效：应为「日期,天数」';
+      ds=m[1];n=Number(m[2])
+    }
+    const p=ds.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if(!p)return line+' → 参数无效：日期需为 YYYY-MM-DD';
+    const d=new Date(Date.UTC(+p[1],+p[2]-1,+p[3]));
+    if(isNaN(d.getTime())||d.getUTCFullYear()!==+p[1]||d.getUTCMonth()!==+p[2]-1||d.getUTCDate()!==+p[3])return line+' → 参数无效：日期无效';
+    d.setUTCDate(d.getUTCDate()+n);
     return line+' → '+d.toISOString().slice(0,10)+'（周'+'日一二三四五六'[d.getUTCDay()]+'）'
   }).join('\n')
 }
