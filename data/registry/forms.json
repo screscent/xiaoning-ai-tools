@@ -7944,6 +7944,61 @@
         }
       ]
     },
+    "date2ts": {
+      "toolset": "time",
+      "fields": [
+        {
+          "id": "date",
+          "type": "date",
+          "label": "日期",
+          "default": "2026-11-14"
+        },
+        {
+          "id": "time",
+          "type": "time",
+          "label": "时间（HH:mm）",
+          "default": "10:00"
+        }
+      ],
+      "compose": "{date} {time}",
+      "example": "2026-11-14 10:00",
+      "submitLabel": "转换",
+      "hint": "选择日期与时间，点击转换日期转时间戳结果。",
+      "empty": "选择日期与时间后点击「转换」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "2026-11-14 10:00",
+          "values": {
+            "date": "2026-11-14",
+            "time": "10:00"
+          }
+        },
+        {
+          "label": "2026-01-01 00:00",
+          "values": {
+            "date": "2026-01-01",
+            "time": "00:00"
+          }
+        },
+        {
+          "label": "2026-12-31 23:59",
+          "values": {
+            "date": "2026-12-31",
+            "time": "23:59"
+          }
+        },
+        {
+          "label": "2025-06-01 08:30",
+          "values": {
+            "date": "2025-06-01",
+            "time": "08:30"
+          }
+        }
+      ]
+    },
     "batchts": {
       "toolset": "date",
       "fields": [
