@@ -194,6 +194,7 @@ IMG_PARAMS = {
 
 def build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html):
     cfg = dict(form)
+    cfg.pop("toolset", None)
     cfg["key"] = tool["id"]
     kicker = f"{cat['name']} · {toolset['name']}"
     submit = form.get("submitLabel") or "运行"
@@ -247,6 +248,8 @@ def build_tool_page(tool, toolset, cat, rel):
     crumb = f'\n<div class="crumb"><a href="{rel}index.html">首页</a> / <a href="{rel}c/{cat["id"]}/index.html">{esc(cat["name"])}</a> / <a href="{rel}tools/{toolset["id"]}/index.html">{esc(toolset["name"])}</a> / {esc(tool["name"])}</div>\n'
     head = f"<h1>{esc(tool['name'])}</h1><p class=\"lead\">{esc(tool['desc'])}</p>\n<p class=\"author-line\">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>\n"
     form = FORM_SCHEMAS.get(tool["id"])
+    if form and form.get("toolset") and form["toolset"] != tool.get("toolset"):
+        form = None
     if form:
         body = build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html)
         return page_shell(tool["name"] + " · 小凝 AI 工具集", tool["desc"], rel, body, f"tools/{toolset['id']}/{tool['id']}.html")

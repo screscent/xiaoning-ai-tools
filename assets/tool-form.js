@@ -55,8 +55,10 @@
     function setResult(text) {
       var raw = String(text == null ? "" : text);
       var lines = raw.split(/\r?\n/);
-      var head = lines.shift() || "";
-      var rest = lines.join("\n").trim();
+      var idx = (cfg.result && cfg.result.primaryIndex) || 0;
+      if (idx < 0 || idx >= lines.length) idx = 0;
+      var head = lines[idx] || "";
+      var rest = lines.filter(function (_, i) { return i !== idx; }).join("\n").trim();
       card.className = "result-card is-success";
       card.innerHTML = '<p class="result-primary">' + esc(head) + "</p>" +
         (rest ? '<p class="result-details">' + esc(rest).replace(/\n/g, "<br>") + "</p>" : "");
@@ -70,11 +72,12 @@
       if (typeof fn !== "function") { setError("工具实现未加载：" + key); return; }
       var bad = null;
       cfg.fields.forEach(function (f) {
-        if (f.type !== "number") return;
+        if (f.type !== "number" && f.type !== "stepper") return;
         var el = inputs[f.id];
         if (!el) return;
         if (el.value !== "" && isNaN(Number(el.value))) bad = f.label + "需要填写数字";
         if (f.min != null && el.value !== "" && Number(el.value) < f.min) bad = f.label + "不能小于 " + f.min;
+        if (f.max != null && el.value !== "" && Number(el.value) > f.max) bad = f.label + "不能大于 " + f.max;
       });
       if (bad) { setError(bad); return; }
       var input = compose(cfg.compose, values());
@@ -101,6 +104,52 @@
       cap.textContent = f.label;
       wrap.appendChild(cap);
       var el;
+      if (f.type === "stepper") {
+        var sbox = document.createElement("div");
+        sbox.className = "stepper";
+        var minus = document.createElement("button");
+        minus.type = "button";
+        minus.className = "step-btn";
+        minus.textContent = "−";
+        minus.setAttribute("aria-label", "减少" + f.label);
+        var plus = document.createElement("button");
+        plus.type = "button";
+        plus.className = "step-btn";
+        plus.textContent = "+";
+        plus.setAttribute("aria-label", "增加" + f.label);
+        var num = document.createElement("input");
+        num.type = "number";
+        num.id = "ff_" + f.id;
+        num.name = f.id;
+        num.value = f.default != null ? f.default : "";
+        num.inputMode = "decimal";
+        if (f.min != null) num.min = f.min;
+        if (f.max != null) num.max = f.max;
+        if (f.step != null) num.step = f.step;
+        if (f.placeholder) num.placeholder = f.placeholder;
+        function stepOnce(dir) {
+          var cur = Number(num.value);
+          if (isNaN(cur)) cur = Number(f.default) || 0;
+          var st = Number(f.step) || 1;
+          var nv = cur + dir * st;
+          if (f.min != null) nv = Math.max(Number(f.min), nv);
+          if (f.max != null) nv = Math.min(Number(f.max), nv);
+          num.value = String(Math.round(nv * 100) / 100);
+          num.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        minus.addEventListener("click", function () { stepOnce(-1); });
+        plus.addEventListener("click", function () { stepOnce(1); });
+        sbox.appendChild(minus); sbox.appendChild(num); sbox.appendChild(plus);
+        wrap.appendChild(sbox);
+        inputs[f.id] = num;
+        root.appendChild(wrap);
+        num.addEventListener("input", updatePreview);
+        num.addEventListener("change", updatePreview);
+        num.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") { e.preventDefault(); submit(); }
+        });
+        return;
+      }
       if (f.type === "segment") {
         var box = document.createElement("div");
         box.className = "segment";

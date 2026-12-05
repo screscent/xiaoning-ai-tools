@@ -3,6 +3,7 @@
   "updated": "2026-12-05",
   "forms": {
     "ing": {
+      "toolset": "life",
       "fields": [
         {
           "id": "name",
@@ -84,6 +85,7 @@
       ]
     },
     "oven": {
+      "toolset": "life",
       "fields": [
         {
           "id": "n",
@@ -137,6 +139,55 @@
           "values": {
             "n": "160",
             "unit": "C"
+          }
+        }
+      ]
+    },
+    "water": {
+      "toolset": "life",
+      "fields": [
+        {
+          "id": "kg",
+          "type": "stepper",
+          "label": "体重（kg）",
+          "default": "60",
+          "min": 20,
+          "max": 250,
+          "step": 1,
+          "placeholder": "20–250"
+        }
+      ],
+      "compose": "{kg}",
+      "example": "60",
+      "submitLabel": "计算",
+      "hint": "调整体重（20–250 kg），点击计算得到每日建议饮水量、区间与杯数。",
+      "empty": "调整体重后点击「计算」查看建议饮水量",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "50 kg",
+          "values": {
+            "kg": "50"
+          }
+        },
+        {
+          "label": "60 kg",
+          "values": {
+            "kg": "60"
+          }
+        },
+        {
+          "label": "70 kg",
+          "values": {
+            "kg": "70"
+          }
+        },
+        {
+          "label": "80 kg",
+          "values": {
+            "kg": "80"
           }
         }
       ]
