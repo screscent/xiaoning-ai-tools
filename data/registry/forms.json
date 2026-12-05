@@ -8115,6 +8115,51 @@
           }
         }
       ]
+    },
+    "week": {
+      "toolset": "date",
+      "fields": [
+        {
+          "id": "weekDate",
+          "type": "date",
+          "label": "日期",
+          "default": "2026-11-14"
+        }
+      ],
+      "compose": "{weekDate}",
+      "example": "2026-11-14",
+      "submitLabel": "查询",
+      "hint": "填写日期，点击查询周与季度信息结果。",
+      "empty": "填写日期后点击「查询」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "2026-11-14 示例",
+          "values": {
+            "weekDate": "2026-11-14"
+          }
+        },
+        {
+          "label": "2026-01-01 年初",
+          "values": {
+            "weekDate": "2026-01-01"
+          }
+        },
+        {
+          "label": "2024-02-29 闰日",
+          "values": {
+            "weekDate": "2024-02-29"
+          }
+        },
+        {
+          "label": "2025-12-31 跨年周",
+          "values": {
+            "weekDate": "2025-12-31"
+          }
+        }
+      ]
     }
   }
 }

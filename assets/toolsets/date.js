@@ -3670,7 +3670,7 @@ function zodiacInfo(s){
 }
 function weekInfo(s){
   const m=String(s).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-  if(!m)return '格式：2026-11-14';
+  if(!m)return String(s).trim()?'格式：2026-11-14':'请输入日期（如 2026-11-14）';
   const d=new Date(+m[1],+m[2]-1,+m[3]);
   if(isNaN(d)||d.getMonth()!==+m[2]-1)return '日期无效';
   const day=(d.getDay()+6)%7;
@@ -3685,7 +3685,7 @@ function weekInfo(s){
   const p=n=>String(n).padStart(2,'0');
   const fmt=x=>x.getFullYear()+'-'+p(x.getMonth()+1)+'-'+p(x.getDate());
   const names=['周一','周二','周三','周四','周五','周六','周日'];
-  return 'ISO 周: '+d.getFullYear()+'-W'+p(week)+
+  return 'ISO 周: '+thu.getFullYear()+'-W'+p(week)+
     '\n本周: '+fmt(start)+' ~ '+fmt(end)+
     '\n星期: '+names[day]+
     '\n季度: Q'+(Math.floor(d.getMonth()/3)+1)+
