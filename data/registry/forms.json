@@ -12584,6 +12584,81 @@
         }
       ]
     },
+    "bitflip": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "n",
+          "type": "text",
+          "label": "数值（支持 0x/0b）",
+          "default": "0",
+          "placeholder": "例如 0 / 0xff / 0b1010"
+        },
+        {
+          "id": "bit",
+          "type": "number",
+          "label": "位号（0~31）",
+          "default": "3",
+          "min": 0,
+          "max": 31,
+          "step": 1,
+          "placeholder": "例如 3"
+        },
+        {
+          "id": "act",
+          "type": "select",
+          "label": "操作",
+          "default": "set",
+          "options": [
+            { "value": "set", "label": "置位（set）" },
+            { "value": "clear", "label": "清位（clear）" },
+            { "value": "toggle", "label": "翻转（toggle）" }
+          ]
+        }
+      ],
+      "compose": "{n} {bit} {act}",
+      "example": "0 3 set",
+      "submitLabel": "执行",
+      "hint": "输入数值与位号（0~31），选择置位/清位/翻转，点击「执行」查看位操作结果。",
+      "empty": "输入数值与位号、选择操作后点击「执行」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "置位",
+          "values": {
+            "n": "0",
+            "bit": "3",
+            "act": "set"
+          }
+        },
+        {
+          "label": "清位",
+          "values": {
+            "n": "0xff",
+            "bit": "0",
+            "act": "clear"
+          }
+        },
+        {
+          "label": "翻转",
+          "values": {
+            "n": "0x0f",
+            "bit": "3",
+            "act": "toggle"
+          }
+        },
+        {
+          "label": "二进制翻转",
+          "values": {
+            "n": "0b1010",
+            "bit": "1",
+            "act": "toggle"
+          }
+        }
+      ]
+    },
     "bitfield": {
       "toolset": "base",
       "fields": [

@@ -7149,13 +7149,13 @@ function bitSet(s){
 function bitFlip(s){
   const p=String(s).trim().split(/[\s,，]+/);
   const n=intOf(p[0]),b=Number(p[1]),act=(p[2]||'set').toLowerCase();
-  if(!Number.isInteger(n)||!(b>=0&&b<=31))return '参数：数值, 位号(0~31), set|clear|toggle';
+  if(!Number.isInteger(n)||!(b>=0&&b<=31))return '参数无效：数值, 位号(0~31), set|clear|toggle';
   const before=n>>>0;
   let after;
   if(act==='set'||act==='置位')after=(before|(1<<b))>>>0;
   else if(act==='clear'||act==='清位')after=(before&~(1<<b))>>>0;
   else if(act==='toggle'||act==='翻转')after=(before^(1<<b))>>>0;
-  else return '操作只支持 set / clear / toggle';
+  else return '参数无效：操作只支持 set / clear / toggle';
   return '位号 '+b+'｜'+act+'\n原值 0x'+before.toString(16).toUpperCase()+'（'+before+'）\n结果 0x'+after.toString(16).toUpperCase()+'（'+after+'）\n二进制 '+after.toString(2).padStart(32,'0');
 }
 function bitInsert(s){
