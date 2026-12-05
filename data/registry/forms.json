@@ -5273,6 +5273,95 @@
           }
         }
       ]
+    },
+    "mass": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值",
+          "default": "1",
+          "min": 0,
+          "max": 1000000000000,
+          "step": 0.1,
+          "placeholder": "例如 1"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "单位",
+          "default": "kg",
+          "options": [
+            {
+              "value": "mg",
+              "label": "毫克（mg）"
+            },
+            {
+              "value": "g",
+              "label": "克（g）"
+            },
+            {
+              "value": "kg",
+              "label": "千克（kg）"
+            },
+            {
+              "value": "t",
+              "label": "吨（t）"
+            },
+            {
+              "value": "oz",
+              "label": "盎司（oz）"
+            },
+            {
+              "value": "lb",
+              "label": "磅（lb）"
+            },
+            {
+              "value": "jin",
+              "label": "斤（jin）"
+            }
+          ]
+        }
+      ],
+      "compose": "{value} {unit}",
+      "example": "1 kg",
+      "submitLabel": "计算",
+      "hint": "选择单位并填写数值，点击计算重量单位的互转结果。",
+      "empty": "选择单位并填写数值后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "1 千克",
+          "values": {
+            "value": "1",
+            "unit": "kg"
+          }
+        },
+        {
+          "label": "1 磅",
+          "values": {
+            "value": "1",
+            "unit": "lb"
+          }
+        },
+        {
+          "label": "500 克",
+          "values": {
+            "value": "500",
+            "unit": "g"
+          }
+        },
+        {
+          "label": "1 吨",
+          "values": {
+            "value": "1",
+            "unit": "t"
+          }
+        }
+      ]
     }
   }
 }
