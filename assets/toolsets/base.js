@@ -1514,7 +1514,7 @@ function chmodCalc(s){
 }
 function endianSwap(s){
   const hex=String(s).trim().replace(/^0x/i,'').replace(/[\s_]/g,'').toLowerCase();
-  if(!/^[0-9a-f]+$/.test(hex)||hex.length%2)return '输入偶数位十六进制，如 12345678';
+  if(!/^[0-9a-f]+$/.test(hex)||hex.length%2)return '请输入偶数位十六进制，如 12345678';
   const bytes=hex.match(/.{2}/g),rev=bytes.slice().reverse();
   return '原始: 0x'+hex+'\n高字节在前: '+bytes.join(' ')+'\n低字节在前: '+rev.join(' ')+'\n反转后: 0x'+rev.join('')+'\n字节数 '+bytes.length;
 }

@@ -12584,6 +12584,44 @@
         }
       ]
     },
+    "endian": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "十六进制（偶数位，可带 0x）",
+          "default": "12345678",
+          "placeholder": "例如 12345678 / 0xa1b2"
+        }
+      ],
+      "compose": "{value}",
+      "example": "12345678",
+      "submitLabel": "翻转",
+      "hint": "输入偶数位十六进制（可带 0x），点击「翻转」查看字节序转换结果。",
+      "empty": "输入偶数位十六进制后点击「翻转」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "四字节",
+          "values": { "value": "12345678" }
+        },
+        {
+          "label": "两字节",
+          "values": { "value": "0xa1b2" }
+        },
+        {
+          "label": "单字节",
+          "values": { "value": "ff" }
+        },
+        {
+          "label": "奇数位错误",
+          "values": { "value": "123" }
+        }
+      ]
+    },
     "datasize": {
       "toolset": "base",
       "fields": [
