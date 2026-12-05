@@ -12584,6 +12584,52 @@
         }
       ]
     },
+    "datasize": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "v",
+          "type": "number",
+          "label": "数值",
+          "default": "1",
+          "step": "any",
+          "placeholder": "例如 1"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "单位",
+          "default": "MB",
+          "options": ["bit", "B", "KB", "MB", "GB", "TB", "KiB", "MiB", "GiB", "TiB"]
+        }
+      ],
+      "compose": "{v} {unit}",
+      "example": "1 MB",
+      "submitLabel": "换算",
+      "hint": "输入数值并选择单位，点击「换算」查看数据体积换算结果。",
+      "empty": "输入数值并选择单位后点击「换算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "1 MB",
+          "values": { "v": "1", "unit": "MB" }
+        },
+        {
+          "label": "1 GiB",
+          "values": { "v": "1", "unit": "GiB" }
+        },
+        {
+          "label": "500 MB",
+          "values": { "v": "500", "unit": "MB" }
+        },
+        {
+          "label": "8 bit",
+          "values": { "v": "8", "unit": "bit" }
+        }
+      ]
+    },
     "crc8": {
       "toolset": "base",
       "fields": [

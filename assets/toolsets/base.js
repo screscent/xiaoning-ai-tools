@@ -7255,7 +7255,7 @@ const DS_UNITS={bit:1,B:8,KB:8e3,MB:8e6,GB:8e9,TB:8e12,KiB:8192,MiB:8192*1024,Gi
 function dataSize(s){
   const p=String(s).trim().split(/[\s,，]+/);
   const v=Number(p[0]),u=p[1]||'MB';
-  if(!isFinite(v)||!DS_UNITS[u])return '参数：数值, 单位（bit/B/KB/MB/GB/TB/KiB/MiB/GiB/TiB）';
+  if(!isFinite(v)||!DS_UNITS[u])return '参数无效：数值, 单位（bit/B/KB/MB/GB/TB/KiB/MiB/GiB/TiB）';
   const bits=v*DS_UNITS[u];
   const r3=x=>Number(x.toFixed(3)).toString();
   return '输入 '+v+' '+u+'\n'+[
