@@ -12584,6 +12584,52 @@
         }
       ]
     },
+    "all": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "数值（支持 0x / 0b / 0o 前缀）",
+          "default": "255",
+          "placeholder": "例如 255 / 0xff / 0b1111 / 0o377"
+        }
+      ],
+      "compose": "{value}",
+      "example": "255",
+      "submitLabel": "转换",
+      "hint": "输入十进制或带 0x/0b/0o 前缀的数值，点击「转换」查看多进制视图结果。",
+      "empty": "输入一个数值后点击「转换」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "十进制",
+          "values": {
+            "value": "255"
+          }
+        },
+        {
+          "label": "十六进制",
+          "values": {
+            "value": "0xff"
+          }
+        },
+        {
+          "label": "二进制",
+          "values": {
+            "value": "0b1111"
+          }
+        },
+        {
+          "label": "八进制",
+          "values": {
+            "value": "0o377"
+          }
+        }
+      ]
+    },
     "conv": {
       "toolset": "base",
       "fields": [
