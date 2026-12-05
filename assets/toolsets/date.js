@@ -3597,11 +3597,11 @@ function cronSet(expr,lo,hi){
 }
 function cronNext(s){
   const t=String(s).trim();
-  if(!t)return '输入 5 段 cron：分 时 日 月 周';
+  if(!t)return '请输入 5 段 cron：分 时 日 月 周';
   const f=t.split(/\s+/);
-  if(f.length!==5)return '需要 5 段：分 时 日 月 周';
+  if(f.length!==5)return '参数无效：需要 5 段（分 时 日 月 周）';
   const mi=cronSet(f[0],0,59),ho=cronSet(f[1],0,23),da=cronSet(f[2],1,31),mo=cronSet(f[3],1,12),wd=cronSet(f[4],0,6);
-  if(!mi||!ho||!da||!mo||!wd)return '字段非法：分0-59 时0-23 日1-31 月1-12 周0-6';
+  if(!mi||!ho||!da||!mo||!wd)return '参数无效：字段非法（分0-59 时0-23 日1-31 月1-12 周0-6）';
   const d=new Date();d.setSeconds(0,0);d.setMinutes(d.getMinutes()+1);
   const res=[];let guard=0;
   while(res.length<5&&guard<200000){

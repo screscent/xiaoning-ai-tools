@@ -8023,6 +8023,52 @@
           }
         }
       ]
+    },
+    "cron": {
+      "toolset": "date",
+      "fields": [
+        {
+          "id": "expr",
+          "type": "text",
+          "label": "cron 表达式（分 时 日 月 周）",
+          "default": "*/15 9-18 * * 1-5",
+          "placeholder": "例如 */15 9-18 * * 1-5"
+        }
+      ],
+      "compose": "{expr}",
+      "example": "*/15 9-18 * * 1-5",
+      "submitLabel": "解析",
+      "hint": "填写 cron 表达式，点击解析 cron 表达式解析结果。",
+      "empty": "填写 cron 表达式后点击「解析」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "工作日每15分钟",
+          "values": {
+            "expr": "*/15 9-18 * * 1-5"
+          }
+        },
+        {
+          "label": "每小时整点",
+          "values": {
+            "expr": "0 * * * *"
+          }
+        },
+        {
+          "label": "每天9点",
+          "values": {
+            "expr": "0 9 * * *"
+          }
+        },
+        {
+          "label": "每周一9点",
+          "values": {
+            "expr": "0 9 * * 1"
+          }
+        }
+      ]
     }
   }
 }
