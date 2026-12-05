@@ -673,6 +673,51 @@
           }
         }
       ]
+    },
+    "sleep": {
+      "toolset": "life",
+      "fields": [
+        {
+          "id": "wake",
+          "type": "time",
+          "label": "起床时间",
+          "default": "07:00"
+        }
+      ],
+      "compose": "{wake}",
+      "example": "07:00",
+      "submitLabel": "倒推",
+      "hint": "选择起床时间，点击倒推得到 6/5/4/3 个睡眠周期对应的建议入睡时间。",
+      "empty": "选择起床时间后点击「倒推」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "07:00",
+          "values": {
+            "wake": "07:00"
+          }
+        },
+        {
+          "label": "06:30",
+          "values": {
+            "wake": "06:30"
+          }
+        },
+        {
+          "label": "08:00",
+          "values": {
+            "wake": "08:00"
+          }
+        },
+        {
+          "label": "09:00",
+          "values": {
+            "wake": "09:00"
+          }
+        }
+      ]
     }
   }
 }
