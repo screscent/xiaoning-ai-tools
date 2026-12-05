@@ -4448,7 +4448,7 @@ function paintCalc(s){
   const p=String(s).split(/[,，\s]+/).map(Number).filter(x=>!isNaN(x));
   if(p.length<3)return '格式：长m,宽m,高m[,遍数=2]，如 5,4,3,2';
   const L=p[0], W=p[1], H=p[2], coats=p[3]||2;
-  if(!(L>0&&W>0&&H>0))return '尺寸需大于 0';
+  if(!(L>0&&W>0&&H>0))return '参数无效：尺寸需大于 0';
   const wall=2*(L+W)*H, ceil=L*W, area=wall+ceil;
   const liters=area*coats/10;
   return '墙面 '+wall.toFixed(1)+' ㎡｜顶面 '+ceil.toFixed(1)+' ㎡\n总涂刷面积 '+area.toFixed(1)+
