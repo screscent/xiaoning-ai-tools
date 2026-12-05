@@ -9,19 +9,47 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/finance/index.html">财务与职场</a> / <a href="../../tools/finance/index.html">贷款与理财计算</a> / NPV 净现值</div>
-<h1>NPV 净现值</h1><p class="lead">折现率与逐行现金流 → 净现值与可行性</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">财务与职场 · 贷款与理财计算</div>
+  <h1>NPV 净现值</h1>
+  <p class="lead">折现率与逐行现金流 → 净现值与可行性</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="npv">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写折现率（0.1=10%）与每期现金流，点击计算按折现率计算的净现值。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">计算</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">填写折现率与每期现金流后点击「计算」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/finance/pmt.html">等额本息月供</a><a class="chip" href="../../tools/finance/principal.html">等额本金月供</a><a class="chip" href="../../tools/finance/compound.html">复利终值</a><a class="chip" href="../../tools/finance/sip.html">定投终值</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：0.1
+-1000
+500
+600。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "npv"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "rate", "type": "number", "label": "折现率（小数，0.1=10%）", "default": "0.1", "min": 0, "max": 1, "step": 0.01, "placeholder": "例如 0.1"}, {"id": "cf", "type": "text", "multiline": true, "rows": 6, "label": "现金流（每行一期，首期为负支出）", "default": "-1000\n500\n600", "placeholder": "每行一期，如 -1000"}], "compose": "{rate}\n{cf}", "example": "0.1\n-1000\n500\n600", "submitLabel": "计算", "hint": "填写折现率（0.1=10%）与每期现金流，点击计算按折现率计算的净现值。", "empty": "填写折现率与每期现金流后点击「计算」", "result": {"primaryIndex": 2}, "presets": [{"label": "10% | -1000/500/600", "values": {"rate": "0.1", "cf": "-1000\n500\n600"}}, {"label": "8% | -1万/3000/4000/5000", "values": {"rate": "0.08", "cf": "-10000\n3000\n4000\n5000"}}, {"label": "5% | -5万/1.2万×5", "values": {"rate": "0.05", "cf": "-50000\n12000\n12000\n12000\n12000\n12000"}}, {"label": "12% | -2万/5000/6000/7000/8000", "values": {"rate": "0.12", "cf": "-20000\n5000\n6000\n7000\n8000"}}], "key": "npv"};</script>
 <script src="../../assets/toolsets/finance.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

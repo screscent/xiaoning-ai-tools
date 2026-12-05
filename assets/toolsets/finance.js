@@ -1572,8 +1572,11 @@ function npvCalc(s){
   const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
   const rate=Number(lines[0]);
   if(!isFinite(rate))return '首行写折现率（如 0.1），其后每行一个现金流';
-  const cf=lines.slice(1).map(Number).filter(x=>isFinite(x));
-  if(!cf.length)return '折现率后每行一个现金流';
+  if(!(rate>=0&&rate<=1))return '参数无效：折现率需在 0~1（0.1=10%）';
+  const raw=lines.slice(1);
+  if(raw.some(x=>!/^-?\d+(\.\d+)?$/.test(x)))return '参数无效：现金流每行需为数字';
+  const cf=raw.map(Number);
+  if(cf.length<2||cf.length>60)return '参数无效：现金流需为 2~60 期';
   const npv=cf.reduce((a,v,i)=>a+v/Math.pow(1+rate,i),0);
   return '折现率 '+(rate*100).toFixed(2)+'%\n期数 '+cf.length+'\nNPV = '+npv.toFixed(2)+
     '\n'+(npv>=0?'项目可行（NPV ≥ 0）':'项目不可行（NPV < 0）');
