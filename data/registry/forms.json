@@ -11404,6 +11404,63 @@
           }
         }
       ]
+    },
+    "pct": {
+      "toolset": "num",
+      "fields": [
+        {
+          "id": "a",
+          "type": "number",
+          "label": "a（部分）",
+          "default": "25",
+          "placeholder": "例如 25"
+        },
+        {
+          "id": "b",
+          "type": "number",
+          "label": "b（总量）",
+          "default": "200",
+          "placeholder": "例如 200"
+        }
+      ],
+      "compose": "{a}/{b}",
+      "example": "25/200",
+      "submitLabel": "计算",
+      "hint": "输入部分与总量，点击「计算」得到百分比，百分比计算结果即时展示。",
+      "empty": "输入 a 与 b 后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "25/200",
+          "values": {
+            "a": "25",
+            "b": "200"
+          }
+        },
+        {
+          "label": "1/3",
+          "values": {
+            "a": "1",
+            "b": "3"
+          }
+        },
+        {
+          "label": "45/60",
+          "values": {
+            "a": "45",
+            "b": "60"
+          }
+        },
+        {
+          "label": "0/100",
+          "values": {
+            "a": "0",
+            "b": "100"
+          }
+        }
+      ]
     }
   }
 }
