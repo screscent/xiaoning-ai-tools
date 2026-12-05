@@ -7225,6 +7225,66 @@
           }
         }
       ]
+    },
+    "timecode": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "fps",
+          "type": "number",
+          "label": "帧率(fps)",
+          "default": "25",
+          "min": 1,
+          "max": 240,
+          "step": 1,
+          "placeholder": "例如 25"
+        },
+        {
+          "id": "tc",
+          "type": "text",
+          "label": "时间码(时:分:秒:帧)",
+          "default": "00:01:30:12",
+          "placeholder": "例如 00:01:30:12"
+        }
+      ],
+      "compose": "{fps},{tc}",
+      "example": "25,00:01:30:12",
+      "submitLabel": "换算",
+      "hint": "填写帧率与时间码，点击换算时间码换算结果。",
+      "empty": "填写帧率与时间码后点击「换算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "25fps 1分30秒",
+          "values": {
+            "fps": "25",
+            "tc": "00:01:30:12"
+          }
+        },
+        {
+          "label": "24fps 10秒",
+          "values": {
+            "fps": "24",
+            "tc": "00:00:10:00"
+          }
+        },
+        {
+          "label": "30fps 1.5秒",
+          "values": {
+            "fps": "30",
+            "tc": "00:00:01:15"
+          }
+        },
+        {
+          "label": "60fps 60秒",
+          "values": {
+            "fps": "60",
+            "tc": "00:01:00:00"
+          }
+        }
+      ]
     }
   }
 }

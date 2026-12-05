@@ -5447,11 +5447,16 @@ function unitWind(s){
   return '风速 '+v+' m/s\n蒲福风级 '+hit[1]+'（'+hit[2]+'）\n（按 0–12 级风速区间）';
 }
 function unitTimecode(s){
-  const i=String(s).indexOf(','); if(i<0)return '输入：帧率,时:分:秒:帧（如 25,00:01:30:12）';
-  const fps=Number(String(s).slice(0,i).trim());
-  const m=String(s).slice(i+1).trim().match(/^(\d+):(\d+):(\d+):(\d+)$/);
+  const raw=String(s).trim(), i=raw.indexOf(',');
+  if(i<0)return '请输入 帧率,时:分:秒:帧（如 25,00:01:30:12）';
+  const fps=Number(raw.slice(0,i).trim());
+  const m=raw.slice(i+1).trim().match(/^(\d+):(\d+):(\d+):(\d+)$/);
   if(!m||isNaN(fps))return '格式：帧率,时:分:秒:帧（如 25,00:01:30:12）';
-  const total=(((+m[1])*3600+(+m[2])*60+(+m[3]))*fps)+(+m[4]);
+  const hh=+m[1],mm=+m[2],ss=+m[3],ff=+m[4];
+  if(!(fps>=1&&fps<=240))return '参数无效：帧率需在 1~240 fps 之间';
+  if(ff>=fps)return '参数无效：帧数需小于帧率';
+  if(mm>=60||ss>=60)return '参数无效：分和秒需小于 60';
+  const total=((hh*3600+mm*60+ss)*fps)+ff;
   return '时间码 '+m[0]+' @ '+fps+' fps\n总帧数 '+total+'\n总秒数 '+(total/fps).toFixed(3)+' 秒';
 }
 function unitPaperWeight(s){
