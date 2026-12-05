@@ -12331,6 +12331,74 @@
           }
         }
       ]
+    },
+    "seqsum": {
+      "toolset": "num",
+      "fields": [
+        {
+          "id": "a1",
+          "type": "number",
+          "label": "首项",
+          "default": "2",
+          "placeholder": "例如 2"
+        },
+        {
+          "id": "d",
+          "type": "number",
+          "label": "公差",
+          "default": "3",
+          "placeholder": "例如 3"
+        },
+        {
+          "id": "n",
+          "type": "number",
+          "label": "项数（1-100000）",
+          "default": "10",
+          "placeholder": "例如 10"
+        }
+      ],
+      "compose": "{a1},{d},{n}",
+      "example": "2,3,10",
+      "submitLabel": "计算",
+      "hint": "输入首项、公差与项数，点击「计算」得到等差数列计算结果。",
+      "empty": "输入首项、公差与项数后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "常规",
+          "values": {
+            "a1": "2",
+            "d": "3",
+            "n": "10"
+          }
+        },
+        {
+          "label": "大项数",
+          "values": {
+            "a1": "1",
+            "d": "1",
+            "n": "100"
+          }
+        },
+        {
+          "label": "负公差",
+          "values": {
+            "a1": "10",
+            "d": "-2",
+            "n": "5"
+          }
+        },
+        {
+          "label": "零首项",
+          "values": {
+            "a1": "0",
+            "d": "5",
+            "n": "3"
+          }
+        }
+      ]
     }
   }
 }
