@@ -10375,6 +10375,54 @@
           }
         }
       ]
+    },
+    "text::lineno": {
+      "toolset": "text",
+      "fields": [
+        {
+          "id": "text",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "文本（每行独立处理）",
+          "default": "苹果\n香蕉\n橙子",
+          "placeholder": "粘贴多行文本，为每行前添加序号"
+        }
+      ],
+      "compose": "{text}",
+      "example": "苹果\n香蕉\n橙子",
+      "submitLabel": "加行号",
+      "hint": "粘贴文本，点击「加行号」为每行前添加序号，文本加行号结果即时展示。",
+      "empty": "粘贴文本后点击「加行号」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "三行编号",
+          "values": {
+            "text": "苹果\n香蕉\n橙子"
+          }
+        },
+        {
+          "label": "含空行",
+          "values": {
+            "text": "a\n\nb"
+          }
+        },
+        {
+          "label": "单行",
+          "values": {
+            "text": "hello"
+          }
+        },
+        {
+          "label": "十行编号",
+          "values": {
+            "text": "行1\n行2\n行3\n行4\n行5\n行6\n行7\n行8\n行9\n行10"
+          }
+        }
+      ]
     }
   }
 }
