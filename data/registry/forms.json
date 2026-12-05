@@ -13384,6 +13384,44 @@
         }
       ]
     },
+    "twos": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "十六进制位模式（1~16 位，可带 0x/空格）",
+          "default": "ffffffff",
+          "placeholder": "例如 ffffffff / 7fffffff / 80 / 8000"
+        }
+      ],
+      "compose": "{value}",
+      "example": "ffffffff",
+      "submitLabel": "计算",
+      "hint": "输入十六进制位模式，点击「计算」查看位宽、无符号与有符号补码。",
+      "empty": "输入十六进制后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "ffffffff",
+          "values": { "value": "ffffffff" }
+        },
+        {
+          "label": "7fffffff",
+          "values": { "value": "7fffffff" }
+        },
+        {
+          "label": "80",
+          "values": { "value": "80" }
+        },
+        {
+          "label": "8000",
+          "values": { "value": "8000" }
+        }
+      ]
+    },
     "clz": {
       "toolset": "base",
       "fields": [

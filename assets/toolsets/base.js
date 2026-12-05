@@ -1532,7 +1532,7 @@ function endianSwap(s){
 }
 function twosComp(s){
   const t=String(s).trim().replace(/^0x/i,'').replace(/[\s_]/g,'');
-  if(!/^[0-9a-fA-F]{1,16}$/.test(t))return '输入 1~16 位十六进制，如 ffffffff';
+  if(!/^[0-9a-fA-F]{1,16}$/.test(t))return '请输入 1~16 位十六进制，如 ffffffff';
   const bits=t.length*4,u=BigInt('0x'+t);
   const signed=u>=(1n<<BigInt(bits-1))?u-(1n<<BigInt(bits)):u;
   const bin=u.toString(2).padStart(bits,'0').replace(/(.{4})(?=.)/g,'$1 ');
