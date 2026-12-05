@@ -4320,9 +4320,9 @@ function lifeFood(s){
 function lifeSleep(s){
   const t=String(s).trim();
   const m=t.match(/^(\d{1,2}):(\d{2})$/);
-  if(!m)return '输入起床时间 HH:MM，如 07:00';
+  if(!m)return '格式：起床时间 HH:MM，如 07:00';
   const h=+m[1],mi=+m[2];
-  if(h>23||mi>59)return '时间无效';
+  if(h>23||mi>59)return '参数无效：时间无效';
   const fmt=total=>{const mins=((total%1440)+1440)%1440;const hh=Math.floor(mins/60),mm=mins%60;return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')};
   const wake=h*60+mi;
   const rows=[];

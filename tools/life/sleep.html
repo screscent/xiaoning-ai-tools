@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="sleep">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选择起床时间，点击倒推得到 6/5/4/3 个睡眠周期对应的建议入睡时间。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选择起床时间，点击「倒推」得到 6/5/4/3 个睡眠周期对应的建议入睡时间；主值显示 6 个周期建议。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -42,7 +42,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "sleep"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "wake", "type": "time", "label": "起床时间", "default": "07:00"}], "compose": "{wake}", "example": "07:00", "submitLabel": "倒推", "hint": "选择起床时间，点击倒推得到 6/5/4/3 个睡眠周期对应的建议入睡时间。", "empty": "选择起床时间后点击「倒推」", "result": {"primaryIndex": 1}, "presets": [{"label": "07:00", "values": {"wake": "07:00"}}, {"label": "06:30", "values": {"wake": "06:30"}}, {"label": "08:00", "values": {"wake": "08:00"}}, {"label": "09:00", "values": {"wake": "09:00"}}], "key": "sleep"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "wake", "type": "time", "label": "起床时间", "default": "07:00"}], "compose": "{wake}", "example": "07:00", "submitLabel": "倒推", "hint": "选择起床时间，点击「倒推」得到 6/5/4/3 个睡眠周期对应的建议入睡时间；主值显示 6 个周期建议。", "empty": "选择起床时间后点击「倒推」", "result": {"primaryIndex": 1}, "presets": [{"label": "07:00 起床", "values": {"wake": "07:00"}}, {"label": "06:30 起床", "values": {"wake": "06:30"}}, {"label": "08:00 起床", "values": {"wake": "08:00"}}, {"label": "09:00 起床", "values": {"wake": "09:00"}}], "key": "sleep"};</script>
 <script src="../../assets/toolsets/life.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
