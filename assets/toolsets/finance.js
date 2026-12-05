@@ -1610,9 +1610,11 @@ function rentalYield(s){
 }
 function depositTotal(s){
   const p=String(s).trim().split(/[\s,，]+/).map(Number);
-  if(p.length<3||p.some(x=>isNaN(x)))return '格式：本金,年利率%,年数，如 100000,2.1,3';
+  if(p.length<3||p.some(x=>isNaN(x)))return '格式：100000,2.1,3（本金,年利率%,年数）';
   const P=p[0],rate=p[1],y=p[2];
-  if(!(P>0))return '本金需 >0';
+  if(!(P>=1000&&P<=100000000))return '参数无效：本金需在 1000~1亿';
+  if(!(rate>=0&&rate<=15))return '参数无效：年利率需在 0~15%';
+  if(!(y>=1&&y<=50)||!Number.isInteger(y))return '参数无效：年数需为 1~50 的整数';
   const r=rate/100,interest=P*r*y;
   return '本金 '+P+' 元｜年利率 '+rate+'%｜'+y+' 年\n单利利息 '+interest.toFixed(2)+' 元\n到期本息 '+(P+interest).toFixed(2)+
     ' 元\n按年复利：'+(P*Math.pow(1+r,y)-P).toFixed(2)+' 元利息｜本息 '+(P*Math.pow(1+r,y)).toFixed(2)+' 元';
