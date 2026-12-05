@@ -8610,6 +8610,117 @@
         }
       ]
     },
+    "time::monthdays": {
+      "toolset": "time",
+      "fields": [
+        {
+          "id": "year",
+          "type": "select",
+          "label": "年份",
+          "default": "2026",
+          "options": [
+            "2025",
+            "2026",
+            "2027",
+            "2028"
+          ]
+        },
+        {
+          "id": "month",
+          "type": "select",
+          "label": "月份",
+          "default": "01",
+          "options": [
+            {
+              "value": "01",
+              "label": "1 月"
+            },
+            {
+              "value": "02",
+              "label": "2 月"
+            },
+            {
+              "value": "03",
+              "label": "3 月"
+            },
+            {
+              "value": "04",
+              "label": "4 月"
+            },
+            {
+              "value": "05",
+              "label": "5 月"
+            },
+            {
+              "value": "06",
+              "label": "6 月"
+            },
+            {
+              "value": "07",
+              "label": "7 月"
+            },
+            {
+              "value": "08",
+              "label": "8 月"
+            },
+            {
+              "value": "09",
+              "label": "9 月"
+            },
+            {
+              "value": "10",
+              "label": "10 月"
+            },
+            {
+              "value": "11",
+              "label": "11 月"
+            },
+            {
+              "value": "12",
+              "label": "12 月"
+            }
+          ]
+        }
+      ],
+      "compose": "{year}-{month}",
+      "example": "2026-01",
+      "submitLabel": "查询",
+      "hint": "选择年份与月份，点击查询月度天数结果。",
+      "empty": "选择年份与月份后点击「查询」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "2026-01",
+          "values": {
+            "year": "2026",
+            "month": "01"
+          }
+        },
+        {
+          "label": "2026-02",
+          "values": {
+            "year": "2026",
+            "month": "02"
+          }
+        },
+        {
+          "label": "2028-02 闰月",
+          "values": {
+            "year": "2028",
+            "month": "02"
+          }
+        },
+        {
+          "label": "2026-11",
+          "values": {
+            "year": "2026",
+            "month": "11"
+          }
+        }
+      ]
+    },
     "batchts": {
       "toolset": "date",
       "fields": [
