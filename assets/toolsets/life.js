@@ -4468,8 +4468,10 @@ function riceCook(s){
 }
 function boxEstimate(s){
   const p=String(s).split(/[,，\s]+/).map(Number).filter(x=>!isNaN(x));
-  if(!p.length)return '格式：居室数[,人均系数]，如 2';
+  if(!p.length)return '格式：居室数[,物品系数]，如 2';
   const rooms=p[0], factor=p[1]||1;
+  if(!(rooms>=1&&rooms<=10))return '参数无效：居室数需在 1~10';
+  if(!(factor>=0.5&&factor<=2))return '参数无效：系数需在 0.5~2';
   const total=Math.max(6,Math.round((6+rooms*6)*factor));
   const big=Math.round(total*0.3), mid=Math.round(total*0.5), small=total-big-mid;
   return '约需纸箱 '+total+' 个（'+rooms+' 居室，系数 '+factor+'）\n大箱 '+big+'｜中箱 '+mid+'｜小箱 '+small+
