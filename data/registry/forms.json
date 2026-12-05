@@ -7832,6 +7832,54 @@
           }
         }
       ]
+    },
+    "batchts": {
+      "toolset": "date",
+      "fields": [
+        {
+          "id": "ts",
+          "type": "text",
+          "multiline": true,
+          "rows": 6,
+          "label": "时间戳/日期清单（每行一个）",
+          "default": "1767225600",
+          "placeholder": "1767225600 / 1767225600000 / 2026-01-01"
+        }
+      ],
+      "compose": "{ts}",
+      "example": "1767225600",
+      "submitLabel": "转换",
+      "hint": "逐行填写时间戳或日期，点击转换批量时间戳转换结果。",
+      "empty": "填写时间戳或日期后点击「转换」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "秒级时间戳",
+          "values": {
+            "ts": "1767225600"
+          }
+        },
+        {
+          "label": "毫秒级时间戳",
+          "values": {
+            "ts": "1767225600000"
+          }
+        },
+        {
+          "label": "日期字符串",
+          "values": {
+            "ts": "2026-01-01T12:00:00Z"
+          }
+        },
+        {
+          "label": "混合两条",
+          "values": {
+            "ts": "1767225600\n2026-01-02"
+          }
+        }
+      ]
     }
   }
 }

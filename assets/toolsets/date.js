@@ -3523,7 +3523,7 @@ function curlRef(s){
 // ===== 日期批处理（时间戳 / 工作日 / 批量加减 / 时区 / 格式化）=====
 function batchTs(s){
   const rows=s.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!rows.length)return '每行一个时间戳或日期，最多 200 行';
+  if(!rows.length)return '请输入 每行一个时间戳或日期，最多 200 行';
   const out=rows.slice(0,200).map(x=>{
     let d;
     if(/^-?\d+$/.test(x)){const n=Number(x);d=new Date(Math.abs(n)>=1e12?n:n*1000)}
