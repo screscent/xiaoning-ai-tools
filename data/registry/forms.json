@@ -12193,6 +12193,52 @@
           }
         }
       ]
+    },
+    "scinot": {
+      "toolset": "num",
+      "fields": [
+        {
+          "id": "n",
+          "type": "number",
+          "label": "数字",
+          "default": "0.000123",
+          "placeholder": "例如 0.000123"
+        }
+      ],
+      "compose": "{n}",
+      "example": "0.000123",
+      "submitLabel": "计算",
+      "hint": "输入一个数字，点击「计算」得到科学计数计算结果。",
+      "empty": "输入数字后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "极小数",
+          "values": {
+            "n": "0.000123"
+          }
+        },
+        {
+          "label": "大数",
+          "values": {
+            "n": "12345"
+          }
+        },
+        {
+          "label": "半值",
+          "values": {
+            "n": "0.5"
+          }
+        },
+        {
+          "label": "零值",
+          "values": {
+            "n": "0"
+          }
+        }
+      ]
     }
   }
 }
