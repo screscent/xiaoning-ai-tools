@@ -12584,6 +12584,44 @@
         }
       ]
     },
+    "bits": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "n",
+          "type": "text",
+          "label": "数值（支持 0x/0b/0o）",
+          "default": "255",
+          "placeholder": "例如 255 / 0xff / 0b11111111"
+        }
+      ],
+      "compose": "{n}",
+      "example": "255",
+      "submitLabel": "展开",
+      "hint": "输入十进制或带 0x/0b/0o 前缀的数值，点击「展开」查看 32 位展开结果。",
+      "empty": "输入一个数值后点击「展开」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "十进制",
+          "values": { "n": "255" }
+        },
+        {
+          "label": "十六进制",
+          "values": { "n": "0xff" }
+        },
+        {
+          "label": "单比特",
+          "values": { "n": "1" }
+        },
+        {
+          "label": "零",
+          "values": { "n": "0" }
+        }
+      ]
+    },
     "bitrev": {
       "toolset": "base",
       "fields": [
