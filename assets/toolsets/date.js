@@ -3573,8 +3573,9 @@ function dateFmt(s){
   const i=s.indexOf('\n');
   let spec='YYYY-MM-DD',body=s;
   if(i>=0){const first=s.slice(0,i).trim();if(/[YMDHms]/.test(first)&&first.length<=20){spec=first;body=s.slice(i+1)}}
+  if(i<0&&/[YMDHms]/.test(s)&&!/\d/.test(s))return '请输入 日期清单（每行一个）';
   const rows=body.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!rows.length)return '首行可写格式（如 YYYY/MM/DD），其后每行一个日期';
+  if(!rows.length)return '请输入 日期清单（每行一个）';
   return rows.slice(0,200).map(line=>{
     const d=new Date(line);if(isNaN(d))return line+' → (无法解析)';
     const p=n=>String(n).padStart(2,'0');

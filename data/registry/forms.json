@@ -7964,6 +7964,65 @@
           }
         }
       ]
+    },
+    "fmt": {
+      "toolset": "date",
+      "fields": [
+        {
+          "id": "fmt",
+          "type": "select",
+          "label": "目标格式",
+          "default": "YYYY-MM-DD",
+          "options": ["YYYY-MM-DD", "YYYY/MM/DD", "YYYY年MM月DD日", "MM/DD/YYYY", "YYYY-MM-DD HH:mm:ss"]
+        },
+        {
+          "id": "dates",
+          "type": "text",
+          "multiline": true,
+          "rows": 6,
+          "label": "日期清单（每行一个）",
+          "default": "2026-01-01\n2026-12-31",
+          "placeholder": "2026-01-01"
+        }
+      ],
+      "compose": "{fmt}\n{dates}",
+      "example": "YYYY-MM-DD\n2026-01-01",
+      "submitLabel": "格式化",
+      "hint": "选择目标格式并粘贴日期清单，点击格式化批量日期格式化结果。",
+      "empty": "选择格式并填写日期清单后点击「格式化」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "默认短横线",
+          "values": {
+            "fmt": "YYYY-MM-DD",
+            "dates": "2026-01-01\n2026-12-31"
+          }
+        },
+        {
+          "label": "斜杠",
+          "values": {
+            "fmt": "YYYY/MM/DD",
+            "dates": "2026-01-01\n2026-12-31"
+          }
+        },
+        {
+          "label": "中文",
+          "values": {
+            "fmt": "YYYY年MM月DD日",
+            "dates": "2026-01-01\n2026-06-15"
+          }
+        },
+        {
+          "label": "带时间",
+          "values": {
+            "fmt": "YYYY-MM-DD HH:mm:ss",
+            "dates": "2026-01-01 12:30:00"
+          }
+        }
+      ]
     }
   }
 }
