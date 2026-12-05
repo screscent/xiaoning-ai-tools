@@ -4451,7 +4451,14 @@ function cardInterest(s){
   const daily=base*rate/100;
   return `账单: ${bill}\n已还: ${paid}\n日利率: ${rate}%\n计息基数: ${base}\n每日利息: ${daily.toFixed(2)} 元\n30 天: ${(daily*30).toFixed(2)} 元`;
 }
-function depositLadder(s){const a=s.split(/[,\s]+/).map(Number);const amt=a[0]||30000;const p=[0.3,0.3,0.4];return `总额: ${amt}\n1年期: ${Math.round(amt*p[0])}\n2年期: ${Math.round(amt*p[1])}\n3年期: ${Math.round(amt*p[2])}\n（每年到期一笔，兼顾流动性与利率）`}
+function depositLadder(s){
+  const p=String(s).trim().split(/[\s,，]+/).map(Number);
+  if(!p.length||p.some(x=>!isFinite(x)))return '格式：30000（存款总额）';
+  const amt=p[0];
+  if(!(amt>=1000&&amt<=100000000))return '参数无效：金额需在 1000~1亿';
+  const parts=[0.3,0.3,0.4];
+  return `总额: ${amt}\n1年期: ${Math.round(amt*parts[0])}\n2年期: ${Math.round(amt*parts[1])}\n3年期: ${Math.round(amt*parts[2])}\n（每年到期一笔，兼顾流动性与利率）`;
+}
 function realRate(s){const a=s.split(/[,\s]+/).map(Number);const r=a[0]||4,f=a[1]||1,n=a[2]||12;const real=((1+r/100)/(1+f/100)-1)*100;return `名义年化: ${r}%\n手续费: ${f}%\n期限: ${n} 月\n真实年化: ${real.toFixed(2)}%\n总手续费: 约 ${(f*n/12).toFixed(2)}%`}
 function targetInfl(s){const a=s.split(/[,\s]+/).map(Number);const cur=a[0]||5000,i=a[1]||3,n=a[2]||10;const fv=cur*Math.pow(1+i/100,n);return `当前支出: ${cur}/月\n通胀: ${i}%\n年数: ${n}\n未来月支出: ${Math.round(fv)} 元\n未来年支出: ${Math.round(fv*12)} 元`}
 

@@ -4977,6 +4977,55 @@
           }
         }
       ]
+    },
+    "ladder": {
+      "toolset": "finance",
+      "fields": [
+        {
+          "id": "amt",
+          "type": "number",
+          "label": "存款总额（元）",
+          "default": "30000",
+          "min": 1000,
+          "max": 100000000,
+          "step": 1000,
+          "placeholder": "例如 30000"
+        }
+      ],
+      "compose": "{amt}",
+      "example": "30000",
+      "submitLabel": "计算",
+      "hint": "填写存款总额，点击计算存款阶梯的三档分配。",
+      "empty": "填写存款总额后点击「计算」",
+      "result": {
+        "primaryIndex": 3
+      },
+      "presets": [
+        {
+          "label": "3万",
+          "values": {
+            "amt": "30000"
+          }
+        },
+        {
+          "label": "5万",
+          "values": {
+            "amt": "50000"
+          }
+        },
+        {
+          "label": "10万",
+          "values": {
+            "amt": "100000"
+          }
+        },
+        {
+          "label": "20万",
+          "values": {
+            "amt": "200000"
+          }
+        }
+      ]
     }
   }
 }
