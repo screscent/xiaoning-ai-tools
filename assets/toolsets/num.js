@@ -204,8 +204,10 @@ function numLoan(s){
     '\n总利息 '+(total-P).toFixed(2)+'\n月利率 '+(r*100).toFixed(4)+'%';
 }
 function numPctile(s){
-  const a=String(s).split(/[\s,，]+/).map(Number).filter(x=>!isNaN(x)).sort((x,y)=>x-y);
-  if(a.length<2)return '至少需要 2 个数字';
+  const t=String(s).trim();
+  if(!t)return '参数无效：至少需要 2 个数字';
+  const a=t.split(/[\s,，]+/).map(Number).filter(x=>!isNaN(x)).sort((x,y)=>x-y);
+  if(a.length<2)return '参数无效：至少需要 2 个数字';
   const at=q=>{
     const pos=(a.length-1)*q,lo=Math.floor(pos),hi=Math.ceil(pos);
     return String(lo===hi?a[lo]:+(a[lo]+(a[hi]-a[lo])*(pos-lo)).toFixed(4));
