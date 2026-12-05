@@ -1941,6 +1941,97 @@
           }
         }
       ]
+    },
+    "pace": {
+      "toolset": "health",
+      "fields": [
+        {
+          "id": "d",
+          "type": "number",
+          "label": "距离（km）",
+          "default": "5",
+          "min": 0.1,
+          "max": 500,
+          "step": 0.1,
+          "placeholder": "例如 5"
+        },
+        {
+          "id": "h",
+          "type": "number",
+          "label": "用时-时",
+          "default": "0",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "placeholder": "0–24"
+        },
+        {
+          "id": "m",
+          "type": "number",
+          "label": "用时-分",
+          "default": "25",
+          "min": 0,
+          "max": 59,
+          "step": 1,
+          "placeholder": "0–59"
+        },
+        {
+          "id": "s",
+          "type": "number",
+          "label": "用时-秒",
+          "default": "0",
+          "min": 0,
+          "max": 59,
+          "step": 1,
+          "placeholder": "0–59"
+        }
+      ],
+      "compose": "{d}km {h}:{m:02}:{s:02}",
+      "example": "5km 0:25:00",
+      "submitLabel": "计算",
+      "hint": "填写距离与用时（时/分/秒），得到配速、时速与 5K/10K/半马/全马预测。",
+      "empty": "填写距离与用时后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "5K 25:00",
+          "values": {
+            "d": "5",
+            "h": "0",
+            "m": "25",
+            "s": "0"
+          }
+        },
+        {
+          "label": "10K 50:00",
+          "values": {
+            "d": "10",
+            "h": "0",
+            "m": "50",
+            "s": "0"
+          }
+        },
+        {
+          "label": "半马 2:00:00",
+          "values": {
+            "d": "21.1",
+            "h": "2",
+            "m": "0",
+            "s": "0"
+          }
+        },
+        {
+          "label": "全马 4:00:00",
+          "values": {
+            "d": "42.2",
+            "h": "4",
+            "m": "0",
+            "s": "0"
+          }
+        }
+      ]
     }
   }
 }

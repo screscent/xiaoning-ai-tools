@@ -7,8 +7,10 @@
     });
   }
   function compose(tpl, values) {
-    return String(tpl || "").replace(/\{(\w+)\}/g, function (_, k) {
-      return values[k] == null ? "" : String(values[k]);
+    return String(tpl || "").replace(/\{(\w+)(?::(\d+))?\}/g, function (_, k, pad) {
+      var v = values[k] == null ? "" : String(values[k]);
+      if (pad && /^\d+$/.test(v)) v = v.length < Number(pad) ? ("0".repeat(Number(pad) - v.length) + v) : v;
+      return v;
     }).replace(/,\s*$/, "").replace(/\s+/g, " ").trim();
   }
   function isBad(text) {

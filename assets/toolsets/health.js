@@ -2626,7 +2626,7 @@ function paceCalc(s){
   if(m){
     const dist=+m[1]*(m[2]==='mi'?1.60934:(m[2]==='m'?0.001:1));
     const secs=m[5]?((+m[3])*3600+(+m[4])*60+(+m[5])):((+m[3])*60+(+m[4]));
-    if(dist<=0||secs<=0)return '距离与时间需大于 0';
+    if(dist<=0||secs<=0)return '参数无效：距离与时间需大于 0';
     const pace=secs/dist;
     const fmt=v=>Math.floor(v/60)+':'+String(Math.round(v%60)).padStart(2,'0');
     return '距离 '+dist.toFixed(3)+' km｜用时 '+fmt(secs)+'\n配速 '+fmt(pace)+' /km\n时速 '+(3600/pace).toFixed(2)+' km/h\n5K '+fmt(pace*5)+'｜10K '+fmt(pace*10)+'｜半马 '+fmt(pace*21.0975)+'｜全马 '+fmt(pace*42.195);
