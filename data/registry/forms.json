@@ -3481,6 +3481,69 @@
           }
         }
       ]
+    },
+    "brew": {
+      "toolset": "life",
+      "fields": [
+        {
+          "id": "g",
+          "type": "number",
+          "label": "咖啡粉（g）",
+          "default": "15",
+          "min": 5,
+          "max": 60,
+          "step": 0.5,
+          "placeholder": "例如 15"
+        },
+        {
+          "id": "r",
+          "type": "number",
+          "label": "粉水比（1:r）",
+          "default": "15",
+          "min": 8,
+          "max": 20,
+          "step": 0.5,
+          "placeholder": "例如 15"
+        }
+      ],
+      "compose": "{g},{r}",
+      "example": "15,15",
+      "submitLabel": "计算",
+      "hint": "填写咖啡粉量与水比（如 1:15），点击计算得到注水量；水温 92℃、闷蒸 30s + 分段注水。",
+      "empty": "填写粉量与粉水比后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "15g 1:15",
+          "values": {
+            "g": "15",
+            "r": "15"
+          }
+        },
+        {
+          "label": "15g 1:12",
+          "values": {
+            "g": "15",
+            "r": "12"
+          }
+        },
+        {
+          "label": "20g 1:16",
+          "values": {
+            "g": "20",
+            "r": "16"
+          }
+        },
+        {
+          "label": "30g 1:15",
+          "values": {
+            "g": "30",
+            "r": "15"
+          }
+        }
+      ]
     }
   }
 }
