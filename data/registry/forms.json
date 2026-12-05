@@ -11862,6 +11862,52 @@
           }
         }
       ]
+    },
+    "factor": {
+      "toolset": "num",
+      "fields": [
+        {
+          "id": "n",
+          "type": "number",
+          "label": "整数（≥2）",
+          "default": "60",
+          "placeholder": "例如 60"
+        }
+      ],
+      "compose": "{n}",
+      "example": "60",
+      "submitLabel": "计算",
+      "hint": "输入一个 ≥2 的整数，点击「计算」得到质因数分解结果。",
+      "empty": "输入 ≥2 的整数后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "60",
+          "values": {
+            "n": "60"
+          }
+        },
+        {
+          "label": "97",
+          "values": {
+            "n": "97"
+          }
+        },
+        {
+          "label": "360",
+          "values": {
+            "n": "360"
+          }
+        },
+        {
+          "label": "2",
+          "values": {
+            "n": "2"
+          }
+        }
+      ]
     }
   }
 }
