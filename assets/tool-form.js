@@ -75,7 +75,16 @@
         else { head = raw.trim(); rest = ""; }
       } else {
         var lines = raw.split(/\r?\n/);
-        var idx = (cfg.result && cfg.result.primaryIndex) || 0;
+        var spec = cfg.result && cfg.result.primaryIndex;
+        var match = cfg.result && cfg.result.primaryMatch;
+        var idx = spec === "last" ? lines.length - 1 : (spec || 0);
+        if (match) {
+          var re = new RegExp(match);
+          var mi = lines.findIndex(function (l) { return re.test(l); });
+          idx = mi >= 0 ? mi : 0;
+        } else if (spec === "last") {
+          for (var li = lines.length - 1; li >= 0; li--) { if (lines[li].trim()) { idx = li; break; } }
+        }
         if (idx < 0 || idx >= lines.length) idx = 0;
         head = lines[idx] || "";
         rest = lines.filter(function (_, i) { return i !== idx; }).join("\n").trim();
