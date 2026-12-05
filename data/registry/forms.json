@@ -3607,6 +3607,83 @@
           }
         }
       ]
+    },
+    "principal": {
+      "toolset": "finance",
+      "fields": [
+        {
+          "id": "P",
+          "type": "number",
+          "label": "本金（元）",
+          "default": "1000000",
+          "min": 10000,
+          "max": 100000000,
+          "step": 10000,
+          "placeholder": "例如 1000000"
+        },
+        {
+          "id": "rate",
+          "type": "number",
+          "label": "年利率（%）",
+          "default": "4.2",
+          "min": 0,
+          "max": 30,
+          "step": 0.01,
+          "placeholder": "例如 4.2"
+        },
+        {
+          "id": "years",
+          "type": "number",
+          "label": "年限（年）",
+          "default": "30",
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "placeholder": "例如 30"
+        }
+      ],
+      "compose": "{P},{rate},{years}",
+      "example": "1000000,4.2,30",
+      "submitLabel": "计算",
+      "hint": "填写本金、年利率与年限，点击计算得到等额本金的首月/末月月供与总利息（逐月递减，首月最高）。",
+      "empty": "填写本金、年利率与年限后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "100万 4.2% 30年",
+          "values": {
+            "P": "1000000",
+            "rate": "4.2",
+            "years": "30"
+          }
+        },
+        {
+          "label": "80万 3.8% 25年",
+          "values": {
+            "P": "800000",
+            "rate": "3.8",
+            "years": "25"
+          }
+        },
+        {
+          "label": "150万 4.5% 30年",
+          "values": {
+            "P": "1500000",
+            "rate": "4.5",
+            "years": "30"
+          }
+        },
+        {
+          "label": "50万 3.5% 20年",
+          "values": {
+            "P": "500000",
+            "rate": "3.5",
+            "years": "20"
+          }
+        }
+      ]
     }
   }
 }
