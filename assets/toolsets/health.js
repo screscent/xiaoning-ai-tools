@@ -2720,7 +2720,7 @@ function bacCalc(s){
   const p=String(s).split(/[\s,，]+/).map(Number);
   if(p.length<4||p.some(x=>!isFinite(x)))return '格式：体重kg,饮酒量ml,酒精度%,小时数，如 70,500,5,2';
   const [w,vol,abv,h]=p;
-  if(!(w>0)||!(vol>=0)||!(abv>=0)||!(h>=0))return '(参数需为非负数)';
+  if(!(w>0)||!(vol>=0)||!(abv>=0)||!(h>=0))return '参数无效：参数需为非负数';
   const pure=vol*(abv/100)*0.789;
   const r=0.68;
   const peak=pure/(r*w*1000)*100;
