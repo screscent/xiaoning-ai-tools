@@ -785,6 +785,8 @@ function energyCalc(s){
 function powerCalc(s){
   const m=String(s).trim().match(/^(-?[\d.]+)\s*(w|kw|mw|hp|ps)?$/i);
   if(!m)return '格式：1.5 kW（支持 W/kW/MW/HP/PS）';
+  const raw=+m[1];
+  if(!(raw>=0&&raw<=1e12))return '参数无效：数值需在 0~1e12';
   const f={w:1,kw:1e3,mw:1e6,hp:745.6999,ps:735.4988};
   const u=(m[2]||'kw').toLowerCase(),v=+m[1]*f[u];
   return m[1]+' '+u+' =\n  '+v.toFixed(1)+' W\n  '+(v/1e3).toFixed(3)+' kW\n  '+(v/745.6999).toFixed(2)+' HP\n  '+(v/735.4988).toFixed(2)+' PS';

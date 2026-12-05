@@ -6026,6 +6026,87 @@
           }
         }
       ]
+    },
+    "power": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值",
+          "default": "1.5",
+          "min": 0,
+          "max": 1000000000000,
+          "step": 0.1,
+          "placeholder": "例如 1.5"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "单位",
+          "default": "kw",
+          "options": [
+            {
+              "value": "w",
+              "label": "瓦（W）"
+            },
+            {
+              "value": "kw",
+              "label": "千瓦（kW）"
+            },
+            {
+              "value": "mw",
+              "label": "兆瓦（MW）"
+            },
+            {
+              "value": "hp",
+              "label": "英制马力（HP）"
+            },
+            {
+              "value": "ps",
+              "label": "公制马力（PS）"
+            }
+          ]
+        }
+      ],
+      "compose": "{value} {unit}",
+      "example": "1.5 kw",
+      "submitLabel": "计算",
+      "hint": "选择功率单位并填写数值，点击计算功率单位的互转结果。",
+      "empty": "选择单位并填写数值后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "1.5 kW",
+          "values": {
+            "value": "1.5",
+            "unit": "kw"
+          }
+        },
+        {
+          "label": "1 W",
+          "values": {
+            "value": "1",
+            "unit": "w"
+          }
+        },
+        {
+          "label": "1 HP",
+          "values": {
+            "value": "1",
+            "unit": "hp"
+          }
+        },
+        {
+          "label": "100 PS",
+          "values": {
+            "value": "100",
+            "unit": "ps"
+          }
+        }
+      ]
     }
   }
 }
