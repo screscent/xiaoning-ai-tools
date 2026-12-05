@@ -1583,9 +1583,11 @@ function npvCalc(s){
 }
 function roiCalc(s){
   const p=String(s).split(/[\s,，]+/).map(Number);
-  if(p.length<2||p.some(x=>!isFinite(x)))return '格式：投入,回收,年数（可选），如 10000,15000,3';
+  if(p.length<2||p.some(x=>!isFinite(x)))return '格式：10000,15000,3（投入,回收,年数）';
   const [cost,gain,years=1]=p;
-  if(!(cost>0))return '投入需大于 0';
+  if(!(cost>=1&&cost<=100000000))return '参数无效：投入需在 1~1亿';
+  if(!(gain>=0&&gain<=100000000))return '参数无效：回收需在 0~1亿';
+  if(!(years>=1&&years<=50)||!Number.isInteger(years))return '参数无效：年数需为 1~50 的整数';
   const roi=(gain-cost)/cost;
   const ann=years>0?Math.pow(gain/cost,1/years)-1:NaN;
   return '投入 '+cost+'｜回收 '+gain+'｜周期 '+years+' 年\n'+

@@ -4543,6 +4543,83 @@
           }
         }
       ]
+    },
+    "roi": {
+      "toolset": "finance",
+      "fields": [
+        {
+          "id": "cost",
+          "type": "number",
+          "label": "投入（元）",
+          "default": "10000",
+          "min": 1,
+          "max": 100000000,
+          "step": 100,
+          "placeholder": "例如 10000"
+        },
+        {
+          "id": "gain",
+          "type": "number",
+          "label": "回收（元）",
+          "default": "15000",
+          "min": 0,
+          "max": 100000000,
+          "step": 100,
+          "placeholder": "例如 15000"
+        },
+        {
+          "id": "years",
+          "type": "number",
+          "label": "周期（年）",
+          "default": "3",
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "placeholder": "例如 3"
+        }
+      ],
+      "compose": "{cost},{gain},{years}",
+      "example": "10000,15000,3",
+      "submitLabel": "计算",
+      "hint": "填写投入、回收与周期，点击计算投入回收的回报率与年化收益。",
+      "empty": "填写投入、回收与周期后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "1万 → 1.5万 / 3年",
+          "values": {
+            "cost": "10000",
+            "gain": "15000",
+            "years": "3"
+          }
+        },
+        {
+          "label": "5万 → 6.5万 / 2年",
+          "values": {
+            "cost": "50000",
+            "gain": "65000",
+            "years": "2"
+          }
+        },
+        {
+          "label": "10万 → 8万 / 5年",
+          "values": {
+            "cost": "100000",
+            "gain": "80000",
+            "years": "5"
+          }
+        },
+        {
+          "label": "2万 → 3万 / 1年",
+          "values": {
+            "cost": "20000",
+            "gain": "30000",
+            "years": "1"
+          }
+        }
+      ]
     }
   }
 }
