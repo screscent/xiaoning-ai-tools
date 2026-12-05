@@ -1599,9 +1599,10 @@ function roiCalc(s){
 // ===== 理财补充（租金回报 / 存款本息 / 储蓄目标）=====
 function rentalYield(s){
   const p=String(s).trim().split(/[\s,，]+/).map(Number);
-  if(p.length<2||p.some(x=>isNaN(x)))return '格式：房价,月租，如 2000000,5000';
+  if(p.length<2||p.some(x=>isNaN(x)))return '格式：2000000,5000（房价,月租）';
   const price=p[0],rent=p[1];
-  if(!(price>0&&rent>0))return '房价与月租需 >0';
+  if(!(price>=1000&&price<=1000000000))return '参数无效：房价需在 1000~10亿';
+  if(!(rent>=1&&rent<=10000000))return '参数无效：月租需在 1~1000万';
   const yearly=rent*12;
   return '房价 '+price+' 元｜月租 '+rent+' 元\n年租金 '+yearly.toFixed(0)+' 元\n毛回报率 '+(yearly/price*100).toFixed(2)+
     '%\n净回报率（扣 5% 空置/维护）'+(yearly*0.95/price*100).toFixed(2)+'%\n回本年限 '+(price/yearly).toFixed(1)+

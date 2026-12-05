@@ -4620,6 +4620,69 @@
           }
         }
       ]
+    },
+    "rental": {
+      "toolset": "finance",
+      "fields": [
+        {
+          "id": "price",
+          "type": "number",
+          "label": "房价（元）",
+          "default": "2000000",
+          "min": 1000,
+          "max": 1000000000,
+          "step": 10000,
+          "placeholder": "例如 2000000"
+        },
+        {
+          "id": "rent",
+          "type": "number",
+          "label": "月租（元）",
+          "default": "5000",
+          "min": 1,
+          "max": 10000000,
+          "step": 100,
+          "placeholder": "例如 5000"
+        }
+      ],
+      "compose": "{price},{rent}",
+      "example": "2000000,5000",
+      "submitLabel": "计算",
+      "hint": "填写房价与月租，点击计算房价月租的毛回报与净回报。",
+      "empty": "填写房价与月租后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "200万 / 月租5000",
+          "values": {
+            "price": "2000000",
+            "rent": "5000"
+          }
+        },
+        {
+          "label": "100万 / 月租3000",
+          "values": {
+            "price": "1000000",
+            "rent": "3000"
+          }
+        },
+        {
+          "label": "300万 / 月租8000",
+          "values": {
+            "price": "3000000",
+            "rent": "8000"
+          }
+        },
+        {
+          "label": "150万 / 月租4500",
+          "values": {
+            "price": "1500000",
+            "rent": "4500"
+          }
+        }
+      ]
     }
   }
 }
