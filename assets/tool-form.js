@@ -65,11 +65,19 @@
     }
     function setResult(text) {
       var raw = String(text == null ? "" : text);
-      var lines = raw.split(/\r?\n/);
-      var idx = (cfg.result && cfg.result.primaryIndex) || 0;
-      if (idx < 0 || idx >= lines.length) idx = 0;
-      var head = lines[idx] || "";
-      var rest = lines.filter(function (_, i) { return i !== idx; }).join("\n").trim();
+      var head, rest;
+      var split = cfg.result && cfg.result.primarySplit;
+      if (split) {
+        var at = raw.indexOf(split);
+        if (at > 0) { head = raw.slice(0, at).trim(); rest = raw.slice(at + split.length).trim(); }
+        else { head = raw.trim(); rest = ""; }
+      } else {
+        var lines = raw.split(/\r?\n/);
+        var idx = (cfg.result && cfg.result.primaryIndex) || 0;
+        if (idx < 0 || idx >= lines.length) idx = 0;
+        head = lines[idx] || "";
+        rest = lines.filter(function (_, i) { return i !== idx; }).join("\n").trim();
+      }
       card.className = "result-card is-success";
       card.innerHTML = '<p class="result-primary">' + esc(head) + "</p>" +
         (rest ? '<p class="result-details">' + esc(rest).replace(/\n/g, "<br>") + "</p>" : "");

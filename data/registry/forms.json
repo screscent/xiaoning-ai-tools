@@ -718,6 +718,81 @@
           }
         }
       ]
+    },
+    "vol": {
+      "toolset": "life",
+      "fields": [
+        {
+          "id": "l",
+          "type": "number",
+          "label": "长（cm）",
+          "default": "60",
+          "min": 0.1,
+          "step": 0.1,
+          "placeholder": "例如 60"
+        },
+        {
+          "id": "w",
+          "type": "number",
+          "label": "宽（cm）",
+          "default": "40",
+          "min": 0.1,
+          "step": 0.1,
+          "placeholder": "例如 40"
+        },
+        {
+          "id": "h",
+          "type": "number",
+          "label": "高（cm）",
+          "default": "30",
+          "min": 0.1,
+          "step": 0.1,
+          "placeholder": "例如 30"
+        }
+      ],
+      "compose": "{l},{w},{h}",
+      "example": "60,40,30",
+      "submitLabel": "计算",
+      "hint": "填写内胆长、宽、高（cm），点击计算得到升数、美制加仑与立方米。",
+      "empty": "填写长宽高后点击「计算」查看体积",
+      "result": {
+        "primaryIndex": 0,
+        "primarySplit": "｜"
+      },
+      "presets": [
+        {
+          "label": "收纳箱 60/40/30",
+          "values": {
+            "l": "60",
+            "w": "40",
+            "h": "30"
+          }
+        },
+        {
+          "label": "行李箱 55/40/25",
+          "values": {
+            "l": "55",
+            "w": "40",
+            "h": "25"
+          }
+        },
+        {
+          "label": "纸箱 40/30/30",
+          "values": {
+            "l": "40",
+            "w": "30",
+            "h": "30"
+          }
+        },
+        {
+          "label": "冰箱 50/50/150",
+          "values": {
+            "l": "50",
+            "w": "50",
+            "h": "150"
+          }
+        }
+      ]
     }
   }
 }
