@@ -12584,6 +12584,44 @@
         }
       ]
     },
+    "clz": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "n",
+          "type": "text",
+          "label": "无符号整数（0~0xFFFFFFFF）",
+          "default": "255",
+          "placeholder": "例如 255 / 0xff / 0b11111111"
+        }
+      ],
+      "compose": "{n}",
+      "example": "255",
+      "submitLabel": "计算",
+      "hint": "输入 0~0xFFFFFFFF 的无符号整数，点击「计算」查看前导零计算结果。",
+      "empty": "输入一个无符号整数后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "255",
+          "values": { "n": "255" }
+        },
+        {
+          "label": "1",
+          "values": { "n": "1" }
+        },
+        {
+          "label": "0",
+          "values": { "n": "0" }
+        },
+        {
+          "label": "最高位",
+          "values": { "n": "0x80000000" }
+        }
+      ]
+    },
     "chmod": {
       "toolset": "base",
       "fields": [

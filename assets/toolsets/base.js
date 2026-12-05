@@ -7048,7 +7048,7 @@ function popCount(s){
 }
 function clzBits(s){
   const n=intOf(s);
-  if(!Number.isInteger(n)||n<0||n>0xffffffff)return '参数：0–0xFFFFFFFF 的无符号整数';
+  if(!Number.isInteger(n)||n<0||n>0xffffffff)return '参数无效：0–0xFFFFFFFF 的无符号整数';
   const bits=n===0?0:n.toString(2).length;
   return '32 位 '+n.toString(2).padStart(32,'0').replace(/(.{8})(?=.)/g,'$1 ')+'\n前导零 '+(32-bits)+' 位';
 }
