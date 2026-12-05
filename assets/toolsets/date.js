@@ -3816,11 +3816,12 @@ function dateMonthDiff(s){
 function dateWorkdayList(s){
   const p=String(s).split(/[,，]/).map(x=>x.trim());
   if(p.length<2)return '格式：2026-11-02,2026-11-06';
+  if(p.slice(0,2).some(x=>!x))return '请输入两个日期（如 2026-11-02,2026-11-06）';
   let a=new Date(p[0]+'T00:00:00Z'), b=new Date(p[1]+'T00:00:00Z');
-  if(isNaN(a)||isNaN(b))return '(日期无效)';
+  if(isNaN(a)||isNaN(b))return '参数无效：日期无效';
   if(b<a){const t=a;a=b;b=t}
   const total=Math.round((b-a)/86400000)+1;
-  if(total>62)return '区间过大（'+total+' 天），请控制在 62 天内';
+  if(total>62)return '参数无效：区间过大（'+total+' 天），请控制在 62 天内';
   const out=[];
   for(let i=0;i<total;i++){
     const d=new Date(a.getTime()+i*86400000), w=d.getUTCDay();

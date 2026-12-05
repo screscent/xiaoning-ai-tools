@@ -8569,6 +8569,39 @@
           "values": { "date1": "2024-01-31", "date2": "2024-03-01" }
         }
       ]
+    },
+    "worklist": {
+      "toolset": "date",
+      "fields": [
+        { "id": "start", "type": "date", "label": "起始日期", "default": "2026-11-02" },
+        { "id": "end", "type": "date", "label": "结束日期", "default": "2026-11-06" }
+      ],
+      "compose": "{start},{end}",
+      "example": "2026-11-02,2026-11-06",
+      "submitLabel": "查询",
+      "hint": "填写起止日期，点击查询工作日列举结果。",
+      "empty": "填写起止日期后点击「查询」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "2026-11 一周",
+          "values": { "start": "2026-11-02", "end": "2026-11-06" }
+        },
+        {
+          "label": "2026-11 双周",
+          "values": { "start": "2026-11-02", "end": "2026-11-13" }
+        },
+        {
+          "label": "2026-10 国庆周",
+          "values": { "start": "2026-10-01", "end": "2026-10-07" }
+        },
+        {
+          "label": "2026-12 跨年",
+          "values": { "start": "2026-12-28", "end": "2027-01-03" }
+        }
+      ]
     }
   }
 }
