@@ -11356,6 +11356,54 @@
           }
         }
       ]
+    },
+    "text::textstat": {
+      "toolset": "text",
+      "fields": [
+        {
+          "id": "text",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "文本（每行独立处理）",
+          "default": "你好 world\n第二行",
+          "placeholder": "粘贴需要统计的文本"
+        }
+      ],
+      "compose": "{text}",
+      "example": "你好 world\n第二行",
+      "submitLabel": "统计",
+      "hint": "粘贴文本，点击「统计」查看行数/字符/词数/中文字数，文本统计结果即时展示。",
+      "empty": "粘贴文本后点击「统计」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "中英混合",
+          "values": {
+            "text": "你好 world\n第二行"
+          }
+        },
+        {
+          "label": "纯英文",
+          "values": {
+            "text": "hello world"
+          }
+        },
+        {
+          "label": "含空行",
+          "values": {
+            "text": "苹果\n\n香蕉"
+          }
+        },
+        {
+          "label": "数字串",
+          "values": {
+            "text": "abc 123 def"
+          }
+        }
+      ]
     }
   }
 }
