@@ -254,6 +254,82 @@
           }
         }
       ]
+    },
+    "pmt": {
+      "toolset": "finance",
+      "fields": [
+        {
+          "id": "p",
+          "type": "number",
+          "label": "本金（元）",
+          "default": "1000000",
+          "min": 10000,
+          "step": 1000,
+          "placeholder": "例如 1000000"
+        },
+        {
+          "id": "r",
+          "type": "number",
+          "label": "年利率（%）",
+          "default": "4.2",
+          "min": 0,
+          "max": 30,
+          "step": 0.01,
+          "placeholder": "例如 4.2"
+        },
+        {
+          "id": "y",
+          "type": "number",
+          "label": "年限（年）",
+          "default": "30",
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "placeholder": "例如 30"
+        }
+      ],
+      "compose": "{p},{r},{y}",
+      "example": "1000000,4.2,30",
+      "submitLabel": "计算",
+      "hint": "填写本金、年利率与贷款年限，点击计算得到等额本息月供与总利息。",
+      "empty": "填写本金/利率/年限后点击「计算」查看月供",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "100万 4.2% 30年",
+          "values": {
+            "p": "1000000",
+            "r": "4.2",
+            "y": "30"
+          }
+        },
+        {
+          "label": "80万 3.8% 25年",
+          "values": {
+            "p": "800000",
+            "r": "3.8",
+            "y": "25"
+          }
+        },
+        {
+          "label": "150万 4.5% 30年",
+          "values": {
+            "p": "1500000",
+            "r": "4.5",
+            "y": "30"
+          }
+        },
+        {
+          "label": "50万 3.5% 20年",
+          "values": {
+            "p": "500000",
+            "r": "3.5",
+            "y": "20"
+          }
+        }
+      ]
     }
   }
 }
