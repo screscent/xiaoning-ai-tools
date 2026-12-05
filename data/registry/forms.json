@@ -8880,6 +8880,58 @@
         }
       ]
     },
+    "time::leapyear": {
+      "toolset": "time",
+      "fields": [
+        {
+          "id": "year",
+          "type": "select",
+          "label": "年份",
+          "default": "2026",
+          "options": [
+            "2024",
+            "2025",
+            "2026",
+            "2027",
+            "2028"
+          ]
+        }
+      ],
+      "compose": "{year}",
+      "example": "2026",
+      "submitLabel": "查询",
+      "hint": "选择年份，点击查询闰年判断结果。",
+      "empty": "选择年份后点击「查询」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "2024 闰年",
+          "values": {
+            "year": "2024"
+          }
+        },
+        {
+          "label": "2025 平年",
+          "values": {
+            "year": "2025"
+          }
+        },
+        {
+          "label": "2026 平年",
+          "values": {
+            "year": "2026"
+          }
+        },
+        {
+          "label": "2028 闰年",
+          "values": {
+            "year": "2028"
+          }
+        }
+      ]
+    },
     "batchts": {
       "toolset": "date",
       "fields": [
