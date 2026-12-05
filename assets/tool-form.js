@@ -6,12 +6,13 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c];
     });
   }
-  function compose(tpl, values) {
-    return String(tpl || "").replace(/\{(\w+)(?::(\d+))?\}/g, function (_, k, pad) {
+  function compose(tpl, values, exact) {
+    var out = String(tpl || "").replace(/\{(\w+)(?::(\d+))?\}/g, function (_, k, pad) {
       var v = values[k] == null ? "" : String(values[k]);
       if (pad && /^\d+$/.test(v)) v = v.length < Number(pad) ? ("0".repeat(Number(pad) - v.length) + v) : v;
       return v;
-    }).replace(/,\s*$/, "").replace(/[ \t]+/g, " ").trim();
+    }).replace(/,\s*$/, "");
+    return exact ? out : out.replace(/[ \t]+/g, " ").trim();
   }
   function isBad(text) {
     return /^(格式[:：]|未收录|\(参数无效\)|参数无效|失败[:：]|请输入)/.test(String(text || "").trim());
@@ -43,7 +44,7 @@
       return o;
     }
     function updatePreview() {
-      var v = compose(cfg.compose, values());
+      var v = compose(cfg.compose, values(), cfg.composeMode === "raw");
       if (preview) preview.textContent = v || "…";
       var raw = $("in");
       if (raw && !raw.dataset.userEdited) raw.value = v;
@@ -122,7 +123,7 @@
         }
       });
       if (bad) { setError(bad); return; }
-      var input = compose(cfg.compose, values());
+      var input = compose(cfg.compose, values(), cfg.composeMode === "raw");
       var raw = $("in"); if (raw) { raw.value = input; raw.dataset.userEdited = ""; }
       if (msg) msg.textContent = "";
       run.disabled = true;
