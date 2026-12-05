@@ -2824,6 +2824,55 @@
           }
         }
       ]
+    },
+    "coin": {
+      "toolset": "life",
+      "fields": [
+        {
+          "id": "amount",
+          "type": "number",
+          "label": "找零金额（元）",
+          "default": "87.6",
+          "min": 0,
+          "max": 10000,
+          "step": 0.01,
+          "placeholder": "例如 87.6"
+        }
+      ],
+      "compose": "{amount}",
+      "example": "87.6",
+      "submitLabel": "计算",
+      "hint": "填写找零金额，点击计算得到人民币最少张/枚组合（按面额贪心）。",
+      "empty": "填写找零金额后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "87.60 元",
+          "values": {
+            "amount": "87.6"
+          }
+        },
+        {
+          "label": "100 元",
+          "values": {
+            "amount": "100"
+          }
+        },
+        {
+          "label": "36.80 元",
+          "values": {
+            "amount": "36.8"
+          }
+        },
+        {
+          "label": "0.99 元",
+          "values": {
+            "amount": "0.99"
+          }
+        }
+      ]
     }
   }
 }

@@ -4417,7 +4417,8 @@ function volWeight(s){
 }
 function coinChange(s){
   const n=Math.round(Number(String(s).trim())*100);
-  if(!isFinite(n)||n<0)return '格式：金额（元），如 87.6';
+  if(!isFinite(n))return '格式：金额（元），如 87.6';
+  if(n<0)return '参数无效：金额需 ≥0';
   const coins=[10000,5000,2000,1000,500,100,50,10,5,1];
   const names={10000:'100 元',5000:'50 元',2000:'20 元',1000:'10 元',500:'5 元',
     100:'1 元',50:'5 角',10:'1 角',5:'5 分',1:'1 分'};
