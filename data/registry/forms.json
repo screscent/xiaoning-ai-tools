@@ -7895,6 +7895,55 @@
         }
       ]
     },
+    "ts2iso": {
+      "toolset": "time",
+      "fields": [
+        {
+          "id": "ts",
+          "type": "number",
+          "label": "时间戳（秒或毫秒）",
+          "default": "1763000000",
+          "min": 0,
+          "max": 99999999999999,
+          "step": 1,
+          "placeholder": "例如 1763000000"
+        }
+      ],
+      "compose": "{ts}",
+      "example": "1763000000",
+      "submitLabel": "转换",
+      "hint": "填写秒/毫秒时间戳，点击转换时间戳转日期结果。",
+      "empty": "填写时间戳后点击「转换」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "秒级 1763000000",
+          "values": {
+            "ts": "1763000000"
+          }
+        },
+        {
+          "label": "毫秒级 1763000000000",
+          "values": {
+            "ts": "1763000000000"
+          }
+        },
+        {
+          "label": "0（1970）",
+          "values": {
+            "ts": "0"
+          }
+        },
+        {
+          "label": "2023-11-14（1700000000）",
+          "values": {
+            "ts": "1700000000"
+          }
+        }
+      ]
+    },
     "batchts": {
       "toolset": "date",
       "fields": [
