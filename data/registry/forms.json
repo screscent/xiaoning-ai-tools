@@ -5779,6 +5779,75 @@
           }
         }
       ]
+    },
+    "shoe": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值",
+          "default": "42",
+          "min": 22,
+          "max": 50,
+          "step": 0.5,
+          "placeholder": "例如 42 或 26"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "输入方式",
+          "default": "",
+          "options": [
+            {
+              "value": "",
+              "label": "欧码（EU）"
+            },
+            {
+              "value": "cm",
+              "label": "脚长（cm）"
+            }
+          ]
+        }
+      ],
+      "compose": "{value} {unit}",
+      "example": "42",
+      "submitLabel": "计算",
+      "hint": "选择输入方式并填写欧码或脚长，点击计算鞋码的互转结果。",
+      "empty": "选择输入方式并填写数值后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "42 欧码",
+          "values": {
+            "value": "42",
+            "unit": ""
+          }
+        },
+        {
+          "label": "40 欧码",
+          "values": {
+            "value": "40",
+            "unit": ""
+          }
+        },
+        {
+          "label": "36 欧码",
+          "values": {
+            "value": "36",
+            "unit": ""
+          }
+        },
+        {
+          "label": "26 cm",
+          "values": {
+            "value": "26",
+            "unit": "cm"
+          }
+        }
+      ]
     }
   }
 }

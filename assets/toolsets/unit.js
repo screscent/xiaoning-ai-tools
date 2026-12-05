@@ -872,7 +872,7 @@ function unitShoe(s){
     const m=t.match(/(?:eu|欧码)?\s*(\d{2})/);
     if(m)eu=+m[1];
   }
-  if(eu===null||(!men[eu]&&!women[eu]))return '未识别尺码：请输入 36-46 的欧码，或 22.5-29cm 的脚长';
+  if(eu===null||(!men[eu]&&!women[eu]))return '参数无效：未识别尺码，请输入 36-46 的欧码，或 22.5-29cm 的脚长';
   const row=x=>x?('US '+x[0]+' / UK '+x[1]+' / 日本 '+x[2]+' cm'):'(无对应)';
   return '欧码 EU: '+eu+'\n男款: '+row(men[eu])+'\n女款: '+row(women[eu])+
     '\n\n注：品牌差异约 ±0.5 码，运动鞋建议试穿或按脚长选';
