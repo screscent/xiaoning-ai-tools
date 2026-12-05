@@ -188,7 +188,7 @@ def build_tool_page(tool, toolset, cat, rel):
 <script src="{rel}assets/tool-runtime.js"></script>
 <script>window.TOOL_PAGE={json.dumps({'key': tool['id']}, ensure_ascii=False)};</script>
 """
-    return page_shell(tool["name"] + " · 小凝 AI 工具集", tool["desc"], rel, body, f"tools/jsonx/{tool['id']}.html")
+    return page_shell(tool["name"] + " · 小凝 AI 工具集", tool["desc"], rel, body, f"tools/{toolset['id']}/{tool['id']}.html")
 
 
 def build_toolset_page(ts, tools, cat, rel):

@@ -292,7 +292,7 @@
   "name": "任意进制互转",
   "desc": "任意进制互转（2~36 进制）",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -300,7 +300,7 @@
   "name": "多进制视图",
   "desc": "255 / 0xff / 0b1111 → DEC/HEX/BIN/OCT",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -308,7 +308,7 @@
   "name": "32 位展开",
   "desc": "255 → 二进制分组 + 置位下标",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -316,7 +316,7 @@
   "name": "位运算",
   "desc": "位运算（与/或/异或/移位/取反）",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -324,7 +324,7 @@
   "name": "字符码点",
   "desc": "文本 → 十进制/十六进制码点 + UTF-8 字节",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -332,7 +332,7 @@
   "name": "chmod 权限换算",
   "desc": "755 ↔ rwxr-xr-x，含 setuid/setgid/sticky 特殊位",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -340,7 +340,7 @@
   "name": "字节序翻转",
   "desc": "十六进制大小端互转，按字节列出",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -348,7 +348,7 @@
   "name": "补码与有符号解释",
   "desc": "十六进制 → 位宽 / 无符号 / 有符号补码 / 二进制",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -356,7 +356,7 @@
   "name": "批量进制转换",
   "desc": "选择目标进制，逐行批量转换",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -364,7 +364,7 @@
   "name": "位宽与掩码",
   "desc": "按位宽计算掩码与取值范围",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -372,7 +372,7 @@
   "name": "进制表达式计算",
   "desc": "进制字面量二元运算（0xff + 0b1010）",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -380,7 +380,7 @@
   "name": "IEEE754 位模式",
   "desc": "十进制小数 ↔ float32/float64 位模式",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -388,7 +388,7 @@
   "name": "格雷码互转",
   "desc": "二进制 ↔ 格雷码互转",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -396,7 +396,7 @@
   "name": "循环移位",
   "desc": "32 位循环左移/右移",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -404,7 +404,7 @@
   "name": "位计数",
   "desc": "整数 → 二进制、置位数与位置",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -412,7 +412,7 @@
   "name": "前导零",
   "desc": "整数 → 32 位二进制与前导零数",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -420,7 +420,7 @@
   "name": "位反转",
   "desc": "数值 + 位宽 → 位序反转结果",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -428,7 +428,7 @@
   "name": "BCD 编解码",
   "desc": "十进制 ↔ BCD 十六进制",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -436,7 +436,7 @@
   "name": "HEX 转储",
   "desc": "文本 → 偏移/十六进制/ASCII 转储",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -444,7 +444,7 @@
   "name": "十六进制分组",
   "desc": "HEX 串 → 两字符分组显示",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -452,7 +452,7 @@
   "name": "IPv6 补全",
   "desc": "IPv6 → 完整 8 组与压缩形式",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -460,7 +460,7 @@
   "name": "CRC-8 校验",
   "desc": "文本 → CRC-8 校验值",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -468,7 +468,7 @@
   "name": "位域提取",
   "desc": "数值 + 起始位 + 位宽 → 字段值",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -476,7 +476,7 @@
   "name": "文本 XOR",
   "desc": "密钥 + 文本 → HEX 密文",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -484,7 +484,7 @@
   "name": "符号扩展",
   "desc": "数值,原位宽,目标位宽 → 扩展结果与有符号解释",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -492,7 +492,7 @@
   "name": "位号集合转值",
   "desc": "把位号集合转成整数 / 十六进制 / 二进制",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -500,7 +500,7 @@
   "name": "位翻转操作",
   "desc": "数值,位号,置位/清位/翻转 → 结果",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -508,7 +508,7 @@
   "name": "位域写入",
   "desc": "原值,字段值,起始位,位宽 → 写入后的值",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -516,7 +516,7 @@
   "name": "奇偶校验位",
   "desc": "数值,位宽 → 1 的个数与偶/奇校验位",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -524,7 +524,7 @@
   "name": "LEB128 变长整数",
   "desc": "编码/解码无符号 LEB128 字节序列",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -532,7 +532,7 @@
   "name": "ZigZag 编码",
   "desc": "有符号整数 ↔ ZigZag 无符号编码",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -540,7 +540,7 @@
   "name": "半精度浮点",
   "desc": "十进制 ↔ IEEE754 float16 位模式",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -548,7 +548,7 @@
   "name": "数据单位换算",
   "desc": "数值 + 单位 → bit/B/KB/KiB/MB/MiB/GB/GiB",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -556,7 +556,7 @@
   "name": "位差异对比",
   "desc": "两个整数 → 差异位数与置位位置",
   "toolset": "base",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -564,7 +564,7 @@
   "name": "去首尾空白",
   "desc": "逐行去除首尾空白",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -572,7 +572,7 @@
   "name": "去空行",
   "desc": "删除空白行",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -580,7 +580,7 @@
   "name": "行去重",
   "desc": "保留首次出现，按原顺序去重",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -588,7 +588,7 @@
   "name": "行排序",
   "desc": "按中文/字母顺序排序",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -596,7 +596,7 @@
   "name": "文本统计",
   "desc": "行数/字符/英文词/中文字数",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -604,7 +604,7 @@
   "name": "去行尾空白",
   "desc": "只清行尾空格/制表符，保留缩进",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -612,7 +612,7 @@
   "name": "压缩连续空格",
   "desc": "多个空格/制表符合并为一个，去行首尾",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -620,7 +620,7 @@
   "name": "全角转半角",
   "desc": "全角字母/数字/符号转半角，全角空格转空格",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -628,7 +628,7 @@
   "name": "去不可见字符",
   "desc": "移除零宽空格/连接符/BOM/软连字符",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -636,7 +636,7 @@
   "name": "去行首前缀",
   "desc": "指定行首前缀，逐行删除匹配前缀",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -644,7 +644,7 @@
   "name": "分隔符拆分为行",
   "desc": "按分隔符拆成每行一项",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -652,7 +652,7 @@
   "name": "去行首编号",
   "desc": "移除行首编号（数字/字母序号/圈号）",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -660,7 +660,7 @@
   "name": "合并连续空行",
   "desc": "3 行以上连续空行压缩为一个空行",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -668,7 +668,7 @@
   "name": "换行符统一",
   "desc": "统一换行为 LF；CRLF/CR 统计需从文件导入",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -676,7 +676,7 @@
   "name": "Tab 转空格",
   "desc": "指定宽度，逐行把制表符替换为空格",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -684,7 +684,7 @@
   "name": "中英文加空格",
   "desc": "中文与英文/数字相邻处自动插入空格",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -692,7 +692,7 @@
   "name": "行尾加后缀",
   "desc": "指定后缀，逐行追加到行尾",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -700,7 +700,7 @@
   "name": "引号统一",
   "desc": "中文引号 → 英文引号",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -708,7 +708,7 @@
   "name": "省略号与破折号",
   "desc": "多点/多横线 → 规范符号",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -716,7 +716,7 @@
   "name": "去除 Emoji",
   "desc": "删除表情与符号表情",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -724,7 +724,7 @@
   "name": "去除 HTML 标签",
   "desc": "删标签并解码常见实体",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -732,7 +732,7 @@
   "name": "去非 ASCII",
   "desc": "只保留 ASCII 可见字符",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -740,7 +740,7 @@
   "name": "提取数字",
   "desc": "提取全部整数/小数并计数",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -748,7 +748,7 @@
   "name": "忽略大小写去重",
   "desc": "按小写比较，保留首次出现",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -756,7 +756,7 @@
   "name": "按字数截断",
   "desc": "每行保留前 N 个字符（默认 20）",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -764,7 +764,7 @@
   "name": "行尾补齐",
   "desc": "每行补空格到指定宽度（默认 20）",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -772,7 +772,7 @@
   "name": "词去重",
   "desc": "按空白分词去重并统计",
   "toolset": "clean",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2092,7 +2092,7 @@
   "name": "Base64 编码",
   "desc": "文本 → Base64（UTF-8）",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2100,7 +2100,7 @@
   "name": "Base64 解码",
   "desc": "Base64 → 文本（UTF-8）",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2108,7 +2108,7 @@
   "name": "URL 编码",
   "desc": "encodeURIComponent",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2116,7 +2116,7 @@
   "name": "URL 解码",
   "desc": "decodeURIComponent",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2124,7 +2124,7 @@
   "name": "Hex 编码",
   "desc": "文本 → UTF-8 十六进制字节",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2132,7 +2132,7 @@
   "name": "编码自动识别",
   "desc": "自动识别 URL/十六进制/Base64 并解码；否则给出三种编码",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2140,7 +2140,7 @@
   "name": "Base64 体积反算",
   "desc": "Base64 字符串 → 原始字节数与膨胀率",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2148,7 +2148,7 @@
   "name": "Hex 分组美化",
   "desc": "去 0x/分隔符，按每行 8 字节分组",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2156,7 +2156,7 @@
   "name": "Base32 编码",
   "desc": "文本 → Base32（RFC 4648，含 = 填充）",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2164,7 +2164,7 @@
   "name": "Base32 解码",
   "desc": "Base32 → 文本（忽略空白与填充）",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2172,7 +2172,7 @@
   "name": "Base58 编码",
   "desc": "文本 → Base58（比特币字母表）",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2180,7 +2180,7 @@
   "name": "Base58 解码",
   "desc": "Base58 → 文本（含前导 1 处理）",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2188,7 +2188,7 @@
   "name": "ROT13 编解码",
   "desc": "英文字母位移 13，自反",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2196,7 +2196,7 @@
   "name": "凯撒密码 +3",
   "desc": "英文字母位移 3（加密/解密同式）",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2204,7 +2204,7 @@
   "name": "Unicode 转义",
   "desc": "文本 → \\uXXXX / \\u{XXXXX}",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2212,7 +2212,7 @@
   "name": "Unicode 反转义",
   "desc": "\\uXXXX / \\u{XXXXX} → 文本",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2220,7 +2220,7 @@
   "name": "BOM 检测处理",
   "desc": "检测/添加/移除 UTF-8 BOM，附 EF BB BF",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2228,7 +2228,7 @@
   "name": "换行符转换",
   "desc": "检测 CRLF/LF/CR 占比并可互转",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2236,7 +2236,7 @@
   "name": "代理对检查",
   "desc": "扫描孤立代理与代理对，给码元位置",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2244,7 +2244,7 @@
   "name": "CSV 字段转义",
   "desc": "每行 | 分隔字段 ↔ 标准 CSV 引号转义",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2252,7 +2252,7 @@
   "name": "零宽字符处理",
   "desc": "检测/清理 U+200B 等零宽字符",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2260,7 +2260,7 @@
   "name": "同形字符检测",
   "desc": "定位西里尔/希腊形近字母并建议拉丁字母",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2268,7 +2268,7 @@
   "name": "URL 安全字符",
   "desc": "列出需百分号编码的字符与编码结果",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2276,7 +2276,7 @@
   "name": "正则转义",
   "desc": "转义正则元字符，便于字面匹配",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2284,7 +2284,7 @@
   "name": "编码往返校验",
   "desc": "UTF-8/UTF-16/Base64 往返一致性",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2292,7 +2292,7 @@
   "name": "字符集特征",
   "desc": "统计 ASCII/中文/emoji/控制字符并建议编码",
   "toolset": "encode",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2300,7 +2300,7 @@
   "name": "Base32 编解码",
   "desc": "RFC 4648，自动去掉填充；非法字符报错",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2308,7 +2308,7 @@
   "name": "Base58 编解码",
   "desc": "比特币字母表，保留前导零",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2316,7 +2316,7 @@
   "name": "Unicode 转义",
   "desc": "文本 → \\uXXXX；\\u 开头自动反转义",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2324,7 +2324,7 @@
   "name": "Base64URL",
   "desc": "URL 安全字母表，无填充；可反向解码",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2332,7 +2332,7 @@
   "name": "Hex Dump",
   "desc": "UTF-8 字节 → 偏移 / 十六进制 / ASCII",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2340,7 +2340,7 @@
   "name": "HTML 实体批量转义",
   "desc": "逐行转义或反转义 HTML 实体，方向可选（含数字实体）",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2348,7 +2348,7 @@
   "name": "批量 Base64 编解码",
   "desc": "逐行 Base64 编码或解码，方向可选，UTF-8 安全",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2356,7 +2356,7 @@
   "name": "Cookie 与 JSON 互转",
   "desc": "以 { 开头按 JSON→Cookie，否则 Cookie→JSON（自动解码）",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2364,7 +2364,7 @@
   "name": "编码总览",
   "desc": "一次输出 Base64/Hex/URL/Binary/Unicode 五视图",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2372,7 +2372,7 @@
   "name": "UTF-16 码元转换",
   "desc": "文本 ↔ \\uXXXX 序列（含代理对）",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2380,7 +2380,7 @@
   "name": "\\x 字节转义",
   "desc": "文本 ↔ \\xNN（UTF-8 字节），自动识别方向",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2388,7 +2388,7 @@
   "name": "Ascii85 编解码",
   "desc": "<~...~> 形式，按 4 字节 → 5 字符",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2396,7 +2396,7 @@
   "name": "URI 编码对比",
   "desc": "encodeURI 与 encodeURIComponent 结果对照",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2404,7 +2404,7 @@
   "name": "信息熵估算",
   "desc": "字节熵 bit/byte，判断文本/压缩/加密",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2412,7 +2412,7 @@
   "name": "CRC32 校验与体积",
   "desc": "文本 → CRC32 十六进制 / 十进制 / 字节数",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2420,7 +2420,7 @@
   "name": "Data URI 解析",
   "desc": "data:image/png;base64,... → MIME / 编码 / 解码字节",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2428,7 +2428,7 @@
   "name": "字节多进制视图",
   "desc": "文本 → UTF-8 字节的十/十六/八/二进制",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2436,7 +2436,7 @@
   "name": "JWT 解码查看",
   "desc": "解码 header/payload，显示 exp/iat/nbf 与过期状态（不验签）",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2444,7 +2444,7 @@
   "name": "国际化域名转换",
   "desc": "中文域名 ↔ xn-- Punycode 互转",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2452,7 +2452,7 @@
   "name": "UTF-8 合法性检查",
   "desc": "十六进制字节串 → 合法性、字符数与解码结果",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2460,7 +2460,7 @@
   "name": "Base32hex 编解码",
   "desc": "RFC 4648 §7，字母表 0-9A-V，可自动识别解码",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2468,7 +2468,7 @@
   "name": "Base64 变体判定",
   "desc": "识别标准/URL 安全/填充情况并给出解码预览",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2476,7 +2476,7 @@
   "name": "ROT47 编解码",
   "desc": "可打印 ASCII 轮转 47，再执行一次即还原",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2484,7 +2484,7 @@
   "name": "Quoted-Printable",
   "desc": "邮件 QP 编解码，检测到 =XX 自动按解码处理",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2492,7 +2492,7 @@
   "name": "Base45 编解码",
   "desc": "RFC 9285，二维码/健康码常用紧凑编码",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2500,7 +2500,7 @@
   "name": "Hex ↔ Base64",
   "desc": "Hex 与 Base64 按字节互转，方向可选",
   "toolset": "encoding",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2756,7 +2756,7 @@
   "name": "实体编码",
   "desc": "& < > \" → 命名实体",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2764,7 +2764,7 @@
   "name": "实体反转义",
   "desc": "命名实体 → 原字符",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2772,7 +2772,7 @@
   "name": "数字实体编码",
   "desc": "字符 → &#NNNN;",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2780,7 +2780,7 @@
   "name": "数字实体解码",
   "desc": "&#NNNN; / &#xHHHH; → 字符",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2788,7 +2788,7 @@
   "name": "实体速查",
   "desc": "输入字符或实体 → 对照结果",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2796,7 +2796,7 @@
   "name": "常用符号面板",
   "desc": "按分类找可复制符号（箭头/勾选/数学/货币/标点）",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2804,7 +2804,7 @@
   "name": "CSS 转义转换",
   "desc": "字符 ↔ \\2713 形式，附 content 写法",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2812,7 +2812,7 @@
   "name": "HTML 转纯文本",
   "desc": "去标签与脚本样式，解码实体，保留段落换行",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2820,7 +2820,7 @@
   "name": "Emoji 分类面板",
   "desc": "按分类找可复制 emoji（表情/手势/物品/自然/符号）",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2828,7 +2828,7 @@
   "name": "HTML 空白规范化",
   "desc": "&nbsp; 与连续空格归一，去行首尾空格",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2836,7 +2836,7 @@
   "name": "实体出现统计",
   "desc": "统计命名/数字实体次数并排序",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2844,7 +2844,7 @@
   "name": "Emoji 短代码",
   "desc": ":smile: ↔ emoji 双向对照，支持关键词筛选",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2852,7 +2852,7 @@
   "name": "HTML 标签统计",
   "desc": "统计标签总数/类型与自闭合元素",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2860,7 +2860,7 @@
   "name": "实体批量互查",
   "desc": "每行一个字符或实体，输出实体/码点/U+ 三种形式",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2868,7 +2868,7 @@
   "name": "HTML 转 Markdown",
   "desc": "常见标签转换为 Markdown 语法",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2876,7 +2876,7 @@
   "name": "链接提取",
   "desc": "列出全部 a 标签文本与地址",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2884,7 +2884,7 @@
   "name": "图片地址提取",
   "desc": "列出 img 的 alt 与 src",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2892,7 +2892,7 @@
   "name": "标题大纲",
   "desc": "按层级输出 h1-h6",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2900,7 +2900,7 @@
   "name": "表格转 CSV",
   "desc": "首个 table → CSV（含转义）",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2908,7 +2908,7 @@
   "name": "去标签属性",
   "desc": "删除标签上的全部属性",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2916,7 +2916,7 @@
   "name": "Meta 标签生成",
   "desc": "标题|描述|网址 → SEO 标签",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2924,7 +2924,7 @@
   "name": "HTML 标签速查",
   "desc": "输入标签名查用途与属性",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2932,7 +2932,7 @@
   "name": "HTML 属性速查",
   "desc": "输入属性名查用途",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2940,7 +2940,7 @@
   "name": "字符信息",
   "desc": "码点 / 实体 / UTF-8 字节",
   "toolset": "entity",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3124,7 +3124,7 @@
   "name": "MD5",
   "desc": "文本 → 32 位 MD5 十六进制",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3132,7 +3132,7 @@
   "name": "SHA-1",
   "desc": "文本 → 40 位十六进制",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3140,7 +3140,7 @@
   "name": "SHA-256",
   "desc": "文本 → 64 位十六进制",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3148,7 +3148,7 @@
   "name": "SHA-512",
   "desc": "文本 → 128 位十六进制",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3156,7 +3156,7 @@
   "name": "CRC32",
   "desc": "文本 → 8 位十六进制校验和",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3164,7 +3164,7 @@
   "name": "SHA-384",
   "desc": "文本 → 96 位十六进制",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3172,7 +3172,7 @@
   "name": "全算法一次对比",
   "desc": "MD5 / SHA-1 / SHA-256 / SHA-512 / CRC32",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3180,7 +3180,7 @@
   "name": "哈希比对校验",
   "desc": "粘贴期望哈希与原文，按哈希长度自动识别算法并比对",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3188,7 +3188,7 @@
   "name": "FNV-1a 快速哈希",
   "desc": "32/64 位非加密哈希，适合分桶与去重",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3196,7 +3196,7 @@
   "name": "Adler-32 校验和",
   "desc": "zlib 使用的轻量校验和，附十进制值",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3204,7 +3204,7 @@
   "name": "HMAC-SHA256",
   "desc": "指定密钥与消息，输出 HMAC-SHA256 十六进制签名",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3212,7 +3212,7 @@
   "name": "CRC16/MODBUS",
   "desc": "串口/工业协议常用校验，输出高字节在前形式",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3220,7 +3220,7 @@
   "name": "批量哈希",
   "desc": "选择算法，逐行批量计算哈希（显示前 12 位）",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3228,7 +3228,7 @@
   "name": "哈希格式化",
   "desc": "去分隔符，输出小写/大写/每 8 位分组",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3236,7 +3236,7 @@
   "name": "HMAC-SHA1",
   "desc": "密钥 + 消息 → HMAC-SHA1 十六进制",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3244,7 +3244,7 @@
   "name": "HMAC-SHA512",
   "desc": "密钥 + 消息 → HMAC-SHA512 十六进制",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3252,7 +3252,7 @@
   "name": "PBKDF2 派生",
   "desc": "盐,迭代 + 密码 → 256 位密钥",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3260,7 +3260,7 @@
   "name": "UUID v3（MD5）",
   "desc": "命名空间|名称 → UUID v3",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3268,7 +3268,7 @@
   "name": "UUID v5（SHA-1）",
   "desc": "命名空间|名称 → UUID v5",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3276,7 +3276,7 @@
   "name": "CRC32C",
   "desc": "Castagnoli 多项式 CRC-32",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3284,7 +3284,7 @@
   "name": "CRC16/CCITT",
   "desc": "CCITT-FALSE 校验（0x1021）",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3292,7 +3292,7 @@
   "name": "MurmurHash3",
   "desc": "x86 32 位快速哈希",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3300,7 +3300,7 @@
   "name": "xxHash32",
   "desc": "32 位高速非加密哈希",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3308,7 +3308,7 @@
   "name": "Git Blob SHA-1",
   "desc": "文本 → git hash-object 结果",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3316,7 +3316,7 @@
   "name": "MD4",
   "desc": "文本 → 32 位 MD4 十六进制（历史算法）",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3324,7 +3324,7 @@
   "name": "HMAC-MD5",
   "desc": "密钥 + 消息 → HMAC-MD5 十六进制",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3332,7 +3332,7 @@
   "name": "CRC-8/ATM",
   "desc": "poly 0x07，输出 2 位十六进制",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3340,7 +3340,7 @@
   "name": "CRC-16/XMODEM",
   "desc": "poly 0x1021 初值 0，输出 4 位",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3348,7 +3348,7 @@
   "name": "CRC-16/ARC",
   "desc": "IBM 反射多项式，输出 4 位十六进制",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3356,7 +3356,7 @@
   "name": "DJB2 字符串哈希",
   "desc": "文本 → 32 位 DJB2 十六进制",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3364,7 +3364,7 @@
   "name": "SDBM 字符串哈希",
   "desc": "文本 → 32 位 SDBM 十六进制",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3372,7 +3372,7 @@
   "name": "Java hashCode",
   "desc": "文本 → Java String.hashCode 有符号整数",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3380,7 +3380,7 @@
   "name": "SUM8 校验和",
   "desc": "字节累加模 256，输出 2 位十六进制",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3388,7 +3388,7 @@
   "name": "XOR8 校验",
   "desc": "逐字节异或，输出 2 位十六进制",
   "toolset": "hash",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4452,7 +4452,7 @@
   "name": "Markdown 表格转 CSV",
   "desc": "解析首个表格块，自动跳过对齐分隔行",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4460,7 +4460,7 @@
   "name": "Markdown 表格转 JSON",
   "desc": "表头作键，数字/布尔自动转换",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4468,7 +4468,7 @@
   "name": "提取标题大纲",
   "desc": "按 # 层级缩进列出所有标题",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4476,7 +4476,7 @@
   "name": "提取链接与图片",
   "desc": "列出链接/图片的文字与地址，附裸链接",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4484,7 +4484,7 @@
   "name": "任务清单统计",
   "desc": "统计 - [ ] / - [x] 数量与完成率",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4492,7 +4492,7 @@
   "name": "Markdown 转纯文本",
   "desc": "去掉标记符号，保留正文与链接文字",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4500,7 +4500,7 @@
   "name": "生成锚点目录",
   "desc": "按标题层级输出可点击的 TOC 链接",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4508,7 +4508,7 @@
   "name": "表格对齐美化",
   "desc": "按最宽单元格补齐空格，列宽一致",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4516,7 +4516,7 @@
   "name": "标题自动编号",
   "desc": "按层级生成 1 / 1.1 / 1.1.1 编号",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4524,7 +4524,7 @@
   "name": "代码块统计",
   "desc": "统计代码块数量、语言与行数分布",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4532,7 +4532,7 @@
   "name": "表格转置",
   "desc": "Markdown 表格行列互换，重生成分隔行",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4540,7 +4540,7 @@
   "name": "引用块提取",
   "desc": "收集 > 开头的行并去掉引用标记",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4548,7 +4548,7 @@
   "name": "Markdown 规范检查",
   "desc": "标题跳级 / 重复 H1 / 行尾空格 / 空链接",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4556,7 +4556,7 @@
   "name": "列表符号规整",
   "desc": "把 * / + 列表统一为 -，Tab 缩进转两空格",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4564,7 +4564,7 @@
   "name": "Markdown 转 HTML",
   "desc": "标题/列表/引用/代码块/链接/分隔线的基础转换",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4572,7 +4572,7 @@
   "name": "行内↔引用式链接",
   "desc": "自动判定方向：行内转引用式（附定义），或反向还原",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4580,7 +4580,7 @@
   "name": "Markdown 表格排序",
   "desc": "选择表格列与升降序，数字按数值、文本按拼音排序",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4588,7 +4588,7 @@
   "name": "标题结构树",
   "desc": "按层级输出标题树，标记跳级与最大深度",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4596,7 +4596,7 @@
   "name": "表格列数检查",
   "desc": "逐行比对列数与表头，列出不一致行",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4604,7 +4604,7 @@
   "name": "页内锚点校验",
   "desc": "提取 #锚点链接，比对标题 slug 找失效项",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4612,7 +4612,7 @@
   "name": "任务清单明细",
   "desc": "按完成/未完成分组列出任务与行号",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4620,7 +4620,7 @@
   "name": "代码块闭合检查",
   "desc": "检查围栏配对、语言标签与未闭合块",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4628,7 +4628,7 @@
   "name": "引用嵌套层级",
   "desc": "统计 > / >> / >>> 分布与最大深度",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4636,7 +4636,7 @@
   "name": "列表缩进诊断",
   "desc": "检测 Tab/空格混用、奇数缩进与跳级",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4644,7 +4644,7 @@
   "name": "行内标记配对",
   "desc": "检查 ** / * / ` / ~~ 是否成对闭合",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4652,7 +4652,7 @@
   "name": "脚注引用校验",
   "desc": "比对 [^id] 引用与定义，找缺失/未用",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4660,7 +4660,7 @@
   "name": "文档头解析",
   "desc": "解析 --- 头部键值并检查闭合",
   "toolset": "markdown",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4884,7 +4884,7 @@
   "name": "百分比",
   "desc": "a 是 b 的百分之几（输入 a/b）",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4892,7 +4892,7 @@
   "name": "折扣价",
   "desc": "原价与折扣（输入 原价,折）",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4900,7 +4900,7 @@
   "name": "平均与中位数",
   "desc": "逗号分隔的数字序列",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4908,7 +4908,7 @@
   "name": "四舍五入",
   "desc": "数字与保留位数（数字,位数）",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4916,7 +4916,7 @@
   "name": "千分位",
   "desc": "为数字加千分位分隔",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4924,7 +4924,7 @@
   "name": "增减幅计算",
   "desc": "原值,新值 → 变化量与变化率",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4932,7 +4932,7 @@
   "name": "极差统计",
   "desc": "最小/最大/极差/合计/平均",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4940,7 +4940,7 @@
   "name": "标准差",
   "desc": "总体/样本标准差与方差",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4948,7 +4948,7 @@
   "name": "最大公约数/最小公倍数",
   "desc": "多个整数一次求 gcd 与 lcm",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4956,7 +4956,7 @@
   "name": "质因数分解",
   "desc": "整数 → 质因数幂次形式",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4964,7 +4964,7 @@
   "name": "比例换算",
   "desc": "a:b = c:?，交叉相乘求未知项",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4972,7 +4972,7 @@
   "name": "等额本息月供",
   "desc": "本金,年利率%,期数 → 月供、总还款与总利息",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4980,7 +4980,7 @@
   "name": "百分位数",
   "desc": "线性插值计算 P25/P50/P75/P90 与最大值",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4988,7 +4988,7 @@
   "name": "加权平均",
   "desc": "值,权重;值,权重 → 加权平均与权重合计",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4996,7 +4996,7 @@
   "name": "有效数字",
   "desc": "数字,位数 → 保留指定有效数字",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5004,7 +5004,7 @@
   "name": "科学计数法",
   "desc": "数字 → 科学计数与普通写法",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5012,7 +5012,7 @@
   "name": "标准分 Z",
   "desc": "数字序列 → 均值/标准差/各值 Z 分",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5020,7 +5020,7 @@
   "name": "线性回归",
   "desc": "x,y;x,y → 斜率/截距/相关系数",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5028,7 +5028,7 @@
   "name": "等差数列求和",
   "desc": "首项,公差,项数 → 末项与和",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5036,7 +5036,7 @@
   "name": "单价比较",
   "desc": "名称,价格,数量;… → 每单位价排序",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5044,7 +5044,7 @@
   "name": "取整方式对比",
   "desc": "数字 → 向下/向上/四舍五入/截断",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5052,7 +5052,7 @@
   "name": "小数转分数",
   "desc": "小数 → 最简分数近似",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5060,7 +5060,7 @@
   "name": "几何平均",
   "desc": "正数序列 → 几何平均",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5068,7 +5068,7 @@
   "name": "变异系数",
   "desc": "数字序列 → 标准差 / 均值百分比",
   "toolset": "num",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5076,7 +5076,7 @@
   "name": "路径解析",
   "desc": "拆出目录、文件名、主名、扩展名与层级",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5084,7 +5084,7 @@
   "name": "批量重命名预览",
   "desc": "批量重命名预览：设置前缀与后缀，逐行生成新文件名",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5092,7 +5092,7 @@
   "name": "斜杠互转",
   "desc": "Windows 反斜杠 ↔ Unix 正斜杠，自动合并重复斜杠",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5100,7 +5100,7 @@
   "name": "文件大小换算",
   "desc": "字节或 1.5 GB 等写法 ↔ 字节 / KB / MB / GB",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5108,7 +5108,7 @@
   "name": "路径拼接与规范化",
   "desc": "路径拼接与规范化：基准路径 + 相对路径",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5116,7 +5116,7 @@
   "name": "通配符匹配",
   "desc": "通配符筛选路径（支持 * ? **）",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5124,7 +5124,7 @@
   "name": "按扩展名筛选",
   "desc": "按扩展名筛选路径（如 .md,.txt）",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5132,7 +5132,7 @@
   "name": "目录树文本化",
   "desc": "多行路径 → 缩进树，目录/文件不同标记",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5140,7 +5140,7 @@
   "name": "扩展名统计",
   "desc": "多行文件名 → 按扩展名计数并排序",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5148,7 +5148,7 @@
   "name": "去公共前缀",
   "desc": "多行路径 → 自动识别公共目录并输出相对路径",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5156,7 +5156,7 @@
   "name": "相对路径计算",
   "desc": "相对路径计算：设基准目录，逐行输出目标相对路径",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5164,7 +5164,7 @@
   "name": "编号批量重命名",
   "desc": "编号批量命名：模板支持 {name} {ext} {i} {i:03d}",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5172,7 +5172,7 @@
   "name": "文件名清洗",
   "desc": "替换非法字符、压缩空格、避开 Windows 保留名",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5180,7 +5180,7 @@
   "name": "路径自然排序",
   "desc": "a2 排在 a10 前（数字按数值比较）",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5188,7 +5188,7 @@
   "name": "批量替换路径前缀",
   "desc": "批量替换路径前缀（旧前缀 → 新前缀）",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5196,7 +5196,7 @@
   "name": "路径合法性检查",
   "desc": "非法字符/保留名/超长/相对路径等",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5204,7 +5204,7 @@
   "name": "目录提取去重",
   "desc": "多行路径 → 去重后的目录清单与目录数",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5212,7 +5212,7 @@
   "name": "批量替换扩展名",
   "desc": "批量替换扩展名（如 .md，留空为去掉）",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5220,7 +5220,7 @@
   "name": "路径深度分析",
   "desc": "目录深度 / 总段数 / 文件名 / 绝对或相对",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5228,7 +5228,7 @@
   "name": "路径清单转 CSV",
   "desc": "多行路径 → path/dir/name/stem/ext 表格",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5236,7 +5236,7 @@
   "name": "多文件大小合计",
   "desc": "多文件大小合计（支持字节 / KB / MB / GB）",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5244,7 +5244,7 @@
   "name": "同名文件检测",
   "desc": "多行路径 → 按文件名分组找出重名冲突",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5252,7 +5252,7 @@
   "name": "路径转 file URL",
   "desc": "本地路径 ↔ file:// URL 双向转换（自动百分号编码）",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5260,7 +5260,7 @@
   "name": "路径加引号",
   "desc": "逐行判断是否需要 shell 引号，需要则单引号包裹",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5268,7 +5268,7 @@
   "name": "路径层级分布",
   "desc": "统计每个层级的路径条数与最大深度",
   "toolset": "path",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5916,7 +5916,7 @@
   "name": "字数与阅读时长",
   "desc": "中英文字数拆分、标点、段落与预计阅读时间",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5924,7 +5924,7 @@
   "name": "词频 TopN",
   "desc": "调节 TopN 数量，统计中英混合词频与权重",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5932,7 +5932,7 @@
   "name": "段落与句子统计",
   "desc": "段数、句数、平均句长、最长句",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5940,7 +5940,7 @@
   "name": "标点统计",
   "desc": "中英文标点分类计数与标点密度",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5948,7 +5948,7 @@
   "name": "重复行检测",
   "desc": "每行一条，统计重复行数与占比",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5956,7 +5956,7 @@
   "name": "可读性评级",
   "desc": "平均句长与长句占比 → 易读/中等/偏难",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5964,7 +5964,7 @@
   "name": "极限词与隐私扫描",
   "desc": "广告极限词 + 手机号/身份证/邮箱命中",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5972,7 +5972,7 @@
   "name": "中英混排空格检查",
   "desc": "中文与英文/数字之间补空格并给出建议文本",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5980,7 +5980,7 @@
   "name": "近似行去重",
   "desc": "拖动相似度，按编辑距离合并近似重复行",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5988,7 +5988,7 @@
   "name": "抽取式摘要",
   "desc": "选择摘要句数，按词频与位置抽取要点",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5996,7 +5996,7 @@
   "name": "长句定位",
   "desc": "调节超长句字数上限，便于拆分改写",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6004,7 +6004,7 @@
   "name": "关键词短语",
   "desc": "选择数量，提取 2-4 字关键词短语",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6012,7 +6012,7 @@
   "name": "句长分布",
   "desc": "按 0-10/11-20/…/61+ 分桶统计句数并画条形",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6020,7 +6020,7 @@
   "name": "括号引号配对检查",
   "desc": "全角/半角括号与中英引号配对，定位错序与未闭合",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6028,7 +6028,7 @@
   "name": "大小写与命名风格",
   "desc": "UPPER/lower/Title/camel/snake/kebab/CONSTANT",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6036,7 +6036,7 @@
   "name": "中文数字转换",
   "desc": "阿拉伯数字 ↔ 中文数字（0~99999999）",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6044,7 +6044,7 @@
   "name": "相邻重复词检测",
   "desc": "检测 the the / 的的 等校对问题",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6052,7 +6052,7 @@
   "name": "单字频次 TopN",
   "desc": "调节 TopN 数量，统计单字出现次数",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6060,7 +6060,7 @@
   "name": "中文标点统一",
   "desc": "中文后的半角 , . ! ? 统一为全角",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6068,7 +6068,7 @@
   "name": "字符构成占比",
   "desc": "中文/英文/数字/空白/符号占比",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6076,7 +6076,7 @@
   "name": "中文二元字组频次",
   "desc": "相邻汉字二元组 Top15，发现高频搭配",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6084,7 +6084,7 @@
   "name": "行长度分布",
   "desc": "最长/最短/平均行与超 40 字行数",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6092,7 +6092,7 @@
   "name": "合并断行",
   "desc": "单换行合并为空格，空行保留分段",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6100,7 +6100,7 @@
   "name": "信息提取",
   "desc": "提取手机号/邮箱/URL/金额/日期/IP 并去重计数",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6108,7 +6108,7 @@
   "name": "文本脱敏",
   "desc": "手机号/邮箱/身份证/银行卡打码，报告处数",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6116,7 +6116,7 @@
   "name": "重复短语检测",
   "desc": "找出 4~10 字、出现 ≥2 次的短语并排序",
   "toolset": "textanalysis",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6124,7 +6124,7 @@
   "name": "英文标点转中文",
   "desc": "中文语境里的 , . ! ? : ; ( ) → 全角标点",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6132,7 +6132,7 @@
   "name": "中文标点转英文",
   "desc": "，。！？：；（）“” → 半角标点",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6140,7 +6140,7 @@
   "name": "中英文加空格",
   "desc": "中文与英文/数字之间补空格，顺带压缩多余空格",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6148,7 +6148,7 @@
   "name": "轻量文本混淆",
   "desc": "ROT47 / Atbash / 反转，三种结果并列输出",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6156,7 +6156,7 @@
   "name": "去 HTML / Markdown 标记",
   "desc": "粘贴富文本，输出纯文本（保留换行结构）",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6164,7 +6164,7 @@
   "name": "INI 与 JSON 互转",
   "desc": "以 { 开头按 JSON→INI，否则 INI→JSON",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6172,7 +6172,7 @@
   "name": "大小写与命名风格",
   "desc": "选择命名风格，转换文本大小写与词形",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6180,7 +6180,7 @@
   "name": "全角半角互转",
   "desc": "选择方向，转换全角/半角字符",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6188,7 +6188,7 @@
   "name": "字符与字节统计",
   "desc": "字符数、UTF-8/UTF-16 字节、微博与短信长度提示",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6196,7 +6196,7 @@
   "name": "重复标点压缩",
   "desc": "！！！ / 。。。 → 单个标点",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6204,7 +6204,7 @@
   "name": "去除行首编号",
   "desc": "去掉 1. / - / • / （1） 等行首符号",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6212,7 +6212,7 @@
   "name": "批量行包裹",
   "desc": "设置前缀与后缀，逐行包裹文本",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6220,7 +6220,7 @@
   "name": "行去重",
   "desc": "重复行只保留首次出现，附删除条数",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6228,7 +6228,7 @@
   "name": "行排序",
   "desc": "按字典序或长度排序，附排序方式",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6236,7 +6236,7 @@
   "name": "批量去空白",
   "desc": "逐行清理首尾空格与全角空格，附清理行数",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6244,7 +6244,7 @@
   "name": "删除空行",
   "desc": "移除空行与纯空白行，附删除条数",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6252,7 +6252,7 @@
   "name": "空行压缩",
   "desc": "连续空行压缩为一行，附压缩处数",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6260,7 +6260,7 @@
   "name": "连续空格压缩",
   "desc": "连续空格与全角空格压缩为单个",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6268,7 +6268,7 @@
   "name": "批量加引号",
   "desc": "逐行加双引号并转义，生成 CSV 字段",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6276,7 +6276,7 @@
   "name": "批量去引号",
   "desc": "剥离逐行成对双引号并还原转义",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6284,7 +6284,7 @@
   "name": "添加行号",
   "desc": "逐行加右对齐序号，附行数",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6292,7 +6292,7 @@
   "name": "批量替换",
   "desc": "设置查找与替换词，正文批量替换",
   "toolset": "textfmt",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6540,7 +6540,7 @@
   "name": "URL 结构解析",
   "desc": "协议 / 主机 / 端口 / 路径 / 查询 / 锚点",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6548,7 +6548,7 @@
   "name": "查询参数解析",
   "desc": "a=1&b=2 → 逐行 key = value（自动解码）",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6556,7 +6556,7 @@
   "name": "查询串构造",
   "desc": "逐行填写参数名与值，自动拼成查询串",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6564,7 +6564,7 @@
   "name": "相对路径拼接",
   "desc": "填写基准 URL 与相对路径，计算绝对地址",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6572,7 +6572,7 @@
   "name": "去追踪参数",
   "desc": "移除 utm_* / fbclid / gclid / spm 等",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6580,7 +6580,7 @@
   "name": "批量 URL 编解码",
   "desc": "选择编码或解码方向，批量处理 URL 清单",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6588,7 +6588,7 @@
   "name": "查询串与 JSON 互转",
   "desc": "以 { 开头按 JSON→查询串，否则查询串→JSON（重复键转数组）",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6596,7 +6596,7 @@
   "name": "URL 规范化",
   "desc": "去锚点、按键排序参数、统一小写主机与默认端口",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6604,7 +6604,7 @@
   "name": "批量域名提取",
   "desc": "多行 URL → 去重域名与出现次数",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6612,7 +6612,7 @@
   "name": "URL 转 Markdown 链接",
   "desc": "多行 URL → [域名/路径](原链接)",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6620,7 +6620,7 @@
   "name": "路径分段解析",
   "desc": "URL 路径 → 分段列表与末段",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6628,7 +6628,7 @@
   "name": "正文提取链接",
   "desc": "从文本中提取 http(s) 链接并去重",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6636,7 +6636,7 @@
   "name": "两个 URL 对比",
   "desc": "填写两个 URL，逐项对比各组成部分差异",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6644,7 +6644,7 @@
   "name": "基址与目录拆分",
   "desc": "提取 Origin、目录、文件名与相对基准",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6652,7 +6652,7 @@
   "name": "相对转绝对",
   "desc": "基址 + 相对路径 → 完整 URL",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6660,7 +6660,7 @@
   "name": "参数排序",
   "desc": "按参数名排序后重组 URL",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6668,7 +6668,7 @@
   "name": "移除参数",
   "desc": "按名单删除查询参数",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6676,7 +6676,7 @@
   "name": "参数合并",
   "desc": "URL A 合并 URL B 的参数",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6684,7 +6684,7 @@
   "name": "URL Slug",
   "desc": "文本 → 小写连字符 slug",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6692,7 +6692,7 @@
   "name": "扩展名与 MIME",
   "desc": "从路径识别扩展名与类型",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6700,7 +6700,7 @@
   "name": "URL 列表去重",
   "desc": "规范化、去重并排序",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6708,7 +6708,7 @@
   "name": "URL 脱敏",
   "desc": "token/key 等参数替换为 ***",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6716,7 +6716,7 @@
   "name": "URL 体检",
   "desc": "协议/端口/长度/域名细检",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6724,7 +6724,7 @@
   "name": "表单解码",
   "desc": "application/x-www-form-urlencoded 解码",
   "toolset": "url",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6924,7 +6924,7 @@
   "name": "XML 转 JSON",
   "desc": "属性写 @name，文本写 #text，同名子节点自动成数组",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6932,7 +6932,7 @@
   "name": "JSON 转 XML",
   "desc": "按 @属性 / #text 约定反向生成，数组重复同名元素",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6940,7 +6940,7 @@
   "name": "XML 格式化",
   "desc": "两空格缩进，保留属性与嵌套结构",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6948,7 +6948,7 @@
   "name": "XML 压缩",
   "desc": "去注释与标签间空白，尽量单行",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6956,7 +6956,7 @@
   "name": "XML 结构统计",
   "desc": "元素数 / 最大深度 / 属性数 / 文本长度",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6964,7 +6964,7 @@
   "name": "简化路径查询",
   "desc": "按简化路径查询元素或属性（序号从 0 开始）",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6972,7 +6972,7 @@
   "name": "元素与属性统计",
   "desc": "统计元素与属性出现次数，输出 Top 12",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6980,7 +6980,7 @@
   "name": "纯文本提取",
   "desc": "递归提取文本节点并去重",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6988,7 +6988,7 @@
   "name": "记录转 CSV",
   "desc": "指定记录标签名，子元素与属性并列为列",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6996,7 +6996,7 @@
   "name": "XML 转义与反转义",
   "desc": "选择方向，转义或反转义 XML 特殊字符",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7004,7 +7004,7 @@
   "name": "标签闭合检查",
   "desc": "栈匹配开闭标签，报告错序与未闭合",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7012,7 +7012,7 @@
   "name": "命名空间统计",
   "desc": "收集 xmlns 与 xmlns:前缀 声明及 URI",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7020,7 +7020,7 @@
   "name": "叶子节点清单",
   "desc": "提取含文本的叶子元素 → 名称与值",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7028,7 +7028,7 @@
   "name": "注释与 CDATA 统计",
   "desc": "统计注释/CDATA/处理指令数量并列出注释内容",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7036,7 +7036,7 @@
   "name": "Sitemap 生成",
   "desc": "每行一个网址 → sitemap.xml",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7044,7 +7044,7 @@
   "name": "RSS 生成",
   "desc": "标题|链接|描述 → RSS 2.0",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7052,7 +7052,7 @@
   "name": "CDATA 包裹",
   "desc": "文本 → <![CDATA[…]]>",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7060,7 +7060,7 @@
   "name": "CDATA 提取",
   "desc": "取出全部 CDATA 内容",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7068,7 +7068,7 @@
   "name": "属性排序",
   "desc": "按属性名排序后重新序列化",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7076,7 +7076,7 @@
   "name": "去命名空间",
   "desc": "去掉标签与属性的前缀",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7084,7 +7084,7 @@
   "name": "良构校验",
   "desc": "检查 XML 是否良构并报错因",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7092,7 +7092,7 @@
   "name": "文档信息",
   "desc": "声明/DOCTYPE/根元素/命名空间",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7100,7 +7100,7 @@
   "name": "标签频次",
   "desc": "按出现次数统计标签",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7108,7 +7108,7 @@
   "name": "去除注释",
   "desc": "删除全部 XML 注释",
   "toolset": "xml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7292,7 +7292,7 @@
   "name": "Base64 编码",
   "desc": "文本 → Base64（UTF-8 安全）",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7300,7 +7300,7 @@
   "name": "Base64 解码",
   "desc": "Base64 → 文本",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7308,7 +7308,7 @@
   "name": "URL 编码",
   "desc": "文本 → encodeURIComponent",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7316,7 +7316,7 @@
   "name": "URL 解码",
   "desc": "编码串 → 文本",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7324,7 +7324,7 @@
   "name": "十六进制编码",
   "desc": "文本 → hex（UTF-8）",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7332,7 +7332,7 @@
   "name": "十六进制解码",
   "desc": "hex → 文本",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7340,7 +7340,7 @@
   "name": "二进制编码",
   "desc": "文本 → 8 位二进制串",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7348,7 +7348,7 @@
   "name": "二进制解码",
   "desc": "二进制串 → 文本",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7356,7 +7356,7 @@
   "name": "ROT13",
   "desc": "字母位移 13 位",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7364,7 +7364,7 @@
   "name": "凯撒位移 +3",
   "desc": "字母位移 3 位",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7372,7 +7372,7 @@
   "name": "摩斯编码",
   "desc": "文本 → 摩斯电码",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7380,7 +7380,7 @@
   "name": "罗马数字",
   "desc": "1~3999 数字 → 罗马数字",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7388,7 +7388,7 @@
   "name": "Base32 编码",
   "desc": "文本 → Base32（RFC 4648）",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7396,7 +7396,7 @@
   "name": "Base32 解码",
   "desc": "Base32 → 文本",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7404,7 +7404,7 @@
   "name": "Unicode 转义",
   "desc": "文本 → \\uXXXX 转义序列",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7412,7 +7412,7 @@
   "name": "Unicode 还原",
   "desc": "\\uXXXX 转义 → 文本",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7420,7 +7420,7 @@
   "name": "QP 编码",
   "desc": "文本 → Quoted-Printable",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7428,7 +7428,7 @@
   "name": "QP 解码",
   "desc": "Quoted-Printable → 文本",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7436,7 +7436,7 @@
   "name": "Base58 编码",
   "desc": "文本 → Base58（比特币字母表）",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7444,7 +7444,7 @@
   "name": "Base58 解码",
   "desc": "Base58 → 文本",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7452,7 +7452,7 @@
   "name": "Adler-32 校验",
   "desc": "文本 → 8 位十六进制校验值",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7460,7 +7460,7 @@
   "name": "UTF-8 字节表",
   "desc": "逐字符列出码点与 UTF-8 字节",
   "toolset": "codec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8172,7 +8172,7 @@
   "name": "去首尾空白",
   "desc": "每行 trim",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8180,7 +8180,7 @@
   "name": "去空行",
   "desc": "删除空白行",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8188,7 +8188,7 @@
   "name": "行去重",
   "desc": "保留首次出现的行",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8196,7 +8196,7 @@
   "name": "行排序",
   "desc": "按中文/字母排序",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8204,7 +8204,7 @@
   "name": "加行号",
   "desc": "每行前加序号",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8212,7 +8212,7 @@
   "name": "批量前后缀",
   "desc": "填写前缀与后缀，逐行包裹文本",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8220,7 +8220,7 @@
   "name": "转大写",
   "desc": "全部字母大写",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8228,7 +8228,7 @@
   "name": "转小写",
   "desc": "全部字母小写",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8236,7 +8236,7 @@
   "name": "Tab 转空格",
   "desc": "选择每个 Tab 换成几个空格",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8244,7 +8244,7 @@
   "name": "全角转半角",
   "desc": "标点与字母全角转半角",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8252,7 +8252,7 @@
   "name": "合并多余空格",
   "desc": "连续空格/Tab 合并为一个",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8260,7 +8260,7 @@
   "name": "多行合并",
   "desc": "选择行间分隔符，把多行合并成一行",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8268,7 +8268,7 @@
   "name": "换行符转换",
   "desc": "LF / CRLF / CR 三种换行互换",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8276,7 +8276,7 @@
   "name": "特殊空白清理",
   "desc": "清除不间断空格、零宽字符与全角空格",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8284,7 +8284,7 @@
   "name": "按宽度折行",
   "desc": "按显示宽度折行，中文按 2 列计算",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8292,7 +8292,7 @@
   "name": "按长度排序",
   "desc": "每行按字符数从短到长排序",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8300,7 +8300,7 @@
   "name": "按数值排序",
   "desc": "提取每行首个数字，按数值升序",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8308,7 +8308,7 @@
   "name": "行倒序",
   "desc": "把行顺序完全颠倒",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8316,7 +8316,7 @@
   "name": "统一缩进",
   "desc": "为每行增加或移除固定缩进",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8324,7 +8324,7 @@
   "name": "重新编号",
   "desc": "自定义起始值与序号样式重排",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8332,7 +8332,7 @@
   "name": "去 HTML 标签",
   "desc": "去掉标签与常见实体，保留正文",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8340,7 +8340,7 @@
   "name": "文本统计",
   "desc": "统计行数 / 字符 / 词数 / 中文字数",
   "toolset": "text",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
