@@ -11564,6 +11564,63 @@
           }
         }
       ]
+    },
+    "round": {
+      "toolset": "num",
+      "fields": [
+        {
+          "id": "n",
+          "type": "number",
+          "label": "数字",
+          "default": "3.14159",
+          "placeholder": "例如 3.14159"
+        },
+        {
+          "id": "digits",
+          "type": "number",
+          "label": "小数位（0-10）",
+          "default": "2",
+          "placeholder": "例如 2"
+        }
+      ],
+      "compose": "{n},{digits}",
+      "example": "3.14159,2",
+      "submitLabel": "计算",
+      "hint": "输入数字与要保留的小数位（0-10），点击「计算」得到四舍五入计算结果。",
+      "empty": "输入数字与小数位后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "保留2位",
+          "values": {
+            "n": "3.14159",
+            "digits": "2"
+          }
+        },
+        {
+          "label": "取整",
+          "values": {
+            "n": "2.5",
+            "digits": "0"
+          }
+        },
+        {
+          "label": "千位3位",
+          "values": {
+            "n": "1234.5678",
+            "digits": "3"
+          }
+        },
+        {
+          "label": "零值",
+          "values": {
+            "n": "0",
+            "digits": "2"
+          }
+        }
+      ]
     }
   }
 }
