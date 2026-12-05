@@ -7,7 +7,7 @@
   python3 scripts/build_pages.py --build         # 生成 jsonx 试点页 + json 分类页
   python3 scripts/build_pages.py --check         # 校验注册表计数
 """
-import argparse, glob, json, os, re, html, hashlib
+import argparse, glob, json, os, re, html, hashlib, shutil
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REG = os.path.join(HERE, "data", "registry")
@@ -161,8 +161,9 @@ def page_shell(title, desc, rel, body, canonical=""):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/{canonical}">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="{css}">
-</head><body>
+</head><body data-xn-ux data-xn-portal>
 <header class="top"><div class="wrap"><a class="brand" href="{rel}index.html">小凝 AI 工具集</a>
 <nav><a href="{rel}index.html">门户</a><a href="{rel}search.html">搜索</a></nav></div></header>
 <main class="wrap">{body}</main>
@@ -226,24 +227,148 @@ def build_category_page(cat, toolsets, rel):
     return page_shell(cat["name"] + " · 分类", f"{cat['name']}：{cat['desc']}", rel, body, f"c/{cat['id']}/index.html")
 
 
-def build_portal_preview(cats, toolsets):
+def build_portal_page(cats, toolsets, rel, canonical, title, lead):
     counts = {cid: sum(ts["count"] for ts in toolsets if ts["category"] == cid) for cid in cats}
     cards = "".join(
-        f'<a class="card" href="../c/{c["id"]}/index.html"><h3>{esc(c["name"])}</h3><p>{esc(c["desc"])}</p><span class="more">{counts[c["id"]]} 个工具 →</span></a>'
+        f'<a class="card" href="{rel}c/{c["id"]}/index.html"><h3>{esc(c["name"])}</h3><p>{esc(c["desc"])}</p><span class="more">{counts[c["id"]]} 个工具 →</span></a>'
         for c in cats.values())
     body = f"""
-<div class="hero"><h1>小凝 AI 工具集</h1><p class="lead">免费、纯前端、本地运行：12 个分类 / 42 个工具集 / 1087 个工具。</p>
-<form class="search" action="../search.html" method="get"><input name="q" placeholder="搜索工具，如 JSON / 编码 / 单位"><button class="primary" type="submit">搜索</button></form></div>
+<div class="hero"><h1>小凝 AI 工具集</h1><p class="lead">{esc(lead)}</p>
+<form class="search" action="{rel}search.html" method="get"><input name="q" placeholder="搜索工具，如 JSON / 编码 / 单位"><button class="primary" type="submit">搜索</button></form></div>
 <section class="group"><h2>工具分类</h2><div class="grid">{cards}</div></section>
-<section class="group"><h2>博客</h2><div class="card"><h3>月牙寂的博客</h3><p>工具更新、工程实践与生活记录。</p><a class="more" href="../blog/">进入博客 →</a></div></section>
+<section class="group"><h2>博客</h2><div class="card"><h3>月牙寂的博客</h3><p>工具更新、工程实践与生活记录。</p><a class="more" href="{rel}blog/">进入博客 →</a></div></section>
 """
-    return page_shell("小凝 AI 工具集 · 新版门户预览", "免费纯前端工具集：12 分类 / 42 工具集 / 1087 工具", "../", body, "v3/index.html")
+    return page_shell(title, lead, rel, body, canonical)
+
+
+def build_portal_preview(cats, toolsets):
+    return build_portal_page(cats, toolsets, "../", "v3/index.html", "小凝 AI 工具集 · 新版门户预览",
+                             "免费、纯前端、本地运行：12 个分类 / 42 个工具集 / 1087 个工具。")
+
+
+def build_search_index(tools, toolsets):
+    ts = {t["id"]: t for t in toolsets}
+    items = []
+    for t in tools:
+        info = ts[t["toolset"]]
+        url = (f"tools/{t['toolset']}/{t['id']}.html" if t["status"] == "migrated"
+               else f"{info['legacy']}#/{t['id']}")
+        items.append({"k": t["id"], "n": t["name"], "d": t.get("desc", ""), "t": t["toolset"],
+                      "tn": info["name"], "c": info["category"], "u": url})
+    os.makedirs(os.path.join(HERE, "assets"), exist_ok=True)
+    with open(os.path.join(HERE, "assets", "search-index.js"), "w", encoding="utf-8") as f:
+        f.write("window.SEARCH_INDEX=" + json.dumps(items, ensure_ascii=False) + ";\n")
+    return len(items)
+
+
+def build_search_page(cats):
+    chips = '<button class="chip active" data-c="all">全部</button>' + "".join(
+        f'<button class="chip" data-c="{c["id"]}">{esc(c["name"])}</button>' for c in cats.values())
+    body = f"""
+<div class="hero"><h1>搜索工具</h1><p class="lead">1087 个工具，按名称、说明、工具集、分类搜索。</p></div>
+<div class="search"><input id="q" placeholder="搜索工具，如 JSON / BMI / 单位"><span id="cnt" class="muted"></span></div>
+<div class="filters" id="filters">{chips}</div>
+<section class="result-list" id="list"></section>
+<script src="assets/search-core.js"></script>
+<script src="assets/search-index.js"></script>
+<script>
+const idx=window.SEARCH_INDEX||[];let cat='all';const q=document.getElementById('q'),list=document.getElementById('list'),cnt=document.getElementById('cnt');
+function esc(s){{return String(s||'').replace(/[&<>]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;'}}[c]))}}
+function render(){{
+ const kw=q.value.trim().toLowerCase();
+ const rows=window.XN_SEARCH.rank(idx.filter(x=>cat==='all'||x.c===cat), kw);
+ cnt.textContent=rows.length+' 个结果';
+ list.innerHTML=rows.slice(0,120).map(x=>`<a class="result" href="${{x.u}}"><strong>${{esc(x.n)}}</strong><span>${{esc(x.d)}}</span><em>${{esc(x.tn)}}</em></a>`).join('');
+}}
+q.addEventListener('input',render);
+document.getElementById('filters').addEventListener('click',e=>{{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;[...document.querySelectorAll('.chip')].forEach(x=>x.classList.toggle('active',x===b));render();}});
+const init=new URLSearchParams(location.search).get('q');if(init)q.value=init;render();
+</script>
+"""
+    return page_shell("搜索工具 · 小凝 AI 工具集", "搜索 1087 个免费工具", "", body, "search.html")
+
+
+SITE_BASE = "https://screscent.github.io/xiaoning-ai-tools/"
+
+
+def build_sitemap(cats, toolsets, tools):
+    urls = [("", "1.0"), ("search.html", "0.7"), ("blog/", "0.6"), ("ai/", "0.4")]
+    urls += [(f"c/{c['id']}/", "0.8") for c in cats.values()]
+    urls += [(f"tools/{ts['id']}/", "0.8") for ts in toolsets]
+    urls += [(f"tools/{t['toolset']}/{t['id']}.html", "0.6") for t in tools if t["status"] == "migrated"]
+    body = "".join(
+        f'<url><loc>{SITE_BASE}{u}</loc><changefreq>weekly</changefreq><priority>{p}</priority></url>'
+        for u, p in urls)
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + '</urlset>\n')
+    open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8").write(xml)
+    return len(urls)
+
+
+def build_llms(cats, toolsets, tools):
+    migrated = sum(1 for t in tools if t["status"] == "migrated")
+    lines = ["# 小凝 AI 工具集", "",
+             f"> 免费、纯前端、本地运行的在线工具库：{len(cats)} 个分类 / {len(toolsets)} 个工具集 / {len(tools)} 个工具"
+             f"（{migrated} 个已独立成页，{len(tools) - migrated} 个图像工具待 IA-R7）。",
+             "> 数据全部在浏览器本地处理，不上传服务器。",
+             "> 人类作者：月牙寂（龚浩华）｜Agent 作者：月绡凝（小凝）", "",
+             f"> 入口：{SITE_BASE} ｜ 搜索：{SITE_BASE}search.html ｜ 博客：{SITE_BASE}blog/", "",
+             "## 分类"]
+    counts = {cid: sum(ts["count"] for ts in toolsets if ts["category"] == cid) for cid in cats}
+    for c in cats.values():
+        lines.append(f"- [{c['name']}]({SITE_BASE}c/{c['id']}/)：{c['desc']}（{counts[c['id']]} 个工具）")
+    lines += ["", "## 工具集"]
+    for ts in toolsets:
+        lines.append(f"- [{ts['name']}]({SITE_BASE}tools/{ts['id']}/)：{ts['count']} 个工具")
+    lines += ["", f"## 工具（{migrated} 个独立页）"]
+    for t in tools:
+        if t["status"] == "migrated":
+            lines.append(f"- [{t['name']}]({SITE_BASE}tools/{t['toolset']}/{t['id']}.html)：{t.get('desc', '')}")
+    open(os.path.join(HERE, "llms.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    return migrated
+
+
+def build_ai_archive():
+    body = """
+<div class="crumb"><a href="../index.html">首页</a> / AI 工具归档</div>
+<h1>AI 付费工具已归档</h1>
+<p class="lead">为保持 GitHub 独立站，已移除全部原有付费 AI 平台的外链。历史 131 个 AI 付费工具不再提供跳转。</p>
+<p><a class="more" href="../index.html">返回工具门户 →</a></p>
+"""
+    return page_shell("AI 工具归档 · 小凝 AI 工具集", "AI 付费工具归档说明", "../", body, "ai/index.html")
+
+
+def write_redirect(path, target):
+    html = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{target}">
+<title>页面已迁移</title></head><body><p>页面已迁移，<a href="{target}">继续访问</a>。</p></body></html>"""
+    open(path, "w", encoding="utf-8").write(html)
+
+
+def scrub_weavefox():
+    n = 0
+    for p in glob.glob(os.path.join(HERE, "**", "*.html"), recursive=True):
+        if os.sep + "legacy-portal" + os.sep in p:
+            continue
+        s = open(p, encoding="utf-8", errors="ignore").read()
+        ns = re.sub(r'href="https?://[^"]*weavefox[^"]*"', 'href="/ai/"', s)
+        if ns != s:
+            open(p, "w", encoding="utf-8").write(ns); n += 1
+    return n
 
 
 def build():
     cats = {c["id"]: c for c in load("categories.json")}
     toolsets = load("toolsets.json")
     tools = load("tools.json")
+    # 首次切根前备份旧门户/旧搜索
+    legacy_dir = os.path.join(HERE, "legacy-portal")
+    os.makedirs(legacy_dir, exist_ok=True)
+    if os.path.exists(os.path.join(HERE, "index.html")) and not os.path.exists(os.path.join(legacy_dir, "index.html")):
+        shutil.copy2(os.path.join(HERE, "index.html"), os.path.join(legacy_dir, "index.html"))
+    if os.path.exists(os.path.join(HERE, "search.html")) and not os.path.exists(os.path.join(HERE, "legacy-search.html")):
+        shutil.copy2(os.path.join(HERE, "search.html"), os.path.join(HERE, "legacy-search.html"))
     tool_pages = 0
     for ts in toolsets:
         d = os.path.join(HERE, "tools", ts["id"])
@@ -263,7 +388,23 @@ def build():
             build_category_page(c, toolsets, "../../"))
     os.makedirs(os.path.join(HERE, "v3"), exist_ok=True)
     open(os.path.join(HERE, "v3", "index.html"), "w", encoding="utf-8").write(build_portal_preview(cats, toolsets))
-    print(f"built: {len(toolsets)} toolset pages, {len(cats)} category pages, {tool_pages} tool pages, v3 portal preview")
+    # IA-R6：门户切根 + 注册表搜索 + AI 归档 + 旧副门户跳转 + 清外链
+    open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(
+        build_portal_page(cats, toolsets, "", "index.html", "小凝 AI 工具集",
+                          "免费、纯前端、本地运行：12 个分类 / 42 个工具集 / 1087 个工具。"))
+    n_index = build_search_index(tools, toolsets)
+    open(os.path.join(HERE, "search.html"), "w", encoding="utf-8").write(build_search_page(cats))
+    n_sitemap = build_sitemap(cats, toolsets, tools)
+    n_llms = build_llms(cats, toolsets, tools)
+    os.makedirs(os.path.join(HERE, "ai"), exist_ok=True)
+    open(os.path.join(HERE, "ai", "index.html"), "w", encoding="utf-8").write(build_ai_archive())
+    os.makedirs(os.path.join(HERE, "utility"), exist_ok=True)
+    write_redirect(os.path.join(HERE, "utility", "index.html"), "/index.html")
+    os.makedirs(os.path.join(HERE, "agent"), exist_ok=True)
+    write_redirect(os.path.join(HERE, "agent", "index.html"), "/c/agent/index.html")
+    n_scrub = scrub_weavefox()
+    print(f"built: {len(toolsets)} toolset pages, {len(cats)} category pages, {tool_pages} tool pages, "
+          f"root portal, search {n_index}, sitemap {n_sitemap}, llms {n_llms}, scrub {n_scrub}")
 
 
 def check():
