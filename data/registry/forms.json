@@ -3684,6 +3684,83 @@
           }
         }
       ]
+    },
+    "compound": {
+      "toolset": "finance",
+      "fields": [
+        {
+          "id": "P",
+          "type": "number",
+          "label": "本金（元）",
+          "default": "10000",
+          "min": 100,
+          "max": 100000000,
+          "step": 1000,
+          "placeholder": "例如 10000"
+        },
+        {
+          "id": "rate",
+          "type": "number",
+          "label": "年利率（%）",
+          "default": "5",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "placeholder": "例如 5"
+        },
+        {
+          "id": "years",
+          "type": "number",
+          "label": "年数",
+          "default": "10",
+          "min": 1,
+          "max": 60,
+          "step": 1,
+          "placeholder": "例如 10"
+        }
+      ],
+      "compose": "{P},{rate},{years}",
+      "example": "10000,5,10",
+      "submitLabel": "计算",
+      "hint": "填写本金、年利率与年数，点击计算得到按年复利的终值与收益。",
+      "empty": "填写本金、年利率与年数后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "1万 5% 10年",
+          "values": {
+            "P": "10000",
+            "rate": "5",
+            "years": "10"
+          }
+        },
+        {
+          "label": "5万 3% 20年",
+          "values": {
+            "P": "50000",
+            "rate": "3",
+            "years": "20"
+          }
+        },
+        {
+          "label": "10万 4% 30年",
+          "values": {
+            "P": "100000",
+            "rate": "4",
+            "years": "30"
+          }
+        },
+        {
+          "label": "2万 2.5% 5年",
+          "values": {
+            "P": "20000",
+            "rate": "2.5",
+            "years": "5"
+          }
+        }
+      ]
     }
   }
 }
