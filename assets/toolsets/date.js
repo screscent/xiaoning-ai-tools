@@ -3781,7 +3781,9 @@ function ageCalc(s){
     '下次生日 '+next.toISOString().slice(0,10)+'（还有 '+toNext+' 天）';
 }
 function durationFmt(s){
-  const n=Math.round(Number(String(s).trim()));
+  const raw=String(s).trim();
+  if(!raw)return '请输入秒数（如 3661）';
+  const n=Math.round(Number(raw));
   if(!isFinite(n)||n<0)return '格式：秒数，如 3661';
   const d=Math.floor(n/86400),h=Math.floor(n%86400/3600),m=Math.floor(n%3600/60),sec=n%60;
   const parts=[];
