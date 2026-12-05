@@ -21,8 +21,8 @@ function isoD(d){return d.toISOString().slice(0,10)}
 function addMonths(d,n){const y=d.getUTCFullYear(),m=d.getUTCMonth()+n,day=d.getUTCDate();const last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(day,last)))}
 function weeksBetween(s){
   const p=String(s).split(/[,，\s]+/).filter(Boolean);
-  if(p.length<2)return '参数：起始日期 与 结束日期';
-  const a=dtOf(p[0]),b=dtOf(p[1]);if(!a||!b)return '日期需为 YYYY-MM-DD';
+  if(p.length<2)return '请输入两个日期（如 2026-01-01,2026-12-31）';
+  const a=dtOf(p[0]),b=dtOf(p[1]);if(!a||!b)return '参数无效：日期无效';
   const days=Math.round((b-a)/86400000);
   return '相差 '+Math.floor(days/7)+' 周 '+(((days%7)+7)%7)+' 天（共 '+Math.abs(days)+' 天）';
 }
