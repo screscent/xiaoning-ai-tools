@@ -3552,12 +3552,13 @@ function dateAddBatch(s){
 }
 function tzBatch(s){
   const rows=s.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(rows.length<2)return '首行写源/目标偏移，如 +08:00,-05:00；其后每行一个时间';
+  if(rows.length<2)return '请输入 时间清单（每行一个，如 2026-01-01 12:00）';
   const zones=rows[0].split(/[\s,，]+/);
-  if(zones.length<2)return '首行需要两个偏移：+08:00,-05:00';
+  if(zones.length<2)return '参数无效：首行需要两个时区偏移';
   const off=v=>{const m=v.match(/^([+-])(\d{2}):?(\d{2})$/);if(!m)return NaN;return (m[1]==='-'?-1:1)*(+m[2]*60+ +m[3])};
   const from=off(zones[0]),to=off(zones[1]);
-  if(isNaN(from)||isNaN(to))return '偏移格式：+08:00 / -05:00';
+  if(isNaN(from)||isNaN(to))return '参数无效：时区偏移格式如 +08:00 / -05:00';
+  if(Math.abs(from)>14*60||Math.abs(to)>14*60)return '参数无效：时区偏移需在 ±14:00 内';
   return rows.slice(1,201).map(line=>{
     const m=line.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})(?::(\d{2}))?$/);
     if(!m)return line+' → (格式错误)';

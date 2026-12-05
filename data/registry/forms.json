@@ -7880,6 +7880,90 @@
           }
         }
       ]
+    },
+    "tzbatch": {
+      "toolset": "date",
+      "fields": [
+        {
+          "id": "src",
+          "type": "select",
+          "label": "源时区",
+          "default": "+08:00",
+          "options": [
+            {"value": "+08:00", "label": "北京 UTC+8"},
+            {"value": "+09:00", "label": "东京 UTC+9"},
+            {"value": "+00:00", "label": "伦敦 UTC+0"},
+            {"value": "-05:00", "label": "纽约 UTC-5"},
+            {"value": "-08:00", "label": "洛杉矶 UTC-8"},
+            {"value": "+01:00", "label": "巴黎/柏林 UTC+1"}
+          ]
+        },
+        {
+          "id": "dst",
+          "type": "select",
+          "label": "目标时区",
+          "default": "-05:00",
+          "options": [
+            {"value": "+08:00", "label": "北京 UTC+8"},
+            {"value": "+09:00", "label": "东京 UTC+9"},
+            {"value": "+00:00", "label": "伦敦 UTC+0"},
+            {"value": "-05:00", "label": "纽约 UTC-5"},
+            {"value": "-08:00", "label": "洛杉矶 UTC-8"},
+            {"value": "+01:00", "label": "巴黎/柏林 UTC+1"}
+          ]
+        },
+        {
+          "id": "times",
+          "type": "text",
+          "multiline": true,
+          "rows": 5,
+          "label": "时间清单（每行一个）",
+          "default": "2026-01-01 12:00\n2026-01-02 09:00",
+          "placeholder": "2026-01-01 12:00"
+        }
+      ],
+      "compose": "{src},{dst}\n{times}",
+      "example": "+08:00,-05:00\n2026-01-01 12:00",
+      "submitLabel": "换算",
+      "hint": "选择源/目标时区并粘贴时间清单，点击换算批量时区换算结果。",
+      "empty": "选择时区并填写时间清单后点击「换算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "北京→纽约",
+          "values": {
+            "src": "+08:00",
+            "dst": "-05:00",
+            "times": "2026-01-01 12:00\n2026-01-02 09:00"
+          }
+        },
+        {
+          "label": "北京→东京",
+          "values": {
+            "src": "+08:00",
+            "dst": "+09:00",
+            "times": "2026-01-01 12:00\n2026-01-02 09:00"
+          }
+        },
+        {
+          "label": "伦敦→北京",
+          "values": {
+            "src": "+00:00",
+            "dst": "+08:00",
+            "times": "2026-01-01 00:00\n2026-01-01 12:00"
+          }
+        },
+        {
+          "label": "北京→洛杉矶",
+          "values": {
+            "src": "+08:00",
+            "dst": "-08:00",
+            "times": "2026-01-01 20:30\n2026-01-02 09:00"
+          }
+        }
+      ]
     }
   }
 }
