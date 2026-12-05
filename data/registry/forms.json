@@ -4279,6 +4279,83 @@
           }
         }
       ]
+    },
+    "apr": {
+      "toolset": "finance",
+      "fields": [
+        {
+          "id": "P",
+          "type": "number",
+          "label": "分期金额（元）",
+          "default": "12000",
+          "min": 100,
+          "max": 100000000,
+          "step": 1000,
+          "placeholder": "例如 12000"
+        },
+        {
+          "id": "fee",
+          "type": "number",
+          "label": "每期手续费率（%）",
+          "default": "0.6",
+          "min": 0,
+          "max": 5,
+          "step": 0.01,
+          "placeholder": "例如 0.6"
+        },
+        {
+          "id": "n",
+          "type": "number",
+          "label": "期数",
+          "default": "12",
+          "min": 1,
+          "max": 60,
+          "step": 1,
+          "placeholder": "例如 12"
+        }
+      ],
+      "compose": "{P},{fee},{n}",
+      "example": "12000,0.6,12",
+      "submitLabel": "计算",
+      "hint": "填写分期金额、每期手续费率与期数，点击计算分期手续费的真实资金成本。",
+      "empty": "填写分期金额、每期手续费率与期数后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "1.2万 0.6% 12期",
+          "values": {
+            "P": "12000",
+            "fee": "0.6",
+            "n": "12"
+          }
+        },
+        {
+          "label": "2.4万 0.5% 24期",
+          "values": {
+            "P": "24000",
+            "fee": "0.5",
+            "n": "24"
+          }
+        },
+        {
+          "label": "6000元 0.7% 6期",
+          "values": {
+            "P": "6000",
+            "fee": "0.7",
+            "n": "6"
+          }
+        },
+        {
+          "label": "5万 0.45% 36期",
+          "values": {
+            "P": "50000",
+            "fee": "0.45",
+            "n": "36"
+          }
+        }
+      ]
     }
   }
 }

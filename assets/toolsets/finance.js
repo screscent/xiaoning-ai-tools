@@ -1520,8 +1520,12 @@ function prepaySave(s){
   return '原月供 '+M.toFixed(2)+'\n新月供 '+M2.toFixed(2)+'\n期限 '+n+' 期（不变）\n节省利息 '+saved.toFixed(2)
 }
 function installmentApr(s){
-  const p=nums4(s);if(p.length<3||p.some(x=>!isFinite(x)))return '格式：分期金额,每期手续费率%,期数，如 12000,0.6,12';
-  const [P,fee,n]=p;const pay=P/n+P*fee/100;
+  const p=parseNums(s);if(p.length<3||p.some(x=>!isFinite(x)))return '格式：12000,0.6,12（分期金额,每期手续费率%,期数）';
+  const [P,fee,n0]=p;
+  if(!(P>=100&&P<=100000000))return '参数无效：分期金额需在 100~1亿';
+  if(!(fee>=0&&fee<=5))return '参数无效：每期手续费率需在 0~5%';
+  if(!(n0>=1&&n0<=60)||!Number.isInteger(n0))return '参数无效：期数需为 1~60 的整数';
+  const n=n0;const pay=P/n+P*fee/100;
   let lo=0,hi=0.1;
   for(let k=0;k<80;k++){
     const mid=(lo+hi)/2;let pv=0;
