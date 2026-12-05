@@ -11816,6 +11816,52 @@
           }
         }
       ]
+    },
+    "gcd": {
+      "toolset": "num",
+      "fields": [
+        {
+          "id": "nums",
+          "type": "text",
+          "label": "整数（逗号或空格分隔）",
+          "default": "12,18",
+          "placeholder": "例如 12,18 或 24 36 48"
+        }
+      ],
+      "compose": "{nums}",
+      "example": "12,18",
+      "submitLabel": "计算",
+      "hint": "输入至少两个非零整数（逗号或空格分隔），点击「计算」得到最大公约数计算结果。",
+      "empty": "输入至少两个整数后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "12,18",
+          "values": {
+            "nums": "12,18"
+          }
+        },
+        {
+          "label": "24,36,48",
+          "values": {
+            "nums": "24,36,48"
+          }
+        },
+        {
+          "label": "7,13",
+          "values": {
+            "nums": "7,13"
+          }
+        },
+        {
+          "label": "5,5",
+          "values": {
+            "nums": "5,5"
+          }
+        }
+      ]
     }
   }
 }
