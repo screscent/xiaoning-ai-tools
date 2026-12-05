@@ -1,0 +1,93 @@
+
+const TOOLS=[{"key": "pwdstrength", "name": "密码强度评分", "desc": "长度 / 字符类 / 熵 → 五级评级与风险提示", "impl": "pwdStrength"}, {"key": "pwdgen", "name": "随机密码生成", "desc": "指定长度 → 四类字符随机密码（去易混）", "impl": "pwdGen"}, {"key": "passphrase", "name": "口令短语生成", "desc": "指定词数 → 易记短语与熵估算", "impl": "passphrase"}, {"key": "maskphone", "name": "手机号脱敏", "desc": "13812345678 → 138****5678", "impl": "maskPhone"}, {"key": "maskid", "name": "身份证脱敏", "desc": "18 位身份证 → 保留前 6 后 4", "impl": "maskId"}, {"key": "maskemail", "name": "邮箱脱敏", "desc": "name@example.com → n**e@example.com", "impl": "maskEmail"}, {"key": "maskcard", "name": "银行卡脱敏", "desc": "保留前 4 后 4，附 Luhn 校验", "impl": "maskCard"}, {"key": "maskname", "name": "姓名脱敏", "desc": "张三丰 → 张**", "impl": "maskName"}, {"key": "urlstrip", "name": "URL 敏感参数遮盖", "desc": "token / key / sign 等参数值替换为 ***", "impl": "urlStrip"}, {"key": "pinstrength", "name": "PIN 强度检测", "desc": "重复 / 连号 / 常见 PIN 检测", "impl": "pinStrength"}, {"key": "entropy", "name": "口令熵与破解时间", "desc": "熵 bits + 按 100 亿次/秒 估算破解时长", "impl": "entropy"}, {"key": "privacyscan", "name": "文本隐私扫描", "desc": "粘贴文本，扫描手机号 / 身份证 / 邮箱 / 卡号", "impl": "privacyScan"}, {"key": "maskip", "name": "IP 脱敏", "desc": "192.168.1.100 → 192.168.*.*", "impl": "maskIp"}, {"key": "maskaddr", "name": "地址脱敏", "desc": "保留前 6 个字，其余打码", "impl": "maskAddr"}, {"key": "masksocial", "name": "社交号脱敏", "desc": "QQ / 微信号 → 保留首尾", "impl": "maskSocial"}, {"key": "maskplate", "name": "车牌脱敏", "desc": "京A12345 → 京A***45", "impl": "maskPlate"}, {"key": "redact", "name": "关键词打码", "desc": "关键词 + 正文 → 关键词替换为 ***", "impl": "redactText"}, {"key": "anonymize", "name": "批量匿名编号", "desc": "逐行条目 → ID-0001 序号", "impl": "anonymize"}, {"key": "weaklist", "name": "弱口令检测", "desc": "口令 → 常见弱口令与连续模式告警", "impl": "weakList"}, {"key": "emailalias", "name": "邮箱别名生成", "desc": "邮箱 → +tag/+news/+shop 别名", "impl": "emailAlias"}, {"key": "secretcheck", "name": "密钥样式检测", "desc": "文本 → AWS/OpenAI/GitHub 等密钥告警", "impl": "secretCheck"}, {"key": "maskpassport", "name": "护照号脱敏", "desc": "E12345678 → E****5678", "impl": "maskPassport"}];
+
+function pwdClasses(s){let n=0;if(/[a-z]/.test(s))n++;if(/[A-Z]/.test(s))n++;if(/\d/.test(s))n++;if(/[^a-zA-Z0-9]/.test(s))n++;return n}
+function pwdPool(s){let p=0;if(/[a-z]/.test(s))p+=26;if(/[A-Z]/.test(s))p+=26;if(/\d/.test(s))p+=10;if(/[^a-zA-Z0-9]/.test(s))p+=32;return p||1}
+function pwdStrength(s){const t=s.trim();if(!t)return '请输入待检测的密码';const L=t.length,C=pwdClasses(t),P=pwdPool(t);const bits=Math.round(L*Math.log2(P));const weak=/^(?:\d+|[a-z]+|[A-Z]+)$/.test(t);const common=['123456','password','qwerty','111111','abc123','admin','letmein'].includes(t.toLowerCase());const score=common||weak?1:L<8?2:bits<50?2:bits<70?3:bits<90?4:5;return `长度 ${L}｜字符类 ${C}/4｜字符池 ${P}\n熵 ${bits} bits\n评级 ${['','极弱','弱','中','强','很强'][score]}\n${common?'⚠ 命中常见弱口令':weak?'⚠ 单一字符类型':'建议 ≥12 位并混合四类字符'}`}
+function pwdGen(s){const n=Math.min(Math.max(parseInt(s.trim())||16,4),128);const cs='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%^&*-_=+';let r='';const buf=new Uint32Array(n);(crypto.getRandomValues?crypto.getRandomValues(buf):buf.forEach((_,i)=>buf[i]=Math.random()*4294967296));for(let i=0;i<n;i++)r+=cs[buf[i]%cs.length];return `长度 ${n}\n${r}\n含小写/大写/数字/符号，已去除易混字符 0O1lI`}
+function passphrase(s){const n=Math.min(Math.max(parseInt(s.trim())||4,3),8);const W=['amber','breeze','cobalt','delta','ember','fjord','glide','harbor','indigo','jasper','kite','lunar','maple','nectar','onyx','pearl','quartz','river','solar','tundra','umber','violet','willow','xenon','yonder','zephyr','anchor','bloom','cedar','drift','echo','frost'];const pick=[];const buf=new Uint32Array(n);(crypto.getRandomValues?crypto.getRandomValues(buf):buf.forEach((_,i)=>buf[i]=Math.random()*4294967296));for(let i=0;i<n;i++)pick.push(W[buf[i]%W.length]);const p=pick.join('-');return `词数 ${n}\n${p}\n熵约 ${Math.round(n*Math.log2(W.length))} bits（易记型）`}
+function maskPhone(s){const t=s.trim().replace(/\s|-/g,'');if(!/^\d{11}$/.test(t))return '格式：13812345678（11 位手机号）';return `${t.slice(0,3)}****${t.slice(7)}`}
+function maskId(s){const t=s.trim().toUpperCase();if(!/^\d{17}[\dX]$/.test(t))return '格式：110101199001011234（18 位身份证）';return `${t.slice(0,6)}********${t.slice(14)}`}
+function maskEmail(s){const t=s.trim();const m=t.match(/^([^@]+)@(.+)$/);if(!m)return '格式：name@example.com';const u=m[1];const head=u.length<=2?u[0]+'*':u[0]+'*'.repeat(Math.min(u.length-2,4))+u[u.length-1];return `${head}@${m[2]}`}
+function maskCard(s){const t=s.trim().replace(/\s|-/g,'');if(!/^\d{12,19}$/.test(t))return '格式：6222021234567890123（12~19 位卡号）';return `${t.slice(0,4)} **** **** ${t.slice(-4)}\n长度 ${t.length}｜Luhn ${luhnOk(t)?'通过':'未通过'}`}
+function luhnOk(t){let n=0,alt=false;for(let i=t.length-1;i>=0;i--){let d=+t[i];if(alt){d*=2;if(d>9)d-=9}n+=d;alt=!alt}return n%10===0}
+function maskName(s){const t=s.trim();if(!t)return '请输入姓名';if(t.length===1)return t;if(t.length===2)return t[0]+'*';return t[0]+'*'.repeat(t.length-1)}
+function urlStrip(s){const t=s.trim();if(!/^https?:\/\//.test(t))return '格式：https://a.com/path?token=abc&id=1';const SENS=/^(token|key|apikey|access_token|secret|password|pwd|sig|signature|session|sid|auth|code)$/i;const u=new URL(t);let n=0;const keep=[];u.searchParams.forEach((v,k)=>{if(SENS.test(k)){keep.push(`${k}=***`);n++}else keep.push(`${k}=${v}`)});return `${u.origin}${u.pathname}${keep.length?'?'+keep.join('&'):''}\n已遮盖 ${n} 个敏感参数`}
+function pinStrength(s){const t=s.trim();if(!/^\d{4,8}$/.test(t))return '格式：1234（4~8 位数字）';const seq='0123456789', rev='9876543210';const rep=/^(\d)\1+$/.test(t);const asc=seq.includes(t), desc=rev.includes(t);const common=['1234','0000','1111','2580','0852','1212','1122'].includes(t);const bad=rep||asc||desc||common;return `长度 ${t.length}\n${bad?'⚠ 弱 PIN':'✓ 未命中常见模式'}\n检查：重复 ${rep?'是':'否'}｜连续 ${asc||desc?'是':'否'}｜常见 ${common?'是':'否'}\n建议：避免生日、连号、重复数字`}
+function entropy(s){const t=s.trim();if(!t)return '请输入密码或口令';const bits=Math.round(t.length*Math.log2(pwdPool(t)));const per=bits>0?Math.pow(2,bits):0;const guesses=per/2;const perSec=1e10;const sec=guesses/perSec;const units=[[31536000,'年'],[86400,'天'],[3600,'小时'],[60,'分'],[1,'秒']];let human='瞬间';for(const [u,name] of units){if(sec>=u){human=(sec/u).toFixed(sec/u>100?0:2)+' '+name;break}}return `长度 ${t.length}｜字符池 ${pwdPool(t)}\n熵 ${bits} bits\n组合数 2^${bits}\n按 100 亿次/秒 估算破解：${human}`}
+function privacyScan(s){const t=s.trim();if(!t)return '粘贴一段文本，自动扫描个人信息';const hits=[];const ph=t.match(/1[3-9]\d{9}/g);if(ph)hits.push(`手机号 ×${ph.length}：${ph.slice(0,3).join(', ')}`);const id=t.match(/\d{17}[\dXx]/g);if(id)hits.push(`身份证 ×${id.length}`);const em=t.match(/[\w.+-]+@[\w-]+\.[\w.]+/g);if(em)hits.push(`邮箱 ×${em.length}：${em.slice(0,3).join(', ')}`);const card=t.match(/\b\d{16,19}\b/g);if(card)hits.push(`疑似卡号 ×${card.length}`);return hits.length?`命中 ${hits.length} 类敏感信息：\n`+hits.join('\n')+'\n建议：外发前用脱敏工具处理' : '未命中手机号/身份证/邮箱/卡号模式\n仍建议人工复核姓名、地址、工号'}
+
+// ===== 出行旅行（时差 / 费用 / 行程 / 清单）=====
+
+// ===== R1612 隐私补充（IP/地址/社交号/车牌/护照 / 打码 / 匿名编号 / 密钥检测）=====
+function maskIp(s){
+  const t=String(s).trim();
+  if(!/^(\d{1,3}\.){3}\d{1,3}$/.test(t))return '请输入 IPv4，如 192.168.1.100';
+  const p=t.split('.');
+  if(p.some(x=>+x>255))return 'IPv4 段需在 0–255';
+  return p[0]+'.'+p[1]+'.*.*';
+}
+function maskAddr(s){
+  const t=String(s).trim();
+  if(!t)return '粘贴地址，保留前 6 个字';
+  const n=[...t].length;
+  if(n<=6)return '地址过短（<6 字），建议整段打码：***';
+  return [...t].slice(0,6).join('')+'***（共 '+n+' 字）';
+}
+function maskSocial(s){
+  const t=String(s).trim();
+  if(/^\d{5,12}$/.test(t))return t.slice(0,2)+'****'+t.slice(-2)+'（QQ）';
+  if(/^[a-zA-Z][-_a-zA-Z0-9]{5,19}$/.test(t))return t.slice(0,2)+'****'+t.slice(-1)+'（微信）';
+  return '请输入 QQ 号或微信号（6–20 位）';
+}
+function maskPlate(s){
+  const t=String(s).trim().toUpperCase();
+  if(!/^[\u4e00-\u9fa5][A-Z][A-Z0-9]{5,6}$/.test(t))return '请输入车牌，如 京A12345';
+  return t.slice(0,2)+'***'+t.slice(-2);
+}
+function redactText(s){
+  const lines=String(s).split(/\r?\n/);
+  const c=(lines[0]||'').trim();
+  if(!c)return '参数：关键词 + 正文';
+  const body=lines.slice(1).join('\n');
+  if(!body)return '请提供关键词与正文';
+  const n=body.split(c).length-1;
+  return body.split(c).join('***')+'\n\n打码 '+n+' 处「'+c+'」';
+}
+function anonymize(s){
+  const rows=String(s).split(/\r?\n/).filter(r=>r.trim()!=='');
+  if(!rows.length)return '每行一个条目，输出 ID-0001 编号';
+  const w=Math.max(4,String(rows.length).length);
+  return rows.map((r,i)=>'ID-'+String(i+1).padStart(w,'0')+'  '+r).join('\n')+'\n\n共编号 '+rows.length+' 行';
+}
+const WEAK_PWD=['123456','password','12345678','qwerty','123456789','12345','1234','111111','1234567','dragon','123123','abc123','000000','iloveyou','admin','666666','888888','1q2w3e'];
+function weakList(s){
+  const t=String(s).trim().toLowerCase();
+  if(!t)return '输入口令，检测是否命中常见弱口令';
+  const hit=WEAK_PWD.indexOf(t)>=0;
+  const pattern=/^(\d)\1+$/.test(t)||/(123456|abcdef|qwerty|asdf)/.test(t);
+  return (hit?'命中常见弱口令 ✗':'未命中常见弱口令 ✓')+(pattern?'\n存在连续/重复模式 ✗':'\n无连续/重复模式 ✓');
+}
+function emailAlias(s){
+  const t=String(s).trim();
+  const m=t.match(/^([^@\s]+)@([^@\s]+\.[^@\s]+)$/);
+  if(!m)return '请输入邮箱，如 name@example.com';
+  return m[1]+'+tag@'+m[2]+'\n'+m[1]+'+news@'+m[2]+'\n'+m[1]+'+shop@'+m[2]+'\n\n（+ 别名可分类收信，无需新邮箱）';
+}
+function secretCheck(s){
+  const t=String(s);
+  if(!t.trim())return '粘贴文本，检测常见密钥样式';
+  const pats=[['AWS Access Key',/AKIA[0-9A-Z]{16}/g],['OpenAI Key',/sk-[A-Za-z0-9]{20,}/g],['GitHub Token',/gh[pousr]_[A-Za-z0-9]{20,}/g],['Google API Key',/AIza[0-9A-Za-z_-]{35}/g],['私钥块',/-----BEGIN (?:RSA |EC )?PRIVATE KEY-----/g],['JWT',/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g]];
+  const hits=[];
+  for(const p of pats){const m=t.match(p[1]);if(m)hits.push(p[0]+' × '+m.length)}
+  return hits.length?'发现疑似密钥 '+hits.length+' 类：\n'+hits.join('\n')+'\n\n请勿外传，建议立即轮换':'未发现常见密钥样式 ✓';
+}
+function maskPassport(s){
+  const t=String(s).trim().toUpperCase();
+  if(!/^[A-Z][0-9]{7,8}$|^[A-Z]{2}[0-9]{7}$/.test(t))return '请输入护照号，如 E12345678';
+  return t.slice(0,1)+'****'+t.slice(-4);
+}
+
+const GEN={ pwdstrength:pwdStrength,pwdgen:pwdGen,passphrase:passphrase,maskphone:maskPhone,maskid:maskId,maskemail:maskEmail,maskcard:maskCard,maskname:maskName,urlstrip:urlStrip,pinstrength:pinStrength,entropy:entropy,privacyscan:privacyScan,maskip:maskIp,maskaddr:maskAddr,masksocial:maskSocial,maskplate:maskPlate,redact:redactText,anonymize:anonymize,weaklist:weakList,emailalias:emailAlias,secretcheck:secretCheck,maskpassport:maskPassport };
+
+window.TOOLSET_GEN=GEN;

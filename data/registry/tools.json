@@ -4,7 +4,7 @@
   "name": "Markdown 标题大纲",
   "desc": "从长文提取标题层级，输出缩进大纲与各级数量",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -12,7 +12,7 @@
   "name": "Markdown 转 HTML",
   "desc": "把 Markdown 报告转成可嵌入的 HTML 片段",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -20,7 +20,7 @@
   "name": "关键词提取",
   "desc": "中文/英文段落 → Top10 高频词与权重",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -28,7 +28,7 @@
   "name": "SVG 折线图生成",
   "desc": "输入一组数值，生成折线图与最大最小值",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -36,7 +36,7 @@
   "name": "SVG 图表生成",
   "desc": "每行一个标签与数值，生成柱状图",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -44,7 +44,7 @@
   "name": "批量裁剪清单",
   "desc": "每行一个条目 → 带检查点与进度的清单",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -52,7 +52,7 @@
   "name": "命名风格转换",
   "desc": "英文词组 → camel/Pascal/snake/kebab/CONST 五种风格",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -60,7 +60,7 @@
   "name": "恢复码生成",
   "desc": "设置组数与每组位数，生成恢复码",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -68,7 +68,7 @@
   "name": "HTTP 头速查",
   "desc": "状态码、常用请求/响应头与排查顺序",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -76,7 +76,7 @@
   "name": "JSON 转 Zod Schema",
   "desc": "JSON 对象 → z.object 嵌套 schema 代码",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -84,7 +84,7 @@
   "name": "JSON 结构对比",
   "desc": "两段 JSON 分区填写，按路径列出差异",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -92,7 +92,7 @@
   "name": "HMAC 与加盐哈希",
   "desc": "设置密钥与消息，生成 HMAC 与加盐哈希",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -100,7 +100,7 @@
   "name": "JWT 解码",
   "desc": "JWT → header / payload / 过期时间",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -108,7 +108,7 @@
   "name": "JSON 转 YAML",
   "desc": "JSON 对象 → YAML 文本",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -116,7 +116,7 @@
   "name": "环形进度生成",
   "desc": "设置百分比/尺寸/线宽/颜色，生成环形进度 SVG",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -124,7 +124,7 @@
   "name": "表格转 JSON",
   "desc": "Markdown 表格 → JSON 数组",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -132,7 +132,7 @@
   "name": "Prompt 结构检查",
   "desc": "粘贴 Prompt → 五项结构评分与缺失建议",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -140,7 +140,7 @@
   "name": "上下文 Token 预算",
   "desc": "分段文本 → 各段 token 估算与预算余量",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -148,7 +148,7 @@
   "name": "工具描述生成",
   "desc": "工具名与参数 → function calling JSON Schema",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -156,7 +156,7 @@
   "name": "RAG 分块预览",
   "desc": "块大小与正文 → 分块数量、重叠与片段预览",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -164,7 +164,7 @@
   "name": "JSON Schema 校验",
   "desc": "schema 与数据 → 类型/必填/枚举校验结果",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -172,7 +172,7 @@
   "name": "系统提示拼装",
   "desc": "角色/任务/约束/输出 → 结构化系统提示",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -180,7 +180,7 @@
   "name": "引用清单生成",
   "desc": "链接列表 → 编号引用与 Markdown 脚注",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -188,7 +188,7 @@
   "name": "Few-shot 样例生成",
   "desc": "每行「输入=>输出」→ JSON 样例数组",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -196,7 +196,7 @@
   "name": "正则表达式解释",
   "desc": "输入正则 → 逐段含义与语法检查",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -204,7 +204,7 @@
   "name": "模型成本估算",
   "desc": "tokens 与单价 → 单次调用费用明细",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -212,7 +212,7 @@
   "name": "工具定义生成",
   "desc": "名称|描述 + 参数 → function JSON",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -220,7 +220,7 @@
   "name": "评测集生成",
   "desc": "输入|期望 → JSONL 用例",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -228,7 +228,7 @@
   "name": "JSONL 校验",
   "desc": "逐行校验并定位错误行",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -236,7 +236,7 @@
   "name": "Prompt 差异",
   "desc": "两个 Prompt 行级差异",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -244,7 +244,7 @@
   "name": "输出护栏检查",
   "desc": "代码块/密钥/链接/TODO 检查",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -252,7 +252,7 @@
   "name": "任务拆解模板",
   "desc": "目标 + 子任务 → 带验收字段",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -260,7 +260,7 @@
   "name": "能力卡生成",
   "desc": "名称|用途|输入|输出|限制 → MD",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -268,7 +268,7 @@
   "name": "工具路由表",
   "desc": "工具:触发词 → Markdown 表",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -276,7 +276,7 @@
   "name": "JSON 修复",
   "desc": "去注释/尾逗号后重新解析",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -284,7 +284,7 @@
   "name": "对话裁剪",
   "desc": "预算 + 多轮对话 → 保留最近",
   "toolset": "agent",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -780,7 +780,7 @@
   "name": "JSON 转 TypeScript",
   "desc": "按 JSON 结构生成 interface，数组自动合并字段",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -788,7 +788,7 @@
   "name": "JSON 转 Go 结构体",
   "desc": "生成带 json tag 的 struct，嵌套对象自动拆类型",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -796,7 +796,7 @@
   "name": "JSON 转 Python 数据类",
   "desc": "生成 dataclass，字段名自动转 snake_case",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -804,7 +804,7 @@
   "name": "JSON 转 Java 类",
   "desc": "生成 public 字段类，嵌套对象为静态内部类",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -812,7 +812,7 @@
   "name": "JSON 转 SQL 建表",
   "desc": "对象数组推断列类型，输出 CREATE TABLE",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -820,7 +820,7 @@
   "name": "JSON 转 Rust 结构体",
   "desc": "serde 派生 + rename，数组为 Vec<T>",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -828,7 +828,7 @@
   "name": "JSON 转 Zod Schema",
   "desc": "生成 z.object 校验器与类型推断",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -836,7 +836,7 @@
   "name": "JSON 转 C# 类",
   "desc": "生成 public 属性类，嵌套为独立类",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -844,7 +844,7 @@
   "name": "JSON 转 Kotlin",
   "desc": "data class，字段可空并带默认值",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -852,7 +852,7 @@
   "name": "JSON 转 Swift",
   "desc": "Codable struct，嵌套对象独立声明",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -860,7 +860,7 @@
   "name": "JSON 转 Dart",
   "desc": "class + 命名构造 + fromJson 工厂",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -868,7 +868,7 @@
   "name": "JSON 转 PHP 类",
   "desc": "强类型属性类，嵌套对象拆子类，数组默认空数组",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -876,7 +876,7 @@
   "name": "JSON 转 Pydantic 模型",
   "desc": "BaseModel + Optional 默认 None，字段转 snake_case",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -884,7 +884,7 @@
   "name": "JSON 转 Protobuf",
   "desc": "proto3 message，自动编号并识别 repeated / 嵌套",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -892,7 +892,7 @@
   "name": "GraphQL 类型",
   "desc": "JSON → GraphQL type 定义（数组方括号）",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -900,7 +900,7 @@
   "name": "JSON Schema 生成",
   "desc": "JSON → draft-07 Schema（含 required）",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -908,7 +908,7 @@
   "name": "Mongoose Schema",
   "desc": "JSON → Mongoose Schema 与 model 导出",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -916,7 +916,7 @@
   "name": "GORM 结构体",
   "desc": "JSON → Go struct，带 gorm/json tag",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -924,7 +924,7 @@
   "name": "SQLAlchemy 模型",
   "desc": "JSON → declarative_base 模型类",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -932,7 +932,7 @@
   "name": "OpenAPI Schema",
   "desc": "JSON → OpenAPI 3 components.schemas YAML",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -940,7 +940,7 @@
   "name": "Avro Schema",
   "desc": "JSON → Avro record / array schema",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -948,7 +948,7 @@
   "name": "ES Mapping",
   "desc": "JSON → Elasticsearch mappings 属性",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -956,7 +956,7 @@
   "name": "Prisma 模型",
   "desc": "JSON → Prisma model 定义",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -964,7 +964,7 @@
   "name": "TypeORM 实体",
   "desc": "JSON → @Entity 类与 @Column 装饰器",
   "toolset": "codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -972,7 +972,7 @@
   "name": "CSV 转 JSON",
   "desc": "表头 + 数据行 → 对象数组",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -980,7 +980,7 @@
   "name": "JSON 转 CSV",
   "desc": "对象数组 → 带表头 CSV（自动转义）",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -988,7 +988,7 @@
   "name": "CSV 转 Markdown 表格",
   "desc": "粘贴 CSV → Markdown 表格",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -996,7 +996,7 @@
   "name": "取单列",
   "desc": "选择一列，提取该列全部值",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1004,7 +1004,7 @@
   "name": "列统计",
   "desc": "非空 / 空值 / 唯一数 / 数值均值",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1012,7 +1012,7 @@
   "name": "整行去重",
   "desc": "完全相同的行只保留一条，报告删除数",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1020,7 +1020,7 @@
   "name": "按列排序",
   "desc": "选择排序列与升降序；数值按大小、文本按拼音",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1028,7 +1028,7 @@
   "name": "保留指定列",
   "desc": "勾选要保留的列，其余列丢弃",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1036,7 +1036,7 @@
   "name": "列改名",
   "desc": "逐行填写旧列名与新列名，完成改名",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1044,7 +1044,7 @@
   "name": "按条件过滤行",
   "desc": "选择列、条件与值，筛选匹配行",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1052,7 +1052,7 @@
   "name": "按分隔符拆列",
   "desc": "选择列与分隔符，把一列拆成多列",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1060,7 +1060,7 @@
   "name": "多列合并",
   "desc": "选择两列拼接为新列，可自定义列名",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1068,7 +1068,7 @@
   "name": "CSV 转 HTML 表格",
   "desc": "可选标题，输出可嵌入的 HTML 表格",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1076,7 +1076,7 @@
   "name": "CSV 转 JSON Lines",
   "desc": "每行一个 JSON 对象，适合日志/流式导入",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1084,7 +1084,7 @@
   "name": "列值批量替换",
   "desc": "选择列与新旧值，只替换完全相等的单元格",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1092,7 +1092,7 @@
   "name": "取前 N 行",
   "desc": "选择保留行数（0 = 全部），表头始终保留",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1100,7 +1100,7 @@
   "name": "分组求和",
   "desc": "选择分组列与数值列，输出合计与行数",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1108,7 +1108,7 @@
   "name": "空值填充",
   "desc": "选择列与填充值，补齐空单元格",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1116,7 +1116,7 @@
   "name": "多列算术",
   "desc": "填列名与表达式（点列名插入），支持 + - * / 与括号",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1124,7 +1124,7 @@
   "name": "首尾各取 N 行",
   "desc": "选择首尾行数，大表预览并加省略行",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1132,7 +1132,7 @@
   "name": "批量列改名",
   "desc": "逐行填写多组旧列名与新列名，批量改名",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1140,7 +1140,7 @@
   "name": "单元格去空格",
   "desc": "列名(可空) + CSV → 去除首尾空格",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1148,7 +1148,7 @@
   "name": "删除空行",
   "desc": "列名(可空) + CSV → 删除全空或该列为空的行",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1156,7 +1156,7 @@
   "name": "追加一行",
   "desc": "新行值 + CSV → 末尾追加并校验列数",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1164,7 +1164,7 @@
   "name": "行求和",
   "desc": "列1,列2,新列名 + CSV → 新增合计列",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1172,7 +1172,7 @@
   "name": "列顺序调整",
   "desc": "新列顺序 + CSV → 按顺序重排列",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1180,7 +1180,7 @@
   "name": "引号统一",
   "desc": "all/min + CSV → 全部加引号或最小引号",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1188,7 +1188,7 @@
   "name": "添加行号",
   "desc": "列名(可空) + CSV → 首列插入序号",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1196,7 +1196,7 @@
   "name": "按列去重",
   "desc": "列名 + CSV → 保留首次出现的行",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1204,7 +1204,7 @@
   "name": "关键字检索",
   "desc": "关键词 + CSV → 返回包含关键词的行",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1212,7 +1212,7 @@
   "name": "数字千分位",
   "desc": "add/remove,列名 + CSV → 加或去千分位",
   "toolset": "csv",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1220,7 +1220,7 @@
   "name": "按列筛选",
   "desc": "按列筛选：选列、填值，保留匹配行",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1228,7 +1228,7 @@
   "name": "按列排序",
   "desc": "按列排序：选列与升/降序，数字与中文自动识别",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1236,7 +1236,7 @@
   "name": "按列去重",
   "desc": "按一列或多列去重，保留首次出现",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1244,7 +1244,7 @@
   "name": "列运算",
   "desc": "新建计算列：列 A 与列 B 做 + − × ÷",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1252,7 +1252,7 @@
   "name": "转 SQL INSERT",
   "desc": "导出 SQL INSERT：填表名即可，自动转义引号",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1260,7 +1260,7 @@
   "name": "长表转宽表",
   "desc": "长表转宽表：选行维度、列维度与值列，重复数字自动求和",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1268,7 +1268,7 @@
   "name": "宽表转长表",
   "desc": "宽表转长表：选保留的 id 列，其余列折叠为「变量,值」",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1276,7 +1276,7 @@
   "name": "按列分组拆分",
   "desc": "按列分组拆分，输出各组块（含表头）",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1284,7 +1284,7 @@
   "name": "CSV 转 Markdown",
   "desc": "CSV 转 Markdown 表格",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1292,7 +1292,7 @@
   "name": "列统计",
   "desc": "每列非空、唯一值与数值 min/max/avg",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1300,7 +1300,7 @@
   "name": "保留指定列",
   "desc": "只保留勾选的列",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1308,7 +1308,7 @@
   "name": "CSV 转 HTML 表格",
   "desc": "输出可粘贴的 HTML 表格，含转义",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1316,7 +1316,7 @@
   "name": "CSV 转 NDJSON",
   "desc": "每行一个 JSON 对象（JSON Lines）",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1324,7 +1324,7 @@
   "name": "数值过滤",
   "desc": "按数值条件筛选行（≥ ≤ > < ≠）",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1332,7 +1332,7 @@
   "name": "删除指定列",
   "desc": "勾选要删除的列，输出剩余列",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1340,7 +1340,7 @@
   "name": "列取值频次",
   "desc": "统计某列取值频次与占比",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1348,7 +1348,7 @@
   "name": "行列转置",
   "desc": "小表行列互换（≤50 行 × ≤30 列）",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1356,7 +1356,7 @@
   "name": "两表按键连接",
   "desc": "两表按键左连接：左右各粘贴一张表",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1364,7 +1364,7 @@
   "name": "分组取前 N 行",
   "desc": "分组后按某列降序取前 N 行",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1372,7 +1372,7 @@
   "name": "空值向下填充",
   "desc": "空白单元格沿用上一行同列值（还原合并单元格）",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1380,7 +1380,7 @@
   "name": "表头规范化",
   "desc": "表头去空格、转小写、空格转下划线、重名加后缀",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1388,7 +1388,7 @@
   "name": "按行分块",
   "desc": "按每块行数生成分块计划（起止行与预览）",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1396,7 +1396,7 @@
   "name": "删除空值行",
   "desc": "删除勾选列为空的行",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1404,7 +1404,7 @@
   "name": "日期列统一格式",
   "desc": "列名,iso/slash/us + CSV → 统一日期格式",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1412,7 +1412,7 @@
   "name": "按分隔符拆行",
   "desc": "列名,分隔符 + CSV → 一个单元格拆多行",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1420,7 +1420,7 @@
   "name": "按 key 合并行",
   "desc": "key列,值列,连接符 + CSV → 同 key 值合并",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1428,7 +1428,7 @@
   "name": "正则替换",
   "desc": "列名||正则||替换 + CSV → 替换匹配内容",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1436,7 +1436,7 @@
   "name": "正则筛选行",
   "desc": "列名||正则（* 为任意列）+ CSV → 命中行",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1444,7 +1444,7 @@
   "name": "JSON 数组展开",
   "desc": "列名 + CSV → 数组元素拆成多行",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1452,7 +1452,7 @@
   "name": "列脱敏",
   "desc": "列名 + CSV → 保留首尾、中间 ***",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1460,7 +1460,7 @@
   "name": "域名提取统计",
   "desc": "列名,email/url + CSV → 域名频次",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1468,7 +1468,7 @@
   "name": "累计求和列",
   "desc": "列名,新列名 + CSV → 追加累计列",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1476,7 +1476,7 @@
   "name": "列分位数",
   "desc": "列名 + CSV → 最小/P25/中位/P75/最大",
   "toolset": "csvx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1484,7 +1484,7 @@
   "name": "时间戳互转",
   "desc": "秒/毫秒时间戳 ↔ ISO/本地时间",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1492,7 +1492,7 @@
   "name": "日期相差",
   "desc": "两个日期 → 天数/周数/含首尾天数",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1500,7 +1500,7 @@
   "name": "日期加减",
   "desc": "选择起始日期与天数，输出结果日期与星期",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1508,7 +1508,7 @@
   "name": "月度工作日",
   "desc": "选择年月，统计周一至周五天数",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1516,7 +1516,7 @@
   "name": "时区换算",
   "desc": "选择时间与源/目标时区，换算当地时间",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1524,7 +1524,7 @@
   "name": "批量时间戳转换",
   "desc": "每行一个时间戳或日期，批量转为 ISO 与本地时间",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1532,7 +1532,7 @@
   "name": "区间工作日",
   "desc": "两个日期之间的工作日与周末天数",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1540,7 +1540,7 @@
   "name": "批量日期加减",
   "desc": "为日期清单统一加减天数，逐行输出新日期",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1548,7 +1548,7 @@
   "name": "批量时区换算",
   "desc": "选择源/目标时区，批量换算时间清单",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1556,7 +1556,7 @@
   "name": "批量日期格式化",
   "desc": "选择格式并粘贴日期清单，批量输出",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1564,7 +1564,7 @@
   "name": "cron 表达式解析",
   "desc": "5 段表达式，展示分/时集合与接下来 5 次触发",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1572,7 +1572,7 @@
   "name": "时区缩写速查",
   "desc": "CST/EST/JST 等缩写 → IANA 时区与当前偏移",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1580,7 +1580,7 @@
   "name": "周与季度信息",
   "desc": "ISO 周号、本周起止、星期、季度、年内天数",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1588,7 +1588,7 @@
   "name": "ISO 周反查日期",
   "desc": "选择年、周、星期，反查具体日期",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1596,7 +1596,7 @@
   "name": "月历生成",
   "desc": "输入年月，输出周一起的日历与天数",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1604,7 +1604,7 @@
   "name": "星座与生肖",
   "desc": "日期 → 星座；年份 → 生肖",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1612,7 +1612,7 @@
   "name": "月度第 N 个工作日",
   "desc": "选择年月与序号，找出当月第 N 个工作日",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1620,7 +1620,7 @@
   "name": "工作日加减",
   "desc": "选择起始日期与工作日数，向前/向后推算",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1628,7 +1628,7 @@
   "name": "中文大写日期",
   "desc": "日期 → 二〇二六年十一月十四日（含星期）",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1636,7 +1636,7 @@
   "name": "日期区间重叠",
   "desc": "选择两个日期区间，判断是否重叠与交集天数",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1644,7 +1644,7 @@
   "name": "精确年龄计算",
   "desc": "选择出生日期与参考日期，计算岁/月/天与下次生日",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1652,7 +1652,7 @@
   "name": "秒数转时长",
   "desc": "秒数 → 天/时/分/秒与时钟格式",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1660,7 +1660,7 @@
   "name": "月数差",
   "desc": "两个日期相差的整月数与余天（租期/工龄）",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1668,7 +1668,7 @@
   "name": "工作日列举",
   "desc": "列出区间内所有工作日与周末天数（≤62 天）",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1676,7 +1676,7 @@
   "name": "多时区对照",
   "desc": "同一时刻在 UTC/北京/东京/伦敦/纽约/洛杉矶的当地时间",
   "toolset": "date",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1684,7 +1684,7 @@
   "name": "HTTP 状态码",
   "desc": "输入状态码或关键词，返回含义与类别",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1692,7 +1692,7 @@
   "name": "MIME 类型",
   "desc": "扩展名 ↔ MIME 双向查询",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1700,7 +1700,7 @@
   "name": "Cron 表达式解释",
   "desc": "5 段表达式逐字段中文解释",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1708,7 +1708,7 @@
   "name": "Git 命令速查",
   "desc": "撤销 / 回滚 / 分支 / 合并 / 查看 / 标签 / 暂存",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1716,7 +1716,7 @@
   "name": "常用端口",
   "desc": "端口号 ↔ 服务名双向查询",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1724,7 +1724,7 @@
   "name": "JWT 解码",
   "desc": "本地解析 header/payload 与 exp/iat/nbf 状态",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1732,7 +1732,7 @@
   "name": "HTTP 头速查",
   "desc": "输入头名或关键词，返回用途说明",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1740,7 +1740,7 @@
   "name": "提交信息校验",
   "desc": "校验 Conventional Commits 格式与主题长度",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1748,7 +1748,7 @@
   "name": "HTTP 方法语义",
   "desc": "安全 / 幂等 / 请求体 / 说明",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1756,7 +1756,7 @@
   "name": "语义化版本",
   "desc": "校验格式并比较两个版本大小",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1764,7 +1764,7 @@
   "name": "Docker 命令速查",
   "desc": "关键词 → 常用 docker 命令与说明",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1772,7 +1772,7 @@
   "name": "SQL 语法速查",
   "desc": "SELECT/JOIN/GROUP BY/INSERT/索引/分页等示例",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1780,7 +1780,7 @@
   "name": "SSH 命令速查",
   "desc": "生成密钥 / 拷贝公钥 / 端口转发 / 跳板机",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1788,7 +1788,7 @@
   "name": "curl 参数速查",
   "desc": "GET/POST JSON/头部/超时/上传/状态码",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1796,7 +1796,7 @@
   "name": "正则速查",
   "desc": "输入关键词（邮箱/网址/手机号等），返回正则与说明",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1804,7 +1804,7 @@
   "name": "日期格式速查",
   "desc": "ISO/时间戳/占位符/时区等格式与示例",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1812,7 +1812,7 @@
   "name": "命名约定速查",
   "desc": "驼峰/下划线/常量/表名等规则与示例",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1820,7 +1820,7 @@
   "name": ".gitignore 模板",
   "desc": "输入语言或框架，返回忽略规则模板",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1828,7 +1828,7 @@
   "name": "缓存头速查",
   "desc": "Cache-Control / ETag 等头的含义与写法",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1836,7 +1836,7 @@
   "name": "CORS 头速查",
   "desc": "跨域请求头与预检配置示例",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1844,7 +1844,7 @@
   "name": "Dockerfile 指令",
   "desc": "常用指令用途与最小示例",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1852,7 +1852,7 @@
   "name": "K8s 资源速查",
   "desc": "Pod/Deployment/Service 等最小 YAML",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1860,7 +1860,7 @@
   "name": "Nginx 配置速查",
   "desc": "反向代理/HTTPS/限流/缓存配置片段",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1868,7 +1868,7 @@
   "name": "Makefile 速查",
   "desc": "变量/规则/伪目标/函数用法与示例",
   "toolset": "devref",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1876,7 +1876,7 @@
   "name": "行级差异",
   "desc": "左右两段文本分别粘贴，逐行标出新增与删除",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1884,7 +1884,7 @@
   "name": "差异统计",
   "desc": "统计新增/删除/相同行数，并给出行相似度",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1892,7 +1892,7 @@
   "name": "文本相似度",
   "desc": "按字符二元组计算两段文本相似度（0~100%）",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1900,7 +1900,7 @@
   "name": "统一 diff 格式",
   "desc": "生成通用统一 diff，可粘贴给协作方",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1908,7 +1908,7 @@
   "name": "首个差异定位",
   "desc": "定位第一处差异所在行列与上下文",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1916,7 +1916,7 @@
   "name": "忽略空白与大小写",
   "desc": "忽略空白与大小写后再比较",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1924,7 +1924,7 @@
   "name": "词级差异",
   "desc": "按词切分，标出两段文本的增删",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1932,7 +1932,7 @@
   "name": "两列表集合运算",
   "desc": "逐行去重后给出交集、并集与双方独有",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1940,7 +1940,7 @@
   "name": "并排对比视图",
   "desc": "按行号左右并排对齐，* 标出不同行",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1948,7 +1948,7 @@
   "name": "编辑距离与相似度",
   "desc": "字符级编辑距离与相似度（每段 ≤400 字符）",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1956,7 +1956,7 @@
   "name": "差异转 HTML",
   "desc": "生成带 del/ins 高亮 class 的 HTML 片段",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1964,7 +1964,7 @@
   "name": "带行号差异",
   "desc": "左右行号对照，- 左 / + 右标记增删",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1972,7 +1972,7 @@
   "name": "公共行提取",
   "desc": "提取两段文本共有的行（去重保序）",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1980,7 +1980,7 @@
   "name": "忽略空行比较",
   "desc": "忽略空行与行首尾空白后再判断",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1988,7 +1988,7 @@
   "name": "字符级差异",
   "desc": "定位首个不同字符，给出左右增删片段",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -1996,7 +1996,7 @@
   "name": "忽略顺序比较",
   "desc": "按行出现次数比较，不关心顺序",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2004,7 +2004,7 @@
   "name": "行相似匹配",
   "desc": "为左侧每行在右侧找最相似行，可调相似灵敏度",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2012,7 +2012,7 @@
   "name": "最长公共子序列",
   "desc": "按行求 LCS 长度与公共行",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2020,7 +2020,7 @@
   "name": "Jaccard 相似度",
   "desc": "按行集合计算交集/并集/%",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2028,7 +2028,7 @@
   "name": "余弦相似度",
   "desc": "按词频向量计算余弦相似度",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2036,7 +2036,7 @@
   "name": "JSON 结构差异",
   "desc": "路径级新增/删除/改值/类型变化",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2044,7 +2044,7 @@
   "name": "汉明距离",
   "desc": "等长文本逐位差异个数",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2052,7 +2052,7 @@
   "name": "Damerau 距离",
   "desc": "含相邻换位的编辑距离",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2060,7 +2060,7 @@
   "name": "数值变化表",
   "desc": "两列数字逐行对比变化与百分比",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2068,7 +2068,7 @@
   "name": "URL 参数差异",
   "desc": "比较路径与查询参数增删改",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2076,7 +2076,7 @@
   "name": ".env 差异",
   "desc": "按 KEY 比较新增/删除/改值",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2084,7 +2084,7 @@
   "name": "HTTP 头差异",
   "desc": "按头名比较新增/删除/改值",
   "toolset": "diff",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2508,7 +2508,7 @@
   "name": "压力换算",
   "desc": "Pa / kPa / MPa / bar / psi / atm / mmHg / kgf·cm²",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2516,7 +2516,7 @@
   "name": "功率换算",
   "desc": "W / kW / MW / hp / PS / BTU·h / kcal·h",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2524,7 +2524,7 @@
   "name": "能量换算",
   "desc": "J / kJ / cal / kcal / Wh / kWh / BTU",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2532,7 +2532,7 @@
   "name": "扭矩换算",
   "desc": "N·m / kgf·m / lbf·ft / lbf·in",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2540,7 +2540,7 @@
   "name": "流量换算",
   "desc": "L/min / L/s / m³/h / m³/s / GPM / GPH",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2548,7 +2548,7 @@
   "name": "密度换算",
   "desc": "kg/m³ / g/cm³ / lb/ft³ / lb/gal / t/m³",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2556,7 +2556,7 @@
   "name": "动力粘度换算",
   "desc": "Pa·s / mPa·s(cP) / P / lbf·s/ft²",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2564,7 +2564,7 @@
   "name": "传热系数换算",
   "desc": "W/(m²·K) / kcal/(h·m²·°C) / BTU/(h·ft²·°F)",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2572,7 +2572,7 @@
   "name": "速度换算",
   "desc": "m/s / km/h / mph / kn / ft/s",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2580,7 +2580,7 @@
   "name": "转速换算",
   "desc": "rpm / Hz / rad/s / deg/s / deg/min",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2588,7 +2588,7 @@
   "name": "质量流量换算",
   "desc": "kg/s / kg/h / t/h / lb/h",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2596,7 +2596,7 @@
   "name": "加速度换算",
   "desc": "m/s² / g / ft/s² / Gal / in/s² 互转",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2604,7 +2604,7 @@
   "name": "运动粘度换算",
   "desc": "m²/s / St / cSt / mm²/s / ft²/s 互转",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2612,7 +2612,7 @@
   "name": "筛目与粒径",
   "desc": "目数 ↔ 毫米/微米（近似式）",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2620,7 +2620,7 @@
   "name": "扭矩功率转速",
   "desc": "功率 kW + 转速 rpm → 扭矩 N·m",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2628,7 +2628,7 @@
   "name": "管径流量流速",
   "desc": "流量 + 内径 → 流速，可选雷诺数",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2636,7 +2636,7 @@
   "name": "换热量估算",
   "desc": "流量 + 比热 + 温差 → kW / kcal·h",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2644,7 +2644,7 @@
   "name": "风机轴功率",
   "desc": "风量 + 全压 + 效率 → 轴功率 kW",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2652,7 +2652,7 @@
   "name": "线膨胀量",
   "desc": "长度 + 膨胀系数 + 温差 → 伸长量",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2660,7 +2660,7 @@
   "name": "齿轮模数换算",
   "desc": "模数 + 齿数 → 分度圆/齿顶圆/齿距",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2668,7 +2668,7 @@
   "name": "螺栓预紧力矩",
   "desc": "扭矩 + 直径 + K → 预紧力 kN",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2676,7 +2676,7 @@
   "name": "轴承 L10 寿命",
   "desc": "C,P,n → 基本额定寿命小时数",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2684,7 +2684,7 @@
   "name": "弹簧刚度",
   "desc": "线径,中径,圈数,G → 刚度 N/mm",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2692,7 +2692,7 @@
   "name": "带传动比",
   "desc": "主动轮,从动轮,转速 → 传动比与从动转速",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2700,7 +2700,7 @@
   "name": "链传动速度",
   "desc": "齿数,节距,转速 → 链速与传动比",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2708,7 +2708,7 @@
   "name": "螺纹升角",
   "desc": "螺距,中径 → 升角与自锁判断",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2716,7 +2716,7 @@
   "name": "公差配合间隙",
   "desc": "基本尺寸与孔轴偏差 → 最大/最小间隙",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2724,7 +2724,7 @@
   "name": "硬度换算",
   "desc": "HRC → HBW 近似值（钢）",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2732,7 +2732,7 @@
   "name": "泵轴功率",
   "desc": "流量,扬程,效率 → 轴功率 kW",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2740,7 +2740,7 @@
   "name": "对数平均温差",
   "desc": "热端/冷端进出口温度 → LMTD",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2748,7 +2748,7 @@
   "name": "矩形截面参数",
   "desc": "宽,高 → 惯性矩与截面模量",
   "toolset": "engunit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2948,7 +2948,7 @@
   "name": "等额本息月供",
   "desc": "本金、年利率、贷款年限 → 月供与总利息",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2956,7 +2956,7 @@
   "name": "等额本金月供",
   "desc": "本金、年利率、贷款年限 → 首月/末月月供与总利息",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2964,7 +2964,7 @@
   "name": "复利终值",
   "desc": "本金、年利率、年数 → 复利终值与收益",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2972,7 +2972,7 @@
   "name": "定投终值",
   "desc": "每月投入、年化收益、年数 → 定投期末总值",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2980,7 +2980,7 @@
   "name": "通胀购买力",
   "desc": "金额、通胀率、年数 → 未来金额折合现在的购买力",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2988,7 +2988,7 @@
   "name": "单利与复利对比",
   "desc": "本金、年利率、年数 → 单利与复利利息差额",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -2996,7 +2996,7 @@
   "name": "定期提前支取损失",
   "desc": "本金、定期利率、存期与已存月数 → 提前支取损失",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3004,7 +3004,7 @@
   "name": "提前还款省息（降低月供）",
   "desc": "剩余本金、利率、期数、提前还款额 → 期限不变的新月供与省息",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3012,7 +3012,7 @@
   "name": "提前还款省息（缩短期限）",
   "desc": "剩余本金、利率、期数、提前还款额 → 月供不变的新期限与省息",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3020,7 +3020,7 @@
   "name": "信用卡分期真实年化",
   "desc": "分期金额、每期费率、期数 → IRR 真实年化",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3028,7 +3028,7 @@
   "name": "等额本息 vs 本金",
   "desc": "同一笔贷款两种还款方式的总利息差",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3036,7 +3036,7 @@
   "name": "IRR 内部收益率",
   "desc": "逐行输入现金流（首期为负支出）→ 内部收益率",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3044,7 +3044,7 @@
   "name": "NPV 净现值",
   "desc": "折现率与逐行现金流 → 净现值与可行性",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3052,7 +3052,7 @@
   "name": "ROI 投资回报率",
   "desc": "投入、回收、年数 → ROI 与年化收益",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3060,7 +3060,7 @@
   "name": "租金回报率",
   "desc": "房价、月租 → 毛/净回报与回本年限",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3068,7 +3068,7 @@
   "name": "存款本息计算",
   "desc": "本金、年利率、年数 → 单利与复利本息",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3076,7 +3076,7 @@
   "name": "储蓄目标测算",
   "desc": "目标金额、年化、年数 → 每月需存多少",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3084,7 +3084,7 @@
   "name": "租售比与回本年限",
   "desc": "月租、总价 → 年租售比与静态回本年数",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3092,7 +3092,7 @@
   "name": "信用卡循环利息",
   "desc": "账单、已还、日利率 → 循环利息估算",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3100,7 +3100,7 @@
   "name": "存款阶梯分配",
   "desc": "金额与期限 → 3 档阶梯存款分配",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3108,7 +3108,7 @@
   "name": "含手续费真实年化",
   "desc": "名义利率、手续费率、期限 → 真实年化",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3116,7 +3116,7 @@
   "name": "通胀目标金额",
   "desc": "当前支出、通胀率、年数 → 未来所需金额",
   "toolset": "finance",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3396,7 +3396,7 @@
   "name": "BMI 与体型",
   "desc": "体重/身高 → BMI + 中国成人区间",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3404,7 +3404,7 @@
   "name": "基础代谢 BMR",
   "desc": "性别/体重/身高/年龄 → Mifflin-St Jeor",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3412,7 +3412,7 @@
   "name": "每日消耗 TDEE",
   "desc": "BMR × 活动系数，含减脂/增肌参考",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3420,7 +3420,7 @@
   "name": "每日饮水",
   "desc": "体重 × 35ml + 运动分钟 × 12ml",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3428,7 +3428,7 @@
   "name": "体脂率（US Navy）",
   "desc": "身高/腰围/颈围（女性加臀围）→ 体脂率",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3436,7 +3436,7 @@
   "name": "理想体重",
   "desc": "身高 → Broca 与 BMI 18.5-24 / 22 对应体重区间",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3444,7 +3444,7 @@
   "name": "宏量营养素分配",
   "desc": "体重,热量 → 蛋白/脂肪/碳水克数与占比",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3452,7 +3452,7 @@
   "name": "运动心率区间",
   "desc": "年龄 → 最大心率与热身/燃脂/有氧/无氧/极限区间",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3460,7 +3460,7 @@
   "name": "血压分级",
   "desc": "收缩/舒张压 → 中国指南分级",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3468,7 +3468,7 @@
   "name": "血糖单位换算",
   "desc": "mmol/L ↔ mg/dL，附空腹参考",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3476,7 +3476,7 @@
   "name": "跑步配速计算",
   "desc": "距离+用时 → 配速/时速/各距离预测",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3484,7 +3484,7 @@
   "name": "腰高比与腰臀比",
   "desc": "腰围,身高[,臀围] → WHtR 分级",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3492,7 +3492,7 @@
   "name": "1RM 最大重量估算",
   "desc": "重量,次数 → Epley/Brzycki 与参考重量",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3500,7 +3500,7 @@
   "name": "运动热量消耗",
   "desc": "项目,体重,分钟 → MET 估算 kcal",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3508,7 +3508,7 @@
   "name": "多日血压平均",
   "desc": "每行 收缩/舒张 → 平均值、分级与超标次数",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3516,7 +3516,7 @@
   "name": "睡眠债计算",
   "desc": "每日睡眠小时 → 平均值、累计缺口与补觉建议",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3524,7 +3524,7 @@
   "name": "酒精代谢估算",
   "desc": "体重,酒量ml,酒精度%,小时 → 峰值与当前 BAC",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3532,7 +3532,7 @@
   "name": "步数距离与热量",
   "desc": "步数,体重[,步幅cm] → 距离 km 与 kcal",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3540,7 +3540,7 @@
   "name": "心率储备区间",
   "desc": "年龄,静息心率[,最大心率] → Karvonen 五区间",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3548,7 +3548,7 @@
   "name": "分时段饮水计划",
   "desc": "体重,起床时间 → 每 2 小时一次的目标水量",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3556,7 +3556,7 @@
   "name": "食盐与钠换算",
   "desc": "食盐克数 → 钠毫克与每日上限占比",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3564,7 +3564,7 @@
   "name": "每日蛋白质需求",
   "desc": "体重与活动系数 → 每日蛋白质克数区间",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3572,7 +3572,7 @@
   "name": "孕期增重区间",
   "desc": "孕前 BMI 与孕周 → 推荐增重区间与当前周参考",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3580,7 +3580,7 @@
   "name": "年龄与睡眠时长",
   "desc": "年龄 → 建议睡眠时长区间",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3588,7 +3588,7 @@
   "name": "久坐与活动换算",
   "desc": "久坐小时 → 起身频率、活动分钟与步数建议",
   "toolset": "health",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3764,7 +3764,7 @@
   "name": "JSONPath 简化查询",
   "desc": "按表达式提取字段，支持点号、数组序号与通配，如 $.users[0].name",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3772,7 +3772,7 @@
   "name": "JSON 差异比较",
   "desc": "并排粘贴两份 JSON，逐路径列出新增、删除、修改",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3780,7 +3780,7 @@
   "name": "JSON 深度合并",
   "desc": "并排粘贴两份 JSON，递归合并（右侧覆盖左侧）",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3788,7 +3788,7 @@
   "name": "JSON 转 CSV",
   "desc": "对象数组 → CSV，嵌套点号键，表头并集",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3796,7 +3796,7 @@
   "name": "CSV 转 JSON",
   "desc": "粘贴 CSV 文本，表头自动作为字段名，数字与布尔自动识别",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3804,7 +3804,7 @@
   "name": "JSON 结构树",
   "desc": "树状展示键、类型与数组长度",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3828,7 +3828,7 @@
   "name": "生成 JSON Schema",
   "desc": "由样例推断 draft 2020-12 Schema",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3836,7 +3836,7 @@
   "name": "数组排序",
   "desc": "选择排序键与升降序，对 JSON 数组排序",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3844,7 +3844,7 @@
   "name": "清理空值",
   "desc": "移除 null / 空串 / 空数组 / 空对象并统计",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3852,7 +3852,7 @@
   "name": "键覆盖统计",
   "desc": "对象数组中每个键的出现/缺失次数与类型",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3860,7 +3860,7 @@
   "name": "节点类型分布",
   "desc": "递归统计 object/array/string/number/boolean/null 占比",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3868,7 +3868,7 @@
   "name": "路径取值清单",
   "desc": "列出所有叶子节点的点号路径与值",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3876,7 +3876,7 @@
   "name": "键名批量改名",
   "desc": "用映射表批量把旧键名改成新键名，递归生效",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3900,7 +3900,7 @@
   "name": "JSONL 互转",
   "desc": "JSON 数组 ↔ JSON Lines 自动识别方向",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3908,7 +3908,7 @@
   "name": "JSON Pointer 取值",
   "desc": "pointer + JSON → 按 RFC 6901 取值",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3916,7 +3916,7 @@
   "name": "保留指定键",
   "desc": "键列表 + JSON → 递归只留这些键",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3924,7 +3924,7 @@
   "name": "删除指定键",
   "desc": "键列表 + JSON → 递归删除并计数",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3932,7 +3932,7 @@
   "name": "JSON 与 Base64",
   "desc": "encode/decode + JSON → 互转",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3940,7 +3940,7 @@
   "name": "数组按字段分组",
   "desc": "分组键 + 数组 → 分组对象",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3948,7 +3948,7 @@
   "name": "数组字段汇总",
   "desc": "分组键,数值键,sum/avg/min/max/count",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3956,7 +3956,7 @@
   "name": "生成 JSON Patch",
   "desc": "两份 JSON + --- → RFC 6902 操作",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3964,7 +3964,7 @@
   "name": "JSONC 去注释",
   "desc": "带注释 JSON → 标准 JSON",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3972,7 +3972,7 @@
   "name": "样例转 TS 接口",
   "desc": "JSON → TypeScript interface",
   "toolset": "jsonx",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3988,7 +3988,7 @@
   "name": "YAML 转 JSON",
   "desc": "支持映射/列表/标量/行内 []{} 与 # 注释",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -3996,7 +3996,7 @@
   "name": "JSON 转 YAML",
   "desc": "对象/数组 → 两空格缩进 YAML",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4004,7 +4004,7 @@
   "name": "YAML 格式化",
   "desc": "重排缩进，统一为两空格",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4012,7 +4012,7 @@
   "name": "JSON 扁平化",
   "desc": "嵌套对象 → 点号键，便于比对/入库",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4020,7 +4020,7 @@
   "name": "JSON 展开",
   "desc": "点号键 → 嵌套对象",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4028,7 +4028,7 @@
   "name": "YAML 校验与结构统计",
   "desc": "校验语法并统计键数/列表数/最大深度",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4036,7 +4036,7 @@
   "name": "JSON Pointer 查询",
   "desc": "选择路径查询 JSON 节点（RFC 6901）",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4044,7 +4044,7 @@
   "name": "JSON 键名排序",
   "desc": "递归按字母序重排键，便于 diff 比对",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4052,7 +4052,7 @@
   "name": "JSON 转 .env",
   "desc": "嵌套对象扁平化为 KEY=VALUE",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4060,7 +4060,7 @@
   "name": ".env 转 JSON",
   "desc": "解析 KEY=VALUE 与引号，类型推断",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4068,7 +4068,7 @@
   "name": "YAML 多文档拆分",
   "desc": "按 --- 拆分并列出每个文档摘要",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4076,7 +4076,7 @@
   "name": "JSON Schema 简易校验",
   "desc": "校验 type/required/enum 子集（Schema 与数据分区填写）",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4084,7 +4084,7 @@
   "name": ".properties 与 JSON 互转",
   "desc": "key=value ↔ JSON，支持注释与类型推断",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4092,7 +4092,7 @@
   "name": "JSON 结构统计",
   "desc": "键数/数组数/叶子/最大深度/原文字节",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4100,7 +4100,7 @@
   "name": "JSON 深合并",
   "desc": "两段对象递归合并、数组拼接（分区填写）",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4108,7 +4108,7 @@
   "name": "JSON 结构差异",
   "desc": "按路径列出新增/删除/变更（分区填写）",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4116,7 +4116,7 @@
   "name": "JSON 转查询串",
   "desc": "扁平化为 a=1&b.c=2 并做 URL 编码",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4124,7 +4124,7 @@
   "name": "JSON 转 INI",
   "desc": "顶层对象作节，其余标量归入 [default]",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4132,7 +4132,7 @@
   "name": "INI 转 JSON",
   "desc": "节转嵌套对象，数字与布尔自动识别",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4140,7 +4140,7 @@
   "name": "JSON 转 Markdown 大纲",
   "desc": "递归输出嵌套列表，对象键加粗",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4148,7 +4148,7 @@
   "name": "TOML ↔ JSON",
   "desc": "按首字符自动判定方向；支持 [section] 与数组",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4156,7 +4156,7 @@
   "name": "Markdown front matter",
   "desc": "提取 --- 之间的 YAML 为 JSON；输入 JSON 则生成 front matter",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4164,7 +4164,7 @@
   "name": "JSON5 转标准 JSON",
   "desc": "去注释、尾逗号，单引号与无引号键转标准 JSON",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4172,7 +4172,7 @@
   "name": "YAML 多文档转 JSON",
   "desc": "--- 分隔的多个 YAML → JSON 数组",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4180,7 +4180,7 @@
   "name": "Schema 转 TypeScript",
   "desc": "JSON Schema → interface/type",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4188,7 +4188,7 @@
   "name": "Schema 转字段表",
   "desc": "JSON Schema → Markdown 字段表",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4196,7 +4196,7 @@
   "name": "批量路径取值",
   "desc": "多路径 + JSON → 每个路径的值",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4204,7 +4204,7 @@
   "name": "键名风格转换",
   "desc": "camel/snake/kebab/pascal + JSON → 递归键名转换",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4212,7 +4212,7 @@
   "name": "键体积占比",
   "desc": "JSON → 顶层键字节数与占比",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4220,7 +4220,7 @@
   "name": "生成 Merge Patch",
   "desc": "两份 JSON + --- → RFC 7386 补丁",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4228,7 +4228,7 @@
   "name": "应用 JSON Patch",
   "desc": "JSON + Patch 数组 → 应用后的 JSON",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4236,7 +4236,7 @@
   "name": "JSON 数组转表格",
   "desc": "对象数组 → Markdown 表格（表头并集）",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4244,7 +4244,7 @@
   "name": "按路径设置/删除",
   "desc": "set/remove + JSON Pointer → 修改 JSON",
   "toolset": "jsonyaml",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4252,7 +4252,7 @@
   "name": "食材单位换算",
   "desc": "杯 ↔ 克/毫升，按 10 种常见食材密度",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4260,7 +4260,7 @@
   "name": "烤箱温度换算",
   "desc": "摄氏度 ↔ 华氏度 + 风炉参考",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4268,7 +4268,7 @@
   "name": "家务周期排期",
   "desc": "起始日 + 间隔天数 → 未来 N 次日期",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4276,7 +4276,7 @@
   "name": "收纳容量换算",
   "desc": "长宽高 cm → 升/加仑；升 → 毫升",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4284,7 +4284,7 @@
   "name": "消毒液配比",
   "desc": "原液浓度 + 目标浓度 + 体积 → 原液与水量",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4292,7 +4292,7 @@
   "name": "食物热量估算",
   "desc": "每行「食物名 份量g」，按常见食物表估算 kcal",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4300,7 +4300,7 @@
   "name": "睡眠周期倒推",
   "desc": "输入起床时间，按 90 分钟周期倒推建议入睡时间",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4308,7 +4308,7 @@
   "name": "每日饮水量",
   "desc": "按体重 30–40 ml/kg 估算，含杯数换算",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4316,7 +4316,7 @@
   "name": "咖啡因代谢",
   "desc": "摄入 mg + 小时 → 剩余量与清零时间",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4324,7 +4324,7 @@
   "name": "电器电费估算",
   "desc": "功率×每日小时×电价×天数 → 度数/电费",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4332,7 +4332,7 @@
   "name": "酒精代谢估算",
   "desc": "体重+标准杯 → 血液酒精与代谢小时",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4340,7 +4340,7 @@
   "name": "宠物年龄换算",
   "desc": "猫/狗/大型犬/小型犬 → 人类年龄",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4348,7 +4348,7 @@
   "name": "空调匹数估算",
   "desc": "面积（可选层高）→ 冷负荷 W 与匹数",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4356,7 +4356,7 @@
   "name": "饮料含糖量",
   "desc": "毫升 + 每 100ml 糖克 → 总糖与方糖数",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4364,7 +4364,7 @@
   "name": "快递体积重",
   "desc": "长宽高（可选实重）→ 体积重与计费重",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4372,7 +4372,7 @@
   "name": "找零面额组合",
   "desc": "金额 → 人民币最少张/枚组合",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4380,7 +4380,7 @@
   "name": "AA 分摊与小费",
   "desc": "总额,人数[,小费%][,折扣%] → 合计与人均",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4388,7 +4388,7 @@
   "name": "涂料用量估算",
   "desc": "房间长宽高 + 遍数 → 涂刷面积与涂料升数",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4396,7 +4396,7 @@
   "name": "米量换算",
   "desc": "生米克/碗/杯 → 熟饭克数与碗数、加水量",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4404,7 +4404,7 @@
   "name": "搬家纸箱估算",
   "desc": "居室数 → 纸箱总数与大中小配比",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4412,7 +4412,7 @@
   "name": "洗衣用水与剂量",
   "desc": "衣物重量与脏污程度 → 水量与洗涤剂毫升",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4420,7 +4420,7 @@
   "name": "宠物每日喂食量",
   "desc": "体重与粮热量 → 每日克数",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4428,7 +4428,7 @@
   "name": "家庭应急水量",
   "desc": "人数与天数 → 饮用与卫生用水升数",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4436,7 +4436,7 @@
   "name": "冰箱容积与收纳",
   "desc": "内胆长宽高 → 升数与收纳份数",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4444,7 +4444,7 @@
   "name": "手冲咖啡粉水比",
   "desc": "粉量与水比 → 注水量、水温与时长",
   "toolset": "life",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4668,7 +4668,7 @@
   "name": "IPv4 子网计算",
   "desc": "输入 CIDR，算网络/广播/可用范围/主机数/通配符",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4676,7 +4676,7 @@
   "name": "掩码与前缀互转",
   "desc": "前缀位数 ↔ 点分掩码，含通配符与地址数",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4684,7 +4684,7 @@
   "name": "IP 与整数互转",
   "desc": "点分 / 整数 / 十六进制 / 二进制四视图",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4692,7 +4692,7 @@
   "name": "IP 地址分类",
   "desc": "判断私有 / 回环 / 链路本地 / 组播 / 保留 / 公网",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4700,7 +4700,7 @@
   "name": "网段包含与重叠",
   "desc": "判断 IP 是否在某网段，或两个网段是否重叠",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4708,7 +4708,7 @@
   "name": "IPv6 规范化",
   "desc": "补齐 8 组展开 + RFC 5952 最长零段压缩",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4716,7 +4716,7 @@
   "name": "网段按新掩码拆分",
   "desc": "如 /24 → /26，输出每个子网范围（≤1024）",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4724,7 +4724,7 @@
   "name": "MAC 地址格式转换",
   "desc": "冒号/短横/点分/大写互转 + OUI 与类型位",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4732,7 +4732,7 @@
   "name": "网段可用主机清单",
   "desc": "CIDR → 可用 IP 列表（≤64 个）与总数",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4740,7 +4740,7 @@
   "name": "IPv4 地址校验",
   "desc": "段数/非数字/前导零/超 255，并判断地址类型",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4748,7 +4748,7 @@
   "name": "IPv4 映射 IPv6",
   "desc": "192.168.1.1 ↔ ::ffff:192.168.1.1 双向",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4756,7 +4756,7 @@
   "name": "批量 IP 排序去重",
   "desc": "多行 IPv4 → 按数值升序并去重",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4764,7 +4764,7 @@
   "name": "相邻网段",
   "desc": "CIDR → 前一个/后一个同大小网段",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4772,7 +4772,7 @@
   "name": "多网段容量汇总",
   "desc": "多行 CIDR → 地址总数与可用主机合计",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4780,7 +4780,7 @@
   "name": "CIDR 网段合并",
   "desc": "多行网段 → 合并相邻/重叠后输出最小 CIDR 集合",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4788,7 +4788,7 @@
   "name": "IPv6 前缀计算",
   "desc": "网络地址、前缀位/主机位与地址总数（BigInt）",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4796,7 +4796,7 @@
   "name": "区间转 CIDR",
   "desc": "起止 IPv4 → 覆盖该区间的最小网段列表",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4804,7 +4804,7 @@
   "name": "端口说明",
   "desc": "端口号或服务名 → 用途与端口区间",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4812,7 +4812,7 @@
   "name": "端口范围展开",
   "desc": "端口范围或列表 → 个数与展开结果",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4820,7 +4820,7 @@
   "name": "超网汇总",
   "desc": "CIDR → 上一级汇总网段与地址总数",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4828,7 +4828,7 @@
   "name": "IPv6 整数互转",
   "desc": "IPv6 ↔ 128 位整数 / HEX 双视图",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4836,7 +4836,7 @@
   "name": "IPv6 前缀拆分",
   "desc": "IPv6 CIDR + 新前缀 → 子网个数与前几个子网",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4844,7 +4844,7 @@
   "name": "主机数反推前缀",
   "desc": "可用主机数 → 最小前缀、掩码与可用数",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4852,7 +4852,7 @@
   "name": "VLSM 子网划分",
   "desc": "基础 CIDR + 主机需求 → 顺序分配子网",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4860,7 +4860,7 @@
   "name": "EUI-64 接口标识",
   "desc": "MAC → 修改后 EUI-64 与链路本地地址",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4868,7 +4868,7 @@
   "name": "主机端口解析",
   "desc": "主机:端口 → 主机/端口/类型，支持 IPv6 方括号",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -4876,7 +4876,7 @@
   "name": "IPv4 首部校验和",
   "desc": "HEX 字节 → 16 位 Internet 校验和",
   "toolset": "netcalc",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5276,7 +5276,7 @@
   "name": "匹配测试",
   "desc": "pattern@@text，返回匹配次数",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5284,7 +5284,7 @@
   "name": "提取匹配",
   "desc": "pattern@@text，每行一个匹配",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5292,7 +5292,7 @@
   "name": "正则替换",
   "desc": "pattern@@替换@@text",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5300,7 +5300,7 @@
   "name": "正则转义",
   "desc": "把文本转义为安全的正则字面量",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5308,7 +5308,7 @@
   "name": "匹配计数",
   "desc": "pattern@@text，返回次数与长度",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5316,7 +5316,7 @@
   "name": "分组提取",
   "desc": "pattern@@text，列出每次匹配与捕获组（命名组显示名称）",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5324,7 +5324,7 @@
   "name": "替换预览",
   "desc": "pattern@@替换@@text，逐行展示改前改后与影响统计",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5332,7 +5332,7 @@
   "name": "正则分割",
   "desc": "pattern@@text，按正则切分并逐行输出",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5340,7 +5340,7 @@
   "name": "常用模式库",
   "desc": "邮箱/手机/身份证/URL/IPv4/日期/密码等现成模式",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5348,7 +5348,7 @@
   "name": "回溯风险扫描",
   "desc": "检测嵌套量词、(.*)+、缺锚点等性能风险",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5356,7 +5356,7 @@
   "name": "标志位说明",
   "desc": "g/i/m/s/u/y 含义与组合解释",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5364,7 +5364,7 @@
   "name": "正则逐段解释",
   "desc": "拆解字符类/量词/分组/锚点含义",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5372,7 +5372,7 @@
   "name": "Unicode 属性速查",
   "desc": "\\\\p{L}/\\\\p{Han}/\\\\p{P} 等含义",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5380,7 +5380,7 @@
   "name": "多规则批量替换",
   "desc": "多行 模式=>替换，--- 后接文本",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5388,7 +5388,7 @@
   "name": "匹配去重统计",
   "desc": "pattern@@text，按出现次数排序列出不同匹配",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5396,7 +5396,7 @@
   "name": "匹配长度统计",
   "desc": "pattern@@text，输出次数/平均/最短/最长匹配",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5404,7 +5404,7 @@
   "name": "断言与分组速查",
   "desc": "(?= / (?! / (?<= / (?<! / 命名组 / 非捕获组 含义",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5412,7 +5412,7 @@
   "name": "命名分组提取",
   "desc": "只提取命名组并列出名称与值",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5420,7 +5420,7 @@
   "name": "引用格式转换",
   "desc": "替换引用在 $1/${name} 与 \\g<name> 之间转换",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5428,7 +5428,7 @@
   "name": "字符类生成",
   "desc": "把 a-z / 0-9 等片段组装成正则字符类",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5436,7 +5436,7 @@
   "name": "贪婪与懒惰对比",
   "desc": "同一正则对比贪婪与懒惰量词的首次匹配",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5444,7 +5444,7 @@
   "name": "空白字符识别",
   "desc": "识别空格 / TAB / 换行 / 全角空格等不可见字符",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5452,7 +5452,7 @@
   "name": "多行标志对比",
   "desc": "对比无 m 与有 m 时 ^ $ 的匹配差异",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5460,7 +5460,7 @@
   "name": "反向引用检查",
   "desc": "检查 \\1..\\9 是否超出捕获组数量",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5468,7 +5468,7 @@
   "name": "替换大小写转换",
   "desc": "替换串支持 \\U \\L \\u \\l 大小写转换",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5476,7 +5476,7 @@
   "name": "分组编号表",
   "desc": "按编号列出捕获组及其正则片段",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5484,7 +5484,7 @@
   "name": "跨语言移植提示",
   "desc": "检查 JS / Python / PCRE 常见语法差异",
   "toolset": "regex",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5492,7 +5492,7 @@
   "name": "税后工资估算",
   "desc": "月薪、五险一金、专项附加 → 应纳税额与到手",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5500,7 +5500,7 @@
   "name": "年终奖计税对比",
   "desc": "单独计税 vs 并入综合所得，给出更省的一种",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5508,7 +5508,7 @@
   "name": "加班费计算",
   "desc": "工作日 1.5× / 休息日 2× / 法定 3×，按 21.75 天",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5516,7 +5516,7 @@
   "name": "请假扣款计算",
   "desc": "事假全扣、病假按系数折算，输出合计扣款",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5524,7 +5524,7 @@
   "name": "到手反推税前",
   "desc": "给定目标到手，反解税前工资与个税",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5532,7 +5532,7 @@
   "name": "社保公积金个人缴纳",
   "desc": "基数,养老%,医疗%,失业%,公积金% → 各项与合计",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5540,7 +5540,7 @@
   "name": "公积金贷款额度估算",
   "desc": "余额×15 与月缴存×360 取小，上限 60 万",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5548,7 +5548,7 @@
   "name": "年度个税速算",
   "desc": "年收入-6万-专项扣除，按综合所得税率表计算",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5556,7 +5556,7 @@
   "name": "时薪换算",
   "desc": "月薪+每日工时 → 日薪/时薪（21.75 天）",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5564,7 +5564,7 @@
   "name": "离职补偿金",
   "desc": "月薪+年限 → N/N+1，含年限折算规则",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5572,7 +5572,7 @@
   "name": "试用期工资下限",
   "desc": "转正工资 → 80% 下限，可叠加最低工资",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5580,7 +5580,7 @@
   "name": "个税税率速查",
   "desc": "月度应纳税所得额 → 税率/速算扣除/税额",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5588,7 +5588,7 @@
   "name": "年终奖临界点",
   "desc": "年终奖单独计税 + 下一临界点提示",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5596,7 +5596,7 @@
   "name": "社保总成本",
   "desc": "基数 + 个人/单位比例 → 双方金额与企业成本",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5604,7 +5604,7 @@
   "name": "年假折算与未休补偿",
   "desc": "工作年限、月薪、未休天数 → 年假天数与 3 倍补偿",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5612,7 +5612,7 @@
   "name": "竞业限制补偿",
   "desc": "月薪、补偿比例、月数 → 补偿总额",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5620,7 +5620,7 @@
   "name": "异地社保转移估算",
   "desc": "缴费基数、比例、月数 → 个人账户转移额",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5628,7 +5628,7 @@
   "name": "调休与加班换算",
   "desc": "加班小时、倍率 → 调休小时与折算工资",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5636,7 +5636,7 @@
   "name": "专项附加扣除速算",
   "desc": "子女/房贷/赡养/继续教育 → 月度扣除与年省税",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5644,7 +5644,7 @@
   "name": "未签合同二倍工资",
   "desc": "月薪,未签月数 → 二倍工资差额（≤11 月）",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5652,7 +5652,7 @@
   "name": "试用期期限校验",
   "desc": "合同期限,约定试用期 → 法定上限与是否超限",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5660,7 +5660,7 @@
   "name": "离职通知期校验",
   "desc": "试用期/正式,提前天数 → 是否满足 3/30 天",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5668,7 +5668,7 @@
   "name": "月加班上限校验",
   "desc": "加班小时 → 是否超 36 小时与超出量",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5676,7 +5676,7 @@
   "name": "社保缴费月数",
   "desc": "起始年月,结束年月 → 连续月数（含首尾）",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5684,7 +5684,7 @@
   "name": "社保基数上下限",
   "desc": "工资,下限,上限 → 调整后缴费基数",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5692,7 +5692,7 @@
   "name": "生育津贴估算",
   "desc": "单位月均工资,产假天数 → 津贴金额",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5700,7 +5700,7 @@
   "name": "病假工资计算",
   "desc": "月薪,系数%,天数 → 病假工资",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5708,7 +5708,7 @@
   "name": "最低工资校验",
   "desc": "月薪,当地标准 → 达标与否与差额",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5716,7 +5716,7 @@
   "name": "汇算补退税",
   "desc": "已预缴,年度应纳 → 补税或退税金额",
   "toolset": "salary",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5724,7 +5724,7 @@
   "name": "随机密码",
   "desc": "选择位数，生成强随机密码",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5732,7 +5732,7 @@
   "name": "随机 PIN",
   "desc": "选择位数，生成数字 PIN",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5740,7 +5740,7 @@
   "name": "UUID v4",
   "desc": "点击转换即可生成一个 UUID v4",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5748,7 +5748,7 @@
   "name": "随机字符串",
   "desc": "选择长度，生成小写字母数字串",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5756,7 +5756,7 @@
   "name": "密码强度",
   "desc": "输入密码，返回长度/得分/等级",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5764,7 +5764,7 @@
   "name": "批量生成密码",
   "desc": "选择条数与位数，一次生成多条",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5772,7 +5772,7 @@
   "name": "密码短语",
   "desc": "选择词数（2~8），生成易记短语密码",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5780,7 +5780,7 @@
   "name": "弱密码检测",
   "desc": "命中常见开头/重复/弱字典/纯数字等模式",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5788,7 +5788,7 @@
   "name": "密码熵与破解时间",
   "desc": "估算字符空间、熵 bits 与离线暴力破解耗时",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5796,7 +5796,7 @@
   "name": "口令策略检查",
   "desc": "长度/大小写/数字/符号/重复/弱词 7 项逐条判定",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5804,7 +5804,7 @@
   "name": "批量文本脱敏",
   "desc": "逐行识别手机号/邮箱/身份证/银行卡并脱敏",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5812,7 +5812,7 @@
   "name": "UUID 结构解析",
   "desc": "校验格式并解析版本/变体，v1 附生成时间",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5820,7 +5820,7 @@
   "name": "敏感信息扫描",
   "desc": "检测 AWS/GitHub/OpenAI/Slack/Google 密钥、JWT、私钥、密码赋值",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5828,7 +5828,7 @@
   "name": "随机令牌",
   "desc": "选择字节数与输出编码，生成 API 令牌",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5836,7 +5836,7 @@
   "name": "弱口令变体",
   "desc": "输入基础单词，生成常见弱口令变体清单",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5844,7 +5844,7 @@
   "name": "合规密码生成",
   "desc": "输入目标位数，生成满足大小写/数字/符号的密码",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5852,7 +5852,7 @@
   "name": "批量 PIN",
   "desc": "设置条数与位数，一次生成多条数字 PIN",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5860,7 +5860,7 @@
   "name": "JSON 字段脱敏",
   "desc": "粘贴 JSON，自动脱敏密码/令牌/手机号等敏感字段",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5868,7 +5868,7 @@
   "name": "密钥脱敏",
   "desc": "粘贴文本，把命中的密钥/令牌替换为掩码",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5876,7 +5876,7 @@
   "name": "测试身份证",
   "desc": "按地区/生日/顺序码生成带校验位的 18 位号码",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5884,7 +5884,7 @@
   "name": "测试银行卡",
   "desc": "按 BIN 与长度生成通过 Luhn 校验的卡号",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5892,7 +5892,7 @@
   "name": "TOTP 验证码",
   "desc": "输入 Base32 密钥与时间戳，生成 6 位动态码",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5900,7 +5900,7 @@
   "name": "验证器 URI",
   "desc": "输入密钥/发行方/账号，生成 otpauth 绑定链接",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -5908,7 +5908,7 @@
   "name": "批量强度评估",
   "desc": "每行一条密码，批量输出长度/得分/等级",
   "toolset": "sec",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6300,7 +6300,7 @@
   "name": "长度换算",
   "desc": "1 km → mm/cm/m/in/ft/yd/mi",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6308,7 +6308,7 @@
   "name": "重量换算",
   "desc": "1 kg → mg/g/t/oz/lb/斤",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6316,7 +6316,7 @@
   "name": "温度换算",
   "desc": "100 c → 摄氏/华氏/开尔文",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6324,7 +6324,7 @@
   "name": "面积换算",
   "desc": "1 m2 → cm2/km2/公顷/亩/ft2",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6332,7 +6332,7 @@
   "name": "数据体积换算",
   "desc": "1 gb → B/KB/MB/GB/TB（1024 进制）",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6340,7 +6340,7 @@
   "name": "速度换算",
   "desc": "m/s、km/h、mph、节、ft/s 互转",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6348,7 +6348,7 @@
   "name": "容积换算",
   "desc": "ml/L/m³ 与美制杯、勺、盎司、加仑互转",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6356,7 +6356,7 @@
   "name": "鞋码互转",
   "desc": "欧码或脚长 cm → 男/女 US/UK/日本码",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6364,7 +6364,7 @@
   "name": "压力换算",
   "desc": "Pa/kPa/MPa/bar/psi/atm/mmHg 互转",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6372,7 +6372,7 @@
   "name": "能量换算",
   "desc": "J/kJ/cal/kcal/Wh/kWh/BTU 互转",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6380,7 +6380,7 @@
   "name": "功率换算",
   "desc": "W/kW/MW/HP/PS 互转",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6388,7 +6388,7 @@
   "name": "角度换算",
   "desc": "度 / 弧度 / 百分度 / 圈互转",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6396,7 +6396,7 @@
   "name": "力换算",
   "desc": "N / kN / kgf / lbf 互转",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6404,7 +6404,7 @@
   "name": "数据速率换算",
   "desc": "Mbps / Gbps / MB/s / KB/s 互转",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6412,7 +6412,7 @@
   "name": "时长换算",
   "desc": "秒/分钟/小时/天/周互转",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6420,7 +6420,7 @@
   "name": "油耗换算",
   "desc": "L/100km ↔ mpg(US) ↔ km/L ↔ mi/gal(UK)",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6428,7 +6428,7 @@
   "name": "频率与周期",
   "desc": "Hz/kHz/MHz/GHz 与周期互算",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6436,7 +6436,7 @@
   "name": "纸张尺寸与像素",
   "desc": "A0~A6 / B5 / Letter → mm、cm、@300dpi 像素",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6444,7 +6444,7 @@
   "name": "辐射剂量换算",
   "desc": "Gy / mGy / rad / Sv / mSv / µSv / rem",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6452,7 +6452,7 @@
   "name": "光照度换算",
   "desc": "lux ↔ fc（英尺烛光），附常见场景参考",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6460,7 +6460,7 @@
   "name": "经纬度转度分秒",
   "desc": "纬度,经度 → 度分秒（N/S/E/W）",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6468,7 +6468,7 @@
   "name": "屏幕 PPI 计算",
   "desc": "宽像素,高像素,英寸 → PPI 与像素间距",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6476,7 +6476,7 @@
   "name": "等效光圈换算",
   "desc": "焦距,光圈,裁切系数 → 等效焦距/光圈",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6484,7 +6484,7 @@
   "name": "分贝叠加",
   "desc": "多个 dB 值 → 能量叠加后的总 dB",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6492,7 +6492,7 @@
   "name": "气压估算海拔",
   "desc": "气压,海平面气压 → 估算海拔米",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6500,7 +6500,7 @@
   "name": "蒲福风级",
   "desc": "风速 m/s → 风级与名称",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6508,7 +6508,7 @@
   "name": "时间码换算",
   "desc": "帧率,时:分:秒:帧 → 总帧数与秒数",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6516,7 +6516,7 @@
   "name": "纸张总重",
   "desc": "克重,宽,高,张数 → 单张与总重",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6524,7 +6524,7 @@
   "name": "地图比例尺",
   "desc": "图上 cm,比例分母 → 实际距离",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6532,7 +6532,7 @@
   "name": "坡度与角度",
   "desc": "水平距离,爬升 → 坡度%与角度",
   "toolset": "unit",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6732,7 +6732,7 @@
   "name": "身份证校验",
   "desc": "18 位校验位 + 出生日期 + 性别 + 归属地，纯本地",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6740,7 +6740,7 @@
   "name": "银行卡校验",
   "desc": "Luhn 校验 + 卡组织前缀识别（Visa/银联/万事达等）",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6748,7 +6748,7 @@
   "name": "统一社会信用代码",
   "desc": "GB 32100 校验位、登记部门、行政区划与主体标识码",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6756,7 +6756,7 @@
   "name": "IMEI 校验",
   "desc": "15 位 Luhn 校验 + TAC 与序列号拆分",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6764,7 +6764,7 @@
   "name": "批量联系方式清洗",
   "desc": "逐行校验手机号/邮箱，统计合法与无效项",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6772,7 +6772,7 @@
   "name": "ISBN 书号校验",
   "desc": "ISBN-10 / ISBN-13 校验位，附 10↔13 换算与分段",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6780,7 +6780,7 @@
   "name": "VIN 车架号校验",
   "desc": "17 位校验位 + WMI 产地 + 年份代码推断",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6788,7 +6788,7 @@
   "name": "组织机构代码校验",
   "desc": "9 位本体码 + GB 11714 校验位（10→X）",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6796,7 +6796,7 @@
   "name": "手机号解析",
   "desc": "归一 +86/空格后识别号段与运营商，给出 3-4-4 格式",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6804,7 +6804,7 @@
   "name": "车牌号校验",
   "desc": "普通 7 位 / 新能源 8 位格式与省份简称",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6812,7 +6812,7 @@
   "name": "邮编校验",
   "desc": "6 位邮编格式 + 前 2 位省级区域粗分",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6820,7 +6820,7 @@
   "name": "护照/通行证校验",
   "desc": "识别普通护照、公务护照、港澳台通行证格式",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6828,7 +6828,7 @@
   "name": "邮箱格式细检",
   "desc": "逐项检查本地部分、点号与域名标签",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6836,7 +6836,7 @@
   "name": "手机号批量归一",
   "desc": "去 +86/空格/横线并去重，统计无效项",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6844,7 +6844,7 @@
   "name": "IPv4 校验",
   "desc": "点分十进制校验并判断公网/私有",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6852,7 +6852,7 @@
   "name": "IPv6 校验",
   "desc": "校验并展开压缩段",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6860,7 +6860,7 @@
   "name": "UUID 校验",
   "desc": "校验格式并识别版本与变体",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6868,7 +6868,7 @@
   "name": "ISIN 校验",
   "desc": "证券代码 12 位校验位验证",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6876,7 +6876,7 @@
   "name": "IBAN 校验",
   "desc": "国际账号 mod 97 校验",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6884,7 +6884,7 @@
   "name": "SWIFT/BIC 校验",
   "desc": "银行代码 8/11 位格式校验",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6892,7 +6892,7 @@
   "name": "卡组织识别",
   "desc": "识别 Visa/万事达/银联等并做 Luhn",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6900,7 +6900,7 @@
   "name": "ISSN 校验",
   "desc": "期刊号 8 位校验位验证",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6908,7 +6908,7 @@
   "name": "域名校验",
   "desc": "标签长度/字符/顶级域校验",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -6916,7 +6916,7 @@
   "name": "MAC 地址校验",
   "desc": "12 位十六进制并识别单播/组播",
   "toolset": "verify",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7116,7 +7116,7 @@
   "name": "TypeScript 接口",
   "desc": "JSON → interface，含嵌套",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7124,7 +7124,7 @@
   "name": "Go 结构体",
   "desc": "JSON → struct，带 json tag",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7132,7 +7132,7 @@
   "name": "Java POJO",
   "desc": "JSON → class",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7140,7 +7140,7 @@
   "name": "Python dataclass",
   "desc": "JSON → @dataclass",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7148,7 +7148,7 @@
   "name": "PHP 类",
   "desc": "JSON → class",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7156,7 +7156,7 @@
   "name": "Rust 结构体",
   "desc": "JSON → struct + serde",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7164,7 +7164,7 @@
   "name": "Kotlin data class",
   "desc": "JSON → data class",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7172,7 +7172,7 @@
   "name": "Swift Codable",
   "desc": "JSON → struct: Codable",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7180,7 +7180,7 @@
   "name": "C# 类",
   "desc": "JSON → class",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7188,7 +7188,7 @@
   "name": "SQL DDL",
   "desc": "JSON → CREATE TABLE",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7196,7 +7196,7 @@
   "name": "JSON Schema",
   "desc": "JSON → Schema draft-07",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7204,7 +7204,7 @@
   "name": "JSON Path 提取",
   "desc": "路径 a.b[0].c",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7212,7 +7212,7 @@
   "name": "YAML 输出",
   "desc": "JSON → YAML（缩进 / 数组）",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7220,7 +7220,7 @@
   "name": "CSV 输出",
   "desc": "对象数组 → CSV（表头 / 转义）",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7228,7 +7228,7 @@
   "name": "环境变量",
   "desc": "JSON → KEY=VALUE（嵌套下划线）",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7236,7 +7236,7 @@
   "name": "SQL INSERT",
   "desc": "JSON → INSERT 语句（批量）",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7244,7 +7244,7 @@
   "name": "TS 类型守卫",
   "desc": "JSON → isType 守卫函数",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7252,7 +7252,7 @@
   "name": "JSONPath 路径",
   "desc": "JSON → 路径清单",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7260,7 +7260,7 @@
   "name": "Markdown 表格",
   "desc": "对象数组 → Markdown 表格",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7268,7 +7268,7 @@
   "name": "TOML 输出",
   "desc": "JSON → TOML（基础类型 / 表）",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7276,7 +7276,7 @@
   "name": "XML 输出",
   "desc": "JSON → XML（节点 / 数组）",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7284,7 +7284,7 @@
   "name": "URL 查询串",
   "desc": "JSON → a=1&b.c=2",
   "toolset": "json-codegen",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7468,7 +7468,7 @@
   "name": "HEX 转 RGB",
   "desc": "#RRGGBB → rgb()",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7476,7 +7476,7 @@
   "name": "RGB 转 HEX",
   "desc": "滑块调节 RGB 分量，输出十六进制色值",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7484,7 +7484,7 @@
   "name": "HEX 转 HSL",
   "desc": "#RRGGBB → hsl()",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7492,7 +7492,7 @@
   "name": "HSL 转 HEX",
   "desc": "滑块调节 H/S/L，输出十六进制色值",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7500,7 +7500,7 @@
   "name": "变亮",
   "desc": "选颜色与提亮幅度，输出新色值",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7508,7 +7508,7 @@
   "name": "变暗",
   "desc": "选颜色与压暗幅度，输出新色值",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7516,7 +7516,7 @@
   "name": "转 RGBA",
   "desc": "选颜色与不透明度，输出 rgba()",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7524,7 +7524,7 @@
   "name": "对比度检测",
   "desc": "选文字色与背景色，检测对比度",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7532,7 +7532,7 @@
   "name": "相对亮度",
   "desc": "#hex → 0~1",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7540,7 +7540,7 @@
   "name": "明暗色阶",
   "desc": "#hex → 5 档色阶",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7548,7 +7548,7 @@
   "name": "渐变 CSS",
   "desc": "两个颜色 → linear-gradient",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7556,7 +7556,7 @@
   "name": "阴影 CSS",
   "desc": "滑块调偏移/模糊/颜色，生成 box-shadow",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7564,7 +7564,7 @@
   "name": "混色",
   "desc": "两个颜色按比例混合，输出新色值",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7572,7 +7572,7 @@
   "name": "互补色",
   "desc": "主色 → 补色与三元色",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7580,7 +7580,7 @@
   "name": "灰度化",
   "desc": "#hex → 灰度值与灰度色",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7588,7 +7588,7 @@
   "name": "反色",
   "desc": "#hex → 反色与 RGB",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7596,7 +7596,7 @@
   "name": "透明叠加",
   "desc": "前景 + 不透明度 + 背景 → 叠加色",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7604,7 +7604,7 @@
   "name": "色温转色",
   "desc": "色温 K → 近似 HEX / RGB",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7612,7 +7612,7 @@
   "name": "HSL 转 RGB",
   "desc": "H/S/L 滑块 → RGB 与 HEX",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7620,7 +7620,7 @@
   "name": "文字色建议",
   "desc": "背景色 → 黑/白文字与对比度",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7628,7 +7628,7 @@
   "name": "色值简写",
   "desc": "#RGB ↔ #RRGGBB 互转",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7636,7 +7636,7 @@
   "name": "CSS 色阶变量",
   "desc": "基准色 → 6 档 CSS 变量",
   "toolset": "color",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7820,7 +7820,7 @@
   "name": "百分比占比",
   "desc": "25, 200 → 12.50%",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7828,7 +7828,7 @@
   "name": "按百分比取数",
   "desc": "15, 200 → 30",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7836,7 +7836,7 @@
   "name": "折扣到手价",
   "desc": "199, 8.5 → 到手价",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7844,7 +7844,7 @@
   "name": "小费与合计",
   "desc": "200, 10 → 小费/合计",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7852,7 +7852,7 @@
   "name": "BMI 计算",
   "desc": "身高 cm + 体重 kg → BMI 与分级",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7860,7 +7860,7 @@
   "name": "最大公约数",
   "desc": "12, 18 → 6",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7868,7 +7868,7 @@
   "name": "最小公倍数",
   "desc": "4, 6 → 12",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7876,7 +7876,7 @@
   "name": "质数判断",
   "desc": "97 → 是质数",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7884,7 +7884,7 @@
   "name": "阶乘",
   "desc": "10 → 3628800",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7892,7 +7892,7 @@
   "name": "统计摘要",
   "desc": "数字列表 → 均值/中位/极值",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7900,7 +7900,7 @@
   "name": "求和与求积",
   "desc": "数字列表",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7908,7 +7908,7 @@
   "name": "比例分配",
   "desc": "1, 2, 3, 600",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7916,7 +7916,7 @@
   "name": "方差与标准差",
   "desc": "数字列表 → 总体/样本方差与标准差",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7924,7 +7924,7 @@
   "name": "组合数 C(n,k)",
   "desc": "n 与 k → 组合数",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7932,7 +7932,7 @@
   "name": "排列数 P(n,k)",
   "desc": "n 与 k → 排列数",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7940,7 +7940,7 @@
   "name": "斐波那契项",
   "desc": "序号 n → 第 n 项（支持大数）",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7948,7 +7948,7 @@
   "name": "区间质数",
   "desc": "起止整数 → 质数列表与个数",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7956,7 +7956,7 @@
   "name": "科学计数法",
   "desc": "数字 ↔ 科学计数法互换",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7964,7 +7964,7 @@
   "name": "四舍五入",
   "desc": "数字 + 小数位 → 舍入结果",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7972,7 +7972,7 @@
   "name": "变化率",
   "desc": "原值与新值 → 涨跌幅百分比",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7980,7 +7980,7 @@
   "name": "分数化简",
   "desc": "12/18 → 2/3",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7988,7 +7988,7 @@
   "name": "一元二次方程",
   "desc": "a/b/c → 判别式与实根",
   "toolset": "math",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -7996,7 +7996,7 @@
   "name": "密码强度评分",
   "desc": "长度 / 字符类 / 熵 → 五级评级与风险提示",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8004,7 +8004,7 @@
   "name": "随机密码生成",
   "desc": "指定长度 → 四类字符随机密码（去易混）",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8012,7 +8012,7 @@
   "name": "口令短语生成",
   "desc": "指定词数 → 易记短语与熵估算",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8020,7 +8020,7 @@
   "name": "手机号脱敏",
   "desc": "13812345678 → 138****5678",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8028,7 +8028,7 @@
   "name": "身份证脱敏",
   "desc": "18 位身份证 → 保留前 6 后 4",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8036,7 +8036,7 @@
   "name": "邮箱脱敏",
   "desc": "name@example.com → n**e@example.com",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8044,7 +8044,7 @@
   "name": "银行卡脱敏",
   "desc": "保留前 4 后 4，附 Luhn 校验",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8052,7 +8052,7 @@
   "name": "姓名脱敏",
   "desc": "张三丰 → 张**",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8060,7 +8060,7 @@
   "name": "URL 敏感参数遮盖",
   "desc": "token / key / sign 等参数值替换为 ***",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8068,7 +8068,7 @@
   "name": "PIN 强度检测",
   "desc": "重复 / 连号 / 常见 PIN 检测",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8076,7 +8076,7 @@
   "name": "口令熵与破解时间",
   "desc": "熵 bits + 按 100 亿次/秒 估算破解时长",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8084,7 +8084,7 @@
   "name": "文本隐私扫描",
   "desc": "粘贴文本，扫描手机号 / 身份证 / 邮箱 / 卡号",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8092,7 +8092,7 @@
   "name": "IP 脱敏",
   "desc": "192.168.1.100 → 192.168.*.*",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8100,7 +8100,7 @@
   "name": "地址脱敏",
   "desc": "保留前 6 个字，其余打码",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8108,7 +8108,7 @@
   "name": "社交号脱敏",
   "desc": "QQ / 微信号 → 保留首尾",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8116,7 +8116,7 @@
   "name": "车牌脱敏",
   "desc": "京A12345 → 京A***45",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8124,7 +8124,7 @@
   "name": "关键词打码",
   "desc": "关键词 + 正文 → 关键词替换为 ***",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8132,7 +8132,7 @@
   "name": "批量匿名编号",
   "desc": "逐行条目 → ID-0001 序号",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8140,7 +8140,7 @@
   "name": "弱口令检测",
   "desc": "口令 → 常见弱口令与连续模式告警",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8148,7 +8148,7 @@
   "name": "邮箱别名生成",
   "desc": "邮箱 → +tag/+news/+shop 别名",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8156,7 +8156,7 @@
   "name": "密钥样式检测",
   "desc": "文本 → AWS/OpenAI/GitHub 等密钥告警",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8164,7 +8164,7 @@
   "name": "护照号脱敏",
   "desc": "E12345678 → E****5678",
   "toolset": "privacy",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8348,7 +8348,7 @@
   "name": "时间戳转日期",
   "desc": "秒/毫秒时间戳或日期 → ISO/本地/秒",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8356,7 +8356,7 @@
   "name": "日期转时间戳",
   "desc": "日期时间 → 秒/毫秒时间戳",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8364,7 +8364,7 @@
   "name": "日期相差",
   "desc": "选择起始与结束日期，计算相差天数",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8372,7 +8372,7 @@
   "name": "日期加减",
   "desc": "选择基准日期与增减天数，输出新日期与星期",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8380,7 +8380,7 @@
   "name": "ISO 周数",
   "desc": "日期 → ISO 周数",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8388,7 +8388,7 @@
   "name": "星期几",
   "desc": "日期 → 周几",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8396,7 +8396,7 @@
   "name": "精确年龄",
   "desc": "生日 → 年龄与累计天数",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8404,7 +8404,7 @@
   "name": "倒计时",
   "desc": "目标日期 → 剩余天/小时",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8412,7 +8412,7 @@
   "name": "月度工作日",
   "desc": "选择年月，统计工作日数",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8420,7 +8420,7 @@
   "name": "时长格式化",
   "desc": "秒 → 时/分/秒",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8428,7 +8428,7 @@
   "name": "时区换算",
   "desc": "选择时间与源/目标时区，换算目标时间",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8436,7 +8436,7 @@
   "name": "月度天数",
   "desc": "选择年月，查看当月天数",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8444,7 +8444,7 @@
   "name": "周数相差",
   "desc": "两个日期 → 相差周数与余天",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8452,7 +8452,7 @@
   "name": "月份加减",
   "desc": "基准日期 + 月数 → 新日期（自动月末对齐）",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8460,7 +8460,7 @@
   "name": "季度信息",
   "desc": "日期 → 第几季度与季度进度",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8468,7 +8468,7 @@
   "name": "闰年判断",
   "desc": "年份 → 是否闰年与 2 月天数",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8476,7 +8476,7 @@
   "name": "当月第 N 个周几",
   "desc": "年月 + 序号 + 周几 → 具体日期",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8484,7 +8484,7 @@
   "name": "N 个工作日后",
   "desc": "起始日期 + 工作日数 → 新日期（跳过周末）",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8492,7 +8492,7 @@
   "name": "工作日天数",
   "desc": "两个日期 → 区间工作日数（含首尾）",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8500,7 +8500,7 @@
   "name": "复活节日期",
   "desc": "年份 → 西方复活节日期",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8508,7 +8508,7 @@
   "name": "日期格式转换",
   "desc": "日期 → 斜杠/短横/中文/紧凑多格式",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8516,7 +8516,7 @@
   "name": "生肖与星座",
   "desc": "出生日期 → 生肖与星座",
   "toolset": "time",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8524,7 +8524,7 @@
   "name": "时差换算",
   "desc": "城市 A 时间 → 城市 B 时间（14 城）",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8532,7 +8532,7 @@
   "name": "飞行时长估算",
   "desc": "距离 + 巡航速度 → 空中时长与含滑行时长",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8540,7 +8540,7 @@
   "name": "油耗与油费",
   "desc": "里程 + 百公里油耗 + 油价 → 耗油与油费",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8548,7 +8548,7 @@
   "name": "每公里成本",
   "desc": "总花费 + 里程 → 每公里 / 每百公里",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8556,7 +8556,7 @@
   "name": "多人分摊",
   "desc": "总额 + 人数 + 服务费 → 每人应付",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8564,7 +8564,7 @@
   "name": "行李重量换算",
   "desc": "公斤 → 磅 / 斤与常见托运上限",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8572,7 +8572,7 @@
   "name": "倒时差建议",
   "desc": "时差小时数 → 适应天数与四条建议",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8580,7 +8580,7 @@
   "name": "停留天数",
   "desc": "入境离境日期 → 天数 / 晚数 / 含首尾",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8588,7 +8588,7 @@
   "name": "签证停留期校验",
   "desc": "允许天数 + 出入境日期 → 剩余或超期",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8596,7 +8596,7 @@
   "name": "行程节奏",
   "desc": "景点数 + 每天可逛 → 需要天数",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8604,7 +8604,7 @@
   "name": "汇率换算",
   "desc": "外币金额 × 汇率 → 本币与反向汇率",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8612,7 +8612,7 @@
   "name": "出行清单",
   "desc": "天数 + 天气 → 按条件生成的打包清单",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8620,7 +8620,7 @@
   "name": "退税金额",
   "desc": "消费额 + 退税率 + 手续费 → 实得退税",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8628,7 +8628,7 @@
   "name": "行李超重费",
   "desc": "超重公斤 + 每公斤费用 → 超重费",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8636,7 +8636,7 @@
   "name": "自驾过路费",
   "desc": "里程 + 每公里过路费 → 预估费用",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8644,7 +8644,7 @@
   "name": "现金面额拆分",
   "desc": "金额 + 面额列表 → 各面额张数",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8652,7 +8652,7 @@
   "name": "航班碳排放",
   "desc": "里程 + 舱位系数 → CO₂ 估算",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8660,7 +8660,7 @@
   "name": "到达当地时间",
   "desc": "出发时间 + 时差 + 飞行时长 → 到达当地",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8668,7 +8668,7 @@
   "name": "旅行预算拆分",
   "desc": "总预算 + 天数 + 占比 → 住宿/餐饮/其他",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8676,7 +8676,7 @@
   "name": "住宿费用分摊",
   "desc": "住宿总价 + 晚数 + 人数 → 每人每晚",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8684,7 +8684,7 @@
   "name": "自驾时长估算",
   "desc": "里程 + 均速 + 休息 → 含休息时长",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  },
  {
@@ -8692,7 +8692,7 @@
   "name": "房间数量估算",
   "desc": "人数 + 每间人数 → 房间数与余量",
   "toolset": "travel",
-  "status": "pending",
+  "status": "migrated",
   "tags": []
  }
 ]

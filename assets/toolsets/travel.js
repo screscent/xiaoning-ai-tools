@@ -1,0 +1,96 @@
+
+const TOOLS=[{"key": "tzdiff", "name": "时差换算", "desc": "城市 A 时间 → 城市 B 时间（14 城）", "impl": "tzDiff"}, {"key": "flighttime", "name": "飞行时长估算", "desc": "距离 + 巡航速度 → 空中时长与含滑行时长", "impl": "flightTime"}, {"key": "mileage", "name": "油耗与油费", "desc": "里程 + 百公里油耗 + 油价 → 耗油与油费", "impl": "mileage"}, {"key": "costperkm", "name": "每公里成本", "desc": "总花费 + 里程 → 每公里 / 每百公里", "impl": "costPerKm"}, {"key": "splitbill", "name": "多人分摊", "desc": "总额 + 人数 + 服务费 → 每人应付", "impl": "splitBill"}, {"key": "luggage", "name": "行李重量换算", "desc": "公斤 → 磅 / 斤与常见托运上限", "impl": "luggage"}, {"key": "jetlag", "name": "倒时差建议", "desc": "时差小时数 → 适应天数与四条建议", "impl": "jetlag"}, {"key": "staydays", "name": "停留天数", "desc": "入境离境日期 → 天数 / 晚数 / 含首尾", "impl": "stayDays"}, {"key": "visastay", "name": "签证停留期校验", "desc": "允许天数 + 出入境日期 → 剩余或超期", "impl": "visaStay"}, {"key": "pace", "name": "行程节奏", "desc": "景点数 + 每天可逛 → 需要天数", "impl": "pace"}, {"key": "rate", "name": "汇率换算", "desc": "外币金额 × 汇率 → 本币与反向汇率", "impl": "rate"}, {"key": "packing", "name": "出行清单", "desc": "天数 + 天气 → 按条件生成的打包清单", "impl": "packing"}, {"key": "taxrefund", "name": "退税金额", "desc": "消费额 + 退税率 + 手续费 → 实得退税", "impl": "taxRefund"}, {"key": "baggagefee", "name": "行李超重费", "desc": "超重公斤 + 每公斤费用 → 超重费", "impl": "baggageFee"}, {"key": "roadtrip", "name": "自驾过路费", "desc": "里程 + 每公里过路费 → 预估费用", "impl": "roadToll"}, {"key": "cashsplit", "name": "现金面额拆分", "desc": "金额 + 面额列表 → 各面额张数", "impl": "cashSplit"}, {"key": "flightcarbon", "name": "航班碳排放", "desc": "里程 + 舱位系数 → CO₂ 估算", "impl": "flightCarbon"}, {"key": "arrival", "name": "到达当地时间", "desc": "出发时间 + 时差 + 飞行时长 → 到达当地", "impl": "arrivalTime"}, {"key": "tripbudget", "name": "旅行预算拆分", "desc": "总预算 + 天数 + 占比 → 住宿/餐饮/其他", "impl": "tripBudget"}, {"key": "splitnights", "name": "住宿费用分摊", "desc": "住宿总价 + 晚数 + 人数 → 每人每晚", "impl": "splitNights"}, {"key": "drivetime", "name": "自驾时长估算", "desc": "里程 + 均速 + 休息 → 含休息时长", "impl": "driveTime"}, {"key": "roomshare", "name": "房间数量估算", "desc": "人数 + 每间人数 → 房间数与余量", "impl": "roomShare"}];
+
+const TZMAP={北京:8,上海:8,东京:9,首尔:9,新加坡:8,曼谷:7,迪拜:4,伦敦:0,巴黎:1,柏林:1,纽约:-5,洛杉矶:-8,悉尼:11,莫斯科:3};
+function tzDiff(s){const p=s.trim().split(/[,，]/).map(x=>x.trim());if(p.length<3)return '格式：北京,东京,10:00\n可选城市：'+Object.keys(TZMAP).join('/');const a=TZMAP[p[0]],b=TZMAP[p[1]];if(a===undefined||b===undefined)return '(未收录城市)'+p[0]+' / '+p[1];const m=p[2].match(/^(\d{1,2}):(\d{2})$/);if(!m)return '时间格式：10:00';const d=b-a;const t=new Date(2000,0,1,+m[1],+m[2]);t.setHours(t.getHours()+d);return `${p[0]} ${p[2]} → ${p[1]} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}\n时差 ${d>=0?'+':''}${d} 小时`}
+function flightTime(s){const p=s.trim().split(/[\s,]+/).map(Number);if(p.length<2)return '格式：2100,800（距离km,巡航km/h）';const [d,v]=p;if(!(v>0))return '(速度需大于 0)';const h=d/v+0.6;return `距离 ${d} km｜巡航 ${v} km/h\n空中 ${(d/v).toFixed(1)} h\n含起降滑行约 ${h.toFixed(1)} h（${Math.floor(h)} 小时 ${Math.round(h%1*60)} 分）`}
+function mileage(s){const p=s.trim().split(/[\s,]+/).map(Number);if(p.length<3)return '格式：500,7.5,8.2（里程km,百公里油耗L,油价元/L）';const [d,l,pr]=p;const liters=d/100*l;return `里程 ${d} km\n耗油 ${liters.toFixed(1)} L\n油费 ${(liters*pr).toFixed(2)} 元\n每公里 ${(liters*pr/d).toFixed(3)} 元`}
+function costPerKm(s){const p=s.trim().split(/[\s,]+/).map(Number);if(p.length<2)return '格式：300,420（总花费元,里程km）';const [c,d]=p;if(!(d>0))return '(里程需大于 0)';return `总花费 ${c} 元 / ${d} km\n每公里 ${(c/d).toFixed(3)} 元\n每百公里 ${(c/d*100).toFixed(2)} 元`}
+function splitBill(s){const p=s.trim().split(/[\s,]+/).map(Number);if(p.length<2)return '格式：480,4 或 480,4,10（总额,人数,服务费%）';const [t,n,fee]=p;if(!(n>0))return '(人数需大于 0)';const total=t*(1+(fee||0)/100);return `总额 ${t} 元${fee?` + 服务费 ${fee}%`:''}\n合计 ${total.toFixed(2)} 元\n每人 ${(total/n).toFixed(2)} 元（${n} 人）`}
+function luggage(s){const kg=Number(s.trim());if(!isFinite(kg)||kg<=0)return '格式：23（公斤）';return `${kg} kg\n${(kg*2.20462).toFixed(1)} 磅\n${(kg*2).toFixed(1)} 斤\n常见托运上限：经济舱 23kg / 商务 32kg`}
+function jetlag(s){const d=Math.abs(Number(s.trim()));if(!isFinite(d))return '格式：8（时差小时数，可含负号）';const days=Math.max(1,Math.round(d/1.5));return `时差 ${d} 小时\n预计 ${days} 天适应\n建议：\n1) 出发前 2 天按目的地时间作息\n2) 落地当天晒太阳 30 分钟\n3) 下午 2 点后避免咖啡因\n4) 短途（≤3h）不补觉，长途按当地时间睡`}
+function stayDays(s){const p=s.trim().split(/[\s,，]+/);if(p.length<2)return '格式：2026-12-01,2026-12-10';const a=new Date(p[0]),b=new Date(p[1]);if(isNaN(a)||isNaN(b))return '(日期无效)';const n=Math.round((b-a)/86400000);return `${p[0]} → ${p[1]}\n相差 ${n} 天｜住宿 ${n} 晚\n含首尾共 ${n+1} 天`}
+function visaStay(s){const p=s.trim().split(/[\s,]+/);if(p.length<3)return '格式：90,2026-01-01,2026-03-15（允许天数,入境,离境）';const allow=+p[0],a=new Date(p[1]),b=new Date(p[2]);if(!isFinite(allow)||isNaN(a)||isNaN(b))return '(格式或日期无效)';const used=Math.round((b-a)/86400000);const left=allow-used;return `允许停留 ${allow} 天\n已用 ${used} 天\n${left>=0?`剩余 ${left} 天`:`⚠ 超期 ${-left} 天`}`}
+function pace(s){const p=s.trim().split(/[\s,]+/).map(Number);if(p.length<2)return '格式：5,2（景点数,每天可逛）';const [n,per]=p;if(!(per>0))return '(每天数量需大于 0)';const d=n/per;return `景点 ${n} 个｜每天 ${per} 个\n约需 ${d.toFixed(1)} 天（${Math.ceil(d)} 天含缓冲）\n建议每 3 天留半天机动`}
+function rate(s){const p=s.trim().split(/[\s,]+/).map(Number);if(p.length<2)return '格式：100,7.2（外币金额,汇率）';const [n,r]=p;return `${n} × ${r}\n= ${(n*r).toFixed(2)} 本币\n反向：1 本币 = ${(1/r).toFixed(4)} 外币`}
+function packing(s){const p=s.trim().split(/[\s,，]+/);const days=parseInt(p[0])||3;const w=(p[1]||'').toLowerCase();const rain=/雨|rain/.test(w);const cold=/冷|cold|雪/.test(w);const hot=/热|hot|晴/.test(w);const base=['证件/身份证','手机+充电器','充电宝（≤100Wh）','现金+银行卡','常用药','洗漱包'];if(rain)base.push('折叠伞/雨衣','防水袋');if(cold)base.push('保暖外套','手套围巾');if(hot)base.push('防晒霜','遮阳帽');base.push(`换洗衣物 ×${Math.min(days,5)} 套`);return `${days} 天${w?'｜'+p[1]:''} 清单（${base.length} 项）：\n`+base.map((x,i)=>`${i+1}. ${x}`).join('\n')}
+
+// ===== R1613 出行补充（退税 / 行李 / 过路费 / 现金 / 碳排 / 到达 / 预算 / 房间）=====
+function fmtT(x,d=2){return String(+Number(x).toFixed(d))}
+function taxRefund(s){
+  const p=String(s).split(/[,，\s]+/).map(Number);
+  if(p.length<2||p.some(x=>!isFinite(x)))return '参数：消费金额, 退税率%, 手续费%';
+  const [amt,rate,fee=0]=p;
+  const refund=amt*rate/100,f=fee?refund*fee/100:0;
+  return '退税 '+fmtT(refund)+'｜手续费 '+fmtT(f)+'\n实得 '+fmtT(refund-f)+'（消费 '+amt+' × '+rate+'%）';
+}
+function baggageFee(s){
+  const p=String(s).split(/[,，\s]+/).map(Number);
+  if(p.length<2||p.some(x=>!isFinite(x)))return '参数：超重公斤, 每公斤费用';
+  const [kg,price]=p;
+  return '超重 '+kg+' kg × '+price+' = '+fmtT(kg*price)+'\n（以航司实际计费为准）';
+}
+function roadToll(s){
+  const p=String(s).split(/[,，\s]+/).map(Number);
+  if(p.length<2||p.some(x=>!isFinite(x)))return '参数：里程 km, 每公里过路费';
+  const [km,per]=p;
+  return '里程 '+km+' km × '+per+' 元 = '+fmtT(km*per)+' 元\n（往返需 ×2）';
+}
+function cashSplit(s){
+  const p=String(s).split(/[,，\s]+/).map(Number).filter(x=>isFinite(x));
+  if(p.length<2)return '参数：金额, 面额列表（如 888,100,50,20,10）';
+  let amt=Math.round(p[0]);const notes=p.slice(1).filter(x=>x>0).sort((a,b)=>b-a);
+  if(amt<0)return '金额需 ≥ 0';
+  const out=[];
+  for(const n of notes){const c=Math.floor(amt/n);if(c){out.push(n+' × '+c);amt-=c*n}}
+  return '拆分：\n'+(out.length?out.join('\n'):'（金额小于最小面额）')+(amt?('\n余 '+amt+' 元无法用这些面额凑齐'):'\n恰好凑齐');
+}
+function flightCarbon(s){
+  const p=String(s).split(/[,，\s]+/).map(Number);
+  if(p.length<2||p.some(x=>!isFinite(x)))return '参数：里程 km, 舱位系数（经济1/商务2/头等3）';
+  const [km,factor]=p;
+  const kg=km*0.115*factor;
+  return '里程 '+km+' km｜系数 '+factor+'\n碳排放 ≈ '+fmtT(kg,1)+' kg CO₂\n≈ 植树 '+Math.ceil(kg/20)+' 棵（每棵约 20kg/年）';
+}
+function arrivalTime(s){
+  const m=String(s).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{2})\s*[,，]?\s*([+-]?\d+(?:\.\d+)?)\s*[,，]?\s*(\d+(?:\.\d+)?)$/);
+  if(!m)return '参数：出发当地时间, 时差小时, 飞行小时（如 2026-12-04 08:00, +2, 10）';
+  const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5]));
+  const t=new Date(d.getTime()+(Number(m[6])+Number(m[7]))*3600000);
+  const p2=n=>String(n).padStart(2,'0');
+  return '到达当地 '+t.getUTCFullYear()+'-'+p2(t.getUTCMonth()+1)+'-'+p2(t.getUTCDate())+' '+p2(t.getUTCHours())+':'+p2(t.getUTCMinutes())+'\n'+['周日','周一','周二','周三','周四','周五','周六'][t.getUTCDay()];
+}
+function tripBudget(s){
+  const p=String(s).split(/[,，\s]+/).map(Number);
+  if(p.length<3||p.some(x=>!isFinite(x)))return '参数：总预算, 天数, 住宿占比, 餐饮占比';
+  const [total,days,hotel,food=0.3]=p;
+  if(!(days>0))return '天数需大于 0';
+  const h=total*hotel,f=total*food,o=total-h-f;
+  return '总预算 '+total+'｜天数 '+days+'\n住宿 '+fmtT(h)+'（每晚 '+fmtT(h/days)+'）\n餐饮 '+fmtT(f)+'（每天 '+fmtT(f/days)+'）\n其他 '+fmtT(o)+'（每天 '+fmtT(o/days)+'）';
+}
+function splitNights(s){
+  const p=String(s).split(/[,，\s]+/).map(Number);
+  if(p.length<3||p.some(x=>!isFinite(x)))return '参数：住宿总价, 晚数, 人数';
+  const [total,nights,people]=p;
+  if(!(nights>0)||!(people>0))return '晚数与人数需大于 0';
+  return '每人每晚 '+fmtT(total/nights/people)+'\n每人合计 '+fmtT(total/people)+'\n（总价 '+total+' / '+nights+' 晚 / '+people+' 人）';
+}
+function driveTime(s){
+  const p=String(s).split(/[,，\s]+/).map(Number);
+  if(p.length<2||p.some(x=>!isFinite(x)))return '参数：里程 km, 均速 km/h, 休息分钟';
+  const [km,speed,rest=0]=p;
+  if(!(speed>0))return '均速需大于 0';
+  const h=km/speed+rest/60;
+  return '纯驾驶 '+fmtT(km/speed)+' 小时\n含休息 '+fmtT(h)+' 小时（休息 '+rest+' 分钟）';
+}
+function roomShare(s){
+  const p=String(s).split(/[,，\s]+/).map(Number);
+  if(p.length<2||p.some(x=>!isFinite(x)||x<=0))return '参数：人数, 每间可住人数';
+  const [people,per]=p;
+  const rooms=Math.ceil(people/per),left=people%per;
+  return '需要 '+rooms+' 间\n'+(left?('其中 '+left+' 间少 1 人'):'刚好住满');
+}
+
+const GEN={ tzdiff:tzDiff,flighttime:flightTime,mileage:mileage,costperkm:costPerKm,splitbill:splitBill,luggage:luggage,jetlag:jetlag,staydays:stayDays,visastay:visaStay,pace:pace,rate:rate,packing:packing,taxrefund:taxRefund,baggagefee:baggageFee,roadtrip:roadToll,cashsplit:cashSplit,flightcarbon:flightCarbon,arrival:arrivalTime,tripbudget:tripBudget,splitnights:splitNights,drivetime:driveTime,roomshare:roomShare };
+
+window.TOOLSET_GEN=GEN;

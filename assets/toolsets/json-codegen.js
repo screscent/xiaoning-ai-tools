@@ -1,0 +1,156 @@
+
+const TOOLS = [
+ {key:'ts',name:'TypeScript 接口',desc:'JSON → interface，含嵌套',tpl:'{"id":1,"name":"x","tags":["a"]}',ext:'ts'},
+ {key:'go',name:'Go 结构体',desc:'JSON → struct，带 json tag',tpl:'{"id":1,"name":"x"}',ext:'go'},
+ {key:'java',name:'Java POJO',desc:'JSON → class',tpl:'{"id":1,"name":"x"}',ext:'java'},
+ {key:'python',name:'Python dataclass',desc:'JSON → @dataclass',tpl:'{"id":1,"name":"x"}',ext:'py'},
+ {key:'php',name:'PHP 类',desc:'JSON → class',tpl:'{"id":1,"name":"x"}',ext:'php'},
+ {key:'rust',name:'Rust 结构体',desc:'JSON → struct + serde',tpl:'{"id":1,"name":"x"}',ext:'rs'},
+ {key:'kotlin',name:'Kotlin data class',desc:'JSON → data class',tpl:'{"id":1,"name":"x"}',ext:'kt'},
+ {key:'swift',name:'Swift Codable',desc:'JSON → struct: Codable',tpl:'{"id":1,"name":"x"}',ext:'swift'},
+ {key:'csharp',name:'C# 类',desc:'JSON → class',tpl:'{"id":1,"name":"x"}',ext:'cs'},
+ {key:'sql',name:'SQL DDL',desc:'JSON → CREATE TABLE',tpl:'{"id":1,"name":"x","ok":true}',ext:'sql'},
+ {key:'schema',name:'JSON Schema',desc:'JSON → Schema draft-07',tpl:'{"id":1,"name":"x"}',ext:'json'},
+ {key:'path',name:'JSON Path 提取',desc:'路径 a.b[0].c',tpl:'{"a":{"b":[{"c":"hit"}]}}',ext:'json'},
+ {key:'yaml',name:'YAML 输出',desc:'JSON → YAML（缩进 / 数组）',tpl:'{"id":1,"name":"x","tags":["a"]}',ext:'yaml'},
+ {key:'csvout',name:'CSV 输出',desc:'对象数组 → CSV（表头 / 转义）',tpl:'[{"id":1,"name":"x"},{"id":2,"name":"y"}]',ext:'csv'},
+ {key:'env',name:'环境变量',desc:'JSON → KEY=VALUE（嵌套下划线）',tpl:'{"db":{"host":"localhost"},"debug":true}',ext:'env'},
+ {key:'sqlinsert',name:'SQL INSERT',desc:'JSON → INSERT 语句（批量）',tpl:'[{"id":1,"name":"x"}]',ext:'sql'},
+ {key:'tsguard',name:'TS 类型守卫',desc:'JSON → isType 守卫函数',tpl:'{"id":1,"name":"x"}',ext:'ts'},
+ {key:'jsonpath',name:'JSONPath 路径',desc:'JSON → 路径清单',tpl:'{"a":{"b":[{"c":"hit"}]}}',ext:'txt'},
+ {key:'mdtable',name:'Markdown 表格',desc:'对象数组 → Markdown 表格',tpl:'[{"id":1,"name":"x"}]',ext:'md'},
+ {key:'toml',name:'TOML 输出',desc:'JSON → TOML（基础类型 / 表）',tpl:'{"title":"x","db":{"port":5432}}',ext:'toml'},
+ {key:'xmlout',name:'XML 输出',desc:'JSON → XML（节点 / 数组）',tpl:'{"id":1,"name":"x","tags":["a"]}',ext:'xml'},
+ {key:'querystring',name:'URL 查询串',desc:'JSON → a=1&b.c=2',tpl:'{"a":1,"b":{"c":"x"}}',ext:'txt'}
+];
+const $=s=>document.querySelector(s);
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function typeOf(v){return Array.isArray(v)?'array':(v===null?'null':typeof v)}
+function tsType(v,k){const t=typeOf(v);if(t==='array'){const first=v.length?v[0]:null;return (first&&typeof first==='object')?pascal(k)+'Item[]':goPrim(first)+'[]'}if(t==='object')return pascal(k);return ({string:'string',number:'number',boolean:'boolean',null:'null'})[t]||'unknown'}
+function goPrim(v){const t=typeOf(v);return ({string:'string',number:'float64',boolean:'bool',null:'interface{}',array:'[]interface{}',object:'map[string]interface{}'})[t]||'interface{}'}
+function pascal(k){return String(k||'Item').replace(/(^|[_\-\s])(\w)/g,(m,a,b)=>b.toUpperCase()).replace(/[^A-Za-z0-9]/g,'')||'Item'}
+
+function genTs(o,k='Root'){let out=`interface ${pascal(k)} {\n`;for(const [key,v] of Object.entries(o)){out+=`  ${key}: ${tsType(v,key)};\n`}out+='}';const nested=[];for(const [key,v] of Object.entries(o)){if(typeOf(v)==='object')nested.push([v,key]);if(Array.isArray(v)&&v[0]&&typeof v[0]==='object')nested.push([v[0],key+'Item'])}return out+nested.map(([v,n])=>'\n\n'+genTs(v,n)).join('')}
+function genGo(o,k='Root'){const n=pascal(k);let out=`type ${n} struct {\n`;for(const [key,v] of Object.entries(o)){out+=`\t${pascal(key)} ${goPrim(v)} \`json:"${key}"\`\n`}return out+'}'}
+function genJava(o,k='Root'){let out=`public class ${pascal(k)} {\n`;for(const [key,v] of Object.entries(o)){const t={string:'String',number:'Double',boolean:'Boolean'}[typeof v]||'Object';out+=`    public ${t} ${key};\n`}return out+'}'}
+function genPy(o,k='Root'){let out=`from dataclasses import dataclass\n\n@dataclass\nclass ${pascal(k)}:\n`;for(const [key,v] of Object.entries(o)){const t={string:'str',number:'float',boolean:'bool'}[typeof v]||'object';out+=`    ${key}: ${t}\n`}return out}
+function genPhp(o,k='Root'){let out=`<?php\nclass ${pascal(k)} {\n`;for(const key of Object.keys(o)){out+=`    public $${key};\n`}return out+'}'}
+function genRust(o,k='Root'){let out=`use serde::{Deserialize, Serialize};\n\n#[derive(Debug, Serialize, Deserialize)]\nstruct ${pascal(k)} {\n`;for(const [key,v] of Object.entries(o)){const t={string:'String',number:'f64',boolean:'bool'}[typeof v]||'serde_json::Value';out+=`    ${key}: ${t},\n`}return out+'}'}
+function genKotlin(o,k='Root'){let out=`data class ${pascal(k)}(\n`;const parts=Object.entries(o).map(([key,v])=>{const t={string:'String',number:'Double',boolean:'Boolean'}[typeof v]||'Any';return `    val ${key}: ${t}? = null`});return out+parts.join(',\n')+'\n)'}
+function genSwift(o,k='Root'){let out=`struct ${pascal(k)}: Codable {\n`;for(const [key,v] of Object.entries(o)){const t={string:'String',number:'Double',boolean:'Bool'}[typeof v]||'String';out+=`    let ${key}: ${t}?\n`}return out+'}'}
+function genCs(o,k='Root'){let out=`public class ${pascal(k)} {\n`;for(const [key,v] of Object.entries(o)){const t={string:'string',number:'double',boolean:'bool'}[typeof v]||'object';out+=`    public ${t}? ${pascal(key)} { get; set; }\n`}return out+'}'}
+function sqlType(v){if(Array.isArray(v))return 'TEXT';if(v===null)return 'TEXT';if(typeof v==='number')return Number.isInteger(v)?'INTEGER':'REAL';if(typeof v==='boolean')return 'BOOLEAN';return 'TEXT'}
+function genSql(o,k='Root'){const n=String(k||'Root').toLowerCase();let out=`CREATE TABLE ${n} (\n`;out+=Object.entries(o).map(([key,v])=>`  ${key} ${sqlType(v)}`).join(',\n');return out+'\n);'}
+function schemaOf(v){if(Array.isArray(v))return {type:'array',items:v.length?schemaOf(v[0]):{}};if(v===null)return {type:'null'};if(typeof v==='object'){const props={};const req=[];for(const [k2,v2] of Object.entries(v)){props[k2]=schemaOf(v2);req.push(k2)}return {type:'object',properties:props,required:req}}return {type:typeof v==='number'?(Number.isInteger(v)?'integer':'number'):typeof v}}
+function genSchema(o){return JSON.stringify({$schema:'http://json-schema.org/draft-07/schema#',...schemaOf(o)},null,2)}
+function getPath(o,p){const parts=String(p||'').replace(/\[(\d+)\]/g,'.$1').split('.').filter(Boolean);let cur=o;for(const k of parts){if(cur==null)return undefined;cur=cur[k]}return cur}
+// ===== R1617 输出格式补充（YAML / CSV / ENV / INSERT / 守卫 / 路径 / 表格 / TOML / XML / Query）=====
+function genYaml(o){
+  const q=v=>{
+    if(v===null)return 'null';
+    if(typeof v==='number'||typeof v==='boolean')return String(v);
+    if(typeof v==='string')return /^[A-Za-z0-9_\-./\u4e00-\u9fa5]+$/.test(v)&&!/^(true|false|null|yes|no)$/i.test(v)?v:JSON.stringify(v);
+    return JSON.stringify(v);
+  };
+  const walk=(v,ind)=>{
+    const p='  '.repeat(ind);
+    if(Array.isArray(v)){if(!v.length)return '[]';return v.map(x=>typeof x==='object'&&x!==null?p+'- '+walk(x,ind+1).trim():p+'- '+q(x)).join('\n')}
+    if(v&&typeof v==='object'){const ks=Object.keys(v);if(!ks.length)return '{}';return ks.map(k=>v[k]&&typeof v[k]==='object'?p+k+':\n'+walk(v[k],ind+1):p+k+': '+q(v[k])).join('\n')}
+    return p+q(v);
+  };
+  return walk(o,0);
+}
+function genCsv(o){
+  const rows=Array.isArray(o)?o:[o];
+  if(!rows.length)return '(空数组)';
+  if(rows.some(r=>!r||typeof r!=='object'||Array.isArray(r)))return '需要对象或对象数组';
+  const keys=[];rows.forEach(r=>Object.keys(r).forEach(k=>{if(keys.indexOf(k)<0)keys.push(k)}));
+  const esc=v=>{const s=v===null||v===undefined?'':(typeof v==='object'?JSON.stringify(v):String(v));return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  return [keys.map(esc).join(',')].concat(rows.map(r=>keys.map(k=>esc(r[k])).join(','))).join('\n');
+}
+function genEnv(o){
+  const out=[];
+  const walk=(v,pre)=>{
+    if(v&&typeof v==='object'&&!Array.isArray(v)){Object.keys(v).forEach(k=>{const kk=String(k).toUpperCase();walk(v[k],pre?pre+'_'+kk:kk)});return}
+    out.push((pre||'VALUE')+'='+(v===null?'':typeof v==='object'?JSON.stringify(v):String(v)));
+  };
+  walk(o,'');
+  return out.join('\n');
+}
+function genSqlInsert(o,k){
+  const table=String(k||'Root').toLowerCase();
+  const rows=Array.isArray(o)?o:[o];
+  if(!rows.length)return '-- 空数组';
+  if(rows.some(r=>!r||typeof r!=='object'||Array.isArray(r)))return '-- 需要对象或对象数组';
+  const keys=[];rows.forEach(r=>Object.keys(r).forEach(x=>{if(keys.indexOf(x)<0)keys.push(x)}));
+  const val=v=>{if(v===null||v===undefined)return 'NULL';if(typeof v==='number')return String(v);if(typeof v==='boolean')return v?'TRUE':'FALSE';return "'"+String(typeof v==='object'?JSON.stringify(v):v).replace(/'/g,"''")+"'"};
+  return rows.map(r=>'INSERT INTO '+table+' ('+keys.join(', ')+') VALUES ('+keys.map(x=>val(r[x])).join(', ')+');').join('\n');
+}
+function genTsGuard(o,k){
+  const name=pascal(k||'Root');
+  const keys=Object.keys(o||{});
+  if(!keys.length)return 'export function is'+name+'(value: unknown): value is Record<string, unknown> {\n  return typeof value === "object" && value !== null;\n}';
+  return 'export function is'+name+'(value: unknown): value is '+name+' {\n  if (typeof value !== "object" || value === null) return false;\n  const obj = value as Record<string, unknown>;\n  return (\n'+keys.map(x=>"    '"+x+"' in obj").join(' &&\n')+'\n  );\n}\n\n// 配合 interface '+name+' 使用；严格运行时校验建议 Zod';
+}
+function genJsonPath(o){
+  const out=[];
+  const walk=(v,p)=>{
+    out.push(p);
+    if(Array.isArray(v)){if(v.length)walk(v[0],p+'[0]')}
+    else if(v&&typeof v==='object'){Object.keys(v).forEach(k=>walk(v[k],p+'.'+k))}
+  };
+  walk(o,'$');
+  return out.slice(0,30).join('\n')+'\n\n共 '+out.length+' 条路径（数组只展开首个元素）';
+}
+function genMdTable(o){
+  const rows=Array.isArray(o)?o:[o];
+  if(!rows.length)return '(空数组)';
+  if(rows.some(r=>!r||typeof r!=='object'||Array.isArray(r)))return '需要对象或对象数组';
+  const keys=[];rows.forEach(r=>Object.keys(r).forEach(k=>{if(keys.indexOf(k)<0)keys.push(k)}));
+  const cell=v=>v===null||v===undefined?'':String(typeof v==='object'?JSON.stringify(v):v).replace(/\|/g,'\\|');
+  return ['| '+keys.join(' | ')+' |','| '+keys.map(()=>'---').join(' | ')+' |'].concat(rows.map(r=>'| '+keys.map(k=>cell(r[k])).join(' | ')+' |')).join('\n');
+}
+function genToml(o){
+  const val=v=>{
+    if(typeof v==='string')return JSON.stringify(v);
+    if(typeof v==='number'||typeof v==='boolean')return String(v);
+    if(Array.isArray(v))return '['+v.map(val).join(', ')+']';
+    if(v===null)return '""';
+    return JSON.stringify(v);
+  };
+  const rows=Array.isArray(o)?{items:o}:o;
+  const scalars=[],sections=[];
+  Object.keys(rows).forEach(k=>{
+    const v=rows[k];
+    if(v&&typeof v==='object'&&!Array.isArray(v))sections.push('['+k+']\n'+Object.keys(v).map(kk=>kk+' = '+val(v[kk])).join('\n'));
+    else scalars.push(k+' = '+val(v));
+  });
+  return [scalars.join('\n'),...sections].filter(Boolean).join('\n\n');
+}
+function genXml(o,k){
+  const root=pascal(k||'Root');
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const tag=n=>{const t=String(n).replace(/[^A-Za-z0-9_\-]/g,'_');return /^[A-Za-z_]/.test(t)?t:'item_'+t};
+  const node=(v,n,ind)=>{
+    const p='  '.repeat(ind);
+    if(Array.isArray(v))return p+'<'+tag(n)+'>\n'+v.map(x=>node(x,'item',ind+1)).join('\n')+'\n'+p+'</'+tag(n)+'>';
+    if(v&&typeof v==='object')return p+'<'+tag(n)+'>\n'+Object.keys(v).map(k=>node(v[k],k,ind+1)).join('\n')+'\n'+p+'</'+tag(n)+'>';
+    return p+'<'+tag(n)+'>'+esc(v===null?'':v)+'</'+tag(n)+'>';
+  };
+  return '<?xml version="1.0" encoding="UTF-8"?>\n'+node(o,root,0);
+}
+function genQueryString(o){
+  const parts=[];
+  const walk=(v,pre)=>{
+    if(v&&typeof v==='object'&&!Array.isArray(v)){Object.keys(v).forEach(k=>walk(v[k],pre?pre+'.'+k:k));return}
+    const s=v===null?'':(typeof v==='object'?JSON.stringify(v):String(v));
+    parts.push(encodeURIComponent(pre||'value')+'='+encodeURIComponent(s));
+  };
+  walk(o,'');
+  return parts.join('&');
+}
+
+const GEN={ts:genTs,go:genGo,java:genJava,python:genPy,php:genPhp,rust:genRust,kotlin:genKotlin,swift:genSwift,csharp:genCs,sql:genSql,schema:genSchema,yaml:genYaml,csvout:genCsv,env:genEnv,sqlinsert:genSqlInsert,tsguard:genTsGuard,jsonpath:genJsonPath,mdtable:genMdTable,toml:genToml,xmlout:genXml,querystring:genQueryString,
+ path:(o,p)=>{const v=getPath(o,p);return v===undefined?'(路径不存在)':JSON.stringify(v,null,2)}}
+
+window.TOOLSET_GEN=GEN;

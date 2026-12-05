@@ -10,8 +10,11 @@ import json, os, re
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REG = os.path.join(HERE, "data", "registry")
 OUT = os.path.join(HERE, "assets", "toolsets")
-TARGETS = ["encode", "encoding", "codec", "base", "num", "hash", "url", "path", "xml",
-           "clean", "textfmt", "textanalysis", "markdown", "entity", "text"]
+TARGETS = ["jsonx", "jsonyaml", "json-codegen", "csv", "csvx",
+           "regex", "diff", "codegen", "devref",
+           "math", "unit", "engunit", "finance", "salary",
+           "color", "health", "life", "travel",
+           "sec", "verify", "privacy", "date", "time", "netcalc", "agent"]
 UI_PATS = ["const $=", "const IMGMODE=", "function route(", "async function run(", "function run(", "document.querySelector"]
 
 
@@ -19,6 +22,37 @@ def extract_script(html):
     blocks = re.findall(r"<script([^>]*)>(.*?)</script>", html, re.S)
     js = [b for a, b in blocks if "src=" not in a and "ld+json" not in a and "application/json" not in a]
     return max(js, key=len) if js else ""
+
+
+def object_end(s, start):
+    """从 start 处的 { 开始，返回匹配的 } 之后位置；跳过字符串/注释/模板串。"""
+    i, depth, n = start, 0, len(s)
+    while i < n:
+        c = s[i]
+        if c in "'\"`":
+            q, i = c, i + 1
+            while i < n:
+                if s[i] == "\\":
+                    i += 2; continue
+                if s[i] == q:
+                    i += 1; break
+                i += 1
+            continue
+        if c == "/" and i + 1 < n and s[i + 1] == "/":
+            i = s.find("\n", i); i = n if i < 0 else i + 1; continue
+        if c == "/" and i + 1 < n and s[i + 1] == "*":
+            i = s.find("*/", i + 2); i = n if i < 0 else i + 2; continue
+        if c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0:
+                j = i + 1
+                while j < n and s[j] in " \t\r\n": j += 1
+                if j < n and s[j] == ";": j += 1
+                return j
+        i += 1
+    return -1
 
 
 def main():
@@ -36,8 +70,12 @@ def main():
         cuts = [js.find(p) for p in UI_PATS if js.find(p) >= 0]
         cut = min(cuts) if cuts else len(js)
         gi = js.find("const GEN")
-        if gi >= 0 and gi > cut:
-            cut = js.find(";", gi) + 1
+        if gi >= 0:
+            ge = object_end(js, js.find("{", gi))
+            if ge > 0:
+                cut = ge
+            elif gi > cut:
+                cut = js.find(";", gi) + 1
         code = js[:cut].rstrip() + "\n\nwindow.TOOLSET_GEN=GEN;\n"
         out = os.path.join(OUT, tid + ".js")
         open(out, "w", encoding="utf-8").write(code)

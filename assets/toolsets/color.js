@@ -1,0 +1,99 @@
+
+const TOOLS=[{"key": "hex2rgb", "name": "HEX 转 RGB", "desc": "#RRGGBB → rgb()", "impl": "cHex2Rgb"}, {"key": "rgb2hex", "name": "RGB 转 HEX", "desc": "滑块调节 RGB 分量，输出十六进制色值", "impl": "cRgb2Hex"}, {"key": "hex2hsl", "name": "HEX 转 HSL", "desc": "#RRGGBB → hsl()", "impl": "cHex2Hsl"}, {"key": "hsl2hex", "name": "HSL 转 HEX", "desc": "滑块调节 H/S/L，输出十六进制色值", "impl": "cHsl2Hex"}, {"key": "lighten", "name": "变亮", "desc": "选颜色与提亮幅度，输出新色值", "impl": "cLighten"}, {"key": "darken", "name": "变暗", "desc": "选颜色与压暗幅度，输出新色值", "impl": "cDarken"}, {"key": "rgba", "name": "转 RGBA", "desc": "选颜色与不透明度，输出 rgba()", "impl": "cRgba"}, {"key": "contrast", "name": "对比度检测", "desc": "选文字色与背景色，检测对比度", "impl": "cContrast"}, {"key": "luminance", "name": "相对亮度", "desc": "#hex → 0~1", "impl": "cLum"}, {"key": "palette", "name": "明暗色阶", "desc": "#hex → 5 档色阶", "impl": "cPalette"}, {"key": "gradient", "name": "渐变 CSS", "desc": "两个颜色 → linear-gradient", "impl": "cGradient"}, {"key": "shadow", "name": "阴影 CSS", "desc": "滑块调偏移/模糊/颜色，生成 box-shadow", "impl": "cShadow"}, {"key": "mix", "name": "混色", "desc": "两个颜色按比例混合，输出新色值", "impl": "cMix"}, {"key": "complement", "name": "互补色", "desc": "主色 → 补色与三元色", "impl": "cComplement"}, {"key": "grayscale", "name": "灰度化", "desc": "#hex → 灰度值与灰度色", "impl": "cGrayscale"}, {"key": "invert", "name": "反色", "desc": "#hex → 反色与 RGB", "impl": "cInvert"}, {"key": "blend", "name": "透明叠加", "desc": "前景 + 不透明度 + 背景 → 叠加色", "impl": "cBlend"}, {"key": "colortemp", "name": "色温转色", "desc": "色温 K → 近似 HEX / RGB", "impl": "cColorTemp"}, {"key": "hsl2rgb", "name": "HSL 转 RGB", "desc": "H/S/L 滑块 → RGB 与 HEX", "impl": "cHsl2Rgb"}, {"key": "contrastpick", "name": "文字色建议", "desc": "背景色 → 黑/白文字与对比度", "impl": "cContrastPick"}, {"key": "hexshort", "name": "色值简写", "desc": "#RGB ↔ #RRGGBB 互转", "impl": "cHexToggle"}, {"key": "cssvars", "name": "CSS 色阶变量", "desc": "基准色 → 6 档 CSS 变量", "impl": "cCssVars"}];
+
+function cHex2Rgb(s){const h=s.trim().replace('#','');if(!/^[0-9a-fA-F]{6}$/.test(h))return '(请输入 #RRGGBB)';return `rgb(${parseInt(h.slice(0,2),16)}, ${parseInt(h.slice(2,4),16)}, ${parseInt(h.slice(4,6),16)})`}
+function cRgb2Hex(s){const m=s.match(/(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);if(!m)return '格式：12,34,56';return '#'+[m[1],m[2],m[3]].map(x=>Math.max(0,Math.min(255,+x)).toString(16).padStart(2,'0')).join('')}
+function rgbOf(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function cHex2Hsl(s){const [r,g,b]=rgbOf(s.trim()).map(x=>x/255);const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,sat=0,l=(mx+mn)/2;if(mx!==mn){const d=mx-mn;sat=l>0.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?((b-r)/d+2):((r-g)/d+4);h*=60}return `hsl(${Math.round(h)}, ${Math.round(sat*100)}%, ${Math.round(l*100)}%)`}
+function cHsl2Hex(s){const m=s.match(/(\d+)\s*,\s*(\d+)%?\s*,\s*(\d+)%?/);if(!m)return '格式：210, 40%, 50%';let h=+m[1]/360,sat=+m[2]/100,l=+m[3]/100;const f=n=>{const k=(n+h*12)%12;const a=sat*Math.min(l,1-l);return Math.round((l-a*Math.max(-1,Math.min(k-3,9-k,1)))*255).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)}
+function shift(h,p){let [r,g,b]=rgbOf(h);const f=v=>Math.max(0,Math.min(255,Math.round(v+255*p))).toString(16).padStart(2,'0');return '#'+f(r)+f(g)+f(b)}
+function cLighten(s){const [h,p]=s.split(/[\s,]+/);return shift(h.trim(), (Number(p)||10)/100)}
+function cDarken(s){const [h,p]=s.split(/[\s,]+/);return shift(h.trim(), -(Number(p)||10)/100)}
+function cRgba(s){const [h,a]=s.split(/[\s,]+/);const [r,g,b]=rgbOf(h.trim());return `rgba(${r}, ${g}, ${b}, ${Number(a)||0.5})`}
+function lum(h){const c=rgbOf(h).map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]}
+function cContrast(s){const p=s.split(/[\s,]+/);if(p.length<2)return '格式：#000000, #ffffff';const [a,b]=p.map(x=>lum(x.trim())).sort((x,y)=>y-x);return `对比度 ${((a+0.05)/(b+0.05)).toFixed(2)} : 1`}
+function cLum(s){return `相对亮度 ${lum(s.trim()).toFixed(4)}`}
+function cPalette(s){const h=s.trim();const steps=[-0.3,-0.15,0,0.15,0.3];return steps.map(p=>`${(p*100).toFixed(0).padStart(4)}%  ${shift(h,p)}`).join('\n')}
+function cGradient(s){const p=s.split(/[\s,]+/);if(p.length<2)return '格式：#ff0000, #0000ff';return `background: linear-gradient(90deg, ${p[0]} 0%, ${p[1]} 100%);`}
+function cShadow(s){const m=String(s).trim().match(/^(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(#[0-9a-fA-F]{3,8})\s+(\d*\.?\d+)$/);if(!m)return '格式：0 8 24 #000 0.12（X Y 模糊 颜色 透明度）';const px=v=>Number(v)===0?'0':v+'px';const h=m[4].replace('#','');const full=h.length===3?h.split('').map(c=>c+c).join(''):h;const r=parseInt(full.slice(0,2),16),g=parseInt(full.slice(2,4),16),b=parseInt(full.slice(4,6),16),al=Number(m[5]);return `box-shadow: ${px(m[1])} ${px(m[2])} ${px(m[3])} rgba(${r},${g},${b},${al});\n/* 组件可直接粘贴 */`}
+
+
+// ===== R1609 颜色补充（混色 / 和谐 / 灰度 / 反色 / 叠加 / 色温 / 变量）=====
+function colHex6(h){let x=String(h).trim().replace('#','');if(/^[0-9a-f]{3}$/i.test(x))x=x.split('').map(c=>c+c).join('');if(!/^[0-9a-f]{6}$/i.test(x))return null;return '#'+x.toLowerCase()}
+function colRgb(h){const x=colHex6(h);if(!x)return null;return [parseInt(x.slice(1,3),16),parseInt(x.slice(3,5),16),parseInt(x.slice(5,7),16)]}
+function colToHex(r,g,b){return '#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('')}
+function hexHsl(h){const [r0,g0,b0]=colRgb(h).map(v=>v/255);const mx=Math.max(r0,g0,b0),mn=Math.min(r0,g0,b0);let hh=0,ss=0,ll=(mx+mn)/2;if(mx!==mn){const d=mx-mn;ss=ll>0.5?d/(2-mx-mn):d/(mx+mn);hh=mx===r0?((g0-b0)/d+(g0<b0?6:0)):mx===g0?((b0-r0)/d+2):((r0-g0)/d+4);hh*=60}return [hh,ss*100,ll*100]}
+function hslHex(hh,ss,ll){hh=((hh%360)+360)%360;ss/=100;ll/=100;const f=n=>{const k=(n+hh/30)%12;const a=ss*Math.min(ll,1-ll);return Math.round((ll-a*Math.max(-1,Math.min(k-3,9-k,1)))*255).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)}
+function cMix(s){
+  const p=String(s).split(/[\s,]+/).filter(Boolean);
+  if(p.length<3)return '参数：两个颜色 + 混合比例（0–100）';
+  const a=colRgb(p[0]),b=colRgb(p[1]);
+  if(!a||!b)return '颜色需为 #RRGGBB 或 #RGB';
+  const t=Math.max(0,Math.min(100,Number(p[2])));
+  const mix=colToHex(a[0]+(b[0]-a[0])*t/100,a[1]+(b[1]-a[1])*t/100,a[2]+(b[2]-a[2])*t/100);
+  return '混合色 '+mix+'（'+p[0]+' '+t+'% + '+p[1]+' '+(100-t)+'%）';
+}
+function cComplement(s){
+  const x=colHex6(s);if(!x)return '请输入 #RRGGBB';
+  const [h,s2,l]=hexHsl(x);
+  const rot=d=>hslHex((h+d)%360,s2,l);
+  return '原色 '+x+'\n补色（+180°） '+rot(180)+'\n三元色（±120°） '+rot(120)+' / '+rot(240);
+}
+function cGrayscale(s){
+  const x=colHex6(s);if(!x)return '请输入 #RRGGBB';
+  const [r,g,b]=colRgb(x);const v=Math.round(0.299*r+0.587*g+0.114*b);
+  return '灰度值 '+v+'（'+Math.round(v/255*100)+'%）\n灰度色 '+colToHex(v,v,v);
+}
+function cInvert(s){
+  const x=colHex6(s);if(!x)return '请输入 #RRGGBB';
+  const [r,g,b]=colRgb(x);
+  return '反色 '+colToHex(255-r,255-g,255-b)+'\nrgb('+(255-r)+', '+(255-g)+', '+(255-b)+')';
+}
+function cBlend(s){
+  const p=String(s).split(/[\s,]+/).filter(Boolean);
+  if(p.length<3)return '参数：前景色 + 不透明度 + 背景色';
+  const fg=colRgb(p[0]),bg=colRgb(p[2]);
+  if(!fg||!bg)return '颜色需为 #RRGGBB';
+  const a=Math.max(0,Math.min(1,Number(p[1])));
+  const out=colToHex(fg[0]*a+bg[0]*(1-a),fg[1]*a+bg[1]*(1-a),fg[2]*a+bg[2]*(1-a));
+  return '叠加色 '+out+'\n（前景 '+p[0]+' @'+Math.round(a*100)+'%，背景 '+p[2]+'）';
+}
+function cColorTemp(s){
+  const k=Math.max(1000,Math.min(40000,Number(String(s).trim())||6500)),t=k/100;
+  let r,g,b;
+  if(t<=66){r=255;g=99.4708025861*Math.log(t)-161.1195681661}else{r=329.698727446*Math.pow(t-60,-0.1332047592);g=288.1221695283*Math.pow(t-60,-0.0755148492)}
+  if(t>=66)b=255;else if(t<=19)b=0;else b=138.5177312231*Math.log(t-10)-305.0447927307;
+  const hex=colToHex(r,g,b),[rr,gg,bb]=colRgb(hex);
+  return k+'K ≈ '+hex+'\nrgb('+rr+', '+gg+', '+bb+')';
+}
+function cHsl2Rgb(s){
+  const m=String(s).match(/(\d+)\s*,\s*(\d+)%?\s*,\s*(\d+)%?/);
+  if(!m)return '参数：色相、饱和度%、亮度%';
+  const hex=hslHex(+m[1],+m[2],+m[3]),[r,g,b]=colRgb(hex);
+  return hex+'\nrgb('+r+', '+g+', '+b+')';
+}
+function cContrastPick(s){
+  const x=colHex6(s);if(!x)return '请输入背景色 #RRGGBB';
+  const ratio=a=>{const l1=lum(x),l2=lum(a);const hi=Math.max(l1,l2),lo=Math.min(l1,l2);return (hi+0.05)/(lo+0.05)};
+  const black=ratio('#000000'),white=ratio('#ffffff'),best=black>=white?'#000000':'#ffffff';
+  return '背景 '+x+'\n建议文字色 '+best+'\n黑字对比 '+black.toFixed(2)+' : 1｜白字对比 '+white.toFixed(2)+' : 1';
+}
+function cHexToggle(s){
+  const raw=String(s).trim().replace('#','');
+  if(/^[0-9a-f]{3}$/i.test(raw))return '展开 #'+raw.split('').map(c=>c+c).join('').toLowerCase()+'\n（3 位 → 6 位）';
+  if(/^[0-9a-f]{6}$/i.test(raw)){
+    const r=raw.slice(0,2),g=raw.slice(2,4),b=raw.slice(4,6);
+    const short=(r[0]===r[1]&&g[0]===g[1]&&b[0]===b[1])?'#'+r[0]+g[0]+b[0]:'（不可简写）';
+    return '原值 #'+raw.toLowerCase()+'\n简写 '+short;
+  }
+  return '请输入 #RGB 或 #RRGGBB';
+}
+function cCssVars(s){
+  const x=colHex6(s);if(!x)return '请输入基准色 #RRGGBB';
+  const steps=[['50',0.45],['100',0.35],['300',0.15],['500',0],['700',-0.15],['900',-0.3]];
+  return ':root {\n'+steps.map(([k,p])=>'  --color-'+k+': '+shift(x,p)+';').join('\n')+'\n}\n\n（基于 '+x+' 生成明暗色阶）';
+}
+
+const GEN={ hex2rgb:cHex2Rgb,rgb2hex:cRgb2Hex,hex2hsl:cHex2Hsl,hsl2hex:cHsl2Hex,lighten:cLighten,darken:cDarken,rgba:cRgba,contrast:cContrast,luminance:cLum,palette:cPalette,gradient:cGradient,shadow:cShadow,mix:cMix,complement:cComplement,grayscale:cGrayscale,invert:cInvert,blend:cBlend,colortemp:cColorTemp,hsl2rgb:cHsl2Rgb,contrastpick:cContrastPick,hexshort:cHexToggle,cssvars:cCssVars };
+
+window.TOOLSET_GEN=GEN;

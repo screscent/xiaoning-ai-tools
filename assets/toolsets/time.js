@@ -1,0 +1,109 @@
+
+const TOOLS=[{"key": "ts2iso", "name": "时间戳转日期", "desc": "秒/毫秒时间戳或日期 → ISO/本地/秒", "impl": "ts2iso"}, {"key": "date2ts", "name": "日期转时间戳", "desc": "日期时间 → 秒/毫秒时间戳", "impl": "date2ts"}, {"key": "daysbetween", "name": "日期相差", "desc": "选择起始与结束日期，计算相差天数", "impl": "daysBetween"}, {"key": "adddays", "name": "日期加减", "desc": "选择基准日期与增减天数，输出新日期与星期", "impl": "addDays"}, {"key": "weekno", "name": "ISO 周数", "desc": "日期 → ISO 周数", "impl": "weekNo"}, {"key": "weekday", "name": "星期几", "desc": "日期 → 周几", "impl": "weekday"}, {"key": "age", "name": "精确年龄", "desc": "生日 → 年龄与累计天数", "impl": "age"}, {"key": "countdown", "name": "倒计时", "desc": "目标日期 → 剩余天/小时", "impl": "countdown"}, {"key": "workdays", "name": "月度工作日", "desc": "选择年月，统计工作日数", "impl": "workdays"}, {"key": "duration", "name": "时长格式化", "desc": "秒 → 时/分/秒", "impl": "duration"}, {"key": "tz", "name": "时区换算", "desc": "选择时间与源/目标时区，换算目标时间", "impl": "tz"}, {"key": "monthdays", "name": "月度天数", "desc": "选择年月，查看当月天数", "impl": "monthdays"}, {"key": "weeksbetween", "name": "周数相差", "desc": "两个日期 → 相差周数与余天", "impl": "weeksBetween"}, {"key": "monthadd", "name": "月份加减", "desc": "基准日期 + 月数 → 新日期（自动月末对齐）", "impl": "monthAdd"}, {"key": "quarterly", "name": "季度信息", "desc": "日期 → 第几季度与季度进度", "impl": "quarterly"}, {"key": "leapyear", "name": "闰年判断", "desc": "年份 → 是否闰年与 2 月天数", "impl": "leapYear"}, {"key": "nthweekday", "name": "当月第 N 个周几", "desc": "年月 + 序号 + 周几 → 具体日期", "impl": "nthWeekday"}, {"key": "nextworkday", "name": "N 个工作日后", "desc": "起始日期 + 工作日数 → 新日期（跳过周末）", "impl": "nextWorkday"}, {"key": "businessdays", "name": "工作日天数", "desc": "两个日期 → 区间工作日数（含首尾）", "impl": "businessDays"}, {"key": "easter", "name": "复活节日期", "desc": "年份 → 西方复活节日期", "impl": "easter"}, {"key": "fmtconvert", "name": "日期格式转换", "desc": "日期 → 斜杠/短横/中文/紧凑多格式", "impl": "fmtConvert"}, {"key": "zodiacsign", "name": "生肖与星座", "desc": "出生日期 → 生肖与星座", "impl": "zodiacSign"}];
+
+function ts2iso(s){const t=s.trim();const n=/^\d+$/.test(t)?Number(t):NaN;const d=isNaN(n)?new Date(t):new Date(t.length>=13?n:n*1000);if(isNaN(d))return '(无法解析)';return `ISO: ${d.toISOString()}\n本地: ${d.toLocaleString('zh-CN')}\n秒: ${Math.floor(d.getTime()/1000)}`}
+function date2ts(s){const d=new Date(s.trim());if(isNaN(d))return '(无法解析)';return `秒: ${Math.floor(d.getTime()/1000)}\n毫秒: ${d.getTime()}`}
+function daysBetween(s){const p=s.split(/[,，]/);if(p.length<2)return '格式：2026-01-01,2026-12-31';const a=new Date(p[0].trim()),b=new Date(p[1].trim());if(isNaN(a)||isNaN(b))return '(日期无效)';return `相差 ${Math.round((b-a)/86400000)} 天`}
+function addDays(s){const m=s.trim().match(/^(\d{4}-\d{2}-\d{2})\s*([+-]?\d+)$/);if(!m)return '格式：2026-01-01 +30';const d=new Date(m[1]);d.setDate(d.getDate()+Number(m[2]));return d.toISOString().slice(0,10)+' '+['周日','周一','周二','周三','周四','周五','周六'][d.getDay()]}
+function weekNo(s){const d=new Date(s.trim());if(isNaN(d))return '(日期无效)';const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return 'ISO 周数：'+Math.ceil(((t-y0)/86400000+1)/7)}
+function weekday(s){const d=new Date(s.trim());if(isNaN(d))return '(日期无效)';return ['周日','周一','周二','周三','周四','周五','周六'][d.getDay()]}
+function age(s){const d=new Date(s.trim());if(isNaN(d))return '(日期无效)';const n=new Date();let y=n.getFullYear()-d.getFullYear();const m=n.getMonth()-d.getMonth();if(m<0||(m===0&&n.getDate()<d.getDate()))y--;const days=Math.floor((n-d)/86400000);return `年龄：${y} 岁\n累计天数：${days}`}
+function countdown(s){const d=new Date(s.trim());if(isNaN(d))return '(日期无效)';let ms=d-new Date();const sign=ms<0?'已过 ':'';ms=Math.abs(ms);const dd=Math.floor(ms/86400000);const hh=Math.floor(ms%86400000/3600000);return `${sign}${dd} 天 ${hh} 小时`}
+function duration(s){let n=Number(s.trim());if(isNaN(n))return '(请输入秒数)';const h=Math.floor(n/3600),m=Math.floor(n%3600/60),sec=n%60;return `${h} 小时 ${m} 分 ${sec} 秒`}
+function monthdays(s){const m=s.trim().match(/^(\d{4})-(\d{1,2})$/);if(!m)return '格式：2026-11';const y=+m[1],mo=+m[2];const n=new Date(y,mo,0).getDate();return `${m[1]}-${String(mo).padStart(2,'0')} 共 ${n} 天`}
+function tz(s){const m=s.trim().match(/^(.+?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)$/);if(!m)return '格式：2026-01-01 10:00, +8, -5';const d=new Date(m[1]);if(isNaN(d))return '(时间无效)';const diff=(Number(m[3])-Number(m[2]))*3600000;const t=new Date(d.getTime()+diff);return `源：${m[1]} (UTC${m[2]})\n目标：${t.toISOString().replace('T',' ').slice(0,16)} (UTC${m[3]})`}
+
+function workdays(s){const m=s.trim().match(/^(\d{4})-(\d{2})$/);if(!m)return '格式：2026-11';const y=+m[1],mo=+m[2]-1;const days=new Date(Date.UTC(y,mo+1,0)).getUTCDate();let n=0;for(let d=1;d<=days;d++){const wd=new Date(Date.UTC(y,mo,d)).getUTCDay();if(wd>=1&&wd<=5)n++}return y+'-'+String(mo+1).padStart(2,'0')+' 工作日 '+n+' 天（周一~周五，未扣法定节假日）'}
+
+// ===== R1610 日期补充（周数 / 月份加减 / 季度 / 闰年 / 工作日 / 生肖）=====
+function dtOf(s){const m=String(s).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(!m)return null;const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));return isNaN(d)?null:d}
+function isoD(d){return d.toISOString().slice(0,10)}
+function addMonths(d,n){const y=d.getUTCFullYear(),m=d.getUTCMonth()+n,day=d.getUTCDate();const last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(day,last)))}
+function weeksBetween(s){
+  const p=String(s).split(/[,，\s]+/).filter(Boolean);
+  if(p.length<2)return '参数：起始日期 与 结束日期';
+  const a=dtOf(p[0]),b=dtOf(p[1]);if(!a||!b)return '日期需为 YYYY-MM-DD';
+  const days=Math.round((b-a)/86400000);
+  return '相差 '+Math.floor(days/7)+' 周 '+(((days%7)+7)%7)+' 天（共 '+Math.abs(days)+' 天）';
+}
+function monthAdd(s){
+  const p=String(s).split(/[,，\s]+/).filter(Boolean);
+  if(p.length<2)return '参数：基准日期 与 月数';
+  const d=dtOf(p[0]);if(!d)return '日期需为 YYYY-MM-DD';
+  const n=Number(p[1]);if(!isFinite(n))return '月数需为数字';
+  const nd=addMonths(d,Math.round(n));
+  return isoD(nd)+' '+['周日','周一','周二','周三','周四','周五','周六'][nd.getUTCDay()];
+}
+function quarterly(s){
+  const d=dtOf(s);if(!d)return '日期需为 YYYY-MM-DD';
+  const y=d.getUTCFullYear(),q=Math.floor(d.getUTCMonth()/3)+1;
+  const start=new Date(Date.UTC(y,(q-1)*3,1)),end=new Date(Date.UTC(y,q*3,1));
+  const idx=Math.floor((d-start)/86400000)+1,total=Math.round((end-start)/86400000);
+  const remain=Math.round((end-d)/86400000);
+  return y+' 年第 '+q+' 季度（'+(q*3-2)+'–'+(q*3)+' 月）\n季度第 '+idx+' 天 / 共 '+total+' 天\n距季度结束 '+remain+' 天';
+}
+function leapYear(s){
+  const y=Number(String(s).trim());
+  if(!Number.isInteger(y)||y<1||y>9999)return '请输入年份，如 2026';
+  const leap=(y%4===0&&y%100!==0)||y%400===0;
+  return y+' 年：'+(leap?'闰年（366 天，2 月 29 天）':'平年（365 天，2 月 28 天）');
+}
+function nthWeekday(s){
+  const p=String(s).split(/[,，\s]+/).filter(Boolean);
+  if(p.length<3)return '参数：年-月、第几个、周几（1=周一 … 7=周日）';
+  const m=p[0].match(/^(\d{4})-(\d{1,2})$/);if(!m)return '年月需为 YYYY-MM';
+  const y=+m[1],mo=+m[2]-1,n=Number(p[1]),wd=Number(p[2]);
+  if(!(n>=1&&n<=5)||!(wd>=1&&wd<=7))return '序号 1–5，周几 1–7';
+  const first=new Date(Date.UTC(y,mo,1));
+  const firstWd=first.getUTCDay()||7;
+  const day=1+((wd-firstWd+7)%7)+(n-1)*7;
+  const last=new Date(Date.UTC(y,mo+1,0)).getUTCDate();
+  if(day>last)return y+'-'+String(mo+1).padStart(2,'0')+' 没有第 '+n+' 个周'+['一','二','三','四','五','六','日'][wd-1];
+  const d=new Date(Date.UTC(y,mo,day));
+  return isoD(d)+' 周'+['一','二','三','四','五','六','日'][wd-1];
+}
+function nextWorkday(s){
+  const p=String(s).split(/[,，\s]+/).filter(Boolean);
+  if(p.length<2)return '参数：起始日期 与 工作日数';
+  const d=dtOf(p[0]);if(!d)return '日期需为 YYYY-MM-DD';
+  let n=Math.round(Number(p[1]));if(!isFinite(n))return '工作日数需为数字';
+  const dir=n>=0?1:-1;n=Math.abs(n);
+  let cur=new Date(d.getTime()),left=n;
+  while(left>0){cur.setUTCDate(cur.getUTCDate()+dir);const wd=cur.getUTCDay();if(wd!==0&&wd!==6)left--}
+  return isoD(cur)+' '+['周日','周一','周二','周三','周四','周五','周六'][cur.getUTCDay()]+'（'+(dir>0?'之后':'之前')+' '+n+' 个工作日）';
+}
+function businessDays(s){
+  const p=String(s).split(/[,，\s]+/).filter(Boolean);
+  if(p.length<2)return '参数：起始日期 与 结束日期';
+  const a=dtOf(p[0]),b=dtOf(p[1]);if(!a||!b)return '日期需为 YYYY-MM-DD';
+  const lo=a<=b?a:b,hi=a<=b?b:a;let n=0;
+  const cur=new Date(lo.getTime());
+  while(cur<=hi){const wd=cur.getUTCDay();if(wd!==0&&wd!==6)n++;cur.setUTCDate(cur.getUTCDate()+1)}
+  return '区间 '+isoD(lo)+' ~ '+isoD(hi)+'\n工作日 '+n+' 天（周一~周五，含首尾，未扣节假日）';
+}
+function easter(s){
+  const y=Number(String(s).trim());
+  if(!Number.isInteger(y)||y<1583||y>4099)return '请输入 1583–4099 之间的年份';
+  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
+  const mo=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;
+  return y+' 年复活节：'+y+'-'+String(mo).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+}
+function fmtConvert(s){
+  const d=dtOf(s);if(!d)return '日期需为 YYYY-MM-DD';
+  const y=d.getUTCFullYear(),m=String(d.getUTCMonth()+1).padStart(2,'0'),day=String(d.getUTCDate()).padStart(2,'0');
+  return ['YYYY/MM/DD: '+y+'/'+m+'/'+day,'MM-DD-YYYY: '+m+'-'+day+'-'+y,'中文: '+y+'年'+m+'月'+day+'日','紧凑: '+y+m+day,'星期: '+['周日','周一','周二','周三','周四','周五','周六'][d.getUTCDay()]].join('\n');
+}
+function zodiacSign(s){
+  const d=dtOf(s);if(!d)return '日期需为 YYYY-MM-DD';
+  const y=d.getUTCFullYear(),m=d.getUTCMonth()+1,day=d.getUTCDate();
+  const animals=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
+  const animal=animals[((y-4)%12+12)%12];
+  const signs=[[1,20,'水瓶座'],[2,19,'双鱼座'],[3,21,'白羊座'],[4,20,'金牛座'],[5,21,'双子座'],[6,22,'巨蟹座'],[7,23,'狮子座'],[8,23,'处女座'],[9,23,'天秤座'],[10,24,'天蝎座'],[11,23,'射手座'],[12,22,'摩羯座']];
+  let sign='摩羯座';
+  for(const [mm,dd,name] of signs){if(m>mm||(m===mm&&day>=dd))sign=name}
+  return '生肖 '+animal+'\n星座 '+sign;
+}
+
+const GEN={ ts2iso:ts2iso,date2ts:date2ts,daysbetween:daysBetween,adddays:addDays,weekno:weekNo,weekday:weekday,age:age,countdown:countdown,workdays:workdays,duration:duration,tz:tz,monthdays:monthdays,weeksbetween:weeksBetween,monthadd:monthAdd,quarterly:quarterly,leapyear:leapYear,nthweekday:nthWeekday,nextworkday:nextWorkday,businessdays:businessDays,easter:easter,fmtconvert:fmtConvert,zodiacsign:zodiacSign };
+
+window.TOOLSET_GEN=GEN;
