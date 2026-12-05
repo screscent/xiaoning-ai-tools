@@ -1497,9 +1497,14 @@ function depositEarly(s){
 function prepaySave(s){
   const parts=s.split(/[\s,，]+/);
   const nums=parts.slice(0,4).map(Number);
-  if(nums.length<4||nums.some(x=>!isFinite(x)))return '格式：剩余本金,年利率%,剩余月数,提前还款额,方式（keepPayment/keepTerm，默认 keepPayment）';
+  if(nums.length<4||nums.some(x=>!isFinite(x)))return '格式：1000000,4.2,240,200000,keepPayment（剩余本金,年利率%,剩余月数,提前还款额,方式）';
   const [P,annual,n,extra]=nums;const mode=(parts[4]||'keepPayment').trim();
-  const M=monthlyPay(P,annual,n);if(!M)return '(本金与月数需大于 0)';
+  if(!(P>=1000&&P<=100000000))return '参数无效：剩余本金需在 1000~1亿';
+  if(!(annual>=0&&annual<=10))return '参数无效：年利率需在 0~10%';
+  if(!(n>=1&&n<=600))return '参数无效：剩余月数需在 1~600';
+  if(!(extra>=1000))return '参数无效：提前还款额需在 1000 以上';
+  if(extra>P)return '参数无效：提前还款额不能超过剩余本金';
+  const M=monthlyPay(P,annual,n);if(!M)return '参数无效：本金与月数需大于 0';
   const newP=Math.max(0,P-extra);
   if(mode==='keepTerm'){
     const r=annual/100/12;const t=1-r*newP/M;
@@ -1509,7 +1514,7 @@ function prepaySave(s){
     return '新月供 '+M.toFixed(2)+'（不变）\n新剩余期限 '+n2+' 期（原 '+n+'）\n节省利息 '+saved.toFixed(2)
   }
   const M2=monthlyPay(newP,annual,n);
-  const saved=(M-M2)*n;
+  const saved=(M-M2)*n-extra;
   return '原月供 '+M.toFixed(2)+'\n新月供 '+M2.toFixed(2)+'\n期限 '+n+' 期（不变）\n节省利息 '+saved.toFixed(2)
 }
 function installmentApr(s){
