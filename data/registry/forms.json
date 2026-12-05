@@ -1111,65 +1111,6 @@
         }
       ]
     },
-    "waterplan": {
-      "toolset": "health",
-      "fields": [
-        {
-          "id": "kg",
-          "type": "stepper",
-          "label": "体重（kg）",
-          "default": "70",
-          "min": 20,
-          "max": 250,
-          "step": 1,
-          "placeholder": "20–250"
-        },
-        {
-          "id": "wake",
-          "type": "time",
-          "label": "起床时间",
-          "default": "07:00"
-        }
-      ],
-      "compose": "{kg},{wake}",
-      "example": "70,07:00",
-      "submitLabel": "生成计划",
-      "hint": "调整体重与起床时间，点击生成每日目标与 6 个时段的饮水计划。",
-      "empty": "调整体重与起床时间后点击「生成计划」",
-      "result": {
-        "primaryIndex": 0
-      },
-      "presets": [
-        {
-          "label": "60kg 07:00",
-          "values": {
-            "kg": "60",
-            "wake": "07:00"
-          }
-        },
-        {
-          "label": "70kg 07:00",
-          "values": {
-            "kg": "70",
-            "wake": "07:00"
-          }
-        },
-        {
-          "label": "80kg 06:30",
-          "values": {
-            "kg": "80",
-            "wake": "06:30"
-          }
-        },
-        {
-          "label": "55kg 08:00",
-          "values": {
-            "kg": "55",
-            "wake": "08:00"
-          }
-        }
-      ]
-    },
     "protein": {
       "toolset": "health",
       "fields": [
@@ -2379,13 +2320,13 @@
       "fields": [
         {
           "id": "kg",
-          "type": "number",
+          "type": "stepper",
           "label": "体重（kg）",
           "default": "70",
           "min": 20,
           "max": 250,
-          "step": 0.1,
-          "placeholder": "例如 70"
+          "step": 1,
+          "placeholder": "20–250"
         },
         {
           "id": "wake",
