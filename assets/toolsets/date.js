@@ -3831,10 +3831,12 @@ function dateWorkdayList(s){
 }
 function dateZoneGrid(s){
   const t=String(s).trim();
-  if(!t)return '格式：2026-11-15 10:00 或秒级时间戳';
+  if(!t)return '请输入日期与时间（如 2026-11-15 10:00）';
   const isTs=/^\d+$/.test(t);
+  if(!isTs&&t.split(/\s+/).length<2)return '请输入日期与时间（如 2026-11-15 10:00）';
+  if(!isTs&&!/^\d{4}-\d{1,2}-\d{1,2}\s+\d{1,2}:\d{2}$/.test(t))return '参数无效：日期时间格式（如 2026-11-15 10:00）';
   const d=isTs?new Date(Number(t)*(t.length>=13?1:1000)):new Date(t.replace(' ','T'));
-  if(isNaN(d))return '(无法解析)';
+  if(isNaN(d))return '参数无效：无法解析';
   const zones=[['UTC',0],['北京',8],['东京',9],['伦敦',0],['纽约',-5],['洛杉矶',-8]];
   const rows=zones.map(([n,off])=>{
     const x=new Date(d.getTime()+off*3600000);

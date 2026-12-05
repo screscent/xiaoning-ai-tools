@@ -8602,6 +8602,39 @@
           "values": { "start": "2026-12-28", "end": "2027-01-03" }
         }
       ]
+    },
+    "zones": {
+      "toolset": "date",
+      "fields": [
+        { "id": "date", "type": "date", "label": "日期", "default": "2026-11-15" },
+        { "id": "time", "type": "time", "label": "时间", "default": "10:00" }
+      ],
+      "compose": "{date} {time}",
+      "example": "2026-11-15 10:00",
+      "submitLabel": "查询",
+      "hint": "填写日期与时间，点击查询多时区对照结果。",
+      "empty": "填写日期与时间后点击「查询」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "2026-11-15 10:00 示例",
+          "values": { "date": "2026-11-15", "time": "10:00" }
+        },
+        {
+          "label": "2026-01-01 00:00 年初",
+          "values": { "date": "2026-01-01", "time": "00:00" }
+        },
+        {
+          "label": "2026-12-31 23:59 年末",
+          "values": { "date": "2026-12-31", "time": "23:59" }
+        },
+        {
+          "label": "2026-06-15 12:00 年中",
+          "values": { "date": "2026-06-15", "time": "12:00" }
+        }
+      ]
     }
   }
 }
