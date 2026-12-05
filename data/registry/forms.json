@@ -1574,6 +1574,83 @@
           }
         }
       ]
+    },
+    "waist": {
+      "toolset": "health",
+      "fields": [
+        {
+          "id": "w",
+          "type": "number",
+          "label": "腰围（cm）",
+          "default": "80",
+          "min": 40,
+          "max": 200,
+          "step": 1,
+          "placeholder": "例如 80"
+        },
+        {
+          "id": "h",
+          "type": "number",
+          "label": "身高（cm）",
+          "default": "175",
+          "min": 100,
+          "max": 250,
+          "step": 1,
+          "placeholder": "例如 175"
+        },
+        {
+          "id": "hip",
+          "type": "number",
+          "label": "臀围（cm，可选）",
+          "default": "",
+          "min": 40,
+          "max": 200,
+          "step": 1,
+          "placeholder": "可选，填了才算腰臀比"
+        }
+      ],
+      "compose": "{w},{h},{hip}",
+      "example": "80,175",
+      "submitLabel": "计算",
+      "hint": "填写腰围与身高，臀围可选；腰高比 ≥0.5 需关注，≥0.6 风险显著。",
+      "empty": "填写腰围与身高后点击「计算」；臀围可选，用于额外计算腰臀比",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "腰80 高175",
+          "values": {
+            "w": "80",
+            "h": "175",
+            "hip": ""
+          }
+        },
+        {
+          "label": "腰92 高170",
+          "values": {
+            "w": "92",
+            "h": "170",
+            "hip": ""
+          }
+        },
+        {
+          "label": "腰102 高170",
+          "values": {
+            "w": "102",
+            "h": "170",
+            "hip": ""
+          }
+        },
+        {
+          "label": "含臀围 95",
+          "values": {
+            "w": "80",
+            "h": "175",
+            "hip": "95"
+          }
+        }
+      ]
     }
   }
 }

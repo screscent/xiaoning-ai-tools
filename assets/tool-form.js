@@ -9,7 +9,7 @@
   function compose(tpl, values) {
     return String(tpl || "").replace(/\{(\w+)\}/g, function (_, k) {
       return values[k] == null ? "" : String(values[k]);
-    }).replace(/\s+/g, " ").trim();
+    }).replace(/,\s*$/, "").replace(/\s+/g, " ").trim();
   }
   function isBad(text) {
     return /^(格式[:：]|未收录|\(参数无效\)|参数无效|失败[:：]|请输入)/.test(String(text || "").trim());
