@@ -6427,6 +6427,79 @@
           }
         }
       ]
+    },
+    "fuel": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值",
+          "default": "8",
+          "min": 0,
+          "max": 1000000000000,
+          "step": 0.1,
+          "placeholder": "例如 8"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "单位",
+          "default": "l/100km",
+          "options": [
+            {
+              "value": "l/100km",
+              "label": "L/100km（升每百公里）"
+            },
+            {
+              "value": "mpg",
+              "label": "mpg（英里每加仑，美制）"
+            },
+            {
+              "value": "km/l",
+              "label": "km/L（公里每升）"
+            }
+          ]
+        }
+      ],
+      "compose": "{value} {unit}",
+      "example": "8 l/100km",
+      "submitLabel": "计算",
+      "hint": "选择油耗单位并填写数值，点击计算油耗单位的互转结果。",
+      "empty": "选择单位并填写数值后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "8 L/100km",
+          "values": {
+            "value": "8",
+            "unit": "l/100km"
+          }
+        },
+        {
+          "label": "30 mpg",
+          "values": {
+            "value": "30",
+            "unit": "mpg"
+          }
+        },
+        {
+          "label": "10 km/L",
+          "values": {
+            "value": "10",
+            "unit": "km/l"
+          }
+        },
+        {
+          "label": "6 L/100km",
+          "values": {
+            "value": "6",
+            "unit": "l/100km"
+          }
+        }
+      ]
     }
   }
 }

@@ -833,7 +833,8 @@ function fuelConv(s){
   const m=String(s).trim().match(/^([\d.]+)\s*(l\/100km|l100|mpg|km\/l|kmpl)?$/i);
   if(!m)return '格式：8 l/100km（支持 l/100km、mpg、km/l）';
   const v=+m[1],u=(m[2]||'l/100km').toLowerCase();
-  if(!(v>0))return '数值需大于 0';
+  if(!(v>0))return '参数无效：数值需大于 0';
+  if(v>1e12)return '参数无效：数值不能超过 1e12';
   const l100=u==='mpg'?235.214583/v:(u==='km/l'||u==='kmpl'?100/v:v);
   return m[1]+' '+u+' =\n  L/100km '+l100.toFixed(2)+'\n  mpg(US) '+(235.214583/l100).toFixed(2)+
     '\n  km/L '+(100/l100).toFixed(2)+'\n  mi/gal(UK) '+(282.481/l100).toFixed(2);
