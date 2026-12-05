@@ -3341,6 +3341,69 @@
           }
         }
       ]
+    },
+    "emwater": {
+      "toolset": "life",
+      "fields": [
+        {
+          "id": "p",
+          "type": "number",
+          "label": "人数",
+          "default": "3",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "placeholder": "例如 3"
+        },
+        {
+          "id": "d",
+          "type": "number",
+          "label": "应急天数",
+          "default": "3",
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "placeholder": "例如 3"
+        }
+      ],
+      "compose": "{p},{d}",
+      "example": "3,3",
+      "submitLabel": "计算",
+      "hint": "填写人数与应急天数，点击计算得到饮用/卫生/合计水量（按 3L+2L 每人每天）。",
+      "empty": "填写人数与天数后点击「计算」",
+      "result": {
+        "primaryIndex": 4
+      },
+      "presets": [
+        {
+          "label": "3人3天",
+          "values": {
+            "p": "3",
+            "d": "3"
+          }
+        },
+        {
+          "label": "2人1天",
+          "values": {
+            "p": "2",
+            "d": "1"
+          }
+        },
+        {
+          "label": "4人7天",
+          "values": {
+            "p": "4",
+            "d": "7"
+          }
+        },
+        {
+          "label": "6人3天",
+          "values": {
+            "p": "6",
+            "d": "3"
+          }
+        }
+      ]
     }
   }
 }
