@@ -9,19 +9,44 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/finance/index.html">财务与职场</a> / <a href="../../tools/finance/index.html">贷款与理财计算</a> / 提前还款省息（缩短期限）</div>
-<h1>提前还款省息（缩短期限）</h1><p class="lead">剩余本金、利率、期数、提前还款额 → 月供不变的新期限与省息</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">财务与职场 · 贷款与理财计算</div>
+  <h1>提前还款省息（缩短期限）</h1>
+  <p class="lead">剩余本金、利率、期数、提前还款额 → 月供不变的新期限与省息</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="prepayterm">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写剩余本金、年利率、剩余期数与提前还款额，点击计算月供不变时提前还款可节省的利息。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">计算</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">填写剩余本金、年利率、剩余期数与提前还款额后点击「计算」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/finance/pmt.html">等额本息月供</a><a class="chip" href="../../tools/finance/principal.html">等额本金月供</a><a class="chip" href="../../tools/finance/compound.html">复利终值</a><a class="chip" href="../../tools/finance/sip.html">定投终值</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：1000000,4.2,240,200000,keepTerm。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "prepayterm"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "P", "type": "number", "label": "剩余本金（元）", "default": "1000000", "min": 1000, "max": 100000000, "step": 10000, "placeholder": "例如 1000000"}, {"id": "rate", "type": "number", "label": "年利率（%）", "default": "4.2", "min": 0, "max": 10, "step": 0.1, "placeholder": "例如 4.2"}, {"id": "n", "type": "number", "label": "剩余月数", "default": "240", "min": 1, "max": 600, "step": 1, "placeholder": "例如 240"}, {"id": "extra", "type": "number", "label": "提前还款额（元）", "default": "200000", "min": 1000, "max": 100000000, "step": 10000, "placeholder": "例如 200000"}], "compose": "{P},{rate},{n},{extra},keepTerm", "example": "1000000,4.2,240,200000,keepTerm", "submitLabel": "计算", "hint": "填写剩余本金、年利率、剩余期数与提前还款额，点击计算月供不变时提前还款可节省的利息。", "empty": "填写剩余本金、年利率、剩余期数与提前还款额后点击「计算」", "result": {"primaryMatch": "节省利息"}, "presets": [{"label": "100万 4.2% 240期还20万", "values": {"P": "1000000", "rate": "4.2", "n": "240", "extra": "200000"}}, {"label": "50万 3.8% 120期还10万", "values": {"P": "500000", "rate": "3.8", "n": "120", "extra": "100000"}}, {"label": "60万 4% 96期还5万", "values": {"P": "600000", "rate": "4", "n": "96", "extra": "50000"}}, {"label": "80万 3.5% 180期还20万", "values": {"P": "800000", "rate": "3.5", "n": "180", "extra": "200000"}}], "key": "prepayterm"};</script>
 <script src="../../assets/toolsets/finance.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

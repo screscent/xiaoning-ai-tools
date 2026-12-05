@@ -1507,8 +1507,10 @@ function prepaySave(s){
   const M=monthlyPay(P,annual,n);if(!M)return '参数无效：本金与月数需大于 0';
   const newP=Math.max(0,P-extra);
   if(mode==='keepTerm'){
-    const r=annual/100/12;const t=1-r*newP/M;
-    if(t<=0||r===0)return '该还款额已可一次性结清';
+    const r=annual/100/12;
+    if(r===0)return '新月供 '+M.toFixed(2)+'（不变）\n新剩余期限 '+Math.ceil(newP/M)+' 期（原 '+n+'）\n节省利息 0.00';
+    const t=1-r*newP/M;
+    if(t<=0)return '该还款额已可一次性结清';
     const n2=Math.ceil(-Math.log(t)/Math.log(1+r));
     const saved=M*n-(extra+M*n2);
     return '新月供 '+M.toFixed(2)+'（不变）\n新剩余期限 '+n2+' 期（原 '+n+'）\n节省利息 '+saved.toFixed(2)
