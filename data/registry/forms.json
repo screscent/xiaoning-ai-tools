@@ -10749,6 +10749,66 @@
           }
         }
       ]
+    },
+    "text::join": {
+      "toolset": "text",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "sep",
+          "type": "text",
+          "label": "分隔符",
+          "default": ",",
+          "placeholder": "例如 , 或 空格 或  |  "
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "文本（每行一条）",
+          "default": "苹果\n香蕉\n橙子",
+          "placeholder": "粘贴多行文本，合并成一行"
+        }
+      ],
+      "compose": "{sep}\n{text}",
+      "example": ",\n苹果\n香蕉\n橙子",
+      "submitLabel": "合并",
+      "hint": "填写分隔符并粘贴多行文本，点击「合并」，文本多行合并结果即时展示。",
+      "empty": "填写分隔符并粘贴文本后点击「合并」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "逗号",
+          "values": {
+            "sep": ",",
+            "text": "苹果\n香蕉\n橙子"
+          }
+        },
+        {
+          "label": "空格",
+          "values": {
+            "sep": " ",
+            "text": "a\nb\nc"
+          }
+        },
+        {
+          "label": "竖线",
+          "values": {
+            "sep": " | ",
+            "text": "前端\n后端\nAI"
+          }
+        },
+        {
+          "label": "过滤空行",
+          "values": {
+            "sep": ",",
+            "text": "a\n\nb"
+          }
+        }
+      ]
     }
   }
 }
