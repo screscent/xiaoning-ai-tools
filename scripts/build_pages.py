@@ -14,6 +14,14 @@ REG = os.path.join(HERE, "data", "registry")
 FORM_SCHEMAS = {}
 
 
+def js_json(obj):
+    """JSON for embedding inside <script>: escape </ and line separators."""
+    return (json.dumps(obj, ensure_ascii=False)
+            .replace("</", "<\\/")
+            .replace("\u2028", "\\u2028")
+            .replace("\u2029", "\\u2029"))
+
+
 def load_forms():
     p = os.path.join(REG, "forms.json")
     if not os.path.exists(p):
@@ -235,7 +243,7 @@ def build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html, schema_
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={json.dumps({'key': tool['id']}, ensure_ascii=False)};</script>
-<script>window.TOOL_FORM={json.dumps(cfg, ensure_ascii=False)};</script>
+<script>window.TOOL_FORM={js_json(cfg)};</script>
 <script src="{rel}assets/toolsets/{toolset['id']}.js"></script>
 <script src="{rel}assets/tool-runtime.js"></script>
 <script src="{rel}assets/tool-form.js"></script>
