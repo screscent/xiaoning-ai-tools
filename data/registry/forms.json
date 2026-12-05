@@ -3404,6 +3404,83 @@
           }
         }
       ]
+    },
+    "fridge": {
+      "toolset": "life",
+      "fields": [
+        {
+          "id": "L",
+          "type": "number",
+          "label": "长（cm）",
+          "default": "50",
+          "min": 10,
+          "max": 200,
+          "step": 1,
+          "placeholder": "例如 50"
+        },
+        {
+          "id": "W",
+          "type": "number",
+          "label": "宽（cm）",
+          "default": "50",
+          "min": 10,
+          "max": 200,
+          "step": 1,
+          "placeholder": "例如 50"
+        },
+        {
+          "id": "H",
+          "type": "number",
+          "label": "高（cm）",
+          "default": "100",
+          "min": 10,
+          "max": 200,
+          "step": 1,
+          "placeholder": "例如 100"
+        }
+      ],
+      "compose": "{L},{W},{H}",
+      "example": "50,50,100",
+      "submitLabel": "计算",
+      "hint": "填写冰箱内胆长宽高，点击计算得到容积、可用空间（80%）与收纳份数（每份 10L）。",
+      "empty": "填写内胆长宽高后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "小冰箱 40×40×80",
+          "values": {
+            "L": "40",
+            "W": "40",
+            "H": "80"
+          }
+        },
+        {
+          "label": "双门 50×50×100",
+          "values": {
+            "L": "50",
+            "W": "50",
+            "H": "100"
+          }
+        },
+        {
+          "label": "十字门 60×60×120",
+          "values": {
+            "L": "60",
+            "W": "60",
+            "H": "120"
+          }
+        },
+        {
+          "label": "大容量 70×65×140",
+          "values": {
+            "L": "70",
+            "W": "65",
+            "H": "140"
+          }
+        }
+      ]
     }
   }
 }
