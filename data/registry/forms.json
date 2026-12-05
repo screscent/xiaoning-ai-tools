@@ -6107,6 +6107,83 @@
           }
         }
       ]
+    },
+    "angle": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值",
+          "default": "180",
+          "min": -100000,
+          "max": 100000,
+          "step": 0.1,
+          "placeholder": "例如 180 或 -90"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "单位",
+          "default": "deg",
+          "options": [
+            {
+              "value": "deg",
+              "label": "度（deg）"
+            },
+            {
+              "value": "rad",
+              "label": "弧度（rad）"
+            },
+            {
+              "value": "grad",
+              "label": "百分度（grad）"
+            },
+            {
+              "value": "turn",
+              "label": "圈（turn）"
+            }
+          ]
+        }
+      ],
+      "compose": "{value} {unit}",
+      "example": "180 deg",
+      "submitLabel": "计算",
+      "hint": "选择角度单位并填写数值，点击计算角度单位的互转结果。",
+      "empty": "选择单位并填写数值后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "180 度",
+          "values": {
+            "value": "180",
+            "unit": "deg"
+          }
+        },
+        {
+          "label": "90 度",
+          "values": {
+            "value": "90",
+            "unit": "deg"
+          }
+        },
+        {
+          "label": "1 弧度",
+          "values": {
+            "value": "1",
+            "unit": "rad"
+          }
+        },
+        {
+          "label": "360 度",
+          "values": {
+            "value": "360",
+            "unit": "deg"
+          }
+        }
+      ]
     }
   }
 }

@@ -795,6 +795,7 @@ function angleConv(s){
   const m=String(s).trim().match(/^(-?[\d.]+)\s*(deg|度|rad|弧度|grad|百分度|turn|圈)?$/i);
   if(!m)return '格式：180 deg（支持 deg/度、rad/弧度、grad、turn/圈）';
   const u=(m[2]||'deg').toLowerCase(),v=+m[1];
+  if(!(v>=-100000&&v<=100000))return '参数无效：数值需在 -100000~100000';
   const rad={'deg':Math.PI/180,'度':Math.PI/180,rad:1,'弧度':1,grad:Math.PI/200,'百分度':Math.PI/200,turn:Math.PI*2,'圈':Math.PI*2}[u];
   const r=v*rad;
   return m[1]+' '+u+' =\n  '+(r*180/Math.PI).toFixed(4)+' 度\n  '+r.toFixed(6)+' rad\n  '+(r*200/Math.PI).toFixed(4)+' grad\n  '+(r/(Math.PI*2)).toFixed(6)+' 圈';
