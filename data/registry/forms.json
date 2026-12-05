@@ -12537,6 +12537,52 @@
           }
         }
       ]
+    },
+    "gmean": {
+      "toolset": "num",
+      "fields": [
+        {
+          "id": "nums",
+          "type": "text",
+          "label": "正数（逗号或空格分隔）",
+          "default": "1,4,9,16",
+          "placeholder": "例如 1,4,9,16 或 2 8"
+        }
+      ],
+      "compose": "{nums}",
+      "example": "1,4,9,16",
+      "submitLabel": "计算",
+      "hint": "输入一组正数（逗号或空格分隔），点击「计算」得到几何平均计算结果。",
+      "empty": "输入一组正数后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "四项",
+          "values": {
+            "nums": "1,4,9,16"
+          }
+        },
+        {
+          "label": "两项",
+          "values": {
+            "nums": "2,8"
+          }
+        },
+        {
+          "label": "重复数",
+          "values": {
+            "nums": "3,3,3"
+          }
+        },
+        {
+          "label": "含 0",
+          "values": {
+            "nums": "0,5"
+          }
+        }
+      ]
     }
   }
 }
