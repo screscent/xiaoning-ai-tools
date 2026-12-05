@@ -3191,6 +3191,79 @@
           }
         }
       ]
+    },
+    "wash": {
+      "toolset": "life",
+      "fields": [
+        {
+          "id": "kg",
+          "type": "number",
+          "label": "衣物重量（kg）",
+          "default": "5",
+          "min": 1,
+          "max": 20,
+          "step": 0.5,
+          "placeholder": "例如 5"
+        },
+        {
+          "id": "d",
+          "type": "segment",
+          "label": "脏污程度",
+          "default": "2",
+          "options": [
+            {
+              "value": "1",
+              "label": "轻度"
+            },
+            {
+              "value": "2",
+              "label": "中度"
+            },
+            {
+              "value": "3",
+              "label": "重度"
+            }
+          ]
+        }
+      ],
+      "compose": "{kg},{d}",
+      "example": "5,2",
+      "submitLabel": "计算",
+      "hint": "填写衣物重量并选择脏污程度，点击计算得到用水量与洗涤剂用量。",
+      "empty": "填写衣物重量与脏污程度后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "5kg 中度",
+          "values": {
+            "kg": "5",
+            "d": "2"
+          }
+        },
+        {
+          "label": "3kg 轻度",
+          "values": {
+            "kg": "3",
+            "d": "1"
+          }
+        },
+        {
+          "label": "10kg 中度",
+          "values": {
+            "kg": "10",
+            "d": "2"
+          }
+        },
+        {
+          "label": "8kg 重度",
+          "values": {
+            "kg": "8",
+            "d": "3"
+          }
+        }
+      ]
     }
   }
 }
