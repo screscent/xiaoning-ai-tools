@@ -3660,7 +3660,7 @@ function zodiacInfo(s){
   const animals=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
   if(m){
     const y=+m[1],mo=+m[2],d=+m[3];
-    if(mo<1||mo>12||d<1||d>31)return '日期无效';
+    if(mo<1||mo>12||d<1||d>31)return '参数无效：日期无效';
     let sign='摩羯座';
     for(const [mm,dd,name] of ZODIAC_SIGNS){if(mo>mm||(mo===mm&&d>=dd))sign=name}
     return m[0]+' → '+sign+'｜生肖 '+animals[((y-4)%12+12)%12];
