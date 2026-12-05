@@ -165,8 +165,8 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
   .form-field input,.form-field select{height:48px}
   .form-actions{gap:8px}
   .form-actions button{flex:1 1 auto}
-  .segment{width:100%}
-  .segment-btn{flex:1}
+  .segment{width:100%;height:auto;min-height:48px;padding:3px}
+  .segment-btn{flex:1;min-height:44px;padding:0 8px}
   .step-btn{height:48px}
   .result-primary{font-size:18px}
   .advanced-input textarea{width:calc(100% - 32px)}
