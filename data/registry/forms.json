@@ -490,6 +490,120 @@
           }
         }
       ]
+    },
+    "tdee": {
+      "toolset": "health",
+      "fields": [
+        {
+          "id": "sex",
+          "type": "segment",
+          "label": "性别",
+          "default": "m",
+          "options": [
+            {
+              "value": "m",
+              "label": "男"
+            },
+            {
+              "value": "f",
+              "label": "女"
+            }
+          ]
+        },
+        {
+          "id": "w",
+          "type": "stepper",
+          "label": "体重（kg）",
+          "default": "70",
+          "min": 20,
+          "max": 250,
+          "step": 1,
+          "placeholder": "20–250"
+        },
+        {
+          "id": "h",
+          "type": "stepper",
+          "label": "身高（cm）",
+          "default": "175",
+          "min": 100,
+          "max": 250,
+          "step": 1,
+          "placeholder": "100–250"
+        },
+        {
+          "id": "age",
+          "type": "number",
+          "label": "年龄（岁）",
+          "default": "30",
+          "min": 10,
+          "max": 120,
+          "step": 1,
+          "placeholder": "例如 30"
+        },
+        {
+          "id": "act",
+          "type": "select",
+          "label": "活动强度",
+          "default": "1.2",
+          "options": [
+            { "value": "1.2", "label": "久坐（很少运动）" },
+            { "value": "1.375", "label": "轻度（每周 1-3 次）" },
+            { "value": "1.55", "label": "中度（每周 3-5 次）" },
+            { "value": "1.725", "label": "活跃（每周 6-7 次）" },
+            { "value": "1.9", "label": "非常活跃（体力工作/每日训练）" }
+          ]
+        }
+      ],
+      "compose": "{sex},{w},{h},{age},{act}",
+      "example": "m,70,175,30,1.2",
+      "submitLabel": "计算",
+      "hint": "选择性别与活动强度，填写体重/身高/年龄，点击计算得到每日总消耗与减脂/增肌参考。",
+      "empty": "选择性别与活动强度后点击「计算」查看 TDEE",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "男 70/175/30 久坐",
+          "values": {
+            "sex": "m",
+            "w": "70",
+            "h": "175",
+            "age": "30",
+            "act": "1.2"
+          }
+        },
+        {
+          "label": "女 55/165/28 轻度",
+          "values": {
+            "sex": "f",
+            "w": "55",
+            "h": "165",
+            "age": "28",
+            "act": "1.375"
+          }
+        },
+        {
+          "label": "男 80/180/35 中度",
+          "values": {
+            "sex": "m",
+            "w": "80",
+            "h": "180",
+            "age": "35",
+            "act": "1.55"
+          }
+        },
+        {
+          "label": "女 48/160/25 活跃",
+          "values": {
+            "sex": "f",
+            "w": "48",
+            "h": "160",
+            "age": "25",
+            "act": "1.725"
+          }
+        }
+      ]
     }
   }
 }

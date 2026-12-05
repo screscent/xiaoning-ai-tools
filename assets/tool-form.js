@@ -198,11 +198,14 @@
       }
       if (f.type === "select") {
         el = document.createElement("select");
-        (f.options || []).forEach(function (o) {
-          var op = document.createElement("option");
-          op.value = o; op.textContent = o; el.appendChild(op);
+        var selOpts = (f.options || []).map(function (o) {
+          return typeof o === "string" ? { value: o, label: o } : o;
         });
-        el.value = f.default != null ? f.default : (f.options || [""])[0];
+        selOpts.forEach(function (o) {
+          var op = document.createElement("option");
+          op.value = o.value; op.textContent = o.label == null ? o.value : o.label; el.appendChild(op);
+        });
+        el.value = f.default != null ? f.default : ((selOpts[0] || { value: "" }).value);
       } else {
         el = document.createElement("input");
         el.type = f.type === "number" ? "number" : (f.type === "date" ? "date" : (f.type === "time" ? "time" : "text"));
