@@ -338,10 +338,11 @@ def build_ai_archive():
     return page_shell("AI 工具归档 · 小凝 AI 工具集", "AI 付费工具归档说明", "../", body, "ai/index.html")
 
 
-def write_redirect(path, target):
+def write_redirect(path, target, canonical=None):
+    canon = canonical or target
     html = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <link rel="icon" href="data:,">
-<meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{target}">
+<meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{canon}">
 <title>页面已迁移</title></head><body><p>页面已迁移，<a href="{target}">继续访问</a>。</p></body></html>"""
     open(path, "w", encoding="utf-8").write(html)
 
@@ -399,9 +400,9 @@ def build():
     os.makedirs(os.path.join(HERE, "ai"), exist_ok=True)
     open(os.path.join(HERE, "ai", "index.html"), "w", encoding="utf-8").write(build_ai_archive())
     os.makedirs(os.path.join(HERE, "utility"), exist_ok=True)
-    write_redirect(os.path.join(HERE, "utility", "index.html"), "/index.html")
+    write_redirect(os.path.join(HERE, "utility", "index.html"), "../index.html", SITE_BASE)
     os.makedirs(os.path.join(HERE, "agent"), exist_ok=True)
-    write_redirect(os.path.join(HERE, "agent", "index.html"), "/c/agent/index.html")
+    write_redirect(os.path.join(HERE, "agent", "index.html"), "../c/agent/index.html", SITE_BASE + "c/agent/")
     n_scrub = scrub_weavefox()
     print(f"built: {len(toolsets)} toolset pages, {len(cats)} category pages, {tool_pages} tool pages, "
           f"root portal, search {n_index}, sitemap {n_sitemap}, llms {n_llms}, scrub {n_scrub}")
