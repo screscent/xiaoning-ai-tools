@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="pet">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选择宠物类型并填写年龄，点击换算得到人类年龄与折算说明。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选择宠物类型并填写年龄，按常见经验公式换算人类年龄（个体差异大）。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -42,7 +42,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "pet"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "type", "type": "segment", "label": "宠物类型", "default": "猫", "options": [{"value": "猫", "label": "猫"}, {"value": "狗", "label": "狗"}, {"value": "大型犬", "label": "大型犬"}, {"value": "小型犬", "label": "小型犬"}]}, {"id": "y", "type": "number", "label": "年龄（岁）", "default": "3", "min": 0.1, "max": 40, "step": 0.5, "placeholder": "例如 3"}], "compose": "{type},{y}", "example": "猫,3", "submitLabel": "换算", "hint": "选择宠物类型并填写年龄，点击换算得到人类年龄与折算说明。", "empty": "选择宠物类型并填写年龄后点击「换算」", "result": {"primaryIndex": 0}, "presets": [{"label": "猫 3 岁", "values": {"type": "猫", "y": "3"}}, {"label": "狗 5 岁", "values": {"type": "狗", "y": "5"}}, {"label": "大型犬 4 岁", "values": {"type": "大型犬", "y": "4"}}, {"label": "小型犬 4 岁", "values": {"type": "小型犬", "y": "4"}}], "key": "pet"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "type", "type": "segment", "label": "宠物类型", "default": "猫", "options": [{"value": "猫", "label": "猫"}, {"value": "狗", "label": "狗"}, {"value": "大型犬", "label": "大型犬"}, {"value": "小型犬", "label": "小型犬"}]}, {"id": "y", "type": "number", "label": "年龄（岁）", "default": "3", "min": 0.1, "max": 40, "step": 0.5, "placeholder": "例如 3"}], "compose": "{type},{y}", "example": "猫,3", "submitLabel": "换算", "hint": "选择宠物类型并填写年龄，按常见经验公式换算人类年龄（个体差异大）。", "empty": "选择宠物类型并填写年龄后点击「换算」", "result": {"primaryIndex": 0}, "presets": [{"label": "猫 3 岁", "values": {"type": "猫", "y": "3"}}, {"label": "狗 5 岁", "values": {"type": "狗", "y": "5"}}, {"label": "大型犬 4 岁", "values": {"type": "大型犬", "y": "4"}}, {"label": "小型犬 4 岁", "values": {"type": "小型犬", "y": "4"}}], "key": "pet"};</script>
 <script src="../../assets/toolsets/life.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
