@@ -7557,6 +7557,61 @@
           }
         }
       ]
+    },
+    "diff": {
+      "toolset": "date",
+      "fields": [
+        {
+          "id": "start",
+          "type": "date",
+          "label": "开始日期",
+          "default": "2026-01-01"
+        },
+        {
+          "id": "end",
+          "type": "date",
+          "label": "结束日期",
+          "default": "2026-12-31"
+        }
+      ],
+      "compose": "{start},{end}",
+      "example": "2026-01-01,2026-12-31",
+      "submitLabel": "计算",
+      "hint": "选择开始与结束日期，点击计算日期相差结果。",
+      "empty": "选择开始与结束日期后点击「计算」",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "全年 365 天",
+          "values": {
+            "start": "2026-01-01",
+            "end": "2026-12-31"
+          }
+        },
+        {
+          "label": "整月 31 天",
+          "values": {
+            "start": "2026-11-01",
+            "end": "2026-12-01"
+          }
+        },
+        {
+          "label": "倒序 -30 天",
+          "values": {
+            "start": "2026-12-01",
+            "end": "2026-11-01"
+          }
+        },
+        {
+          "label": "闰年 367 天",
+          "values": {
+            "start": "2020-01-01",
+            "end": "2021-01-01"
+          }
+        }
+      ]
     }
   }
 }
