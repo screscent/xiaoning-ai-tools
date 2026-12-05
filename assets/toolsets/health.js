@@ -2515,7 +2515,7 @@ function stepsCalc(s){
   const p=String(s).split(/[\s,，]+/).map(Number);
   if(p.length<2||p.some(x=>!isFinite(x)))return '格式：步数,体重kg[,步幅cm]，如 8000,70,70';
   const [steps,kg,stride=70]=p;
-  if(!(steps>0)||!(kg>0))return '步数与体重需大于 0';
+  if(!(steps>0)||!(kg>0))return '参数无效：步数与体重需大于 0';
   const km=steps*stride/100/1000;
   const kcal=km*kg*1.036;
   return '步数 '+steps+'｜体重 '+kg+' kg｜步幅 '+stride+' cm\n距离 '+km.toFixed(2)+' km\n消耗约 '+Math.round(kcal)+
