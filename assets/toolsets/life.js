@@ -4408,11 +4408,11 @@ function volWeight(s){
   const p=String(s).split(/[\s,，]+/).map(Number);
   if(p.length<3||p.some(x=>!isFinite(x)))return '格式：长cm,宽cm,高cm[,实重kg]，如 40,30,20,3';
   const [l,w,h,real]=p;
-  if(!(l>0&&w>0&&h>0))return '长宽高需为正数';
+  if(!(l>0&&w>0&&h>0))return '参数无效：长宽高需为正数';
   const vol=l*w*h/6000;
   const bill=real!==undefined&&real>0?Math.max(vol,real):vol;
   return '尺寸 '+l+'×'+w+'×'+h+' cm\n体积重 '+vol.toFixed(2)+' kg（÷6000）\n'+
-    (real!==undefined?'实重 '+real+' kg\n计费重 '+bill.toFixed(2)+' kg（取大者）':'仅体积重')+
+    (real!==undefined?'实重 '+real+' kg\n计费重 '+bill.toFixed(2)+' kg（取大者）':'计费重 '+bill.toFixed(2)+' kg（仅体积重）')+
     '\n提示：航空/快递可能按 ÷5000 或 ÷8000，计费以承运方为准';
 }
 function coinChange(s){
