@@ -5474,8 +5474,9 @@ function unitMapScale(s){
   return '图上 '+cm+' cm；比例 1:'+scale+'\n实际 '+real+' cm\n实际距离 '+(real/100000).toFixed(3)+' km';
 }
 function unitSlope(s){
-  const a=uniNums(s); if(a.length<2)return '输入：水平距离m,爬升m（如 1000,80）';
+  const a=uniNums(s); if(a.length<2)return '请输入 水平距离m,爬升m（如 1000,80）';
   const run=a[0],rise=a[1];
+  if(!(run>=1&&run<=100000)||!(rise>=-10000&&rise<=10000))return '参数无效：水平距离需在 1~100000 m，爬升需在 -10000~10000 m';
   return '水平 '+run+' m；爬升 '+rise+' m\n坡度 '+(rise/run*100).toFixed(2)+' %\n角度 '+(Math.atan2(rise,run)*180/Math.PI).toFixed(2)+'°\n（坡度=爬升÷水平）';
 }
 const GEN={ len:unitLen,mass:unitMass,temp:tempConv,area:unitArea,data:unitData,speed:unitSpeed,volume:unitVolume,shoe:unitShoe,pressure:pressureCalc,energy:energyCalc,power:powerCalc,angle:angleConv,force:forceConv,rate:rateConv,time:timeConv,fuel:fuelConv,freq:freqConv,paper:paperSize,radiation:radiationConv,lux:illuminanceConv,coord:unitCoord,ppi:unitPPI,aperture:unitAperture,dbadd:unitDbAdd,altitude:unitAltitude,wind:unitWind,timecode:unitTimecode,paperweight:unitPaperWeight,mapscale:unitMapScale,slope:unitSlope };
