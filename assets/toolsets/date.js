@@ -3799,16 +3799,19 @@ function durationFmt(s){
 function dateMonthDiff(s){
   const p=String(s).split(/[,，]/).map(x=>x.trim());
   if(p.length<2)return '格式：2024-01-15,2026-03-20';
+  if(p.slice(0,2).some(x=>!x))return '请输入两个日期（如 2024-01-15,2026-03-20）';
   const a=new Date(p[0]+'T00:00:00Z'), b=new Date(p[1]+'T00:00:00Z');
-  if(isNaN(a)||isNaN(b))return '(日期无效)';
+  if(isNaN(a)||isNaN(b))return '参数无效：日期无效';
   const sign=b<a?-1:1;
   const x=sign<0?b:a, y=sign<0?a:b;
   let months=(y.getUTCFullYear()-x.getUTCFullYear())*12+(y.getUTCMonth()-x.getUTCMonth());
   if(y.getUTCDate()<x.getUTCDate())months--;
-  const anchor=new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+months,x.getUTCDate()));
+  const ty=x.getUTCFullYear(), tm=x.getUTCMonth()+months;
+  const lastDay=new Date(Date.UTC(ty,tm+1,0)).getUTCDate();
+  const anchor=new Date(Date.UTC(ty,tm,Math.min(x.getUTCDate(),lastDay)));
   const days=Math.round((y-anchor)/86400000);
-  return p[0]+' → '+p[1]+'\n相差 '+(sign<0?'-':'')+months+' 个月 '+days+' 天（合计 '+
-    Math.round(Math.abs(y-a)/86400000)+' 天）';
+  return '相差 '+(sign<0?'-':'')+months+' 个月 '+days+' 天（合计 '+
+    Math.round((y-x)/86400000)+' 天）\n'+p[0]+' → '+p[1];
 }
 function dateWorkdayList(s){
   const p=String(s).split(/[,，]/).map(x=>x.trim());
