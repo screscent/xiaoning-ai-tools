@@ -7260,7 +7260,7 @@ function float16(s){
     return 'float16 位模式 0x'+h.toString(16).toUpperCase().padStart(4,'0')+'\n二进制 '+h.toString(2).padStart(16,'0')+'\n十进制 '+v;
   }
   const h=parseInt(String(p[1]).replace(/^0x/i,''),16);
-  if(!(h>=0&&h<=0xffff))return '输入 0x0000~0xFFFF 的半精度位模式';
+  if(!(h>=0&&h<=0xffff))return '参数无效：位模式需 0x0000~0xFFFF';
   return '半精度 0x'+h.toString(16).toUpperCase().padStart(4,'0')+'\n十进制 '+f16ToF32(h)+'\n符号 '+(h>>>15)+'｜指数 '+((h>>10)&0x1f)+'｜尾数 '+(h&0x3ff);
 }
 const DS_UNITS={bit:1,B:8,KB:8e3,MB:8e6,GB:8e9,TB:8e12,KiB:8192,MiB:8192*1024,GiB:8192*1024*1024,TiB:8192*1024*1024*1024};

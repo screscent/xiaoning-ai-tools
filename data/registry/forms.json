@@ -12660,6 +12660,54 @@
         }
       ]
     },
+    "float16": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "mode",
+          "type": "select",
+          "label": "模式",
+          "default": "enc",
+          "options": [
+            { "value": "enc", "label": "编码：十进制 → 位模式" },
+            { "value": "dec", "label": "解码：0x 位模式 → 十进制" }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "label": "数值 / 半精度位模式",
+          "default": "1.5",
+          "placeholder": "例如 1.5 / 65504 / 0x3E00"
+        }
+      ],
+      "compose": "{mode} {value}",
+      "example": "enc 1.5",
+      "submitLabel": "换算",
+      "hint": "选择编码/解码，输入十进制数或 0x 位模式，点击「换算」查看半精度浮点结果。",
+      "empty": "输入数值或位模式后点击「换算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "1.5",
+          "values": { "mode": "enc", "value": "1.5" }
+        },
+        {
+          "label": "最大值",
+          "values": { "mode": "enc", "value": "65504" }
+        },
+        {
+          "label": "0.1",
+          "values": { "mode": "enc", "value": "0.1" }
+        },
+        {
+          "label": "解码 0x3E00",
+          "values": { "mode": "dec", "value": "0x3E00" }
+        }
+      ]
+    },
     "endian": {
       "toolset": "base",
       "fields": [
