@@ -8436,6 +8436,43 @@
           "values": { "date": "2026-12-31", "days": "1" }
         }
       ]
+    },
+    "cndate": {
+      "toolset": "date",
+      "fields": [
+        {
+          "id": "date",
+          "type": "date",
+          "label": "日期",
+          "default": "2026-11-14"
+        }
+      ],
+      "compose": "{date}",
+      "example": "2026-11-14",
+      "submitLabel": "查询",
+      "hint": "填写日期，点击查询中文大写日期结果。",
+      "empty": "填写日期后点击「查询」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "2026-11-14 示例",
+          "values": { "date": "2026-11-14" }
+        },
+        {
+          "label": "2026-01-01 年初",
+          "values": { "date": "2026-01-01" }
+        },
+        {
+          "label": "2026-10-10 整十",
+          "values": { "date": "2026-10-10" }
+        },
+        {
+          "label": "2026-12-31 年末",
+          "values": { "date": "2026-12-31" }
+        }
+      ]
     }
   }
 }

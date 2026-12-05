@@ -3740,7 +3740,7 @@ function cnDate(s){
   if(!m)return '格式：2026-11-14';
   const y=+m[1],mo=+m[2],d=+m[3];
   const dt=new Date(Date.UTC(y,mo-1,d));
-  if(isNaN(dt)||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d)return '日期无效';
+  if(isNaN(dt)||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d)return '参数无效：日期无效';
   const ys=[...m[1]].map(c=>CN_DIGIT[+c]).join('');
   return ys+'年'+cnDayNum(mo)+'月'+cnDayNum(d)+'日（周'+'日一二三四五六'[dt.getUTCDay()]+'）';
 }
