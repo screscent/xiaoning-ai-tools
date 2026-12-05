@@ -88,6 +88,8 @@ footer{border-top:1px solid var(--line-200);margin-top:32px;padding:18px 0 40px;
   --line-amber-strong:#f0d49a;
   --ink-amber:#7a5200;
   --teal-700:#0b7a78;
+  --segment-active-bg:var(--blue-050);
+  --segment-active-line:var(--line-blue);
   --hero-grad-soft:radial-gradient(720px 200px at -10% -60%,rgba(47,107,255,.14),transparent 62%),radial-gradient(620px 180px at 110% -50%,rgba(14,165,163,.12),transparent 60%),linear-gradient(135deg,#f7faff,#fbfcff 60%,#f5fdfc);
 }
 .tool-hero{
@@ -127,6 +129,10 @@ footer{border-top:1px solid var(--line-200);margin-top:32px;padding:18px 0 40px;
 .form-actions{margin-top:14px}
 button.ghost{background:var(--card);border:1px solid var(--line-strong);color:var(--blue-700);font-weight:600}
 button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050)}
+.segment{display:inline-flex;align-items:stretch;height:var(--field-h);padding:0 3px;border:1px solid var(--line-strong);border-radius:10px;background:var(--bg-050)}
+.segment-btn{min-height:calc(var(--field-h) - 2px);padding:0 18px;border:0;background:transparent;color:var(--ink-700);font-size:14px;font-weight:600;border-radius:8px;cursor:pointer}
+.segment-btn.active{background:var(--segment-active-bg);color:var(--blue-700);box-shadow:inset 0 0 0 1px var(--segment-active-line)}
+.segment-btn:focus{outline:2px solid var(--blue-600);outline-offset:-2px}
 .result-panel .result-card{margin-top:4px}
 .result-card{border:1px solid var(--line-200);border-radius:12px;padding:16px;background:var(--bg-050);min-height:74px}
 .result-card.is-empty{border-style:dashed;color:var(--ink-500)}
@@ -152,6 +158,8 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
   .form-field input,.form-field select{height:48px}
   .form-actions{gap:8px}
   .form-actions button{flex:1 1 auto}
+  .segment{width:100%}
+  .segment-btn{flex:1}
   .result-primary{font-size:18px}
   .advanced-input textarea{width:calc(100% - 32px)}
 }

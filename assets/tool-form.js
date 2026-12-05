@@ -101,6 +101,39 @@
       cap.textContent = f.label;
       wrap.appendChild(cap);
       var el;
+      if (f.type === "segment") {
+        var box = document.createElement("div");
+        box.className = "segment";
+        box.setAttribute("role", "radiogroup");
+        box.setAttribute("aria-label", f.label);
+        var hidden = document.createElement("input");
+        hidden.type = "hidden";
+        hidden.id = "ff_" + f.id;
+        hidden.name = f.id;
+        hidden.value = f.default != null ? f.default : (f.options || [""])[0];
+        inputs[f.id] = hidden;
+        box.appendChild(hidden);
+        (f.options || []).forEach(function (o) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "segment-btn" + (o === hidden.value ? " active" : "");
+          b.textContent = o;
+          b.setAttribute("role", "radio");
+          b.setAttribute("aria-checked", o === hidden.value ? "true" : "false");
+          b.addEventListener("click", function () {
+            hidden.value = o;
+            [].slice.call(box.querySelectorAll(".segment-btn")).forEach(function (x) {
+              x.classList.toggle("active", x === b);
+              x.setAttribute("aria-checked", x === b ? "true" : "false");
+            });
+            updatePreview();
+          });
+          box.appendChild(b);
+        });
+        wrap.appendChild(box);
+        root.appendChild(wrap);
+        return;
+      }
       if (f.type === "select") {
         el = document.createElement("select");
         (f.options || []).forEach(function (o) {

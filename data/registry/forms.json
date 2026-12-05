@@ -82,6 +82,64 @@
           }
         }
       ]
+    },
+    "oven": {
+      "fields": [
+        {
+          "id": "n",
+          "type": "number",
+          "label": "温度",
+          "default": "180",
+          "min": 0,
+          "step": 1,
+          "placeholder": "例如 180"
+        },
+        {
+          "id": "unit",
+          "type": "segment",
+          "label": "单位",
+          "default": "C",
+          "options": [
+            "C",
+            "F"
+          ]
+        }
+      ],
+      "compose": "{n}{unit}",
+      "example": "180C",
+      "submitLabel": "换算",
+      "hint": "输入温度并选择单位；换算摄氏/华氏，并给出风炉参考温度。",
+      "empty": "输入温度与单位，点击「换算」查看结果",
+      "presets": [
+        {
+          "label": "180°C",
+          "values": {
+            "n": "180",
+            "unit": "C"
+          }
+        },
+        {
+          "label": "200°C",
+          "values": {
+            "n": "200",
+            "unit": "C"
+          }
+        },
+        {
+          "label": "350°F",
+          "values": {
+            "n": "350",
+            "unit": "F"
+          }
+        },
+        {
+          "label": "160°C 风炉",
+          "values": {
+            "n": "160",
+            "unit": "C"
+          }
+        }
+      ]
     }
   }
 }

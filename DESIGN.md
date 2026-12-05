@@ -48,6 +48,8 @@
 | Component | `--teal-050` | `#ecfdfb` | 成功结果卡底 |
 | Component | `--amber-050` | `#fff8e8` | 错误结果卡底 |
 | Component | `--ink-400` | `#8b8b92` | 弱提示文本 |
+| Component | `--segment-active-bg` | `var(--blue-050)` | 分段控件选中底 |
+| Component | `--segment-active-line` | `var(--line-blue)` | 分段控件选中边 |
 
 ### 3.2 字体
 
@@ -96,6 +98,7 @@
 | 预设胶囊 | 高 40（移动 44），白底，hover 浅蓝底 | 点击即填入并计算 |
 | 结果卡 | 四态：空（虚线）/加载/成功（浅青）/错误（琥珀左边框 4） | 成功主值 20/700，明细 14/1.7 |
 | 高级输入 | `<details>` 折叠，保留 textarea + 原始运行/复制 | 不作为主输入 |
+| 分段控件 | 高 44，圆角 10，active 蓝底蓝边；`role=radiogroup` + `aria-checked` | 仅 2~4 个互斥选项使用 |
 
 ## 5. 布局与栅格
 
