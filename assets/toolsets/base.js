@@ -7183,7 +7183,7 @@ function bitInsert(s){
 function parityBit(s){
   const p=String(s).trim().split(/[\s,，]+/);
   const n=intOf(p[0]),w=Number(p[1])||8;
-  if(!Number.isInteger(n)||!(w>=1&&w<=32))return '参数：数值, 位宽(1~32)';
+  if(!Number.isInteger(n)||!(w>=1&&w<=32))return '参数无效：数值, 位宽(1~32)';
   const x=n>>>0,mask=w===32?0xffffffff:((1<<w)-1);
   const low=x&mask;
   let cnt=0;

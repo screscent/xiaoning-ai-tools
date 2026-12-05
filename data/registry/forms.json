@@ -13278,6 +13278,54 @@
         }
       ]
     },
+    "parity": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "数值（支持 0x / 0b / 0o / 十进制）",
+          "default": "5",
+          "placeholder": "例如 5 / 0x0f / 0b1010"
+        },
+        {
+          "id": "w",
+          "type": "number",
+          "label": "位宽（1~32）",
+          "default": "8",
+          "min": "1",
+          "max": "32",
+          "step": "1",
+          "placeholder": "例如 8"
+        }
+      ],
+      "compose": "{value} {w}",
+      "example": "5 8",
+      "submitLabel": "计算",
+      "hint": "输入数值与位宽（1~32），点击「计算」查看 1 的个数与奇偶校验位。",
+      "empty": "输入数值后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "5 / 8",
+          "values": { "value": "5", "w": "8" }
+        },
+        {
+          "label": "255 / 8",
+          "values": { "value": "255", "w": "8" }
+        },
+        {
+          "label": "7 / 4",
+          "values": { "value": "7", "w": "4" }
+        },
+        {
+          "label": "0 / 8",
+          "values": { "value": "0", "w": "8" }
+        }
+      ]
+    },
     "clz": {
       "toolset": "base",
       "fields": [
