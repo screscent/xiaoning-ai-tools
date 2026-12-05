@@ -13089,6 +13089,44 @@
         }
       ]
     },
+    "ipv6full": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "IPv6 地址（支持 :: 缩写）",
+          "default": "2001:db8::1",
+          "placeholder": "例如 2001:db8::1 / ::1 / :: / fe80::1"
+        }
+      ],
+      "compose": "{value}",
+      "example": "2001:db8::1",
+      "submitLabel": "计算",
+      "hint": "输入 IPv6 地址（支持 :: 缩写），点击「计算」查看 IPv6 补全结果。",
+      "empty": "输入 IPv6 后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "2001:db8::1",
+          "values": { "value": "2001:db8::1" }
+        },
+        {
+          "label": "::1",
+          "values": { "value": "::1" }
+        },
+        {
+          "label": "::",
+          "values": { "value": "::" }
+        },
+        {
+          "label": "全大写",
+          "values": { "value": "2001:DB8::FF00:42:8329" }
+        }
+      ]
+    },
     "clz": {
       "toolset": "base",
       "fields": [

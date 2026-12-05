@@ -7107,7 +7107,7 @@ function ipv6Full(s){
   const H=parts[0]?parts[0].split(':'):[],T=parts[1]?parts[1].split(':'):[];
   const fill=t.includes('::')?8-H.length-T.length:0;
   const groups=[...H,...Array(Math.max(0,fill)).fill('0'),...T];
-  if(groups.length!==8||groups.some(g=>!/^[0-9a-f]{1,4}$/.test(g)))return 'IPv6 格式无效';
+  if(groups.length!==8||groups.some(g=>!/^[0-9a-f]{1,4}$/.test(g)))return '参数无效：IPv6 格式无效';
   return '完整 '+groups.map(g=>g.padStart(4,'0')).join(':')+'\n压缩 '+t;
 }
 function crc8Hex(s){
