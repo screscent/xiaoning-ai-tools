@@ -12584,6 +12584,54 @@
         }
       ]
     },
+    "bitrev": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "n",
+          "type": "text",
+          "label": "数值（支持 0x/0b）",
+          "default": "1",
+          "placeholder": "例如 1 / 0xff / 0b1010"
+        },
+        {
+          "id": "width",
+          "type": "number",
+          "label": "位宽（1~32）",
+          "default": "8",
+          "min": 1,
+          "max": 32,
+          "step": 1,
+          "placeholder": "例如 8"
+        }
+      ],
+      "compose": "{n} {width}",
+      "example": "1 8",
+      "submitLabel": "反转",
+      "hint": "输入数值与位宽（1~32），点击「反转」查看位反转结果。",
+      "empty": "输入数值与位宽后点击「反转」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "单比特",
+          "values": { "n": "1", "width": "8" }
+        },
+        {
+          "label": "全一",
+          "values": { "n": "255", "width": "8" }
+        },
+        {
+          "label": "半字节",
+          "values": { "n": "0b1010", "width": "4" }
+        },
+        {
+          "label": "十六位",
+          "values": { "n": "0x1234", "width": "16" }
+        }
+      ]
+    },
     "bitinsert": {
       "toolset": "base",
       "fields": [

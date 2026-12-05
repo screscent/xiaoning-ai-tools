@@ -7055,7 +7055,7 @@ function clzBits(s){
 function bitReverse(s){
   const p=String(s).split(/[,，\s]+/);
   const n=intOf(p[0]),w=Number(p[1]||8);
-  if(!Number.isInteger(n)||!(w>=1&&w<=32))return '参数：数值, 位宽（1–32）';
+  if(!Number.isInteger(n)||!(w>=1&&w<=32))return '参数无效：数值, 位宽（1–32）';
   let r=0;for(let i=0;i<w;i++)r=(r<<1)|((n>>i)&1);
   return '原值 '+n+'（'+n.toString(2).padStart(w,'0')+'）\n反转 '+r+'（'+r.toString(2).padStart(w,'0')+'）\n十六进制 0x'+r.toString(16);
 }
