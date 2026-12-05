@@ -191,6 +191,69 @@
           }
         }
       ]
+    },
+    "bmi": {
+      "toolset": "health",
+      "fields": [
+        {
+          "id": "w",
+          "type": "stepper",
+          "label": "体重（kg）",
+          "default": "60",
+          "min": 20,
+          "max": 250,
+          "step": 1,
+          "placeholder": "20–250"
+        },
+        {
+          "id": "h",
+          "type": "stepper",
+          "label": "身高（cm）",
+          "default": "170",
+          "min": 100,
+          "max": 250,
+          "step": 1,
+          "placeholder": "100–250"
+        }
+      ],
+      "compose": "{w},{h}",
+      "example": "60,170",
+      "submitLabel": "计算",
+      "hint": "调整体重与身高，点击计算得到 BMI 数值与中国成人体型分级。",
+      "empty": "调整体重与身高后点击「计算」查看 BMI",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "60kg / 170cm",
+          "values": {
+            "w": "60",
+            "h": "170"
+          }
+        },
+        {
+          "label": "55kg / 160cm",
+          "values": {
+            "w": "55",
+            "h": "160"
+          }
+        },
+        {
+          "label": "70kg / 175cm",
+          "values": {
+            "w": "70",
+            "h": "175"
+          }
+        },
+        {
+          "label": "80kg / 180cm",
+          "values": {
+            "w": "80",
+            "h": "180"
+          }
+        }
+      ]
     }
   }
 }
