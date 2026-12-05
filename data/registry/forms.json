@@ -1462,6 +1462,55 @@
           }
         }
       ]
+    },
+    "ideal": {
+      "toolset": "health",
+      "fields": [
+        {
+          "id": "h",
+          "type": "stepper",
+          "label": "身高（cm）",
+          "default": "175",
+          "min": 120,
+          "max": 230,
+          "step": 1,
+          "placeholder": "120–230"
+        }
+      ],
+      "compose": "{h}",
+      "example": "175",
+      "submitLabel": "计算",
+      "hint": "调整身高，点击计算得到 Broca 理想体重与 BMI 区间对应体重。",
+      "empty": "调整身高后点击「计算」查看理想体重",
+      "result": {
+        "primaryIndex": 1
+      },
+      "presets": [
+        {
+          "label": "160 cm",
+          "values": {
+            "h": "160"
+          }
+        },
+        {
+          "label": "170 cm",
+          "values": {
+            "h": "170"
+          }
+        },
+        {
+          "label": "175 cm",
+          "values": {
+            "h": "175"
+          }
+        },
+        {
+          "label": "180 cm",
+          "values": {
+            "h": "180"
+          }
+        }
+      ]
     }
   }
 }
