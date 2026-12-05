@@ -7195,13 +7195,13 @@ function leb128(s){
   const mode=(p[0]||'enc').toLowerCase();
   if(mode==='enc'||mode==='encode'||mode==='编码'){
     let v=BigInt(p[1]||0);
-    if(v<0n)return '无符号 LEB128 不接受负数';
+    if(v<0n)return '参数无效：无符号 LEB128 不接受负数';
     const out=[];
     do{let b=Number(v&0x7fn);v>>=7n;if(v)b|=0x80;out.push(b)}while(v);
     return 'LEB128 编码 '+out.length+' 字节\n'+out.map(b=>b.toString(16).toUpperCase().padStart(2,'0')).join(' ')+'\n十进制 '+p[1];
   }
   const hex=String(p.slice(1).join('')).replace(/0x/gi,'').replace(/[^0-9a-f]/gi,'');
-  if(!hex||hex.length%2)return '解码需偶数位 HEX，如 E5 8E 26';
+  if(!hex||hex.length%2)return '请输入偶数位 HEX，如 E5 8E 26';
   let v=0n,shift=0n;
   for(let i=0;i<hex.length;i+=2){
     const b=parseInt(hex.slice(i,i+2),16);
@@ -7209,7 +7209,7 @@ function leb128(s){
     if(!(b&0x80))return 'LEB128 解码\n'+v.toString()+'\n字节 '+(i/2+1);
     shift+=7n;
   }
-  return '字节序列不完整（末字节缺少结束位）';
+  return '参数无效：字节序列不完整（末字节缺少结束位）';
 }
 function zigzag(s){
   const p=String(s).trim().split(/[\s,，]+/);

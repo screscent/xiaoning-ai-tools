@@ -13127,6 +13127,54 @@
         }
       ]
     },
+    "leb128": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "mode",
+          "type": "select",
+          "label": "模式",
+          "default": "enc",
+          "options": [
+            { "value": "enc", "label": "编码：整数 → 字节" },
+            { "value": "dec", "label": "解码：HEX 字节 → 整数" }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "label": "整数 / HEX 字节",
+          "default": "624485",
+          "placeholder": "例如 624485 / E5 8E 26"
+        }
+      ],
+      "compose": "{mode} {value}",
+      "example": "enc 624485",
+      "submitLabel": "计算",
+      "hint": "选择编码/解码，输入整数或 HEX 字节，点击「计算」查看 LEB128 变长整数结果。",
+      "empty": "输入数值或字节后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "编码 624485",
+          "values": { "mode": "enc", "value": "624485" }
+        },
+        {
+          "label": "编码 0",
+          "values": { "mode": "enc", "value": "0" }
+        },
+        {
+          "label": "编码 127",
+          "values": { "mode": "enc", "value": "127" }
+        },
+        {
+          "label": "解码 E5 8E 26",
+          "values": { "mode": "dec", "value": "E5 8E 26" }
+        }
+      ]
+    },
     "clz": {
       "toolset": "base",
       "fields": [
