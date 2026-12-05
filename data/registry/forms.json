@@ -13326,6 +13326,64 @@
         }
       ]
     },
+    "signext": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "n",
+          "type": "text",
+          "label": "数值（支持 0x / 0b / 0o / 十进制）",
+          "default": "255",
+          "placeholder": "例如 255 / 0x0f / 0b1010"
+        },
+        {
+          "id": "w",
+          "type": "number",
+          "label": "原位宽（1~32）",
+          "default": "8",
+          "min": "1",
+          "max": "32",
+          "step": "1",
+          "placeholder": "例如 8"
+        },
+        {
+          "id": "t",
+          "type": "number",
+          "label": "目标位宽（需大于原位宽）",
+          "default": "16",
+          "min": "2",
+          "max": "32",
+          "step": "1",
+          "placeholder": "例如 16"
+        }
+      ],
+      "compose": "{n} {w} {t}",
+      "example": "255 8 16",
+      "submitLabel": "计算",
+      "hint": "输入数值、原位宽与目标位宽，点击「计算」查看符号扩展结果。",
+      "empty": "输入数值后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "255/8/16",
+          "values": { "n": "255", "w": "8", "t": "16" }
+        },
+        {
+          "label": "127/8/16",
+          "values": { "n": "127", "w": "8", "t": "16" }
+        },
+        {
+          "label": "5/4/8",
+          "values": { "n": "5", "w": "4", "t": "8" }
+        },
+        {
+          "label": "0x0f/8/16",
+          "values": { "n": "0x0f", "w": "8", "t": "16" }
+        }
+      ]
+    },
     "clz": {
       "toolset": "base",
       "fields": [

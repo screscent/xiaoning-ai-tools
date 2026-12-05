@@ -7140,7 +7140,7 @@ function xorText(s){
 function signExtend(s){
   const p=String(s).trim().split(/[\s,，]+/);
   const n=intOf(p[0]),w=Number(p[1]),t=Number(p[2]);
-  if(!Number.isInteger(n)||!(w>=1&&w<=32)||!(t>w&&t<=32))return '参数：数值, 原位宽, 目标位宽（1~32）';
+  if(!Number.isInteger(n)||!(w>=1&&w<=32)||!(t>w&&t<=32))return '参数无效：数值, 原位宽, 目标位宽（1~32）';
   const signBit=(n>>>(w-1))&1;
   const maskW=w===32?0xffffffff:((1<<w)-1);
   const low=(n&maskW)>>>0;
