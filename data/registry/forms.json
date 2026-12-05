@@ -604,6 +604,75 @@
           }
         }
       ]
+    },
+    "chore": {
+      "toolset": "life",
+      "fields": [
+        {
+          "id": "start",
+          "type": "date",
+          "label": "起始日",
+          "default": "today"
+        },
+        {
+          "id": "step",
+          "type": "number",
+          "label": "间隔天数",
+          "default": "7",
+          "min": 1,
+          "max": 365,
+          "step": 1,
+          "placeholder": "例如 7"
+        },
+        {
+          "id": "n",
+          "type": "number",
+          "label": "次数",
+          "default": "5",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "placeholder": "1–20"
+        }
+      ],
+      "compose": "{start},{step},{n}",
+      "example": "2026-12-05,7,5",
+      "submitLabel": "排期",
+      "hint": "选择起始日与间隔天数，点击排期得到未来 N 次日期（含星期）。",
+      "empty": "选择起始日与间隔后点击「排期」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "每周 5 次",
+          "values": {
+            "step": "7",
+            "n": "5"
+          }
+        },
+        {
+          "label": "每两周 4 次",
+          "values": {
+            "step": "14",
+            "n": "4"
+          }
+        },
+        {
+          "label": "每月 6 次",
+          "values": {
+            "step": "30",
+            "n": "6"
+          }
+        },
+        {
+          "label": "每 3 天 8 次",
+          "values": {
+            "step": "3",
+            "n": "8"
+          }
+        }
+      ]
     }
   }
 }

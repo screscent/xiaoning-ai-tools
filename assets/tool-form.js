@@ -14,6 +14,13 @@
   function isBad(text) {
     return /^(格式[:：]|未收录|\(参数无效\)|参数无效|失败[:：]|请输入)/.test(String(text || "").trim());
   }
+  function defaultValue(f) {
+    if (f && f.default === "today") {
+      var d = new Date();
+      return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    }
+    return f && f.default != null ? f.default : "";
+  }
 
   function init(cfg) {
     if (!cfg || !cfg.fields || !cfg.fields.length) return;
@@ -209,7 +216,8 @@
       } else {
         el = document.createElement("input");
         el.type = f.type === "number" ? "number" : (f.type === "date" ? "date" : (f.type === "time" ? "time" : "text"));
-        if (f.default != null) el.value = f.default;
+        var dv = defaultValue(f);
+        if (dv !== "") el.value = dv;
         if (f.placeholder) el.placeholder = f.placeholder;
         if (f.min != null) el.min = f.min;
         if (f.max != null) el.max = f.max;
@@ -250,7 +258,7 @@
     if (reset) reset.addEventListener("click", function () {
       cfg.fields.forEach(function (f) {
         if (!inputs[f.id]) return;
-        inputs[f.id].value = f.default != null ? f.default : "";
+        inputs[f.id].value = defaultValue(f);
       });
       syncAll();
       var raw = $("in"); if (raw) { raw.dataset.userEdited = ""; }
