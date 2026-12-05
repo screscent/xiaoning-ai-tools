@@ -7083,7 +7083,7 @@ function bcdCodec(s){
 }
 function hexDump(s){
   const b=[...new TextEncoder().encode(String(s))];
-  if(!b.length)return '粘贴文本，输出 HEX 转储';
+  if(!b.length)return '请输入文本以查看 HEX 转储';
   const lines=[];
   for(let i=0;i<b.length;i+=16){
     const chunk=b.slice(i,i+16);
