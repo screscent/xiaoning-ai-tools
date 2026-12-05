@@ -12584,6 +12584,44 @@
         }
       ]
     },
+    "chmod": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "权限（八进制或 rwx 符号）",
+          "default": "755",
+          "placeholder": "例如 755 / 2755 / rwxr-xr-x"
+        }
+      ],
+      "compose": "{value}",
+      "example": "755",
+      "submitLabel": "换算",
+      "hint": "输入 3~4 位八进制或 9 位 rwx 符号，点击「换算」查看权限转换结果。",
+      "empty": "输入八进制或符号权限后点击「换算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "755",
+          "values": { "value": "755" }
+        },
+        {
+          "label": "2755 setgid",
+          "values": { "value": "2755" }
+        },
+        {
+          "label": "644",
+          "values": { "value": "644" }
+        },
+        {
+          "label": "符号输入",
+          "values": { "value": "rwxr-xr-x" }
+        }
+      ]
+    },
     "bitset": {
       "toolset": "base",
       "fields": [

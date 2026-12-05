@@ -1509,7 +1509,7 @@ function chmodCalc(s){
     return '八进制: '+t+'\n符号: '+sym+'\n所有者 '+sym.slice(0,3)+'｜组 '+sym.slice(3,6)+'｜其他 '+sym.slice(6,9)+'\n特殊位: '+sp;
   }
   const m=t.match(/^([r-][w-][x-])([r-][w-][x-])([r-][w-][x-])$/);
-  if(!m)return '输入八进制（如 755 / 2755）或符号（如 rwxr-xr-x）';
+  if(!m)return '请输入八进制（如 755 / 2755）或符号（如 rwxr-xr-x）';
   return '符号: '+t+'\n八进制: '+[m[1],m[2],m[3]].map(g=>tri(g)).join('')+'\n所有者 '+m[1]+'｜组 '+m[2]+'｜其他 '+m[3];
 }
 function endianSwap(s){
