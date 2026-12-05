@@ -2526,7 +2526,7 @@ function hrReserve(s){
   if(p.length<2||p.some(x=>!isFinite(x)))return '格式：年龄,静息心率[,最大心率]，如 30,60';
   const [age,rest,maxHR]=p;
   const max=maxHR&&maxHR>0?maxHR:(220-age);
-  if(!(rest>0)||rest>=max)return '静息心率需小于最大心率（'+max+'）';
+  if(!(rest>0)||rest>=max)return '参数无效：静息心率需小于最大心率（'+max+'）';
   const res=max-rest;
   const zone=(lo,hi)=>Math.round(rest+res*lo)+'~'+Math.round(rest+res*hi);
   return '最大心率 '+max+'｜静息 '+rest+'｜储备 '+res+'\n'+
