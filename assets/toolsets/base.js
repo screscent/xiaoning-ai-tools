@@ -7063,10 +7063,10 @@ function bcdCodec(s){
   const t=String(s).trim().toLowerCase();
   if(/^0x[0-9a-f]+$/.test(t)){
     let h=t.slice(2);if(h.length%2)h='0'+h;
-    if([...h].some(c=>!'0123456789'.includes(c)))return 'BCD 每半字节需为 0–9';
+    if([...h].some(c=>!'0123456789'.includes(c)))return '参数无效：BCD 每半字节需为 0–9';
     return 'BCD '+t+' → 十进制 '+h;
   }
-  if(!/^\d+$/.test(t))return '参数：十进制数字串（如 1234）或 BCD 十六进制（0x1234）';
+  if(!/^\d+$/.test(t))return '参数无效：十进制数字串（如 1234）或 BCD 十六进制（0x1234）';
   return '十进制 '+t+' → BCD 0x'+t;
 }
 function hexDump(s){

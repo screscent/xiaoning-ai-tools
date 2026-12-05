@@ -12584,6 +12584,52 @@
         }
       ]
     },
+    "bcd": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "数值（十进制或 0x 开头 BCD）",
+          "default": "1234",
+          "placeholder": "例如 1234 或 0x1234"
+        }
+      ],
+      "compose": "{value}",
+      "example": "1234",
+      "submitLabel": "转换",
+      "hint": "输入十进制数字或 0x 开头的 BCD 十六进制，点击「转换」查看 BCD 转换结果。",
+      "empty": "输入十进制数字或 0x 开头的 BCD 后点击「转换」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "十进制",
+          "values": {
+            "value": "1234"
+          }
+        },
+        {
+          "label": "BCD",
+          "values": {
+            "value": "0x1234"
+          }
+        },
+        {
+          "label": "前导零",
+          "values": {
+            "value": "0456"
+          }
+        },
+        {
+          "label": "非法半字节",
+          "values": {
+            "value": "0x12a4"
+          }
+        }
+      ]
+    },
     "batch": {
       "toolset": "base",
       "fields": [
