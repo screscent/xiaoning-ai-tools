@@ -13216,6 +13216,68 @@
         }
       ]
     },
+    "ops": {
+      "toolset": "base",
+      "fields": [
+        {
+          "id": "a",
+          "type": "number",
+          "label": "数值 A（32 位整数）",
+          "default": "12",
+          "step": "1",
+          "placeholder": "例如 12"
+        },
+        {
+          "id": "op",
+          "type": "select",
+          "label": "运算符",
+          "default": "&",
+          "options": [
+            { "value": "&", "label": "按位与 &" },
+            { "value": "|", "label": "按位或 |" },
+            { "value": "^", "label": "异或 ^" },
+            { "value": "<<", "label": "左移 <<" },
+            { "value": ">>", "label": "算术右移 >>" },
+            { "value": ">>>", "label": "无符号右移 >>>" },
+            { "value": "~", "label": "取反 ~（忽略 B）" }
+          ]
+        },
+        {
+          "id": "b",
+          "type": "number",
+          "label": "数值 B（取反时忽略）",
+          "default": "10",
+          "step": "1",
+          "placeholder": "例如 10"
+        }
+      ],
+      "compose": "{a} {op} {b}",
+      "example": "12 & 10",
+      "submitLabel": "计算",
+      "hint": "输入数值并选择运算符，点击「计算」查看位运算结果。",
+      "empty": "输入数值后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "按位与",
+          "values": { "a": "12", "op": "&", "b": "10" }
+        },
+        {
+          "label": "按位或",
+          "values": { "a": "12", "op": "|", "b": "10" }
+        },
+        {
+          "label": "异或",
+          "values": { "a": "12", "op": "^", "b": "10" }
+        },
+        {
+          "label": "取反",
+          "values": { "a": "5", "op": "~", "b": "0" }
+        }
+      ]
+    },
     "clz": {
       "toolset": "base",
       "fields": [
