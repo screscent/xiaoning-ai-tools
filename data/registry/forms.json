@@ -5362,6 +5362,79 @@
           }
         }
       ]
+    },
+    "temp": {
+      "toolset": "unit",
+      "fields": [
+        {
+          "id": "value",
+          "type": "number",
+          "label": "数值",
+          "default": "100",
+          "min": -100000,
+          "max": 100000,
+          "step": 0.1,
+          "placeholder": "例如 100"
+        },
+        {
+          "id": "unit",
+          "type": "select",
+          "label": "温标",
+          "default": "c",
+          "options": [
+            {
+              "value": "c",
+              "label": "摄氏度（℃）"
+            },
+            {
+              "value": "f",
+              "label": "华氏度（℉）"
+            },
+            {
+              "value": "k",
+              "label": "开尔文（K）"
+            }
+          ]
+        }
+      ],
+      "compose": "{value} {unit}",
+      "example": "100 c",
+      "submitLabel": "计算",
+      "hint": "选择温标并填写数值，点击计算温度的三种单位结果。",
+      "empty": "选择温标并填写数值后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "100 摄氏度",
+          "values": {
+            "value": "100",
+            "unit": "c"
+          }
+        },
+        {
+          "label": "212 华氏度",
+          "values": {
+            "value": "212",
+            "unit": "f"
+          }
+        },
+        {
+          "label": "300 开尔文",
+          "values": {
+            "value": "300",
+            "unit": "k"
+          }
+        },
+        {
+          "label": "0 摄氏度",
+          "values": {
+            "value": "0",
+            "unit": "c"
+          }
+        }
+      ]
     }
   }
 }
