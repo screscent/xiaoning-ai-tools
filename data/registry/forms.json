@@ -16709,6 +16709,54 @@
           }
         }
       ]
+    },
+    "keyword": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 6,
+          "label": "中文/英文段落",
+          "default": "缓存 缓存 缓存 优化 优化 性能",
+          "placeholder": "粘贴段落；词之间用空格分隔效果更清晰"
+        }
+      ],
+      "compose": "{value}",
+      "example": "缓存 缓存 缓存 优化 优化 性能",
+      "submitLabel": "计算",
+      "hint": "粘贴中文或英文段落；点击「计算」输出 Top10 关键词与词频权重。",
+      "empty": "粘贴段落文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "标准样本",
+          "values": {
+            "value": "缓存 缓存 缓存 优化 优化 性能"
+          }
+        },
+        {
+          "label": "英文样本",
+          "values": {
+            "value": "cache cache cache performance performance testing"
+          }
+        },
+        {
+          "label": "并发样本",
+          "values": {
+            "value": "并发 并发 测试 测试 测试 稳定"
+          }
+        },
+        {
+          "label": "短文本",
+          "values": {
+            "value": "报告 报告 报告"
+          }
+        }
+      ]
     }
   }
 }

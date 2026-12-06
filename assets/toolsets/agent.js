@@ -388,14 +388,14 @@ function agentMd2Html(s){
   return out.join('\n')
 }
 function agentKeywords(s){
-  const t=s.trim();if(!t)return '粘贴中文或英文段落，输出 Top10 关键词';
+  const t=s.trim();if(!t)return '请输入中文或英文段落';
   const stop=new Set(['的','了','和','是','在','我','有','就','不','人','都','一','一个','上','也','很','到','说','要','去','你','会','着','没有','看','好','自己','这','那','与','及','或','而','被','把','让','对','从','为','以','于','中','之','其','并','等','个','我们','你们','他们','以及','但是','因为','所以','如果','可以','需要','进行','通过','这个','那个','什么','怎么','如何']);
   const freq=new Map();
   for(const seg of (t.match(/[\u4e00-\u9fa5]{2,}/g)||[])){for(let i=0;i<seg.length-1;i++){const g=seg.slice(i,i+2);if(stop.has(g))continue;freq.set(g,(freq.get(g)||0)+1)}}
   const enStop=new Set(['the','and','for','with','that','this','from','are','was','were','have','has','had','not','but','you','your','can','will','would','should','there','their','they','them','then','than','into','about','over','under','more','most','some','such','only','also','been','being','when','what','which','who','how','why','all','any','each','other','our','out','use','using','used']);
   for(const w of (t.toLowerCase().match(/[a-z][a-z0-9_+-]{2,}/g)||[])){if(enStop.has(w))continue;freq.set(w,(freq.get(w)||0)+1)}
   const top=[...freq.entries()].sort((a,b)=>b[1]-a[1]).slice(0,10);
-  if(!top.length)return '未提取到关键词（文本过短或无有效词）';
+  if(!top.length)return '格式：未提取到关键词（文本过短或无有效词）';
   const max=top[0][1];
   return 'Top '+top.length+' 关键词（权重=词频/最高词频）\n'+top.map(([k,v],i)=>String(i+1).padStart(2)+'. '+k+'  ×'+v+'  权重 '+(v/max).toFixed(2)).join('\n')
 }
