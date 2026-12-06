@@ -453,7 +453,7 @@ function agentHeaders(s){
   return status+'\n\n'+req+'\n\n'+res+'\n\n'+chk;
 }
 function agentZod(s){
-  let o;try{o=JSON.parse(s)}catch(e){return '解析失败：'+e.message}
+  let o;try{o=JSON.parse(s)}catch(e){return '失败：JSON 解析失败（'+e.message+'）'}
   const zod=(v,ind)=>{
     const p='  '.repeat(ind);
     if(v===null)return 'z.null()';
