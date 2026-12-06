@@ -499,11 +499,11 @@ async function agentHmac(s){
   }catch(e){return '失败：计算失败（'+e.message+'）'}
 }
 function agentJwt(s){
-  const t=s.trim();const parts=t.split('.');if(parts.length<2)return '粘贴 JWT（header.payload.signature）';
+  const t=s.trim();const parts=t.split('.');if(parts.length<2)return '请输入 JWT（header.payload.signature）';
   const dec=(x)=>{try{return JSON.parse(decodeURIComponent(escape(atob(x.replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return null}};
   const h=dec(parts[0]),p=dec(parts[1]);
-  if(!h&&!p)return '无法解码：不是有效的 base64url JWT';
-  const out=['header: '+JSON.stringify(h,null,2),'payload: '+JSON.stringify(p,null,2)];
+  if(!h&&!p)return '失败：无法解码（不是有效的 base64url JWT）';
+  const out=['JWT 解析｜header '+Object.keys(h||{}).length+' 键｜payload '+Object.keys(p||{}).length+' 键｜签名 '+(parts[2]?'已提供':'缺失'),'header: '+JSON.stringify(h,null,2),'payload: '+JSON.stringify(p,null,2)];
   if(p&&p.exp){const d=new Date(p.exp*1000);out.push('exp: '+d.toISOString()+'（'+(d>new Date()?'未过期':'已过期')+'）')}
   if(p&&p.iat)out.push('iat: '+new Date(p.iat*1000).toISOString());
   out.push('signature: '+(parts[2]?'已提供（长度 '+parts[2].length+'）':'缺失'));
