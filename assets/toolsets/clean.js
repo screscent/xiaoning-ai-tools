@@ -691,7 +691,7 @@ function splitToLines(s){
     }
   }
   const items=String(body).split(sep).map(x=>x.trim()).filter(Boolean);
-  if(!items.length)return '输入内容，或首行写分隔符（, | 、 ; tab）';
+  if(!items.length)return '请输入内容，或首行写分隔符（, | 、 ; tab）';
   return items.join('\n')+'\n\n拆分 '+items.length+' 项（分隔符 "'+sep+'"）';
 }
 // ===== 文本清洗再补充（去行首编号 / 合并空行 / 换行统一）=====
