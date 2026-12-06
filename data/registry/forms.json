@@ -18466,6 +18466,54 @@
           }
         }
       ]
+    },
+    "clean::dedupe": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "待去重文本",
+          "default": "苹果\n香蕉\n苹果\n苹果\n香蕉",
+          "placeholder": "每行一个条目，重复行只保留首次出现"
+        }
+      ],
+      "compose": "{value}",
+      "example": "苹果\n香蕉\n苹果\n苹果\n香蕉",
+      "submitLabel": "计算",
+      "hint": "保留首次出现的行，按原顺序去重；点击「计算」。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "完全重复",
+          "values": {
+            "value": "苹果\n香蕉\n苹果\n苹果\n香蕉"
+          }
+        },
+        {
+          "label": "大小写差异",
+          "values": {
+            "value": "Apple\napple\nApple"
+          }
+        },
+        {
+          "label": "空白行重复",
+          "values": {
+            "value": "第一行\n\n第二行\n\n"
+          }
+        },
+        {
+          "label": "无重复",
+          "values": {
+            "value": "第一行\n第二行\n第三行"
+          }
+        }
+      ]
     }
   }
 }
