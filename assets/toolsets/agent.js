@@ -672,7 +672,7 @@ function agentFewShot(s){
 }
 function agentRegexExplain(s){
   const src=String(s).trim().replace(/^\/|\/[gimsuy]*$/g,'');
-  if(!src)return '输入正则表达式，如 ^\\d{3}-[a-z]+$';
+  if(!src)return '请输入正则表达式，如 ^\\d{3}-[a-z]+$';
   const map=[['^','匹配开头'],['$','匹配结尾'],['\\d','数字 0-9'],['\\w','字母/数字/下划线'],['\\s','空白字符'],['.','任意单字符（换行除外）'],['*','前一项 0 次或多次'],['+','前一项 1 次或多次'],['?','前一项 0 或 1 次'],['|','或'],['[]','字符集合']];
   const toks=[];let i=0;
   while(i<src.length){
