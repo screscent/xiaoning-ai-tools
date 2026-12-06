@@ -14247,6 +14247,46 @@
           }
         }
       ]
+    },
+    "adler": {
+      "toolset": "hash",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 4,
+          "label": "文本（按 UTF-8 编码）",
+          "default": "hello",
+          "placeholder": "粘贴或输入文本，例如 hello / 小凝"
+        }
+      ],
+      "compose": "{value}",
+      "example": "hello",
+      "submitLabel": "计算",
+      "hint": "粘贴文本，点击「计算」查看 Adler-32 校验和与十进制值。",
+      "empty": "输入文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "hello",
+          "values": { "value": "hello" }
+        },
+        {
+          "label": "abc",
+          "values": { "value": "abc" }
+        },
+        {
+          "label": "小凝",
+          "values": { "value": "小凝" }
+        },
+        {
+          "label": "Hello, World!",
+          "values": { "value": "Hello, World!" }
+        }
+      ]
     }
   }
 }
