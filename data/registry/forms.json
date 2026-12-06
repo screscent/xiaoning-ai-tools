@@ -18130,6 +18130,54 @@
           }
         }
       ]
+    },
+    "agent::taskplan": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "目标与子任务",
+          "default": "上线小凝工具箱\n补全页面\n回归测试",
+          "placeholder": "首行目标，其后每行一个子任务"
+        }
+      ],
+      "compose": "{value}",
+      "example": "上线小凝工具箱\n补全页面\n回归测试",
+      "submitLabel": "计算",
+      "hint": "首行目标，其后每行一个子任务；点击「计算」查看步骤与验收字段。",
+      "empty": "粘贴目标与子任务后点击「计算」",
+      "result": {
+        "primaryIndex": "last"
+      },
+      "presets": [
+        {
+          "label": "标准两步",
+          "values": {
+            "value": "上线小凝工具箱\n补全页面\n回归测试"
+          }
+        },
+        {
+          "label": "单步",
+          "values": {
+            "value": "修复登录页\n只走查不开发"
+          }
+        },
+        {
+          "label": "三步",
+          "values": {
+            "value": "上线小凝工具箱\n补全页面\n回归测试\n灰度发布"
+          }
+        },
+        {
+          "label": "含空行",
+          "values": {
+            "value": "上线小凝工具箱\n\n补全页面\n\n回归测试"
+          }
+        }
+      ]
     }
   }
 }
