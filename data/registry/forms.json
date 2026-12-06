@@ -18706,6 +18706,54 @@
           }
         }
       ]
+    },
+    "clean::full2half": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "待转换文本",
+          "default": "你好，世界！",
+          "placeholder": "粘贴含全角标点/字母/数字的文本"
+        }
+      ],
+      "compose": "{value}",
+      "example": "你好，世界！",
+      "submitLabel": "计算",
+      "hint": "全角标点、字母、数字转半角，全角空格转半角空格；点击「计算」。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "全角标点",
+          "values": {
+            "value": "你好，世界！"
+          }
+        },
+        {
+          "label": "全角字母数字",
+          "values": {
+            "value": "ＡＢＣ　１２３"
+          }
+        },
+        {
+          "label": "中英混排",
+          "values": {
+            "value": "Ｈｅｌｌｏ　小凝，ＡＩ工具！"
+          }
+        },
+        {
+          "label": "无全角",
+          "values": {
+            "value": "Hello, world!"
+          }
+        }
+      ]
     }
   }
 }
