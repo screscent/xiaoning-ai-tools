@@ -17471,6 +17471,54 @@
           }
         }
       ]
+    },
+    "agent::tooldesc": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "工具名与参数",
+          "default": "create_user\nname:string:用户名称 @必填\nage:number:年龄\ntags:array:标签列表",
+          "placeholder": "首行工具名；其后每行「参数:类型:说明」，行尾 @必填"
+        }
+      ],
+      "compose": "{value}",
+      "example": "create_user\nname:string:用户名称 @必填\nage:number:年龄\ntags:array:标签列表",
+      "submitLabel": "计算",
+      "hint": "按行填写工具名与参数；点击「计算」查看参数统计与 JSON Schema。",
+      "empty": "粘贴工具定义后点击「计算」",
+      "result": {
+        "primaryIndex": "last"
+      },
+      "presets": [
+        {
+          "label": "完整",
+          "values": {
+            "value": "create_user\nname:string:用户名称 @必填\nage:number:年龄\ntags:array:标签列表"
+          }
+        },
+        {
+          "label": "单参数",
+          "values": {
+            "value": "get_weather\ncity:string:城市名 @必填"
+          }
+        },
+        {
+          "label": "仅工具名",
+          "values": {
+            "value": "ping"
+          }
+        },
+        {
+          "label": "数组多必填",
+          "values": {
+            "value": "batch_translate\ntexts:array:待翻译文本 @必填\nlang:string:目标语言 @必填\nstrict:boolean:是否严格模式"
+          }
+        }
+      ]
     }
   }
 }

@@ -579,7 +579,7 @@ function agentTokenBudget(s){
 }
 function agentToolDesc(s){
   const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!lines.length)return '首行工具名，其后每行「参数:类型:说明」，可选行尾 @必填';
+  if(!lines.length)return '请输入工具名，其后每行「参数:类型:说明」，可选行尾 @必填';
   const fn=lines.shift().replace(/[^\w\-.]/g,'_');
   const props={},required=[];
   for(const ln of lines){
