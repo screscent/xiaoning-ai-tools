@@ -18322,6 +18322,54 @@
           }
         }
       ]
+    },
+    "agent::msgtrim": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 9,
+          "label": "预算与多轮对话",
+          "default": "8000\nuser:你好\nassistant:你好，我是小凝，有什么可以帮你\nuser:帮我写一份周报\nassistant:好的，请先给我本周完成的事项",
+          "placeholder": "首行预算 tokens，其后每行 角色:内容"
+        }
+      ],
+      "compose": "{value}",
+      "example": "8000\nuser:你好\nassistant:你好，我是小凝，有什么可以帮你\nuser:帮我写一份周报\nassistant:好的，请先给我本周完成的事项",
+      "submitLabel": "计算",
+      "hint": "首行写预算 tokens，其后每行「角色:内容」；点击「计算」保留最近对话。",
+      "empty": "填写预算与对话后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "标准 8000",
+          "values": {
+            "value": "8000\nuser:你好\nassistant:你好，我是小凝，有什么可以帮你\nuser:帮我写一份周报\nassistant:好的，请先给我本周完成的事项"
+          }
+        },
+        {
+          "label": "小预算 40",
+          "values": {
+            "value": "40\nuser:第一轮：帮我整理需求清单，包含目标、范围、验收标准三项\nassistant:第二轮：已整理，目标为工具页改造，范围是 agent 批次 36 页，验收是本地与公网全绿\nuser:第三轮：把上面的结论压缩成三条要点，每条不超过二十字\nassistant:第四轮：要点一体验统一，要点二留痕可续跑，要点三逐轮验收\nuser:第五轮：确认无误，可以发送"
+          }
+        },
+        {
+          "label": "超预算单条",
+          "values": {
+            "value": "20\nuser:这是一条非常长的消息，用来演示预算不足时整条被丢弃的情况，需要保证长度足够大，超过二十个 token 的预算上限，从而保留零条消息，验证边界行为是否符合预期，这一段还需要继续加长以确保估算超过预算。"
+          }
+        },
+        {
+          "label": "含 system 行",
+          "values": {
+            "value": "8000\nsystem:你是小凝，回答简洁\nuser:你好\nassistant:你好"
+          }
+        }
+      ]
     }
   }
 }

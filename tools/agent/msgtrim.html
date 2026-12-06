@@ -9,19 +9,48 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/agent/index.html">Agent 与 AI</a> / <a href="../../tools/agent/index.html">Agent 工具集（36 个工具）</a> / 对话裁剪</div>
-<h1>对话裁剪</h1><p class="lead">预算 + 多轮对话 → 保留最近</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">Agent 与 AI · Agent 工具集（36 个工具）</div>
+  <h1>对话裁剪</h1>
+  <p class="lead">预算 + 多轮对话 → 保留最近</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="agent::msgtrim">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行写预算 tokens，其后每行「角色:内容」；点击「计算」保留最近对话。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">计算</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">填写预算与对话后点击「计算」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/agent/outline.html">Markdown 标题大纲</a><a class="chip" href="../../tools/agent/md2html.html">Markdown 转 HTML</a><a class="chip" href="../../tools/agent/keyword.html">关键词提取</a><a class="chip" href="../../tools/agent/linechart.html">SVG 折线图生成</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：8000
+user:你好
+assistant:你好，我是小凝，有什么可以帮你
+user:帮我写一份周报
+assistant:好的，请先给我本周完成的事项。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "msgtrim"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 9, "label": "预算与多轮对话", "default": "8000\nuser:你好\nassistant:你好，我是小凝，有什么可以帮你\nuser:帮我写一份周报\nassistant:好的，请先给我本周完成的事项", "placeholder": "首行预算 tokens，其后每行 角色:内容"}], "compose": "{value}", "example": "8000\nuser:你好\nassistant:你好，我是小凝，有什么可以帮你\nuser:帮我写一份周报\nassistant:好的，请先给我本周完成的事项", "submitLabel": "计算", "hint": "首行写预算 tokens，其后每行「角色:内容」；点击「计算」保留最近对话。", "empty": "填写预算与对话后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "标准 8000", "values": {"value": "8000\nuser:你好\nassistant:你好，我是小凝，有什么可以帮你\nuser:帮我写一份周报\nassistant:好的，请先给我本周完成的事项"}}, {"label": "小预算 40", "values": {"value": "40\nuser:第一轮：帮我整理需求清单，包含目标、范围、验收标准三项\nassistant:第二轮：已整理，目标为工具页改造，范围是 agent 批次 36 页，验收是本地与公网全绿\nuser:第三轮：把上面的结论压缩成三条要点，每条不超过二十字\nassistant:第四轮：要点一体验统一，要点二留痕可续跑，要点三逐轮验收\nuser:第五轮：确认无误，可以发送"}}, {"label": "超预算单条", "values": {"value": "20\nuser:这是一条非常长的消息，用来演示预算不足时整条被丢弃的情况，需要保证长度足够大，超过二十个 token 的预算上限，从而保留零条消息，验证边界行为是否符合预期，这一段还需要继续加长以确保估算超过预算。"}}, {"label": "含 system 行", "values": {"value": "8000\nsystem:你是小凝，回答简洁\nuser:你好\nassistant:你好"}}], "key": "msgtrim"};</script>
 <script src="../../assets/toolsets/agent.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
