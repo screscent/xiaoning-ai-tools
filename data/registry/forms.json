@@ -16803,6 +16803,54 @@
           }
         }
       ]
+    },
+    "chart": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 6,
+          "label": "每行「标签:数值」",
+          "default": "一月:12\n二月:18\n三月:9\n四月:24",
+          "placeholder": "每行一个「标签:数值」；如 一月:12"
+        }
+      ],
+      "compose": "{value}",
+      "example": "一月:12\n二月:18\n三月:9\n四月:24",
+      "submitLabel": "计算",
+      "hint": "每行一个「标签:数值」；点击「计算」生成 SVG 柱状图与最大绝对值。",
+      "empty": "输入至少一行「标签:数值」后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "标准样本",
+          "values": {
+            "value": "一月:12\n二月:18\n三月:9\n四月:24"
+          }
+        },
+        {
+          "label": "负值",
+          "values": {
+            "value": "收入:120\n支出:-45\n结余:75"
+          }
+        },
+        {
+          "label": "单行",
+          "values": {
+            "value": "访问量:1280"
+          }
+        },
+        {
+          "label": "小数",
+          "values": {
+            "value": "毛利率:3.5\n净利率:1.2"
+          }
+        }
+      ]
     }
   }
 }

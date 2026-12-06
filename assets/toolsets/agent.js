@@ -410,7 +410,7 @@ function agentLineChart(s){
 }
 function agentSvgChart(s){
   const rows=s.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.+?)\s*[:：,，]\s*(-?\d+(?:\.\d+)?)$/);return m?{k:m[1],v:+m[2]}:null}).filter(Boolean);
-  if(!rows.length)return '每行一个「标签:数值」，如 一月:12';
+  if(!rows.length)return '格式：每行一个「标签:数值」，如 一月:12';
   const W=640,rowH=34,P=110,H=rows.length*rowH+20;const mx=Math.max(...rows.map(r=>Math.abs(r.v)))||1;
   const bars=rows.map((r,i)=>{const w=Math.max(2,Math.abs(r.v)/mx*(W-P-60));const y=10+i*rowH;const color=r.v<0?'#dc2626':'#4338ca';return '<text x="8" y="'+(y+15)+'" font-size="12" fill="#334155">'+String(r.k).slice(0,14)+'</text><rect x="'+P+'" y="'+y+'" width="'+w.toFixed(1)+'" height="18" rx="3" fill="'+color+'"/><text x="'+(P+w+6).toFixed(1)+'" y="'+(y+14)+'" font-size="12" fill="#475569">'+r.v+'</text>'}).join('');
   return '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><rect width="100%" height="100%" fill="#fff"/>'+bars+'</svg>\n\n共 '+rows.length+' 项｜最大绝对值 '+mx
