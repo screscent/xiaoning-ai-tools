@@ -17938,6 +17938,54 @@
           }
         }
       ]
+    },
+    "agent::evalset": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "输入|期望输出 行",
+          "default": "北京天气|晴\n1+1|2",
+          "placeholder": "每行「输入|期望输出」，如 1+1|2"
+        }
+      ],
+      "compose": "{value}",
+      "example": "北京天气|晴\n1+1|2",
+      "submitLabel": "计算",
+      "hint": "每行「输入|期望输出」；点击「计算」查看用例条数与 JSONL。",
+      "empty": "粘贴「输入|期望输出」行后点击「计算」",
+      "result": {
+        "primaryIndex": "last"
+      },
+      "presets": [
+        {
+          "label": "标准两条",
+          "values": {
+            "value": "北京天气|晴\n1+1|2"
+          }
+        },
+        {
+          "label": "单条",
+          "values": {
+            "value": "你好|您好"
+          }
+        },
+        {
+          "label": "含空行",
+          "values": {
+            "value": "苹果|apple\n\n香蕉|banana\n橙子|orange"
+          }
+        },
+        {
+          "label": "缺分隔",
+          "values": {
+            "value": "只有输入"
+          }
+        }
+      ]
     }
   }
 }
