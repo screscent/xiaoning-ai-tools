@@ -7680,7 +7680,15 @@
           "type": "select",
           "label": "年份",
           "default": "2026",
-          "options": ["2024", "2025", "2026", "2027", "2028", "2029", "2030"]
+          "options": [
+            "2024",
+            "2025",
+            "2026",
+            "2027",
+            "2028",
+            "2029",
+            "2030"
+          ]
         },
         {
           "id": "month",
@@ -7688,18 +7696,54 @@
           "label": "月份",
           "default": "11",
           "options": [
-            {"value": "01", "label": "1月"},
-            {"value": "02", "label": "2月"},
-            {"value": "03", "label": "3月"},
-            {"value": "04", "label": "4月"},
-            {"value": "05", "label": "5月"},
-            {"value": "06", "label": "6月"},
-            {"value": "07", "label": "7月"},
-            {"value": "08", "label": "8月"},
-            {"value": "09", "label": "9月"},
-            {"value": "10", "label": "10月"},
-            {"value": "11", "label": "11月"},
-            {"value": "12", "label": "12月"}
+            {
+              "value": "01",
+              "label": "1月"
+            },
+            {
+              "value": "02",
+              "label": "2月"
+            },
+            {
+              "value": "03",
+              "label": "3月"
+            },
+            {
+              "value": "04",
+              "label": "4月"
+            },
+            {
+              "value": "05",
+              "label": "5月"
+            },
+            {
+              "value": "06",
+              "label": "6月"
+            },
+            {
+              "value": "07",
+              "label": "7月"
+            },
+            {
+              "value": "08",
+              "label": "8月"
+            },
+            {
+              "value": "09",
+              "label": "9月"
+            },
+            {
+              "value": "10",
+              "label": "10月"
+            },
+            {
+              "value": "11",
+              "label": "11月"
+            },
+            {
+              "value": "12",
+              "label": "12月"
+            }
           ]
         }
       ],
@@ -7763,12 +7807,30 @@
           "label": "源时区",
           "default": "+08:00",
           "options": [
-            {"value": "+08:00", "label": "北京 UTC+8"},
-            {"value": "+09:00", "label": "东京 UTC+9"},
-            {"value": "+00:00", "label": "伦敦 UTC+0"},
-            {"value": "-05:00", "label": "纽约 UTC-5"},
-            {"value": "-08:00", "label": "洛杉矶 UTC-8"},
-            {"value": "+01:00", "label": "巴黎/柏林 UTC+1"}
+            {
+              "value": "+08:00",
+              "label": "北京 UTC+8"
+            },
+            {
+              "value": "+09:00",
+              "label": "东京 UTC+9"
+            },
+            {
+              "value": "+00:00",
+              "label": "伦敦 UTC+0"
+            },
+            {
+              "value": "-05:00",
+              "label": "纽约 UTC-5"
+            },
+            {
+              "value": "-08:00",
+              "label": "洛杉矶 UTC-8"
+            },
+            {
+              "value": "+01:00",
+              "label": "巴黎/柏林 UTC+1"
+            }
           ]
         },
         {
@@ -7777,12 +7839,30 @@
           "label": "目标时区",
           "default": "-05:00",
           "options": [
-            {"value": "+08:00", "label": "北京 UTC+8"},
-            {"value": "+09:00", "label": "东京 UTC+9"},
-            {"value": "+00:00", "label": "伦敦 UTC+0"},
-            {"value": "-05:00", "label": "纽约 UTC-5"},
-            {"value": "-08:00", "label": "洛杉矶 UTC-8"},
-            {"value": "+01:00", "label": "巴黎/柏林 UTC+1"}
+            {
+              "value": "+08:00",
+              "label": "北京 UTC+8"
+            },
+            {
+              "value": "+09:00",
+              "label": "东京 UTC+9"
+            },
+            {
+              "value": "+00:00",
+              "label": "伦敦 UTC+0"
+            },
+            {
+              "value": "-05:00",
+              "label": "纽约 UTC-5"
+            },
+            {
+              "value": "-08:00",
+              "label": "洛杉矶 UTC-8"
+            },
+            {
+              "value": "+01:00",
+              "label": "巴黎/柏林 UTC+1"
+            }
           ]
         }
       ],
@@ -9377,12 +9457,30 @@
           "label": "源时区",
           "default": "+08:00",
           "options": [
-            {"value": "+08:00", "label": "北京 UTC+8"},
-            {"value": "+09:00", "label": "东京 UTC+9"},
-            {"value": "+00:00", "label": "伦敦 UTC+0"},
-            {"value": "-05:00", "label": "纽约 UTC-5"},
-            {"value": "-08:00", "label": "洛杉矶 UTC-8"},
-            {"value": "+01:00", "label": "巴黎/柏林 UTC+1"}
+            {
+              "value": "+08:00",
+              "label": "北京 UTC+8"
+            },
+            {
+              "value": "+09:00",
+              "label": "东京 UTC+9"
+            },
+            {
+              "value": "+00:00",
+              "label": "伦敦 UTC+0"
+            },
+            {
+              "value": "-05:00",
+              "label": "纽约 UTC-5"
+            },
+            {
+              "value": "-08:00",
+              "label": "洛杉矶 UTC-8"
+            },
+            {
+              "value": "+01:00",
+              "label": "巴黎/柏林 UTC+1"
+            }
           ]
         },
         {
@@ -9391,12 +9489,30 @@
           "label": "目标时区",
           "default": "-05:00",
           "options": [
-            {"value": "+08:00", "label": "北京 UTC+8"},
-            {"value": "+09:00", "label": "东京 UTC+9"},
-            {"value": "+00:00", "label": "伦敦 UTC+0"},
-            {"value": "-05:00", "label": "纽约 UTC-5"},
-            {"value": "-08:00", "label": "洛杉矶 UTC-8"},
-            {"value": "+01:00", "label": "巴黎/柏林 UTC+1"}
+            {
+              "value": "+08:00",
+              "label": "北京 UTC+8"
+            },
+            {
+              "value": "+09:00",
+              "label": "东京 UTC+9"
+            },
+            {
+              "value": "+00:00",
+              "label": "伦敦 UTC+0"
+            },
+            {
+              "value": "-05:00",
+              "label": "纽约 UTC-5"
+            },
+            {
+              "value": "-08:00",
+              "label": "洛杉矶 UTC-8"
+            },
+            {
+              "value": "+01:00",
+              "label": "巴黎/柏林 UTC+1"
+            }
           ]
         },
         {
@@ -9460,7 +9576,13 @@
           "type": "select",
           "label": "目标格式",
           "default": "YYYY-MM-DD",
-          "options": ["YYYY-MM-DD", "YYYY/MM/DD", "YYYY年MM月DD日", "MM/DD/YYYY", "YYYY-MM-DD HH:mm:ss"]
+          "options": [
+            "YYYY-MM-DD",
+            "YYYY/MM/DD",
+            "YYYY年MM月DD日",
+            "MM/DD/YYYY",
+            "YYYY-MM-DD HH:mm:ss"
+          ]
         },
         {
           "id": "dates",
@@ -9675,13 +9797,34 @@
           "label": "星期",
           "default": "3",
           "options": [
-            { "value": "1", "label": "周一" },
-            { "value": "2", "label": "周二" },
-            { "value": "3", "label": "周三" },
-            { "value": "4", "label": "周四" },
-            { "value": "5", "label": "周五" },
-            { "value": "6", "label": "周六" },
-            { "value": "7", "label": "周日" }
+            {
+              "value": "1",
+              "label": "周一"
+            },
+            {
+              "value": "2",
+              "label": "周二"
+            },
+            {
+              "value": "3",
+              "label": "周三"
+            },
+            {
+              "value": "4",
+              "label": "周四"
+            },
+            {
+              "value": "5",
+              "label": "周五"
+            },
+            {
+              "value": "6",
+              "label": "周六"
+            },
+            {
+              "value": "7",
+              "label": "周日"
+            }
           ]
         }
       ],
@@ -9696,19 +9839,35 @@
       "presets": [
         {
           "label": "2026-W07-3 示例",
-          "values": { "year": "2026", "week": "7", "weekday": "3" }
+          "values": {
+            "year": "2026",
+            "week": "7",
+            "weekday": "3"
+          }
         },
         {
           "label": "2026-W01-1 年初",
-          "values": { "year": "2026", "week": "1", "weekday": "1" }
+          "values": {
+            "year": "2026",
+            "week": "1",
+            "weekday": "1"
+          }
         },
         {
           "label": "2024-W09-4 闰日",
-          "values": { "year": "2024", "week": "9", "weekday": "4" }
+          "values": {
+            "year": "2024",
+            "week": "9",
+            "weekday": "4"
+          }
         },
         {
           "label": "2020-W53-5 53周",
-          "values": { "year": "2020", "week": "53", "weekday": "5" }
+          "values": {
+            "year": "2020",
+            "week": "53",
+            "weekday": "5"
+          }
         }
       ]
     },
@@ -9730,18 +9889,54 @@
           "label": "月",
           "default": "11",
           "options": [
-            { "value": "1", "label": "1 月" },
-            { "value": "2", "label": "2 月" },
-            { "value": "3", "label": "3 月" },
-            { "value": "4", "label": "4 月" },
-            { "value": "5", "label": "5 月" },
-            { "value": "6", "label": "6 月" },
-            { "value": "7", "label": "7 月" },
-            { "value": "8", "label": "8 月" },
-            { "value": "9", "label": "9 月" },
-            { "value": "10", "label": "10 月" },
-            { "value": "11", "label": "11 月" },
-            { "value": "12", "label": "12 月" }
+            {
+              "value": "1",
+              "label": "1 月"
+            },
+            {
+              "value": "2",
+              "label": "2 月"
+            },
+            {
+              "value": "3",
+              "label": "3 月"
+            },
+            {
+              "value": "4",
+              "label": "4 月"
+            },
+            {
+              "value": "5",
+              "label": "5 月"
+            },
+            {
+              "value": "6",
+              "label": "6 月"
+            },
+            {
+              "value": "7",
+              "label": "7 月"
+            },
+            {
+              "value": "8",
+              "label": "8 月"
+            },
+            {
+              "value": "9",
+              "label": "9 月"
+            },
+            {
+              "value": "10",
+              "label": "10 月"
+            },
+            {
+              "value": "11",
+              "label": "11 月"
+            },
+            {
+              "value": "12",
+              "label": "12 月"
+            }
           ]
         }
       ],
@@ -9756,19 +9951,31 @@
       "presets": [
         {
           "label": "2026-11 示例",
-          "values": { "year": "2026", "month": "11" }
+          "values": {
+            "year": "2026",
+            "month": "11"
+          }
         },
         {
           "label": "2024-02 闰月",
-          "values": { "year": "2024", "month": "2" }
+          "values": {
+            "year": "2024",
+            "month": "2"
+          }
         },
         {
           "label": "2026-01 年初",
-          "values": { "year": "2026", "month": "1" }
+          "values": {
+            "year": "2026",
+            "month": "1"
+          }
         },
         {
           "label": "2025-12 年末",
-          "values": { "year": "2025", "month": "12" }
+          "values": {
+            "year": "2025",
+            "month": "12"
+          }
         }
       ]
     },
@@ -9793,19 +10000,27 @@
       "presets": [
         {
           "label": "2026-11-14 示例",
-          "values": { "date": "2026-11-14" }
+          "values": {
+            "date": "2026-11-14"
+          }
         },
         {
           "label": "2026-01-20 星座交界",
-          "values": { "date": "2026-01-20" }
+          "values": {
+            "date": "2026-01-20"
+          }
         },
         {
           "label": "2024-02-29 闰日",
-          "values": { "date": "2024-02-29" }
+          "values": {
+            "date": "2024-02-29"
+          }
         },
         {
           "label": "2026-08-08 年中",
-          "values": { "date": "2026-08-08" }
+          "values": {
+            "date": "2026-08-08"
+          }
         }
       ]
     },
@@ -9827,18 +10042,54 @@
           "label": "月",
           "default": "11",
           "options": [
-            { "value": "1", "label": "1 月" },
-            { "value": "2", "label": "2 月" },
-            { "value": "3", "label": "3 月" },
-            { "value": "4", "label": "4 月" },
-            { "value": "5", "label": "5 月" },
-            { "value": "6", "label": "6 月" },
-            { "value": "7", "label": "7 月" },
-            { "value": "8", "label": "8 月" },
-            { "value": "9", "label": "9 月" },
-            { "value": "10", "label": "10 月" },
-            { "value": "11", "label": "11 月" },
-            { "value": "12", "label": "12 月" }
+            {
+              "value": "1",
+              "label": "1 月"
+            },
+            {
+              "value": "2",
+              "label": "2 月"
+            },
+            {
+              "value": "3",
+              "label": "3 月"
+            },
+            {
+              "value": "4",
+              "label": "4 月"
+            },
+            {
+              "value": "5",
+              "label": "5 月"
+            },
+            {
+              "value": "6",
+              "label": "6 月"
+            },
+            {
+              "value": "7",
+              "label": "7 月"
+            },
+            {
+              "value": "8",
+              "label": "8 月"
+            },
+            {
+              "value": "9",
+              "label": "9 月"
+            },
+            {
+              "value": "10",
+              "label": "10 月"
+            },
+            {
+              "value": "11",
+              "label": "11 月"
+            },
+            {
+              "value": "12",
+              "label": "12 月"
+            }
           ]
         },
         {
@@ -9862,19 +10113,35 @@
       "presets": [
         {
           "label": "2026-11 第3个",
-          "values": { "year": "2026", "month": "11", "n": "3" }
+          "values": {
+            "year": "2026",
+            "month": "11",
+            "n": "3"
+          }
         },
         {
           "label": "2026-01 第1个",
-          "values": { "year": "2026", "month": "1", "n": "1" }
+          "values": {
+            "year": "2026",
+            "month": "1",
+            "n": "1"
+          }
         },
         {
           "label": "2024-02 第10个",
-          "values": { "year": "2024", "month": "2", "n": "10" }
+          "values": {
+            "year": "2024",
+            "month": "2",
+            "n": "10"
+          }
         },
         {
           "label": "2026-12 第23个",
-          "values": { "year": "2026", "month": "12", "n": "23" }
+          "values": {
+            "year": "2026",
+            "month": "12",
+            "n": "23"
+          }
         }
       ]
     },
@@ -9908,19 +10175,31 @@
       "presets": [
         {
           "label": "2026-11-13 +3",
-          "values": { "date": "2026-11-13", "days": "3" }
+          "values": {
+            "date": "2026-11-13",
+            "days": "3"
+          }
         },
         {
           "label": "2026-11-13 -3",
-          "values": { "date": "2026-11-13", "days": "-3" }
+          "values": {
+            "date": "2026-11-13",
+            "days": "-3"
+          }
         },
         {
           "label": "2026-01-01 +1",
-          "values": { "date": "2026-01-01", "days": "1" }
+          "values": {
+            "date": "2026-01-01",
+            "days": "1"
+          }
         },
         {
           "label": "2026-12-31 +1",
-          "values": { "date": "2026-12-31", "days": "1" }
+          "values": {
+            "date": "2026-12-31",
+            "days": "1"
+          }
         }
       ]
     },
@@ -9945,29 +10224,57 @@
       "presets": [
         {
           "label": "2026-11-14 示例",
-          "values": { "date": "2026-11-14" }
+          "values": {
+            "date": "2026-11-14"
+          }
         },
         {
           "label": "2026-01-01 年初",
-          "values": { "date": "2026-01-01" }
+          "values": {
+            "date": "2026-01-01"
+          }
         },
         {
           "label": "2026-10-10 整十",
-          "values": { "date": "2026-10-10" }
+          "values": {
+            "date": "2026-10-10"
+          }
         },
         {
           "label": "2026-12-31 年末",
-          "values": { "date": "2026-12-31" }
+          "values": {
+            "date": "2026-12-31"
+          }
         }
       ]
     },
     "span": {
       "toolset": "date",
       "fields": [
-        { "id": "start1", "type": "date", "label": "区间1 起", "default": "2026-01-01" },
-        { "id": "end1", "type": "date", "label": "区间1 止", "default": "2026-01-31" },
-        { "id": "start2", "type": "date", "label": "区间2 起", "default": "2026-01-15" },
-        { "id": "end2", "type": "date", "label": "区间2 止", "default": "2026-02-10" }
+        {
+          "id": "start1",
+          "type": "date",
+          "label": "区间1 起",
+          "default": "2026-01-01"
+        },
+        {
+          "id": "end1",
+          "type": "date",
+          "label": "区间1 止",
+          "default": "2026-01-31"
+        },
+        {
+          "id": "start2",
+          "type": "date",
+          "label": "区间2 起",
+          "default": "2026-01-15"
+        },
+        {
+          "id": "end2",
+          "type": "date",
+          "label": "区间2 止",
+          "default": "2026-02-10"
+        }
       ],
       "compose": "{start1},{end1},{start2},{end2}",
       "example": "2026-01-01,2026-01-31,2026-01-15,2026-02-10",
@@ -9980,19 +10287,39 @@
       "presets": [
         {
           "label": "2026-01 重叠",
-          "values": { "start1": "2026-01-01", "end1": "2026-01-31", "start2": "2026-01-15", "end2": "2026-02-10" }
+          "values": {
+            "start1": "2026-01-01",
+            "end1": "2026-01-31",
+            "start2": "2026-01-15",
+            "end2": "2026-02-10"
+          }
         },
         {
           "label": "2026-02 不重叠",
-          "values": { "start1": "2026-01-01", "end1": "2026-01-31", "start2": "2026-02-15", "end2": "2026-02-28" }
+          "values": {
+            "start1": "2026-01-01",
+            "end1": "2026-01-31",
+            "start2": "2026-02-15",
+            "end2": "2026-02-28"
+          }
         },
         {
           "label": "2026-03 同日",
-          "values": { "start1": "2026-03-10", "end1": "2026-03-10", "start2": "2026-03-10", "end2": "2026-03-20" }
+          "values": {
+            "start1": "2026-03-10",
+            "end1": "2026-03-10",
+            "start2": "2026-03-10",
+            "end2": "2026-03-20"
+          }
         },
         {
           "label": "2026-05 包含",
-          "values": { "start1": "2026-05-01", "end1": "2026-05-31", "start2": "2026-05-10", "end2": "2026-05-20" }
+          "values": {
+            "start1": "2026-05-01",
+            "end1": "2026-05-31",
+            "start2": "2026-05-10",
+            "end2": "2026-05-20"
+          }
         }
       ]
     },
@@ -10018,17 +10345,47 @@
         "primaryIndex": 0
       },
       "presets": [
-        { "label": "90 秒", "values": { "seconds": "90" } },
-        { "label": "1 小时 1 分 1 秒", "values": { "seconds": "3661" } },
-        { "label": "1 天", "values": { "seconds": "86400" } },
-        { "label": "1 小时 30 分", "values": { "seconds": "5400" } }
+        {
+          "label": "90 秒",
+          "values": {
+            "seconds": "90"
+          }
+        },
+        {
+          "label": "1 小时 1 分 1 秒",
+          "values": {
+            "seconds": "3661"
+          }
+        },
+        {
+          "label": "1 天",
+          "values": {
+            "seconds": "86400"
+          }
+        },
+        {
+          "label": "1 小时 30 分",
+          "values": {
+            "seconds": "5400"
+          }
+        }
       ]
     },
     "monthdiff": {
       "toolset": "date",
       "fields": [
-        { "id": "date1", "type": "date", "label": "起始日期", "default": "2024-01-15" },
-        { "id": "date2", "type": "date", "label": "结束日期", "default": "2026-03-20" }
+        {
+          "id": "date1",
+          "type": "date",
+          "label": "起始日期",
+          "default": "2024-01-15"
+        },
+        {
+          "id": "date2",
+          "type": "date",
+          "label": "结束日期",
+          "default": "2026-03-20"
+        }
       ],
       "compose": "{date1},{date2}",
       "example": "2024-01-15,2026-03-20",
@@ -10041,27 +10398,49 @@
       "presets": [
         {
           "label": "2024-01→2026-03",
-          "values": { "date1": "2024-01-15", "date2": "2026-03-20" }
+          "values": {
+            "date1": "2024-01-15",
+            "date2": "2026-03-20"
+          }
         },
         {
           "label": "反向（2026→2024）",
-          "values": { "date1": "2026-03-20", "date2": "2024-01-15" }
+          "values": {
+            "date1": "2026-03-20",
+            "date2": "2024-01-15"
+          }
         },
         {
           "label": "同月（2026-01-01→01-15）",
-          "values": { "date1": "2026-01-01", "date2": "2026-01-15" }
+          "values": {
+            "date1": "2026-01-01",
+            "date2": "2026-01-15"
+          }
         },
         {
           "label": "月末借位（2024-01-31→03-01）",
-          "values": { "date1": "2024-01-31", "date2": "2024-03-01" }
+          "values": {
+            "date1": "2024-01-31",
+            "date2": "2024-03-01"
+          }
         }
       ]
     },
     "worklist": {
       "toolset": "date",
       "fields": [
-        { "id": "start", "type": "date", "label": "起始日期", "default": "2026-11-02" },
-        { "id": "end", "type": "date", "label": "结束日期", "default": "2026-11-06" }
+        {
+          "id": "start",
+          "type": "date",
+          "label": "起始日期",
+          "default": "2026-11-02"
+        },
+        {
+          "id": "end",
+          "type": "date",
+          "label": "结束日期",
+          "default": "2026-11-06"
+        }
       ],
       "compose": "{start},{end}",
       "example": "2026-11-02,2026-11-06",
@@ -10074,27 +10453,49 @@
       "presets": [
         {
           "label": "2026-11 一周",
-          "values": { "start": "2026-11-02", "end": "2026-11-06" }
+          "values": {
+            "start": "2026-11-02",
+            "end": "2026-11-06"
+          }
         },
         {
           "label": "2026-11 双周",
-          "values": { "start": "2026-11-02", "end": "2026-11-13" }
+          "values": {
+            "start": "2026-11-02",
+            "end": "2026-11-13"
+          }
         },
         {
           "label": "2026-10 国庆周",
-          "values": { "start": "2026-10-01", "end": "2026-10-07" }
+          "values": {
+            "start": "2026-10-01",
+            "end": "2026-10-07"
+          }
         },
         {
           "label": "2026-12 跨年",
-          "values": { "start": "2026-12-28", "end": "2027-01-03" }
+          "values": {
+            "start": "2026-12-28",
+            "end": "2027-01-03"
+          }
         }
       ]
     },
     "zones": {
       "toolset": "date",
       "fields": [
-        { "id": "date", "type": "date", "label": "日期", "default": "2026-11-15" },
-        { "id": "time", "type": "time", "label": "时间", "default": "10:00" }
+        {
+          "id": "date",
+          "type": "date",
+          "label": "日期",
+          "default": "2026-11-15"
+        },
+        {
+          "id": "time",
+          "type": "time",
+          "label": "时间",
+          "default": "10:00"
+        }
       ],
       "compose": "{date} {time}",
       "example": "2026-11-15 10:00",
@@ -10107,27 +10508,49 @@
       "presets": [
         {
           "label": "2026-11-15 10:00 示例",
-          "values": { "date": "2026-11-15", "time": "10:00" }
+          "values": {
+            "date": "2026-11-15",
+            "time": "10:00"
+          }
         },
         {
           "label": "2026-01-01 00:00 年初",
-          "values": { "date": "2026-01-01", "time": "00:00" }
+          "values": {
+            "date": "2026-01-01",
+            "time": "00:00"
+          }
         },
         {
           "label": "2026-12-31 23:59 年末",
-          "values": { "date": "2026-12-31", "time": "23:59" }
+          "values": {
+            "date": "2026-12-31",
+            "time": "23:59"
+          }
         },
         {
           "label": "2026-06-15 12:00 年中",
-          "values": { "date": "2026-06-15", "time": "12:00" }
+          "values": {
+            "date": "2026-06-15",
+            "time": "12:00"
+          }
         }
       ]
     },
     "workrange": {
       "toolset": "date",
       "fields": [
-        { "id": "start", "type": "date", "label": "起始日期", "default": "2026-01-01" },
-        { "id": "end", "type": "date", "label": "结束日期", "default": "2026-12-31" }
+        {
+          "id": "start",
+          "type": "date",
+          "label": "起始日期",
+          "default": "2026-01-01"
+        },
+        {
+          "id": "end",
+          "type": "date",
+          "label": "结束日期",
+          "default": "2026-12-31"
+        }
       ],
       "compose": "{start},{end}",
       "example": "2026-01-01,2026-12-31",
@@ -10140,19 +10563,31 @@
       "presets": [
         {
           "label": "2026 全年",
-          "values": { "start": "2026-01-01", "end": "2026-12-31" }
+          "values": {
+            "start": "2026-01-01",
+            "end": "2026-12-31"
+          }
         },
         {
           "label": "2026-11 一周",
-          "values": { "start": "2026-11-02", "end": "2026-11-06" }
+          "values": {
+            "start": "2026-11-02",
+            "end": "2026-11-06"
+          }
         },
         {
           "label": "2026-12 跨年",
-          "values": { "start": "2026-12-28", "end": "2027-01-03" }
+          "values": {
+            "start": "2026-12-28",
+            "end": "2027-01-03"
+          }
         },
         {
           "label": "反向示例（2026-11-06→11-02）",
-          "values": { "start": "2026-11-06", "end": "2026-11-02" }
+          "values": {
+            "start": "2026-11-06",
+            "end": "2026-11-02"
+          }
         }
       ]
     },
@@ -10178,10 +10613,30 @@
         "primaryIndex": 0
       },
       "presets": [
-        { "label": "秒级 1763000000", "values": { "ts": "1763000000" } },
-        { "label": "毫秒级 1763000000000", "values": { "ts": "1763000000000" } },
-        { "label": "0（1970）", "values": { "ts": "0" } },
-        { "label": "2023-11-14（1700000000）", "values": { "ts": "1700000000" } }
+        {
+          "label": "秒级 1763000000",
+          "values": {
+            "ts": "1763000000"
+          }
+        },
+        {
+          "label": "毫秒级 1763000000000",
+          "values": {
+            "ts": "1763000000000"
+          }
+        },
+        {
+          "label": "0（1970）",
+          "values": {
+            "ts": "0"
+          }
+        },
+        {
+          "label": "2023-11-14（1700000000）",
+          "values": {
+            "ts": "1700000000"
+          }
+        }
       ]
     },
     "text::trim": {
@@ -12606,19 +13061,27 @@
       "presets": [
         {
           "label": "十六+二",
-          "values": { "value": "0xff + 0b1010" }
+          "values": {
+            "value": "0xff + 0b1010"
+          }
         },
         {
           "label": "十六乘",
-          "values": { "value": "0x10 * 8" }
+          "values": {
+            "value": "0x10 * 8"
+          }
         },
         {
           "label": "移位",
-          "values": { "value": "255 >> 2" }
+          "values": {
+            "value": "255 >> 2"
+          }
         },
         {
           "label": "取模",
-          "values": { "value": "7 % 4" }
+          "values": {
+            "value": "7 % 4"
+          }
         }
       ]
     },
@@ -12644,19 +13107,27 @@
       "presets": [
         {
           "label": "π 小数",
-          "values": { "value": "3.14159" }
+          "values": {
+            "value": "3.14159"
+          }
         },
         {
           "label": "0.1",
-          "values": { "value": "0.1" }
+          "values": {
+            "value": "0.1"
+          }
         },
         {
           "label": "负小数",
-          "values": { "value": "-2.5" }
+          "values": {
+            "value": "-2.5"
+          }
         },
         {
           "label": "π 位模式",
-          "values": { "value": "0x40490fdb" }
+          "values": {
+            "value": "0x40490fdb"
+          }
         }
       ]
     },
@@ -12669,8 +13140,14 @@
           "label": "模式",
           "default": "enc",
           "options": [
-            { "value": "enc", "label": "编码：十进制 → 位模式" },
-            { "value": "dec", "label": "解码：0x 位模式 → 十进制" }
+            {
+              "value": "enc",
+              "label": "编码：十进制 → 位模式"
+            },
+            {
+              "value": "dec",
+              "label": "解码：0x 位模式 → 十进制"
+            }
           ]
         },
         {
@@ -12692,19 +13169,31 @@
       "presets": [
         {
           "label": "1.5",
-          "values": { "mode": "enc", "value": "1.5" }
+          "values": {
+            "mode": "enc",
+            "value": "1.5"
+          }
         },
         {
           "label": "最大值",
-          "values": { "mode": "enc", "value": "65504" }
+          "values": {
+            "mode": "enc",
+            "value": "65504"
+          }
         },
         {
           "label": "0.1",
-          "values": { "mode": "enc", "value": "0.1" }
+          "values": {
+            "mode": "enc",
+            "value": "0.1"
+          }
         },
         {
           "label": "解码 0x3E00",
-          "values": { "mode": "dec", "value": "0x3E00" }
+          "values": {
+            "mode": "dec",
+            "value": "0x3E00"
+          }
         }
       ]
     },
@@ -12717,8 +13206,14 @@
           "label": "方向",
           "default": "",
           "options": [
-            { "value": "", "label": "二进制 → 格雷码" },
-            { "value": "g:", "label": "格雷码 → 二进制" }
+            {
+              "value": "",
+              "label": "二进制 → 格雷码"
+            },
+            {
+              "value": "g:",
+              "label": "格雷码 → 二进制"
+            }
           ]
         },
         {
@@ -12740,19 +13235,31 @@
       "presets": [
         {
           "label": "5",
-          "values": { "dir": "", "value": "5" }
+          "values": {
+            "dir": "",
+            "value": "5"
+          }
         },
         {
           "label": "0",
-          "values": { "dir": "", "value": "0" }
+          "values": {
+            "dir": "",
+            "value": "0"
+          }
         },
         {
           "label": "31",
-          "values": { "dir": "", "value": "31" }
+          "values": {
+            "dir": "",
+            "value": "31"
+          }
         },
         {
           "label": "解码 7",
-          "values": { "dir": "g:", "value": "7" }
+          "values": {
+            "dir": "g:",
+            "value": "7"
+          }
         }
       ]
     },
@@ -12773,8 +13280,14 @@
           "label": "方向",
           "default": "rol",
           "options": [
-            { "value": "rol", "label": "循环左移 rol" },
-            { "value": "ror", "label": "循环右移 ror" }
+            {
+              "value": "rol",
+              "label": "循环左移 rol"
+            },
+            {
+              "value": "ror",
+              "label": "循环右移 ror"
+            }
           ]
         },
         {
@@ -12797,19 +13310,35 @@
       "presets": [
         {
           "label": "5 rol 1",
-          "values": { "value": "5", "op": "rol", "bits": "1" }
+          "values": {
+            "value": "5",
+            "op": "rol",
+            "bits": "1"
+          }
         },
         {
           "label": "1 ror 1",
-          "values": { "value": "1", "op": "ror", "bits": "1" }
+          "values": {
+            "value": "1",
+            "op": "ror",
+            "bits": "1"
+          }
         },
         {
           "label": "高位左移",
-          "values": { "value": "2147483648", "op": "rol", "bits": "1" }
+          "values": {
+            "value": "2147483648",
+            "op": "rol",
+            "bits": "1"
+          }
         },
         {
           "label": "零值",
-          "values": { "value": "0", "op": "rol", "bits": "5" }
+          "values": {
+            "value": "0",
+            "op": "rol",
+            "bits": "5"
+          }
         }
       ]
     },
@@ -12835,19 +13364,27 @@
       "presets": [
         {
           "label": "255",
-          "values": { "value": "255" }
+          "values": {
+            "value": "255"
+          }
         },
         {
           "label": "0xFFFF",
-          "values": { "value": "0xFFFF" }
+          "values": {
+            "value": "0xFFFF"
+          }
         },
         {
           "label": "0b1010",
-          "values": { "value": "0b1010" }
+          "values": {
+            "value": "0b1010"
+          }
         },
         {
           "label": "1",
-          "values": { "value": "1" }
+          "values": {
+            "value": "1"
+          }
         }
       ]
     },
@@ -12873,19 +13410,27 @@
       "presets": [
         {
           "label": "四字节",
-          "values": { "value": "12345678" }
+          "values": {
+            "value": "12345678"
+          }
         },
         {
           "label": "两字节",
-          "values": { "value": "0xa1b2" }
+          "values": {
+            "value": "0xa1b2"
+          }
         },
         {
           "label": "单字节",
-          "values": { "value": "ff" }
+          "values": {
+            "value": "ff"
+          }
         },
         {
           "label": "奇数位错误",
-          "values": { "value": "123" }
+          "values": {
+            "value": "123"
+          }
         }
       ]
     },
@@ -12905,7 +13450,18 @@
           "type": "select",
           "label": "单位",
           "default": "MB",
-          "options": ["bit", "B", "KB", "MB", "GB", "TB", "KiB", "MiB", "GiB", "TiB"]
+          "options": [
+            "bit",
+            "B",
+            "KB",
+            "MB",
+            "GB",
+            "TB",
+            "KiB",
+            "MiB",
+            "GiB",
+            "TiB"
+          ]
         }
       ],
       "compose": "{v} {unit}",
@@ -12919,37 +13475,51 @@
       "presets": [
         {
           "label": "1 MB",
-          "values": { "v": "1", "unit": "MB" }
+          "values": {
+            "v": "1",
+            "unit": "MB"
+          }
         },
         {
           "label": "1 GiB",
-          "values": { "v": "1", "unit": "GiB" }
+          "values": {
+            "v": "1",
+            "unit": "GiB"
+          }
         },
         {
           "label": "500 MB",
-          "values": { "v": "500", "unit": "MB" }
+          "values": {
+            "v": "500",
+            "unit": "MB"
+          }
         },
         {
           "label": "8 bit",
-          "values": { "v": "8", "unit": "bit" }
+          "values": {
+            "v": "8",
+            "unit": "bit"
+          }
         }
       ]
     },
     "crc8": {
-      "toolset": "base",
+      "toolset": "hash",
       "fields": [
         {
-          "id": "s",
+          "id": "value",
           "type": "text",
-          "label": "文本",
+          "multiline": true,
+          "rows": 4,
+          "label": "文本（按 UTF-8 编码）",
           "default": "123456789",
-          "placeholder": "例如 123456789 / hello"
+          "placeholder": "粘贴或输入文本，标准样本 123456789 → F4"
         }
       ],
-      "compose": "{s}",
+      "compose": "{value}",
       "example": "123456789",
       "submitLabel": "计算",
-      "hint": "粘贴文本，点击「计算」查看 CRC-8 计算结果（poly 0x07）。",
+      "hint": "粘贴文本，点击「计算」查看 CRC-8/ATM 校验值与十进制值。",
       "empty": "输入文本后点击「计算」",
       "result": {
         "primaryIndex": 0
@@ -12957,19 +13527,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "s": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "s": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
-          "label": "A",
-          "values": { "s": "A" }
+          "label": "abc",
+          "values": {
+            "value": "abc"
+          }
         },
         {
-          "label": "中文",
-          "values": { "s": "中文" }
+          "label": "小凝",
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -12995,19 +13573,27 @@
       "presets": [
         {
           "label": "A",
-          "values": { "s": "A" }
+          "values": {
+            "s": "A"
+          }
         },
         {
           "label": "中",
-          "values": { "s": "中" }
+          "values": {
+            "s": "中"
+          }
         },
         {
           "label": "é",
-          "values": { "s": "é" }
+          "values": {
+            "s": "é"
+          }
         },
         {
           "label": "😀",
-          "values": { "s": "😀" }
+          "values": {
+            "s": "😀"
+          }
         }
       ]
     },
@@ -13035,19 +13621,27 @@
       "presets": [
         {
           "label": "Hello",
-          "values": { "value": "Hello" }
+          "values": {
+            "value": "Hello"
+          }
         },
         {
           "label": "Hi",
-          "values": { "value": "Hi" }
+          "values": {
+            "value": "Hi"
+          }
         },
         {
           "label": "中文",
-          "values": { "value": "小凝 AI" }
+          "values": {
+            "value": "小凝 AI"
+          }
         },
         {
           "label": "跨 16 字节",
-          "values": { "value": "0123456789abcdefg" }
+          "values": {
+            "value": "0123456789abcdefg"
+          }
         }
       ]
     },
@@ -13073,19 +13667,27 @@
       "presets": [
         {
           "label": "deadbeef",
-          "values": { "value": "deadbeef" }
+          "values": {
+            "value": "deadbeef"
+          }
         },
         {
           "label": "0x1234 5678",
-          "values": { "value": "0x1234 5678" }
+          "values": {
+            "value": "0x1234 5678"
+          }
         },
         {
           "label": "奇数位",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "冒号分隔",
-          "values": { "value": "FF:00:AA" }
+          "values": {
+            "value": "FF:00:AA"
+          }
         }
       ]
     },
@@ -13111,19 +13713,27 @@
       "presets": [
         {
           "label": "2001:db8::1",
-          "values": { "value": "2001:db8::1" }
+          "values": {
+            "value": "2001:db8::1"
+          }
         },
         {
           "label": "::1",
-          "values": { "value": "::1" }
+          "values": {
+            "value": "::1"
+          }
         },
         {
           "label": "::",
-          "values": { "value": "::" }
+          "values": {
+            "value": "::"
+          }
         },
         {
           "label": "全大写",
-          "values": { "value": "2001:DB8::FF00:42:8329" }
+          "values": {
+            "value": "2001:DB8::FF00:42:8329"
+          }
         }
       ]
     },
@@ -13136,8 +13746,14 @@
           "label": "模式",
           "default": "enc",
           "options": [
-            { "value": "enc", "label": "编码：整数 → 字节" },
-            { "value": "dec", "label": "解码：HEX 字节 → 整数" }
+            {
+              "value": "enc",
+              "label": "编码：整数 → 字节"
+            },
+            {
+              "value": "dec",
+              "label": "解码：HEX 字节 → 整数"
+            }
           ]
         },
         {
@@ -13159,19 +13775,31 @@
       "presets": [
         {
           "label": "编码 624485",
-          "values": { "mode": "enc", "value": "624485" }
+          "values": {
+            "mode": "enc",
+            "value": "624485"
+          }
         },
         {
           "label": "编码 0",
-          "values": { "mode": "enc", "value": "0" }
+          "values": {
+            "mode": "enc",
+            "value": "0"
+          }
         },
         {
           "label": "编码 127",
-          "values": { "mode": "enc", "value": "127" }
+          "values": {
+            "mode": "enc",
+            "value": "127"
+          }
         },
         {
           "label": "解码 E5 8E 26",
-          "values": { "mode": "dec", "value": "E5 8E 26" }
+          "values": {
+            "mode": "dec",
+            "value": "E5 8E 26"
+          }
         }
       ]
     },
@@ -13200,19 +13828,27 @@
       "presets": [
         {
           "label": "8",
-          "values": { "value": "8" }
+          "values": {
+            "value": "8"
+          }
         },
         {
           "label": "16",
-          "values": { "value": "16" }
+          "values": {
+            "value": "16"
+          }
         },
         {
           "label": "32",
-          "values": { "value": "32" }
+          "values": {
+            "value": "32"
+          }
         },
         {
           "label": "53",
-          "values": { "value": "53" }
+          "values": {
+            "value": "53"
+          }
         }
       ]
     },
@@ -13233,13 +13869,34 @@
           "label": "运算符",
           "default": "&",
           "options": [
-            { "value": "&", "label": "按位与 &" },
-            { "value": "|", "label": "按位或 |" },
-            { "value": "^", "label": "异或 ^" },
-            { "value": "<<", "label": "左移 <<" },
-            { "value": ">>", "label": "算术右移 >>" },
-            { "value": ">>>", "label": "无符号右移 >>>" },
-            { "value": "~", "label": "取反 ~（忽略 B）" }
+            {
+              "value": "&",
+              "label": "按位与 &"
+            },
+            {
+              "value": "|",
+              "label": "按位或 |"
+            },
+            {
+              "value": "^",
+              "label": "异或 ^"
+            },
+            {
+              "value": "<<",
+              "label": "左移 <<"
+            },
+            {
+              "value": ">>",
+              "label": "算术右移 >>"
+            },
+            {
+              "value": ">>>",
+              "label": "无符号右移 >>>"
+            },
+            {
+              "value": "~",
+              "label": "取反 ~（忽略 B）"
+            }
           ]
         },
         {
@@ -13262,19 +13919,35 @@
       "presets": [
         {
           "label": "按位与",
-          "values": { "a": "12", "op": "&", "b": "10" }
+          "values": {
+            "a": "12",
+            "op": "&",
+            "b": "10"
+          }
         },
         {
           "label": "按位或",
-          "values": { "a": "12", "op": "|", "b": "10" }
+          "values": {
+            "a": "12",
+            "op": "|",
+            "b": "10"
+          }
         },
         {
           "label": "异或",
-          "values": { "a": "12", "op": "^", "b": "10" }
+          "values": {
+            "a": "12",
+            "op": "^",
+            "b": "10"
+          }
         },
         {
           "label": "取反",
-          "values": { "a": "5", "op": "~", "b": "0" }
+          "values": {
+            "a": "5",
+            "op": "~",
+            "b": "0"
+          }
         }
       ]
     },
@@ -13310,19 +13983,31 @@
       "presets": [
         {
           "label": "5 / 8",
-          "values": { "value": "5", "w": "8" }
+          "values": {
+            "value": "5",
+            "w": "8"
+          }
         },
         {
           "label": "255 / 8",
-          "values": { "value": "255", "w": "8" }
+          "values": {
+            "value": "255",
+            "w": "8"
+          }
         },
         {
           "label": "7 / 4",
-          "values": { "value": "7", "w": "4" }
+          "values": {
+            "value": "7",
+            "w": "4"
+          }
         },
         {
           "label": "0 / 8",
-          "values": { "value": "0", "w": "8" }
+          "values": {
+            "value": "0",
+            "w": "8"
+          }
         }
       ]
     },
@@ -13368,19 +14053,35 @@
       "presets": [
         {
           "label": "255/8/16",
-          "values": { "n": "255", "w": "8", "t": "16" }
+          "values": {
+            "n": "255",
+            "w": "8",
+            "t": "16"
+          }
         },
         {
           "label": "127/8/16",
-          "values": { "n": "127", "w": "8", "t": "16" }
+          "values": {
+            "n": "127",
+            "w": "8",
+            "t": "16"
+          }
         },
         {
           "label": "5/4/8",
-          "values": { "n": "5", "w": "4", "t": "8" }
+          "values": {
+            "n": "5",
+            "w": "4",
+            "t": "8"
+          }
         },
         {
           "label": "0x0f/8/16",
-          "values": { "n": "0x0f", "w": "8", "t": "16" }
+          "values": {
+            "n": "0x0f",
+            "w": "8",
+            "t": "16"
+          }
         }
       ]
     },
@@ -13406,19 +14107,27 @@
       "presets": [
         {
           "label": "ffffffff",
-          "values": { "value": "ffffffff" }
+          "values": {
+            "value": "ffffffff"
+          }
         },
         {
           "label": "7fffffff",
-          "values": { "value": "7fffffff" }
+          "values": {
+            "value": "7fffffff"
+          }
         },
         {
           "label": "80",
-          "values": { "value": "80" }
+          "values": {
+            "value": "80"
+          }
         },
         {
           "label": "8000",
-          "values": { "value": "8000" }
+          "values": {
+            "value": "8000"
+          }
         }
       ]
     },
@@ -13453,19 +14162,31 @@
       "presets": [
         {
           "label": "k/hello",
-          "values": { "key": "k", "text": "hello" }
+          "values": {
+            "key": "k",
+            "text": "hello"
+          }
         },
         {
           "label": "k/hi",
-          "values": { "key": "k", "text": "hi" }
+          "values": {
+            "key": "k",
+            "text": "hi"
+          }
         },
         {
           "label": "secret/中文",
-          "values": { "key": "secret", "text": "小凝 AI" }
+          "values": {
+            "key": "secret",
+            "text": "小凝 AI"
+          }
         },
         {
           "label": "A/A",
-          "values": { "key": "A", "text": "A" }
+          "values": {
+            "key": "A",
+            "text": "A"
+          }
         }
       ]
     },
@@ -13478,8 +14199,14 @@
           "label": "模式",
           "default": "enc",
           "options": [
-            { "value": "enc", "label": "编码：有符号 → 无符号" },
-            { "value": "dec", "label": "解码：无符号 → 有符号" }
+            {
+              "value": "enc",
+              "label": "编码：有符号 → 无符号"
+            },
+            {
+              "value": "dec",
+              "label": "解码：无符号 → 有符号"
+            }
           ]
         },
         {
@@ -13502,19 +14229,31 @@
       "presets": [
         {
           "label": "enc -1",
-          "values": { "mode": "enc", "value": "-1" }
+          "values": {
+            "mode": "enc",
+            "value": "-1"
+          }
         },
         {
           "label": "enc 1",
-          "values": { "mode": "enc", "value": "1" }
+          "values": {
+            "mode": "enc",
+            "value": "1"
+          }
         },
         {
           "label": "enc -2",
-          "values": { "mode": "enc", "value": "-2" }
+          "values": {
+            "mode": "enc",
+            "value": "-2"
+          }
         },
         {
           "label": "dec 3",
-          "values": { "mode": "dec", "value": "3" }
+          "values": {
+            "mode": "dec",
+            "value": "3"
+          }
         }
       ]
     },
@@ -13540,19 +14279,27 @@
       "presets": [
         {
           "label": "255",
-          "values": { "n": "255" }
+          "values": {
+            "n": "255"
+          }
         },
         {
           "label": "1",
-          "values": { "n": "1" }
+          "values": {
+            "n": "1"
+          }
         },
         {
           "label": "0",
-          "values": { "n": "0" }
+          "values": {
+            "n": "0"
+          }
         },
         {
           "label": "最高位",
-          "values": { "n": "0x80000000" }
+          "values": {
+            "n": "0x80000000"
+          }
         }
       ]
     },
@@ -13578,19 +14325,27 @@
       "presets": [
         {
           "label": "755",
-          "values": { "value": "755" }
+          "values": {
+            "value": "755"
+          }
         },
         {
           "label": "2755 setgid",
-          "values": { "value": "2755" }
+          "values": {
+            "value": "2755"
+          }
         },
         {
           "label": "644",
-          "values": { "value": "644" }
+          "values": {
+            "value": "644"
+          }
         },
         {
           "label": "符号输入",
-          "values": { "value": "rwxr-xr-x" }
+          "values": {
+            "value": "rwxr-xr-x"
+          }
         }
       ]
     },
@@ -13616,19 +14371,27 @@
       "presets": [
         {
           "label": "三个位",
-          "values": { "n": "0,3,7" }
+          "values": {
+            "n": "0,3,7"
+          }
         },
         {
           "label": "单比特",
-          "values": { "n": "0" }
+          "values": {
+            "n": "0"
+          }
         },
         {
           "label": "去重",
-          "values": { "n": "1,1,2" }
+          "values": {
+            "n": "1,1,2"
+          }
         },
         {
           "label": "最高位",
-          "values": { "n": "31" }
+          "values": {
+            "n": "31"
+          }
         }
       ]
     },
@@ -13654,19 +14417,27 @@
       "presets": [
         {
           "label": "十进制",
-          "values": { "n": "255" }
+          "values": {
+            "n": "255"
+          }
         },
         {
           "label": "十六进制",
-          "values": { "n": "0xff" }
+          "values": {
+            "n": "0xff"
+          }
         },
         {
           "label": "单比特",
-          "values": { "n": "1" }
+          "values": {
+            "n": "1"
+          }
         },
         {
           "label": "零",
-          "values": { "n": "0" }
+          "values": {
+            "n": "0"
+          }
         }
       ]
     },
@@ -13702,19 +14473,31 @@
       "presets": [
         {
           "label": "单比特",
-          "values": { "n": "1", "width": "8" }
+          "values": {
+            "n": "1",
+            "width": "8"
+          }
         },
         {
           "label": "全一",
-          "values": { "n": "255", "width": "8" }
+          "values": {
+            "n": "255",
+            "width": "8"
+          }
         },
         {
           "label": "半字节",
-          "values": { "n": "0b1010", "width": "4" }
+          "values": {
+            "n": "0b1010",
+            "width": "4"
+          }
         },
         {
           "label": "十六位",
-          "values": { "n": "0x1234", "width": "16" }
+          "values": {
+            "n": "0x1234",
+            "width": "16"
+          }
         }
       ]
     },
@@ -13767,19 +14550,39 @@
       "presets": [
         {
           "label": "默认写入",
-          "values": { "n": "0", "val": "5", "shift": "4", "width": "4" }
+          "values": {
+            "n": "0",
+            "val": "5",
+            "shift": "4",
+            "width": "4"
+          }
         },
         {
           "label": "清低半字节",
-          "values": { "n": "0xff", "val": "0", "shift": "0", "width": "4" }
+          "values": {
+            "n": "0xff",
+            "val": "0",
+            "shift": "0",
+            "width": "4"
+          }
         },
         {
           "label": "高位字节",
-          "values": { "n": "0", "val": "0xF", "shift": "8", "width": "8" }
+          "values": {
+            "n": "0",
+            "val": "0xF",
+            "shift": "8",
+            "width": "8"
+          }
         },
         {
           "label": "二进制写入",
-          "values": { "n": "0b0", "val": "0b101", "shift": "2", "width": "3" }
+          "values": {
+            "n": "0b0",
+            "val": "0b101",
+            "shift": "2",
+            "width": "3"
+          }
         }
       ]
     },
@@ -13809,9 +14612,18 @@
           "label": "操作",
           "default": "set",
           "options": [
-            { "value": "set", "label": "置位（set）" },
-            { "value": "clear", "label": "清位（clear）" },
-            { "value": "toggle", "label": "翻转（toggle）" }
+            {
+              "value": "set",
+              "label": "置位（set）"
+            },
+            {
+              "value": "clear",
+              "label": "清位（clear）"
+            },
+            {
+              "value": "toggle",
+              "label": "翻转（toggle）"
+            }
           ]
         }
       ],
@@ -14035,49 +14847,73 @@
       ]
     },
     "batch": {
-      "toolset": "base",
+      "toolset": "hash",
       "fields": [
         {
-          "id": "v",
+          "id": "alg",
+          "type": "select",
+          "label": "算法",
+          "default": "md5",
+          "options": [
+            {
+              "value": "md5",
+              "label": "MD5"
+            },
+            {
+              "value": "sha1",
+              "label": "SHA-1"
+            },
+            {
+              "value": "sha256",
+              "label": "SHA-256"
+            }
+          ]
+        },
+        {
+          "id": "text",
           "type": "text",
           "multiline": true,
           "rows": 5,
-          "label": "首行目标进制，其后每行一个值",
-          "default": "16\n255\n0x10\n0b1111",
-          "placeholder": "例如 16\n255\n0x10"
+          "label": "文本（每行一条，空行忽略）",
+          "default": "hello\nworld\nabc",
+          "placeholder": "每行一条文本，例如 hello / world / abc"
         }
       ],
-      "compose": "{v}",
-      "example": "16\n255\n0x10\n0b1111",
-      "submitLabel": "转换",
-      "hint": "首行写目标进制（2~36），其后每行一个值；点击「转换」查看批量进制转换结果。",
-      "empty": "首行写目标进制，其后每行填一个值后点击「转换」",
+      "compose": "{alg}\n{text}",
+      "example": "md5\nhello\nworld\nabc",
+      "submitLabel": "计算",
+      "hint": "选择算法并粘贴多行文本，点击「计算」查看批量哈希（显示前 12 位）。",
+      "empty": "输入文本后点击「计算」",
       "result": {
         "primaryIndex": 0
       },
       "presets": [
         {
-          "label": "十六进制",
+          "label": "md5 三行",
           "values": {
-            "v": "16\n255\n0x10\n0b1111"
+            "alg": "md5",
+            "text": "hello\nworld\nabc"
           }
         },
         {
-          "label": "二进制",
+          "label": "sha1 三行",
           "values": {
-            "v": "2\n255\n15"
+            "alg": "sha1",
+            "text": "hello\nworld\nabc"
           }
         },
         {
-          "label": "八进制",
+          "label": "sha256 三行",
           "values": {
-            "v": "8\n255\n64"
+            "alg": "sha256",
+            "text": "hello\nworld\nabc"
           }
         },
         {
-          "label": "十进制",
+          "label": "md5 中文",
           "values": {
-            "v": "10\n0xff\n0b1010"
+            "alg": "md5",
+            "text": "小凝\n测试\n你好"
           }
         }
       ]
@@ -14272,19 +15108,27 @@
       "presets": [
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         },
         {
           "label": "Hello, World!",
-          "values": { "value": "Hello, World!" }
+          "values": {
+            "value": "Hello, World!"
+          }
         }
       ]
     },
@@ -14312,70 +15156,27 @@
       "presets": [
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         },
         {
           "label": "Hello, World!",
-          "values": { "value": "Hello, World!" }
-        }
-      ]
-    },
-    "batch": {
-      "toolset": "hash",
-      "fields": [
-        {
-          "id": "alg",
-          "type": "select",
-          "label": "算法",
-          "default": "md5",
-          "options": [
-            { "value": "md5", "label": "MD5" },
-            { "value": "sha1", "label": "SHA-1" },
-            { "value": "sha256", "label": "SHA-256" }
-          ]
-        },
-        {
-          "id": "text",
-          "type": "text",
-          "multiline": true,
-          "rows": 5,
-          "label": "文本（每行一条，空行忽略）",
-          "default": "hello\nworld\nabc",
-          "placeholder": "每行一条文本，例如 hello / world / abc"
-        }
-      ],
-      "compose": "{alg}\n{text}",
-      "example": "md5\nhello\nworld\nabc",
-      "submitLabel": "计算",
-      "hint": "选择算法并粘贴多行文本，点击「计算」查看批量哈希（显示前 12 位）。",
-      "empty": "输入文本后点击「计算」",
-      "result": {
-        "primaryIndex": 0
-      },
-      "presets": [
-        {
-          "label": "md5 三行",
-          "values": { "alg": "md5", "text": "hello\nworld\nabc" }
-        },
-        {
-          "label": "sha1 三行",
-          "values": { "alg": "sha1", "text": "hello\nworld\nabc" }
-        },
-        {
-          "label": "sha256 三行",
-          "values": { "alg": "sha256", "text": "hello\nworld\nabc" }
-        },
-        {
-          "label": "md5 中文",
-          "values": { "alg": "md5", "text": "小凝\n测试\n你好" }
+          "values": {
+            "value": "Hello, World!"
+          }
         }
       ]
     },
@@ -14403,19 +15204,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -14443,19 +15252,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -14483,19 +15300,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -14523,19 +15348,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -14563,19 +15396,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -14603,59 +15444,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
-        }
-      ]
-    },
-    "crc8": {
-      "toolset": "hash",
-      "fields": [
-        {
-          "id": "value",
-          "type": "text",
-          "multiline": true,
-          "rows": 4,
-          "label": "文本（按 UTF-8 编码）",
-          "default": "123456789",
-          "placeholder": "粘贴或输入文本，标准样本 123456789 → F4"
-        }
-      ],
-      "compose": "{value}",
-      "example": "123456789",
-      "submitLabel": "计算",
-      "hint": "粘贴文本，点击「计算」查看 CRC-8/ATM 校验值与十进制值。",
-      "empty": "输入文本后点击「计算」",
-      "result": {
-        "primaryIndex": 0
-      },
-      "presets": [
-        {
-          "label": "标准样本",
-          "values": { "value": "123456789" }
-        },
-        {
-          "label": "hello",
-          "values": { "value": "hello" }
-        },
-        {
-          "label": "abc",
-          "values": { "value": "abc" }
-        },
-        {
-          "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -14683,19 +15492,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -14723,19 +15540,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -14763,19 +15588,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -14803,19 +15636,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -14843,19 +15684,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -14883,19 +15732,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -14923,19 +15780,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -14963,19 +15828,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -15003,19 +15876,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -15043,19 +15924,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -15083,19 +15972,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -15123,19 +16020,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -15163,19 +16068,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -15203,19 +16116,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -15243,19 +16164,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "123456789" }
+          "values": {
+            "value": "123456789"
+          }
         },
         {
           "label": "hello",
-          "values": { "value": "hello" }
+          "values": {
+            "value": "hello"
+          }
         },
         {
           "label": "abc",
-          "values": { "value": "abc" }
+          "values": {
+            "value": "abc"
+          }
         },
         {
           "label": "小凝",
-          "values": { "value": "小凝" }
+          "values": {
+            "value": "小凝"
+          }
         }
       ]
     },
@@ -15283,19 +16212,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "key\nhello" }
+          "values": {
+            "value": "key\nhello"
+          }
         },
         {
           "label": "多行消息",
-          "values": { "value": "key\nline1\nline2" }
+          "values": {
+            "value": "key\nline1\nline2"
+          }
         },
         {
           "label": "中文消息",
-          "values": { "value": "key\n小凝" }
+          "values": {
+            "value": "key\n小凝"
+          }
         },
         {
           "label": "中文密钥",
-          "values": { "value": "密钥\nhello" }
+          "values": {
+            "value": "密钥\nhello"
+          }
         }
       ]
     },
@@ -15323,19 +16260,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "key\nhello" }
+          "values": {
+            "value": "key\nhello"
+          }
         },
         {
           "label": "多行消息",
-          "values": { "value": "key\nline1\nline2" }
+          "values": {
+            "value": "key\nline1\nline2"
+          }
         },
         {
           "label": "中文消息",
-          "values": { "value": "key\n小凝" }
+          "values": {
+            "value": "key\n小凝"
+          }
         },
         {
           "label": "中文密钥",
-          "values": { "value": "密钥\nhello" }
+          "values": {
+            "value": "密钥\nhello"
+          }
         }
       ]
     },
@@ -15363,19 +16308,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "key\nhello" }
+          "values": {
+            "value": "key\nhello"
+          }
         },
         {
           "label": "多行消息",
-          "values": { "value": "key\nline1\nline2" }
+          "values": {
+            "value": "key\nline1\nline2"
+          }
         },
         {
           "label": "中文消息",
-          "values": { "value": "key\n小凝" }
+          "values": {
+            "value": "key\n小凝"
+          }
         },
         {
           "label": "中文密钥",
-          "values": { "value": "密钥\nhello" }
+          "values": {
+            "value": "密钥\nhello"
+          }
         }
       ]
     },
@@ -15403,19 +16356,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "key\nhello" }
+          "values": {
+            "value": "key\nhello"
+          }
         },
         {
           "label": "多行消息",
-          "values": { "value": "key\nline1\nline2" }
+          "values": {
+            "value": "key\nline1\nline2"
+          }
         },
         {
           "label": "中文消息",
-          "values": { "value": "key\n小凝" }
+          "values": {
+            "value": "key\n小凝"
+          }
         },
         {
           "label": "中文密钥",
-          "values": { "value": "密钥\nhello" }
+          "values": {
+            "value": "密钥\nhello"
+          }
         }
       ]
     },
@@ -15443,19 +16404,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "salt,100000\npassword" }
+          "values": {
+            "value": "salt,100000\npassword"
+          }
         },
         {
           "label": "低迭代",
-          "values": { "value": "salt,1000\npassword" }
+          "values": {
+            "value": "salt,1000\npassword"
+          }
         },
         {
           "label": "中文盐",
-          "values": { "value": "盐,100000\n密码" }
+          "values": {
+            "value": "盐,100000\n密码"
+          }
         },
         {
           "label": "中文密码",
-          "values": { "value": "salt,100000\n小凝" }
+          "values": {
+            "value": "salt,100000\n小凝"
+          }
         }
       ]
     },
@@ -15481,19 +16450,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "dns|example.com" }
+          "values": {
+            "value": "dns|example.com"
+          }
         },
         {
           "label": "URL 命名空间",
-          "values": { "value": "url|https://xiaoning.ai" }
+          "values": {
+            "value": "url|https://xiaoning.ai"
+          }
         },
         {
           "label": "原始 UUID",
-          "values": { "value": "6ba7b810-9dad-11d1-80b4-00c04fd430c8|hello" }
+          "values": {
+            "value": "6ba7b810-9dad-11d1-80b4-00c04fd430c8|hello"
+          }
         },
         {
           "label": "中文名称",
-          "values": { "value": "dns|小凝" }
+          "values": {
+            "value": "dns|小凝"
+          }
         }
       ]
     },
@@ -15519,19 +16496,27 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "dns|example.com" }
+          "values": {
+            "value": "dns|example.com"
+          }
         },
         {
           "label": "URL 命名空间",
-          "values": { "value": "url|https://xiaoning.ai" }
+          "values": {
+            "value": "url|https://xiaoning.ai"
+          }
         },
         {
           "label": "原始 UUID",
-          "values": { "value": "6ba7b810-9dad-11d1-80b4-00c04fd430c8|hello" }
+          "values": {
+            "value": "6ba7b810-9dad-11d1-80b4-00c04fd430c8|hello"
+          }
         },
         {
           "label": "中文名称",
-          "values": { "value": "dns|小凝" }
+          "values": {
+            "value": "dns|小凝"
+          }
         }
       ]
     },
@@ -15559,19 +16544,27 @@
       "presets": [
         {
           "label": "匹配样本",
-          "values": { "value": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\nhello" }
+          "values": {
+            "value": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\nhello"
+          }
         },
         {
           "label": "不匹配样本",
-          "values": { "value": "0000000000000000000000000000000000000000000000000000000000000000\nhello" }
+          "values": {
+            "value": "0000000000000000000000000000000000000000000000000000000000000000\nhello"
+          }
         },
         {
           "label": "MD5 匹配",
-          "values": { "value": "5d41402abc4b2a76b9719d911017c592\nhello" }
+          "values": {
+            "value": "5d41402abc4b2a76b9719d911017c592\nhello"
+          }
         },
         {
           "label": "多行原文",
-          "values": { "value": "683376e290829b482c2655745caffa7a1dccfa10afaa62dac2b42dd6c68d0f83\nline1\nline2" }
+          "values": {
+            "value": "683376e290829b482c2655745caffa7a1dccfa10afaa62dac2b42dd6c68d0f83\nline1\nline2"
+          }
         }
       ]
     },
@@ -15597,19 +16590,75 @@
       "presets": [
         {
           "label": "标准样本",
-          "values": { "value": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824" }
+          "values": {
+            "value": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+          }
         },
         {
           "label": "大写连字符",
-          "values": { "value": "2CF24DBA-5FB0A30E-26E83B2A-C5B9E29E-1B161E5C-1FA7425E-73043362-938B9824" }
+          "values": {
+            "value": "2CF24DBA-5FB0A30E-26E83B2A-C5B9E29E-1B161E5C-1FA7425E-73043362-938B9824"
+          }
         },
         {
           "label": "冒号 MD5",
-          "values": { "value": "5D:41:40:2A:BC:4B:2A:76:B9:71:9D:91:10:17:C5:92" }
+          "values": {
+            "value": "5D:41:40:2A:BC:4B:2A:76:B9:71:9D:91:10:17:C5:92"
+          }
         },
         {
           "label": "短哈希",
-          "values": { "value": "abcdef12" }
+          "values": {
+            "value": "abcdef12"
+          }
+        }
+      ]
+    },
+    "outline": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "Markdown 文本",
+          "default": "# 项目周报\n## 本周进展\n### 前端\n## 下周计划",
+          "placeholder": "粘贴含 # 标题的 Markdown；如 # 标题 换行 ## 小节"
+        }
+      ],
+      "compose": "{value}",
+      "example": "# 项目周报\n## 本周进展\n### 前端\n## 下周计划",
+      "submitLabel": "计算",
+      "hint": "粘贴 Markdown 文本，自动提取 # 标题层级；点击「计算」输出缩进大纲与各级数量。",
+      "empty": "粘贴 Markdown 后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "标准样本",
+          "values": {
+            "value": "# 项目周报\n## 本周进展\n### 前端\n## 下周计划"
+          }
+        },
+        {
+          "label": "多级标题",
+          "values": {
+            "value": "# 产品设计\n## 需求\n### 用户故事\n#### 验收标准\n## 落地\n### 里程碑"
+          }
+        },
+        {
+          "label": "仅二级",
+          "values": {
+            "value": "## 背景\n## 目标\n## 方案"
+          }
+        },
+        {
+          "label": "单标题",
+          "values": {
+            "value": "# 只有一级"
+          }
         }
       ]
     }

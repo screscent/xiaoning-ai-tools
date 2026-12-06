@@ -363,10 +363,10 @@ function inflation(s){const p=parseNums(s);if(p.length<3)return '格式：100000
 
 // ===== Agent 工具集（迁移自 WeaveFox，供 agent 调用；纯前端本地处理）=====
 function agentOutline(s){
-  if(!s.trim())return '粘贴 Markdown 文本，输出缩进标题大纲';
+  if(!s.trim())return '请输入 Markdown 文本';
   const lines=s.split(/\r?\n/);const out=[];const cnt={1:0,2:0,3:0,4:0,5:0,6:0};
   for(const ln of lines){const m=ln.match(/^(#{1,6})\s+(.*)$/);if(!m)continue;const lv=m[1].length;cnt[lv]++;out.push('  '.repeat(lv-1)+'- '+m[2].trim()+'  [H'+lv+']')}
-  if(!out.length)return '未找到 Markdown 标题（# 开头）';
+  if(!out.length)return '格式：未找到 Markdown 标题（以 # 开头）';
   return '标题 '+out.length+' 个\n'+out.join('\n')+'\n\n各级数量：'+[1,2,3,4,5,6].map(l=>'H'+l+' '+cnt[l]).join('｜')
 }
 function agentMd2Html(s){
