@@ -17567,6 +17567,54 @@
           }
         }
       ]
+    },
+    "agent::jsonschema": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "Schema 与数据",
+          "default": "{\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"age\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\"\n    },\n    \"age\": {\n      \"type\": \"integer\"\n    },\n    \"role\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"admin\",\n        \"user\"\n      ]\n    }\n  }\n}\n===\n{\n  \"name\": \"小凝\",\n  \"age\": 3,\n  \"role\": \"admin\"\n}",
+          "placeholder": "第一段 schema，单独一行 ===，第二段数据（均为 JSON）"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"age\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\"\n    },\n    \"age\": {\n      \"type\": \"integer\"\n    },\n    \"role\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"admin\",\n        \"user\"\n      ]\n    }\n  }\n}\n===\n{\n  \"name\": \"小凝\",\n  \"age\": 3,\n  \"role\": \"admin\"\n}",
+      "submitLabel": "计算",
+      "hint": "上段 schema、下段数据，中间用一行 === 分隔；点击「计算」查看类型/必填/枚举校验。",
+      "empty": "粘贴 schema 与数据后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "通过",
+          "values": {
+            "value": "{\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"age\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\"\n    },\n    \"age\": {\n      \"type\": \"integer\"\n    },\n    \"role\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"admin\",\n        \"user\"\n      ]\n    }\n  }\n}\n===\n{\n  \"name\": \"小凝\",\n  \"age\": 3,\n  \"role\": \"admin\"\n}"
+          }
+        },
+        {
+          "label": "缺必填",
+          "values": {
+            "value": "{\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"age\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\"\n    },\n    \"age\": {\n      \"type\": \"integer\"\n    },\n    \"role\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"admin\",\n        \"user\"\n      ]\n    }\n  }\n}\n===\n{\n  \"name\": \"小凝\"\n}"
+          }
+        },
+        {
+          "label": "类型错误",
+          "values": {
+            "value": "{\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"age\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\"\n    },\n    \"age\": {\n      \"type\": \"integer\"\n    },\n    \"role\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"admin\",\n        \"user\"\n      ]\n    }\n  }\n}\n===\n{\n  \"name\": \"小凝\",\n  \"age\": \"3\"\n}"
+          }
+        },
+        {
+          "label": "枚举不符",
+          "values": {
+            "value": "{\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"age\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\"\n    },\n    \"age\": {\n      \"type\": \"integer\"\n    },\n    \"role\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"admin\",\n        \"user\"\n      ]\n    }\n  }\n}\n===\n{\n  \"name\": \"小凝\",\n  \"age\": 3,\n  \"role\": \"guest\"\n}"
+          }
+        }
+      ]
     }
   }
 }

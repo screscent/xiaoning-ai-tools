@@ -610,10 +610,10 @@ function agentRagChunk(s){
   return out.join('\n');
 }
 function agentJsonSchema(s){
-  const i=s.indexOf('\n===\n');if(i<0)return '用一行 === 分隔：第一段 schema，第二段数据';
+  const i=s.indexOf('\n===\n');if(i<0)return '请输入 schema 与数据，用一行 === 分隔';
   let schema,data;
-  try{schema=JSON.parse(s.slice(0,i))}catch(e){return 'Schema 解析失败：'+e.message}
-  try{data=JSON.parse(s.slice(i+5))}catch(e){return '数据解析失败：'+e.message}
+  try{schema=JSON.parse(s.slice(0,i))}catch(e){return '格式：Schema 不是有效 JSON（'+e.message+'）'}
+  try{data=JSON.parse(s.slice(i+5))}catch(e){return '格式：数据不是有效 JSON（'+e.message+'）'}
   const errs=[];
   const typeOf=v=>v===null?'null':Array.isArray(v)?'array':typeof v;
   const check=(sc,v,p)=>{
