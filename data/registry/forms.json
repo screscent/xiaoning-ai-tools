@@ -18562,6 +18562,54 @@
           }
         }
       ]
+    },
+    "clean::stat": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "待统计文本",
+          "default": "小凝工具箱有 1087 个页面，正在逐页优化体验。",
+          "placeholder": "粘贴文本，统计行数/字符/英文词/中文字数"
+        }
+      ],
+      "compose": "{value}",
+      "example": "小凝工具箱有 1087 个页面，正在逐页优化体验。",
+      "submitLabel": "计算",
+      "hint": "统计行数、字符、英文词与中文字数；点击「计算」。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "中文段落",
+          "values": {
+            "value": "小凝工具箱有 1087 个页面，正在逐页优化体验。"
+          }
+        },
+        {
+          "label": "中英混排",
+          "values": {
+            "value": "Hello 小凝，这是 AI 工具集 v3。\n第二行 mixed 中英 text。"
+          }
+        },
+        {
+          "label": "空文本",
+          "values": {
+            "value": ""
+          }
+        },
+        {
+          "label": "多行清单",
+          "values": {
+            "value": "第一行\n第二行\n第三行"
+          }
+        }
+      ]
     }
   }
 }
