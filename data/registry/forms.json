@@ -15534,6 +15534,46 @@
           "values": { "value": "dns|小凝" }
         }
       ]
+    },
+    "verify": {
+      "toolset": "hash",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 6,
+          "label": "首行期望哈希，其后为原文",
+          "default": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\nhello",
+          "placeholder": "第一行粘贴期望哈希，其后为原文；如 64 位 SHA-256 换行 hello"
+        }
+      ],
+      "compose": "{value}",
+      "example": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\nhello",
+      "submitLabel": "计算",
+      "hint": "首行粘贴期望哈希，其后为原文文本；点击「计算」自动按长度识别算法并比对。",
+      "empty": "输入期望哈希与原文后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "匹配样本",
+          "values": { "value": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\nhello" }
+        },
+        {
+          "label": "不匹配样本",
+          "values": { "value": "0000000000000000000000000000000000000000000000000000000000000000\nhello" }
+        },
+        {
+          "label": "MD5 匹配",
+          "values": { "value": "5d41402abc4b2a76b9719d911017c592\nhello" }
+        },
+        {
+          "label": "多行原文",
+          "values": { "value": "683376e290829b482c2655745caffa7a1dccfa10afaa62dac2b42dd6c68d0f83\nline1\nline2" }
+        }
+      ]
     }
   }
 }
