@@ -15574,6 +15574,44 @@
           "values": { "value": "683376e290829b482c2655745caffa7a1dccfa10afaa62dac2b42dd6c68d0f83\nline1\nline2" }
         }
       ]
+    },
+    "format": {
+      "toolset": "hash",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "哈希值（可含空格/短横/冒号）",
+          "default": "2CF24DBA-5FB0A30E-26E83B2A-C5B9E29E-1B161E5C-1FA7425E-73043362-938B9824",
+          "placeholder": "例如 2CF24DBA-5FB0A30E-… 或 5D:41:40:2A:…"
+        }
+      ],
+      "compose": "{value}",
+      "example": "2CF24DBA-5FB0A30E-26E83B2A-C5B9E29E-1B161E5C-1FA7425E-73043362-938B9824",
+      "submitLabel": "计算",
+      "hint": "粘贴任意格式的哈希（可含空格/短横/冒号）；点击「计算」输出小写、大写与每 8 位分组。",
+      "empty": "输入哈希值后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "标准样本",
+          "values": { "value": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824" }
+        },
+        {
+          "label": "大写连字符",
+          "values": { "value": "2CF24DBA-5FB0A30E-26E83B2A-C5B9E29E-1B161E5C-1FA7425E-73043362-938B9824" }
+        },
+        {
+          "label": "冒号 MD5",
+          "values": { "value": "5D:41:40:2A:BC:4B:2A:76:B9:71:9D:91:10:17:C5:92" }
+        },
+        {
+          "label": "短哈希",
+          "values": { "value": "abcdef12" }
+        }
+      ]
     }
   }
 }

@@ -1445,9 +1445,9 @@ async function hashBatch(s){
 }
 function hashFormat(s){
   const t=String(s).trim();
-  if(!t)return '输入哈希值';
+  if(!t)return '请输入哈希值';
   const raw=t.replace(/[^0-9a-fA-F]/g,'');
-  if(raw.length<8)return '未识别到足够长度的十六进制哈希';
+  if(raw.length<8)return '格式：未识别到足够长度的十六进制哈希（至少 8 位）';
   return '小写 '+raw.toLowerCase()+'\n大写 '+raw.toUpperCase()+
     '\n每 8 位 '+raw.match(/.{1,8}/g).join(' ')+'\n长度 '+raw.length+' 位';
 }
