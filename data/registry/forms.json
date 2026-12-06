@@ -17281,6 +17281,52 @@
           }
         }
       ]
+    },
+    "agent::ring": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "百分比,尺寸,线宽,颜色",
+          "default": "65,120,12,#4338ca",
+          "placeholder": "例如 65,120,12,#4338ca；颜色可省略"
+        }
+      ],
+      "compose": "{value}",
+      "example": "65,120,12,#4338ca",
+      "submitLabel": "计算",
+      "hint": "输入「百分比,尺寸,线宽,颜色」；点击「计算」生成 SVG 环形进度。",
+      "empty": "输入百分比与尺寸后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "65%",
+          "values": {
+            "value": "65,120,12,#4338ca"
+          }
+        },
+        {
+          "label": "50%",
+          "values": {
+            "value": "50,120,12,#4338ca"
+          }
+        },
+        {
+          "label": "100%",
+          "values": {
+            "value": "100,120,12,#4338ca"
+          }
+        },
+        {
+          "label": "0%",
+          "values": {
+            "value": "0,120,12,#4338ca"
+          }
+        }
+      ]
     }
   }
 }

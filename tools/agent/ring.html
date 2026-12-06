@@ -9,19 +9,44 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/agent/index.html">Agent 与 AI</a> / <a href="../../tools/agent/index.html">Agent 工具集（36 个工具）</a> / 环形进度生成</div>
-<h1>环形进度生成</h1><p class="lead">设置百分比/尺寸/线宽/颜色，生成环形进度 SVG</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">Agent 与 AI · Agent 工具集（36 个工具）</div>
+  <h1>环形进度生成</h1>
+  <p class="lead">设置百分比/尺寸/线宽/颜色，生成环形进度 SVG</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="agent::ring">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入「百分比,尺寸,线宽,颜色」；点击「计算」生成 SVG 环形进度。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">计算</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入百分比与尺寸后点击「计算」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/agent/outline.html">Markdown 标题大纲</a><a class="chip" href="../../tools/agent/md2html.html">Markdown 转 HTML</a><a class="chip" href="../../tools/agent/keyword.html">关键词提取</a><a class="chip" href="../../tools/agent/linechart.html">SVG 折线图生成</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：65,120,12,#4338ca。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "ring"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "label": "百分比,尺寸,线宽,颜色", "default": "65,120,12,#4338ca", "placeholder": "例如 65,120,12,#4338ca；颜色可省略"}], "compose": "{value}", "example": "65,120,12,#4338ca", "submitLabel": "计算", "hint": "输入「百分比,尺寸,线宽,颜色」；点击「计算」生成 SVG 环形进度。", "empty": "输入百分比与尺寸后点击「计算」", "result": {"primaryIndex": 2}, "presets": [{"label": "65%", "values": {"value": "65,120,12,#4338ca"}}, {"label": "50%", "values": {"value": "50,120,12,#4338ca"}}, {"label": "100%", "values": {"value": "100,120,12,#4338ca"}}, {"label": "0%", "values": {"value": "0,120,12,#4338ca"}}], "key": "ring"};</script>
 <script src="../../assets/toolsets/agent.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
