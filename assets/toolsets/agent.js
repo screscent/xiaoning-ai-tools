@@ -422,9 +422,9 @@ function agentBatchTrim(s){
   return '共 '+items.length+' 项｜已完成 1｜进度 '+Math.round(1/items.length*100)+'%\n'+out.join('\n')+'\n\n进度条：'+'█'.repeat(Math.max(1,Math.round(1/items.length*20))).padEnd(20,'░')
 }
 function agentNameCase(s){
-  const t=s.trim();if(!t)return '输入英文词组或变量名，如 user profile id';
+  const t=s.trim();if(!t)return '请输入英文词组或变量名，如 user profile id';
   const words=t.replace(/([a-z0-9])([A-Z])/g,'$1 $2').split(/[\s_\-]+/).filter(Boolean).map(w=>w.toLowerCase());
-  if(!words.length)return '未识别到英文单词';
+  if(!words.length)return '格式：未识别到英文单词';
   const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
   return 'camelCase: '+words.map((w,i)=>i?cap(w):w).join('')+
     '\nPascalCase: '+words.map(cap).join('')+

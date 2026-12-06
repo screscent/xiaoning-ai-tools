@@ -16899,6 +16899,52 @@
           }
         }
       ]
+    },
+    "casestyle": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "英文词组或变量名",
+          "default": "user profile id",
+          "placeholder": "例如 user profile id / getUserById / http_status_code"
+        }
+      ],
+      "compose": "{value}",
+      "example": "user profile id",
+      "submitLabel": "计算",
+      "hint": "输入英文词组或变量名；点击「计算」生成 camel/Pascal/snake/kebab/CONST 五种风格。",
+      "empty": "输入英文词组后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "标准样本",
+          "values": {
+            "value": "user profile id"
+          }
+        },
+        {
+          "label": "驼峰输入",
+          "values": {
+            "value": "getUserById"
+          }
+        },
+        {
+          "label": "下划线",
+          "values": {
+            "value": "http_status_code"
+          }
+        },
+        {
+          "label": "短词",
+          "values": {
+            "value": "id"
+          }
+        }
+      ]
     }
   }
 }
