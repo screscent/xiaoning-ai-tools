@@ -16991,6 +16991,58 @@
           }
         }
       ]
+    },
+    "headers": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "topic",
+          "type": "segment",
+          "label": "速查主题",
+          "default": "全部",
+          "options": [
+            "全部",
+            "状态码",
+            "请求头",
+            "响应头",
+            "排查顺序"
+          ]
+        }
+      ],
+      "compose": "{topic}",
+      "example": "全部",
+      "submitLabel": "计算",
+      "hint": "选择速查主题；点击「计算」查看状态码/请求头/响应头与排查顺序。",
+      "empty": "选择速查主题后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "全部速查",
+          "values": {
+            "topic": "全部"
+          }
+        },
+        {
+          "label": "状态码",
+          "values": {
+            "topic": "状态码"
+          }
+        },
+        {
+          "label": "请求头",
+          "values": {
+            "topic": "请求头"
+          }
+        },
+        {
+          "label": "响应头",
+          "values": {
+            "topic": "响应头"
+          }
+        }
+      ]
     }
   }
 }
