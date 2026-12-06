@@ -14538,6 +14538,46 @@
           "values": { "value": "小凝" }
         }
       ]
+    },
+    "crc32": {
+      "toolset": "hash",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 4,
+          "label": "文本（按 UTF-8 编码）",
+          "default": "123456789",
+          "placeholder": "粘贴或输入文本，标准样本 123456789 → cbf43926"
+        }
+      ],
+      "compose": "{value}",
+      "example": "123456789",
+      "submitLabel": "计算",
+      "hint": "粘贴文本，点击「计算」查看 CRC32 8 位十六进制校验和。",
+      "empty": "输入文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "标准样本",
+          "values": { "value": "123456789" }
+        },
+        {
+          "label": "hello",
+          "values": { "value": "hello" }
+        },
+        {
+          "label": "abc",
+          "values": { "value": "abc" }
+        },
+        {
+          "label": "小凝",
+          "values": { "value": "小凝" }
+        }
+      ]
     }
   }
 }
