@@ -16945,6 +16945,52 @@
           }
         }
       ]
+    },
+    "recovery": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "组数,位长（如 10,4）",
+          "default": "10,4",
+          "placeholder": "例如 10,4 或 5x10；组数 1–200，位长 4–12"
+        }
+      ],
+      "compose": "{value}",
+      "example": "10,4",
+      "submitLabel": "计算",
+      "hint": "输入「组数,位长」（如 10,4）；点击「计算」生成恢复码（去除易混字符）。",
+      "empty": "输入「组数,位长」后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "标准样本",
+          "values": {
+            "value": "10,4"
+          }
+        },
+        {
+          "label": "少组数",
+          "values": {
+            "value": "3,8"
+          }
+        },
+        {
+          "label": "多组数",
+          "values": {
+            "value": "20,6"
+          }
+        },
+        {
+          "label": "x 写法",
+          "values": {
+            "value": "5x10"
+          }
+        }
+      ]
     }
   }
 }
