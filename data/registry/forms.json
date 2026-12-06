@@ -17890,6 +17890,54 @@
           }
         }
       ]
+    },
+    "agent::tooldef": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "名称与参数",
+          "default": "search|搜索文档\nquery:string\nlimit:number:required",
+          "placeholder": "首行「名称|描述」；其后每行「参数名:类型[:required]」"
+        }
+      ],
+      "compose": "{value}",
+      "example": "search|搜索文档\nquery:string\nlimit:number:required",
+      "submitLabel": "计算",
+      "hint": "首行「名称|描述」，其后每行「参数名:类型[:required]」；点击「计算」查看参数明细与 function JSON。",
+      "empty": "粘贴名称与参数后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "完整",
+          "values": {
+            "value": "search|搜索文档\nquery:string\nlimit:number:required"
+          }
+        },
+        {
+          "label": "无参数",
+          "values": {
+            "value": "ping|健康检查"
+          }
+        },
+        {
+          "label": "单必填",
+          "values": {
+            "value": "get_weather|查天气\ncity:string:required"
+          }
+        },
+        {
+          "label": "数组参数",
+          "values": {
+            "value": "batch|批量处理\nitems:array:required\nmode:string"
+          }
+        }
+      ]
     }
   }
 }
