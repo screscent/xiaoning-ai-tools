@@ -17615,6 +17615,54 @@
           }
         }
       ]
+    },
+    "agent::sysprompt": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "角色/任务/约束/输出",
+          "default": "角色:资深产品文案\n任务:把功能点改写成 3 条卖点\n约束:每条不超过 20 字，禁止夸大\n输出:Markdown 列表",
+          "placeholder": "每行「角色:…」「任务:…」「约束:…」「输出:…」，可加「风格:…」"
+        }
+      ],
+      "compose": "{value}",
+      "example": "角色:资深产品文案\n任务:把功能点改写成 3 条卖点\n约束:每条不超过 20 字，禁止夸大\n输出:Markdown 列表",
+      "submitLabel": "计算",
+      "hint": "每行「角色:…」「任务:…」等标签；点击「计算」查看节数与待补全项。",
+      "empty": "粘贴角色/任务/约束/输出后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "完整",
+          "values": {
+            "value": "角色:资深产品文案\n任务:把功能点改写成 3 条卖点\n约束:每条不超过 20 字，禁止夸大\n输出:Markdown 列表"
+          }
+        },
+        {
+          "label": "缺角色",
+          "values": {
+            "value": "任务:把功能点改写成 3 条卖点\n约束:每条不超过 20 字，禁止夸大\n输出:Markdown 列表"
+          }
+        },
+        {
+          "label": "含风格",
+          "values": {
+            "value": "角色:资深产品文案\n任务:把功能点改写成 3 条卖点\n风格:简洁、口语化\n约束:每条不超过 20 字，禁止夸大\n输出:Markdown 列表"
+          }
+        },
+        {
+          "label": "极简",
+          "values": {
+            "value": "任务:帮我总结这段文字"
+          }
+        }
+      ]
     }
   }
 }

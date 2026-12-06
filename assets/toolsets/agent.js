@@ -631,7 +631,7 @@ function agentJsonSchema(s){
 }
 function agentSysPrompt(s){
   const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!lines.length)return '每行「角色:…」「任务:…」「约束:…」「输出:…」';
+  if(!lines.length)return '请输入「角色:…」「任务:…」「约束:…」「输出:…」，每行一项';
   const g={};
   for(const ln of lines){
     const m=ln.match(/^(角色|任务|约束|输出|风格|role|task|rule|output)\s*[:：]\s*(.+)$/i);
@@ -645,7 +645,7 @@ function agentSysPrompt(s){
   out.push('## 约束\n'+(sec('约束')||'- 不编造事实\n- 不确定时说明'));
   out.push('## 输出格式\n'+(sec('输出')||'（待补充：JSON/Markdown/表格）'));
   const miss=['角色','任务','输出'].filter(k=>!g[k]);
-  return out.join('\n\n')+(miss.length?'\n\n待补全：'+miss.join('、'):'');
+  return '系统提示 '+(out.length-1)+' 节｜待补全 '+miss.length+' 项\n'+out.join('\n\n')+(miss.length?'\n\n待补全：'+miss.join('、'):'');
 }
 function agentCiteFormat(s){
   const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
