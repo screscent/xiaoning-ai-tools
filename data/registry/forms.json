@@ -17986,6 +17986,54 @@
           }
         }
       ]
+    },
+    "agent::jsonlcheck": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "JSONL 内容",
+          "default": "{\"a\":1}\n{\"b\":2}",
+          "placeholder": "每行一个 JSON，如 {\"a\":1}"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\"a\":1}\n{\"b\":2}",
+      "submitLabel": "计算",
+      "hint": "每行一个 JSON；点击「计算」查看逐行结果与错误行。",
+      "empty": "粘贴 JSONL 内容后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "标准两条",
+          "values": {
+            "value": "{\"a\":1}\n{\"b\":2}"
+          }
+        },
+        {
+          "label": "单行",
+          "values": {
+            "value": "{\"a\":1}"
+          }
+        },
+        {
+          "label": "含空行",
+          "values": {
+            "value": "{\"a\":1}\n\n{\"b\":2}"
+          }
+        },
+        {
+          "label": "数组与字符串",
+          "values": {
+            "value": "[1,2]\n\"str\""
+          }
+        }
+      ]
     }
   }
 }
