@@ -9,19 +9,45 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/agent/index.html">Agent 与 AI</a> / <a href="../../tools/agent/index.html">Agent 工具集（36 个工具）</a> / 引用清单生成</div>
-<h1>引用清单生成</h1><p class="lead">链接列表 → 编号引用与 Markdown 脚注</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">Agent 与 AI · Agent 工具集（36 个工具）</div>
+  <h1>引用清单生成</h1>
+  <p class="lead">链接列表 → 编号引用与 Markdown 脚注</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="agent::citeformat">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">每行一个链接或「标题|链接」；点击「计算」生成编号引用与脚注。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">计算</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴链接列表后点击「计算」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/agent/outline.html">Markdown 标题大纲</a><a class="chip" href="../../tools/agent/md2html.html">Markdown 转 HTML</a><a class="chip" href="../../tools/agent/keyword.html">关键词提取</a><a class="chip" href="../../tools/agent/linechart.html">SVG 折线图生成</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：https://example.com/a
+https://example.com/b。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "citeformat"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 8, "label": "链接列表", "default": "https://example.com/a\nhttps://example.com/b", "placeholder": "每行一个链接，或「标题|链接」"}], "compose": "{value}", "example": "https://example.com/a\nhttps://example.com/b", "submitLabel": "计算", "hint": "每行一个链接或「标题|链接」；点击「计算」生成编号引用与脚注。", "empty": "粘贴链接列表后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "仅链接", "values": {"value": "https://example.com/a\nhttps://example.com/b"}}, {"label": "标题链接", "values": {"value": "小凝 AI 工具集|https://screscent.github.io/xiaoning-ai-tools/\nGitHub|https://github.com/"}}, {"label": "混合", "values": {"value": "文档|https://docs.example.com/guide\nhttps://status.example.com/\n示例站点|https://example.org/page"}}, {"label": "单条", "values": {"value": "小凝 AI 工具集|https://screscent.github.io/xiaoning-ai-tools/"}}], "key": "citeformat"};</script>
 <script src="../../assets/toolsets/agent.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

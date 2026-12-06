@@ -649,7 +649,7 @@ function agentSysPrompt(s){
 }
 function agentCiteFormat(s){
   const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!lines.length)return '每行一个链接或「标题|链接」，生成编号引用';
+  if(!lines.length)return '请输入链接或「标题|链接」，每行一项';
   const items=lines.map((ln,i)=>{
     const p=ln.split('|');
     const url=(p[1]||p[0]).trim();

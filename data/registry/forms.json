@@ -17663,6 +17663,54 @@
           }
         }
       ]
+    },
+    "agent::citeformat": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "链接列表",
+          "default": "https://example.com/a\nhttps://example.com/b",
+          "placeholder": "每行一个链接，或「标题|链接」"
+        }
+      ],
+      "compose": "{value}",
+      "example": "https://example.com/a\nhttps://example.com/b",
+      "submitLabel": "计算",
+      "hint": "每行一个链接或「标题|链接」；点击「计算」生成编号引用与脚注。",
+      "empty": "粘贴链接列表后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "仅链接",
+          "values": {
+            "value": "https://example.com/a\nhttps://example.com/b"
+          }
+        },
+        {
+          "label": "标题链接",
+          "values": {
+            "value": "小凝 AI 工具集|https://screscent.github.io/xiaoning-ai-tools/\nGitHub|https://github.com/"
+          }
+        },
+        {
+          "label": "混合",
+          "values": {
+            "value": "文档|https://docs.example.com/guide\nhttps://status.example.com/\n示例站点|https://example.org/page"
+          }
+        },
+        {
+          "label": "单条",
+          "values": {
+            "value": "小凝 AI 工具集|https://screscent.github.io/xiaoning-ai-tools/"
+          }
+        }
+      ]
     }
   }
 }
