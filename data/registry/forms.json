@@ -17327,6 +17327,54 @@
           }
         }
       ]
+    },
+    "agent::table2json": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "Markdown 表格（| 开头）",
+          "default": "| 名称 | 数量 |\n| --- | --- |\n| 小凝 | 2 |\n| 代码 | 3 |",
+          "placeholder": "| 列1 | 列2 |\n| --- | --- |\n| 值1 | 值2 |"
+        }
+      ],
+      "compose": "{value}",
+      "example": "| 名称 | 数量 |\n| --- | --- |\n| 小凝 | 2 |\n| 代码 | 3 |",
+      "submitLabel": "计算",
+      "hint": "粘贴 Markdown 表格（| 开头）；点击「计算」生成 JSON 数组。",
+      "empty": "粘贴 Markdown 表格后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "标准样本",
+          "values": {
+            "value": "| 名称 | 数量 |\n| --- | --- |\n| 小凝 | 2 |\n| 代码 | 3 |"
+          }
+        },
+        {
+          "label": "三列",
+          "values": {
+            "value": "| 名称 | 数量 | 备注 |\n| --- | --- | --- |\n| 小凝 | 2 | 主号 |"
+          }
+        },
+        {
+          "label": "单行",
+          "values": {
+            "value": "| 名称 | 数量 |\n| --- | --- |\n| 小凝 | 2 |"
+          }
+        },
+        {
+          "label": "空值",
+          "values": {
+            "value": "| 名称 | 备注 |\n| --- | --- |\n| 小凝 |  |"
+          }
+        }
+      ]
     }
   }
 }

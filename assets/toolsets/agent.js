@@ -533,11 +533,11 @@ function agentRing(s){
 }
 function agentTable2Json(s){
   const rows=s.split(/\r?\n/).map(x=>x.trim()).filter(x=>x.startsWith('|'));
-  if(rows.length<2)return '粘贴 Markdown 表格（| 开头，第二行分隔）';
+  if(rows.length<2)return '请输入 Markdown 表格（| 开头，第二行分隔）';
   const cells=r=>r.replace(/^\||\|$/g,'').split('|').map(x=>x.trim());
   const head=cells(rows[0]);
   const arr=rows.slice(2).map(cells).map(r=>{const o={};head.forEach((h,i)=>o[h]=r[i]??'');return o});
-  return JSON.stringify(arr,null,2)
+  return '表格 '+arr.length+' 行 × '+head.length+' 列\n'+JSON.stringify(arr,null,2)
 }
 
 // ===== R1605 Agent 扩展（Prompt / 上下文 / RAG / 引用 / 成本）=====
