@@ -18754,6 +18754,54 @@
           }
         }
       ]
+    },
+    "clean::zerowidth": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "待清理文本",
+          "default": "A\u200bB\u200cC",
+          "placeholder": "粘贴可能含零宽字符/BOM/软连字符的文本"
+        }
+      ],
+      "compose": "{value}",
+      "example": "A\u200bB\u200cC",
+      "submitLabel": "计算",
+      "hint": "移除零宽字符、BOM 与软连字符；点击「计算」查看数量与正文。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "零宽空格",
+          "values": {
+            "value": "A\u200bB\u200cC"
+          }
+        },
+        {
+          "label": "BOM 与零宽",
+          "values": {
+            "value": "前\ufeff中\u2060后\ufeff末"
+          }
+        },
+        {
+          "label": "软连字符",
+          "values": {
+            "value": "co\u00adoperate"
+          }
+        },
+        {
+          "label": "无不可见",
+          "values": {
+            "value": "Hello 小凝"
+          }
+        }
+      ]
     }
   }
 }
