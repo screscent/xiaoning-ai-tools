@@ -18514,6 +18514,54 @@
           }
         }
       ]
+    },
+    "clean::sort": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "待排序文本",
+          "default": "香蕉\napple\n苹果\nBanana",
+          "placeholder": "每行一个条目，按中文拼音/字母排序"
+        }
+      ],
+      "compose": "{value}",
+      "example": "香蕉\napple\n苹果\nBanana",
+      "submitLabel": "计算",
+      "hint": "按中文拼音与字母顺序排序；点击「计算」。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "混合中英",
+          "values": {
+            "value": "香蕉\napple\n苹果\nBanana"
+          }
+        },
+        {
+          "label": "数字排序",
+          "values": {
+            "value": "10\n2\n1"
+          }
+        },
+        {
+          "label": "英文单词",
+          "values": {
+            "value": "cherry\napple\nbanana"
+          }
+        },
+        {
+          "label": "已排序",
+          "values": {
+            "value": "apple\nbanana"
+          }
+        }
+      ]
     }
   }
 }
