@@ -598,10 +598,10 @@ function agentToolDesc(s){
 function agentRagChunk(s){
   const lines=String(s).split(/\r?\n/);
   const m=(lines[0]||'').trim().match(/^(\d+)\s*[,，\s]\s*(\d+)$/);
-  if(!m)return '首行「块大小,重叠」，其后为正文；如 300,50';
+  if(!m)return '请输入首行「块大小,重叠」，其后为正文；如 300,50';
   const size=Math.min(Math.max(+m[1],50),4000),overlap=Math.min(Math.max(+m[2],0),Math.floor(size/2));
   const text=lines.slice(1).join('\n').trim();
-  if(!text)return '请在首行后粘贴正文';
+  if(!text)return '请输入正文（首行后粘贴）';
   const step=Math.max(1,size-overlap);const chunks=[];
   for(let i=0;i<text.length;i+=step){chunks.push(text.slice(i,i+size));if(i+size>=text.length)break}
   const out=['分块 '+chunks.length+' 个｜块大小 '+size+'｜重叠 '+overlap+'｜正文 '+text.length+' 字'];

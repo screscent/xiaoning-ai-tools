@@ -9,19 +9,46 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/agent/index.html">Agent 与 AI</a> / <a href="../../tools/agent/index.html">Agent 工具集（36 个工具）</a> / RAG 分块预览</div>
-<h1>RAG 分块预览</h1><p class="lead">块大小与正文 → 分块数量、重叠与片段预览</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">Agent 与 AI · Agent 工具集（36 个工具）</div>
+  <h1>RAG 分块预览</h1>
+  <p class="lead">块大小与正文 → 分块数量、重叠与片段预览</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="agent::ragchunk">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行填「块大小,重叠」，其后粘贴正文；点击「计算」查看分块统计与片段预览。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">计算</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴分块设置与正文后点击「计算」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/agent/outline.html">Markdown 标题大纲</a><a class="chip" href="../../tools/agent/md2html.html">Markdown 转 HTML</a><a class="chip" href="../../tools/agent/keyword.html">关键词提取</a><a class="chip" href="../../tools/agent/linechart.html">SVG 折线图生成</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：300,50
+小凝 AI 工具集把常用的开发辅助能力做成纯前端页面，所有计算都在浏览器本地完成，数据不会上传到服务器。RAG 分块预览用于检查长文本在不同块大小与重叠设置下的切分效果，帮助开发者在把文档写入向量库之前评估片段边界是否合理。合理的块大小能减少上下文割裂，而适度的重叠可以保留跨块的语义衔接，但过高的重叠会放大存储与召回成本。
+小凝 AI 工具集把常用的开发辅助能力做成纯前端页面，所有计算都在浏览器本地完成，数据不会上传到服务器。RAG 分块预览用于检查长文本在不同块大小与重叠设置下的切分效果，帮助开发者在把文档写入向量库之前评估片段边界是否合理。合理的块大小能减少上下文割裂，而适度的重叠可以保留跨块的语义衔接，但过高的重叠会放大存储与召回成本。。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "ragchunk"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 8, "label": "分块设置与正文", "default": "300,50\n小凝 AI 工具集把常用的开发辅助能力做成纯前端页面，所有计算都在浏览器本地完成，数据不会上传到服务器。RAG 分块预览用于检查长文本在不同块大小与重叠设置下的切分效果，帮助开发者在把文档写入向量库之前评估片段边界是否合理。合理的块大小能减少上下文割裂，而适度的重叠可以保留跨块的语义衔接，但过高的重叠会放大存储与召回成本。\n小凝 AI 工具集把常用的开发辅助能力做成纯前端页面，所有计算都在浏览器本地完成，数据不会上传到服务器。RAG 分块预览用于检查长文本在不同块大小与重叠设置下的切分效果，帮助开发者在把文档写入向量库之前评估片段边界是否合理。合理的块大小能减少上下文割裂，而适度的重叠可以保留跨块的语义衔接，但过高的重叠会放大存储与召回成本。", "placeholder": "首行「块大小,重叠」，如 300,50；其后粘贴正文"}], "compose": "{value}", "example": "300,50\n小凝 AI 工具集把常用的开发辅助能力做成纯前端页面，所有计算都在浏览器本地完成，数据不会上传到服务器。RAG 分块预览用于检查长文本在不同块大小与重叠设置下的切分效果，帮助开发者在把文档写入向量库之前评估片段边界是否合理。合理的块大小能减少上下文割裂，而适度的重叠可以保留跨块的语义衔接，但过高的重叠会放大存储与召回成本。\n小凝 AI 工具集把常用的开发辅助能力做成纯前端页面，所有计算都在浏览器本地完成，数据不会上传到服务器。RAG 分块预览用于检查长文本在不同块大小与重叠设置下的切分效果，帮助开发者在把文档写入向量库之前评估片段边界是否合理。合理的块大小能减少上下文割裂，而适度的重叠可以保留跨块的语义衔接，但过高的重叠会放大存储与召回成本。", "submitLabel": "计算", "hint": "首行填「块大小,重叠」，其后粘贴正文；点击「计算」查看分块统计与片段预览。", "empty": "粘贴分块设置与正文后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "默认 300,50", "values": {"value": "300,50\n小凝 AI 工具集把常用的开发辅助能力做成纯前端页面，所有计算都在浏览器本地完成，数据不会上传到服务器。RAG 分块预览用于检查长文本在不同块大小与重叠设置下的切分效果，帮助开发者在把文档写入向量库之前评估片段边界是否合理。合理的块大小能减少上下文割裂，而适度的重叠可以保留跨块的语义衔接，但过高的重叠会放大存储与召回成本。\n小凝 AI 工具集把常用的开发辅助能力做成纯前端页面，所有计算都在浏览器本地完成，数据不会上传到服务器。RAG 分块预览用于检查长文本在不同块大小与重叠设置下的切分效果，帮助开发者在把文档写入向量库之前评估片段边界是否合理。合理的块大小能减少上下文割裂，而适度的重叠可以保留跨块的语义衔接，但过高的重叠会放大存储与召回成本。"}}, {"label": "小分块 50,0", "values": {"value": "50,0\n人工智能应用需要把长文档切分成可检索的片段。片段过大会稀释相关性，片段过小会破坏语义完整性。分块策略需要结合文档结构与模型窗口共同确定。\n检索增强生成的效果高度依赖片段质量。清洗、去重与结构化能显著提升召回准确率。\n对于问答场景，片段应包含完整的问题背景与答案依据；对于摘要场景，可以适当放大块大小以减少调用次数。\n人工智能应用需要把长文档切分成可检索的片段。片段过大会稀释相关性，片段过小会破坏语义完整性。分块策略需要结合文档结构与模型窗口共同确定。\n检索增强生成的效果高度依赖片段质量。清洗、去重与结构化能显著提升召回准确率。\n对于问答场景，片段应包含完整的问题背景与答案依据；对于摘要场景，可以适当放大块大小以减少调用次数。\n人工智能应用需要把长文档切分成可检索的片段。片段过大会稀释相关性，片段过小会破坏语义完整性。分块策略需要结合文档结构与模型窗口共同确定。\n检索增强生成的效果高度依赖片段质量。清洗、去重与结构化能显著提升召回准确率。\n对于问答场景，片段应包含完整的问题背景与答案依据；对于摘要场景，可以适当放大块大小以减少调用次数。"}}, {"label": "大分块 4000,100", "values": {"value": "4000,100\n小凝 AI 工具集把常用的开发辅助能力做成纯前端页面，所有计算都在浏览器本地完成，数据不会上传到服务器。RAG 分块预览用于检查长文本在不同块大小与重叠设置下的切分效果，帮助开发者在把文档写入向量库之前评估片段边界是否合理。合理的块大小能减少上下文割裂，而适度的重叠可以保留跨块的语义衔接，但过高的重叠会放大存储与召回成本。"}}, {"label": "重叠过半 200,150", "values": {"value": "200,150\n小凝 AI 工具集把常用的开发辅助能力做成纯前端页面，所有计算都在浏览器本地完成，数据不会上传到服务器。RAG 分块预览用于检查长文本在不同块大小与重叠设置下的切分效果，帮助开发者在把文档写入向量库之前评估片段边界是否合理。合理的块大小能减少上下文割裂，而适度的重叠可以保留跨块的语义衔接，但过高的重叠会放大存储与召回成本。\n小凝 AI 工具集把常用的开发辅助能力做成纯前端页面，所有计算都在浏览器本地完成，数据不会上传到服务器。RAG 分块预览用于检查长文本在不同块大小与重叠设置下的切分效果，帮助开发者在把文档写入向量库之前评估片段边界是否合理。合理的块大小能减少上下文割裂，而适度的重叠可以保留跨块的语义衔接，但过高的重叠会放大存储与召回成本。"}}], "key": "ragchunk"};</script>
 <script src="../../assets/toolsets/agent.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
