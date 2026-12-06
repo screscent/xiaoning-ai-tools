@@ -543,7 +543,7 @@ function agentTable2Json(s){
 // ===== R1605 Agent 扩展（Prompt / 上下文 / RAG / 引用 / 成本）=====
 function agentPromptCheck(s){
   const t=String(s);
-  if(!t.trim())return '粘贴 Prompt 文本，检查结构完整度';
+  if(!t.trim())return '请输入 Prompt 文本，检查结构完整度';
   const has=(re)=>re.test(t);
   const items=[
     ['角色设定',has(/(你是|您是一位|作为一个|扮演|You are|Act as)/i),'补充「你是一名…」的角色设定'],
