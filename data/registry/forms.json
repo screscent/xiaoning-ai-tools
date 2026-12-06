@@ -16757,6 +16757,52 @@
           }
         }
       ]
+    },
+    "linechart": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "数值（逗号/空格分隔，至少 2 个）",
+          "default": "12,18,9,24",
+          "placeholder": "例如 12,18,9,24"
+        }
+      ],
+      "compose": "{value}",
+      "example": "12,18,9,24",
+      "submitLabel": "计算",
+      "hint": "粘贴一组数值（逗号/空格分隔）；点击「计算」生成 SVG 折线图与最大最小值。",
+      "empty": "输入至少 2 个数值后点击「计算」",
+      "result": {
+        "primaryIndex": 2
+      },
+      "presets": [
+        {
+          "label": "标准样本",
+          "values": {
+            "value": "12,18,9,24"
+          }
+        },
+        {
+          "label": "上升趋势",
+          "values": {
+            "value": "1,2,3,4,5,6"
+          }
+        },
+        {
+          "label": "波动",
+          "values": {
+            "value": "10,5,20,8,15"
+          }
+        },
+        {
+          "label": "两点",
+          "values": {
+            "value": "0,100"
+          }
+        }
+      ]
     }
   }
 }
