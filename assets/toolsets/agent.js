@@ -468,8 +468,8 @@ function agentZod(s){
   return 'import { z } from "zod";\n\nexport const schema = '+zod(o,0)+';\n\n// 推断类型\nexport type Data = z.infer<typeof schema>;'
 }
 function agentStructDiff(s){
-  const i=s.indexOf('\n===\n');if(i<0)return '用一行 === 分隔两段 JSON';
-  let a,b;try{a=JSON.parse(s.slice(0,i));b=JSON.parse(s.slice(i+5))}catch(e){return 'JSON 解析失败：'+e.message}
+  const i=s.indexOf('\n===\n');if(i<0)return '格式：用一行 === 分隔两段 JSON';
+  let a,b;try{a=JSON.parse(s.slice(0,i));b=JSON.parse(s.slice(i+5))}catch(e){return '失败：JSON 解析失败（'+e.message+'）'}
   const out=[];
   const walk=(x,y,p)=>{
     if(typeof x!==typeof y||Array.isArray(x)!==Array.isArray(y)||(x===null)!==(y===null)){out.push('~ '+p+'：类型变化');return}

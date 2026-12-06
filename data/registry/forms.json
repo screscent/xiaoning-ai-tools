@@ -17091,6 +17091,54 @@
           }
         }
       ]
+    },
+    "structdiff": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "JSON A ⏎ === ⏎ JSON B",
+          "default": "{\"a\":1,\"b\":2}\n===\n{\"a\":1,\"b\":3}",
+          "placeholder": "上方 JSON A，中间一行 ===，下方 JSON B"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\"a\":1,\"b\":2}\n===\n{\"a\":1,\"b\":3}",
+      "submitLabel": "计算",
+      "hint": "上方 JSON A，下方 JSON B，中间一行 === 分隔；点击「计算」列出差异。",
+      "empty": "粘贴两段 JSON（中间 ===）后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "标准样本",
+          "values": {
+            "value": "{\"a\":1,\"b\":2}\n===\n{\"a\":1,\"b\":3}"
+          }
+        },
+        {
+          "label": "新增删除",
+          "values": {
+            "value": "{\"a\":1}\n===\n{\"b\":2}"
+          }
+        },
+        {
+          "label": "嵌套",
+          "values": {
+            "value": "{\"u\":{\"id\":1}}\n===\n{\"u\":{\"id\":2}}"
+          }
+        },
+        {
+          "label": "一致",
+          "values": {
+            "value": "{\"a\":1}\n===\n{\"a\":1}"
+          }
+        }
+      ]
     }
   }
 }
