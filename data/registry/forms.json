@@ -18274,6 +18274,54 @@
           }
         }
       ]
+    },
+    "agent::jsonrepair": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "待修复 JSON",
+          "default": "{\n  // 名字\n  \"name\": \"小凝\", /* 主键 */\n  \"age\": 3,\n}",
+          "placeholder": "粘贴含注释/尾逗号/零宽字符的 JSON"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\n  // 名字\n  \"name\": \"小凝\", /* 主键 */\n  \"age\": 3,\n}",
+      "submitLabel": "计算",
+      "hint": "自动去注释、尾逗号与零宽字符；点击「计算」输出格式化 JSON。",
+      "empty": "粘贴 JSON 后点击「计算」",
+      "result": {
+        "primaryIndex": "last"
+      },
+      "presets": [
+        {
+          "label": "带注释与尾逗号",
+          "values": {
+            "value": "{\n  // 名字\n  \"name\": \"小凝\", /* 主键 */\n  \"age\": 3,\n}"
+          }
+        },
+        {
+          "label": "单引号（失败）",
+          "values": {
+            "value": "{'a': 1}"
+          }
+        },
+        {
+          "label": "零宽字符",
+          "values": {
+            "value": "{\"a\":\"x\u200by\"}"
+          }
+        },
+        {
+          "label": "顶层数组",
+          "values": {
+            "value": "[1,2,3,]"
+          }
+        }
+      ]
     }
   }
 }
