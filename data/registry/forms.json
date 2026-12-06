@@ -17807,6 +17807,89 @@
           }
         }
       ]
+    },
+    "agent::costcalc": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "inTok",
+          "type": "number",
+          "label": "输入 tokens",
+          "default": "1000",
+          "min": 0,
+          "step": "any"
+        },
+        {
+          "id": "outTok",
+          "type": "number",
+          "label": "输出 tokens",
+          "default": "500",
+          "min": 0,
+          "step": "any"
+        },
+        {
+          "id": "inPrice",
+          "type": "number",
+          "label": "输入单价（元/百万）",
+          "default": "2",
+          "min": 0,
+          "step": "any"
+        },
+        {
+          "id": "outPrice",
+          "type": "number",
+          "label": "输出单价（元/百万）",
+          "default": "8",
+          "min": 0,
+          "step": "any"
+        }
+      ],
+      "compose": "{inTok},{outTok},{inPrice},{outPrice}",
+      "example": "1000,500,2,8",
+      "submitLabel": "计算",
+      "hint": "填写 tokens 与单价（元/百万 token）；点击「计算」查看输入/输出/合计费用。",
+      "empty": "填写 tokens 与单价后点击「计算」",
+      "result": {
+        "primaryMatch": "^合计 "
+      },
+      "presets": [
+        {
+          "label": "GPT 小额",
+          "values": {
+            "inTok": "1000",
+            "outTok": "500",
+            "inPrice": "2",
+            "outPrice": "8"
+          }
+        },
+        {
+          "label": "长上下文",
+          "values": {
+            "inTok": "128000",
+            "outTok": "8192",
+            "inPrice": "2",
+            "outPrice": "8"
+          }
+        },
+        {
+          "label": "零输出",
+          "values": {
+            "inTok": "5000",
+            "outTok": "0",
+            "inPrice": "1",
+            "outPrice": "10"
+          }
+        },
+        {
+          "label": "高单价",
+          "values": {
+            "inTok": "2000",
+            "outTok": "1000",
+            "inPrice": "100",
+            "outPrice": "300"
+          }
+        }
+      ]
     }
   }
 }
