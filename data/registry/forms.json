@@ -18802,6 +18802,54 @@
           }
         }
       ]
+    },
+    "clean::prefix": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "前缀与文本",
+          "default": "1. \n1. 第一项\n1. 第二项",
+          "placeholder": "首行写要删除的行首内容，其后每行文本"
+        }
+      ],
+      "compose": "{value}",
+      "example": "1. \n1. 第一项\n1. 第二项",
+      "submitLabel": "计算",
+      "hint": "首行写前缀，其后每行匹配则删除；点击「计算」查看删除统计。",
+      "empty": "填写前缀与文本后点击「计算」",
+      "result": {
+        "primaryIndex": "last"
+      },
+      "presets": [
+        {
+          "label": "编号前缀",
+          "values": {
+            "value": "1. \n1. 第一项\n1. 第二项"
+          }
+        },
+        {
+          "label": "列表符号",
+          "values": {
+            "value": "- \n- 甲\n- 乙\n- 丙"
+          }
+        },
+        {
+          "label": "部分匹配",
+          "values": {
+            "value": "> \n> 引用一\n正文\n> 引用二"
+          }
+        },
+        {
+          "label": "无匹配",
+          "values": {
+            "value": "# \n正文一\n正文二"
+          }
+        }
+      ]
     }
   }
 }

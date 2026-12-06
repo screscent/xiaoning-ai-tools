@@ -673,7 +673,7 @@ function zeroWidthStrip(s){
 }
 function stripPrefix(s){
   const i=String(s).indexOf('\n');
-  if(i<0)return '首行写要删除的行首内容，其后每行文本';
+  if(i<0)return '格式：首行写要删除的行首内容，其后每行文本';
   const pre=String(s).slice(0,i);
   const rows=String(s).slice(i+1).split(/\r?\n/);
   let n=0;
