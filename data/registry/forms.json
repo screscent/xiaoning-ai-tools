@@ -18226,6 +18226,54 @@
           }
         }
       ]
+    },
+    "agent::routertable": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 7,
+          "label": "工具与触发词",
+          "default": "search:搜索,查找\ntranslate:翻译,译",
+          "placeholder": "每行：工具名:关键词1,关键词2"
+        }
+      ],
+      "compose": "{value}",
+      "example": "search:搜索,查找\ntranslate:翻译,译",
+      "submitLabel": "计算",
+      "hint": "每行「工具名:触发词」；点击「计算」生成路由表。",
+      "empty": "填写工具与触发词后点击「计算」",
+      "result": {
+        "primaryIndex": "last"
+      },
+      "presets": [
+        {
+          "label": "完整两工具",
+          "values": {
+            "value": "search:搜索,查找\ntranslate:翻译,译"
+          }
+        },
+        {
+          "label": "单工具",
+          "values": {
+            "value": "calendar:日程,会议"
+          }
+        },
+        {
+          "label": "无触发词",
+          "values": {
+            "value": "weather"
+          }
+        },
+        {
+          "label": "多关键词",
+          "values": {
+            "value": "image:图,照片,截图,封面"
+          }
+        }
+      ]
     }
   }
 }
