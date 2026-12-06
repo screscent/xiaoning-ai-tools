@@ -16851,6 +16851,54 @@
           }
         }
       ]
+    },
+    "batchlist": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 6,
+          "label": "条目（每行一个）",
+          "default": "设计稿\n开发\n测试\n上线",
+          "placeholder": "每行一个文件名/任务；如 设计稿 换行 开发"
+        }
+      ],
+      "compose": "{value}",
+      "example": "设计稿\n开发\n测试\n上线",
+      "submitLabel": "计算",
+      "hint": "每行一个条目（文件名/任务）；点击「计算」生成带检查点与进度的清单。",
+      "empty": "输入至少一行条目后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "标准样本",
+          "values": {
+            "value": "设计稿\n开发\n测试\n上线"
+          }
+        },
+        {
+          "label": "单条",
+          "values": {
+            "value": "唯一任务"
+          }
+        },
+        {
+          "label": "两条",
+          "values": {
+            "value": "任务A\n任务B"
+          }
+        },
+        {
+          "label": "六条",
+          "values": {
+            "value": "一\n二\n三\n四\n五\n六"
+          }
+        }
+      ]
     }
   }
 }

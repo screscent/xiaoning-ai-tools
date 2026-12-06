@@ -417,7 +417,7 @@ function agentSvgChart(s){
 }
 function agentBatchTrim(s){
   const items=s.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!items.length)return '每行一个文件名/条目，生成带进度的清单';
+  if(!items.length)return '请输入条目（每行一个文件名/任务）';
   const out=items.map((x,i)=>'- ['+(i===0?'x':' ')+'] '+x+'  ('+(i+1)+'/'+items.length+')');
   return '共 '+items.length+' 项｜已完成 1｜进度 '+Math.round(1/items.length*100)+'%\n'+out.join('\n')+'\n\n进度条：'+'█'.repeat(Math.max(1,Math.round(1/items.length*20))).padEnd(20,'░')
 }
