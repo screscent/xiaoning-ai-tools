@@ -14327,6 +14327,57 @@
           "values": { "value": "Hello, World!" }
         }
       ]
+    },
+    "batch": {
+      "toolset": "hash",
+      "fields": [
+        {
+          "id": "alg",
+          "type": "select",
+          "label": "算法",
+          "default": "md5",
+          "options": [
+            { "value": "md5", "label": "MD5" },
+            { "value": "sha1", "label": "SHA-1" },
+            { "value": "sha256", "label": "SHA-256" }
+          ]
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "multiline": true,
+          "rows": 5,
+          "label": "文本（每行一条，空行忽略）",
+          "default": "hello\nworld\nabc",
+          "placeholder": "每行一条文本，例如 hello / world / abc"
+        }
+      ],
+      "compose": "{alg}\n{text}",
+      "example": "md5\nhello\nworld\nabc",
+      "submitLabel": "计算",
+      "hint": "选择算法并粘贴多行文本，点击「计算」查看批量哈希（显示前 12 位）。",
+      "empty": "输入文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "md5 三行",
+          "values": { "alg": "md5", "text": "hello\nworld\nabc" }
+        },
+        {
+          "label": "sha1 三行",
+          "values": { "alg": "sha1", "text": "hello\nworld\nabc" }
+        },
+        {
+          "label": "sha256 三行",
+          "values": { "alg": "sha256", "text": "hello\nworld\nabc" }
+        },
+        {
+          "label": "md5 中文",
+          "values": { "alg": "md5", "text": "小凝\n测试\n你好" }
+        }
+      ]
     }
   }
 }

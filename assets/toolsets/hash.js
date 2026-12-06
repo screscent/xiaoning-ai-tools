@@ -1432,11 +1432,11 @@ function crc16Modbus(s){
 }
 async function hashBatch(s){
   const lines=String(s).split(/\r?\n/).filter(x=>x.trim()!=='');
-  if(lines.length<2)return '首行写算法（md5/sha1/sha256），其后每行一条';
+  if(lines.length<2)return '请输入至少一条文本（每行一条）';
   const alg=lines[0].trim().toLowerCase();
   const map={md5,sha1,sha256};
   const fn=map[alg];
-  if(!fn)return '算法只支持 md5 / sha1 / sha256';
+  if(!fn)return '参数无效：算法只支持 md5 / sha1 / sha256';
   const rows=await Promise.all(lines.slice(1).map(async l=>{
     const h=await fn(l.trim());
     return h.slice(0,12)+'  '+l.trim().slice(0,40);
