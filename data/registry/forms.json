@@ -18034,6 +18034,54 @@
           }
         }
       ]
+    },
+    "agent::promptdiff": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "两个 Prompt（=== 分隔）",
+          "default": "你是产品文案。\n输出 3 条卖点。\n===\n你是产品文案。\n输出 3 条卖点，每条 20 字。",
+          "placeholder": "第一段 Prompt，一行 ===，第二段 Prompt"
+        }
+      ],
+      "compose": "{value}",
+      "example": "你是产品文案。\n输出 3 条卖点。\n===\n你是产品文案。\n输出 3 条卖点，每条 20 字。",
+      "submitLabel": "计算",
+      "hint": "上下两段 Prompt，中间一行 ===；点击「计算」查看新增/删除行数与差异。",
+      "empty": "粘贴两个 Prompt 后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "单行修改",
+          "values": {
+            "value": "你是产品文案。\n输出 3 条卖点。\n===\n你是产品文案。\n输出 3 条卖点，每条 20 字。"
+          }
+        },
+        {
+          "label": "新增一行",
+          "values": {
+            "value": "你是产品文案。\n===\n你是产品文案。\n保持简洁。"
+          }
+        },
+        {
+          "label": "删除一行",
+          "values": {
+            "value": "你是产品文案。\n保持简洁。\n===\n你是产品文案。"
+          }
+        },
+        {
+          "label": "两段相同",
+          "values": {
+            "value": "你是产品文案。\n保持简洁。\n===\n你是产品文案。\n保持简洁。"
+          }
+        }
+      ]
     }
   }
 }
