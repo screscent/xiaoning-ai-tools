@@ -17233,6 +17233,54 @@
           }
         }
       ]
+    },
+    "agent::j2yaml": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "JSON",
+          "default": "{\"name\":\"小凝\",\"tags\":[\"a\",\"b\"],\"active\":true}",
+          "placeholder": "粘贴 JSON 对象/数组/标量"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\"name\":\"小凝\",\"tags\":[\"a\",\"b\"],\"active\":true}",
+      "submitLabel": "计算",
+      "hint": "粘贴 JSON；点击「计算」生成可复制的 YAML 文本。",
+      "empty": "粘贴 JSON 后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "标准样本",
+          "values": {
+            "value": "{\"name\":\"小凝\",\"tags\":[\"a\",\"b\"],\"active\":true}"
+          }
+        },
+        {
+          "label": "嵌套",
+          "values": {
+            "value": "{\"user\":{\"id\":1,\"tags\":[\"x\"]}}"
+          }
+        },
+        {
+          "label": "数组",
+          "values": {
+            "value": "[1,2,3]"
+          }
+        },
+        {
+          "label": "标量",
+          "values": {
+            "value": "\"hello\""
+          }
+        }
+      ]
     }
   }
 }

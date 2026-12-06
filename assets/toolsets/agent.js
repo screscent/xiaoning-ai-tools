@@ -510,7 +510,7 @@ function agentJwt(s){
   return out.join('\n')
 }
 function agentJ2Yaml(s){
-  let o;try{o=JSON.parse(s)}catch(e){return '解析失败：'+e.message}
+  let o;try{o=JSON.parse(s)}catch(e){return '失败：解析失败（'+e.message+'）'}
   const q=v=>{
     if(v===null)return 'null';
     if(typeof v==='number'||typeof v==='boolean')return String(v);
