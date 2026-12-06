@@ -18610,6 +18610,54 @@
           }
         }
       ]
+    },
+    "clean::trail": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "待清理文本",
+          "default": "第一行   \n第二行  ",
+          "placeholder": "粘贴行尾带空格或 Tab 的文本"
+        }
+      ],
+      "compose": "{value}",
+      "example": "第一行   \n第二行  ",
+      "submitLabel": "计算",
+      "hint": "逐行去除行尾空格与 Tab，保留行首缩进；点击「计算」。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "段尾空格",
+          "values": {
+            "value": "第一行   \n第二行  "
+          }
+        },
+        {
+          "label": "Tab 结尾",
+          "values": {
+            "value": "标题\t\n正文\t\t"
+          }
+        },
+        {
+          "label": "混合尾随",
+          "values": {
+            "value": "甲  \t\n乙\t  \n丙"
+          }
+        },
+        {
+          "label": "无尾随",
+          "values": {
+            "value": "第一行\n第二行"
+          }
+        }
+      ]
     }
   }
 }
