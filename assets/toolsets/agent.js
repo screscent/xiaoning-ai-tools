@@ -560,7 +560,7 @@ function agentPromptCheck(s){
 }
 function agentTokenBudget(s){
   const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!lines.length)return '首行可写「预算:8000」，其后每行「标签:文本」';
+  if(!lines.length)return '请输入分段文本，首行可写「预算:8000」，其后每行「标签:文本」';
   let budget=0;
   const m0=lines[0].match(/^(预算|budget)\s*[:：]\s*(\d+)$/i);
   if(m0){budget=+m0[2];lines.shift()}
