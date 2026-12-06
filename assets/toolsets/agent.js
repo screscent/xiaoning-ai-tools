@@ -664,10 +664,10 @@ function agentCiteFormat(s){
 }
 function agentFewShot(s){
   const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!lines.length)return '每行「输入=>输出」，生成 few-shot JSON 数组';
+  if(!lines.length)return '请输入「输入=>输出」行，生成 few-shot JSON 数组';
   const arr=[];const bad=[];
   lines.forEach((ln,i)=>{const j=ln.indexOf('=>');if(j<0){bad.push(i+1);return}arr.push({input:ln.slice(0,j).trim(),output:ln.slice(j+2).trim()})});
-  if(!arr.length)return '未找到「=>」分隔（示例：把 3 加 5=>8）';
+  if(!arr.length)return '格式：未找到「=>」分隔（示例：把 3 加 5=>8）';
   return JSON.stringify(arr,null,2)+'\n\n样例 '+arr.length+' 条｜输入 '+arr.reduce((a,b)=>a+b.input.length,0)+' 字｜输出 '+arr.reduce((a,b)=>a+b.output.length,0)+' 字'+(bad.length?'\n忽略无 => 的行：'+bad.join(','):'');
 }
 function agentRegexExplain(s){

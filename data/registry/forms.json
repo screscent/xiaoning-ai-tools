@@ -17711,6 +17711,54 @@
           }
         }
       ]
+    },
+    "agent::fewshot": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "输入=>输出 行",
+          "default": "把 3 加 5=>8\n把 10 减 4=>6",
+          "placeholder": "每行「输入=>输出」，如 把 3 加 5=>8"
+        }
+      ],
+      "compose": "{value}",
+      "example": "把 3 加 5=>8\n把 10 减 4=>6",
+      "submitLabel": "计算",
+      "hint": "每行「输入=>输出」；点击「计算」查看样例条数与字数。",
+      "empty": "粘贴「输入=>输出」行后点击「计算」",
+      "result": {
+        "primaryMatch": "^样例 "
+      },
+      "presets": [
+        {
+          "label": "标准两条",
+          "values": {
+            "value": "把 3 加 5=>8\n把 10 减 4=>6"
+          }
+        },
+        {
+          "label": "单条",
+          "values": {
+            "value": "你好=>您好"
+          }
+        },
+        {
+          "label": "含空行",
+          "values": {
+            "value": "苹果=>apple\n\n香蕉=>banana\n橙子=>orange"
+          }
+        },
+        {
+          "label": "含无效行",
+          "values": {
+            "value": "把 3 加 5=>8\n这行没有箭头\n把 10 减 4=>6"
+          }
+        }
+      ]
     }
   }
 }
