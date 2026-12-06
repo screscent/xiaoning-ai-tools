@@ -17139,6 +17139,52 @@
           }
         }
       ]
+    },
+    "agent::hmac": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "密钥,消息（首个逗号分隔）",
+          "default": "key,hello",
+          "placeholder": "例如 key,hello；消息可含逗号"
+        }
+      ],
+      "compose": "{value}",
+      "example": "key,hello",
+      "submitLabel": "计算",
+      "hint": "输入「密钥,消息」（首个逗号分隔）；点击「计算」查看 HMAC-SHA256 与加盐哈希。",
+      "empty": "输入「密钥,消息」后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "标准样本",
+          "values": {
+            "value": "key,hello"
+          }
+        },
+        {
+          "label": "中文消息",
+          "values": {
+            "value": "key,小凝"
+          }
+        },
+        {
+          "label": "中文密钥",
+          "values": {
+            "value": "密钥,hello"
+          }
+        },
+        {
+          "label": "逗号消息",
+          "values": {
+            "value": "key,a,b"
+          }
+        }
+      ]
     }
   }
 }

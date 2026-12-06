@@ -496,7 +496,7 @@ async function agentHmac(s){
     const salted=await crypto.subtle.digest('SHA-256',enc.encode(key+':'+msg));
     const shex=[...new Uint8Array(salted)].map(b=>b.toString(16).padStart(2,'0')).join('');
     return 'HMAC-SHA256: '+hex+'\n加盐 SHA-256(key:msg): '+shex+'\n密钥长度 '+key.length+'｜消息长度 '+msg.length
-  }catch(e){return '计算失败：'+e.message}
+  }catch(e){return '失败：计算失败（'+e.message+'）'}
 }
 function agentJwt(s){
   const t=s.trim();const parts=t.split('.');if(parts.length<2)return '粘贴 JWT（header.payload.signature）';
