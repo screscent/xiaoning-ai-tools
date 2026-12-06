@@ -18370,6 +18370,54 @@
           }
         }
       ]
+    },
+    "clean::trim": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "待清理文本",
+          "default": "    第一行\n      第二行\n   第三行",
+          "placeholder": "粘贴需要逐行去首尾空白的文本"
+        }
+      ],
+      "compose": "{value}",
+      "example": "    第一行\n      第二行\n   第三行",
+      "submitLabel": "计算",
+      "hint": "逐行去除首尾空白，保留行内与空行结构；点击「计算」。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "缩进对齐",
+          "values": {
+            "value": "    第一行\n      第二行\n   第三行"
+          }
+        },
+        {
+          "label": "Tab 混排",
+          "values": {
+            "value": "\t标题\n\t\t正文\n结尾"
+          }
+        },
+        {
+          "label": "含空行",
+          "values": {
+            "value": "  第一段  \n\n  第二段  "
+          }
+        },
+        {
+          "label": "全角空格",
+          "values": {
+            "value": "　第一行　\n　第二行　"
+          }
+        }
+      ]
     }
   }
 }
