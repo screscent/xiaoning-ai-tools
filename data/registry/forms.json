@@ -18658,6 +18658,54 @@
           }
         }
       ]
+    },
+    "clean::squeeze": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "待压缩文本",
+          "default": "小凝   工具箱    很  好用",
+          "placeholder": "粘贴含连续空格或 Tab 的文本"
+        }
+      ],
+      "compose": "{value}",
+      "example": "小凝   工具箱    很  好用",
+      "submitLabel": "计算",
+      "hint": "连续空格与 Tab 压缩为单空格，并去除行首尾空白；点击「计算」。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "多空格",
+          "values": {
+            "value": "小凝   工具箱    很  好用"
+          }
+        },
+        {
+          "label": "Tab 混排",
+          "values": {
+            "value": "第一列\t\t第二列\t第三列"
+          }
+        },
+        {
+          "label": "中英混排",
+          "values": {
+            "value": "Hello    小凝   AI    工具"
+          }
+        },
+        {
+          "label": "无冗余",
+          "values": {
+            "value": "第一行\n第二行"
+          }
+        }
+      ]
     }
   }
 }
