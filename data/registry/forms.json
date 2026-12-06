@@ -15258,6 +15258,46 @@
           "values": { "value": "小凝" }
         }
       ]
+    },
+    "hmac": {
+      "toolset": "hash",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 6,
+          "label": "首行密钥，其后为消息",
+          "default": "key\nhello",
+          "placeholder": "第一行写密钥，其后每行为消息；如 key 换行 hello"
+        }
+      ],
+      "compose": "{value}",
+      "example": "key\nhello",
+      "submitLabel": "计算",
+      "hint": "首行写密钥，其后为消息；点击「计算」查看 HMAC-SHA256 签名。",
+      "empty": "输入密钥与消息后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "标准样本",
+          "values": { "value": "key\nhello" }
+        },
+        {
+          "label": "多行消息",
+          "values": { "value": "key\nline1\nline2" }
+        },
+        {
+          "label": "中文消息",
+          "values": { "value": "key\n小凝" }
+        },
+        {
+          "label": "中文密钥",
+          "values": { "value": "密钥\nhello" }
+        }
+      ]
     }
   }
 }
