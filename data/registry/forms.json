@@ -18082,6 +18082,54 @@
           }
         }
       ]
+    },
+    "agent::guardrail": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "待检查的输出文本",
+          "default": "这是一段正常的回答，没有代码块、链接或敏感信息。",
+          "placeholder": "粘贴模型输出，检查代码块/密钥/链接/TODO"
+        }
+      ],
+      "compose": "{value}",
+      "example": "这是一段正常的回答，没有代码块、链接或敏感信息。",
+      "submitLabel": "计算",
+      "hint": "粘贴模型输出；点击「计算」查看复核项与统计。",
+      "empty": "粘贴待检查的输出文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "干净文本",
+          "values": {
+            "value": "这是一段正常的回答，没有代码块、链接或敏感信息。"
+          }
+        },
+        {
+          "label": "奇数代码块",
+          "values": {
+            "value": "```js\nconsole.log(1)"
+          }
+        },
+        {
+          "label": "疑似密钥",
+          "values": {
+            "value": "api_key: sk-123456"
+          }
+        },
+        {
+          "label": "含 TODO 与多链接",
+          "values": {
+            "value": "TODO: 补充说明\nhttps://a.com/1 https://a.com/2 https://a.com/3 https://a.com/4 https://a.com/5 https://a.com/6"
+          }
+        }
+      ]
     }
   }
 }
