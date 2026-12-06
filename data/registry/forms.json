@@ -18418,6 +18418,54 @@
           }
         }
       ]
+    },
+    "clean::empty": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "待清理文本",
+          "default": "第一段\n\n第二段",
+          "placeholder": "粘贴含空行的文本"
+        }
+      ],
+      "compose": "{value}",
+      "example": "第一段\n\n第二段",
+      "submitLabel": "计算",
+      "hint": "删除空白行，保留内容行原样；点击「计算」。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "段间空行",
+          "values": {
+            "value": "第一段\n\n第二段"
+          }
+        },
+        {
+          "label": "连续空行",
+          "values": {
+            "value": "第一行\n\n\n第二行"
+          }
+        },
+        {
+          "label": "空白字符行",
+          "values": {
+            "value": "第一行\n   \n第二行\n\t\n第三行"
+          }
+        },
+        {
+          "label": "无空行",
+          "values": {
+            "value": "第一行\n第二行"
+          }
+        }
+      ]
     }
   }
 }
