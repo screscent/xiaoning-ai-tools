@@ -16661,6 +16661,54 @@
           }
         }
       ]
+    },
+    "md2html": {
+      "toolset": "agent",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "Markdown 文本",
+          "default": "# 项目周报\n\n## 本周进展\n完成 **登录** 模块\n\n- 修复 `超时`\n- 补充测试",
+          "placeholder": "粘贴 Markdown；如 # 标题 换行 - 列表"
+        }
+      ],
+      "compose": "{value}",
+      "example": "# 项目周报\n\n## 本周进展\n完成 **登录** 模块\n\n- 修复 `超时`\n- 补充测试",
+      "submitLabel": "计算",
+      "hint": "粘贴 Markdown 文本；点击「计算」生成可嵌入的 HTML 片段（标题/列表/加粗/代码）。",
+      "empty": "粘贴 Markdown 后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "标准样本",
+          "values": {
+            "value": "# 项目周报\n\n## 本周进展\n完成 **登录** 模块\n\n- 修复 `超时`\n- 补充测试"
+          }
+        },
+        {
+          "label": "标题层级",
+          "values": {
+            "value": "# 一级\n## 二级\n### 三级"
+          }
+        },
+        {
+          "label": "列表",
+          "values": {
+            "value": "- 苹果\n- 香蕉\n- 橙子"
+          }
+        },
+        {
+          "label": "行内样式",
+          "values": {
+            "value": "**加粗** 与 `代码` 和 <标签>"
+          }
+        }
+      ]
     }
   }
 }

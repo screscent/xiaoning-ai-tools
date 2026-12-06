@@ -370,7 +370,7 @@ function agentOutline(s){
   return '标题 '+out.length+' 个\n'+out.join('\n')+'\n\n各级数量：'+[1,2,3,4,5,6].map(l=>'H'+l+' '+cnt[l]).join('｜')
 }
 function agentMd2Html(s){
-  if(!s.trim())return '粘贴 Markdown 文本，输出 HTML 片段';
+  if(!s.trim())return '请输入 Markdown 文本';
   const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const inline=x=>esc(x).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');
   const out=[];let list=false;
