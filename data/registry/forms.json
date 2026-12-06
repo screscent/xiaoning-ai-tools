@@ -15418,6 +15418,46 @@
           "values": { "value": "密钥\nhello" }
         }
       ]
+    },
+    "pbkdf2": {
+      "toolset": "hash",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 6,
+          "label": "首行「盐,迭代次数」，其后为密码",
+          "default": "salt,100000\npassword",
+          "placeholder": "第一行写「盐,迭代次数」，其后每行为密码；如 salt,100000 换行 password"
+        }
+      ],
+      "compose": "{value}",
+      "example": "salt,100000\npassword",
+      "submitLabel": "计算",
+      "hint": "首行写「盐,迭代次数」，其后为密码；点击「计算」查看 PBKDF2-HMAC-SHA256 派生结果。",
+      "empty": "输入盐、迭代次数与密码后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "标准样本",
+          "values": { "value": "salt,100000\npassword" }
+        },
+        {
+          "label": "低迭代",
+          "values": { "value": "salt,1000\npassword" }
+        },
+        {
+          "label": "中文盐",
+          "values": { "value": "盐,100000\n密码" }
+        },
+        {
+          "label": "中文密码",
+          "values": { "value": "salt,100000\n小凝" }
+        }
+      ]
     }
   }
 }
