@@ -21634,6 +21634,54 @@
           }
         }
       ]
+    },
+    "csv::fill": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "列名=填充值 + CSV",
+          "default": "city=未知\nname,city\nTom,SH\nAnn,\nBob,GZ",
+          "placeholder": "首行 列名=填充值，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "city=未知\nname,city\nTom,SH\nAnn,\nBob,GZ",
+      "submitLabel": "填充",
+      "hint": "首行写「列名=填充值」，其后粘贴 CSV；空单元格按该列填充。",
+      "empty": "粘贴列名与填充值后点击「填充」",
+      "result": {
+        "primaryMatch": "^name"
+      },
+      "presets": [
+        {
+          "label": "基本填充",
+          "values": {
+            "value": "city=未知\nname,city\nTom,SH\nAnn,\nBob,GZ"
+          }
+        },
+        {
+          "label": "无空值",
+          "values": {
+            "value": "city=未知\nname,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "列不存在",
+          "values": {
+            "value": "zip=未知\nname,city\nTom,SH"
+          }
+        },
+        {
+          "label": "格式无效",
+          "values": {
+            "value": "x\nname,city\nTom,SH"
+          }
+        }
+      ]
     }
   }
 }
