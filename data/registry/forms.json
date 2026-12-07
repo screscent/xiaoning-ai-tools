@@ -19378,6 +19378,54 @@
           }
         }
       ]
+    },
+    "clean::nonascii": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "文本",
+          "default": "你好 Hello",
+          "placeholder": "粘贴混排文本，如 你好 Hello"
+        }
+      ],
+      "compose": "{value}",
+      "example": "你好 Hello",
+      "submitLabel": "计算",
+      "hint": "去除非 ASCII 字符（中文/全角/Emoji 均移除）；点击「计算」查看结果。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "中文混排",
+          "values": {
+            "value": "你好 Hello"
+          }
+        },
+        {
+          "label": "尾中文",
+          "values": {
+            "value": "Hi 世界"
+          }
+        },
+        {
+          "label": "Emoji",
+          "values": {
+            "value": "OK😀"
+          }
+        },
+        {
+          "label": "已是 ASCII",
+          "values": {
+            "value": "Hello World 123"
+          }
+        }
+      ]
     }
   }
 }
