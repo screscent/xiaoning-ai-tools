@@ -21490,6 +21490,54 @@
           }
         }
       ]
+    },
+    "csv::replace": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "替换规则 + CSV",
+          "default": "city=SH=>上海\nname,city\nTom,SH\nAnn,BJ",
+          "placeholder": "首行 列名=旧值=>新值，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "city=SH=>上海\nname,city\nTom,SH\nAnn,BJ",
+      "submitLabel": "替换",
+      "hint": "首行写「列名=旧值=>新值」，其后粘贴 CSV；点击「替换」。",
+      "empty": "粘贴替换规则与 CSV 后点击「替换」",
+      "result": {
+        "primaryMatch": "^name,city"
+      },
+      "presets": [
+        {
+          "label": "替换一处",
+          "values": {
+            "value": "city=SH=>上海\nname,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "无匹配",
+          "values": {
+            "value": "city=XX=>YY\nname,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "数值替换",
+          "values": {
+            "value": "age=3=>30\nname,age\nTom,3\nAnn,4"
+          }
+        },
+        {
+          "label": "规则无效",
+          "values": {
+            "value": "x\nname,city\nTom,SH"
+          }
+        }
+      ]
     }
   }
 }
