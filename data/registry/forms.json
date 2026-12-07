@@ -23938,6 +23938,55 @@
           }
         }
       ]
+    },
+    "jsonx::lint": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "JSON",
+          "default": "{\n  \"a\": 1,\n  \"b\": [1, 2]\n}",
+          "placeholder": "粘贴 JSON（对象或数组）"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\n  \"a\": 1,\n  \"b\": [1, 2]\n}",
+      "submitLabel": "校验",
+      "hint": "检查文本是否为合法 JSON，返回长度或错误原因；只做语法校验，不改动内容。",
+      "empty": "粘贴 JSON 后点击「校验」",
+      "result": {
+        "primaryMatch": "^有效 JSON"
+      },
+      "presets": [
+        {
+          "label": "有效对象",
+          "values": {
+            "value": "{\"a\":1}"
+          }
+        },
+        {
+          "label": "有效数组",
+          "values": {
+            "value": "[1,2]"
+          }
+        },
+        {
+          "label": "无效",
+          "values": {
+            "value": "{\"a\":1,}"
+          }
+        },
+        {
+          "label": "空串",
+          "values": {
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
