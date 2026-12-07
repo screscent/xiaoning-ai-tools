@@ -21874,6 +21874,54 @@
           }
         }
       ]
+    },
+    "csv::dropempty": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "列名(可空) + CSV",
+          "default": "city\nname,city\nTom,SH\nAnn,\nBob,GZ",
+          "placeholder": "首行写列名（该列为空的行会被删除），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "city\nname,city\nTom,SH\nAnn,\nBob,GZ",
+      "submitLabel": "删空行",
+      "hint": "首行写列名（该列为空的行会被删除），其后粘贴 CSV。",
+      "empty": "粘贴列名与 CSV 后点击「删空行」",
+      "result": {
+        "primaryMatch": "^name"
+      },
+      "presets": [
+        {
+          "label": "按列删空",
+          "values": {
+            "value": "city\nname,city\nTom,SH\nAnn,\nBob,GZ"
+          }
+        },
+        {
+          "label": "按另一列",
+          "values": {
+            "value": "name\nname,city\nTom,SH\nAnn,\nBob,GZ"
+          }
+        },
+        {
+          "label": "列不存在",
+          "values": {
+            "value": "zip\nname,city\nTom,SH"
+          }
+        },
+        {
+          "label": "空数据",
+          "values": {
+            "value": "city\nname,city"
+          }
+        }
+      ]
     }
   }
 }
