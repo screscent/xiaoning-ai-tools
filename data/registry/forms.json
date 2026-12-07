@@ -18898,6 +18898,54 @@
           }
         }
       ]
+    },
+    "clean::stripnum": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "待去编号文本",
+          "default": "1. 第一项\n2) 第二项\n3、第三项",
+          "placeholder": "粘贴带数字/括号/中文序号的行"
+        }
+      ],
+      "compose": "{value}",
+      "example": "1. 第一项\n2) 第二项\n3、第三项",
+      "submitLabel": "计算",
+      "hint": "识别数字、括号与中文序号并去除行首编号；点击「计算」查看统计与正文。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "数字编号",
+          "values": {
+            "value": "1. 第一项\n2) 第二项\n3、第三项"
+          }
+        },
+        {
+          "label": "括号编号",
+          "values": {
+            "value": "(1) 甲\n(2) 乙\n(3) 丙"
+          }
+        },
+        {
+          "label": "中文序号",
+          "values": {
+            "value": "一、甲\n二. 乙\n十、丙"
+          }
+        },
+        {
+          "label": "无编号",
+          "values": {
+            "value": "第一行\n第二行"
+          }
+        }
+      ]
     }
   }
 }
