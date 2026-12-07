@@ -24232,6 +24232,55 @@
           }
         }
       ]
+    },
+    "jsonx::tocsv": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "JSON",
+          "default": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"月牙寂\",\"age\":40,\"city\":\"上海\"}]",
+          "placeholder": "粘贴对象数组（或单个对象）"
+        }
+      ],
+      "compose": "{value}",
+      "example": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"月牙寂\",\"age\":40,\"city\":\"上海\"}]",
+      "submitLabel": "转 CSV",
+      "hint": "对象数组转 CSV；嵌套字段用点号拼接，表头取各对象键的首次出现并集。",
+      "empty": "粘贴对象数组后点击「转 CSV」",
+      "result": {
+        "primaryMatch": "^name,"
+      },
+      "presets": [
+        {
+          "label": "对象数组",
+          "values": {
+            "value": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"月牙寂\",\"age\":40,\"city\":\"上海\"}]"
+          }
+        },
+        {
+          "label": "嵌套",
+          "values": {
+            "value": "[{\"user\":{\"name\":\"小凝\"}}]"
+          }
+        },
+        {
+          "label": "单对象",
+          "values": {
+            "value": "{\"a\":1,\"b\":2}"
+          }
+        },
+        {
+          "label": "空数组",
+          "values": {
+            "value": "[]"
+          }
+        }
+      ]
     }
   }
 }
