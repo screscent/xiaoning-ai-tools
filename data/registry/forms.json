@@ -23698,6 +23698,54 @@
           }
         }
       ]
+    },
+    "csvx::mask": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "脱敏列 + CSV",
+          "default": "phone\nname,phone\nTom,13812345678\nAnn,13900001111",
+          "placeholder": "首行写列名，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "phone\nname,phone\nTom,13812345678\nAnn,13900001111",
+      "submitLabel": "脱敏",
+      "hint": "首行写列名，其后粘贴 CSV；保留首尾字符、中间掩码为 ***。",
+      "empty": "粘贴列名与 CSV 后点击「脱敏」",
+      "result": {
+        "primaryMatch": "^name,"
+      },
+      "presets": [
+        {
+          "label": "基本",
+          "values": {
+            "value": "phone\nname,phone\nTom,13812345678\nAnn,13900001111"
+          }
+        },
+        {
+          "label": "短值",
+          "values": {
+            "value": "phone\nname,phone\nTom,12"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "zip\nname,phone\nTom,1"
+          }
+        },
+        {
+          "label": "空串",
+          "values": {
+            "value": " "
+          }
+        }
+      ]
     }
   }
 }
