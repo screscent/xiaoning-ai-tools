@@ -21346,6 +21346,54 @@
           }
         }
       ]
+    },
+    "csv::merge": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "合并规则 + CSV",
+          "default": "full=name+city\nname,city\nTom,SH\nAnn,BJ",
+          "placeholder": "首行 新列=列A+列B，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "full=name+city\nname,city\nTom,SH\nAnn,BJ",
+      "submitLabel": "合并",
+      "hint": "首行写「新列=列A+列B」，其后粘贴 CSV；点击「合并」。",
+      "empty": "粘贴合并规则与 CSV 后点击「合并」",
+      "result": {
+        "primaryMatch": "^name,city,full"
+      },
+      "presets": [
+        {
+          "label": "合并两行",
+          "values": {
+            "value": "full=name+city\nname,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "单行",
+          "values": {
+            "value": "full=name+city\nname,city\nTom,SH"
+          }
+        },
+        {
+          "label": "规则无效",
+          "values": {
+            "value": "x\nname,city\nTom,SH"
+          }
+        },
+        {
+          "label": "空数据",
+          "values": {
+            "value": "  "
+          }
+        }
+      ]
     }
   }
 }
