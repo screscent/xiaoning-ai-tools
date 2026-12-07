@@ -22402,6 +22402,54 @@
           }
         }
       ]
+    },
+    "csvx::dedup": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "去重列 + CSV",
+          "default": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
+          "placeholder": "首行写去重列（可多列，逗号分隔），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
+      "submitLabel": "去重",
+      "hint": "首行写去重列（可多列，逗号分隔），其后粘贴 CSV；重复行只留第一条，输出末尾附「去重后 N 行（原 M 行）」。",
+      "empty": "粘贴去重列与 CSV 后点击「去重」",
+      "result": {
+        "primaryMatch": "^name"
+      },
+      "presets": [
+        {
+          "label": "单列去重",
+          "values": {
+            "value": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH"
+          }
+        },
+        {
+          "label": "多列去重",
+          "values": {
+            "value": "city,level\nname,city,level\nTom,SH,A\nAnn,SH,B\nBob,SH,A"
+          }
+        },
+        {
+          "label": "无重复",
+          "values": {
+            "value": "city\nname,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "zip\nname,city\nTom,SH"
+          }
+        }
+      ]
     }
   }
 }
