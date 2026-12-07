@@ -19474,6 +19474,54 @@
           }
         }
       ]
+    },
+    "clean::dedupeci": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "文本",
+          "default": "Apple\napple\nBanana",
+          "placeholder": "每行一项，如 Apple↵apple↵Banana"
+        }
+      ],
+      "compose": "{value}",
+      "example": "Apple\napple\nBanana",
+      "submitLabel": "计算",
+      "hint": "忽略大小写去重：按小写比较，保留首次出现的行；点击「计算」。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "基本去重",
+          "values": {
+            "value": "Apple\napple\nBanana"
+          }
+        },
+        {
+          "label": "全重复",
+          "values": {
+            "value": "A\na\nA"
+          }
+        },
+        {
+          "label": "大小写混合",
+          "values": {
+            "value": "CSS\ncss\nHtml\nhtml"
+          }
+        },
+        {
+          "label": "无重复",
+          "values": {
+            "value": "One\nTwo"
+          }
+        }
+      ]
     }
   }
 }
