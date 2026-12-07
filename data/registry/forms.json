@@ -19282,6 +19282,54 @@
           }
         }
       ]
+    },
+    "clean::removeemoji": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "文本",
+          "default": "你好😀世界",
+          "placeholder": "粘贴含 Emoji 的文本，如 你好😀世界"
+        }
+      ],
+      "compose": "{value}",
+      "example": "你好😀世界",
+      "submitLabel": "计算",
+      "hint": "去除表情与符号表情（Emoji）；保留文字与标点；点击「计算」。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "表情",
+          "values": {
+            "value": "你好😀世界"
+          }
+        },
+        {
+          "label": "多表情",
+          "values": {
+            "value": "🎉🎉 恭喜 🎊"
+          }
+        },
+        {
+          "label": "符号表情",
+          "values": {
+            "value": "注意 ⚠️ 危险 ❗"
+          }
+        },
+        {
+          "label": "无表情",
+          "values": {
+            "value": "纯文本 123"
+          }
+        }
+      ]
     }
   }
 }
