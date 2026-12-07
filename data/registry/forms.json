@@ -24036,6 +24036,55 @@
           }
         }
       ]
+    },
+    "jsonx::keys": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "JSON",
+          "default": "{\n  \"a\": {\"b\": 1},\n  \"c\": [1, 2]\n}",
+          "placeholder": "粘贴 JSON（对象或数组）"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\n  \"a\": {\"b\": 1},\n  \"c\": [1, 2]\n}",
+      "submitLabel": "列出",
+      "hint": "逐层列出 JSON 的所有键路径，点号连接，数组用数字下标；空对象会提示无键。",
+      "empty": "粘贴 JSON 后点击「列出」",
+      "result": {
+        "primaryMatch": "^a"
+      },
+      "presets": [
+        {
+          "label": "嵌套对象",
+          "values": {
+            "value": "{\n  \"a\": {\"b\": 1},\n  \"c\": [1, 2]\n}"
+          }
+        },
+        {
+          "label": "数组",
+          "values": {
+            "value": "{\"a\":[1,2]}"
+          }
+        },
+        {
+          "label": "空对象",
+          "values": {
+            "value": "{}"
+          }
+        },
+        {
+          "label": "无效",
+          "values": {
+            "value": "{a:1}"
+          }
+        }
+      ]
     }
   }
 }
