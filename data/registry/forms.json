@@ -19858,6 +19858,54 @@
           }
         }
       ]
+    },
+    "codegen::sql": {
+      "toolset": "codegen",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "JSON",
+          "default": "{\"name\":\"Tom\",\"age\":3}",
+          "placeholder": "粘贴 JSON 对象或对象数组，如 {\"name\":\"Tom\"}"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\"name\":\"Tom\",\"age\":3}",
+      "submitLabel": "生成",
+      "hint": "粘贴 JSON，生成 SQL 建表语句；嵌套对象存为 JSONB；点击「生成」。",
+      "empty": "粘贴 JSON 后点击「生成」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "简单对象",
+          "values": {
+            "value": "{\"name\":\"Tom\",\"age\":3}"
+          }
+        },
+        {
+          "label": "嵌套对象",
+          "values": {
+            "value": "{\"user\":{\"id\":1,\"name\":\"A\"}}"
+          }
+        },
+        {
+          "label": "对象数组",
+          "values": {
+            "value": "[{\"id\":1},{\"id\":2,\"name\":\"B\"}]"
+          }
+        },
+        {
+          "label": "无效 JSON",
+          "values": {
+            "value": "{bad}"
+          }
+        }
+      ]
     }
   }
 }
