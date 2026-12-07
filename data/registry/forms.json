@@ -19330,6 +19330,54 @@
           }
         }
       ]
+    },
+    "clean::removetags": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "文本",
+          "default": "<b>你好</b>",
+          "placeholder": "粘贴 HTML 片段，如 <b>你好</b>"
+        }
+      ],
+      "compose": "{value}",
+      "example": "<b>你好</b>",
+      "submitLabel": "计算",
+      "hint": "删除 HTML 标签并解码常见实体；脚本/样式整段移除；点击「计算」。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "基本标签",
+          "values": {
+            "value": "<b>你好</b>"
+          }
+        },
+        {
+          "label": "段落",
+          "values": {
+            "value": "<p>第一段</p><p>第二段</p>"
+          }
+        },
+        {
+          "label": "实体",
+          "values": {
+            "value": "&lt;div&gt; &amp; &nbsp;"
+          }
+        },
+        {
+          "label": "脚本样式",
+          "values": {
+            "value": "<script>alert(1)</script><style>.a{}</style>正文"
+          }
+        }
+      ]
     }
   }
 }
