@@ -22354,6 +22354,54 @@
           }
         }
       ]
+    },
+    "csvx::sort": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "列名,asc|desc + CSV",
+          "default": "city,asc\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
+          "placeholder": "首行写「列名,asc|desc」，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "city,asc\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
+      "submitLabel": "排序",
+      "hint": "首行写「列名,asc|desc」，其后粘贴 CSV；数字自动按数值、文本按中文排序。",
+      "empty": "粘贴「列名,asc|desc」与 CSV 后点击「排序」",
+      "result": {
+        "primaryMatch": "^name"
+      },
+      "presets": [
+        {
+          "label": "升序",
+          "values": {
+            "value": "city,asc\nname,city\nTom,SH\nAnn,BJ\nBob,SH"
+          }
+        },
+        {
+          "label": "降序",
+          "values": {
+            "value": "city,desc\nname,city\nTom,SH\nAnn,BJ\nBob,SH"
+          }
+        },
+        {
+          "label": "数字升序",
+          "values": {
+            "value": "score,asc\nname,score\nTom,9\nAnn,10\nBob,2"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "zip,asc\nname,city\nTom,SH"
+          }
+        }
+      ]
     }
   }
 }
