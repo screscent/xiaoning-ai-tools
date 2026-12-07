@@ -23410,6 +23410,54 @@
           }
         }
       ]
+    },
+    "csvx::datefmt": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "列名,格式 + CSV",
+          "default": "date,iso\nname,date\nTom,2026-12-01\nAnn,2026/12/2",
+          "placeholder": "首行写 列名,iso|slash|us，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "date,iso\nname,date\nTom,2026-12-01\nAnn,2026/12/2",
+      "submitLabel": "格式化日期",
+      "hint": "首行写 列名,iso|slash|us，其后粘贴 CSV；统一为 ISO/斜杠/美式格式，无法解析的行保留原值。",
+      "empty": "粘贴列名与格式后点击「格式化日期」",
+      "result": {
+        "primaryMatch": "^name,"
+      },
+      "presets": [
+        {
+          "label": "ISO",
+          "values": {
+            "value": "date,iso\nname,date\nTom,2026-12-01\nAnn,2026/12/2"
+          }
+        },
+        {
+          "label": "斜杠",
+          "values": {
+            "value": "date,slash\nname,date\nTom,2026-12-01\nAnn,2026/12/2"
+          }
+        },
+        {
+          "label": "美式",
+          "values": {
+            "value": "date,us\nname,date\nTom,2026-12-01"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "zip,iso\nname,date\nTom,2026-12-01"
+          }
+        }
+      ]
     }
   }
 }
