@@ -721,7 +721,8 @@ function unifyNewline(s){
 }
 // ===== 文本清洗补充（Tab 转空格 / 中英文加空格 / 行尾加后缀）=====
 function tab2space(s){
-  const raw=String(s);
+  let raw=String(s);
+  if(raw.indexOf('\\t')>=0&&raw.indexOf('\t')<0)raw=raw.replace(/\\t/g,'\t');
   const lines=raw.split('\n');
   let width=4, body=raw;
   if(lines.length>1&&/^\d+$/.test(lines[0].trim())){

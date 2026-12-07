@@ -19042,6 +19042,54 @@
           }
         }
       ]
+    },
+    "clean::tab2space": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "宽度与文本",
+          "default": "A\\tB\\tC",
+          "placeholder": "首行可写 1-8 的宽度，其后为正文"
+        }
+      ],
+      "compose": "{value}",
+      "example": "A\\tB\\tC",
+      "submitLabel": "计算",
+      "hint": "Tab 转为空格（支持 \\t 转义写法）；首行写 1-8 可指定宽度，默认 4；点击「计算」查看统计。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "默认 4 空格",
+          "values": {
+            "value": "A\\tB\\tC"
+          }
+        },
+        {
+          "label": "指定 2 空格",
+          "values": {
+            "value": "2\nA\\tB"
+          }
+        },
+        {
+          "label": "指定 8 空格",
+          "values": {
+            "value": "8\nA\\tB"
+          }
+        },
+        {
+          "label": "无 Tab",
+          "values": {
+            "value": "A B"
+          }
+        }
+      ]
     }
   }
 }
