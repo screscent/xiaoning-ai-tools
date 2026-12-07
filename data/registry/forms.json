@@ -22978,6 +22978,54 @@
           }
         }
       ]
+    },
+    "csvx::dropcols": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "删除列 + CSV",
+          "default": "age\nname,age,city\nTom,20,SH",
+          "placeholder": "首行写要删除的列（逗号分隔），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "age\nname,age,city\nTom,20,SH",
+      "submitLabel": "删除列",
+      "hint": "首行写要删除的列（逗号分隔），其后粘贴 CSV；未找到列会在末尾给出 ⚠ 提示。",
+      "empty": "粘贴删除列与 CSV 后点击「删除列」",
+      "result": {
+        "primaryMatch": "^name"
+      },
+      "presets": [
+        {
+          "label": "删一列",
+          "values": {
+            "value": "age\nname,age,city\nTom,20,SH"
+          }
+        },
+        {
+          "label": "删多列",
+          "values": {
+            "value": "age,city\nname,age,city\nTom,20,SH"
+          }
+        },
+        {
+          "label": "全部删除",
+          "values": {
+            "value": "name,age\nname,age\nTom,20"
+          }
+        },
+        {
+          "label": "未找到列",
+          "values": {
+            "value": "zip\nname,age\nTom,20"
+          }
+        }
+      ]
     }
   }
 }
