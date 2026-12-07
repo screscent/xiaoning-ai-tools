@@ -22690,6 +22690,54 @@
           }
         }
       ]
+    },
+    "csvx::tomd": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "CSV",
+          "default": "name,city\nTom,SH\nAnn,BJ",
+          "placeholder": "粘贴 CSV，首行为表头"
+        }
+      ],
+      "compose": "{value}",
+      "example": "name,city\nTom,SH\nAnn,BJ",
+      "submitLabel": "转 Markdown",
+      "hint": "粘贴 CSV 后点击「转 Markdown」；输出标准 Markdown 表格语法，单元格中的竖线自动转义。",
+      "empty": "粘贴 CSV 后点击「转 Markdown」",
+      "result": {
+        "primaryMatch": "^\\| name"
+      },
+      "presets": [
+        {
+          "label": "基本表格",
+          "values": {
+            "value": "name,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "管道符转义",
+          "values": {
+            "value": "name,note\nTom,a|b"
+          }
+        },
+        {
+          "label": "单行",
+          "values": {
+            "value": "name\nTom"
+          }
+        },
+        {
+          "label": "仅表头",
+          "values": {
+            "value": "name"
+          }
+        }
+      ]
     }
   }
 }
