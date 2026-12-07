@@ -23890,6 +23890,54 @@
           }
         }
       ]
+    },
+    "jsonx::min": {
+      "toolset": "jsonx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "JSON",
+          "default": "{\n  \"a\": 1,\n  \"b\": [1, 2]\n}",
+          "placeholder": "粘贴 JSON（对象或数组）"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\n  \"a\": 1,\n  \"b\": [1, 2]\n}",
+      "submitLabel": "压缩",
+      "hint": "粘贴 JSON，输出单行紧凑结果；解析失败会给出原因。",
+      "empty": "粘贴 JSON 后点击「压缩」",
+      "result": {
+        "primaryMatch": "^\\{"
+      },
+      "presets": [
+        {
+          "label": "对象",
+          "values": {
+            "value": "{\n  \"a\": 1,\n  \"b\": [1, 2]\n}"
+          }
+        },
+        {
+          "label": "数组",
+          "values": {
+            "value": "[1, 2, 3]"
+          }
+        },
+        {
+          "label": "无效",
+          "values": {
+            "value": "{a:1}"
+          }
+        },
+        {
+          "label": "空串",
+          "values": {
+            "value": " "
+          }
+        }
+      ]
     }
   }
 }
