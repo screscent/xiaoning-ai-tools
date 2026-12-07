@@ -24477,6 +24477,55 @@
           }
         }
       ]
+    },
+    "jsonx::schema": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "JSON",
+          "default": "{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\"]}",
+          "placeholder": "粘贴样例 JSON"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\"]}",
+      "submitLabel": "生成 Schema",
+      "hint": "按样例推断类型生成 draft 2020-12 草稿；字段格式需人工补充。",
+      "empty": "粘贴样例 JSON 后点击「生成 Schema」",
+      "result": {
+        "primaryMatch": "^\\{"
+      },
+      "presets": [
+        {
+          "label": "对象",
+          "values": {
+            "value": "{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\"]}"
+          }
+        },
+        {
+          "label": "数组",
+          "values": {
+            "value": "[1,2]"
+          }
+        },
+        {
+          "label": "空对象",
+          "values": {
+            "value": "{}"
+          }
+        },
+        {
+          "label": "无效",
+          "values": {
+            "value": "{bad}"
+          }
+        }
+      ]
     }
   }
 }
