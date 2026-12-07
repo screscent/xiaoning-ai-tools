@@ -22450,6 +22450,54 @@
           }
         }
       ]
+    },
+    "csvx::math": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "新列=列A+列B + CSV",
+          "default": "total=price*qty\nname,price,qty\nTom,2,3\nAnn,5,0",
+          "placeholder": "首行写「新列=列A+列B」，支持 + - * /，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "total=price*qty\nname,price,qty\nTom,2,3\nAnn,5,0",
+      "submitLabel": "计算",
+      "hint": "首行写「新列=列A+列B」，支持 + - * /，其后粘贴 CSV；新列追加到表尾，除零留空。",
+      "empty": "粘贴运算式与 CSV 后点击「计算」",
+      "result": {
+        "primaryMatch": "^name"
+      },
+      "presets": [
+        {
+          "label": "乘法",
+          "values": {
+            "value": "total=price*qty\nname,price,qty\nTom,2,3\nAnn,5,0"
+          }
+        },
+        {
+          "label": "加法",
+          "values": {
+            "value": "total=price+qty\nname,price,qty\nTom,2,3\nAnn,5,7"
+          }
+        },
+        {
+          "label": "除法",
+          "values": {
+            "value": "total=price/qty\nname,price,qty\nTom,6,3\nAnn,5,0"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "total=price*x\nname,price,qty\nTom,2,3"
+          }
+        }
+      ]
     }
   }
 }
