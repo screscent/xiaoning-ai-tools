@@ -25160,6 +25160,47 @@
         }
       }
     ]
+  }  ,
+  "jsonx::groupby": {
+    "toolset": "jsonx",
+    "composeMode": "raw",
+    "fields": [
+      {
+        "id": "value",
+        "type": "text",
+        "multiline": true,
+        "rows": 12,
+        "label": "分组键 + JSON 数组",
+        "default": "city\n[{\"name\":\"小凝\",\"age\":3,\"city\":\"上海\"},{\"name\":\"阿寂\",\"age\":5,\"city\":\"北京\"},{\"name\":\"小月\",\"age\":4,\"city\":\"上海\"}]",
+        "placeholder": "首行分组键（支持 a.b），其后 JSON 数组"
+      }
+    ],
+    "compose": "{value}",
+    "example": "city\n[{\"name\":\"小凝\",\"age\":3,\"city\":\"上海\"},{\"name\":\"阿寂\",\"age\":5,\"city\":\"北京\"},{\"name\":\"小月\",\"age\":4,\"city\":\"上海\"}]",
+    "submitLabel": "分组",
+    "hint": "按字段把数组分堆；首行写分组键（支持 a.b）。",
+    "empty": "首行写分组键、其后粘贴 JSON 数组，再点击「分组」",
+    "result": {
+      "primaryMatch": "^\\{"
+    },
+    "presets": [
+      {
+        "label": "分组",
+        "values": { "value": "city\n[{\"name\":\"小凝\",\"age\":3,\"city\":\"上海\"},{\"name\":\"阿寂\",\"age\":5,\"city\":\"北京\"},{\"name\":\"小月\",\"age\":4,\"city\":\"上海\"}]" }
+      },
+      {
+        "label": "嵌套键",
+        "values": { "value": "p.city\n[{\"name\":\"小凝\",\"p\":{\"city\":\"上海\"}},{\"name\":\"阿寂\",\"p\":{\"city\":\"北京\"}}]" }
+      },
+      {
+        "label": "缺字段",
+        "values": { "value": "city\n[{\"name\":\"x\"}]" }
+      },
+      {
+        "label": "缺首行",
+        "values": { "value": "[1]" }
+      }
+    ]
   }
   }
 }
