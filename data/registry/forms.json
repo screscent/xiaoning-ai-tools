@@ -23074,6 +23074,54 @@
           }
         }
       ]
+    },
+    "csvx::transpose": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 6,
+          "label": "CSV（首行表头）",
+          "default": "name,city\nTom,SH\nAnn,BJ",
+          "placeholder": "首行表头，其后粘贴数据行"
+        }
+      ],
+      "compose": "{value}",
+      "example": "name,city\nTom,SH\nAnn,BJ",
+      "submitLabel": "行列互换",
+      "hint": "首行表头，其后粘贴数据行；输出按列成行（转置）。",
+      "empty": "粘贴 CSV 后点击「行列互换」",
+      "result": {
+        "primaryMatch": "^name,"
+      },
+      "presets": [
+        {
+          "label": "基本",
+          "values": {
+            "value": "name,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "宽表",
+          "values": {
+            "value": "a,b,c\n1,2,3"
+          }
+        },
+        {
+          "label": "错位",
+          "values": {
+            "value": "a,b\n1,2,3"
+          }
+        },
+        {
+          "label": "空串",
+          "values": {
+            "value": " "
+          }
+        }
+      ]
     }
   }
 }
