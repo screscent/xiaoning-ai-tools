@@ -25016,6 +25016,55 @@
           }
         }
       ]
+    },
+    "jsonx::pickkeys": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "键列表 + JSON",
+          "default": "name\n{\"name\":\"小凝\",\"age\":3,\"city\":\"上海\"}",
+          "placeholder": "首行键列表（逗号分隔），其后 JSON"
+        }
+      ],
+      "compose": "{value}",
+      "example": "name\n{\"name\":\"小凝\",\"age\":3,\"city\":\"上海\"}",
+      "submitLabel": "保留键",
+      "hint": "只保留列出的键（递归生效），未命中的键会被裁掉。",
+      "empty": "首行写键列表、其后粘贴 JSON，再点击「保留键」",
+      "result": {
+        "primaryMatch": "^\\{"
+      },
+      "presets": [
+        {
+          "label": "保留单键",
+          "values": {
+            "value": "name\n{\"name\":\"小凝\",\"age\":3,\"city\":\"上海\"}"
+          }
+        },
+        {
+          "label": "多键",
+          "values": {
+            "value": "name,age\n{\"name\":\"小凝\",\"age\":3,\"city\":\"上海\"}"
+          }
+        },
+        {
+          "label": "未命中",
+          "values": {
+            "value": "zz\n{\"a\":1}"
+          }
+        },
+        {
+          "label": "缺首行",
+          "values": {
+            "value": "{\"a\":1}"
+          }
+        }
+      ]
     }
   }
 }
