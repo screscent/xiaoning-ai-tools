@@ -18946,6 +18946,54 @@
           }
         }
       ]
+    },
+    "clean::blank": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "待整理文本",
+          "default": "标题\n\n\n正文",
+          "placeholder": "粘贴空行过多的文本"
+        }
+      ],
+      "compose": "{value}",
+      "example": "标题\n\n\n正文",
+      "submitLabel": "计算",
+      "hint": "3 个以上连续空行合并为 1 个空行；点击「计算」查看合并统计。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "三连空行",
+          "values": {
+            "value": "标题\n\n\n正文"
+          }
+        },
+        {
+          "label": "多段合并",
+          "values": {
+            "value": "A\n\n\n\nB\n\n\nC"
+          }
+        },
+        {
+          "label": "单空行保留",
+          "values": {
+            "value": "A\n\nB"
+          }
+        },
+        {
+          "label": "无空行",
+          "values": {
+            "value": "A\nB"
+          }
+        }
+      ]
     }
   }
 }
