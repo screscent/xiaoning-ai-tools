@@ -19234,6 +19234,54 @@
           }
         }
       ]
+    },
+    "clean::dashes": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "文本",
+          "default": "等等...还有",
+          "placeholder": "粘贴含多点/多横线的文本，如 等等...还有"
+        }
+      ],
+      "compose": "{value}",
+      "example": "等等...还有",
+      "submitLabel": "计算",
+      "hint": "多点/多横线规范化为「…」「—」；单个省略号或破折号不变；点击「计算」。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "省略号",
+          "values": {
+            "value": "等等...还有"
+          }
+        },
+        {
+          "label": "破折号",
+          "values": {
+            "value": "注意——这里"
+          }
+        },
+        {
+          "label": "多横线",
+          "values": {
+            "value": "A---B"
+          }
+        },
+        {
+          "label": "已是规范",
+          "values": {
+            "value": "已…经—好"
+          }
+        }
+      ]
     }
   }
 }
