@@ -22114,6 +22114,54 @@
           }
         }
       ]
+    },
+    "csv::rownum": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "列名(可空) + CSV",
+          "default": "序号\nname,city\nTom,SH\nAnn,BJ",
+          "placeholder": "首行 行号列名（自动编号），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "序号\nname,city\nTom,SH\nAnn,BJ",
+      "submitLabel": "加行号",
+      "hint": "首行写行号列名（可空=序号），其后粘贴 CSV；自动编号从 1 开始。",
+      "empty": "粘贴列名与 CSV 后点击「加行号」",
+      "result": {
+        "primaryMatch": "^序号"
+      },
+      "presets": [
+        {
+          "label": "基本行号",
+          "values": {
+            "value": "序号\nname,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "自定义列名",
+          "values": {
+            "value": "编号\nname,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "只有表头",
+          "values": {
+            "value": "序号\nname,city"
+          }
+        },
+        {
+          "label": "空输入",
+          "values": {
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
