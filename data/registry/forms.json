@@ -21682,6 +21682,54 @@
           }
         }
       ]
+    },
+    "csv::colmath": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "新列=表达式 + CSV",
+          "default": "total=price*qty\nname,price,qty\nTom,10,2\nAnn,5,3",
+          "placeholder": "首行 新列=A*B-C，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "total=price*qty\nname,price,qty\nTom,10,2\nAnn,5,3",
+      "submitLabel": "计算",
+      "hint": "首行写「新列=A*B-C」这类表达式，其后粘贴 CSV；支持 + - * / 与括号。",
+      "empty": "粘贴新列表达式与 CSV 后点击「计算」",
+      "result": {
+        "primaryMatch": "^name"
+      },
+      "presets": [
+        {
+          "label": "基本乘法",
+          "values": {
+            "value": "total=price*qty\nname,price,qty\nTom,10,2\nAnn,5,3"
+          }
+        },
+        {
+          "label": "括号加法",
+          "values": {
+            "value": "total=(price+qty)*2\nname,price,qty\nTom,10,2\nAnn,5,3"
+          }
+        },
+        {
+          "label": "列不存在",
+          "values": {
+            "value": "total=amount*qty\nname,price,qty\nTom,10,2"
+          }
+        },
+        {
+          "label": "格式无效",
+          "values": {
+            "value": "total\nname,price,qty\nTom,10,2"
+          }
+        }
+      ]
     }
   }
 }
