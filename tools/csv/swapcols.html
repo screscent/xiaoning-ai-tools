@@ -9,19 +9,47 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/json/index.html">JSON 与数据</a> / <a href="../../tools/csv/index.html">CSV 与表格处理</a> / 列顺序调整</div>
-<h1>列顺序调整</h1><p class="lead">新列顺序 + CSV → 按顺序重排列</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">JSON 与数据 · CSV 与表格处理</div>
+  <h1>列顺序调整</h1>
+  <p class="lead">新列顺序 + CSV → 按顺序重排列</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="csv::swapcols">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行写列名按新顺序（逗号分隔），其后粘贴 CSV；重复列名会提示「列名重复」。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">重排</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴新列顺序与 CSV 后点击「重排」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/csv/c2j.html">CSV 转 JSON</a><a class="chip" href="../../tools/csv/j2c.html">JSON 转 CSV</a><a class="chip" href="../../tools/csv/c2m.html">CSV 转 Markdown 表格</a><a class="chip" href="../../tools/csv/pick.html">取单列</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：city,name
+name,city
+Tom,SH
+Ann,BJ。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "swapcols"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 8, "label": "新列顺序 + CSV", "default": "city,name\nname,city\nTom,SH\nAnn,BJ", "placeholder": "首行 新列顺序（不可列名重复），其后粘贴 CSV"}], "compose": "{value}", "example": "city,name\nname,city\nTom,SH\nAnn,BJ", "submitLabel": "重排", "hint": "首行写列名按新顺序（逗号分隔），其后粘贴 CSV；重复列名会提示「列名重复」。", "empty": "粘贴新列顺序与 CSV 后点击「重排」", "result": {"primaryMatch": "^city"}, "presets": [{"label": "交换两列", "values": {"value": "city,name\nname,city\nTom,SH\nAnn,BJ"}}, {"label": "调整三列", "values": {"value": "age,name,city\nname,city,age\nTom,SH,30\nAnn,BJ,25"}}, {"label": "列名重复", "values": {"value": "name,name\nname,city\nTom,SH"}}, {"label": "列不存在", "values": {"value": "zip,name\nname,city\nTom,SH"}}], "key": "swapcols"};</script>
 <script src="../../assets/toolsets/csv.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

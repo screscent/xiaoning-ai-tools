@@ -22018,6 +22018,54 @@
           }
         }
       ]
+    },
+    "csv::swapcols": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "新列顺序 + CSV",
+          "default": "city,name\nname,city\nTom,SH\nAnn,BJ",
+          "placeholder": "首行 新列顺序（不可列名重复），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "city,name\nname,city\nTom,SH\nAnn,BJ",
+      "submitLabel": "重排",
+      "hint": "首行写列名按新顺序（逗号分隔），其后粘贴 CSV；重复列名会提示「列名重复」。",
+      "empty": "粘贴新列顺序与 CSV 后点击「重排」",
+      "result": {
+        "primaryMatch": "^city"
+      },
+      "presets": [
+        {
+          "label": "交换两列",
+          "values": {
+            "value": "city,name\nname,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "调整三列",
+          "values": {
+            "value": "age,name,city\nname,city,age\nTom,SH,30\nAnn,BJ,25"
+          }
+        },
+        {
+          "label": "列名重复",
+          "values": {
+            "value": "name,name\nname,city\nTom,SH"
+          }
+        },
+        {
+          "label": "列不存在",
+          "values": {
+            "value": "zip,name\nname,city\nTom,SH"
+          }
+        }
+      ]
     }
   }
 }
