@@ -23554,6 +23554,54 @@
           }
         }
       ]
+    },
+    "csvx::regexreplace": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "列名||正则||替换 + CSV",
+          "default": "phone||-||\nname,phone\nTom,123-456\nAnn,987-654",
+          "placeholder": "首行写 列名||正则||替换，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "phone||-||\nname,phone\nTom,123-456\nAnn,987-654",
+      "submitLabel": "正则替换",
+      "hint": "首行写 列名||正则||替换，其后粘贴 CSV；按正则替换匹配内容并统计处数。",
+      "empty": "粘贴配置与 CSV 后点击「正则替换」",
+      "result": {
+        "primaryMatch": "^name,"
+      },
+      "presets": [
+        {
+          "label": "去横线",
+          "values": {
+            "value": "phone||-||\nname,phone\nTom,123-456\nAnn,987-654"
+          }
+        },
+        {
+          "label": "替换为X",
+          "values": {
+            "value": "phone||-||X\nname,phone\nTom,123-456"
+          }
+        },
+        {
+          "label": "正则无效",
+          "values": {
+            "value": "phone||[||\nname,phone\nTom,123"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "zip||-||\nname,phone\nTom,123-456"
+          }
+        }
+      ]
     }
   }
 }
