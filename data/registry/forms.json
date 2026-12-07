@@ -22738,6 +22738,54 @@
           }
         }
       ]
+    },
+    "csvx::stats": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "CSV",
+          "default": "name,score\nTom,90\nAnn,70\nBob,",
+          "placeholder": "粘贴 CSV，首行为表头"
+        }
+      ],
+      "compose": "{value}",
+      "example": "name,score\nTom,90\nAnn,70\nBob,",
+      "submitLabel": "统计",
+      "hint": "粘贴 CSV 后点击「统计」；逐列统计非空与唯一值，数值列附 min/max/avg。",
+      "empty": "粘贴 CSV 后点击「统计」",
+      "result": {
+        "primaryMatch": "^行 "
+      },
+      "presets": [
+        {
+          "label": "基本",
+          "values": {
+            "value": "name,score\nTom,90\nAnn,70\nBob,"
+          }
+        },
+        {
+          "label": "单列",
+          "values": {
+            "value": "score\n90\n70"
+          }
+        },
+        {
+          "label": "文本列",
+          "values": {
+            "value": "name\nTom\nTom\nAnn"
+          }
+        },
+        {
+          "label": "空串",
+          "values": {
+            "value": " "
+          }
+        }
+      ]
     }
   }
 }
