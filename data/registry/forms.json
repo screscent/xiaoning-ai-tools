@@ -24869,6 +24869,55 @@
           }
         }
       ]
+    },
+    "jsonx::uniq": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "JSON 数组",
+          "default": "[1,2,2,3]",
+          "placeholder": "粘贴 JSON 数组"
+        }
+      ],
+      "compose": "{value}",
+      "example": "[1,2,2,3]",
+      "submitLabel": "去重",
+      "hint": "重复项只留一次，标量与对象都按值去重；结果保留原始顺序。",
+      "empty": "粘贴 JSON 数组后点击「去重」",
+      "result": {
+        "primaryMatch": "^去重 "
+      },
+      "presets": [
+        {
+          "label": "数字重复",
+          "values": {
+            "value": "[1,2,2,3]"
+          }
+        },
+        {
+          "label": "对象重复",
+          "values": {
+            "value": "[{\"a\":1},{\"a\":1},{\"a\":2}]"
+          }
+        },
+        {
+          "label": "无重复",
+          "values": {
+            "value": "[1,2,3]"
+          }
+        },
+        {
+          "label": "非数组",
+          "values": {
+            "value": "{\"a\":1}"
+          }
+        }
+      ]
     }
   }
 }
