@@ -20866,6 +20866,54 @@
           }
         }
       ]
+    },
+    "csv::j2c": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "JSON",
+          "default": "[{\"name\":\"Tom\",\"age\":3},{\"name\":\"Ann\",\"age\":4}]",
+          "placeholder": "JSON 对象数组，如 [{\"name\":\"Tom\"}]"
+        }
+      ],
+      "compose": "{value}",
+      "example": "[{\"name\":\"Tom\",\"age\":3},{\"name\":\"Ann\",\"age\":4}]",
+      "submitLabel": "转换",
+      "hint": "粘贴 JSON 对象数组，转换为 CSV；含逗号的值自动加引号；点击「转换」。",
+      "empty": "粘贴 JSON 数组后点击「转换」",
+      "result": {
+        "primaryMatch": "^name,"
+      },
+      "presets": [
+        {
+          "label": "标准两行",
+          "values": {
+            "value": "[{\"name\":\"Tom\",\"age\":3},{\"name\":\"Ann\",\"age\":4}]"
+          }
+        },
+        {
+          "label": "含逗号",
+          "values": {
+            "value": "[{\"name\":\"Tom\",\"note\":\"a,b\"}]"
+          }
+        },
+        {
+          "label": "单行",
+          "values": {
+            "value": "[{\"name\":\"Tom\"}]"
+          }
+        },
+        {
+          "label": "非数组",
+          "values": {
+            "value": "{\"a\":1}"
+          }
+        }
+      ]
     }
   }
 }
