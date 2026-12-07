@@ -21922,6 +21922,54 @@
           }
         }
       ]
+    },
+    "csv::append": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "新行值 + CSV",
+          "default": "Bob,GZ\nname,city\nTom,SH\nAnn,BJ",
+          "placeholder": "首行写新行各列值（逗号分隔），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "Bob,GZ\nname,city\nTom,SH\nAnn,BJ",
+      "submitLabel": "追加",
+      "hint": "首行写新行各列值（逗号分隔），其后粘贴 CSV；列数须与表头一致。",
+      "empty": "粘贴新行值与 CSV 后点击「追加」",
+      "result": {
+        "primaryMatch": "^name"
+      },
+      "presets": [
+        {
+          "label": "基本追加",
+          "values": {
+            "value": "Bob,GZ\nname,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "只有表头",
+          "values": {
+            "value": "Bob,GZ\nname,city"
+          }
+        },
+        {
+          "label": "列数不一致",
+          "values": {
+            "value": "Bob\nname,city\nTom,SH"
+          }
+        },
+        {
+          "label": "单行输入",
+          "values": {
+            "value": "Bob,GZ"
+          }
+        }
+      ]
     }
   }
 }
