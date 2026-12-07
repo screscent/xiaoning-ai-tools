@@ -21970,6 +21970,54 @@
           }
         }
       ]
+    },
+    "csv::rowsum": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "列1,列2,新列名 + CSV",
+          "default": "price,qty,合计\nname,price,qty\nTom,10,2\nAnn,5,3",
+          "placeholder": "首行 列1,列2,新列名（逐行求和），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "price,qty,合计\nname,price,qty\nTom,10,2\nAnn,5,3",
+      "submitLabel": "求和",
+      "hint": "首行写 列1,列2,新列名，其后粘贴 CSV；对指定列逐行求和。",
+      "empty": "粘贴列名与 CSV 后点击「求和」",
+      "result": {
+        "primaryMatch": "^name"
+      },
+      "presets": [
+        {
+          "label": "基本求和",
+          "values": {
+            "value": "price,qty,合计\nname,price,qty\nTom,10,2\nAnn,5,3"
+          }
+        },
+        {
+          "label": "单列求和",
+          "values": {
+            "value": "price,小计\nname,price,qty\nTom,10,2\nAnn,5,3"
+          }
+        },
+        {
+          "label": "列不存在",
+          "values": {
+            "value": "amount,qty,合计\nname,price,qty\nTom,10,2"
+          }
+        },
+        {
+          "label": "格式无效",
+          "values": {
+            "value": "price\nname,price,qty\nTom,10,2"
+          }
+        }
+      ]
     }
   }
 }
