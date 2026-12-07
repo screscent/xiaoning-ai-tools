@@ -24379,6 +24379,55 @@
           }
         }
       ]
+    },
+    "jsonx::flat": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "JSON",
+          "default": "{\"a\":{\"b\":1},\"c\":[1,2]}",
+          "placeholder": "粘贴嵌套 JSON"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\"a\":{\"b\":1},\"c\":[1,2]}",
+      "submitLabel": "扁平化",
+      "hint": "叶子键点号相连、数组带下标；空对象与空数组保留原形态。",
+      "empty": "粘贴嵌套 JSON 后点击「扁平化」",
+      "result": {
+        "primaryMatch": "^\\{"
+      },
+      "presets": [
+        {
+          "label": "嵌套对象",
+          "values": {
+            "value": "{\"a\":{\"b\":1},\"c\":[1,2]}"
+          }
+        },
+        {
+          "label": "数组",
+          "values": {
+            "value": "{\"a\":[1,2]}"
+          }
+        },
+        {
+          "label": "空对象",
+          "values": {
+            "value": "{}"
+          }
+        },
+        {
+          "label": "无效",
+          "values": {
+            "value": "{bad}"
+          }
+        }
+      ]
     }
   }
 }
