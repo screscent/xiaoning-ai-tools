@@ -24085,6 +24085,55 @@
           }
         }
       ]
+    },
+    "jsonx::path": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "路径 + JSON",
+          "default": "$.users[0].name\n{\"users\":[{\"name\":\"小凝\"}]}",
+          "placeholder": "首行写路径（如 $.a.b[0]），其后粘贴 JSON"
+        }
+      ],
+      "compose": "{value}",
+      "example": "$.users[0].name\n{\"users\":[{\"name\":\"小凝\"}]}",
+      "submitLabel": "查询",
+      "hint": "首行写查询路径（如 $.a.b[0] 或 $.*.name），其后粘贴 JSON；未命中会提示路径。",
+      "empty": "首行写路径、其后粘贴 JSON，再点击「查询」",
+      "result": {
+        "primaryMatch": "^\""
+      },
+      "presets": [
+        {
+          "label": "取字段",
+          "values": {
+            "value": "$.a.b\n{\"a\":{\"b\":1}}"
+          }
+        },
+        {
+          "label": "数组下标",
+          "values": {
+            "value": "$.a[0]\n{\"a\":[1,2,3]}"
+          }
+        },
+        {
+          "label": "通配",
+          "values": {
+            "value": "$.a.*\n{\"a\":{\"x\":1,\"y\":2}}"
+          }
+        },
+        {
+          "label": "未命中",
+          "values": {
+            "value": "$.zz\n{\"a\":1}"
+          }
+        }
+      ]
     }
   }
 }
