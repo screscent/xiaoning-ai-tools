@@ -20962,6 +20962,54 @@
           }
         }
       ]
+    },
+    "csv::pick": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "列名 + CSV",
+          "default": "name\nname,age\nTom,3\nAnn,4",
+          "placeholder": "首行列名或序号，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "name\nname,age\nTom,3\nAnn,4",
+      "submitLabel": "提取",
+      "hint": "首行写列名或序号，其后粘贴 CSV；按列提取值；点击「提取」。",
+      "empty": "粘贴列名与 CSV 后点击「提取」",
+      "result": {
+        "primaryMatch": "^Tom"
+      },
+      "presets": [
+        {
+          "label": "按列名",
+          "values": {
+            "value": "name\nname,age\nTom,3\nAnn,4"
+          }
+        },
+        {
+          "label": "按序号",
+          "values": {
+            "value": "2\nname,age\nTom,3\nAnn,4"
+          }
+        },
+        {
+          "label": "列不存在",
+          "values": {
+            "value": "x\nname,age\nTom,3"
+          }
+        },
+        {
+          "label": "缺数据行",
+          "values": {
+            "value": "name\nname,age"
+          }
+        }
+      ]
     }
   }
 }
