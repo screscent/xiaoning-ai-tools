@@ -25114,6 +25114,52 @@
           }
         }
       ]
-    }
+    }  ,
+  "jsonx::jsonbase64": {
+    "toolset": "jsonx",
+    "composeMode": "raw",
+    "fields": [
+      {
+        "id": "value",
+        "type": "text",
+        "multiline": true,
+        "rows": 8,
+        "label": "模式 + JSON/Base64",
+        "default": "encode\n{\"name\":\"小凝\",\"age\":3}",
+        "placeholder": "首行 encode 或 decode，其后 JSON/Base64"
+      }
+    ],
+    "compose": "{value}",
+    "example": "encode\n{\"name\":\"小凝\",\"age\":3}",
+    "submitLabel": "转换",
+    "hint": "模式和内容分两行：第一行写 encode 或 decode。",
+    "empty": "首行写 encode 或 decode，其后粘贴 JSON 或 Base64",
+    "presets": [
+      {
+        "label": "编码",
+        "values": {
+          "value": "encode\n{\"name\":\"小凝\",\"age\":3}"
+        }
+      },
+      {
+        "label": "解码",
+        "values": {
+          "value": "decode\neyJuYW1lIjoi5bCP5YedIiwiYWdlIjozfQ=="
+        }
+      },
+      {
+        "label": "文本解码",
+        "values": {
+          "value": "decode\naGVsbG8g5bCP5Yed"
+        }
+      },
+      {
+        "label": "缺首行",
+        "values": {
+          "value": "{\"a\":1}"
+        }
+      }
+    ]
+  }
   }
 }
