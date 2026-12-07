@@ -22162,6 +22162,54 @@
           }
         }
       ]
+    },
+    "csv::unique": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "列名 + CSV",
+          "default": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
+          "placeholder": "首行 列名（重复只保留一条），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
+      "submitLabel": "去重",
+      "hint": "首行写列名，其后粘贴 CSV；该列重复值只保留一条（首次出现）。",
+      "empty": "粘贴列名与 CSV 后点击「去重」",
+      "result": {
+        "primaryMatch": "^name"
+      },
+      "presets": [
+        {
+          "label": "基本去重",
+          "values": {
+            "value": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH"
+          }
+        },
+        {
+          "label": "无重复",
+          "values": {
+            "value": "city\nname,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "列不存在",
+          "values": {
+            "value": "zip\nname,city\nTom,SH"
+          }
+        },
+        {
+          "label": "空数据",
+          "values": {
+            "value": "city\nname,city"
+          }
+        }
+      ]
     }
   }
 }
