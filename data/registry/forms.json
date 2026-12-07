@@ -24771,6 +24771,55 @@
           }
         }
       ]
+    },
+    "jsonx::renamekey": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "映射 + JSON",
+          "default": "name=title\n{\"name\":\"小凝\",\"age\":3}",
+          "placeholder": "首行 旧键=新键（逗号分隔），其后 JSON"
+        }
+      ],
+      "compose": "{value}",
+      "example": "name=title\n{\"name\":\"小凝\",\"age\":3}",
+      "submitLabel": "改名",
+      "hint": "首行写映射（旧键=新键，逗号分隔），逐层改键名并统计处数。",
+      "empty": "首行写映射、其后粘贴 JSON，再点击「改名」",
+      "result": {
+        "primaryMatch": "^\\{"
+      },
+      "presets": [
+        {
+          "label": "单键",
+          "values": {
+            "value": "name=title\n{\"name\":\"小凝\",\"age\":3}"
+          }
+        },
+        {
+          "label": "多键",
+          "values": {
+            "value": "a=x,b=y\n{\"a\":1,\"b\":2}"
+          }
+        },
+        {
+          "label": "未命中",
+          "values": {
+            "value": "zz=yy\n{\"a\":1}"
+          }
+        },
+        {
+          "label": "缺首行",
+          "values": {
+            "value": "{\"a\":1}"
+          }
+        }
+      ]
     }
   }
 }
