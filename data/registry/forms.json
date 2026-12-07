@@ -22930,6 +22930,54 @@
           }
         }
       ]
+    },
+    "csvx::numfilter": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "列名 运算符 阈值 + CSV",
+          "default": "score>=80\nname,score\nTom,90\nAnn,70",
+          "placeholder": "首行写「列名 >= 100」，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "score>=80\nname,score\nTom,90\nAnn,70",
+      "submitLabel": "筛选",
+      "hint": "首行写「列名 >= 100」，其后粘贴 CSV；命中行保留表头，末尾附「命中 N / M 行」。",
+      "empty": "粘贴过滤式与 CSV 后点击「筛选」",
+      "result": {
+        "primaryMatch": "^name"
+      },
+      "presets": [
+        {
+          "label": "大于等于",
+          "values": {
+            "value": "score>=80\nname,score\nTom,90\nAnn,70"
+          }
+        },
+        {
+          "label": "大于",
+          "values": {
+            "value": "score>70\nname,score\nTom,90\nAnn,70"
+          }
+        },
+        {
+          "label": "不等于",
+          "values": {
+            "value": "score!=90\nname,score\nTom,90\nAnn,70"
+          }
+        },
+        {
+          "label": "无匹配",
+          "values": {
+            "value": "score>=100\nname,score\nTom,90\nAnn,70"
+          }
+        }
+      ]
     }
   }
 }
