@@ -19426,6 +19426,54 @@
           }
         }
       ]
+    },
+    "clean::extractnum": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "文本",
+          "default": "订单 1280 元，优惠 200.5 元",
+          "placeholder": "粘贴含数字的文本，如 订单 1280 元"
+        }
+      ],
+      "compose": "{value}",
+      "example": "订单 1280 元，优惠 200.5 元",
+      "submitLabel": "计算",
+      "hint": "提取全部整数与小数（支持负数），并统计个数；点击「计算」查看结果。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": "last"
+      },
+      "presets": [
+        {
+          "label": "金额",
+          "values": {
+            "value": "订单 1280 元，优惠 200.5 元"
+          }
+        },
+        {
+          "label": "负数",
+          "values": {
+            "value": "-3.5 到 42"
+          }
+        },
+        {
+          "label": "单数",
+          "values": {
+            "value": "第 7 章"
+          }
+        },
+        {
+          "label": "无数字",
+          "values": {
+            "value": "没有数字"
+          }
+        }
+      ]
     }
   }
 }
