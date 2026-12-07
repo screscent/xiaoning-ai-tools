@@ -23602,6 +23602,54 @@
           }
         }
       ]
+    },
+    "csvx::regexfilter": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "列名||正则 + CSV",
+          "default": "city||^S\nname,city\nTom,SH\nAnn,BJ\nBob,SZ",
+          "placeholder": "首行写 列名||正则（* 表示任意列），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "city||^S\nname,city\nTom,SH\nAnn,BJ\nBob,SZ",
+      "submitLabel": "正则筛选",
+      "hint": "首行写 列名||正则（* 表示任意列），其后粘贴 CSV；按正则筛选命中行并统计行数。",
+      "empty": "粘贴配置与 CSV 后点击「正则筛选」",
+      "result": {
+        "primaryMatch": "^name,"
+      },
+      "presets": [
+        {
+          "label": "前缀S",
+          "values": {
+            "value": "city||^S\nname,city\nTom,SH\nAnn,BJ\nBob,SZ"
+          }
+        },
+        {
+          "label": "任意列",
+          "values": {
+            "value": "*||Bob\nname,city\nTom,SH\nAnn,BJ\nBob,SZ"
+          }
+        },
+        {
+          "label": "无命中",
+          "values": {
+            "value": "city||^X\nname,city\nTom,SH"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "zip||^S\nname,city\nTom,SH"
+          }
+        }
+      ]
     }
   }
 }
