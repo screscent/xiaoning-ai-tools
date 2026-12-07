@@ -23458,6 +23458,54 @@
           }
         }
       ]
+    },
+    "csvx::splitrows": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "列名,分隔符 + CSV",
+          "default": "tags,|\nname,tags\nTom,a|b\nAnn,c",
+          "placeholder": "首行写 列名,分隔符，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "tags,|\nname,tags\nTom,a|b\nAnn,c",
+      "submitLabel": "拆分多行",
+      "hint": "首行写 列名,分隔符，其后粘贴 CSV；把单元格多值拆行（每值一行）。",
+      "empty": "粘贴列名与 CSV 后点击「拆分多行」",
+      "result": {
+        "primaryMatch": "^name,"
+      },
+      "presets": [
+        {
+          "label": "竖线",
+          "values": {
+            "value": "tags,|\nname,tags\nTom,a|b\nAnn,c"
+          }
+        },
+        {
+          "label": "分号",
+          "values": {
+            "value": "tags,;\nname,tags\nTom,a;b"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "zip,|\nname,tags\nTom,a|b"
+          }
+        },
+        {
+          "label": "空串",
+          "values": {
+            "value": " "
+          }
+        }
+      ]
     }
   }
 }
