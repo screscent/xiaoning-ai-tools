@@ -21202,6 +21202,54 @@
           }
         }
       ]
+    },
+    "csv::rename": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "改名规则 + CSV",
+          "default": "name=姓名\nname,age\nTom,3\nAnn,4",
+          "placeholder": "首行 旧名=新名（逗号分隔），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "name=姓名\nname,age\nTom,3\nAnn,4",
+      "submitLabel": "重命名",
+      "hint": "首行写 旧名=新名（逗号分隔），其后粘贴 CSV；点击「重命名」。",
+      "empty": "粘贴改名规则与 CSV 后点击「重命名」",
+      "result": {
+        "primaryMatch": "^姓名"
+      },
+      "presets": [
+        {
+          "label": "改一列",
+          "values": {
+            "value": "name=姓名\nname,age\nTom,3\nAnn,4"
+          }
+        },
+        {
+          "label": "改两列",
+          "values": {
+            "value": "name=姓名,age=年龄\nname,age\nTom,3"
+          }
+        },
+        {
+          "label": "未命中保持",
+          "values": {
+            "value": "x=y\nname,age\nTom,3"
+          }
+        },
+        {
+          "label": "缺换行",
+          "values": {
+            "value": "name=姓名"
+          }
+        }
+      ]
     }
   }
 }
