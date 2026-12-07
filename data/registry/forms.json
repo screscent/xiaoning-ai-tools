@@ -23987,6 +23987,55 @@
           }
         }
       ]
+    },
+    "jsonx::esc": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "文本",
+          "default": "小凝说：\"你好\"\n第二行",
+          "placeholder": "粘贴要转义的文本（可多行）"
+        }
+      ],
+      "compose": "{value}",
+      "example": "小凝说：\"你好\"\n第二行",
+      "submitLabel": "转义",
+      "hint": "把文本转成 JSON 字符串字面量；引号与换行会被转义，结果可直接粘贴。",
+      "empty": "粘贴文本后点击「转义」",
+      "result": {
+        "primaryMatch": "^\""
+      },
+      "presets": [
+        {
+          "label": "含引号",
+          "values": {
+            "value": "他说：\"你好\""
+          }
+        },
+        {
+          "label": "多行",
+          "values": {
+            "value": "第一行\n第二行"
+          }
+        },
+        {
+          "label": "含反斜杠",
+          "values": {
+            "value": "C:\\temp\\new"
+          }
+        },
+        {
+          "label": "空串",
+          "values": {
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
