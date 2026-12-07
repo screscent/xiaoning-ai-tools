@@ -21778,6 +21778,54 @@
           }
         }
       ]
+    },
+    "csv::renameall": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "旧=新 映射 + CSV",
+          "default": "name=姓名,city=城市\nname,city\nTom,SH\nAnn,BJ",
+          "placeholder": "首行 旧=新（如 a=id,b=name），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "name=姓名,city=城市\nname,city\nTom,SH\nAnn,BJ",
+      "submitLabel": "改名",
+      "hint": "首行写映射 a=id,b=name，其后粘贴 CSV；只改表头，不改数据。",
+      "empty": "粘贴列映射与 CSV 后点击「改名」",
+      "result": {
+        "primaryMatch": "^姓名"
+      },
+      "presets": [
+        {
+          "label": "基本改名",
+          "values": {
+            "value": "name=姓名,city=城市\nname,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "单列",
+          "values": {
+            "value": "name=姓名\nname,city\nTom,SH"
+          }
+        },
+        {
+          "label": "部分匹配",
+          "values": {
+            "value": "name=姓名,zip=邮编\nname,city\nTom,SH"
+          }
+        },
+        {
+          "label": "格式无效",
+          "values": {
+            "value": "abc\nname,city\nTom,SH"
+          }
+        }
+      ]
     }
   }
 }
