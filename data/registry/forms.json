@@ -19138,6 +19138,54 @@
           }
         }
       ]
+    },
+    "clean::suffix": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "后缀与文本",
+          "default": "（已校对）\n第一行\n第二行",
+          "placeholder": "首行写后缀，其后为正文，如：（已校对）↵第一行"
+        }
+      ],
+      "compose": "{value}",
+      "example": "（已校对）\n第一行\n第二行",
+      "submitLabel": "计算",
+      "hint": "首行为后缀（可含符号）；其后每行行尾追加，点击「计算」查看行数统计。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "校对后缀",
+          "values": {
+            "value": "（已校对）\n第一行\n第二行"
+          }
+        },
+        {
+          "label": "编号后缀",
+          "values": {
+            "value": "-\n苹果\n香蕉\n梨"
+          }
+        },
+        {
+          "label": "单行正文",
+          "values": {
+            "value": "✓\n已完成"
+          }
+        },
+        {
+          "label": "多行正文",
+          "values": {
+            "value": "#\nA\nB"
+          }
+        }
+      ]
     }
   }
 }
