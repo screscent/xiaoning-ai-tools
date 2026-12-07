@@ -22498,6 +22498,54 @@
           }
         }
       ]
+    },
+    "csvx::sql": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "表名 + CSV",
+          "default": "users\nid,name\n1,Tom\n2,Ann",
+          "placeholder": "首行写表名，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "users\nid,name\n1,Tom\n2,Ann",
+      "submitLabel": "生成 SQL",
+      "hint": "首行写表名，其后粘贴 CSV；逐行生成 INSERT 语句，单引号自动转义。",
+      "empty": "粘贴表名与 CSV 后点击「生成 SQL」",
+      "result": {
+        "primaryMatch": "^INSERT INTO"
+      },
+      "presets": [
+        {
+          "label": "基本插入",
+          "values": {
+            "value": "users\nid,name\n1,Tom\n2,Ann"
+          }
+        },
+        {
+          "label": "引号转义",
+          "values": {
+            "value": "users\nid,name\n1,O'Neil"
+          }
+        },
+        {
+          "label": "单行插入",
+          "values": {
+            "value": "products\nsku,price\nA1,9.9"
+          }
+        },
+        {
+          "label": "空表",
+          "values": {
+            "value": "users"
+          }
+        }
+      ]
     }
   }
 }
