@@ -24526,6 +24526,55 @@
           }
         }
       ]
+    },
+    "jsonx::sort": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "排序键 + JSON 数组",
+          "default": "age,asc\n[{\"name\":\"小凝\",\"age\":3},{\"name\":\"老王\",\"age\":40}]",
+          "placeholder": "首行 键名,asc|desc（可省略），其后 JSON 数组"
+        }
+      ],
+      "compose": "{value}",
+      "example": "age,asc\n[{\"name\":\"小凝\",\"age\":3},{\"name\":\"老王\",\"age\":40}]",
+      "submitLabel": "排序",
+      "hint": "首行写排序键（键名,asc|desc，可省略按整个元素）；其后粘贴 JSON 数组。",
+      "empty": "首行写排序键、其后粘贴 JSON 数组，再点击「排序」",
+      "result": {
+        "primaryMatch": "^排序 "
+      },
+      "presets": [
+        {
+          "label": "升序",
+          "values": {
+            "value": "age,asc\n[{\"name\":\"小凝\",\"age\":3},{\"name\":\"老王\",\"age\":40}]"
+          }
+        },
+        {
+          "label": "降序",
+          "values": {
+            "value": "name,desc\n[{\"name\":\"b\"},{\"name\":\"a\"}]"
+          }
+        },
+        {
+          "label": "整体排序",
+          "values": {
+            "value": "[3,1,2]"
+          }
+        },
+        {
+          "label": "非数组",
+          "values": {
+            "value": "{\"a\":1}"
+          }
+        }
+      ]
     }
   }
 }
