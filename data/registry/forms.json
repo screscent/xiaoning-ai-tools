@@ -23794,6 +23794,54 @@
           }
         }
       ]
+    },
+    "csvx::cumsum": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "列名,新列名 + CSV",
+          "default": "amount,累计\nname,amount\nTom,100\nAnn,50\nBob,30",
+          "placeholder": "首行写 列名,新列名，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "amount,累计\nname,amount\nTom,100\nAnn,50\nBob,30",
+      "submitLabel": "累计求和",
+      "hint": "首行写 列名,新列名，其后粘贴 CSV；逐行累加数值并追加新列。",
+      "empty": "粘贴列名与 CSV 后点击「累计求和」",
+      "result": {
+        "primaryMatch": "^name,"
+      },
+      "presets": [
+        {
+          "label": "基本",
+          "values": {
+            "value": "amount,累计\nname,amount\nTom,100\nAnn,50\nBob,30"
+          }
+        },
+        {
+          "label": "负值",
+          "values": {
+            "value": "amount,acc\nname,amount\nTom,100\nAnn,-50\nBob,30"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "zip,acc\nname,amount\nTom,100"
+          }
+        },
+        {
+          "label": "空串",
+          "values": {
+            "value": " "
+          }
+        }
+      ]
     }
   }
 }
