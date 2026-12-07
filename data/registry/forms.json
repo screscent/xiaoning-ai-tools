@@ -23362,6 +23362,54 @@
           }
         }
       ]
+    },
+    "csvx::dropempty": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "检查列 + CSV",
+          "default": "city\nname,city\nTom,SH\nAnn,BJ\nBob,",
+          "placeholder": "首行写检查列名（可多列，逗号分隔），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "city\nname,city\nTom,SH\nAnn,BJ\nBob,",
+      "submitLabel": "删除空值行",
+      "hint": "首行写检查列名（可多列，逗号分隔），其后粘贴 CSV；任一列为空即删整行。",
+      "empty": "粘贴检查列与 CSV 后点击「删除空值行」",
+      "result": {
+        "primaryMatch": "^删除空值行"
+      },
+      "presets": [
+        {
+          "label": "删1行",
+          "values": {
+            "value": "city\nname,city\nTom,SH\nAnn,BJ\nBob,"
+          }
+        },
+        {
+          "label": "多列",
+          "values": {
+            "value": "city,age\nname,city,age\nTom,SH,20\nAnn,,30\nBob,BJ,"
+          }
+        },
+        {
+          "label": "无空值",
+          "values": {
+            "value": "city\nname,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "zip\nname,city\nTom,SH"
+          }
+        }
+      ]
     }
   }
 }
