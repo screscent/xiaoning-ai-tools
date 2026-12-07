@@ -24575,6 +24575,55 @@
           }
         }
       ]
+    },
+    "jsonx::clean": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "JSON",
+          "default": "{\"a\":1,\"b\":\"\",\"c\":[],\"d\":{},\"e\":null}",
+          "placeholder": "粘贴含空值的 JSON"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\"a\":1,\"b\":\"\",\"c\":[],\"d\":{},\"e\":null}",
+      "submitLabel": "清理",
+      "hint": "移除 null、空字符串、空数组与空对象并统计；无空值时提示 0 处。",
+      "empty": "粘贴 JSON 后点击「清理」",
+      "result": {
+        "primaryMatch": "^清理空值 "
+      },
+      "presets": [
+        {
+          "label": "空值混合",
+          "values": {
+            "value": "{\"a\":1,\"b\":\"\",\"c\":[],\"d\":{},\"e\":null}"
+          }
+        },
+        {
+          "label": "嵌套",
+          "values": {
+            "value": "{\"a\":{\"b\":null,\"c\":1},\"d\":\"\"}"
+          }
+        },
+        {
+          "label": "无空值",
+          "values": {
+            "value": "{\"a\":1}"
+          }
+        },
+        {
+          "label": "无效",
+          "values": {
+            "value": "{bad}"
+          }
+        }
+      ]
     }
   }
 }
