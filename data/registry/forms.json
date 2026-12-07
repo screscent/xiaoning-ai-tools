@@ -22834,6 +22834,54 @@
           }
         }
       ]
+    },
+    "csvx::tohtml": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "CSV",
+          "default": "name,city\nTom,SH\nAnn,BJ",
+          "placeholder": "粘贴 CSV，首行为表头"
+        }
+      ],
+      "compose": "{value}",
+      "example": "name,city\nTom,SH\nAnn,BJ",
+      "submitLabel": "转 HTML",
+      "hint": "粘贴 CSV 后点击「转 HTML」；输出带 thead/tbody 的表格，单元格自动转义。",
+      "empty": "粘贴 CSV 后点击「转 HTML」",
+      "result": {
+        "primaryMatch": "^<table>"
+      },
+      "presets": [
+        {
+          "label": "基本",
+          "values": {
+            "value": "name,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "转义",
+          "values": {
+            "value": "name,note\nTom,<b>&\"x\""
+          }
+        },
+        {
+          "label": "单行",
+          "values": {
+            "value": "name,city\nTom,SH"
+          }
+        },
+        {
+          "label": "空串",
+          "values": {
+            "value": " "
+          }
+        }
+      ]
     }
   }
 }
