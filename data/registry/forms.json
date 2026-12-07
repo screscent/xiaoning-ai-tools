@@ -20818,6 +20818,54 @@
           }
         }
       ]
+    },
+    "csv::c2j": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "CSV",
+          "default": "name,age\nTom,3\nAnn,4",
+          "placeholder": "首行表头，其后数据行"
+        }
+      ],
+      "compose": "{value}",
+      "example": "name,age\nTom,3\nAnn,4",
+      "submitLabel": "转换",
+      "hint": "粘贴 CSV（首行表头），转换为 JSON 对象数组；支持引号内逗号；点击「转换」。",
+      "empty": "粘贴 CSV 后点击「转换」",
+      "result": {
+        "primaryMatch": "^\\s*\"name\":"
+      },
+      "presets": [
+        {
+          "label": "标准两行",
+          "values": {
+            "value": "name,age\nTom,3\nAnn,4"
+          }
+        },
+        {
+          "label": "含逗号引号",
+          "values": {
+            "value": "name,note\nTom,\"a,b\"\nAnn,ok"
+          }
+        },
+        {
+          "label": "单行数据",
+          "values": {
+            "value": "name\nTom"
+          }
+        },
+        {
+          "label": "只有表头",
+          "values": {
+            "value": "name,age"
+          }
+        }
+      ]
     }
   }
 }
