@@ -24918,6 +24918,55 @@
           }
         }
       ]
+    },
+    "jsonx::jsonl": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "JSON 或 JSON Lines",
+          "default": "[{\"a\":1},{\"b\":2}]",
+          "placeholder": "粘贴 JSON 数组或 JSON Lines"
+        }
+      ],
+      "compose": "{value}",
+      "example": "[{\"a\":1},{\"b\":2}]",
+      "submitLabel": "转换",
+      "hint": "每行一条记录；以 [ 开头按数组转行，否则按行解析转数组。",
+      "empty": "粘贴 JSON 数组或 JSON Lines 后点击「转换」",
+      "result": {
+        "primaryMatch": "^JSON → JSON Lines"
+      },
+      "presets": [
+        {
+          "label": "数组转行",
+          "values": {
+            "value": "[{\"a\":1},{\"b\":2}]"
+          }
+        },
+        {
+          "label": "行转数组",
+          "values": {
+            "value": "{\"a\":1}\n{\"b\":2}"
+          }
+        },
+        {
+          "label": "单行",
+          "values": {
+            "value": "{\"a\":1}"
+          }
+        },
+        {
+          "label": "坏行",
+          "values": {
+            "value": "{\"a\":1}\n{bad}"
+          }
+        }
+      ]
     }
   }
 }
