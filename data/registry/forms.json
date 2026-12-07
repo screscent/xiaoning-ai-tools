@@ -22642,6 +22642,54 @@
           }
         }
       ]
+    },
+    "csvx::group": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "分组列 + CSV",
+          "default": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
+          "placeholder": "首行写分组列名，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
+      "submitLabel": "分组",
+      "hint": "首行写分组列名，其后粘贴 CSV；按取值拆成「### 组：X（N 行）」块，末尾附组数统计。",
+      "empty": "粘贴分组列与 CSV 后点击「分组」",
+      "result": {
+        "primaryMatch": "^### 组"
+      },
+      "presets": [
+        {
+          "label": "基本分组",
+          "values": {
+            "value": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH"
+          }
+        },
+        {
+          "label": "单组",
+          "values": {
+            "value": "city\nname,city\nTom,SH"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "zip\nname,city\nTom,SH"
+          }
+        },
+        {
+          "label": "无数据行",
+          "values": {
+            "value": "city\nname,city"
+          }
+        }
+      ]
     }
   }
 }
