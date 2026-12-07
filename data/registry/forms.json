@@ -23314,6 +23314,54 @@
           }
         }
       ]
+    },
+    "csvx::chunk": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "每块行数 + CSV",
+          "default": "2\nname,city\nTom,SH\nAnn,BJ\nBob,GZ\nAmy,SZ",
+          "placeholder": "首行写每块行数，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "2\nname,city\nTom,SH\nAnn,BJ\nBob,GZ\nAmy,SZ",
+      "submitLabel": "按行分块",
+      "hint": "首行写每块行数，其后粘贴 CSV；按行切成若干块并给出起止行与预览。",
+      "empty": "粘贴每块行数与 CSV 后点击「按行分块」",
+      "result": {
+        "primaryMatch": "^共"
+      },
+      "presets": [
+        {
+          "label": "每2行",
+          "values": {
+            "value": "2\nname,city\nTom,SH\nAnn,BJ\nBob,GZ\nAmy,SZ"
+          }
+        },
+        {
+          "label": "每1行",
+          "values": {
+            "value": "1\nname,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "行数无效",
+          "values": {
+            "value": "name,city\nTom,SH"
+          }
+        },
+        {
+          "label": "空串",
+          "values": {
+            "value": " "
+          }
+        }
+      ]
     }
   }
 }
