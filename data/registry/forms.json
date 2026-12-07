@@ -20530,6 +20530,54 @@
           }
         }
       ]
+    },
+    "codegen::sqlalchemy": {
+      "toolset": "codegen",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "JSON",
+          "default": "{\"name\":\"Tom\",\"age\":3}",
+          "placeholder": "粘贴 JSON 对象，如 {\"name\":\"Tom\"}"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\"name\":\"Tom\",\"age\":3}",
+      "submitLabel": "生成",
+      "hint": "粘贴 JSON，生成 SQLAlchemy 模型（declarative_base）；嵌套对象自动转 JSON 列；点击「生成」。",
+      "empty": "粘贴 JSON 后点击「生成」",
+      "result": {
+        "primaryMatch": "^class Root"
+      },
+      "presets": [
+        {
+          "label": "简单对象",
+          "values": {
+            "value": "{\"name\":\"Tom\",\"age\":3}"
+          }
+        },
+        {
+          "label": "嵌套对象",
+          "values": {
+            "value": "{\"user\":{\"id\":1,\"name\":\"A\"}}"
+          }
+        },
+        {
+          "label": "单字段",
+          "values": {
+            "value": "{\"ok\":true}"
+          }
+        },
+        {
+          "label": "无效 JSON",
+          "values": {
+            "value": "{bad}"
+          }
+        }
+      ]
     }
   }
 }
