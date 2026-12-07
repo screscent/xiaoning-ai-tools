@@ -22210,6 +22210,54 @@
           }
         }
       ]
+    },
+    "csv::find": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "关键词 + CSV",
+          "default": "SH\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
+          "placeholder": "首行 关键词（任一单元格包含即命中），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "SH\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
+      "submitLabel": "检索",
+      "hint": "首行写关键词，其后粘贴 CSV；任一单元格包含关键词即命中；关键词为空时提示「关键词为空」。",
+      "empty": "粘贴关键词与 CSV 后点击「检索」",
+      "result": {
+        "primaryMatch": "^name"
+      },
+      "presets": [
+        {
+          "label": "基本检索",
+          "values": {
+            "value": "SH\nname,city\nTom,SH\nAnn,BJ\nBob,SH"
+          }
+        },
+        {
+          "label": "无命中",
+          "values": {
+            "value": "ZZ\nname,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "空数据",
+          "values": {
+            "value": "SH\nname,city"
+          }
+        },
+        {
+          "label": "空输入",
+          "values": {
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
