@@ -24330,6 +24330,55 @@
           }
         }
       ]
+    },
+    "jsonx::tree": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "JSON",
+          "default": "{\"a\":1,\"b\":{\"c\":\"x\"},\"d\":[1,2]}",
+          "placeholder": "粘贴 JSON（对象或数组）"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\"a\":1,\"b\":{\"c\":\"x\"},\"d\":[1,2]}",
+      "submitLabel": "看结构",
+      "hint": "每层缩进两格展示键、类型与数组长度；末尾给出结构行数。",
+      "empty": "粘贴 JSON 后点击「看结构」",
+      "result": {
+        "primaryMatch": "^\\(root\\)"
+      },
+      "presets": [
+        {
+          "label": "对象",
+          "values": {
+            "value": "{\"a\":1,\"b\":{\"c\":\"x\"},\"d\":[1,2]}"
+          }
+        },
+        {
+          "label": "数组",
+          "values": {
+            "value": "[{\"a\":1}]"
+          }
+        },
+        {
+          "label": "空对象",
+          "values": {
+            "value": "{}"
+          }
+        },
+        {
+          "label": "无效",
+          "values": {
+            "value": "{bad}"
+          }
+        }
+      ]
     }
   }
 }
