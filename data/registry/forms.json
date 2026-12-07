@@ -19522,6 +19522,54 @@
           }
         }
       ]
+    },
+    "clean::truncate": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "宽度与文本",
+          "default": "5\nabcdefghij\n1234567890",
+          "placeholder": "首行写宽度（默认 20），其后为正文"
+        }
+      ],
+      "compose": "{value}",
+      "example": "5\nabcdefghij\n1234567890",
+      "submitLabel": "计算",
+      "hint": "首行写宽度（默认 20，范围 1-200），其后每行按字数截断；点击「计算」。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "宽度 5",
+          "values": {
+            "value": "5\nabcdefghij\n1234567890"
+          }
+        },
+        {
+          "label": "中文按字",
+          "values": {
+            "value": "3\n中文测试\nHello"
+          }
+        },
+        {
+          "label": "单行短句",
+          "values": {
+            "value": "10\n短句"
+          }
+        },
+        {
+          "label": "已足够短",
+          "values": {
+            "value": "2\nAB\n工具"
+          }
+        }
+      ]
     }
   }
 }
