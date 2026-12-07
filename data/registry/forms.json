@@ -22882,6 +22882,54 @@
           }
         }
       ]
+    },
+    "csvx::ndjson": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "CSV",
+          "default": "name,age\nTom,20\nAnn,",
+          "placeholder": "粘贴 CSV，首行为表头"
+        }
+      ],
+      "compose": "{value}",
+      "example": "name,age\nTom,20\nAnn,",
+      "submitLabel": "转 NDJSON",
+      "hint": "粘贴 CSV 后点击「转 NDJSON」；数字自动转数值、空值转 null，空表头补 colN。",
+      "empty": "粘贴 CSV 后点击「转 NDJSON」",
+      "result": {
+        "primaryMatch": "^\\{"
+      },
+      "presets": [
+        {
+          "label": "基本",
+          "values": {
+            "value": "name,age\nTom,20\nAnn,"
+          }
+        },
+        {
+          "label": "布尔与空表头",
+          "values": {
+            "value": ",active\nTom,true\nAnn,"
+          }
+        },
+        {
+          "label": "单行",
+          "values": {
+            "value": "name,age\nTom,20"
+          }
+        },
+        {
+          "label": "空串",
+          "values": {
+            "value": " "
+          }
+        }
+      ]
     }
   }
 }
