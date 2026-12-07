@@ -6784,10 +6784,16 @@ function csvxRegexFilter(s){
   const rows=t.rows.filter(r=>i>=0?re.test(r[i]):r.some(v=>re.test(v)));
   return csvzOut(t.header,rows)+'\n\n命中 '+rows.length+' 行';
 }
+function csvxParseQ(text){
+  const lines=text.split(/\r?\n/).filter(x=>x.trim()!=='');
+  if(!lines.length)return null;
+  const split=l=>{const out=[];let cur='',q=false;for(let k=0;k<l.length;k++){const ch=l[k];if(q){if(ch==='"'){if(l[k+1]==='"'){cur+='"';k++}else q=false}else cur+=ch}else{if(ch==='"')q=true;else if(ch===','){out.push(cur.trim());cur=''}else cur+=ch}}out.push(cur.trim());return out};
+  return {header:split(lines[0]),rows:lines.slice(1).map(split)};
+}
 function csvxExplode(s){
   const {cfg,body}=csvzHead(s); const col=cfg.trim();
   if(!col)return '首行写「列名」，其后为 CSV';
-  const t=csvzParse(body); if(!t)return 'CSV 为空';
+  const t=csvxParseQ(body); if(!t)return 'CSV 为空';
   const i=t.header.indexOf(col); if(i<0)return '列不存在：'+col;
   let bad=0;const out=[];
   for(const r of t.rows){

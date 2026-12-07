@@ -23650,6 +23650,54 @@
           }
         }
       ]
+    },
+    "csvx::explode": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "数组列 + CSV",
+          "default": "tags\nname,tags\nTom,\"[\"\"a\"\",\"\"b\"\"]\"\nAnn,\"[\"\"c\"\"]\"",
+          "placeholder": "首行写列名，其后粘贴 CSV（数组用标准 CSV 引号包裹）"
+        }
+      ],
+      "compose": "{value}",
+      "example": "tags\nname,tags\nTom,\"[\"\"a\"\",\"\"b\"\"]\"\nAnn,\"[\"\"c\"\"]\"",
+      "submitLabel": "展开数组",
+      "hint": "首行写列名，其后粘贴 CSV；数组单元格请用标准 CSV 引号包裹（如 \"[\"\"a\"\",\"\"b\"\"]\"）。",
+      "empty": "粘贴列名与 CSV 后点击「展开数组」",
+      "result": {
+        "primaryMatch": "^name,"
+      },
+      "presets": [
+        {
+          "label": "基本",
+          "values": {
+            "value": "tags\nname,tags\nTom,\"[\"\"a\"\",\"\"b\"\"]\"\nAnn,\"[\"\"c\"\"]\""
+          }
+        },
+        {
+          "label": "单元素",
+          "values": {
+            "value": "tags\nname,tags\nTom,\"[\"\"a\"\"]\""
+          }
+        },
+        {
+          "label": "含非数组",
+          "values": {
+            "value": "tags\nname,tags\nTom,abc\nAnn,\"[\"\"c\"\",\"\"d\"\"]\""
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "zip\nname,tags\nTom,abc"
+          }
+        }
+      ]
     }
   }
 }
