@@ -712,7 +712,8 @@ function mergeBlank(s){
   return (hits?'合并连续空行 '+hits+' 处\n\n':'未发现连续空行\n\n')+out;
 }
 function unifyNewline(s){
-  const t=String(s);
+  let t=String(s);
+  if(t.indexOf('\\r')>=0&&t.indexOf('\r')<0)t=t.replace(/\\r\\n/g,'\r\n').replace(/\\r/g,'\r').replace(/\\n/g,'\n');
   const crlf=(t.match(/\r\n/g)||[]).length;
   const cr=(t.match(/\r(?!\n)/g)||[]).length;
   const out=t.replace(/\r\n?/g,'\n');

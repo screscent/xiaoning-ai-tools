@@ -18994,6 +18994,54 @@
           }
         }
       ]
+    },
+    "clean::newline": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "待统一换行文本",
+          "default": "A\\r\\nB\\r\\nC",
+          "placeholder": "粘贴含 CRLF 或单独 CR 换行的文本"
+        }
+      ],
+      "compose": "{value}",
+      "example": "A\\r\\nB\\r\\nC",
+      "submitLabel": "计算",
+      "hint": "CRLF 与单独 CR 统一为 LF（支持 \\r\\n 转义写法）；点击「计算」查看换行统计。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "CRLF 混排",
+          "values": {
+            "value": "A\\r\\nB\\r\\nC"
+          }
+        },
+        {
+          "label": "单独 CR",
+          "values": {
+            "value": "A\\rB\\rC"
+          }
+        },
+        {
+          "label": "混合",
+          "values": {
+            "value": "A\\r\\nB\\rC\\nD"
+          }
+        },
+        {
+          "label": "已是 LF",
+          "values": {
+            "value": "A\nB"
+          }
+        }
+      ]
     }
   }
 }
