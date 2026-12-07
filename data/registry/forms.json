@@ -23170,6 +23170,54 @@
           }
         }
       ]
+    },
+    "csvx::topn": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "分组列,排序列,N + CSV",
+          "default": "city,amount,1\nname,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70",
+          "placeholder": "首行写 分组列,排序列,N，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "city,amount,1\nname,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70",
+      "submitLabel": "取 TopN",
+      "hint": "首行写 分组列,排序列,N，其后粘贴 CSV；每组取前 N 行并按排序列降序。",
+      "empty": "粘贴配置与 CSV 后点击「取 TopN」",
+      "result": {
+        "primaryMatch": "^name,"
+      },
+      "presets": [
+        {
+          "label": "前1",
+          "values": {
+            "value": "city,amount,1\nname,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70"
+          }
+        },
+        {
+          "label": "前2",
+          "values": {
+            "value": "city,amount,2\nname,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "city,zip,1\nname,city,amount\nTom,SH,100"
+          }
+        },
+        {
+          "label": "空串",
+          "values": {
+            "value": " "
+          }
+        }
+      ]
     }
   }
 }
