@@ -19570,6 +19570,54 @@
           }
         }
       ]
+    },
+    "clean::pad": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "宽度与文本",
+          "default": "5\nA\nB",
+          "placeholder": "首行写宽度（默认 20），其后为正文"
+        }
+      ],
+      "compose": "{value}",
+      "example": "5\nA\nB",
+      "submitLabel": "计算",
+      "hint": "行尾补空格到指定宽度（首行写宽度，默认 20）；点击「计算」。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": 0
+      },
+      "presets": [
+        {
+          "label": "宽度 5",
+          "values": {
+            "value": "5\nA\nB"
+          }
+        },
+        {
+          "label": "宽度 3",
+          "values": {
+            "value": "3\nab\n中文"
+          }
+        },
+        {
+          "label": "单行",
+          "values": {
+            "value": "10\n短句"
+          }
+        },
+        {
+          "label": "已够长",
+          "values": {
+            "value": "2\nABCD\nEF"
+          }
+        }
+      ]
     }
   }
 }
