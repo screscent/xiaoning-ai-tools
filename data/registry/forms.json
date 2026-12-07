@@ -19618,6 +19618,54 @@
           }
         }
       ]
+    },
+    "clean::uniqwords": {
+      "toolset": "clean",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "文本",
+          "default": "苹果 香蕉 苹果 梨",
+          "placeholder": "粘贴以空白分词的文本，如 苹果 香蕉 苹果 梨"
+        }
+      ],
+      "compose": "{value}",
+      "example": "苹果 香蕉 苹果 梨",
+      "submitLabel": "计算",
+      "hint": "按空白分词去重，输出去重词与「词数 N → M」；点击「计算」。",
+      "empty": "粘贴文本后点击「计算」",
+      "result": {
+        "primaryIndex": "last"
+      },
+      "presets": [
+        {
+          "label": "中文词",
+          "values": {
+            "value": "苹果 香蕉 苹果 梨"
+          }
+        },
+        {
+          "label": "英文重复",
+          "values": {
+            "value": "a b a b c"
+          }
+        },
+        {
+          "label": "全重复",
+          "values": {
+            "value": "x x x"
+          }
+        },
+        {
+          "label": "无重复",
+          "values": {
+            "value": "one two"
+          }
+        }
+      ]
     }
   }
 }
