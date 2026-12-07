@@ -23218,6 +23218,54 @@
           }
         }
       ]
+    },
+    "csvx::filldown": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "CSV（首行表头）",
+          "default": "name,city,city2\nTom,SH,\nAnn,,BJ\nBob,,",
+          "placeholder": "首行表头，其后粘贴数据行"
+        }
+      ],
+      "compose": "{value}",
+      "example": "name,city,city2\nTom,SH,\nAnn,,BJ\nBob,,",
+      "submitLabel": "向下填充",
+      "hint": "首行表头，其后粘贴数据行；向下补全空白单元格（沿用同列上一行值）。",
+      "empty": "粘贴表头与数据行后点击「向下填充」",
+      "result": {
+        "primaryMatch": "^name,"
+      },
+      "presets": [
+        {
+          "label": "基本",
+          "values": {
+            "value": "name,city,city2\nTom,SH,\nAnn,,BJ\nBob,,"
+          }
+        },
+        {
+          "label": "无空格",
+          "values": {
+            "value": "name,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "仅表头",
+          "values": {
+            "value": "name"
+          }
+        },
+        {
+          "label": "空串",
+          "values": {
+            "value": " "
+          }
+        }
+      ]
     }
   }
 }
