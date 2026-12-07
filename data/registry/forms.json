@@ -21538,6 +21538,54 @@
           }
         }
       ]
+    },
+    "csv::head": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "行数 N + CSV",
+          "default": "2\nname,city\nTom,SH\nAnn,BJ\nBob,GZ",
+          "placeholder": "首行写行数 N（0 或省略=全部），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "2\nname,city\nTom,SH\nAnn,BJ\nBob,GZ",
+      "submitLabel": "取行",
+      "hint": "首行写行数 N（0 或省略=全部），其后粘贴 CSV；表头始终保留。",
+      "empty": "粘贴行数与 CSV 后点击「取行」",
+      "result": {
+        "primaryMatch": "^name"
+      },
+      "presets": [
+        {
+          "label": "取 2 行",
+          "values": {
+            "value": "2\nname,city\nTom,SH\nAnn,BJ\nBob,GZ"
+          }
+        },
+        {
+          "label": "取 1 行",
+          "values": {
+            "value": "1\nname,city\nTom,SH\nAnn,BJ\nBob,GZ"
+          }
+        },
+        {
+          "label": "全部",
+          "values": {
+            "value": "0\nname,city\nTom,SH\nAnn,BJ\nBob,GZ"
+          }
+        },
+        {
+          "label": "仅表头",
+          "values": {
+            "value": "1\nname,city"
+          }
+        }
+      ]
     }
   }
 }
