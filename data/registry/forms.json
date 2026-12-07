@@ -24820,6 +24820,55 @@
           }
         }
       ]
+    },
+    "jsonx::sortkeys": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "JSON",
+          "default": "{\"b\":1,\"a\":2}",
+          "placeholder": "粘贴 JSON"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\"b\":1,\"a\":2}",
+      "submitLabel": "排序键",
+      "hint": "递归按键排序，所有对象的键名按字母升序；数组逐项处理。",
+      "empty": "粘贴 JSON 后点击「排序键」",
+      "result": {
+        "primaryMatch": "^\\{"
+      },
+      "presets": [
+        {
+          "label": "乱序键",
+          "values": {
+            "value": "{\"b\":1,\"a\":2}"
+          }
+        },
+        {
+          "label": "嵌套",
+          "values": {
+            "value": "{\"b\":{\"z\":1,\"y\":2},\"a\":1}"
+          }
+        },
+        {
+          "label": "数组",
+          "values": {
+            "value": "[{\"b\":1,\"a\":2}]"
+          }
+        },
+        {
+          "label": "无效",
+          "values": {
+            "value": "{bad}"
+          }
+        }
+      ]
     }
   }
 }
