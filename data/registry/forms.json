@@ -22258,6 +22258,54 @@
           }
         }
       ]
+    },
+    "csv::numfmt": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "add/remove + CSV",
+          "default": "add,amount\nname,amount\nTom,1234.5\nAnn,9876543",
+          "placeholder": "首行 add/remove（add 加千分位），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "add,amount\nname,amount\nTom,1234.5\nAnn,9876543",
+      "submitLabel": "格式化",
+      "hint": "首行写 add|remove[,列名...]，其后粘贴 CSV；add 加千分位、remove 去千分位。",
+      "empty": "粘贴模式与 CSV 后点击「格式化」",
+      "result": {
+        "primaryMatch": "^name"
+      },
+      "presets": [
+        {
+          "label": "全部列加千分位",
+          "values": {
+            "value": "add\nname,amount\nTom,1234\nAnn,56"
+          }
+        },
+        {
+          "label": "指定列",
+          "values": {
+            "value": "add,amount\nname,amount\nTom,1234.5\nAnn,9876543"
+          }
+        },
+        {
+          "label": "去千分位",
+          "values": {
+            "value": "remove,amount\nname,amount\nTom,\"1,234\"\nAnn,\"9,876\""
+          }
+        },
+        {
+          "label": "列不存在",
+          "values": {
+            "value": "add,zip\nname,amount\nTom,1234"
+          }
+        }
+      ]
     }
   }
 }
