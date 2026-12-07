@@ -21106,6 +21106,54 @@
           }
         }
       ]
+    },
+    "csv::sort": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "排序规则 + CSV",
+          "default": "name\nname,age\nTom,3\nAnn,4\nBob,5",
+          "placeholder": "首行 列名,asc|desc，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "name\nname,age\nTom,3\nAnn,4\nBob,5",
+      "submitLabel": "排序",
+      "hint": "首行写 列名,asc|desc，其后粘贴 CSV；按列排序；点击「排序」。",
+      "empty": "粘贴排序规则与 CSV 后点击「排序」",
+      "result": {
+        "primaryMatch": "^name,"
+      },
+      "presets": [
+        {
+          "label": "按名升序",
+          "values": {
+            "value": "name\nname,age\nTom,3\nAnn,4\nBob,5"
+          }
+        },
+        {
+          "label": "按名降序",
+          "values": {
+            "value": "name,desc\nname,age\nTom,3\nAnn,4\nBob,5"
+          }
+        },
+        {
+          "label": "按年龄",
+          "values": {
+            "value": "age,asc\nname,age\nTom,3\nAnn,4\nBob,5"
+          }
+        },
+        {
+          "label": "列不存在",
+          "values": {
+            "value": "x,asc\nname,age\nTom,3"
+          }
+        }
+      ]
     }
   }
 }
