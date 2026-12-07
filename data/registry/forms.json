@@ -24134,6 +24134,55 @@
           }
         }
       ]
+    },
+    "jsonx::diff": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "两份 JSON（--- 分隔）",
+          "default": "{\"a\":1,\"b\":2}\n---\n{\"a\":1,\"b\":3}",
+          "placeholder": "左 JSON、单独一行 ---、右 JSON"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\"a\":1,\"b\":2}\n---\n{\"a\":1,\"b\":3}",
+      "submitLabel": "比较",
+      "hint": "两份 JSON 之间用单独一行 --- 分隔；结果按路径列出 新增、删除、修改。",
+      "empty": "按「左 JSON / --- / 右 JSON」格式粘贴后点击「比较」",
+      "result": {
+        "primaryMatch": "^~ "
+      },
+      "presets": [
+        {
+          "label": "修改",
+          "values": {
+            "value": "{\"a\":1,\"b\":2}\n---\n{\"a\":1,\"b\":3}"
+          }
+        },
+        {
+          "label": "新增",
+          "values": {
+            "value": "{\"a\":1}\n---\n{\"a\":1,\"c\":4}"
+          }
+        },
+        {
+          "label": "相同",
+          "values": {
+            "value": "{\"a\":1}\n---\n{\"a\":1}"
+          }
+        },
+        {
+          "label": "缺分隔",
+          "values": {
+            "value": "{\"a\":1}"
+          }
+        }
+      ]
     }
   }
 }
