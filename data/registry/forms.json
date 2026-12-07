@@ -22066,6 +22066,54 @@
           }
         }
       ]
+    },
+    "csv::dquote": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "模式 + CSV",
+          "default": "all\nname,city\nTom,SH\nAnn,BJ",
+          "placeholder": "首行 all/min/none（需要引号时用 min），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "all\nname,city\nTom,SH\nAnn,BJ",
+      "submitLabel": "统一引号",
+      "hint": "首行写模式 all/min/none，其后粘贴 CSV；含逗号等字符的字段需要引号包裹。",
+      "empty": "粘贴模式与 CSV 后点击「统一引号」",
+      "result": {
+        "primaryMatch": "^\"name\""
+      },
+      "presets": [
+        {
+          "label": "全部加引号",
+          "values": {
+            "value": "all\nname,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "最小引号",
+          "values": {
+            "value": "min\nname,city\nTom,SH"
+          }
+        },
+        {
+          "label": "需要引号",
+          "values": {
+            "value": "min\nname,note\nTom,\"a,b\""
+          }
+        },
+        {
+          "label": "原样输出",
+          "values": {
+            "value": "none\nname,city\nTom,SH\nAnn,BJ"
+          }
+        }
+      ]
     }
   }
 }
