@@ -4089,7 +4089,7 @@ function cswHtml(s){
     '\n</tbody>\n</table>';
 }
 function cswNl(s){
-  const t=csvzParse(String(s));if(!t)return '粘贴带表头的 CSV';
+  const t=csvzParse(String(s));if(!t||!t.rows.length)return '粘贴带表头的 CSV';
   return t.rows.map(r=>{
     const o={};t.header.forEach((h,i)=>o[h]=r[i]===undefined?'':r[i]);
     return JSON.stringify(o);

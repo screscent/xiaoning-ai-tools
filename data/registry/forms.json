@@ -21442,6 +21442,54 @@
           }
         }
       ]
+    },
+    "csv::jsonl": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "CSV",
+          "default": "name,age\nTom,3\nAnn,4",
+          "placeholder": "首行表头，其后数据行"
+        }
+      ],
+      "compose": "{value}",
+      "example": "name,age\nTom,3\nAnn,4",
+      "submitLabel": "转换",
+      "hint": "粘贴带表头的 CSV，转换为 JSONL（每行一个对象）；点击「转换」。",
+      "empty": "粘贴 CSV 后点击「转换」",
+      "result": {
+        "primaryMatch": "^\\{\"name\":\"Tom\""
+      },
+      "presets": [
+        {
+          "label": "两行",
+          "values": {
+            "value": "name,age\nTom,3\nAnn,4"
+          }
+        },
+        {
+          "label": "单行",
+          "values": {
+            "value": "name\nTom"
+          }
+        },
+        {
+          "label": "只有表头",
+          "values": {
+            "value": "name,age"
+          }
+        },
+        {
+          "label": "空数据",
+          "values": {
+            "value": "  "
+          }
+        }
+      ]
     }
   }
 }
