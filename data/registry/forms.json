@@ -24281,6 +24281,55 @@
           }
         }
       ]
+    },
+    "jsonx::fromcsv": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "CSV",
+          "default": "name,age\n小凝,3\n月牙寂,40",
+          "placeholder": "首行表头，其后每行一条数据"
+        }
+      ],
+      "compose": "{value}",
+      "example": "name,age\n小凝,3\n月牙寂,40",
+      "submitLabel": "转 JSON",
+      "hint": "首行当表头，其后每行一个对象；数字与布尔会自动识别。",
+      "empty": "粘贴 CSV（首行表头）后点击「转 JSON」",
+      "result": {
+        "primaryMatch": "^\\["
+      },
+      "presets": [
+        {
+          "label": "表头+数据",
+          "values": {
+            "value": "name,age\n小凝,3\n月牙寂,40"
+          }
+        },
+        {
+          "label": "含逗号引号",
+          "values": {
+            "value": "name,note\n小凝,\"a,b\""
+          }
+        },
+        {
+          "label": "类型识别",
+          "values": {
+            "value": "a,b\n1,true"
+          }
+        },
+        {
+          "label": "缺数据",
+          "values": {
+            "value": "name"
+          }
+        }
+      ]
     }
   }
 }

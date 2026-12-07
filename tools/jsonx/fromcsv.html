@@ -9,19 +9,46 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/json/index.html">JSON 与数据</a> / <a href="../../tools/jsonx/index.html">JSON 处理</a> / CSV 转 JSON</div>
-<h1>CSV 转 JSON</h1><p class="lead">粘贴 CSV 文本，表头自动作为字段名，数字与布尔自动识别</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">JSON 与数据 · JSON 处理</div>
+  <h1>CSV 转 JSON</h1>
+  <p class="lead">粘贴 CSV 文本，表头自动作为字段名，数字与布尔自动识别</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="jsonx::fromcsv">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行当表头，其后每行一个对象；数字与布尔会自动识别。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">转 JSON</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴 CSV（首行表头）后点击「转 JSON」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/jsonx/fmt.html">格式化</a><a class="chip" href="../../tools/jsonx/min.html">压缩</a><a class="chip" href="../../tools/jsonx/lint.html">校验</a><a class="chip" href="../../tools/jsonx/esc.html">转义</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：name,age
+小凝,3
+月牙寂,40。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "fromcsv"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 10, "label": "CSV", "default": "name,age\n小凝,3\n月牙寂,40", "placeholder": "首行表头，其后每行一条数据"}], "compose": "{value}", "example": "name,age\n小凝,3\n月牙寂,40", "submitLabel": "转 JSON", "hint": "首行当表头，其后每行一个对象；数字与布尔会自动识别。", "empty": "粘贴 CSV（首行表头）后点击「转 JSON」", "result": {"primaryMatch": "^\\["}, "presets": [{"label": "表头+数据", "values": {"value": "name,age\n小凝,3\n月牙寂,40"}}, {"label": "含逗号引号", "values": {"value": "name,note\n小凝,\"a,b\""}}, {"label": "类型识别", "values": {"value": "a,b\n1,true"}}, {"label": "缺数据", "values": {"value": "name"}}], "key": "fromcsv"};</script>
 <script src="../../assets/toolsets/jsonx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
