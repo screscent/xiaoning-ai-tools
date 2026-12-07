@@ -22546,6 +22546,54 @@
           }
         }
       ]
+    },
+    "csvx::pivot": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "行维度,列维度,值列 + CSV",
+          "default": "city,month,sales\ncity,month,sales\nSH,1,10\nSH,2,20\nBJ,1,5",
+          "placeholder": "首行写「行维度列,列维度列,值列」，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "city,month,sales\ncity,month,sales\nSH,1,10\nSH,2,20\nBJ,1,5",
+      "submitLabel": "透视",
+      "hint": "首行写「行维度列,列维度列,值列」，其后粘贴 CSV；同一单元格重复值数字求和。",
+      "empty": "粘贴三列配置与 CSV 后点击「透视」",
+      "result": {
+        "primaryMatch": "^city"
+      },
+      "presets": [
+        {
+          "label": "基本透视",
+          "values": {
+            "value": "city,month,sales\ncity,month,sales\nSH,1,10\nSH,2,20\nBJ,1,5"
+          }
+        },
+        {
+          "label": "重复求和",
+          "values": {
+            "value": "city,month,sales\ncity,month,sales\nSH,1,10\nSH,1,5"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "city,month,amount\ncity,month,sales\nSH,1,10"
+          }
+        },
+        {
+          "label": "配置错",
+          "values": {
+            "value": "city,month\ncity,month,sales\nSH,1,10"
+          }
+        }
+      ]
     }
   }
 }
