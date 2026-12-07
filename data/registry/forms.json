@@ -24673,6 +24673,55 @@
           }
         }
       ]
+    },
+    "jsonx::types": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "JSON",
+          "default": "{\"a\":1,\"b\":\"x\",\"c\":[true,null]}",
+          "placeholder": "粘贴 JSON（对象/数组/标量均可）"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\"a\":1,\"b\":\"x\",\"c\":[true,null]}",
+      "submitLabel": "统计类型",
+      "hint": "递归统计六类节点的数量与百分比；标量也算一个节点。",
+      "empty": "粘贴 JSON 后点击「统计类型」",
+      "result": {
+        "primaryMatch": "^节点总数 "
+      },
+      "presets": [
+        {
+          "label": "混合",
+          "values": {
+            "value": "{\"a\":1,\"b\":\"x\",\"c\":[true,null]}"
+          }
+        },
+        {
+          "label": "对象",
+          "values": {
+            "value": "{\"a\":1,\"b\":2}"
+          }
+        },
+        {
+          "label": "标量",
+          "values": {
+            "value": "\"x\""
+          }
+        },
+        {
+          "label": "无效",
+          "values": {
+            "value": "{bad}"
+          }
+        }
+      ]
     }
   }
 }
