@@ -23506,6 +23506,54 @@
           }
         }
       ]
+    },
+    "csvx::concatrows": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "key列,值列,连接符 + CSV",
+          "default": "city,tag,;\nname,city,tag\nTom,SH,a\nTom,SH,b\nAnn,BJ,c",
+          "placeholder": "首行写 key列,值列,连接符，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "city,tag,;\nname,city,tag\nTom,SH,a\nTom,SH,b\nAnn,BJ,c",
+      "submitLabel": "合并多行",
+      "hint": "首行写 key列,值列,连接符，其后粘贴 CSV；同键合并多行，值列用连接符拼接。",
+      "empty": "粘贴配置与 CSV 后点击「合并多行」",
+      "result": {
+        "primaryMatch": "^name,"
+      },
+      "presets": [
+        {
+          "label": "分号",
+          "values": {
+            "value": "city,tag,;\nname,city,tag\nTom,SH,a\nTom,SH,b\nAnn,BJ,c"
+          }
+        },
+        {
+          "label": "管道",
+          "values": {
+            "value": "city,tag,|\nname,city,tag\nTom,SH,a\nTom,SH,b"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "zip,tag,;\nname,city,tag\nTom,SH,a"
+          }
+        },
+        {
+          "label": "空串",
+          "values": {
+            "value": " "
+          }
+        }
+      ]
     }
   }
 }
