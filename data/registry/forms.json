@@ -25065,6 +25065,55 @@
           }
         }
       ]
+    },
+    "jsonx::dropkeys": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "键列表 + JSON",
+          "default": "city\n{\"name\":\"小凝\",\"age\":3,\"city\":\"上海\"}",
+          "placeholder": "首行键列表（逗号分隔），其后 JSON"
+        }
+      ],
+      "compose": "{value}",
+      "example": "city\n{\"name\":\"小凝\",\"age\":3,\"city\":\"上海\"}",
+      "submitLabel": "删除键",
+      "hint": "按名单删除键，递归生效；结果末尾给出删除个数。",
+      "empty": "首行写键列表、其后粘贴 JSON，再点击「删除键」",
+      "result": {
+        "primaryMatch": "^\\{"
+      },
+      "presets": [
+        {
+          "label": "删单键",
+          "values": {
+            "value": "city\n{\"name\":\"小凝\",\"age\":3,\"city\":\"上海\"}"
+          }
+        },
+        {
+          "label": "多键",
+          "values": {
+            "value": "age,city\n{\"name\":\"小凝\",\"age\":3,\"city\":\"上海\"}"
+          }
+        },
+        {
+          "label": "未命中",
+          "values": {
+            "value": "zz\n{\"a\":1}"
+          }
+        },
+        {
+          "label": "缺首行",
+          "values": {
+            "value": "{\"a\":1}"
+          }
+        }
+      ]
     }
   }
 }
