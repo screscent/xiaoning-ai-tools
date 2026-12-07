@@ -21730,6 +21730,54 @@
           }
         }
       ]
+    },
+    "csv::headtail": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "首尾行数 N + CSV",
+          "default": "2\nname,city\nTom,SH\nAnn,BJ\nBob,GZ\nCid,CD\nDan,WH",
+          "placeholder": "首行可选 N，其后粘贴 CSV（未超出首尾各 N 行原样输出）"
+        }
+      ],
+      "compose": "{value}",
+      "example": "2\nname,city\nTom,SH\nAnn,BJ\nBob,GZ\nCid,CD\nDan,WH",
+      "submitLabel": "取样",
+      "hint": "首行可选写行数 N（默认 3），其后粘贴 CSV；行数较少时提示「未超出首尾各 N 行」。",
+      "empty": "粘贴行数与 CSV 后点击「取样」",
+      "result": {
+        "primaryMatch": "^name"
+      },
+      "presets": [
+        {
+          "label": "基本首尾",
+          "values": {
+            "value": "2\nname,city\nTom,SH\nAnn,BJ\nBob,GZ\nCid,CD\nDan,WH"
+          }
+        },
+        {
+          "label": "短表",
+          "values": {
+            "value": "3\nname,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "无行数",
+          "values": {
+            "value": "name,city\nTom,SH\nAnn,BJ\nBob,GZ\nCid,CD\nDan,WH\nEve,XY\nFay,ZZ"
+          }
+        },
+        {
+          "label": "仅表头",
+          "values": {
+            "value": "2\nname,city"
+          }
+        }
+      ]
     }
   }
 }
