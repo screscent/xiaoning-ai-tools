@@ -22594,6 +22594,54 @@
           }
         }
       ]
+    },
+    "csvx::melt": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "id 列 + CSV",
+          "default": "name\nname,math,eng\nTom,90,80\nAnn,70,60",
+          "placeholder": "首行写保留的 id 列名，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "name\nname,math,eng\nTom,90,80\nAnn,70,60",
+      "submitLabel": "转长表",
+      "hint": "首行写保留的 id 列名，其后粘贴 CSV；其余列折叠为「变量,值」，除 id 列外没有可折叠的列会提示。",
+      "empty": "粘贴 id 列与 CSV 后点击「转长表」",
+      "result": {
+        "primaryMatch": "^name"
+      },
+      "presets": [
+        {
+          "label": "基本折叠",
+          "values": {
+            "value": "name\nname,math,eng\nTom,90,80\nAnn,70,60"
+          }
+        },
+        {
+          "label": "单列折叠",
+          "values": {
+            "value": "name\nname,math\nTom,90"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "id\nname,math\nTom,90"
+          }
+        },
+        {
+          "label": "仅 id 列",
+          "values": {
+            "value": "name\nname\nTom"
+          }
+        }
+      ]
     }
   }
 }
