@@ -23026,6 +23026,54 @@
           }
         }
       ]
+    },
+    "csvx::freq": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "统计列 + CSV",
+          "default": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
+          "placeholder": "首行写列名，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
+      "submitLabel": "统计频次",
+      "hint": "首行写列名，其后粘贴 CSV；输出按频次排序并计算占比。",
+      "empty": "粘贴列名与 CSV 后点击「统计频次」",
+      "result": {
+        "primaryMatch": "^city"
+      },
+      "presets": [
+        {
+          "label": "基本",
+          "values": {
+            "value": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH"
+          }
+        },
+        {
+          "label": "单值",
+          "values": {
+            "value": "city\nname,city\nTom,SH\nAnn,SH"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "zip\nname,city\nTom,SH"
+          }
+        },
+        {
+          "label": "空串",
+          "values": {
+            "value": " "
+          }
+        }
+      ]
     }
   }
 }
