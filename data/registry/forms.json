@@ -21298,6 +21298,54 @@
           }
         }
       ]
+    },
+    "csv::split": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "拆分规则 + CSV",
+          "default": "tags=|\ntags,age\na|b,3\nc,4",
+          "placeholder": "首行 列名=分隔符，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "tags=|\ntags,age\na|b,3\nc,4",
+      "submitLabel": "拆分",
+      "hint": "首行写「列名=分隔符」，如 tags=|，其后粘贴 CSV；点击「拆分」。",
+      "empty": "粘贴拆分规则与 CSV 后点击「拆分」",
+      "result": {
+        "primaryMatch": "^tags_1"
+      },
+      "presets": [
+        {
+          "label": "竖线拆分",
+          "values": {
+            "value": "tags=|\ntags,age\na|b,3\nc,4"
+          }
+        },
+        {
+          "label": "逗号拆分",
+          "values": {
+            "value": "tags=,\ntags,age\na_b,3"
+          }
+        },
+        {
+          "label": "规则无效",
+          "values": {
+            "value": "x\nname,age\nTom,3"
+          }
+        },
+        {
+          "label": "空数据",
+          "values": {
+            "value": "  "
+          }
+        }
+      ]
     }
   }
 }
