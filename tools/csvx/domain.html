@@ -9,19 +9,48 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/json/index.html">JSON 与数据</a> / <a href="../../tools/csvx/index.html">CSV 增强</a> / 域名提取统计</div>
-<h1>域名提取统计</h1><p class="lead">列名,email/url + CSV → 域名频次</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">JSON 与数据 · CSV 增强</div>
+  <h1>域名提取统计</h1>
+  <p class="lead">列名,email/url + CSV → 域名频次</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="csvx::domain">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行写 列名,email|url，其后粘贴 CSV；按域名聚合计数并计算占比。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">统计域名</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴列名与 CSV 后点击「统计域名」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/csvx/filter.html">按列筛选</a><a class="chip" href="../../tools/csvx/sort.html">按列排序</a><a class="chip" href="../../tools/csvx/dedup.html">按列去重</a><a class="chip" href="../../tools/csvx/math.html">列运算</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：email,email
+name,email
+Tom,a@qq.com
+Ann,b@qq.com
+Bob,c@gmail.com。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "domain"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 8, "label": "列名,类型 + CSV", "default": "email,email\nname,email\nTom,a@qq.com\nAnn,b@qq.com\nBob,c@gmail.com", "placeholder": "首行写 列名,email|url，其后粘贴 CSV"}], "compose": "{value}", "example": "email,email\nname,email\nTom,a@qq.com\nAnn,b@qq.com\nBob,c@gmail.com", "submitLabel": "统计域名", "hint": "首行写 列名,email|url，其后粘贴 CSV；按域名聚合计数并计算占比。", "empty": "粘贴列名与 CSV 后点击「统计域名」", "result": {"primaryMatch": "^域名"}, "presets": [{"label": "邮箱", "values": {"value": "email,email\nname,email\nTom,a@qq.com\nAnn,b@qq.com\nBob,c@gmail.com"}}, {"label": "网址", "values": {"value": "u,url\nn,u\nTom,https://www.163.com/x\nAnn,http://qq.com/y"}}, {"label": "缺列", "values": {"value": "zip,email\nn,e\nTom,a@qq.com"}}, {"label": "空串", "values": {"value": " "}}], "key": "domain"};</script>
 <script src="../../assets/toolsets/csvx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

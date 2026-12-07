@@ -23746,6 +23746,54 @@
           }
         }
       ]
+    },
+    "csvx::domain": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "列名,类型 + CSV",
+          "default": "email,email\nname,email\nTom,a@qq.com\nAnn,b@qq.com\nBob,c@gmail.com",
+          "placeholder": "首行写 列名,email|url，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "email,email\nname,email\nTom,a@qq.com\nAnn,b@qq.com\nBob,c@gmail.com",
+      "submitLabel": "统计域名",
+      "hint": "首行写 列名,email|url，其后粘贴 CSV；按域名聚合计数并计算占比。",
+      "empty": "粘贴列名与 CSV 后点击「统计域名」",
+      "result": {
+        "primaryMatch": "^域名"
+      },
+      "presets": [
+        {
+          "label": "邮箱",
+          "values": {
+            "value": "email,email\nname,email\nTom,a@qq.com\nAnn,b@qq.com\nBob,c@gmail.com"
+          }
+        },
+        {
+          "label": "网址",
+          "values": {
+            "value": "u,url\nn,u\nTom,https://www.163.com/x\nAnn,http://qq.com/y"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "zip,email\nn,e\nTom,a@qq.com"
+          }
+        },
+        {
+          "label": "空串",
+          "values": {
+            "value": " "
+          }
+        }
+      ]
     }
   }
 }
