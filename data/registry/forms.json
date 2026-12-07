@@ -24428,6 +24428,55 @@
           }
         }
       ]
+    },
+    "jsonx::unflat": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "扁平对象",
+          "default": "{\"a.b\":1,\"a.c\":2}",
+          "placeholder": "粘贴点号键扁平对象"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\"a.b\":1,\"a.c\":2}",
+      "submitLabel": "还原",
+      "hint": "把点号键还原成层级结构；单层键保持原样，非对象输入会提示。",
+      "empty": "粘贴扁平对象后点击「还原」",
+      "result": {
+        "primaryMatch": "^\\{"
+      },
+      "presets": [
+        {
+          "label": "点号键",
+          "values": {
+            "value": "{\"a.b\":1,\"a.c\":2}"
+          }
+        },
+        {
+          "label": "单层",
+          "values": {
+            "value": "{\"a\":1,\"b\":2}"
+          }
+        },
+        {
+          "label": "深路径",
+          "values": {
+            "value": "{\"a.b.c\":1}"
+          }
+        },
+        {
+          "label": "非对象",
+          "values": {
+            "value": "[1]"
+          }
+        }
+      ]
     }
   }
 }
