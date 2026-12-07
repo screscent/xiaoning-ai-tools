@@ -21154,6 +21154,54 @@
           }
         }
       ]
+    },
+    "csv::select": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "保留列 + CSV",
+          "default": "name,age\nname,age,city\nTom,3,SH\nAnn,4,BJ",
+          "placeholder": "首行保留列（逗号分隔），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "name,age\nname,age,city\nTom,3,SH\nAnn,4,BJ",
+      "submitLabel": "选列",
+      "hint": "首行写要保留的列（逗号分隔），其后粘贴 CSV；点击「选列」。",
+      "empty": "粘贴保留列与 CSV 后点击「选列」",
+      "result": {
+        "primaryMatch": "^name"
+      },
+      "presets": [
+        {
+          "label": "两列",
+          "values": {
+            "value": "name,age\nname,age,city\nTom,3,SH\nAnn,4,BJ"
+          }
+        },
+        {
+          "label": "单列",
+          "values": {
+            "value": "name\nname,age\nTom,3\nAnn,4"
+          }
+        },
+        {
+          "label": "列不存在",
+          "values": {
+            "value": "x\nname,age\nTom,3"
+          }
+        },
+        {
+          "label": "缺换行",
+          "values": {
+            "value": "name,age"
+          }
+        }
+      ]
     }
   }
 }
