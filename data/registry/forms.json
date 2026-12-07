@@ -23122,6 +23122,54 @@
           }
         }
       ]
+    },
+    "csvx::join": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "键列 + 表A + --- + 表B",
+          "default": "id\nid,name\n1,A\n2,B\n---\nid,city\n1,北京\n2,上海",
+          "placeholder": "首行键列名，其后表 A，单独一行 --- 后接表 B"
+        }
+      ],
+      "compose": "{value}",
+      "example": "id\nid,name\n1,A\n2,B\n---\nid,city\n1,北京\n2,上海",
+      "submitLabel": "表连接",
+      "hint": "首行写键列名，其后表 A，单独一行 --- 后接表 B；按键列做左连接。",
+      "empty": "粘贴键列与两张表后点击「表连接」",
+      "result": {
+        "primaryMatch": "^id,"
+      },
+      "presets": [
+        {
+          "label": "基本",
+          "values": {
+            "value": "id\nid,name\n1,A\n2,B\n---\nid,city\n1,北京\n2,上海"
+          }
+        },
+        {
+          "label": "缺B键",
+          "values": {
+            "value": "id\nid,name\n1,A\n---\nname,city\nA,北京"
+          }
+        },
+        {
+          "label": "缺A键",
+          "values": {
+            "value": "zip\nid,name\n1,A\n---\nid,city\n1,北京"
+          }
+        },
+        {
+          "label": "空串",
+          "values": {
+            "value": " "
+          }
+        }
+      ]
     }
   }
 }
