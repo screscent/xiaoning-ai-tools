@@ -21010,6 +21010,54 @@
           }
         }
       ]
+    },
+    "csv::stats": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "CSV",
+          "default": "name,age\nTom,3\nAnn,4\nBob,5",
+          "placeholder": "首行表头，其后数据行"
+        }
+      ],
+      "compose": "{value}",
+      "example": "name,age\nTom,3\nAnn,4\nBob,5",
+      "submitLabel": "统计",
+      "hint": "粘贴 CSV，一键统计每列非空/空/唯一与数值均值；点击「统计」。",
+      "empty": "粘贴 CSV 后点击「统计」",
+      "result": {
+        "primaryMatch": "^数据行"
+      },
+      "presets": [
+        {
+          "label": "数值两列",
+          "values": {
+            "value": "name,age\nTom,3\nAnn,4\nBob,5"
+          }
+        },
+        {
+          "label": "文本两列",
+          "values": {
+            "value": "name,city\nTom,SH\nAnn,BJ"
+          }
+        },
+        {
+          "label": "单列单行",
+          "values": {
+            "value": "name\nTom"
+          }
+        },
+        {
+          "label": "空数据",
+          "values": {
+            "value": "  "
+          }
+        }
+      ]
     }
   }
 }
