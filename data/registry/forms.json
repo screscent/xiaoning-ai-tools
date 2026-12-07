@@ -21586,6 +21586,54 @@
           }
         }
       ]
+    },
+    "csv::groupsum": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "分组列,数值列 + CSV",
+          "default": "city,amount\nname,city,amount\nTom,SH,10\nAnn,BJ,20\nBob,SH,5",
+          "placeholder": "首行 分组列,数值列，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "city,amount\nname,city,amount\nTom,SH,10\nAnn,BJ,20\nBob,SH,5",
+      "submitLabel": "汇总",
+      "hint": "首行写「分组列,数值列」，其后粘贴 CSV；按合计降序输出。",
+      "empty": "粘贴分组列与 CSV 后点击「汇总」",
+      "result": {
+        "primaryMatch": "^city,amount_合计"
+      },
+      "presets": [
+        {
+          "label": "基本分组",
+          "values": {
+            "value": "city,amount\nname,city,amount\nTom,SH,10\nAnn,BJ,20\nBob,SH,5"
+          }
+        },
+        {
+          "label": "单组",
+          "values": {
+            "value": "city,amount\nname,city,amount\nTom,SH,10"
+          }
+        },
+        {
+          "label": "空值分组",
+          "values": {
+            "value": "city,amount\nname,city,amount\nTom,,10\nAnn,BJ,20"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "zip,amount\nname,city,amount\nTom,SH,10"
+          }
+        }
+      ]
     }
   }
 }
