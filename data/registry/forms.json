@@ -21826,6 +21826,54 @@
           }
         }
       ]
+    },
+    "csv::trim": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "列名(可空) + CSV",
+          "default": "name,city\nname,city\n Tom , SH \nAnn ,BJ",
+          "placeholder": "首行写列名（可空），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "name,city\nname,city\n Tom , SH \nAnn ,BJ",
+      "submitLabel": "去空格",
+      "hint": "首行写列名（可空=全部列），其后粘贴 CSV；去除所选列单元格首尾空格。",
+      "empty": "粘贴列名与 CSV 后点击「去空格」",
+      "result": {
+        "primaryMatch": "^name"
+      },
+      "presets": [
+        {
+          "label": "基本去空格",
+          "values": {
+            "value": "name,city\nname,city\n Tom , SH \nAnn ,BJ"
+          }
+        },
+        {
+          "label": "指定单列",
+          "values": {
+            "value": "name\nname,city\n Tom , SH \nAnn ,BJ"
+          }
+        },
+        {
+          "label": "全部列",
+          "values": {
+            "value": "name,city,age\nname,city,age\n Tom , SH , 30 \nAnn ,BJ, 25"
+          }
+        },
+        {
+          "label": "列不存在",
+          "values": {
+            "value": "zip\nname,city\nTom,SH"
+          }
+        }
+      ]
     }
   }
 }
