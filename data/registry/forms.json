@@ -21394,6 +21394,54 @@
           }
         }
       ]
+    },
+    "csv::html": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "标题 + CSV",
+          "default": "学生表\nname,age\nTom,3\nAnn,4",
+          "placeholder": "首行可选标题（留空行=无标题），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "学生表\nname,age\nTom,3\nAnn,4",
+      "submitLabel": "生成",
+      "hint": "首行可选标题（留空行表示无标题），其后粘贴 CSV；点击「生成」。",
+      "empty": "粘贴标题与 CSV 后点击「生成」",
+      "result": {
+        "primaryMatch": "^<h2>学生表"
+      },
+      "presets": [
+        {
+          "label": "带标题",
+          "values": {
+            "value": "学生表\nname,age\nTom,3\nAnn,4"
+          }
+        },
+        {
+          "label": "无标题",
+          "values": {
+            "value": "\nname,age\nTom,3\nAnn,4"
+          }
+        },
+        {
+          "label": "单行",
+          "values": {
+            "value": "name\nTom"
+          }
+        },
+        {
+          "label": "空输入",
+          "values": {
+            "value": "  "
+          }
+        }
+      ]
     }
   }
 }
