@@ -6252,10 +6252,11 @@ function jxPointer(s){
   let cur=o;
   for(const p of parts){
     if(cur==null)return '路径不存在：/'+parts.join('/');
-    if(Array.isArray(cur)){if(!/^\d+$/.test(p))return '数组索引无效：'+p;cur=cur[+p];}
-    else if(typeof cur==='object'){if(!(p in cur))return '路径不存在：/'+parts.join('/');cur=cur[p];}
-    else return '路径不存在：/'+parts.join('/');
+    if(Array.isArray(cur)){if(!/^\d+$/.test(p))return '数组索引无效：'+p;if(+p>=cur.length)return '路径不存在：'+ptr;cur=cur[+p];}
+    else if(typeof cur==='object'){if(!(p in cur))return '路径不存在：'+ptr;cur=cur[p];}
+    else return '路径不存在：'+ptr;
   }
+  if(cur===undefined)return '路径不存在：'+ptr;
   return 'Pointer '+ptr+'\n'+JSON.stringify(cur,null,2);
 }
 function jxPickKeys(s){

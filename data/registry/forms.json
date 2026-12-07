@@ -24967,6 +24967,55 @@
           }
         }
       ]
+    },
+    "jsonx::jsonptr": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "Pointer + JSON",
+          "default": "/users/0/name\n{\"users\":[{\"name\":\"小凝\"},{\"name\":\"老王\"}]}",
+          "placeholder": "首行 Pointer（如 /users/0/name），其后 JSON"
+        }
+      ],
+      "compose": "{value}",
+      "example": "/users/0/name\n{\"users\":[{\"name\":\"小凝\"},{\"name\":\"老王\"}]}",
+      "submitLabel": "取值",
+      "hint": "首行写 Pointer（斜杠分隔层级），支持 ~0/~1 转义；其后粘贴 JSON。",
+      "empty": "首行写 Pointer、其后粘贴 JSON，再点击「取值」",
+      "result": {
+        "primaryMatch": "^Pointer "
+      },
+      "presets": [
+        {
+          "label": "取字段",
+          "values": {
+            "value": "/users/0/name\n{\"users\":[{\"name\":\"小凝\"},{\"name\":\"老王\"}]}"
+          }
+        },
+        {
+          "label": "取对象",
+          "values": {
+            "value": "/users/0\n{\"users\":[{\"name\":\"小凝\"},{\"name\":\"老王\"}]}"
+          }
+        },
+        {
+          "label": "取数组",
+          "values": {
+            "value": "/users\n{\"users\":[{\"name\":\"小凝\"},{\"name\":\"老王\"}]}"
+          }
+        },
+        {
+          "label": "未命中",
+          "values": {
+            "value": "/users/9\n{\"users\":[]}"
+          }
+        }
+      ]
     }
   }
 }
