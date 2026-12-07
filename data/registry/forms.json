@@ -24722,6 +24722,55 @@
           }
         }
       ]
+    },
+    "jsonx::pathvals": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "JSON",
+          "default": "{\"a\":1,\"b\":{\"c\":[10,20]}}",
+          "placeholder": "粘贴 JSON"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\"a\":1,\"b\":{\"c\":[10,20]}}",
+      "submitLabel": "列出叶子",
+      "hint": "每个叶子占一行，路径与值用等号连接；超过 60 行会截断。",
+      "empty": "粘贴 JSON 后点击「列出叶子」",
+      "result": {
+        "primaryMatch": "^a = "
+      },
+      "presets": [
+        {
+          "label": "嵌套对象",
+          "values": {
+            "value": "{\"a\":1,\"b\":{\"c\":[10,20]}}"
+          }
+        },
+        {
+          "label": "数组",
+          "values": {
+            "value": "[{\"x\":1},{\"x\":2}]"
+          }
+        },
+        {
+          "label": "空对象",
+          "values": {
+            "value": "{}"
+          }
+        },
+        {
+          "label": "无效",
+          "values": {
+            "value": "{bad}"
+          }
+        }
+      ]
     }
   }
 }
