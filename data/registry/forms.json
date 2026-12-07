@@ -23842,6 +23842,54 @@
           }
         }
       ]
+    },
+    "csvx::quantile": {
+      "toolset": "csvx",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "数值列 + CSV",
+          "default": "amount\nname,amount\nTom,10\nAnn,20\nBob,30\nAmy,40\nZoe,50",
+          "placeholder": "首行写列名，其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "amount\nname,amount\nTom,10\nAnn,20\nBob,30\nAmy,40\nZoe,50",
+      "submitLabel": "计算分位数",
+      "hint": "首行写列名，其后粘贴 CSV；输出四分位摘要（最小/P25/中位/P75/最大）。",
+      "empty": "粘贴列名与 CSV 后点击「计算分位数」",
+      "result": {
+        "primaryMatch": "^列「"
+      },
+      "presets": [
+        {
+          "label": "基本",
+          "values": {
+            "value": "amount\nname,amount\nTom,10\nAnn,20\nBob,30\nAmy,40\nZoe,50"
+          }
+        },
+        {
+          "label": "无数字",
+          "values": {
+            "value": "amount\nname,amount\nTom,abc"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "value": "zip\nname,amount\nTom,10"
+          }
+        },
+        {
+          "label": "空串",
+          "values": {
+            "value": " "
+          }
+        }
+      ]
     }
   }
 }
