@@ -21250,6 +21250,54 @@
           }
         }
       ]
+    },
+    "csv::filter": {
+      "toolset": "csv",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "筛选规则 + CSV",
+          "default": "age,gt,3\nname,age\nTom,3\nAnn,4\nBob,5",
+          "placeholder": "首行 列名,条件,值（contains/eq/gt/lt），其后粘贴 CSV"
+        }
+      ],
+      "compose": "{value}",
+      "example": "age,gt,3\nname,age\nTom,3\nAnn,4\nBob,5",
+      "submitLabel": "筛选",
+      "hint": "首行写 列名,条件,值（contains/eq/gt/lt），其后粘贴 CSV；点击「筛选」。",
+      "empty": "粘贴筛选规则与 CSV 后点击「筛选」",
+      "result": {
+        "primaryMatch": "^命中"
+      },
+      "presets": [
+        {
+          "label": "等于",
+          "values": {
+            "value": "age,eq,4\nname,age\nTom,3\nAnn,4"
+          }
+        },
+        {
+          "label": "大于",
+          "values": {
+            "value": "age,gt,3\nname,age\nTom,3\nAnn,4\nBob,5"
+          }
+        },
+        {
+          "label": "包含",
+          "values": {
+            "value": "name,contains,o\nname,age\nTom,3\nAnn,4"
+          }
+        },
+        {
+          "label": "零命中",
+          "values": {
+            "value": "age,gt,99\nname,age\nTom,3"
+          }
+        }
+      ]
     }
   }
 }
