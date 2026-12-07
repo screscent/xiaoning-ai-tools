@@ -6343,7 +6343,9 @@ function cgCsharp(s){
     out.push('public class '+u+'\n{\n'+fields.join('\n')+'\n}');
     return u;
   };
-  defs(cgInfer(r.v),'Root');
+  const tree=cgInfer(r.v);
+  if(tree.t==='array'){defs(tree.of,'Item');out.push('public class Root : List<Item> {}');}
+  else defs(tree,'Root');
   return 'using System.Collections.Generic;\n\n'+out.join('\n\n');
 }
 
