@@ -24624,6 +24624,55 @@
           }
         }
       ]
+    },
+    "jsonx::keystats": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "对象数组",
+          "default": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"老王\",\"city\":\"上海\"}]",
+          "placeholder": "粘贴对象数组"
+        }
+      ],
+      "compose": "{value}",
+      "example": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"老王\",\"city\":\"上海\"}]",
+      "submitLabel": "统计",
+      "hint": "按对象数组统计每个键出现与缺失几次，并列出类型；空数组会提示。",
+      "empty": "粘贴对象数组后点击「统计」",
+      "result": {
+        "primaryMatch": "^共 "
+      },
+      "presets": [
+        {
+          "label": "覆盖统计",
+          "values": {
+            "value": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"老王\",\"city\":\"上海\"}]"
+          }
+        },
+        {
+          "label": "类型混合",
+          "values": {
+            "value": "[{\"a\":1},{\"a\":\"x\"}]"
+          }
+        },
+        {
+          "label": "空数组",
+          "values": {
+            "value": "[]"
+          }
+        },
+        {
+          "label": "非对象",
+          "values": {
+            "value": "[1]"
+          }
+        }
+      ]
     }
   }
 }
