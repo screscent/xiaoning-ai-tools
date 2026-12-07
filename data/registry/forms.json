@@ -24183,6 +24183,55 @@
           }
         }
       ]
+    },
+    "jsonx::merge": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "两份 JSON（--- 分隔）",
+          "default": "{\"a\":1,\"b\":{\"x\":1}}\n---\n{\"a\":1,\"b\":{\"y\":2},\"c\":3}",
+          "placeholder": "左 JSON、单独一行 ---、右 JSON"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\"a\":1,\"b\":{\"x\":1}}\n---\n{\"a\":1,\"b\":{\"y\":2},\"c\":3}",
+      "submitLabel": "合并",
+      "hint": "两份 JSON 之间用单独一行 --- 分隔；对象按同键合并为对象，右侧覆盖同名标量。",
+      "empty": "按「左 JSON / --- / 右 JSON」格式粘贴后点击「合并」",
+      "result": {
+        "primaryMatch": "^\\{"
+      },
+      "presets": [
+        {
+          "label": "深合并",
+          "values": {
+            "value": "{\"a\":1,\"b\":{\"x\":1}}\n---\n{\"a\":1,\"b\":{\"y\":2},\"c\":3}"
+          }
+        },
+        {
+          "label": "覆盖",
+          "values": {
+            "value": "{\"a\":1}\n---\n{\"a\":2}"
+          }
+        },
+        {
+          "label": "新增键",
+          "values": {
+            "value": "{\"a\":1}\n---\n{\"b\":2}"
+          }
+        },
+        {
+          "label": "缺分隔",
+          "values": {
+            "value": "{\"a\":1}"
+          }
+        }
+      ]
     }
   }
 }
