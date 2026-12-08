@@ -25242,6 +25242,47 @@
         "values": { "value": "[1]" }
       }
     ]
+  }  ,
+  "jsonx::jsonpatch": {
+    "toolset": "jsonx",
+    "composeMode": "raw",
+    "fields": [
+      {
+        "id": "value",
+        "type": "text",
+        "multiline": true,
+        "rows": 12,
+        "label": "左 JSON + --- + 右 JSON",
+        "default": "{\"a\":1,\"b\":[1,2]}\n---\n{\"a\":2,\"b\":[1,3],\"c\":true}",
+        "placeholder": "左版 JSON、单独一行 ---、右版 JSON"
+      }
+    ],
+    "compose": "{value}",
+    "example": "{\"a\":1,\"b\":[1,2]}\n---\n{\"a\":2,\"b\":[1,3],\"c\":true}",
+    "submitLabel": "生成补丁",
+    "hint": "两版 JSON 找差异；两份之间用单独一行 --- 分隔。",
+    "empty": "左版 JSON + 单独一行 --- + 右版 JSON，再点击「生成补丁」",
+    "result": {
+      "primaryMatch": "^\\["
+    },
+    "presets": [
+      {
+        "label": "生成补丁",
+        "values": { "value": "{\"a\":1,\"b\":[1,2]}\n---\n{\"a\":2,\"b\":[1,3],\"c\":true}" }
+      },
+      {
+        "label": "新增字段",
+        "values": { "value": "{\"a\":1}\n---\n{\"a\":1,\"b\":2}" }
+      },
+      {
+        "label": "相同",
+        "values": { "value": "{\"a\":1}\n---\n{\"a\":1}" }
+      },
+      {
+        "label": "缺分隔",
+        "values": { "value": "[1]" }
+      }
+    ]
   }
   }
 }
