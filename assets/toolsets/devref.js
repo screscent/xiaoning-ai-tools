@@ -3259,23 +3259,29 @@ function ccCheck(s){
 
 // ===== 开发速查补充（HTTP 方法 / SemVer / Docker 命令）=====
 const HTTP_METHODS={
- GET:{safe:true,idem:true,body:false,desc:'获取资源，可缓存；不应产生副作用'},
- HEAD:{safe:true,idem:true,body:false,desc:'同 GET 但只返回响应头'},
- POST:{safe:false,idem:false,body:true,desc:'创建资源或提交数据，非幂等'},
- PUT:{safe:false,idem:true,body:true,desc:'整体替换资源，幂等'},
- PATCH:{safe:false,idem:false,body:true,desc:'局部更新，通常非幂等'},
- DELETE:{safe:false,idem:true,body:false,desc:'删除资源，幂等'},
- OPTIONS:{safe:true,idem:true,body:false,desc:'查询支持的方法（CORS 预检）'},
- TRACE:{safe:true,idem:true,body:false,desc:'回显请求，多用于诊断'}
+ GET:{name:'获取资源',safe:true,idem:true,body:false,cache:'可（需响应头允许）',codes:'200 / 304 / 404',use:'查询资源，不应产生副作用'},
+ HEAD:{name:'仅取响应头',safe:true,idem:true,body:false,cache:'可（需响应头允许）',codes:'200 / 304 / 404',use:'同 GET 但只返回响应头，用于探测'},
+ POST:{name:'创建/提交',safe:false,idem:false,body:true,cache:'否',codes:'201 / 200 / 400',use:'创建资源或提交数据，非幂等'},
+ PUT:{name:'全量替换',safe:false,idem:true,body:true,cache:'否',codes:'200 / 204 / 409',use:'整体替换资源，幂等'},
+ PATCH:{name:'局部更新',safe:false,idem:false,body:true,cache:'否',codes:'200 / 204 / 400',use:'局部更新资源，通常非幂等'},
+ DELETE:{name:'删除资源',safe:false,idem:true,body:false,cache:'否',codes:'204 / 200 / 404',use:'删除资源，幂等'},
+ OPTIONS:{name:'查询支持的方法',safe:true,idem:true,body:false,cache:'否',codes:'204 / 200',use:'查询支持的方法（CORS 预检）'},
+ TRACE:{name:'回显请求',safe:true,idem:true,body:false,cache:'否',codes:'200',use:'回显请求，多用于诊断'},
+ CONNECT:{name:'建立隧道',safe:false,idem:false,body:false,cache:'否',codes:'200',use:'通过代理建立 TCP 隧道（常用于 HTTPS）'}
 };
 function httpMethod(s){
   const t=String(s).trim().toUpperCase();
-  if(!t)return 'HTTP 方法：'+Object.keys(HTTP_METHODS).join(' / ');
+  if(!t)return '请输入 HTTP 方法（如 GET / POST / DELETE）';
   const m=HTTP_METHODS[t];
-  if(!m)return '未收录方法：'+t+'（可试 '+Object.keys(HTTP_METHODS).join('/')+'）';
-  return t+'\n安全（无副作用）: '+(m.safe?'是':'否')+'\n幂等: '+(m.idem?'是':'否')+
-    '\n通常带请求体: '+(m.body?'是':'否')+'\n说明: '+m.desc+
-    '\n\n参考：GET/HEAD/OPTIONS/TRACE 为安全方法；PUT/DELETE 幂等';
+  if(!m)return '失败：未收录方法「'+t+'」，可试 GET / POST / PUT / DELETE';
+  return [t+' — '+m.name,
+    '安全：'+(m.safe?'是（无副作用）':'否'),
+    '幂等：'+(m.idem?'是':'否'),
+    '请求体：'+(m.body?'是':'否'),
+    '缓存：'+m.cache,
+    '常见状态码：'+m.codes,
+    '用途：'+m.use,
+    '提示：GET / HEAD / OPTIONS / TRACE 为安全方法；PUT / DELETE 幂等'].join('\n');
 }
 function semverCheck(s){
   const p=String(s).trim().split(/[\s,，]+/).filter(Boolean);

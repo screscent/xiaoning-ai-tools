@@ -31287,6 +31287,50 @@
      }
     }
    ]
+  },
+  "devref::method": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "HTTP 方法",
+     "default": "GET",
+     "placeholder": "如 GET / POST / PUT / DELETE"
+    }
+   ],
+   "compose": "{query}",
+   "example": "GET",
+   "submitLabel": "查询",
+   "hint": "方法名大小写无关；输出安全 / 幂等 / 请求体 / 缓存 / 常见状态码与用途。",
+   "empty": "输入 HTTP 方法（如 GET / POST），点击「查询」查看语义",
+   "presets": [
+    {
+     "label": "GET",
+     "values": {
+      "query": "GET"
+     }
+    },
+    {
+     "label": "POST",
+     "values": {
+      "query": "POST"
+     }
+    },
+    {
+     "label": "小写 get",
+     "values": {
+      "query": "get"
+     }
+    },
+    {
+     "label": "未收录",
+     "values": {
+      "query": "FOO"
+     }
+    }
+   ]
   }
  }
 }
