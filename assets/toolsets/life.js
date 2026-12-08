@@ -4305,9 +4305,16 @@ function choreSchedule(s){
 function volumeConv(s){
   const t=s.trim();
   let m=t.match(/^([\d.]+),([\d.]+),([\d.]+)$/);
-  if(m){const l=(+m[1])*(+m[2])*(+m[3])/1000;return '体积 '+l.toFixed(2)+' L ｜ '+(l*0.2642).toFixed(2)+' 美制加仑 ｜ '+(l/1000).toFixed(3)+' 立方米'}
-  m=t.match(/^([\d.]+)\s*L$/i);if(m){const l=+m[1];return l+' L = '+(l*1000).toFixed(0)+' ml ｜ '+(l*0.2642).toFixed(2)+' 美制加仑 ｜ 可装 '+(l*4).toFixed(0)+' 个 250ml 盒'}
-  return '格式：60,40,30（长宽高 cm）或 50L'
+  if(m){const l=(+m[1])*(+m[2])*(+m[3])/1000;
+    return '体积 '+l.toFixed(2)+' L ｜ '+(l*0.2642).toFixed(2)+' 美制加仑 ｜ '+(l/1000).toFixed(3)+' 立方米'+
+      '\n尺寸 '+m[1]+'×'+m[2]+'×'+m[3]+' cm'+
+      '\n可装 '+(l*4).toFixed(0)+' 个 250ml 盒'}
+  m=t.match(/^([\d.]+)\s*L$/i);
+  if(m){const l=+m[1];
+    return '体积 '+l+' L = '+(l*1000).toFixed(0)+' ml'+
+      '\n约 '+(l*0.2642).toFixed(2)+' 美制加仑'+
+      '\n可装 '+(l*4).toFixed(0)+' 个 250ml 盒'}
+  return '请输入长、宽、高（cm），如 60,40,30'
 }
 function dilution(s){
   const p=s.split(/[\s,，]+/).map(Number);if(p.length<3)return '格式：5,0.05,500（原液浓度%,目标浓度%,目标体积ml）';
