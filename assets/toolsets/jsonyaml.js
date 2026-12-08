@@ -3198,7 +3198,11 @@ function jsonUnflat(s){
   const raw=String(s);let sep='.',body=raw;
   const nl=raw.indexOf('\n');
   if(nl>0){const m=raw.slice(0,nl).trim().match(/^(dot|underscore|slash)$/i);if(m){const d=m[1].toLowerCase();sep=d==='dot'?'.':(d==='underscore'?'_':'/');body=raw.slice(nl+1);}}
-  let o;try{o=JSON.parse(body)}catch(e){return 'JSON 解析失败：'+e.message}
+  if(!body.trim())return '请输入 JSON（对象/数组，如 {"a":1}）';
+  const r=jsonTryParse(body);
+  if(!r.ok)return r.err;
+  const o=r.val;
+  if(o===null||typeof o!=='object')return '请输入 JSON 对象或数组（不支持标量根）';
   const out={},isIdx=k=>/^\d+$/.test(k),at=(c,k)=>Array.isArray(c)&&isIdx(k)?+k:k;
   for(const k of Object.keys(o)){
     const parts=k.split(sep);let cur=out;
