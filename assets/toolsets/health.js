@@ -2657,18 +2657,24 @@ function idealWeight(s){
 }
 
 function macroCalc(s){
-  const p=String(s).split(/[\s,，]+/).map(Number);
-  if(p.length<2||p.some(x=>!isFinite(x)))return '格式：体重kg,每日热量kcal，如 70,2000';
-  const [w,kcal]=p;
-  if(!(w>=20&&w<=250&&kcal>=800&&kcal<=6000))return '参数无效：体重 20-250kg / 热量 800-6000kcal';
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const wRaw=parts[0]||'', kRaw=parts[1]||'';
+  if(wRaw===''||kRaw==='')return '请输入体重与每日热量，如 70,2000';
+  const w=Number(wRaw), kcal=Number(kRaw);
+  if(!Number.isFinite(w)||!Number.isFinite(kcal))return '请输入数字：体重,每日热量';
+  if(w<20||w>250)return '请输入体重：20~250 kg';
+  if(kcal<800||kcal>6000)return '请输入每日热量：800~6000 kcal';
   const protein=w*1.6, fatKcal=kcal*0.25, fat=fatKcal/9;
-  const carbKcal=kcal-protein*4-fatKcal, carb=carbKcal/4;
-  return '体重 '+w+' kg｜目标 '+kcal+' kcal\n'+
+  const carbKcal=kcal-protein*4-fatKcal, carb=Math.max(0,carbKcal/4);
+  const pct=(x)=>Math.round(x/kcal*100);
+  return w+' kg ｜ 目标 '+kcal+' kcal\n'+
     '蛋白质 '+protein.toFixed(0)+' g（'+(protein*4).toFixed(0)+' kcal，1.6g/kg）\n'+
     '脂肪 '+fat.toFixed(0)+' g（'+fatKcal.toFixed(0)+' kcal，25%）\n'+
-    '碳水 '+Math.max(0,carb).toFixed(0)+' g（'+Math.max(0,carbKcal).toFixed(0)+' kcal）\n\n'+
+    '碳水 '+carb.toFixed(0)+' g（'+Math.max(0,carbKcal).toFixed(0)+' kcal）\n'+
+    '占比：蛋白 '+pct(protein*4)+'% ｜ 脂肪 '+pct(fatKcal)+'% ｜ 碳水 '+pct(Math.max(0,carbKcal))+'%\n'+
     '注：增肌可把蛋白提到 1.8-2.2g/kg；减脂保持蛋白、优先减碳水';
 }
+
 function hrZone(s){
   const m=String(s).trim().match(/^(\d{2})$/);
   if(!m)return '参数无效：请输入年龄（10-99），如 30';

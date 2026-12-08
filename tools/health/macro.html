@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="macro">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写体重与每日目标热量；蛋白质按 1.6g/kg、脂肪按 25% 热量估算。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写体重与每日目标热量，一次给出三大营养素克数、热量与占比，并附增肌/减脂提示。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -42,7 +42,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "macro"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "w", "type": "number", "label": "体重（kg）", "default": "70", "min": 20, "max": 250, "step": 0.1, "placeholder": "例如 70"}, {"id": "k", "type": "number", "label": "每日热量（kcal）", "default": "2000", "min": 800, "max": 6000, "step": 10, "placeholder": "例如 2000"}], "compose": "{w},{k}", "example": "70,2000", "submitLabel": "计算", "hint": "填写体重与每日目标热量；蛋白质按 1.6g/kg、脂肪按 25% 热量估算。", "empty": "填写体重与每日热量后点击「计算」", "result": {"primaryIndex": 1}, "presets": [{"label": "70kg 2000", "values": {"w": "70", "k": "2000"}}, {"label": "60kg 1600", "values": {"w": "60", "k": "1600"}}, {"label": "80kg 2800", "values": {"w": "80", "k": "2800"}}, {"label": "55kg 1500", "values": {"w": "55", "k": "1500"}}], "key": "macro"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "w", "type": "number", "label": "体重（kg）", "default": "70", "min": 20, "max": 250, "step": 0.1, "placeholder": "例如 70"}, {"id": "k", "type": "number", "label": "每日热量（kcal）", "default": "2000", "min": 800, "max": 6000, "step": 10, "placeholder": "例如 2000"}], "compose": "{w},{k}", "example": "70,2000", "submitLabel": "计算", "hint": "填写体重与每日目标热量，一次给出三大营养素克数、热量与占比，并附增肌/减脂提示。", "empty": "填写体重与每日热量后点击「计算」", "result": {"primaryIndex": 1}, "presets": [{"label": "70kg 2000", "values": {"w": "70", "k": "2000"}}, {"label": "60kg 1600", "values": {"w": "60", "k": "1600"}}, {"label": "80kg 2800", "values": {"w": "80", "k": "2800"}}, {"label": "55kg 1500", "values": {"w": "55", "k": "1500"}}], "key": "macro"};</script>
 <script src="../../assets/toolsets/health.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
