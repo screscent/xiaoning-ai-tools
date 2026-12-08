@@ -29129,21 +29129,25 @@
    "fields": [
     {
      "id": "format",
-     "type": "select",
-     "label": "输出格式",
-     "default": "hex",
+     "type": "segment",
+     "label": "输出档位",
+     "default": "detail",
      "options": [
       {
+       "value": "detail",
+       "label": "详情"
+      },
+      {
        "value": "hex",
-       "label": "HEX 6 位"
+       "label": "HEX"
       },
       {
        "value": "short",
-       "label": "HEX 缩写"
+       "label": "简写"
       },
       {
        "value": "css",
-       "label": "CSS 函数"
+       "label": "CSS"
       }
      ]
     },
@@ -29178,13 +29182,13 @@
    "compose": "{format}\n{r},{g},{b}",
    "example": "hex\n255,0,0",
    "submitLabel": "转换",
-   "hint": "RGB 转 HEX；输出格式可选。",
+   "hint": "RGB 转 HEX；详情一次给颜色、rgb 与简写判定。",
    "empty": "调整 R/G/B，再点击「转换」",
    "presets": [
     {
      "label": "纯红",
      "values": {
-      "format": "hex",
+      "format": "detail",
       "r": "255",
       "g": "0",
       "b": "0"
@@ -29193,7 +29197,7 @@
     {
      "label": "微信绿",
      "values": {
-      "format": "hex",
+      "format": "detail",
       "r": "7",
       "g": "193",
       "b": "96"
@@ -29209,15 +29213,16 @@
      }
     },
     {
-     "label": "纯白",
+     "label": "空内容",
      "values": {
-      "format": "short",
-      "r": "255",
-      "g": "255",
-      "b": "255"
+      "format": "detail",
+      "r": "",
+      "g": "0",
+      "b": "0"
      }
     }
-   ]
+   ],
+   "viz": "swatches"
   },
   "color::hex2hsl": {
    "toolset": "color",

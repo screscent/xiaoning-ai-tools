@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="color::rgb2hex">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">RGB 转 HEX；输出格式可选。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">RGB 转 HEX；详情一次给颜色、rgb 与简写判定。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -43,7 +43,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "rgb2hex"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "select", "label": "输出格式", "default": "hex", "options": [{"value": "hex", "label": "HEX 6 位"}, {"value": "short", "label": "HEX 缩写"}, {"value": "css", "label": "CSS 函数"}]}, {"id": "r", "type": "stepper", "label": "R 红", "default": "255", "min": 0, "max": 255, "step": 1}, {"id": "g", "type": "stepper", "label": "G 绿", "default": "0", "min": 0, "max": 255, "step": 1}, {"id": "b", "type": "stepper", "label": "B 蓝", "default": "0", "min": 0, "max": 255, "step": 1}], "compose": "{format}\n{r},{g},{b}", "example": "hex\n255,0,0", "submitLabel": "转换", "hint": "RGB 转 HEX；输出格式可选。", "empty": "调整 R/G/B，再点击「转换」", "presets": [{"label": "纯红", "values": {"format": "hex", "r": "255", "g": "0", "b": "0"}}, {"label": "微信绿", "values": {"format": "hex", "r": "7", "g": "193", "b": "96"}}, {"label": "深蓝", "values": {"format": "css", "r": "26", "g": "43", "b": "60"}}, {"label": "纯白", "values": {"format": "short", "r": "255", "g": "255", "b": "255"}}], "key": "rgb2hex"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出档位", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "hex", "label": "HEX"}, {"value": "short", "label": "简写"}, {"value": "css", "label": "CSS"}]}, {"id": "r", "type": "stepper", "label": "R 红", "default": "255", "min": 0, "max": 255, "step": 1}, {"id": "g", "type": "stepper", "label": "G 绿", "default": "0", "min": 0, "max": 255, "step": 1}, {"id": "b", "type": "stepper", "label": "B 蓝", "default": "0", "min": 0, "max": 255, "step": 1}], "compose": "{format}\n{r},{g},{b}", "example": "hex\n255,0,0", "submitLabel": "转换", "hint": "RGB 转 HEX；详情一次给颜色、rgb 与简写判定。", "empty": "调整 R/G/B，再点击「转换」", "presets": [{"label": "纯红", "values": {"format": "detail", "r": "255", "g": "0", "b": "0"}}, {"label": "微信绿", "values": {"format": "detail", "r": "7", "g": "193", "b": "96"}}, {"label": "深蓝", "values": {"format": "css", "r": "26", "g": "43", "b": "60"}}, {"label": "空内容", "values": {"format": "detail", "r": "", "g": "0", "b": "0"}}], "viz": "swatches", "key": "rgb2hex"};</script>
 <script src="../../assets/toolsets/color.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
