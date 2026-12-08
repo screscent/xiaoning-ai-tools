@@ -31771,6 +31771,50 @@
      }
     }
    ]
+  },
+  "devref::cors": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "关键词",
+     "default": "简单请求",
+     "placeholder": "如 预检 / Allow-Origin / 凭证 / 报错"
+    }
+   ],
+   "compose": "{query}",
+   "example": "简单请求",
+   "submitLabel": "查询",
+   "hint": "关键词大小写无关；输出分类、示例与排查时先看 Network 的注意点。",
+   "empty": "输入关键词（如 预检 / Allow-Origin / 凭证），点击「查询」查看 CORS 头",
+   "presets": [
+    {
+     "label": "简单请求",
+     "values": {
+      "query": "简单请求"
+     }
+    },
+    {
+     "label": "预检",
+     "values": {
+      "query": "预检"
+     }
+    },
+    {
+     "label": "Allow-Origin",
+     "values": {
+      "query": "Allow-Origin"
+     }
+    },
+    {
+     "label": "未命中",
+     "values": {
+      "query": "xyz"
+     }
+    }
+   ]
   }
  }
 }

@@ -6409,18 +6409,58 @@ function httpCacheRef(s){
   }
   return '失败：未找到「'+raw+'」，可试 Cache-Control / ETag / no-store / Vary';
 }
-const CORS_REF={
- simple:{n:'简单请求',a:['simple'],t:'方法：GET / HEAD / POST\nContent-Type 仅限 text/plain、multipart/form-data、application/x-www-form-urlencoded\n说明：不触发预检，直接带 Origin 请求。'},
- preflight:{n:'预检请求 OPTIONS',a:['预检','options'],t:'浏览器先发 OPTIONS，服务端需返回：\nAccess-Control-Allow-Origin\nAccess-Control-Allow-Methods\nAccess-Control-Allow-Headers\n说明：非简单请求或自定义头会触发。'},
- origin:{n:'Allow-Origin',a:['来源'],t:'Access-Control-Allow-Origin: https://example.com\n说明：带凭证时不可用 *，须回显具体来源。'},
- methods:{n:'Allow-Methods',a:['方法'],t:'Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS'},
- headers:{n:'Allow-Headers',a:['请求头'],t:'Access-Control-Allow-Headers: Content-Type, Authorization, X-Request-Id'},
- credentials:{n:'Allow-Credentials',a:['凭证','cookie'],t:'Access-Control-Allow-Credentials: true\n说明：前端需同时设置 credentials: include，且 Origin 不能为 *。'},
- expose:{n:'Expose-Headers',a:['暴露头'],t:'Access-Control-Expose-Headers: X-Total-Count, Content-Disposition\n说明：默认前端只能读简单响应头。'},
- maxage:{n:'Max-Age（预检缓存）',a:['预检缓存'],t:'Access-Control-Max-Age: 600\n说明：预检结果缓存 10 分钟，减少 OPTIONS 次数。'},
- wildcard:{n:'通配符限制',a:['*'],t:'Allow-Origin: * 仅适用于无凭证的公开接口\n带 Cookie 时必须回显具体 Origin 并加 Vary: Origin'}
-};
-function corsRef(s){return xnRef(CORS_REF,s,'CORS 头速查')}
+const CORS_REF=[
+ ['simple','简单请求','Origin: https://a.com','GET/HEAD/POST + 安全头','机制','不触发预检',['simple']],
+ ['preflight','预检请求 OPTIONS','OPTIONS /api/user','非简单请求先预检','机制','返回 204/200 + 允许头',['预检','options']],
+ ['origin','Allow-Origin','Access-Control-Allow-Origin: https://example.com','允许的来源','响应头','带凭证不可用 *，须回显具体来源',['来源']],
+ ['methods','Allow-Methods','Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS','允许的方法','响应头','预检响应必填',['方法']],
+ ['headers','Allow-Headers','Access-Control-Allow-Headers: Content-Type, Authorization','允许的请求头','响应头','自定义头需列出',['请求头']],
+ ['credentials','Allow-Credentials','Access-Control-Allow-Credentials: true','允许携带凭证','凭证','Origin 不能为 *，前端需 credentials: include',['凭证','cookie']],
+ ['expose','Expose-Headers','Access-Control-Expose-Headers: X-Total-Count','前端可读的响应头','响应头','默认只暴露简单头',['暴露头']],
+ ['maxage','Max-Age（预检缓存）','Access-Control-Max-Age: 600','预检缓存秒数','机制','减少 OPTIONS 次数',['预检缓存']],
+ ['vary','Vary: Origin','Vary: Origin','缓存按来源区分','响应头','动态回显 Origin 时必加',['vary']],
+ ['wildcard','通配符限制','Access-Control-Allow-Origin: *','无凭证公开接口才可用','凭证','带 Cookie 必须回显具体 Origin',['*','通配符']],
+ ['error','CORS 报错排查',"No 'Access-Control-Allow-Origin' header",'常见报错定位','排错','先看 Network 里 OPTIONS 响应',['报错','403']],
+ ['preflight-status','预检状态码','OPTIONS 204','预检响应状态','排错','部分网关拦截 OPTIONS，需放行',['204','options 状态']]
+];
+const CORS_CAT_ORDER=['机制','响应头','凭证','排错'];
+function corsDetail([key,name,example,desc,cat,tip]){
+  return [name+' — '+desc,'分类：'+cat,'示例：'+example,'说明：'+desc,'提示：'+tip].join('\n');
+}
+function corsRef(s){
+  const raw=String(s).trim();
+  if(!raw)return '请输入关键词（如 预检 / Allow-Origin / 凭证 / 报错）';
+  const toks=raw.toLowerCase().split(/[\s,，、/]+/).filter(t=>t&&t!=='cors');
+  if(!toks.length)return '请输入关键词（如 预检 / Allow-Origin / 凭证 / 报错）';
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const has=(hay,t)=>/^[a-z0-9._-]+$/.test(t)
+    ?new RegExp('(^|[^a-z0-9])'+esc(t)+'([^a-z0-9]|$)').test(hay)
+    :hay.includes(t);
+  const q=raw.toLowerCase();
+  const exact=CORS_REF.find(([key,name,,, , ,aliases])=>key===q||name.toLowerCase()===q||(aliases||[]).some(x=>x.toLowerCase()===q));
+  if(exact)return corsDetail(exact);
+  if(toks.length===1){
+    const one=CORS_REF.find(([key,name,,, , ,aliases])=>key===toks[0]||name.toLowerCase()===toks[0]||(aliases||[]).some(x=>x.toLowerCase()===toks[0]));
+    if(one)return corsDetail(one);
+  }
+  let hit=CORS_REF.filter(([key,name,example,desc,cat,tip,aliases])=>{
+    const hay=[key,name,desc,cat,tip].concat(aliases||[]).join(' ').toLowerCase();
+    return toks.every(t=>t.length>=2&&has(hay,t));
+  });
+  if(!hit.length){
+    hit=CORS_REF.filter(([key,name,example])=>toks.every(t=>t.length>=2&&example.toLowerCase().includes(t)));
+  }
+  if(hit.length===1)return corsDetail(hit[0]);
+  if(hit.length>1){
+    const groups=[];
+    for(const cat of CORS_CAT_ORDER){
+      const rows=hit.filter(x=>x[4]===cat);
+      if(rows.length)groups.push('['+cat+']\n'+rows.map(([key,name,example,desc])=>name+' — '+desc).join('\n'));
+    }
+    return '匹配 '+hit.length+' 条：\n'+groups.join('\n');
+  }
+  return '失败：未找到「'+raw+'」，可试 预检 / Allow-Origin / 凭证 / 报错';
+}
 const DOCKERFILE_REF={
  from:{n:'FROM（基础镜像）',a:['基础镜像'],t:'FROM node:20-alpine\n说明：多阶段构建可用 AS 命名：FROM node:20 AS build'},
  run:{n:'RUN（构建期执行）',a:['执行'],t:'RUN npm ci && npm run build\n说明：合并命令减少层数，安装后清理缓存。'},
