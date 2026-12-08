@@ -6570,20 +6570,60 @@ function k8sRef(s){
   }
   return '失败：未找到「'+raw+'」，可试 Pod / Deployment / Service / Ingress';
 }
-const NGINX_REF={
- proxy:{n:'反向代理',a:['代理','proxy'],t:'location /api/ {\n  proxy_pass http://127.0.0.1:8000/;\n  proxy_set_header Host $host;\n  proxy_set_header X-Real-IP $remote_addr;\n  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n}'},
- static:{n:'静态资源',a:['静态'],t:'location /static/ {\n  root /var/www;\n  expires 7d;\n  add_header Cache-Control "public";\n}'},
- ssl:{n:'HTTPS 配置',a:['https'],t:'server {\n  listen 443 ssl http2;\n  server_name example.com;\n  ssl_certificate /etc/nginx/cert.pem;\n  ssl_certificate_key /etc/nginx/key.pem;\n  ssl_protocols TLSv1.2 TLSv1.3;\n}'},
- gzip:{n:'Gzip 压缩',a:['压缩'],t:'gzip on;\ngzip_types text/plain text/css application/json application/javascript;\ngzip_min_length 1024;'},
- limit:{n:'限流',a:['限速'],t:'limit_req_zone $binary_remote_addr zone=api:10m rate=10r/s;\n\nlocation /api/ {\n  limit_req zone=api burst=20 nodelay;\n}'},
- rewrite:{n:'重写 / 跳转',a:['跳转','redirect'],t:'rewrite ^/old/(.*)$ /new/$1 permanent;\n说明：permanent=301，redirect=302。'},
- cache:{n:'代理缓存',a:['缓存'],t:'proxy_cache_path /var/cache/nginx levels=1:2 keys_zone=app:10m max_size=1g;\n\nlocation / {\n  proxy_cache app;\n  proxy_cache_valid 200 10m;\n  add_header X-Cache-Status $upstream_cache_status;\n}'},
- log:{n:'访问日志',a:['日志'],t:'log_format main \'$remote_addr - $request "$status" $body_bytes_sent $request_time\';\naccess_log /var/log/nginx/access.log main;'},
- upstream:{n:'上游负载均衡',a:['负载均衡'],t:'upstream app {\n  least_conn;\n  server 10.0.0.1:8000;\n  server 10.0.0.2:8000 backup;\n}'},
- location:{n:'location 匹配',a:['匹配'],t:'= /exact    精确匹配\n^~ /prefix  前缀优先\n~ \\.php$    正则（区分大小写）\n/           普通前缀'},
- tryfiles:{n:'单页应用回退',a:['spa','try_files'],t:'location / {\n  root /usr/share/nginx/html;\n  try_files $uri $uri/ /index.html;\n}\n说明：前端路由刷新不 404。'}
-};
-function nginxRef(s){return xnRef(NGINX_REF,s,'Nginx 配置速查')}
+const NGINX_REF=[
+ ['proxy','反向代理','location /api/ {\n  proxy_pass http://127.0.0.1:8000/;\n  proxy_set_header Host $host;\n  proxy_set_header X-Real-IP $remote_addr;\n  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n}','转发到上游服务','代理','proxy_set_header 传真实 Host/IP',['代理','proxy']],
+ ['upstream','上游负载均衡','upstream app {\n  least_conn;\n  server 10.0.0.1:8000;\n  server 10.0.0.2:8000 backup;\n}','多实例负载与故障转移','代理','least_conn/backup 按需选择',['负载均衡','upstream']],
+ ['websocket','WebSocket 代理','location /ws/ {\n  proxy_pass http://127.0.0.1:8000/;\n  proxy_http_version 1.1;\n  proxy_set_header Upgrade $http_upgrade;\n  proxy_set_header Connection "upgrade";\n}','升级头透传','代理','需 HTTP/1.1 与 Upgrade 头',['ws','websocket']],
+ ['static','静态资源','location /static/ {\n  root /var/www;\n  expires 7d;\n  add_header Cache-Control "public";\n}','静态文件与缓存头','静态','带哈希资源可长缓存',['静态']],
+ ['tryfiles','单页应用回退','location / {\n  root /usr/share/nginx/html;\n  try_files $uri $uri/ /index.html;\n}','前端路由刷新不 404','路由','回退到 index.html',['spa','try_files']],
+ ['location','location 匹配','= /exact    精确匹配\n^~ /prefix  前缀优先\n~ \\.php$    正则（区分大小写）\n/           普通前缀','匹配优先级速记','路由','精确 > 前缀 > 正则',['匹配']],
+ ['rewrite','重写 / 跳转','rewrite ^/old/(.*)$ /new/$1 permanent;','URL 重写或跳转','路由','permanent=301，redirect=302',['跳转','redirect']],
+ ['ssl','HTTPS 配置','server {\n  listen 443 ssl http2;\n  server_name example.com;\n  ssl_certificate /etc/nginx/cert.pem;\n  ssl_certificate_key /etc/nginx/key.pem;\n  ssl_protocols TLSv1.2 TLSv1.3;\n}','证书与安全协议','安全','只开 TLS1.2/1.3',['https']],
+ ['security','安全响应头','add_header X-Frame-Options SAMEORIGIN;\nadd_header X-Content-Type-Options nosniff;\nadd_header Referrer-Policy strict-origin-when-cross-origin;','防点击劫持与嗅探','安全','可再配合 CSP',['安全头','headers']],
+ ['gzip','Gzip 压缩','gzip on;\ngzip_types text/plain text/css application/json application/javascript;\ngzip_min_length 1024;','压缩文本响应','性能','图片等二进制类型不要压',['压缩']],
+ ['limit','限流','limit_req_zone $binary_remote_addr zone=api:10m rate=10r/s;\n\nlocation /api/ {\n  limit_req zone=api burst=20 nodelay;\n}','按 IP 限制请求速率','性能','burst + nodelay 控突发',['限速','限流']],
+ ['cache','代理缓存','proxy_cache_path /var/cache/nginx levels=1:2 keys_zone=app:10m max_size=1g;\n\nlocation / {\n  proxy_cache app;\n  proxy_cache_valid 200 10m;\n  add_header X-Cache-Status $upstream_cache_status;\n}','缓存上游响应','性能','按状态码设有效期',['缓存']],
+ ['log','访问日志',"log_format main '$remote_addr - $request \"$status\" $body_bytes_sent $request_time';\naccess_log /var/log/nginx/access.log main;",'自定义日志格式','日志','记录 request_time 便于排障',['日志']],
+ ['realip','真实客户端 IP','set_real_ip_from 10.0.0.0/8;\nreal_ip_header X-Forwarded-For;\nreal_ip_recursive on;','反代后取真实 IP','日志','只信任已知代理网段',['真实 ip','real_ip']]
+];
+const NGINX_CAT_ORDER=['代理','静态','安全','性能','日志','路由'];
+function nginxDetail([key,name,conf,desc,cat,tip]){
+  return [name+' — '+desc,'分类：'+cat,'示例：\n'+conf,'说明：'+desc,'提示：'+tip].join('\n');
+}
+function nginxRef(s){
+  const raw=String(s).trim();
+  if(!raw)return '请输入关键词（如 反向代理 / HTTPS / 限流 / 缓存）';
+  const toks=raw.toLowerCase().split(/[\s,，、/]+/).filter(t=>t&&t!=='nginx');
+  if(!toks.length)return '请输入关键词（如 反向代理 / HTTPS / 限流 / 缓存）';
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const has=(hay,t)=>/^[a-z0-9._-]+$/.test(t)
+    ?new RegExp('(^|[^a-z0-9])'+esc(t)+'([^a-z0-9]|$)').test(hay)
+    :hay.includes(t);
+  const q=raw.toLowerCase();
+  const exact=NGINX_REF.find(([key,name,,, , ,aliases])=>key===q||name.toLowerCase()===q||(aliases||[]).some(x=>x.toLowerCase()===q));
+  if(exact)return nginxDetail(exact);
+  if(toks.length===1){
+    const one=NGINX_REF.find(([key,name,,, , ,aliases])=>key===toks[0]||name.toLowerCase()===toks[0]||(aliases||[]).some(x=>x.toLowerCase()===toks[0]));
+    if(one)return nginxDetail(one);
+  }
+  let hit=NGINX_REF.filter(([key,name,conf,desc,cat,tip,aliases])=>{
+    const hay=[key,name,desc,cat,tip].concat(aliases||[]).join(' ').toLowerCase();
+    return toks.every(t=>t.length>=2&&has(hay,t));
+  });
+  if(!hit.length){
+    hit=NGINX_REF.filter(([key,name,conf])=>toks.every(t=>t.length>=2&&conf.toLowerCase().includes(t)));
+  }
+  if(hit.length===1)return nginxDetail(hit[0]);
+  if(hit.length>1){
+    const groups=[];
+    for(const cat of NGINX_CAT_ORDER){
+      const rows=hit.filter(x=>x[4]===cat);
+      if(rows.length)groups.push('['+cat+']\n'+rows.map(([key,name,conf,desc])=>name+' — '+desc).join('\n'));
+    }
+    return '匹配 '+hit.length+' 条：\n'+groups.join('\n');
+  }
+  return '失败：未找到「'+raw+'」，可试 反向代理 / HTTPS / 限流 / 缓存';
+}
 const MAKE_REF={
  var:{n:'变量',a:['变量'],t:'APP=myapp\nCC ?= gcc      # 可被环境覆盖\n说明：$(APP) 引用；:= 立即展开，= 延迟展开。'},
  target:{n:'目标与依赖',a:['规则'],t:'app: main.o util.o\n\t$(CC) -o $@ $^\n说明：目标: 依赖后跟一个 Tab 缩进的命令。'},

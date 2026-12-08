@@ -31903,6 +31903,50 @@
      }
     }
    ]
+  },
+  "devref::nginx": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "关键词",
+     "default": "反向代理",
+     "placeholder": "如 反向代理 / HTTPS / 限流 / 缓存"
+    }
+   ],
+   "compose": "{query}",
+   "example": "反向代理",
+   "submitLabel": "查询",
+   "hint": "关键词大小写无关；输出分类、可直接粘贴的配置与改完先 nginx -t 的注意点。",
+   "empty": "输入关键词（如 反向代理 / HTTPS / 限流），点击「查询」查看配置",
+   "presets": [
+    {
+     "label": "反向代理",
+     "values": {
+      "query": "反向代理"
+     }
+    },
+    {
+     "label": "HTTPS",
+     "values": {
+      "query": "HTTPS"
+     }
+    },
+    {
+     "label": "限流",
+     "values": {
+      "query": "限流"
+     }
+    },
+    {
+     "label": "未命中",
+     "values": {
+      "query": "xyz"
+     }
+    }
+   ]
   }
  }
 }
