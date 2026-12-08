@@ -2641,16 +2641,21 @@ function bodyfatCalc(s){
 }
 
 function idealWeight(s){
-  const m=String(s).trim().match(/^(\d+(?:\.\d+)?)\s*(cm|厘米)?$/i);
-  if(!m)return '输入身高 cm，如 170';
+  const raw=String(s).trim();
+  if(raw==='')return '请输入身高（120~230 cm），如 170';
+  const m=raw.match(/^(\d+(?:\.\d+)?)\s*(cm|厘米)?$/i);
+  if(!m)return '请输入身高数字（cm），如 170';
   const h=Number(m[1]);
-  if(!(h>=120&&h<=230))return '身高范围 120-230 cm';
-  const bmi=(lo,hi)=>((lo*h*h/10000).toFixed(1)+'–'+(hi*h*h/10000).toFixed(1));
+  if(!(h>=120&&h<=230))return '请输入身高：120~230 cm';
+  const w=(k)=>k*h*h/10000;
   const broca=(h-100)*0.9;
-  return '身高 '+h+' cm\nBroca 理想体重: '+broca.toFixed(1)+' kg\n'+
-    'BMI 18.5–24 对应: '+bmi(18.5,24)+' kg\n'+
-    'BMI 22 对应: '+(22*h*h/10000).toFixed(1)+' kg\n\n注：肌肉量/骨架差异较大，区间比单点更实用';
+  return '身高 '+h+' cm\n'+
+    'Broca 理想体重 '+broca.toFixed(1)+' kg\n'+
+    'BMI 18.5~24 对应 '+w(18.5).toFixed(1)+'~'+w(24).toFixed(1)+' kg\n'+
+    'BMI 22 对应 '+w(22).toFixed(1)+' kg\n'+
+    '注：区间比单点更实用；肌肉量/骨架差异较大';
 }
+
 function macroCalc(s){
   const p=String(s).split(/[\s,，]+/).map(Number);
   if(p.length<2||p.some(x=>!isFinite(x)))return '格式：体重kg,每日热量kcal，如 70,2000';
