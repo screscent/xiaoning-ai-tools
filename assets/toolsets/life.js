@@ -4328,7 +4328,7 @@ function dilution(s){
 const FOOD_KCAL={米饭:116,面条:110,馒头:223,鸡蛋:144,鸡胸肉:133,牛肉:125,猪肉:395,鱼:104,牛奶:54,酸奶:72,苹果:53,香蕉:93,西兰花:34,土豆:81,豆腐:84,面包:313,花生:567,可乐:43,啤酒:43,巧克力:546};
 function lifeFood(s){
   const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!lines.length)return '格式：每行「食物名 份量g」，如 米饭 200';
+  if(!lines.length)return '请输入食物清单：每行「食物名 份量g」，如 米饭 200';
   const rows=[];let total=0,bad=0;
   lines.forEach(line=>{
     const m=line.match(/^([^\s,，]+)[\s,，]+(\d+(?:\.\d+)?)\s*(g|克|ml|毫升)?$/i);
@@ -4340,7 +4340,7 @@ function lifeFood(s){
     rows.push(name+' '+g+' g ≈ '+Math.round(kcal)+' kcal（'+per+' kcal/100g）');
   });
   if(!rows.length)return '未收录食物：可用食物 '+Object.keys(FOOD_KCAL).join(' / ');
-  return rows.join('\n')+'\n\n合计 '+Math.round(total)+' kcal'+(bad?'\n忽略 '+bad+' 行格式错误':'')+
+  return rows.join('\n')+'\n\n合计 '+Math.round(total)+' kcal ｜ 占 2000 kcal 参考 '+Math.round(total/2000*100)+'%'+(bad?'\n忽略 '+bad+' 行格式错误':'')+
     '\n\n注：按常见做法估算，实际随烹饪用油与品牌浮动';
 }
 function lifeSleep(s){
