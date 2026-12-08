@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="alcohol">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">调整体重与标准杯数，点击计算得到血液酒精与代谢时长（1 标准杯 ≈ 14g 纯酒精）。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">调体重与标准杯数，一次给出纯酒精克数、血液酒精、代谢时长与降至 0.2‰ 参考时间。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -42,7 +42,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "alcohol"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "kg", "type": "stepper", "label": "体重（kg）", "default": "70", "min": 20, "max": 200, "step": 1, "placeholder": "20–200"}, {"id": "cups", "type": "number", "label": "标准杯数", "default": "3", "min": 0, "max": 20, "step": 0.5, "placeholder": "例如 3"}], "compose": "{kg},{cups}", "example": "70,3", "submitLabel": "计算", "hint": "调整体重与标准杯数，点击计算得到血液酒精与代谢时长（1 标准杯 ≈ 14g 纯酒精）。", "empty": "调整体重与标准杯数后点击「计算」查看估算结果", "result": {"primaryIndex": 1}, "presets": [{"label": "70kg 啤酒 2 杯", "values": {"kg": "70", "cups": "2"}}, {"label": "70kg 红酒 3 杯", "values": {"kg": "70", "cups": "3"}}, {"label": "80kg 白酒 4 杯", "values": {"kg": "80", "cups": "4"}}, {"label": "60kg 清醒 0 杯", "values": {"kg": "60", "cups": "0"}}], "key": "alcohol"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "kg", "type": "stepper", "label": "体重（kg）", "default": "70", "min": 20, "max": 200, "step": 1, "placeholder": "20–200"}, {"id": "cups", "type": "number", "label": "标准杯数", "default": "3", "min": 0, "max": 20, "step": 0.5, "placeholder": "例如 3"}], "compose": "{kg},{cups}", "example": "70,3", "submitLabel": "计算", "hint": "调体重与标准杯数，一次给出纯酒精克数、血液酒精、代谢时长与降至 0.2‰ 参考时间。", "empty": "调整体重与标准杯数后点击「计算」查看估算结果", "result": {"primaryIndex": 1}, "presets": [{"label": "70kg 啤酒 2 杯", "values": {"kg": "70", "cups": "2"}}, {"label": "70kg 红酒 3 杯", "values": {"kg": "70", "cups": "3"}}, {"label": "80kg 白酒 4 杯", "values": {"kg": "80", "cups": "4"}}, {"label": "60kg 清醒 0 杯", "values": {"kg": "60", "cups": "0"}}], "key": "alcohol"};</script>
 <script src="../../assets/toolsets/life.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

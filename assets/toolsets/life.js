@@ -4389,13 +4389,19 @@ function powerBill(s){
   return '功率 '+w+' W ｜ 每天 '+hd+' 小时 ｜ '+days+' 天\n耗电 '+kwh.toFixed(2)+' 度（kWh）\n电费约 '+fee.toFixed(2)+' 元（'+price+' 元/度）\n日均 '+(fee/days).toFixed(2)+' 元 ｜ 每小时 '+(w*price/1000).toFixed(2)+' 元';
 }
 function alcohol(s){
-  const p=String(s).trim().split(/[\s,，]+/).map(Number);
-  if(!p.length||p.some(x=>isNaN(x)))return '格式：体重kg 标准杯数 [酒精度% 毫升]，如 70 3';
-  const kg=p[0],cups=p.length>1?p[1]:1,abv=p[2],ml=p[3];
-  if(kg<=0||kg>300||cups<0)return '参数无效：体重 1~300 kg，杯数 ≥0';
+  const raw=String(s).trim();
+  const toks=(raw.includes(',')||raw.includes('，'))?raw.split(/[,，]/).map(x=>x.trim()):raw.split(/\s+/);
+  if(toks.length<2||toks.some(x=>x===''||isNaN(Number(x))))return '请输入体重与标准杯数，如 70 3';
+  const p=toks.map(Number);
+  const kg=p[0],cups=p[1],abv=p[2],ml=p[3];
+  if(kg<=0||kg>300||cups<0)return '请输入有效参数：体重 20–300 kg，杯数 ≥0';
   const grams=(abv&&ml)?ml*(abv/100)*0.789:cups*14;
   const bac=grams/(kg*0.68);
-  return '估算摄入酒精 '+grams.toFixed(1)+' g\n血液酒精约 '+bac.toFixed(2)+'‰（Widmark 粗略）\n代谢约需 '+(grams/10).toFixed(1)+' 小时（按 10 g/h）\n提示：仅供了解，切勿据此驾车；各国法定限值不同';
+  const to02=bac>0.2?((bac-0.2)/0.15).toFixed(1)+' 小时后可降至 0.2‰ 以下（参考）':'已低于 0.2‰（参考）';
+  return '体重 '+kg+' kg ｜ 标准杯 '+cups+' ｜ 估算 '+grams.toFixed(1)+' g 纯酒精\n'+
+    '血液酒精约 '+bac.toFixed(2)+'‰（Widmark 粗略）\n'+
+    '代谢约需 '+(grams/10).toFixed(1)+' 小时（按 10 g/h）\n'+
+    to02+'\n提示：仅供了解，切勿据此驾车；各国法定限值不同';
 }
 
 // ===== 生活补充（宠物年龄 / 空调匹数 / 含糖量）=====
