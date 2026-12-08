@@ -3106,13 +3106,14 @@ function yaml2json(s){
   if(!body.trim())return '粘贴 YAML（映射/列表/标量，支持 # 注释）';
   try{return JSON.stringify(yamlParse(body),null,out==='compact'?0:2)}catch(e){return '解析失败：'+e.message}
 }
-function yamlDump(v,ind){
-  const pad='  '.repeat(ind);
+function yamlDump(v,ind,u){
+  u=u||'  ';
+  const pad=u.repeat(ind);
   if(v===null||typeof v!=='object')return pad+(typeof v==='string'?JSON.stringify(v):String(v));
-  if(Array.isArray(v))return v.map(x=>pad+'- '+(x&&typeof x==='object'?('\n'+yamlDump(x,ind+1)).trimStart():yamlDump(x,0).trim())).join('\n');
+  if(Array.isArray(v))return v.map(x=>pad+'- '+(x&&typeof x==='object'?('\n'+yamlDump(x,ind+1,u)).trimStart():yamlDump(x,0,u).trim())).join('\n');
   return Object.keys(v).map(k=>{
     const x=v[k];
-    if(x&&typeof x==='object')return pad+k+':\n'+yamlDump(x,ind+1);
+    if(x&&typeof x==='object')return pad+k+':\n'+yamlDump(x,ind+1,u);
     return pad+k+': '+(x===null?'null':(typeof x==='string'?JSON.stringify(x):String(x)));
   }).join('\n');
 }
@@ -3125,7 +3126,11 @@ function json2yaml(s){
   return yamlDump(o,0)
 }
 function yamlFmt(s){
-  try{return yamlDump(yamlParse(s),0)}catch(e){return '解析失败：'+e.message}
+  const raw=String(s);let unit='  ',body=raw;
+  const nl=raw.indexOf('\n');
+  if(nl>0){const m=raw.slice(0,nl).trim().match(/^([24])$/);if(m){unit=m[1]==='4'?'    ':'  ';body=raw.slice(nl+1);}}
+  if(!body.trim())return '粘贴 YAML（映射/列表/标量，支持 # 注释）';
+  try{return yamlDump(yamlParse(body),0,unit)}catch(e){return '解析失败：'+e.message}
 }
 function jsonFlat(s){
   const raw=String(s);let sep='.',body=raw;
