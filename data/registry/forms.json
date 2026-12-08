@@ -28692,6 +28692,76 @@
           }
         }
       ]
+    },
+    "codec::base58e": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "alphabet",
+          "type": "select",
+          "label": "字母表",
+          "default": "btc",
+          "options": [
+            {
+              "value": "btc",
+              "label": "Bitcoin"
+            },
+            {
+              "value": "flickr",
+              "label": "Flickr"
+            },
+            {
+              "value": "ripple",
+              "label": "Ripple"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "文本",
+          "default": "小凝",
+          "placeholder": "粘贴要编码的文本"
+        }
+      ],
+      "compose": "{alphabet}\n{value}",
+      "example": "btc\n小凝",
+      "submitLabel": "编码",
+      "hint": "文本转 Base58；字母表可选。",
+      "empty": "粘贴文本，再点击「编码」",
+      "presets": [
+        {
+          "label": "小凝",
+          "values": {
+            "alphabet": "btc",
+            "value": "小凝"
+          }
+        },
+        {
+          "label": "Hello",
+          "values": {
+            "alphabet": "btc",
+            "value": "Hello"
+          }
+        },
+        {
+          "label": "Flickr 小凝",
+          "values": {
+            "alphabet": "flickr",
+            "value": "小凝"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "alphabet": "btc",
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
