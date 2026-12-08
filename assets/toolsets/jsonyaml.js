@@ -3363,7 +3363,11 @@ function json5Conv(s){
   return '已转为标准 JSON\n'+JSON.stringify(v,null,2);
 }
 function jsonQuery(s){
-  let data;try{data=JSON.parse(String(s))}catch(e){return 'JSON 解析失败：'+e.message}
+  const raw=String(s);let mode='encode',body=raw;
+  const nl=raw.indexOf('\n');
+  if(nl>0){const m=raw.slice(0,nl).trim().match(/^(encode|raw)$/i);if(m){mode=m[1].toLowerCase();body=raw.slice(nl+1);}}
+  if(!body.trim())return '粘贴 JSON，转成查询串';
+  let data;try{data=JSON.parse(body)}catch(e){return 'JSON 解析失败：'+e.message}
   const flat=(v,pre,out)=>{
     if(v&&typeof v==='object'&&!Array.isArray(v)){
       const ks=Object.keys(v);
@@ -3375,7 +3379,8 @@ function jsonQuery(s){
   const f=flat(data,'',{});
   const keys=Object.keys(f);
   if(!keys.length)return '(空对象)';
-  return keys.map(k=>encodeURIComponent(k)+'='+encodeURIComponent(f[k]===null?'':String(f[k]))).join('&');
+  const enc=v=>mode==='raw'?String(v):encodeURIComponent(v);
+  return keys.map(k=>enc(k)+'='+enc(f[k]===null?'':String(f[k]))).join('&');
 }
 function yamlCheck(s){
   const raw=String(s);let mode='summary',body=raw;
