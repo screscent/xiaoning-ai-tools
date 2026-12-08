@@ -6592,8 +6592,11 @@ function jsonMergePatch(s){
   return JSON.stringify(patch(a,b),null,2);
 }
 function jsonPatchApply(s){
-  const parts=String(s).split(/\r?\n---\r?\n/);
+  const str=String(s);
+  if(!str.trim())return '请输入 JSON 文档与 Patch 数组';
+  const parts=str.split(/\r?\n---\r?\n/);
   if(parts.length<2)return '第一段为 JSON，第二段为 Patch 数组，用单独一行 --- 分隔';
+  if(!parts[0].trim()||!parts.slice(1).join('\n---\n').trim())return '请输入 JSON 文档与 Patch 数组';
   let doc,patch;try{doc=JSON.parse(parts[0])}catch(e){return 'JSON 解析失败：'+e.message}
   try{patch=JSON.parse(parts.slice(1).join('\n---\n'))}catch(e){return 'Patch 解析失败：'+e.message}
   if(!Array.isArray(patch))return 'Patch 需为数组';

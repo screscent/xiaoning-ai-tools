@@ -27335,6 +27335,65 @@
           }
         }
       ]
+    },
+    "jsonyaml::patchapply": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "doc",
+          "type": "text",
+          "multiline": true,
+          "rows": 11,
+          "label": "JSON 文档（左）",
+          "default": "{\n  \"name\": \"小凝\",\n  \"age\": 3,\n  \"tags\": [\"ai\", \"tool\"],\n  \"meta\": { \"active\": true }\n}",
+          "placeholder": "被修改的 JSON 文档"
+        },
+        {
+          "id": "patch",
+          "type": "text",
+          "multiline": true,
+          "rows": 11,
+          "label": "Patch 数组（右）",
+          "default": "[{\"op\":\"replace\",\"path\":\"/name\",\"value\":\"小云\"},{\"op\":\"add\",\"path\":\"/city\",\"value\":\"厦门\"},{\"op\":\"remove\",\"path\":\"/age\"}]",
+          "placeholder": "[{\"op\":\"replace\",\"path\":\"/a\",\"value\":1}]"
+        }
+      ],
+      "compose": "{doc}\n---\n{patch}",
+      "example": "{\n  \"name\": \"小凝\",\n  \"age\": 3,\n  \"tags\": [\"ai\", \"tool\"],\n  \"meta\": { \"active\": true }\n}\n---\n[{\"op\":\"replace\",\"path\":\"/name\",\"value\":\"小云\"},{\"op\":\"add\",\"path\":\"/city\",\"value\":\"厦门\"},{\"op\":\"remove\",\"path\":\"/age\"}]",
+      "submitLabel": "应用",
+      "hint": "把 RFC 6902 补丁应用到 JSON。",
+      "empty": "粘贴 JSON 文档与 Patch 数组，再点击「应用」",
+      "presets": [
+        {
+          "label": "替换字段",
+          "values": {
+            "doc": "{\n  \"name\": \"小凝\",\n  \"age\": 3,\n  \"tags\": [\"ai\", \"tool\"],\n  \"meta\": { \"active\": true }\n}",
+            "patch": "[{\"op\":\"replace\",\"path\":\"/age\",\"value\":4}]"
+          }
+        },
+        {
+          "label": "追加数组",
+          "values": {
+            "doc": "{\n  \"name\": \"小凝\",\n  \"age\": 3,\n  \"tags\": [\"ai\", \"tool\"],\n  \"meta\": { \"active\": true }\n}",
+            "patch": "[{\"op\":\"add\",\"path\":\"/tags/-\",\"value\":\"ux\"}]"
+          }
+        },
+        {
+          "label": "删除字段",
+          "values": {
+            "doc": "{\n  \"name\": \"小凝\",\n  \"age\": 3,\n  \"tags\": [\"ai\", \"tool\"],\n  \"meta\": { \"active\": true }\n}",
+            "patch": "[{\"op\":\"remove\",\"path\":\"/meta/active\"}]"
+          }
+        },
+        {
+          "label": "多操作",
+          "values": {
+            "doc": "{\n  \"name\": \"小凝\",\n  \"age\": 3,\n  \"tags\": [\"ai\", \"tool\"],\n  \"meta\": { \"active\": true }\n}",
+            "patch": "[{\"op\":\"replace\",\"path\":\"/name\",\"value\":\"小云\"},{\"op\":\"add\",\"path\":\"/city\",\"value\":\"厦门\"},{\"op\":\"remove\",\"path\":\"/age\"}]"
+          }
+        }
+      ]
     }
   }
 }
