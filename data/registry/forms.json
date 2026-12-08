@@ -30931,6 +30931,50 @@
      }
     }
    ]
+  },
+  "devref::http": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "状态码或关键词",
+     "default": "404",
+     "placeholder": "如 404 / 500 / not found"
+    }
+   ],
+   "compose": "{query}",
+   "example": "404",
+   "submitLabel": "查询",
+   "hint": "输入 3 位状态码或英文关键词（如 not found）；返回含义与类别。",
+   "empty": "输入状态码或关键词，再点击「查询」",
+   "presets": [
+    {
+     "label": "404",
+     "values": {
+      "query": "404"
+     }
+    },
+    {
+     "label": "500",
+     "values": {
+      "query": "500"
+     }
+    },
+    {
+     "label": "关键词",
+     "values": {
+      "query": "not found"
+     }
+    },
+    {
+     "label": "未知码",
+     "values": {
+      "query": "999"
+     }
+    }
+   ]
   }
  }
 }

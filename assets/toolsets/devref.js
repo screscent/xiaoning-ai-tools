@@ -3003,12 +3003,21 @@ function jsonKeysort(s){
 }
 
 // ===== 开发速查（HTTP / MIME / Cron / Git / 端口）=====
-const HTTP_CODES={200:'OK',201:'Created',204:'No Content',301:'Moved Permanently',302:'Found',304:'Not Modified',307:'Temporary Redirect',308:'Permanent Redirect',400:'Bad Request',401:'Unauthorized',403:'Forbidden',404:'Not Found',405:'Method Not Allowed',408:'Request Timeout',409:'Conflict',410:'Gone',413:'Payload Too Large',415:'Unsupported Media Type',422:'Unprocessable Entity',429:'Too Many Requests',500:'Internal Server Error',501:'Not Implemented',502:'Bad Gateway',503:'Service Unavailable',504:'Gateway Timeout'};
+const HTTP_CODES={100:'Continue',101:'Switching Protocols',103:'Early Hints',200:'OK',201:'Created',202:'Accepted',204:'No Content',206:'Partial Content',300:'Multiple Choices',301:'Moved Permanently',302:'Found',303:'See Other',304:'Not Modified',307:'Temporary Redirect',308:'Permanent Redirect',400:'Bad Request',401:'Unauthorized',402:'Payment Required',403:'Forbidden',404:'Not Found',405:'Method Not Allowed',406:'Not Acceptable',407:'Proxy Authentication Required',408:'Request Timeout',409:'Conflict',410:'Gone',411:'Length Required',412:'Precondition Failed',413:'Payload Too Large',414:'URI Too Long',415:'Unsupported Media Type',416:'Range Not Satisfiable',418:'I\'m a Teapot',422:'Unprocessable Entity',426:'Upgrade Required',428:'Precondition Required',429:'Too Many Requests',431:'Request Header Fields Too Large',451:'Unavailable For Legal Reasons',500:'Internal Server Error',501:'Not Implemented',502:'Bad Gateway',503:'Service Unavailable',504:'Gateway Timeout',505:'HTTP Version Not Supported',511:'Network Authentication Required'};
 function httpStatus(s){
-  const t=s.trim();if(!t)return '输入状态码（如 404）或关键词（如 not found）';
-  if(/^\d{3}$/.test(t))return t+' '+(HTTP_CODES[t]||'（未收录）')+(t>=200&&t<300?'｜成功':t>=300&&t<400?'｜重定向':t>=400&&t<500?'｜客户端错误':'｜服务端错误');
-  const hit=Object.keys(HTTP_CODES).filter(k=>HTTP_CODES[k].toLowerCase().includes(t.toLowerCase()));
-  return hit.length?hit.map(k=>k+' '+HTTP_CODES[k]).join('\n'):'未找到，试试 404 / timeout / unauthorized';
+  const t=String(s).trim();
+  if(!t)return '请输入状态码或关键词（如 404 / not found）';
+  if(/^\d+$/.test(t)){
+    if(t.length!==3)return '格式：状态码需为 3 位数字（如 404）；查关键词请直接输入英文，如 not found';
+    const n=+t;
+    const cat=n>=100&&n<200?'信息':n>=200&&n<300?'成功':n>=300&&n<400?'重定向':n>=400&&n<500?'客户端错误':n>=500&&n<600?'服务端错误':'未知类别';
+    return t+' '+(HTTP_CODES[t]||'（未收录）')+'｜'+cat;
+  }
+  const q=t.toLowerCase();
+  const hit=Object.keys(HTTP_CODES).filter(k=>HTTP_CODES[k].toLowerCase().indexOf(q)>=0);
+  if(!hit.length)return '失败：未收录「'+t+'」，可试 404 / timeout / unauthorized';
+  const lines=hit.map(k=>k+' '+HTTP_CODES[k]);
+  return lines.length>20?lines.slice(0,20).join('\n')+'\n…共 '+lines.length+' 个匹配':lines.join('\n');
 }
 const MIME_MAP={json:'application/json',js:'text/javascript',mjs:'text/javascript',ts:'text/typescript',html:'text/html',css:'text/css',txt:'text/plain',md:'text/markdown',csv:'text/csv',xml:'application/xml',yaml:'application/yaml',yml:'application/yaml',pdf:'application/pdf',zip:'application/zip',gz:'application/gzip',tar:'application/x-tar',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',svg:'image/svg+xml',ico:'image/x-icon',mp3:'audio/mpeg',wav:'audio/wav',mp4:'video/mp4',webm:'video/webm',woff:'font/woff',woff2:'font/woff2',ttf:'font/ttf',wasm:'application/wasm',exe:'application/octet-stream'};
 function mimeType(s){
