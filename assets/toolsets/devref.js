@@ -3103,11 +3103,16 @@ function cronExplain(s){
   }
   return out.join('\n')+'\n提示：周字段 0/7 均为周日；支持 */n、a-b、列表与 @daily 别名';
 }
-const GIT_MAP={撤销:['git restore <file>  # 丢弃工作区修改','git restore --staged <file>  # 取消暂存','git revert <commit>  # 反向提交（安全）'],回滚:['git revert <commit>','git reset --soft <commit>  # 保留改动','git reset --hard <commit>  # 丢弃改动（危险）'],分支:['git switch -c <name>','git branch -a','git switch <name>'],合并:['git merge <branch>','git rebase <branch>','git merge --abort'],查看:['git log --oneline --graph','git status -sb','git diff --stat'],标签:['git tag v1.0.0','git push origin --tags'],暂存:['git stash push -m "msg"','git stash list','git stash pop']};
+const GIT_MAP={撤销:['git restore <file>  # 丢弃工作区修改','git restore --staged <file>  # 取消暂存','git revert <commit>  # 反向提交（安全）','git reset --hard <commit>  # 丢弃改动（危险）','git clean -fd  # 清理未跟踪文件（危险）'],回滚:['git revert <commit>','git reset --soft <commit>  # 保留改动','git reset --hard <commit>  # 丢弃改动（危险）','git reflog  # 找回误删提交'],分支:['git switch -c <name>','git branch -a','git switch <name>','git branch -d <name>'],合并:['git merge <branch>','git rebase <branch>','git merge --abort','git cherry-pick <commit>'],查看:['git log --oneline --graph','git status -sb','git diff --stat','git blame <file>'],标签:['git tag v1.0.0','git push origin --tags','git tag -d v1.0.0','git push origin :refs/tags/v1.0.0'],暂存:['git stash push -m "msg"','git stash list','git stash pop','git stash drop'],远程:['git remote -v','git fetch --prune','git pull --rebase','git push -u origin <branch>'],冲突:['git status  # 查看冲突文件','git diff --name-only --diff-filter=U','git add <file>  # 标记已解决','git rebase --continue  # 或 git merge --abort'],配置:['git config --global user.name "name"','git config --global user.email "mail"','git config --list','git config --global core.editor vim']};
 function gitHelp(s){
-  const t=s.trim();if(!t)return '输入关键词：撤销 / 回滚 / 分支 / 合并 / 查看 / 标签 / 暂存';
-  const hit=Object.keys(GIT_MAP).find(k=>t.includes(k));
-  return hit?GIT_MAP[hit].join('\n'):'未收录，试试：撤销 / 回滚 / 分支 / 合并 / 查看 / 标签 / 暂存'
+  const raw=String(s).trim();
+  const keys=Object.keys(GIT_MAP);
+  if(!raw)return '请输入关键词（'+keys.join(' / ')+'），也支持命令片段如 revert';
+  const toks=raw.split(/[\s,，、/]+/).filter(t=>t&&t.toLowerCase()!=='git');
+  if(!toks.length)return '请输入关键词（'+keys.join(' / ')+'），也支持命令片段如 revert';
+  const hits=keys.filter(k=>toks.some(t=>{const q=t.toLowerCase();return k.indexOf(t)>=0||GIT_MAP[k].some(c=>c.toLowerCase().indexOf(q)>=0)}));
+  if(!hits.length)return '失败：未收录「'+raw+'」，可试 '+keys.join(' / ');
+  return hits.map(k=>k+'：\n'+GIT_MAP[k].map(c=>'- '+c).join('\n')).join('\n\n');
 }
 const PORTS={20:'FTP 数据',21:'FTP 控制',22:'SSH',23:'Telnet',25:'SMTP',53:'DNS',67:'DHCP',80:'HTTP',110:'POP3',123:'NTP',143:'IMAP',161:'SNMP',443:'HTTPS',445:'SMB',465:'SMTPS',587:'SMTP 提交',993:'IMAPS',995:'POP3S',1433:'SQL Server',1521:'Oracle',3306:'MySQL',5432:'PostgreSQL',6379:'Redis',8080:'HTTP 备用',8443:'HTTPS 备用',9200:'Elasticsearch',27017:'MongoDB'};
 function portLookup(s){

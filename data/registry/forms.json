@@ -31063,6 +31063,50 @@
      }
     }
    ]
+  },
+  "devref::git": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "关键词或命令片段",
+     "default": "撤销",
+     "placeholder": "如 撤销 / 回滚 / 分支 / revert"
+    }
+   ],
+   "compose": "{query}",
+   "example": "撤销",
+   "submitLabel": "查询",
+   "hint": "输入关键词（撤销/回滚/分支/合并/查看/标签/暂存/远程/冲突/配置），也支持命令片段如 revert。",
+   "empty": "输入关键词，再点击「查询」",
+   "presets": [
+    {
+     "label": "撤销",
+     "values": {
+      "query": "撤销"
+     }
+    },
+    {
+     "label": "回滚",
+     "values": {
+      "query": "回滚"
+     }
+    },
+    {
+     "label": "分支",
+     "values": {
+      "query": "分支"
+     }
+    },
+    {
+     "label": "未命中",
+     "values": {
+      "query": "xxx"
+     }
+    }
+   ]
   }
  }
 }
