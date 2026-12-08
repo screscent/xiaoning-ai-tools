@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="box">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写居室数与物品系数（1=普通、1.3=偏多），点击计算得到纸箱总数与大中小配比。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写居室数与物品系数，一次给出纸箱总数、大中小配比、每居室用量与耗材清单。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -31,7 +31,7 @@
 </section>
 <section class="panel result-panel">
   <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">填写居室数（可选系数）后点击「计算」</p></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">填写居室数与物品系数后点击「计算」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/life/ing.html">食材单位换算</a><a class="chip" href="../../tools/life/oven.html">烤箱温度换算</a><a class="chip" href="../../tools/life/chore.html">家务周期排期</a><a class="chip" href="../../tools/life/vol.html">收纳容量换算</a></div></section>
 <details class="advanced-input">
@@ -42,7 +42,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "box"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "rooms", "type": "number", "label": "居室数", "default": "2", "min": 1, "max": 10, "step": 1, "placeholder": "例如 2"}, {"id": "factor", "type": "number", "label": "物品系数", "default": "1", "min": 0.5, "max": 2, "step": 0.1, "placeholder": "1=普通，1.3=偏多"}], "compose": "{rooms},{factor}", "example": "2,1", "submitLabel": "计算", "hint": "填写居室数与物品系数（1=普通、1.3=偏多），点击计算得到纸箱总数与大中小配比。", "empty": "填写居室数（可选系数）后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "1 居室", "values": {"rooms": "1", "factor": "1"}}, {"label": "2 居室", "values": {"rooms": "2", "factor": "1"}}, {"label": "3 居室", "values": {"rooms": "3", "factor": "1"}}, {"label": "2 居室 ×1.3", "values": {"rooms": "2", "factor": "1.3"}}], "key": "box"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "rooms", "type": "number", "label": "居室数", "default": "2", "min": 1, "max": 10, "step": 1, "placeholder": "例如 2"}, {"id": "factor", "type": "number", "label": "物品系数", "default": "1", "min": 0.5, "max": 2, "step": 0.1, "placeholder": "1=普通，1.3=偏多"}], "compose": "{rooms},{factor}", "example": "2,1", "submitLabel": "计算", "hint": "填写居室数与物品系数，一次给出纸箱总数、大中小配比、每居室用量与耗材清单。", "empty": "填写居室数与物品系数后点击「计算」", "result": {"primaryIndex": 1}, "presets": [{"label": "1 居室", "values": {"rooms": "1", "factor": "1"}}, {"label": "2 居室", "values": {"rooms": "2", "factor": "1"}}, {"label": "3 居室", "values": {"rooms": "3", "factor": "1"}}, {"label": "2 居室 ×1.3", "values": {"rooms": "2", "factor": "1.3"}}], "key": "box"};</script>
 <script src="../../assets/toolsets/life.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
