@@ -31107,6 +31107,50 @@
      }
     }
    ]
+  },
+  "devref::port": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "端口号或服务名",
+     "default": "443",
+     "placeholder": "如 443 / 3306 / redis"
+    }
+   ],
+   "compose": "{query}",
+   "example": "443",
+   "submitLabel": "查询",
+   "hint": "输入端口号（1–65535）或服务名（如 redis / mysql），双向查询。",
+   "empty": "输入端口号或服务名，再点击「查询」",
+   "presets": [
+    {
+     "label": "443",
+     "values": {
+      "query": "443"
+     }
+    },
+    {
+     "label": "3306",
+     "values": {
+      "query": "3306"
+     }
+    },
+    {
+     "label": "redis",
+     "values": {
+      "query": "redis"
+     }
+    },
+    {
+     "label": "未知端口",
+     "values": {
+      "query": "9999"
+     }
+    }
+   ]
   }
  }
 }

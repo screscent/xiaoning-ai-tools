@@ -3114,12 +3114,19 @@ function gitHelp(s){
   if(!hits.length)return '失败：未收录「'+raw+'」，可试 '+keys.join(' / ');
   return hits.map(k=>k+'：\n'+GIT_MAP[k].map(c=>'- '+c).join('\n')).join('\n\n');
 }
-const PORTS={20:'FTP 数据',21:'FTP 控制',22:'SSH',23:'Telnet',25:'SMTP',53:'DNS',67:'DHCP',80:'HTTP',110:'POP3',123:'NTP',143:'IMAP',161:'SNMP',443:'HTTPS',445:'SMB',465:'SMTPS',587:'SMTP 提交',993:'IMAPS',995:'POP3S',1433:'SQL Server',1521:'Oracle',3306:'MySQL',5432:'PostgreSQL',6379:'Redis',8080:'HTTP 备用',8443:'HTTPS 备用',9200:'Elasticsearch',27017:'MongoDB'};
+const PORTS={20:'FTP 数据',21:'FTP 控制',22:'SSH',23:'Telnet',25:'SMTP',53:'DNS',67:'DHCP',68:'DHCP 客户端',69:'TFTP',80:'HTTP',110:'POP3',123:'NTP',135:'RPC',137:'NetBIOS 名称',138:'NetBIOS 数据报',139:'NetBIOS 会话',143:'IMAP',161:'SNMP',162:'SNMP Trap',389:'LDAP',443:'HTTPS',445:'SMB',465:'SMTPS',514:'Syslog',587:'SMTP 提交',636:'LDAPS',873:'rsync',993:'IMAPS',995:'POP3S',1080:'SOCKS',1433:'SQL Server',1521:'Oracle',2049:'NFS',2181:'ZooKeeper',2375:'Docker',2376:'Docker TLS',3000:'Node 开发',3306:'MySQL',3389:'RDP',5432:'PostgreSQL',5601:'Kibana',5672:'AMQP',6379:'Redis',6443:'Kubernetes API',8080:'HTTP 备用',8443:'HTTPS 备用',8888:'Jupyter',9000:'PHP-FPM',9092:'Kafka',9200:'Elasticsearch',9300:'Elasticsearch 集群',11211:'Memcached',27017:'MongoDB'};
 function portLookup(s){
-  const t=s.trim();if(!t)return '输入端口号（如 443）或服务名（如 redis）';
-  if(/^\d+$/.test(t))return t+' → '+(PORTS[t]||'（未收录）');
-  const hit=Object.keys(PORTS).filter(k=>PORTS[k].toLowerCase().includes(t.toLowerCase()));
-  return hit.length?hit.map(k=>k+' → '+PORTS[k]).join('\n'):'未收录该服务'
+  const raw=String(s).trim();
+  if(!raw)return '请输入端口号（1–65535）或服务名（如 redis / mysql）';
+  if(/^\d+$/.test(raw)){
+    const n=+raw;
+    if(n<1||n>65535)return '格式：端口号需在 1–65535（如 443）';
+    return PORTS[n]?n+' → '+PORTS[n]:'失败：未收录端口 '+n+'，可试 443 / 3306 / 6379';
+  }
+  const q=raw.toLowerCase();
+  const hit=Object.keys(PORTS).filter(k=>PORTS[k].toLowerCase().indexOf(q)>=0);
+  if(!hit.length)return '失败：未收录服务「'+raw+'」，可试 http / ssh / mysql';
+  return hit.map(k=>k+' → '+PORTS[k]).join('\n');
 }
 function jwtDecode(s){
   const t=String(s).trim().replace(/^Bearer\s+/i,'');
