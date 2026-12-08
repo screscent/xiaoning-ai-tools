@@ -4317,9 +4317,13 @@ function volumeConv(s){
   return '请输入长、宽、高（cm），如 60,40,30'
 }
 function dilution(s){
-  const p=s.split(/[\s,，]+/).map(Number);if(p.length<3)return '格式：5,0.05,500（原液浓度%,目标浓度%,目标体积ml）';
-  const [c0,c1,v]=p;if(!(c0>0&&c1>0&&c1<=c0&&v>0))return '(浓度或体积无效，目标浓度需 ≤ 原液浓度)';
-  const stock=v*c1/c0;return '原液 '+(+stock.toFixed(2))+' ml + 水 '+(+(v-stock).toFixed(2))+' ml\n稀释倍数 '+(c0/c1).toFixed(0)+' 倍（按体积）';
+  const p=s.split(/[\s,，]+/).map(Number);
+  if(p.length<3)return '请输入原液浓度、目标浓度与目标体积，如 5,0.05,500';
+  const [c0,c1,v]=p;
+  if(!(c0>0&&c1>0&&c1<=c0&&v>0))return '请输入有效参数：目标浓度需 ≤ 原液浓度，体积 > 0';
+  const stock=v*c1/c0, water=v-stock;
+  const ratio=stock>0?(+((water/stock).toFixed(2))):0;
+  return '原液 '+(+stock.toFixed(2))+' ml + 水 '+(+water.toFixed(2))+' ml\n总量 '+v+' ml ｜ 稀释倍数 '+(c0/c1).toFixed(0)+' 倍\n配比 1:'+ratio+'（原液:水）'
 }
 const FOOD_KCAL={米饭:116,面条:110,馒头:223,鸡蛋:144,鸡胸肉:133,牛肉:125,猪肉:395,鱼:104,牛奶:54,酸奶:72,苹果:53,香蕉:93,西兰花:34,土豆:81,豆腐:84,面包:313,花生:567,可乐:43,啤酒:43,巧克力:546};
 function lifeFood(s){
