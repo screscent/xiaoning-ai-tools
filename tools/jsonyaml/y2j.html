@@ -9,19 +9,47 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/json/index.html">JSON 与数据</a> / <a href="../../tools/jsonyaml/index.html">JSON 与 YAML</a> / YAML 转 JSON</div>
-<h1>YAML 转 JSON</h1><p class="lead">支持映射/列表/标量/行内 []{} 与 # 注释</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">JSON 与数据 · JSON 与 YAML</div>
+  <h1>YAML 转 JSON</h1>
+  <p class="lead">支持映射/列表/标量/行内 []{} 与 # 注释</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="jsonyaml::y2j">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">YAML 缩进也能转；可选美化或单行输出。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">转 JSON</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴 YAML，选输出形态，再点击「转 JSON」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/jsonyaml/j2y.html">JSON 转 YAML</a><a class="chip" href="../../tools/jsonyaml/fmt.html">YAML 格式化</a><a class="chip" href="../../tools/jsonyaml/flat.html">JSON 扁平化</a><a class="chip" href="../../tools/jsonyaml/unflat.html">JSON 展开</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：pretty
+name: 小凝
+age: 3
+city: 上海。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "y2j"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "out", "type": "segment", "label": "输出形态", "default": "pretty", "options": [{"value": "pretty", "label": "美化"}, {"value": "compact", "label": "单行"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "YAML", "default": "name: 小凝\nage: 3\ncity: 上海", "placeholder": "粘贴 YAML（映射/列表/标量，支持 # 注释）"}], "compose": "{out}\n{value}", "example": "pretty\nname: 小凝\nage: 3\ncity: 上海", "submitLabel": "转 JSON", "hint": "YAML 缩进也能转；可选美化或单行输出。", "empty": "粘贴 YAML，选输出形态，再点击「转 JSON」", "presets": [{"label": "映射", "values": {"out": "pretty", "value": "name: 小凝\nage: 3\ncity: 上海"}}, {"label": "列表", "values": {"out": "pretty", "value": "- 苹果\n- 香蕉\n- 橙子"}}, {"label": "单行", "values": {"out": "compact", "value": "name: 小凝\nage: 3\ncity: 上海"}}, {"label": "带注释", "values": {"out": "pretty", "value": "# 用户\nname: 小凝\nprofile:\n  city: 上海\n  tags:\n    - a\n    - b"}}, {"label": "空输入", "values": {"out": "pretty", "value": ""}}], "key": "y2j"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
