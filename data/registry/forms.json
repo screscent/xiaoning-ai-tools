@@ -28460,6 +28460,76 @@
           }
         }
       ]
+    },
+    "codec::uniEscape": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "format",
+          "type": "select",
+          "label": "输出格式",
+          "default": "js",
+          "options": [
+            {
+              "value": "js",
+              "label": "JS 转义"
+            },
+            {
+              "value": "uplus",
+              "label": "U+ 码点"
+            },
+            {
+              "value": "html",
+              "label": "HTML 实体"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "文本",
+          "default": "小凝",
+          "placeholder": "粘贴要转义的文本"
+        }
+      ],
+      "compose": "{format}\n{value}",
+      "example": "js\n小凝",
+      "submitLabel": "转义",
+      "hint": "文本转 Unicode 转义；输出格式可选。",
+      "empty": "粘贴文本，再点击「转义」",
+      "presets": [
+        {
+          "label": "中文",
+          "values": {
+            "format": "js",
+            "value": "小凝"
+          }
+        },
+        {
+          "label": "Emoji",
+          "values": {
+            "format": "js",
+            "value": "😀"
+          }
+        },
+        {
+          "label": "混合",
+          "values": {
+            "format": "js",
+            "value": "A小😀"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "format": "js",
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
