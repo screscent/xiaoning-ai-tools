@@ -25201,6 +25201,47 @@
         "values": { "value": "[1]" }
       }
     ]
+  }  ,
+  "jsonx::aggregate": {
+    "toolset": "jsonx",
+    "composeMode": "raw",
+    "fields": [
+      {
+        "id": "value",
+        "type": "text",
+        "multiline": true,
+        "rows": 10,
+        "label": "分组键,数值键,操作 + JSON 数组",
+        "default": "city,age,sum\n[{\"name\":\"小凝\",\"age\":3,\"city\":\"上海\"},{\"name\":\"阿寂\",\"age\":5,\"city\":\"北京\"},{\"name\":\"小月\",\"age\":4,\"city\":\"上海\"}]",
+        "placeholder": "首行 分组键,数值键,sum|avg|min|max|count，其后 JSON 数组"
+      }
+    ],
+    "compose": "{value}",
+    "example": "city,age,sum\n[{\"name\":\"小凝\",\"age\":3,\"city\":\"上海\"},{\"name\":\"阿寂\",\"age\":5,\"city\":\"北京\"},{\"name\":\"小月\",\"age\":4,\"city\":\"上海\"}]",
+    "submitLabel": "汇总",
+    "hint": "先分组再算一列；首行写 分组键,数值键,sum|avg|min|max|count。",
+    "empty": "首行写 分组键,数值键,操作、其后粘贴 JSON 数组，再点击「汇总」",
+    "result": {
+      "primaryMatch": "^\\{"
+    },
+    "presets": [
+      {
+        "label": "求和",
+        "values": { "value": "city,age,sum\n[{\"name\":\"小凝\",\"age\":3,\"city\":\"上海\"},{\"name\":\"阿寂\",\"age\":5,\"city\":\"北京\"},{\"name\":\"小月\",\"age\":4,\"city\":\"上海\"}]" }
+      },
+      {
+        "label": "均值",
+        "values": { "value": "city,age,avg\n[{\"name\":\"小凝\",\"age\":3,\"city\":\"上海\"},{\"name\":\"阿寂\",\"age\":5,\"city\":\"北京\"},{\"name\":\"小月\",\"age\":4,\"city\":\"上海\"}]" }
+      },
+      {
+        "label": "计数",
+        "values": { "value": "city,age,count\n[{\"name\":\"小凝\",\"age\":3,\"city\":\"上海\"},{\"name\":\"阿寂\",\"age\":5,\"city\":\"北京\"},{\"name\":\"小月\",\"age\":4,\"city\":\"上海\"}]" }
+      },
+      {
+        "label": "缺首行",
+        "values": { "value": "[1]" }
+      }
+    ]
   }
   }
 }
