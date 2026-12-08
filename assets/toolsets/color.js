@@ -25,13 +25,21 @@ function colToHex(r,g,b){return '#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.
 function hexHsl(h){const [r0,g0,b0]=colRgb(h).map(v=>v/255);const mx=Math.max(r0,g0,b0),mn=Math.min(r0,g0,b0);let hh=0,ss=0,ll=(mx+mn)/2;if(mx!==mn){const d=mx-mn;ss=ll>0.5?d/(2-mx-mn):d/(mx+mn);hh=mx===r0?((g0-b0)/d+(g0<b0?6:0)):mx===g0?((b0-r0)/d+2):((r0-g0)/d+4);hh*=60}return [hh,ss*100,ll*100]}
 function hslHex(hh,ss,ll){hh=((hh%360)+360)%360;ss/=100;ll/=100;const f=n=>{const k=(n+hh/30)%12;const a=ss*Math.min(ll,1-ll);return Math.round((ll-a*Math.max(-1,Math.min(k-3,9-k,1)))*255).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)}
 function cMix(s){
-  const p=String(s).split(/[\s,]+/).filter(Boolean);
-  if(p.length<3)return '参数：两个颜色 + 混合比例（0–100）';
-  const a=colRgb(p[0]),b=colRgb(p[1]);
-  if(!a||!b)return '颜色需为 #RRGGBB 或 #RGB';
-  const t=Math.max(0,Math.min(100,Number(p[2])));
-  const mix=colToHex(a[0]+(b[0]-a[0])*t/100,a[1]+(b[1]-a[1])*t/100,a[2]+(b[2]-a[2])*t/100);
-  return '混合色 '+mix+'（'+p[0]+' '+t+'% + '+p[1]+' '+(100-t)+'%）';
+  const str=String(s),m=str.match(/^(hex|rgb|json)\r?\n/);let mode='hex',t=str;
+  if(m){mode=m[1];t=str.slice(m[0].length)}
+  const p=t.split(/[\s,]+/).filter(Boolean),bad='请输入两个 #RRGGBB 颜色与 0–100 比例';
+  if(p.length<3)return bad;
+  const norm=tok=>{let hx=tok.trim().replace(/^#/,'').toLowerCase();if(!/^([0-9a-f]{3}|[0-9a-f]{6})$/.test(hx))return null;if(hx.length===3)hx=hx.split('').map(x=>x+x).join('');return hx};
+  const ha=norm(p[0]),hb=norm(p[1]);
+  if(!ha||!hb)return bad;
+  const r=Number(p[2]);if(!isFinite(r))return bad;
+  const k=Math.max(0,Math.min(100,r))/100;
+  const A=rgbOf('#'+ha),B=rgbOf('#'+hb);
+  const v=[0,1,2].map(i=>Math.round(A[i]+(B[i]-A[i])*k));
+  const hex='#'+v.map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(mode==='rgb')return v.join(', ');
+  if(mode==='json')return JSON.stringify({from:'#'+ha,to:'#'+hb,ratio:Math.round(r),result:hex});
+  return hex;
 }
 function cComplement(s){
   const x=colHex6(s);if(!x)return '请输入 #RRGGBB';

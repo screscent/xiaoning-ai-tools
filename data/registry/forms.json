@@ -29983,6 +29983,98 @@
           }
         }
       ]
+    },
+    "color::mix": {
+      "toolset": "color",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "format",
+          "type": "segment",
+          "label": "输出格式",
+          "default": "hex",
+          "options": [
+            {
+              "value": "hex",
+              "label": "HEX"
+            },
+            {
+              "value": "rgb",
+              "label": "数值"
+            },
+            {
+              "value": "json",
+              "label": "JSON"
+            }
+          ]
+        },
+        {
+          "id": "from",
+          "type": "text",
+          "label": "颜色 A",
+          "default": "#ff0000",
+          "placeholder": "#RRGGBB 或 #RGB"
+        },
+        {
+          "id": "to",
+          "type": "text",
+          "label": "颜色 B",
+          "default": "#0000ff",
+          "placeholder": "#RRGGBB 或 #RGB"
+        },
+        {
+          "id": "ratio",
+          "type": "stepper",
+          "label": "B 权重 %",
+          "default": "50",
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      ],
+      "compose": "{format}\n{from},{to},{ratio}",
+      "example": "hex\n#ff0000,#0000ff,50",
+      "submitLabel": "混合",
+      "hint": "两色按比例混合；比例可选。",
+      "empty": "输入两色与比例，再点击「混合」",
+      "presets": [
+        {
+          "label": "红蓝 50",
+          "values": {
+            "format": "hex",
+            "from": "#ff0000",
+            "to": "#0000ff",
+            "ratio": "50"
+          }
+        },
+        {
+          "label": "蓝白 20",
+          "values": {
+            "format": "rgb",
+            "from": "#0000ff",
+            "to": "#ffffff",
+            "ratio": "20"
+          }
+        },
+        {
+          "label": "黑红 80",
+          "values": {
+            "format": "json",
+            "from": "#000000",
+            "to": "#ff0000",
+            "ratio": "80"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "format": "hex",
+            "from": "",
+            "to": "",
+            "ratio": "50"
+          }
+        }
+      ]
     }
   }
 }
