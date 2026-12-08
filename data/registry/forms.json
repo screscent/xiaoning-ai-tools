@@ -26879,6 +26879,52 @@
           }
         }
       ]
+    },
+    "jsonyaml::toini": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "JSON",
+          "default": "{\"server\":{\"host\":\"localhost\",\"port\":8080},\"debug\":true}",
+          "placeholder": "粘贴 JSON 对象，顶层对象键变 [节]"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\"server\":{\"host\":\"localhost\",\"port\":8080},\"debug\":true}",
+      "submitLabel": "转 INI",
+      "hint": "顶层对象变节；标量归 [default]。",
+      "empty": "粘贴 JSON 对象，再点击「转 INI」",
+      "presets": [
+        {
+          "label": "默认",
+          "values": {
+            "value": "{\"server\":{\"host\":\"localhost\",\"port\":8080},\"debug\":true}"
+          }
+        },
+        {
+          "label": "仅标量",
+          "values": {
+            "value": "{\"a\":1,\"b\":\"x\"}"
+          }
+        },
+        {
+          "label": "嵌套值",
+          "values": {
+            "value": "{\"db\":{\"name\":\"app\"},\"cache\":{\"ttl\":60}}"
+          }
+        },
+        {
+          "label": "坏 JSON",
+          "values": {
+            "value": "{bad}"
+          }
+        }
+      ]
     }
   }
 }
