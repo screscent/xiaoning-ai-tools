@@ -3368,25 +3368,52 @@ function semverCheck(s){
     '规则：按 SemVer 2.0.0 逐段比较；预发布 < 同号正式版；构建元数据不参与比较'].join('\n');
 }
 const DOCKER_CMDS=[
- ['构建','docker build -t app:1.0 .','按 Dockerfile 构建镜像'],
- ['运行','docker run -d -p 8080:80 --name web nginx','后台运行并映射端口'],
- ['查看容器','docker ps -a','列出全部容器（含已停止）'],
- ['进入容器','docker exec -it web sh','在运行容器内开 shell'],
- ['日志','docker logs -f --tail 100 web','跟踪最近 100 行日志'],
- ['停止','docker stop web && docker rm web','先停再删容器'],
- ['镜像','docker images','列出本地镜像'],
- ['清理','docker system prune -af','清理停止容器/悬空镜像（慎用）'],
- ['网络','docker network ls','列出网络'],
- ['数据卷','docker volume ls','列出卷'],
- ['编排','docker compose up -d','后台启动 compose 服务'],
- ['复制','docker cp web:/app/log.txt .','容器与宿主互拷文件']
+ ['构建','docker build -t app:1.0 .','按 Dockerfile 构建镜像','镜像','-t 名称:标签；. 为构建上下文'],
+ ['拉取','docker pull nginx:latest','拉取镜像到本地','镜像','生产建议固定 tag，避免 latest 漂移'],
+ ['推送','docker push user/app:1.0','推送镜像到仓库','镜像','推送前先 docker login'],
+ ['镜像列表','docker images','列出本地镜像','镜像','-a 显示中间层镜像'],
+ ['删除镜像','docker rmi app:1.0','删除本地镜像','镜像','需先停止占用容器；-f 强制删除'],
+ ['运行','docker run -d -p 8080:80 --name web nginx','后台运行并映射端口','容器','-d 后台、-p 宿主:容器、--name 指定名'],
+ ['查看容器','docker ps -a','列出全部容器（含已停止）','容器','-a 含已停止；不加只看运行中'],
+ ['进入容器','docker exec -it web sh','在运行容器内开 shell','容器','容器需运行中；alpine 无 bash 用 sh'],
+ ['停止/删除','docker stop web && docker rm web','先停再删容器','容器','docker restart web 可原地重启'],
+ ['日志','docker logs -f --tail 100 web','跟踪最近 100 行日志','日志','-f 持续跟踪、--tail N 行数'],
+ ['复制','docker cp web:/app/log.txt .','容器与宿主互拷文件','文件','格式 容器:路径 宿主路径，可反向'],
+ ['网络','docker network ls','列出网络','网络','默认 bridge；network inspect 看详情'],
+ ['数据卷','docker volume ls','列出卷','存储','-v 卷名:/路径 持久化数据'],
+ ['编排','docker compose up -d','后台启动 compose 服务','编排','需 docker-compose.yml；-d 后台'],
+ ['清理','docker system prune -af','清理停止容器/悬空镜像','清理','-a 全部、-f 免确认（危险）'],
+ ['磁盘占用','docker system df','查看镜像/容器/卷占用','清理','-v 显示明细'],
+ ['检查','docker inspect web','查看容器/镜像完整配置','调试','输出 JSON，可配 --format 过滤'],
+ ['资源监控','docker stats','实时查看容器 CPU/内存','调试','--no-stream 只采一次']
 ];
+const DOCKER_CAT_ORDER=['镜像','容器','日志','文件','网络','存储','编排','清理','调试'];
 function dockerHelp(s){
-  const t=String(s).trim();
-  if(!t)return DOCKER_CMDS.map(x=>x[0]+'：'+x[1]).join('\n');
-  const hit=DOCKER_CMDS.filter(([k,c,d])=>k.includes(t)||c.includes(t)||d.includes(t));
-  return hit.length?hit.map(([k,c,d])=>k+'：'+c+'\n  '+d).join('\n'):
-    '未找到「'+t+'」，可试：'+DOCKER_CMDS.map(x=>x[0]).join(' / ');
+  const raw=String(s).trim();
+  if(!raw)return '请输入关键词（如 构建 / 运行 / 日志 / 清理）';
+  const toks=raw.toLowerCase().split(/[\s,，、/]+/).filter(t=>t&&t!=='docker');
+  if(!toks.length)return '请输入关键词（如 构建 / 运行 / 日志 / 清理）';
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const has=(hay,t)=>/^[a-z0-9._-]+$/.test(t)
+    ?new RegExp('(^|[^a-z0-9])'+esc(t)+'([^a-z0-9]|$)').test(hay)
+    :hay.includes(t);
+  const hit=DOCKER_CMDS.filter(([k,c,d,cat,tip])=>{
+    const hay=[k,c,d,cat,tip].join(' ').toLowerCase();
+    return toks.every(t=>t.length>=2&&has(hay,t));
+  });
+  if(hit.length===1){
+    const [k,c,d,cat,tip]=hit[0];
+    return [k+' — '+d,'分类：'+cat,'命令：'+c,'说明：'+d,'提示：'+tip].join('\n');
+  }
+  if(hit.length>1){
+    const groups=[];
+    for(const cat of DOCKER_CAT_ORDER){
+      const rows=hit.filter(x=>x[3]===cat);
+      if(rows.length)groups.push('['+cat+']\n'+rows.map(([k,c,d])=>k+'：'+c+'\n '+d).join('\n'));
+    }
+    return '匹配 '+hit.length+' 条命令：\n'+groups.join('\n');
+  }
+  return '失败：未找到「'+raw+'」，可试 构建 / 运行 / 日志 / 清理';
 }
 
 // ===== 开发速查再补充（SQL / SSH / curl）=====

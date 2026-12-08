@@ -31375,6 +31375,50 @@
      }
     }
    ]
+  },
+  "devref::docker": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "关键词",
+     "default": "构建",
+     "placeholder": "如 构建 / docker run / 日志 / 清理"
+    }
+   ],
+   "compose": "{query}",
+   "example": "构建",
+   "submitLabel": "查询",
+   "hint": "大小写无关，可带 docker 前缀；输出分类、命令与常用参数提示。",
+   "empty": "输入关键词（如 构建 / 运行 / 日志），点击「查询」查看命令",
+   "presets": [
+    {
+     "label": "构建",
+     "values": {
+      "query": "构建"
+     }
+    },
+    {
+     "label": "运行",
+     "values": {
+      "query": "docker run"
+     }
+    },
+    {
+     "label": "日志",
+     "values": {
+      "query": "日志"
+     }
+    },
+    {
+     "label": "未命中",
+     "values": {
+      "query": "xyz"
+     }
+    }
+   ]
   }
  }
 }
