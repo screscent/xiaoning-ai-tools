@@ -27041,6 +27041,52 @@
           }
         }
       ]
+    },
+    "jsonyaml::json5": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 14,
+          "label": "JSON5 / 宽松 JSON",
+          "default": "{\n  // 名称\n  name: '小凝',\n  tags: ['ai', 'tool',], /* 行尾注释 */\n}",
+          "placeholder": "粘贴含注释、尾逗号、单引号或无引号键的 JSON5"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\n  // 名称\n  name: '小凝',\n  tags: ['ai', 'tool',], /* 行尾注释 */\n}",
+      "submitLabel": "转换",
+      "hint": "注释与单引号一次清掉；输出即标准 JSON。",
+      "empty": "粘贴 JSON5 内容，再点击「转换」",
+      "presets": [
+        {
+          "label": "注释+尾逗号",
+          "values": {
+            "value": "{\n  // 名称\n  name: '小凝',\n  tags: ['ai', 'tool',], /* 行尾注释 */\n}"
+          }
+        },
+        {
+          "label": "单引号",
+          "values": {
+            "value": "{'a': 'b', 'c': 'd'}"
+          }
+        },
+        {
+          "label": "无引号键",
+          "values": {
+            "value": "{name: \"小凝\", age: 3}"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }

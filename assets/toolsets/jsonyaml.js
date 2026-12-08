@@ -3341,7 +3341,7 @@ function frontMatter(s){
 }
 function json5Conv(s){
   let t=String(s);
-  if(!t.trim())return '输入 JSON5 / 宽松 JSON';
+  if(!t.trim())return '请输入 JSON5 / 宽松 JSON 内容';
   let out='', q=null, i=0;
   while(i<t.length){
     const c=t[i], n=t[i+1];
