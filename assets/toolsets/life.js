@@ -4349,12 +4349,12 @@ function lifeSleep(s){
 }
 function lifeWater(s){
   const m=String(s).trim().match(/^(\d+(?:\.\d+)?)\s*(kg|公斤)?$/i);
-  if(!m)return '输入体重 kg，如 60';
+  if(!m)return '请输入体重 kg，如 60';
   const w=Number(m[1]);
-  if(!(w>=20&&w<=250))return '体重范围 20-250 kg';
+  if(!(w>=20&&w<=250))return '请输入 20–250 之间的体重（kg）';
   const low=Math.round(w*30),mid=Math.round(w*35),high=Math.round(w*40);
   return '体重 '+w+' kg\n每日建议饮水: '+mid+' ml（'+ (mid/1000).toFixed(1) +' L）\n区间: '+low+'–'+high+' ml'+
-    '\n约 '+Math.round(mid/250)+' 杯（250ml）'+
+    '\n份量 '+Math.round(mid/250)+' 杯（250ml）'+
     '\n\n注：运动/高温/哺乳期需额外补充；心肾功能异常遵医嘱';
 }
 function caffeine(s){
