@@ -26695,6 +26695,65 @@
           }
         }
       ]
+    },
+    "jsonyaml::merge": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "base",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "基础 JSON",
+          "default": "{\"a\":{\"x\":1},\"list\":[1]}",
+          "placeholder": "先写的这份作为基础"
+        },
+        {
+          "id": "overlay",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "覆盖 JSON",
+          "default": "{\"a\":{\"y\":2},\"list\":[2]}",
+          "placeholder": "后写的这份覆盖标量、拼接数组"
+        }
+      ],
+      "compose": "{base}\n---\n{overlay}",
+      "example": "{\"a\":{\"x\":1},\"list\":[1]}\n---\n{\"a\":{\"y\":2},\"list\":[2]}",
+      "submitLabel": "合并",
+      "hint": "后者覆盖前者，数组拼接；分隔行自动补上。",
+      "empty": "填两段 JSON，再点击「合并」",
+      "presets": [
+        {
+          "label": "默认",
+          "values": {
+            "base": "{\"a\":{\"x\":1},\"list\":[1]}",
+            "overlay": "{\"a\":{\"y\":2},\"list\":[2]}"
+          }
+        },
+        {
+          "label": "数组拼接",
+          "values": {
+            "base": "[1,2]",
+            "overlay": "[3]"
+          }
+        },
+        {
+          "label": "覆盖标量",
+          "values": {
+            "base": "{\"a\":1}",
+            "overlay": "{\"a\":2}"
+          }
+        },
+        {
+          "label": "坏 JSON",
+          "values": {
+            "base": "{bad}",
+            "overlay": "{}"
+          }
+        }
+      ]
     }
   }
 }
