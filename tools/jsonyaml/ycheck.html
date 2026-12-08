@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="jsonyaml::ycheck">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">结构指标一次看清；明细模式列顶层键类型与数量。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">结构指标一次看清；明细模式列顶层键类型与数量；缩进异常会给出行号。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -48,7 +48,7 @@ tags:
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "ycheck"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "mode", "type": "segment", "label": "模式", "default": "summary", "options": [{"value": "summary", "label": "摘要"}, {"value": "detail", "label": "明细"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "YAML", "default": "name: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b", "placeholder": "粘贴 YAML（映射/列表/标量），校验并统计结构"}], "compose": "{mode}\n{value}", "example": "summary\nname: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b", "submitLabel": "校验", "hint": "结构指标一次看清；明细模式列顶层键类型与数量。", "empty": "粘贴 YAML，再点击「校验」", "presets": [{"label": "默认", "values": {"mode": "summary", "value": "name: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b"}}, {"label": "明细", "values": {"mode": "detail", "value": "name: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b"}}, {"label": "含 null", "values": {"mode": "summary", "value": "a:\nb: null\nc: []"}}, {"label": "空内容", "values": {"mode": "summary", "value": ""}}], "key": "ycheck"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "mode", "type": "segment", "label": "模式", "default": "summary", "options": [{"value": "summary", "label": "摘要"}, {"value": "detail", "label": "明细"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "YAML", "default": "name: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b", "placeholder": "粘贴 YAML（映射/列表/标量），校验并统计结构"}], "compose": "{mode}\n{value}", "example": "summary\nname: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b", "submitLabel": "校验", "hint": "结构指标一次看清；明细模式列顶层键类型与数量；缩进异常会给出行号。", "empty": "粘贴 YAML，再点击「校验」", "presets": [{"label": "默认", "values": {"mode": "summary", "value": "name: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b"}}, {"label": "明细", "values": {"mode": "detail", "value": "name: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b"}}, {"label": "含 null", "values": {"mode": "summary", "value": "a:\nb: null\nc: []"}}, {"label": "空内容", "values": {"mode": "summary", "value": ""}}], "key": "ycheck"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

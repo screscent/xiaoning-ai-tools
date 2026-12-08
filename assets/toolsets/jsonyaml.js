@@ -3446,8 +3446,12 @@ function yamlCheck(s){
   const raw=String(s);let mode='summary',body=raw;
   const nl=raw.indexOf('\n');
   if(nl>0){const m=raw.slice(0,nl).trim().match(/^(summary|detail)$/i);if(m){mode=m[1].toLowerCase();body=raw.slice(nl+1);}}
-  if(!body.trim())return '粘贴 YAML（映射/列表/标量）';
-  let o;try{o=yamlParse(body)}catch(e){return '✗ 解析失败：'+e.message}
+  if(!body.trim())return '请输入 YAML（映射/列表/标量，支持 # 注释）';
+  const bad=yamlPreflight(body);
+  if(bad)return bad;
+  let o;
+  try{o=yamlParse(body)}catch(e){return '请输入有效 YAML：'+e.message}
+  if(o===null)return '请输入 YAML（至少一行有效内容）';
   let keys=0,lists=0,depth=0,nulls=0;
   const walk=(v,d)=>{
     depth=Math.max(depth,d);
