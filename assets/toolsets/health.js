@@ -2545,13 +2545,23 @@ function tdeeCalc(s){
 }
 
 function waterCalc(s){
-  const p=nums4(s);if(p.length<1||p.some(x=>!isFinite(x)))return '格式：体重kg,运动分钟（可选），如 70,30';
-  const [w,min=0]=p;
-  if(!(w>=20&&w<=250))return '参数无效：体重需在 20~250 kg';
-  if(!(min>=0&&min<=300))return '参数无效：运动分钟需在 0~300';
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const wRaw=parts[0]||'';
+  if(wRaw==='')return '请输入体重（20~250 kg），如 60';
+  const w=Number(wRaw);
+  if(!Number.isFinite(w)||w<20||w>250)return '请输入体重：20~250 kg';
+  const minRaw=(parts[1]||'').trim();
+  const min=minRaw===''?0:Number(minRaw);
+  if(!Number.isFinite(min)||min<0||min>300)return '请输入运动分钟：0~300';
   const ml=w*35+min*12;
-  return '建议饮水 '+ml.toFixed(0)+' ml/天（约 '+(ml/1000).toFixed(1)+' L）\n构成：体重 '+w+'kg × 35ml + 运动 '+min+'min × 12ml\n提示：高温、哺乳期需额外增加'
+  const lo=Math.round(ml*0.85), hi=Math.round(ml*1.15);
+  return w+' kg ｜ 运动 '+min+' 分钟\n'+
+    '建议饮水 '+ml.toFixed(0)+' ml/天（约 '+(ml/1000).toFixed(1)+' L）\n'+
+    '参考区间 '+lo+'~'+hi+' ml（±15%）｜约 '+Math.round(ml/250)+' 杯（250ml）\n'+
+    '构成：'+w+' kg × 35 ml + '+min+' 分钟 × 12 ml\n'+
+    '提示：高温、哺乳期需额外增加；分次小口喝';
 }
+
 // ===== 健康三补充（步数估算 / 心率储备 / 分时段饮水）=====
 function stepsCalc(s){
   const p=String(s).split(/[\s,，]+/).map(Number);
