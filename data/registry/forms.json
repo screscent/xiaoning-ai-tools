@@ -30290,6 +30290,75 @@
      }
     }
    ]
+  },
+  "color::invert": {
+   "toolset": "color",
+   "composeMode": "raw",
+   "viz": "swatches",
+   "fields": [
+    {
+     "id": "format",
+     "type": "segment",
+     "label": "输出档位",
+     "default": "detail",
+     "options": [
+      {
+       "value": "detail",
+       "label": "详情"
+      },
+      {
+       "value": "hex",
+       "label": "HEX"
+      },
+      {
+       "value": "css",
+       "label": "CSS"
+      }
+     ]
+    },
+    {
+     "id": "color",
+     "type": "text",
+     "label": "HEX 色值",
+     "default": "#165DFF",
+     "placeholder": "#RRGGBB 或 #RGB"
+    }
+   ],
+   "compose": "{format}\n{color}",
+   "example": "detail\n#165DFF",
+   "submitLabel": "生成",
+   "hint": "一键取反色，附 RGB 分量与 CSS 变量；档位可选。",
+   "empty": "输入颜色，再点击「生成」",
+   "presets": [
+    {
+     "label": "品牌蓝",
+     "values": {
+      "format": "detail",
+      "color": "#165DFF"
+     }
+    },
+    {
+     "label": "纯红",
+     "values": {
+      "format": "detail",
+      "color": "#ff0000"
+     }
+    },
+    {
+     "label": "中灰",
+     "values": {
+      "format": "detail",
+      "color": "#808080"
+     }
+    },
+    {
+     "label": "空内容",
+     "values": {
+      "format": "detail",
+      "color": ""
+     }
+    }
+   ]
   }
  }
 }

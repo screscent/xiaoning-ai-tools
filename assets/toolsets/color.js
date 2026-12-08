@@ -68,9 +68,13 @@ function cGrayscale(s){
   return '原色 '+x+'\n灰度值 '+v+'（'+pct+'%）\n灰度色 '+gx+'\n建议文字色 '+(white?'#ffffff':'#000000')+'（对比度 '+ratio.toFixed(2)+' : 1 · '+lvl+'）';
 }
 function cInvert(s){
-  const x=colHex6(s);if(!x)return '请输入 #RRGGBB';
-  const [r,g,b]=colRgb(x);
-  return '反色 '+colToHex(255-r,255-g,255-b)+'\nrgb('+(255-r)+', '+(255-g)+', '+(255-b)+')';
+  const str=String(s),m=str.match(/^(detail|hex|css)\r?\n/);let mode='detail',t=str;
+  if(m){mode=m[1];t=str.slice(m[0].length)}
+  const x=colHex6(t);if(!x)return '请输入 #RRGGBB 或 #RGB 颜色';
+  const [r,g,b]=colRgb(x),ir=255-r,ig=255-g,ib=255-b,ix=colToHex(ir,ig,ib);
+  if(mode==='hex')return ix;
+  if(mode==='css')return '--invert: '+ix+';';
+  return '原色 '+x+'\n反色 '+ix+'\nRGB '+ir+', '+ig+', '+ib;
 }
 function cBlend(s){
   const p=String(s).split(/[\s,]+/).filter(Boolean);
