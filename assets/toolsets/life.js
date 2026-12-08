@@ -4295,10 +4295,11 @@ function ovenTemp(s){
   return '请输入烤箱温度，如 180C 或 350F'
 }
 function choreSchedule(s){
-  const p=s.split(/[\s,，]+/);if(p.length<3)return '格式：2026-01-01,7,5（起始日,间隔天数,次数）';
+  const p=s.split(/[\s,，]+/);if(p.length<3)return '请输入起始日、间隔天数与次数，如 2026-01-01,7,5';
   const d=new Date(p[0]+'T00:00:00Z');const step=+p[1],n=Math.min(+p[2],20);
-  if(isNaN(d)||!step||!n)return '(参数无效)';
-  const out=[];for(let i=1;i<=n;i++){const x=new Date(d.getTime()+i*step*86400000);out.push(x.toISOString().slice(0,10)+'（周'+'日一二三四五六'[x.getUTCDay()]+'）')}
+  if(isNaN(d.getTime())||!step||!n)return '请输入有效日期（YYYY-MM-DD）、间隔天数（1–365）与次数（1–20）';
+  const out=['起始 '+p[0]+' ｜ 间隔 '+step+' 天 ｜ 共 '+n+' 次'];
+  for(let i=1;i<=n;i++){const x=new Date(d.getTime()+i*step*86400000);out.push(i+'. '+x.toISOString().slice(0,10)+'（周'+'日一二三四五六'[x.getUTCDay()]+'）')}
   return out.join('\n')
 }
 function volumeConv(s){
