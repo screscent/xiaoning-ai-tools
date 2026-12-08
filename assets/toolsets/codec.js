@@ -10,7 +10,14 @@ function hexD(s){
   const a=t.match(/.{1,2}/g)||[];
   return new TextDecoder().decode(new Uint8Array(a.map(h=>parseInt(h,16))));
 }
-function binE(s){return [...new TextEncoder().encode(s)].map(b=>b.toString(2).padStart(8,'0')).join(' ')}
+function binE(s){
+  const str=String(s), m=str.match(/^(space|plain)\r?\n/);
+  let mode='space', t=str;
+  if(m){mode=m[1];t=str.slice(m[0].length)}
+  if(!t.trim())return '请输入要编码的文本';
+  const b=[...new TextEncoder().encode(t)].map(x=>x.toString(2).padStart(8,'0'));
+  return mode==='plain'?b.join(''):b.join(' ');
+}
 function binD(s){const a=s.trim().split(/\s+/).filter(Boolean);return new TextDecoder().decode(new Uint8Array(a.map(b=>parseInt(b,2))))}
 function rot13(s){return s.replace(/[a-zA-Z]/g,c=>String.fromCharCode((c<='Z'?90:122)>=(c=c.charCodeAt(0)+13)?c:c-26))}
 function caesar(s){return s.replace(/[a-zA-Z]/g,c=>{const b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-b+3)%26+b)})}

@@ -27991,6 +27991,72 @@
           }
         }
       ]
+    },
+    "codec::bine": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "mode",
+          "type": "select",
+          "label": "输出格式",
+          "default": "space",
+          "options": [
+            {
+              "value": "space",
+              "label": "带空格"
+            },
+            {
+              "value": "plain",
+              "label": "连写"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "文本",
+          "default": "Hi",
+          "placeholder": "粘贴要编码的文本"
+        }
+      ],
+      "compose": "{mode}\n{value}",
+      "example": "space\nHi",
+      "submitLabel": "编码",
+      "hint": "文本转 8 位二进制；空格可选。",
+      "empty": "粘贴文本，再点击「编码」",
+      "presets": [
+        {
+          "label": "英文",
+          "values": {
+            "mode": "space",
+            "value": "Hi"
+          }
+        },
+        {
+          "label": "中文",
+          "values": {
+            "mode": "space",
+            "value": "小"
+          }
+        },
+        {
+          "label": "连写",
+          "values": {
+            "mode": "plain",
+            "value": "Hi"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "mode": "space",
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
