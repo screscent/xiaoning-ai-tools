@@ -28646,6 +28646,52 @@
           }
         }
       ]
+    },
+    "codec::qpd": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "QP 串",
+          "default": "=E5=B0=8F=E5=87=9D",
+          "placeholder": "粘贴 Quoted-Printable（可含软换行）"
+        }
+      ],
+      "compose": "{value}",
+      "example": "=E5=B0=8F=E5=87=9D",
+      "submitLabel": "解码",
+      "hint": "粘贴 Quoted-Printable；软换行自动拼接。",
+      "empty": "粘贴 QP 串，再点击「解码」",
+      "presets": [
+        {
+          "label": "中文",
+          "values": {
+            "value": "=E5=B0=8F=E5=87=9D"
+          }
+        },
+        {
+          "label": "等号空格",
+          "values": {
+            "value": "a=3Db=20c"
+          }
+        },
+        {
+          "label": "软换行",
+          "values": {
+            "value": "abc=\r\nDEF"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
