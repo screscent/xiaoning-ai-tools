@@ -6753,7 +6753,22 @@ function petFood(s){
     '依据：70×体重^0.75×活动系数，再按食品热量折算克数\n'+
     '注意：换粮请 7 天过渡；每周称重，按 ±10% 微调';
 }
-function emWater(s){const a=String(s).split(/[,\s]+/).map(Number);const p=a[0],d=a[1]==null?3:a[1];if(!(p>=1&&p<=20))return '参数无效：人数需在 1~20';if(!(d>=1&&d<=30))return '参数无效：天数需在 1~30';const drink=p*3*d,hyg=p*2*d;return `人数: ${p}\n天数: ${d}\n饮用: ${drink} L\n卫生: ${hyg} L\n合计: ${drink+hyg} L（约 ${Math.ceil((drink+hyg)/5)} 桶 5L）`}
+function emWater(s){
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const pRaw=parts[0]||'';
+  if(pRaw==='')return '请输入人数（1~20），如 3';
+  const p=Number(pRaw);
+  if(!Number.isInteger(p)||p<1||p>20)return '请输入整数人数：1~20';
+  const dRaw=(parts[1]||'').trim();
+  if(dRaw==='')return '请输入应急天数（1~30），如 3';
+  const d=Number(dRaw);
+  if(!Number.isInteger(d)||d<1||d>30)return '请输入整数天数：1~30';
+  const drink=p*3*d, hyg=p*2*d, total=drink+hyg;
+  return p+' 人 × '+d+' 天 ｜ 每人每天 5 L（饮 3 + 卫生 2）\n'+
+    '饮用 '+drink+' L｜卫生 '+hyg+' L\n'+
+    '合计 '+total+' L ≈ '+Math.ceil(total/5)+' 桶 5L ｜ '+Math.ceil(total*2)+' 瓶 500ml\n'+
+    '存放：阴凉避光，每 6 个月轮换；断水时优先保障饮用';
+}
 function fridgeCalc(s){const a=String(s).split(/[,\s]+/).map(Number);const L=a[0],W=a[1],H=a[2];if(![L,W,H].every(v=>v>=10&&v<=200))return '参数无效：长宽高需在 10~200 cm';const liter=(L*W*H)/1000;const use=liter*0.8;return `内胆: ${L}×${W}×${H} cm\n容积: ${liter.toFixed(0)} L\n可用: ${use.toFixed(0)} L（80%）\n收纳份数: 约 ${Math.round(use/10)} 份`}
 function brewCalc(s){const a=String(s).split(/[,\s]+/).map(Number);const g=a[0],r=a[1]==null?15:a[1];if(!(g>=5&&g<=60))return '参数无效：粉量需在 5~60 g';if(!(r>=8&&r<=20))return '参数无效：粉水比需在 8~20';return `咖啡粉: ${g} g\n粉水比: 1:${r}\n注水: ${Math.round(g*r)} ml\n水温: 92℃\n总时长: 2:30（闷蒸 30s + 分段注水）`}
 
