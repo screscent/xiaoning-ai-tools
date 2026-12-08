@@ -29204,6 +29204,102 @@
           }
         }
       ]
+    },
+    "color::hsl2hex": {
+      "toolset": "color",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "format",
+          "type": "segment",
+          "label": "输出格式",
+          "default": "hex",
+          "options": [
+            {
+              "value": "hex",
+              "label": "HEX"
+            },
+            {
+              "value": "short",
+              "label": "缩写"
+            },
+            {
+              "value": "rgb",
+              "label": "RGB"
+            }
+          ]
+        },
+        {
+          "id": "h",
+          "type": "stepper",
+          "label": "H 色相",
+          "default": "0",
+          "min": 0,
+          "max": 359,
+          "step": 1
+        },
+        {
+          "id": "s",
+          "type": "stepper",
+          "label": "S 饱和度",
+          "default": "100",
+          "min": 0,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "id": "l",
+          "type": "stepper",
+          "label": "L 明度",
+          "default": "50",
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      ],
+      "compose": "{format}\n{h},{s},{l}",
+      "example": "hex\n0,100,50",
+      "submitLabel": "转换",
+      "hint": "HSL 转 HEX；输出格式可选。",
+      "empty": "调整 H/S/L，再点击「转换」",
+      "presets": [
+        {
+          "label": "纯红",
+          "values": {
+            "format": "hex",
+            "h": "0",
+            "s": "100",
+            "l": "50"
+          }
+        },
+        {
+          "label": "深蓝",
+          "values": {
+            "format": "hex",
+            "h": "210",
+            "s": "40",
+            "l": "17"
+          }
+        },
+        {
+          "label": "纯白",
+          "values": {
+            "format": "hex",
+            "h": "0",
+            "s": "0",
+            "l": "100"
+          }
+        },
+        {
+          "label": "纯黑",
+          "values": {
+            "format": "short",
+            "h": "0",
+            "s": "0",
+            "l": "0"
+          }
+        }
+      ]
     }
   }
 }
