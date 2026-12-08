@@ -6247,19 +6247,59 @@ function dateFmt(s){
   }
   return '失败：未找到「'+raw+'」，可试 ISO / 时间戳 / 占位符 / 周数';
 }
-const NAMING_REF={
- camel:{n:'camelCase（小驼峰）',a:['驼峰'],t:'规则：首词小写，后续词首字母大写，无分隔符\n示例：userName / orderItemId\n场景：JS 变量、函数、JSON 字段。'},
- pascal:{n:'PascalCase（大驼峰）',a:['pascal'],t:'规则：每个词首字母大写，无分隔符\n示例：UserProfile / HttpClient\n场景：类名、React 组件、类型名。'},
- snake:{n:'snake_case（下划线）',a:['下划线'],t:'规则：全小写，单词间下划线\n示例：user_name / created_at\n场景：Python 变量、数据库字段。'},
- kebab:{n:'kebab-case（短横线）',a:['短横线','dash'],t:'规则：全小写，单词间连字符\n示例：user-profile / nav-bar\n场景：CSS 类、URL 路径、文件名。'},
- constant:{n:'CONSTANT_CASE（常量）',a:['常量'],t:'规则：全大写，单词间下划线\n示例：MAX_RETRY_COUNT / API_BASE_URL\n场景：常量、环境变量。'},
- file:{n:'文件命名',a:['文件名'],t:'组件：PascalCase（UserCard.vue）\n工具：kebab-case（date-utils.js）\n测试：同名 + .test / .spec\n说明：同一项目内保持统一即可。'},
- dbtable:{n:'数据库表/列',a:['表名','字段'],t:'表：小写下划线复数（user_orders）\n列：小写下划线（created_at）\n主键：id；外键：user_id\n说明：避免保留字与大小写混用。'},
- css:{n:'CSS 类命名',a:['css','class'],t:'块：.card\n元素：.card__title\n修饰：.card--active\n说明：BEM 可读性强；工具类（flex/mt-4）另建体系。'},
- json:{n:'JSON 字段',a:['json'],t:'统一 camelCase 或 snake_case，全站一致\n布尔字段用 is/has 前缀（isActive）\n时间字段用 xxxAt（createdAt）'},
- env:{n:'环境变量',a:['env'],t:'全大写 + 下划线（DATABASE_URL）\n按域加前缀（APP_PORT / DB_HOST）\n敏感值不进仓库，用 .env.example 说明。'}
-};
-function namingRef(s){return xnRef(NAMING_REF,s,'命名约定速查')}
+const NAMING_REF=[
+ ['camel','camelCase（小驼峰）','首词小写，后续词首字母大写','userName / orderItemId','JS 变量、函数、JSON 字段','大小写','单词间无分隔符',['驼峰']],
+ ['pascal','PascalCase（大驼峰）','每个词首字母大写','UserProfile / HttpClient','类名、React 组件、类型名','大小写','缩写按整体处理，如 HTTPClient',['pascal']],
+ ['snake','snake_case（下划线）','全小写，单词间下划线','user_name / created_at','Python 变量、数据库字段','大小写','Python 生态最常用',['下划线']],
+ ['kebab','kebab-case（短横线）','全小写，单词间连字符','user-profile / nav-bar','CSS 类、URL 路径、文件名','大小写','对 URL 与文件名友好',['短横线','dash']],
+ ['constant','CONSTANT_CASE（常量）','全大写，单词间下划线','MAX_RETRY_COUNT / API_BASE_URL','常量、环境变量','大小写','值不频繁变化的才用常量',['常量']],
+ ['file','文件命名','组件 Pascal / 工具 kebab / 测试同名','UserCard.vue / date-utils.js','源文件','文件','同一项目保持统一',['文件名']],
+ ['test','测试文件命名','与源文件同名 + .test / .spec','date-utils.test.js','单元测试','文件','与源文件同目录便于查找',['测试']],
+ ['dbtable','数据库表/列','表小写下划线复数；列小写下划线','user_orders / created_at / user_id','表与字段','数据库','避免保留字与大小写混用',['表名','字段']],
+ ['css','CSS 类命名','BEM：块 / 元素 / 修饰','.card / .card__title / .card--active','CSS 类名','CSS','工具类另建体系',['css','class']],
+ ['json','JSON 字段','统一 camelCase 或 snake_case','createdAt / isActive','接口字段','配置','全站一致最重要',['json']],
+ ['env','环境变量','全大写 + 下划线 + 域前缀','DATABASE_URL / APP_PORT','部署配置','配置','敏感值用 .env，不提交仓库',['env']],
+ ['bool','布尔命名','is / has / can 前缀','isActive / hasPermission / canEdit','变量与字段','代码','避免 status 这类模糊名',['布尔']],
+ ['private','私有成员','下划线或 # 前缀','_cache / #token','类内部','代码','Python 用 _，JS 用 #',['私有']]
+];
+const NAMING_CAT_ORDER=['大小写','文件','数据库','CSS','配置','代码'];
+function namingDetail([key,name,rule,example,scene,cat,tip]){
+  return [name+' — '+rule,'分类：'+cat,'规则：'+rule,'示例：'+example,'场景：'+scene,'提示：'+tip].join('\n');
+}
+function namingRef(s){
+  const raw=String(s).trim();
+  if(!raw)return '请输入关键词（如 驼峰 / 下划线 / 常量 / 环境变量）';
+  const toks=raw.toLowerCase().split(/[\s,，、/]+/).filter(t=>t&&t!=='naming'&&t!=='命名');
+  if(!toks.length)return '请输入关键词（如 驼峰 / 下划线 / 常量 / 环境变量）';
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const has=(hay,t)=>/^[a-z0-9._-]+$/.test(t)
+    ?new RegExp('(^|[^a-z0-9])'+esc(t)+'([^a-z0-9]|$)').test(hay)
+    :hay.includes(t);
+  const q=raw.toLowerCase();
+  const exact=NAMING_REF.find(([key,name,,, , , ,aliases])=>key===q||name.toLowerCase()===q||(aliases||[]).some(x=>x.toLowerCase()===q));
+  if(exact)return namingDetail(exact);
+  if(toks.length===1){
+    const one=NAMING_REF.find(([key,name,,, , , ,aliases])=>key===toks[0]||name.toLowerCase()===toks[0]||(aliases||[]).some(x=>x.toLowerCase()===toks[0]));
+    if(one)return namingDetail(one);
+  }
+  let hit=NAMING_REF.filter(([key,name,rule,example,scene,cat,tip,aliases])=>{
+    const hay=[key,name,rule,scene,cat,tip].concat(aliases||[]).join(' ').toLowerCase();
+    return toks.every(t=>t.length>=2&&has(hay,t));
+  });
+  if(!hit.length){
+    hit=NAMING_REF.filter(([key,name,rule,example])=>toks.every(t=>t.length>=2&&example.toLowerCase().includes(t)));
+  }
+  if(hit.length===1)return namingDetail(hit[0]);
+  if(hit.length>1){
+    const groups=[];
+    for(const cat of NAMING_CAT_ORDER){
+      const rows=hit.filter(x=>x[5]===cat);
+      if(rows.length)groups.push('['+cat+']\n'+rows.map(([key,name,rule,example])=>name+'：'+example+'\n '+rule).join('\n'));
+    }
+    return '匹配 '+hit.length+' 条：\n'+groups.join('\n');
+  }
+  return '失败：未找到「'+raw+'」，可试 驼峰 / 下划线 / 常量 / 环境变量';
+}
 const GITIGNORE_REF={
  node:{n:'Node.js / 前端',a:['npm','前端'],t:'node_modules/\ndist/\nbuild/\n.cache/\n*.log\n.env\n.env.*\n!.env.example\ncoverage/'},
  python:{n:'Python',a:['py'],t:'__pycache__/\n*.py[cod]\n.venv/\nvenv/\n.pytest_cache/\n.mypy_cache/\n*.egg-info/\n.env'},

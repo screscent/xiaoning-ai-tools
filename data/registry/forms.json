@@ -31639,6 +31639,50 @@
      }
     }
    ]
+  },
+  "devref::naming": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "关键词",
+     "default": "驼峰",
+     "placeholder": "如 驼峰 / 下划线 / 常量 / 环境变量"
+    }
+   ],
+   "compose": "{query}",
+   "example": "驼峰",
+   "submitLabel": "查询",
+   "hint": "关键词大小写无关，可带 naming 前缀；输出规则、示例、场景与注意点。",
+   "empty": "输入关键词（如 驼峰 / 下划线 / 常量），点击「查询」查看约定",
+   "presets": [
+    {
+     "label": "驼峰",
+     "values": {
+      "query": "驼峰"
+     }
+    },
+    {
+     "label": "下划线",
+     "values": {
+      "query": "下划线"
+     }
+    },
+    {
+     "label": "常量",
+     "values": {
+      "query": "常量"
+     }
+    },
+    {
+     "label": "未命中",
+     "values": {
+      "query": "xyz"
+     }
+    }
+   ]
   }
  }
 }
