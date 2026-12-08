@@ -26649,6 +26649,52 @@
           }
         }
       ]
+    },
+    "jsonyaml::stats": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "JSON",
+          "default": "{\"a\":{\"b\":[1,2]},\"c\":\"x\"}",
+          "placeholder": "粘贴 JSON，统计键数/数组/深度/字节"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\"a\":{\"b\":[1,2]},\"c\":\"x\"}",
+      "submitLabel": "统计",
+      "hint": "键数、数组、深度一次看清；含原文字节。",
+      "empty": "粘贴 JSON，再点击「统计」",
+      "presets": [
+        {
+          "label": "默认",
+          "values": {
+            "value": "{\"a\":{\"b\":[1,2]},\"c\":\"x\"}"
+          }
+        },
+        {
+          "label": "大数组",
+          "values": {
+            "value": "[1,2,3,4,5]"
+          }
+        },
+        {
+          "label": "深层嵌套",
+          "values": {
+            "value": "{\"a\":{\"b\":{\"c\":{\"d\":1}}}}"
+          }
+        },
+        {
+          "label": "坏 JSON",
+          "values": {
+            "value": "{bad}"
+          }
+        }
+      ]
     }
   }
 }
