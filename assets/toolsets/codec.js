@@ -27,7 +27,17 @@ function binD(s){
   const a=t.match(/.{8}/g)||[];
   return new TextDecoder().decode(new Uint8Array(a.map(b=>parseInt(b,2))));
 }
-function rot13(s){return s.replace(/[a-zA-Z]/g,c=>String.fromCharCode((c<='Z'?90:122)>=(c=c.charCodeAt(0)+13)?c:c-26))}
+function rot13(s){
+  const str=String(s), m=str.match(/^(r13|r5|r18)\r?\n/);
+  let mode='r13', t=str;
+  if(m){mode=m[1];t=str.slice(m[0].length)}
+  if(!t.trim())return '请输入要位移的文本';
+  const letters=v=>v.replace(/[a-zA-Z]/g,c=>String.fromCharCode((c<='Z'?90:122)>=(c=c.charCodeAt(0)+13)?c:c-26));
+  const digits=v=>v.replace(/[0-9]/g,c=>String.fromCharCode((c.charCodeAt(0)-48+5)%10+48));
+  if(mode==='r5')return digits(t);
+  if(mode==='r18')return digits(letters(t));
+  return letters(t);
+}
 function caesar(s){return s.replace(/[a-zA-Z]/g,c=>{const b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-b+3)%26+b)})}
 const MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
 function morseE(s){return s.toUpperCase().split('').map(c=>c===' '?'/':(MORSE[c]||'')).filter(Boolean).join(' ')}

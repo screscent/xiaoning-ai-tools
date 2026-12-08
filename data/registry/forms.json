@@ -28103,6 +28103,76 @@
           }
         }
       ]
+    },
+    "codec::rot13": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "mode",
+          "type": "select",
+          "label": "位移模式",
+          "default": "r13",
+          "options": [
+            {
+              "value": "r13",
+              "label": "ROT13（字母）"
+            },
+            {
+              "value": "r5",
+              "label": "ROT5（数字）"
+            },
+            {
+              "value": "r18",
+              "label": "ROT18（字母+数字）"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "文本",
+          "default": "Hello",
+          "placeholder": "粘贴要位移的文本"
+        }
+      ],
+      "compose": "{mode}\n{value}",
+      "example": "r13\nHello",
+      "submitLabel": "位移",
+      "hint": "字母数字位移；13/5/18 可选。",
+      "empty": "粘贴文本，再点击「位移」",
+      "presets": [
+        {
+          "label": "ROT13 英文",
+          "values": {
+            "mode": "r13",
+            "value": "Hello"
+          }
+        },
+        {
+          "label": "ROT5 数字",
+          "values": {
+            "mode": "r5",
+            "value": "135"
+          }
+        },
+        {
+          "label": "ROT18 混合",
+          "values": {
+            "mode": "r18",
+            "value": "A1"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "mode": "r13",
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
