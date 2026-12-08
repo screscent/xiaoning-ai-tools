@@ -31463,6 +31463,50 @@
      }
     }
    ]
+  },
+  "devref::ssh": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "关键词",
+     "default": "生成密钥",
+     "placeholder": "如 生成密钥 / 端口转发 / 跳板机"
+    }
+   ],
+   "compose": "{query}",
+   "example": "生成密钥",
+   "submitLabel": "查询",
+   "hint": "关键词大小写无关，可带 ssh 前缀；输出分类、命令与常用参数注意点。",
+   "empty": "输入关键词（如 生成密钥 / 端口转发），点击「查询」查看命令",
+   "presets": [
+    {
+     "label": "生成密钥",
+     "values": {
+      "query": "生成密钥"
+     }
+    },
+    {
+     "label": "端口转发",
+     "values": {
+      "query": "端口转发"
+     }
+    },
+    {
+     "label": "跳板机",
+     "values": {
+      "query": "跳板机"
+     }
+    },
+    {
+     "label": "未命中",
+     "values": {
+      "query": "xyz"
+     }
+    }
+   ]
   }
  }
 }

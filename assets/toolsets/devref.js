@@ -3476,20 +3476,60 @@ function sqlRef(s){
   return '失败：未找到「'+raw+'」，可试 SELECT / JOIN / 索引 / 事务';
 }
 const SSH_REF=[
- ['生成密钥','ssh-keygen -t ed25519 -C "you@example.com"'],
- ['拷贝公钥','ssh-copy-id -i ~/.ssh/id_ed25519.pub user@host'],
- ['免密登录','ssh -i ~/.ssh/id_ed25519 user@host'],
- ['端口转发','ssh -L 8080:localhost:80 user@host'],
- ['跳板机','ssh -J jump@bastion user@target'],
- ['配置别名','~/.ssh/config: Host alias / HostName / User / IdentityFile'],
- ['清理指纹','ssh-keygen -R host  # 主机指纹变更后清理 known_hosts']
+ ['生成密钥','ssh-keygen -t ed25519 -C "you@example.com"','生成 Ed25519 密钥对','密钥','私钥在 ~/.ssh/id_ed25519，勿外传'],
+ ['拷贝公钥','ssh-copy-id -i ~/.ssh/id_ed25519.pub user@host','把公钥装到服务器','密钥','等价于追加到远端 authorized_keys'],
+ ['清理指纹','ssh-keygen -R host','主机指纹变更后清理','密钥','删除 known_hosts 对应条目'],
+ ['免密登录','ssh -i ~/.ssh/id_ed25519 user@host','指定私钥登录','登录','私钥权限需 600'],
+ ['跳板机','ssh -J jump@bastion user@target','经跳板机连接目标','登录','-J 可串联多级跳板'],
+ ['远程命令','ssh user@host "df -h"','登录并执行单条命令','登录','加 -t 分配伪终端'],
+ ['端口转发','ssh -L 8080:localhost:80 user@host','本地端口转发到远端','转发','访问本机 8080 → 远端 80'],
+ ['远程转发','ssh -R 9000:localhost:3000 user@host','远端端口转发到本地','转发','常用于内网穿透'],
+ ['动态代理','ssh -D 1080 user@host','SOCKS5 动态代理','转发','浏览器配 socks5://127.0.0.1:1080'],
+ ['复制文件','scp file user@host:/path/','本地上传文件','传输','递归加 -r；端口用 -P'],
+ ['同步目录','rsync -avz ./dir/ user@host:/path/','增量同步目录','传输','末尾斜杠表示目录内容'],
+ ['配置别名','Host alias / HostName / User / IdentityFile','ssh config 别名','配置','写入 ~/.ssh/config'],
+ ['调试连接','ssh -vvv user@host','输出详细握手日志','调试','看密钥/算法协商问题'],
+ ['保持连接','ServerAliveInterval 60','客户端保活','配置','写入 ~/.ssh/config']
 ];
+const SSH_CAT_ORDER=['密钥','登录','转发','传输','配置','调试'];
+function sshDetail([k,c,d,cat,tip]){
+  return [k+' — '+d,'分类：'+cat,'命令：'+c,'说明：'+d,'提示：'+tip].join('\n');
+}
 function sshRef(s){
-  const t=String(s).trim();
-  if(!t)return SSH_REF.map(x=>x[0]+' → '+x[1]).join('\n');
-  const hit=SSH_REF.filter(([k,c])=>k.includes(t)||c.includes(t));
-  return hit.length?hit.map(x=>x[0]+' → '+x[1]).join('\n'):
-    '未找到「'+t+'」，可试：'+SSH_REF.map(x=>x[0]).join(' / ');
+  const raw=String(s).trim();
+  if(!raw)return '请输入关键词（如 生成密钥 / 端口转发 / 跳板机）';
+  const toks=raw.toLowerCase().split(/[\s,，、/]+/).filter(t=>t&&t!=='ssh');
+  if(!toks.length)return '请输入关键词（如 生成密钥 / 端口转发 / 跳板机）';
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const has=(hay,t)=>/^[a-z0-9._-]+$/.test(t)
+    ?new RegExp('(^|[^a-z0-9])'+esc(t)+'([^a-z0-9]|$)').test(hay)
+    :hay.includes(t);
+  const exact=SSH_REF.find(x=>x[0].toLowerCase()===raw.toLowerCase());
+  if(exact)return sshDetail(exact);
+  if(toks.length===1){
+    const one=SSH_REF.find(x=>x[0].toLowerCase()===toks[0]);
+    if(one)return sshDetail(one);
+  }
+  let hit=SSH_REF.filter(([k,c,d,cat,tip])=>{
+    const hay=[k,d,cat,tip].join(' ').toLowerCase();
+    return toks.every(t=>t.length>=2&&has(hay,t));
+  });
+  if(!hit.length){
+    hit=SSH_REF.filter(([k,c])=>{
+      const hay=[k,c].join(' ').toLowerCase();
+      return toks.every(t=>t.length>=2&&has(hay,t));
+    });
+  }
+  if(hit.length===1)return sshDetail(hit[0]);
+  if(hit.length>1){
+    const groups=[];
+    for(const cat of SSH_CAT_ORDER){
+      const rows=hit.filter(x=>x[3]===cat);
+      if(rows.length)groups.push('['+cat+']\n'+rows.map(([k,c,d])=>k+'：'+c+'\n '+d).join('\n'));
+    }
+    return '匹配 '+hit.length+' 条：\n'+groups.join('\n');
+  }
+  return '失败：未找到「'+raw+'」，可试 生成密钥 / 端口转发 / 跳板机';
 }
 const CURL_REF=[
  ['GET','curl -sS https://api.example.com/users'],
