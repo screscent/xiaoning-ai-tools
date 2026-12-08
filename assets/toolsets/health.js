@@ -2588,16 +2588,27 @@ function stepsCalc(s){
     '提示：按步行估算，速度与地形会影响实际消耗';
 }
 function hrReserve(s){
-  const p=String(s).split(/[\s,，]+/).map(Number);
-  if(p.length<2||p.some(x=>!isFinite(x)))return '格式：年龄,静息心率[,最大心率]，如 30,60';
-  const [age,rest,maxHR]=p;
-  const max=maxHR&&maxHR>0?maxHR:(220-age);
-  if(!(rest>0)||rest>=max)return '参数无效：静息心率需小于最大心率（'+max+'）';
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const ageRaw=parts[0]||'', restRaw=parts[1]||'', maxRaw=parts[2]||'';
+  if(ageRaw===''||restRaw==='')return '请输入年龄与静息心率（最大心率可选），如 30,60';
+  const age=Number(ageRaw), rest=Number(restRaw);
+  if(!Number.isFinite(age)||!Number.isFinite(rest))return '请输入数字：年龄,静息心率,最大心率';
+  if(age<10||age>99)return '请输入年龄：10~99 岁';
+  if(rest<30||rest>120)return '请输入静息心率：30~120 bpm';
+  let max=220-age, source='估算 220-'+age;
+  if(maxRaw!==''){
+    const m=Number(maxRaw);
+    if(!Number.isFinite(m))return '请输入数字：年龄,静息心率,最大心率';
+    if(m<100||m>230)return '请输入最大心率：100~230 bpm';
+    max=m; source='自定义';
+  }
+  if(rest>=max)return '请输入有效心率：静息心率需小于最大心率（'+max+'）';
   const res=max-rest;
   const zone=(lo,hi)=>Math.round(rest+res*lo)+'~'+Math.round(rest+res*hi);
-  return '最大心率 '+max+'｜静息 '+rest+'｜储备 '+res+'\n'+
+  return '最大心率 '+max+'（'+source+'）｜静息 '+rest+' ｜储备 '+res+'\n'+
     '50-60% 热身 '+zone(0.5,0.6)+'\n60-70% 燃脂 '+zone(0.6,0.7)+
     '\n70-80% 有氧 '+zone(0.7,0.8)+'\n80-90% 无氧 '+zone(0.8,0.9)+'\n90-100% 极限 '+zone(0.9,1)+
+    '\n建议：日常有氧取 60-80% 区间（'+zone(0.6,0.8)+' bpm）'+
     '\n提示：Karvonen 公式，服用影响心率药物者请遵医嘱';
 }
 function waterPlan(s){
