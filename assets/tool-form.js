@@ -31,6 +31,12 @@
     var run = $("formRun"), reset = $("formReset"), copy = $("formCopy");
     var msg = $("formMsg"), card = $("resultCard"), state = $("resultState"), preview = $("composePreview");
     if (!root || !run || !card) return;
+    if (cfg.viz === "swatches" && preview && preview.parentNode) {
+      var vizBox = document.createElement("div");
+      vizBox.className = "cf-swatches";
+      vizBox.id = "vizSwatches";
+      preview.parentNode.insertBefore(vizBox, preview.nextSibling);
+    }
     var gen = window.TOOLSET_GEN || {};
     var inputs = {};
     var syncers = {};
@@ -43,9 +49,26 @@
       cfg.fields.forEach(function (f) { o[f.id] = inputs[f.id] ? inputs[f.id].value : f.default; });
       return o;
     }
+    function swatchesFrom(text) {
+      var seen = {}, out = [];
+      (String(text).match(/#[0-9a-fA-F]{3,8}\b/g) || []).forEach(function (c) {
+        var k = c.toLowerCase();
+        if (!seen[k] && out.length < 8) { seen[k] = 1; out.push(c); }
+      });
+      return out;
+    }
+    function renderSwatches(text) {
+      if (cfg.viz !== "swatches") return;
+      var box = $("vizSwatches");
+      if (!box) return;
+      box.innerHTML = swatchesFrom(text).map(function (c) {
+        return '<span class="cf-swatch" title="' + c + '" style="background:' + c + '"></span>';
+      }).join("");
+    }
     function updatePreview() {
       var v = compose(cfg.compose, values(), cfg.composeMode === "raw");
       if (preview) preview.textContent = v || "…";
+      renderSwatches(v);
       var raw = $("in");
       if (raw && !raw.dataset.userEdited) raw.value = v;
     }
@@ -94,6 +117,7 @@
       card.innerHTML = '<p class="result-primary">' + esc(head) + "</p>" +
         (rest ? '<p class="result-details">' + esc(rest).replace(/\n/g, "<br>") + "</p>" : "");
       card.dataset.raw = raw;
+      renderSwatches(raw);
       if (state) state.textContent = "已完成";
       var out = $("out"); if (out) out.textContent = raw;
     }

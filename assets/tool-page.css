@@ -174,3 +174,8 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
   .result-primary{font-size:18px}
   .advanced-input textarea{width:calc(100% - 32px)}
 }
+
+/* 可视化：色卡条（opt-in via schema.viz="swatches"） */
+.cf-swatches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.cf-swatch { width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(0,0,0,.08); display: inline-block; }
+@media (max-width: 640px) { .cf-swatch { width: 40px; height: 40px; } }

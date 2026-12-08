@@ -30075,6 +30075,75 @@
           }
         }
       ]
+    },
+    "color::complement": {
+      "toolset": "color",
+      "composeMode": "raw",
+      "viz": "swatches",
+      "fields": [
+        {
+          "id": "format",
+          "type": "segment",
+          "label": "输出档位",
+          "default": "detail",
+          "options": [
+            {
+              "value": "detail",
+              "label": "详情"
+            },
+            {
+              "value": "comp",
+              "label": "补色"
+            },
+            {
+              "value": "triad",
+              "label": "三元色"
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "type": "text",
+          "label": "HEX 色值",
+          "default": "#165DFF",
+          "placeholder": "#RRGGBB 或 #RGB"
+        }
+      ],
+      "compose": "{format}\n{color}",
+      "example": "detail\n#165DFF",
+      "submitLabel": "生成",
+      "hint": "从主色生成补色与三元色；档位可选。",
+      "empty": "输入颜色，再点击「生成」",
+      "presets": [
+        {
+          "label": "品牌蓝",
+          "values": {
+            "format": "detail",
+            "color": "#165DFF"
+          }
+        },
+        {
+          "label": "红",
+          "values": {
+            "format": "detail",
+            "color": "#ff0000"
+          }
+        },
+        {
+          "label": "灰",
+          "values": {
+            "format": "comp",
+            "color": "#808080"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "format": "detail",
+            "color": ""
+          }
+        }
+      ]
     }
   }
 }

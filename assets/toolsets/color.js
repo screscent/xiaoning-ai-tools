@@ -42,10 +42,17 @@ function cMix(s){
   return hex;
 }
 function cComplement(s){
-  const x=colHex6(s);if(!x)return '请输入 #RRGGBB';
-  const [h,s2,l]=hexHsl(x);
+  const str=String(s),m=str.match(/^(detail|comp|triad)\r?\n/);let mode='detail',t=str;
+  if(m){mode=m[1];t=str.slice(m[0].length)}
+  let hx=t.trim().replace(/^#/,'').toLowerCase();
+  const bad='请输入 #RRGGBB 或 #RGB 颜色';
+  if(!/^([0-9a-f]{3}|[0-9a-f]{6})$/.test(hx))return bad;
+  if(hx.length===3)hx=hx.split('').map(x=>x+x).join('');
+  const x='#'+hx,[h,s2,l]=hexHsl(x);
   const rot=d=>hslHex((h+d)%360,s2,l);
-  return '原色 '+x+'\n补色（+180°） '+rot(180)+'\n三元色（±120°） '+rot(120)+' / '+rot(240);
+  if(mode==='comp')return '补色 '+rot(180);
+  if(mode==='triad')return '三元色 '+rot(120)+'\n三元色 '+rot(240);
+  return '原色 '+x+'\n补色 '+rot(180)+'\n三元色 '+rot(120)+'\n三元色 '+rot(240);
 }
 function cGrayscale(s){
   const x=colHex6(s);if(!x)return '请输入 #RRGGBB';
