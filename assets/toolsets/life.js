@@ -4379,12 +4379,14 @@ function caffeine(s){
   return '摄入 '+mg+' mg｜经过 '+h+' 小时\n剩余约 '+left.toFixed(1)+' mg（半衰期 5 小时）\n降至 50 mg 约需 '+safeH.toFixed(1)+' 小时\n提示：个体差异大，仅作参考';
 }
 function powerBill(s){
-  const p=String(s).trim().split(/[\s,，]+/).map(Number);
-  if(p.length<3||p.some(x=>isNaN(x)))return '格式：功率W 每日小时 电价 元/度 [天数]，如 1000 5 0.6 30';
+  const raw=String(s).trim();
+  const toks=(raw.includes(',')||raw.includes('，'))?raw.split(/[,，]/).map(x=>x.trim()):raw.split(/\s+/);
+  if(toks.length<3||toks.some(x=>x===''||isNaN(Number(x))))return '请输入功率、每日小时、电价与天数，如 1000 5 0.6 30';
+  const p=toks.map(Number);
   const w=p[0],hd=p[1],price=p[2],days=p.length>3?p[3]:30;
-  if(w<=0||hd<=0||hd>24||price<=0||days<=0)return '参数无效：功率/小时/电价/天数需为正（小时 ≤24）';
-  const kwh=w*hd*days/1000;
-  return '功率 '+w+' W｜每天 '+hd+' 小时｜'+days+' 天\n耗电 '+kwh.toFixed(2)+' 度（kWh）\n电费约 '+(kwh*price).toFixed(2)+' 元（'+price+' 元/度）';
+  if(w<=0||hd<=0||hd>24||price<=0||days<=0)return '请输入有效参数：功率/小时/电价/天数需为正（小时 ≤24）';
+  const kwh=w*hd*days/1000, fee=kwh*price;
+  return '功率 '+w+' W ｜ 每天 '+hd+' 小时 ｜ '+days+' 天\n耗电 '+kwh.toFixed(2)+' 度（kWh）\n电费约 '+fee.toFixed(2)+' 元（'+price+' 元/度）\n日均 '+(fee/days).toFixed(2)+' 元 ｜ 每小时 '+(w*price/1000).toFixed(2)+' 元';
 }
 function alcohol(s){
   const p=String(s).trim().split(/[\s,，]+/).map(Number);
