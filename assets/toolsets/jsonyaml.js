@@ -6627,11 +6627,14 @@ function jsonToTable(s){
   return '| '+cols.join(' | ')+' |\n| '+cols.map(()=>sep).join(' | ')+' |\n'+o.map(r=>'| '+cols.map(k=>cell(r[k])).join(' | ')+' |').join('\n');
 }
 function jsonPtrSet(s){
-  const i=String(s).indexOf('\n');if(i<0)return '首行写 set,/路径,值 或 remove,/路径，其后 JSON';
-  const cfg=String(s).slice(0,i).split(',').map(x=>x.trim());
+  const str=String(s);
+  if(!str.trim())return '请输入操作、路径与 JSON';
+  const i=str.indexOf('\n');if(i<0)return '首行写 set,/路径,值 或 remove,/路径，其后 JSON';
+  const cfg=str.slice(0,i).split(',').map(x=>x.trim());
   const op=(cfg[0]||'').toLowerCase(),ptr=cfg[1]||'',val=cfg.slice(2).join(',');
+  if(!ptr)return '请输入路径（以 / 开头）';
   if(!ptr.startsWith('/'))return '路径需以 / 开头';
-  let doc;try{doc=JSON.parse(String(s).slice(i+1))}catch(e){return 'JSON 解析失败：'+e.message}
+  let doc;try{doc=JSON.parse(str.slice(i+1))}catch(e){return 'JSON 解析失败：'+e.message}
   const segs=ptr.split('/').slice(1).map(p=>p.replace(/~1/g,'/').replace(/~0/g,'~'));
   const last=segs.pop();let cur=doc;
   for(const seg of segs){if(cur==null)return '路径不存在：'+ptr;cur=Array.isArray(cur)?cur[+seg]:cur[seg];}

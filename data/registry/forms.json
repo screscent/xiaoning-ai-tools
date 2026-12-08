@@ -27394,6 +27394,98 @@
           }
         }
       ]
+    },
+    "jsonyaml::ptrset": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "op",
+          "type": "select",
+          "label": "操作",
+          "default": "set",
+          "options": [
+            {
+              "value": "set",
+              "label": "设置"
+            },
+            {
+              "value": "remove",
+              "label": "删除"
+            }
+          ]
+        },
+        {
+          "id": "path",
+          "type": "text",
+          "label": "路径",
+          "default": "/user/age",
+          "placeholder": "JSON Pointer，如 /user/age"
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "label": "值",
+          "default": "4",
+          "placeholder": "可填 JSON 字面量，如 4 或 {\"a\":1}",
+          "requiredWhen": {
+            "field": "op",
+            "value": "set"
+          }
+        },
+        {
+          "id": "json",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "JSON 文本",
+          "default": "{\n  \"user\": { \"name\": \"小凝\", \"age\": 3 },\n  \"tags\": [\"ai\", \"tool\"]\n}",
+          "placeholder": "粘贴 JSON"
+        }
+      ],
+      "compose": "{op},{path},{value}\n{json}",
+      "example": "set,/user/age,4\n{\n  \"user\": { \"name\": \"小凝\", \"age\": 3 },\n  \"tags\": [\"ai\", \"tool\"]\n}",
+      "submitLabel": "执行",
+      "hint": "按 JSON Pointer 改单个字段；设置或删除。",
+      "empty": "选择操作并填写路径与 JSON，再点击「执行」",
+      "presets": [
+        {
+          "label": "设置标量",
+          "values": {
+            "op": "set",
+            "path": "/user/age",
+            "value": "4",
+            "json": "{\n  \"user\": { \"name\": \"小凝\", \"age\": 3 },\n  \"tags\": [\"ai\", \"tool\"]\n}"
+          }
+        },
+        {
+          "label": "设置对象",
+          "values": {
+            "op": "set",
+            "path": "/user/meta",
+            "value": "{\"active\":true}",
+            "json": "{\n  \"user\": { \"name\": \"小凝\", \"age\": 3 },\n  \"tags\": [\"ai\", \"tool\"]\n}"
+          }
+        },
+        {
+          "label": "删除键",
+          "values": {
+            "op": "remove",
+            "path": "/user/age",
+            "value": "",
+            "json": "{\n  \"user\": { \"name\": \"小凝\", \"age\": 3 },\n  \"tags\": [\"ai\", \"tool\"]\n}"
+          }
+        },
+        {
+          "label": "数组追加",
+          "values": {
+            "op": "set",
+            "path": "/tags/-",
+            "value": "ux",
+            "json": "{\n  \"user\": { \"name\": \"小凝\", \"age\": 3 },\n  \"tags\": [\"ai\", \"tool\"]\n}"
+          }
+        }
+      ]
     }
   }
 }
