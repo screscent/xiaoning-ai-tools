@@ -31551,6 +31551,50 @@
      }
     }
    ]
+  },
+  "devref::regex": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "关键词",
+     "default": "邮箱",
+     "placeholder": "如 邮箱 / 手机号 / 网址 / UUID"
+    }
+   ],
+   "compose": "{query}",
+   "example": "邮箱",
+   "submitLabel": "查询",
+   "hint": "关键词大小写无关，可带 regex 前缀；输出分类、可直接用在表单校验的正则与注意点。",
+   "empty": "输入关键词（如 邮箱 / 手机号 / 网址），点击「查询」查看正则",
+   "presets": [
+    {
+     "label": "邮箱",
+     "values": {
+      "query": "邮箱"
+     }
+    },
+    {
+     "label": "手机号",
+     "values": {
+      "query": "手机号"
+     }
+    },
+    {
+     "label": "网址",
+     "values": {
+      "query": "网址"
+     }
+    },
+    {
+     "label": "未命中",
+     "values": {
+      "query": "xyz"
+     }
+    }
+   ]
   }
  }
 }

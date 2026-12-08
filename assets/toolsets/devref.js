@@ -6136,22 +6136,63 @@ function xnRef(tbl,s,title){
   const e=tbl[hit];
   return e.n+'\n\n'+e.t;
 }
-const REGEX_REF={
- email:{n:'邮箱地址',a:['mail','邮箱'],t:'^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$\n说明：覆盖常见邮箱；严格校验需 DNS 验证。'},
- url:{n:'网址 URL',a:['链接','link'],t:'^https?:\\/\\/[\\w.-]+(?::\\d+)?(?:\\/[^\\s]*)?$\n说明：仅 http/https，允许端口与路径。'},
- ipv4:{n:'IPv4 地址',a:['ip'],t:'^(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)$\n说明：0-255 四段点分十进制。'},
- phone:{n:'中国大陆手机号',a:['手机'],t:'^1[3-9]\\d{9}$\n说明：11 位，1 开头，第二位 3-9。'},
- date:{n:'日期 YYYY-MM-DD',a:['日期'],t:'^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$\n说明：校验月份与日期范围，不含闰年精确校验。'},
- time:{n:'时间 HH:mm(:ss)',a:['时间'],t:'^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$\n说明：24 小时制，秒可选。'},
- hexcolor:{n:'十六进制颜色',a:['颜色','color'],t:'^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$\n说明：3 位缩写或 6 位完整写法。'},
- uuid:{n:'UUID v1-v5',a:['guid'],t:'^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$\n说明：版本位 1-5，变体位 8/9/a/b。'},
- int:{n:'整数',a:['integer'],t:'^-?\\d+$\n说明：允许负号，不含千分位与小数点。'},
- decimal:{n:'金额（两位小数）',a:['金额','money'],t:'^-?\\d+(\\.\\d{1,2})?$\n说明：最多两位小数，适合金额展示校验。'},
- chinese:{n:'纯中文',a:['中文'],t:'^[\\u4e00-\\u9fa5]+$\n说明：仅常用汉字，不含标点与数字。'},
- password:{n:'密码强度（8 位含字母数字）',a:['密码','pwd'],t:'^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d@$!%*#?&]{8,}$\n说明：至少 8 位，同时含字母与数字。'},
- slug:{n:'URL Slug',a:['slug'],t:'^[a-z0-9]+(?:-[a-z0-9]+)*$\n说明：小写字母/数字，单词间用单个连字符。'}
-};
-function regexRef(s){return xnRef(REGEX_REF,s,'正则速查')}
+const REGEX_REF=[
+ ['email','邮箱地址',String.raw`^[\w.+-]+@[\w-]+(\.[\w-]+)+$`,'常见邮箱格式','联系方式','严格校验仍需发信或 DNS 验证',['mail','邮箱']],
+ ['phone','手机号',String.raw`^1[3-9]\d{9}$`,'中国大陆 11 位手机号','联系方式','1 开头，第二位 3-9',['手机','mobile']],
+ ['idcard','身份证号',String.raw`^\d{17}[\dXx]$`,'18 位身份证号','联系方式','仅格式校验，不含校验位计算',['身份证']],
+ ['postal','邮政编码',String.raw`^\d{6}$`,'6 位中国邮编','联系方式','纯数字 6 位',['邮编','zip']],
+ ['url','网址 URL',String.raw`^https?:\/\/[\w.-]+(?::\d+)?(?:\/[^\s]*)?$`,'http/https 链接','网络','可带路径与查询串',['链接','link','网址']],
+ ['ipv4','IPv4 地址',String.raw`^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)$`,'点分十进制 IPv4','网络','每段 0-255',['ip']],
+ ['port','端口号',String.raw`^(?:[1-9]\d{0,3}|[1-5]\d{4}|6[0-4]\d{3}|65[0-4]\d{2}|655[0-2]\d|6553[0-5])$`,'1–65535 端口','网络','排除 0 与超范围',['端口']],
+ ['domain','域名',String.raw`^(?=.{1,253}$)(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$`,'常规域名','网络','单段 ≤63，总长 ≤253',['域名','host']],
+ ['int','整数',String.raw`^-?\d+$`,'可带负号整数','数字','不含千分位与小数点',['integer']],
+ ['decimal','金额（两位小数）',String.raw`^-?\d+(\.\d{1,2})?$`,'最多两位小数','数字','适合金额展示校验',['金额','money']],
+ ['chinese','纯中文',String.raw`^[\u4e00-\u9fa5]+$`,'仅常用汉字','文本','不含标点与数字',['中文']],
+ ['slug','URL Slug',String.raw`^[a-z0-9]+(?:-[a-z0-9]+)*$`,'小写连字符 slug','文本','单词间单个连字符',['slug']],
+ ['date','日期 YYYY-MM-DD',String.raw`^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$`,'YYYY-MM-DD','Web','不含闰年精确校验',['日期']],
+ ['time','时间 HH:mm(:ss)',String.raw`^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$`,'HH:mm 或 HH:mm:ss','Web','24 小时制',['时间']],
+ ['hexcolor','十六进制颜色',String.raw`^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$`,'3 或 6 位颜色','Web','如需透明度可扩 8 位',['颜色','color','hex']],
+ ['uuid','UUID v1-v5',String.raw`^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$`,'v1-v5 UUID','Web','版本位 1-5，变体位 8/9/a/b',['guid']],
+ ['password','密码强度',String.raw`^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{8,}$`,'至少 8 位含字母数字','Web','建议再加符号与长度',['密码','pwd']]
+];
+const REGEX_CAT_ORDER=['联系方式','网络','数字','文本','Web'];
+function regexDetail([key,name,p,d,cat,tip]){
+  return [name+' — '+d,'分类：'+cat,'正则：'+p,'说明：'+d,'提示：'+tip].join('\n');
+}
+function regexRef(s){
+  const raw=String(s).trim();
+  if(!raw)return '请输入关键词（如 邮箱 / 手机号 / 网址 / UUID）';
+  const toks=raw.toLowerCase().split(/[\s,，、/]+/).filter(t=>t&&t!=='regex'&&t!=='正则');
+  if(!toks.length)return '请输入关键词（如 邮箱 / 手机号 / 网址 / UUID）';
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const has=(hay,t)=>/^[a-z0-9._-]+$/.test(t)
+    ?new RegExp('(^|[^a-z0-9])'+esc(t)+'([^a-z0-9]|$)').test(hay)
+    :hay.includes(t);
+  const q=raw.toLowerCase();
+  const exact=REGEX_REF.find(x=>x[0].toLowerCase()===q||x[1].toLowerCase()===q);
+  if(exact)return regexDetail(exact);
+  if(toks.length===1){
+    const one=REGEX_REF.find(x=>x[0].toLowerCase()===toks[0]||x[1].toLowerCase()===toks[0]);
+    if(one)return regexDetail(one);
+  }
+  let hit=REGEX_REF.filter(([key,name,p,d,cat,tip,aliases])=>{
+    const hay=[key,name,d,cat,tip].concat(aliases||[]).join(' ').toLowerCase();
+    return toks.every(t=>t.length>=2&&has(hay,t));
+  });
+  if(!hit.length){
+    hit=REGEX_REF.filter(([key,name,p])=>toks.every(t=>t.length>=2&&p.toLowerCase().includes(t)));
+  }
+  if(hit.length===1)return regexDetail(hit[0]);
+  if(hit.length>1){
+    const groups=[];
+    for(const cat of REGEX_CAT_ORDER){
+      const rows=hit.filter(x=>x[4]===cat);
+      if(rows.length)groups.push('['+cat+']\n'+rows.map(([key,name,p,d])=>name+'：'+p+'\n '+d).join('\n'));
+    }
+    return '匹配 '+hit.length+' 条：\n'+groups.join('\n');
+  }
+  return '失败：未找到「'+raw+'」，可试 邮箱 / 手机号 / 网址 / UUID';
+}
 const DATE_REF={
  iso8601:{n:'ISO 8601 日期时间',a:['iso'],t:'2026-12-04T09:30:00+08:00\n格式：YYYY-MM-DDTHH:mm:ss±HH:mm\n说明：T 分隔日期与时间，偏移量表示时区。'},
  rfc3339:{n:'RFC 3339（UTC）',a:['utc'],t:'2026-12-04T01:30:00Z\n说明：同 ISO 8601 子集，Z 表示 UTC。'},
