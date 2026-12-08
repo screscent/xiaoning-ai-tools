@@ -26007,7 +26007,7 @@
    "compose": "{mode}\n{value}",
    "example": "upper\n{\"app\":{\"name\":\"小凝\",\"port\":3000},\"debug\":true}",
    "submitLabel": "转 .env",
-   "hint": "配置变环境变量；嵌套会用下划线扁平化。",
+   "hint": "配置变环境变量；下划线扁平化，含空格/井号/换行会自动加引号。",
    "empty": "粘贴 JSON 对象，再点击「转 .env」",
    "presets": [
     {

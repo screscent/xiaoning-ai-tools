@@ -3641,15 +3641,27 @@ function jxEnv(s){
   const raw=String(s);let mode='upper',body=raw;
   const nl=raw.indexOf('\n');
   if(nl>0){const m=raw.slice(0,nl).trim().match(/^(upper|keep)$/i);if(m){mode=m[1].toLowerCase();body=raw.slice(nl+1);}}
-  if(!body.trim())return '粘贴 JSON 对象（可嵌套，将扁平化为点号键）';
-  let o;try{o=JSON.parse(body)}catch(e){return 'JSON 解析失败：'+e.message}
-  if(!o||typeof o!=='object'||Array.isArray(o))return '需要 JSON 对象（可嵌套，将扁平化为点号键）';
-  const flat={};
-  const walk=(v,p)=>{if(v&&typeof v==='object'){for(const k of Object.keys(v))walk(v[k],p?p+'_'+k:k)}else flat[p]=v};
+  else if(/^(upper|keep)$/i.test(raw.trim()))return '请输入 JSON 对象（可嵌套，将以下划线扁平化）';
+  if(!body.trim())return '请输入 JSON 对象（可嵌套，将以下划线扁平化）';
+  const r=jsonTryParse(body);
+  if(!r.ok)return r.err;
+  const o=r.val;
+  if(!o||typeof o!=='object'||Array.isArray(o))return '格式：需要一个 JSON 对象（可嵌套，如 {"app":{"port":3000}}）';
+  const flat=[];
+  const walk=(v,p)=>{if(v&&typeof v==='object'){for(const k of Object.keys(v))walk(v[k],p?p+'_'+k:k)}else flat.push([p,v])};
   walk(o,'');
+  if(!flat.length)return '格式：对象为空，没有可导出的变量';
   const key=k=>mode==='keep'?k.replace(/[^A-Za-z0-9_]/g,'_'):k.toUpperCase().replace(/[^A-Z0-9_]/g,'_');
-  const lines=Object.keys(flat).map(k=>key(k)+'='+(flat[k]===null?'':String(flat[k])));
-  return lines.join('\n')+'\n\n共 '+lines.length+' 个变量';
+  const seen={},out=[];
+  for(const [k,v] of flat){
+    const K=key(k);
+    if(seen[K])return '失败：键名冲突：'+seen[K]+' 与 '+k+' 均转为 '+K;
+    seen[K]=k;
+    let val=v===null||v===undefined?'':String(v);
+    if(val===''||/[\s"'#]/.test(val))val='"'+val.replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\r/g,'\\r').replace(/\n/g,'\\n')+'"';
+    out.push(K+'='+val);
+  }
+  return out.join('\n');
 }
 function envJx(s){
   const raw=String(s);let mode='auto',body=raw;
