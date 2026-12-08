@@ -31151,6 +31151,52 @@
      }
     }
    ]
+  },
+  "devref::jwt": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "JWT",
+     "default": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IuWwj-WHnSIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjo0MTAyNDQ0ODAwfQ.sig",
+     "placeholder": "粘贴 JWT，可带 Bearer 前缀"
+    }
+   ],
+   "compose": "{query}",
+   "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IuWwj-WHnSIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjo0MTAyNDQ0ODAwfQ.sig",
+   "submitLabel": "解码",
+   "hint": "粘贴 JWT（Bearer 可省略）；仅解码 header/payload 与时间状态，不校验签名。",
+   "empty": "粘贴 JWT，再点击「解码」",
+   "presets": [
+    {
+     "label": "正常",
+     "values": {
+      "query": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IuWwj-WHnSIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjo0MTAyNDQ0ODAwfQ.sig"
+     }
+    },
+    {
+     "label": "过期",
+     "values": {
+      "query": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwiZXhwIjoxNjAwMDAwMDAwLCJuYmYiOjE1MDAwMDAwMDB9.sig"
+     }
+    },
+    {
+     "label": "两段",
+     "values": {
+      "query": "aaa.bbb"
+     }
+    },
+    {
+     "label": "坏 Base64",
+     "values": {
+      "query": "!!!.@@@.###"
+     }
+    }
+   ]
   }
  }
 }

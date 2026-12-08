@@ -3129,21 +3129,36 @@ function portLookup(s){
   return hit.map(k=>k+' → '+PORTS[k]).join('\n');
 }
 function jwtDecode(s){
-  const t=String(s).trim().replace(/^Bearer\s+/i,'');
-  const parts=t.split('.');
-  if(parts.length!==3)return '格式：JWT 三段（header.payload.signature）';
-  const dec=x=>{
+  const raw=String(s).trim().replace(/^Bearer\s+/i,'').trim();
+  if(!raw)return '请输入 JWT（Bearer 可省略）';
+  const parts=raw.split('.');
+  if(parts.length!==3)return '格式：JWT 需三段（header.payload.signature），当前 '+parts.length+' 段';
+  const dec=(x,label)=>{
+    if(!x)return {err:'失败：'+label+' 段为空'};
     const b=x.replace(/-/g,'+').replace(/_/g,'/');
     const pad=b+'='.repeat((4-b.length%4)%4);
-    try{return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(pad),c=>c.charCodeAt(0))))}catch(e){return null}
+    try{
+      const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(pad),c=>c.charCodeAt(0))));
+      if(!o||typeof o!=='object'||Array.isArray(o))return {err:'失败：'+label+' 段需为 JSON 对象'};
+      return {val:o};
+    }catch(e){return {err:'失败：无法解码 '+label+' 段（需为 Base64URL JSON）'}}
   };
-  const h=dec(parts[0]),p=dec(parts[1]);
-  if(!h||!p)return '✗ 无法解码（需为合法 Base64URL JSON）';
-  const out=['Header: '+JSON.stringify(h),'Payload: '+JSON.stringify(p,null,2)];
-  if(p.exp)out.push('exp: '+new Date(p.exp*1000).toISOString()+'（'+(Date.now()>p.exp*1000?'已过期':'未过期')+'）');
-  if(p.iat)out.push('iat: '+new Date(p.iat*1000).toISOString());
-  if(p.nbf)out.push('nbf: '+new Date(p.nbf*1000).toISOString());
-  out.push('提示：仅解码不校验签名，勿粘贴生产令牌');
+  const h=dec(parts[0],'Header'),p=dec(parts[1],'Payload');
+  if(h.err)return h.err;if(p.err)return p.err;
+  const out=['Header: '+JSON.stringify(h.val),'Payload: '+JSON.stringify(p.val,null,2)];
+  const now=Date.now();
+  for(const k of ['exp','iat','nbf']){
+    if(!(k in p.val))continue;
+    const v=p.val[k];
+    if(typeof v!=='number'||!isFinite(v))return '失败：'+k+' 需为秒级时间戳';
+    const iso=new Date(v*1000).toISOString();
+    let state='';
+    if(k==='exp')state=now>v*1000?'（已过期）':'（未过期）';
+    if(k==='nbf')state=now<v*1000?'（未生效）':'（已生效）';
+    out.push(k+': '+iso+state);
+  }
+  out.push('Signature: '+parts[2].length+' 字符（仅解码，不校验签名）');
+  out.push('提示：勿粘贴生产令牌');
   return out.join('\n');
 }
 const HDR={
