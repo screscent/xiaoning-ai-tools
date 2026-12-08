@@ -143,9 +143,14 @@ function cHexToggle(s){
   return '保持 #'+six+'\n不可简写\n说明：分量未成对，无法用 3 位表示';
 }
 function cCssVars(s){
-  const x=colHex6(s);if(!x)return '请输入基准色 #RRGGBB';
+  const str=String(s),m=str.match(/^(detail|css|json)\r?\n/);let mode='detail',t=str;
+  if(m){mode=m[1];t=str.slice(m[0].length)}
+  const x=colHex6(t);if(!x)return '请输入基准色 #RRGGBB 或 #RGB';
   const steps=[['50',0.45],['100',0.35],['300',0.15],['500',0],['700',-0.15],['900',-0.3]];
-  return ':root {\n'+steps.map(([k,p])=>'  --color-'+k+': '+shift(x,p)+';').join('\n')+'\n}\n\n（基于 '+x+' 生成明暗色阶）';
+  const map=steps.map(([k,p])=>[k,shift(x,p)]);
+  if(mode==='css')return ':root {\n'+map.map(([k,v])=>'  --color-'+k+': '+v+';').join('\n')+'\n}';
+  if(mode==='json'){const o={};map.forEach(([k,v])=>o[k]=v);return JSON.stringify(o)}
+  return '基准色 '+x+'\n'+map.map(([k,v])=>'--color-'+k+': '+v).join('\n');
 }
 
 const GEN={ hex2rgb:cHex2Rgb,rgb2hex:cRgb2Hex,hex2hsl:cHex2Hsl,hsl2hex:cHsl2Hex,lighten:cLighten,darken:cDarken,rgba:cRgba,contrast:cContrast,luminance:cLum,palette:cPalette,gradient:cGradient,shadow:cShadow,mix:cMix,complement:cComplement,grayscale:cGrayscale,invert:cInvert,blend:cBlend,colortemp:cColorTemp,hsl2rgb:cHsl2Rgb,contrastpick:cContrastPick,hexshort:cHexToggle,cssvars:cCssVars };
