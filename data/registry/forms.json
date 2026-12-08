@@ -25365,6 +25365,44 @@
         "values": { "value": "{bad}" }
       }
     ]
+  }  ,
+  "jsonx::jsonnum": {
+    "toolset": "jsonx",
+    "composeMode": "raw",
+    "fields": [
+      {
+        "id": "value",
+        "type": "text",
+        "multiline": true,
+        "rows": 10,
+        "label": "JSON",
+        "default": "{\"id\":9007199254740993,\"name\":\"小凝\"}",
+        "placeholder": "粘贴 JSON，检测超出 ±2^53-1 的整数"
+      }
+    ],
+    "compose": "{value}",
+    "example": "{\"id\":9007199254740993,\"name\":\"小凝\"}",
+    "submitLabel": "检测",
+    "hint": "看看有没有超长整数；超过 ±2^53-1 会被 JS 截断。",
+    "empty": "粘贴 JSON，再点击「检测」",
+    "presets": [
+      {
+        "label": "大整数",
+        "values": { "value": "{\"id\":9007199254740993,\"name\":\"小凝\"}" }
+      },
+      {
+        "label": "嵌套数组",
+        "values": { "value": "{\"list\":[1,9007199254740993]}" }
+      },
+      {
+        "label": "安全样例",
+        "values": { "value": "{\"a\":1,\"b\":2}" }
+      },
+      {
+        "label": "坏 JSON",
+        "values": { "value": "{bad}" }
+      }
+    ]
   }
   }
 }
