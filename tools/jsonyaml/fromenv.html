@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="jsonyaml::fromenv">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">环境变量变 JSON；可选要不要推断类型。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">环境变量变 JSON；自动推断数字/布尔，支持引号、export 与 # 注释。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -47,7 +47,7 @@ QUOTED=&quot;hello world&quot;。适合批量或脚本化输入。</p>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "fromenv"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "infer", "type": "segment", "label": "类型推断", "default": "auto", "options": [{"value": "auto", "label": "自动推断"}, {"value": "string", "label": "全部字符串"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": ".env", "default": "APP_NAME=小凝\nAPP_PORT=3000\nDEBUG=true\n# 注释\nQUOTED=\"hello world\"", "placeholder": "KEY=VALUE，支持 # 注释与引号"}], "compose": "{infer}\n{value}", "example": "auto\nAPP_NAME=小凝\nAPP_PORT=3000\nDEBUG=true\n# 注释\nQUOTED=\"hello world\"", "submitLabel": "转 JSON", "hint": "环境变量变 JSON；可选要不要推断类型。", "empty": "粘贴 .env（KEY=VALUE），再点击「转 JSON」", "result": {"primaryMatch": "^\\{"}, "presets": [{"label": "基础", "values": {"infer": "auto", "value": "APP_NAME=小凝\nAPP_PORT=3000\nDEBUG=true\n# 注释\nQUOTED=\"hello world\""}}, {"label": "全部字符串", "values": {"infer": "string", "value": "APP_NAME=小凝\nAPP_PORT=3000\nDEBUG=true\n# 注释\nQUOTED=\"hello world\""}}, {"label": "带引号", "values": {"infer": "auto", "value": "MOTTO=\"多 个 空格\"\nNAME='单引号'"}}, {"label": "无变量", "values": {"infer": "auto", "value": "# 只有注释"}}], "key": "fromenv"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "infer", "type": "segment", "label": "类型推断", "default": "auto", "options": [{"value": "auto", "label": "自动推断"}, {"value": "string", "label": "全部字符串"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": ".env", "default": "APP_NAME=小凝\nAPP_PORT=3000\nDEBUG=true\n# 注释\nQUOTED=\"hello world\"", "placeholder": "KEY=VALUE，支持 # 注释与引号"}], "compose": "{infer}\n{value}", "example": "auto\nAPP_NAME=小凝\nAPP_PORT=3000\nDEBUG=true\n# 注释\nQUOTED=\"hello world\"", "submitLabel": "转 JSON", "hint": "环境变量变 JSON；自动推断数字/布尔，支持引号、export 与 # 注释。", "empty": "粘贴 .env（KEY=VALUE），再点击「转 JSON」", "result": {"primaryMatch": "^\\{"}, "presets": [{"label": "基础", "values": {"infer": "auto", "value": "APP_NAME=小凝\nAPP_PORT=3000\nDEBUG=true\n# 注释\nQUOTED=\"hello world\""}}, {"label": "全部字符串", "values": {"infer": "string", "value": "APP_NAME=小凝\nAPP_PORT=3000\nDEBUG=true\n# 注释\nQUOTED=\"hello world\""}}, {"label": "带引号", "values": {"infer": "auto", "value": "MOTTO=\"多 个 空格\"\nNAME='单引号'"}}, {"label": "无变量", "values": {"infer": "auto", "value": "# 只有注释"}}], "key": "fromenv"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

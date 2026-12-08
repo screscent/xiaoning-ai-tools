@@ -3667,21 +3667,39 @@ function envJx(s){
   const raw=String(s);let mode='auto',body=raw;
   const nl=raw.indexOf('\n');
   if(nl>0){const m=raw.slice(0,nl).trim().match(/^(auto|string)$/i);if(m){mode=m[1].toLowerCase();body=raw.slice(nl+1);}}
-  if(!body.trim())return '粘贴 .env（KEY=VALUE，# 注释）';
-  const lines=body.split(/\r?\n/);
-  const out={};let n=0;
-  lines.forEach(line=>{
-    const t=line.trim();
-    if(!t||t.startsWith('#'))return;
-    const i=t.indexOf('=');if(i<1)return;
+  else if(/^(auto|string)$/i.test(raw.trim()))return '请输入 .env 内容（KEY=VALUE，# 注释）';
+  if(!body.trim())return '请输入 .env 内容（KEY=VALUE，# 注释）';
+  const closeAt=(str,q)=>{let esc=false;for(let j=1;j<str.length;j++){const c=str.charAt(j);if(esc){esc=false;continue}if(c==='\\'&&q==='"'){esc=true;continue}if(c===q)return j}return -1};
+  const out=Object.create(null),seen=new Map(),badLines=[],quoteLines=[],dups=[];
+  body.split(/\r?\n/).forEach((line,idx)=>{
+    const ln=idx+1;
+    let t=line.trim();
+    if(!t||t.charAt(0)==='#')return;
+    if(/^export\s+/i.test(t))t=t.replace(/^export\s+/i,'');
+    const i=t.indexOf('=');
+    if(i<1){badLines.push(ln);return}
     const k=t.slice(0,i).trim();
+    if(!k){badLines.push(ln);return}
     let v=t.slice(i+1).trim();
-    if((v.startsWith('"')&&v.endsWith('"'))||(v.startsWith("'")&&v.endsWith("'")))v=v.slice(1,-1);
-    out[k]=mode==='string'?v:(/^-?\d+(\.\d+)?$/.test(v)?Number(v):(v==='true'?true:v==='false'?false:v));
-    n++;
+    if(v.charAt(0)==='"'||v.charAt(0)==="'"){
+      const q=v.charAt(0),end=closeAt(v,q);
+      if(end<0){quoteLines.push(ln);return}
+      const rest=v.slice(end+1).trim();
+      if(rest&&rest.charAt(0)!=='#'){badLines.push(ln);return}
+      v=v.slice(1,end);
+      if(q==='"')v=v.replace(/\\([nrt"\\])/g,(m,c)=>c==='n'?'\n':c==='r'?'\r':c==='t'?'\t':c);
+    }else{
+      const h=v.search(/\s#/);if(h>=0)v=v.slice(0,h).trim();
+    }
+    if(seen.has(k)){dups.push([k,seen.get(k),ln]);return}
+    seen.set(k,ln);
+    out[k]=mode==='string'?v:(v==='true'?true:v==='false'?false:(/^-?(0|[1-9]\d*)(\.\d+)?$/.test(v)&&String(Number(v))===v?Number(v):v));
   });
-  if(!n)return '未解析到变量（格式：KEY=VALUE）';
-  return JSON.stringify(out,null,2)+'\n\n共 '+n+' 个变量';
+  if(badLines.length)return '失败：第 '+badLines.slice(0,5).join('、')+' 行不是 KEY=VALUE（应形如 KEY=VALUE）';
+  if(quoteLines.length)return '失败：第 '+quoteLines.slice(0,5).join('、')+' 行引号未闭合';
+  if(dups.length){const d=dups[0];return '失败：键名重复：'+d[0]+'（第 '+d[1]+' 行与第 '+d[2]+' 行）'}
+  if(!Object.keys(out).length)return '请输入至少一个 KEY=VALUE 变量（# 注释与空行会被忽略）';
+  return JSON.stringify(out,null,2);
 }
 function yamlDocs(s){
   const raw=String(s);let mode='summary',body=raw;

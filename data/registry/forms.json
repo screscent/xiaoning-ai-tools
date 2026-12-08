@@ -25938,7 +25938,7 @@
    "compose": "{infer}\n{value}",
    "example": "auto\nAPP_NAME=小凝\nAPP_PORT=3000\nDEBUG=true\n# 注释\nQUOTED=\"hello world\"",
    "submitLabel": "转 JSON",
-   "hint": "环境变量变 JSON；可选要不要推断类型。",
+   "hint": "环境变量变 JSON；自动推断数字/布尔，支持引号、export 与 # 注释。",
    "empty": "粘贴 .env（KEY=VALUE），再点击「转 JSON」",
    "result": {
     "primaryMatch": "^\\{"
