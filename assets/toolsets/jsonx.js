@@ -6383,6 +6383,10 @@ function jxToTs(s){
     ifs.unshift('export interface '+name+' {\n'+rows.join('\n')+'\n}');
     return ifs.join('\n\n');
   }
+  if(Array.isArray(o)){
+    const item=typeOf(o,name+'Item');
+    return ['export type '+name+' = '+item+';'].concat(ifs).join('\n\n');
+  }
   return ['export type '+name+' = '+typeOf(o,name)+';'].concat(ifs).join('\n\n');
 }
 function jxNumSafe(s){

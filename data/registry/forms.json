@@ -25324,6 +25324,47 @@
         "values": { "value": "{\"a\":1" }
       }
     ]
+  }  ,
+  "jsonx::json2ts": {
+    "toolset": "jsonx",
+    "composeMode": "raw",
+    "fields": [
+      {
+        "id": "value",
+        "type": "text",
+        "multiline": true,
+        "rows": 12,
+        "label": "接口名（可选）+ JSON",
+        "default": "Person\n{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\"],\"profile\":{\"city\":\"上海\"}}",
+        "placeholder": "第一行可写接口名（如 Person），其后粘贴 JSON 样例"
+      }
+    ],
+    "compose": "{value}",
+    "example": "Person\n{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\"],\"profile\":{\"city\":\"上海\"}}",
+    "submitLabel": "生成 TS",
+    "hint": "样例变 interface；第一行可写接口名。",
+    "empty": "第一行可写接口名，其后粘贴 JSON 样例，再点击「生成 TS」",
+    "result": {
+      "primaryMatch": "^export"
+    },
+    "presets": [
+      {
+        "label": "生成接口",
+        "values": { "value": "Person\n{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\"],\"profile\":{\"city\":\"上海\"}}" }
+      },
+      {
+        "label": "数组根",
+        "values": { "value": "Order\n[{\"id\":1,\"name\":\"小凝\"},{\"id\":2,\"name\":\"阿寂\"}]" }
+      },
+      {
+        "label": "名称数组",
+        "values": { "value": "Tags\n[\"a\",\"b\"]" }
+      },
+      {
+        "label": "坏 JSON",
+        "values": { "value": "{bad}" }
+      }
+    ]
   }
   }
 }
