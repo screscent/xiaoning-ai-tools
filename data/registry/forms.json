@@ -26754,6 +26754,65 @@
           }
         }
       ]
+    },
+    "jsonyaml::diff": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "old",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "旧 JSON",
+          "default": "{\"a\":1,\"b\":{\"c\":2,\"d\":3}}",
+          "placeholder": "基准版本"
+        },
+        {
+          "id": "new",
+          "type": "text",
+          "multiline": true,
+          "rows": 8,
+          "label": "新 JSON",
+          "default": "{\"a\":1,\"b\":{\"c\":2,\"d\":4},\"e\":5}",
+          "placeholder": "对比版本"
+        }
+      ],
+      "compose": "{old}\n---\n{new}",
+      "example": "{\"a\":1,\"b\":{\"c\":2,\"d\":3}}\n---\n{\"a\":1,\"b\":{\"c\":2,\"d\":4},\"e\":5}",
+      "submitLabel": "比对",
+      "hint": "旧新对比看增删改；分隔行自动补上。",
+      "empty": "填旧、新两段 JSON，再点击「比对」",
+      "presets": [
+        {
+          "label": "默认",
+          "values": {
+            "old": "{\"a\":1,\"b\":{\"c\":2,\"d\":3}}",
+            "new": "{\"a\":1,\"b\":{\"c\":2,\"d\":4},\"e\":5}"
+          }
+        },
+        {
+          "label": "仅新增",
+          "values": {
+            "old": "{\"a\":1}",
+            "new": "{\"a\":1,\"b\":2}"
+          }
+        },
+        {
+          "label": "仅删除",
+          "values": {
+            "old": "{\"a\":1,\"b\":2}",
+            "new": "{\"a\":1}"
+          }
+        },
+        {
+          "label": "坏 JSON",
+          "values": {
+            "old": "{bad}",
+            "new": "{}"
+          }
+        }
+      ]
     }
   }
 }
