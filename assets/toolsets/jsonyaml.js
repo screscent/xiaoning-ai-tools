@@ -6484,11 +6484,15 @@ function mdList(s){
 
 
 function yamlDocsJson(s){
-  let parts=String(s).split(/\r?\n---\r?\n/).map(x=>x.trim()).filter(Boolean);
+  let t=String(s), mode='array';
+  const mm=t.match(/^(array|ndjson)\r?\n/);
+  if(mm){mode=mm[1];t=t.slice(mm[0].length)}
+  let parts=t.split(/\r?\n---\r?\n/).map(x=>x.trim()).filter(Boolean);
   if(parts.length===1&&parts[0].startsWith('---'))parts=[parts[0].slice(3).trim()].filter(Boolean);
-  if(!parts.length)return '请粘贴 YAML（多文档用 --- 分隔）';
+  if(!parts.length)return '请输入 YAML（多文档用 --- 分隔）';
   const arr=[];
   for(let k=0;k<parts.length;k++){try{arr.push(yamlParse(parts[k]))}catch(e){return '第 '+(k+1)+' 个文档解析失败：'+e.message}}
+  if(mode==='ndjson')return arr.map(x=>JSON.stringify(x)).join('\n')+'\n\n文档 '+arr.length+' 个';
   return JSON.stringify(arr,null,2)+'\n\n文档 '+arr.length+' 个';
 }
 function schemaToTs(s){

@@ -27087,6 +27087,72 @@
           }
         }
       ]
+    },
+    "jsonyaml::ydocs2json": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "mode",
+          "type": "select",
+          "label": "输出模式",
+          "default": "array",
+          "options": [
+            {
+              "value": "array",
+              "label": "JSON 数组"
+            },
+            {
+              "value": "ndjson",
+              "label": "NDJSON（每文档一行）"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "多文档 YAML",
+          "default": "name: 小凝\nage: 3\n---\nname: 小云\nage: 5",
+          "placeholder": "多份 YAML 用 --- 分隔"
+        }
+      ],
+      "compose": "{mode}\n{value}",
+      "example": "array\nname: 小凝\nage: 3\n---\nname: 小云\nage: 5",
+      "submitLabel": "转换",
+      "hint": "多文档 YAML 一次转成 JSON 数组或 NDJSON；默认数组。",
+      "empty": "粘贴多文档 YAML，再点击「转换」",
+      "presets": [
+        {
+          "label": "数组",
+          "values": {
+            "mode": "array",
+            "value": "name: 小凝\nage: 3\n---\nname: 小云\nage: 5"
+          }
+        },
+        {
+          "label": "NDJSON",
+          "values": {
+            "mode": "ndjson",
+            "value": "name: 小凝\nage: 3\n---\nname: 小云\nage: 5"
+          }
+        },
+        {
+          "label": "单文档",
+          "values": {
+            "mode": "array",
+            "value": "---\nname: 小凝\nage: 3"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "mode": "array",
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
