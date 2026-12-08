@@ -25993,6 +25993,76 @@
           }
         }
       ]
+    },
+    "jsonyaml::toml": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "dir",
+          "type": "select",
+          "label": "方向",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "自动识别"
+            },
+            {
+              "value": "tojson",
+              "label": "转 JSON"
+            },
+            {
+              "value": "totoml",
+              "label": "转 TOML"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "内容",
+          "default": "[server]\nhost = \"localhost\"\nport = 8080",
+          "placeholder": "TOML（[section] / key = value）或 JSON 对象"
+        }
+      ],
+      "compose": "{dir}\n{value}",
+      "example": "auto\n[server]\nhost = \"localhost\"\nport = 8080",
+      "submitLabel": "转换",
+      "hint": "TOML 与 JSON 互转；[section] 会变成嵌套对象。",
+      "empty": "粘贴 TOML 或 JSON，再点击「转换」",
+      "presets": [
+        {
+          "label": "TOML→JSON",
+          "values": {
+            "dir": "tojson",
+            "value": "[server]\nhost = \"localhost\"\nport = 8080"
+          }
+        },
+        {
+          "label": "JSON→TOML",
+          "values": {
+            "dir": "totoml",
+            "value": "{\"server\":{\"host\":\"localhost\",\"port\":8080}}"
+          }
+        },
+        {
+          "label": "自动识别",
+          "values": {
+            "dir": "auto",
+            "value": "{\"server\":{\"host\":\"localhost\",\"port\":8080}}"
+          }
+        },
+        {
+          "label": "空输入",
+          "values": {
+            "dir": "auto",
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }

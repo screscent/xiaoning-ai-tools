@@ -3244,8 +3244,13 @@ function json2md(s){
 }
 // ===== JSON/YAML 补充（TOML / front matter / JSON5）=====
 function tomlConv(s){
-  const t=String(s);
-  if(t.trimStart().startsWith('{')){
+  const raw=String(s);let dir='auto',body=raw;
+  const nl=raw.indexOf('\n');
+  if(nl>0){const m=raw.slice(0,nl).trim().match(/^(auto|tojson|totoml)$/i);if(m){dir=m[1].toLowerCase();body=raw.slice(nl+1);}}
+  const t=body;
+  if(!t.trim())return '粘贴 TOML 或 JSON 对象';
+  const toToml=dir==='totoml'||(dir==='auto'&&t.trimStart().startsWith('{'));
+  if(toToml){
     let o;
     try{o=JSON.parse(t)}catch(e){return 'JSON 解析失败：'+e.message}
     if(!o||typeof o!=='object'||Array.isArray(o))return '需要 JSON 对象';
