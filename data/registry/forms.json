@@ -29664,8 +29664,12 @@
      "id": "format",
      "type": "segment",
      "label": "输出格式",
-     "default": "ratio",
+     "default": "detail",
      "options": [
+      {
+       "value": "detail",
+       "label": "详情"
+      },
       {
        "value": "ratio",
        "label": "数值"
@@ -29696,44 +29700,45 @@
     }
    ],
    "compose": "{format}\n{fg},{bg}",
-   "example": "ratio\n#000000,#ffffff",
+   "example": "detail\n#000000,#ffffff",
    "submitLabel": "检测",
-   "hint": "检测两色对比度；WCAG 等级可选。",
-   "empty": "输入文字色与背景色，再点击「检测」",
+   "hint": "填文字色与背景色，一次给出对比度、WCAG 等级与双色卡；AA ≥4.5，AAA ≥7。",
+   "empty": "输入文字色与背景色，再点击「检测」查看对比度",
    "presets": [
     {
-     "label": "黑底白字",
+     "label": "黑白",
      "values": {
-      "format": "ratio",
+      "format": "detail",
       "fg": "#000000",
       "bg": "#ffffff"
      }
     },
     {
-     "label": "白底灰字",
+     "label": "深蓝白",
      "values": {
-      "format": "level",
-      "fg": "#777777",
+      "format": "detail",
+      "fg": "#165dff",
       "bg": "#ffffff"
      }
     },
     {
-     "label": "蓝底白字",
+     "label": "纯灰",
      "values": {
-      "format": "ratio",
-      "fg": "#165DFF",
+      "format": "detail",
+      "fg": "#777777",
       "bg": "#ffffff"
      }
     },
     {
      "label": "空内容",
      "values": {
-      "format": "ratio",
+      "format": "detail",
       "fg": "",
       "bg": ""
      }
     }
-   ]
+   ],
+   "viz": "swatches"
   },
   "color::luminance": {
    "toolset": "color",
