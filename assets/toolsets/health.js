@@ -2820,26 +2820,36 @@ function burnCalc(s){
 // ===== 健康再补充（多日血压 / 睡眠债 / 酒精代谢）=====
 function bpAvg(s){
   const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!rows.length)return '每行一条血压，如 120/80';
-  const sys=[],dia=[];
-  for(const r of rows){
-    const m=r.match(/^(\d{2,3})\s*[\/,，]\s*(\d{2,3})$/);
-    if(!m)return '格式：每行 收缩/舒张，如 120/80';
-    sys.push(+m[1]);dia.push(+m[2]);
+  if(!rows.length)return '请输入血压记录：每行一条 收缩/舒张，如 120/80';
+  const sys=[],dia=[],grades=[];
+  const grade=(sv,dv)=>{
+    if(sv>=180||dv>=110)return '3 级高血压';
+    if(sv>=160||dv>=100)return '2 级高血压';
+    if(sv>=140||dv>=90)return '1 级高血压';
+    if(sv>=130||dv>=85)return '正常高值';
+    if(sv<120&&dv<80)return '正常';
+    return '正常高值';
+  };
+  for(let i=0;i<rows.length;i++){
+    const m=rows[i].match(/^(\d{2,3})\s*[\/,，]\s*(\d{2,3})$/);
+    if(!m)return '请输入格式：第 '+(i+1)+' 行「收缩/舒张」，如 120/80';
+    const sv=+m[1],dv=+m[2];
+    if(sv<60||sv>260)return '请输入收缩压：60~260 mmHg（第 '+(i+1)+' 行）';
+    if(dv<30||dv>200)return '请输入舒张压：30~200 mmHg（第 '+(i+1)+' 行）';
+    if(sv<=dv)return '请输入有效血压：收缩压应大于舒张压（第 '+(i+1)+' 行）';
+    sys.push(sv);dia.push(dv);grades.push(grade(sv,dv));
   }
   const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
   const S=avg(sys),D=avg(dia);
-  const grade=(s,d)=>{
-    if(s>=180||d>=110)return '3 级高血压';
-    if(s>=160||d>=100)return '2 级高血压';
-    if(s>=140||d>=90)return '1 级高血压';
-    if(s>=130||d>=85)return '正常高值';
-    if(s<120&&d<80)return '正常';
-    return '正常高值';
-  };
   const high=rows.filter((r,i)=>sys[i]>=140||dia[i]>=90).length;
-  return '记录 '+rows.length+' 条\n平均 '+S.toFixed(1)+'/'+D.toFixed(1)+' mmHg\n分级 '+grade(S,D)+
-    '\n达 140/90 次数 '+high+'/'+rows.length+'\n提示：单次测量误差大，建议取 7 天早晚平均';
+  const order=['正常','正常高值','1 级高血压','2 级高血压','3 级高血压'];
+  const dist=order.map(g=>{const n=grades.filter(x=>x===g).length;return n?g+' '+n:'';}).filter(Boolean).join(' ｜ ');
+  return '记录 '+rows.length+' 条 ｜ 收缩 '+Math.min(...sys)+'~'+Math.max(...sys)+' / 舒张 '+Math.min(...dia)+'~'+Math.max(...dia)+' mmHg\n'+
+    '平均 '+S.toFixed(1)+'/'+D.toFixed(1)+' mmHg\n'+
+    '分级 '+grade(S,D)+'\n'+
+    '分级分布：'+dist+'\n'+
+    '达 140/90 次数 '+high+'/'+rows.length+'\n'+
+    '提示：单次测量误差大，建议取 7 天早晚平均';
 }
 function sleepDebt(s){
   const rows=String(s).split(/[\s,，\n]+/).map(Number).filter(x=>!isNaN(x)&&x>=0);
