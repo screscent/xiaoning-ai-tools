@@ -26467,6 +26467,63 @@
           }
         }
       ]
+    },
+    "jsonyaml::ptr": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "pointer",
+          "type": "text",
+          "label": "路径",
+          "default": "/a",
+          "placeholder": "JSON Pointer，如 /a/b/0；/ 取整份"
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "JSON",
+          "default": "{\"a\":{\"b\":[1,2]}}",
+          "placeholder": "粘贴 JSON，路径会在这里面查找"
+        }
+      ],
+      "compose": "{pointer}\n{value}",
+      "example": "/a\n{\"a\":{\"b\":[1,2]}}",
+      "submitLabel": "查询",
+      "hint": "按路径取节点；/ 取整份，~1 与 ~0 转义。",
+      "empty": "填路径并粘贴 JSON，再点击「查询」",
+      "presets": [
+        {
+          "label": "默认",
+          "values": {
+            "pointer": "/a",
+            "value": "{\"a\":{\"b\":[1,2]}}"
+          }
+        },
+        {
+          "label": "数组下标",
+          "values": {
+            "pointer": "/a/b/1",
+            "value": "{\"a\":{\"b\":[1,2]}}"
+          }
+        },
+        {
+          "label": "根指针",
+          "values": {
+            "pointer": "/",
+            "value": "{\"a\":{\"b\":[1,2]}}"
+          }
+        },
+        {
+          "label": "未命中",
+          "values": {
+            "pointer": "/a/x",
+            "value": "{\"a\":{\"b\":[1,2]}}"
+          }
+        }
+      ]
     }
   }
 }
