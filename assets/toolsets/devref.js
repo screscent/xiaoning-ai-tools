@@ -3532,22 +3532,60 @@ function sshRef(s){
   return '失败：未找到「'+raw+'」，可试 生成密钥 / 端口转发 / 跳板机';
 }
 const CURL_REF=[
- ['GET','curl -sS https://api.example.com/users'],
- ['POST JSON','curl -X POST -H "Content-Type: application/json" -d \'{"a":1}\' https://api/u'],
- ['头部','curl -I https://example.com'],
- ['跟随跳转','curl -L https://example.com'],
- ['超时','curl --connect-timeout 5 --max-time 20 https://example.com'],
- ['下载','curl -O https://example.com/file.zip'],
- ['上传','curl -F "file=@a.png" https://api/upload'],
- ['状态码','curl -s -o /dev/null -w "%{http_code}" https://example.com']
+ ['GET','curl -sS https://api.example.com/users','发送 GET 请求','请求','-sS 静默但显示错误'],
+ ['POST JSON',`curl -X POST -H "Content-Type: application/json" -d '{"a":1}' https://api/u`,'提交 JSON','请求','-d 默认 POST；JSON 需声明 Content-Type'],
+ ['表单提交','curl -X POST -d "a=1&b=2" https://api/form','提交表单','请求','默认 application/x-www-form-urlencoded'],
+ ['查询参数','curl -G --data-urlencode "q=hello world" https://api/search','GET 带编码参数','请求','-G 把 -d 转成查询串'],
+ ['头部','curl -I https://example.com','只取响应头','头部','HEAD 请求；看状态与缓存头'],
+ ['自定义头','curl -H "Authorization: Bearer <token>" https://api/me','携带认证头','头部','-H 可多次添加'],
+ ['Cookie','curl -b "sid=abc" https://api/me','携带 Cookie','头部','-c 可把响应 Cookie 写入文件'],
+ ['跟随跳转','curl -L https://example.com','自动跟随 3xx','传输','-L 最多 50 跳，可配 --max-redirs'],
+ ['下载','curl -O https://example.com/file.zip','按远端文件名保存','传输','-o 指定本地文件名'],
+ ['上传','curl -F "file=@a.png" https://api/upload','multipart 上传文件','传输','@ 表示本地文件'],
+ ['超时重试','curl --connect-timeout 5 --max-time 20 --retry 3 https://example.com','连接/总超时与重试','传输','--retry 对幂等请求更安全'],
+ ['状态码',`curl -s -o /dev/null -w "%{http_code}" https://example.com`,'只输出状态码','调试','-w 可自定义输出格式'],
+ ['详细调试','curl -v https://example.com','输出请求响应详情','调试','看请求头/证书/TLS 握手'],
+ ['HTTP/2','curl --http2 https://example.com','强制 HTTP/2','调试','服务端不支持会回退']
 ];
+const CURL_CAT_ORDER=['请求','头部','传输','调试'];
+function curlDetail([k,c,d,cat,tip]){
+  return [k+' — '+d,'分类：'+cat,'命令：'+c,'说明：'+d,'提示：'+tip].join('\n');
+}
 function curlRef(s){
-  const t=String(s).trim();
-  if(!t)return CURL_REF.map(x=>x[0]+' → '+x[1]).join('\n');
-  const t2=t.toUpperCase();
-  const hit=CURL_REF.filter(([k,c])=>k.toUpperCase().includes(t2)||c.toUpperCase().includes(t2));
-  return hit.length?hit.map(x=>x[0]+' → '+x[1]).join('\n'):
-    '未找到「'+t+'」，可试：'+CURL_REF.map(x=>x[0]).join(' / ');
+  const raw=String(s).trim();
+  if(!raw)return '请输入关键词（如 GET / POST JSON / 头部）';
+  const toks=raw.toLowerCase().split(/[\s,，、/]+/).filter(t=>t&&t!=='curl');
+  if(!toks.length)return '请输入关键词（如 GET / POST JSON / 头部）';
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const has=(hay,t)=>/^[a-z0-9._-]+$/.test(t)
+    ?new RegExp('(^|[^a-z0-9])'+esc(t)+'([^a-z0-9]|$)').test(hay)
+    :hay.includes(t);
+  const exact=CURL_REF.find(x=>x[0].toLowerCase()===raw.toLowerCase());
+  if(exact)return curlDetail(exact);
+  if(toks.length===1){
+    const one=CURL_REF.find(x=>x[0].toLowerCase()===toks[0]);
+    if(one)return curlDetail(one);
+  }
+  let hit=CURL_REF.filter(([k,c,d,cat,tip])=>{
+    const hay=[k,d,cat,tip].join(' ').toLowerCase();
+    return toks.every(t=>t.length>=2&&has(hay,t));
+  });
+  if(!hit.length){
+    hit=CURL_REF.filter(([k,c])=>{
+      const hay=[k,c].join(' ').toLowerCase();
+      return toks.every(t=>t.length>=2&&has(hay,t));
+    });
+  }
+  if(hit.length===1)return curlDetail(hit[0]);
+  if(hit.length>1){
+    const groups=[];
+    for(const cat of CURL_CAT_ORDER){
+      const rows=hit.filter(x=>x[3]===cat);
+      if(rows.length)groups.push('['+cat+']\n'+rows.map(([k,c,d])=>k+'：'+c+'\n '+d).join('\n'));
+    }
+    return '匹配 '+hit.length+' 条：\n'+groups.join('\n');
+  }
+  return '失败：未找到「'+raw+'」，可试 GET / POST JSON / 头部';
 }
 
 // ===== 日期批处理（时间戳 / 工作日 / 批量加减 / 时区 / 格式化）=====

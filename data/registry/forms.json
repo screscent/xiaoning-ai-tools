@@ -31507,6 +31507,50 @@
      }
     }
    ]
+  },
+  "devref::curl": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "关键词",
+     "default": "GET",
+     "placeholder": "如 GET / POST JSON / 头部"
+    }
+   ],
+   "compose": "{query}",
+   "example": "GET",
+   "submitLabel": "查询",
+   "hint": "关键词大小写无关，可带 curl 前缀；输出分类、命令与可直接复制的参数示例。",
+   "empty": "输入关键词（如 GET / POST JSON / 头部），点击「查询」查看命令",
+   "presets": [
+    {
+     "label": "GET",
+     "values": {
+      "query": "GET"
+     }
+    },
+    {
+     "label": "POST JSON",
+     "values": {
+      "query": "POST JSON"
+     }
+    },
+    {
+     "label": "头部",
+     "values": {
+      "query": "头部"
+     }
+    },
+    {
+     "label": "未命中",
+     "values": {
+      "query": "xyz"
+     }
+    }
+   ]
   }
  }
 }
