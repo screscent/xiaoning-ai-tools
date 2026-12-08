@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="color::palette">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">生成明暗色阶；档位格式可选。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入基准色，一次给出 5 档色阶与色卡；可切 9 档或 CSS 变量。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -31,19 +31,19 @@
 </section>
 <section class="panel result-panel">
   <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入颜色，再点击「生成」</p></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入颜色，再点击「生成」查看色阶</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/color/hex2rgb.html">HEX 转 RGB</a><a class="chip" href="../../tools/color/rgb2hex.html">RGB 转 HEX</a><a class="chip" href="../../tools/color/hex2hsl.html">HEX 转 HSL</a><a class="chip" href="../../tools/color/hsl2hex.html">HSL 转 HEX</a></div></section>
 <details class="advanced-input">
   <summary>高级：直接输入原始参数</summary>
-  <p class="muted">格式：five
-#165DFF。适合批量或脚本化输入。</p>
+  <p class="muted">格式：detail
+#165dff。适合批量或脚本化输入。</p>
   <textarea id="in" spellcheck="false"></textarea>
   <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "palette"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出格式", "default": "five", "options": [{"value": "five", "label": "5 档"}, {"value": "nine", "label": "9 档"}, {"value": "css", "label": "CSS"}]}, {"id": "color", "type": "text", "label": "HEX 色值", "default": "#165DFF", "placeholder": "#RRGGBB 或 #RGB"}], "compose": "{format}\n{color}", "example": "five\n#165DFF", "submitLabel": "生成", "hint": "生成明暗色阶；档位格式可选。", "empty": "输入颜色，再点击「生成」", "presets": [{"label": "品牌蓝", "values": {"format": "five", "color": "#165DFF"}}, {"label": "灰", "values": {"format": "five", "color": "#808080"}}, {"label": "红", "values": {"format": "nine", "color": "#ff0000"}}, {"label": "空内容", "values": {"format": "five", "color": ""}}], "key": "palette"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出格式", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "five", "label": "5 档"}, {"value": "nine", "label": "9 档"}, {"value": "css", "label": "CSS"}]}, {"id": "color", "type": "text", "label": "HEX 色值", "default": "#165dff", "placeholder": "#RRGGBB 或 #RGB"}], "compose": "{format}\n{color}", "example": "detail\n#165dff", "submitLabel": "生成", "hint": "输入基准色，一次给出 5 档色阶与色卡；可切 9 档或 CSS 变量。", "empty": "输入颜色，再点击「生成」查看色阶", "presets": [{"label": "品牌蓝", "values": {"format": "detail", "color": "#165dff"}}, {"label": "灰", "values": {"format": "detail", "color": "#808080"}}, {"label": "红九档", "values": {"format": "nine", "color": "#ff0000"}}, {"label": "空内容", "values": {"format": "detail", "color": ""}}], "viz": "swatches", "key": "palette"};</script>
 <script src="../../assets/toolsets/color.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

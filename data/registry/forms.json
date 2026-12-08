@@ -29821,8 +29821,12 @@
      "id": "format",
      "type": "segment",
      "label": "输出格式",
-     "default": "five",
+     "default": "detail",
      "options": [
+      {
+       "value": "detail",
+       "label": "详情"
+      },
       {
        "value": "five",
        "label": "5 档"
@@ -29841,32 +29845,32 @@
      "id": "color",
      "type": "text",
      "label": "HEX 色值",
-     "default": "#165DFF",
+     "default": "#165dff",
      "placeholder": "#RRGGBB 或 #RGB"
     }
    ],
    "compose": "{format}\n{color}",
-   "example": "five\n#165DFF",
+   "example": "detail\n#165dff",
    "submitLabel": "生成",
-   "hint": "生成明暗色阶；档位格式可选。",
-   "empty": "输入颜色，再点击「生成」",
+   "hint": "输入基准色，一次给出 5 档色阶与色卡；可切 9 档或 CSS 变量。",
+   "empty": "输入颜色，再点击「生成」查看色阶",
    "presets": [
     {
      "label": "品牌蓝",
      "values": {
-      "format": "five",
-      "color": "#165DFF"
+      "format": "detail",
+      "color": "#165dff"
      }
     },
     {
      "label": "灰",
      "values": {
-      "format": "five",
+      "format": "detail",
       "color": "#808080"
      }
     },
     {
-     "label": "红",
+     "label": "红九档",
      "values": {
       "format": "nine",
       "color": "#ff0000"
@@ -29875,11 +29879,12 @@
     {
      "label": "空内容",
      "values": {
-      "format": "five",
+      "format": "detail",
       "color": ""
      }
     }
-   ]
+   ],
+   "viz": "swatches"
   },
   "color::gradient": {
    "toolset": "color",
