@@ -3128,9 +3128,12 @@ function yamlFmt(s){
   try{return yamlDump(yamlParse(s),0)}catch(e){return '解析失败：'+e.message}
 }
 function jsonFlat(s){
-  let o;try{o=JSON.parse(s)}catch(e){return 'JSON 解析失败：'+e.message}
+  const raw=String(s);let sep='.',body=raw;
+  const nl=raw.indexOf('\n');
+  if(nl>0){const m=raw.slice(0,nl).trim().match(/^(dot|underscore|slash)$/i);if(m){const d=m[1].toLowerCase();sep=d==='dot'?'.':(d==='underscore'?'_':'/');body=raw.slice(nl+1);}}
+  let o;try{o=JSON.parse(body)}catch(e){return 'JSON 解析失败：'+e.message}
   const out={};
-  const walk=(v,p)=>{if(v&&typeof v==='object'){for(const k of Object.keys(v))walk(v[k],p?p+'.'+k:k)}else out[p]=v};
+  const walk=(v,p)=>{if(v&&typeof v==='object'){for(const k of Object.keys(v))walk(v[k],p?p+sep+k:k)}else out[p]=v};
   walk(o,'');
   return JSON.stringify(out,null,2)
 }
