@@ -6727,7 +6727,32 @@ function washCalc(s){
     '漂洗 '+rinse+' 次｜浸泡 '+soak+' 分钟\n'+
     '提示：重度污渍先局部预处理；机洗选标准程序，水温 ≤40℃';
 }
-function petFood(s){const a=String(s).split(/[,\s]+/).map(Number);const w=a[0],kcal=a[1]==null?380:a[1],f=a[2]==null?1.4:a[2],m=a[3]==null?2:a[3];if(!(w>=0.5&&w<=100))return '参数无效：体重需在 0.5~100 kg';if(!(kcal>=50&&kcal<=800))return '参数无效：食品热量需在 50~800 kcal/100g';if(!(f>=1&&f<=3))return '参数无效：活动系数需在 1~3';if(!(m>=1&&m<=4))return '参数无效：餐次需在 1~4';const need=70*Math.pow(w,0.75)*f;const g=need/(kcal/100);const per=g/m;return `体重: ${w} kg\n食品热量: ${kcal} kcal/100g\n每日需求: ${Math.round(need)} kcal\n每日喂食: ${Math.round(g)} g（分 ${m} 餐，每餐 ${Math.round(per)} g）\n依据: 70×体重^0.75×活动系数，再按食品热量换算克数\n注意: 换粮请 7 天过渡；每周称重，按 ±10% 微调`}
+function petFood(s){
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const wRaw=parts[0]||'';
+  if(wRaw==='')return '请输入体重（0.5~100 kg），如 4.5';
+  const w=Number(wRaw);
+  if(!Number.isFinite(w)||w<0.5||w>100)return '请输入体重：0.5~100 kg';
+  const kcalRaw=(parts[1]||'').trim();
+  if(kcalRaw==='')return '请选择食品类型（自动带热量）';
+  const kcal=Number(kcalRaw);
+  if(!Number.isFinite(kcal)||kcal<50||kcal>800)return '请输入食品热量：50~800 kcal/100g';
+  const fRaw=(parts[2]||'').trim(), f=fRaw===''?1.4:Number(fRaw);
+  if(!Number.isFinite(f)||f<1||f>3)return '请选择活动量：1~3';
+  const mRaw=(parts[3]||'').trim(), m=mRaw===''?2:Number(mRaw);
+  if(![1,2,3].includes(m))return '请选择餐次：1~3 餐';
+  const rer=70*Math.pow(w,0.75);
+  const need=rer*f;
+  const g=need/(kcal/100);
+  const per=g/m;
+  const wet=need/0.9;
+  return w+' kg × 系数 '+f+' ｜ 食品 '+kcal+' kcal/100g\n'+
+    '每日需求 '+Math.round(need)+' kcal（RER '+Math.round(rer)+' × '+f+'）\n'+
+    '每日喂食 '+Math.round(g)+' g（分 '+m+' 餐，每餐 '+Math.round(per)+' g）\n'+
+    '换湿粮（90 kcal/100g）约 '+Math.round(wet)+' g ≈ '+Math.round(wet/85)+' 罐（85g/罐）\n'+
+    '依据：70×体重^0.75×活动系数，再按食品热量折算克数\n'+
+    '注意：换粮请 7 天过渡；每周称重，按 ±10% 微调';
+}
 function emWater(s){const a=String(s).split(/[,\s]+/).map(Number);const p=a[0],d=a[1]==null?3:a[1];if(!(p>=1&&p<=20))return '参数无效：人数需在 1~20';if(!(d>=1&&d<=30))return '参数无效：天数需在 1~30';const drink=p*3*d,hyg=p*2*d;return `人数: ${p}\n天数: ${d}\n饮用: ${drink} L\n卫生: ${hyg} L\n合计: ${drink+hyg} L（约 ${Math.ceil((drink+hyg)/5)} 桶 5L）`}
 function fridgeCalc(s){const a=String(s).split(/[,\s]+/).map(Number);const L=a[0],W=a[1],H=a[2];if(![L,W,H].every(v=>v>=10&&v<=200))return '参数无效：长宽高需在 10~200 cm';const liter=(L*W*H)/1000;const use=liter*0.8;return `内胆: ${L}×${W}×${H} cm\n容积: ${liter.toFixed(0)} L\n可用: ${use.toFixed(0)} L（80%）\n收纳份数: 约 ${Math.round(use/10)} 份`}
 function brewCalc(s){const a=String(s).split(/[,\s]+/).map(Number);const g=a[0],r=a[1]==null?15:a[1];if(!(g>=5&&g<=60))return '参数无效：粉量需在 5~60 g';if(!(r>=8&&r<=20))return '参数无效：粉水比需在 8~20';return `咖啡粉: ${g} g\n粉水比: 1:${r}\n注水: ${Math.round(g*r)} ml\n水温: 92℃\n总时长: 2:30（闷蒸 30s + 分段注水）`}
