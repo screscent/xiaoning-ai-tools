@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="jsonyaml::merge">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">后者覆盖前者，数组拼接；分隔行自动补上。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">后者覆盖前者，数组拼接；输出纯 JSON，解析失败会标明左右侧与行列。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -44,7 +44,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "merge"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "base", "type": "text", "multiline": true, "rows": 8, "label": "基础 JSON", "default": "{\"a\":{\"x\":1},\"list\":[1]}", "placeholder": "先写的这份作为基础"}, {"id": "overlay", "type": "text", "multiline": true, "rows": 8, "label": "覆盖 JSON", "default": "{\"a\":{\"y\":2},\"list\":[2]}", "placeholder": "后写的这份覆盖标量、拼接数组"}], "compose": "{base}\n---\n{overlay}", "example": "{\"a\":{\"x\":1},\"list\":[1]}\n---\n{\"a\":{\"y\":2},\"list\":[2]}", "submitLabel": "合并", "hint": "后者覆盖前者，数组拼接；分隔行自动补上。", "empty": "填两段 JSON，再点击「合并」", "presets": [{"label": "默认", "values": {"base": "{\"a\":{\"x\":1},\"list\":[1]}", "overlay": "{\"a\":{\"y\":2},\"list\":[2]}"}}, {"label": "数组拼接", "values": {"base": "[1,2]", "overlay": "[3]"}}, {"label": "覆盖标量", "values": {"base": "{\"a\":1}", "overlay": "{\"a\":2}"}}, {"label": "坏 JSON", "values": {"base": "{bad}", "overlay": "{}"}}], "key": "merge"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "base", "type": "text", "multiline": true, "rows": 8, "label": "基础 JSON", "default": "{\"a\":{\"x\":1},\"list\":[1]}", "placeholder": "先写的这份作为基础"}, {"id": "overlay", "type": "text", "multiline": true, "rows": 8, "label": "覆盖 JSON", "default": "{\"a\":{\"y\":2},\"list\":[2]}", "placeholder": "后写的这份覆盖标量、拼接数组"}], "compose": "{base}\n---\n{overlay}", "example": "{\"a\":{\"x\":1},\"list\":[1]}\n---\n{\"a\":{\"y\":2},\"list\":[2]}", "submitLabel": "合并", "hint": "后者覆盖前者，数组拼接；输出纯 JSON，解析失败会标明左右侧与行列。", "empty": "填两段 JSON，再点击「合并」", "presets": [{"label": "默认", "values": {"base": "{\"a\":{\"x\":1},\"list\":[1]}", "overlay": "{\"a\":{\"y\":2},\"list\":[2]}"}}, {"label": "数组拼接", "values": {"base": "[1,2]", "overlay": "[3]"}}, {"label": "覆盖标量", "values": {"base": "{\"a\":1}", "overlay": "{\"a\":2}"}}, {"label": "坏 JSON", "values": {"base": "{bad}", "overlay": "{}"}}], "key": "merge"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

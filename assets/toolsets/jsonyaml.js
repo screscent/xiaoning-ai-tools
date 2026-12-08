@@ -3216,10 +3216,17 @@ function jsonUnflat(s){
   return JSON.stringify(out,null,2)
 }
 function jsonMerge(s){
-  const p=String(s).split(/\r?\n---\r?\n/);
-  if(p.length<2)return '两段 JSON 用单独一行 --- 分隔，后者覆盖前者';
-  let a,b;
-  try{a=JSON.parse(p[0]);b=JSON.parse(p.slice(1).join('\n---\n'))}catch(e){return 'JSON 解析失败：'+e.message}
+  const raw=String(s);
+  if(!raw.trim())return '请输入两份 JSON（用单独一行 --- 分隔）';
+  const p=raw.split(/\r?\n---\r?\n/);
+  if(p.length<2)return '请输入两份 JSON：未找到单独一行 --- 分隔';
+  const leftRaw=p[0], rightRaw=p.slice(1).join('\n---\n');
+  if(!leftRaw.trim()&&!rightRaw.trim())return '请输入两份 JSON（用单独一行 --- 分隔）';
+  const l=jsonTryParse(leftRaw);
+  if(!l.ok)return l.err.replace('请输入有效 JSON：','请输入有效 JSON（左侧）：');
+  const r=jsonTryParse(p.slice(1).join('\n---\n'));
+  if(!r.ok)return r.err.replace('请输入有效 JSON：','请输入有效 JSON（右侧）：');
+  const a=l.val,b=r.val;
   const deep=(x,y)=>{
     if(Array.isArray(x)&&Array.isArray(y))return [...x,...y];
     if(x&&typeof x==='object'&&y&&typeof y==='object'&&!Array.isArray(x)&&!Array.isArray(y)){
@@ -3229,8 +3236,7 @@ function jsonMerge(s){
     }
     return y;
   };
-  return '深合并完成\n\n'+JSON.stringify(deep(a,b),null,2)+
-    '\n\n提示：对象递归合并、数组拼接、标量以后者为准';
+  return JSON.stringify(deep(a,b),null,2);
 }
 function jsonDiff(s){
   const p=String(s).split(/\r?\n---\r?\n/);
