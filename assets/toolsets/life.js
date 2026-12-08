@@ -4436,12 +4436,12 @@ function acSize(s){
 }
 function sugar(s){
   const m=String(s).trim().match(/^([\d.]+)\s*(?:[,，]\s*([\d.]+))?$/);
-  if(!m)return '格式：500,10.6（毫升,每 100ml 糖克）';
-  const ml=+m[1],per=+(m[2]||10.6);
-  if(!(ml>0))return '体积需大于 0';
+  if(!m||m[2]===undefined)return '请输入饮料量与每 100ml 糖克数，如 500,10.6';
+  const ml=+m[1],per=+m[2];
+  if(!(ml>0))return '请输入有效体积：需大于 0（ml）';
   const total=ml/100*per;
-  return ml+' ml（每 100ml 含糖 '+per+' g）\n总糖 '+total.toFixed(1)+' g\n≈ 方糖 '+(total/4).toFixed(1)+
-    ' 块（1 块≈4g）\n≈ WHO 每日建议上限（50g）的 '+(total/50*100).toFixed(0)+'%\n\n注：添加糖建议低于每日能量 10%，最好 5%';
+  return ml+' ml ｜ 每 100ml 含糖 '+per+' g\n总糖 '+total.toFixed(1)+' g\n≈ 方糖 '+(total/4).toFixed(1)+
+    ' 块（1 块≈4g）\n≈ WHO 每日建议上限（50g）的 '+(total/50*100).toFixed(0)+'%\n注：添加糖建议低于每日能量 10%，最好 5%';
 }
 
 // ===== 生活再补充（快递体积重 / 找零组合 / AA 分摊）=====
