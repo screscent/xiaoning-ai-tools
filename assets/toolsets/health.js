@@ -2601,20 +2601,45 @@ function waterPlan(s){
     '\n提示：运动或高温额外补充，睡前少量以免夜起';
 }
 function bodyfatCalc(s){
-  const p=s.split(/[\s,，]+/);const sex=(p[0]||'').toLowerCase();
-  const n=p.slice(1).map(Number);
-  if((sex!=='m'&&sex!=='f')||n.length<3||n.some(x=>!isFinite(x)))return '格式：性别,身高cm,腰围cm,颈围cm[,臀围cm]（女性需臀围）';
-  const [h,waist,neck,hip]=n;
-  if(sex==='m'){
-    const v=1.0324-0.19077*Math.log10(waist-neck)+0.15456*Math.log10(h);
-    if(!(v>0))return '参数无效：围度数据不合理';
-    return '体脂率 '+(495/v-450).toFixed(2)+'%\n公式 US Navy（男）\n提示：估算值，仅作趋势参考'
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const sex=(parts[0]||'').toLowerCase();
+  if(sex!=='m'&&sex!=='f')return '请选择性别（男 m / 女 f）';
+  const hRaw=parts[1]||'', waistRaw=parts[2]||'', neckRaw=parts[3]||'';
+  if(hRaw===''||waistRaw===''||neckRaw==='')return '请输入身高、腰围与颈围，如 m,175,85,38';
+  const h=Number(hRaw), waist=Number(waistRaw), neck=Number(neckRaw);
+  if(![h,waist,neck].every(Number.isFinite))return '请输入数字：身高,腰围,颈围';
+  if(h<120||h>230)return '请输入身高：120~230 cm';
+  if(waist<50||waist>200)return '请输入腰围：50~200 cm';
+  if(neck<20||neck>80)return '请输入颈围：20~80 cm';
+  const hipRaw=(parts[4]||'').trim();
+  let hip=null;
+  if(sex==='f'){
+    if(hipRaw==='')return '请输入臀围（女性必填）：50~200 cm';
+    hip=Number(hipRaw);
+    if(!Number.isFinite(hip)||hip<50||hip>200)return '请输入臀围：50~200 cm';
   }
-  if(!(hip>0))return '女性需提供臀围：性别,身高,腰围,颈围,臀围';
-  const v=1.29579-0.35004*Math.log10(waist+hip-neck)+0.221*Math.log10(h);
-  if(!(v>0))return '参数无效：围度数据不合理';
-  return '体脂率 '+(495/v-450).toFixed(2)+'%\n公式 US Navy（女）\n提示：估算值，仅作趋势参考'
+  let bf;
+  if(sex==='m'){
+    if(waist-neck<=0)return '请输入合理围度：腰围需大于颈围';
+    const v=1.0324-0.19077*Math.log10(waist-neck)+0.15456*Math.log10(h);
+    bf=495/v-450;
+  } else {
+    if(waist+hip-neck<=0)return '请输入合理围度：腰围+臀围需大于颈围';
+    const v=1.29579-0.35004*Math.log10(waist+hip-neck)+0.221*Math.log10(h);
+    bf=495/v-450;
+  }
+  if(!(bf>0&&bf<70))return '计算结果异常，请检查围度是否合理';
+  const tag=sex==='m'
+    ?(bf<10?'偏低':bf<20?'正常':bf<25?'偏高':'肥胖')
+    :(bf<18?'偏低':bf<28?'正常':bf<33?'偏高':'肥胖');
+  const ref=sex==='m'?'男 10~20% 正常':'女 18~28% 正常';
+  const sum=(sex==='m'?'男':'女')+' ｜ '+h+' cm ｜ 腰 '+waist+' ｜ 颈 '+neck+(sex==='f'?' ｜ 臀 '+hip:'');
+  return sum+'\n'+
+    '体脂率 '+bf.toFixed(2)+'%（'+tag+'）\n'+
+    '参考：'+ref+'\n'+
+    '提示：US Navy 公式估算，仅作趋势参考；围度需量水平位置';
 }
+
 function idealWeight(s){
   const m=String(s).trim().match(/^(\d+(?:\.\d+)?)\s*(cm|厘米)?$/i);
   if(!m)return '输入身高 cm，如 170';
