@@ -2520,14 +2520,30 @@ function bmrCalc(s){
 }
 
 function tdeeCalc(s){
-  const p=s.split(/[\s,，]+/);const sex=(p[0]||'').toLowerCase();
-  const n=p.slice(1).map(Number);
-  if((sex!=='m'&&sex!=='f')||n.length<4||n.some(x=>!isFinite(x)))return '格式：性别,体重,身高,年龄,活动系数(1.2/1.375/1.55/1.725/1.9)';
-  const [w,h,a,f]=n;const base=10*w+6.25*h-5*a;
-  const bmr=sex==='m'?base+5:base-161;const tdee=bmr*f;
-  const cut=tdee-400,bulk=tdee+300;
-  return 'BMR '+bmr.toFixed(2)+'\n活动系数 '+f+'\n每日消耗 TDEE '+tdee.toFixed(2)+' kcal\n减脂参考 '+(cut>0?cut.toFixed(0):0)+' kcal｜增肌参考 '+bulk.toFixed(0)+' kcal'
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const sex=(parts[0]||'').toLowerCase();
+  if(sex!=='m'&&sex!=='f')return '请选择性别（男 m / 女 f）';
+  const vals=[parts[1],parts[2],parts[3],parts[4]].map(v=>v==null?'':v);
+  if(vals.some(v=>v===''))return '请输入体重、身高、年龄与活动系数，如 m,70,175,30,1.2';
+  const nums=vals.map(Number);
+  if(!nums.every(Number.isFinite))return '请输入数字：体重,身高,年龄,活动系数';
+  const [w,h,a,f]=nums;
+  if(w<20||w>250)return '请输入体重：20~250 kg';
+  if(h<100||h>250)return '请输入身高：100~250 cm';
+  if(a<10||a>120)return '请输入年龄：10~120 岁';
+  const acts={1.2:'久坐（很少运动）',1.375:'轻度（每周 1-3 次）',1.55:'中度（每周 3-5 次）',1.725:'活跃（每周 6-7 次）',1.9:'非常活跃（体力工作/每日训练）'};
+  const act=acts[f];
+  if(!act)return '请输入活动系数：1.2 / 1.375 / 1.55 / 1.725 / 1.9';
+  const base=10*w+6.25*h-5*a;
+  const bmr=sex==='m'?base+5:base-161;
+  const tdee=bmr*f;
+  return (sex==='m'?'男':'女')+' ｜ '+w+' kg ｜ '+h+' cm ｜ '+a+' 岁 ｜ '+act.split('（')[0]+' ×'+f+'\n'+
+    '每日消耗 TDEE '+Math.round(tdee)+' kcal（BMR '+Math.round(bmr)+'）\n'+
+    '减脂 '+Math.round(tdee-400)+' kcal（-400）｜维持 '+Math.round(tdee)+' kcal｜增肌 '+Math.round(tdee+300)+' kcal（+300）\n'+
+    '活动系数 '+f+'='+act+'\n'+
+    '提示：Mifflin-St Jeor × 活动系数，估算值 ±10%';
 }
+
 function waterCalc(s){
   const p=nums4(s);if(p.length<1||p.some(x=>!isFinite(x)))return '格式：体重kg,运动分钟（可选），如 70,30';
   const [w,min=0]=p;
