@@ -28530,6 +28530,51 @@
           }
         }
       ]
-    }
-  }
+    },
+    "codec::uniUnescape": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "转义文本",
+          "default": "\\u5C0F\\u51DD",
+          "placeholder": "粘贴 \\uXXXX / U+XXXX / &#xXXXX; 等转义"
+        }
+      ],
+      "compose": "{value}",
+      "example": "\\u5C0F\\u51DD",
+      "submitLabel": "还原",
+      "hint": "粘贴 Unicode 转义；多种格式自动识别。",
+      "empty": "粘贴转义串，再点击「还原」",
+      "presets": [
+        {
+          "label": "JS 转义",
+          "values": {
+            "value": "\\u5C0F\\u51DD"
+          }
+        },
+        {
+          "label": "U+ 码点",
+          "values": {
+            "value": "U+5C0F U+51DD"
+          }
+        },
+        {
+          "label": "HTML 实体",
+          "values": {
+            "value": "&#x5C0F;&#x51DD;"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "value": ""
+          }
+        }
+      ]
+    }  }
 }
