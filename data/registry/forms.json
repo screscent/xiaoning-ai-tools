@@ -27589,6 +27589,52 @@
           }
         }
       ]
+    },
+    "jsonyaml::sizemap": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 14,
+          "label": "JSON 文本",
+          "default": "{\n  \"id\": 1,\n  \"name\": \"小凝\",\n  \"bio\": \"这是一段比较长的个人简介文本，用来占据更多体积。\",\n  \"tags\": [\"ai\", \"tool\"]\n}",
+          "placeholder": "粘贴要分析体积的 JSON"
+        }
+      ],
+      "compose": "{value}",
+      "example": "{\n  \"id\": 1,\n  \"name\": \"小凝\",\n  \"bio\": \"这是一段比较长的个人简介文本，用来占据更多体积。\",\n  \"tags\": [\"ai\", \"tool\"]\n}",
+      "submitLabel": "分析",
+      "hint": "看看 JSON 里谁最占体积；按顶层字段排序。",
+      "empty": "粘贴 JSON，再点击「分析」",
+      "presets": [
+        {
+          "label": "对象分布",
+          "values": {
+            "value": "{\n  \"id\": 1,\n  \"name\": \"小凝\",\n  \"bio\": \"这是一段比较长的个人简介文本，用来占据更多体积。\",\n  \"tags\": [\"ai\", \"tool\"]\n}"
+          }
+        },
+        {
+          "label": "数组分布",
+          "values": {
+            "value": "[\n  { \"a\": 1 },\n  { \"b\": 2 },\n  { \"c\": 3 }\n]"
+          }
+        },
+        {
+          "label": "大字段",
+          "values": {
+            "value": "{\n  \"id\": 2,\n  \"note\": \"这段备注很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长的\"\n}"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }

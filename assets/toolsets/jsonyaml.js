@@ -6569,6 +6569,7 @@ function jsonKeyCase(s){
   return JSON.stringify(walk(o),null,2)+'\n\n转换键名 '+n+' 个（'+style+'）';
 }
 function jsonSizeMap(s){
+  if(!String(s).trim())return '请输入 JSON';
   let o;try{o=JSON.parse(String(s))}catch(e){return 'JSON 解析失败：'+e.message}
   const enc=x=>new TextEncoder().encode(JSON.stringify(x)).length;
   const total=enc(o)||1,rows=[];
