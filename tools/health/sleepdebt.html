@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="sleepdebt">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">每行输入一天的睡眠小时数，按 8 小时目标计算平均值、累计睡眠债与补觉建议。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">每行一天的睡眠小时数，一次给出均值、债/盈余分级、范围、达标天数与建议。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -44,7 +44,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "sleepdebt"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "v", "type": "text", "multiline": true, "rows": 5, "label": "每日睡眠（每行一天，单位小时）", "default": "7\n6.5\n8", "placeholder": "每行一天，如 7"}], "compose": "{v}", "example": "7\n6.5\n8", "submitLabel": "计算", "hint": "每行输入一天的睡眠小时数，按 8 小时目标计算平均值、累计睡眠债与补觉建议。", "empty": "每行输入一天睡眠小时数后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "3 天记录", "values": {"v": "7\n6.5\n8"}}, {"label": "7 天不足", "values": {"v": "6\n6\n6.5\n7\n6\n5.5\n7"}}, {"label": "7 天达标", "values": {"v": "8\n8\n8\n8\n8\n8\n8"}}, {"label": "周末补觉", "values": {"v": "7\n7\n6\n6\n7\n9\n9"}}], "key": "sleepdebt"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "v", "type": "text", "multiline": true, "rows": 5, "label": "每日睡眠（每行一天，单位小时）", "default": "7\n6.5\n8", "placeholder": "每行一天，如 7"}], "compose": "{v}", "example": "7\n6.5\n8", "submitLabel": "计算", "hint": "每行一天的睡眠小时数，一次给出均值、债/盈余分级、范围、达标天数与建议。", "empty": "每行输入一天睡眠小时数后点击「计算」", "result": {"primaryIndex": 1}, "presets": [{"label": "3 天记录", "values": {"v": "7\n6.5\n8"}}, {"label": "7 天不足", "values": {"v": "6\n6\n6.5\n7\n6\n5.5\n7"}}, {"label": "7 天达标", "values": {"v": "8\n8\n8\n8\n8\n8\n8"}}, {"label": "周末补觉", "values": {"v": "7\n7\n6\n6\n7\n9\n9"}}], "key": "sleepdebt"};</script>
 <script src="../../assets/toolsets/health.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

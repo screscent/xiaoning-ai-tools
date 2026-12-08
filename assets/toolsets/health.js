@@ -2852,16 +2852,29 @@ function bpAvg(s){
     '提示：单次测量误差大，建议取 7 天早晚平均';
 }
 function sleepDebt(s){
-  const rows=String(s).split(/[\s,，\n]+/).map(Number).filter(x=>!isNaN(x)&&x>=0);
-  if(!rows.length)return '格式：每天睡眠小时数，如 7 6.5 8';
+  const tokens=String(s).split(/[\s,，]+/).filter(Boolean);
+  if(!tokens.length)return '请输入睡眠记录：每天一个小时数，如 7 6.5 8';
+  const rows=[];
+  for(let i=0;i<tokens.length;i++){
+    if(!/^\d+(\.\d+)?$/.test(tokens[i]))return '请输入数字：睡眠小时（第 '+(i+1)+' 个）';
+    const v=Number(tokens[i]);
+    if(v<0||v>24)return '请输入睡眠小时：0~24（第 '+(i+1)+' 个）';
+    rows.push(v);
+  }
   const target=8;
   const total=rows.reduce((a,b)=>a+b,0);
   const avg=total/rows.length;
   const debt=rows.reduce((a,b)=>a+(target-b),0);
-  return '天数 '+rows.length+'｜平均 '+avg.toFixed(2)+' 小时\n目标 '+target+' 小时/天\n'+
-    (debt>0?'累计睡眠债 '+debt.toFixed(1)+' 小时':'累计盈余 '+(-debt).toFixed(1)+' 小时')+
-    '\n建议：每日补 '+(Math.min(2,Math.max(0,debt/Math.max(1,rows.length)))).toFixed(1)+
-    ' 小时以内，避免周末报复性补觉';
+  const level=debt<=0?'充足':debt<=3?'轻度':debt<=7?'中度':'重度';
+  const enough=rows.filter(x=>x>=target).length;
+  const debtLine=debt>0?'累计睡眠债 '+debt.toFixed(1)+' 小时（'+level+'）':'累计盈余 '+(-debt).toFixed(1)+' 小时（充足）';
+  const advice=debt>0?'建议：每日补 '+(Math.min(2,debt/rows.length)).toFixed(1)+' 小时以内，避免周末报复性补觉':'建议：保持当前作息，周末波动不超过 1 小时';
+  return '记录 '+rows.length+' 天 ｜ '+Math.min(...rows).toFixed(1)+'~'+Math.max(...rows).toFixed(1)+' 小时\n'+
+    '平均 '+avg.toFixed(2)+' 小时（目标 '+target+'）\n'+
+    debtLine+'\n'+
+    '达标 '+enough+'/'+rows.length+' 天（≥'+target+' 小时）\n'+
+    advice+'\n'+
+    '提示：按 8 小时目标估算，个体需求有差异';
 }
 function bacCalc(s){
   const parts=String(s).split(/[,，]/).map(x=>x.trim());
