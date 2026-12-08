@@ -29406,8 +29406,12 @@
      "id": "format",
      "type": "segment",
      "label": "输出格式",
-     "default": "hex",
+     "default": "detail",
      "options": [
+      {
+       "value": "detail",
+       "label": "详情"
+      },
       {
        "value": "hex",
        "label": "HEX"
@@ -29440,44 +29444,45 @@
     }
    ],
    "compose": "{format}\n{color},{amount}",
-   "example": "hex\n#ff0000,20",
+   "example": "detail\n#ff0000,20",
    "submitLabel": "变亮",
-   "hint": "HEX 变亮；幅度可选。",
-   "empty": "输入颜色并调幅度，再点击「变亮」",
+   "hint": "选颜色、调幅度，一次给出新色、原色与 rgb；幅度 0 不变，100 到白。",
+   "empty": "输入颜色并调幅度，再点击「变亮」查看新色",
    "presets": [
     {
-     "label": "红 +20",
+     "label": "品牌蓝 +15",
      "values": {
-      "format": "hex",
+      "format": "detail",
+      "color": "#1a2b3c",
+      "amount": "15"
+     }
+    },
+    {
+     "label": "纯红 +30",
+     "values": {
+      "format": "detail",
       "color": "#ff0000",
-      "amount": "20"
+      "amount": "30"
      }
     },
     {
-     "label": "深蓝 +10",
+     "label": "中灰 +10",
      "values": {
-      "format": "hex",
-      "color": "#1A2B3C",
+      "format": "detail",
+      "color": "#808080",
       "amount": "10"
-     }
-    },
-    {
-     "label": "黑 +50",
-     "values": {
-      "format": "hex",
-      "color": "#000000",
-      "amount": "50"
      }
     },
     {
      "label": "空内容",
      "values": {
-      "format": "hex",
+      "format": "detail",
       "color": "",
       "amount": "20"
      }
     }
-   ]
+   ],
+   "viz": "swatches"
   },
   "color::darken": {
    "toolset": "color",
