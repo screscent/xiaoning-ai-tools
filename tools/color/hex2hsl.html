@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="color::hex2hsl">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入 HEX 转 HSL；支持 # 与三位缩写。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入 HEX 转 HSL；详情一次给 hsl 与三分量解释。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -43,7 +43,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "hex2hsl"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出格式", "default": "css", "options": [{"value": "plain", "label": "数值"}, {"value": "css", "label": "CSS"}, {"value": "json", "label": "JSON"}]}, {"id": "value", "type": "text", "label": "HEX 色值", "default": "#FF0000", "placeholder": "#RRGGBB 或 #RGB"}], "compose": "{format}\n{value}", "example": "css\n#FF0000", "submitLabel": "转换", "hint": "输入 HEX 转 HSL；支持 # 与三位缩写。", "empty": "输入 HEX 色值，再点击「转换」", "presets": [{"label": "纯红", "values": {"format": "css", "value": "#FF0000"}}, {"label": "缩写", "values": {"format": "css", "value": "#0f0"}}, {"label": "深蓝", "values": {"format": "plain", "value": "#1A2B3C"}}, {"label": "空内容", "values": {"format": "css", "value": ""}}], "key": "hex2hsl"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出档位", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "plain", "label": "数值"}, {"value": "css", "label": "CSS"}, {"value": "json", "label": "JSON"}]}, {"id": "value", "type": "text", "label": "HEX 色值", "default": "#165DFF", "placeholder": "#RRGGBB 或 #RGB"}], "compose": "{format}\n{value}", "example": "css\n#FF0000", "submitLabel": "转换", "hint": "输入 HEX 转 HSL；详情一次给 hsl 与三分量解释。", "empty": "输入 HEX 色值，再点击「转换」", "presets": [{"label": "品牌蓝", "values": {"format": "detail", "value": "#165DFF"}}, {"label": "纯红", "values": {"format": "detail", "value": "#FF0000"}}, {"label": "深灰", "values": {"format": "plain", "value": "#1A2B3C"}}, {"label": "空内容", "values": {"format": "detail", "value": ""}}], "viz": "swatches", "key": "hex2hsl"};</script>
 <script src="../../assets/toolsets/color.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
