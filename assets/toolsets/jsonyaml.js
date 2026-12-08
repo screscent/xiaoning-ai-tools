@@ -6748,25 +6748,43 @@ function yamlDocsJson(s){
 }
 function schemaToTs(s){
   const str=String(s);
-  if(!str.trim())return '请输入 JSON Schema';
+  if(!str.trim())return '请输入根类型名与 JSON Schema';
   let t=str, rootName='Root';
   const nl=str.indexOf('\n');
   if(nl>0){
     const first=str.slice(0,nl).trim();
     if(/^[A-Za-z_$][\w$]*$/.test(first)){rootName=first;t=str.slice(nl+1);}
+    else if(first)return '格式：根类型名需为合法标识符（字母/数字/_/$，不以数字开头）';
   }
   if(!t.trim())return '请输入 JSON Schema';
-  let o;try{o=JSON.parse(t)}catch(e){return 'Schema 解析失败：'+e.message}
+  const r=jsonTryParse(t);
+  if(!r.ok)return r.err;
+  const o=r.val;
+  if(o===null||typeof o!=='object'||Array.isArray(o))return '请输入 JSON Schema 对象（不支持数组或标量根）';
   const cap=k=>{const x=String(k).replace(/[^A-Za-z0-9]+(.)?/g,(m,c)=>c?c.toUpperCase():'').replace(/^./,c=>c.toUpperCase());return x||'Type';};
-  const ifs=[];
-  const typeOf=(sc,k)=>{
+  const ifs=[],used=new Set([rootName]),bySchema=new Map();
+  const nameFor=(k,sc)=>{
+    const key=JSON.stringify(sc);
+    if(bySchema.has(key))return bySchema.get(key);
+    const base=cap(k);let name=base,n=2;
+    while(used.has(name))name=base+(n++);
+    used.add(name);bySchema.set(key,name);return name;
+  };
+  const refName=r=>cap(String(r).split('/').pop()||'Ref');
+  const typeOf=(sc,k,force)=>{
     if(!sc||typeof sc!=='object')return 'unknown';
+    if(sc.$ref)return refName(sc.$ref);
     if(sc.enum)return sc.enum.map(v=>JSON.stringify(v)).join(' | ');
-    if(sc.type==='array')return typeOf(sc.items,k)+'[]';
-    if(sc.type==='object'||sc.properties){
-      const iname=cap(k),props=sc.properties||{},req=new Set(sc.required||[]);
+    if(sc.const!==undefined)return JSON.stringify(sc.const);
+    if(sc.anyOf||sc.oneOf)return '('+(sc.anyOf||sc.oneOf).map(x=>typeOf(x,k)).join(' | ')+')';
+    if(Array.isArray(sc.type))return sc.type.map(ty=>typeOf(Object.assign({},sc,{type:ty}),k)).join(' | ');
+    if(sc.type==='array'||sc.items)return typeOf(sc.items,k)+'[]';
+    if(sc.type==='object'||sc.properties||sc.additionalProperties){
+      const iname=force||nameFor(k,sc),props=sc.properties||{},req=new Set(sc.required||[]);
       const rows=Object.keys(props).map(p=>'  '+(/^[A-Za-z_$][\w$]*$/.test(p)?p:JSON.stringify(p))+(req.has(p)?'':'?')+': '+typeOf(props[p],p)+';');
-      ifs.push('export interface '+iname+' {\n'+rows.join('\n')+'\n}');
+      if(sc.additionalProperties&&typeof sc.additionalProperties==='object')rows.push('  [key: string]: '+typeOf(sc.additionalProperties,'Value')+';');
+      else if(sc.additionalProperties===true)rows.push('  [key: string]: unknown;');
+      ifs.push('export interface '+iname+(rows.length?' {\n'+rows.join('\n')+'\n}':' {}'));
       return iname;
     }
     if(sc.type==='integer'||sc.type==='number')return 'number';
@@ -6775,8 +6793,11 @@ function schemaToTs(s){
     if(sc.type==='null')return 'null';
     return 'unknown';
   };
-  if(o.type==='object'||o.properties){typeOf(o,rootName);return ifs.join('\n\n');}
-  return 'export type '+rootName+' = '+typeOf(o,rootName)+';';
+  const defs=o.$defs||o.definitions||{};
+  for(const k of Object.keys(defs))typeOf(defs[k],k);
+  if(o.type==='object'||o.properties||o.additionalProperties)typeOf(o,rootName,rootName);
+  else return 'export type '+rootName+' = '+typeOf(o,rootName)+';';
+  return ifs.join('\n\n');
 }
 function schemaToMd(s){
   if(!String(s).trim())return '请输入 JSON Schema';

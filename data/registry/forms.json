@@ -27673,7 +27673,7 @@
    "compose": "{name}\n{value}",
    "example": "User\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"name\": { \"type\": \"string\" },\n    \"meta\": { \"type\": \"object\", \"properties\": { \"active\": { \"type\": \"boolean\" } } }\n  },\n  \"required\": [\"name\"]\n}",
    "submitLabel": "生成",
-   "hint": "把 JSON Schema 变成 TS 接口；根类型名可改。",
+   "hint": "Schema 变 TS 接口；支持嵌套/枚举/联合/引用；坏 Schema 会给行列。",
    "empty": "填写根类型名并粘贴 JSON Schema，再点击「生成」",
    "presets": [
     {
