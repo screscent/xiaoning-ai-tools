@@ -25283,6 +25283,47 @@
         "values": { "value": "[1]" }
       }
     ]
+  }  ,
+  "jsonx::jsonc": {
+    "toolset": "jsonx",
+    "composeMode": "raw",
+    "fields": [
+      {
+        "id": "value",
+        "type": "text",
+        "multiline": true,
+        "rows": 12,
+        "label": "带注释 JSON",
+        "default": "{\n  // 名字\n  \"name\": \"小凝\", /* 年龄 */\n  \"age\": 3,\n  \"tags\": [\"a\", \"b\"] // 尾注释\n}",
+        "placeholder": "支持 // 与 /* */，字符串内的 // 不会被删除"
+      }
+    ],
+    "compose": "{value}",
+    "example": "{\n  // 名字\n  \"name\": \"小凝\", /* 年龄 */\n  \"age\": 3,\n  \"tags\": [\"a\", \"b\"] // 尾注释\n}",
+    "submitLabel": "去注释",
+    "hint": "先把注释去掉；字符串里的 // 不受影响。",
+    "empty": "粘贴带 // 或 /* */ 注释的 JSON，再点击「去注释」",
+    "result": {
+      "primaryMatch": "^\\{"
+    },
+    "presets": [
+      {
+        "label": "去注释",
+        "values": { "value": "{\n  // 名字\n  \"name\": \"小凝\", /* 年龄 */\n  \"age\": 3,\n  \"tags\": [\"a\", \"b\"] // 尾注释\n}" }
+      },
+      {
+        "label": "行注释",
+        "values": { "value": "{\n  // x\n  \"a\": 1\n}" }
+      },
+      {
+        "label": "尾逗号",
+        "values": { "value": "{\"a\":1,}" }
+      },
+      {
+        "label": "坏内容",
+        "values": { "value": "{\"a\":1" }
+      }
+    ]
   }
   }
 }
