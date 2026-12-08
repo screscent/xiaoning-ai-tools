@@ -4346,17 +4346,17 @@ function lifeFood(s){
 function lifeSleep(s){
   const t=String(s).trim();
   const m=t.match(/^(\d{1,2}):(\d{2})$/);
-  if(!m)return '格式：起床时间 HH:MM，如 07:00';
+  if(!m)return '请输入起床时间（HH:MM），如 07:00';
   const h=+m[1],mi=+m[2];
-  if(h>23||mi>59)return '参数无效：时间无效';
+  if(h>23||mi>59)return '请输入 00:00–23:59 之间的时间';
   const fmt=total=>{const mins=((total%1440)+1440)%1440;const hh=Math.floor(mins/60),mm=mins%60;return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')};
   const wake=h*60+mi;
   const rows=[];
   [6,5,4,3].forEach(c=>{
     const bed=wake-15-c*90;
-    rows.push(c+' 个周期（'+(c*1.5)+' 小时）→ 建议 '+fmt(bed)+' 入睡');
+    rows.push(c+' 周期（'+(c*1.5).toFixed(1)+' 小时）→ 建议 '+fmt(bed)+' 入睡');
   });
-  return '按 90 分钟睡眠周期 + 15 分钟入睡延迟（起床 '+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')+'）\n'+
+  return '起床 '+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')+' ｜ 周期 90 分钟 + 入睡 15 分钟\n'+
     rows.join('\n')+'\n\n注：以起床时间为准倒推，按自己实际入睡耗时微调';
 }
 function lifeWater(s){
