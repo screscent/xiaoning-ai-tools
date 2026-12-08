@@ -2612,16 +2612,21 @@ function hrReserve(s){
     '\n提示：Karvonen 公式，服用影响心率药物者请遵医嘱';
 }
 function waterPlan(s){
-  const p=String(s).trim().split(/[\s,，]+/);
-  if(p.length<2)return '格式：体重kg,起床时间，如 70,07:00';
-  const kg=Number(p[0]);
-  const m=String(p[1]).match(/^(\d{1,2}):(\d{2})$/);
-  if(!(kg>0)||!m)return '参数无效：体重需为正数，时间格式 07:00';
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const kgRaw=parts[0]||'', wRaw=parts[1]||'';
+  if(kgRaw===''||wRaw==='')return '请输入体重与起床时间（如 70,07:00）';
+  const kg=Number(kgRaw);
+  if(!Number.isFinite(kg))return '请输入数字：体重';
+  if(kg<20||kg>250)return '请输入体重：20~250 kg';
+  const m=wRaw.match(/^(\d{1,2}):(\d{2})$/);
+  if(!m||+m[1]>23||+m[2]>59)return '请输入时间：HH:MM（如 07:00）';
+  const hh=+m[1];
   const total=Math.round(kg*35);
   const per=Math.round(total/6);
+  const cups=Math.round(total/250);
   const slots=[[0,'起床后'],[2,'上午'],[4,'午餐前'],[6,'下午'],[8,'晚餐前'],[10,'睡前1小时']];
-  const fmt=x=>String((+m[1]+x)%24).padStart(2,'0')+':'+m[2];
-  return '每日目标 '+total+' ml（'+kg+' kg × 35ml）\n'+
+  const fmt=x=>{const raw=hh+x;return String(raw%24).padStart(2,'0')+':'+m[2]+(raw>=24?'（次日）':'');};
+  return '每日目标 '+total+' ml（'+kg+' kg × 35 ml）｜约 '+cups+' 杯（250ml）\n'+
     slots.map(([h,t])=>fmt(h)+'  '+t+'  '+per+' ml').join('\n')+
     '\n提示：运动或高温额外补充，睡前少量以免夜起';
 }

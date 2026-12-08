@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="waterplan">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写体重与起床时间，按每 kg 35ml 生成每日目标与 6 个时段的饮水量。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写体重与起床时间，一次给出目标水量、杯数与 6 个时段分配（跨 0 点标注次日）。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -42,7 +42,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "waterplan"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "kg", "type": "stepper", "label": "体重（kg）", "default": "70", "min": 20, "max": 250, "step": 1, "placeholder": "20–250"}, {"id": "wake", "type": "time", "label": "起床时间", "default": "07:00"}], "compose": "{kg},{wake}", "example": "70,07:00", "submitLabel": "计算", "hint": "填写体重与起床时间，按每 kg 35ml 生成每日目标与 6 个时段的饮水量。", "empty": "填写体重与起床时间后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "70kg 07:00", "values": {"kg": "70", "wake": "07:00"}}, {"label": "60kg 06:30", "values": {"kg": "60", "wake": "06:30"}}, {"label": "80kg 08:00", "values": {"kg": "80", "wake": "08:00"}}, {"label": "55kg 07:30", "values": {"kg": "55", "wake": "07:30"}}], "key": "waterplan"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "kg", "type": "stepper", "label": "体重（kg）", "default": "70", "min": 20, "max": 250, "step": 1, "placeholder": "20–250"}, {"id": "wake", "type": "time", "label": "起床时间", "default": "07:00"}], "compose": "{kg},{wake}", "example": "70,07:00", "submitLabel": "计算", "hint": "填写体重与起床时间，一次给出目标水量、杯数与 6 个时段分配（跨 0 点标注次日）。", "empty": "填写体重与起床时间后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "70kg 07:00", "values": {"kg": "70", "wake": "07:00"}}, {"label": "60kg 06:30", "values": {"kg": "60", "wake": "06:30"}}, {"label": "80kg 08:00", "values": {"kg": "80", "wake": "08:00"}}, {"label": "55kg 07:30", "values": {"kg": "55", "wake": "07:30"}}], "key": "waterplan"};</script>
 <script src="../../assets/toolsets/health.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
