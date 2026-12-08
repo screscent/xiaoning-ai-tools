@@ -6142,7 +6142,24 @@ function pregainCalc(s){
     '增重速度：中晚孕期约 0.3~0.5 kg/周\n'+
     '提示：个体差异大，请以产检医生评估为准';
 }
-function sleepNeed(s){const a=parseFloat(s)||30;let r;if(a<6)r='10–13 小时';else if(a<14)r='9–11 小时';else if(a<18)r='8–10 小时';else if(a<65)r='7–9 小时';else r='7–8 小时';return `年龄: ${a} 岁\n建议睡眠: ${r}\n提示：固定作息比补觉更有效`}
+function sleepNeed(s){
+  const raw=String(s).trim();
+  if(raw==='')return '请输入年龄（1~120 岁），如 30';
+  const age=Number(raw);
+  if(!Number.isFinite(age))return '请输入数字：年龄';
+  if(age<1||age>120)return '请输入年龄：1~120 岁';
+  let range,group;
+  if(age<6){range='10~13 小时';group='学龄前 <6'}
+  else if(age<14){range='9~11 小时';group='学龄 6~13'}
+  else if(age<18){range='8~10 小时';group='青少年 14~17'}
+  else if(age<65){range='7~9 小时';group='成人 18~64'}
+  else{range='7~8 小时';group='老年 ≥65'}
+  return '年龄 '+age+' 岁（'+group+'）\n'+
+    '建议睡眠 '+range+'\n'+
+    '作息建议：固定起床时间，周末波动 ≤1 小时\n'+
+    '小睡：午间 20~30 分钟，避免傍晚后小睡\n'+
+    '提示：长期失眠或白天嗜睡请就医';
+}
 function sittingCalc(s){const h=parseFloat(s)||8;return `久坐: ${h} 小时\n起身: 每 45–60 分钟起身 3–5 分钟\n活动: 每日中等强度 ≥30 分钟\n步数: 6000–8000 步（约 ${Math.round(h*60)} 分钟久坐需 ${Math.round(h*60/60*5)} 分钟活动抵消）`}
 
 const GEN={ bmi:bmiCalc,bmr:bmrCalc,tdee:tdeeCalc,water:waterCalc,fat:bodyfatCalc,ideal:idealWeight,macro:macroCalc,hrzone:hrZone,bp:bpClass,glucose:glucoseConv,pace:paceCalc,waist:waistRatio,orm:oneRmCalc,burn:burnCalc,bpavg:bpAvg,sleepdebt:sleepDebt,bac:bacCalc,steps:stepsCalc,hrr:hrReserve,waterplan:waterPlan,sodium:sodiumCalc,protein:proteinCalc,pregain:pregainCalc,sleepneed:sleepNeed,sitting:sittingCalc};
