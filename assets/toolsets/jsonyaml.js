@@ -6892,16 +6892,24 @@ function jsonKeyCase(s){
   return text;
 }
 function jsonSizeMap(s){
-  if(!String(s).trim())return '请输入 JSON';
-  let o;try{o=JSON.parse(String(s))}catch(e){return 'JSON 解析失败：'+e.message}
+  const raw=String(s);
+  if(!raw.trim())return '请输入 JSON';
+  const r=jsonTryParse(raw);
+  if(!r.ok)return r.err;
+  const o=r.val;
+  if(o===null||typeof o!=='object')return '请输入 JSON 对象或数组（不支持标量根）';
   const enc=x=>new TextEncoder().encode(JSON.stringify(x)).length;
-  const total=enc(o)||1,rows=[];
-  const add=(k,v)=>rows.push({k,b:enc(v),p:enc(v)/total*100});
-  if(Array.isArray(o))o.forEach((v,k)=>add('['+k+']',v));
-  else if(o&&typeof o==='object')Object.keys(o).forEach(k=>add(k,o[k]));
-  else return '根节点为标量，总体积 '+total+' 字节';
+  const total=enc(o),rows=[];
+  if(Array.isArray(o))o.forEach((v,k)=>rows.push({k:'['+k+']',b:enc(v)}));
+  else Object.keys(o).forEach(k=>rows.push({k:k,b:enc(k)+1+enc(o[k])}));
+  if(!rows.length)return '请输入至少一个键或元素的 JSON';
   rows.sort((a,b)=>b.b-a.b);
-  return '总体积 '+total+' 字节\n'+rows.map(r=>r.k+': '+r.b+' B（'+r.p.toFixed(1)+'%）').join('\n');
+  const sum=rows.reduce((x,y)=>x+y.b,0);
+  const pct=n=>total?(n/total*100).toFixed(1)+'%':'0.0%';
+  const rest=total-sum;
+  return '总体积 '+total+' 字节｜顶层 '+rows.length+' 项｜覆盖 '+pct(sum)+'\n'+
+    rows.map(r=>r.k+': '+r.b+' B（'+pct(r.b)+'）').join('\n')+'\n'+
+    '键名与结构: '+rest+' B（'+pct(rest)+'）';
 }
 function jsonMergePatch(s){
   const t=String(s);

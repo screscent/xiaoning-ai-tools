@@ -27723,7 +27723,7 @@
    "compose": "{value}",
    "example": "{\n  \"id\": 1,\n  \"name\": \"小凝\",\n  \"bio\": \"这是一段比较长的个人简介文本，用来占据更多体积。\",\n  \"tags\": [\"ai\", \"tool\"]\n}",
    "submitLabel": "分析",
-   "hint": "看看 JSON 里谁最占体积；按顶层字段排序。",
+   "hint": "按顶层字段算字节与占比；含结构开销；坏 JSON 给行列。",
    "empty": "粘贴 JSON，再点击「分析」",
    "presets": [
     {
