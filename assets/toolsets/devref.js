@@ -6193,21 +6193,60 @@ function regexRef(s){
   }
   return '失败：未找到「'+raw+'」，可试 邮箱 / 手机号 / 网址 / UUID';
 }
-const DATE_REF={
- iso8601:{n:'ISO 8601 日期时间',a:['iso'],t:'2026-12-04T09:30:00+08:00\n格式：YYYY-MM-DDTHH:mm:ss±HH:mm\n说明：T 分隔日期与时间，偏移量表示时区。'},
- rfc3339:{n:'RFC 3339（UTC）',a:['utc'],t:'2026-12-04T01:30:00Z\n说明：同 ISO 8601 子集，Z 表示 UTC。'},
- date:{n:'纯日期',a:['日期'],t:'2026-12-04\n格式：YYYY-MM-DD\n说明：API 与数据库 date 字段常用。'},
- time:{n:'纯时间',a:['时间'],t:'09:30:00\n格式：HH:mm:ss（24 小时制）'},
- unixsec:{n:'Unix 时间戳（秒）',a:['timestamp','时间戳'],t:'1733275800\n说明：10 位，自 1970-01-01 UTC 起算。'},
- unixms:{n:'Unix 时间戳（毫秒）',a:['毫秒'],t:'1733275800000\n说明：13 位，JavaScript Date.now() 返回值。'},
- placeholders:{n:'常用格式占位符',a:['占位符','pattern'],t:'YYYY 年 / MM 月 / DD 日\nHH 时 / mm 分 / ss 秒 / SSS 毫秒\n说明：Moment、dayjs、Java SimpleDateFormat 通用。'},
- timezone:{n:'时区写法',a:['时区','tz'],t:'Z         → UTC\n+08:00    → 东八区\nAsia/Shanghai → IANA 时区名\n说明：跨时区存储建议统一 UTC，展示时再转换。'},
- httpdate:{n:'HTTP 日期头',a:['http-date'],t:'Thu, 04 Dec 2026 01:30:00 GMT\n说明：Last-Modified / If-Modified-Since 使用 GMT。'},
- rfc2822:{n:'RFC 2822（邮件）',a:['邮件时间','email date'],t:'Thu, 04 Dec 2026 09:30:00 +0800\n说明：邮件 Date 头常见格式。'},
- week:{n:'ISO 周数',a:['周','week'],t:'2026-W49\n说明：周一起算，第 1 周为含 1 月 4 日的那周。'},
- quarter:{n:'季度表示',a:['季度','q'],t:'2026-Q4\n说明：Q1=1-3 月，Q2=4-6 月，Q3=7-9 月，Q4=10-12 月。'}
-};
-function dateFmt(s){return xnRef(DATE_REF,s,'日期格式速查')}
+const DATE_REF=[
+ ['iso8601','ISO 8601 日期时间','2026-12-04T09:30:00+08:00','带时区偏移的完整时间','标准','T 分隔日期与时间；偏移表示时区',['iso']],
+ ['rfc3339','RFC 3339（UTC）','2026-12-04T01:30:00Z','UTC 零时区写法','标准','ISO 8601 子集，Z 表示 UTC',['utc']],
+ ['date','纯日期','2026-12-04','YYYY-MM-DD','标准','API 与数据库 date 字段常用',['日期']],
+ ['time','纯时间','09:30:00','HH:mm:ss（24 小时制）','标准','不含日期与时区',['时间']],
+ ['unixsec','Unix 时间戳（秒）','1733275800','10 位秒级时间戳','时间戳','自 1970-01-01 UTC 起算',['timestamp','时间戳']],
+ ['unixms','Unix 时间戳（毫秒）','1733275800000','13 位毫秒时间戳','时间戳','JavaScript Date.now() 返回值',['毫秒']],
+ ['placeholders','常用格式占位符','YYYY 年 / MM 月 / DD 日','Moment/dayjs/Java 通用','组件','HH 时 / mm 分 / ss 秒 / SSS 毫秒',['占位符','pattern']],
+ ['timezone','时区写法','Asia/Shanghai','IANA 时区名与偏移','组件','存储统一 UTC，展示再转换',['时区','tz']],
+ ['httpdate','HTTP 日期头','Thu, 04 Dec 2026 01:30:00 GMT','GMT 固定格式','协议','Last-Modified / If-Modified-Since',['http-date']],
+ ['rfc2822','RFC 2822（邮件）','Thu, 04 Dec 2026 09:30:00 +0800','邮件 Date 头','协议','带数字偏移',['邮件时间','email date']],
+ ['week','ISO 周数','2026-W49','周一起算','周期','第 1 周为含 1 月 4 日的那周',['周','week']],
+ ['quarter','季度表示','2026-Q4','Q1–Q4','周期','Q1=1-3 月，Q4=10-12 月',['季度','q']],
+ ['duration','ISO 8601 时长','PT1H30M','时长表示','周期','P 天 T 时间；1h30m',['时长','duration']],
+ ['relative','相对时间','3 天前 / in 2 hours','人性化展示','组件','仅用于展示，存储用绝对时间',['相对','relative']]
+];
+const DATE_CAT_ORDER=['标准','时间戳','组件','协议','周期'];
+function dateDetail([key,name,sample,desc,cat,tip]){
+  return [name+' — '+desc,'分类：'+cat,'示例：'+sample,'说明：'+desc,'提示：'+tip].join('\n');
+}
+function dateFmt(s){
+  const raw=String(s).trim();
+  if(!raw)return '请输入关键词（如 ISO / 时间戳 / 占位符 / 周数）';
+  const toks=raw.toLowerCase().split(/[\s,，、/]+/).filter(t=>t&&t!=='datefmt'&&t!=='日期格式');
+  if(!toks.length)return '请输入关键词（如 ISO / 时间戳 / 占位符 / 周数）';
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const has=(hay,t)=>/^[a-z0-9._-]+$/.test(t)
+    ?new RegExp('(^|[^a-z0-9])'+esc(t)+'([^a-z0-9]|$)').test(hay)
+    :hay.includes(t);
+  const q=raw.toLowerCase();
+  const exact=DATE_REF.find(([key,name,,, , ,aliases])=>key===q||name.toLowerCase()===q||(aliases||[]).some(x=>x.toLowerCase()===q));
+  if(exact)return dateDetail(exact);
+  if(toks.length===1){
+    const one=DATE_REF.find(([key,name,,, , ,aliases])=>key===toks[0]||name.toLowerCase()===toks[0]||(aliases||[]).some(x=>x.toLowerCase()===toks[0]));
+    if(one)return dateDetail(one);
+  }
+  let hit=DATE_REF.filter(([key,name,sample,desc,cat,tip,aliases])=>{
+    const hay=[key,name,desc,cat,tip].concat(aliases||[]).join(' ').toLowerCase();
+    return toks.every(t=>t.length>=2&&has(hay,t));
+  });
+  if(!hit.length){
+    hit=DATE_REF.filter(([key,name,sample])=>toks.every(t=>t.length>=2&&sample.toLowerCase().includes(t)));
+  }
+  if(hit.length===1)return dateDetail(hit[0]);
+  if(hit.length>1){
+    const groups=[];
+    for(const cat of DATE_CAT_ORDER){
+      const rows=hit.filter(x=>x[4]===cat);
+      if(rows.length)groups.push('['+cat+']\n'+rows.map(([key,name,sample,desc])=>name+'：'+sample+'\n '+desc).join('\n'));
+    }
+    return '匹配 '+hit.length+' 条：\n'+groups.join('\n');
+  }
+  return '失败：未找到「'+raw+'」，可试 ISO / 时间戳 / 占位符 / 周数';
+}
 const NAMING_REF={
  camel:{n:'camelCase（小驼峰）',a:['驼峰'],t:'规则：首词小写，后续词首字母大写，无分隔符\n示例：userName / orderItemId\n场景：JS 变量、函数、JSON 字段。'},
  pascal:{n:'PascalCase（大驼峰）',a:['pascal'],t:'规则：每个词首字母大写，无分隔符\n示例：UserProfile / HttpClient\n场景：类名、React 组件、类型名。'},

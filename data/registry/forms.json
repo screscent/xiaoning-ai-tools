@@ -31595,6 +31595,50 @@
      }
     }
    ]
+  },
+  "devref::datefmt": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "关键词",
+     "default": "ISO",
+     "placeholder": "如 ISO / 时间戳 / 占位符 / 周数"
+    }
+   ],
+   "compose": "{query}",
+   "example": "ISO",
+   "submitLabel": "查询",
+   "hint": "关键词大小写无关，可带 datefmt 前缀；输出分类、示例与可直接对照的格式说明。",
+   "empty": "输入关键词（如 ISO / 时间戳 / 占位符），点击「查询」查看格式",
+   "presets": [
+    {
+     "label": "ISO",
+     "values": {
+      "query": "ISO"
+     }
+    },
+    {
+     "label": "时间戳",
+     "values": {
+      "query": "时间戳"
+     }
+    },
+    {
+     "label": "占位符",
+     "values": {
+      "query": "占位符"
+     }
+    },
+    {
+     "label": "未命中",
+     "values": {
+      "query": "xyz"
+     }
+    }
+   ]
   }
  }
 }
