@@ -29300,6 +29300,87 @@
           }
         }
       ]
+    },
+    "color::lighten": {
+      "toolset": "color",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "format",
+          "type": "segment",
+          "label": "输出格式",
+          "default": "hex",
+          "options": [
+            {
+              "value": "hex",
+              "label": "HEX"
+            },
+            {
+              "value": "rgb",
+              "label": "数值"
+            },
+            {
+              "value": "css",
+              "label": "CSS"
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "type": "text",
+          "label": "HEX 色值",
+          "default": "#ff0000",
+          "placeholder": "#RRGGBB 或 #RGB"
+        },
+        {
+          "id": "amount",
+          "type": "stepper",
+          "label": "幅度 %",
+          "default": "20",
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      ],
+      "compose": "{format}\n{color},{amount}",
+      "example": "hex\n#ff0000,20",
+      "submitLabel": "变亮",
+      "hint": "HEX 变亮；幅度可选。",
+      "empty": "输入颜色并调幅度，再点击「变亮」",
+      "presets": [
+        {
+          "label": "红 +20",
+          "values": {
+            "format": "hex",
+            "color": "#ff0000",
+            "amount": "20"
+          }
+        },
+        {
+          "label": "深蓝 +10",
+          "values": {
+            "format": "hex",
+            "color": "#1A2B3C",
+            "amount": "10"
+          }
+        },
+        {
+          "label": "黑 +50",
+          "values": {
+            "format": "hex",
+            "color": "#000000",
+            "amount": "50"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "format": "hex",
+            "color": "",
+            "amount": "20"
+          }
+        }
+      ]
     }
   }
 }
