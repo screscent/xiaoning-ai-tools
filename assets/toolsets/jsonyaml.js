@@ -3296,18 +3296,33 @@ function json2ini(s){
   return out||'请输入至少一个键的 JSON 对象';
 }
 function ini2json(s){
-  const out={};let cur=null;
-  for(const raw of String(s).split(/\r?\n/)){
-    const l=raw.trim();
+  const raw=String(s);
+  if(!raw.trim())return '请输入 INI 文本（如 [server] 与 port=8080）';
+  const out={};let cur=null,seen=false;
+  const lines=raw.split(/\r?\n/);
+  for(let n=0;n<lines.length;n++){
+    const l=lines[n].trim();
     if(!l||l.startsWith(';')||l.startsWith('#'))continue;
-    const m=l.match(/^\[(.+)\]$/);
-    if(m){out[m[1]]=out[m[1]]||{};cur=out[m[1]];continue}
+    const m=l.match(/^\[(.*)\]$/);
+    if(m){
+      const name=m[1].trim();
+      if(!name)return '格式：第 '+(n+1)+' 行节名为空';
+      if(out[name]!==undefined&&(out[name]===null||typeof out[name]!=='object'||Array.isArray(out[name])))
+        return '格式：第 '+(n+1)+' 行节 ['+name+'] 与顶层键冲突';
+      out[name]=out[name]||{};cur=out[name];seen=true;continue;
+    }
+    if(l.startsWith('['))return '格式：第 '+(n+1)+' 行节名写法应为 [名称]';
     const i=l.indexOf('=');
-    if(i<1)continue;
-    const k=l.slice(0,i).trim(),raw2=l.slice(i+1).trim();
-    const v=/^-?\d+$/.test(raw2)?Number(raw2):raw2==='true'?true:raw2==='false'?false:raw2;
+    if(i<1)return '格式：第 '+(n+1)+' 行缺少 = 或 [节]';
+    const k=l.slice(0,i).trim();
+    if(!k)return '格式：第 '+(n+1)+' 行键名为空';
+    let raw2=l.slice(i+1).trim();
+    if(/^".*"$/.test(raw2)||/^'.*'$/.test(raw2))raw2=raw2.slice(1,-1);
+    const v=/^-?\d+$/.test(raw2)?Number(raw2):/^-?\d+\.\d+$/.test(raw2)?Number(raw2):raw2==='true'?true:raw2==='false'?false:raw2;
     if(cur)cur[k]=v;else out[k]=v;
+    seen=true;
   }
+  if(!seen)return '请输入 INI 文本（如 [server] 与 port=8080）';
   return JSON.stringify(out,null,2);
 }
 function json2md(s){

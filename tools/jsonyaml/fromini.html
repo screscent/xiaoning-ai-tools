@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="jsonyaml::fromini">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">节变嵌套对象，类型自动识别。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">节变嵌套对象；数字/布尔/引号识别；坏行会给出行号。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -47,7 +47,7 @@ debug=true。适合批量或脚本化输入。</p>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "fromini"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "INI", "default": "[server]\nhost=localhost\nport=8080\n\n[default]\ndebug=true", "placeholder": "粘贴 INI 文本，[节] 会变嵌套对象"}], "compose": "{value}", "example": "[server]\nhost=localhost\nport=8080\n\n[default]\ndebug=true", "submitLabel": "转 JSON", "hint": "节变嵌套对象，类型自动识别。", "empty": "粘贴 INI，再点击「转 JSON」", "presets": [{"label": "默认", "values": {"value": "[server]\nhost=localhost\nport=8080\n\n[default]\ndebug=true"}}, {"label": "类型推断", "values": {"value": "a=1\nb=true\nc=hello"}}, {"label": "带注释", "values": {"value": "; 注释\n[app]\n# 另注\nname=小凝"}}, {"label": "空内容", "values": {"value": ""}}], "key": "fromini"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "INI", "default": "[server]\nhost=localhost\nport=8080\n\n[default]\ndebug=true", "placeholder": "粘贴 INI 文本，[节] 会变嵌套对象"}], "compose": "{value}", "example": "[server]\nhost=localhost\nport=8080\n\n[default]\ndebug=true", "submitLabel": "转 JSON", "hint": "节变嵌套对象；数字/布尔/引号识别；坏行会给出行号。", "empty": "粘贴 INI，再点击「转 JSON」", "presets": [{"label": "默认", "values": {"value": "[server]\nhost=localhost\nport=8080\n\n[default]\ndebug=true"}}, {"label": "类型推断", "values": {"value": "a=1\nb=true\nc=hello"}}, {"label": "带注释", "values": {"value": "; 注释\n[app]\n# 另注\nname=小凝"}}, {"label": "空内容", "values": {"value": ""}}], "key": "fromini"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
