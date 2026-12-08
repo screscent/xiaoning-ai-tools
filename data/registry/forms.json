@@ -27562,7 +27562,7 @@
    "compose": "{op},{path},{value}\n{json}",
    "example": "set,/user/age,4\n{\n  \"user\": { \"name\": \"小凝\", \"age\": 3 },\n  \"tags\": [\"ai\", \"tool\"]\n}",
    "submitLabel": "执行",
-   "hint": "按 JSON Pointer 改单个字段；设置或删除。",
+   "hint": "按 JSON Pointer 设置/删除；支持数组下标与 - 追加、~1 转义，输出纯 JSON。",
    "empty": "选择操作并填写路径与 JSON，再点击「执行」",
    "presets": [
     {
