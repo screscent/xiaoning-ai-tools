@@ -6538,9 +6538,12 @@ function schemaToMd(s){
   return '| 字段 | 类型 | 必填 | 说明 |\n|---|---|---|---|\n'+rows.join('\n');
 }
 function jsonMultiPath(s){
-  const i=String(s).indexOf('\n');if(i<0)return '首行写多个路径（逗号分隔，支持 a.b 或 /a/b），其后 JSON';
-  const paths=String(s).slice(0,i).split(/[,，]/).map(x=>x.trim()).filter(Boolean);
-  let o;try{o=JSON.parse(String(s).slice(i+1))}catch(e){return 'JSON 解析失败：'+e.message}
+  const str=String(s);
+  if(!str.trim())return '请输入路径与 JSON';
+  const i=str.indexOf('\n');if(i<0)return '首行写多个路径（逗号分隔，支持 a.b 或 /a/b），其后 JSON';
+  const paths=str.slice(0,i).split(/[,，]/).map(x=>x.trim()).filter(Boolean);
+  if(!paths.length)return '请输入至少一个路径（逗号分隔）';
+  let o;try{o=JSON.parse(str.slice(i+1))}catch(e){return 'JSON 解析失败：'+e.message}
   const get=p=>{let cur=o;const segs=p.startsWith('/')?p.replace(/^\//,'').split('/').map(x=>x.replace(/~1/g,'/').replace(/~0/g,'~')):p.split('.');for(const seg of segs){if(cur==null)return undefined;cur=cur[seg];}return cur;};
   return paths.map(p=>{const v=get(p);return p+' = '+(v===undefined?'(缺失)':JSON.stringify(v));}).join('\n');
 }
