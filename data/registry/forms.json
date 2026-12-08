@@ -26077,7 +26077,7 @@
    "compose": "{dir}\n{value}",
    "example": "auto\napp.name=小凝\napp.port=3000\ndebug=true\n# 注释",
    "submitLabel": "转换",
-   "hint": "properties 和 JSON 互转；方向可自动或指定。",
+   "hint": "properties 和 JSON 互转；方向可自动或指定，输出为纯格式，坏行会给出行号。",
    "empty": "粘贴 .properties 或 JSON，再点击「转换」",
    "presets": [
     {

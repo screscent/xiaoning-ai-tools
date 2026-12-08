@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="jsonyaml::props">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">properties 和 JSON 互转；方向可自动或指定。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">properties 和 JSON 互转；方向可自动或指定，输出为纯格式，坏行会给出行号。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -46,7 +46,7 @@ debug=true
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "props"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "dir", "type": "select", "label": "方向", "default": "auto", "options": [{"value": "auto", "label": "自动识别"}, {"value": "tojson", "label": "转 JSON"}, {"value": "toprops", "label": "转 properties"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "内容", "default": "app.name=小凝\napp.port=3000\ndebug=true\n# 注释", "placeholder": "KEY=VALUE（支持 # 与 ! 注释）或 JSON 对象"}], "compose": "{dir}\n{value}", "example": "auto\napp.name=小凝\napp.port=3000\ndebug=true\n# 注释", "submitLabel": "转换", "hint": "properties 和 JSON 互转；方向可自动或指定。", "empty": "粘贴 .properties 或 JSON，再点击「转换」", "presets": [{"label": "转 JSON", "values": {"dir": "auto", "value": "app.name=小凝\napp.port=3000\ndebug=true\n# 注释"}}, {"label": "转 properties", "values": {"dir": "toprops", "value": "{\"app\":{\"name\":\"小凝\",\"port\":3000},\"debug\":true}"}}, {"label": "自动识别", "values": {"dir": "auto", "value": "{\"app\":{\"name\":\"小凝\",\"port\":3000},\"debug\":true}"}}, {"label": "空输入", "values": {"dir": "auto", "value": ""}}], "key": "props"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "dir", "type": "select", "label": "方向", "default": "auto", "options": [{"value": "auto", "label": "自动识别"}, {"value": "tojson", "label": "转 JSON"}, {"value": "toprops", "label": "转 properties"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "内容", "default": "app.name=小凝\napp.port=3000\ndebug=true\n# 注释", "placeholder": "KEY=VALUE（支持 # 与 ! 注释）或 JSON 对象"}], "compose": "{dir}\n{value}", "example": "auto\napp.name=小凝\napp.port=3000\ndebug=true\n# 注释", "submitLabel": "转换", "hint": "properties 和 JSON 互转；方向可自动或指定，输出为纯格式，坏行会给出行号。", "empty": "粘贴 .properties 或 JSON，再点击「转换」", "presets": [{"label": "转 JSON", "values": {"dir": "auto", "value": "app.name=小凝\napp.port=3000\ndebug=true\n# 注释"}}, {"label": "转 properties", "values": {"dir": "toprops", "value": "{\"app\":{\"name\":\"小凝\",\"port\":3000},\"debug\":true}"}}, {"label": "自动识别", "values": {"dir": "auto", "value": "{\"app\":{\"name\":\"小凝\",\"port\":3000},\"debug\":true}"}}, {"label": "空输入", "values": {"dir": "auto", "value": ""}}], "key": "props"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

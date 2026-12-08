@@ -3558,26 +3558,28 @@ function propsJx(s){
   const nl=raw.indexOf('\n');
   if(nl>0){const m=raw.slice(0,nl).trim().match(/^(auto|tojson|toprops)$/i);if(m){dir=m[1].toLowerCase();body=raw.slice(nl+1);}}
   const t=body.trim();
-  if(!t)return '粘贴 .properties（key=value）或 JSON 对象';
+  if(!t)return '请输入 .properties（key=value）或 JSON 对象';
   const tojson=dir==='tojson'||(dir==='auto'&&!t.startsWith('{'));
   if(!tojson){
-    let o;try{o=JSON.parse(t)}catch(e){return 'JSON 解析失败：'+e.message}
+    const r=jsonTryParse(t);
+    if(!r.ok)return r.err;
+    const o=r.val;
+    if(o===null||typeof o!=='object'||Array.isArray(o))return '请输入 JSON 对象（不支持数组或标量根）';
     const lines=[];
     const walk=(v,p)=>{if(v&&typeof v==='object'&&!Array.isArray(v)){Object.keys(v).forEach(k=>walk(v[k],p?p+'.'+k:k))}else lines.push((p||'key')+'='+String(v))};
     walk(o,'');
-    return lines.join('\n')+'\n\n共 '+lines.length+' 项';
+    return lines.join('\n');
   }
-  const out={};let n=0;
-  t.split(/\r?\n/).forEach(line=>{
-    const l=line.trim();
-    if(!l||l.startsWith('#')||l.startsWith('!'))return;
+  const out={},rows=t.split(/\r?\n/);
+  for(let idx=0;idx<rows.length;idx++){
+    const l=rows[idx].trim();
+    if(!l||l.startsWith('#')||l.startsWith('!'))continue;
     const i=l.search(/[=:]/);
-    if(i<0)return;
+    if(i<0)return '请输入有效 .properties：第 '+(idx+1)+' 行缺少 = 或 :（'+l+'）';
     const k=l.slice(0,i).trim(),v=l.slice(i+1).trim();
-    n++;
     out[k]=/^(true|false)$/i.test(v)?v.toLowerCase()==='true':(/^-?\d+(\.\d+)?$/.test(v)?Number(v):v);
-  });
-  return JSON.stringify(out,null,2)+'\n\n共 '+n+' 项';
+  }
+  return JSON.stringify(out,null,2);
 }
 function jsonStats(s){
   let o;try{o=JSON.parse(s)}catch(e){return 'JSON 解析失败：'+e.message}
