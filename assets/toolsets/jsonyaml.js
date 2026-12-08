@@ -3360,58 +3360,106 @@ function tomlConv(s){
   const nl=raw.indexOf('\n');
   if(nl>0){const m=raw.slice(0,nl).trim().match(/^(auto|tojson|totoml)$/i);if(m){dir=m[1].toLowerCase();body=raw.slice(nl+1);}}
   const t=body;
-  if(!t.trim())return '粘贴 TOML 或 JSON 对象';
+  if(!t.trim())return '请输入内容（TOML 或 JSON 对象，如 [server] 与 host = "localhost"）';
   const toToml=dir==='totoml'||(dir==='auto'&&t.trimStart().startsWith('{'));
   if(toToml){
-    let o;
-    try{o=JSON.parse(t)}catch(e){return 'JSON 解析失败：'+e.message}
-    if(!o||typeof o!=='object'||Array.isArray(o))return '需要 JSON 对象';
-    const scal=v=>typeof v==='string'?'"'+v.replace(/"/g,'\\"')+'"':
-      typeof v==='boolean'||typeof v==='number'?String(v):null;
-    let head='', tail='';
-    for(const k of Object.keys(o)){
-      const v=o[k];
-      if(v&&typeof v==='object'&&!Array.isArray(v)){
-        tail+='\n['+k+']\n';
-        for(const k2 of Object.keys(v)){
-          const sv=scal(v[k2]);
-          if(sv!==null)tail+=k2+' = '+sv+'\n';
+    const r=jsonTryParse(t);
+    if(!r.ok)return r.err;
+    const o=r.val;
+    if(o===null||typeof o!=='object'||Array.isArray(o))return '请输入 JSON 对象（不支持数组或标量根）';
+    const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+    const qk=k=>/^[A-Za-z0-9_-]+$/.test(k)?k:'"'+k.replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'"';
+    const qs=v=>'"'+v.replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n').replace(/\r/g,'\\r').replace(/\t/g,'\\t')+'"';
+    const scal=(v,p)=>{
+      if(typeof v==='string')return qs(v);
+      if(typeof v==='number'){if(!isFinite(v))throw new Error('键 '+p+' 的数字不是有限值');return String(v)}
+      if(typeof v==='boolean')return v?'true':'false';
+      if(v===null)throw new Error('键 '+p+' 的值为 null，TOML 不支持');
+      throw new Error('键 '+p+' 不是标量');
+    };
+    const arrV=(a,path)=>'['+a.map((x,i)=>{
+      if(Array.isArray(x))return arrV(x,path+'['+i+']');
+      if(x&&typeof x==='object')throw new Error('键 '+path+'['+i+'] 是嵌套对象');
+      if(x===null)throw new Error('键 '+path+'['+i+'] 的值为 null，TOML 不支持');
+      return scal(x,path+'['+i+']');
+    }).join(', ')+']';
+    const lines=[];
+    const emit=(obj,prefix)=>{
+      const subs=[],arrs=[];
+      for(const k of Object.keys(obj)){
+        const v=obj[k],p=prefix?prefix+'.'+k:k;
+        if(isObj(v)){subs.push([k,v]);continue}
+        if(Array.isArray(v)){
+          if(v.length&&v.every(x=>isObj(x))){arrs.push([k,v]);continue}
+          lines.push(qk(k)+' = '+arrV(v,p));continue;
         }
-      }else if(Array.isArray(v)){
-        head+=k+' = ['+v.map(x=>scal(x)||JSON.stringify(x)).join(', ')+']\n';
-      }else{
-        const sv=scal(v);
-        if(sv!==null)head+=k+' = '+sv+'\n';
+        lines.push(qk(k)+' = '+scal(v,p));
       }
-    }
-    return (head+tail).trim()||'{ }';
+      for(const [k,v] of subs){const p=prefix?prefix+'.'+qk(k):qk(k);lines.push('['+p+']');emit(v,p)}
+      for(const [k,v] of arrs){const p=prefix?prefix+'.'+qk(k):qk(k);for(const it of v){lines.push('[['+p+']]');emit(it,p)}}
+    };
+    try{emit(o,'')}catch(e){return '失败：'+e.message}
+    return lines.length?lines.join('\n'):'请输入至少一个键的 JSON 对象';
   }
-  const out={};
-  let cur=out;
-  t.split(/\r?\n/).forEach(raw=>{
-    const line=raw.replace(/(^|\s)#.*$/,'').trim();
-    if(!line)return;
-    const sec=line.match(/^\[([^\]]+)\]$/);
-    if(sec){
+  const out={};let cur=out,seen=false;
+  const stripComment=line=>{
+    let q=null;
+    for(let i=0;i<line.length;i++){
+      const c=line[i];
+      if(q){if(c==='\\'){i++;continue}if(c===q)q=null}
+      else if(c==='"'||c==="'")q=c;
+      else if(c==='#')return line.slice(0,i);
+    }
+    return line;
+  };
+  const splitArr=inner=>{
+    const out=[];let cur=[];let q=null,depth=0;
+    for(let i=0;i<inner.length;i++){
+      const c=inner[i];
+      if(q){cur.push(c);if(c==='\\'){cur.push(inner[++i]||'');continue}if(c===q)q=null}
+      else if(c==='"'||c==="'"){q=c;cur.push(c)}
+      else if(c==='['){depth++;cur.push(c)}
+      else if(c===']'){depth--;cur.push(c)}
+      else if(c===','&&depth===0){out.push(cur.join(''));cur=[]}
+      else cur.push(c);
+    }
+    const last=cur.join('');
+    if(last.trim())out.push(last);
+    return out.map(x=>x.trim()).filter(Boolean);
+  };
+  const parseVal=(v,ln)=>{
+    if(/^".*"$/.test(v))return v.slice(1,-1).replace(/\\(["\\])/g,'$1').replace(/\\n/g,'\n').replace(/\\t/g,'\t');
+    if(/^'.*'$/.test(v))return v.slice(1,-1);
+    if(v.startsWith('[')&&v.endsWith(']'))return splitArr(v.slice(1,-1)).map(x=>parseVal(x,ln));
+    if(v==='true'||v==='false')return v==='true';
+    if(/^-?\d+(\.\d+)?([eE][+-]?\d+)?$/.test(v))return Number(v);
+    return v;
+  };
+  const lines=t.split(/\r?\n/);
+  for(let n=0;n<lines.length;n++){
+    const line=stripComment(lines[n]).trim();
+    if(!line)continue;
+    if(line.startsWith('[')){
+      const sec=line.match(/^\[([^\]]*)\]$/);
+      if(!sec)return '格式：第 '+(n+1)+' 行节名写法应为 [名称]';
+      const name=sec[1].trim();
+      if(!name)return '格式：第 '+(n+1)+' 行节名为空';
       cur=out;
-      sec[1].split('.').map(x=>x.trim()).filter(Boolean).forEach(p=>{
+      for(const p of name.split('.').map(x=>x.trim())){
+        if(!p)return '格式：第 '+(n+1)+' 行节名含空段';
         if(!cur[p]||typeof cur[p]!=='object')cur[p]={};
         cur=cur[p];
-      });
-      return;
+      }
+      seen=true;continue;
     }
     const eq=line.indexOf('=');
-    if(eq<0)return;
-    const k=line.slice(0,eq).trim(), val=line.slice(eq+1).trim();
-    let v;
-    if(/^".*"$/.test(val))v=val.slice(1,-1).replace(/\\"/g,'"');
-    else if(/^\[.*\]$/.test(val))v=val.slice(1,-1).split(',').map(x=>x.trim()).filter(Boolean)
-      .map(x=>/^".*"$/.test(x)?x.slice(1,-1):x==='true'?true:x==='false'?false:Number(x));
-    else if(val==='true'||val==='false')v=val==='true';
-    else if(/^-?\d+(\.\d+)?$/.test(val))v=Number(val);
-    else v=val;
-    cur[k]=v;
-  });
+    if(eq<1)return '格式：第 '+(n+1)+' 行缺少 = 或 [节]';
+    const k=line.slice(0,eq).trim();
+    if(!k)return '格式：第 '+(n+1)+' 行键名为空';
+    cur[k]=parseVal(line.slice(eq+1).trim(),n+1);
+    seen=true;
+  }
+  if(!seen)return '请输入内容（TOML 或 JSON 对象，如 [server] 与 host = "localhost"）';
   return JSON.stringify(out,null,2);
 }
 function frontMatter(s){

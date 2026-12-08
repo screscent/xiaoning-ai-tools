@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="jsonyaml::toml">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">TOML 与 JSON 互转；[section] 会变成嵌套对象。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">TOML↔JSON 双向；[a.b] 嵌套表、[[a]] 表数组；坏行会给出行号。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -45,7 +45,7 @@ port = 8080。适合批量或脚本化输入。</p>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "toml"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "dir", "type": "select", "label": "方向", "default": "auto", "options": [{"value": "auto", "label": "自动识别"}, {"value": "tojson", "label": "转 JSON"}, {"value": "totoml", "label": "转 TOML"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "内容", "default": "[server]\nhost = \"localhost\"\nport = 8080", "placeholder": "TOML（[section] / key = value）或 JSON 对象"}], "compose": "{dir}\n{value}", "example": "auto\n[server]\nhost = \"localhost\"\nport = 8080", "submitLabel": "转换", "hint": "TOML 与 JSON 互转；[section] 会变成嵌套对象。", "empty": "粘贴 TOML 或 JSON，再点击「转换」", "presets": [{"label": "TOML→JSON", "values": {"dir": "tojson", "value": "[server]\nhost = \"localhost\"\nport = 8080"}}, {"label": "JSON→TOML", "values": {"dir": "totoml", "value": "{\"server\":{\"host\":\"localhost\",\"port\":8080}}"}}, {"label": "自动识别", "values": {"dir": "auto", "value": "{\"server\":{\"host\":\"localhost\",\"port\":8080}}"}}, {"label": "空输入", "values": {"dir": "auto", "value": ""}}], "key": "toml"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "dir", "type": "select", "label": "方向", "default": "auto", "options": [{"value": "auto", "label": "自动识别"}, {"value": "tojson", "label": "转 JSON"}, {"value": "totoml", "label": "转 TOML"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "内容", "default": "[server]\nhost = \"localhost\"\nport = 8080", "placeholder": "TOML（[section] / key = value）或 JSON 对象"}], "compose": "{dir}\n{value}", "example": "auto\n[server]\nhost = \"localhost\"\nport = 8080", "submitLabel": "转换", "hint": "TOML↔JSON 双向；[a.b] 嵌套表、[[a]] 表数组；坏行会给出行号。", "empty": "粘贴 TOML 或 JSON，再点击「转换」", "presets": [{"label": "TOML→JSON", "values": {"dir": "tojson", "value": "[server]\nhost = \"localhost\"\nport = 8080"}}, {"label": "JSON→TOML", "values": {"dir": "totoml", "value": "{\"server\":{\"host\":\"localhost\",\"port\":8080}}"}}, {"label": "自动识别", "values": {"dir": "auto", "value": "{\"server\":{\"host\":\"localhost\",\"port\":8080}}"}}, {"label": "空输入", "values": {"dir": "auto", "value": ""}}], "key": "toml"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
