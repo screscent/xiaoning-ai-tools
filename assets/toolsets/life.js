@@ -6769,7 +6769,21 @@ function emWater(s){
     '合计 '+total+' L ≈ '+Math.ceil(total/5)+' 桶 5L ｜ '+Math.ceil(total*2)+' 瓶 500ml\n'+
     '存放：阴凉避光，每 6 个月轮换；断水时优先保障饮用';
 }
-function fridgeCalc(s){const a=String(s).split(/[,\s]+/).map(Number);const L=a[0],W=a[1],H=a[2];if(![L,W,H].every(v=>v>=10&&v<=200))return '参数无效：长宽高需在 10~200 cm';const liter=(L*W*H)/1000;const use=liter*0.8;return `内胆: ${L}×${W}×${H} cm\n容积: ${liter.toFixed(0)} L\n可用: ${use.toFixed(0)} L（80%）\n收纳份数: 约 ${Math.round(use/10)} 份`}
+function fridgeCalc(s){
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const vals=[parts[0],parts[1],parts[2]].map(v=>v==null?'':v);
+  if(vals.some(v=>v===''))return '请输入长宽高（10~200 cm），如 50,50,100';
+  const nums=vals.map(Number);
+  if(!nums.every(v=>Number.isFinite(v)&&v>=10&&v<=200))return '请输入 10~200 cm 的长宽高';
+  const [L,W,H]=nums;
+  const liter=(L*W*H)/1000;
+  const use=liter*0.8;
+  const portions=Math.round(use/10);
+  return L+'×'+W+'×'+H+' cm\n'+
+    '内胆容积 '+liter.toFixed(0)+' L ｜ 可用约 '+use.toFixed(0)+' L（80%）\n'+
+    (portions<1?'收纳份数：不足 1 份（每份 10 L）':'收纳份数：约 '+portions+' 份（每份 10 L）')+'\n'+
+    '提示：四周留 5 cm 风道；冷冻室别塞满，保持冷气循环';
+}
 function brewCalc(s){const a=String(s).split(/[,\s]+/).map(Number);const g=a[0],r=a[1]==null?15:a[1];if(!(g>=5&&g<=60))return '参数无效：粉量需在 5~60 g';if(!(r>=8&&r<=20))return '参数无效：粉水比需在 8~20';return `咖啡粉: ${g} g\n粉水比: 1:${r}\n注水: ${Math.round(g*r)} ml\n水温: 92℃\n总时长: 2:30（闷蒸 30s + 分段注水）`}
 
 const GEN={ ing:ingredient,oven:ovenTemp,chore:choreSchedule,vol:volumeConv,dil:dilution,food:lifeFood,sleep:lifeSleep,water:lifeWater,caffeine:caffeine,bill:powerBill,alcohol:alcohol,pet:petAge,ac:acSize,sugar:sugar,volweight:volWeight,coin:coinChange,tipsplit:tipSplit,paint:paintCalc,rice:riceCook,box:boxEstimate,wash:washCalc,petfood:petFood,emwater:emWater,fridge:fridgeCalc,brew:brewCalc};

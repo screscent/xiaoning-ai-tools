@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="fridge">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写冰箱内胆长宽高，点击计算得到容积、可用空间（80%）与收纳份数（每份 10L）。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写内胆长宽高，一次给出容积、可用 80% 与收纳份数，并提示预留风道。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -42,7 +42,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "fridge"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "L", "type": "number", "label": "长（cm）", "default": "50", "min": 10, "max": 200, "step": 1, "placeholder": "例如 50"}, {"id": "W", "type": "number", "label": "宽（cm）", "default": "50", "min": 10, "max": 200, "step": 1, "placeholder": "例如 50"}, {"id": "H", "type": "number", "label": "高（cm）", "default": "100", "min": 10, "max": 200, "step": 1, "placeholder": "例如 100"}], "compose": "{L},{W},{H}", "example": "50,50,100", "submitLabel": "计算", "hint": "填写冰箱内胆长宽高，点击计算得到容积、可用空间（80%）与收纳份数（每份 10L）。", "empty": "填写内胆长宽高后点击「计算」", "result": {"primaryIndex": 1}, "presets": [{"label": "小冰箱 40×40×80", "values": {"L": "40", "W": "40", "H": "80"}}, {"label": "双门 50×50×100", "values": {"L": "50", "W": "50", "H": "100"}}, {"label": "十字门 60×60×120", "values": {"L": "60", "W": "60", "H": "120"}}, {"label": "大容量 70×65×140", "values": {"L": "70", "W": "65", "H": "140"}}], "key": "fridge"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "L", "type": "number", "label": "长（cm）", "default": "50", "min": 10, "max": 200, "step": 1, "placeholder": "例如 50"}, {"id": "W", "type": "number", "label": "宽（cm）", "default": "50", "min": 10, "max": 200, "step": 1, "placeholder": "例如 50"}, {"id": "H", "type": "number", "label": "高（cm）", "default": "100", "min": 10, "max": 200, "step": 1, "placeholder": "例如 100"}], "compose": "{L},{W},{H}", "example": "50,50,100", "submitLabel": "计算", "hint": "填写内胆长宽高，一次给出容积、可用 80% 与收纳份数，并提示预留风道。", "empty": "填写内胆长宽高后点击「计算」", "result": {"primaryIndex": 1}, "presets": [{"label": "小冰箱 40×40×80", "values": {"L": "40", "W": "40", "H": "80"}}, {"label": "双门 50×50×100", "values": {"L": "50", "W": "50", "H": "100"}}, {"label": "十字门 60×60×120", "values": {"L": "60", "W": "60", "H": "120"}}, {"label": "大容量 70×65×140", "values": {"L": "70", "W": "65", "H": "140"}}], "key": "fridge"};</script>
 <script src="../../assets/toolsets/life.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
