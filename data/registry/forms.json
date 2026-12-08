@@ -27620,7 +27620,7 @@
    "compose": "{value}",
    "example": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"name\": { \"type\": \"string\", \"description\": \"名称\" },\n    \"meta\": { \"type\": \"object\", \"properties\": { \"active\": { \"type\": \"boolean\", \"description\": \"是否启用\" } } }\n  },\n  \"required\": [\"name\"]\n}",
    "submitLabel": "转换",
-   "hint": "把 JSON Schema 变成字段说明表；嵌套自动展开。",
+   "hint": "Schema 变字段表；嵌套/数组/枚举展开；说明中的 | 会转义。",
    "empty": "粘贴 JSON Schema，再点击「转换」",
    "presets": [
     {

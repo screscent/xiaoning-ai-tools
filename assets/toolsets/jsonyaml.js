@@ -6801,18 +6801,33 @@ function schemaToTs(s){
 }
 function schemaToMd(s){
   if(!String(s).trim())return '请输入 JSON Schema';
-  let o;try{o=JSON.parse(String(s))}catch(e){return 'Schema 解析失败：'+e.message}
-  if(!o.properties)return 'Schema 需包含 properties';
-  const req=new Set(o.required||[]),rows=[];
-  const typeOf=v=>v?(v.type||(v.enum?'enum':v.properties?'object':v.items?'array':'unknown')):'unknown';
-  const walk=(props,prefix)=>{
+  const r=jsonTryParse(String(s));
+  if(!r.ok)return r.err;
+  const o=r.val;
+  if(o===null||typeof o!=='object'||Array.isArray(o)||!o.properties||typeof o.properties!=='object')return '请输入包含 properties 的 JSON Schema';
+  const keys=Object.keys(o.properties);
+  if(!keys.length)return '请输入至少一个字段的 Schema';
+  const esc=x=>String(x).replace(/\|/g,'\\|').replace(/\r?\n/g,' ');
+  const typeOf=v=>{
+    if(!v||typeof v!=='object')return 'unknown';
+    if(v.$ref)return String(v.$ref).split('/').pop()||'ref';
+    if(v.enum)return 'enum('+v.enum.map(x=>JSON.stringify(x)).join(', ')+')';
+    if(v.const!==undefined)return 'const '+JSON.stringify(v.const);
+    if(v.anyOf||v.oneOf)return (v.anyOf||v.oneOf).map(typeOf).join(' | ');
+    if(Array.isArray(v.type))return v.type.join(' | ');
+    if(v.type==='array'||v.items)return 'array<'+(v.items?typeOf(v.items):'unknown')+'>';
+    return v.type||(v.properties?'object':'unknown');
+  };
+  const rows=[];
+  const walk=(props,prefix,req)=>{
     for(const k of Object.keys(props)){
       const v=props[k]||{},name=prefix?prefix+'.'+k:k;
-      rows.push('| '+name+' | '+typeOf(v)+' | '+(req.has(k)?'是':'否')+' | '+(v.description||'')+' |');
-      if(v.properties)walk(v.properties,name);
+      rows.push('| '+esc(name)+' | '+esc(typeOf(v))+' | '+(req.has(k)?'是':'否')+' | '+esc(v.description||'')+' |');
+      if(v.properties)walk(v.properties,name,new Set(v.required||[]));
+      if(v.items&&v.items.properties)walk(v.items.properties,name+'[]',new Set(v.items.required||[]));
     }
   };
-  walk(o.properties,'');
+  walk(o.properties,'',new Set(o.required||[]));
   return '| 字段 | 类型 | 必填 | 说明 |\n|---|---|---|---|\n'+rows.join('\n');
 }
 function jsonMultiPath(s){
