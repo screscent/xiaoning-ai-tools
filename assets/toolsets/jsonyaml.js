@@ -6567,8 +6567,10 @@ function jsonSizeMap(s){
   return '总体积 '+total+' 字节\n'+rows.map(r=>r.k+': '+r.b+' B（'+r.p.toFixed(1)+'%）').join('\n');
 }
 function jsonMergePatch(s){
-  const parts=String(s).split(/\r?\n---\r?\n/);
-  if(parts.length<2)return '两份 JSON 之间用单独一行 --- 分隔';
+  const t=String(s);
+  if(!t.trim())return '请输入两份 JSON（用单独一行 --- 分隔）';
+  const parts=t.split(/\r?\n---\r?\n/);
+  if(parts.length<2)return '格式：两份 JSON 之间用单独一行 --- 分隔';
   let a,b;try{a=JSON.parse(parts[0])}catch(e){return '左侧 JSON 解析失败：'+e.message}
   try{b=JSON.parse(parts.slice(1).join('\n---\n'))}catch(e){return '右侧 JSON 解析失败：'+e.message}
   const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);

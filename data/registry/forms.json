@@ -27219,6 +27219,65 @@
           }
         }
       ]
+    },
+    "jsonyaml::mergepatch": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "left",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "原 JSON（左）",
+          "default": "{\n  \"a\": 1,\n  \"b\": { \"c\": 2, \"d\": 3 },\n  \"e\": 4\n}",
+          "placeholder": "左侧原对象"
+        },
+        {
+          "id": "right",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "目标 JSON（右）",
+          "default": "{\n  \"a\": 1,\n  \"b\": { \"c\": 5 },\n  \"f\": 6\n}",
+          "placeholder": "右侧目标对象"
+        }
+      ],
+      "compose": "{left}\n---\n{right}",
+      "example": "{\n  \"a\": 1,\n  \"b\": { \"c\": 2, \"d\": 3 },\n  \"e\": 4\n}\n---\n{\n  \"a\": 1,\n  \"b\": { \"c\": 5 },\n  \"f\": 6\n}",
+      "submitLabel": "生成补丁",
+      "hint": "算出两份 JSON 的差异补丁；--- 分隔左右。",
+      "empty": "粘贴左侧原 JSON 与右侧目标 JSON，再点击「生成补丁」",
+      "presets": [
+        {
+          "label": "嵌套变更",
+          "values": {
+            "left": "{\n  \"a\": 1,\n  \"b\": { \"c\": 2, \"d\": 3 },\n  \"e\": 4\n}",
+            "right": "{\n  \"a\": 1,\n  \"b\": { \"c\": 5 },\n  \"f\": 6\n}"
+          }
+        },
+        {
+          "label": "新增键",
+          "values": {
+            "left": "{\"a\":1}",
+            "right": "{\"a\":1,\"b\":2}"
+          }
+        },
+        {
+          "label": "删除键",
+          "values": {
+            "left": "{\"a\":1,\"b\":2}",
+            "right": "{\"a\":1}"
+          }
+        },
+        {
+          "label": "空差异",
+          "values": {
+            "left": "{\"a\":1}",
+            "right": "{\"a\":1}"
+          }
+        }
+      ]
     }
   }
 }
