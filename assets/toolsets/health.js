@@ -2728,27 +2728,34 @@ function glucoseConv(s){
 
 function paceCalc(s){
   const t=String(s).trim().toLowerCase();
+  const fail='请输入格式：10km 50:00（距离+用时）或 5:30 10km（配速+距离）';
   let m=t.match(/^(\d+(?:\.\d+)?)\s*(km|mi|m)\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
   if(m){
     const dist=+m[1]*(m[2]==='mi'?1.60934:(m[2]==='m'?0.001:1));
     const secs=m[5]?((+m[3])*3600+(+m[4])*60+(+m[5])):((+m[3])*60+(+m[4]));
-    if(dist<=0||secs<=0)return '参数无效：距离与时间需大于 0';
+    if(!(dist>=0.1&&dist<=500))return '请输入距离：0.1~500 km';
+    if(!(secs>0))return '请输入用时：需大于 0';
     const pace=secs/dist;
-    const fmt=v=>Math.floor(v/60)+':'+String(Math.round(v%60)).padStart(2,'0');
-    return '距离 '+dist.toFixed(3)+' km｜用时 '+fmt(secs)+'\n配速 '+fmt(pace)+' /km\n时速 '+(3600/pace).toFixed(2)+' km/h\n5K '+fmt(pace*5)+'｜10K '+fmt(pace*10)+'｜半马 '+fmt(pace*21.0975)+'｜全马 '+fmt(pace*42.195);
+    const fmtMS=v=>{const x=Math.round(v);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');};
+    const fmtDur=v=>{const x=Math.round(v);if(x>=3600)return Math.floor(x/3600)+':'+String(Math.floor((x%3600)/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');};
+    return '距离 '+dist.toFixed(3)+' km ｜ 用时 '+fmtDur(secs)+'\n'+
+      '配速 '+fmtMS(pace)+' /km ｜ 时速 '+(3600/pace).toFixed(2)+' km/h\n'+
+      '预测：5K '+fmtDur(pace*5)+' ｜ 10K '+fmtDur(pace*10)+' ｜ 半马 '+fmtDur(pace*21.0975)+' ｜ 全马 '+fmtDur(pace*42.195)+'\n'+
+      '提示：按等配速估算，实际受坡度/天气/补给影响';
   }
   m=t.match(/^(\d{1,2}):(\d{2})\s+(\d+(?:\.\d+)?)\s*(km|mi|m)$/);
   if(m){
     const pace=(+m[1])*60+(+m[2]);
     const dist=+m[3]*(m[4]==='mi'?1.60934:(m[4]==='m'?0.001:1));
+    if(!(dist>=0.1&&dist<=500))return '请输入距离：0.1~500 km';
+    if(!(pace>0))return '请输入配速：需大于 0';
     const secs=pace*dist;
-    const fmt=v=>Math.floor(v/3600)+':'+String(Math.floor((v%3600)/60)).padStart(2,'0')+':'+String(Math.round(v%60)).padStart(2,'0');
-    return '配速 '+m[1]+':'+m[2]+' /km × '+m[3]+' '+m[4]+' → '+fmt(secs);
+    const fmtHMS=v=>{const x=Math.round(v);return Math.floor(x/3600)+':'+String(Math.floor((x%3600)/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');};
+    return '配速 '+m[1]+':'+m[2]+' /km × '+m[3]+' '+m[4]+' → '+fmtHMS(secs);
   }
-  return '格式：10 km 50:00（距离+用时）或 5:30 10 km（配速+距离）';
+  return fail;
 }
 
-// ===== 健康补充（腰高比 / 1RM / 运动消耗）=====
 function waistRatio(s){
   const p=String(s).trim().split(/[\s,，]+/).map(Number);
   if(p.length<2||p.some(x=>isNaN(x)))return '格式：腰围,身高[,臀围]（cm），如 80,175';
