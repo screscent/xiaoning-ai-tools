@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="jsonyaml::fmt">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">统一缩进重排；缩进可选 2 或 4 空格，流式写法自动展开。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">统一缩进重排（2/4 空格），流式写法自动展开；缩进异常会给出行号。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -48,7 +48,7 @@ tags:
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "fmt"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "indent", "type": "segment", "label": "缩进", "default": "2", "options": [{"value": "2", "label": "2 空格"}, {"value": "4", "label": "4 空格"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "YAML", "default": "name: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b", "placeholder": "粘贴 YAML（映射/列表/标量），缩进乱了也没关系"}], "compose": "{indent}\n{value}", "example": "2\nname: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b", "submitLabel": "格式化", "hint": "统一缩进重排；缩进可选 2 或 4 空格，流式写法自动展开。", "empty": "粘贴 YAML，再点击「格式化」", "presets": [{"label": "默认", "values": {"indent": "2", "value": "name: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b"}}, {"label": "4 空格", "values": {"indent": "4", "value": "name: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b"}}, {"label": "流式", "values": {"indent": "2", "value": "tags: [a, b]\nmeta: {\"x\": 1}"}}, {"label": "空内容", "values": {"indent": "2", "value": ""}}], "key": "fmt"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "indent", "type": "segment", "label": "缩进", "default": "2", "options": [{"value": "2", "label": "2 空格"}, {"value": "4", "label": "4 空格"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "YAML", "default": "name: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b", "placeholder": "粘贴 YAML（映射/列表/标量），缩进乱了也没关系"}], "compose": "{indent}\n{value}", "example": "2\nname: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b", "submitLabel": "格式化", "hint": "统一缩进重排（2/4 空格），流式写法自动展开；缩进异常会给出行号。", "empty": "粘贴 YAML，再点击「格式化」", "presets": [{"label": "默认", "values": {"indent": "2", "value": "name: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b"}}, {"label": "4 空格", "values": {"indent": "4", "value": "name: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b"}}, {"label": "流式", "values": {"indent": "2", "value": "tags: [a, b]\nmeta: {\"x\": 1}"}}, {"label": "空内容", "values": {"indent": "2", "value": ""}}], "key": "fmt"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
