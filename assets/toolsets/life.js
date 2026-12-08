@@ -4407,15 +4407,16 @@ function alcohol(s){
 // ===== 生活补充（宠物年龄 / 空调匹数 / 含糖量）=====
 function petAge(s){
   const m=String(s).trim().match(/^(猫|cat|狗|dog|大型犬|小型犬)\s*[,，]?\s*([\d.]+)$/i);
-  if(!m)return '格式：猫,3 / 狗,5 / 大型犬,4 / 小型犬,4';
+  if(!m)return '请输入宠物类型与年龄，如 猫,3 / 狗,5 / 大型犬,4';
   const k=m[1].toLowerCase(),y=+m[2];
-  if(!(y>0))return '参数无效：年龄需大于 0';
+  if(!(y>0))return '请输入有效年龄：需大于 0（岁）';
   let human,note;
   if(k==='猫'||k==='cat'){human=y<=1?15:(y<=2?24:24+(y-2)*4);note='猫：前两年折 24 岁，此后每年约 4 岁'}
   else if(k==='大型犬'){human=y<=1?12:(y<=2?22:22+(y-2)*5.5);note='大型犬衰老更快（前两年 22 岁，此后每年约 5.5 岁）'}
   else if(k==='小型犬'){human=y<=1?15:(y<=2?24:24+(y-2)*3.5);note='小型犬衰老较慢（前两年 24 岁，此后每年约 3.5 岁）'}
   else {human=y<=1?15:(y<=2?24:24+(y-2)*4);note='狗：按中型犬通用折算（前两年 24 岁，此后每年约 4 岁）'}
-  return m[1]+' '+y+' 岁 ≈ 人类 '+human.toFixed(1)+' 岁\n'+note+'\n\n注：经验折算，个体差异大';
+  const stage=human<18?'幼年':human<41?'青年':human<61?'中年':'老年';
+  return m[1]+' '+y+' 岁 ≈ 人类 '+human.toFixed(1)+' 岁\n生命阶段 '+stage+'（参考）\n'+note+'\n\n注：经验折算，个体差异大';
 }
 function acSize(s){
   const m=String(s).trim().match(/^([\d.]+)(?:\s*[,，]\s*([\d.]+))?$/);
