@@ -27813,6 +27813,72 @@
           }
         }
       ]
+    },
+    "codec::urld": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "mode",
+          "type": "segment",
+          "label": "模式",
+          "default": "std",
+          "options": [
+            {
+              "value": "std",
+              "label": "标准"
+            },
+            {
+              "value": "form",
+              "label": "表单（+→空格）"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "编码串",
+          "default": "%E5%B0%8F%E5%87%9D%20AI%20%E5%B7%A5%E5%85%B7%E9%9B%86",
+          "placeholder": "粘贴 URL 编码串"
+        }
+      ],
+      "compose": "{mode}\n{value}",
+      "example": "std\n%E5%B0%8F%E5%87%9D%20AI%20%E5%B7%A5%E5%85%B7%E9%9B%86",
+      "submitLabel": "解码",
+      "hint": "URL 解码还原原文；支持表单加号。",
+      "empty": "粘贴编码串，再点击「解码」",
+      "presets": [
+        {
+          "label": "中文参数",
+          "values": {
+            "mode": "std",
+            "value": "%E5%B0%8F%E5%87%9D%20AI%20%E5%B7%A5%E5%85%B7%E9%9B%86"
+          }
+        },
+        {
+          "label": "表单加号",
+          "values": {
+            "mode": "form",
+            "value": "hello+world%26x%3D1"
+          }
+        },
+        {
+          "label": "整条 URL",
+          "values": {
+            "mode": "std",
+            "value": "https://example.com/%E6%90%9C%E7%B4%A2?q=%E5%B0%8F%E5%87%9D%20AI"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "mode": "std",
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }

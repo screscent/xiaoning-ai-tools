@@ -46,7 +46,14 @@ function urlE(s){
   if(!t.trim())return '请输入要编码的文本';
   return mode==='full'?encodeURI(t):encodeURIComponent(t);
 }
-function urlD(s){try{return decodeURIComponent(s)}catch(e){return 'URL 解码失败：'+e.message}}
+function urlD(s){
+  const str=String(s), m=str.match(/^(std|form)\r?\n/);
+  let mode='std', t=str;
+  if(m){mode=m[1];t=str.slice(m[0].length)}
+  if(!t.trim())return '请输入要解码的文本';
+  if(mode==='form')t=t.replace(/\+/g,' ');
+  try{return decodeURIComponent(t)}catch(e){return 'URL 解码失败：'+e.message}
+}
 function hexE(s){return [...new TextEncoder().encode(s)].map(b=>b.toString(16).padStart(2,'0')).join(' ')}
 
 const GEN={ b64e:b64e,b64d:b64d,urle:urlE,urld:urlD,hexe:hexE,hexd:hexD,bine:binE,bind:binD,rot13:rot13,caesar:caesar,morse:morseE,roman:romanE,base32e:base32e,base32d:base32d,uniEscape:uniEscape,uniUnescape:uniUnescape,qpe:qpe,qpd:qpd,base58e:base58e,base58d:base58d,adler32:adler32,utf8dump:utf8dump };
