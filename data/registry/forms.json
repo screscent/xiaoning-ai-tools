@@ -27478,7 +27478,7 @@
    "compose": "{doc}\n---\n{patch}",
    "example": "{\n  \"name\": \"小凝\",\n  \"age\": 3,\n  \"tags\": [\"ai\", \"tool\"],\n  \"meta\": { \"active\": true }\n}\n---\n[{\"op\":\"replace\",\"path\":\"/name\",\"value\":\"小云\"},{\"op\":\"add\",\"path\":\"/city\",\"value\":\"厦门\"},{\"op\":\"remove\",\"path\":\"/age\"}]",
    "submitLabel": "应用",
-   "hint": "把 RFC 6902 补丁应用到 JSON。",
+   "hint": "RFC 6902（replace/add/remove）应用补丁；纯 JSON；坏文档/Patch 给行列。",
    "empty": "粘贴 JSON 文档与 Patch 数组，再点击「应用」",
    "presets": [
     {

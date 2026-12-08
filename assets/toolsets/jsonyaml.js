@@ -6955,25 +6955,78 @@ function jsonMergePatch(s){
 function jsonPatchApply(s){
   const str=String(s);
   if(!str.trim())return '请输入 JSON 文档与 Patch 数组';
-  const parts=str.split(/\r?\n---\r?\n/);
-  if(parts.length<2)return '第一段为 JSON，第二段为 Patch 数组，用单独一行 --- 分隔';
-  if(!parts[0].trim()||!parts.slice(1).join('\n---\n').trim())return '请输入 JSON 文档与 Patch 数组';
-  let doc,patch;try{doc=JSON.parse(parts[0])}catch(e){return 'JSON 解析失败：'+e.message}
-  try{patch=JSON.parse(parts.slice(1).join('\n---\n'))}catch(e){return 'Patch 解析失败：'+e.message}
-  if(!Array.isArray(patch))return 'Patch 需为数组';
-  const decode=p=>p.replace(/^\//,'').split('/').map(x=>x.replace(/~1/g,'/').replace(/~0/g,'~'));
-  const parent=p=>{const segs=decode(p);const last=segs.pop();let cur=doc;for(const seg of segs){cur=Array.isArray(cur)?cur[+seg]:cur[seg];if(cur==null)throw new Error('路径不存在 '+p);}return [cur,last];};
+  const parts=str.split(/^[ \t]*---[ \t]*\r?$/m);
+  if(parts.length<2)return '格式：第一段 JSON、第二段 Patch 数组，用单独一行 --- 分隔';
+  const left=parts[0], right=parts.slice(1).join('\n---\n');
+  if(!left.trim()&&!right.trim())return '请输入 JSON 文档与 Patch 数组';
+  if(!left.trim())return '请输入 JSON 文档（左侧）';
+  if(!right.trim())return '请输入 Patch 数组（右侧）';
+  const rl=jsonTryParse(left);
+  if(!rl.ok)return rl.err.replace(/^请输入有效 JSON：/,'请输入有效 JSON（文档）：');
+  const rr=jsonTryParse(right);
+  if(!rr.ok)return rr.err.replace(/^请输入有效 JSON：/,'请输入有效 JSON（Patch）：');
+  let doc=rl.val;
+  const patch=rr.val;
+  if(!Array.isArray(patch))return '格式：Patch 需为数组（[{op,path,value}]）';
+  const clone=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
+  const decode=p=>{
+    if(p==='')return [];
+    if(!p.startsWith('/'))throw new Error('path 需以 / 开头');
+    return p.slice(1).split('/').map(x=>x.replace(/~1/g,'/').replace(/~0/g,'~'));
+  };
+  const parentOf=segs=>{
+    if(!segs.length)return null;
+    const last=segs[segs.length-1];
+    let cur=doc;
+    for(let i=0;i<segs.length-1;i++){
+      const seg=segs[i];
+      if(cur==null)throw new Error('路径不存在');
+      cur=Array.isArray(cur)&&/^\d+$/.test(seg)?cur[+seg]:cur[seg];
+    }
+    if(cur===null||typeof cur!=='object')throw new Error('父路径不是对象');
+    return [cur,last];
+  };
   let n=0;
   try{
-    for(const op of patch){
-      if(op.op==='replace'){const [par,k]=parent(op.path);par[k]=op.value;}
-      else if(op.op==='add'){const [par,k]=parent(op.path);if(Array.isArray(par)&&k==='-')par.push(op.value);else if(Array.isArray(par)&&/^\d+$/.test(k))par.splice(+k,0,op.value);else par[k]=op.value;}
-      else if(op.op==='remove'){const [par,k]=parent(op.path);if(Array.isArray(par))par.splice(+k,1);else delete par[k];}
-      else return '不支持的 op：'+op.op;
+    for(let idx=0;idx<patch.length;idx++){
+      const op=patch[idx],no=idx+1;
+      if(!op||typeof op!=='object'||Array.isArray(op))throw new Error('第 '+no+' 个操作需为对象');
+      if(op.op!=='replace'&&op.op!=='add'&&op.op!=='remove')throw new Error('第 '+no+' 个操作不支持 op「'+op.op+'」');
+      if(typeof op.path!=='string')throw new Error('第 '+no+' 个操作缺少 path');
+      const segs=decode(op.path);
+      if(op.op==='replace'){
+        if(!segs.length){doc=clone(op.value);n++;continue}
+        const [par,k]=parentOf(segs);
+        if(Array.isArray(par)){
+          if(!/^\d+$/.test(k)||+k>=par.length)throw new Error('第 '+no+' 个操作 replace 路径不存在');
+          par[+k]=clone(op.value);
+        }else{
+          if(!(k in par))throw new Error('第 '+no+' 个操作 replace 路径不存在');
+          par[k]=clone(op.value);
+        }
+      }else if(op.op==='add'){
+        if(!segs.length){doc=clone(op.value);n++;continue}
+        const [par,k]=parentOf(segs);
+        if(Array.isArray(par)){
+          if(k==='-')par.push(clone(op.value));
+          else if(/^\d+$/.test(k)&&+k<=par.length)par.splice(+k,0,clone(op.value));
+          else throw new Error('第 '+no+' 个操作 add 下标越界');
+        }else par[k]=clone(op.value);
+      }else{
+        if(!segs.length)throw new Error('第 '+no+' 个操作不能删除根');
+        const [par,k]=parentOf(segs);
+        if(Array.isArray(par)){
+          if(!/^\d+$/.test(k)||+k>=par.length)throw new Error('第 '+no+' 个操作 remove 路径不存在');
+          par.splice(+k,1);
+        }else{
+          if(!(k in par))throw new Error('第 '+no+' 个操作 remove 路径不存在');
+          delete par[k];
+        }
+      }
       n++;
     }
-  }catch(e){return '应用失败：'+e.message}
-  return JSON.stringify(doc,null,2)+'\n\n应用 '+n+' 个操作';
+  }catch(e){return '失败：'+e.message}
+  return JSON.stringify(doc,null,2);
 }
 function jsonToTable(s){
   const raw=String(s);let align='left',body=raw;
