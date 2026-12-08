@@ -29543,6 +29543,85 @@
           }
         }
       ]
+    },
+    "color::contrast": {
+      "toolset": "color",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "format",
+          "type": "segment",
+          "label": "输出格式",
+          "default": "ratio",
+          "options": [
+            {
+              "value": "ratio",
+              "label": "数值"
+            },
+            {
+              "value": "level",
+              "label": "等级"
+            },
+            {
+              "value": "json",
+              "label": "JSON"
+            }
+          ]
+        },
+        {
+          "id": "fg",
+          "type": "text",
+          "label": "文字色",
+          "default": "#000000",
+          "placeholder": "#RRGGBB 或 #RGB"
+        },
+        {
+          "id": "bg",
+          "type": "text",
+          "label": "背景色",
+          "default": "#ffffff",
+          "placeholder": "#RRGGBB 或 #RGB"
+        }
+      ],
+      "compose": "{format}\n{fg},{bg}",
+      "example": "ratio\n#000000,#ffffff",
+      "submitLabel": "检测",
+      "hint": "检测两色对比度；WCAG 等级可选。",
+      "empty": "输入文字色与背景色，再点击「检测」",
+      "presets": [
+        {
+          "label": "黑底白字",
+          "values": {
+            "format": "ratio",
+            "fg": "#000000",
+            "bg": "#ffffff"
+          }
+        },
+        {
+          "label": "白底灰字",
+          "values": {
+            "format": "level",
+            "fg": "#777777",
+            "bg": "#ffffff"
+          }
+        },
+        {
+          "label": "蓝底白字",
+          "values": {
+            "format": "ratio",
+            "fg": "#165DFF",
+            "bg": "#ffffff"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "format": "ratio",
+            "fg": "",
+            "bg": ""
+          }
+        }
+      ]
     }
   }
 }
