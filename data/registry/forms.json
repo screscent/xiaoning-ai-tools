@@ -25923,6 +25923,76 @@
           }
         }
       ]
+    },
+    "jsonyaml::props": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "dir",
+          "type": "select",
+          "label": "方向",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "自动识别"
+            },
+            {
+              "value": "tojson",
+              "label": "转 JSON"
+            },
+            {
+              "value": "toprops",
+              "label": "转 properties"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "内容",
+          "default": "app.name=小凝\napp.port=3000\ndebug=true\n# 注释",
+          "placeholder": "KEY=VALUE（支持 # 与 ! 注释）或 JSON 对象"
+        }
+      ],
+      "compose": "{dir}\n{value}",
+      "example": "auto\napp.name=小凝\napp.port=3000\ndebug=true\n# 注释",
+      "submitLabel": "转换",
+      "hint": "properties 和 JSON 互转；方向可自动或指定。",
+      "empty": "粘贴 .properties 或 JSON，再点击「转换」",
+      "presets": [
+        {
+          "label": "转 JSON",
+          "values": {
+            "dir": "auto",
+            "value": "app.name=小凝\napp.port=3000\ndebug=true\n# 注释"
+          }
+        },
+        {
+          "label": "转 properties",
+          "values": {
+            "dir": "toprops",
+            "value": "{\"app\":{\"name\":\"小凝\",\"port\":3000},\"debug\":true}"
+          }
+        },
+        {
+          "label": "自动识别",
+          "values": {
+            "dir": "auto",
+            "value": "{\"app\":{\"name\":\"小凝\",\"port\":3000},\"debug\":true}"
+          }
+        },
+        {
+          "label": "空输入",
+          "values": {
+            "dir": "auto",
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }

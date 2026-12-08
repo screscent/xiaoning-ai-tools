@@ -3442,9 +3442,13 @@ function jsonSchemaCheck(s){
   return errs.length?'校验未通过 '+errs.length+' 项：\n- '+errs.slice(0,20).join('\n- '):'✓ 校验通过（type/required/enum 子集）';
 }
 function propsJx(s){
-  const t=String(s).trim();
+  const raw=String(s);let dir='auto',body=raw;
+  const nl=raw.indexOf('\n');
+  if(nl>0){const m=raw.slice(0,nl).trim().match(/^(auto|tojson|toprops)$/i);if(m){dir=m[1].toLowerCase();body=raw.slice(nl+1);}}
+  const t=body.trim();
   if(!t)return '粘贴 .properties（key=value）或 JSON 对象';
-  if(t.startsWith('{')){
+  const tojson=dir==='tojson'||(dir==='auto'&&!t.startsWith('{'));
+  if(!tojson){
     let o;try{o=JSON.parse(t)}catch(e){return 'JSON 解析失败：'+e.message}
     const lines=[];
     const walk=(v,p)=>{if(v&&typeof v==='object'&&!Array.isArray(v)){Object.keys(v).forEach(k=>walk(v[k],p?p+'.'+k:k))}else lines.push((p||'key')+'='+String(v))};
