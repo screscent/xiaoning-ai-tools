@@ -28414,6 +28414,52 @@
           }
         }
       ]
+    },
+    "codec::base32d": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "Base32 字符串",
+          "default": "JBSWY3DP",
+          "placeholder": "粘贴 Base32（可含空格/分组/小写）"
+        }
+      ],
+      "compose": "{value}",
+      "example": "JBSWY3DP",
+      "submitLabel": "解码",
+      "hint": "粘贴 Base32 字符串；自动忽略空格与大小写。",
+      "empty": "粘贴 Base32 字符串，再点击「解码」",
+      "presets": [
+        {
+          "label": "Hello",
+          "values": {
+            "value": "JBSWY3DP"
+          }
+        },
+        {
+          "label": "分组粘贴",
+          "values": {
+            "value": "MZXW 6==="
+          }
+        },
+        {
+          "label": "小写",
+          "values": {
+            "value": "jbswy3dp"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
