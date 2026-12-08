@@ -9,19 +9,44 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/dev/index.html">开发与代码</a> / <a href="../../tools/devref/index.html">开发速查</a> / HTTP 头速查</div>
-<h1>HTTP 头速查</h1><p class="lead">输入头名或关键词，返回用途说明</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">开发与代码 · 开发速查</div>
+  <h1>HTTP 头速查</h1>
+  <p class="lead">输入头名或关键词，返回用途说明</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="devref::header">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">头名大小写无关；也支持关键词（缓存 / CORS / 认证）与整行头（Content-Type: application/json）。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">查询</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入头名或关键词，点击「查询」查看结果</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/devref/http.html">HTTP 状态码</a><a class="chip" href="../../tools/devref/mime.html">MIME 类型</a><a class="chip" href="../../tools/devref/cron.html">Cron 表达式解释</a><a class="chip" href="../../tools/devref/git.html">Git 命令速查</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：content-type。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "header"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "query", "type": "text", "label": "HTTP 头", "default": "content-type", "placeholder": "头名、关键词或整行头，如 content-type / cache / CORS"}], "compose": "{query}", "example": "content-type", "submitLabel": "查询", "hint": "头名大小写无关；也支持关键词（缓存 / CORS / 认证）与整行头（Content-Type: application/json）。", "empty": "输入头名或关键词，点击「查询」查看结果", "presets": [{"label": "content-type", "values": {"query": "content-type"}}, {"label": "缓存", "values": {"query": "缓存"}}, {"label": "CORS", "values": {"query": "CORS"}}, {"label": "未命中", "values": {"query": "zzz"}}], "key": "header"};</script>
 <script src="../../assets/toolsets/devref.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

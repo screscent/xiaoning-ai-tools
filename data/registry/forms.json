@@ -31197,6 +31197,50 @@
      }
     }
    ]
+  },
+  "devref::header": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "HTTP 头",
+     "default": "content-type",
+     "placeholder": "头名、关键词或整行头，如 content-type / cache / CORS"
+    }
+   ],
+   "compose": "{query}",
+   "example": "content-type",
+   "submitLabel": "查询",
+   "hint": "头名大小写无关；也支持关键词（缓存 / CORS / 认证）与整行头（Content-Type: application/json）。",
+   "empty": "输入头名或关键词，点击「查询」查看结果",
+   "presets": [
+    {
+     "label": "content-type",
+     "values": {
+      "query": "content-type"
+     }
+    },
+    {
+     "label": "缓存",
+     "values": {
+      "query": "缓存"
+     }
+    },
+    {
+     "label": "CORS",
+     "values": {
+      "query": "CORS"
+     }
+    },
+    {
+     "label": "未命中",
+     "values": {
+      "query": "zzz"
+     }
+    }
+   ]
   }
  }
 }

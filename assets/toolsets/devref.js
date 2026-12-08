@@ -3161,32 +3161,72 @@ function jwtDecode(s){
   out.push('提示：勿粘贴生产令牌');
   return out.join('\n');
 }
-const HDR={
- 'content-type':'资源媒体类型（如 application/json）',
- 'content-length':'响应体字节数',
- 'cache-control':'缓存策略（max-age / no-cache / no-store）',
- etag:'资源版本标识，用于条件请求',
- 'if-none-match':'条件请求：ETag 匹配则返回 304',
- authorization:'认证凭据（Bearer / Basic）',
- 'www-authenticate':'服务端要求认证的方式',
- 'set-cookie':'服务端下发 Cookie',
- location:'重定向目标地址',
- 'access-control-allow-origin':'CORS 允许的来源',
- 'user-agent':'客户端标识',
- accept:'客户端可接受的媒体类型',
- 'accept-encoding':'客户端可接受的压缩编码',
- 'x-forwarded-for':'经代理时的原始客户端 IP',
- 'content-security-policy':'CSP 内容安全策略',
- 'strict-transport-security':'HSTS 强制 HTTPS',
- 'retry-after':'限流/维护后何时重试',
- vary:'缓存键受哪些请求头影响'
-};
+const HDR_DB=[
+ {n:'content-type',c:'Content-Type',m:'资源媒体类型',dir:'响应（请求体也可用）',cat:'内容协商',a:['type','mime','媒体类型'],v:'application/json; charset=utf-8',d:'声明报文体的媒体类型与字符集'},
+ {n:'content-length',c:'Content-Length',m:'响应体字节数',dir:'响应',cat:'内容协商',a:['length','字节'],v:'348',d:'响应体的字节长度（非字符数）'},
+ {n:'content-encoding',c:'Content-Encoding',m:'响应压缩编码',dir:'响应',cat:'内容协商',a:['压缩','gzip'],v:'gzip / br',d:'响应体使用的压缩算法'},
+ {n:'accept',c:'Accept',m:'可接受的媒体类型',dir:'请求',cat:'内容协商',a:['accept','媒体类型'],v:'application/json',d:'客户端声明能处理的响应类型'},
+ {n:'accept-encoding',c:'Accept-Encoding',m:'可接受的压缩编码',dir:'请求',cat:'内容协商',a:['压缩','gzip'],v:'gzip, br',d:'客户端声明支持的压缩算法'},
+ {n:'accept-language',c:'Accept-Language',m:'期望语言',dir:'请求',cat:'内容协商',a:['language','语言'],v:'zh-CN, zh;q=0.9',d:'客户端期望的响应语言'},
+ {n:'user-agent',c:'User-Agent',m:'客户端标识',dir:'请求',cat:'通用',a:['ua','浏览器'],v:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',d:'标识发起请求的客户端软件'},
+ {n:'referer',c:'Referer',m:'请求来源页',dir:'请求',cat:'通用',a:['来源','referrer'],v:'https://example.com/list',d:'告诉服务端请求从哪个页面发起'},
+ {n:'cache-control',c:'Cache-Control',m:'缓存策略',dir:'通用',cat:'缓存',a:['max-age','no-cache'],v:'no-cache / max-age=3600 / no-store',d:'控制浏览器与代理如何缓存'},
+ {n:'etag',c:'ETag',m:'资源版本标识',dir:'响应',cat:'缓存',a:['version','版本','指纹'],v:'"33a64df5"',d:'资源指纹，配合条件请求判断是否更新'},
+ {n:'if-none-match',c:'If-None-Match',m:'条件请求：ETag 匹配则返回 304',dir:'请求',cat:'缓存',a:['304','条件请求'],v:'"33a64df5"',d:'携带上次 ETag，未变化时服务端回 304'},
+ {n:'if-modified-since',c:'If-Modified-Since',m:'条件请求：按时间判断是否更新',dir:'请求',cat:'缓存',a:['304','条件请求'],v:'Wed, 21 Oct 2026 07:28:00 GMT',d:'携带上次修改时间，未变化时回 304'},
+ {n:'last-modified',c:'Last-Modified',m:'资源最后修改时间',dir:'响应',cat:'缓存',a:['modified','修改时间'],v:'Wed, 21 Oct 2026 07:28:00 GMT',d:'资源最后修改时间，用于条件请求'},
+ {n:'vary',c:'Vary',m:'缓存键受哪些请求头影响',dir:'响应',cat:'缓存',a:['缓存键'],v:'Accept-Encoding',d:'告诉缓存按哪些请求头区分版本'},
+ {n:'authorization',c:'Authorization',m:'认证凭据',dir:'请求',cat:'认证',a:['bearer','token','basic','认证'],v:'Bearer <token>',d:'携带访问令牌或 Basic 凭据'},
+ {n:'www-authenticate',c:'WWW-Authenticate',m:'服务端要求认证的方式',dir:'响应',cat:'认证',a:['401','认证'],v:'Basic realm="api"',d:'401 时告知客户端如何认证'},
+ {n:'content-security-policy',c:'Content-Security-Policy',m:'CSP 内容安全策略',dir:'响应',cat:'安全',a:['csp','xss'],v:"default-src 'self'",d:'限制页面可加载的资源来源'},
+ {n:'strict-transport-security',c:'Strict-Transport-Security',m:'HSTS 强制 HTTPS',dir:'响应',cat:'安全',a:['hsts','https'],v:'max-age=31536000; includeSubDomains',d:'要求浏览器后续只用 HTTPS 访问'},
+ {n:'x-content-type-options',c:'X-Content-Type-Options',m:'禁止 MIME 嗅探',dir:'响应',cat:'安全',a:['nosniff','嗅探'],v:'nosniff',d:'阻止浏览器猜测内容类型'},
+ {n:'x-frame-options',c:'X-Frame-Options',m:'防点击劫持',dir:'响应',cat:'安全',a:['iframe','点击劫持'],v:'DENY / SAMEORIGIN',d:'控制页面能否被 iframe 嵌入'},
+ {n:'access-control-allow-origin',c:'Access-Control-Allow-Origin',m:'CORS 允许的来源',dir:'响应',cat:'CORS',a:['跨域','origin'],v:'* 或 https://example.com',d:'声明哪些源可跨域读取响应'},
+ {n:'access-control-allow-methods',c:'Access-Control-Allow-Methods',m:'CORS 允许的方法',dir:'响应',cat:'CORS',a:['跨域','方法'],v:'GET, POST, OPTIONS',d:'预检响应中声明允许的 HTTP 方法'},
+ {n:'access-control-allow-headers',c:'Access-Control-Allow-Headers',m:'CORS 允许的请求头',dir:'响应',cat:'CORS',a:['跨域','预检'],v:'Content-Type, Authorization',d:'预检响应中声明允许的自定义请求头'},
+ {n:'set-cookie',c:'Set-Cookie',m:'服务端下发 Cookie',dir:'响应',cat:'Cookie',a:['cookie','samesite'],v:'sid=abc; HttpOnly; Secure; SameSite=Lax',d:'设置 Cookie 及安全属性'},
+ {n:'cookie',c:'Cookie',m:'客户端携带的 Cookie',dir:'请求',cat:'Cookie',a:['cookie'],v:'sid=abc',d:'随请求发送已保存的 Cookie'},
+ {n:'x-forwarded-for',c:'X-Forwarded-For',m:'经代理时的原始客户端 IP',dir:'请求',cat:'代理',a:['ip','代理','xff'],v:'203.0.113.7',d:'代理链路上记录客户端 IP（可伪造）'},
+ {n:'x-real-ip',c:'X-Real-IP',m:'真实客户端 IP（Nginx 常用）',dir:'请求',cat:'代理',a:['ip','代理'],v:'203.0.113.7',d:'反向代理常写入的客户端 IP'},
+ {n:'x-request-id',c:'X-Request-ID',m:'请求追踪 ID',dir:'请求',cat:'追踪',a:['trace','追踪','id'],v:'7f3c2a91',d:'串联日志与链路追踪'},
+ {n:'location',c:'Location',m:'重定向目标地址',dir:'响应',cat:'重定向',a:['redirect','跳转','301','302'],v:'/new-path',d:'3xx 响应中指定跳转地址'},
+ {n:'refresh',c:'Refresh',m:'延时刷新/跳转',dir:'响应',cat:'重定向',a:['redirect','跳转'],v:'5; url=/new-path',d:'让浏览器延时刷新或跳转'},
+ {n:'connection',c:'Connection',m:'连接控制',dir:'通用',cat:'连接',a:['keep-alive','连接'],v:'keep-alive / close',d:'管理 TCP 连接复用'},
+ {n:'date',c:'Date',m:'报文生成时间',dir:'响应',cat:'通用',a:['时间'],v:'Wed, 21 Oct 2026 07:28:00 GMT',d:'服务器生成响应的时间'},
+ {n:'via',c:'Via',m:'代理链路标识',dir:'通用',cat:'代理',a:['代理'],v:'1.1 proxy.example.com',d:'记录请求经过的代理'},
+ {n:'retry-after',c:'Retry-After',m:'限流/维护后何时重试',dir:'响应',cat:'通用',a:['429','503','限流'],v:'120',d:'429/503 时告知客户端等待秒数或时间'},
+ {n:'server',c:'Server',m:'服务端软件标识',dir:'响应',cat:'通用',a:['nginx','版本'],v:'nginx/1.24',d:'暴露服务端软件与版本（可隐藏）'},
+ {n:'alt-svc',c:'Alt-Svc',m:'备用服务地址',dir:'响应',cat:'通用',a:['http3','h3'],v:'h3=":443"; ma=86400',d:'告知可用的 HTTP/3 等替代端点'}
+];
+const HDR_CAT_ORDER=['内容协商','缓存','认证','安全','CORS','Cookie','代理','追踪','重定向','连接','通用'];
+const HDR_CAT_ALIAS={'内容协商':['accept','media','媒体'],'缓存':['cache','缓存'],'认证':['auth','认证','bearer','token'],'安全':['security','安全'],'CORS':['cors','cross','跨域','预检'],'Cookie':['cookie'],'代理':['proxy','forward','代理','xff'],'追踪':['trace','追踪'],'重定向':['redirect','重定向','location'],'连接':['connection','连接'],'通用':['general','通用']};
 function httpHeader(s){
-  const t=String(s).trim().toLowerCase();
-  if(!t)return Object.keys(HDR).map(k=>k+' — '+HDR[k]).join('\n');
-  if(HDR[t])return t+' — '+HDR[t];
-  const hit=Object.keys(HDR).filter(k=>k.includes(t)||HDR[k].includes(t));
-  return hit.length?hit.map(k=>k+' — '+HDR[k]).join('\n'):'未收录「'+t+'」，可试：cache / cors / cookie / auth';
+  const raw=String(s).trim();
+  if(!raw)return '请输入 HTTP 头名或关键词（如 content-type / cache-control / authorization）';
+  const q=raw.replace(/[:：]\s*[\s\S]*$/,'').trim().toLowerCase();
+  if(!q)return '请输入 HTTP 头名或关键词（如 content-type / cache-control / authorization）';
+  const exact=HDR_DB.find(x=>x.n===q);
+  if(exact)return hdrDetail(exact);
+  const toks=q.split(/[\s,，、/]+/).filter(Boolean);
+  const hit=HDR_DB.filter(x=>toks.every(t=>t.length>=2&&(
+    x.n.includes(t)||x.c.toLowerCase().includes(t)||x.m.includes(t)||x.d.includes(t)||
+    x.a.some(y=>y.toLowerCase().includes(t))||
+    x.cat.toLowerCase().includes(t)||(HDR_CAT_ALIAS[x.cat]||[]).some(y=>y.toLowerCase().includes(t))
+  )));
+  if(hit.length===1)return hdrDetail(hit[0]);
+  if(hit.length>1){
+    const groups=[];
+    for(const cat of HDR_CAT_ORDER){
+      const rows=hit.filter(x=>x.cat===cat);
+      if(rows.length)groups.push('['+cat+']\n'+rows.map(x=>x.n+' — '+x.m).join('\n'));
+    }
+    return '匹配 '+hit.length+' 个头：\n'+groups.join('\n');
+  }
+  return '失败：未收录「'+raw+'」，可试 content-type / cache-control / authorization / cors';
+}
+function hdrDetail(x){
+  return x.n+' — '+x.m+'\n方向：'+x.dir+'\n分类：'+x.cat+'\n常见值：'+x.v+'\n说明：'+x.d+'\n用法：'+x.c+': '+x.v;
 }
 function ccCheck(s){
   const t=String(s).trim().split('\n')[0];
