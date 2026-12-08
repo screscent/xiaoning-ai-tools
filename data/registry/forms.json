@@ -28902,6 +28902,76 @@
           }
         }
       ]
+    },
+    "codec::utf8dump": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "format",
+          "type": "segment",
+          "label": "输出格式",
+          "default": "table",
+          "options": [
+            {
+              "value": "table",
+              "label": "表格"
+            },
+            {
+              "value": "tsv",
+              "label": "TSV"
+            },
+            {
+              "value": "json",
+              "label": "JSON"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "文本",
+          "default": "A小",
+          "placeholder": "粘贴要查看的文本"
+        }
+      ],
+      "compose": "{format}\n{value}",
+      "example": "table\nA小",
+      "submitLabel": "查看",
+      "hint": "查看 UTF-8 字节；输出格式可选。",
+      "empty": "粘贴文本，再点击「查看」",
+      "presets": [
+        {
+          "label": "A小",
+          "values": {
+            "format": "table",
+            "value": "A小"
+          }
+        },
+        {
+          "label": "😀",
+          "values": {
+            "format": "table",
+            "value": "😀"
+          }
+        },
+        {
+          "label": "TSV A小",
+          "values": {
+            "format": "tsv",
+            "value": "A小"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "format": "table",
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
