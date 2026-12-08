@@ -26925,6 +26925,52 @@
           }
         }
       ]
+    },
+    "jsonyaml::fromini": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "INI",
+          "default": "[server]\nhost=localhost\nport=8080\n\n[default]\ndebug=true",
+          "placeholder": "粘贴 INI 文本，[节] 会变嵌套对象"
+        }
+      ],
+      "compose": "{value}",
+      "example": "[server]\nhost=localhost\nport=8080\n\n[default]\ndebug=true",
+      "submitLabel": "转 JSON",
+      "hint": "节变嵌套对象，类型自动识别。",
+      "empty": "粘贴 INI，再点击「转 JSON」",
+      "presets": [
+        {
+          "label": "默认",
+          "values": {
+            "value": "[server]\nhost=localhost\nport=8080\n\n[default]\ndebug=true"
+          }
+        },
+        {
+          "label": "类型推断",
+          "values": {
+            "value": "a=1\nb=true\nc=hello"
+          }
+        },
+        {
+          "label": "带注释",
+          "values": {
+            "value": "; 注释\n[app]\n# 另注\nname=小凝"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
