@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="hrzone">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写年龄，按 220-年龄 估算最大心率，并给出五个训练心率区间。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写年龄，一次给出最大心率与热身/燃脂/有氧/无氧/极限五区间 bpm。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -42,7 +42,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "hrzone"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "age", "type": "number", "label": "年龄（岁）", "default": "30", "min": 10, "max": 99, "step": 1, "placeholder": "10–99"}], "compose": "{age}", "example": "30", "submitLabel": "计算", "hint": "填写年龄，按 220-年龄 估算最大心率，并给出五个训练心率区间。", "empty": "填写年龄后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "20 岁", "values": {"age": "20"}}, {"label": "30 岁", "values": {"age": "30"}}, {"label": "40 岁", "values": {"age": "40"}}, {"label": "50 岁", "values": {"age": "50"}}], "key": "hrzone"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "age", "type": "number", "label": "年龄（岁）", "default": "30", "min": 10, "max": 99, "step": 1, "placeholder": "10–99"}], "compose": "{age}", "example": "30", "submitLabel": "计算", "hint": "填写年龄，一次给出最大心率与热身/燃脂/有氧/无氧/极限五区间 bpm。", "empty": "填写年龄后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "20 岁", "values": {"age": "20"}}, {"label": "30 岁", "values": {"age": "30"}}, {"label": "40 岁", "values": {"age": "40"}}, {"label": "50 岁", "values": {"age": "50"}}], "key": "hrzone"};</script>
 <script src="../../assets/toolsets/health.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

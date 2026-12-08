@@ -2676,16 +2676,19 @@ function macroCalc(s){
 }
 
 function hrZone(s){
-  const m=String(s).trim().match(/^(\d{2})$/);
-  if(!m)return '参数无效：请输入年龄（10-99），如 30';
-  const age=+m[1];
-  if(age<10||age>99)return '参数无效：年龄范围 10-99';
+  const raw=String(s).trim();
+  if(raw==='')return '请输入年龄（10~99），如 30';
+  if(!/^\d{1,2}$/.test(raw))return '请输入年龄数字（10~99），如 30';
+  const age=Number(raw);
+  if(age<10||age>99)return '请输入年龄：10~99 岁';
   const max=220-age;
-  const rows=[[50,60,'热身'],[60,70,'燃脂'],[70,80,'有氧'],[80,90,'无氧'],[90,100,'极限']]
-    .map(([a,b,n])=>n+' '+Math.round(max*a/100)+'–'+Math.round(max*b/100)+' bpm');
-  return '年龄 '+age+'｜最大心率约 '+max+' bpm（220-年龄）\n'+rows.join('\n')+
-    '\n\n注：长期运动者可改用 208-0.7×年龄 估算';
+  const zones=[['热身',50,60],['燃脂',60,70],['有氧',70,80],['无氧',80,90],['极限',90,100]]
+    .map(([n,a,b])=>n+' '+Math.round(max*a/100)+'–'+Math.round(max*b/100)+' bpm（'+a+'~'+b+'%）');
+  return age+' 岁 ｜ 最大心率 '+max+' bpm（220−年龄）\n'+
+    zones.join('\n')+'\n'+
+    '提示：新手先练燃脂区；长期训练者可改用 208−0.7×年龄';
 }
+
 function bpClass(s){
   const m=String(s).trim().match(/^(\d{2,3})\s*[\/,，]\s*(\d{2,3})$/);
   if(!m)return '格式：收缩压/舒张压，如 120/80';
