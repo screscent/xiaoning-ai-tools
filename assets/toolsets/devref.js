@@ -3228,17 +3228,33 @@ function httpHeader(s){
 function hdrDetail(x){
   return x.n+' — '+x.m+'\n方向：'+x.dir+'\n分类：'+x.cat+'\n常见值：'+x.v+'\n说明：'+x.d+'\n用法：'+x.c+': '+x.v;
 }
+const CC_TYPES={feat:'新功能',fix:'修复',docs:'文档',style:'格式',refactor:'重构',perf:'性能',test:'测试',build:'构建',ci:'持续集成',chore:'杂务',revert:'回滚'};
 function ccCheck(s){
-  const t=String(s).trim().split('\n')[0];
-  if(!t)return '输入提交信息首行，如 feat(api): add pagination';
-  const m=t.match(/^(\w+)(?:\(([^)]+)\))?(!)?:\s*(.+)$/);
-  if(!m)return '✗ 不符合 Conventional Commits\n建议：<type>(<scope>): <subject>\n例：fix(auth): 修复 token 过期判断';
-  const types=['feat','fix','docs','style','refactor','perf','test','build','ci','chore','revert'];
-  const subj=m[4],warn=[];
-  if(!types.includes(m[1]))warn.push('type 不在规范列表（'+types.join('/')+'）');
-  if(subj.length>72)warn.push('主题超过 72 字符');
-  if(/[。.]$/.test(subj))warn.push('主题末尾不要句号');
-  return (warn.length?'⚠ ':'✓ ')+'type='+m[1]+(m[2]?'｜scope='+m[2]:'')+(m[3]?'｜BREAKING':'')+'\n主题: '+subj+'\n'+(warn.length?'问题：\n- '+warn.join('\n- '):'符合规范');
+  const raw=String(s).trim();
+  if(!raw)return '请输入提交信息首行（如 feat(api): add pagination）';
+  const lines=raw.split('\n');
+  const t=lines[0].trim();
+  if(!t)return '请输入提交信息首行（如 feat(api): add pagination）';
+  const m=t.match(/^([A-Za-z]+)(?:\(([^)]*)\))?(!)?:\s*(.*)$/);
+  if(!m)return '失败：不符合 Conventional Commits，格式 <type>(scope): <subject>，如 fix(auth): 修复 token 过期判断';
+  if(m[2]==='')return '失败：scope 不能为空，可省略括号或填入模块名';
+  const subj=(m[4]||'').trim();
+  if(!subj)return '失败：主题不能为空，格式 <type>(scope): <subject>';
+  if(!(m[1] in CC_TYPES))return '失败：type「'+m[1]+'」不在规范列表（'+Object.keys(CC_TYPES).join(' / ')+'）';
+  if(subj.length>72)return '失败：主题超过 72 字符（当前 '+subj.length+'），请精简';
+  const bodyLines=lines.slice(1).filter(x=>x.trim()).length;
+  let breaking='否';
+  if(m[3]==='!')breaking='是（! 标记）';
+  else if(/(^|\n)\s*BREAKING[ -]CHANGE:/.test(raw))breaking='是（正文声明）';
+  const out=['✓ 符合 Conventional Commits',
+    '类型：'+m[1]+'（'+CC_TYPES[m[1]]+'）',
+    'scope：'+(m[2]||'（未填，可选）'),
+    'BREAKING：'+breaking,
+    '主题：'+subj+'（'+subj.length+' 字符）',
+    '正文：'+bodyLines+' 行',
+    '提示：主题建议 ≤72 字符；破坏性变更请在正文写 BREAKING CHANGE'];
+  if(/[。.]$/.test(subj))out.push('建议：主题末尾不要句号');
+  return out.join('\n');
 }
 
 // ===== 开发速查补充（HTTP 方法 / SemVer / Docker 命令）=====
