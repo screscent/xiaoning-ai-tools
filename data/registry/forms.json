@@ -25711,6 +25711,83 @@
           }
         }
       ]
+    },
+    "jsonyaml::keycase": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "style",
+          "type": "select",
+          "label": "目标风格",
+          "default": "camel",
+          "options": [
+            {
+              "value": "camel",
+              "label": "驼峰 user_name → userName"
+            },
+            {
+              "value": "snake",
+              "label": "下划线 userName → user_name"
+            },
+            {
+              "value": "kebab",
+              "label": "短横线 userName → user-name"
+            },
+            {
+              "value": "pascal",
+              "label": "大驼峰 userName → UserName"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "JSON",
+          "default": "{\"userName\":\"小凝\",\"user_age\":3,\"profile\":{\"cityName\":\"上海\"}}",
+          "placeholder": "粘贴 JSON，目标风格在上方选择"
+        }
+      ],
+      "compose": "{style}\n{value}",
+      "example": "camel\n{\"userName\":\"小凝\",\"user_age\":3,\"profile\":{\"cityName\":\"上海\"}}",
+      "submitLabel": "转换",
+      "hint": "键名风格一把切；四种风格任选。",
+      "empty": "粘贴 JSON，选目标风格，再点击「转换」",
+      "result": {
+        "primaryMatch": "^\\{"
+      },
+      "presets": [
+        {
+          "label": "驼峰",
+          "values": {
+            "style": "camel",
+            "value": "{\"userName\":\"小凝\",\"user_age\":3,\"profile\":{\"cityName\":\"上海\"}}"
+          }
+        },
+        {
+          "label": "下划线",
+          "values": {
+            "style": "snake",
+            "value": "{\"userName\":\"小凝\",\"user_age\":3,\"profile\":{\"cityName\":\"上海\"}}"
+          }
+        },
+        {
+          "label": "短横线",
+          "values": {
+            "style": "kebab",
+            "value": "{\"userName\":\"小凝\",\"user_age\":3,\"profile\":{\"cityName\":\"上海\"}}"
+          }
+        },
+        {
+          "label": "大驼峰",
+          "values": {
+            "style": "pascal",
+            "value": "{\"userName\":\"小凝\",\"user_age\":3,\"profile\":{\"cityName\":\"上海\"}}"
+          }
+        }
+      ]
     }
   }
 }

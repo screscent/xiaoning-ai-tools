@@ -6476,6 +6476,7 @@ function jsonMultiPath(s){
 function jsonKeyCase(s){
   const i=String(s).indexOf('\n');if(i<0)return '首行写 camel|snake|kebab|pascal，其后 JSON';
   const style=String(s).slice(0,i).trim().toLowerCase();
+  if(!/^(camel|snake|kebab|pascal)$/.test(style))return '首行写 camel|snake|kebab|pascal，其后 JSON';
   let o;try{o=JSON.parse(String(s).slice(i+1))}catch(e){return 'JSON 解析失败：'+e.message}
   const words=k=>String(k).replace(/([a-z0-9])([A-Z])/g,'$1 $2').split(/[^A-Za-z0-9]+/).filter(Boolean).map(x=>x.toLowerCase());
   const conv=k=>{const w=words(k);if(!w.length)return k;if(style==='snake')return w.join('_');if(style==='kebab')return w.join('-');if(style==='pascal')return w.map(x=>x[0].toUpperCase()+x.slice(1)).join('');return w[0]+w.slice(1).map(x=>x[0].toUpperCase()+x.slice(1)).join('');};
