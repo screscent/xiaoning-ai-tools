@@ -29748,8 +29748,12 @@
      "id": "format",
      "type": "segment",
      "label": "输出格式",
-     "default": "value",
+     "default": "detail",
      "options": [
+      {
+       "value": "detail",
+       "label": "详情"
+      },
       {
        "value": "value",
        "label": "数值"
@@ -29773,40 +29777,41 @@
     }
    ],
    "compose": "{format}\n{color}",
-   "example": "value\n#ffffff",
+   "example": "detail\n#ffffff",
    "submitLabel": "计算",
-   "hint": "计算相对亮度；输出格式可选。",
-   "empty": "输入颜色，再点击「计算」",
+   "hint": "输入颜色，一次给出相对亮度、百分比与建议文字色；亮度 >0.179 建议深色文字。",
+   "empty": "输入颜色，再点击「计算」查看相对亮度",
    "presets": [
     {
-     "label": "白",
+     "label": "纯白",
      "values": {
-      "format": "value",
+      "format": "detail",
       "color": "#ffffff"
      }
     },
     {
-     "label": "黑",
+     "label": "纯黑",
      "values": {
-      "format": "value",
+      "format": "detail",
       "color": "#000000"
      }
     },
     {
-     "label": "品牌蓝",
+     "label": "纯红",
      "values": {
-      "format": "percent",
-      "color": "#165DFF"
+      "format": "detail",
+      "color": "#ff0000"
      }
     },
     {
      "label": "空内容",
      "values": {
-      "format": "value",
+      "format": "detail",
       "color": ""
      }
     }
-   ]
+   ],
+   "viz": "swatches"
   },
   "color::palette": {
    "toolset": "color",

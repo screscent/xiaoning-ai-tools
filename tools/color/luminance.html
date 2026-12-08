@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="color::luminance">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">计算相对亮度；输出格式可选。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入颜色，一次给出相对亮度、百分比与建议文字色；亮度 &gt;0.179 建议深色文字。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -31,19 +31,19 @@
 </section>
 <section class="panel result-panel">
   <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入颜色，再点击「计算」</p></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入颜色，再点击「计算」查看相对亮度</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/color/hex2rgb.html">HEX 转 RGB</a><a class="chip" href="../../tools/color/rgb2hex.html">RGB 转 HEX</a><a class="chip" href="../../tools/color/hex2hsl.html">HEX 转 HSL</a><a class="chip" href="../../tools/color/hsl2hex.html">HSL 转 HEX</a></div></section>
 <details class="advanced-input">
   <summary>高级：直接输入原始参数</summary>
-  <p class="muted">格式：value
+  <p class="muted">格式：detail
 #ffffff。适合批量或脚本化输入。</p>
   <textarea id="in" spellcheck="false"></textarea>
   <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "luminance"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出格式", "default": "value", "options": [{"value": "value", "label": "数值"}, {"value": "percent", "label": "百分比"}, {"value": "json", "label": "JSON"}]}, {"id": "color", "type": "text", "label": "HEX 色值", "default": "#ffffff", "placeholder": "#RRGGBB 或 #RGB"}], "compose": "{format}\n{color}", "example": "value\n#ffffff", "submitLabel": "计算", "hint": "计算相对亮度；输出格式可选。", "empty": "输入颜色，再点击「计算」", "presets": [{"label": "白", "values": {"format": "value", "color": "#ffffff"}}, {"label": "黑", "values": {"format": "value", "color": "#000000"}}, {"label": "品牌蓝", "values": {"format": "percent", "color": "#165DFF"}}, {"label": "空内容", "values": {"format": "value", "color": ""}}], "key": "luminance"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出格式", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "value", "label": "数值"}, {"value": "percent", "label": "百分比"}, {"value": "json", "label": "JSON"}]}, {"id": "color", "type": "text", "label": "HEX 色值", "default": "#ffffff", "placeholder": "#RRGGBB 或 #RGB"}], "compose": "{format}\n{color}", "example": "detail\n#ffffff", "submitLabel": "计算", "hint": "输入颜色，一次给出相对亮度、百分比与建议文字色；亮度 >0.179 建议深色文字。", "empty": "输入颜色，再点击「计算」查看相对亮度", "presets": [{"label": "纯白", "values": {"format": "detail", "color": "#ffffff"}}, {"label": "纯黑", "values": {"format": "detail", "color": "#000000"}}, {"label": "纯红", "values": {"format": "detail", "color": "#ff0000"}}, {"label": "空内容", "values": {"format": "detail", "color": ""}}], "viz": "swatches", "key": "luminance"};</script>
 <script src="../../assets/toolsets/color.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
