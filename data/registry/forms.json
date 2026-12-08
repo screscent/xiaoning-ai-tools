@@ -29758,6 +29758,98 @@
           }
         }
       ]
+    },
+    "color::gradient": {
+      "toolset": "color",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "format",
+          "type": "segment",
+          "label": "输出格式",
+          "default": "css",
+          "options": [
+            {
+              "value": "css",
+              "label": "CSS"
+            },
+            {
+              "value": "stops",
+              "label": "色标"
+            },
+            {
+              "value": "json",
+              "label": "JSON"
+            }
+          ]
+        },
+        {
+          "id": "from",
+          "type": "text",
+          "label": "起始色",
+          "default": "#165DFF",
+          "placeholder": "#RRGGBB 或 #RGB"
+        },
+        {
+          "id": "to",
+          "type": "text",
+          "label": "结束色",
+          "default": "#ffffff",
+          "placeholder": "#RRGGBB 或 #RGB"
+        },
+        {
+          "id": "angle",
+          "type": "stepper",
+          "label": "角度 °",
+          "default": "90",
+          "min": 0,
+          "max": 360,
+          "step": 1
+        }
+      ],
+      "compose": "{format}\n{from},{to},{angle}",
+      "example": "css\n#165DFF,#ffffff,90",
+      "submitLabel": "生成",
+      "hint": "生成渐变 CSS；角度可选。",
+      "empty": "输入两色与角度，再点击「生成」",
+      "presets": [
+        {
+          "label": "蓝白 90°",
+          "values": {
+            "format": "css",
+            "from": "#165DFF",
+            "to": "#ffffff",
+            "angle": "90"
+          }
+        },
+        {
+          "label": "红黄 45°",
+          "values": {
+            "format": "stops",
+            "from": "#ff0000",
+            "to": "#ffff00",
+            "angle": "45"
+          }
+        },
+        {
+          "label": "黑灰 180°",
+          "values": {
+            "format": "json",
+            "from": "#000000",
+            "to": "#808080",
+            "angle": "180"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "format": "css",
+            "from": "",
+            "to": "",
+            "angle": "90"
+          }
+        }
+      ]
     }
   }
 }
