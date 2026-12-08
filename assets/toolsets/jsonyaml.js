@@ -3367,12 +3367,16 @@ function yamlCheck(s){
   return '✓ YAML 结构有效\n键 '+keys+'｜列表 '+lists+'｜最大深度 '+depth;
 }
 function jxEnv(s){
-  let o;try{o=JSON.parse(s)}catch(e){return 'JSON 解析失败：'+e.message}
+  const raw=String(s);let mode='upper',body=raw;
+  const nl=raw.indexOf('\n');
+  if(nl>0){const m=raw.slice(0,nl).trim().match(/^(upper|keep)$/i);if(m){mode=m[1].toLowerCase();body=raw.slice(nl+1);}}
+  if(!body.trim())return '粘贴 JSON 对象（可嵌套，将扁平化为点号键）';
+  let o;try{o=JSON.parse(body)}catch(e){return 'JSON 解析失败：'+e.message}
   if(!o||typeof o!=='object'||Array.isArray(o))return '需要 JSON 对象（可嵌套，将扁平化为点号键）';
   const flat={};
   const walk=(v,p)=>{if(v&&typeof v==='object'){for(const k of Object.keys(v))walk(v[k],p?p+'_'+k:k)}else flat[p]=v};
   walk(o,'');
-  const key=k=>k.toUpperCase().replace(/[^A-Z0-9_]/g,'_');
+  const key=k=>mode==='keep'?k.replace(/[^A-Za-z0-9_]/g,'_'):k.toUpperCase().replace(/[^A-Z0-9_]/g,'_');
   const lines=Object.keys(flat).map(k=>key(k)+'='+(flat[k]===null?'':String(flat[k])));
   return lines.join('\n')+'\n\n共 '+lines.length+' 个变量';
 }

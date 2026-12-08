@@ -25857,6 +25857,72 @@
           }
         }
       ]
+    },
+    "jsonyaml::toenv": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "mode",
+          "type": "segment",
+          "label": "键名大小写",
+          "default": "upper",
+          "options": [
+            {
+              "value": "upper",
+              "label": "大写"
+            },
+            {
+              "value": "keep",
+              "label": "原样"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "JSON",
+          "default": "{\"app\":{\"name\":\"小凝\",\"port\":3000},\"debug\":true}",
+          "placeholder": "粘贴 JSON 对象（可嵌套，将用下划线扁平化）"
+        }
+      ],
+      "compose": "{mode}\n{value}",
+      "example": "upper\n{\"app\":{\"name\":\"小凝\",\"port\":3000},\"debug\":true}",
+      "submitLabel": "转 .env",
+      "hint": "配置变环境变量；嵌套会用下划线扁平化。",
+      "empty": "粘贴 JSON 对象，再点击「转 .env」",
+      "presets": [
+        {
+          "label": "嵌套",
+          "values": {
+            "mode": "upper",
+            "value": "{\"app\":{\"name\":\"小凝\",\"port\":3000},\"debug\":true}"
+          }
+        },
+        {
+          "label": "原样",
+          "values": {
+            "mode": "keep",
+            "value": "{\"app\":{\"name\":\"小凝\",\"port\":3000},\"debug\":true}"
+          }
+        },
+        {
+          "label": "数组",
+          "values": {
+            "mode": "upper",
+            "value": "{\"list\":[1,2]}"
+          }
+        },
+        {
+          "label": "非对象",
+          "values": {
+            "mode": "upper",
+            "value": "[1,2]"
+          }
+        }
+      ]
     }
   }
 }
