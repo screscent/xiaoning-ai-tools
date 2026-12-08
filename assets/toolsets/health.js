@@ -2719,20 +2719,29 @@ function sleepDebt(s){
     ' 小时以内，避免周末报复性补觉';
 }
 function bacCalc(s){
-  const p=String(s).split(/[\s,，]+/).map(Number);
-  if(p.length<4||p.some(x=>!isFinite(x)))return '格式：体重kg,饮酒量ml,酒精度%,小时数，如 70,500,5,2';
-  const [w,vol,abv,h]=p;
-  if(!(w>0)||!(vol>=0)||!(abv>=0)||!(h>=0))return '参数无效：参数需为非负数';
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const vals=[parts[0],parts[1],parts[2],parts[3]].map(v=>v==null?'':v);
+  if(vals.some(v=>v===''))return '请输入体重、饮酒量、酒精度与经过小时，如 70,500,5,2';
+  const nums=vals.map(Number);
+  if(!nums.every(Number.isFinite))return '请输入数字：体重,饮酒量,酒精度,小时';
+  const [w,vol,abv,h]=nums;
+  if(w<30||w>250)return '请输入体重：30~250 kg';
+  if(vol<0||vol>5000)return '请输入饮酒量：0~5000 ml';
+  if(abv<0||abv>100)return '请输入酒精度：0~100%';
+  if(h<0||h>48)return '请输入已过时间：0~48 小时';
   const pure=vol*(abv/100)*0.789;
-  const r=0.68;
-  const peak=pure/(r*w*1000)*100;
+  const peak=pure/(0.68*w*1000)*100;
   const now=Math.max(0,peak-0.015*h);
-  return '纯酒精 '+pure.toFixed(1)+' g\n峰值 BAC ≈ '+peak.toFixed(3)+'%\n'+h+' 小时后 ≈ '+now.toFixed(3)+'%'+
-    (now>=0.02?'\n⚠ 仍高于 0.02%，请勿驾车':'')+
-    '\n提示：估算值，个体差异大（性别/肝功能/进食），不可作为执法依据';
+  const peakPM=peak*10, nowPM=now*10;
+  const std=Math.round(pure/10);
+  const warn=nowPM>=0.2?'\n⚠ 当前仍高于 0.2‰，请勿驾车':'';
+  return w+' kg ｜ '+vol+' ml × '+abv+'% ｜ 纯酒精 '+pure.toFixed(1)+' g\n'+
+    '峰值 BAC ≈ '+peakPM.toFixed(2)+'‰ ｜ 当前（'+h+' h）≈ '+nowPM.toFixed(2)+'‰\n'+
+    '约 '+std+' 标准杯（10 g/杯）｜ 完全代谢约 '+(pure/10).toFixed(1)+' 小时'+
+    warn+'\n'+
+    '提示：估算值，个体差异大（性别/肝功能/进食），不可作为执法依据';
 }
 
-// ===== JSON / YAML 工具（YAML 子集：映射 / 列表 / 标量 / 行内 []{}）=====
 function yamlScalar(v){
   const t=v.trim();
   if(t==='true')return true;
