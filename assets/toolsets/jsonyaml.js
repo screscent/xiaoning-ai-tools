@@ -3705,22 +3705,39 @@ function yamlDocs(s){
   const raw=String(s);let mode='summary',body=raw;
   const nl=raw.indexOf('\n');
   if(nl>0){const m=raw.slice(0,nl).trim().match(/^(summary|detail)$/i);if(m){mode=m[1].toLowerCase();body=raw.slice(nl+1);}}
-  const t=body;
-  if(!t.trim())return '粘贴 YAML，按 --- 拆分多文档';
-  const docs=t.split(/^---\s*$/m).map(x=>x.trim()).filter(Boolean);
-  if(docs.length<=1)return '未发现多文档分隔（---）\n整份作为 1 个文档，共 '+t.split(/\r?\n/).length+' 行';
-  const out=docs.map((d,i)=>{
-    let name='(未解析)',keys=[];
+  else if(/^(summary|detail)$/i.test(raw.trim()))return '请输入 YAML 内容（多文档用单独一行 --- 分隔）';
+  if(!body.trim())return '请输入 YAML 内容（多文档用单独一行 --- 分隔）';
+  const blank=t=>t.split(/\r?\n/).every(x=>!x.trim()||x.trim().charAt(0)==='#');
+  const lines=body.split(/\r?\n/),docs=[];let cur=[],start=1;
+  lines.forEach((line,i)=>{
+    if(/^[ \t]*---[ \t]*$/.test(line)){
+      const txt=cur.join('\n').trim();
+      if(txt&&!blank(txt))docs.push({txt,start});
+      cur=[];start=i+2;
+    }else cur.push(line);
+  });
+  const last=cur.join('\n').trim();
+  if(last&&!blank(last))docs.push({txt:last,start});
+  if(!docs.length)return '请输入至少一个 YAML 文档（# 注释与空段会被忽略）';
+  const out=[];
+  for(let k=0;k<docs.length;k++){
+    const d=docs[k],label='第 '+(k+1)+' 个文档',bad=yamlPreflight(d.txt);
+    if(bad){
+      if(bad.indexOf('请输入有效 YAML：')===0)return '请输入有效 YAML（'+label+'）：'+bad.slice('请输入有效 YAML：'.length);
+      if(bad.indexOf('格式：')===0)return '格式：'+label+' '+bad.slice(3);
+      if(bad.indexOf('请输入 YAML（')===0)return '请输入 YAML（'+label+'没有有效内容）';
+      return bad;
+    }
+    let name='null',keys=[];
     try{
-      const o=yamlParse(d);
+      const o=yamlParse(d.txt);
       if(Array.isArray(o))name='list '+o.length+' 项';
       else if(o&&typeof o==='object'){keys=Object.keys(o);name=o.name?String(o.name):'object '+keys.length+' 键';}
-      else name=typeof o;
-    }catch(e){}
-    const line='#'+(i+1)+' '+name+'｜'+d.split(/\r?\n/).length+' 行';
-    if(mode==='detail'&&keys.length)return line+'\n    键：'+keys.slice(0,6).join('、')+(keys.length>6?' 等 '+keys.length+' 个':'');
-    return line;
-  });
+      else name=o===null?'null':typeof o;
+    }catch(e){return '请输入有效 YAML（'+label+'）：'+e.message}
+    const ln='#'+(k+1)+' 第 '+d.start+' 行起：'+name+'｜'+d.txt.split(/\r?\n/).length+' 行';
+    out.push(mode==='detail'&&keys.length?ln+'\n    键：'+keys.slice(0,6).join('、')+(keys.length>6?' 等 '+keys.length+' 个':''):ln);
+  }
   return '共 '+docs.length+' 个文档\n'+out.join('\n');
 }
 

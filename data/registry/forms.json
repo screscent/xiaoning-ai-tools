@@ -26674,7 +26674,7 @@
    "compose": "{mode}\n{value}",
    "example": "summary\nname: 一号\nkind: a\n---\nname: 二号\nkind: b",
    "submitLabel": "拆分",
-   "hint": "多文档一次拆清；明细模式看每份顶层键。",
+   "hint": "多文档一次拆清；每份给起始行与类型，明细看顶层键，空段与注释跳过。",
    "empty": "粘贴 YAML，再点击「拆分」",
    "presets": [
     {

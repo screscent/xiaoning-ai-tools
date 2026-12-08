@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="jsonyaml::docs">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">多文档一次拆清；明细模式看每份顶层键。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">多文档一次拆清；每份给起始行与类型，明细看顶层键，空段与注释跳过。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -47,7 +47,7 @@ kind: b。适合批量或脚本化输入。</p>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "docs"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "mode", "type": "segment", "label": "模式", "default": "summary", "options": [{"value": "summary", "label": "摘要"}, {"value": "detail", "label": "明细"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "YAML", "default": "name: 一号\nkind: a\n---\nname: 二号\nkind: b", "placeholder": "粘贴多文档 YAML，用单独一行 --- 分隔"}], "compose": "{mode}\n{value}", "example": "summary\nname: 一号\nkind: a\n---\nname: 二号\nkind: b", "submitLabel": "拆分", "hint": "多文档一次拆清；明细模式看每份顶层键。", "empty": "粘贴 YAML，再点击「拆分」", "presets": [{"label": "默认", "values": {"mode": "summary", "value": "name: 一号\nkind: a\n---\nname: 二号\nkind: b"}}, {"label": "三文档", "values": {"mode": "summary", "value": "name: 一号\nkind: a\n---\nname: 二号\nkind: b\n---\nname: 三号\nkind: c"}}, {"label": "单文档", "values": {"mode": "summary", "value": "a: 1\nb: 2"}}, {"label": "空内容", "values": {"mode": "summary", "value": ""}}], "key": "docs"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "mode", "type": "segment", "label": "模式", "default": "summary", "options": [{"value": "summary", "label": "摘要"}, {"value": "detail", "label": "明细"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "YAML", "default": "name: 一号\nkind: a\n---\nname: 二号\nkind: b", "placeholder": "粘贴多文档 YAML，用单独一行 --- 分隔"}], "compose": "{mode}\n{value}", "example": "summary\nname: 一号\nkind: a\n---\nname: 二号\nkind: b", "submitLabel": "拆分", "hint": "多文档一次拆清；每份给起始行与类型，明细看顶层键，空段与注释跳过。", "empty": "粘贴 YAML，再点击「拆分」", "presets": [{"label": "默认", "values": {"mode": "summary", "value": "name: 一号\nkind: a\n---\nname: 二号\nkind: b"}}, {"label": "三文档", "values": {"mode": "summary", "value": "name: 一号\nkind: a\n---\nname: 二号\nkind: b\n---\nname: 三号\nkind: c"}}, {"label": "单文档", "values": {"mode": "summary", "value": "a: 1\nb: 2"}}, {"label": "空内容", "values": {"mode": "summary", "value": ""}}], "key": "docs"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
