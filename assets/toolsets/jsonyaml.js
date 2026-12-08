@@ -3806,16 +3806,22 @@ function jsonPtr(s){
 }
 function jsonKeysort(s){
   let t=String(s), dir=1;
-  const mm=t.match(/^(asc|desc)\r?\n/);
-  if(mm){if(mm[1]==='desc')dir=-1;t=t.slice(mm[0].length)}
   if(!t.trim())return '请输入 JSON 内容';
-  let o;try{o=JSON.parse(t)}catch(e){return 'JSON 解析失败：'+e.message}
+  const nl=t.indexOf('\n');
+  if(nl>=0){
+    const head=t.slice(0,nl).trim().toLowerCase();
+    if(head==='asc'||head==='desc'){if(head==='desc')dir=-1;t=t.slice(nl+1)}
+    else if(/^[a-z]+$/.test(head))return '格式：首行只能写 asc 或 desc（也可省略）';
+  }else if(/^(asc|desc)$/i.test(t.trim()))return '请输入 JSON 内容';
+  if(!t.trim())return '请输入 JSON 内容';
+  const r=jsonTryParse(t);
+  if(!r.ok)return r.err;
   const sort=v=>{
     if(Array.isArray(v))return v.map(sort);
-    if(v&&typeof v==='object'){const out={};const ks=Object.keys(v).sort();if(dir<0)ks.reverse();ks.forEach(k=>{out[k]=sort(v[k])});return out}
+    if(v&&typeof v==='object'){const out=Object.create(null);const ks=Object.keys(v).sort();if(dir<0)ks.reverse();ks.forEach(k=>{out[k]=sort(v[k])});return out}
     return v;
   };
-  return JSON.stringify(sort(o),null,2);
+  return JSON.stringify(sort(r.val),null,2);
 }
 
 // ===== 开发速查（HTTP / MIME / Cron / Git / 端口）=====

@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="jsonyaml::keysort">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">键名按字母排序；升序、降序可选。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">键名递归按码点升/降序；首行 asc/desc 可省略，特殊键不丢失。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -47,7 +47,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "keysort"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "mode", "type": "segment", "label": "排序方向", "default": "asc", "options": [{"value": "asc", "label": "升序"}, {"value": "desc", "label": "降序"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "JSON 文本", "default": "{\n  \"z\": 1,\n  \"a\": { \"y\": 2, \"b\": 3 },\n  \"m\": [ { \"d\": 4, \"c\": 5 } ]\n}", "placeholder": "粘贴 JSON，键名会递归排序"}], "compose": "{mode}\n{value}", "example": "asc\n{\n  \"z\": 1,\n  \"a\": { \"y\": 2, \"b\": 3 },\n  \"m\": [ { \"d\": 4, \"c\": 5 } ]\n}", "submitLabel": "排序", "hint": "键名按字母排序；升序、降序可选。", "empty": "粘贴 JSON，再点击「排序」", "presets": [{"label": "升序", "values": {"mode": "asc", "value": "{\n  \"z\": 1,\n  \"a\": { \"y\": 2, \"b\": 3 },\n  \"m\": [ { \"d\": 4, \"c\": 5 } ]\n}"}}, {"label": "降序", "values": {"mode": "desc", "value": "{\n  \"z\": 1,\n  \"a\": { \"y\": 2, \"b\": 3 },\n  \"m\": [ { \"d\": 4, \"c\": 5 } ]\n}"}}, {"label": "数组元素", "values": {"mode": "asc", "value": "[\n  { \"b\": 1, \"a\": 2 },\n  { \"d\": 3, \"c\": 4 }\n]"}}, {"label": "空内容", "values": {"mode": "asc", "value": ""}}], "key": "keysort"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "mode", "type": "segment", "label": "排序方向", "default": "asc", "options": [{"value": "asc", "label": "升序"}, {"value": "desc", "label": "降序"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "JSON 文本", "default": "{\n  \"z\": 1,\n  \"a\": { \"y\": 2, \"b\": 3 },\n  \"m\": [ { \"d\": 4, \"c\": 5 } ]\n}", "placeholder": "粘贴 JSON，键名会递归排序"}], "compose": "{mode}\n{value}", "example": "asc\n{\n  \"z\": 1,\n  \"a\": { \"y\": 2, \"b\": 3 },\n  \"m\": [ { \"d\": 4, \"c\": 5 } ]\n}", "submitLabel": "排序", "hint": "键名递归按码点升/降序；首行 asc/desc 可省略，特殊键不丢失。", "empty": "粘贴 JSON，再点击「排序」", "presets": [{"label": "升序", "values": {"mode": "asc", "value": "{\n  \"z\": 1,\n  \"a\": { \"y\": 2, \"b\": 3 },\n  \"m\": [ { \"d\": 4, \"c\": 5 } ]\n}"}}, {"label": "降序", "values": {"mode": "desc", "value": "{\n  \"z\": 1,\n  \"a\": { \"y\": 2, \"b\": 3 },\n  \"m\": [ { \"d\": 4, \"c\": 5 } ]\n}"}}, {"label": "数组元素", "values": {"mode": "asc", "value": "[\n  { \"b\": 1, \"a\": 2 },\n  { \"d\": 3, \"c\": 4 }\n]"}}, {"label": "空内容", "values": {"mode": "asc", "value": ""}}], "key": "keysort"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

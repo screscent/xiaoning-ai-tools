@@ -27303,7 +27303,7 @@
    "compose": "{mode}\n{value}",
    "example": "asc\n{\n  \"z\": 1,\n  \"a\": { \"y\": 2, \"b\": 3 },\n  \"m\": [ { \"d\": 4, \"c\": 5 } ]\n}",
    "submitLabel": "排序",
-   "hint": "键名按字母排序；升序、降序可选。",
+   "hint": "键名递归按码点升/降序；首行 asc/desc 可省略，特殊键不丢失。",
    "empty": "粘贴 JSON，再点击「排序」",
    "presets": [
     {
