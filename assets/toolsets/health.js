@@ -2498,13 +2498,27 @@ function bmiCalc(s){
 }
 
 function bmrCalc(s){
-  const p=s.split(/[\s,，]+/);const sex=(p[0]||'').toLowerCase();
-  const n=p.slice(1).map(Number);
-  if((sex!=='m'&&sex!=='f')||n.length<3||n.some(x=>!isFinite(x)))return '格式：性别(m/f),体重kg,身高cm,年龄，如 m,70,175,30';
-  const [w,h,a]=n;const base=10*w+6.25*h-5*a;
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const sex=(parts[0]||'').toLowerCase();
+  if(sex!=='m'&&sex!=='f')return '请选择性别（男 m / 女 f）';
+  const vals=[parts[1],parts[2],parts[3]].map(v=>v==null?'':v);
+  if(vals.some(v=>v===''))return '请输入体重、身高与年龄，如 m,70,175,30';
+  const nums=vals.map(Number);
+  if(!nums.every(Number.isFinite))return '请输入数字：体重,身高,年龄';
+  const [w,h,a]=nums;
+  if(w<20||w>250)return '请输入体重：20~250 kg';
+  if(h<100||h>250)return '请输入身高：100~250 cm';
+  if(a<10||a>120)return '请输入年龄：10~120 岁';
+  const base=10*w+6.25*h-5*a;
   const bmr=sex==='m'?base+5:base-161;
-  return '基础代谢 BMR '+bmr.toFixed(2)+' kcal/天\n公式 Mifflin-St Jeor（'+ (sex==='m'?'男':'女') +'）\n提示：估算值，个体差异 ±10%'
+  const tdee=bmr*1.55;
+  return (sex==='m'?'男':'女')+' ｜ '+w+' kg ｜ '+h+' cm ｜ '+a+' 岁\n'+
+    '基础代谢 BMR '+Math.round(bmr)+' kcal/天\n'+
+    '活动消耗：久坐 '+Math.round(bmr*1.2)+' ｜ 中度 '+Math.round(tdee)+' ｜ 高强度 '+Math.round(bmr*1.9)+' kcal\n'+
+    '减脂参考 '+Math.round(tdee-500)+' kcal（-500）｜增肌参考 '+Math.round(tdee+300)+' kcal（+300）\n'+
+    '提示：Mifflin-St Jeor 估算，个体差异 ±10%';
 }
+
 function tdeeCalc(s){
   const p=s.split(/[\s,，]+/);const sex=(p[0]||'').toLowerCase();
   const n=p.slice(1).map(Number);
