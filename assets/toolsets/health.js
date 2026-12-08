@@ -2757,19 +2757,25 @@ function paceCalc(s){
 }
 
 function waistRatio(s){
-  const p=String(s).trim().split(/[\s,，]+/).map(Number);
-  if(p.length<2||p.some(x=>isNaN(x)))return '格式：腰围,身高[,臀围]（cm），如 80,175';
-  const w=p[0],h=p[1],hip=p[2];
-  if(!(w>20&&h>80))return '腰围/身高数值需合理（cm）';
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const wRaw=parts[0]||'', hRaw=parts[1]||'';
+  if(wRaw===''||hRaw==='')return '请输入腰围与身高（cm），如 80,175';
+  const w=Number(wRaw), h=Number(hRaw);
+  if(!Number.isFinite(w)||!Number.isFinite(h))return '请输入数字：腰围,身高';
+  if(w<40||w>200)return '请输入腰围：40~200 cm';
+  if(h<100||h>250)return '请输入身高：100~250 cm';
+  const hipRaw=(parts[2]||'').trim();
+  let hip=null;
+  if(hipRaw!==''){hip=Number(hipRaw);if(!Number.isFinite(hip)||hip<40||hip>200)return '请输入臀围：40~200 cm';}
   const whtr=w/h;
   const level=whtr<0.4?'偏低':whtr<0.5?'正常':whtr<0.6?'偏高（风险增加）':'高（风险显著）';
-  let out='腰高比 '+whtr.toFixed(3)+' → '+level+'\n参考：<0.5 为健康目标（WHO 建议）';
-  if(hip&&hip>0){
-    const whr=w/hip;
-    out+='\n腰臀比 '+whr.toFixed(3)+'（男性 ≥0.90、女性 ≥0.85 视为中心性肥胖）';
-  }
-  return out+'\n\n注：仅作筛查参考，不能替代医学诊断';
+  let out='腰 '+w+' cm ｜ 高 '+h+' cm\n'+
+    '腰高比 '+whtr.toFixed(3)+'（'+level+'）\n'+
+    '参考：<0.5 健康目标（WHO）；≥0.5 需关注，≥0.6 风险显著';
+  if(hip) out+='\n腰臀比 '+(w/hip).toFixed(3)+'（男性 ≥0.90 / 女性 ≥0.85 为中心性肥胖）';
+  return out+'\n提示：仅作筛查参考，不能替代医学诊断';
 }
+
 function oneRmCalc(s){
   const p=String(s).trim().split(/[\s,，]+/).map(Number);
   if(p.length<2||p.some(x=>isNaN(x)))return '格式：重量,次数，如 80,5';
