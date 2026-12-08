@@ -27419,7 +27419,7 @@
    "compose": "{paths}\n{json}",
    "example": "user.name,user.age,meta.tags,items.0.name\n{\n  \"user\": { \"name\": \"小凝\", \"age\": 3 },\n  \"meta\": { \"tags\": [\"ai\", \"tool\"] },\n  \"items\": [ { \"name\": \"a\" }, { \"name\": \"b\" } ]\n}",
    "submitLabel": "取值",
-   "hint": "一次查多个字段的值；支持点号与 JSON Pointer。",
+   "hint": "一次查多个字段；点号/Pointer，缺失显示（缺失），坏 JSON 给行列。",
    "empty": "填写路径并粘贴 JSON，再点击「取值」",
    "presets": [
     {
