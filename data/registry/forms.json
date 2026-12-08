@@ -26265,6 +26265,76 @@
           }
         }
       ]
+    },
+    "jsonyaml::unflat": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "sep",
+          "type": "select",
+          "label": "分隔符",
+          "default": "dot",
+          "options": [
+            {
+              "value": "dot",
+              "label": "点号 ."
+            },
+            {
+              "value": "underscore",
+              "label": "下划线 _"
+            },
+            {
+              "value": "slash",
+              "label": "斜杠 /"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "扁平 JSON",
+          "default": "{\"a.b\":1,\"list.0\":1,\"list.1\":2}",
+          "placeholder": "单层键，如 a.b、list.0，数字段会还原成数组"
+        }
+      ],
+      "compose": "{sep}\n{value}",
+      "example": "dot\n{\"a.b\":1,\"list.0\":1,\"list.1\":2}",
+      "submitLabel": "还原",
+      "hint": "点号键还原成嵌套；数字段自动变数组，分隔符可换。",
+      "empty": "粘贴扁平 JSON，再点击「还原」",
+      "presets": [
+        {
+          "label": "默认",
+          "values": {
+            "sep": "dot",
+            "value": "{\"a.b\":1,\"list.0\":1,\"list.1\":2}"
+          }
+        },
+        {
+          "label": "下划线",
+          "values": {
+            "sep": "underscore",
+            "value": "{\"a_b\":1,\"list_0\":1,\"list_1\":2}"
+          }
+        },
+        {
+          "label": "斜杠",
+          "values": {
+            "sep": "slash",
+            "value": "{\"a/b\":1,\"list/0\":1,\"list/1\":2}"
+          }
+        },
+        {
+          "label": "坏 JSON",
+          "values": {
+            "sep": "dot",
+            "value": "{bad}"
+          }
+        }
+      ]
     }
   }
 }

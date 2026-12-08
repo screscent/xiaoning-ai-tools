@@ -3138,12 +3138,19 @@ function jsonFlat(s){
   return JSON.stringify(out,null,2)
 }
 function jsonUnflat(s){
-  let o;try{o=JSON.parse(s)}catch(e){return 'JSON 解析失败：'+e.message}
-  const out={};
+  const raw=String(s);let sep='.',body=raw;
+  const nl=raw.indexOf('\n');
+  if(nl>0){const m=raw.slice(0,nl).trim().match(/^(dot|underscore|slash)$/i);if(m){const d=m[1].toLowerCase();sep=d==='dot'?'.':(d==='underscore'?'_':'/');body=raw.slice(nl+1);}}
+  let o;try{o=JSON.parse(body)}catch(e){return 'JSON 解析失败：'+e.message}
+  const out={},isIdx=k=>/^\d+$/.test(k),at=(c,k)=>Array.isArray(c)&&isIdx(k)?+k:k;
   for(const k of Object.keys(o)){
-    const parts=k.split('.');let cur=out;
-    for(let i=0;i<parts.length-1;i++){if(typeof cur[parts[i]]!=='object'||cur[parts[i]]===null)cur[parts[i]]={};cur=cur[parts[i]]}
-    cur[parts[parts.length-1]]=o[k];
+    const parts=k.split(sep);let cur=out;
+    for(let i=0;i<parts.length;i++){
+      const key=parts[i],last=i===parts.length-1,nextIdx=!last&&isIdx(parts[i+1]),val=cur[at(cur,key)];
+      if(last){cur[at(cur,key)]=o[k]}
+      else if(val!==null&&typeof val==='object'&&(nextIdx?Array.isArray(val):!Array.isArray(val))){cur=val}
+      else{const box=nextIdx?[]:{};cur[at(cur,key)]=box;cur=box}
+    }
   }
   return JSON.stringify(out,null,2)
 }
