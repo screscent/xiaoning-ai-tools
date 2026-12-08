@@ -27237,7 +27237,7 @@
    "compose": "{mode}\n{value}",
    "example": "array\nname: 小凝\nage: 3\n---\nname: 小云\nage: 5",
    "submitLabel": "转换",
-   "hint": "多文档 YAML 一次转成 JSON 数组或 NDJSON；默认数组。",
+   "hint": "多文档 YAML → JSON 数组或 NDJSON；坏文档会给序号与行号。",
    "empty": "粘贴多文档 YAML，再点击「转换」",
    "presets": [
     {

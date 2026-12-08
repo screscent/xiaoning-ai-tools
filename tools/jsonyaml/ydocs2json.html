@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="jsonyaml::ydocs2json">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">多文档 YAML 一次转成 JSON 数组或 NDJSON；默认数组。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">多文档 YAML → JSON 数组或 NDJSON；坏文档会给序号与行号。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -47,7 +47,7 @@ age: 5。适合批量或脚本化输入。</p>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "ydocs2json"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "mode", "type": "select", "label": "输出模式", "default": "array", "options": [{"value": "array", "label": "JSON 数组"}, {"value": "ndjson", "label": "NDJSON（每文档一行）"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "多文档 YAML", "default": "name: 小凝\nage: 3\n---\nname: 小云\nage: 5", "placeholder": "多份 YAML 用 --- 分隔"}], "compose": "{mode}\n{value}", "example": "array\nname: 小凝\nage: 3\n---\nname: 小云\nage: 5", "submitLabel": "转换", "hint": "多文档 YAML 一次转成 JSON 数组或 NDJSON；默认数组。", "empty": "粘贴多文档 YAML，再点击「转换」", "presets": [{"label": "数组", "values": {"mode": "array", "value": "name: 小凝\nage: 3\n---\nname: 小云\nage: 5"}}, {"label": "NDJSON", "values": {"mode": "ndjson", "value": "name: 小凝\nage: 3\n---\nname: 小云\nage: 5"}}, {"label": "单文档", "values": {"mode": "array", "value": "---\nname: 小凝\nage: 3"}}, {"label": "空内容", "values": {"mode": "array", "value": ""}}], "key": "ydocs2json"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "mode", "type": "select", "label": "输出模式", "default": "array", "options": [{"value": "array", "label": "JSON 数组"}, {"value": "ndjson", "label": "NDJSON（每文档一行）"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "多文档 YAML", "default": "name: 小凝\nage: 3\n---\nname: 小云\nage: 5", "placeholder": "多份 YAML 用 --- 分隔"}], "compose": "{mode}\n{value}", "example": "array\nname: 小凝\nage: 3\n---\nname: 小云\nage: 5", "submitLabel": "转换", "hint": "多文档 YAML → JSON 数组或 NDJSON；坏文档会给序号与行号。", "empty": "粘贴多文档 YAML，再点击「转换」", "presets": [{"label": "数组", "values": {"mode": "array", "value": "name: 小凝\nage: 3\n---\nname: 小云\nage: 5"}}, {"label": "NDJSON", "values": {"mode": "ndjson", "value": "name: 小凝\nage: 3\n---\nname: 小云\nage: 5"}}, {"label": "单文档", "values": {"mode": "array", "value": "---\nname: 小凝\nage: 3"}}, {"label": "空内容", "values": {"mode": "array", "value": ""}}], "key": "ydocs2json"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

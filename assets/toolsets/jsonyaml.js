@@ -6728,13 +6728,23 @@ function yamlDocsJson(s){
   let t=String(s), mode='array';
   const mm=t.match(/^(array|ndjson)\r?\n/);
   if(mm){mode=mm[1];t=t.slice(mm[0].length)}
-  let parts=t.split(/\r?\n---\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(parts.length===1&&parts[0].startsWith('---'))parts=[parts[0].slice(3).trim()].filter(Boolean);
-  if(!parts.length)return '请输入 YAML（多文档用 --- 分隔）';
+  if(!t.trim())return '请输入 YAML（多文档用 --- 分隔）';
+  const docs=t.split(/^[ \t]*---[ \t]*\r?$/m).map(x=>x.trim()).filter(Boolean);
+  if(!docs.length)return '请输入 YAML（多文档用 --- 分隔）';
   const arr=[];
-  for(let k=0;k<parts.length;k++){try{arr.push(yamlParse(parts[k]))}catch(e){return '第 '+(k+1)+' 个文档解析失败：'+e.message}}
-  if(mode==='ndjson')return arr.map(x=>JSON.stringify(x)).join('\n')+'\n\n文档 '+arr.length+' 个';
-  return JSON.stringify(arr,null,2)+'\n\n文档 '+arr.length+' 个';
+  for(let k=0;k<docs.length;k++){
+    const label='第 '+(k+1)+' 个文档';
+    const bad=yamlPreflight(docs[k]);
+    if(bad){
+      if(bad.startsWith('请输入有效 YAML：'))return '请输入有效 YAML（'+label+'）：'+bad.slice('请输入有效 YAML：'.length);
+      if(bad.startsWith('格式：'))return '格式：'+label+' '+bad.slice(3);
+      if(bad.startsWith('请输入 YAML（'))return '请输入 YAML（'+label+'没有有效内容）';
+      return bad;
+    }
+    try{arr.push(yamlParse(docs[k]))}catch(e){return '请输入有效 YAML（'+label+'）：'+e.message}
+  }
+  if(mode==='ndjson')return arr.map(x=>JSON.stringify(x)).join('\n');
+  return JSON.stringify(arr,null,2);
 }
 function schemaToTs(s){
   const str=String(s);
