@@ -29578,8 +29578,12 @@
      "id": "format",
      "type": "segment",
      "label": "输出格式",
-     "default": "css",
+     "default": "detail",
      "options": [
+      {
+       "value": "detail",
+       "label": "详情"
+      },
       {
        "value": "css",
        "label": "CSS"
@@ -29612,44 +29616,45 @@
     }
    ],
    "compose": "{format}\n{color},{alpha}",
-   "example": "css\n#ff0000,50",
+   "example": "detail\n#ff0000,50",
    "submitLabel": "转换",
-   "hint": "HEX 转 RGBA；不透明度可选。",
-   "empty": "输入颜色并调不透明度，再点击「转换」",
+   "hint": "选颜色、调不透明度，一次给出 rgba()、原色与 hex8；0% 全透明，100% 不透明。",
+   "empty": "输入颜色并调不透明度，再点击「转换」查看 rgba()",
    "presets": [
     {
-     "label": "红 50%",
+     "label": "纯红 50%",
      "values": {
-      "format": "css",
+      "format": "detail",
       "color": "#ff0000",
       "alpha": "50"
      }
     },
     {
-     "label": "白 0%",
+     "label": "纯白 20%",
      "values": {
-      "format": "css",
+      "format": "detail",
       "color": "#ffffff",
-      "alpha": "0"
+      "alpha": "20"
      }
     },
     {
-     "label": "深蓝 100%",
+     "label": "纯黑 100%",
      "values": {
-      "format": "hex8",
-      "color": "#1A2B3C",
+      "format": "detail",
+      "color": "#000000",
       "alpha": "100"
      }
     },
     {
      "label": "空内容",
      "values": {
-      "format": "css",
+      "format": "detail",
       "color": "",
       "alpha": "50"
      }
     }
-   ]
+   ],
+   "viz": "swatches"
   },
   "color::contrast": {
    "toolset": "color",
