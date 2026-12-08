@@ -26963,7 +26963,7 @@
    "compose": "{mode}\n{value}",
    "example": "encode\n{\"a\":1,\"b\":{\"c\":2}}",
    "submitLabel": "转查询串",
-   "hint": "扁平化后变查询串；可切换不编码。",
+   "hint": "扁平化为 k=v 查询串（可切换不编码）；解析失败会给出行列。",
    "empty": "粘贴 JSON，再点击「转查询串」",
    "presets": [
     {

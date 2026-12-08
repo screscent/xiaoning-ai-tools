@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="jsonyaml::query">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">扁平化后变查询串；可切换不编码。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">扁平化为 k=v 查询串（可切换不编码）；解析失败会给出行列。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -43,7 +43,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "query"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "mode", "type": "segment", "label": "模式", "default": "encode", "options": [{"value": "encode", "label": "编码"}, {"value": "raw", "label": "可读"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "JSON", "default": "{\"a\":1,\"b\":{\"c\":2}}", "placeholder": "粘贴 JSON，扁平化为 k=v 查询串"}], "compose": "{mode}\n{value}", "example": "encode\n{\"a\":1,\"b\":{\"c\":2}}", "submitLabel": "转查询串", "hint": "扁平化后变查询串；可切换不编码。", "empty": "粘贴 JSON，再点击「转查询串」", "presets": [{"label": "默认", "values": {"mode": "encode", "value": "{\"a\":1,\"b\":{\"c\":2}}"}}, {"label": "嵌套", "values": {"mode": "encode", "value": "{\"user\":{\"name\":\"小凝\",\"city\":\"上海\"}}"}}, {"label": "中文空格", "values": {"mode": "raw", "value": "{\"q\":\"hello world\",\"city\":\"上海\"}"}}, {"label": "坏 JSON", "values": {"mode": "encode", "value": "{bad}"}}], "key": "query"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "mode", "type": "segment", "label": "模式", "default": "encode", "options": [{"value": "encode", "label": "编码"}, {"value": "raw", "label": "可读"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "JSON", "default": "{\"a\":1,\"b\":{\"c\":2}}", "placeholder": "粘贴 JSON，扁平化为 k=v 查询串"}], "compose": "{mode}\n{value}", "example": "encode\n{\"a\":1,\"b\":{\"c\":2}}", "submitLabel": "转查询串", "hint": "扁平化为 k=v 查询串（可切换不编码）；解析失败会给出行列。", "empty": "粘贴 JSON，再点击「转查询串」", "presets": [{"label": "默认", "values": {"mode": "encode", "value": "{\"a\":1,\"b\":{\"c\":2}}"}}, {"label": "嵌套", "values": {"mode": "encode", "value": "{\"user\":{\"name\":\"小凝\",\"city\":\"上海\"}}"}}, {"label": "中文空格", "values": {"mode": "raw", "value": "{\"q\":\"hello world\",\"city\":\"上海\"}"}}, {"label": "坏 JSON", "values": {"mode": "encode", "value": "{bad}"}}], "key": "query"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

@@ -3439,19 +3439,22 @@ function jsonQuery(s){
   const raw=String(s);let mode='encode',body=raw;
   const nl=raw.indexOf('\n');
   if(nl>0){const m=raw.slice(0,nl).trim().match(/^(encode|raw)$/i);if(m){mode=m[1].toLowerCase();body=raw.slice(nl+1);}}
-  if(!body.trim())return '粘贴 JSON，转成查询串';
-  let data;try{data=JSON.parse(body)}catch(e){return 'JSON 解析失败：'+e.message}
+  if(!body.trim())return '请输入 JSON 对象（如 {"a":1,"b":2}）';
+  const r=jsonTryParse(body);
+  if(!r.ok)return r.err;
+  const data=r.val;
+  if(data===null||typeof data!=='object'||Array.isArray(data))return '请输入 JSON 对象（不支持数组或标量根）';
   const flat=(v,pre,out)=>{
     if(v&&typeof v==='object'&&!Array.isArray(v)){
       const ks=Object.keys(v);
-      if(!ks.length)out[pre||'(root)']='';
+      if(!ks.length&&pre)out[pre]='';
       for(const k of ks)flat(v[k],pre?pre+'.'+k:k,out);
     }else out[pre||'(root)']=Array.isArray(v)?JSON.stringify(v):v;
     return out;
   };
   const f=flat(data,'',{});
   const keys=Object.keys(f);
-  if(!keys.length)return '(空对象)';
+  if(!keys.length)return '请输入至少一个键的 JSON 对象';
   const enc=v=>mode==='raw'?String(v):encodeURIComponent(v);
   return keys.map(k=>enc(k)+'='+enc(f[k]===null?'':String(f[k]))).join('&');
 }
