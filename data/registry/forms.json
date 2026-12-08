@@ -28232,6 +28232,72 @@
           }
         }
       ]
+    },
+    "codec::morse": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "sep",
+          "type": "select",
+          "label": "单词分隔符",
+          "default": "slash",
+          "options": [
+            {
+              "value": "slash",
+              "label": "/"
+            },
+            {
+              "value": "pipe",
+              "label": "|"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "文本",
+          "default": "SOS",
+          "placeholder": "粘贴字母/数字文本"
+        }
+      ],
+      "compose": "{sep}\n{value}",
+      "example": "slash\nSOS",
+      "submitLabel": "编码",
+      "hint": "文本转摩斯电码；分隔符可选。",
+      "empty": "粘贴文本，再点击「编码」",
+      "presets": [
+        {
+          "label": "SOS",
+          "values": {
+            "sep": "slash",
+            "value": "SOS"
+          }
+        },
+        {
+          "label": "英文短句",
+          "values": {
+            "sep": "slash",
+            "value": "hi there"
+          }
+        },
+        {
+          "label": "数字",
+          "values": {
+            "sep": "slash",
+            "value": "123"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "sep": "slash",
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }

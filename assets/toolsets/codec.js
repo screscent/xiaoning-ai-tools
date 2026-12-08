@@ -48,7 +48,13 @@ function caesar(s){
   return t.replace(/[a-zA-Z]/g,c=>{const b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-b+shift)%26+b)});
 }
 const MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
-function morseE(s){return s.toUpperCase().split('').map(c=>c===' '?'/':(MORSE[c]||'')).filter(Boolean).join(' ')}
+function morseE(s){
+  const str=String(s), m=str.match(/^(slash|pipe)\r?\n/);
+  let sep='/', t=str;
+  if(m){sep=m[1]==='pipe'?'|':'/';t=str.slice(m[0].length)}
+  if(!t.trim())return '请输入要编码的文本';
+  return t.toUpperCase().split('').map(c=>c===' '?sep:(MORSE[c]||'')).filter(Boolean).join(' ');
+}
 function romanE(s){const n=parseInt(s.trim());if(!n||n<1||n>3999)return '(请输入 1~3999)';const m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let x=n,r='';for(const [v,sym] of m){while(x>=v){r+=sym;x-=v}}return r}
 function b64e(s){
   const str=String(s), m=str.match(/^(std|url)\r?\n/);
