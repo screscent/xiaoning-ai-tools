@@ -26733,7 +26733,7 @@
    "compose": "{schema}\n---\n{value}",
    "example": "{\"type\":\"object\",\"required\":[\"name\"],\"properties\":{\"name\":{\"type\":\"string\"},\"age\":{\"type\":\"integer\"}}}\n---\n{\"name\":\"小凝\",\"age\":3}",
    "submitLabel": "校验",
-   "hint": "Schema 与数据分区校验；分隔行自动补上。",
+   "hint": "Schema 与数据分区校验；分隔行自动补上，支持 type/required/enum/items。",
    "empty": "填 Schema 和 JSON，再点击「校验」",
    "presets": [
     {

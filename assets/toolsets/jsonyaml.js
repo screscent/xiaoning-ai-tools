@@ -3743,11 +3743,44 @@ function yamlDocs(s){
 
 // ===== JSON/YAML 补充（Schema 校验 / properties / 结构统计）=====
 function jsonSchemaCheck(s){
-  const parts=String(s).split(/\n---\n/);
-  if(parts.length<2)return '写法：JSON Schema + 单独一行 --- + 待校验 JSON';
-  let sch,data;
-  try{sch=JSON.parse(parts[0])}catch(e){return 'Schema 解析失败：'+e.message}
-  try{data=JSON.parse(parts.slice(1).join('\n---\n'))}catch(e){return '数据解析失败：'+e.message}
+  if(!String(s).trim())return '请输入 JSON Schema（支持 type/required/enum/items 子集）';
+  const parts=String(s).split(/^[ \t]*---[ \t]*\r?$/m);
+  if(parts.length<2)return '格式：需要两段 JSON，Schema 与数据之间用单独一行 --- 分隔';
+  if(!parts[0].trim())return '请输入 JSON Schema（支持 type/required/enum/items 子集）';
+  const dataText=parts.slice(1).join('\n---\n');
+  if(!dataText.trim())return '请输入待校验的 JSON';
+  const rs=jsonTryParse(parts[0]);
+  if(!rs.ok)return rs.err.replace(/^请输入有效 JSON：/,'请输入有效 JSON（Schema 部分）：');
+  const rd=jsonTryParse(dataText);
+  if(!rd.ok)return rd.err.replace(/^请输入有效 JSON：/,'请输入有效 JSON（数据部分）：');
+  const sch=rs.val,data=rd.val;
+  const ALLOWED=['object','array','string','number','integer','boolean','null'];
+  const badSchema=node=>{
+    if(!node||typeof node!=='object'||Array.isArray(node))return '格式：Schema 节点需为对象（不支持布尔 Schema）';
+    if(node.type!=null){
+      if(Array.isArray(node.type))return '格式：Schema 的 type 仅支持单个字符串';
+      if(ALLOWED.indexOf(node.type)<0)return '格式：Schema 的 type 不支持「'+node.type+'」（支持 '+ALLOWED.join('/')+'）';
+    }
+    if(node.required!=null&&!Array.isArray(node.required))return '格式：Schema 的 required 需为字符串数组';
+    if(node.enum!=null&&!Array.isArray(node.enum))return '格式：Schema 的 enum 需为数组';
+    if(node.properties!=null&&(typeof node.properties!=='object'||Array.isArray(node.properties)))return '格式：Schema 的 properties 需为对象';
+    if(node.properties)for(const k of Object.keys(node.properties)){const r=badSchema(node.properties[k]);if(r)return r}
+    if(node.items!=null){const r=badSchema(node.items);if(r)return r}
+    return null;
+  };
+  const bad=badSchema(sch);
+  if(bad)return bad;
+  const eq=(a,b)=>{
+    if(a===b)return true;
+    if(typeof a!==typeof b)return false;
+    if(a&&b&&typeof a==='object'){
+      if(Array.isArray(a)!==Array.isArray(b))return false;
+      const ka=Object.keys(a),kb=Object.keys(b);
+      if(ka.length!==kb.length)return false;
+      return ka.every(k=>Object.prototype.hasOwnProperty.call(b,k)&&eq(a[k],b[k]));
+    }
+    return false;
+  };
   const errs=[];
   const tv=v=>v===null?'null':Array.isArray(v)?'array':Number.isInteger(v)?'integer':typeof v;
   const walk=(node,v,p)=>{
@@ -3757,11 +3790,11 @@ function jsonSchemaCheck(s){
       const ok=node.type==='number'?['number','integer'].includes(t):node.type===t;
       if(!ok)errs.push(p+' 类型应为 '+node.type+'，实际 '+t);
     }
-    if(node.enum&&!node.enum.some(x=>JSON.stringify(x)===JSON.stringify(v)))errs.push(p+' 不在 enum 内');
+    if(node.enum&&!node.enum.some(x=>eq(x,v)))errs.push(p+' 不在 enum 内');
     if(node.required&&v&&typeof v==='object'&&!Array.isArray(v)){
       node.required.forEach(k=>{if(!(k in v))errs.push(p+' 缺少必填字段 '+k)});
     }
-    if(node.properties&&v&&typeof v==='object'){
+    if(node.properties&&v&&typeof v==='object'&&!Array.isArray(v)){
       Object.keys(node.properties).forEach(k=>{if(k in v)walk(node.properties[k],v[k],p?p+'.'+k:k)});
     }
     if(node.items&&Array.isArray(v)&&v.length)v.forEach((x,i)=>walk(node.items,x,p+'['+i+']'));
