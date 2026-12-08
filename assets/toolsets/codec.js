@@ -74,7 +74,7 @@ function b64d(s){
 }
 // ===== R1620 编码扩充：Base32 / Unicode 转义 / Quoted-Printable / Base58 / Adler-32 / UTF-8 字节表 =====
 const B32='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
-function base32e(s){const b=[...new TextEncoder().encode(s)];let bits=0,v=0,out='';for(const x of b){v=(v<<8)|x;bits+=8;while(bits>=5){out+=B32[(v>>>(bits-5))&31];bits-=5}}if(bits>0)out+=B32[(v<<(5-bits))&31];while(out.length%8)out+='=';return out}
+function base32e(s){const str=String(s),m=str.match(/^(pad|nopad|group8)\r?\n/);let mode='pad',t=str;if(m){mode=m[1];t=str.slice(m[0].length)}if(!t.trim())return '请输入要编码的文本';const b=[...new TextEncoder().encode(t)];let bits=0,v=0,out='';for(const x of b){v=(v<<8)|x;bits+=8;while(bits>=5){out+=B32[(v>>>(bits-5))&31];bits-=5}}if(bits>0)out+=B32[(v<<(5-bits))&31];while(out.length%8)out+='=';if(mode==='nopad')return out.replace(/=+$/,'');if(mode==='group8')return out.match(/.{1,8}/g).join(' ');return out}
 function base32d(s){const t=String(s).replace(/=+$/,'').replace(/\s+/g,'').toUpperCase();let bits=0,v=0,out=[];for(const c of t){const i=B32.indexOf(c);if(i<0)return '含非法 Base32 字符：'+c;v=((v<<5)|i)>>>0;bits+=5;if(bits>=8){out.push((v>>>(bits-8))&255);bits-=8}}try{return new TextDecoder().decode(new Uint8Array(out))}catch(e){return 'Base32 解码失败'}}
 function uniEscape(s){return [...String(s)].map(c=>{const cp=c.codePointAt(0);return cp>0xffff?'\\u{'+cp.toString(16).toUpperCase()+'}':'\\u'+cp.toString(16).toUpperCase().padStart(4,'0')}).join('')}
 function uniUnescape(s){return String(s).replace(/\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})/g,(m,a,b)=>String.fromCodePoint(parseInt(a||b,16)))}

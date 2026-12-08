@@ -28344,6 +28344,76 @@
           }
         }
       ]
+    },
+    "codec::base32e": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "variant",
+          "type": "segment",
+          "label": "输出变体",
+          "default": "pad",
+          "options": [
+            {
+              "value": "pad",
+              "label": "标准"
+            },
+            {
+              "value": "nopad",
+              "label": "无填充"
+            },
+            {
+              "value": "group8",
+              "label": "8 字符分组"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "文本",
+          "default": "小凝 AI",
+          "placeholder": "粘贴要编码的文本（UTF-8）"
+        }
+      ],
+      "compose": "{variant}\n{value}",
+      "example": "pad\n小凝 AI",
+      "submitLabel": "编码",
+      "hint": "文本转 Base32；输出变体可选。",
+      "empty": "粘贴文本，再点击「编码」",
+      "presets": [
+        {
+          "label": "中文短句",
+          "values": {
+            "variant": "pad",
+            "value": "小凝 AI"
+          }
+        },
+        {
+          "label": "Hello",
+          "values": {
+            "variant": "pad",
+            "value": "Hello"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "variant": "pad",
+            "value": ""
+          }
+        },
+        {
+          "label": "长文本",
+          "values": {
+            "variant": "pad",
+            "value": "The quick brown fox jumps over the lazy dog 0123456789"
+          }
+        }
+      ]
     }
   }
 }
