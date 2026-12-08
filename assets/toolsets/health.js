@@ -2798,15 +2798,23 @@ function oneRmCalc(s){
 }
 const MET_TABLE={走路:3.5,快走:4.3,慢跑:7,跑步:9.8,骑行:7.5,游泳:8,跳绳:12.3,瑜伽:2.5,力量训练:5,羽毛球:5.5,篮球:8,爬楼:8.8};
 function burnCalc(s){
-  const m=String(s).trim().match(/^([^\s,，]+)\s*[,，]\s*([\d.]+)\s*[,，]\s*([\d.]+)$/);
-  if(!m)return '格式：跑步,70,30（项目,体重kg,分钟）\n可选：'+Object.keys(MET_TABLE).join('/');
-  const act=m[1],kg=+m[2],min=+m[3];
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const act=parts[0]||'', kgRaw=parts[1]||'', minRaw=parts[2]||'';
+  const keys=Object.keys(MET_TABLE).join('/');
+  if(act===''||kgRaw===''||minRaw==='')return '请输入项目、体重与时长（如 跑步,70,30）\n可选：'+keys;
+  const kg=Number(kgRaw), min=Number(minRaw);
+  if(!Number.isFinite(kg)||!Number.isFinite(min))return '请输入数字：体重,时长';
   const met=MET_TABLE[act];
-  if(!met)return '未收录项目：'+act+'\n可选：'+Object.keys(MET_TABLE).join('/');
-  if(!(kg>20&&kg<300&&min>0&&min<600))return '参数无效：体重 20~300 kg，时长 1~600 分钟';
+  if(!met)return '请输入有效项目：'+act+'\n可选：'+keys;
+  if(kg<21||kg>299)return '请输入体重：21~299 kg';
+  if(min<1||min>599)return '请输入时长：1~599 分钟';
   const kcal=met*3.5*kg/200*min;
-  return act+'（MET '+met+'）'+kg+' kg × '+min+' 分钟\n消耗约 '+Math.round(kcal)+' kcal'+
-    '\n≈ 米饭 '+(kcal/232).toFixed(1)+' 碗（1 碗 232 kcal）\n\n注：MET 估算，实际因强度与体型而异';
+  const level=met<3?'低强度':met<6?'中等强度':'高强度';
+  return act+' · '+kg+' kg × '+min+' 分钟（MET '+met+'）\n'+
+    '消耗约 '+Math.round(kcal)+' kcal\n'+
+    '≈ 米饭 '+(kcal/232).toFixed(1)+' 碗 ｜ ≈ 香蕉 '+(kcal/90).toFixed(1)+' 根\n'+
+    '强度参考：MET '+met+' 属'+level+'\n'+
+    '提示：MET 估算，实际因强度与体型而异';
 }
 
 // ===== 健康再补充（多日血压 / 睡眠债 / 酒精代谢）=====
