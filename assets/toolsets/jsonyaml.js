@@ -6552,12 +6552,16 @@ function jsonPatchApply(s){
   return JSON.stringify(doc,null,2)+'\n\n应用 '+n+' 个操作';
 }
 function jsonToTable(s){
-  let o;try{o=JSON.parse(String(s))}catch(e){return 'JSON 解析失败：'+e.message}
+  const raw=String(s);let align='left',body=raw;
+  const nl=raw.indexOf('\n');
+  if(nl>0){const m=raw.slice(0,nl).trim().match(/^(left|center)$/i);if(m){align=m[1].toLowerCase();body=raw.slice(nl+1);}}
+  let o;try{o=JSON.parse(body)}catch(e){return 'JSON 解析失败：'+e.message}
   if(!Array.isArray(o)||!o.length)return '需要一个非空 JSON 数组';
   if(!o.every(x=>x&&typeof x==='object'&&!Array.isArray(x)))return '数组元素需为对象';
   const cols=[];for(const r of o)for(const k of Object.keys(r))if(!cols.includes(k))cols.push(k);
   const cell=v=>v===undefined||v===null?'':(typeof v==='object'?JSON.stringify(v):String(v)).replace(/\|/g,'\\|');
-  return '| '+cols.join(' | ')+' |\n| '+cols.map(()=>'---').join(' | ')+' |\n'+o.map(r=>'| '+cols.map(k=>cell(r[k])).join(' | ')+' |').join('\n');
+  const sep=align==='center'?':---:':'---';
+  return '| '+cols.join(' | ')+' |\n| '+cols.map(()=>sep).join(' | ')+' |\n'+o.map(r=>'| '+cols.map(k=>cell(r[k])).join(' | ')+' |').join('\n');
 }
 function jsonPtrSet(s){
   const i=String(s).indexOf('\n');if(i<0)return '首行写 set,/路径,值 或 remove,/路径，其后 JSON';

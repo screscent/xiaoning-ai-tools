@@ -9,19 +9,45 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/json/index.html">JSON 与数据</a> / <a href="../../tools/jsonyaml/index.html">JSON 与 YAML</a> / JSON 数组转表格</div>
-<h1>JSON 数组转表格</h1><p class="lead">对象数组 → Markdown 表格（表头并集）</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">JSON 与数据 · JSON 与 YAML</div>
+  <h1>JSON 数组转表格</h1>
+  <p class="lead">对象数组 → Markdown 表格（表头并集）</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="jsonyaml::json2table">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">粘贴 JSON 出表格；列取并集，竖线自动转义。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">转表格</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴对象数组，再点击「转表格」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/jsonyaml/y2j.html">YAML 转 JSON</a><a class="chip" href="../../tools/jsonyaml/j2y.html">JSON 转 YAML</a><a class="chip" href="../../tools/jsonyaml/fmt.html">YAML 格式化</a><a class="chip" href="../../tools/jsonyaml/flat.html">JSON 扁平化</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：left
+[{&quot;name&quot;:&quot;小凝&quot;,&quot;age&quot;:3},{&quot;name&quot;:&quot;阿寂&quot;,&quot;age&quot;:5}]。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "json2table"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "align", "type": "segment", "label": "对齐", "default": "left", "options": [{"value": "left", "label": "左对齐"}, {"value": "center", "label": "居中"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "JSON 数组", "default": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"阿寂\",\"age\":5}]", "placeholder": "对象数组，如 [{\"name\":\"小凝\"}]"}], "compose": "{align}\n{value}", "example": "left\n[{\"name\":\"小凝\",\"age\":3},{\"name\":\"阿寂\",\"age\":5}]", "submitLabel": "转表格", "hint": "粘贴 JSON 出表格；列取并集，竖线自动转义。", "empty": "粘贴对象数组，再点击「转表格」", "presets": [{"label": "两行", "values": {"align": "left", "value": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"阿寂\",\"age\":5}]"}}, {"label": "缺列", "values": {"align": "left", "value": "[{\"name\":\"小凝\"},{\"name\":\"阿寂\",\"age\":5,\"city\":\"北京\"}]"}}, {"label": "居中", "values": {"align": "center", "value": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"阿寂\",\"age\":5}]"}}, {"label": "非数组", "values": {"align": "left", "value": "{}"}}], "key": "json2table"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

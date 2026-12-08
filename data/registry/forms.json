@@ -26063,6 +26063,72 @@
           }
         }
       ]
+    },
+    "jsonyaml::json2table": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "align",
+          "type": "segment",
+          "label": "对齐",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "左对齐"
+            },
+            {
+              "value": "center",
+              "label": "居中"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "JSON 数组",
+          "default": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"阿寂\",\"age\":5}]",
+          "placeholder": "对象数组，如 [{\"name\":\"小凝\"}]"
+        }
+      ],
+      "compose": "{align}\n{value}",
+      "example": "left\n[{\"name\":\"小凝\",\"age\":3},{\"name\":\"阿寂\",\"age\":5}]",
+      "submitLabel": "转表格",
+      "hint": "粘贴 JSON 出表格；列取并集，竖线自动转义。",
+      "empty": "粘贴对象数组，再点击「转表格」",
+      "presets": [
+        {
+          "label": "两行",
+          "values": {
+            "align": "left",
+            "value": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"阿寂\",\"age\":5}]"
+          }
+        },
+        {
+          "label": "缺列",
+          "values": {
+            "align": "left",
+            "value": "[{\"name\":\"小凝\"},{\"name\":\"阿寂\",\"age\":5,\"city\":\"北京\"}]"
+          }
+        },
+        {
+          "label": "居中",
+          "values": {
+            "align": "center",
+            "value": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"阿寂\",\"age\":5}]"
+          }
+        },
+        {
+          "label": "非数组",
+          "values": {
+            "align": "left",
+            "value": "{}"
+          }
+        }
+      ]
     }
   }
 }
