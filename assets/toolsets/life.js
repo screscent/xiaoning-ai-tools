@@ -4420,13 +4420,19 @@ function petAge(s){
 }
 function acSize(s){
   const m=String(s).trim().match(/^([\d.]+)(?:\s*[,，]\s*([\d.]+))?$/);
-  if(!m)return '格式：20（房间面积 ㎡）或 20,2.8（面积,层高 m）';
+  if(!m)return '请输入房间面积（㎡），可选层高，如 20 或 20,2.8';
   const area=+m[1],h=+(m[2]||2.8);
-  if(!(area>=5&&area<=200))return '参数无效：面积范围 5~200 ㎡';
-  if(!(h>=1.8&&h<=6))return '参数无效：层高范围 1.8~6 m';
+  if(!(area>=5&&area<=200))return '请输入有效面积：5~200 ㎡';
+  if(!(h>=1.8&&h<=6))return '请输入有效层高：1.8~6 m';
   const base=area*150*(h>3?1.15:1);
-  return '面积 '+area+' ㎡｜层高 '+h+' m\n冷负荷估算 '+Math.round(base)+' W\n约合 '+(base/2500).toFixed(2)+
-    ' 匹（1 匹≈2500W）\nBTU/h '+Math.round(base*3.412)+'\n建议：西晒/顶楼再加 10~20%';
+  const stds=[[1,2500],[1.5,3500],[2,5000],[2.5,6000],[3,7200]];
+  const pick=stds.find(x=>x[1]>=base)||stds[stds.length-1];
+  return '面积 '+area+' ㎡ ｜ 层高 '+h+' m\n'+
+    '冷负荷估算 '+Math.round(base)+' W（150 W/㎡'+(h>3?'，层高>3 加 15%':'')+'）\n'+
+    '约合 '+(base/2500).toFixed(2)+' 匹（1 匹≈2500W）\n'+
+    '建议选购 '+pick[0]+' 匹（'+pick[1]+'W 级）\n'+
+    'BTU/h '+Math.round(base*3.412)+'\n'+
+    '提示：西晒/顶楼再加 10~20%';
 }
 function sugar(s){
   const m=String(s).trim().match(/^([\d.]+)\s*(?:[,，]\s*([\d.]+))?$/);
