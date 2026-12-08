@@ -4266,13 +4266,17 @@ function utf8Check(s){
 // ===== 生活计算（食材换算 / 烤箱温度 / 家务排期 / 容量 / 消毒配比）=====
 const DENSITY={面粉:120,白砂糖:200,大米:180,水:240,牛奶:245,食用油:224,蜂蜜:340,盐:288,可可粉:85,燕麦:90};
 function ingredient(s){
-  const m=s.trim().match(/^([^,，]+)[,，]\s*([\d.]+)\s*(g|克|ml|毫升|杯|cup)?$/i);
-  if(!m)return '格式：面粉,2（杯）或 面粉,240g；支持 面粉/糖/米/水/牛奶/油/蜂蜜/盐/可可粉/燕麦';
+  const m=String(s).trim().match(/^([^,，]*)[,，]\s*(-?[\d.]+)\s*(g|克|ml|毫升|杯|cup)?$/i);
+  if(!m||!m[1].trim())return '请输入食材与数量（例如 面粉,2 杯）';
   const name=m[1].trim(),n=Number(m[2]),unit=(m[3]||'杯').toLowerCase();
   const d=DENSITY[name];if(!d)return '未收录食材：'+name+'（可用：'+Object.keys(DENSITY).join('/')+'）';
-  if(unit==='g'||unit==='克')return name+' '+n+' g ≈ '+(n/d).toFixed(2)+' 杯（按 1 杯 '+d+' g）';
-  if(unit==='ml'||unit==='毫升')return name+' '+n+' ml ≈ '+(n/d).toFixed(2)+' 杯（按 1 杯 '+d+' g）';
-  return name+' '+n+' 杯 ≈ '+(n*d).toFixed(0)+' g（按 1 杯 '+d+' g）';
+  if(!(n>0))return '参数无效：数量需大于 0';
+  const f1=x=>String(Math.round(x*10)/10),f2=x=>String(Math.round(x*100)/100);
+  let cups,grams,mls;
+  if(unit==='g'||unit==='克'){grams=n;cups=n/d;mls=cups*240}
+  else if(unit==='ml'||unit==='毫升'){mls=n;cups=n/240;grams=cups*d}
+  else{cups=n;grams=cups*d;mls=cups*240}
+  return `约 ${f1(grams)} g\n${f2(cups)} 杯 ｜ ${f1(mls)} 毫升\n份量 ${f2(cups)} 杯（1 杯 = ${d} g / 240 ml）`;
 }
 function ovenTemp(s){
   const t=s.trim().toUpperCase();

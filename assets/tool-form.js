@@ -37,6 +37,13 @@
       vizBox.id = "vizSwatches";
       preview.parentNode.insertBefore(vizBox, preview.nextSibling);
     }
+    if (cfg.viz === "meter" && preview && preview.parentNode) {
+      var mBox = document.createElement("div");
+      mBox.className = "cf-meter-box";
+      mBox.id = "vizMeter";
+      mBox.innerHTML = '<div class="cf-meter"><span class="cf-meter-fill"></span></div><span class="cf-meter-label"></span>';
+      preview.parentNode.insertBefore(mBox, preview.nextSibling);
+    }
     var gen = window.TOOLSET_GEN || {};
     var inputs = {};
     var syncers = {};
@@ -65,10 +72,35 @@
         return '<span class="cf-swatch" title="' + c + '" style="background:' + c + '"></span>';
       }).join("");
     }
+    function renderMeter(text) {
+      if (cfg.viz !== "meter") return;
+      var box = $("vizMeter");
+      if (!box) return;
+      var fill = box.querySelector(".cf-meter-fill");
+      var lab = box.querySelector(".cf-meter-label");
+      var max = (cfg.meter && cfg.meter.max) || 4;
+      var m = String(text).match(/份量\s*([\d.]+)\s*杯/);
+      if (m) {
+        var v = Number(m[1]);
+        var pct = Math.max(0, Math.min(100, (v / max) * 100));
+        fill.style.width = pct.toFixed(1) + "%";
+        lab.textContent = "份量 " + v + " 杯 / 基准 " + max + " 杯";
+        box.classList.add("is-on");
+        box.setAttribute("role", "meter");
+        box.setAttribute("aria-valuenow", String(v));
+        box.setAttribute("aria-valuemin", "0");
+        box.setAttribute("aria-valuemax", String(max));
+      } else {
+        fill.style.width = "0%";
+        lab.textContent = "";
+        box.classList.remove("is-on");
+      }
+    }
     function updatePreview() {
       var v = compose(cfg.compose, values(), cfg.composeMode === "raw");
       if (preview) preview.textContent = v || "…";
       renderSwatches(v);
+      renderMeter(v);
       var raw = $("in");
       if (raw && !raw.dataset.userEdited) raw.value = v;
     }
@@ -118,6 +150,7 @@
         (rest ? '<p class="result-details">' + esc(rest).replace(/\n/g, "<br>") + "</p>" : "");
       card.dataset.raw = raw;
       renderSwatches(raw);
+      renderMeter(raw);
       if (state) state.textContent = "已完成";
       var out = $("out"); if (out) out.textContent = raw;
     }
