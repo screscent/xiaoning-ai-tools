@@ -31859,6 +31859,50 @@
      }
     }
    ]
+  },
+  "devref::k8s": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "资源",
+     "default": "Pod",
+     "placeholder": "如 Pod / Deployment / Service / Ingress"
+    }
+   ],
+   "compose": "{query}",
+   "example": "Pod",
+   "submitLabel": "查询",
+   "hint": "资源名大小写无关；输出分类、可直接 kubectl apply 的 YAML 与注意点。",
+   "empty": "输入关键词（如 Pod / Deployment / Service），点击「查询」查看 YAML",
+   "presets": [
+    {
+     "label": "Pod",
+     "values": {
+      "query": "Pod"
+     }
+    },
+    {
+     "label": "Deployment",
+     "values": {
+      "query": "Deployment"
+     }
+    },
+    {
+     "label": "Service",
+     "values": {
+      "query": "Service"
+     }
+    },
+    {
+     "label": "未命中",
+     "values": {
+      "query": "xyz"
+     }
+    }
+   ]
   }
  }
 }

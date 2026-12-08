@@ -6517,20 +6517,59 @@ function dockerfileRef(s){
   }
   return '失败：未找到「'+raw+'」，可试 FROM / RUN / COPY / 多阶段';
 }
-const K8S_REF={
- pod:{n:'Pod（最小调度单元）',a:['容器组'],t:'apiVersion: v1\nkind: Pod\nmetadata: {name: demo}\nspec:\n  containers:\n  - name: app\n    image: nginx:alpine\n    ports: [{containerPort: 80}]'},
- deployment:{n:'Deployment（无状态部署）',a:['部署'],t:'apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: web}\nspec:\n  replicas: 2\n  selector: {matchLabels: {app: web}}\n  template:\n    metadata: {labels: {app: web}}\n    spec:\n      containers:\n      - name: web\n        image: nginx:alpine'},
- service:{n:'Service（服务发现）',a:['服务'],t:'apiVersion: v1\nkind: Service\nmetadata: {name: web}\nspec:\n  selector: {app: web}\n  ports: [{port: 80, targetPort: 80}]\n  type: ClusterIP'},
- ingress:{n:'Ingress（七层入口）',a:['入口'],t:'apiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata: {name: web}\nspec:\n  rules:\n  - host: example.com\n    http:\n      paths:\n      - path: /\n        pathType: Prefix\n        backend: {service: {name: web, port: {number: 80}}}'},
- configmap:{n:'ConfigMap（配置）',a:['配置'],t:'apiVersion: v1\nkind: ConfigMap\nmetadata: {name: app-config}\ndata:\n  LOG_LEVEL: info'},
- secret:{n:'Secret（密钥）',a:['密钥'],t:'apiVersion: v1\nkind: Secret\nmetadata: {name: app-secret}\ntype: Opaque\ndata:\n  password: cGFzcw==   # base64\n说明：生产建议用外部密钥管理并开启加密。'},
- hpa:{n:'HPA（自动扩缩容）',a:['扩缩容'],t:'apiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata: {name: web}\nspec:\n  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: web}\n  minReplicas: 2\n  maxReplicas: 10\n  metrics:\n  - type: Resource\n    resource: {name: cpu, target: {type: Utilization, averageUtilization: 60}}'},
- statefulset:{n:'StatefulSet（有状态）',a:['有状态'],t:'apiVersion: apps/v1\nkind: StatefulSet\nmetadata: {name: db}\nspec:\n  serviceName: db\n  replicas: 3\n  selector: {matchLabels: {app: db}}\n  template:\n    metadata: {labels: {app: db}}\n    spec:\n      containers:\n      - name: db\n        image: postgres:16'},
- job:{n:'Job（一次性任务）',a:['任务'],t:'apiVersion: batch/v1\nkind: Job\nmetadata: {name: migrate}\nspec:\n  template:\n    spec:\n      restartPolicy: Never\n      containers:\n      - name: migrate\n        image: app:1.0'},
- cronjob:{n:'CronJob（定时任务）',a:['定时'],t:'apiVersion: batch/v1\nkind: CronJob\nmetadata: {name: backup}\nspec:\n  schedule: "0 2 * * *"\n  jobTemplate:\n    spec:\n      template:\n        spec:\n          restartPolicy: Never\n          containers:\n          - name: backup\n            image: app:1.0'},
- pvc:{n:'PVC（存储声明）',a:['存储'],t:'apiVersion: v1\nkind: PersistentVolumeClaim\nmetadata: {name: data}\nspec:\n  accessModes: [ReadWriteOnce]\n  resources: {requests: {storage: 10Gi}}'}
-};
-function k8sRef(s){return xnRef(K8S_REF,s,'K8s 资源速查')}
+const K8S_REF=[
+ ['pod','Pod（最小调度单元）','apiVersion: v1\nkind: Pod\nmetadata: {name: demo}\nspec:\n  containers:\n  - name: app\n    image: nginx:alpine\n    ports: [{containerPort: 80}]','最小调度单元，含一个或多个容器','工作负载','kubectl apply -f pod.yaml',['容器组']],
+ ['deployment','Deployment（无状态部署）','apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: web}\nspec:\n  replicas: 2\n  selector: {matchLabels: {app: web}}\n  template:\n    metadata: {labels: {app: web}}\n    spec:\n      containers:\n      - name: web\n        image: nginx:alpine','无状态应用副本与滚动更新','工作负载','用 kubectl rollout status 观察进度',['部署']],
+ ['statefulset','StatefulSet（有状态）','apiVersion: apps/v1\nkind: StatefulSet\nmetadata: {name: db}\nspec:\n  serviceName: db\n  replicas: 3\n  selector: {matchLabels: {app: db}}\n  template:\n    metadata: {labels: {app: db}}\n    spec:\n      containers:\n      - name: db\n        image: postgres:16','有状态应用，稳定网络标识','工作负载','需配合 headless Service',['有状态']],
+ ['daemonset','DaemonSet（每节点一个）','apiVersion: apps/v1\nkind: DaemonSet\nmetadata: {name: agent}\nspec:\n  selector: {matchLabels: {app: agent}}\n  template:\n    metadata: {labels: {app: agent}}\n    spec:\n      containers:\n      - name: agent\n        image: app:1.0','每个节点运行一个 Pod','工作负载','适合日志/监控代理',['守护']],
+ ['job','Job（一次性任务）','apiVersion: batch/v1\nkind: Job\nmetadata: {name: migrate}\nspec:\n  template:\n    spec:\n      restartPolicy: Never\n      containers:\n      - name: migrate\n        image: app:1.0','一次性任务','工作负载','restartPolicy 用 Never/OnFailure',['任务']],
+ ['cronjob','CronJob（定时任务）','apiVersion: batch/v1\nkind: CronJob\nmetadata: {name: backup}\nspec:\n  schedule: "0 2 * * *"\n  jobTemplate:\n    spec:\n      template:\n        spec:\n          restartPolicy: Never\n          containers:\n          - name: backup\n            image: app:1.0','定时任务','工作负载','schedule 为 5 段 cron',['定时']],
+ ['service','Service（服务发现）','apiVersion: v1\nkind: Service\nmetadata: {name: web}\nspec:\n  selector: {app: web}\n  ports: [{port: 80, targetPort: 80}]\n  type: ClusterIP','稳定 ClusterIP 与服务发现','网络','selector 要与 Pod 标签一致',['服务']],
+ ['ingress','Ingress（七层入口）','apiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata: {name: web}\nspec:\n  rules:\n  - host: example.com\n    http:\n      paths:\n      - path: /\n        pathType: Prefix\n        backend: {service: {name: web, port: {number: 80}}}','七层 HTTP 入口','网络','需先装 Ingress Controller',['入口']],
+ ['configmap','ConfigMap（配置）','apiVersion: v1\nkind: ConfigMap\nmetadata: {name: app-config}\ndata:\n  LOG_LEVEL: info','非敏感配置','配置','改配置后需重启或滚动',['配置']],
+ ['secret','Secret（密钥）','apiVersion: v1\nkind: Secret\nmetadata: {name: app-secret}\ntype: Opaque\ndata:\n  password: cGFzcw==   # base64','敏感配置（base64）','配置','生产建议用外部密钥管理并开启加密',['密钥']],
+ ['namespace','Namespace（命名空间）','apiVersion: v1\nkind: Namespace\nmetadata: {name: team-a}','资源隔离与配额边界','配置','配合 ResourceQuota 使用',['命名空间']],
+ ['pvc','PVC（存储声明）','apiVersion: v1\nkind: PersistentVolumeClaim\nmetadata: {name: data}\nspec:\n  accessModes: [ReadWriteOnce]\n  resources: {requests: {storage: 10Gi}}','存储声明与绑定','存储','accessModes 按读写需求选',['存储']],
+ ['hpa','HPA（自动扩缩容）','apiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata: {name: web}\nspec:\n  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: web}\n  minReplicas: 2\n  maxReplicas: 10\n  metrics:\n  - type: Resource\n    resource: {name: cpu, target: {type: Utilization, averageUtilization: 60}}','按指标自动扩缩容','调度','需 metrics-server 采集指标',['扩缩容']]
+];
+const K8S_CAT_ORDER=['工作负载','网络','配置','存储','调度'];
+function k8sDetail([key,name,yaml,desc,cat,tip]){
+  return [name+' — '+desc,'分类：'+cat,'示例：\n'+yaml,'说明：'+desc,'提示：'+tip].join('\n');
+}
+function k8sRef(s){
+  const raw=String(s).trim();
+  if(!raw)return '请输入关键词（如 Pod / Deployment / Service / Ingress）';
+  const toks=raw.toLowerCase().split(/[\s,，、/]+/).filter(t=>t&&t!=='k8s'&&t!=='kubernetes');
+  if(!toks.length)return '请输入关键词（如 Pod / Deployment / Service / Ingress）';
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const has=(hay,t)=>/^[a-z0-9._-]+$/.test(t)
+    ?new RegExp('(^|[^a-z0-9])'+esc(t)+'([^a-z0-9]|$)').test(hay)
+    :hay.includes(t);
+  const q=raw.toLowerCase();
+  const exact=K8S_REF.find(([key,name,,, , ,aliases])=>key===q||name.toLowerCase()===q||(aliases||[]).some(x=>x.toLowerCase()===q));
+  if(exact)return k8sDetail(exact);
+  if(toks.length===1){
+    const one=K8S_REF.find(([key,name,,, , ,aliases])=>key===toks[0]||name.toLowerCase()===toks[0]||(aliases||[]).some(x=>x.toLowerCase()===toks[0]));
+    if(one)return k8sDetail(one);
+  }
+  let hit=K8S_REF.filter(([key,name,yaml,desc,cat,tip,aliases])=>{
+    const hay=[key,name,desc,cat,tip].concat(aliases||[]).join(' ').toLowerCase();
+    return toks.every(t=>t.length>=2&&has(hay,t));
+  });
+  if(!hit.length){
+    hit=K8S_REF.filter(([key,name,yaml])=>toks.every(t=>t.length>=2&&yaml.toLowerCase().includes(t)));
+  }
+  if(hit.length===1)return k8sDetail(hit[0]);
+  if(hit.length>1){
+    const groups=[];
+    for(const cat of K8S_CAT_ORDER){
+      const rows=hit.filter(x=>x[4]===cat);
+      if(rows.length)groups.push('['+cat+']\n'+rows.map(([key,name,yaml,desc])=>name+' — '+desc).join('\n'));
+    }
+    return '匹配 '+hit.length+' 条：\n'+groups.join('\n');
+  }
+  return '失败：未找到「'+raw+'」，可试 Pod / Deployment / Service / Ingress';
+}
 const NGINX_REF={
  proxy:{n:'反向代理',a:['代理','proxy'],t:'location /api/ {\n  proxy_pass http://127.0.0.1:8000/;\n  proxy_set_header Host $host;\n  proxy_set_header X-Real-IP $remote_addr;\n  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n}'},
  static:{n:'静态资源',a:['静态'],t:'location /static/ {\n  root /var/www;\n  expires 7d;\n  add_header Cache-Control "public";\n}'},
