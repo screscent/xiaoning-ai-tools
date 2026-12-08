@@ -4446,15 +4446,20 @@ function sugar(s){
 
 // ===== 生活再补充（快递体积重 / 找零组合 / AA 分摊）=====
 function volWeight(s){
-  const p=String(s).split(/[\s,，]+/).map(Number);
-  if(p.length<3||p.some(x=>!isFinite(x)))return '格式：长cm,宽cm,高cm[,实重kg]，如 40,30,20,3';
-  const [l,w,h,real]=p;
-  if(!(l>0&&w>0&&h>0))return '参数无效：长宽高需为正数';
+  const raw=String(s).trim();
+  const toks=(raw.includes(',')||raw.includes('，'))?raw.split(/[,，]/).map(x=>x.trim()):raw.split(/\s+/);
+  if(toks.length<3||toks.slice(0,3).some(x=>x===''||isNaN(Number(x)))||(toks[3]!==undefined&&toks[3]!==''&&isNaN(Number(toks[3]))))return '请输入长、宽、高（cm），可选实重，如 40,30,20,3';
+  const p=toks.map(Number);
+  const l=p[0],w=p[1],h=p[2],real=toks[3]===''?undefined:p[3];
+  if(!(l>0&&w>0&&h>0))return '请输入有效尺寸：长宽高需为正数（cm）';
   const vol=l*w*h/6000;
   const bill=real!==undefined&&real>0?Math.max(vol,real):vol;
-  return '尺寸 '+l+'×'+w+'×'+h+' cm\n体积重 '+vol.toFixed(2)+' kg（÷6000）\n'+
-    (real!==undefined?'实重 '+real+' kg\n计费重 '+bill.toFixed(2)+' kg（取大者）':'计费重 '+bill.toFixed(2)+' kg（仅体积重）')+
-    '\n提示：航空/快递可能按 ÷5000 或 ÷8000，计费以承运方为准';
+  return '尺寸 '+l+'×'+w+'×'+h+' cm ｜ 体积 '+(l*w*h)+' cm³\n'+
+    '体积重 '+vol.toFixed(2)+' kg（÷6000）\n'+
+    (real!==undefined?'实重 '+real+' kg\n':'')+
+    '计费重 '+bill.toFixed(2)+' kg（'+(real!==undefined?'取大者':'仅体积重')+'）\n'+
+    '按 ÷5000 '+(l*w*h/5000).toFixed(2)+' kg ｜ ÷8000 '+(l*w*h/8000).toFixed(2)+' kg（参考）\n'+
+    '提示：计费以承运方抛比为准';
 }
 function coinChange(s){
   const n=Math.round(Number(String(s).trim())*100);
