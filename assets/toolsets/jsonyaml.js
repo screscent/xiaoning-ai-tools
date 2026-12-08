@@ -3467,19 +3467,52 @@ function frontMatter(s){
   const nl=raw.indexOf('\n');
   if(nl>0){const m=raw.slice(0,nl).trim().match(/^(auto|extract|generate)$/i);if(m){mode=m[1].toLowerCase();body=raw.slice(nl+1);}}
   const t=body;
-  const fm=mode!=='generate'?t.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/):null;
+  if(!t.trim())return '请输入 Markdown（带 --- 头）或 JSON 对象';
+  const fm=mode!=='generate'?t.match(/^---[ \t]*\r?\n([\s\S]*?)(?:\r?\n)?---[ \t]*(?:\r?\n|$)([\s\S]*)$/):null;
   if(fm){
-    const y=yaml2json(fm[1]);
+    const y=fm[1];
+    if(!y.trim())return '请输入 front matter 内容（--- 之间至少一个键）';
+    const bad=yamlPreflight(y);
+    if(bad)return bad;
     let obj;
-    try{obj=JSON.parse(y)}catch(e){return 'front matter 解析失败：'+y}
-    const n=fm[2].split(/\r?\n/).filter(x=>x.trim()).length;
-    return 'front matter → JSON\n'+JSON.stringify(obj,null,2)+'\n\n正文 '+n+' 行';
+    try{obj=yamlParse(y)}catch(e){return '请输入有效 YAML：'+e.message}
+    if(obj===null||typeof obj!=='object'||Array.isArray(obj))return '请输入 YAML 映射（front matter 需键值对）';
+    return JSON.stringify(obj,null,2);
   }
-  if(mode==='extract')return '未检测到 front matter（需 --- 包裹的 YAML 头）';
-  let o;
-  try{o=JSON.parse(t)}catch(e){return '未检测到 front matter；输入 JSON 对象可生成 front matter'}
-  if(!o||typeof o!=='object'||Array.isArray(o))return '需要 JSON 对象';
-  return '---\n'+Object.keys(o).map(k=>k+': '+(typeof o[k]==='string'?o[k]:JSON.stringify(o[k]))).join('\n')+'\n---';
+  if(mode==='extract')return '请输入带 --- 包裹 YAML 头的 Markdown（未检测到 front matter）';
+  if(mode==='auto'&&!/^\s*\{/.test(t))return '请输入带 --- 头的 Markdown，或粘贴 JSON 对象生成';
+  const r=jsonTryParse(t);
+  if(!r.ok)return r.err;
+  const o=r.val;
+  if(o===null||typeof o!=='object'||Array.isArray(o))return '请输入 JSON 对象（不支持数组或标量根）';
+  const keys=Object.keys(o);
+  if(!keys.length)return '请输入至少一个键的 JSON 对象';
+  const yq=v=>{
+    if(typeof v==='number'){return isFinite(v)?String(v):'null'}
+    if(typeof v==='boolean')return String(v);
+    if(v===null)return 'null';
+    const str=String(v);
+    if(str===''||/^\s|\s$/.test(str)||/[:#\n\r\t]/.test(str)||/^[-?]/.test(str))return '"'+str.replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n').replace(/\r/g,'\\r').replace(/\t/g,'\\t')+'"';
+    return str;
+  };
+  const emit=(obj,ind)=>{
+    const pad=' '.repeat(ind),lines=[];
+    for(const k of Object.keys(obj)){
+      const key=yq(k),v=obj[k];
+      if(Array.isArray(v)){
+        if(!v.length){lines.push(pad+key+': []');continue}
+        if(v.every(x=>x===null||typeof x!=='object')){lines.push(pad+key+': ['+v.map(yq).join(', ')+']');continue}
+        lines.push(pad+key+':');
+        for(const x of v)lines.push(pad+'  - '+JSON.stringify(x));
+      }else if(v&&typeof v==='object'){
+        lines.push(pad+key+':');lines.push(...emit(v,ind+2));
+      }else{
+        lines.push(pad+key+': '+yq(v));
+      }
+    }
+    return lines;
+  };
+  return '---\n'+emit(o,0).join('\n')+'\n---';
 }
 function json5Conv(s){
   let t=String(s);

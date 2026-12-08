@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="jsonyaml::frontmatter">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">front matter 提取与生成；方向可指定。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">提取 YAML 头或由 JSON 生成；空/坏 YAML 会给出行号。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -48,7 +48,7 @@ draft: false
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "frontmatter"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "mode", "type": "segment", "label": "方向", "default": "auto", "options": [{"value": "auto", "label": "自动"}, {"value": "extract", "label": "提取"}, {"value": "generate", "label": "生成"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "文本", "default": "---\ntitle: 你好\ndraft: false\n---\n正文第一行\n正文第二行", "placeholder": "Markdown（带 --- 头）或 JSON 对象"}], "compose": "{mode}\n{value}", "example": "auto\n---\ntitle: 你好\ndraft: false\n---\n正文第一行\n正文第二行", "submitLabel": "处理", "hint": "front matter 提取与生成；方向可指定。", "empty": "粘贴 Markdown 或 JSON，再点击「处理」", "presets": [{"label": "提取", "values": {"mode": "extract", "value": "---\ntitle: 你好\ndraft: false\n---\n正文第一行\n正文第二行"}}, {"label": "生成", "values": {"mode": "generate", "value": "{\"title\":\"你好\",\"draft\":false}"}}, {"label": "无头", "values": {"mode": "auto", "value": "普通 Markdown 文本"}}, {"label": "数组", "values": {"mode": "generate", "value": "[1,2]"}}], "key": "frontmatter"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "mode", "type": "segment", "label": "方向", "default": "auto", "options": [{"value": "auto", "label": "自动"}, {"value": "extract", "label": "提取"}, {"value": "generate", "label": "生成"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "文本", "default": "---\ntitle: 你好\ndraft: false\n---\n正文第一行\n正文第二行", "placeholder": "Markdown（带 --- 头）或 JSON 对象"}], "compose": "{mode}\n{value}", "example": "auto\n---\ntitle: 你好\ndraft: false\n---\n正文第一行\n正文第二行", "submitLabel": "处理", "hint": "提取 YAML 头或由 JSON 生成；空/坏 YAML 会给出行号。", "empty": "粘贴 Markdown 或 JSON，再点击「处理」", "presets": [{"label": "提取", "values": {"mode": "extract", "value": "---\ntitle: 你好\ndraft: false\n---\n正文第一行\n正文第二行"}}, {"label": "生成", "values": {"mode": "generate", "value": "{\"title\":\"你好\",\"draft\":false}"}}, {"label": "无头", "values": {"mode": "auto", "value": "普通 Markdown 文本"}}, {"label": "数组", "values": {"mode": "generate", "value": "[1,2]"}}], "key": "frontmatter"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

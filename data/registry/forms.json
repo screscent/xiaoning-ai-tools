@@ -27125,7 +27125,7 @@
    "compose": "{mode}\n{value}",
    "example": "auto\n---\ntitle: 你好\ndraft: false\n---\n正文第一行\n正文第二行",
    "submitLabel": "处理",
-   "hint": "front matter 提取与生成；方向可指定。",
+   "hint": "提取 YAML 头或由 JSON 生成；空/坏 YAML 会给出行号。",
    "empty": "粘贴 Markdown 或 JSON，再点击「处理」",
    "presets": [
     {
