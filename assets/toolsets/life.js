@@ -4516,16 +4516,18 @@ function paintCalc(s){
     '提示：门窗可另扣减；深色/粗糙墙面适当加量';
 }
 function riceCook(s){
-  const m=String(s).trim().match(/^([\d.]+)\s*(g|克|碗|杯)?$/);
-  if(!m)return '格式：150（克）或 1碗 或 1杯';
+  const rawStr=String(s).trim();
+  const m=rawStr.match(/^([\d.]+)\s*(g|克|碗|杯)?$/);
+  if(!m)return '请输入生米量（g/碗/杯），如 150 或 1碗';
   const n=Number(m[1]);
-  if(!(n>0))return '参数无效：数量需大于 0';
+  if(!(n>0))return '请输入有效数量：需大于 0';
   const unit=m[2]||'g';
   const raw=unit==='碗'?n*150:unit==='杯'?n*180:n;
   const cooked=raw*2.3;
-  return '生米 '+(+raw.toFixed(1))+' g（'+(raw/150).toFixed(2)+' 碗）\n熟饭约 '+
-    (+cooked.toFixed(0))+' g ≈ '+(cooked/230).toFixed(2)+' 碗（230g/碗）\n加水量约 '+
-    (+(raw*1.2).toFixed(0))+' ml（米水比 1:1.2）';
+  return '生米 '+(+raw.toFixed(1))+' g ｜ '+(raw/150).toFixed(2)+' 碗\n'+
+    '熟饭约 '+(+cooked.toFixed(0))+' g ≈ '+(cooked/230).toFixed(2)+' 碗（230g/碗）\n'+
+    '加水约 '+(+(raw*1.2).toFixed(0))+' ml（米水比 1:1.2）\n'+
+    '提示：软饭可到 1:1.4，硬饭 1:1.1';
 }
 function boxEstimate(s){
   const p=String(s).split(/[,，\s]+/).map(Number).filter(x=>!isNaN(x));
