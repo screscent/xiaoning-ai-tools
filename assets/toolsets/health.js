@@ -2481,12 +2481,22 @@ function csvFilter(s){
 
 // ===== 健康与身体计算（BMI / BMR / TDEE / 饮水 / 体脂）=====
 function bmiCalc(s){
-  const p=nums4(s);if(p.length<2||p.some(x=>!isFinite(x)))return '格式：体重kg,身高cm，如 70,175';
-  const [w,h]=p;if(!(w>0&&h>0))return '(体重与身高需大于 0)';
-  const m=h/100,b=w/(m*m);
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  if(!parts[0]||!parts[1])return '请输入体重与身高，如 60,170';
+  const w=Number(parts[0]), h=Number(parts[1]);
+  if(!Number.isFinite(w)||!Number.isFinite(h))return '请输入数字：体重,身高';
+  if(w<20||w>250)return '请输入体重：20~250 kg';
+  if(h<100||h>250)return '请输入身高：100~250 cm';
+  const m=h/100, b=w/(m*m);
   const tag=b<18.5?'偏瘦':b<24?'正常':b<28?'超重':'肥胖';
-  return 'BMI '+b.toFixed(2)+'（'+tag+'）\n中国成人参考：<18.5 偏瘦 / 18.5~23.9 正常 / 24~27.9 超重 / ≥28 肥胖'
+  const lo=18.5*m*m, hi=23.9*m*m;
+  const advise=b<18.5?'距健康下限还差 '+(lo-w).toFixed(1)+' kg':b>=24?'超出健康上限 '+(w-hi).toFixed(1)+' kg':'距上限还有 '+(hi-w).toFixed(1)+' kg';
+  return w+' kg × '+h+' cm\n'+
+    'BMI '+b.toFixed(2)+'（'+tag+'）\n'+
+    '健康体重区间 '+lo.toFixed(1)+'~'+hi.toFixed(1)+' kg（BMI 18.5~23.9）\n'+
+    '建议：'+advise;
 }
+
 function bmrCalc(s){
   const p=s.split(/[\s,，]+/);const sex=(p[0]||'').toLowerCase();
   const n=p.slice(1).map(Number);

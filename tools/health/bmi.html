@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="bmi">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">调整体重与身高，点击计算得到 BMI 数值与中国成人体型分级。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">调整体重与身高，一次给出 BMI、中国成人体型分级、健康体重区间与差值建议。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -42,7 +42,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "bmi"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "w", "type": "stepper", "label": "体重（kg）", "default": "60", "min": 20, "max": 250, "step": 1, "placeholder": "20–250"}, {"id": "h", "type": "stepper", "label": "身高（cm）", "default": "170", "min": 100, "max": 250, "step": 1, "placeholder": "100–250"}], "compose": "{w},{h}", "example": "60,170", "submitLabel": "计算", "hint": "调整体重与身高，点击计算得到 BMI 数值与中国成人体型分级。", "empty": "调整体重与身高后点击「计算」查看 BMI", "result": {"primaryIndex": 0}, "presets": [{"label": "60kg / 170cm", "values": {"w": "60", "h": "170"}}, {"label": "55kg / 160cm", "values": {"w": "55", "h": "160"}}, {"label": "70kg / 175cm", "values": {"w": "70", "h": "175"}}, {"label": "80kg / 180cm", "values": {"w": "80", "h": "180"}}], "key": "bmi"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "w", "type": "stepper", "label": "体重（kg）", "default": "60", "min": 20, "max": 250, "step": 1, "placeholder": "20–250"}, {"id": "h", "type": "stepper", "label": "身高（cm）", "default": "170", "min": 100, "max": 250, "step": 1, "placeholder": "100–250"}], "compose": "{w},{h}", "example": "60,170", "submitLabel": "计算", "hint": "调整体重与身高，一次给出 BMI、中国成人体型分级、健康体重区间与差值建议。", "empty": "调整体重与身高后点击「计算」查看 BMI", "result": {"primaryIndex": 1}, "presets": [{"label": "60kg / 170cm", "values": {"w": "60", "h": "170"}}, {"label": "55kg / 160cm", "values": {"w": "55", "h": "160"}}, {"label": "70kg / 175cm", "values": {"w": "70", "h": "175"}}, {"label": "80kg / 180cm", "values": {"w": "80", "h": "180"}}], "key": "bmi"};</script>
 <script src="../../assets/toolsets/health.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
