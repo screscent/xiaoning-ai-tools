@@ -3434,14 +3434,24 @@ function envJx(s){
   return JSON.stringify(out,null,2)+'\n\n共 '+n+' 个变量';
 }
 function yamlDocs(s){
-  const t=String(s);
+  const raw=String(s);let mode='summary',body=raw;
+  const nl=raw.indexOf('\n');
+  if(nl>0){const m=raw.slice(0,nl).trim().match(/^(summary|detail)$/i);if(m){mode=m[1].toLowerCase();body=raw.slice(nl+1);}}
+  const t=body;
   if(!t.trim())return '粘贴 YAML，按 --- 拆分多文档';
   const docs=t.split(/^---\s*$/m).map(x=>x.trim()).filter(Boolean);
   if(docs.length<=1)return '未发现多文档分隔（---）\n整份作为 1 个文档，共 '+t.split(/\r?\n/).length+' 行';
   const out=docs.map((d,i)=>{
-    let name='(未解析)';
-    try{const o=yamlParse(d);name=(o&&typeof o==='object'&&o.name)?String(o.name):(o&&typeof o==='object'?'object '+Object.keys(o).length+' 键':typeof o)}catch(e){}
-    return '#'+(i+1)+' '+name+'｜'+d.split(/\r?\n/).length+' 行';
+    let name='(未解析)',keys=[];
+    try{
+      const o=yamlParse(d);
+      if(Array.isArray(o))name='list '+o.length+' 项';
+      else if(o&&typeof o==='object'){keys=Object.keys(o);name=o.name?String(o.name):'object '+keys.length+' 键';}
+      else name=typeof o;
+    }catch(e){}
+    const line='#'+(i+1)+' '+name+'｜'+d.split(/\r?\n/).length+' 行';
+    if(mode==='detail'&&keys.length)return line+'\n    键：'+keys.slice(0,6).join('、')+(keys.length>6?' 等 '+keys.length+' 个':'');
+    return line;
   });
   return '共 '+docs.length+' 个文档\n'+out.join('\n');
 }

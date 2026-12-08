@@ -26524,6 +26524,72 @@
           }
         }
       ]
+    },
+    "jsonyaml::docs": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "mode",
+          "type": "segment",
+          "label": "模式",
+          "default": "summary",
+          "options": [
+            {
+              "value": "summary",
+              "label": "摘要"
+            },
+            {
+              "value": "detail",
+              "label": "明细"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "YAML",
+          "default": "name: 一号\nkind: a\n---\nname: 二号\nkind: b",
+          "placeholder": "粘贴多文档 YAML，用单独一行 --- 分隔"
+        }
+      ],
+      "compose": "{mode}\n{value}",
+      "example": "summary\nname: 一号\nkind: a\n---\nname: 二号\nkind: b",
+      "submitLabel": "拆分",
+      "hint": "多文档一次拆清；明细模式看每份顶层键。",
+      "empty": "粘贴 YAML，再点击「拆分」",
+      "presets": [
+        {
+          "label": "默认",
+          "values": {
+            "mode": "summary",
+            "value": "name: 一号\nkind: a\n---\nname: 二号\nkind: b"
+          }
+        },
+        {
+          "label": "三文档",
+          "values": {
+            "mode": "summary",
+            "value": "name: 一号\nkind: a\n---\nname: 二号\nkind: b\n---\nname: 三号\nkind: c"
+          }
+        },
+        {
+          "label": "单文档",
+          "values": {
+            "mode": "summary",
+            "value": "a: 1\nb: 2"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "mode": "summary",
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
