@@ -30523,6 +30523,103 @@
      }
     }
    ]
+  },
+  "color::hsl2rgb": {
+   "toolset": "color",
+   "composeMode": "raw",
+   "viz": "swatches",
+   "fields": [
+    {
+     "id": "format",
+     "type": "segment",
+     "label": "输出档位",
+     "default": "detail",
+     "options": [
+      {
+       "value": "detail",
+       "label": "详情"
+      },
+      {
+       "value": "hex",
+       "label": "HEX"
+      },
+      {
+       "value": "css",
+       "label": "CSS"
+      }
+     ]
+    },
+    {
+     "id": "h",
+     "type": "stepper",
+     "label": "色相 H",
+     "default": "219",
+     "min": 0,
+     "max": 359,
+     "step": 1
+    },
+    {
+     "id": "s",
+     "type": "stepper",
+     "label": "饱和度 S %",
+     "default": "100",
+     "min": 0,
+     "max": 100,
+     "step": 1
+    },
+    {
+     "id": "l",
+     "type": "stepper",
+     "label": "亮度 L %",
+     "default": "54",
+     "min": 0,
+     "max": 100,
+     "step": 1
+    }
+   ],
+   "compose": "{format}\n{h},{s},{l}",
+   "example": "detail\n219,100,54",
+   "submitLabel": "生成",
+   "hint": "调 H/S/L 三档，实时得到颜色与 RGB；档位可选。",
+   "empty": "调 H/S/L 或选预设，点击「生成」",
+   "presets": [
+    {
+     "label": "红",
+     "values": {
+      "format": "detail",
+      "h": "0",
+      "s": "100",
+      "l": "50"
+     }
+    },
+    {
+     "label": "蓝",
+     "values": {
+      "format": "detail",
+      "h": "219",
+      "s": "100",
+      "l": "54"
+     }
+    },
+    {
+     "label": "灰",
+     "values": {
+      "format": "detail",
+      "h": "0",
+      "s": "0",
+      "l": "50"
+     }
+    },
+    {
+     "label": "空内容",
+     "values": {
+      "format": "detail",
+      "h": "",
+      "s": "100",
+      "l": "50"
+     }
+    }
+   ]
   }
  }
 }

@@ -108,10 +108,15 @@ function cColorTemp(s){
   return k+'K 近似色 '+hex+'\nRGB '+rr+', '+gg+', '+bb+'\n场景 '+scene;
 }
 function cHsl2Rgb(s){
-  const m=String(s).match(/(\d+)\s*,\s*(\d+)%?\s*,\s*(\d+)%?/);
-  if(!m)return '参数：色相、饱和度%、亮度%';
-  const hex=hslHex(+m[1],+m[2],+m[3]),[r,g,b]=colRgb(hex);
-  return hex+'\nrgb('+r+', '+g+', '+b+')';
+  const str=String(s),m=str.match(/^(detail|hex|css)\r?\n/);let mode='detail',t=str;
+  if(m){mode=m[1];t=str.slice(m[0].length)}
+  const mm=t.match(/^\s*(\d+)\s*,\s*(\d+)%?\s*,\s*(\d+)%?\s*$/);
+  if(!mm)return '请输入 H, S, L（H 0–359，S/L 0–100）';
+  const h=(((+mm[1])%360)+360)%360,sat=Math.max(0,Math.min(100,+mm[2])),lig=Math.max(0,Math.min(100,+mm[3]));
+  const hex=hslHex(h,sat,lig),[r,g,b]=colRgb(hex);
+  if(mode==='hex')return hex;
+  if(mode==='css')return '--hsl-color: '+hex+';';
+  return '颜色 '+hex+'\nhsl('+h+', '+sat+'%, '+lig+'%)\nrgb('+r+', '+g+', '+b+')';
 }
 function cContrastPick(s){
   const x=colHex6(s);if(!x)return '请输入背景色 #RRGGBB';

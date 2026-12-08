@@ -9,19 +9,45 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/design/index.html">图像与设计</a> / <a href="../../tools/color/index.html">颜色与 CSS 工具集</a> / HSL 转 RGB</div>
-<h1>HSL 转 RGB</h1><p class="lead">H/S/L 滑块 → RGB 与 HEX</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">图像与设计 · 颜色与 CSS 工具集</div>
+  <h1>HSL 转 RGB</h1>
+  <p class="lead">H/S/L 滑块 → RGB 与 HEX</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="color::hsl2rgb">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">调 H/S/L 三档，实时得到颜色与 RGB；档位可选。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">生成</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">调 H/S/L 或选预设，点击「生成」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/color/hex2rgb.html">HEX 转 RGB</a><a class="chip" href="../../tools/color/rgb2hex.html">RGB 转 HEX</a><a class="chip" href="../../tools/color/hex2hsl.html">HEX 转 HSL</a><a class="chip" href="../../tools/color/hsl2hex.html">HSL 转 HEX</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：detail
+219,100,54。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "hsl2rgb"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "viz": "swatches", "fields": [{"id": "format", "type": "segment", "label": "输出档位", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "hex", "label": "HEX"}, {"value": "css", "label": "CSS"}]}, {"id": "h", "type": "stepper", "label": "色相 H", "default": "219", "min": 0, "max": 359, "step": 1}, {"id": "s", "type": "stepper", "label": "饱和度 S %", "default": "100", "min": 0, "max": 100, "step": 1}, {"id": "l", "type": "stepper", "label": "亮度 L %", "default": "54", "min": 0, "max": 100, "step": 1}], "compose": "{format}\n{h},{s},{l}", "example": "detail\n219,100,54", "submitLabel": "生成", "hint": "调 H/S/L 三档，实时得到颜色与 RGB；档位可选。", "empty": "调 H/S/L 或选预设，点击「生成」", "presets": [{"label": "红", "values": {"format": "detail", "h": "0", "s": "100", "l": "50"}}, {"label": "蓝", "values": {"format": "detail", "h": "219", "s": "100", "l": "54"}}, {"label": "灰", "values": {"format": "detail", "h": "0", "s": "0", "l": "50"}}, {"label": "空内容", "values": {"format": "detail", "h": "", "s": "100", "l": "50"}}], "key": "hsl2rgb"};</script>
 <script src="../../assets/toolsets/color.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
