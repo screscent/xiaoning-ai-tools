@@ -3035,20 +3035,73 @@ function mimeType(s){
   if(/[\s;]/.test(t))return '格式：扩展名不能含空格或分号（如 json）';
   return MIME_MAP[t]?'.'+t+' → '+MIME_MAP[t]:'失败：未收录该扩展名「'+t+'」，可试 json / png / html';
 }
-function cronPart(v,unit,lo,hi){
-  if(v==='*')return '每'+unit;
-  if(/^\*\/\d+$/.test(v))return '每 '+v.slice(2)+' '+unit;
-  if(/^\d+$/.test(v))return v+' '+unit;
-  if(/^\d+-\d+$/.test(v))return v.replace('-',' 到 ')+' '+unit;
-  if(v.includes(','))return v.split(',').join('、')+' '+unit;
-  return v;
+const CRON_ALIAS={'@yearly':'0 0 1 1 *','@annually':'0 0 1 1 *','@monthly':'0 0 1 * *','@weekly':'0 0 * * 0','@hourly':'0 * * * *','@daily':'0 0 * * *','@midnight':'0 0 * * *'};
+const CRON_MONTHS={JAN:1,FEB:2,MAR:3,APR:4,MAY:5,JUN:6,JUL:7,AUG:8,SEP:9,OCT:10,NOV:11,DEC:12};
+const CRON_WEEKS={SUN:0,MON:1,TUE:2,WED:3,THU:4,FRI:5,SAT:6};
+const CRON_EVERY={秒:'每秒',分:'每分钟',时:'每小时',日:'每天',月:'每月',周:'每周'};
+const CRON_UNIT={秒:'秒',分:'分钟',时:'小时',日:'天',月:'月',周:'周'};
+function cronValue(tok,field){
+  const u=tok.toUpperCase();
+  if(field==='月'&&CRON_MONTHS[u]!=null)return CRON_MONTHS[u];
+  if(field==='周'&&CRON_WEEKS[u]!=null)return CRON_WEEKS[u];
+  if(/^\d+$/.test(tok))return +tok;
+  return null;
+}
+function cronField(v,field,lo,hi){
+  const single=tok=>{
+    const n=cronValue(tok,field);
+    if(n===null)return {err:'「'+tok+'」不是有效'+field+'值'};
+    const nn=field==='周'&&n===7?0:n;
+    if(nn<lo||nn>hi)return {err:'「'+tok+'」超出'+field+'范围 '+lo+'–'+hi};
+    return {n:nn};
+  };
+  const part=seg=>{
+    const sl=seg.split('/');
+    if(sl.length>2)return {err:'步长写法应为 */n 或 a-b/n'};
+    let base=seg,step=0;
+    if(sl.length===2){
+      if(!/^\d+$/.test(sl[1])||+sl[1]===0)return {err:'步长「'+sl[1]+'」需为正整数'};
+      step=+sl[1];base=sl[0];
+    }
+    if(base==='*')return {text:step?'每 '+step+' '+CRON_UNIT[field]:CRON_EVERY[field]};
+    const ab=base.split('-');
+    if(ab.length===2){
+      const a=single(ab[0]),b=single(ab[1]);
+      if(a.err)return a;if(b.err)return b;
+      if(a.n>b.n)return {err:'区间起点大于终点（'+base+'）'};
+      return {text:base.replace('-',' 到 ')+' '+field+(step?'（每 '+step+'）':'')};
+    }
+    if(ab.length>2)return {err:'区间写法应为 a-b'};
+    const one=single(base);
+    if(one.err)return one;
+    return {text:base+' '+field};
+  };
+  const segs=v.split(',');
+  if(segs.some(x=>!x))return {err:'列表含空项（如 1,,3）'};
+  const texts=[];
+  for(const seg of segs){
+    const r=part(seg);
+    if(r.err)return r;
+    texts.push(r.text);
+  }
+  return {text:texts.join('、')};
 }
 function cronExplain(s){
-  const p=s.trim().split(/\s+/);
-  if(p.length!==5)return '格式：分 时 日 月 周，如 */15 9-18 * * 1-5';
-  const names=['分','时','日','月','周'];
-  const out=p.map((v,i)=>names[i]+'：'+cronPart(v,names[i],0,0));
-  return out.join('\n')+'\n提示：周字段 0/7 均为周日；本工具只解释，不计算下次运行时间'
+  let t=String(s).trim();
+  if(!t)return '请输入 Cron 表达式（如 */5 * * * *）';
+  if(CRON_ALIAS[t.toLowerCase()])t=CRON_ALIAS[t.toLowerCase()];
+  const p=t.split(/\s+/);
+  if(p.length!==5&&p.length!==6)return '格式：需要 5 段（分 时 日 月 周）或 6 段（秒 分 时 日 月 周），如 */15 9-18 * * 1-5';
+  const labels=p.length===6?['秒','分','时','日','月','周']:['分','时','日','月','周'];
+  const ranges=[[0,59],[0,59],[0,23],[1,31],[1,12],[0,7]];
+  const off=p.length===6?0:1;
+  const out=[];
+  for(let i=0;i<p.length;i++){
+    const r=cronField(p[i],labels[i],ranges[i+off][0],ranges[i+off][1]);
+    if(r.err)return '失败：'+labels[i]+'字段'+r.err;
+    out.push(labels[i]+'：'+r.text);
+  }
+  return out.join('\n')+'\n提示：周字段 0/7 均为周日；支持 */n、a-b、列表与 @daily 别名';
 }
 const GIT_MAP={撤销:['git restore <file>  # 丢弃工作区修改','git restore --staged <file>  # 取消暂存','git revert <commit>  # 反向提交（安全）'],回滚:['git revert <commit>','git reset --soft <commit>  # 保留改动','git reset --hard <commit>  # 丢弃改动（危险）'],分支:['git switch -c <name>','git branch -a','git switch <name>'],合并:['git merge <branch>','git rebase <branch>','git merge --abort'],查看:['git log --oneline --graph','git status -sb','git diff --stat'],标签:['git tag v1.0.0','git push origin --tags'],暂存:['git stash push -m "msg"','git stash list','git stash pop']};
 function gitHelp(s){
