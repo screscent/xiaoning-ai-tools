@@ -7032,13 +7032,18 @@ function jsonToTable(s){
   const raw=String(s);let align='left',body=raw;
   const nl=raw.indexOf('\n');
   if(nl>0){const m=raw.slice(0,nl).trim().match(/^(left|center)$/i);if(m){align=m[1].toLowerCase();body=raw.slice(nl+1);}}
-  let o;try{o=JSON.parse(body)}catch(e){return 'JSON 解析失败：'+e.message}
-  if(!Array.isArray(o)||!o.length)return '需要一个非空 JSON 数组';
-  if(!o.every(x=>x&&typeof x==='object'&&!Array.isArray(x)))return '数组元素需为对象';
-  const cols=[];for(const r of o)for(const k of Object.keys(r))if(!cols.includes(k))cols.push(k);
-  const cell=v=>v===undefined||v===null?'':(typeof v==='object'?JSON.stringify(v):String(v)).replace(/\|/g,'\\|');
+  if(!body.trim())return '请输入对象数组（如 [{"name":"小凝"}]）';
+  const r=jsonTryParse(body);
+  if(!r.ok)return r.err;
+  const o=r.val;
+  if(!Array.isArray(o))return '格式：需要一个 JSON 数组（[{...}]）';
+  if(!o.length)return '请输入至少一行对象';
+  for(let i=0;i<o.length;i++)if(!o[i]||typeof o[i]!=='object'||Array.isArray(o[i]))return '格式：第 '+(i+1)+' 个元素需为对象';
+  const cols=[];for(const row of o)for(const k of Object.keys(row))if(!cols.includes(k))cols.push(k);
+  const esc=x=>String(x).replace(/\|/g,'\\|').replace(/\r?\n/g,'<br>');
+  const cell=v=>v===undefined||v===null?'':esc(typeof v==='object'?JSON.stringify(v):String(v));
   const sep=align==='center'?':---:':'---';
-  return '| '+cols.join(' | ')+' |\n| '+cols.map(()=>sep).join(' | ')+' |\n'+o.map(r=>'| '+cols.map(k=>cell(r[k])).join(' | ')+' |').join('\n');
+  return '| '+cols.map(esc).join(' | ')+' |\n| '+cols.map(()=>sep).join(' | ')+' |\n'+o.map(row=>'| '+cols.map(k=>cell(row[k])).join(' | ')+' |').join('\n');
 }
 function jsonPtrSet(s){
   const str=String(s);

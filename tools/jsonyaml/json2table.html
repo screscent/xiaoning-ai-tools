@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="jsonyaml::json2table">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">粘贴 JSON 出表格；列取并集，竖线自动转义。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">对象数组 → Markdown 表格；联合表头、竖线转义、换行 &lt;br&gt;。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -43,7 +43,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "json2table"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "align", "type": "segment", "label": "对齐", "default": "left", "options": [{"value": "left", "label": "左对齐"}, {"value": "center", "label": "居中"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "JSON 数组", "default": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"阿寂\",\"age\":5}]", "placeholder": "对象数组，如 [{\"name\":\"小凝\"}]"}], "compose": "{align}\n{value}", "example": "left\n[{\"name\":\"小凝\",\"age\":3},{\"name\":\"阿寂\",\"age\":5}]", "submitLabel": "转表格", "hint": "粘贴 JSON 出表格；列取并集，竖线自动转义。", "empty": "粘贴对象数组，再点击「转表格」", "presets": [{"label": "两行", "values": {"align": "left", "value": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"阿寂\",\"age\":5}]"}}, {"label": "缺列", "values": {"align": "left", "value": "[{\"name\":\"小凝\"},{\"name\":\"阿寂\",\"age\":5,\"city\":\"北京\"}]"}}, {"label": "居中", "values": {"align": "center", "value": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"阿寂\",\"age\":5}]"}}, {"label": "非数组", "values": {"align": "left", "value": "{}"}}], "key": "json2table"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "align", "type": "segment", "label": "对齐", "default": "left", "options": [{"value": "left", "label": "左对齐"}, {"value": "center", "label": "居中"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "JSON 数组", "default": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"阿寂\",\"age\":5}]", "placeholder": "对象数组，如 [{\"name\":\"小凝\"}]"}], "compose": "{align}\n{value}", "example": "left\n[{\"name\":\"小凝\",\"age\":3},{\"name\":\"阿寂\",\"age\":5}]", "submitLabel": "转表格", "hint": "对象数组 → Markdown 表格；联合表头、竖线转义、换行 <br>。", "empty": "粘贴对象数组，再点击「转表格」", "presets": [{"label": "两行", "values": {"align": "left", "value": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"阿寂\",\"age\":5}]"}}, {"label": "缺列", "values": {"align": "left", "value": "[{\"name\":\"小凝\"},{\"name\":\"阿寂\",\"age\":5,\"city\":\"北京\"}]"}}, {"label": "居中", "values": {"align": "center", "value": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"阿寂\",\"age\":5}]"}}, {"label": "非数组", "values": {"align": "left", "value": "{}"}}], "key": "json2table"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
