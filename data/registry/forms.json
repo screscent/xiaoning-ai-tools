@@ -28832,6 +28832,76 @@
           }
         }
       ]
+    },
+    "codec::adler32": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "format",
+          "type": "select",
+          "label": "输出格式",
+          "default": "hex",
+          "options": [
+            {
+              "value": "hex",
+              "label": "十六进制"
+            },
+            {
+              "value": "dec",
+              "label": "十进制"
+            },
+            {
+              "value": "detail",
+              "label": "含中间值"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "文本",
+          "default": "小凝",
+          "placeholder": "粘贴要计算校验的文本"
+        }
+      ],
+      "compose": "{format}\n{value}",
+      "example": "hex\n小凝",
+      "submitLabel": "计算",
+      "hint": "文本转 Adler-32；输出格式可选。",
+      "empty": "粘贴文本，再点击「计算」",
+      "presets": [
+        {
+          "label": "小凝",
+          "values": {
+            "format": "hex",
+            "value": "小凝"
+          }
+        },
+        {
+          "label": "Hello",
+          "values": {
+            "format": "hex",
+            "value": "Hello"
+          }
+        },
+        {
+          "label": "含中间值",
+          "values": {
+            "format": "detail",
+            "value": "小凝"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "format": "hex",
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
