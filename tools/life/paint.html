@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="paint">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写房间长宽高与涂刷遍数，点击计算得到涂刷面积与涂料升数（按 10 ㎡/L·遍）。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填房间长宽高与遍数，一次给出墙面/顶面、涂料升数与 5L 桶数建议（含 10% 损耗）。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -42,7 +42,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "paint"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "L", "type": "number", "label": "长（m）", "default": "5", "min": 1, "max": 50, "step": 0.1, "placeholder": "例如 5"}, {"id": "W", "type": "number", "label": "宽（m）", "default": "4", "min": 1, "max": 50, "step": 0.1, "placeholder": "例如 4"}, {"id": "H", "type": "number", "label": "高（m）", "default": "3", "min": 1, "max": 10, "step": 0.1, "placeholder": "例如 3"}, {"id": "coats", "type": "number", "label": "涂刷遍数", "default": "2", "min": 1, "max": 5, "step": 1, "placeholder": "例如 2"}], "compose": "{L},{W},{H},{coats}", "example": "5,4,3,2", "submitLabel": "计算", "hint": "填写房间长宽高与涂刷遍数，点击计算得到涂刷面积与涂料升数（按 10 ㎡/L·遍）。", "empty": "填写房间长宽高与遍数后点击「计算」", "result": {"primaryIndex": 2}, "presets": [{"label": "卧室 4×3.5×2.8", "values": {"L": "4", "W": "3.5", "H": "2.8", "coats": "2"}}, {"label": "客厅 6×4×2.8", "values": {"L": "6", "W": "4", "H": "2.8", "coats": "2"}}, {"label": "一居 8×5×2.8", "values": {"L": "8", "W": "5", "H": "2.8", "coats": "2"}}, {"label": "3.2m 高 3 遍", "values": {"L": "5", "W": "4", "H": "3.2", "coats": "3"}}], "key": "paint"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "L", "type": "number", "label": "长（m）", "default": "5", "min": 1, "max": 50, "step": 0.1, "placeholder": "例如 5"}, {"id": "W", "type": "number", "label": "宽（m）", "default": "4", "min": 1, "max": 50, "step": 0.1, "placeholder": "例如 4"}, {"id": "H", "type": "number", "label": "高（m）", "default": "3", "min": 1, "max": 10, "step": 0.1, "placeholder": "例如 3"}, {"id": "coats", "type": "number", "label": "涂刷遍数", "default": "2", "min": 1, "max": 5, "step": 1, "placeholder": "例如 2"}], "compose": "{L},{W},{H},{coats}", "example": "5,4,3,2", "submitLabel": "计算", "hint": "填房间长宽高与遍数，一次给出墙面/顶面、涂料升数与 5L 桶数建议（含 10% 损耗）。", "empty": "填写房间长宽高与遍数后点击「计算」", "result": {"primaryIndex": 3}, "presets": [{"label": "卧室 4×3.5×2.8", "values": {"L": "4", "W": "3.5", "H": "2.8", "coats": "2"}}, {"label": "客厅 6×4×2.8", "values": {"L": "6", "W": "4", "H": "2.8", "coats": "2"}}, {"label": "一居 8×5×2.8", "values": {"L": "8", "W": "5", "H": "2.8", "coats": "2"}}, {"label": "3.2m 高 3 遍", "values": {"L": "5", "W": "4", "H": "3.2", "coats": "3"}}], "key": "paint"};</script>
 <script src="../../assets/toolsets/life.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

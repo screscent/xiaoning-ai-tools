@@ -4499,14 +4499,21 @@ function tipSplit(s){
 }
 // ===== 生活补充（涂料用量 / 米量换算 / 搬家纸箱）=====
 function paintCalc(s){
-  const p=String(s).split(/[,，\s]+/).map(Number).filter(x=>!isNaN(x));
-  if(p.length<3)return '格式：长m,宽m,高m[,遍数=2]，如 5,4,3,2';
+  const raw=String(s).trim();
+  if(!raw||raw.startsWith(',')||raw.startsWith('，'))return '请输入房间长、宽、高（m），可选遍数，如 5,4,3,2';
+  const p=raw.split(/[,，\s]+/).map(Number).filter(x=>!isNaN(x));
+  if(p.length<3)return '请输入房间长、宽、高（m），可选遍数，如 5,4,3,2';
   const L=p[0], W=p[1], H=p[2], coats=p[3]||2;
-  if(!(L>0&&W>0&&H>0))return '参数无效：尺寸需大于 0';
+  if(!(L>0&&W>0&&H>0))return '请输入有效尺寸：长宽高需大于 0';
   const wall=2*(L+W)*H, ceil=L*W, area=wall+ceil;
   const liters=area*coats/10;
-  return '墙面 '+wall.toFixed(1)+' ㎡｜顶面 '+ceil.toFixed(1)+' ㎡\n总涂刷面积 '+area.toFixed(1)+
-    ' ㎡ ×'+coats+' 遍\n需要涂料约 '+liters.toFixed(1)+' L（按 10 ㎡/L·遍）';
+  const buckets=Math.ceil(liters*1.1/5);
+  return '房间 '+L+'×'+W+'×'+H+' m ｜ '+coats+' 遍\n'+
+    '墙面 '+wall.toFixed(1)+' ㎡ ｜ 顶面 '+ceil.toFixed(1)+' ㎡\n'+
+    '总涂刷面积 '+area.toFixed(1)+' ㎡\n'+
+    '需要涂料约 '+liters.toFixed(1)+' L（按 10 ㎡/L·遍）\n'+
+    '建议买 5L 装 '+buckets+' 桶（含 10% 损耗）\n'+
+    '提示：门窗可另扣减；深色/粗糙墙面适当加量';
 }
 function riceCook(s){
   const m=String(s).trim().match(/^([\d.]+)\s*(g|克|碗|杯)?$/);
