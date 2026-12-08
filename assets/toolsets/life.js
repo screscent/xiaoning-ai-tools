@@ -6784,7 +6784,23 @@ function fridgeCalc(s){
     (portions<1?'收纳份数：不足 1 份（每份 10 L）':'收纳份数：约 '+portions+' 份（每份 10 L）')+'\n'+
     '提示：四周留 5 cm 风道；冷冻室别塞满，保持冷气循环';
 }
-function brewCalc(s){const a=String(s).split(/[,\s]+/).map(Number);const g=a[0],r=a[1]==null?15:a[1];if(!(g>=5&&g<=60))return '参数无效：粉量需在 5~60 g';if(!(r>=8&&r<=20))return '参数无效：粉水比需在 8~20';return `咖啡粉: ${g} g\n粉水比: 1:${r}\n注水: ${Math.round(g*r)} ml\n水温: 92℃\n总时长: 2:30（闷蒸 30s + 分段注水）`}
+function brewCalc(s){
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const gRaw=parts[0]||'';
+  if(gRaw==='')return '请输入咖啡粉量（5~60 g），如 15';
+  const g=Number(gRaw);
+  if(!Number.isFinite(g)||g<5||g>60)return '请输入咖啡粉量：5~60 g';
+  const rRaw=(parts[1]||'').trim();
+  const r=rRaw===''?15:Number(rRaw);
+  if(!Number.isFinite(r)||r<8||r>20)return '请输入粉水比：1:8~1:20';
+  const total=Math.round(g*r), bloom=Math.round(g*2), half=Math.round(total/2);
+  const time=total<=200?'2:00':total<=350?'2:30':'3:00';
+  return g+' g ｜ 粉水比 1:'+r+'\n'+
+    '注水 '+total+' ml（含闷蒸 '+bloom+' ml）\n'+
+    '分段：闷蒸 '+bloom+' ml 30s → 至 '+half+' ml → 补至 '+total+' ml\n'+
+    '水温 92℃ ｜ 总时长约 '+time+' ｜ 研磨中细\n'+
+    '提示：闷蒸后轻摇粉层；最后一段中心注水，避免通道效应';
+}
 
 const GEN={ ing:ingredient,oven:ovenTemp,chore:choreSchedule,vol:volumeConv,dil:dilution,food:lifeFood,sleep:lifeSleep,water:lifeWater,caffeine:caffeine,bill:powerBill,alcohol:alcohol,pet:petAge,ac:acSize,sugar:sugar,volweight:volWeight,coin:coinChange,tipsplit:tipSplit,paint:paintCalc,rice:riceCook,box:boxEstimate,wash:washCalc,petfood:petFood,emwater:emWater,fridge:fridgeCalc,brew:brewCalc};
 
