@@ -6085,7 +6085,21 @@ function mdList(s){
 
 
 
-function sodiumCalc(s){const g=parseFloat(s)||5;const mg=g*400;return `食盐: ${g} g\n钠: ${Math.round(mg)} mg\n占每日上限(2000mg): ${Math.round(mg/20)}%`}
+function sodiumCalc(s){
+  const raw=String(s).trim();
+  if(raw==='')return '请输入食盐克数（0.1~50 g），如 5';
+  const g=Number(raw);
+  if(!Number.isFinite(g))return '请输入数字：食盐克数';
+  if(g<0.1||g>50)return '请输入食盐：0.1~50 g';
+  const mg=g*400;
+  const pct=mg/2000*100;
+  const level=pct<80?'适宜':pct<=100?'临界':'超量';
+  return '食盐 '+g+' g（约 '+(g/5).toFixed(1)+' 茶匙）\n'+
+    '钠 '+Math.round(mg)+' mg\n'+
+    '占每日上限（2000 mg）'+Math.round(pct)+'%（'+level+'）\n'+
+    '≈ 酱油 '+(mg/150).toFixed(1)+' ml（按 150 mg 钠/ml）\n'+
+    '提示：中国居民膳食建议每日食盐 ≤5 g（钠 ≤2000 mg）';
+}
 function proteinCalc(s){const a=s.split(/[,\s]+/).map(Number);const w=a[0]||60,f=a[1]||1.2;return `体重: ${w} kg\n系数: ${f}\n每日蛋白质: ${Math.round(w*f)} g（区间 ${Math.round(w*Math.max(1,f-0.2))}–${Math.round(w*(f+0.2))} g）`}
 function pregainCalc(s){const a=s.split(/[,\s]+/).map(Number);const b=a[0]||21,w=a[1]||20;let lo,hi;if(b<18.5){lo=12.5;hi=18}else if(b<25){lo=11.5;hi=16}else if(b<30){lo=7;hi=11.5}else{lo=5;hi=9}const cur=w<=12?0:((w-12)/28);return `孕前 BMI: ${b}\n孕周: ${w}\n全孕期推荐增重: ${lo}–${hi} kg\n当前周参考: ${(lo*cur).toFixed(1)}–${(hi*cur).toFixed(1)} kg`}
 function sleepNeed(s){const a=parseFloat(s)||30;let r;if(a<6)r='10–13 小时';else if(a<14)r='9–11 小时';else if(a<18)r='8–10 小时';else if(a<65)r='7–9 小时';else r='7–8 小时';return `年龄: ${a} 岁\n建议睡眠: ${r}\n提示：固定作息比补觉更有效`}
