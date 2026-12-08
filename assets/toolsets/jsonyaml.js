@@ -3222,10 +3222,13 @@ function ini2json(s){
   return JSON.stringify(out,null,2);
 }
 function json2md(s){
-  let o;try{o=JSON.parse(String(s))}catch(e){return 'JSON 解析失败：'+e.message}
+  const raw=String(s);let ind=2,body=raw;
+  const nl=raw.indexOf('\n');
+  if(nl>0){const m=raw.slice(0,nl).trim().match(/^(2|4)$/);if(m){ind=+m[1];body=raw.slice(nl+1);}}
+  let o;try{o=JSON.parse(body)}catch(e){return 'JSON 解析失败：'+e.message}
   const lines=[];
   const walk=(v,d)=>{
-    const pad='  '.repeat(d);
+    const pad=' '.repeat(ind*d);
     if(Array.isArray(v)){
       v.forEach((x,i)=>{
         if(x&&typeof x==='object'){lines.push(pad+'- item '+(i+1));walk(x,d+1)}

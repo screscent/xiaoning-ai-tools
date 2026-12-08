@@ -26129,6 +26129,72 @@
           }
         }
       ]
+    },
+    "jsonyaml::tomd": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "indent",
+          "type": "segment",
+          "label": "缩进",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 空格"
+            },
+            {
+              "value": "4",
+              "label": "4 空格"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "JSON",
+          "default": "{\"name\":\"小凝\",\"profile\":{\"city\":\"上海\"},\"tags\":[\"a\",\"b\"]}",
+          "placeholder": "对象或数组，嵌套用缩进、数组逐项列出"
+        }
+      ],
+      "compose": "{indent}\n{value}",
+      "example": "2\n{\"name\":\"小凝\",\"profile\":{\"city\":\"上海\"},\"tags\":[\"a\",\"b\"]}",
+      "submitLabel": "转大纲",
+      "hint": "JSON 变 Markdown 大纲；嵌套用缩进，数组逐项列出。",
+      "empty": "粘贴 JSON，再点击「转大纲」",
+      "presets": [
+        {
+          "label": "对象",
+          "values": {
+            "indent": "2",
+            "value": "{\"name\":\"小凝\",\"profile\":{\"city\":\"上海\"},\"tags\":[\"a\",\"b\"]}"
+          }
+        },
+        {
+          "label": "数组",
+          "values": {
+            "indent": "2",
+            "value": "[{\"id\":1},{\"id\":2}]"
+          }
+        },
+        {
+          "label": "4 空格",
+          "values": {
+            "indent": "4",
+            "value": "{\"name\":\"小凝\",\"profile\":{\"city\":\"上海\"},\"tags\":[\"a\",\"b\"]}"
+          }
+        },
+        {
+          "label": "坏 JSON",
+          "values": {
+            "indent": "2",
+            "value": "{bad}"
+          }
+        }
+      ]
     }
   }
 }
