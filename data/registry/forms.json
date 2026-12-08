@@ -25645,6 +25645,72 @@
           }
         }
       ]
+    },
+    "jsonyaml::j2y": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "order",
+          "type": "segment",
+          "label": "键顺序",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "保持原序"
+            },
+            {
+              "value": "sort",
+              "label": "字母序"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "JSON",
+          "default": "{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\",\"b\"],\"profile\":{\"city\":\"上海\"}}",
+          "placeholder": "粘贴 JSON，键顺序在上方选择"
+        }
+      ],
+      "compose": "{order}\n{value}",
+      "example": "keep\n{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\",\"b\"],\"profile\":{\"city\":\"上海\"}}",
+      "submitLabel": "转 YAML",
+      "hint": "JSON 也能变 YAML；可选键名顺序。",
+      "empty": "粘贴 JSON，选键顺序，再点击「转 YAML」",
+      "presets": [
+        {
+          "label": "对象",
+          "values": {
+            "order": "keep",
+            "value": "{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\",\"b\"],\"profile\":{\"city\":\"上海\"}}"
+          }
+        },
+        {
+          "label": "数组根",
+          "values": {
+            "order": "keep",
+            "value": "[1,2]"
+          }
+        },
+        {
+          "label": "字母序",
+          "values": {
+            "order": "sort",
+            "value": "{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\",\"b\"],\"profile\":{\"city\":\"上海\"}}"
+          }
+        },
+        {
+          "label": "坏 JSON",
+          "values": {
+            "order": "keep",
+            "value": "{bad}"
+          }
+        }
+      ]
     }
   }
 }

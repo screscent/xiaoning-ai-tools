@@ -3117,7 +3117,11 @@ function yamlDump(v,ind){
   }).join('\n');
 }
 function json2yaml(s){
-  let o;try{o=JSON.parse(s)}catch(e){return 'JSON 解析失败：'+e.message}
+  const raw=String(s);let order='keep',body=raw;
+  const i=raw.indexOf('\n');
+  if(i>0){const m=raw.slice(0,i).trim().match(/^(keep|sort)$/i);if(m){order=m[1].toLowerCase();body=raw.slice(i+1);}}
+  let o;try{o=JSON.parse(body)}catch(e){return 'JSON 解析失败：'+e.message}
+  if(order==='sort'){const sk=v=>Array.isArray(v)?v.map(sk):(v&&typeof v==='object'?Object.keys(v).sort().reduce((a,k)=>(a[k]=sk(v[k]),a),{}):v);o=sk(o);}
   return yamlDump(o,0)
 }
 function yamlFmt(s){
