@@ -29040,6 +29040,102 @@
           }
         }
       ]
+    },
+    "color::rgb2hex": {
+      "toolset": "color",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "format",
+          "type": "select",
+          "label": "输出格式",
+          "default": "hex",
+          "options": [
+            {
+              "value": "hex",
+              "label": "HEX 6 位"
+            },
+            {
+              "value": "short",
+              "label": "HEX 缩写"
+            },
+            {
+              "value": "css",
+              "label": "CSS 函数"
+            }
+          ]
+        },
+        {
+          "id": "r",
+          "type": "stepper",
+          "label": "R 红",
+          "default": "255",
+          "min": 0,
+          "max": 255,
+          "step": 1
+        },
+        {
+          "id": "g",
+          "type": "stepper",
+          "label": "G 绿",
+          "default": "0",
+          "min": 0,
+          "max": 255,
+          "step": 1
+        },
+        {
+          "id": "b",
+          "type": "stepper",
+          "label": "B 蓝",
+          "default": "0",
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      ],
+      "compose": "{format}\n{r},{g},{b}",
+      "example": "hex\n255,0,0",
+      "submitLabel": "转换",
+      "hint": "RGB 转 HEX；输出格式可选。",
+      "empty": "调整 R/G/B，再点击「转换」",
+      "presets": [
+        {
+          "label": "纯红",
+          "values": {
+            "format": "hex",
+            "r": "255",
+            "g": "0",
+            "b": "0"
+          }
+        },
+        {
+          "label": "微信绿",
+          "values": {
+            "format": "hex",
+            "r": "7",
+            "g": "193",
+            "b": "96"
+          }
+        },
+        {
+          "label": "深蓝",
+          "values": {
+            "format": "css",
+            "r": "26",
+            "g": "43",
+            "b": "60"
+          }
+        },
+        {
+          "label": "纯白",
+          "values": {
+            "format": "short",
+            "r": "255",
+            "g": "255",
+            "b": "255"
+          }
+        }
+      ]
     }
   }
 }
