@@ -3272,10 +3272,14 @@ function jsonDiff(s){
 }
 // ===== JSON/YAML 再补充（INI 互转 / Markdown 大纲）=====
 function json2ini(s){
-  let o;try{o=JSON.parse(String(s))}catch(e){return 'JSON 解析失败：'+e.message}
-  if(!o||typeof o!=='object'||Array.isArray(o))return '需要 JSON 对象';
+  const raw=String(s);
+  if(!raw.trim())return '请输入 JSON 对象（如 {"server":{"port":8080},"debug":true}）';
+  const r=jsonTryParse(raw);
+  if(!r.ok)return r.err;
+  const o=r.val;
+  if(o===null||typeof o!=='object'||Array.isArray(o))return '请输入 JSON 对象（不支持数组或标量根）';
   const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
-  const val=v=>v===null?'':String(v);
+  const val=v=>v===null?'':(typeof v==='object'?JSON.stringify(v):String(v));
   const lines=[],roots=[];
   for(const k of Object.keys(o)){
     if(isObj(o[k])){
@@ -3288,7 +3292,8 @@ function json2ini(s){
     lines.push('[default]');
     roots.forEach(k=>lines.push(k+'='+val(o[k])));
   }
-  return lines.join('\n').trim()+'\n\n节 '+lines.filter(x=>x.startsWith('[')).length+' 个';
+  const out=lines.join('\n').trim();
+  return out||'请输入至少一个键的 JSON 对象';
 }
 function ini2json(s){
   const out={};let cur=null;

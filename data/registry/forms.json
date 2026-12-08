@@ -27013,7 +27013,7 @@
    "compose": "{value}",
    "example": "{\"server\":{\"host\":\"localhost\",\"port\":8080},\"debug\":true}",
    "submitLabel": "转 INI",
-   "hint": "顶层对象变节；标量归 [default]。",
+   "hint": "顶层对象变节；标量归 [default]；解析失败会给出行列。",
    "empty": "粘贴 JSON 对象，再点击「转 INI」",
    "presets": [
     {

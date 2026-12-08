@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="jsonyaml::toini">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">顶层对象变节；标量归 [default]。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">顶层对象变节；标量归 [default]；解析失败会给出行列。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -42,7 +42,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "toini"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "JSON", "default": "{\"server\":{\"host\":\"localhost\",\"port\":8080},\"debug\":true}", "placeholder": "粘贴 JSON 对象，顶层对象键变 [节]"}], "compose": "{value}", "example": "{\"server\":{\"host\":\"localhost\",\"port\":8080},\"debug\":true}", "submitLabel": "转 INI", "hint": "顶层对象变节；标量归 [default]。", "empty": "粘贴 JSON 对象，再点击「转 INI」", "presets": [{"label": "默认", "values": {"value": "{\"server\":{\"host\":\"localhost\",\"port\":8080},\"debug\":true}"}}, {"label": "仅标量", "values": {"value": "{\"a\":1,\"b\":\"x\"}"}}, {"label": "嵌套值", "values": {"value": "{\"db\":{\"name\":\"app\"},\"cache\":{\"ttl\":60}}"}}, {"label": "坏 JSON", "values": {"value": "{bad}"}}], "key": "toini"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "JSON", "default": "{\"server\":{\"host\":\"localhost\",\"port\":8080},\"debug\":true}", "placeholder": "粘贴 JSON 对象，顶层对象键变 [节]"}], "compose": "{value}", "example": "{\"server\":{\"host\":\"localhost\",\"port\":8080},\"debug\":true}", "submitLabel": "转 INI", "hint": "顶层对象变节；标量归 [default]；解析失败会给出行列。", "empty": "粘贴 JSON 对象，再点击「转 INI」", "presets": [{"label": "默认", "values": {"value": "{\"server\":{\"host\":\"localhost\",\"port\":8080},\"debug\":true}"}}, {"label": "仅标量", "values": {"value": "{\"a\":1,\"b\":\"x\"}"}}, {"label": "嵌套值", "values": {"value": "{\"db\":{\"name\":\"app\"},\"cache\":{\"ttl\":60}}"}}, {"label": "坏 JSON", "values": {"value": "{bad}"}}], "key": "toini"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
