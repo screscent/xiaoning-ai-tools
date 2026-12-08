@@ -31815,6 +31815,50 @@
      }
     }
    ]
+  },
+  "devref::dockerfile": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "指令",
+     "default": "FROM",
+     "placeholder": "如 FROM / RUN / COPY / 多阶段"
+    }
+   ],
+   "compose": "{query}",
+   "example": "FROM",
+   "submitLabel": "查询",
+   "hint": "指令名大小写无关；输出分类、示例与先拷依赖清单的缓存注意点。",
+   "empty": "输入关键词（如 FROM / RUN / COPY），点击「查询」查看指令",
+   "presets": [
+    {
+     "label": "FROM",
+     "values": {
+      "query": "FROM"
+     }
+    },
+    {
+     "label": "RUN",
+     "values": {
+      "query": "RUN"
+     }
+    },
+    {
+     "label": "COPY",
+     "values": {
+      "query": "COPY"
+     }
+    },
+    {
+     "label": "未命中",
+     "values": {
+      "query": "xyz"
+     }
+    }
+   ]
   }
  }
 }

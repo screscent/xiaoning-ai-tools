@@ -6461,23 +6461,62 @@ function corsRef(s){
   }
   return '失败：未找到「'+raw+'」，可试 预检 / Allow-Origin / 凭证 / 报错';
 }
-const DOCKERFILE_REF={
- from:{n:'FROM（基础镜像）',a:['基础镜像'],t:'FROM node:20-alpine\n说明：多阶段构建可用 AS 命名：FROM node:20 AS build'},
- run:{n:'RUN（构建期执行）',a:['执行'],t:'RUN npm ci && npm run build\n说明：合并命令减少层数，安装后清理缓存。'},
- cmd:{n:'CMD（默认启动）',a:['启动'],t:'CMD ["node", "server.js"]\n说明：exec 形式可正确接收信号；可被 docker run 参数覆盖。'},
- entrypoint:{n:'ENTRYPOINT（入口）',a:['入口'],t:'ENTRYPOINT ["node", "server.js"]\n说明：固定入口，CMD 作为默认参数。'},
- copy:{n:'COPY（复制文件）',a:['复制'],t:'COPY package*.json ./\nCOPY . .\n说明：先拷依赖清单可利用层缓存。'},
- add:{n:'ADD（增强复制）',a:['解压'],t:'ADD app.tar.gz /app/\n说明：支持自动解压与 URL，优先用 COPY 更可预期。'},
- env:{n:'ENV（构建期环境变量）',a:['环境变量'],t:'ENV NODE_ENV=production\n说明：会写入镜像，敏感信息不要用 ENV。'},
- arg:{n:'ARG（构建参数）',a:['参数'],t:'ARG VERSION=1.0.0\n说明：仅构建期可见，需 ENV 才能进入运行时。'},
- workdir:{n:'WORKDIR（工作目录）',a:['目录'],t:'WORKDIR /app\n说明：后续指令的相对路径基准，不存在会自动创建。'},
- expose:{n:'EXPOSE（声明端口）',a:['端口'],t:'EXPOSE 3000\n说明：仅文档声明，实际映射靠 docker run -p。'},
- volume:{n:'VOLUME（数据卷）',a:['卷'],t:'VOLUME ["/data"]\n说明：声明持久化目录，避免容器删除丢数据。'},
- user:{n:'USER（运行用户）',a:['用户'],t:'USER node\n说明：避免 root 运行，先创建用户并 chown 目录。'},
- healthcheck:{n:'HEALTHCHECK（健康检查）',a:['健康检查'],t:'HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://localhost:3000/health || exit 1'},
- multistage:{n:'多阶段构建',a:['多阶段'],t:'FROM node:20 AS build\nRUN npm ci && npm run build\n\nFROM nginx:alpine\nCOPY --from=build /app/dist /usr/share/nginx/html\n说明：产物镜像更小，不含构建工具链。'}
-};
-function dockerfileRef(s){return xnRef(DOCKERFILE_REF,s,'Dockerfile 指令')}
+const DOCKERFILE_REF=[
+ ['from','FROM（基础镜像）','FROM node:20-alpine','指定基础镜像','基础','多阶段可用 AS 命名',['基础镜像']],
+ ['arg','ARG（构建参数）','ARG VERSION=1.0.0','构建期参数','构建','仅构建期可见，需 ENV 才进运行时',['参数']],
+ ['env','ENV（环境变量）','ENV NODE_ENV=production','写入镜像的环境变量','构建','敏感信息不要用 ENV',['环境变量']],
+ ['workdir','WORKDIR（工作目录）','WORKDIR /app','后续指令路径基准','基础','不存在会自动创建',['目录']],
+ ['copy','COPY（复制文件）','COPY package*.json ./','复制文件到镜像','构建','先拷依赖清单利用缓存',['复制']],
+ ['add','ADD（增强复制）','ADD app.tar.gz /app/','复制并可自动解压','构建','优先用 COPY 更可预期',['解压']],
+ ['run','RUN（构建期执行）','RUN npm ci && npm run build','构建期执行命令','构建','合并命令减少层数',['执行']],
+ ['cmd','CMD（默认启动）','CMD ["node", "server.js"]','默认启动命令','运行','exec 形式可正确接收信号',['启动']],
+ ['entrypoint','ENTRYPOINT（入口）','ENTRYPOINT ["node", "server.js"]','固定入口','运行','CMD 作为默认参数',['入口']],
+ ['expose','EXPOSE（声明端口）','EXPOSE 3000','声明监听端口','运行','实际映射靠 docker run -p',['端口']],
+ ['volume','VOLUME（数据卷）','VOLUME ["/data"]','声明持久化目录','运行','避免删除容器丢数据',['卷']],
+ ['user','USER（运行用户）','USER node','指定运行用户','安全','避免 root 运行',['用户']],
+ ['healthcheck','HEALTHCHECK（健康检查）','HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://localhost:3000/health || exit 1','容器健康检查','运行','状态会标记 healthy/unhealthy',['健康检查']],
+ ['multistage','多阶段构建','FROM node:20 AS build\nRUN npm ci && npm run build\n\nFROM nginx:alpine\nCOPY --from=build /app/dist /usr/share/nginx/html','产物镜像更小','基础','COPY --from 取上一阶段产物',['多阶段']],
+ ['label','LABEL（元数据）','LABEL maintainer="you@example.com"','镜像元数据','元数据','用于版本与来源标注',['元数据']],
+ ['dockerignore','.dockerignore','node_modules/\n.git/\n.env','构建上下文排除','构建','减少上下文体积与泄密',['dockerignore']]
+];
+const DOCKERFILE_CAT_ORDER=['基础','构建','运行','元数据','安全'];
+function dockerfileDetail([key,name,example,desc,cat,tip]){
+  return [name+' — '+desc,'分类：'+cat,'示例：'+example,'说明：'+desc,'提示：'+tip].join('\n');
+}
+function dockerfileRef(s){
+  const raw=String(s).trim();
+  if(!raw)return '请输入关键词（如 FROM / RUN / COPY / 多阶段）';
+  const toks=raw.toLowerCase().split(/[\s,，、/]+/).filter(t=>t&&t!=='dockerfile');
+  if(!toks.length)return '请输入关键词（如 FROM / RUN / COPY / 多阶段）';
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const has=(hay,t)=>/^[a-z0-9._-]+$/.test(t)
+    ?new RegExp('(^|[^a-z0-9])'+esc(t)+'([^a-z0-9]|$)').test(hay)
+    :hay.includes(t);
+  const q=raw.toLowerCase();
+  const exact=DOCKERFILE_REF.find(([key,name,,, , ,aliases])=>key===q||name.toLowerCase()===q||(aliases||[]).some(x=>x.toLowerCase()===q));
+  if(exact)return dockerfileDetail(exact);
+  if(toks.length===1){
+    const one=DOCKERFILE_REF.find(([key,name,,, , ,aliases])=>key===toks[0]||name.toLowerCase()===toks[0]||(aliases||[]).some(x=>x.toLowerCase()===toks[0]));
+    if(one)return dockerfileDetail(one);
+  }
+  let hit=DOCKERFILE_REF.filter(([key,name,example,desc,cat,tip,aliases])=>{
+    const hay=[key,name,desc,cat,tip].concat(aliases||[]).join(' ').toLowerCase();
+    return toks.every(t=>t.length>=2&&has(hay,t));
+  });
+  if(!hit.length){
+    hit=DOCKERFILE_REF.filter(([key,name,example])=>toks.every(t=>t.length>=2&&example.toLowerCase().includes(t)));
+  }
+  if(hit.length===1)return dockerfileDetail(hit[0]);
+  if(hit.length>1){
+    const groups=[];
+    for(const cat of DOCKERFILE_CAT_ORDER){
+      const rows=hit.filter(x=>x[4]===cat);
+      if(rows.length)groups.push('['+cat+']\n'+rows.map(([key,name,example,desc])=>name+' — '+desc).join('\n'));
+    }
+    return '匹配 '+hit.length+' 条：\n'+groups.join('\n');
+  }
+  return '失败：未找到「'+raw+'」，可试 FROM / RUN / COPY / 多阶段';
+}
 const K8S_REF={
  pod:{n:'Pod（最小调度单元）',a:['容器组'],t:'apiVersion: v1\nkind: Pod\nmetadata: {name: demo}\nspec:\n  containers:\n  - name: app\n    image: nginx:alpine\n    ports: [{containerPort: 80}]'},
  deployment:{n:'Deployment（无状态部署）',a:['部署'],t:'apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: web}\nspec:\n  replicas: 2\n  selector: {matchLabels: {app: web}}\n  template:\n    metadata: {labels: {app: web}}\n    spec:\n      containers:\n      - name: web\n        image: nginx:alpine'},
