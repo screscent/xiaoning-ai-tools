@@ -39,7 +39,13 @@ function base58d(s){const t=String(s).trim();if(!t)return '';let n=0n;for(const 
 function adler32(s){const b=new TextEncoder().encode(s);let a=1,d=0;for(const x of b){a=(a+x)%65521;d=(d+a)%65521}return ((d<<16)|a).toString(16).padStart(8,'0')}
 function utf8dump(s){const b=[...new TextEncoder().encode(s)];const rows=[...String(s)].map(c=>{const cp=c.codePointAt(0);const bs=[...new TextEncoder().encode(c)].map(x=>x.toString(16).padStart(2,'0').toUpperCase()).join(' ');return 'U+'+cp.toString(16).toUpperCase().padStart(4,'0')+'  '+bs+'  '+(c==='\n'?'\\n':c)});return '字符 '+rows.length+' 个，字节 '+b.length+' 个\n'+rows.join('\n')}
 // ===== 编码基础补充（自动识别 / Base64 体积反算 / Hex 美化）=====
-function urlE(s){return encodeURIComponent(s)}
+function urlE(s){
+  const str=String(s), m=str.match(/^(comp|full)\r?\n/);
+  let mode='comp', t=str;
+  if(m){mode=m[1];t=str.slice(m[0].length)}
+  if(!t.trim())return '请输入要编码的文本';
+  return mode==='full'?encodeURI(t):encodeURIComponent(t);
+}
 function urlD(s){try{return decodeURIComponent(s)}catch(e){return 'URL 解码失败：'+e.message}}
 function hexE(s){return [...new TextEncoder().encode(s)].map(b=>b.toString(16).padStart(2,'0')).join(' ')}
 

@@ -27747,6 +27747,72 @@
           }
         }
       ]
+    },
+    "codec::urle": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "mode",
+          "type": "select",
+          "label": "编码范围",
+          "default": "comp",
+          "options": [
+            {
+              "value": "comp",
+              "label": "组件（查询参数）"
+            },
+            {
+              "value": "full",
+              "label": "整条 URL"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "文本",
+          "default": "小凝 AI 工具集",
+          "placeholder": "粘贴要编码的文本或链接"
+        }
+      ],
+      "compose": "{mode}\n{value}",
+      "example": "comp\n小凝 AI 工具集",
+      "submitLabel": "编码",
+      "hint": "URL 编码文本或整条链接；范围可选。",
+      "empty": "粘贴文本，再点击「编码」",
+      "presets": [
+        {
+          "label": "中文参数",
+          "values": {
+            "mode": "comp",
+            "value": "小凝 AI 工具集"
+          }
+        },
+        {
+          "label": "整条 URL",
+          "values": {
+            "mode": "full",
+            "value": "https://example.com/搜索?q=小凝 AI"
+          }
+        },
+        {
+          "label": "带空格",
+          "values": {
+            "mode": "comp",
+            "value": "hello world&x=1"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "mode": "comp",
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
