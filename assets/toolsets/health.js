@@ -6160,7 +6160,21 @@ function sleepNeed(s){
     '小睡：午间 20~30 分钟，避免傍晚后小睡\n'+
     '提示：长期失眠或白天嗜睡请就医';
 }
-function sittingCalc(s){const h=parseFloat(s)||8;return `久坐: ${h} 小时\n起身: 每 45–60 分钟起身 3–5 分钟\n活动: 每日中等强度 ≥30 分钟\n步数: 6000–8000 步（约 ${Math.round(h*60)} 分钟久坐需 ${Math.round(h*60/60*5)} 分钟活动抵消）`}
+function sittingCalc(s){
+  const raw=String(s).trim();
+  if(raw==='')return '请输入久坐小时数（0.5~16），如 8';
+  const h=Number(raw);
+  if(!Number.isFinite(h))return '请输入数字：久坐小时';
+  if(h<0.5||h>16)return '请输入久坐：0.5~16 小时';
+  const level=h<4?'良好':h<6?'一般':h<10?'偏高':'高';
+  const lo=Math.ceil(h), hi=Math.ceil(h*4/3);
+  const offset=Math.round(h*5);
+  return '久坐 '+h+' 小时（'+level+'）\n'+
+    '建议起身：每 45~60 分钟 1 次（约 '+lo+'~'+hi+' 次/天）\n'+
+    '抵消活动：每日中等强度 '+offset+' 分钟（按每小时 5 分钟）\n'+
+    '步数目标：6000~8000 步\n'+
+    '提示：连续久坐 >90 分钟风险升高，设闹钟提醒';
+}
 
 const GEN={ bmi:bmiCalc,bmr:bmrCalc,tdee:tdeeCalc,water:waterCalc,fat:bodyfatCalc,ideal:idealWeight,macro:macroCalc,hrzone:hrZone,bp:bpClass,glucose:glucoseConv,pace:paceCalc,waist:waistRatio,orm:oneRmCalc,burn:burnCalc,bpavg:bpAvg,sleepdebt:sleepDebt,bac:bacCalc,steps:stepsCalc,hrr:hrReserve,waterplan:waterPlan,sodium:sodiumCalc,protein:proteinCalc,pregain:pregainCalc,sleepneed:sleepNeed,sitting:sittingCalc};
 
