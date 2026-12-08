@@ -27362,7 +27362,7 @@
    "compose": "{left}\n---\n{right}",
    "example": "{\n  \"a\": 1,\n  \"b\": { \"c\": 2, \"d\": 3 },\n  \"e\": 4\n}\n---\n{\n  \"a\": 1,\n  \"b\": { \"c\": 5 },\n  \"f\": 6\n}",
    "submitLabel": "生成补丁",
-   "hint": "算出两份 JSON 的差异补丁；--- 分隔左右。",
+   "hint": "两份 JSON → RFC 7386 合并补丁；左右错误分别给行列。",
    "empty": "粘贴左侧原 JSON 与右侧目标 JSON，再点击「生成补丁」",
    "presets": [
     {

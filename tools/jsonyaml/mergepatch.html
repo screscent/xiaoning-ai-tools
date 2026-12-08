@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="jsonyaml::mergepatch">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">算出两份 JSON 的差异补丁；--- 分隔左右。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">两份 JSON → RFC 7386 合并补丁；左右错误分别给行列。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -52,7 +52,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "mergepatch"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "left", "type": "text", "multiline": true, "rows": 10, "label": "原 JSON（左）", "default": "{\n  \"a\": 1,\n  \"b\": { \"c\": 2, \"d\": 3 },\n  \"e\": 4\n}", "placeholder": "左侧原对象"}, {"id": "right", "type": "text", "multiline": true, "rows": 10, "label": "目标 JSON（右）", "default": "{\n  \"a\": 1,\n  \"b\": { \"c\": 5 },\n  \"f\": 6\n}", "placeholder": "右侧目标对象"}], "compose": "{left}\n---\n{right}", "example": "{\n  \"a\": 1,\n  \"b\": { \"c\": 2, \"d\": 3 },\n  \"e\": 4\n}\n---\n{\n  \"a\": 1,\n  \"b\": { \"c\": 5 },\n  \"f\": 6\n}", "submitLabel": "生成补丁", "hint": "算出两份 JSON 的差异补丁；--- 分隔左右。", "empty": "粘贴左侧原 JSON 与右侧目标 JSON，再点击「生成补丁」", "presets": [{"label": "嵌套变更", "values": {"left": "{\n  \"a\": 1,\n  \"b\": { \"c\": 2, \"d\": 3 },\n  \"e\": 4\n}", "right": "{\n  \"a\": 1,\n  \"b\": { \"c\": 5 },\n  \"f\": 6\n}"}}, {"label": "新增键", "values": {"left": "{\"a\":1}", "right": "{\"a\":1,\"b\":2}"}}, {"label": "删除键", "values": {"left": "{\"a\":1,\"b\":2}", "right": "{\"a\":1}"}}, {"label": "空差异", "values": {"left": "{\"a\":1}", "right": "{\"a\":1}"}}], "key": "mergepatch"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "left", "type": "text", "multiline": true, "rows": 10, "label": "原 JSON（左）", "default": "{\n  \"a\": 1,\n  \"b\": { \"c\": 2, \"d\": 3 },\n  \"e\": 4\n}", "placeholder": "左侧原对象"}, {"id": "right", "type": "text", "multiline": true, "rows": 10, "label": "目标 JSON（右）", "default": "{\n  \"a\": 1,\n  \"b\": { \"c\": 5 },\n  \"f\": 6\n}", "placeholder": "右侧目标对象"}], "compose": "{left}\n---\n{right}", "example": "{\n  \"a\": 1,\n  \"b\": { \"c\": 2, \"d\": 3 },\n  \"e\": 4\n}\n---\n{\n  \"a\": 1,\n  \"b\": { \"c\": 5 },\n  \"f\": 6\n}", "submitLabel": "生成补丁", "hint": "两份 JSON → RFC 7386 合并补丁；左右错误分别给行列。", "empty": "粘贴左侧原 JSON 与右侧目标 JSON，再点击「生成补丁」", "presets": [{"label": "嵌套变更", "values": {"left": "{\n  \"a\": 1,\n  \"b\": { \"c\": 2, \"d\": 3 },\n  \"e\": 4\n}", "right": "{\n  \"a\": 1,\n  \"b\": { \"c\": 5 },\n  \"f\": 6\n}"}}, {"label": "新增键", "values": {"left": "{\"a\":1}", "right": "{\"a\":1,\"b\":2}"}}, {"label": "删除键", "values": {"left": "{\"a\":1,\"b\":2}", "right": "{\"a\":1}"}}, {"label": "空差异", "values": {"left": "{\"a\":1}", "right": "{\"a\":1}"}}], "key": "mergepatch"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

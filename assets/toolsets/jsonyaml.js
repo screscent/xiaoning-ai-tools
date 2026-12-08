@@ -6914,11 +6914,30 @@ function jsonSizeMap(s){
 function jsonMergePatch(s){
   const t=String(s);
   if(!t.trim())return '请输入两份 JSON（用单独一行 --- 分隔）';
-  const parts=t.split(/\r?\n---\r?\n/);
+  const parts=t.split(/^[ \t]*---[ \t]*\r?$/m);
   if(parts.length<2)return '格式：两份 JSON 之间用单独一行 --- 分隔';
-  let a,b;try{a=JSON.parse(parts[0])}catch(e){return '左侧 JSON 解析失败：'+e.message}
-  try{b=JSON.parse(parts.slice(1).join('\n---\n'))}catch(e){return '右侧 JSON 解析失败：'+e.message}
+  const l=parts[0], r=parts.slice(1).join('\n---\n');
+  if(!l.trim()&&!r.trim())return '请输入两份 JSON（用单独一行 --- 分隔）';
+  if(!l.trim())return '请输入左侧 JSON（原对象）';
+  if(!r.trim())return '请输入右侧 JSON（目标对象）';
+  const rl=jsonTryParse(l);
+  if(!rl.ok)return rl.err.replace(/^请输入有效 JSON：/,'请输入有效 JSON（左侧）：');
+  const rr=jsonTryParse(r);
+  if(!rr.ok)return rr.err.replace(/^请输入有效 JSON：/,'请输入有效 JSON（右侧）：');
+  const a=rl.val,b=rr.val;
   const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+  const same=(x,y)=>{
+    if(x===y)return true;
+    if(typeof x!==typeof y)return false;
+    if(x&&y&&typeof x==='object'){
+      if(Array.isArray(x)!==Array.isArray(y))return false;
+      if(Array.isArray(x))return x.length===y.length&&x.every((v,i)=>same(v,y[i]));
+      const kx=Object.keys(x),ky=Object.keys(y);
+      if(kx.length!==ky.length)return false;
+      return kx.every(k=>k in y&&same(x[k],y[k]));
+    }
+    return false;
+  };
   const patch=(x,y)=>{
     if(!isObj(y))return y;
     if(!isObj(x))x={};
@@ -6927,7 +6946,7 @@ function jsonMergePatch(s){
     for(const k of Object.keys(y)){
       if(!(k in x))out[k]=y[k];
       else if(isObj(x[k])&&isObj(y[k])){const p=patch(x[k],y[k]);if(Object.keys(p).length)out[k]=p;}
-      else if(JSON.stringify(x[k])!==JSON.stringify(y[k]))out[k]=y[k];
+      else if(!same(x[k],y[k]))out[k]=y[k];
     }
     return out;
   };
