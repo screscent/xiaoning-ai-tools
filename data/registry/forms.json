@@ -28173,6 +28173,65 @@
           }
         }
       ]
+    },
+    "codec::caesar": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "shift",
+          "type": "stepper",
+          "label": "位移量",
+          "default": "3",
+          "min": 1,
+          "max": 25,
+          "step": 1
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "文本",
+          "default": "Hello",
+          "placeholder": "粘贴要位移的文本"
+        }
+      ],
+      "compose": "{shift}\n{value}",
+      "example": "3\nHello",
+      "submitLabel": "位移",
+      "hint": "凯撒位移；位移量 1–25 可选。",
+      "empty": "填写位移量并粘贴文本，再点击「位移」",
+      "presets": [
+        {
+          "label": "位移 3",
+          "values": {
+            "shift": "3",
+            "value": "Hello"
+          }
+        },
+        {
+          "label": "位移 13",
+          "values": {
+            "shift": "13",
+            "value": "Hello"
+          }
+        },
+        {
+          "label": "位移 25",
+          "values": {
+            "shift": "25",
+            "value": "Ab"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "shift": "3",
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
