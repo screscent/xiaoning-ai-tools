@@ -6857,15 +6857,39 @@ function jsonMultiPath(s){
   return paths.map(p=>{const v=get(p);return p+' = '+(v===undefined?'(缺失)':JSON.stringify(v));}).join('\n');
 }
 function jsonKeyCase(s){
-  const i=String(s).indexOf('\n');if(i<0)return '首行写 camel|snake|kebab|pascal，其后 JSON';
-  const style=String(s).slice(0,i).trim().toLowerCase();
-  if(!/^(camel|snake|kebab|pascal)$/.test(style))return '首行写 camel|snake|kebab|pascal，其后 JSON';
-  let o;try{o=JSON.parse(String(s).slice(i+1))}catch(e){return 'JSON 解析失败：'+e.message}
+  const str=String(s);
+  if(!str.trim())return '请输入风格与 JSON（首行 camel|snake|kebab|pascal）';
+  const i=str.indexOf('\n');
+  if(i<0)return '格式：第 1 行写风格（camel|snake|kebab|pascal），其后粘贴 JSON';
+  const style=str.slice(0,i).trim().toLowerCase();
+  if(!/^(camel|snake|kebab|pascal)$/.test(style))return '格式：第 1 行写风格（camel|snake|kebab|pascal），其后粘贴 JSON';
+  const body=str.slice(i+1);
+  if(!body.trim())return '请输入 JSON（对象或数组，如 {"user_name":1}）';
+  const r=jsonTryParse(body);
+  if(!r.ok)return r.err;
+  const o=r.val;
+  if(o===null||typeof o!=='object')return '请输入 JSON 对象或数组（不支持标量根）';
   const words=k=>String(k).replace(/([a-z0-9])([A-Z])/g,'$1 $2').split(/[^A-Za-z0-9]+/).filter(Boolean).map(x=>x.toLowerCase());
   const conv=k=>{const w=words(k);if(!w.length)return k;if(style==='snake')return w.join('_');if(style==='kebab')return w.join('-');if(style==='pascal')return w.map(x=>x[0].toUpperCase()+x.slice(1)).join('');return w[0]+w.slice(1).map(x=>x[0].toUpperCase()+x.slice(1)).join('');};
-  let n=0;
-  const walk=v=>{if(Array.isArray(v))return v.map(walk);if(v&&typeof v==='object'){const out={};for(const k of Object.keys(v)){const nk=conv(k);if(nk!==k)n++;out[nk]=walk(v[k]);}return out;}return v;};
-  return JSON.stringify(walk(o),null,2)+'\n\n转换键名 '+n+' 个（'+style+'）';
+  const walk=v=>{
+    if(Array.isArray(v))return v.map(walk);
+    if(v&&typeof v==='object'){
+      const out={},seen=new Map();
+      for(const k of Object.keys(v)){
+        const nk=conv(k);
+        if(seen.has(nk))return '失败：键「'+nk+'」冲突（'+seen.get(nk)+' 与 '+k+' 转换后同名）';
+        seen.set(nk,k);
+        out[nk]=walk(v[k]);
+      }
+      return out;
+    }
+    return v;
+  };
+  const out=walk(o);
+  if(typeof out==='string'&&out.startsWith('失败：'))return out;
+  const text=JSON.stringify(out,null,2);
+  if(text==='{}'||text==='[]')return '请输入至少一个键或元素的 JSON';
+  return text;
 }
 function jsonSizeMap(s){
   if(!String(s).trim())return '请输入 JSON';

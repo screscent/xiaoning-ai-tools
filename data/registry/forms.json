@@ -25869,7 +25869,7 @@
    "compose": "{style}\n{value}",
    "example": "camel\n{\"userName\":\"小凝\",\"user_age\":3,\"profile\":{\"cityName\":\"上海\"}}",
    "submitLabel": "转换",
-   "hint": "键名风格一把切；四种风格任选。",
+   "hint": "四种风格互转；深层/数组递归；冲突与坏 JSON 会提示。",
    "empty": "粘贴 JSON，选目标风格，再点击「转换」",
    "result": {
     "primaryMatch": "^\\{"
