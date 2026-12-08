@@ -3019,11 +3019,21 @@ function httpStatus(s){
   const lines=hit.map(k=>k+' '+HTTP_CODES[k]);
   return lines.length>20?lines.slice(0,20).join('\n')+'\n…共 '+lines.length+' 个匹配':lines.join('\n');
 }
-const MIME_MAP={json:'application/json',js:'text/javascript',mjs:'text/javascript',ts:'text/typescript',html:'text/html',css:'text/css',txt:'text/plain',md:'text/markdown',csv:'text/csv',xml:'application/xml',yaml:'application/yaml',yml:'application/yaml',pdf:'application/pdf',zip:'application/zip',gz:'application/gzip',tar:'application/x-tar',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',svg:'image/svg+xml',ico:'image/x-icon',mp3:'audio/mpeg',wav:'audio/wav',mp4:'video/mp4',webm:'video/webm',woff:'font/woff',woff2:'font/woff2',ttf:'font/ttf',wasm:'application/wasm',exe:'application/octet-stream'};
+const MIME_MAP={json:'application/json',js:'text/javascript',mjs:'text/javascript',ts:'text/typescript',html:'text/html',htm:'text/html',css:'text/css',txt:'text/plain',md:'text/markdown',markdown:'text/markdown',csv:'text/csv',xml:'application/xml',yaml:'application/yaml',yml:'application/yaml',pdf:'application/pdf',zip:'application/zip',gz:'application/gzip',tar:'application/x-tar',png:'image/png',apng:'image/apng',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',avif:'image/avif',heic:'image/heic',bmp:'image/bmp',tif:'image/tiff',tiff:'image/tiff',svg:'image/svg+xml',ico:'image/x-icon',mp3:'audio/mpeg',wav:'audio/wav',m4a:'audio/mp4',ogg:'audio/ogg',oga:'audio/ogg',mp4:'video/mp4',webm:'video/webm',mov:'video/quicktime',avi:'video/x-msvideo',mkv:'video/x-matroska',woff:'font/woff',woff2:'font/woff2',ttf:'font/ttf',otf:'font/otf',eot:'application/vnd.ms-fontobject',wasm:'application/wasm',exe:'application/octet-stream','7z':'application/x-7z-compressed',rar:'application/vnd.rar',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',ppt:'application/vnd.ms-powerpoint',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',epub:'application/epub+zip',apk:'application/vnd.android.package-archive',ics:'text/calendar',vcf:'text/vcard',webmanifest:'application/manifest+json',jsonld:'application/ld+json',map:'application/json'};
 function mimeType(s){
-  const t=s.trim().toLowerCase().replace(/^\./,'');if(!t)return '输入扩展名（如 json）或 MIME（如 application/json）';
-  if(t.includes('/')){const hit=Object.keys(MIME_MAP).filter(k=>MIME_MAP[k]===t);return hit.length?t+' → '+hit.map(x=>'.'+x).join(' / '):'未收录该 MIME'}
-  return '.'+t+' → '+(MIME_MAP[t]||'（未收录）')
+  const raw=String(s).trim();
+  if(!raw)return '请输入扩展名或 MIME（如 json / application/json）';
+  const t=raw.toLowerCase().replace(/^\.+/,'');
+  if(!t)return '格式：请输入扩展名（如 json）或 MIME（如 application/json）';
+  if(t.indexOf('/')>=0){
+    const mime=t.split(';')[0].trim();
+    if(!mime||mime.indexOf('/')<0)return '格式：MIME 需形如 type/subtype（如 application/json）';
+    if(mime.indexOf('*')>=0)return '失败：不支持通配符 MIME「'+mime+'」，请给出具体类型';
+    const hit=Object.keys(MIME_MAP).filter(k=>MIME_MAP[k]===mime);
+    return hit.length?mime+' → '+hit.map(x=>'.'+x).join(' / '):'失败：未收录该 MIME「'+mime+'」，可试 application/json / text/html';
+  }
+  if(/[\s;]/.test(t))return '格式：扩展名不能含空格或分号（如 json）';
+  return MIME_MAP[t]?'.'+t+' → '+MIME_MAP[t]:'失败：未收录该扩展名「'+t+'」，可试 json / png / html';
 }
 function cronPart(v,unit,lo,hi){
   if(v==='*')return '每'+unit;

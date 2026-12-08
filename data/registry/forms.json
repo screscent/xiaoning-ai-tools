@@ -30975,6 +30975,50 @@
      }
     }
    ]
+  },
+  "devref::mime": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "扩展名或 MIME",
+     "default": "json",
+     "placeholder": "如 json / .png / application/json"
+    }
+   ],
+   "compose": "{query}",
+   "example": "json",
+   "submitLabel": "查询",
+   "hint": "输入扩展名（json / .png）或 MIME（可带 ; 参数），双向查询。",
+   "empty": "输入扩展名或 MIME，再点击「查询」",
+   "presets": [
+    {
+     "label": "json",
+     "values": {
+      "query": "json"
+     }
+    },
+    {
+     "label": ".png",
+     "values": {
+      "query": ".png"
+     }
+    },
+    {
+     "label": "text/html",
+     "values": {
+      "query": "text/html; charset=utf-8"
+     }
+    },
+    {
+     "label": "未知",
+     "values": {
+      "query": "xyz"
+     }
+    }
+   ]
   }
  }
 }
