@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="jsonyaml::diff">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">旧新对比看增删改；分隔行自动补上。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">旧新对比看增删改；解析失败会标明旧/新侧与行列。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -44,7 +44,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "diff"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "old", "type": "text", "multiline": true, "rows": 8, "label": "旧 JSON", "default": "{\"a\":1,\"b\":{\"c\":2,\"d\":3}}", "placeholder": "基准版本"}, {"id": "new", "type": "text", "multiline": true, "rows": 8, "label": "新 JSON", "default": "{\"a\":1,\"b\":{\"c\":2,\"d\":4},\"e\":5}", "placeholder": "对比版本"}], "compose": "{old}\n---\n{new}", "example": "{\"a\":1,\"b\":{\"c\":2,\"d\":3}}\n---\n{\"a\":1,\"b\":{\"c\":2,\"d\":4},\"e\":5}", "submitLabel": "比对", "hint": "旧新对比看增删改；分隔行自动补上。", "empty": "填旧、新两段 JSON，再点击「比对」", "presets": [{"label": "默认", "values": {"old": "{\"a\":1,\"b\":{\"c\":2,\"d\":3}}", "new": "{\"a\":1,\"b\":{\"c\":2,\"d\":4},\"e\":5}"}}, {"label": "仅新增", "values": {"old": "{\"a\":1}", "new": "{\"a\":1,\"b\":2}"}}, {"label": "仅删除", "values": {"old": "{\"a\":1,\"b\":2}", "new": "{\"a\":1}"}}, {"label": "坏 JSON", "values": {"old": "{bad}", "new": "{}"}}], "key": "diff"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "old", "type": "text", "multiline": true, "rows": 8, "label": "旧 JSON", "default": "{\"a\":1,\"b\":{\"c\":2,\"d\":3}}", "placeholder": "基准版本"}, {"id": "new", "type": "text", "multiline": true, "rows": 8, "label": "新 JSON", "default": "{\"a\":1,\"b\":{\"c\":2,\"d\":4},\"e\":5}", "placeholder": "对比版本"}], "compose": "{old}\n---\n{new}", "example": "{\"a\":1,\"b\":{\"c\":2,\"d\":3}}\n---\n{\"a\":1,\"b\":{\"c\":2,\"d\":4},\"e\":5}", "submitLabel": "比对", "hint": "旧新对比看增删改；解析失败会标明旧/新侧与行列。", "empty": "填旧、新两段 JSON，再点击「比对」", "presets": [{"label": "默认", "values": {"old": "{\"a\":1,\"b\":{\"c\":2,\"d\":3}}", "new": "{\"a\":1,\"b\":{\"c\":2,\"d\":4},\"e\":5}"}}, {"label": "仅新增", "values": {"old": "{\"a\":1}", "new": "{\"a\":1,\"b\":2}"}}, {"label": "仅删除", "values": {"old": "{\"a\":1,\"b\":2}", "new": "{\"a\":1}"}}, {"label": "坏 JSON", "values": {"old": "{bad}", "new": "{}"}}], "key": "diff"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
