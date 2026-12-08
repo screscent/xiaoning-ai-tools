@@ -2690,19 +2690,25 @@ function hrZone(s){
 }
 
 function bpClass(s){
-  const m=String(s).trim().match(/^(\d{2,3})\s*[\/,，]\s*(\d{2,3})$/);
-  if(!m)return '格式：收缩压/舒张压，如 120/80';
-  const sbp=+m[1],dbp=+m[2];
-  if(sbp<50||sbp>260||dbp<30||dbp>160)return '参数无效：数值超出合理范围';
-  let lv;
-  if(sbp<90||dbp<60)lv='偏低血压';
-  else if(sbp<120&&dbp<80)lv='正常';
-  else if(sbp<140&&dbp<90)lv='正常高值';
-  else if(sbp<160||dbp<100)lv='1 级高血压（轻度）';
-  else if(sbp<180||dbp<110)lv='2 级高血压（中度）';
-  else lv='3 级高血压（重度）';
-  return sbp+'/'+dbp+' mmHg → '+lv+'\n依据：中国高血压指南（诊室血压）\n提示：单次测量不能诊断，请就医确认';
+  const raw=String(s).trim();
+  if(raw==='')return '请输入收缩压/舒张压，如 120/80';
+  const m=raw.match(/^(\d{2,3})\s*[\/／,，]\s*(\d{2,3})$/);
+  if(!m)return '请输入血压格式：收缩压/舒张压，如 120/80';
+  const sbp=Number(m[1]), dbp=Number(m[2]);
+  if(sbp<50||sbp>260||dbp<30||dbp>160)return '请输入合理血压：收缩压 50~260 / 舒张压 30~160 mmHg';
+  let lv,advice;
+  if(sbp<90||dbp<60){lv='偏低血压';advice='起身放缓，避免久站；反复头晕请就医';}
+  else if(sbp<120&&dbp<80){lv='正常';advice='保持低盐饮食与规律运动；每年测量一次';}
+  else if(sbp<140&&dbp<90){lv='正常高值';advice='减盐控重、每周 150 分钟运动；每 6 个月测量';}
+  else if(sbp<160||dbp<100){lv='1 级高血压（轻度）';advice='建议家庭自测并记录 1~2 周；尽早就医评估';}
+  else if(sbp<180||dbp<110){lv='2 级高血压（中度）';advice='尽快就医，遵医嘱调整生活方式与用药';}
+  else {lv='3 级高血压（重度）';advice='立即就医；如伴胸痛/气促/视物模糊请急诊';}
+  return sbp+'/'+dbp+' mmHg（诊室血压）\n'+
+    '分级：'+lv+'\n'+
+    '建议：'+advice+'\n'+
+    '提示：单次测量不能诊断，请就医确认';
 }
+
 function glucoseConv(s){
   const t=String(s).trim().toLowerCase();
   const m=t.match(/^(-?[\d.]+)\s*(mg\/dl|mgdl|mmol\/l|mmoll)?$/);
