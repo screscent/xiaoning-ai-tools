@@ -55,9 +55,17 @@ function cComplement(s){
   return '原色 '+x+'\n补色 '+rot(180)+'\n三元色 '+rot(120)+'\n三元色 '+rot(240);
 }
 function cGrayscale(s){
-  const x=colHex6(s);if(!x)return '请输入 #RRGGBB';
+  const str=String(s),m=str.match(/^(detail|value|css)\r?\n/);let mode='detail',t=str;
+  if(m){mode=m[1];t=str.slice(m[0].length)}
+  const x=colHex6(t);if(!x)return '请输入 #RRGGBB 或 #RGB 颜色';
   const [r,g,b]=colRgb(x);const v=Math.round(0.299*r+0.587*g+0.114*b);
-  return '灰度值 '+v+'（'+Math.round(v/255*100)+'%）\n灰度色 '+colToHex(v,v,v);
+  const gx=colToHex(v,v,v),pct=Math.round(v/255*100);
+  if(mode==='value')return String(v);
+  if(mode==='css')return '--gray: '+gx+';\n--on-gray: '+(v<128?'#ffffff':'#000000')+';';
+  const l=lum(gx),cw=(lum('#ffffff')+0.05)/(l+0.05),cb=(l+0.05)/(lum('#000000')+0.05);
+  const white=cw>=cb,ratio=white?cw:cb;
+  const lvl=ratio>=7?'AAA 通过':ratio>=4.5?'AA 通过':'未达标';
+  return '原色 '+x+'\n灰度值 '+v+'（'+pct+'%）\n灰度色 '+gx+'\n建议文字色 '+(white?'#ffffff':'#000000')+'（对比度 '+ratio.toFixed(2)+' : 1 · '+lvl+'）';
 }
 function cInvert(s){
   const x=colHex6(s);if(!x)return '请输入 #RRGGBB';
