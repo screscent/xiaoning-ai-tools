@@ -31683,6 +31683,50 @@
      }
     }
    ]
+  },
+  "devref::gitignore": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "关键词",
+     "default": "Node",
+     "placeholder": "如 Node / Python / 构建产物 / 密钥"
+    }
+   ],
+   "compose": "{query}",
+   "example": "Node",
+   "submitLabel": "查询",
+   "hint": "关键词大小写无关，可带 gitignore 前缀；输出分类、可直接粘贴的规则与注意点。",
+   "empty": "输入关键词（如 Node / Python / 构建产物），点击「查询」查看模板",
+   "presets": [
+    {
+     "label": "Node",
+     "values": {
+      "query": "Node"
+     }
+    },
+    {
+     "label": "Python",
+     "values": {
+      "query": "Python"
+     }
+    },
+    {
+     "label": "构建产物",
+     "values": {
+      "query": "构建产物"
+     }
+    },
+    {
+     "label": "未命中",
+     "values": {
+      "query": "xyz"
+     }
+    }
+   ]
   }
  }
 }

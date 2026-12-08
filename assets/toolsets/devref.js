@@ -6300,19 +6300,60 @@ function namingRef(s){
   }
   return '失败：未找到「'+raw+'」，可试 驼峰 / 下划线 / 常量 / 环境变量';
 }
-const GITIGNORE_REF={
- node:{n:'Node.js / 前端',a:['npm','前端'],t:'node_modules/\ndist/\nbuild/\n.cache/\n*.log\n.env\n.env.*\n!.env.example\ncoverage/'},
- python:{n:'Python',a:['py'],t:'__pycache__/\n*.py[cod]\n.venv/\nvenv/\n.pytest_cache/\n.mypy_cache/\n*.egg-info/\n.env'},
- java:{n:'Java / Maven',a:['maven','gradle'],t:'target/\nbuild/\n*.class\n*.jar\n.gradle/\n.idea/\n*.iml'},
- go:{n:'Go',a:['golang'],t:'bin/\n*.exe\n*.test\n*.out\nvendor/\ngo.sum 视团队策略决定是否提交'},
- rust:{n:'Rust',a:['cargo'],t:'target/\nCargo.lock 二进制项目建议提交，库项目可不提交'},
- macos:{n:'macOS 系统文件',a:['mac'],t:'.DS_Store\n.AppleDouble\n.LSOverride\nIcon\r'},
- windows:{n:'Windows 系统文件',a:['win'],t:'Thumbs.db\nehthumbs.db\nDesktop.ini\n$RECYCLE.BIN/'},
- vscode:{n:'VS Code',a:['编辑器'],t:'.vscode/*\n!.vscode/settings.json\n!.vscode/extensions.json'},
- jetbrains:{n:'JetBrains IDE',a:['idea'],t:'.idea/\n*.iml\n*.ipr\n*.iws\nout/'},
- env:{n:'环境与密钥',a:['密钥','secret'],t:'.env\n.env.local\n.env.*.local\n*.pem\n*.key\n说明：务必保留 .env.example 供他人参考。'}
-};
-function gitignoreRef(s){return xnRef(GITIGNORE_REF,s,'.gitignore 模板')}
+const GITIGNORE_REF=[
+ ['node','Node.js / 前端','node_modules/\ndist/\nbuild/\ncoverage/','依赖与缓存目录','前端','保留 .env.example 供他人参考',['npm','前端']],
+ ['frontend','前端框架产物','.next/\n.nuxt/\n.output/\n.turbo/','现代框架缓存与输出','前端','按所用框架文档补全',['next','nuxt','vite']],
+ ['python','Python','__pycache__/\n*.py[cod]\n.venv/\nvenv/\n.pytest_cache/\n.mypy_cache/\n*.egg-info/','字节码与虚拟环境','语言','虚拟环境目录名按团队统一',['py']],
+ ['java','Java / Maven / Gradle','target/\nbuild/\n*.class\n*.jar\n.gradle/','构建输出与编译产物','语言','Maven 用 target，Gradle 用 build',['maven','gradle']],
+ ['go','Go','bin/\n*.exe\n*.test\n*.out\nvendor/','编译产物与依赖','语言','go.sum 按团队策略决定是否提交',['golang']],
+ ['rust','Rust','target/','编译输出','语言','二进制项目建议提交 Cargo.lock',['cargo']],
+ ['macos','macOS 系统文件','.DS_Store\n.AppleDouble\n.LSOverride','系统元数据','系统','跨平台仓库必加',['mac','ds_store']],
+ ['windows','Windows 系统文件','Thumbs.db\nehthumbs.db\nDesktop.ini\n$RECYCLE.BIN/','系统缓存','系统','与 macOS 规则一起加',['win']],
+ ['vscode','VS Code','.vscode/*\n!.vscode/settings.json\n!.vscode/extensions.json','编辑器配置','编辑器','只保留团队共享配置',['编辑器','编辑器配置']],
+ ['jetbrains','JetBrains IDE','.idea/\n*.iml\n*.ipr\n*.iws\nout/','IDE 工程文件','编辑器','团队可共享 .idea 子集',['idea','jb']],
+ ['build','构建产物','dist/\nbuild/\nout/\n*.map\nrelease/','通用构建输出','通用','与语言模板重复时去重即可',['构建','构建产物']],
+ ['logs','日志文件','*.log\nlogs/\nnpm-debug.log*\nyarn-error.log','运行日志','通用','日志目录不要提交',['日志','log']],
+ ['docker','Docker','*.pid\n.docker/\ndocker-compose.override.yml','本地容器覆盖','通用','覆盖文件常含本机路径',['容器','compose']],
+ ['env','环境与密钥','.env\n.env.local\n.env.*.local\n*.pem\n*.key','敏感配置与证书','密钥','务必保留 .env.example',['密钥','secret','环境变量']]
+];
+const GITIGNORE_CAT_ORDER=['语言','前端','系统','编辑器','通用','密钥'];
+function gitignoreDetail([key,name,rules,desc,cat,tip]){
+  return [name+' — '+desc,'分类：'+cat,'规则：\n'+rules,'提示：'+tip].join('\n');
+}
+function gitignoreRef(s){
+  const raw=String(s).trim();
+  if(!raw)return '请输入关键词（如 Node / Python / 构建产物 / 密钥）';
+  const toks=raw.toLowerCase().split(/[\s,，、/]+/).filter(t=>t&&t!=='gitignore'&&t!=='.gitignore');
+  if(!toks.length)return '请输入关键词（如 Node / Python / 构建产物 / 密钥）';
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const has=(hay,t)=>/^[a-z0-9._-]+$/.test(t)
+    ?new RegExp('(^|[^a-z0-9])'+esc(t)+'([^a-z0-9]|$)').test(hay)
+    :hay.includes(t);
+  const q=raw.toLowerCase();
+  const exact=GITIGNORE_REF.find(([key,name,,, , ,aliases])=>key===q||name.toLowerCase()===q||(aliases||[]).some(x=>x.toLowerCase()===q));
+  if(exact)return gitignoreDetail(exact);
+  if(toks.length===1){
+    const one=GITIGNORE_REF.find(([key,name,,, , ,aliases])=>key===toks[0]||name.toLowerCase()===toks[0]||(aliases||[]).some(x=>x.toLowerCase()===toks[0]));
+    if(one)return gitignoreDetail(one);
+  }
+  let hit=GITIGNORE_REF.filter(([key,name,rules,desc,cat,tip,aliases])=>{
+    const hay=[key,name,desc,cat,tip].concat(aliases||[]).join(' ').toLowerCase();
+    return toks.every(t=>t.length>=2&&has(hay,t));
+  });
+  if(!hit.length){
+    hit=GITIGNORE_REF.filter(([key,name,rules])=>toks.every(t=>t.length>=2&&rules.toLowerCase().includes(t)));
+  }
+  if(hit.length===1)return gitignoreDetail(hit[0]);
+  if(hit.length>1){
+    const groups=[];
+    for(const cat of GITIGNORE_CAT_ORDER){
+      const rows=hit.filter(x=>x[4]===cat);
+      if(rows.length)groups.push('['+cat+']\n'+rows.map(([key,name,rules,desc])=>name+' — '+desc).join('\n'));
+    }
+    return '匹配 '+hit.length+' 条：\n'+groups.join('\n');
+  }
+  return '失败：未找到「'+raw+'」，可试 Node / Python / 构建产物 / 密钥';
+}
 const HTTPCACHE_REF={
  'no-store':{n:'no-store（完全不缓存）',a:['不缓存'],t:'Cache-Control: no-store\n说明：浏览器与中间代理都不存储，适合含隐私的响应。'},
  'no-cache':{n:'no-cache（每次校验）',a:['协商缓存'],t:'Cache-Control: no-cache\n说明：可缓存但每次使用前必须向服务器校验。'},
