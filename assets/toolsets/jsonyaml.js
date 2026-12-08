@@ -6523,6 +6523,7 @@ function schemaToTs(s){
   return 'export type Root = '+typeOf(o,'Root')+';';
 }
 function schemaToMd(s){
+  if(!String(s).trim())return '请输入 JSON Schema';
   let o;try{o=JSON.parse(String(s))}catch(e){return 'Schema 解析失败：'+e.message}
   if(!o.properties)return 'Schema 需包含 properties';
   const req=new Set(o.required||[]),rows=[];
