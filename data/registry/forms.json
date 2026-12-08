@@ -25788,6 +25788,75 @@
           }
         }
       ]
+    },
+    "jsonyaml::fromenv": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "infer",
+          "type": "segment",
+          "label": "类型推断",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "自动推断"
+            },
+            {
+              "value": "string",
+              "label": "全部字符串"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": ".env",
+          "default": "APP_NAME=小凝\nAPP_PORT=3000\nDEBUG=true\n# 注释\nQUOTED=\"hello world\"",
+          "placeholder": "KEY=VALUE，支持 # 注释与引号"
+        }
+      ],
+      "compose": "{infer}\n{value}",
+      "example": "auto\nAPP_NAME=小凝\nAPP_PORT=3000\nDEBUG=true\n# 注释\nQUOTED=\"hello world\"",
+      "submitLabel": "转 JSON",
+      "hint": "环境变量变 JSON；可选要不要推断类型。",
+      "empty": "粘贴 .env（KEY=VALUE），再点击「转 JSON」",
+      "result": {
+        "primaryMatch": "^\\{"
+      },
+      "presets": [
+        {
+          "label": "基础",
+          "values": {
+            "infer": "auto",
+            "value": "APP_NAME=小凝\nAPP_PORT=3000\nDEBUG=true\n# 注释\nQUOTED=\"hello world\""
+          }
+        },
+        {
+          "label": "全部字符串",
+          "values": {
+            "infer": "string",
+            "value": "APP_NAME=小凝\nAPP_PORT=3000\nDEBUG=true\n# 注释\nQUOTED=\"hello world\""
+          }
+        },
+        {
+          "label": "带引号",
+          "values": {
+            "infer": "auto",
+            "value": "MOTTO=\"多 个 空格\"\nNAME='单引号'"
+          }
+        },
+        {
+          "label": "无变量",
+          "values": {
+            "infer": "auto",
+            "value": "# 只有注释"
+          }
+        }
+      ]
     }
   }
 }

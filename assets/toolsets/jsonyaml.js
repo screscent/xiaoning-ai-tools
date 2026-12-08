@@ -3377,8 +3377,11 @@ function jxEnv(s){
   return lines.join('\n')+'\n\n共 '+lines.length+' 个变量';
 }
 function envJx(s){
-  const lines=String(s).split(/\r?\n/);
-  if(!lines.length)return '粘贴 .env（KEY=VALUE，# 注释）';
+  const raw=String(s);let mode='auto',body=raw;
+  const nl=raw.indexOf('\n');
+  if(nl>0){const m=raw.slice(0,nl).trim().match(/^(auto|string)$/i);if(m){mode=m[1].toLowerCase();body=raw.slice(nl+1);}}
+  if(!body.trim())return '粘贴 .env（KEY=VALUE，# 注释）';
+  const lines=body.split(/\r?\n/);
   const out={};let n=0;
   lines.forEach(line=>{
     const t=line.trim();
@@ -3387,7 +3390,7 @@ function envJx(s){
     const k=t.slice(0,i).trim();
     let v=t.slice(i+1).trim();
     if((v.startsWith('"')&&v.endsWith('"'))||(v.startsWith("'")&&v.endsWith("'")))v=v.slice(1,-1);
-    out[k]=/^-?\d+(\.\d+)?$/.test(v)?Number(v):(v==='true'?true:v==='false'?false:v);
+    out[k]=mode==='string'?v:(/^-?\d+(\.\d+)?$/.test(v)?Number(v):(v==='true'?true:v==='false'?false:v));
     n++;
   });
   if(!n)return '未解析到变量（格式：KEY=VALUE）';
