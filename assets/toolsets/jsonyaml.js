@@ -3550,10 +3550,14 @@ function jsonPtr(s){
   return typeof cur==='object'?JSON.stringify(cur,null,2):JSON.stringify(cur);
 }
 function jsonKeysort(s){
-  let o;try{o=JSON.parse(s)}catch(e){return 'JSON 解析失败：'+e.message}
+  let t=String(s), dir=1;
+  const mm=t.match(/^(asc|desc)\r?\n/);
+  if(mm){if(mm[1]==='desc')dir=-1;t=t.slice(mm[0].length)}
+  if(!t.trim())return '请输入 JSON 内容';
+  let o;try{o=JSON.parse(t)}catch(e){return 'JSON 解析失败：'+e.message}
   const sort=v=>{
     if(Array.isArray(v))return v.map(sort);
-    if(v&&typeof v==='object'){const out={};Object.keys(v).sort().forEach(k=>{out[k]=sort(v[k])});return out}
+    if(v&&typeof v==='object'){const out={};const ks=Object.keys(v).sort();if(dir<0)ks.reverse();ks.forEach(k=>{out[k]=sort(v[k])});return out}
     return v;
   };
   return JSON.stringify(sort(o),null,2);
