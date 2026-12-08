@@ -3515,31 +3515,78 @@ function frontMatter(s){
   return '---\n'+emit(o,0).join('\n')+'\n---';
 }
 function json5Conv(s){
-  let t=String(s);
+  const t=String(s);
   if(!t.trim())return '请输入 JSON5 / 宽松 JSON 内容';
-  let out='', q=null, i=0;
+  let out='',i=0;
   while(i<t.length){
-    const c=t[i], n=t[i+1];
-    if(q){
-      out+=c;
-      if(c==='\\'){out+=t[i+1]||'';i+=2;continue}
-      if(c===q)q=null;
-      i++;
+    const c=t[i],n=t[i+1];
+    if(c==='"'||c==="'"){
+      const q=c;let str='';i++;let closed=false;
+      while(i<t.length){
+        const ch=t[i];
+        if(ch==='\\'){
+          const nx=t[i+1]||'';
+          if(q==="'"&&nx==="'"){str+="'";i+=2;continue}
+          if(q==="'"&&nx==='"'){str+='\\"';i+=2;continue}
+          str+='\\'+nx;i+=2;continue;
+        }
+        if(ch===q){i++;closed=true;break}
+        if(q==="'"&&ch==='"'){str+='\\"';i++;continue}
+        if(q==="'"&&(ch==='\n'||ch==='\r'))return '失败：第 '+(t.slice(0,i).split('\n').length)+' 行单引号字符串未闭合';
+        str+=ch;i++;
+      }
+      if(!closed)return '失败：第 '+(t.slice(0,i).split('\n').length)+' 行字符串未闭合';
+      out+='"'+str+'"';continue;
+    }
+    if(c==='/'&&n==='/'){
+      while(i<t.length&&t[i]!=='\n')i++;
       continue;
     }
-    if(c==='"'||c==="'"){q=c;out+=c;i++;continue}
-    if(c==='/'&&n==='/'){while(i<t.length&&t[i]!=='\n')i++;continue}
-    if(c==='/'&&n==='*'){i+=2;while(i<t.length&&!(t[i]==='*'&&t[i+1]==='/'))i++;i+=2;continue}
-    out+=c;
-    i++;
+    if(c==='/'&&n==='*'){
+      const end=t.indexOf('*/',i+2);
+      if(end<0)return '失败：第 '+(t.slice(0,i).split('\n').length)+' 行块注释未闭合';
+      i=end+2;continue;
+    }
+    out+=c;i++;
   }
-  out=out.replace(/,\s*([}\]])/g,'$1');
-  out=out.replace(/'((?:[^'\\]|\\.)*)'/g,(m,inner)=>'"'+inner.replace(/"/g,'\\"')+'"');
-  out=out.replace(/([{,]\s*)([A-Za-z_$][\w$]*)(\s*:)/g,'$1"$2"$3');
-  out=out.replace(/\b0x([0-9a-fA-F]+)\b/g,(m,h)=>String(parseInt(h,16)));
+  let res='',j=0;
+  const tryKey=()=>{
+    let k=j;while(k<out.length&&/\s/.test(out[k]))k++;
+    const m=/^[A-Za-z_$][\w$]*/.exec(out.slice(k));
+    if(!m)return false;
+    let p=k+m[0].length;
+    while(p<out.length&&/[ \t]/.test(out[p]))p++;
+    if(out[p]!==':')return false;
+    res+=out.slice(j,k)+'"'+m[0]+'"';j=p;return true;
+  };
+  while(j<out.length){
+    const c=out[j],n=out[j+1];
+    if(c==='"'||c==="'"){
+      const q=c;res+=c;j++;
+      while(j<out.length){
+        const ch=out[j];
+        if(ch==='\\'){res+=ch+(out[j+1]||'');j+=2;continue}
+        res+=ch;j++;
+        if(ch===q)break;
+      }
+      continue;
+    }
+    if(c===','){
+      let k=j+1;while(k<out.length&&/\s/.test(out[k]))k++;
+      if(out[k]==='}'||out[k]===']'){j++;continue}
+      res+=',';j++;tryKey();continue;
+    }
+    if(c==='{'){res+='{';j++;tryKey();continue}
+    if(c==='0'&&n==='x'){
+      let k=j+2,h='';
+      while(k<out.length&&/[0-9a-fA-F]/.test(out[k])){h+=out[k];k++}
+      if(h){res+=String(parseInt(h,16));j=k;continue}
+    }
+    res+=c;j++;
+  }
   let v;
-  try{v=JSON.parse(out)}catch(e){return '转换后仍非法：'+e.message+'\n\n'+out.slice(0,400)}
-  return '已转为标准 JSON\n'+JSON.stringify(v,null,2);
+  try{v=JSON.parse(res)}catch(e){return '失败：转换后仍非法（'+e.message+'）'}
+  return JSON.stringify(v,null,2);
 }
 function jsonQuery(s){
   const raw=String(s);let mode='encode',body=raw;

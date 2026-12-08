@@ -27175,7 +27175,7 @@
    "compose": "{value}",
    "example": "{\n  // 名称\n  name: '小凝',\n  tags: ['ai', 'tool',], /* 行尾注释 */\n}",
    "submitLabel": "转换",
-   "hint": "注释与单引号一次清掉；输出即标准 JSON。",
+   "hint": "注释/尾逗号/单引号/无引号键一次清掉；输出纯 JSON；错误会给行号。",
    "empty": "粘贴 JSON5 内容，再点击「转换」",
    "presets": [
     {

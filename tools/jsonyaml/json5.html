@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="jsonyaml::json5">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">注释与单引号一次清掉；输出即标准 JSON。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">注释/尾逗号/单引号/无引号键一次清掉；输出纯 JSON；错误会给行号。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -46,7 +46,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "json5"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 14, "label": "JSON5 / 宽松 JSON", "default": "{\n  // 名称\n  name: '小凝',\n  tags: ['ai', 'tool',], /* 行尾注释 */\n}", "placeholder": "粘贴含注释、尾逗号、单引号或无引号键的 JSON5"}], "compose": "{value}", "example": "{\n  // 名称\n  name: '小凝',\n  tags: ['ai', 'tool',], /* 行尾注释 */\n}", "submitLabel": "转换", "hint": "注释与单引号一次清掉；输出即标准 JSON。", "empty": "粘贴 JSON5 内容，再点击「转换」", "presets": [{"label": "注释+尾逗号", "values": {"value": "{\n  // 名称\n  name: '小凝',\n  tags: ['ai', 'tool',], /* 行尾注释 */\n}"}}, {"label": "单引号", "values": {"value": "{'a': 'b', 'c': 'd'}"}}, {"label": "无引号键", "values": {"value": "{name: \"小凝\", age: 3}"}}, {"label": "空内容", "values": {"value": ""}}], "key": "json5"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 14, "label": "JSON5 / 宽松 JSON", "default": "{\n  // 名称\n  name: '小凝',\n  tags: ['ai', 'tool',], /* 行尾注释 */\n}", "placeholder": "粘贴含注释、尾逗号、单引号或无引号键的 JSON5"}], "compose": "{value}", "example": "{\n  // 名称\n  name: '小凝',\n  tags: ['ai', 'tool',], /* 行尾注释 */\n}", "submitLabel": "转换", "hint": "注释/尾逗号/单引号/无引号键一次清掉；输出纯 JSON；错误会给行号。", "empty": "粘贴 JSON5 内容，再点击「转换」", "presets": [{"label": "注释+尾逗号", "values": {"value": "{\n  // 名称\n  name: '小凝',\n  tags: ['ai', 'tool',], /* 行尾注释 */\n}"}}, {"label": "单引号", "values": {"value": "{'a': 'b', 'c': 'd'}"}}, {"label": "无引号键", "values": {"value": "{name: \"小凝\", age: 3}"}}, {"label": "空内容", "values": {"value": ""}}], "key": "json5"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
