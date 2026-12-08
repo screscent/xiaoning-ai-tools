@@ -6354,21 +6354,61 @@ function gitignoreRef(s){
   }
   return '失败：未找到「'+raw+'」，可试 Node / Python / 构建产物 / 密钥';
 }
-const HTTPCACHE_REF={
- 'no-store':{n:'no-store（完全不缓存）',a:['不缓存'],t:'Cache-Control: no-store\n说明：浏览器与中间代理都不存储，适合含隐私的响应。'},
- 'no-cache':{n:'no-cache（每次校验）',a:['协商缓存'],t:'Cache-Control: no-cache\n说明：可缓存但每次使用前必须向服务器校验。'},
- 'max-age':{n:'max-age（相对过期）',a:['过期'],t:'Cache-Control: max-age=3600\n说明：浏览器缓存 1 小时，期间不发请求。'},
- 's-maxage':{n:'s-maxage（代理缓存）',a:['cdn'],t:'Cache-Control: s-maxage=600\n说明：仅对共享缓存（CDN）生效，优先于 max-age。'},
- 'must-revalidate':{n:'must-revalidate',a:['强校验'],t:'Cache-Control: max-age=60, must-revalidate\n说明：过期后必须校验，禁止使用过期副本。'},
- immutable:{n:'immutable（内容不变）',a:['不变'],t:'Cache-Control: max-age=31536000, immutable\n说明：配合带哈希的静态资源文件名使用。'},
- public:{n:'public（可共享缓存）',a:['共享'],t:'Cache-Control: public, max-age=86400\n说明：允许 CDN 等共享缓存存储。'},
- private:{n:'private（仅浏览器）',a:['私有'],t:'Cache-Control: private, max-age=600\n说明：禁止共享缓存，适合用户私有数据。'},
- etag:{n:'ETag（内容指纹）',a:['指纹'],t:'ETag: "abc123"\n说明：配合 If-None-Match 做协商缓存，命中返回 304。'},
- 'last-modified':{n:'Last-Modified',a:['修改时间'],t:'Last-Modified: Thu, 04 Dec 2026 01:30:00 GMT\n说明：配合 If-Modified-Since 校验。'},
- 'stale-while-revalidate':{n:'stale-while-revalidate',a:['swr'],t:'Cache-Control: max-age=60, stale-while-revalidate=300\n说明：过期后先返回旧副本并后台更新。'},
- vary:{n:'Vary（缓存维度）',a:['维度'],t:'Vary: Accept-Encoding, Accept-Language\n说明：声明缓存按哪些请求头区分。'}
-};
-function httpCacheRef(s){return xnRef(HTTPCACHE_REF,s,'缓存头速查')}
+const HTTPCACHE_REF=[
+ ['cache-control','Cache-Control（总览）','Cache-Control: max-age=3600, public','缓存指令总入口','策略','多个指令用逗号分隔',['cache-control','缓存控制']],
+ ['no-store','no-store（完全不缓存）','Cache-Control: no-store','浏览器与代理都不存储','策略','含隐私响应优先用',['不缓存']],
+ ['no-cache','no-cache（每次校验）','Cache-Control: no-cache','可缓存但使用前必须校验','策略','不是不缓存，是必须校验',['协商缓存']],
+ ['max-age','max-age（相对过期）','Cache-Control: max-age=3600','相对当前时间过期','时效','秒数；从响应生成时算起',['过期']],
+ ['s-maxage','s-maxage（代理缓存）','Cache-Control: s-maxage=600','仅共享缓存生效','共享','优先于 max-age',['cdn']],
+ ['must-revalidate','must-revalidate','Cache-Control: max-age=60, must-revalidate','过期后必须校验','策略','禁止使用过期副本',['强校验']],
+ ['stale-while-revalidate','stale-while-revalidate','Cache-Control: max-age=60, stale-while-revalidate=300','过期先回旧副本后台更新','策略','注意旧数据是否可接受',['swr']],
+ ['immutable','immutable（内容不变）','Cache-Control: max-age=31536000, immutable','内容不变不再校验','时效','配合带哈希文件名',['不变']],
+ ['public','public（可共享缓存）','Cache-Control: public, max-age=86400','允许共享缓存存储','共享','CDN 可存',['共享']],
+ ['private','private（仅浏览器）','Cache-Control: private, max-age=600','仅浏览器缓存','共享','禁止共享缓存',['私有']],
+ ['etag','ETag（内容指纹）','ETag: "abc123"','资源版本指纹','校验','配合 If-None-Match，命中 304',['指纹']],
+ ['last-modified','Last-Modified','Last-Modified: Thu, 04 Dec 2026 01:30:00 GMT','资源最后修改时间','校验','配合 If-Modified-Since',['修改时间']],
+ ['if-none-match','If-None-Match','If-None-Match: "abc123"','条件请求：ETag 匹配返回 304','校验','请求头',['304','条件请求']],
+ ['expires','Expires（旧版绝对过期）','Expires: Thu, 04 Dec 2026 01:30:00 GMT','绝对时间过期','旧版','易受时钟影响，优先 max-age',['绝对过期']],
+ ['vary','Vary（缓存维度）','Vary: Accept-Encoding, Accept-Language','按请求头区分缓存','维度','区分压缩与语言版本',['维度']]
+];
+const HTTPCACHE_CAT_ORDER=['策略','时效','校验','共享','维度','旧版'];
+function httpCacheDetail([key,name,example,desc,cat,tip]){
+  return [name+' — '+desc,'分类：'+cat,'示例：'+example,'说明：'+desc,'提示：'+tip].join('\n');
+}
+function httpCacheRef(s){
+  const raw=String(s).trim();
+  if(!raw)return '请输入关键词（如 Cache-Control / ETag / no-store / Vary）';
+  const toks=raw.toLowerCase().split(/[\s,，、/]+/).filter(t=>t&&t!=='httpcache'&&t!=='缓存头');
+  if(!toks.length)return '请输入关键词（如 Cache-Control / ETag / no-store / Vary）';
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const has=(hay,t)=>/^[a-z0-9._-]+$/.test(t)
+    ?new RegExp('(^|[^a-z0-9])'+esc(t)+'([^a-z0-9]|$)').test(hay)
+    :hay.includes(t);
+  const q=raw.toLowerCase();
+  const exact=HTTPCACHE_REF.find(([key,name,,, , ,aliases])=>key===q||name.toLowerCase()===q||(aliases||[]).some(x=>x.toLowerCase()===q));
+  if(exact)return httpCacheDetail(exact);
+  if(toks.length===1){
+    const one=HTTPCACHE_REF.find(([key,name,,, , ,aliases])=>key===toks[0]||name.toLowerCase()===toks[0]||(aliases||[]).some(x=>x.toLowerCase()===toks[0]));
+    if(one)return httpCacheDetail(one);
+  }
+  let hit=HTTPCACHE_REF.filter(([key,name,example,desc,cat,tip,aliases])=>{
+    const hay=[key,name,desc,cat,tip].concat(aliases||[]).join(' ').toLowerCase();
+    return toks.every(t=>t.length>=2&&has(hay,t));
+  });
+  if(!hit.length){
+    hit=HTTPCACHE_REF.filter(([key,name,example])=>toks.every(t=>t.length>=2&&example.toLowerCase().includes(t)));
+  }
+  if(hit.length===1)return httpCacheDetail(hit[0]);
+  if(hit.length>1){
+    const groups=[];
+    for(const cat of HTTPCACHE_CAT_ORDER){
+      const rows=hit.filter(x=>x[4]===cat);
+      if(rows.length)groups.push('['+cat+']\n'+rows.map(([key,name,example,desc])=>name+' — '+desc).join('\n'));
+    }
+    return '匹配 '+hit.length+' 条：\n'+groups.join('\n');
+  }
+  return '失败：未找到「'+raw+'」，可试 Cache-Control / ETag / no-store / Vary';
+}
 const CORS_REF={
  simple:{n:'简单请求',a:['simple'],t:'方法：GET / HEAD / POST\nContent-Type 仅限 text/plain、multipart/form-data、application/x-www-form-urlencoded\n说明：不触发预检，直接带 Origin 请求。'},
  preflight:{n:'预检请求 OPTIONS',a:['预检','options'],t:'浏览器先发 OPTIONS，服务端需返回：\nAccess-Control-Allow-Origin\nAccess-Control-Allow-Methods\nAccess-Control-Allow-Headers\n说明：非简单请求或自定义头会触发。'},

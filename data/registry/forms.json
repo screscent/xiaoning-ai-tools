@@ -31727,6 +31727,50 @@
      }
     }
    ]
+  },
+  "devref::httpcache": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "关键词",
+     "default": "Cache-Control",
+     "placeholder": "如 Cache-Control / ETag / no-store / Vary"
+    }
+   ],
+   "compose": "{query}",
+   "example": "Cache-Control",
+   "submitLabel": "查询",
+   "hint": "指令名大小写无关；输出分类、示例与多个指令用逗号分隔的写法。",
+   "empty": "输入关键词（如 Cache-Control / ETag / no-store），点击「查询」查看指令",
+   "presets": [
+    {
+     "label": "Cache-Control",
+     "values": {
+      "query": "Cache-Control"
+     }
+    },
+    {
+     "label": "ETag",
+     "values": {
+      "query": "ETag"
+     }
+    },
+    {
+     "label": "协商缓存",
+     "values": {
+      "query": "协商缓存"
+     }
+    },
+    {
+     "label": "未命中",
+     "values": {
+      "query": "xyz"
+     }
+    }
+   ]
   }
  }
 }
