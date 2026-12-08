@@ -77,13 +77,20 @@ function cInvert(s){
   return '原色 '+x+'\n反色 '+ix+'\nRGB '+ir+', '+ig+', '+ib;
 }
 function cBlend(s){
-  const p=String(s).split(/[\s,]+/).filter(Boolean);
-  if(p.length<3)return '参数：前景色 + 不透明度 + 背景色';
+  const str=String(s),m=str.match(/^(detail|hex|css)\r?\n/);let mode='detail',t=str;
+  if(m){mode=m[1];t=str.slice(m[0].length)}
+  const p=t.split(/[\s,]+/).filter(Boolean);
+  if(p.length<3)return '请输入前景色、不透明度与背景色';
   const fg=colRgb(p[0]),bg=colRgb(p[2]);
-  if(!fg||!bg)return '颜色需为 #RRGGBB';
-  const a=Math.max(0,Math.min(1,Number(p[1])));
+  if(!fg||!bg)return '请输入 #RRGGBB 或 #RGB 颜色';
+  let a=Number(p[1]);
+  if(!isFinite(a))return '请输入 0–100 的不透明度';
+  if(a>1)a=a/100;
+  a=Math.max(0,Math.min(1,a));
   const out=colToHex(fg[0]*a+bg[0]*(1-a),fg[1]*a+bg[1]*(1-a),fg[2]*a+bg[2]*(1-a));
-  return '叠加色 '+out+'\n（前景 '+p[0]+' @'+Math.round(a*100)+'%，背景 '+p[2]+'）';
+  if(mode==='hex')return out;
+  if(mode==='css')return '--blend: '+out+';';
+  return '叠加色 '+out+'\n前景 '+p[0]+' @'+Math.round(a*100)+'% ｜ 背景 '+p[2]+'\n公式：前景×'+Math.round(a*100)+'% + 背景×'+Math.round(100-a*100)+'%';
 }
 function cColorTemp(s){
   const k=Math.max(1000,Math.min(40000,Number(String(s).trim())||6500)),t=k/100;

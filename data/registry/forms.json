@@ -30359,6 +30359,99 @@
      }
     }
    ]
+  },
+  "color::blend": {
+   "toolset": "color",
+   "composeMode": "raw",
+   "viz": "swatches",
+   "fields": [
+    {
+     "id": "format",
+     "type": "segment",
+     "label": "输出档位",
+     "default": "detail",
+     "options": [
+      {
+       "value": "detail",
+       "label": "详情"
+      },
+      {
+       "value": "hex",
+       "label": "HEX"
+      },
+      {
+       "value": "css",
+       "label": "CSS"
+      }
+     ]
+    },
+    {
+     "id": "fg",
+     "type": "text",
+     "label": "前景色",
+     "default": "#165DFF",
+     "placeholder": "#RRGGBB 或 #RGB"
+    },
+    {
+     "id": "bg",
+     "type": "text",
+     "label": "背景色",
+     "default": "#ffffff",
+     "placeholder": "#RRGGBB 或 #RGB"
+    },
+    {
+     "id": "alpha",
+     "type": "stepper",
+     "label": "不透明度 %",
+     "default": "50",
+     "min": 0,
+     "max": 100,
+     "step": 5
+    }
+   ],
+   "compose": "{format}\n{fg},{alpha},{bg}",
+   "example": "detail\n#165DFF,50,#ffffff",
+   "submitLabel": "计算",
+   "hint": "前景按不透明度叠到背景，三色卡对照；档位可选。",
+   "empty": "填写前景/背景与不透明度，点击「计算」",
+   "presets": [
+    {
+     "label": "蓝白 50",
+     "values": {
+      "format": "detail",
+      "fg": "#165DFF",
+      "bg": "#ffffff",
+      "alpha": "50"
+     }
+    },
+    {
+     "label": "红黄 30",
+     "values": {
+      "format": "detail",
+      "fg": "#ff0000",
+      "bg": "#ffff00",
+      "alpha": "30"
+     }
+    },
+    {
+     "label": "黑灰 80",
+     "values": {
+      "format": "detail",
+      "fg": "#000000",
+      "bg": "#808080",
+      "alpha": "80"
+     }
+    },
+    {
+     "label": "空内容",
+     "values": {
+      "format": "detail",
+      "fg": "",
+      "bg": "#ffffff",
+      "alpha": "50"
+     }
+    }
+   ]
   }
  }
 }
