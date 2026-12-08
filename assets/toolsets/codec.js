@@ -1,7 +1,15 @@
 
 const TOOLS=[{"key": "b64e", "name": "Base64 编码", "desc": "文本 → Base64（UTF-8 安全）", "impl": "b64e"}, {"key": "b64d", "name": "Base64 解码", "desc": "Base64 → 文本", "impl": "b64d"}, {"key": "urle", "name": "URL 编码", "desc": "文本 → encodeURIComponent", "impl": "urlE"}, {"key": "urld", "name": "URL 解码", "desc": "编码串 → 文本", "impl": "urlD"}, {"key": "hexe", "name": "十六进制编码", "desc": "文本 → hex（UTF-8）", "impl": "hexE"}, {"key": "hexd", "name": "十六进制解码", "desc": "hex → 文本", "impl": "hexD"}, {"key": "bine", "name": "二进制编码", "desc": "文本 → 8 位二进制串", "impl": "binE"}, {"key": "bind", "name": "二进制解码", "desc": "二进制串 → 文本", "impl": "binD"}, {"key": "rot13", "name": "ROT13", "desc": "字母位移 13 位", "impl": "rot13"}, {"key": "caesar", "name": "凯撒位移 +3", "desc": "字母位移 3 位", "impl": "caesar"}, {"key": "morse", "name": "摩斯编码", "desc": "文本 → 摩斯电码", "impl": "morseE"}, {"key": "roman", "name": "罗马数字", "desc": "1~3999 数字 → 罗马数字", "impl": "romanE"}, {"key": "base32e", "name": "Base32 编码", "desc": "文本 → Base32（RFC 4648）", "impl": "base32e"}, {"key": "base32d", "name": "Base32 解码", "desc": "Base32 → 文本", "impl": "base32d"}, {"key": "uniEscape", "name": "Unicode 转义", "desc": "文本 → \\uXXXX 转义序列", "impl": "uniEscape"}, {"key": "uniUnescape", "name": "Unicode 还原", "desc": "\\uXXXX 转义 → 文本", "impl": "uniUnescape"}, {"key": "qpe", "name": "QP 编码", "desc": "文本 → Quoted-Printable", "impl": "qpe"}, {"key": "qpd", "name": "QP 解码", "desc": "Quoted-Printable → 文本", "impl": "qpd"}, {"key": "base58e", "name": "Base58 编码", "desc": "文本 → Base58（比特币字母表）", "impl": "base58e"}, {"key": "base58d", "name": "Base58 解码", "desc": "Base58 → 文本", "impl": "base58d"}, {"key": "adler32", "name": "Adler-32 校验", "desc": "文本 → 8 位十六进制校验值", "impl": "adler32"}, {"key": "utf8dump", "name": "UTF-8 字节表", "desc": "逐字符列出码点与 UTF-8 字节", "impl": "utf8dump"}];
 
-function hexD(s){const a=s.trim().replace(/\s+/g,'').match(/.{1,2}/g)||[];return new TextDecoder().decode(new Uint8Array(a.map(h=>parseInt(h,16))))}
+function hexD(s){
+  const raw=String(s);
+  if(!raw.trim())return '请输入十六进制字符串';
+  const t=raw.replace(/0x/gi,'').replace(/[\s,;:_-]+/g,'');
+  if(/[^0-9a-fA-F]/.test(t))return '格式：含非法十六进制字符';
+  if(t.length%2)return '格式：十六进制位数为奇数';
+  const a=t.match(/.{1,2}/g)||[];
+  return new TextDecoder().decode(new Uint8Array(a.map(h=>parseInt(h,16))));
+}
 function binE(s){return [...new TextEncoder().encode(s)].map(b=>b.toString(2).padStart(8,'0')).join(' ')}
 function binD(s){const a=s.trim().split(/\s+/).filter(Boolean);return new TextDecoder().decode(new Uint8Array(a.map(b=>parseInt(b,2))))}
 function rot13(s){return s.replace(/[a-zA-Z]/g,c=>String.fromCharCode((c<='Z'?90:122)>=(c=c.charCodeAt(0)+13)?c:c-26))}

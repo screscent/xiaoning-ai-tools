@@ -27945,6 +27945,52 @@
           }
         }
       ]
+    },
+    "codec::hexd": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "十六进制串",
+          "default": "e5 b0 8f e5 87 9d",
+          "placeholder": "支持 0x、空格、逗号、冒号等分隔"
+        }
+      ],
+      "compose": "{value}",
+      "example": "e5 b0 8f e5 87 9d",
+      "submitLabel": "解码",
+      "hint": "十六进制还原文本；自动清理 0x 与分隔符。",
+      "empty": "粘贴十六进制串，再点击「解码」",
+      "presets": [
+        {
+          "label": "中文",
+          "values": {
+            "value": "e5 b0 8f e5 87 9d"
+          }
+        },
+        {
+          "label": "带 0x",
+          "values": {
+            "value": "0xe5 0xb0 0x8f"
+          }
+        },
+        {
+          "label": "逗号分隔",
+          "values": {
+            "value": "e5,b0,8f"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
