@@ -3283,25 +3283,89 @@ function httpMethod(s){
     '用途：'+m.use,
     '提示：GET / HEAD / OPTIONS / TRACE 为安全方法；PUT / DELETE 幂等'].join('\n');
 }
-function semverCheck(s){
-  const p=String(s).trim().split(/[\s,，]+/).filter(Boolean);
-  const parse=v=>{
-    const m=v.replace(/^v/,'').match(/^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$/);
-    if(!m)return null;
-    return {major:+m[1],minor:+m[2],patch:+m[3],pre:m[4]||''};
-  };
-  if(p.length===1){
-    const a=parse(p[0]);
-    if(!a)return '格式：1.2.3 或 1.2.3,1.3.0';
-    return p[0]+' 合法\n主版本 '+a.major+'｜次版本 '+a.minor+'｜修订 '+a.patch+
-      (a.pre?'｜预发布 '+a.pre:'')+'\n提示：主版本变更表示不兼容；预发布小于同号正式版';
+function semverParse(v){
+  const raw=String(v).trim();
+  const m=raw.match(/^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+([0-9A-Za-z.-]+))?$/);
+  if(!m)return {err:'format'};
+  if([m[1],m[2],m[3]].some(x=>x.length>1&&x[0]==='0'))return {err:'zero'};
+  const pre=m[4]||'',build=m[5]||'';
+  if((pre&&pre.split('.').some(x=>x===''))||(build&&build.split('.').some(x=>x==='')))return {err:'empty'};
+  if(pre&&pre.split('.').some(x=>/^\d+$/.test(x)&&x.length>1&&x[0]==='0'))return {err:'prezero'};
+  return {major:+m[1],minor:+m[2],patch:+m[3],pre,build,v:/^v/.test(raw)};
+}
+function semverErr(raw,e){
+  if(e==='zero')return '失败：「'+raw+'」含前导零，主/次/修订不能以 0 开头';
+  if(e==='prezero')return '失败：「'+raw+'」预发布数字标识不能有前导零';
+  if(e==='empty')return '失败：「'+raw+'」预发布/构建标识不能为空';
+  return '失败：「'+raw+'」不是合法版本，格式 主.次.修订（如 1.2.3）';
+}
+function semverCmpPre(a,b){
+  if(!a&&!b)return 0;
+  if(!a)return 1;
+  if(!b)return -1;
+  const x=a.split('.'),y=b.split('.');
+  for(let i=0;i<Math.max(x.length,y.length);i++){
+    if(i>=x.length)return -1;
+    if(i>=y.length)return 1;
+    const u=x[i],v=y[i];
+    const un=/^\d+$/.test(u),vn=/^\d+$/.test(v);
+    if(un&&vn){if(+u!==+v)return +u<+v?-1:1;continue;}
+    if(un!==vn)return un?-1:1;
+    if(u!==v)return u<v?-1:1;
   }
-  const a=parse(p[0]),b=parse(p[1]);
-  if(!a||!b)return '版本格式需为 major.minor.patch';
-  const cmp=(x,y)=>x.major!==y.major?x.major-y.major:x.minor!==y.minor?x.minor-y.minor:
-    x.patch!==y.patch?x.patch-y.patch:(x.pre===y.pre?0:(x.pre?-1:1));
-  const c=cmp(a,b);
-  return p[0]+' vs '+p[1]+'\n'+(c<0?'小于':c>0?'大于':'等于')+'\n按语义化版本 2.0.0 比较（预发布 < 正式）';
+  return 0;
+}
+function semverDiff(a,b){
+  if(a.major!==b.major)return '主版本 '+a.major+(a.major<b.major?' < ':' > ')+b.major;
+  if(a.minor!==b.minor)return '次版本 '+a.minor+(a.minor<b.minor?' < ':' > ')+b.minor;
+  if(a.patch!==b.patch)return '修订 '+a.patch+(a.patch<b.patch?' < ':' > ')+b.patch;
+  if(a.pre===b.pre)return a.build===b.build?'完全相同':'仅构建元数据不同（'+(a.build||'无')+' / '+(b.build||'无')+'），优先级相同';
+  if(!a.pre||!b.pre)return '预发布：'+(a.pre?'左为预发布，右为正式版':'左为正式版，右为预发布');
+  const x=a.pre.split('.'),y=b.pre.split('.');
+  for(let i=0;i<Math.max(x.length,y.length);i++){
+    if(i>=x.length)return '预发布标识：右侧更长（'+b.pre+' > '+a.pre+'）';
+    if(i>=y.length)return '预发布标识：左侧更长（'+a.pre+' > '+b.pre+'）';
+    if(x[i]!==y[i]){
+      const un=/^\d+$/.test(x[i]),vn=/^\d+$/.test(y[i]);
+      let c;
+      if(un&&vn)c=+x[i]<+y[i]?-1:1;
+      else if(un!==vn)c=un?-1:1;
+      else c=x[i]<y[i]?-1:1;
+      return '预发布标识 '+x[i]+(c<0?' < ':' > ')+y[i];
+    }
+  }
+  return '预发布相同';
+}
+function semverCheck(s){
+  const toks=String(s).trim().split(/[\s,，]+/).filter(Boolean);
+  if(!toks.length)return '请输入版本号（如 1.2.3 或 1.2.3,1.3.0）';
+  if(toks.length>2)return '失败：一次最多比较两个版本（当前 '+toks.length+' 个）';
+  const a=semverParse(toks[0]);
+  if(a.err)return semverErr(toks[0],a.err);
+  if(toks.length===1){
+    const out=[toks[0]+' 合法（SemVer 2.0.0）',
+      '主版本：'+a.major,
+      '次版本：'+a.minor,
+      '修订：'+a.patch,
+      '预发布：'+(a.pre||'（无）'),
+      '构建元数据：'+(a.build||'（无）'),
+      '提示：预发布小于同号正式版；构建元数据不参与比较'];
+    if(a.v)out.push('说明：已忽略前缀 v');
+    return out.join('\n');
+  }
+  const b=semverParse(toks[1]);
+  if(b.err)return semverErr(toks[1],b.err);
+  let c;
+  if(a.major!==b.major)c=a.major<b.major?-1:1;
+  else if(a.minor!==b.minor)c=a.minor<b.minor?-1:1;
+  else if(a.patch!==b.patch)c=a.patch<b.patch?-1:1;
+  else c=semverCmpPre(a.pre,b.pre);
+  return [toks[0]+' vs '+toks[1],
+    '结果：'+(c<0?'小于':c>0?'大于':'等于'),
+    '差异：'+semverDiff(a,b),
+    '左：'+toks[0],
+    '右：'+toks[1],
+    '规则：按 SemVer 2.0.0 逐段比较；预发布 < 同号正式版；构建元数据不参与比较'].join('\n');
 }
 const DOCKER_CMDS=[
  ['构建','docker build -t app:1.0 .','按 Dockerfile 构建镜像'],
