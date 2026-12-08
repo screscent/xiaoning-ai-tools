@@ -458,7 +458,8 @@ def scrub_weavefox():
         if os.sep + "legacy-portal" + os.sep in p:
             continue
         s = open(p, encoding="utf-8", errors="ignore").read()
-        ns = re.sub(r'href="https?://[^"]*weavefox[^"]*"', 'href="/ai/"', s)
+        ai_rel = os.path.relpath(os.path.join(HERE, "ai", "index.html"), os.path.dirname(p))
+        ns = re.sub(r'href="https?://[^"]*weavefox[^"]*"', f'href="{ai_rel}"', s)
         if ns != s:
             open(p, "w", encoding="utf-8").write(ns); n += 1
     return n
