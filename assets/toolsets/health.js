@@ -6100,7 +6100,24 @@ function sodiumCalc(s){
     '≈ 酱油 '+(mg/150).toFixed(1)+' ml（按 150 mg 钠/ml）\n'+
     '提示：中国居民膳食建议每日食盐 ≤5 g（钠 ≤2000 mg）';
 }
-function proteinCalc(s){const a=s.split(/[,\s]+/).map(Number);const w=a[0]||60,f=a[1]||1.2;return `体重: ${w} kg\n系数: ${f}\n每日蛋白质: ${Math.round(w*f)} g（区间 ${Math.round(w*Math.max(1,f-0.2))}–${Math.round(w*(f+0.2))} g）`}
+function proteinCalc(s){
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const wRaw=parts[0]||'', fRaw=parts[1]||'';
+  if(wRaw===''||fRaw==='')return '请输入体重并选择活动系数，如 60,1.2';
+  const w=Number(wRaw), f=Number(fRaw);
+  if(!Number.isFinite(w)||!Number.isFinite(f))return '请输入数字：体重,系数';
+  if(w<20||w>250)return '请输入体重：20~250 kg';
+  const LEVEL={1:'基础',1.2:'日常',1.6:'增肌',2:'高强度'};
+  if(!LEVEL[f])return '请输入系数：1 / 1.2 / 1.6 / 2';
+  const target=w*f;
+  const lo=w*Math.max(0.8,f-0.2), hi=w*(f+0.2);
+  const m1=Math.round(target*0.3), m2=Math.round(target*0.4), m3=Math.round(target*0.3);
+  return w+' kg ｜ 系数 '+f+'（'+LEVEL[f]+'）\n'+
+    '每日蛋白质 '+Math.round(target)+' g（区间 '+Math.round(lo)+'~'+Math.round(hi)+' g）\n'+
+    '三餐参考：早 '+m1+' g ｜ 午 '+m2+' g ｜ 晚 '+m3+' g\n'+
+    '系数说明：1.0 基础 / 1.2 日常 / 1.6 增肌 / 2.0 高强度\n'+
+    '提示：区间按 ±0.2 g/kg 估算，肾病患者请遵医嘱';
+}
 function pregainCalc(s){const a=s.split(/[,\s]+/).map(Number);const b=a[0]||21,w=a[1]||20;let lo,hi;if(b<18.5){lo=12.5;hi=18}else if(b<25){lo=11.5;hi=16}else if(b<30){lo=7;hi=11.5}else{lo=5;hi=9}const cur=w<=12?0:((w-12)/28);return `孕前 BMI: ${b}\n孕周: ${w}\n全孕期推荐增重: ${lo}–${hi} kg\n当前周参考: ${(lo*cur).toFixed(1)}–${(hi*cur).toFixed(1)} kg`}
 function sleepNeed(s){const a=parseFloat(s)||30;let r;if(a<6)r='10–13 小时';else if(a<14)r='9–11 小时';else if(a<18)r='8–10 小时';else if(a<65)r='7–9 小时';else r='7–8 小时';return `年龄: ${a} 岁\n建议睡眠: ${r}\n提示：固定作息比补觉更有效`}
 function sittingCalc(s){const h=parseFloat(s)||8;return `久坐: ${h} 小时\n起身: 每 45–60 分钟起身 3–5 分钟\n活动: 每日中等强度 ≥30 分钟\n步数: 6000–8000 步（约 ${Math.round(h*60)} 分钟久坐需 ${Math.round(h*60/60*5)} 分钟活动抵消）`}
