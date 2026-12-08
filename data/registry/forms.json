@@ -29136,6 +29136,74 @@
           }
         }
       ]
+    },
+    "color::hex2hsl": {
+      "toolset": "color",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "format",
+          "type": "segment",
+          "label": "输出格式",
+          "default": "css",
+          "options": [
+            {
+              "value": "plain",
+              "label": "数值"
+            },
+            {
+              "value": "css",
+              "label": "CSS"
+            },
+            {
+              "value": "json",
+              "label": "JSON"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "label": "HEX 色值",
+          "default": "#FF0000",
+          "placeholder": "#RRGGBB 或 #RGB"
+        }
+      ],
+      "compose": "{format}\n{value}",
+      "example": "css\n#FF0000",
+      "submitLabel": "转换",
+      "hint": "输入 HEX 转 HSL；支持 # 与三位缩写。",
+      "empty": "输入 HEX 色值，再点击「转换」",
+      "presets": [
+        {
+          "label": "纯红",
+          "values": {
+            "format": "css",
+            "value": "#FF0000"
+          }
+        },
+        {
+          "label": "缩写",
+          "values": {
+            "format": "css",
+            "value": "#0f0"
+          }
+        },
+        {
+          "label": "深蓝",
+          "values": {
+            "format": "plain",
+            "value": "#1A2B3C"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "format": "css",
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
