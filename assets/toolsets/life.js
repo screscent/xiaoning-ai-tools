@@ -4279,10 +4279,20 @@ function ingredient(s){
   return `约 ${f1(grams)} g\n${f2(cups)} 杯 ｜ ${f1(mls)} 毫升\n份量 ${f2(cups)} 杯（1 杯 = ${d} g / 240 ml）`;
 }
 function ovenTemp(s){
-  const t=s.trim().toUpperCase();
-  let m=t.match(/^([\d.]+)\s*C$/);if(m){const c=+m[1];return c+'°C = '+(c*9/5+32).toFixed(0)+'°F ｜ 风炉参考 '+(c-20)+'°C'}
-  m=t.match(/^([\d.]+)\s*F$/);if(m){const f=+m[1];return f+'°F = '+((f-32)*5/9).toFixed(0)+'°C ｜ 风炉参考 '+(((f-32)*5/9)-20).toFixed(0)+'°C'}
-  return '格式：180C 或 350F；输出摄氏度/华氏度与风炉参考'
+  const str=String(s),m=str.match(/^(detail|brief|fan)\r?\n/);
+  let mode='detail',t=str;if(m){mode=m[1];t=str.slice(m[0].length)}
+  const u=t.trim().toUpperCase();
+  let mm=u.match(/^([\d.]+)\s*C$/);
+  if(mm){const c=+mm[1],f=Math.round(c*9/5+32),fan=Math.round(c-20);
+    if(mode==='brief')return c+'°C = '+f+'°F';
+    if(mode==='fan')return '风炉参考 '+fan+'°C';
+    return '摄氏 '+c+'°C = 华氏 '+f+'°F\n风炉参考 '+fan+'°C\n平炉建议 上下火 '+c+'°C'}
+  mm=u.match(/^([\d.]+)\s*F$/);
+  if(mm){const f=+mm[1],c=Math.round((f-32)*5/9),fan=Math.round((f-32)*5/9-20);
+    if(mode==='brief')return f+'°F = '+c+'°C';
+    if(mode==='fan')return '风炉参考 '+fan+'°C';
+    return '华氏 '+f+'°F = 摄氏 '+c+'°C\n风炉参考 '+fan+'°C\n平炉建议 上下火 '+c+'°C'}
+  return '请输入烤箱温度，如 180C 或 350F'
 }
 function choreSchedule(s){
   const p=s.split(/[\s,，]+/);if(p.length<3)return '格式：2026-01-01,7,5（起始日,间隔天数,次数）';

@@ -117,6 +117,26 @@
    "toolset": "life",
    "fields": [
     {
+     "id": "format",
+     "type": "segment",
+     "label": "输出格式",
+     "default": "detail",
+     "options": [
+      {
+       "value": "detail",
+       "label": "详情"
+      },
+      {
+       "value": "brief",
+       "label": "简版"
+      },
+      {
+       "value": "fan",
+       "label": "风炉"
+      }
+     ]
+    },
+    {
      "id": "n",
      "type": "number",
      "label": "温度",
@@ -131,20 +151,27 @@
      "label": "单位",
      "default": "C",
      "options": [
-      "C",
-      "F"
+      {
+       "value": "C",
+       "label": "°C"
+      },
+      {
+       "value": "F",
+       "label": "°F"
+      }
      ]
     }
    ],
-   "compose": "{n}{unit}",
-   "example": "180C",
+   "compose": "{format}\n{n}{unit}",
+   "example": "detail\n180C",
    "submitLabel": "换算",
-   "hint": "输入温度并选择单位；换算摄氏/华氏，并给出风炉参考温度。",
+   "hint": "输入温度并选单位，一次给出摄氏/华氏、风炉参考与平炉建议。",
    "empty": "输入温度与单位，点击「换算」查看结果",
    "presets": [
     {
      "label": "180°C",
      "values": {
+      "format": "detail",
       "n": "180",
       "unit": "C"
      }
@@ -152,6 +179,7 @@
     {
      "label": "200°C",
      "values": {
+      "format": "detail",
       "n": "200",
       "unit": "C"
      }
@@ -159,6 +187,7 @@
     {
      "label": "350°F",
      "values": {
+      "format": "detail",
       "n": "350",
       "unit": "F"
      }
@@ -166,11 +195,13 @@
     {
      "label": "160°C 风炉",
      "values": {
+      "format": "fan",
       "n": "160",
       "unit": "C"
      }
     }
-   ]
+   ],
+   "composeMode": "raw"
   },
   "water": {
    "toolset": "life",

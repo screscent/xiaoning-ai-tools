@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="oven">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入温度并选择单位；换算摄氏/华氏，并给出风炉参考温度。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入温度并选单位，一次给出摄氏/华氏、风炉参考与平炉建议。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -36,13 +36,14 @@
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/life/ing.html">食材单位换算</a><a class="chip" href="../../tools/life/chore.html">家务周期排期</a><a class="chip" href="../../tools/life/vol.html">收纳容量换算</a><a class="chip" href="../../tools/life/dil.html">消毒液配比</a></div></section>
 <details class="advanced-input">
   <summary>高级：直接输入原始参数</summary>
-  <p class="muted">格式：180C。适合批量或脚本化输入。</p>
+  <p class="muted">格式：detail
+180C。适合批量或脚本化输入。</p>
   <textarea id="in" spellcheck="false"></textarea>
   <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "oven"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "n", "type": "number", "label": "温度", "default": "180", "min": 0, "step": 1, "placeholder": "例如 180"}, {"id": "unit", "type": "segment", "label": "单位", "default": "C", "options": ["C", "F"]}], "compose": "{n}{unit}", "example": "180C", "submitLabel": "换算", "hint": "输入温度并选择单位；换算摄氏/华氏，并给出风炉参考温度。", "empty": "输入温度与单位，点击「换算」查看结果", "presets": [{"label": "180°C", "values": {"n": "180", "unit": "C"}}, {"label": "200°C", "values": {"n": "200", "unit": "C"}}, {"label": "350°F", "values": {"n": "350", "unit": "F"}}, {"label": "160°C 风炉", "values": {"n": "160", "unit": "C"}}], "key": "oven"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "format", "type": "segment", "label": "输出格式", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "brief", "label": "简版"}, {"value": "fan", "label": "风炉"}]}, {"id": "n", "type": "number", "label": "温度", "default": "180", "min": 0, "step": 1, "placeholder": "例如 180"}, {"id": "unit", "type": "segment", "label": "单位", "default": "C", "options": [{"value": "C", "label": "°C"}, {"value": "F", "label": "°F"}]}], "compose": "{format}\n{n}{unit}", "example": "detail\n180C", "submitLabel": "换算", "hint": "输入温度并选单位，一次给出摄氏/华氏、风炉参考与平炉建议。", "empty": "输入温度与单位，点击「换算」查看结果", "presets": [{"label": "180°C", "values": {"format": "detail", "n": "180", "unit": "C"}}, {"label": "200°C", "values": {"format": "detail", "n": "200", "unit": "C"}}, {"label": "350°F", "values": {"format": "detail", "n": "350", "unit": "F"}}, {"label": "160°C 风炉", "values": {"format": "fan", "n": "160", "unit": "C"}}], "composeMode": "raw", "key": "oven"};</script>
 <script src="../../assets/toolsets/life.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
