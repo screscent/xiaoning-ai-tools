@@ -54,7 +54,14 @@ function urlD(s){
   if(mode==='form')t=t.replace(/\+/g,' ');
   try{return decodeURIComponent(t)}catch(e){return 'URL 解码失败：'+e.message}
 }
-function hexE(s){return [...new TextEncoder().encode(s)].map(b=>b.toString(16).padStart(2,'0')).join(' ')}
+function hexE(s){
+  const str=String(s), m=str.match(/^(space|plain)\r?\n/);
+  let mode='space', t=str;
+  if(m){mode=m[1];t=str.slice(m[0].length)}
+  if(!t.trim())return '请输入要编码的文本';
+  const h=[...new TextEncoder().encode(t)].map(b=>b.toString(16).padStart(2,'0'));
+  return mode==='plain'?h.join(''):h.join(' ');
+}
 
 const GEN={ b64e:b64e,b64d:b64d,urle:urlE,urld:urlD,hexe:hexE,hexd:hexD,bine:binE,bind:binD,rot13:rot13,caesar:caesar,morse:morseE,roman:romanE,base32e:base32e,base32d:base32d,uniEscape:uniEscape,uniUnescape:uniUnescape,qpe:qpe,qpd:qpd,base58e:base58e,base58d:base58d,adler32:adler32,utf8dump:utf8dump };
 
