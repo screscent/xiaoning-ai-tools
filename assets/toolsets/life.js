@@ -4481,14 +4481,20 @@ function coinChange(s){
 function tipSplit(s){
   const raw=String(s).trim();
   const parts=(raw.includes(',')||raw.includes('，'))?raw.split(/[,，]/):raw.split(/\s+/);
+  if(!parts.length||parts[0].trim()==='')return '请输入总额与人数，可选小费/折扣，如 480,4,10';
   const p=parts.map(x=>{const t=x.trim();return t===''?0:Number(t)});
-  if(p.length<2||p.some(x=>!isFinite(x)))return '格式：总额,人数[,小费%][,折扣%]，如 480,4,10';
+  if(p.length<2||p.some(x=>!isFinite(x)))return '请输入总额与人数，可选小费/折扣，如 480,4,10';
   const [total,n,tip=0,disc=0]=p;
-  if(!(n>0))return '参数无效：人数需大于 0';
+  if(!(n>0))return '请输入有效人数：需大于 0';
+  if(total<0||tip<0||disc<0||disc>100)return '请输入有效参数：金额/小费需 ≥0，折扣 0–100%';
   const base=total*(1-disc/100);
-  const sum=base*(1+tip/100);
-  return '原价 '+total.toFixed(2)+' 元'+(disc?'（折扣 '+disc+'%）':'')+
-    (tip?'｜小费 '+tip+'%':'')+'\n合计 '+sum.toFixed(2)+' 元\n每人 '+(sum/n).toFixed(2)+' 元（'+n+' 人）\n'+
+  const tipAmt=base*tip/100;
+  const sum=base+tipAmt;
+  return '总额 '+total.toFixed(2)+' 元 ｜ '+n+' 人 ｜ 折扣 '+disc+'% ｜ 小费 '+tip+'%\n'+
+    '优惠后 '+base.toFixed(2)+' 元\n'+
+    '小费 '+tipAmt.toFixed(2)+' 元\n'+
+    '合计 '+sum.toFixed(2)+' 元\n'+
+    '每人 '+(sum/n).toFixed(2)+' 元（'+n+' 人）\n'+
     '提示：按人数均摊；如需按消费差异分摊请先各自结算';
 }
 // ===== 生活补充（涂料用量 / 米量换算 / 搬家纸箱）=====
