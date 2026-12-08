@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="jsonyaml::stats">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">键数、数组、深度一次看清；含原文字节。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">键数、数组、深度与字节一次看清；含顶层键数，解析失败给出行列。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -42,7 +42,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "stats"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "JSON", "default": "{\"a\":{\"b\":[1,2]},\"c\":\"x\"}", "placeholder": "粘贴 JSON，统计键数/数组/深度/字节"}], "compose": "{value}", "example": "{\"a\":{\"b\":[1,2]},\"c\":\"x\"}", "submitLabel": "统计", "hint": "键数、数组、深度一次看清；含原文字节。", "empty": "粘贴 JSON，再点击「统计」", "presets": [{"label": "默认", "values": {"value": "{\"a\":{\"b\":[1,2]},\"c\":\"x\"}"}}, {"label": "大数组", "values": {"value": "[1,2,3,4,5]"}}, {"label": "深层嵌套", "values": {"value": "{\"a\":{\"b\":{\"c\":{\"d\":1}}}}"}}, {"label": "坏 JSON", "values": {"value": "{bad}"}}], "key": "stats"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "JSON", "default": "{\"a\":{\"b\":[1,2]},\"c\":\"x\"}", "placeholder": "粘贴 JSON，统计键数/数组/深度/字节"}], "compose": "{value}", "example": "{\"a\":{\"b\":[1,2]},\"c\":\"x\"}", "submitLabel": "统计", "hint": "键数、数组、深度与字节一次看清；含顶层键数，解析失败给出行列。", "empty": "粘贴 JSON，再点击「统计」", "presets": [{"label": "默认", "values": {"value": "{\"a\":{\"b\":[1,2]},\"c\":\"x\"}"}}, {"label": "大数组", "values": {"value": "[1,2,3,4,5]"}}, {"label": "深层嵌套", "values": {"value": "{\"a\":{\"b\":{\"c\":{\"d\":1}}}}"}}, {"label": "坏 JSON", "values": {"value": "{bad}"}}], "key": "stats"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

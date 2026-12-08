@@ -3582,7 +3582,11 @@ function propsJx(s){
   return JSON.stringify(out,null,2);
 }
 function jsonStats(s){
-  let o;try{o=JSON.parse(s)}catch(e){return 'JSON 解析失败：'+e.message}
+  const raw=String(s);
+  if(!raw.trim())return '请输入 JSON（对象/数组/标量）';
+  const r=jsonTryParse(raw);
+  if(!r.ok)return r.err;
+  const o=r.val;
   let keys=0,arrs=0,leaves=0,maxD=0;
   const walk=(v,d)=>{
     maxD=Math.max(maxD,d);
@@ -3591,8 +3595,10 @@ function jsonStats(s){
     leaves++;
   };
   walk(o,1);
-  const bytes=new TextEncoder().encode(String(s)).length;
-  return '顶层类型: '+(Array.isArray(o)?'array':typeof o)+
+  const topKeys=Array.isArray(o)?o.length:(o&&typeof o==='object'?Object.keys(o).length:0);
+  const bytes=new TextEncoder().encode(raw).length;
+  return '顶层类型: '+(o===null?'null':Array.isArray(o)?'array':typeof o)+
+    '\n顶层'+(Array.isArray(o)?'元素':'键')+': '+topKeys+
     '\n键总数: '+keys+'\n数组个数: '+arrs+'\n叶子值: '+leaves+
     '\n最大深度: '+maxD+'\n原文字节: '+bytes+'（'+(bytes/1024).toFixed(2)+' KB）';
 }
