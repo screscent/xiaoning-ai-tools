@@ -6709,7 +6709,24 @@ function mdTableSort(s){
 
 
 
-function washCalc(s){const a=String(s).split(/[,\s]+/).map(Number);const kg=a[0],d=a[1]==null?2:a[1];if(!(kg>=1&&kg<=20))return '参数无效：衣物重量需在 1~20 kg';if(!(d>=1&&d<=3))return '参数无效：脏污程度需在 1~3';const water=Math.round(kg*12+d*3);const soap=(kg*7+d*5).toFixed(0);return `衣物: ${kg} kg\n脏污: ${d}/3\n用水: ${water} L\n洗涤剂: ${soap} ml`}
+function washCalc(s){
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const kgRaw=parts[0]||'';
+  if(kgRaw==='')return '请输入衣物重量（1~20 kg），如 5';
+  const kg=Number(kgRaw);
+  if(!Number.isFinite(kg)||kg<1||kg>20)return '请输入衣物重量：1~20 kg';
+  const dRaw=(parts[1]||'').trim();
+  const d=dRaw===''?2:Number(dRaw);
+  const names={1:'轻度',2:'中度',3:'重度'};
+  if(!names[d])return '请选择脏污程度：1 轻度 / 2 中度 / 3 重度';
+  const water=Math.round(kg*12+d*3);
+  const soap=Math.round(kg*7+d*5);
+  const rinse=d+1, soak=[0,10,15,20][d];
+  return kg+' kg × '+names[d]+'（'+d+'/3）\n'+
+    '用水约 '+water+' L｜洗涤剂约 '+soap+' ml\n'+
+    '漂洗 '+rinse+' 次｜浸泡 '+soak+' 分钟\n'+
+    '提示：重度污渍先局部预处理；机洗选标准程序，水温 ≤40℃';
+}
 function petFood(s){const a=String(s).split(/[,\s]+/).map(Number);const w=a[0],kcal=a[1]==null?380:a[1],f=a[2]==null?1.4:a[2],m=a[3]==null?2:a[3];if(!(w>=0.5&&w<=100))return '参数无效：体重需在 0.5~100 kg';if(!(kcal>=50&&kcal<=800))return '参数无效：食品热量需在 50~800 kcal/100g';if(!(f>=1&&f<=3))return '参数无效：活动系数需在 1~3';if(!(m>=1&&m<=4))return '参数无效：餐次需在 1~4';const need=70*Math.pow(w,0.75)*f;const g=need/(kcal/100);const per=g/m;return `体重: ${w} kg\n食品热量: ${kcal} kcal/100g\n每日需求: ${Math.round(need)} kcal\n每日喂食: ${Math.round(g)} g（分 ${m} 餐，每餐 ${Math.round(per)} g）\n依据: 70×体重^0.75×活动系数，再按食品热量换算克数\n注意: 换粮请 7 天过渡；每周称重，按 ±10% 微调`}
 function emWater(s){const a=String(s).split(/[,\s]+/).map(Number);const p=a[0],d=a[1]==null?3:a[1];if(!(p>=1&&p<=20))return '参数无效：人数需在 1~20';if(!(d>=1&&d<=30))return '参数无效：天数需在 1~30';const drink=p*3*d,hyg=p*2*d;return `人数: ${p}\n天数: ${d}\n饮用: ${drink} L\n卫生: ${hyg} L\n合计: ${drink+hyg} L（约 ${Math.ceil((drink+hyg)/5)} 桶 5L）`}
 function fridgeCalc(s){const a=String(s).split(/[,\s]+/).map(Number);const L=a[0],W=a[1],H=a[2];if(![L,W,H].every(v=>v>=10&&v<=200))return '参数无效：长宽高需在 10~200 cm';const liter=(L*W*H)/1000;const use=liter*0.8;return `内胆: ${L}×${W}×${H} cm\n容积: ${liter.toFixed(0)} L\n可用: ${use.toFixed(0)} L（80%）\n收纳份数: 约 ${Math.round(use/10)} 份`}
