@@ -119,10 +119,15 @@ function cHsl2Rgb(s){
   return '颜色 '+hex+'\nhsl('+h+', '+sat+'%, '+lig+'%)\nrgb('+r+', '+g+', '+b+')';
 }
 function cContrastPick(s){
-  const x=colHex6(s);if(!x)return '请输入背景色 #RRGGBB';
+  const str=String(s),m=str.match(/^(detail|json|css)\r?\n/);let mode='detail',t=str;
+  if(m){mode=m[1];t=str.slice(m[0].length)}
+  const x=colHex6(t);if(!x)return '请输入背景色 #RRGGBB 或 #RGB';
   const ratio=a=>{const l1=lum(x),l2=lum(a);const hi=Math.max(l1,l2),lo=Math.min(l1,l2);return (hi+0.05)/(lo+0.05)};
   const black=ratio('#000000'),white=ratio('#ffffff'),best=black>=white?'#000000':'#ffffff';
-  return '背景 '+x+'\n建议文字色 '+best+'\n黑字对比 '+black.toFixed(2)+' : 1｜白字对比 '+white.toFixed(2)+' : 1';
+  const lvl=r=>r>=7?'AAA 通过':r>=4.5?'AA 通过':'未达标';
+  if(mode==='json')return JSON.stringify({bg:x,text:best,black:Number(black.toFixed(2)),white:Number(white.toFixed(2))});
+  if(mode==='css')return '--bg: '+x+';\n--on-bg: '+best+';';
+  return '背景 '+x+'\n建议文字色 '+best+'\n黑字 '+black.toFixed(2)+' : 1（'+lvl(black)+'）｜白字 '+white.toFixed(2)+' : 1（'+lvl(white)+'）';
 }
 function cHexToggle(s){
   const raw=String(s).trim().replace('#','');

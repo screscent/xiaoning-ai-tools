@@ -30620,6 +30620,75 @@
      }
     }
    ]
+  },
+  "color::contrastpick": {
+   "toolset": "color",
+   "composeMode": "raw",
+   "viz": "swatches",
+   "fields": [
+    {
+     "id": "format",
+     "type": "segment",
+     "label": "输出档位",
+     "default": "detail",
+     "options": [
+      {
+       "value": "detail",
+       "label": "详情"
+      },
+      {
+       "value": "json",
+       "label": "JSON"
+      },
+      {
+       "value": "css",
+       "label": "CSS"
+      }
+     ]
+    },
+    {
+     "id": "bg",
+     "type": "text",
+     "label": "背景色",
+     "default": "#165DFF",
+     "placeholder": "#RRGGBB 或 #RGB"
+    }
+   ],
+   "compose": "{format}\n{bg}",
+   "example": "detail\n#165DFF",
+   "submitLabel": "生成",
+   "hint": "输入背景色，给出黑/白文字建议与对比度；档位可选。",
+   "empty": "输入背景色，点击「生成」",
+   "presets": [
+    {
+     "label": "品牌蓝",
+     "values": {
+      "format": "detail",
+      "bg": "#165DFF"
+     }
+    },
+    {
+     "label": "白底",
+     "values": {
+      "format": "detail",
+      "bg": "#ffffff"
+     }
+    },
+    {
+     "label": "浅灰",
+     "values": {
+      "format": "detail",
+      "bg": "#f5f5f5"
+     }
+    },
+    {
+     "label": "空内容",
+     "values": {
+      "format": "detail",
+      "bg": ""
+     }
+    }
+   ]
   }
  }
 }
