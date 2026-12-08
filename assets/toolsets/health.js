@@ -2711,12 +2711,21 @@ function bpClass(s){
 
 function glucoseConv(s){
   const t=String(s).trim().toLowerCase();
+  if(t==='')return '请输入血糖值与单位，如 5.6 mmol/L';
   const m=t.match(/^(-?[\d.]+)\s*(mg\/dl|mgdl|mmol\/l|mmoll)?$/);
-  if(!m)return '格式：5.6 mmol/L 或 100 mg/dL';
-  const v=+m[1],u=(m[2]||'mmol/l');
-  if(u==='mg/dl'||u==='mgdl')return v+' mg/dL = '+(v/18).toFixed(2)+' mmol/L\n空腹参考 3.9–6.1 mmol/L（70–110 mg/dL）';
-  return v+' mmol/L = '+(v*18).toFixed(1)+' mg/dL\n空腹参考 3.9–6.1 mmol/L（70–110 mg/dL）';
+  if(!m)return '请输入血糖格式：5.6 mmol/L 或 100 mg/dL';
+  const v=Number(m[1]), u=(m[2]||'mmol/l');
+  if(!Number.isFinite(v)||v<=0||v>1000)return '请输入血糖值：0.1~1000（按所选单位）';
+  const isMg=(u==='mg/dl'||u==='mgdl');
+  const mmol=isMg?v/18:v;
+  if(mmol<0.1||mmol>55.6)return '请输入合理血糖：0.1~1000 mg/dL 或 0.1~55.6 mmol/L';
+  const level=mmol<3.9?'偏低':mmol<6.1?'正常':mmol<7.0?'空腹血糖受损':'达糖尿病诊断标准';
+  return (isMg?v+' mg/dL':v+' mmol/L')+'\n'+
+    '换算：'+(isMg?(v/18).toFixed(2)+' mmol/L':(v*18).toFixed(1)+' mg/dL')+'\n'+
+    '空腹分级：'+level+'（3.9~6.1 mmol/L 正常）\n'+
+    '提示：仅空腹参考；餐后/随机血糖标准不同，确诊请就医';
 }
+
 function paceCalc(s){
   const t=String(s).trim().toLowerCase();
   let m=t.match(/^(\d+(?:\.\d+)?)\s*(km|mi|m)\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
