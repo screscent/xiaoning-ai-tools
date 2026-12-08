@@ -3103,8 +3103,28 @@ function yaml2json(s){
   const raw=String(s);let out='pretty',body=raw;
   const i=raw.indexOf('\n');
   if(i>0){const m=raw.slice(0,i).trim().match(/^(pretty|compact)$/i);if(m){out=m[1].toLowerCase();body=raw.slice(i+1);}}
-  if(!body.trim())return '粘贴 YAML（映射/列表/标量，支持 # 注释）';
-  try{return JSON.stringify(yamlParse(body),null,out==='compact'?0:2)}catch(e){return '解析失败：'+e.message}
+  const srcLines=body.split(/\r?\n/);
+  if(srcLines.some(l=>/^---\s*$/.test(l.trim())))return '请输入单文档 YAML：检测到 --- 多文档分隔，请使用「YAML 多文档转 JSON」';
+  const data=[];
+  srcLines.forEach((l,idx)=>{
+    const noComment=l.replace(/(^|\s)#.*$/,'');
+    if(!noComment.trim())return;
+    const ind=noComment.match(/^\s*/)[0].replace(/\t/g,'  ').length;
+    data.push({ind:ind,text:noComment.trim(),ln:idx+1});
+  });
+  if(!data.length)return '请输入 YAML（映射/列表/标量，支持 # 注释）';
+  for(let k=1;k<data.length;k++){
+    if(data[k].ind>data[k-1].ind){
+      const p=data[k-1].text;
+      if(!/:\s*$/.test(p)&&!/^- /.test(p)&&p!=='-')
+        return '请输入有效 YAML：第 '+data[k].ln+' 行缩进异常（'+data[k].text+'）';
+    }
+  }
+  try{
+    const v=yamlParse(body);
+    if(v===null)return '请输入 YAML（至少一行有效内容）';
+    return JSON.stringify(v,null,out==='compact'?0:2);
+  }catch(e){return '请输入有效 YAML：'+e.message}
 }
 function yamlDump(v,ind,u){
   u=u||'  ';

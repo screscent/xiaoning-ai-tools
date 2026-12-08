@@ -25722,7 +25722,7 @@
    "compose": "{out}\n{value}",
    "example": "pretty\nname: 小凝\nage: 3\ncity: 上海",
    "submitLabel": "转 JSON",
-   "hint": "YAML 缩进也能转；可选美化或单行输出。",
+   "hint": "粘贴 YAML（映射/列表/标量/注释），选美化或单行；缩进异常与多文档会提示原因。",
    "empty": "粘贴 YAML，选输出形态，再点击「转 JSON」",
    "presets": [
     {
