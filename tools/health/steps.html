@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="steps">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写步数与体重，步幅可选（默认 70cm）；得到距离与消耗热量。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写步数与体重（步幅可选），一次给出距离、消耗、双主食等价与步数分级。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -42,7 +42,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "steps"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "s", "type": "number", "label": "步数（步）", "default": "8000", "min": 1, "max": 100000, "step": 100, "placeholder": "例如 8000"}, {"id": "w", "type": "number", "label": "体重（kg）", "default": "70", "min": 30, "max": 250, "step": 0.1, "placeholder": "例如 70"}, {"id": "stride", "type": "number", "label": "步幅（cm，可选）", "default": "", "min": 40, "max": 120, "step": 1, "placeholder": "留空按 70cm"}], "compose": "{s},{w},{stride}", "example": "8000,70", "submitLabel": "计算", "hint": "填写步数与体重，步幅可选（默认 70cm）；得到距离与消耗热量。", "empty": "填写步数与体重后点击「计算」；步幅可选", "result": {"primaryIndex": 2}, "presets": [{"label": "8000 步", "values": {"s": "8000", "w": "70", "stride": ""}}, {"label": "10000 步", "values": {"s": "10000", "w": "70", "stride": ""}}, {"label": "6000 步 60kg", "values": {"s": "6000", "w": "60", "stride": ""}}, {"label": "12000 步 75kg 步幅75", "values": {"s": "12000", "w": "75", "stride": "75"}}], "key": "steps"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "s", "type": "number", "label": "步数（步）", "default": "8000", "min": 1, "max": 100000, "step": 100, "placeholder": "例如 8000"}, {"id": "w", "type": "number", "label": "体重（kg）", "default": "70", "min": 30, "max": 250, "step": 0.1, "placeholder": "例如 70"}, {"id": "stride", "type": "number", "label": "步幅（cm，可选）", "default": "", "min": 40, "max": 120, "step": 1, "placeholder": "留空按 70cm"}], "compose": "{s},{w},{stride}", "example": "8000,70", "submitLabel": "计算", "hint": "填写步数与体重（步幅可选），一次给出距离、消耗、双主食等价与步数分级。", "empty": "填写步数与体重后点击「计算」；步幅可选", "result": {"primaryIndex": 1}, "presets": [{"label": "8000 步", "values": {"s": "8000", "w": "70", "stride": ""}}, {"label": "10000 步", "values": {"s": "10000", "w": "70", "stride": ""}}, {"label": "6000 步 60kg", "values": {"s": "6000", "w": "60", "stride": ""}}, {"label": "12000 步 75kg 步幅75", "values": {"s": "12000", "w": "75", "stride": "75"}}], "key": "steps"};</script>
 <script src="../../assets/toolsets/health.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

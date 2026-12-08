@@ -2564,14 +2564,28 @@ function waterCalc(s){
 
 // ===== 健康三补充（步数估算 / 心率储备 / 分时段饮水）=====
 function stepsCalc(s){
-  const p=String(s).split(/[\s,，]+/).map(Number);
-  if(p.length<2||p.some(x=>!isFinite(x)))return '格式：步数,体重kg[,步幅cm]，如 8000,70,70';
-  const [steps,kg,stride=70]=p;
-  if(!(steps>0)||!(kg>0))return '参数无效：步数与体重需大于 0';
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const sRaw=parts[0]||'', wRaw=parts[1]||'', stRaw=parts[2]||'';
+  if(sRaw===''||wRaw==='')return '请输入步数与体重（步幅可选），如 8000,70,70';
+  const steps=Number(sRaw), kg=Number(wRaw);
+  if(!Number.isFinite(steps)||!Number.isFinite(kg))return '请输入数字：步数,体重,步幅';
+  if(steps<1||steps>100000)return '请输入步数：1~100000 步';
+  if(kg<30||kg>250)return '请输入体重：30~250 kg';
+  let stride=70;
+  if(stRaw!==''){
+    stride=Number(stRaw);
+    if(!Number.isFinite(stride))return '请输入数字：步数,体重,步幅';
+    if(stride<40||stride>120)return '请输入步幅：40~120 cm';
+  }
   const km=steps*stride/100/1000;
   const kcal=km*kg*1.036;
-  return '步数 '+steps+'｜体重 '+kg+' kg｜步幅 '+stride+' cm\n距离 '+km.toFixed(2)+' km\n消耗约 '+Math.round(kcal)+
-    ' kcal\n≈ 米饭 '+(kcal/232).toFixed(1)+' 碗\n提示：按步行估算，速度与地形会影响实际消耗';
+  const level=steps<5000?'偏少':steps<8000?'一般':steps<12000?'达标':'活跃';
+  return '步数 '+steps+' ｜ 体重 '+kg+' kg ｜ 步幅 '+stride+' cm\n'+
+    '距离 '+km.toFixed(2)+' km\n'+
+    '消耗约 '+Math.round(kcal)+' kcal\n'+
+    '≈ 米饭 '+(kcal/232).toFixed(1)+' 碗 ｜ ≈ 香蕉 '+(kcal/90).toFixed(1)+' 根\n'+
+    '步数分级 '+level+'（<5000 偏少，≥8000 达标，≥12000 活跃）\n'+
+    '提示：按步行估算，速度与地形会影响实际消耗';
 }
 function hrReserve(s){
   const p=String(s).split(/[\s,，]+/).map(Number);
