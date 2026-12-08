@@ -29991,8 +29991,12 @@
      "id": "format",
      "type": "segment",
      "label": "输出格式",
-     "default": "css",
+     "default": "detail",
      "options": [
+      {
+       "value": "detail",
+       "label": "详情"
+      },
       {
        "value": "css",
        "label": "CSS"
@@ -30061,15 +30065,15 @@
     }
    ],
    "compose": "{format}\n{x},{y},{blur},{spread},{color},{alpha}",
-   "example": "css\n0,4,12,0,#000000,12",
+   "example": "detail\n0,4,12,0,#000000,12",
    "submitLabel": "生成",
-   "hint": "生成盒阴影 CSS；四向参数可调。",
-   "empty": "调整参数，再点击「生成」",
+   "hint": "调偏移/模糊/扩散与颜色，一次给出 CSS、颜色与参数回显；透明度 0–100%。",
+   "empty": "调整参数，再点击「生成」查看阴影",
    "presets": [
     {
-     "label": "卡片",
+     "label": "默认柔光",
      "values": {
-      "format": "css",
+      "format": "detail",
       "color": "#000000",
       "x": "0",
       "y": "4",
@@ -30079,33 +30083,33 @@
      }
     },
     {
-     "label": "浮层",
+     "label": "深色硬影",
      "values": {
-      "format": "value",
+      "format": "detail",
       "color": "#000000",
       "x": "0",
-      "y": "8",
-      "blur": "24",
-      "spread": "2",
-      "alpha": "18"
+      "y": "2",
+      "blur": "0",
+      "spread": "0",
+      "alpha": "60"
      }
     },
     {
-     "label": "品牌",
+     "label": "彩色光晕",
      "values": {
-      "format": "json",
-      "color": "#165DFF",
-      "x": "2",
-      "y": "2",
-      "blur": "6",
-      "spread": "0",
-      "alpha": "20"
+      "format": "detail",
+      "color": "#165dff",
+      "x": "0",
+      "y": "0",
+      "blur": "24",
+      "spread": "4",
+      "alpha": "30"
      }
     },
     {
      "label": "空内容",
      "values": {
-      "format": "css",
+      "format": "detail",
       "color": "",
       "x": "0",
       "y": "4",
@@ -30114,7 +30118,8 @@
       "alpha": "12"
      }
     }
-   ]
+   ],
+   "viz": "swatches"
   },
   "color::mix": {
    "toolset": "color",
