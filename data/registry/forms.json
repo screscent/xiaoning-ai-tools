@@ -28762,6 +28762,76 @@
           }
         }
       ]
+    },
+    "codec::base58d": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "alphabet",
+          "type": "segment",
+          "label": "字母表",
+          "default": "btc",
+          "options": [
+            {
+              "value": "btc",
+              "label": "Bitcoin"
+            },
+            {
+              "value": "flickr",
+              "label": "Flickr"
+            },
+            {
+              "value": "ripple",
+              "label": "Ripple"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "Base58 串",
+          "default": "2yNy9d3un",
+          "placeholder": "粘贴 Base58（注意字母表匹配）"
+        }
+      ],
+      "compose": "{alphabet}\n{value}",
+      "example": "btc\n2yNy9d3un",
+      "submitLabel": "解码",
+      "hint": "粘贴 Base58；字母表可选。",
+      "empty": "粘贴 Base58 串，再点击「解码」",
+      "presets": [
+        {
+          "label": "BTC 小凝",
+          "values": {
+            "alphabet": "btc",
+            "value": "2yNy9d3un"
+          }
+        },
+        {
+          "label": "Flickr 小凝",
+          "values": {
+            "alphabet": "flickr",
+            "value": "2YnY9C3UM"
+          }
+        },
+        {
+          "label": "Hello",
+          "values": {
+            "alphabet": "btc",
+            "value": "9Ajdvzr"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "alphabet": "btc",
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
