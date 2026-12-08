@@ -4370,13 +4370,24 @@ function lifeWater(s){
     '\n\n注：运动/高温/哺乳期需额外补充；心肾功能异常遵医嘱';
 }
 function caffeine(s){
-  const m=String(s).trim().match(/^(\d+(?:\.\d+)?)(?:\s*mg)?\s*(?:[,，]\s*(\d+(?:\.\d+)?))?$/i);
-  if(!m)return '格式：200,6（摄入 mg,经过小时）';
-  const mg=+m[1],h=+(m[2]||0);
-  if(mg<=0||mg>2000)return '摄入量需在 1~2000 mg';
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const mgRaw=parts[0]||'';
+  if(mgRaw==='')return '请输入摄入量（1~2000 mg），如 200';
+  const mg=Number(mgRaw);
+  if(!Number.isFinite(mg)||mg<1||mg>2000)return '请输入摄入量：1~2000 mg';
+  const hRaw=(parts[1]||'').trim();
+  if(hRaw==='')return '请输入经过小时（0~24），如 6';
+  const h=Number(hRaw);
+  if(!Number.isFinite(h)||h<0||h>24)return '请输入经过小时：0~24';
   const left=mg*Math.pow(0.5,h/5);
-  const safeH=(Math.log(mg/50)/Math.log(2))*5;
-  return '摄入 '+mg+' mg｜经过 '+h+' 小时\n剩余约 '+left.toFixed(1)+' mg（半衰期 5 小时）\n降至 50 mg 约需 '+safeH.toFixed(1)+' 小时\n提示：个体差异大，仅作参考';
+  const safe=(Math.log(mg/50)/Math.log(2))*5;
+  const leftTxt=left<1?'已基本代谢（<1 mg）':'剩余约 '+left.toFixed(1)+' mg';
+  const safeTxt=mg<=50?'摄入量已在 50 mg 以下，无需再等':'降至 50 mg 约需 '+safe.toFixed(1)+' 小时（从摄入起算）';
+  return mg+' mg × '+h+' h ｜ 半衰期约 5 h\n'+
+    leftTxt+'\n'+
+    safeTxt+'\n'+
+    '睡前建议：距入睡至少 4 小时；敏感人群 8 小时以上\n'+
+    '提示：个体差异大，仅作参考；每日总量建议 ≤400 mg';
 }
 function powerBill(s){
   const raw=String(s).trim();
