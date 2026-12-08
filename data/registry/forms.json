@@ -26971,6 +26971,76 @@
           }
         }
       ]
+    },
+    "jsonyaml::frontmatter": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "mode",
+          "type": "segment",
+          "label": "方向",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "自动"
+            },
+            {
+              "value": "extract",
+              "label": "提取"
+            },
+            {
+              "value": "generate",
+              "label": "生成"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "文本",
+          "default": "---\ntitle: 你好\ndraft: false\n---\n正文第一行\n正文第二行",
+          "placeholder": "Markdown（带 --- 头）或 JSON 对象"
+        }
+      ],
+      "compose": "{mode}\n{value}",
+      "example": "auto\n---\ntitle: 你好\ndraft: false\n---\n正文第一行\n正文第二行",
+      "submitLabel": "处理",
+      "hint": "front matter 提取与生成；方向可指定。",
+      "empty": "粘贴 Markdown 或 JSON，再点击「处理」",
+      "presets": [
+        {
+          "label": "提取",
+          "values": {
+            "mode": "extract",
+            "value": "---\ntitle: 你好\ndraft: false\n---\n正文第一行\n正文第二行"
+          }
+        },
+        {
+          "label": "生成",
+          "values": {
+            "mode": "generate",
+            "value": "{\"title\":\"你好\",\"draft\":false}"
+          }
+        },
+        {
+          "label": "无头",
+          "values": {
+            "mode": "auto",
+            "value": "普通 Markdown 文本"
+          }
+        },
+        {
+          "label": "数组",
+          "values": {
+            "mode": "generate",
+            "value": "[1,2]"
+          }
+        }
+      ]
     }
   }
 }

@@ -3321,15 +3321,19 @@ function tomlConv(s){
   return JSON.stringify(out,null,2);
 }
 function frontMatter(s){
-  const t=String(s);
-  const m=t.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
-  if(m){
-    const y=yaml2json(m[1]);
+  const raw=String(s);let mode='auto',body=raw;
+  const nl=raw.indexOf('\n');
+  if(nl>0){const m=raw.slice(0,nl).trim().match(/^(auto|extract|generate)$/i);if(m){mode=m[1].toLowerCase();body=raw.slice(nl+1);}}
+  const t=body;
+  const fm=mode!=='generate'?t.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/):null;
+  if(fm){
+    const y=yaml2json(fm[1]);
     let obj;
     try{obj=JSON.parse(y)}catch(e){return 'front matter 解析失败：'+y}
-    const body=m[2].split(/\r?\n/).filter(x=>x.trim()).length;
-    return 'front matter → JSON\n'+JSON.stringify(obj,null,2)+'\n\n正文 '+body+' 行';
+    const n=fm[2].split(/\r?\n/).filter(x=>x.trim()).length;
+    return 'front matter → JSON\n'+JSON.stringify(obj,null,2)+'\n\n正文 '+n+' 行';
   }
+  if(mode==='extract')return '未检测到 front matter（需 --- 包裹的 YAML 头）';
   let o;
   try{o=JSON.parse(t)}catch(e){return '未检测到 front matter；输入 JSON 对象可生成 front matter'}
   if(!o||typeof o!=='object'||Array.isArray(o))return '需要 JSON 对象';
