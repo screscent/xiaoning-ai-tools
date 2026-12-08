@@ -3141,7 +3141,22 @@ function json2yaml(s){
   const raw=String(s);let order='keep',body=raw;
   const i=raw.indexOf('\n');
   if(i>0){const m=raw.slice(0,i).trim().match(/^(keep|sort)$/i);if(m){order=m[1].toLowerCase();body=raw.slice(i+1);}}
-  let o;try{o=JSON.parse(body)}catch(e){return 'JSON 解析失败：'+e.message}
+  if(!body.trim())return '请输入 JSON（对象/数组，如 {"a":1}）';
+  let o;
+  try{o=JSON.parse(body)}
+  catch(e){
+    const posM=e.message.match(/position\s+(\d+)/);
+    let loc='';
+    if(posM){
+      const n=+posM[1],before=body.slice(0,n);
+      const ln=before.split('\n').length;
+      const col=n-before.lastIndexOf('\n');
+      loc='第 '+ln+' 行第 '+col+' 列，';
+    }
+    const reason=e.message.replace(/\s*\(line \d+ column \d+\)/,'').replace(/\s+in JSON at position \d+/,'');
+    const fix=/\/[/*]|,\s*[}\]]/.test(body)?'；检测到注释或尾逗号，请先用「JSON5 转标准 JSON」清理':'';
+    return '请输入有效 JSON：'+loc+reason+fix;
+  }
   if(order==='sort'){const sk=v=>Array.isArray(v)?v.map(sk):(v&&typeof v==='object'?Object.keys(v).sort().reduce((a,k)=>(a[k]=sk(v[k]),a),{}):v);o=sk(o);}
   return yamlDump(o,0)
 }

@@ -25795,7 +25795,7 @@
    "compose": "{order}\n{value}",
    "example": "keep\n{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\",\"b\"],\"profile\":{\"city\":\"上海\"}}",
    "submitLabel": "转 YAML",
-   "hint": "JSON 也能变 YAML；可选键名顺序。",
+   "hint": "粘贴 JSON（对象/数组），可选保持原序或字母序；解析失败会给出行列与清理建议。",
    "empty": "粘贴 JSON，选键顺序，再点击「转 YAML」",
    "presets": [
     {
