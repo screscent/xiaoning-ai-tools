@@ -93,12 +93,19 @@ function cBlend(s){
   return '叠加色 '+out+'\n前景 '+p[0]+' @'+Math.round(a*100)+'% ｜ 背景 '+p[2]+'\n公式：前景×'+Math.round(a*100)+'% + 背景×'+Math.round(100-a*100)+'%';
 }
 function cColorTemp(s){
-  const k=Math.max(1000,Math.min(40000,Number(String(s).trim())||6500)),t=k/100;
+  const str=String(s),m=str.match(/^(detail|hex|css)\r?\n/);let mode='detail',t=str;
+  if(m){mode=m[1];t=str.slice(m[0].length)}
+  const raw=String(t).trim();
+  if(!/^\d+(\.\d+)?$/.test(raw))return '请输入 1000–15000 的色温 K';
+  const k=Math.max(1000,Math.min(15000,Number(raw))),tt=k/100;
   let r,g,b;
-  if(t<=66){r=255;g=99.4708025861*Math.log(t)-161.1195681661}else{r=329.698727446*Math.pow(t-60,-0.1332047592);g=288.1221695283*Math.pow(t-60,-0.0755148492)}
-  if(t>=66)b=255;else if(t<=19)b=0;else b=138.5177312231*Math.log(t-10)-305.0447927307;
+  if(tt<=66){r=255;g=99.4708025861*Math.log(tt)-161.1195681661}else{r=329.698727446*Math.pow(tt-60,-0.1332047592);g=288.1221695283*Math.pow(tt-60,-0.0755148492)}
+  if(tt>=66)b=255;else if(tt<=19)b=0;else b=138.5177312231*Math.log(tt-10)-305.0447927307;
   const hex=colToHex(r,g,b),[rr,gg,bb]=colRgb(hex);
-  return k+'K ≈ '+hex+'\nrgb('+rr+', '+gg+', '+bb+')';
+  if(mode==='hex')return hex;
+  if(mode==='css')return '--temp: '+hex+';';
+  const scene=k<=1900?'烛光':k<=2700?'白炽灯':k<=3500?'暖白':k<=5000?'中性白':k<=6000?'日光':k<=8000?'冷白':'蓝调';
+  return k+'K 近似色 '+hex+'\nRGB '+rr+', '+gg+', '+bb+'\n场景 '+scene;
 }
 function cHsl2Rgb(s){
   const m=String(s).match(/(\d+)\s*,\s*(\d+)%?\s*,\s*(\d+)%?/);
