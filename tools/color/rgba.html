@@ -9,19 +9,45 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/design/index.html">图像与设计</a> / <a href="../../tools/color/index.html">颜色与 CSS 工具集</a> / 转 RGBA</div>
-<h1>转 RGBA</h1><p class="lead">选颜色与不透明度，输出 rgba()</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">图像与设计 · 颜色与 CSS 工具集</div>
+  <h1>转 RGBA</h1>
+  <p class="lead">选颜色与不透明度，输出 rgba()</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-form-panel" data-form="color::rgba">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">HEX 转 RGBA；不透明度可选。</p></div><span class="panel-tag">表单模式</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">转换</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+</section>
+<section class="panel result-panel">
+  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入颜色并调不透明度，再点击「转换」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/color/hex2rgb.html">HEX 转 RGB</a><a class="chip" href="../../tools/color/rgb2hex.html">RGB 转 HEX</a><a class="chip" href="../../tools/color/hex2hsl.html">HEX 转 HSL</a><a class="chip" href="../../tools/color/hsl2hex.html">HSL 转 HEX</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：css
+#ff0000,50。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "rgba"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出格式", "default": "css", "options": [{"value": "css", "label": "CSS"}, {"value": "hex8", "label": "HEX8"}, {"value": "json", "label": "JSON"}]}, {"id": "color", "type": "text", "label": "HEX 色值", "default": "#ff0000", "placeholder": "#RRGGBB 或 #RGB"}, {"id": "alpha", "type": "stepper", "label": "不透明度 %", "default": "50", "min": 0, "max": 100, "step": 1}], "compose": "{format}\n{color},{alpha}", "example": "css\n#ff0000,50", "submitLabel": "转换", "hint": "HEX 转 RGBA；不透明度可选。", "empty": "输入颜色并调不透明度，再点击「转换」", "presets": [{"label": "红 50%", "values": {"format": "css", "color": "#ff0000", "alpha": "50"}}, {"label": "白 0%", "values": {"format": "css", "color": "#ffffff", "alpha": "0"}}, {"label": "深蓝 100%", "values": {"format": "hex8", "color": "#1A2B3C", "alpha": "100"}}, {"label": "空内容", "values": {"format": "css", "color": "", "alpha": "50"}}], "key": "rgba"};</script>
 <script src="../../assets/toolsets/color.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

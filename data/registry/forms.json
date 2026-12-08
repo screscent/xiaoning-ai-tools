@@ -29462,6 +29462,87 @@
           }
         }
       ]
+    },
+    "color::rgba": {
+      "toolset": "color",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "format",
+          "type": "segment",
+          "label": "输出格式",
+          "default": "css",
+          "options": [
+            {
+              "value": "css",
+              "label": "CSS"
+            },
+            {
+              "value": "hex8",
+              "label": "HEX8"
+            },
+            {
+              "value": "json",
+              "label": "JSON"
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "type": "text",
+          "label": "HEX 色值",
+          "default": "#ff0000",
+          "placeholder": "#RRGGBB 或 #RGB"
+        },
+        {
+          "id": "alpha",
+          "type": "stepper",
+          "label": "不透明度 %",
+          "default": "50",
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      ],
+      "compose": "{format}\n{color},{alpha}",
+      "example": "css\n#ff0000,50",
+      "submitLabel": "转换",
+      "hint": "HEX 转 RGBA；不透明度可选。",
+      "empty": "输入颜色并调不透明度，再点击「转换」",
+      "presets": [
+        {
+          "label": "红 50%",
+          "values": {
+            "format": "css",
+            "color": "#ff0000",
+            "alpha": "50"
+          }
+        },
+        {
+          "label": "白 0%",
+          "values": {
+            "format": "css",
+            "color": "#ffffff",
+            "alpha": "0"
+          }
+        },
+        {
+          "label": "深蓝 100%",
+          "values": {
+            "format": "hex8",
+            "color": "#1A2B3C",
+            "alpha": "100"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "format": "css",
+            "color": "",
+            "alpha": "50"
+          }
+        }
+      ]
     }
   }
 }
