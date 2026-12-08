@@ -4462,19 +4462,21 @@ function volWeight(s){
     '提示：计费以承运方抛比为准';
 }
 function coinChange(s){
-  const n=Math.round(Number(String(s).trim())*100);
-  if(!isFinite(n))return '格式：金额（元），如 87.6';
-  if(n<0)return '参数无效：金额需 ≥0';
+  const raw=String(s).trim();
+  if(!raw)return '请输入找零金额（元），如 87.6';
+  const n=Math.round(Number(raw)*100);
+  if(!isFinite(n))return '请输入找零金额（元），如 87.6';
+  if(n<0)return '请输入有效金额：需 ≥0';
   const coins=[10000,5000,2000,1000,500,100,50,10,5,1];
   const names={10000:'100 元',5000:'50 元',2000:'20 元',1000:'10 元',500:'5 元',
     100:'1 元',50:'5 角',10:'1 角',5:'5 分',1:'1 分'};
-  let left=n,count=0;const out=[];
+  let left=n,count=0,notes=0,coinN=0;const out=[];
   for(const c of coins){
     const k=Math.floor(left/c);
-    if(k){out.push(names[c]+' ×'+k);left-=k*c;count+=k}
+    if(k){out.push(names[c]+' ×'+k);left-=k*c;count+=k;if(c>=100)notes+=k;else coinN+=k}
   }
-  return '金额 '+(n/100).toFixed(2)+' 元｜共 '+count+' 张/枚\n'+(out.length?out.join('\n'):'(无需找零)')+
-    '\n提示：按人民币面额贪心组合，张数最少';
+  return '金额 '+(n/100).toFixed(2)+' 元 ｜ 共 '+count+' 张/枚\n'+(out.length?out.join('\n'):'(无需找零)')+
+    '\n纸币 '+notes+' 张 ｜ 硬币 '+coinN+' 枚\n提示：按人民币面额贪心组合，张数最少';
 }
 function tipSplit(s){
   const raw=String(s).trim();
