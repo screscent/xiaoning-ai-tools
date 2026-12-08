@@ -3329,25 +3329,30 @@ function json2md(s){
   const raw=String(s);let ind=2,body=raw;
   const nl=raw.indexOf('\n');
   if(nl>0){const m=raw.slice(0,nl).trim().match(/^(2|4)$/);if(m){ind=+m[1];body=raw.slice(nl+1);}}
-  let o;try{o=JSON.parse(body)}catch(e){return 'JSON 解析失败：'+e.message}
+  if(!body.trim())return '请输入 JSON（对象或数组，如 {"a":1}）';
+  const r=jsonTryParse(body);
+  if(!r.ok)return r.err;
+  const o=r.val;
+  if(o===null||typeof o!=='object')return '请输入 JSON 对象或数组（不支持标量根）';
+  const empty=v=>Array.isArray(v)?!v.length:!Object.keys(v).length;
   const lines=[];
   const walk=(v,d)=>{
     const pad=' '.repeat(ind*d);
     if(Array.isArray(v)){
       v.forEach((x,i)=>{
-        if(x&&typeof x==='object'){lines.push(pad+'- item '+(i+1));walk(x,d+1)}
+        if(x&&typeof x==='object'){lines.push(pad+'- item '+(i+1)+(empty(x)?'（空）':''));walk(x,d+1)}
         else lines.push(pad+'- '+String(x));
       });
-    }else if(v&&typeof v==='object'){
+    }else{
       for(const k of Object.keys(v)){
         const x=v[k];
-        if(x&&typeof x==='object'){lines.push(pad+'- **'+k+'**');walk(x,d+1)}
+        if(x&&typeof x==='object'){lines.push(pad+'- **'+k+'**'+(empty(x)?'（空）':''));walk(x,d+1)}
         else lines.push(pad+'- '+k+': '+String(x));
       }
-    }else lines.push(pad+'- '+String(v));
+    }
   };
   walk(o,0);
-  return lines.join('\n');
+  return lines.length?lines.join('\n'):'请输入至少一个键或元素的 JSON';
 }
 // ===== JSON/YAML 补充（TOML / front matter / JSON5）=====
 function tomlConv(s){

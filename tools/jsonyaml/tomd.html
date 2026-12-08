@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="jsonyaml::tomd">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">JSON 变 Markdown 大纲；嵌套用缩进，数组逐项列出。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">JSON 变大纲；嵌套缩进、数组逐项；空容器标注（空）。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -43,7 +43,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "tomd"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "indent", "type": "segment", "label": "缩进", "default": "2", "options": [{"value": "2", "label": "2 空格"}, {"value": "4", "label": "4 空格"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "JSON", "default": "{\"name\":\"小凝\",\"profile\":{\"city\":\"上海\"},\"tags\":[\"a\",\"b\"]}", "placeholder": "对象或数组，嵌套用缩进、数组逐项列出"}], "compose": "{indent}\n{value}", "example": "2\n{\"name\":\"小凝\",\"profile\":{\"city\":\"上海\"},\"tags\":[\"a\",\"b\"]}", "submitLabel": "转大纲", "hint": "JSON 变 Markdown 大纲；嵌套用缩进，数组逐项列出。", "empty": "粘贴 JSON，再点击「转大纲」", "presets": [{"label": "对象", "values": {"indent": "2", "value": "{\"name\":\"小凝\",\"profile\":{\"city\":\"上海\"},\"tags\":[\"a\",\"b\"]}"}}, {"label": "数组", "values": {"indent": "2", "value": "[{\"id\":1},{\"id\":2}]"}}, {"label": "4 空格", "values": {"indent": "4", "value": "{\"name\":\"小凝\",\"profile\":{\"city\":\"上海\"},\"tags\":[\"a\",\"b\"]}"}}, {"label": "坏 JSON", "values": {"indent": "2", "value": "{bad}"}}], "key": "tomd"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "indent", "type": "segment", "label": "缩进", "default": "2", "options": [{"value": "2", "label": "2 空格"}, {"value": "4", "label": "4 空格"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "JSON", "default": "{\"name\":\"小凝\",\"profile\":{\"city\":\"上海\"},\"tags\":[\"a\",\"b\"]}", "placeholder": "对象或数组，嵌套用缩进、数组逐项列出"}], "compose": "{indent}\n{value}", "example": "2\n{\"name\":\"小凝\",\"profile\":{\"city\":\"上海\"},\"tags\":[\"a\",\"b\"]}", "submitLabel": "转大纲", "hint": "JSON 变大纲；嵌套缩进、数组逐项；空容器标注（空）。", "empty": "粘贴 JSON，再点击「转大纲」", "presets": [{"label": "对象", "values": {"indent": "2", "value": "{\"name\":\"小凝\",\"profile\":{\"city\":\"上海\"},\"tags\":[\"a\",\"b\"]}"}}, {"label": "数组", "values": {"indent": "2", "value": "[{\"id\":1},{\"id\":2}]"}}, {"label": "4 空格", "values": {"indent": "4", "value": "{\"name\":\"小凝\",\"profile\":{\"city\":\"上海\"},\"tags\":[\"a\",\"b\"]}"}}, {"label": "坏 JSON", "values": {"indent": "2", "value": "{bad}"}}], "key": "tomd"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
