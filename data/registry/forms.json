@@ -29690,6 +29690,74 @@
           }
         }
       ]
+    },
+    "color::palette": {
+      "toolset": "color",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "format",
+          "type": "segment",
+          "label": "输出格式",
+          "default": "five",
+          "options": [
+            {
+              "value": "five",
+              "label": "5 档"
+            },
+            {
+              "value": "nine",
+              "label": "9 档"
+            },
+            {
+              "value": "css",
+              "label": "CSS"
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "type": "text",
+          "label": "HEX 色值",
+          "default": "#165DFF",
+          "placeholder": "#RRGGBB 或 #RGB"
+        }
+      ],
+      "compose": "{format}\n{color}",
+      "example": "five\n#165DFF",
+      "submitLabel": "生成",
+      "hint": "生成明暗色阶；档位格式可选。",
+      "empty": "输入颜色，再点击「生成」",
+      "presets": [
+        {
+          "label": "品牌蓝",
+          "values": {
+            "format": "five",
+            "color": "#165DFF"
+          }
+        },
+        {
+          "label": "灰",
+          "values": {
+            "format": "five",
+            "color": "#808080"
+          }
+        },
+        {
+          "label": "红",
+          "values": {
+            "format": "nine",
+            "color": "#ff0000"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "format": "five",
+            "color": ""
+          }
+        }
+      ]
     }
   }
 }
