@@ -27635,6 +27635,72 @@
           }
         }
       ]
+    },
+    "codec::b64e": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "mode",
+          "type": "segment",
+          "label": "模式",
+          "default": "std",
+          "options": [
+            {
+              "value": "std",
+              "label": "标准"
+            },
+            {
+              "value": "url",
+              "label": "URL-safe"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "文本",
+          "default": "小凝 AI 工具集",
+          "placeholder": "粘贴要编码的文本"
+        }
+      ],
+      "compose": "{mode}\n{value}",
+      "example": "std\n小凝 AI 工具集",
+      "submitLabel": "编码",
+      "hint": "文本转 Base64；支持 URL-safe。",
+      "empty": "粘贴文本，再点击「编码」",
+      "presets": [
+        {
+          "label": "中文",
+          "values": {
+            "mode": "std",
+            "value": "小凝 AI 工具集"
+          }
+        },
+        {
+          "label": "英文",
+          "values": {
+            "mode": "std",
+            "value": "Hello, Base64!"
+          }
+        },
+        {
+          "label": "JSON",
+          "values": {
+            "mode": "std",
+            "value": "{\"a\":1,\"b\":\"小凝\"}"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "mode": "std",
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
