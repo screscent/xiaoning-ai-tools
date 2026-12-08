@@ -28057,6 +28057,52 @@
           }
         }
       ]
+    },
+    "codec::bind": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "二进制串",
+          "default": "0100100001101001",
+          "placeholder": "8 位一组，空格可选"
+        }
+      ],
+      "compose": "{value}",
+      "example": "0100100001101001",
+      "submitLabel": "解码",
+      "hint": "8 位二进制还原文本；空格可选。",
+      "empty": "粘贴二进制串，再点击「解码」",
+      "presets": [
+        {
+          "label": "连写",
+          "values": {
+            "value": "0100100001101001"
+          }
+        },
+        {
+          "label": "带空格",
+          "values": {
+            "value": "01001000 01101001"
+          }
+        },
+        {
+          "label": "中文",
+          "values": {
+            "value": "11100101 10110000 10001111"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }

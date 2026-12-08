@@ -18,7 +18,15 @@ function binE(s){
   const b=[...new TextEncoder().encode(t)].map(x=>x.toString(2).padStart(8,'0'));
   return mode==='plain'?b.join(''):b.join(' ');
 }
-function binD(s){const a=s.trim().split(/\s+/).filter(Boolean);return new TextDecoder().decode(new Uint8Array(a.map(b=>parseInt(b,2))))}
+function binD(s){
+  const raw=String(s);
+  if(!raw.trim())return '请输入二进制字符串';
+  const t=raw.replace(/\s+/g,'');
+  if(/[^01]/.test(t))return '格式：含非法二进制字符';
+  if(t.length%8)return '格式：二进制位数不是 8 的倍数';
+  const a=t.match(/.{8}/g)||[];
+  return new TextDecoder().decode(new Uint8Array(a.map(b=>parseInt(b,2))));
+}
 function rot13(s){return s.replace(/[a-zA-Z]/g,c=>String.fromCharCode((c<='Z'?90:122)>=(c=c.charCodeAt(0)+13)?c:c-26))}
 function caesar(s){return s.replace(/[a-zA-Z]/g,c=>{const b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-b+3)%26+b)})}
 const MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
