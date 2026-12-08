@@ -3142,13 +3142,8 @@ function yamlDump(v,ind,u){
     return pad+k+': '+(x===null?'null':(typeof x==='string'?JSON.stringify(x):String(x)));
   }).join('\n');
 }
-function json2yaml(s){
-  const raw=String(s);let order='keep',body=raw;
-  const i=raw.indexOf('\n');
-  if(i>0){const m=raw.slice(0,i).trim().match(/^(keep|sort)$/i);if(m){order=m[1].toLowerCase();body=raw.slice(i+1);}}
-  if(!body.trim())return '请输入 JSON（对象/数组，如 {"a":1}）';
-  let o;
-  try{o=JSON.parse(body)}
+function jsonTryParse(body){
+  try{return {ok:true,val:JSON.parse(body)}}
   catch(e){
     const posM=e.message.match(/position\s+(\d+)/);
     let loc='';
@@ -3159,9 +3154,17 @@ function json2yaml(s){
       loc='第 '+ln+' 行第 '+col+' 列，';
     }
     const reason=e.message.replace(/\s*\(line \d+ column \d+\)/,'').replace(/\s+in JSON at position \d+/,'');
-    const fix=/\/[/*]|,\s*[}\]]/.test(body)?'；检测到注释或尾逗号，请先用「JSON5 转标准 JSON」清理':'';
-    return '请输入有效 JSON：'+loc+reason+fix;
+    return {ok:false,err:'请输入有效 JSON：'+loc+reason};
   }
+}
+function json2yaml(s){
+  const raw=String(s);let order='keep',body=raw;
+  const i=raw.indexOf('\n');
+  if(i>0){const m=raw.slice(0,i).trim().match(/^(keep|sort)$/i);if(m){order=m[1].toLowerCase();body=raw.slice(i+1);}}
+  if(!body.trim())return '请输入 JSON（对象/数组，如 {"a":1}）';
+  const r=jsonTryParse(body);
+  if(!r.ok)return r.err+(/\/[/*]|,\s*[}\]]/.test(body)?'；检测到注释或尾逗号，请先用「JSON5 转标准 JSON」清理':'');
+  let o=r.val;
   if(order==='sort'){const sk=v=>Array.isArray(v)?v.map(sk):(v&&typeof v==='object'?Object.keys(v).sort().reduce((a,k)=>(a[k]=sk(v[k]),a),{}):v);o=sk(o);}
   return yamlDump(o,0)
 }
@@ -3181,7 +3184,11 @@ function jsonFlat(s){
   const raw=String(s);let sep='.',body=raw;
   const nl=raw.indexOf('\n');
   if(nl>0){const m=raw.slice(0,nl).trim().match(/^(dot|underscore|slash)$/i);if(m){const d=m[1].toLowerCase();sep=d==='dot'?'.':(d==='underscore'?'_':'/');body=raw.slice(nl+1);}}
-  let o;try{o=JSON.parse(body)}catch(e){return 'JSON 解析失败：'+e.message}
+  if(!body.trim())return '请输入 JSON（对象/数组，如 {"a":1}）';
+  const r=jsonTryParse(body);
+  if(!r.ok)return r.err;
+  const o=r.val;
+  if(o===null||typeof o!=='object')return '请输入 JSON 对象或数组（不支持标量根）';
   const out={};
   const walk=(v,p)=>{if(v&&typeof v==='object'){for(const k of Object.keys(v))walk(v[k],p?p+sep+k:k)}else out[p]=v};
   walk(o,'');
