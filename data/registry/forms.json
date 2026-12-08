@@ -31419,6 +31419,50 @@
      }
     }
    ]
+  },
+  "devref::sql": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "关键词",
+     "default": "SELECT",
+     "placeholder": "如 SELECT / JOIN / 索引 / 事务"
+    }
+   ],
+   "compose": "{query}",
+   "example": "SELECT",
+   "submitLabel": "查询",
+   "hint": "关键词大小写无关，可带 sql 前缀；输出分类、可直接套用的示例与注意点。",
+   "empty": "输入关键词（如 SELECT / JOIN / 索引），点击「查询」查看示例",
+   "presets": [
+    {
+     "label": "SELECT",
+     "values": {
+      "query": "SELECT"
+     }
+    },
+    {
+     "label": "JOIN",
+     "values": {
+      "query": "JOIN"
+     }
+    },
+    {
+     "label": "分页",
+     "values": {
+      "query": "分页"
+     }
+    },
+    {
+     "label": "未命中",
+     "values": {
+      "query": "xyz"
+     }
+    }
+   ]
   }
  }
 }

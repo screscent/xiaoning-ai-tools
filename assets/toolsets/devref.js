@@ -3418,23 +3418,62 @@ function dockerHelp(s){
 
 // ===== 开发速查再补充（SQL / SSH / curl）=====
 const SQL_REF=[
- ['SELECT','SELECT id, name FROM users WHERE age >= 18 ORDER BY id DESC LIMIT 20;'],
- ['JOIN','SELECT o.id, u.name FROM orders o LEFT JOIN users u ON u.id=o.user_id;'],
- ['GROUP BY','SELECT city, COUNT(*) AS cnt FROM users GROUP BY city HAVING cnt > 10;'],
- ['INSERT','INSERT INTO users (name, age) VALUES (?, ?),(?, ?);'],
- ['UPDATE','UPDATE users SET name = ? WHERE id = ?;'],
- ['索引','CREATE INDEX idx_users_city ON users(city);'],
- ['分页','SELECT * FROM t ORDER BY id LIMIT 20 OFFSET 40; -- 第 3 页'],
- ['去重','SELECT DISTINCT city FROM users;'],
- ['子查询','SELECT * FROM t WHERE id IN (SELECT user_id FROM orders WHERE amount > 100);']
+ ['SELECT','SELECT id, name FROM users WHERE age >= 18 ORDER BY id DESC LIMIT 20;','查询字段与过滤排序','查询','LIMIT 限制行数；避免 SELECT *'],
+ ['JOIN','SELECT o.id, u.name FROM orders o LEFT JOIN users u ON u.id = o.user_id;','左连接两表','查询','LEFT JOIN 保留左表；ON 指定连接条件'],
+ ['GROUP BY','SELECT city, COUNT(*) AS cnt FROM users GROUP BY city HAVING cnt > 10;','分组聚合','查询','HAVING 过滤聚合结果'],
+ ['子查询','SELECT * FROM t WHERE id IN (SELECT user_id FROM orders WHERE amount > 100);','子查询过滤','查询','IN 子查询；大结果集改用 JOIN'],
+ ['去重','SELECT DISTINCT city FROM users;','结果去重','查询','DISTINCT 作用于整行'],
+ ['分页','SELECT * FROM t ORDER BY id LIMIT 20 OFFSET 40; -- 第 3 页','分页查询','查询','OFFSET=(页-1)*每页；深分页用游标'],
+ ['窗口函数','SELECT id, ROW_NUMBER() OVER (PARTITION BY city ORDER BY id) AS rn FROM users;','窗口函数编号','查询','PARTITION BY 分组，不减少行数'],
+ ['INSERT','INSERT INTO users (name, age) VALUES (?, ?), (?, ?);','插入多行','写入','占位符 ? 防注入；批量插入更快'],
+ ['UPDATE','UPDATE users SET name = ? WHERE id = ?;','更新一行','写入','务必带 WHERE，否则全表更新'],
+ ['DELETE','DELETE FROM users WHERE id = ?;','删除一行','写入','务必带 WHERE；先 SELECT 验证'],
+ ['UPSERT','INSERT INTO t (id, v) VALUES (?, ?) ON CONFLICT (id) DO UPDATE SET v = EXCLUDED.v;','冲突时更新','写入','PostgreSQL 语法；MySQL 用 ON DUPLICATE KEY'],
+ ['建表','CREATE TABLE users (id BIGINT PRIMARY KEY, name TEXT NOT NULL, created_at TIMESTAMP DEFAULT now());','创建表','结构','主键 + NOT NULL + 默认值'],
+ ['索引','CREATE INDEX idx_users_city ON users(city);','创建索引','结构','高选择性列建索引；写多表慎建'],
+ ['ALTER','ALTER TABLE users ADD COLUMN email TEXT;','修改表结构','结构','大表加列注意锁与默认值'],
+ ['事务','BEGIN; UPDATE accounts SET balance = balance - 100 WHERE id = 1; COMMIT;','事务提交','事务','异常时 ROLLBACK；保持事务短小'],
+ ['EXPLAIN','EXPLAIN ANALYZE SELECT * FROM users WHERE city = \'SH\';','查看执行计划','调试','关注 Seq Scan / Index Scan 与耗时']
 ];
+const SQL_CAT_ORDER=['查询','写入','结构','事务','调试'];
+function sqlDetail([k,c,d,cat,tip]){
+  return [k+' — '+d,'分类：'+cat,'示例：'+c,'说明：'+d,'提示：'+tip].join('\n');
+}
 function sqlRef(s){
-  const t=String(s).trim();
-  if(!t)return SQL_REF.map(x=>x[0]+' → '+x[1]).join('\n');
-  const t2=t.toUpperCase();
-  const hit=SQL_REF.filter(([k,c])=>k.toUpperCase().includes(t2)||c.toUpperCase().includes(t2));
-  return hit.length?hit.map(x=>x[0]+' → '+x[1]).join('\n'):
-    '未找到「'+t+'」，可试：'+SQL_REF.map(x=>x[0]).join(' / ');
+  const raw=String(s).trim();
+  if(!raw)return '请输入关键词（如 SELECT / JOIN / 索引 / 事务）';
+  const toks=raw.toLowerCase().split(/[\s,，、/]+/).filter(t=>t&&t!=='sql');
+  if(!toks.length)return '请输入关键词（如 SELECT / JOIN / 索引 / 事务）';
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const has=(hay,t)=>/^[a-z0-9._-]+$/.test(t)
+    ?new RegExp('(^|[^a-z0-9])'+esc(t)+'([^a-z0-9]|$)').test(hay)
+    :hay.includes(t);
+  const exact=SQL_REF.find(x=>x[0].toLowerCase()===raw.toLowerCase());
+  if(exact)return sqlDetail(exact);
+  if(toks.length===1){
+    const one=SQL_REF.find(x=>x[0].toLowerCase()===toks[0]);
+    if(one)return sqlDetail(one);
+  }
+  let hit=SQL_REF.filter(([k,c,d,cat,tip])=>{
+    const hay=[k,d,cat,tip].join(' ').toLowerCase();
+    return toks.every(t=>t.length>=2&&has(hay,t));
+  });
+  if(!hit.length){
+    hit=SQL_REF.filter(([k,c])=>{
+      const hay=[k,c].join(' ').toLowerCase();
+      return toks.every(t=>t.length>=2&&has(hay,t));
+    });
+  }
+  if(hit.length===1)return sqlDetail(hit[0]);
+  if(hit.length>1){
+    const groups=[];
+    for(const cat of SQL_CAT_ORDER){
+      const rows=hit.filter(x=>x[3]===cat);
+      if(rows.length)groups.push('['+cat+']\n'+rows.map(([k,c,d])=>k+'：'+c+'\n '+d).join('\n'));
+    }
+    return '匹配 '+hit.length+' 条：\n'+groups.join('\n');
+  }
+  return '失败：未找到「'+raw+'」，可试 SELECT / JOIN / 索引 / 事务';
 }
 const SSH_REF=[
  ['生成密钥','ssh-keygen -t ed25519 -C "you@example.com"'],
