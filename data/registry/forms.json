@@ -30689,6 +30689,75 @@
      }
     }
    ]
+  },
+  "color::hexshort": {
+   "toolset": "color",
+   "composeMode": "raw",
+   "viz": "swatches",
+   "fields": [
+    {
+     "id": "format",
+     "type": "segment",
+     "label": "输出档位",
+     "default": "detail",
+     "options": [
+      {
+       "value": "detail",
+       "label": "详情"
+      },
+      {
+       "value": "hex",
+       "label": "HEX"
+      },
+      {
+       "value": "css",
+       "label": "CSS"
+      }
+     ]
+    },
+    {
+     "id": "color",
+     "type": "text",
+     "label": "色值",
+     "default": "#ff0000",
+     "placeholder": "#RGB 或 #RRGGBB"
+    }
+   ],
+   "compose": "{format}\n{color}",
+   "example": "detail\n#ff0000",
+   "submitLabel": "生成",
+   "hint": "3 位与 6 位互转，自动判断是否可简写；档位可选。",
+   "empty": "输入色值，点击「生成」",
+   "presets": [
+    {
+     "label": "可简写 #f00",
+     "values": {
+      "format": "detail",
+      "color": "#f00"
+     }
+    },
+    {
+     "label": "可简写 #fff",
+     "values": {
+      "format": "detail",
+      "color": "#fff"
+     }
+    },
+    {
+     "label": "不可简写 #123456",
+     "values": {
+      "format": "detail",
+      "color": "#123456"
+     }
+    },
+    {
+     "label": "空内容",
+     "values": {
+      "format": "detail",
+      "color": ""
+     }
+    }
+   ]
   }
  }
 }

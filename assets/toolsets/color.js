@@ -130,14 +130,17 @@ function cContrastPick(s){
   return '背景 '+x+'\n建议文字色 '+best+'\n黑字 '+black.toFixed(2)+' : 1（'+lvl(black)+'）｜白字 '+white.toFixed(2)+' : 1（'+lvl(white)+'）';
 }
 function cHexToggle(s){
-  const raw=String(s).trim().replace('#','');
-  if(/^[0-9a-f]{3}$/i.test(raw))return '展开 #'+raw.split('').map(c=>c+c).join('').toLowerCase()+'\n（3 位 → 6 位）';
-  if(/^[0-9a-f]{6}$/i.test(raw)){
-    const r=raw.slice(0,2),g=raw.slice(2,4),b=raw.slice(4,6);
-    const short=(r[0]===r[1]&&g[0]===g[1]&&b[0]===b[1])?'#'+r[0]+g[0]+b[0]:'（不可简写）';
-    return '原值 #'+raw.toLowerCase()+'\n简写 '+short;
-  }
-  return '请输入 #RGB 或 #RRGGBB';
+  const str=String(s),m=str.match(/^(detail|hex|css)\r?\n/);let mode='detail',t=str;
+  if(m){mode=m[1];t=str.slice(m[0].length)}
+  const raw=String(t).trim().replace('#','').toLowerCase();
+  if(!/^([0-9a-f]{3}|[0-9a-f]{6})$/.test(raw))return '请输入 #RGB 或 #RRGGBB 色值';
+  const six=raw.length===3?raw.split('').map(c=>c+c).join(''):raw;
+  const short=(six[0]===six[1]&&six[2]===six[3]&&six[4]===six[5])?'#'+six[0]+six[2]+six[4]:'';
+  if(mode==='hex')return short||('#'+six);
+  if(mode==='css')return '--color: '+(short||('#'+six))+';';
+  if(raw.length===3)return '展开 #'+six+'\n原输入 #'+raw+'\n说明：3 位简写 = 6 位展开';
+  if(short)return '简写 '+short+'\n展开 #'+six+'\n说明：每两位相同，可简写';
+  return '保持 #'+six+'\n不可简写\n说明：分量未成对，无法用 3 位表示';
 }
 function cCssVars(s){
   const x=colHex6(s);if(!x)return '请输入基准色 #RRGGBB';

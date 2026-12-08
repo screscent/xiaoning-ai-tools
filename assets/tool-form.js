@@ -59,8 +59,9 @@
     function swatchesFrom(text) {
       var seen = {}, out = [];
       (String(text).match(/#[0-9a-fA-F]{3,8}\b/g) || []).forEach(function (c) {
-        var k = c.toLowerCase();
-        if (!seen[k] && out.length < 8) { seen[k] = 1; out.push(c); }
+        var h = c.slice(1).toLowerCase();
+        var key = h.length === 3 ? h.split("").map(function (x) { return x + x; }).join("") : h;
+        if (!seen[key] && out.length < 8) { seen[key] = 1; out.push(c); }
       });
       return out;
     }
