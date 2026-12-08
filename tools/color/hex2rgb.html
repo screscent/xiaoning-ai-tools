@@ -18,7 +18,7 @@
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
 <section class="panel tool-form-panel" data-form="color::hex2rgb">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入 HEX 转 RGB；支持 # 与三位缩写。</p></div><span class="panel-tag">表单模式</span></div>
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入 HEX 转 RGB；详情一次给 rgb、分量与 HEX 分量。</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -36,14 +36,14 @@
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/color/rgb2hex.html">RGB 转 HEX</a><a class="chip" href="../../tools/color/hex2hsl.html">HEX 转 HSL</a><a class="chip" href="../../tools/color/hsl2hex.html">HSL 转 HEX</a><a class="chip" href="../../tools/color/lighten.html">变亮</a></div></section>
 <details class="advanced-input">
   <summary>高级：直接输入原始参数</summary>
-  <p class="muted">格式：css
-#FF0000。适合批量或脚本化输入。</p>
+  <p class="muted">格式：detail
+#165DFF。适合批量或脚本化输入。</p>
   <textarea id="in" spellcheck="false"></textarea>
   <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "hex2rgb"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "select", "label": "输出格式", "default": "css", "options": [{"value": "css", "label": "CSS 函数"}, {"value": "rgb", "label": "数值"}, {"value": "json", "label": "JSON"}]}, {"id": "value", "type": "text", "label": "HEX 色值", "default": "#FF0000", "placeholder": "#RRGGBB 或 #RGB"}], "compose": "{format}\n{value}", "example": "css\n#FF0000", "submitLabel": "转换", "hint": "输入 HEX 转 RGB；支持 # 与三位缩写。", "empty": "输入 HEX 色值，再点击「转换」", "presets": [{"label": "红色", "values": {"format": "css", "value": "#FF0000"}}, {"label": "缩写", "values": {"format": "css", "value": "#0f0"}}, {"label": "深蓝", "values": {"format": "rgb", "value": "#1A2B3C"}}, {"label": "空内容", "values": {"format": "css", "value": ""}}], "key": "hex2rgb"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "viz": "swatches", "fields": [{"id": "format", "type": "segment", "label": "输出档位", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "css", "label": "CSS"}, {"value": "rgb", "label": "数值"}, {"value": "json", "label": "JSON"}]}, {"id": "value", "type": "text", "label": "HEX 色值", "default": "#165DFF", "placeholder": "#RRGGBB 或 #RGB"}], "compose": "{format}\n{value}", "example": "detail\n#165DFF", "submitLabel": "转换", "hint": "输入 HEX 转 RGB；详情一次给 rgb、分量与 HEX 分量。", "empty": "输入 HEX 色值，再点击「转换」", "presets": [{"label": "品牌蓝", "values": {"format": "detail", "value": "#165DFF"}}, {"label": "缩写 #0f0", "values": {"format": "detail", "value": "#0f0"}}, {"label": "深蓝", "values": {"format": "rgb", "value": "#1A2B3C"}}, {"label": "空内容", "values": {"format": "detail", "value": ""}}], "key": "hex2rgb"};</script>
 <script src="../../assets/toolsets/color.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

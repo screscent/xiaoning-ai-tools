@@ -29053,16 +29053,21 @@
   "color::hex2rgb": {
    "toolset": "color",
    "composeMode": "raw",
+   "viz": "swatches",
    "fields": [
     {
      "id": "format",
-     "type": "select",
-     "label": "输出格式",
-     "default": "css",
+     "type": "segment",
+     "label": "输出档位",
+     "default": "detail",
      "options": [
       {
+       "value": "detail",
+       "label": "详情"
+      },
+      {
        "value": "css",
-       "label": "CSS 函数"
+       "label": "CSS"
       },
       {
        "value": "rgb",
@@ -29078,27 +29083,27 @@
      "id": "value",
      "type": "text",
      "label": "HEX 色值",
-     "default": "#FF0000",
+     "default": "#165DFF",
      "placeholder": "#RRGGBB 或 #RGB"
     }
    ],
    "compose": "{format}\n{value}",
-   "example": "css\n#FF0000",
+   "example": "detail\n#165DFF",
    "submitLabel": "转换",
-   "hint": "输入 HEX 转 RGB；支持 # 与三位缩写。",
+   "hint": "输入 HEX 转 RGB；详情一次给 rgb、分量与 HEX 分量。",
    "empty": "输入 HEX 色值，再点击「转换」",
    "presets": [
     {
-     "label": "红色",
+     "label": "品牌蓝",
      "values": {
-      "format": "css",
-      "value": "#FF0000"
+      "format": "detail",
+      "value": "#165DFF"
      }
     },
     {
-     "label": "缩写",
+     "label": "缩写 #0f0",
      "values": {
-      "format": "css",
+      "format": "detail",
       "value": "#0f0"
      }
     },
@@ -29112,7 +29117,7 @@
     {
      "label": "空内容",
      "values": {
-      "format": "css",
+      "format": "detail",
       "value": ""
      }
     }
