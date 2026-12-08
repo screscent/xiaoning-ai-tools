@@ -25486,6 +25486,92 @@
         "values": { "value": "{bad}" }
       }
     ]
-  }
+  },
+    "jsonx::fmt": {
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "indent",
+          "type": "select",
+          "label": "缩进",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 空格"
+            },
+            {
+              "value": "4",
+              "label": "4 空格"
+            }
+          ]
+        },
+        {
+          "id": "sort",
+          "type": "segment",
+          "label": "键顺序",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "保持原序"
+            },
+            {
+              "value": "sort",
+              "label": "字母序"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 10,
+          "label": "JSON",
+          "default": "{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\",\"b\"]}",
+          "placeholder": "粘贴 JSON；缩进与键顺序在上方选择"
+        }
+      ],
+      "compose": "{indent},{sort}\n{value}",
+      "example": "2,keep\n{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\",\"b\"]}",
+      "submitLabel": "格式化",
+      "hint": "把 JSON 排整齐；可选缩进与键顺序。",
+      "empty": "粘贴 JSON，选缩进与键顺序，再点击「格式化」",
+      "presets": [
+        {
+          "label": "默认格式化",
+          "values": {
+            "indent": "2",
+            "sort": "keep",
+            "value": "{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\",\"b\"]}"
+          }
+        },
+        {
+          "label": "4 空格",
+          "values": {
+            "indent": "4",
+            "sort": "keep",
+            "value": "{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\",\"b\"]}"
+          }
+        },
+        {
+          "label": "字母序",
+          "values": {
+            "indent": "2",
+            "sort": "sort",
+            "value": "{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\",\"b\"]}"
+          }
+        },
+        {
+          "label": "坏 JSON",
+          "values": {
+            "indent": "2",
+            "sort": "keep",
+            "value": "{bad}"
+          }
+        }
+      ]
+    }
   }
 }
