@@ -3378,16 +3378,26 @@ function jsonQuery(s){
   return keys.map(k=>encodeURIComponent(k)+'='+encodeURIComponent(f[k]===null?'':String(f[k]))).join('&');
 }
 function yamlCheck(s){
-  if(!String(s).trim())return '粘贴 YAML（映射/列表/标量）';
-  let o;try{o=yamlParse(s)}catch(e){return '✗ 解析失败：'+e.message}
-  let keys=0,lists=0,depth=0;
+  const raw=String(s);let mode='summary',body=raw;
+  const nl=raw.indexOf('\n');
+  if(nl>0){const m=raw.slice(0,nl).trim().match(/^(summary|detail)$/i);if(m){mode=m[1].toLowerCase();body=raw.slice(nl+1);}}
+  if(!body.trim())return '粘贴 YAML（映射/列表/标量）';
+  let o;try{o=yamlParse(body)}catch(e){return '✗ 解析失败：'+e.message}
+  let keys=0,lists=0,depth=0,nulls=0;
   const walk=(v,d)=>{
     depth=Math.max(depth,d);
-    if(Array.isArray(v)){lists++;v.forEach(x=>{if(x&&typeof x==='object')walk(x,d+1)})}
-    else if(v&&typeof v==='object'){for(const k of Object.keys(v)){keys++;const x=v[k];if(x&&typeof x==='object')walk(x,d+1)}}
+    if(Array.isArray(v)){lists++;v.forEach(x=>{if(x===null)nulls++;else if(x&&typeof x==='object')walk(x,d+1)})}
+    else if(v&&typeof v==='object'){for(const k of Object.keys(v)){keys++;const x=v[k];if(x===null)nulls++;else if(x&&typeof x==='object')walk(x,d+1)}}
   };
   walk(o,1);
-  return '✓ YAML 结构有效\n键 '+keys+'｜列表 '+lists+'｜最大深度 '+depth;
+  const head='✓ YAML 结构有效\n键 '+keys+'｜列表 '+lists+'｜最大深度 '+depth+'｜空值 '+nulls;
+  if(mode!=='detail')return head;
+  const typeOf=v=>v===null?'null':Array.isArray(v)?'list':typeof v==='object'?'object':typeof v;
+  const sizeOf=v=>v===null?0:(Array.isArray(v)?v.length:typeof v==='object'?Object.keys(v).length:1);
+  const rows=Array.isArray(o)?o.map((v,i)=>(i+': '+typeOf(v)+'（'+sizeOf(v)+'）'))
+    :(o&&typeof o==='object'?Object.keys(o).map(k=>(k+': '+typeOf(o[k])+'（'+sizeOf(o[k])+'）'))
+    :['(标量) '+typeOf(o)]);
+  return head+'\n\n顶层明细（'+rows.length+' 项）\n'+rows.slice(0,20).join('\n')+(rows.length>20?'\n… 其余 '+(rows.length-20)+' 项省略':'');
 }
 function jxEnv(s){
   const raw=String(s);let mode='upper',body=raw;

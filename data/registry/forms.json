@@ -26401,6 +26401,72 @@
           }
         }
       ]
+    },
+    "jsonyaml::ycheck": {
+      "toolset": "jsonyaml",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "mode",
+          "type": "segment",
+          "label": "模式",
+          "default": "summary",
+          "options": [
+            {
+              "value": "summary",
+              "label": "摘要"
+            },
+            {
+              "value": "detail",
+              "label": "明细"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "YAML",
+          "default": "name: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b",
+          "placeholder": "粘贴 YAML（映射/列表/标量），校验并统计结构"
+        }
+      ],
+      "compose": "{mode}\n{value}",
+      "example": "summary\nname: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b",
+      "submitLabel": "校验",
+      "hint": "结构指标一次看清；明细模式列顶层键类型与数量。",
+      "empty": "粘贴 YAML，再点击「校验」",
+      "presets": [
+        {
+          "label": "默认",
+          "values": {
+            "mode": "summary",
+            "value": "name: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b"
+          }
+        },
+        {
+          "label": "明细",
+          "values": {
+            "mode": "detail",
+            "value": "name: 小凝\nprofile:\n  city: 上海\ntags:\n  - a\n  - b"
+          }
+        },
+        {
+          "label": "含 null",
+          "values": {
+            "mode": "summary",
+            "value": "a:\nb: null\nc: []"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "mode": "summary",
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
