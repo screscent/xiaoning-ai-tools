@@ -18,7 +18,13 @@ function b64e(s){
   if(mode==='url')return out.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   return out;
 }
-function b64d(s){try{return new TextDecoder().decode(Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0)))}catch(e){return 'Base64 解码失败：'+e.message}}
+function b64d(s){
+  const t=String(s).replace(/\s+/g,'');
+  if(!t)return '请输入 Base64 字符串';
+  let b=t.replace(/-/g,'+').replace(/_/g,'/');
+  while(b.length%4)b+='=';
+  try{return new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0)))}catch(e){return 'Base64 解码失败：'+e.message}
+}
 // ===== R1620 编码扩充：Base32 / Unicode 转义 / Quoted-Printable / Base58 / Adler-32 / UTF-8 字节表 =====
 const B32='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 function base32e(s){const b=[...new TextEncoder().encode(s)];let bits=0,v=0,out='';for(const x of b){v=(v<<8)|x;bits+=8;while(bits>=5){out+=B32[(v>>>(bits-5))&31];bits-=5}}if(bits>0)out+=B32[(v<<(5-bits))&31];while(out.length%8)out+='=';return out}

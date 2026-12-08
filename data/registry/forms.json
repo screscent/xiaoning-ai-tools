@@ -27701,6 +27701,52 @@
           }
         }
       ]
+    },
+    "codec::b64d": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "Base64 字符串",
+          "default": "5bCP5YedIEFJIOW3peWFt+mbhg==",
+          "placeholder": "粘贴 Base64（支持 URL-safe、无填充、多行）"
+        }
+      ],
+      "compose": "{value}",
+      "example": "5bCP5YedIEFJIOW3peWFt+mbhg==",
+      "submitLabel": "解码",
+      "hint": "Base64 解码成文本；自动识别 URL-safe。",
+      "empty": "粘贴 Base64 字符串，再点击「解码」",
+      "presets": [
+        {
+          "label": "中文串",
+          "values": {
+            "value": "5bCP5YedIEFJIOW3peWFt+mbhg=="
+          }
+        },
+        {
+          "label": "英文串",
+          "values": {
+            "value": "SGVsbG8sIEJhc2U2NCE="
+          }
+        },
+        {
+          "label": "无填充",
+          "values": {
+            "value": "SGVsbG8sIEJhc2U2NCE"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "value": ""
+          }
+        }
+      ]
     }
   }
 }
