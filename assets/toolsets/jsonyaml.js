@@ -3772,19 +3772,37 @@ function jsonStats(s){
     '\n最大深度: '+maxD+'\n原文字节: '+bytes+'（'+(bytes/1024).toFixed(2)+' KB）';
 }
 function jsonPtr(s){
-  const i=String(s).indexOf('\n');
-  if(i<0)return '首行写 JSON Pointer（如 /a/0/b），其后为 JSON';
-  const ptr=s.slice(0,i).trim();
-  let cur;try{cur=JSON.parse(s.slice(i+1))}catch(e){return 'JSON 解析失败：'+e.message}
-  if(!ptr||ptr==='/')return JSON.stringify(cur,null,2);
-  for(const raw of ptr.replace(/^\//,'').split('/')){
-    const seg=raw.replace(/~1/g,'/').replace(/~0/g,'~');
-    if(cur==null)return '未命中：'+ptr;
-    if(Array.isArray(cur)){if(!/^\d+$/.test(seg)||+seg>=cur.length)return '未命中：'+ptr;cur=cur[+seg]}
-    else if(typeof cur==='object'){if(!(seg in cur))return '未命中：'+ptr;cur=cur[seg]}
-    else return '未命中：'+ptr;
+  const str=String(s);
+  if(!str.trim())return '请输入路径或 JSON（首行写 JSON Pointer，如 /a/0/b）';
+  const i=str.indexOf('\n');
+  if(i<0)return '格式：第 1 行写 JSON Pointer（如 /a/0/b），其后粘贴 JSON';
+  const ptr=str.slice(0,i).trim();
+  const body=str.slice(i+1);
+  if(!body.trim())return '请输入 JSON 文本';
+  const r=jsonTryParse(body);
+  if(!r.ok)return r.err;
+  const doc=r.val;
+  if(!ptr||ptr==='/')return doc!==null&&typeof doc==='object'?JSON.stringify(doc,null,2):JSON.stringify(doc);
+  if(ptr.charAt(0)!=='/')return '格式：路径需以 / 开头（如 /a/b）';
+  if(/~(?![01])/.test(ptr))return '格式：路径「'+ptr+'」含非法转义（仅支持 ~0 / ~1）';
+  const segs=ptr.slice(1).split('/').map(x=>x.replace(/~1/g,'/').replace(/~0/g,'~'));
+  if(segs.some(x=>x===''))return '格式：路径「'+ptr+'」含空段（如 /a//b）';
+  let cur=doc;
+  for(let k=0;k<segs.length;k++){
+    const seg=segs[k];
+    if(cur===null||cur===undefined)return k===0?'失败：根文档为 null，无法继续':'失败：路径「'+ptr+'」在「'+segs[k-1]+'」处为 null，无法继续';
+    if(Array.isArray(cur)){
+      if(!/^\d+$/.test(seg))return '失败：路径「'+ptr+'」第 '+(k+1)+' 段需为数组下标';
+      if(+seg>=cur.length)return '失败：数组下标越界：'+ptr+'（第 '+(k+1)+' 段「'+seg+'」≥ 长度 '+cur.length+'）';
+      cur=cur[+seg];
+    }else if(typeof cur==='object'){
+      if(!(seg in cur))return '失败：未命中：'+ptr+'（缺少「'+seg+'」）';
+      cur=cur[seg];
+    }else{
+      return '失败：路径「'+ptr+'」在「'+seg+'」处无法继续（父级不是对象或数组）';
+    }
   }
-  return typeof cur==='object'?JSON.stringify(cur,null,2):JSON.stringify(cur);
+  return cur!==null&&typeof cur==='object'?JSON.stringify(cur,null,2):JSON.stringify(cur);
 }
 function jsonKeysort(s){
   let t=String(s), dir=1;
