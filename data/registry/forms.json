@@ -29304,16 +29304,20 @@
     {
      "id": "format",
      "type": "segment",
-     "label": "输出格式",
-     "default": "hex",
+     "label": "输出档位",
+     "default": "detail",
      "options": [
+      {
+       "value": "detail",
+       "label": "详情"
+      },
       {
        "value": "hex",
        "label": "HEX"
       },
       {
        "value": "short",
-       "label": "缩写"
+       "label": "简写"
       },
       {
        "value": "rgb",
@@ -29352,13 +29356,13 @@
    "compose": "{format}\n{h},{s},{l}",
    "example": "hex\n0,100,50",
    "submitLabel": "转换",
-   "hint": "HSL 转 HEX；输出格式可选。",
+   "hint": "HSL 转 HEX；详情一次给颜色、hsl 与 rgb。",
    "empty": "调整 H/S/L，再点击「转换」",
    "presets": [
     {
      "label": "纯红",
      "values": {
-      "format": "hex",
+      "format": "detail",
       "h": "0",
       "s": "100",
       "l": "50"
@@ -29367,7 +29371,7 @@
     {
      "label": "深蓝",
      "values": {
-      "format": "hex",
+      "format": "detail",
       "h": "210",
       "s": "40",
       "l": "17"
@@ -29376,22 +29380,23 @@
     {
      "label": "纯白",
      "values": {
-      "format": "hex",
+      "format": "detail",
       "h": "0",
       "s": "0",
       "l": "100"
      }
     },
     {
-     "label": "纯黑",
+     "label": "空内容",
      "values": {
-      "format": "short",
-      "h": "0",
-      "s": "0",
-      "l": "0"
+      "format": "detail",
+      "h": "",
+      "s": "100",
+      "l": "50"
      }
     }
-   ]
+   ],
+   "viz": "swatches"
   },
   "color::lighten": {
    "toolset": "color",
