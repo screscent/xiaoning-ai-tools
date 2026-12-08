@@ -2777,14 +2777,24 @@ function waistRatio(s){
 }
 
 function oneRmCalc(s){
-  const p=String(s).trim().split(/[\s,，]+/).map(Number);
-  if(p.length<2||p.some(x=>isNaN(x)))return '格式：重量,次数，如 80,5';
-  const w=p[0],r=p[1];
-  if(!(w>0&&r>=1&&r<=15))return '参数无效：重量需 >0，次数 1~15';
-  const epley=w*(1+r/30),brzycki=w*36/(37-r);
+  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const wRaw=parts[0]||'', rRaw=parts[1]||'';
+  if(wRaw===''||rRaw==='')return '请输入重量与次数（如 80,5）';
+  const w=Number(wRaw), r=Number(rRaw);
+  if(!Number.isFinite(w)||!Number.isFinite(r))return '请输入数字：重量,次数';
+  if(w<1||w>500)return '请输入重量：1~500 kg';
+  if(r<1||r>15)return '请输入次数：1~15 次';
+  const epley=w*(1+r/30), brzycki=w*36/(37-r);
+  const lo=Math.min(epley,brzycki), hi=Math.max(epley,brzycki);
+  const diff=(hi-lo)/lo*100;
   const ref=[0.7,0.8,0.9].map(x=>(epley*x).toFixed(1)+' kg（'+Math.round(x*100)+'%）').join('，');
-  return '举重 '+w+' kg × '+r+' 次\n1RM（Epley）'+epley.toFixed(1)+' kg\n1RM（Brzycki）'+brzycki.toFixed(1)+
-    ' kg\n参考重量：'+ref+'\n\n公式对 1~10 次较准，超过 12 次误差增大';
+  const trust=diff<=5?'≤5% 可信':'>5%，次数偏高误差大';
+  return '举重 '+w+' kg × '+r+' 次 ｜ 1RM 约 '+lo.toFixed(1)+'~'+hi.toFixed(1)+' kg\n'+
+    '1RM（Epley）'+epley.toFixed(1)+' kg\n'+
+    '1RM（Brzycki）'+brzycki.toFixed(1)+' kg\n'+
+    '参考重量：'+ref+'\n'+
+    '两公式差 '+diff.toFixed(1)+'%（'+trust+'）\n'+
+    '提示：公式对 1~10 次较准，>12 次误差增大';
 }
 const MET_TABLE={走路:3.5,快走:4.3,慢跑:7,跑步:9.8,骑行:7.5,游泳:8,跳绳:12.3,瑜伽:2.5,力量训练:5,羽毛球:5.5,篮球:8,爬楼:8.8};
 function burnCalc(s){
