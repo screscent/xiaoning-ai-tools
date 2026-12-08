@@ -55,7 +55,7 @@ function morseE(s){
   if(!t.trim())return '请输入要编码的文本';
   return t.toUpperCase().split('').map(c=>c===' '?sep:(MORSE[c]||'')).filter(Boolean).join(' ');
 }
-function romanE(s){const n=parseInt(s.trim());if(!n||n<1||n>3999)return '(请输入 1~3999)';const m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let x=n,r='';for(const [v,sym] of m){while(x>=v){r+=sym;x-=v}}return r}
+function romanE(s){const t=String(s).trim();if(!t||!/^\d+$/.test(t))return '请输入 1~3999 的整数';const n=Number(t);if(n<1||n>3999)return '请输入 1~3999 的整数';const m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let x=n,r='';for(const [v,sym] of m){while(x>=v){r+=sym;x-=v}}return r}
 function b64e(s){
   const str=String(s), m=str.match(/^(std|url)\r?\n/);
   let mode='std', t=str;
