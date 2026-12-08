@@ -28576,5 +28576,76 @@
           }
         }
       ]
-    }  }
+    },
+    "codec::qpe": {
+      "toolset": "codec",
+      "composeMode": "raw",
+      "fields": [
+        {
+          "id": "mode",
+          "type": "segment",
+          "label": "换行宽度",
+          "default": "wrap76",
+          "options": [
+            {
+              "value": "wrap76",
+              "label": "76 列"
+            },
+            {
+              "value": "wrap40",
+              "label": "40 列"
+            },
+            {
+              "value": "nowrap",
+              "label": "不换行"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "multiline": true,
+          "rows": 12,
+          "label": "文本",
+          "default": "小凝 AI",
+          "placeholder": "粘贴要编码的文本"
+        }
+      ],
+      "compose": "{mode}\n{value}",
+      "example": "wrap76\n小凝 AI",
+      "submitLabel": "编码",
+      "hint": "文本转 Quoted-Printable；软换行宽度可选。",
+      "empty": "粘贴文本，再点击「编码」",
+      "presets": [
+        {
+          "label": "中文",
+          "values": {
+            "mode": "wrap76",
+            "value": "小凝 AI"
+          }
+        },
+        {
+          "label": "等号与空格",
+          "values": {
+            "mode": "wrap76",
+            "value": "a=b c"
+          }
+        },
+        {
+          "label": "长文本",
+          "values": {
+            "mode": "wrap76",
+            "value": "The quick brown fox jumps over the lazy dog 0123456789 ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz"
+          }
+        },
+        {
+          "label": "空内容",
+          "values": {
+            "mode": "wrap76",
+            "value": ""
+          }
+        }
+      ]
+    }
+  }
 }
