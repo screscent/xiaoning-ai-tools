@@ -29416,8 +29416,8 @@
    "compose": "{format}\n{h},{s},{l}",
    "example": "hex\n0,100,50",
    "submitLabel": "转换",
-   "hint": "HSL 转 HEX；详情一次给颜色、hsl 与 rgb。",
-   "empty": "调整 H/S/L，再点击「转换」",
+   "hint": "调 H/S/L 三个分量，色块、HEX 与 hsl()/rgb() 公式即时联动（步进即产物）。",
+   "empty": "调 H/S/L，点击「生成」查看颜色",
    "presets": [
     {
      "label": "纯红",
@@ -29456,7 +29456,16 @@
      }
     }
    ],
-   "viz": "swatches"
+   "workspace": {
+    "model": "W-10",
+    "relation": "R3",
+    "layout": "slider-hex",
+    "result": "rv05",
+    "live": true
+   },
+   "result": {
+    "view": "rv05"
+   }
   },
   "color::lighten": {
    "toolset": "color",

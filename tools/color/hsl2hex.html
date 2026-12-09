@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="color::hsl2hex">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">HSL 转 HEX；详情一次给颜色、hsl 与 rgb。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="color::hsl2hex" data-workspace="W-10" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">调 H/S/L 三个分量，色块、HEX 与 hsl()/rgb() 公式即时联动（步进即产物）。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">调整 H/S/L，再点击「转换」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">调 H/S/L，点击「生成」查看颜色</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/color/hex2rgb.html">HEX 转 RGB</a><a class="chip" href="../../tools/color/rgb2hex.html">RGB 转 HEX</a><a class="chip" href="../../tools/color/hex2hsl.html">HEX 转 HSL</a><a class="chip" href="../../tools/color/lighten.html">变亮</a></div></section>
 <details class="advanced-input">
@@ -43,7 +40,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "hsl2hex"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出档位", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "hex", "label": "HEX"}, {"value": "short", "label": "简写"}, {"value": "rgb", "label": "RGB"}]}, {"id": "h", "type": "stepper", "label": "H 色相", "default": "0", "min": 0, "max": 359, "step": 1}, {"id": "s", "type": "stepper", "label": "S 饱和度", "default": "100", "min": 0, "max": 100, "step": 1}, {"id": "l", "type": "stepper", "label": "L 明度", "default": "50", "min": 0, "max": 100, "step": 1}], "compose": "{format}\n{h},{s},{l}", "example": "hex\n0,100,50", "submitLabel": "转换", "hint": "HSL 转 HEX；详情一次给颜色、hsl 与 rgb。", "empty": "调整 H/S/L，再点击「转换」", "presets": [{"label": "纯红", "values": {"format": "detail", "h": "0", "s": "100", "l": "50"}}, {"label": "深蓝", "values": {"format": "detail", "h": "210", "s": "40", "l": "17"}}, {"label": "纯白", "values": {"format": "detail", "h": "0", "s": "0", "l": "100"}}, {"label": "空内容", "values": {"format": "detail", "h": "", "s": "100", "l": "50"}}], "viz": "swatches", "key": "hsl2hex"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出档位", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "hex", "label": "HEX"}, {"value": "short", "label": "简写"}, {"value": "rgb", "label": "RGB"}]}, {"id": "h", "type": "stepper", "label": "H 色相", "default": "0", "min": 0, "max": 359, "step": 1}, {"id": "s", "type": "stepper", "label": "S 饱和度", "default": "100", "min": 0, "max": 100, "step": 1}, {"id": "l", "type": "stepper", "label": "L 明度", "default": "50", "min": 0, "max": 100, "step": 1}], "compose": "{format}\n{h},{s},{l}", "example": "hex\n0,100,50", "submitLabel": "转换", "hint": "调 H/S/L 三个分量，色块、HEX 与 hsl()/rgb() 公式即时联动（步进即产物）。", "empty": "调 H/S/L，点击「生成」查看颜色", "presets": [{"label": "纯红", "values": {"format": "detail", "h": "0", "s": "100", "l": "50"}}, {"label": "深蓝", "values": {"format": "detail", "h": "210", "s": "40", "l": "17"}}, {"label": "纯白", "values": {"format": "detail", "h": "0", "s": "0", "l": "100"}}, {"label": "空内容", "values": {"format": "detail", "h": "", "s": "100", "l": "50"}}], "workspace": {"model": "W-10", "relation": "R3", "layout": "slider-hex", "result": "rv05", "live": true}, "result": {"view": "rv05"}, "key": "hsl2hex"};</script>
 <script src="../../assets/toolsets/color.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

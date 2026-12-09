@@ -125,6 +125,20 @@
       clearTimeout(liveTimer);
       liveTimer = setTimeout(function () { if (liveComplete()) submit(true); }, 240);
     }
+    function renderSliderHex(raw) {
+      var text = String(raw);
+      var hex = (text.match(/颜色\s*(#[0-9a-fA-F]{3,8})/) || [])[1] || (text.match(/(#[0-9a-fA-F]{3,8})/) || [])[1];
+      var hsl = (text.match(/hsl\([^)]*\)/) || [])[0];
+      var rgb = (text.match(/rgb\([^)]*\)/) || [])[0];
+      if (!hex) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      return '<div class="ws-slider-chip" style="background:' + esc(hex) + '" aria-label="颜色 ' + esc(hex) + '"></div>' +
+        '<p class="ws-slider-hex">' + esc(hex) + "</p>" +
+        '<p class="ws-slider-formula">' + [hsl, rgb].filter(Boolean).map(esc).join(" ｜ ") + "</p>";
+    }
     function renderGrayPair(raw) {
       var text = String(raw);
       var orig = (text.match(/原色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
@@ -471,6 +485,7 @@
           : ws.layout === "mix-fuse" ? renderMix(raw)
           : ws.layout === "harmony-strip" ? renderHarmony(raw)
           : ws.layout === "gray-pair" ? renderGrayPair(raw)
+          : ws.layout === "slider-hex" ? renderSliderHex(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
