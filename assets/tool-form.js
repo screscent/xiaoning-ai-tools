@@ -559,6 +559,29 @@
         '<span><small>状态</small><b>推荐</b></span></div>' +
         '<p class="ws-sha384-note">SHA-384 属于 SHA-2 家族（SHA-512 的截断变体，使用不同初值），输出 384 位摘要；目前无已知实用碰撞，适合完整性校验。空格与换行按原文计入，空文本为 38b060a7…。</p></div>';
     }
+    function renderSum8Fold(raw) {
+      var text = String(raw);
+      var m = text.match(/^SUM8\s*([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)\s*\n字节数\s*(\d+)/);
+      if (!m) {
+        var lsSm = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsSm[0] || raw) + "</p>" +
+          (lsSm.length > 1 ? '<p class="result-details">' + esc(lsSm.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var hex = m[1].toUpperCase(), decimal = m[2], bytes = m[3];
+      var inputEl = document.getElementById("ff_value");
+      var inputText = inputEl ? String(inputEl.value) : "";
+      var standard = inputText === "123456789";
+      var label = "SUM8 0x" + hex + "，十进制 " + decimal + "，输入 " + bytes +
+        " 字节，8 位字节求和 mod 256";
+      return '<div class="ws-sum8" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-sum8-head"><span>SUM8 · 8 位校验和</span>' + (standard ? "<em>9 字节样本</em>" : "<em>UTF-8 原文</em>") + "</div>" +
+        '<p class="ws-sum8-main"><code>0x' + hex + "</code><span>十进制 <b>" + esc(decimal) + "</b></span></p>" +
+        '<div class="ws-sum8-facts"><span><small>UTF-8 字节</small><b>' + esc(bytes) + "</b></span>" +
+        '<span><small>校验和</small><b>0x' + hex + "</b></span>" +
+        '<span><small>十进制</small><b>' + esc(decimal) + "</b></span>" +
+        '<span><small>算法</small><b>Σ字节 mod 256</b></span></div>' +
+        '<p class="ws-sum8-note">SUM8 把所有 UTF-8 字节相加并对 256 取模，只得到 8 位校验和；它不能发现顺序调换等错误，也不具备抗碰撞能力，仅适合简单完整性提示。空格与换行按原文字节计入，空文本为 0x00。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2130,6 +2153,7 @@
           : ws.layout === "sha256-seal" ? renderSha256Seal(raw)
           : ws.layout === "sha512-seal" ? renderSha512Seal(raw)
           : ws.layout === "sha384-seal" ? renderSha384Seal(raw)
+          : ws.layout === "sum8-fold" ? renderSum8Fold(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
