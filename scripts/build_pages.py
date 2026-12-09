@@ -209,6 +209,8 @@ IMG_WORKSPACES = {
             "hint": "选择图片后运行，无损重编码为 PNG，预览结果、估算体积并下载。"},
     "webp": {"model": "W-05", "relation": "R4", "layout": "image-webp", "result": "rv09",
              "hint": "选择图片后运行，以 0.9 质量转换为 WebP，预览结果、估算体积并下载。"},
+    "thumb": {"model": "W-05", "relation": "R4", "layout": "image-thumb", "result": "rv09",
+              "hint": "选择图片后运行，最长边压到 1280px（不放大），预览结果、估算体积并下载 JPEG。"},
 }
 
 
