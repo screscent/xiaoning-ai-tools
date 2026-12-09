@@ -14712,10 +14712,10 @@
    "compose": "{n}",
    "example": "0,3,7",
    "submitLabel": "合成",
-   "hint": "输入 0~31 的位号列表（逗号或空格分隔），点击「合成」查看位列表结果。",
-   "empty": "输入位号列表后点击「合成」",
+   "hint": "输入 0~31 的位号列表，下方即时显示去重位号、32 位结果与十进制/HEX；重复位只计一次。",
+   "empty": "输入位号列表，查看合成结果",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -14742,7 +14742,15 @@
       "n": "31"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "bitset-chips",
+    "result": "rv05",
+    "live": true,
+    "liveSubmitIncomplete": true
+   }
   },
   "bits": {
    "toolset": "base",

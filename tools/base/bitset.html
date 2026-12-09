@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="bitset">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入 0~31 的位号列表（逗号或空格分隔），点击「合成」查看位列表结果。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="bitset" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入 0~31 的位号列表，下方即时显示去重位号、32 位结果与十进制/HEX；重复位只计一次。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入位号列表后点击「合成」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入位号列表，查看合成结果</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/base/conv.html">任意进制互转</a><a class="chip" href="../../tools/base/all.html">多进制视图</a><a class="chip" href="../../tools/base/bits.html">32 位展开</a><a class="chip" href="../../tools/base/ops.html">位运算</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "bitset"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "n", "type": "text", "label": "位号列表（0~31，逗号或空格分隔）", "default": "0,3,7", "placeholder": "例如 0,3,7"}], "compose": "{n}", "example": "0,3,7", "submitLabel": "合成", "hint": "输入 0~31 的位号列表（逗号或空格分隔），点击「合成」查看位列表结果。", "empty": "输入位号列表后点击「合成」", "result": {"primaryIndex": 0}, "presets": [{"label": "三个位", "values": {"n": "0,3,7"}}, {"label": "单比特", "values": {"n": "0"}}, {"label": "去重", "values": {"n": "1,1,2"}}, {"label": "最高位", "values": {"n": "31"}}], "key": "bitset"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "n", "type": "text", "label": "位号列表（0~31，逗号或空格分隔）", "default": "0,3,7", "placeholder": "例如 0,3,7"}], "compose": "{n}", "example": "0,3,7", "submitLabel": "合成", "hint": "输入 0~31 的位号列表，下方即时显示去重位号、32 位结果与十进制/HEX；重复位只计一次。", "empty": "输入位号列表，查看合成结果", "result": {"view": "rv05"}, "presets": [{"label": "三个位", "values": {"n": "0,3,7"}}, {"label": "单比特", "values": {"n": "0"}}, {"label": "去重", "values": {"n": "1,1,2"}}, {"label": "最高位", "values": {"n": "31"}}], "workspace": {"model": "W-03", "relation": "R3", "layout": "bitset-chips", "result": "rv05", "live": true, "liveSubmitIncomplete": true}, "key": "bitset"};</script>
 <script src="../../assets/toolsets/base.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

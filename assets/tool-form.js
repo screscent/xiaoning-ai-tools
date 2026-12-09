@@ -199,6 +199,35 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderBitsetChips(raw) {
+      var text = String(raw);
+      var m = text.match(/^置位\s*(\d+)\s*个\s*\n十进制\s*(\d+)\s*\n十六进制\s*(0x[0-9A-Fa-f]+)\s*\n二进制\s*0b([01]+)/m);
+      if (!m) {
+        var lsBs = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsBs[0] || raw) + "</p>" +
+          (lsBs.length > 1 ? '<p class="result-details">' + esc(lsBs.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var count = parseInt(m[1], 10), decimal = m[2], hex = m[3], bin = m[4];
+      var inputEl = document.getElementById("ff_n");
+      var tokens = inputEl ? String(inputEl.value).trim().split(/[,，\s]+/).filter(Boolean) : [];
+      var positions = [];
+      tokens.forEach(function (t) { var n = Number(t); if (Number.isInteger(n) && n >= 0 && n <= 31 && positions.indexOf(n) < 0) positions.push(n); });
+      positions.sort(function (a, b) { return a - b; });
+      if (positions.length !== count) positions = [];
+      var chips = positions.map(function (n) { return '<span class="ws-bs-chip">bit <b>' + n + "</b></span>"; }).join("");
+      var bits = BigInt(decimal).toString(2).padStart(32, "0");
+      var groups = "";
+      for (var i = 0; i < 32; i += 4) {
+        var cells = "";
+        for (var j = i; j < i + 4; j++) cells += '<i class="ws-bs-bit' + (bits.charAt(j) === "1" ? " on" : "") + '">' + bits.charAt(j) + "</i>";
+        groups += '<span class="ws-bs-group">' + cells + "</span>";
+      }
+      return '<div class="ws-bitset" role="img" aria-label="置位 ' + count + ' 个，十进制 ' + decimal + '，' + hex + '">' +
+        '<div class="ws-bs-chips">' + chips + "</div>" +
+        '<p class="ws-bs-count">去重 <b>' + count + "</b> 个位置" + (tokens.length > count ? '<span>原始输入 ' + tokens.length + " 项，重复项已合并</span>" : "") + "</p>" +
+        '<div class="ws-bs-bits">' + groups + "</div>" +
+        '<div class="ws-bs-values"><span><small>十进制</small><b>' + esc(decimal) + '</b></span><span><small>HEX</small><b>' + esc(hex) + "</b></span></div></div>";
+    }
     function renderChmodMatrix(raw) {
       var text = String(raw);
       var om = text.match(/^所有者\s+([r-][w-][x-])｜组\s+([r-][w-][x-])｜其他\s+([r-][w-][x-])/m);
@@ -1554,6 +1583,7 @@
           : ws.layout === "zigzag-map" ? renderZigzagMap(raw)
           : ws.layout === "clz-zerorange" ? renderClzZeroRange(raw)
           : ws.layout === "chmod-matrix" ? renderChmodMatrix(raw)
+          : ws.layout === "bitset-chips" ? renderBitsetChips(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
