@@ -20,7 +20,7 @@ function mRatio(s){const parts=s.split(/[\s,]+/).map(Number);const total=parts.p
 // ===== R1611 数学补充（方差 / 排列组合 / 数列 / 质数 / 方程）=====
 function fmtM(x,d=6){if(!isFinite(x))return '—';const a=Math.abs(x);if(a!==0&&(a<1e-6||a>=1e12))return x.toExponential(4);return String(+x.toFixed(d))}
 function mVariance(s){
-  const a=String(s).split(/[,，\s]+/).map(Number).filter(x=>isFinite(x));
+  const a=String(s).split(/[,，\s]+/).filter(t=>t!=="").map(Number).filter(x=>isFinite(x));
   if(a.length<2)return '参数：至少两个数字（逗号或空格分隔）';
   const n=a.length,mean=a.reduce((x,y)=>x+y,0)/n;
   const ss=a.reduce((x,y)=>x+(y-mean)*(y-mean),0);

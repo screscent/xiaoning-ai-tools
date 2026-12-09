@@ -35297,6 +35297,63 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "variance": {
+   "toolset": "math",
+   "fields": [
+    {
+     "id": "nums",
+     "type": "text",
+     "label": "数值（逗号或空格分隔）",
+     "default": "1,2,3,4",
+     "required": true,
+     "placeholder": "例如 1,2,3,4 或 10 20 30"
+    }
+   ],
+   "compose": "{nums}",
+   "composeMode": "raw",
+   "example": "1,2,3,4",
+   "submitLabel": "计算",
+   "hint": "输入至少两个数字，得到总体/样本方差与标准差；样本 1,2,3,4 → 总体σ 1.118034、样本σ 1.290994。",
+   "empty": "输入一组数字后点击「计算」",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^样本数",
+    "errorMatch": "^(参数：至少两个数字)"
+   },
+   "presets": [
+    {
+     "label": "1,2,3,4",
+     "values": {
+      "nums": "1,2,3,4"
+     }
+    },
+    {
+     "label": "10,20,30",
+     "values": {
+      "nums": "10,20,30"
+     }
+    },
+    {
+     "label": "2,4,4,4,5,5,7,9",
+     "values": {
+      "nums": "2,4,4,4,5,5,7,9"
+     }
+    },
+    {
+     "label": "3,3,3",
+     "values": {
+      "nums": "3,3,3"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "variance-split",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

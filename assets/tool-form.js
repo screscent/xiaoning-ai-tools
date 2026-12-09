@@ -3194,6 +3194,21 @@
         '<div class="ws-stats-facts"><span><small>个数</small><b>' + esc(n) + '</b></span><span><small>和</small><b>' + esc(sum) + '</b></span><span><small>极值</small><b>' + esc(range) + '</b></span></div>' +
         '</div>';
     }
+    function renderVarianceSplit(raw) {
+      var text = String(raw);
+      var nm = text.match(/样本数\s*(\d+)/);
+      var mm = text.match(/均值\s*([-\d.eE+]+)/);
+      var pm = text.match(/总体方差\s*([-\d.eE+]+)/);
+      var pd = text.match(/总体标准差\s*([-\d.eE+]+)/);
+      var sm = text.match(/样本方差\s*([-\d.eE+]+)/);
+      var sd = text.match(/样本标准差\s*([-\d.eE+]+)/);
+      var n = nm ? nm[1] : "—", mean = mm ? mm[1] : "—", pv = pm ? pm[1] : "—";
+      var psd = pd ? pd[1] : "—", sv = sm ? sm[1] : "—", ssd = sd ? sd[1] : "—";
+      return '<div class="ws-var" role="group" aria-label="样本数 ' + esc(n) + "，均值 " + esc(mean) + "，总体标准差 " + esc(psd) + "，样本标准差 " + esc(ssd) + '">' +
+        '<div class="ws-var-hero"><small>总体标准差</small><b>' + esc(psd) + '</b><span>样本标准差 ' + esc(ssd) + '</span></div>' +
+        '<div class="ws-var-facts"><span><small>样本数</small><b>' + esc(n) + '</b></span><span><small>均值</small><b>' + esc(mean) + '</b></span><span><small>方差</small><b>' + esc(pv + " · " + sv) + '</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3710,6 +3725,7 @@
           : ws.layout === "tip-split" ? renderTipSplit(raw)
           : ws.layout === "sum-product" ? renderSumProduct(raw)
           : ws.layout === "stats-ledger" ? renderStatsLedger(raw)
+          : ws.layout === "variance-split" ? renderVarianceSplit(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
