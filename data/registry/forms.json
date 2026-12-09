@@ -13783,10 +13783,10 @@
    "compose": "{value}",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "粘贴文本，点击「计算」查看 CRC-8/ATM 校验值与十进制值。",
-   "empty": "输入文本后点击「计算」",
+   "hint": "输入文本，下方即时显示 CRC-8/ATM 校验值、十进制与 UTF-8 字节数；poly 0x07、init 0x00。",
+   "empty": "输入文本，查看 CRC-8 校验值",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -13813,7 +13813,14 @@
       "value": "小凝"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "hash-crc-seal",
+    "result": "rv05",
+    "live": true
+   }
   },
   "cp": {
    "toolset": "base",

@@ -199,6 +199,25 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderHashCrcSeal(raw) {
+      var text = String(raw);
+      var m = text.match(/^CRC-8\/ATM\s*([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/m);
+      if (!m) {
+        var lsHc = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsHc[0] || raw) + "</p>" +
+          (lsHc.length > 1 ? '<p class="result-details">' + esc(lsHc.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var hex = m[1].toUpperCase(), decimal = m[2];
+      var inputEl = document.getElementById("ff_value");
+      var inputText = inputEl ? String(inputEl.value) : "";
+      var bytes = Array.from(new TextEncoder().encode(inputText)).length;
+      var standard = inputText === "123456789";
+      return '<div class="ws-hcrc" role="img" aria-label="CRC-8 ATM 校验值 ' + hex + '，十进制 ' + decimal + '，输入 ' + bytes + ' 字节">' +
+        '<div class="ws-hcrc-seal"><small>CRC-8/ATM</small><b>' + hex + "</b>" + (standard ? '<em>标准样本 check</em>' : "") + "</div>" +
+        '<div class="ws-hcrc-facts"><span><small>十进制</small><b>' + esc(decimal) + "</b></span>" +
+        '<span><small>UTF-8 字节</small><b>' + bytes + "</b></span>" +
+        '<span><small>多项式</small><b>0x07</b></span><span><small>初值</small><b>0x00</b></span></div></div>';
+    }
     function renderPopcountPositions(raw) {
       var text = String(raw);
       var m = text.match(/^二进制\s*([01]+)\s*\n置位\s*(\d+)\s*个｜位置\s*([0-9,\s]*)\s*\n十六进制\s*(0x[0-9a-fA-F]+)/m);
@@ -1643,6 +1662,7 @@
           : ws.layout === "bitset-chips" ? renderBitsetChips(raw)
           : ws.layout === "rotate-orbit" ? renderRotateOrbit(raw)
           : ws.layout === "popcount-positions" ? renderPopcountPositions(raw)
+          : ws.layout === "hash-crc-seal" ? renderHashCrcSeal(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
