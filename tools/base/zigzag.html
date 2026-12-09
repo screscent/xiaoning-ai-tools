@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="zigzag">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选择编码/解码，输入有符号或无符号整数，点击「计算」查看 ZigZag 编码结果。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="zigzag" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选择编码/解码并输入整数，下方即时显示方向映射、结果 HEX 与 32 位位轨（JavaScript 32 位实现）。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入数值后点击「计算」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入整数，查看 ZigZag 双向映射</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/base/conv.html">任意进制互转</a><a class="chip" href="../../tools/base/all.html">多进制视图</a><a class="chip" href="../../tools/base/bits.html">32 位展开</a><a class="chip" href="../../tools/base/ops.html">位运算</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "zigzag"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "mode", "type": "select", "label": "模式", "default": "enc", "options": [{"value": "enc", "label": "编码：有符号 → 无符号"}, {"value": "dec", "label": "解码：无符号 → 有符号"}]}, {"id": "value", "type": "number", "label": "数值（编码允许负数）", "default": "-1", "step": "1", "placeholder": "例如 -1 / 1 / -2 / 3"}], "compose": "{mode} {value}", "example": "enc -1", "submitLabel": "计算", "hint": "选择编码/解码，输入有符号或无符号整数，点击「计算」查看 ZigZag 编码结果。", "empty": "输入数值后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "enc -1", "values": {"mode": "enc", "value": "-1"}}, {"label": "enc 1", "values": {"mode": "enc", "value": "1"}}, {"label": "enc -2", "values": {"mode": "enc", "value": "-2"}}, {"label": "dec 3", "values": {"mode": "dec", "value": "3"}}], "key": "zigzag"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "mode", "type": "select", "label": "模式", "default": "enc", "options": [{"value": "enc", "label": "编码：有符号 → 无符号"}, {"value": "dec", "label": "解码：无符号 → 有符号"}]}, {"id": "value", "type": "number", "label": "数值（编码允许负数）", "default": "-1", "step": "1", "placeholder": "例如 -1 / 1 / -2 / 3"}], "compose": "{mode} {value}", "example": "enc -1", "submitLabel": "计算", "hint": "选择编码/解码并输入整数，下方即时显示方向映射、结果 HEX 与 32 位位轨（JavaScript 32 位实现）。", "empty": "输入整数，查看 ZigZag 双向映射", "result": {"view": "rv05"}, "presets": [{"label": "enc -1", "values": {"mode": "enc", "value": "-1"}}, {"label": "enc 1", "values": {"mode": "enc", "value": "1"}}, {"label": "enc -2", "values": {"mode": "enc", "value": "-2"}}, {"label": "dec 3", "values": {"mode": "dec", "value": "3"}}], "workspace": {"model": "W-03", "relation": "R3", "layout": "zigzag-map", "result": "rv05", "live": true}, "key": "zigzag"};</script>
 <script src="../../assets/toolsets/base.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

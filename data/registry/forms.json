@@ -14549,10 +14549,10 @@
    "compose": "{mode} {value}",
    "example": "enc -1",
    "submitLabel": "计算",
-   "hint": "选择编码/解码，输入有符号或无符号整数，点击「计算」查看 ZigZag 编码结果。",
-   "empty": "输入数值后点击「计算」",
+   "hint": "选择编码/解码并输入整数，下方即时显示方向映射、结果 HEX 与 32 位位轨（JavaScript 32 位实现）。",
+   "empty": "输入整数，查看 ZigZag 双向映射",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -14583,7 +14583,14 @@
       "value": "3"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "zigzag-map",
+    "result": "rv05",
+    "live": true
+   }
   },
   "clz": {
    "toolset": "base",

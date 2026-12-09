@@ -199,6 +199,34 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderZigzagMap(raw) {
+      var text = String(raw);
+      var em = text.match(/^ZigZag 编码\s*\n(-?\d+)\s*→\s*(\d+)\s*\n十六进制\s*(0x[0-9A-Fa-f]+)/m);
+      var dm = text.match(/^ZigZag 解码\s*\n(\d+)\s*→\s*(-?\d+)/m);
+      var input, output, hex, mode;
+      if (em) { input = em[1]; output = em[2]; hex = em[3]; mode = "编码"; }
+      else if (dm) { input = dm[1]; output = dm[2]; mode = "解码"; }
+      if (input == null || output == null) {
+        var lsZz = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsZz[0] || raw) + "</p>" +
+          (lsZz.length > 1 ? '<p class="result-details">' + esc(lsZz.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var u32 = Number(output) >>> 0;
+      var bits = u32.toString(2).padStart(32, "0");
+      var groups = "";
+      for (var i = 0; i < 32; i += 4) {
+        var cells = "";
+        for (var j = i; j < i + 4; j++) cells += '<i class="ws-zz-bit' + (bits.charAt(j) === "1" ? " on" : "") + '">' + bits.charAt(j) + "</i>";
+        groups += '<span class="ws-zz-group">' + cells + "</span>";
+      }
+      var hex32 = hex ? hex : "0x" + u32.toString(16).toUpperCase().padStart(8, "0");
+      return '<div class="ws-zz" role="img" aria-label="ZigZag ' + mode + '，' + input + ' 到 ' + output + '，32 位十六进制 ' + esc(hex32) + '">' +
+        '<p class="ws-zz-map"><span>' + esc(input) + '</span><b>→</b><strong>' + esc(output) + "</strong></p>" +
+        '<p class="ws-zz-hex">' + esc(hex32) + "<span>" + mode + " · 结果 32 位表示</span></p>" +
+        '<div class="ws-zz-bits">' + groups + "</div>" +
+        '<div class="ws-zz-facts"><span>方向 ' + mode + "</span><span>无符号 32 位 " + u32 + "</span>" +
+        "<small>ZigZag 将有符号整数映射为非负整数；本工具使用 JavaScript 32 位位运算。</small></div></div>";
+    }
     function renderXorKeycycle(raw) {
       var text = String(raw);
       var hm = text.match(/^HEX\s*([0-9a-fA-F ]*)$/m);
@@ -1467,6 +1495,7 @@
           : ws.layout === "signext-fill" ? renderSignextFill(raw)
           : ws.layout === "twos-complement-wall" ? renderTwosWall(raw)
           : ws.layout === "xor-keycycle" ? renderXorKeycycle(raw)
+          : ws.layout === "zigzag-map" ? renderZigzagMap(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
