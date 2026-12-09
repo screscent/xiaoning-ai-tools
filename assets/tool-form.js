@@ -1011,6 +1011,38 @@
         '<span><small>口径</small><b>诊室血压</b></span></div>' +
         '<p class="ws-bp-note">' + esc(m4 ? m4[1] : "单次测量不能诊断，请就医确认") + "</p></div>";
     }
+    function renderBpavgSummary(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^记录 (\d+) 条 ｜ 收缩 ([\d.]+)~([\d.]+) \/ 舒张 ([\d.]+)~([\d.]+) mmHg$/m);
+      var m2 = text.match(/^平均 ([\d.]+)\/([\d.]+) mmHg$/m);
+      var m3 = text.match(/^分级 (.+)$/m);
+      var m4 = text.match(/^分级分布：(.+)$/m);
+      var m5 = text.match(/^达 140\/90 次数 (\d+)\/(\d+)$/m);
+      var m6 = text.match(/^提示：(.+)$/m);
+      if (!m1 || !m2 || !m3) {
+        var lsBpa = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsBpa[0] || raw) + "</p>" +
+          (lsBpa.length > 1 ? '<p class="result-details">' + esc(lsBpa.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var n = m1[1], sLo = m1[2], sHi = m1[3], dLo = m1[4], dHi = m1[5];
+      var avgS = m2[1], avgD = m2[2], level = m3[1];
+      var high = m5 ? m5[1] : "0", total = m5 ? m5[2] : n;
+      var cl = level === "正常" ? "ok" : level === "正常高值" ? "pre" : level.indexOf("1 级") === 0 ? "g1" : level.indexOf("2 级") === 0 ? "g2" : "g3";
+      var chips = (m4 ? m4[1] : "").split("｜").map(function (x) {
+        var t = x.trim().match(/^(.+?) (\d+)$/);
+        return t ? '<span class="ws-bpa-chip"><b>' + esc(t[1]) + "</b><em>" + esc(t[2]) + "</em></span>" : "";
+      }).filter(Boolean).join("");
+      var label = "共 " + n + " 条记录，平均血压 " + avgS + "/" + avgD + " mmHg，分级 " + level + "，达标 " + high + "/" + total;
+      return '<div class="ws-bpa" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-bpa-head"><span>多日血压 · 平均值</span><em class="is-' + cl + '">' + esc(level) + "</em></div>" +
+        '<p class="ws-bpa-hero"><b>' + esc(avgS) + '/' + esc(avgD) + '</b><span>mmHg 平均</span><small>共 ' + esc(n) + " 条记录 · 达标 " + esc(high) + "/" + esc(total) + "</small></p>" +
+        '<div class="ws-bpa-facts"><span><small>记录条数</small><b>' + esc(n) + " 条</b></span>" +
+        '<span><small>收缩范围</small><b>' + esc(sLo) + "~" + esc(sHi) + ' mmHg</b></span>' +
+        '<span><small>舒张范围</small><b>' + esc(dLo) + "~" + esc(dHi) + ' mmHg</b></span>' +
+        '<span><small>达 140/90</small><b>' + esc(high) + "/" + esc(total) + "</b></span></div>" +
+        (chips ? '<div class="ws-bpa-chips">' + chips + "</div>" : "") +
+        '<p class="ws-bpa-note">' + esc(m6 ? m6[1] : "单次测量误差大，建议取 7 天早晚平均") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2612,6 +2644,7 @@
           : ws.layout === "bmi-scale" ? renderBmiScale(raw)
           : ws.layout === "bmr-burn-card" ? renderBmrCard(raw)
           : ws.layout === "bp-band" ? renderBpBand(raw)
+          : ws.layout === "bpavg-summary" ? renderBpavgSummary(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

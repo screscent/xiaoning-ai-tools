@@ -2082,10 +2082,10 @@
    "compose": "{v}",
    "example": "120/80\n125/82\n130/85",
    "submitLabel": "计算",
-   "hint": "每行一条「收缩/舒张」，一次给出均值、分级、分级分布、范围与达标次数。",
-   "empty": "每行输入一条 收缩/舒张 记录后点击「计算」",
+   "hint": "每行一条「收缩/舒张」，下方即时给出均值、分级、分级分布、范围与达标次数。",
+   "empty": "每行输入一条 收缩/舒张 记录，查看平均血压",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
@@ -2112,7 +2112,15 @@
       "v": "150/95"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "bpavg-summary",
+    "result": "rv05",
+    "live": true
+   }
   },
   "sleepdebt": {
    "toolset": "health",
