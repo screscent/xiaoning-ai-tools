@@ -13544,10 +13544,10 @@
    "compose": "{value}",
    "example": "255",
    "submitLabel": "计算",
-   "hint": "输入非负整数（支持 0x / 0b / 0o），点击「计算」查看位计数结果。",
-   "empty": "输入整数后点击「计算」",
+   "hint": "输入非负整数（支持 0x / 0b / 0o），下方即时显示有效二进制、置位个数与 bit 位置；位号从 0 开始。",
+   "empty": "输入非负整数，查看置位与位置",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -13574,7 +13574,14 @@
       "value": "1"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "popcount-positions",
+    "result": "rv05",
+    "live": true
+   }
   },
   "endian": {
    "toolset": "base",

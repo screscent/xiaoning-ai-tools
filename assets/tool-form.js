@@ -199,6 +199,29 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderPopcountPositions(raw) {
+      var text = String(raw);
+      var m = text.match(/^二进制\s*([01]+)\s*\n置位\s*(\d+)\s*个｜位置\s*([0-9,\s]*)\s*\n十六进制\s*(0x[0-9a-fA-F]+)/m);
+      if (!m) {
+        var lsPc = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsPc[0] || raw) + "</p>" +
+          (lsPc.length > 1 ? '<p class="result-details">' + esc(lsPc.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var bits = m[1], count = parseInt(m[2], 10), posText = m[3].trim(), hex = m[4];
+      var positions = posText ? posText.split(/\s*,\s*/).filter(Boolean) : [];
+      var limit = 256;
+      var cells = "";
+      for (var i = 0; i < bits.length && i < limit; i++) {
+        if (i % 4 === 0 && i !== 0) cells += '<span class="ws-pc-gap"></span>';
+        cells += '<i class="ws-pc-bit' + (bits.charAt(i) === "1" ? " on" : "") + '">' + bits.charAt(i) + "</i>";
+      }
+      var chips = positions.slice(0, limit).map(function (n) { return '<span class="ws-pc-chip">bit <b>' + esc(n) + "</b></span>"; }).join("");
+      return '<div class="ws-popcount" role="img" aria-label="置位 ' + count + ' 个，位置 ' + esc(posText || "无") + '，' + esc(hex) + '">' +
+        '<p class="ws-pc-main"><b>' + count + '</b><span>个置位</span><code>' + esc(hex) + "</code></p>" +
+        '<div class="ws-pc-bits">' + cells + (bits.length > limit ? '<span class="ws-pc-more">仅显示前 ' + limit + " 位，完整内容可复制</span>" : "") + "</div>" +
+        '<div class="ws-pc-positions">' + (chips || '<span class="ws-pc-empty">无置位（数值为 0）</span>') +
+        (positions.length > limit ? '<span class="ws-pc-more">仅显示前 ' + limit + " 个位置</span>" : "") + "</div></div>";
+    }
     function renderRotateOrbit(raw) {
       var text = String(raw);
       var m = text.match(/^(.+?)\s*=\s*(-?\d+)（0x([0-9A-Fa-f]+)）/m);
@@ -1619,6 +1642,7 @@
           : ws.layout === "chmod-matrix" ? renderChmodMatrix(raw)
           : ws.layout === "bitset-chips" ? renderBitsetChips(raw)
           : ws.layout === "rotate-orbit" ? renderRotateOrbit(raw)
+          : ws.layout === "popcount-positions" ? renderPopcountPositions(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
