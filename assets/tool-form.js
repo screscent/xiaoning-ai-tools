@@ -165,6 +165,39 @@
         '<div class="ws-bits-facts"><span>置位 ' + esc(count) + "</span><span>无符号 " + esc(un) +
         "</span><span>最高位 " + esc(highest) + "</span></div>";
     }
+    function renderBitrevMirror(raw) {
+      var text = String(raw);
+      var om = text.match(/原值\s*(-?\d+)（([01]+)）/);
+      var rm = text.match(/反转\s*(-?\d+)（([01]+)）/);
+      var hm = text.match(/十六进制\s*0x([0-9a-fA-F]+)/);
+      if (!om || !rm) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var w = rm[2].length;
+      var orig = om[2].slice(-w);
+      var rev = rm[2];
+      function cells(bits) {
+        var groups = [];
+        for (var g = 0; g < Math.ceil(bits.length / 4); g++) {
+          var seg = bits.slice(g * 4, g * 4 + 4), cs = "";
+          for (var i = 0; i < seg.length; i++) {
+            cs += '<i class="ws-bit' + (seg.charAt(i) === "1" ? " on" : "") + '">' + seg.charAt(i) + "</i>";
+          }
+          groups.push('<span class="ws-mirror-group">' + cs + "</span>");
+        }
+        return groups.join("");
+      }
+      return '<div class="ws-mirror" role="img" aria-label="原值 ' + esc(om[1]) + ' 逐位反转为 ' + esc(rm[1]) + '">' +
+        '<div class="ws-mirror-row"><span class="ws-mirror-label">原值</span><div class="ws-mirror-bits">' + cells(orig) + "</div></div>" +
+        '<div class="ws-mirror-axis"><span>⇅ 逐位反转</span></div>' +
+        '<div class="ws-mirror-row"><span class="ws-mirror-label">反转</span><div class="ws-mirror-bits">' + cells(rev) + "</div></div>" +
+        "</div>" +
+        '<div class="ws-mirror-facts"><span>原值 ' + esc(om[1]) + "</span><span>反转 " + esc(rm[1]) + "</span>" +
+        (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
+        "<span>位宽 " + w + "</span></div>";
+    }
     function renderRgbTriple(raw) {
       var text = String(raw);
       var hex = (text.match(/颜色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
@@ -687,6 +720,7 @@
           : ws.layout === "lighten-pair" ? renderLightenPair(raw)
           : ws.layout === "darken-scale" ? renderDarkenScale(raw)
           : ws.layout === "bits-inline" ? renderBitsInline(raw)
+          : ws.layout === "bitrev-mirror" ? renderBitrevMirror(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

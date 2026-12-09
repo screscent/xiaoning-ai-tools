@@ -440,7 +440,14 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 /* v8 工作区：W-03 原地位图（R3：输入紧邻 32 位位图） */
 .ws-bits{display:flex;flex-wrap:nowrap;gap:8px;margin:0 0 10px;overflow-x:auto;padding-bottom:2px}
 .ws-bits-group{display:inline-flex;gap:2px}
-.ws-bit{display:inline-flex;align-items:center;justify-content:center;width:18px;height:22px;border-radius:4px;background:var(--line-100);color:var(--ink-400);font:11px/1 ui-monospace,Menlo,Consolas,monospace;font-style:normal;font-variant-numeric:tabular-nums}
-.ws-bit.on{background:var(--blue-600);color:#fff}
+.ws-bit{display:inline-flex;align-items:center;justify-content:center;width:18px;height:22px;border-radius:4px;background:var(--line-100);color:var(--ink-400);font:12px/1 ui-monospace,Menlo,Consolas,monospace;font-style:normal;font-variant-numeric:tabular-nums}
+.ws-bit.on{background:var(--blue-600);color:var(--card)}
 .ws-bits-facts{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--ink-500);font-variant-numeric:tabular-nums}
-@media (max-width:640px){.ws-bit{width:14px;height:20px;font-size:10px}.ws-bits{gap:6px;flex-wrap:wrap;overflow-x:visible}}
+.ws-mirror{display:grid;gap:6px;margin:0 0 10px}
+.ws-mirror-row{display:flex;align-items:flex-start;gap:8px}
+.ws-mirror-label{flex:0 0 28px;font-size:12px;color:var(--ink-500);line-height:22px}
+.ws-mirror-bits{display:flex;flex:1 1 auto;flex-wrap:nowrap;gap:6px;min-width:0}
+.ws-mirror-group{display:inline-flex;gap:2px}
+.ws-mirror-axis{display:flex;align-items:center;gap:8px;padding-left:36px;font-size:12px;color:var(--ink-500)}
+.ws-mirror-facts{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--ink-500);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.ws-bit{width:13px;height:20px;font-size:12px}.ws-bits{gap:6px;flex-wrap:wrap;overflow-x:visible}.ws-mirror-bits{flex-wrap:wrap;overflow-x:visible;gap:4px}.ws-mirror-group{gap:1px}.ws-mirror-label{flex:0 0 24px}}
