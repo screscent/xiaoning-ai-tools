@@ -198,6 +198,23 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderExprEquation(raw) {
+      var text = String(raw);
+      var first = text.split(/\r?\n/)[0] || "";
+      var m = first.match(/^(.*?)\s*=\s*([^（]+)（0x([0-9a-fA-F]+)）/);
+      var dm = text.match(/^DEC:\s*(\S+)/m);
+      var bm = text.match(/^BIN:\s*([01]+)/m);
+      if (!m || !dm || !bm) {
+        var ls7 = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls7[0] || raw) + "</p>" +
+          (ls7.length > 1 ? '<p class="result-details">' + esc(ls7.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      return '<div class="ws-expr" role="img" aria-label="' + esc(m[1].trim()) + ' 等于 ' + esc(m[2].trim()) + '">' +
+        '<p class="ws-expr-eq"><span>' + esc(m[1].trim()) + ' =</span> <b>' + esc(m[2].trim()) + "</b></p>" +
+        '<div class="ws-expr-facts"><span><small>HEX</small>0x' + esc(m[3]) + "</span>" +
+        "<span><small>DEC</small>" + esc(dm[1]) + "</span>" +
+        '<span class="ws-expr-bin"><small>BIN</small>' + esc(bm[1]) + "</span></div></div>";
+    }
     function renderEndianBytes(raw) {
       var text = String(raw);
       var om = text.match(/原始:\s*0x([0-9a-f]+)/i);
@@ -1062,6 +1079,7 @@
           : ws.layout === "crc-badge" ? renderCrcBadge(raw)
           : ws.layout === "datasize-grid" ? renderDatasizeGrid(raw)
           : ws.layout === "endian-bytes" ? renderEndianBytes(raw)
+          : ws.layout === "expr-equation" ? renderExprEquation(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

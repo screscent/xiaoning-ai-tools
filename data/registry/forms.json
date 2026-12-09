@@ -13206,10 +13206,10 @@
    "compose": "{value}",
    "example": "0xff + 0b1010",
    "submitLabel": "计算",
-   "hint": "输入二元表达式（支持 0x/0b/0o/十进制），点击「计算」查看表达式计算结果。",
-   "empty": "输入表达式后点击「计算」",
+   "hint": "输入二元表达式（支持 0x/0b/0o/十进制），下方即时给出结果与 HEX/DEC/BIN 对照。",
+   "empty": "输入表达式，查看计算结果",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -13236,7 +13236,14 @@
       "value": "7 % 4"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "expr-equation",
+    "result": "rv05",
+    "live": true
+   }
   },
   "float": {
    "toolset": "base",
