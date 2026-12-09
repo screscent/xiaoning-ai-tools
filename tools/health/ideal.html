@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="ideal">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">调整身高，一次给出 Broca 理想体重与 BMI 18.5~24 / 22 对应体重区间。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="ideal" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">调整身高，下方即时给出 Broca 理想体重与 BMI 18.5~24 / 22 对应体重区间。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">调整身高后点击「计算」查看理想体重</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">调整身高，查看 Broca 与 BMI 对应体重</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/health/bmi.html">BMI 与体型</a><a class="chip" href="../../tools/health/bmr.html">基础代谢 BMR</a><a class="chip" href="../../tools/health/tdee.html">每日消耗 TDEE</a><a class="chip" href="../../tools/health/water.html">每日饮水</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "ideal"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "h", "type": "stepper", "label": "身高（cm）", "default": "175", "min": 120, "max": 230, "step": 1, "placeholder": "120–230"}], "compose": "{h}", "example": "175", "submitLabel": "计算", "hint": "调整身高，一次给出 Broca 理想体重与 BMI 18.5~24 / 22 对应体重区间。", "empty": "调整身高后点击「计算」查看理想体重", "result": {"primaryIndex": 1}, "presets": [{"label": "160 cm", "values": {"h": "160"}}, {"label": "170 cm", "values": {"h": "170"}}, {"label": "175 cm", "values": {"h": "175"}}, {"label": "180 cm", "values": {"h": "180"}}], "key": "ideal"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "h", "type": "stepper", "label": "身高（cm）", "default": "175", "min": 120, "max": 230, "step": 1, "placeholder": "120–230"}], "compose": "{h}", "example": "175", "submitLabel": "计算", "hint": "调整身高，下方即时给出 Broca 理想体重与 BMI 18.5~24 / 22 对应体重区间。", "empty": "调整身高，查看 Broca 与 BMI 对应体重", "result": {"view": "rv05"}, "presets": [{"label": "160 cm", "values": {"h": "160"}}, {"label": "170 cm", "values": {"h": "170"}}, {"label": "175 cm", "values": {"h": "175"}}, {"label": "180 cm", "values": {"h": "180"}}], "composeMode": "raw", "workspace": {"model": "W-03", "relation": "R3", "layout": "ideal-weight-band", "result": "rv05", "live": true}, "key": "ideal"};</script>
 <script src="../../assets/toolsets/health.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

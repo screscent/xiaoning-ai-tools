@@ -1194,6 +1194,34 @@
         '<div class="ws-hrz-rows">' + rows + "</div>" +
         '<p class="ws-hrz-note">' + esc(tip ? tip[1] : "新手先练燃脂区；长期训练者可改用 208−0.7×年龄") + "</p></div>";
     }
+    function renderIdealBand(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^身高 ([\d.]+) cm$/m);
+      var m2 = text.match(/^Broca 理想体重 ([\d.]+) kg$/m);
+      var m3 = text.match(/^BMI 18\.5~24 对应 ([\d.]+)~([\d.]+) kg$/m);
+      var m4 = text.match(/^BMI 22 对应 ([\d.]+) kg$/m);
+      var m5 = text.match(/^注：(.+)$/m);
+      if (!m1 || !m2 || !m3 || !m4) {
+        var lsIdeal = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsIdeal[0] || raw) + "</p>" +
+          (lsIdeal.length > 1 ? '<p class="result-details">' + esc(lsIdeal.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var h = m1[1], broca = m2[1], lo = m3[1], hi = m3[2], w22 = m4[1];
+      var pct = parseFloat(hi) > parseFloat(lo) ? (parseFloat(w22) - parseFloat(lo)) / (parseFloat(hi) - parseFloat(lo)) * 100 : 50;
+      pct = Math.max(0, Math.min(100, pct));
+      var label = "身高 " + h + " cm，Broca 理想体重 " + broca + " kg，BMI 18.5~24 对应 " + lo + "~" + hi + " kg，BMI 22 对应 " + w22 + " kg";
+      return '<div class="ws-ideal" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-ideal-head"><span>理想体重 · Broca / BMI</span><em>区间优先</em></div>' +
+        '<p class="ws-ideal-hero"><b>' + esc(broca) + '</b><span>kg Broca</span><small>身高 ' + esc(h) + ' cm · BMI 22 点 ' + esc(w22) + ' kg</small></p>' +
+        '<div class="ws-ideal-track" aria-hidden="true"><span class="ws-ideal-band"></span><i class="ws-ideal-pin" style="left:' + pct.toFixed(1) + '%"></i></div>' +
+        '<div class="ws-ideal-marks"><span>' + esc(lo) + " kg · BMI18.5</span><span>" + esc(w22) + " kg · BMI22</span><span>" + esc(hi) + " kg · BMI24</span></div>" +
+        '<div class="ws-ideal-facts"><span><small>身高</small><b>' + esc(h) + ' cm</b></span>' +
+        '<span><small>Broca</small><b>' + esc(broca) + ' kg</b></span>' +
+        '<span><small>BMI18.5 下限</small><b>' + esc(lo) + ' kg</b></span>' +
+        '<span><small>BMI24 上限</small><b>' + esc(hi) + ' kg</b></span>' +
+        '<span><small>BMI22 点</small><b>' + esc(w22) + ' kg</b></span></div>' +
+        '<p class="ws-ideal-note">' + esc(m5 ? m5[1] : "区间比单点更实用；肌肉量/骨架差异较大") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2801,6 +2829,7 @@
           : ws.layout === "glucose-dial" ? renderGlucoseDial(raw)
           : ws.layout === "hrr-zones" ? renderHrrZones(raw)
           : ws.layout === "hrzone-ladder" ? renderHrzoneLadder(raw)
+          : ws.layout === "ideal-weight-band" ? renderIdealBand(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
