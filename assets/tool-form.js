@@ -1594,6 +1594,33 @@
         '<div class="ws-sneed-advice"><p><small>作息</small>' + esc(m3 ? m3[1] : "固定起床时间，周末波动 ≤1 小时") + '</p><p><small>小睡</small>' + esc(m4 ? m4[1] : "午间 20~30 分钟，避免傍晚后小睡") + "</p></div>" +
         '<p class="ws-sneed-note">' + esc(tip ? tip[1] : "长期失眠或白天嗜睡请就医") + "</p></div>";
     }
+    function renderTdeeTriptych(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^(男|女) ｜ ([\d.]+) kg ｜ ([\d.]+) cm ｜ ([\d.]+) 岁 ｜ (\S+) ×([\d.]+)$/m);
+      var m2 = text.match(/^每日消耗 TDEE (\d+) kcal（BMR (\d+)）$/m);
+      var m3 = text.match(/^减脂 (\d+) kcal（-400）｜维持 (\d+) kcal｜增肌 (\d+) kcal（\+300）$/m);
+      var m4 = text.match(/^活动系数 ([\d.]+)=(.+)$/m);
+      var tip = text.match(/^提示：(.+)$/m);
+      if (!m1 || !m2 || !m3) {
+        var lsTd = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsTd[0] || raw) + "</p>" +
+          (lsTd.length > 1 ? '<p class="result-details">' + esc(lsTd.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var sex = m1[1], w = m1[2], h = m1[3], age = m1[4], actShort = m1[5], af = m1[6];
+      var tdee = m2[1], bmr = m2[2], cut = m3[1], keep = m3[2], gain = m3[3];
+      var actFull = m4 ? m4[2] : actShort;
+      var label = sex + " " + w + " kg，TDEE " + tdee + " kcal，BMR " + bmr + " kcal，减脂 " + cut + "、维持 " + keep + "、增肌 " + gain;
+      return '<div class="ws-tdee" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-tdee-head"><span>消耗 · TDEE 与目标</span><em>' + esc(actShort) + "</em></div>" +
+        '<p class="ws-tdee-hero"><b>' + esc(tdee) + '</b><span>kcal / 天</span><small>BMR ' + esc(bmr) + " kcal · " + esc(sex) + " " + esc(w) + " kg / " + esc(h) + " cm / " + esc(age) + " 岁</small></p>" +
+        '<div class="ws-tdee-grid">' +
+        '<div class="ws-tdee-card is-cut"><small>减脂</small><b>' + esc(cut) + '</b><span>-400 kcal</span></div>' +
+        '<div class="ws-tdee-card is-base"><small>维持</small><b>' + esc(keep) + '</b><span>TDEE</span></div>' +
+        '<div class="ws-tdee-card is-gain"><small>增肌</small><b>' + esc(gain) + '</b><span>+300 kcal</span></div></div>' +
+        '<p class="ws-tdee-act">活动系数 ' + esc(af) + " · " + esc(actFull) + "</p>" +
+        '<div class="ws-tdee-facts"><span><small>性别</small><b>' + esc(sex) + '</b></span><span><small>体重</small><b>' + esc(w) + ' kg</b></span><span><small>BMR</small><b>' + esc(bmr) + ' kcal</b></span><span><small>活动系数</small><b>' + esc(af) + "</b></span></div>" +
+        '<p class="ws-tdee-note">' + esc(tip ? tip[1] : "Mifflin-St Jeor × 活动系数，估算值 ±10%") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -3208,6 +3235,7 @@
           : ws.layout === "pregain-band" ? renderPregainBand(raw)
           : ws.layout === "protein-daily" ? renderProteinDaily(raw)
           : ws.layout === "sitting-break" ? renderSittingBreak(raw)
+          : ws.layout === "tdee-triptych" ? renderTdeeTriptych(raw)
           : ws.layout === "sleep-need-rail" ? renderSleepNeedRail(raw)
           : ws.layout === "sleep-debt-bars" ? renderSleepDebtBars(raw)
           : ws.layout === "whtr-band" ? renderWhtrBand(raw)

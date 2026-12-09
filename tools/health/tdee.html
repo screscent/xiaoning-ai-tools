@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="tdee">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选择性别与活动强度，一次给出 TDEE、减脂/维持/增肌三档热量与活动系数说明。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="tdee" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写性别、体重、身高、年龄与活动强度，下方即时给出 TDEE、BMR 与减脂/维持/增肌三档热量。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">选择性别与活动强度后点击「计算」查看 TDEE</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">填写身体数据与活动强度，查看每日消耗与三档目标</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/health/bmi.html">BMI 与体型</a><a class="chip" href="../../tools/health/bmr.html">基础代谢 BMR</a><a class="chip" href="../../tools/health/water.html">每日饮水</a><a class="chip" href="../../tools/health/fat.html">体脂率（US Navy）</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "tdee"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "sex", "type": "segment", "label": "性别", "default": "m", "options": [{"value": "m", "label": "男"}, {"value": "f", "label": "女"}]}, {"id": "w", "type": "stepper", "label": "体重（kg）", "default": "70", "min": 20, "max": 250, "step": 1, "placeholder": "20–250"}, {"id": "h", "type": "stepper", "label": "身高（cm）", "default": "175", "min": 100, "max": 250, "step": 1, "placeholder": "100–250"}, {"id": "age", "type": "number", "label": "年龄（岁）", "default": "30", "min": 10, "max": 120, "step": 1, "placeholder": "例如 30"}, {"id": "act", "type": "select", "label": "活动强度", "default": "1.2", "options": [{"value": "1.2", "label": "久坐（很少运动）"}, {"value": "1.375", "label": "轻度（每周 1-3 次）"}, {"value": "1.55", "label": "中度（每周 3-5 次）"}, {"value": "1.725", "label": "活跃（每周 6-7 次）"}, {"value": "1.9", "label": "非常活跃（体力工作/每日训练）"}]}], "compose": "{sex},{w},{h},{age},{act}", "example": "m,70,175,30,1.2", "submitLabel": "计算", "hint": "选择性别与活动强度，一次给出 TDEE、减脂/维持/增肌三档热量与活动系数说明。", "empty": "选择性别与活动强度后点击「计算」查看 TDEE", "result": {"primaryIndex": 1}, "presets": [{"label": "男 70/175/30 久坐", "values": {"sex": "m", "w": "70", "h": "175", "age": "30", "act": "1.2"}}, {"label": "女 55/165/28 轻度", "values": {"sex": "f", "w": "55", "h": "165", "age": "28", "act": "1.375"}}, {"label": "男 80/180/35 中度", "values": {"sex": "m", "w": "80", "h": "180", "age": "35", "act": "1.55"}}, {"label": "女 48/160/25 活跃", "values": {"sex": "f", "w": "48", "h": "160", "age": "25", "act": "1.725"}}], "key": "tdee"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "sex", "type": "segment", "label": "性别", "default": "m", "options": [{"value": "m", "label": "男"}, {"value": "f", "label": "女"}]}, {"id": "w", "type": "stepper", "label": "体重（kg）", "default": "70", "min": 20, "max": 250, "step": 1, "placeholder": "20–250"}, {"id": "h", "type": "stepper", "label": "身高（cm）", "default": "175", "min": 100, "max": 250, "step": 1, "placeholder": "100–250"}, {"id": "age", "type": "number", "label": "年龄（岁）", "default": "30", "min": 10, "max": 120, "step": 1, "placeholder": "例如 30"}, {"id": "act", "type": "select", "label": "活动强度", "default": "1.2", "options": [{"value": "1.2", "label": "久坐（很少运动）"}, {"value": "1.375", "label": "轻度（每周 1-3 次）"}, {"value": "1.55", "label": "中度（每周 3-5 次）"}, {"value": "1.725", "label": "活跃（每周 6-7 次）"}, {"value": "1.9", "label": "非常活跃（体力工作/每日训练）"}]}], "compose": "{sex},{w},{h},{age},{act}", "example": "m,70,175,30,1.2", "submitLabel": "计算", "hint": "填写性别、体重、身高、年龄与活动强度，下方即时给出 TDEE、BMR 与减脂/维持/增肌三档热量。", "empty": "填写身体数据与活动强度，查看每日消耗与三档目标", "result": {"view": "rv05"}, "presets": [{"label": "男 70/175/30 久坐", "values": {"sex": "m", "w": "70", "h": "175", "age": "30", "act": "1.2"}}, {"label": "女 55/165/28 轻度", "values": {"sex": "f", "w": "55", "h": "165", "age": "28", "act": "1.375"}}, {"label": "男 80/180/35 中度", "values": {"sex": "m", "w": "80", "h": "180", "age": "35", "act": "1.55"}}, {"label": "女 48/160/25 活跃", "values": {"sex": "f", "w": "48", "h": "160", "age": "25", "act": "1.725"}}], "composeMode": "raw", "workspace": {"model": "W-03", "relation": "R3", "layout": "tdee-triptych", "result": "rv05", "live": true}, "key": "tdee"};</script>
 <script src="../../assets/toolsets/health.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

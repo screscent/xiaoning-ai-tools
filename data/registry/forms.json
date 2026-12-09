@@ -652,10 +652,10 @@
    "compose": "{sex},{w},{h},{age},{act}",
    "example": "m,70,175,30,1.2",
    "submitLabel": "计算",
-   "hint": "选择性别与活动强度，一次给出 TDEE、减脂/维持/增肌三档热量与活动系数说明。",
-   "empty": "选择性别与活动强度后点击「计算」查看 TDEE",
+   "hint": "填写性别、体重、身高、年龄与活动强度，下方即时给出 TDEE、BMR 与减脂/维持/增肌三档热量。",
+   "empty": "填写身体数据与活动强度，查看每日消耗与三档目标",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
@@ -698,7 +698,15 @@
       "act": "1.725"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "tdee-triptych",
+    "result": "rv05",
+    "live": true
+   }
   },
   "chore": {
    "toolset": "life",
