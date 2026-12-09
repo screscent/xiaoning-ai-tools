@@ -199,6 +199,40 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderRotateOrbit(raw) {
+      var text = String(raw);
+      var m = text.match(/^(.+?)\s*=\s*(-?\d+)（0x([0-9A-Fa-f]+)）/m);
+      if (!m) {
+        var lsRot = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsRot[0] || raw) + "</p>" +
+          (lsRot.length > 1 ? '<p class="result-details">' + esc(lsRot.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var result = m[2], hex = m[3];
+      var vEl = document.getElementById("ff_value"), opEl = document.getElementById("ff_op"), bEl = document.getElementById("ff_bits");
+      var beforeNum = vEl ? Number(vEl.value) : NaN;
+      var op = opEl ? opEl.value : "rol";
+      var originalK = bEl ? Number(bEl.value) : NaN;
+      var validInput = Number.isInteger(beforeNum) && Number.isInteger(originalK) && originalK >= 0;
+      var before = validInput ? (beforeNum >>> 0) : 0;
+      var k = validInput ? originalK % 32 : 0;
+      var after = Number(result) >>> 0;
+      function bits32(n) { return n.toString(2).padStart(32, "0"); }
+      var bb = bits32(before), ab = bits32(after);
+      function lane(label, bits, isResult) {
+        var cells = "";
+        for (var i = 0; i < 32; i++) {
+          var changed = isResult && bb.charAt(i) !== ab.charAt(i);
+          cells += '<i class="ws-rot-bit' + (bits.charAt(i) === "1" ? " on" : "") + (changed ? " changed" : "") + '">' + bits.charAt(i) + "</i>";
+          if ((i + 1) % 4 === 0 && i !== 31) cells += '<span class="ws-rot-gap"></span>';
+        }
+        return '<div class="ws-rot-lane' + (isResult ? " result" : "") + '"><span class="ws-rot-label">' + label + "</span><div class=\"ws-rot-bits\">" + cells + "</div></div>";
+      }
+      return '<div class="ws-rotate" role="img" aria-label="' + esc(op) + ' 循环移位，有效 ' + k + ' 位，结果 ' + result + '，0x' + esc(hex) + '">' +
+        '<p class="ws-rot-main"><code>' + esc(m[1]) + '</code><b>= ' + esc(result) + "</b><span>0x" + esc(hex.toUpperCase()) + "</span></p>" +
+        lane("原值", bb, false) + lane(op === "rol" ? "结果 ↺ 左" : "结果 ↻ 右", ab, true) +
+        '<div class="ws-rot-facts"><span>方向 ' + esc(op) + "</span><span>原始位数 " + (validInput ? originalK : "—") + "</span><span>有效位数 " + k + "（k%32）</span>" +
+        (k === 0 ? "<small>有效位数为 0，结果与原值相同。</small>" : "<small>高亮格为本次发生变化的位；越过边界的位绕回另一端。</small>") + "</div></div>";
+    }
     function renderBitsetChips(raw) {
       var text = String(raw);
       var m = text.match(/^置位\s*(\d+)\s*个\s*\n十进制\s*(\d+)\s*\n十六进制\s*(0x[0-9A-Fa-f]+)\s*\n二进制\s*0b([01]+)/m);
@@ -1584,6 +1618,7 @@
           : ws.layout === "clz-zerorange" ? renderClzZeroRange(raw)
           : ws.layout === "chmod-matrix" ? renderChmodMatrix(raw)
           : ws.layout === "bitset-chips" ? renderBitsetChips(raw)
+          : ws.layout === "rotate-orbit" ? renderRotateOrbit(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

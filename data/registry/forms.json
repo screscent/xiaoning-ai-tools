@@ -13483,10 +13483,10 @@
    "compose": "{value} {op} {bits}",
    "example": "5 rol 1",
    "submitLabel": "计算",
-   "hint": "输入数值、选择方向与位数，点击「计算」查看循环移位结果。",
-   "empty": "输入数值后点击「计算」",
+   "hint": "输入数值、方向与位数，下方即时对照原值/结果 32 位，并显示自动 %32 后的有效移位数。",
+   "empty": "输入数值与移位数，查看循环移位对照",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -13521,7 +13521,14 @@
       "bits": "5"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "rotate-orbit",
+    "result": "rv05",
+    "live": true
+   }
   },
   "popcount": {
    "toolset": "base",
