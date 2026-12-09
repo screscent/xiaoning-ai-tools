@@ -1258,6 +1258,40 @@
         '<span><small>碳水</small><b>' + esc(cG) + ' g</b></span></div>' +
         '<p class="ws-mac-note">' + esc(note ? note[1] : "增肌可把蛋白提到 1.8-2.2g/kg；减脂保持蛋白、优先减碳水") + "</p></div>";
     }
+    function renderOrmRange(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^举重 ([\d.]+) kg × (\d+) 次 ｜ 1RM 约 ([\d.]+)~([\d.]+) kg$/m);
+      var me = text.match(/^1RM（Epley）([\d.]+) kg$/m);
+      var mb = text.match(/^1RM（Brzycki）([\d.]+) kg$/m);
+      var mr = text.match(/^参考重量：(.+)$/m);
+      var md = text.match(/^两公式差 ([\d.]+)%（(.+)）$/m);
+      var tip = text.match(/^提示：(.+)$/m);
+      if (!m1 || !me || !mb || !md) {
+        var lsOrm = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsOrm[0] || raw) + "</p>" +
+          (lsOrm.length > 1 ? '<p class="result-details">' + esc(lsOrm.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var w = m1[1], r = m1[2], lo = m1[3], hi = m1[4], epley = me[1], brzycki = mb[1], diff = md[1], trust = md[2];
+      var good = trust.indexOf("可信") >= 0;
+      var refs = (mr ? mr[1] : "").split("，").map(function (x) {
+        var t = x.trim().match(/^([\d.]+) kg（(\d+)%）$/);
+        return t ? { kg: t[1], pct: t[2] } : null;
+      }).filter(Boolean);
+      var chips = refs.map(function (x) {
+        return '<span class="ws-orm-chip"><small>' + esc(x.pct) + '%</small><b>' + esc(x.kg) + " kg</b></span>";
+      }).join("");
+      var label = "举重 " + w + " kg × " + r + " 次，1RM " + lo + "~" + hi + " kg，Epley " + epley + "，Brzycki " + brzycki + "，差值 " + diff + "%";
+      return '<div class="ws-orm" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-orm-head"><span>1RM · 双公式估算</span><em class="' + (good ? "is-good" : "is-warn") + '">' + esc(trust) + "</em></div>" +
+        '<p class="ws-orm-hero"><b>' + esc(lo) + '–' + esc(hi) + '</b><span>kg 1RM 区间</span><small>举重 ' + esc(w) + " kg × " + esc(r) + " 次</small></p>" +
+        '<div class="ws-orm-facts"><span><small>举重</small><b>' + esc(w) + ' kg</b></span>' +
+        '<span><small>次数</small><b>' + esc(r) + ' 次</b></span>' +
+        '<span><small>Epley</small><b>' + esc(epley) + ' kg</b></span>' +
+        '<span><small>Brzycki</small><b>' + esc(brzycki) + " kg</b></span></div>" +
+        (chips ? '<div class="ws-orm-refs">' + chips + "</div>" : "") +
+        '<p class="ws-orm-diff">两公式差 <b>' + esc(diff) + "%</b>（" + esc(trust) + "）</p>" +
+        '<p class="ws-orm-note">' + esc(tip ? tip[1] : "公式对 1~10 次较准，>12 次误差增大") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2867,6 +2901,7 @@
           : ws.layout === "hrzone-ladder" ? renderHrzoneLadder(raw)
           : ws.layout === "ideal-weight-band" ? renderIdealBand(raw)
           : ws.layout === "macro-stack" ? renderMacroStack(raw)
+          : ws.layout === "orm-range" ? renderOrmRange(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
