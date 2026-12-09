@@ -289,7 +289,7 @@ def build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html, schema_
     </div>
   </div>
 </section>""".strip("\n")
-        elif ws.get("layout") in ("inline-strip", "decision-card", "channel-bars", "tone-band", "gradient-fill", "shadow-preview", "mix-fuse", "harmony-strip", "gray-pair", "slider-hex", "short-pair", "kelvin-hero", "var-band", "hsl-gauge", "lighten-pair", "alpha-stage", "darken-scale", "rgb-triple", "bits-inline", "bitrev-mirror", "field-window", "bit-flip-pair"):
+        elif ws.get("layout") in ("inline-strip", "decision-card", "channel-bars", "tone-band", "gradient-fill", "shadow-preview", "mix-fuse", "harmony-strip", "gray-pair", "slider-hex", "short-pair", "kelvin-hero", "var-band", "hsl-gauge", "lighten-pair", "alpha-stage", "darken-scale", "rgb-triple", "bits-inline", "bitrev-mirror", "field-window", "bit-flip-pair", "extract-chip"):
             work = f"""
 <section class="panel tool-workspace" data-form="{esc(form_marker)}"{shape_attr}{ws_attr}{rel_attr}>
   <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">{esc(hint)}</p></div><span id="resultState" class="panel-tag">等待输入</span></div>

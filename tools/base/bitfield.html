@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="bitfield">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入数值、起始位与位宽（1~32），点击「提取」查看位字段提取结果。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="bitfield" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入数值、起始位与位宽（1~32），下方即时给出提取字段与源位条。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入数值、起始位与位宽后点击「提取」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入数值与范围，查看提取字段</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/base/conv.html">任意进制互转</a><a class="chip" href="../../tools/base/all.html">多进制视图</a><a class="chip" href="../../tools/base/bits.html">32 位展开</a><a class="chip" href="../../tools/base/ops.html">位运算</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "bitfield"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "n", "type": "text", "label": "数值（支持 0x/0b）", "default": "0x1234", "placeholder": "例如 0x1234 / 4660 / 0b1001000110100"}, {"id": "shift", "type": "number", "label": "起始位", "default": "4", "min": 0, "step": 1, "placeholder": "例如 4"}, {"id": "width", "type": "number", "label": "位宽（1~32）", "default": "8", "min": 1, "max": 32, "step": 1, "placeholder": "例如 8"}], "compose": "{n} {shift} {width}", "example": "0x1234 4 8", "submitLabel": "提取", "hint": "输入数值、起始位与位宽（1~32），点击「提取」查看位字段提取结果。", "empty": "输入数值、起始位与位宽后点击「提取」", "result": {"primaryIndex": 0}, "presets": [{"label": "提取字节", "values": {"n": "0x1234", "shift": "4", "width": "8"}}, {"label": "低字节", "values": {"n": "255", "shift": "0", "width": "8"}}, {"label": "半字节", "values": {"n": "0xff", "shift": "4", "width": "4"}}, {"label": "单比特", "values": {"n": "1", "shift": "0", "width": "1"}}], "key": "bitfield"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "n", "type": "text", "label": "数值（支持 0x/0b）", "default": "0x1234", "placeholder": "例如 0x1234 / 4660 / 0b1001000110100"}, {"id": "shift", "type": "number", "label": "起始位", "default": "4", "min": 0, "step": 1, "placeholder": "例如 4"}, {"id": "width", "type": "number", "label": "位宽（1~32）", "default": "8", "min": 1, "max": 32, "step": 1, "placeholder": "例如 8"}], "compose": "{n} {shift} {width}", "example": "0x1234 4 8", "submitLabel": "提取", "hint": "输入数值、起始位与位宽（1~32），下方即时给出提取字段与源位条。", "empty": "输入数值与范围，查看提取字段", "result": {"view": "rv05"}, "presets": [{"label": "提取字节", "values": {"n": "0x1234", "shift": "4", "width": "8"}}, {"label": "低字节", "values": {"n": "255", "shift": "0", "width": "8"}}, {"label": "半字节", "values": {"n": "0xff", "shift": "4", "width": "4"}}, {"label": "单比特", "values": {"n": "1", "shift": "0", "width": "1"}}], "workspace": {"model": "W-03", "relation": "R3", "layout": "extract-chip", "result": "rv05", "live": true}, "key": "bitfield"};</script>
 <script src="../../assets/toolsets/base.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

@@ -198,6 +198,54 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderExtractChip(raw) {
+      var text = String(raw);
+      var fm = text.match(/字段值\s*(-?\d+)（0x([0-9a-fA-F]+)）/);
+      var bm = text.match(/二进制\s*([01]+)/);
+      var mm = text.match(/掩码\s*0x([0-9a-fA-F]+)/);
+      if (!fm || !bm) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      function parseToken(s) {
+        var t = String(s == null ? "" : s).trim();
+        if (/^0x[0-9a-f]+$/i.test(t)) return parseInt(t.slice(2), 16);
+        if (/^0b[01]+$/i.test(t)) return parseInt(t.slice(2), 2);
+        if (/^0o[0-7]+$/i.test(t)) return parseInt(t.slice(2), 8);
+        if (/^-?\d+$/.test(t)) return parseInt(t, 10);
+        return NaN;
+      }
+      var bits = bm[1], width = bits.length;
+      var shiftEl = document.getElementById("ff_shift"), nEl = document.getElementById("ff_n");
+      var shift = shiftEl && shiftEl.value !== "" ? Number(shiftEl.value) : null;
+      var srcNum = nEl ? parseToken(nEl.value) : NaN;
+      var srcHtml = "";
+      if (!isNaN(srcNum)) {
+        var srcBits = (srcNum >>> 0).toString(2).padStart(32, "0"), groups = [];
+        for (var g = 0; g < 8; g++) {
+          var cs = "";
+          for (var i = 0; i < 4; i++) {
+            var pos = g * 4 + i, bit = srcBits.charAt(pos), b = 31 - pos;
+            var hit = shift != null && b >= shift && b < shift + width;
+            cs += '<i class="ws-bit' + (bit === "1" ? " on" : "") + (hit ? " hit" : "") + '">' + bit + "</i>";
+          }
+          groups.push('<span class="ws-bits-group">' + cs + "</span>");
+        }
+        srcHtml = '<div class="ws-extract-src"><span class="ws-extract-label">源值</span><div class="ws-bits">' + groups.join("") + "</div></div>";
+      }
+      var out = "";
+      for (var k = 0; k < bits.length; k++) {
+        out += '<i class="ws-bit' + (bits.charAt(k) === "1" ? " on" : "") + '">' + bits.charAt(k) + "</i>";
+      }
+      var posText = shift != null ? "位置 " + shift + "–" + (shift + width - 1) : "位置 —";
+      return '<div class="ws-extract" role="img" aria-label="提取字段 0x' + esc(fm[2]) + '，' + posText + '">' +
+        srcHtml +
+        '<div class="ws-extract-card"><span class="ws-extract-hex">0x' + esc(fm[2]) + '</span><div class="ws-extract-out">' + out + "</div></div>" +
+        "</div>" +
+        '<div class="ws-extract-facts"><span>字段 ' + esc(fm[1]) + "</span><span>位宽 " + width + "</span>" +
+        "<span>" + posText + "</span>" + (mm ? "<span>掩码 0x" + esc(mm[1]) + "</span>" : "") + "</div>";
+    }
     function renderBitFlipPair(raw) {
       var text = String(raw);
       var bm = text.match(/位号\s*(\d+)[｜|]\s*([A-Za-z]+)/);
@@ -791,6 +839,7 @@
           : ws.layout === "bitrev-mirror" ? renderBitrevMirror(raw)
           : ws.layout === "field-window" ? renderFieldWindow(raw)
           : ws.layout === "bit-flip-pair" ? renderBitFlipPair(raw)
+          : ws.layout === "extract-chip" ? renderExtractChip(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
