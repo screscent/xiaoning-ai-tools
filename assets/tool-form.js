@@ -139,6 +139,29 @@
         '<p class="ws-slider-hex">' + esc(hex) + "</p>" +
         '<p class="ws-slider-formula">' + [hsl, rgb].filter(Boolean).map(esc).join(" ｜ ") + "</p>";
     }
+    function renderShortPair(raw) {
+      var text = String(raw);
+      var orig = (text.match(/原输入\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      var expanded = (text.match(/展开\s*(#[0-9a-fA-F]{3,8})/) || text.match(/保持\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      var shortV = (text.match(/简写\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      if (!expanded) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var cells = [];
+      if (orig) { cells.push({ label: "原输入", hex: orig }); cells.push({ label: "展开", hex: expanded }); }
+      else if (shortV) { cells.push({ label: "展开", hex: expanded }); cells.push({ label: "简写", hex: shortV }); }
+      else { cells.push({ label: "保持", hex: expanded }); }
+      var fail = /不可简写/.test(text);
+      var note = (text.match(/说明：\s*([^\n]+)/) || [])[1] || "";
+      return '<div class="ws-short">' + cells.map(function (c) {
+        return '<figure class="ws-short-cell"><span class="ws-short-chip" style="background:' + esc(c.hex) +
+          '"></span><figcaption><span class="ws-short-label">' + esc(c.label) + '</span><code class="ws-short-hex">' + esc(c.hex) + "</code></figcaption></figure>";
+      }).join("") + "</div>" +
+        '<div class="ws-short-status"><span class="ws-short-tag ' + (fail ? "is-fail" : "is-pass") + '">' +
+        (fail ? "不可简写" : "可简写") + "</span>" + (note ? "<span>" + esc(note) + "</span>" : "") + "</div>";
+    }
     function renderGrayPair(raw) {
       var text = String(raw);
       var orig = (text.match(/原色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
@@ -486,6 +509,7 @@
           : ws.layout === "harmony-strip" ? renderHarmony(raw)
           : ws.layout === "gray-pair" ? renderGrayPair(raw)
           : ws.layout === "slider-hex" ? renderSliderHex(raw)
+          : ws.layout === "short-pair" ? renderShortPair(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

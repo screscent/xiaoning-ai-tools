@@ -374,3 +374,14 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-slider-hex{margin:0 0 6px;font:20px/1.3 ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--ink-900);font-variant-numeric:tabular-nums;word-break:break-all}
 .ws-slider-formula{margin:0;font-size:13px;color:var(--ink-500);word-break:break-all}
 @media (max-width:640px){.ws-slider-chip{height:80px}}
+/* v8 工作区：W-03 短格式对照（R2：两种写法双格 + 状态行） */
+.ws-short{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 10px}
+.ws-short-cell{margin:0;display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--line-200);border-radius:12px;background:var(--card);min-width:0}
+.ws-short-chip{display:block;height:72px;border-radius:10px;border:1px solid rgba(0,0,0,.12)}
+.ws-short-cell figcaption{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ws-short-label{font-size:12px;font-weight:600;color:var(--ink-500)}
+.ws-short-hex{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900);font-variant-numeric:tabular-nums;word-break:break-all}
+.ws-short-status{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:var(--ink-500)}
+.ws-short-tag{font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;border:1px solid var(--line-teal-strong);background:var(--teal-050);color:var(--teal-700)}
+.ws-short-tag.is-fail{border-color:var(--line-amber-strong);background:var(--amber-050);color:var(--ink-amber)}
+@media (max-width:640px){.ws-short-chip{height:56px}}
