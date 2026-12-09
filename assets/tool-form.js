@@ -3039,6 +3039,18 @@
       if (facts.length) html += '<p class="ws-formula">' + esc(facts[facts.length - 1]) + "</p>";
       return html;
     }
+    function renderPpiGauge(raw) {
+      var text = String(raw);
+      var dm = text.match(/对角线像素\s*(\d+)\s*px（([\d.]+)\s*英寸）/);
+      var pm = text.match(/PPI ≈ ([\d.]+)（(.+?)）/);
+      var diag = dm ? dm[1] : "—", inch = dm ? dm[2] : "—";
+      var ppi = pm ? pm[1] : "—", grade = pm ? pm[2] : "—";
+      var bw = ppi === "—" ? 0 : Math.max(0, Math.min(100, Math.round(Number(ppi) / 400 * 100)));
+      return '<div class="ws-ppi" role="group" aria-label="PPI ' + esc(ppi) + "，" + esc(grade) + "，对角线 " + esc(diag) + " px @ " + esc(inch) + ' 英寸">' +
+        '<div class="ws-ppi-hero"><small>PPI</small><b>' + esc(ppi) + '</b><i>' + esc(grade) + '</i><span>对角线 ' + esc(diag) + ' px @ ' + esc(inch) + ' 英寸</span></div>' +
+        '<div class="ws-ppi-bar" role="img" aria-label="PPI ' + esc(ppi) + ' / 400"><span>0</span><div class="ws-ppi-track"><i style="width:' + bw + '%"></i></div><span>400</span></div>' +
+        '</div>';
+    }
     function renderScaleArea(raw) {
       var text = String(raw);
       var sm = text.match(/新尺寸\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3499,6 +3511,7 @@
           : ws.layout === "print-sheet" ? renderPrintSheet(raw)
           : ws.layout === "mm-px" ? renderMmPx(raw)
           : ws.layout === "scale-area" ? renderScaleArea(raw)
+          : ws.layout === "ppi-gauge" ? renderPpiGauge(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

@@ -1923,3 +1923,13 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-pct-track{height:12px;border:1px solid var(--line-200);border-radius:999px;background:var(--bg-050);overflow:hidden}
 .ws-pct-track i{display:block;height:100%;border-radius:999px;background:var(--amber-600)}
 .ws-pct-bar>span{font:600 13px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
+.ws-ppi{display:grid;gap:12px}
+.ws-ppi-hero{display:grid;grid-template-columns:auto auto;align-items:center;gap:4px 10px;padding:14px 16px;border:1px solid var(--line-200);border-radius:10px;background:var(--bg-050)}
+.ws-ppi-hero small{grid-column:1 / -1;font-size:12px;line-height:1.3;color:var(--ink-500)}
+.ws-ppi-hero b{font:700 28px/1.15 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
+.ws-ppi-hero i{font-style:normal;font-size:12px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;background:var(--blue-050);color:var(--blue-700);justify-self:start}
+.ws-ppi-hero span{grid-column:1 / -1;font-size:12px;line-height:1.4;color:var(--ink-400)}
+.ws-ppi-bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+.ws-ppi-bar>span{font-size:12px;line-height:1.3;color:var(--ink-400)}
+.ws-ppi-track{height:12px;border:1px solid var(--line-200);border-radius:999px;background:var(--bg-050);overflow:hidden}
+.ws-ppi-track i{display:block;height:100%;border-radius:999px;background:var(--teal-600)}

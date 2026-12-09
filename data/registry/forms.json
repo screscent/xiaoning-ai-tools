@@ -7236,81 +7236,92 @@
    ]
   },
   "ppi": {
-   "toolset": "unit",
+   "toolset": "image",
    "fields": [
     {
      "id": "w",
      "type": "number",
-     "label": "宽像素",
-     "default": "2560",
+     "label": "水平分辨率（px）",
+     "default": "3840",
      "min": 1,
-     "max": 100000,
-     "step": 1,
-     "placeholder": "例如 2560"
+     "max": 20000,
+     "required": true,
+     "placeholder": "1–20000"
     },
     {
      "id": "h",
      "type": "number",
-     "label": "高像素",
-     "default": "1440",
+     "label": "垂直分辨率（px）",
+     "default": "2160",
      "min": 1,
-     "max": 100000,
-     "step": 1,
-     "placeholder": "例如 1440"
+     "max": 20000,
+     "required": true,
+     "placeholder": "1–20000"
     },
     {
-     "id": "d",
+     "id": "inch",
      "type": "number",
-     "label": "对角线英寸",
+     "label": "对角线（英寸）",
      "default": "27",
-     "min": 0.1,
-     "max": 1000,
+     "min": 1,
+     "max": 200,
      "step": 0.1,
-     "placeholder": "例如 27"
+     "required": true,
+     "placeholder": "1–200"
     }
    ],
-   "compose": "{w}, {h}, {d}",
-   "example": "2560, 1440, 27",
+   "compose": "{w},{h},{inch}",
+   "composeMode": "raw",
+   "example": "3840,2160,27",
    "submitLabel": "计算",
-   "hint": "填写宽/高像素与对角线英寸，点击计算屏幕 PPI 与像素间距结果。",
-   "empty": "填写宽/高像素与对角线后点击「计算」",
+   "hint": "输入分辨率与对角英寸，得到 PPI 与分级；样本 4K@27 → 163.18（常规）。",
+   "empty": "输入分辨率与对角英寸，查看 PPI",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05",
+    "primaryMatch": "^对角线",
+    "errorMatch": "^(参数：|参数需)"
    },
    "presets": [
-    {
-     "label": "2560×1440@27",
-     "values": {
-      "w": "2560",
-      "h": "1440",
-      "d": "27"
-     }
-    },
-    {
-     "label": "1920×1080@24",
-     "values": {
-      "w": "1920",
-      "h": "1080",
-      "d": "24"
-     }
-    },
     {
      "label": "4K@27",
      "values": {
       "w": "3840",
       "h": "2160",
-      "d": "27"
+      "inch": "27"
      }
     },
     {
-     "label": "1440×900@14",
+     "label": "2K@27",
      "values": {
-      "w": "1440",
-      "h": "900",
-      "d": "14"
+      "w": "2560",
+      "h": "1440",
+      "inch": "27"
+     }
+    },
+    {
+     "label": "1080p@24",
+     "values": {
+      "w": "1920",
+      "h": "1080",
+      "inch": "24"
+     }
+    },
+    {
+     "label": "2560×1600@13.3",
+     "values": {
+      "w": "2560",
+      "h": "1600",
+      "inch": "13.3"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "ppi-gauge",
+    "result": "rv05",
+    "live": true
+   }
   },
   "aperture": {
    "toolset": "unit",

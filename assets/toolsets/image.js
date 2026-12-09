@@ -71,7 +71,7 @@ function ppiCalc(s){
   const [w,h,inch]=p;
   if(!(w>0&&h>0&&inch>0))return '参数需大于 0';
   const d=Math.sqrt(w*w+h*h),ppi=d/inch;
-  return '对角线像素 '+Math.round(d)+' px\nPPI ≈ '+ppi.toFixed(2)+'（'+(ppi>=300?'高精细':ppi>=200?'精细':ppi>=120?'常规':'偏低')+'）';
+  return '对角线像素 '+Math.round(d)+' px（'+inch+' 英寸）\nPPI ≈ '+ppi.toFixed(2)+'（'+(ppi>=300?'高精细':ppi>=200?'精细':ppi>=120?'常规':'偏低')+'）';
 }
 function bleedCalc(s){
   const p=imNums(s,3);if(!p)return '参数：成品宽 mm, 成品高 mm, 出血 mm';
