@@ -33603,6 +33603,91 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "cropratio": {
+   "toolset": "image",
+   "fields": [
+    {
+     "id": "w",
+     "type": "number",
+     "label": "原图宽（px）",
+     "default": "1920",
+     "min": 1,
+     "max": 20000,
+     "required": true,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "h",
+     "type": "number",
+     "label": "原图高（px）",
+     "default": "1080",
+     "min": 1,
+     "max": 20000,
+     "required": true,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "ratio",
+     "type": "text",
+     "label": "目标比例",
+     "default": "4:3",
+     "required": true,
+     "placeholder": "如 4:3、16:9、1:1"
+    }
+   ],
+   "compose": "{w},{h},{ratio}",
+   "composeMode": "raw",
+   "example": "1920,1080,4:3",
+   "submitLabel": "计算",
+   "hint": "输入原图宽高与目标比例，按比例裁剪并给出裁后尺寸与裁掉宽高；样本 1920×1080 目标 4:3 → 1440×1080。",
+   "empty": "输入原图与目标比例，查看裁剪结果",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^裁后 ",
+    "errorMatch": "^(格式：|比例格式：|参数：)"
+   },
+   "presets": [
+    {
+     "label": "4:3",
+     "values": {
+      "w": "1920",
+      "h": "1080",
+      "ratio": "4:3"
+     }
+    },
+    {
+     "label": "16:9",
+     "values": {
+      "w": "1920",
+      "h": "1080",
+      "ratio": "16:9"
+     }
+    },
+    {
+     "label": "1:1",
+     "values": {
+      "w": "1920",
+      "h": "1080",
+      "ratio": "1:1"
+     }
+    },
+    {
+     "label": "3:4",
+     "values": {
+      "w": "1920",
+      "h": "1080",
+      "ratio": "3:4"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "crop-ratio",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

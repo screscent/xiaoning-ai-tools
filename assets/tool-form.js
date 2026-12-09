@@ -3039,6 +3039,24 @@
       if (facts.length) html += '<p class="ws-formula">' + esc(facts[facts.length - 1]) + "</p>";
       return html;
     }
+    function renderCropRatio(raw) {
+      var text = String(raw);
+      var om = text.match(/原图\s*(\d+)\s*[×x]\s*(\d+)/);
+      var rm = text.match(/目标\s*(\d+:\d+)/);
+      var cm = text.match(/裁后\s*(\d+)\s*[×x]\s*(\d+)/);
+      var dm = text.match(/裁掉\s*(\d+)px 宽\s*\/\s*(\d+)px 高/);
+      var orig = om ? om[1] + " × " + om[2] : "—";
+      var ratio = rm ? rm[1] : "—";
+      var crop = cm ? cm[1] + " × " + cm[2] : "—";
+      var cut = dm ? dm[1] + "px 宽 / " + dm[2] + "px 高" : "—";
+      return '<div class="ws-cropr" role="group" aria-label="裁后 ' + esc(crop) + "，目标比例 " + esc(ratio) + "，裁掉 " + esc(cut) + "，原图 " + esc(orig) + '">' +
+        '<div class="ws-cropr-hero"><small>裁后</small><b>' + esc(crop) + '</b><span>原图 ' + esc(orig) + '</span></div>' +
+        '<div class="ws-cropr-rows">' +
+        '<div class="ws-cropr-row"><span>目标比例</span><b>' + esc(ratio) + '</b></div>' +
+        '<div class="ws-cropr-row"><span>裁后尺寸</span><b>' + esc(crop) + '</b></div>' +
+        '<div class="ws-cropr-row"><span>裁掉</span><b>' + esc(cut) + '</b></div>' +
+        '</div></div>';
+    }
     function renderCropCenter(raw) {
       var text = String(raw);
       var om = text.match(/原图\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3395,6 +3413,7 @@
           : ws.layout === "b64-pair" ? renderB64Pair(raw)
           : ws.layout === "bleed-frame" ? renderBleedFrame(raw)
           : ws.layout === "crop-center" ? renderCropCenter(raw)
+          : ws.layout === "crop-ratio" ? renderCropRatio(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
