@@ -198,6 +198,22 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderCrcBadge(raw) {
+      var text = String(raw);
+      var m = text.match(/CRC-8\s*0x([0-9a-fA-F]+)（(\d+)）/);
+      var bm = text.match(/字节数\s*(\d+)/);
+      if (!m) {
+        var ls4 = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls4[0] || raw) + "</p>" +
+          (ls4.length > 1 ? '<p class="result-details">' + esc(ls4.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var hex = m[1].toUpperCase();
+      return '<div class="ws-crc" role="img" aria-label="CRC-8 校验值 0x' + esc(hex) + '，' + esc(m[2]) + '">' +
+        '<span class="ws-crc-badge"><b>0x' + esc(hex) + '</b><small>' + esc(m[2]) + '</small></span>' +
+        '<span class="ws-crc-label">CRC-8 校验值</span></div>' +
+        '<div class="ws-crc-facts"><span>字节数 ' + (bm ? esc(bm[1]) : "0") + "</span>" +
+        "<span>多项式 0x07</span><span>MSB-first</span></div>";
+    }
     function renderCpTiles(raw) {
       var text = String(raw);
       var cm = text.match(/字符数:\s*(\d+)/);
@@ -995,6 +1011,7 @@
           : ws.layout === "radix-cards" ? renderRadixCards(raw)
           : ws.layout === "conv-pipe" ? renderConvPipe(raw)
           : ws.layout === "cp-tiles" ? renderCpTiles(raw)
+          : ws.layout === "crc-badge" ? renderCrcBadge(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

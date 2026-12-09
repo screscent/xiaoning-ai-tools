@@ -13656,6 +13656,61 @@
     }
    ]
   },
+  "base::crc8": {
+   "toolset": "base",
+   "fields": [
+    {
+     "id": "text",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "文本（按 UTF-8 字节计算）",
+     "default": "123456789",
+     "placeholder": "输入要计算 CRC-8 的文本"
+    }
+   ],
+   "compose": "{text}",
+   "example": "123456789",
+   "submitLabel": "计算",
+   "hint": "输入文本，下方即时给出 CRC-8（poly 0x07）校验值与 UTF-8 字节数。",
+   "empty": "输入文本，计算 CRC-8",
+   "result": {
+    "view": "rv05"
+   },
+   "presets": [
+    {
+     "label": "标准校验串",
+     "values": {
+      "text": "123456789"
+     }
+    },
+    {
+     "label": "A",
+     "values": {
+      "text": "A"
+     }
+    },
+    {
+     "label": "中文",
+     "values": {
+      "text": "中"
+     }
+    },
+    {
+     "label": "空文本",
+     "values": {
+      "text": ""
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "crc-badge",
+    "result": "rv05",
+    "live": true
+   }
+  },
   "crc8": {
    "toolset": "hash",
    "fields": [
