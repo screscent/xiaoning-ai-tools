@@ -16365,12 +16365,13 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "粘贴文本，点击「计算」查看 MurmurHash3 x86_32 哈希值。",
-   "empty": "输入文本后点击「计算」",
+   "hint": "输入文本，下方即时显示 MurmurHash3 x86_32 哈希值与十进制；32 位、seed 0、非加密散列，标准样本 123456789 → b4fef382。",
+   "empty": "输入文本，查看 MurmurHash3 x86_32 哈希值",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -16397,7 +16398,14 @@
       "value": "小凝"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "murmur3-mix",
+    "result": "rv05",
+    "live": true
+   }
   },
   "xxhash32": {
    "toolset": "hash",

@@ -369,6 +369,30 @@
         '<span><small>算法</small><b>h×31+c</b></span></div>' +
         '<p class="ws-java-note">Java String.hashCode 按 UTF-16 码元逐位 h×31+c，结果为有符号 32 位，可能为负；空文本为 0。中文通常占 1 个码元、emoji 占 2 个码元。空格与换行按原文计入。</p></div>';
     }
+    function renderMurmur3Mix(raw) {
+      var text = String(raw);
+      var m = text.match(/^MurmurHash3 x86_32\s*([0-9a-fA-F]{8})\s*\n十进制\s*(\d+)/);
+      if (!m) {
+        var lsMu = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsMu[0] || raw) + "</p>" +
+          (lsMu.length > 1 ? '<p class="result-details">' + esc(lsMu.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var hex = m[1].toLowerCase(), decimal = m[2];
+      var inputEl = document.getElementById("ff_value");
+      var inputText = inputEl ? String(inputEl.value) : "";
+      var bytes = Array.from(new TextEncoder().encode(inputText)).length;
+      var standard = inputText === "123456789";
+      var label = "MurmurHash3 x86_32 " + hex + "，十进制 " + decimal + "，输入 " + bytes +
+        " 字节，32 位散列，种子 0，非加密哈希";
+      return '<div class="ws-murmur" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-murmur-head"><span>MurmurHash3 · x86_32</span>' + (standard ? "<em>标准样本 check</em>" : "<em>UTF-8 原文</em>") + "</div>" +
+        '<p class="ws-murmur-main"><code>' + hex + "</code><span>十进制 <b>" + esc(decimal) + "</b></span></p>" +
+        '<div class="ws-murmur-facts"><span><small>UTF-8 字节</small><b>' + bytes + "</b></span>" +
+        '<span><small>位宽</small><b>32</b></span>' +
+        '<span><small>种子 seed</small><b>0</b></span>' +
+        '<span><small>混洗</small><b>每 4 字节</b></span></div>' +
+        '<p class="ws-murmur-note">MurmurHash3 x86_32 以 seed 0 起步，按 4 字节块乘常数、旋转、异或后再做尾部混洗与 fmix；它不是加密哈希，适合分桶与快速比对。空格与换行按原文计入，空文本结果为 0。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -1931,6 +1955,7 @@
           : ws.layout === "sdbm-badge" ? renderSdbmBadge(raw)
           : ws.layout === "fnv-dual" ? renderFnvDual(raw)
           : ws.layout === "javahash-sign" ? renderJavahashSign(raw)
+          : ws.layout === "murmur3-mix" ? renderMurmur3Mix(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
