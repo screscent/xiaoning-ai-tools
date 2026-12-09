@@ -248,7 +248,27 @@ def build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html, schema_
         ws_attr = f' data-workspace="{esc(model)}"' if model else ""
         rel_attr = f' data-relation="{esc(relation)}"' if relation else ""
         card_rv = f' data-result-view="{esc(result_view)}"' if result_view else ""
-        if ws.get("layout") in ("inline-strip", "decision-card"):
+        if ws.get("layout") == "stack-separated":
+            work = f"""
+<section class="tool-workspace ws-separated" data-form="{esc(form_marker)}"{shape_attr}{ws_attr}{rel_attr}>
+  <section class="panel tool-form-panel">
+    <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">{esc(hint)}</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+    <div id="toolFormFields" class="form-grid"></div>
+    <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+    <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+    <div class="actions form-actions">
+      <button id="formRun" class="primary" type="button">{esc(submit)}</button>
+      <button id="formReset" class="ghost" type="button">重置</button>
+      <button id="formCopy" class="ghost" type="button">复制结果</button>
+      <span id="formMsg" class="msg" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="panel result-panel"{rv_attr}>
+    <div class="panel-head"><h2>亮度结果</h2><span class="panel-tag">阈值 0.179</span></div>
+    <div id="resultCard" class="result-card is-empty"{card_rv} aria-live="polite"><p class="result-empty">{esc(empty)}</p></div>
+  </section>
+</section>""".strip("\n")
+        elif ws.get("layout") in ("inline-strip", "decision-card"):
             work = f"""
 <section class="panel tool-workspace" data-form="{esc(form_marker)}"{shape_attr}{ws_attr}{rel_attr}>
   <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">{esc(hint)}</p></div><span id="resultState" class="panel-tag">等待输入</span></div>

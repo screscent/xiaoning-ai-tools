@@ -125,6 +125,34 @@
       clearTimeout(liveTimer);
       liveTimer = setTimeout(function () { if (liveComplete()) submit(true); }, 240);
     }
+    function renderRuler(raw) {
+      var text = String(raw);
+      var lumM = text.match(/相对亮度\s*([\d.]+)/);
+      if (!lumM) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var v = Number(lumM[1]);
+      var pct = (text.match(/百分比\s*([\d.]+)%/) || [])[1];
+      var tip = (text.match(/建议文字\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      var hex = (text.match(/色值\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      var p = Math.max(0, Math.min(100, v * 100)).toFixed(1);
+      var html = '<p class="rv-primary">相对亮度 <b>' + esc(lumM[1]) + "</b></p>" +
+        '<div class="rv-scale" role="meter" aria-valuenow="' + v + '" aria-valuemin="0" aria-valuemax="1" aria-label="相对亮度">' +
+        '<span class="rv-scale-fill" style="width:' + p + '%"></span>' +
+        '<span class="rv-scale-mark" style="left:17.9%"></span>' +
+        '<span class="rv-scale-dot" style="left:' + p + '%"></span></div>' +
+        '<p class="rv-scale-note">阈值 0.179 ｜ 当前在阈值' + (v > 0.179 ? "右侧（建议深色文字）" : "左侧（建议浅色文字）") + "</p>";
+      if (hex || pct || tip) {
+        html += '<dl class="rv-facts">' +
+          (hex ? "<div><dt>色值</dt><dd>" + esc(hex) + "</dd></div>" : "") +
+          (pct ? "<div><dt>百分比</dt><dd>" + esc(pct) + "%</dd></div>" : "") +
+          (tip ? "<div><dt>建议文字</dt><dd>" + esc(tip) + ' <span class="rv-chip" style="background:' + esc(tip) + '"></span></dd></div>' : "") +
+          "</dl>";
+      }
+      return html;
+    }
     function renderDecision(raw) {
       var text = String(raw);
       var bg = (text.match(/背景\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
@@ -265,7 +293,9 @@
       card.className = "result-card is-success";
       var view = (cfg.result && cfg.result.view) || cfg.resultView || "";
       if (view) card.dataset.resultView = view;
-      if (view === "rv10" || view === "RV-10") {
+      if (view === "rv01" || view === "RV-01") {
+        card.innerHTML = renderRuler(raw);
+      } else if (view === "rv10" || view === "RV-10") {
         card.innerHTML = renderDecision(raw);
       } else if (view === "rv05" || view === "RV-05") {
         card.innerHTML = ws.layout === "inline-strip" ? renderStrip(raw) : renderCompare(raw);
@@ -507,7 +537,7 @@
       syncAll();
       var raw = $("in"); if (raw) { raw.dataset.userEdited = ""; }
       updatePreview();
-      if (ws.live) submit(true); else setEmpty();
+      if (ws.live || ws.initialRun) submit(true); else setEmpty();
       if (msg) msg.textContent = "已重置";
     });
     if (copy) copy.addEventListener("click", function () {
@@ -522,7 +552,9 @@
     if (raw) raw.addEventListener("input", function () { raw.dataset.userEdited = "1"; });
 
     updatePreview();
-    if (ws.live && liveComplete()) submit(true); else setEmpty();
+    if (ws.live && liveComplete()) submit(true);
+    else if (ws.initialRun) submit(true);
+    else setEmpty();
   }
 
   window.XN_TOOL_FORM = { init: init };

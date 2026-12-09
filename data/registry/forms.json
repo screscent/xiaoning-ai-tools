@@ -29835,8 +29835,8 @@
    "compose": "{format}\n{color}",
    "example": "detail\n#ffffff",
    "submitLabel": "计算",
-   "hint": "输入颜色，一次给出相对亮度、百分比与建议文字色；亮度 >0.179 建议深色文字。",
-   "empty": "输入颜色，再点击「计算」查看相对亮度",
+   "hint": "输入颜色，一次给出相对亮度、百分比与建议文字色；0.179 是建议分界，刻度上会标出位置。",
+   "empty": "输入颜色，点击「计算」查看相对亮度",
    "presets": [
     {
      "label": "纯白",
@@ -29867,7 +29867,16 @@
      }
     }
    ],
-   "viz": "swatches"
+   "workspace": {
+    "model": "W-01",
+    "relation": "R1",
+    "layout": "stack-separated",
+    "result": "rv01",
+    "initialRun": true
+   },
+   "result": {
+    "view": "rv01"
+   }
   },
   "color::palette": {
    "toolset": "color",
