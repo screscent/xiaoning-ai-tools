@@ -393,6 +393,30 @@
         '<span><small>混洗</small><b>每 4 字节</b></span></div>' +
         '<p class="ws-murmur-note">MurmurHash3 x86_32 以 seed 0 起步，按 4 字节块乘常数、旋转、异或后再做尾部混洗与 fmix；它不是加密哈希，适合分桶与快速比对。空格与换行按原文计入，空文本结果为 0。</p></div>';
     }
+    function renderXxhash32Block(raw) {
+      var text = String(raw);
+      var m = text.match(/^xxHash32\s*([0-9a-fA-F]{8})\s*\n十进制\s*(\d+)/);
+      if (!m) {
+        var lsXx = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsXx[0] || raw) + "</p>" +
+          (lsXx.length > 1 ? '<p class="result-details">' + esc(lsXx.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var hex = m[1].toLowerCase(), decimal = m[2];
+      var inputEl = document.getElementById("ff_value");
+      var inputText = inputEl ? String(inputEl.value) : "";
+      var bytes = Array.from(new TextEncoder().encode(inputText)).length;
+      var standard = inputText === "123456789";
+      var label = "xxHash32 " + hex + "，十进制 " + decimal + "，输入 " + bytes +
+        " 字节，32 位散列，种子 0，16 字节分块，非加密哈希";
+      return '<div class="ws-xxhash" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-xxhash-head"><span>xxHash32 · 16 字节分块</span>' + (standard ? "<em>标准样本 check</em>" : "<em>UTF-8 原文</em>") + "</div>" +
+        '<p class="ws-xxhash-main"><code>' + hex + "</code><span>十进制 <b>" + esc(decimal) + "</b></span></p>" +
+        '<div class="ws-xxhash-facts"><span><small>UTF-8 字节</small><b>' + bytes + "</b></span>" +
+        '<span><small>位宽</small><b>32</b></span>' +
+        '<span><small>种子 seed</small><b>0</b></span>' +
+        '<span><small>分块</small><b>16 字节</b></span></div>' +
+        '<p class="ws-xxhash-note">xxHash32 以 seed 0 起步；长度 ≥16 时用 v1–v4 四通道累加，尾部按 4 字节/单字节处理，最后 avalanche。它不是加密哈希；空格与换行按原文计入，空文本经 avalanche 后为 02cc5d05。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -1956,6 +1980,7 @@
           : ws.layout === "fnv-dual" ? renderFnvDual(raw)
           : ws.layout === "javahash-sign" ? renderJavahashSign(raw)
           : ws.layout === "murmur3-mix" ? renderMurmur3Mix(raw)
+          : ws.layout === "xxhash32-block" ? renderXxhash32Block(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
