@@ -29700,6 +29700,22 @@
   "color::contrast": {
    "toolset": "color",
    "composeMode": "raw",
+   "workspace": {
+    "model": "W-11",
+    "relation": "R4",
+    "layout": "compare-2col",
+    "result": "rv05",
+    "live": true,
+    "liveWhen": "^#?[0-9a-fA-F]{3,6}$",
+    "meter": {
+     "max": 21,
+     "pattern": "对比度\\s*([\\d.]+)",
+     "label": "对比度"
+    }
+   },
+   "result": {
+    "view": "rv05"
+   },
    "fields": [
     {
      "id": "format",
@@ -29743,7 +29759,7 @@
    "compose": "{format}\n{fg},{bg}",
    "example": "detail\n#000000,#ffffff",
    "submitLabel": "检测",
-   "hint": "填文字色与背景色，一次给出对比度、WCAG 等级与双色卡；AA ≥4.5，AAA ≥7。",
+   "hint": "选两组颜色，左侧常驻对照：对比度、AA（≥4.5）/ AAA（≥7）与双色卡同步更新。",
    "empty": "输入文字色与背景色，再点击「检测」查看对比度",
    "presets": [
     {
@@ -29778,8 +29794,7 @@
       "bg": ""
      }
     }
-   ],
-   "viz": "swatches"
+   ]
   },
   "color::luminance": {
    "toolset": "color",

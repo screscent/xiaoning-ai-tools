@@ -27,6 +27,9 @@
 
   function init(cfg) {
     if (!cfg || !cfg.fields || !cfg.fields.length) return;
+    var ws = cfg.workspace || {};
+    var wsLiveWhen = ws.liveWhen ? new RegExp(ws.liveWhen) : null;
+    var liveTimer = null;
     var root = $("toolFormFields");
     var run = $("formRun"), reset = $("formReset"), copy = $("formCopy");
     var msg = $("formMsg"), card = $("resultCard"), state = $("resultState"), preview = $("composePreview");
@@ -105,6 +108,68 @@
       var raw = $("in");
       if (raw && !raw.dataset.userEdited) raw.value = v;
     }
+    function liveComplete() {
+      var ok = true;
+      cfg.fields.forEach(function (f) {
+        if (f.type !== "text" || f.multiline) return;
+        var el = inputs[f.id];
+        if (!el) return;
+        var v = String(el.value || "").trim();
+        if (!v) { ok = false; return; }
+        if (wsLiveWhen && !wsLiveWhen.test(v)) ok = false;
+      });
+      return ok;
+    }
+    function scheduleLive() {
+      if (!ws.live) return;
+      clearTimeout(liveTimer);
+      liveTimer = setTimeout(function () { if (liveComplete()) submit(true); }, 240);
+    }
+    function renderCompare(raw) {
+      var text = String(raw);
+      var colors = swatchesFrom(text);
+      var lines = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+      var pair = text.match(/文字\s*(#[0-9a-fA-F]{3,8})[^\n]*背景\s*(#[0-9a-fA-F]{3,8})/);
+      var fg = pair ? pair[1] : (colors[0] || "");
+      var bg = pair ? pair[2] : (colors[1] || "");
+      var facts = lines.filter(function (l) { return !/#[0-9a-fA-F]{3,8}/.test(l); });
+      var html = '<div class="ws-compare">';
+      if (fg && bg) {
+        html += '<div class="ws-sample" style="background:' + esc(bg) + ';color:' + esc(fg) +
+          '" aria-label="文字 ' + esc(fg) + ' 在背景 ' + esc(bg) + ' 上的示例"><span>示例文字 Aa 123</span></div>' +
+          '<div class="ws-tiles">' +
+          '<figure class="ws-tile"><span class="ws-chip" style="background:' + esc(fg) + '"></span><figcaption>文字 ' + esc(fg) + '</figcaption></figure>' +
+          '<figure class="ws-tile"><span class="ws-chip" style="background:' + esc(bg) + '"></span><figcaption>背景 ' + esc(bg) + '</figcaption></figure>' +
+          '</div>';
+      }
+      if (facts.length) {
+        html += '<div class="ws-facts"><p class="ws-ratio">' + esc(facts[0]) + '</p>';
+        if (facts[1]) {
+          html += '<div class="ws-verdict">' + facts[1].split(/[·|｜]/).map(function (t) {
+            t = t.trim();
+            if (!t) return "";
+            var fail = /未通过/.test(t);
+            return '<span class="ws-tag ' + (fail ? "is-fail" : "is-pass") + '">' + esc(t) + '</span>';
+          }).join("") + '</div>';
+        }
+        html += '</div>';
+      }
+      var meter = ws.meter;
+      if (meter && meter.pattern) {
+        var mm = text.match(new RegExp(meter.pattern));
+        if (mm) {
+          var val = Number(mm[1]);
+          var max = Number(meter.max) || 21;
+          var pct = Math.max(0, Math.min(100, (val / max) * 100));
+          html += '<div class="cf-meter-box is-on"><div class="cf-meter" role="meter" aria-valuenow="' + val +
+            '" aria-valuemin="0" aria-valuemax="' + max + '" aria-label="' + esc(meter.label || "比例") +
+            '"><span class="cf-meter-fill" style="width:' + pct.toFixed(1) + '%"></span></div><span class="cf-meter-label">' +
+            esc((meter.label || "") + " " + val.toFixed(2) + " / " + max) + '</span></div>';
+        }
+      }
+      html += '</div>';
+      return html;
+    }
     function setEmpty() {
       card.className = "result-card is-empty";
       card.innerHTML = '<p class="result-empty">' + esc(cfg.empty || "输入参数后点击运行") + "</p>";
@@ -149,7 +214,9 @@
       card.className = "result-card is-success";
       var view = (cfg.result && cfg.result.view) || cfg.resultView || "";
       if (view) card.dataset.resultView = view;
-      if (view === "rv07" || view === "RV-07") {
+      if (view === "rv05" || view === "RV-05") {
+        card.innerHTML = renderCompare(raw);
+      } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
       } else if (view === "rv02" || view === "RV-02") {
         var rows = raw.split(/\r?\n/).map(function (line) {
@@ -174,7 +241,7 @@
       if (state) state.textContent = "已完成";
       var out = $("out"); if (out) out.textContent = raw;
     }
-    function submit() {
+    function submit(silent) {
       var key = cfg.key;
       var fn = gen[key];
       if (typeof fn !== "function") { setError("工具实现未加载：" + key); return; }
@@ -204,7 +271,7 @@
       var raw = $("in"); if (raw) { raw.value = input; raw.dataset.userEdited = ""; }
       if (msg) msg.textContent = "";
       run.disabled = true;
-      setLoading();
+      if (!silent) setLoading();
       Promise.resolve().then(function () { return fn(input); }).then(function (v) {
         var text = String(v == null ? "" : v);
         if (isBad(text)) setError(text); else setResult(text);
@@ -304,6 +371,7 @@
             hidden.value = o.value;
             syncSeg();
             updatePreview();
+            if (ws.live) scheduleLive();
           });
           box.appendChild(b);
         });
@@ -362,13 +430,22 @@
           });
           syncAll();
           updatePreview();
-          submit();
+          submit(false);
         });
         presets.appendChild(b);
       });
     }
 
-    run.addEventListener("click", submit);
+    if (ws.live) {
+      Object.keys(inputs).forEach(function (k) {
+        var el = inputs[k];
+        if (!el || !el.addEventListener) return;
+        el.addEventListener("input", scheduleLive);
+        el.addEventListener("change", scheduleLive);
+      });
+    }
+
+    run.addEventListener("click", function () { submit(false); });
     if (reset) reset.addEventListener("click", function () {
       cfg.fields.forEach(function (f) {
         if (!inputs[f.id]) return;
@@ -377,7 +454,7 @@
       syncAll();
       var raw = $("in"); if (raw) { raw.dataset.userEdited = ""; }
       updatePreview();
-      setEmpty();
+      if (ws.live) submit(true); else setEmpty();
       if (msg) msg.textContent = "已重置";
     });
     if (copy) copy.addEventListener("click", function () {
@@ -392,7 +469,7 @@
     if (raw) raw.addEventListener("input", function () { raw.dataset.userEdited = "1"; });
 
     updatePreview();
-    setEmpty();
+    if (ws.live && liveComplete()) submit(true); else setEmpty();
   }
 
   window.XN_TOOL_FORM = { init: init };

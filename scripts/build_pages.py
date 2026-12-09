@@ -241,7 +241,34 @@ def build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html, schema_
   <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">{esc(empty)}</p></div>
 </section>""".strip("\n")
-    if layout == "split":
+    ws = form.get("workspace") or {}
+    if ws:
+        model = ws.get("model") or ""
+        relation = ws.get("relation") or ""
+        ws_attr = f' data-workspace="{esc(model)}"' if model else ""
+        rel_attr = f' data-relation="{esc(relation)}"' if relation else ""
+        card_rv = f' data-result-view="{esc(result_view)}"' if result_view else ""
+        work = f"""
+<section class="panel tool-workspace" data-form="{esc(form_marker)}"{shape_attr}{ws_attr}{rel_attr}>
+  <div class="ws-grid">
+    <div class="ws-preview">
+      <div id="resultCard" class="result-card is-empty"{card_rv} aria-live="polite"><p class="result-empty">{esc(empty)}</p></div>
+    </div>
+    <div class="ws-controls">
+      <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">{esc(hint)}</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+      <div id="toolFormFields" class="form-grid"></div>
+      <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+      <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+      <div class="actions form-actions">
+        <button id="formRun" class="primary" type="button">{esc(submit)}</button>
+        <button id="formReset" class="ghost" type="button">重置</button>
+        <button id="formCopy" class="ghost" type="button">复制结果</button>
+        <span id="formMsg" class="msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</section>""".strip("\n")
+    elif layout == "split":
         work = f'<div class="tool-work tool-work-split">\n{form_panel}\n{result_panel}\n</div>'
     else:
         work = form_panel + "\n" + result_panel

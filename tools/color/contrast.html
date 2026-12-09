@@ -17,21 +17,24 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="color::contrast">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填文字色与背景色，一次给出对比度、WCAG 等级与双色卡；AA ≥4.5，AAA ≥7。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">检测</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
+<section class="panel tool-workspace" data-form="color::contrast" data-workspace="W-11" data-relation="R4">
+  <div class="ws-grid">
+    <div class="ws-preview">
+      <div id="resultCard" class="result-card is-empty" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入文字色与背景色，再点击「检测」查看对比度</p></div>
+    </div>
+    <div class="ws-controls">
+      <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选两组颜色，左侧常驻对照：对比度、AA（≥4.5）/ AAA（≥7）与双色卡同步更新。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+      <div id="toolFormFields" class="form-grid"></div>
+      <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+      <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+      <div class="actions form-actions">
+        <button id="formRun" class="primary" type="button">检测</button>
+        <button id="formReset" class="ghost" type="button">重置</button>
+        <button id="formCopy" class="ghost" type="button">复制结果</button>
+        <span id="formMsg" class="msg" aria-live="polite"></span>
+      </div>
+    </div>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入文字色与背景色，再点击「检测」查看对比度</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/color/hex2rgb.html">HEX 转 RGB</a><a class="chip" href="../../tools/color/rgb2hex.html">RGB 转 HEX</a><a class="chip" href="../../tools/color/hex2hsl.html">HEX 转 HSL</a><a class="chip" href="../../tools/color/hsl2hex.html">HSL 转 HEX</a></div></section>
 <details class="advanced-input">
@@ -43,7 +46,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "contrast"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出格式", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "ratio", "label": "数值"}, {"value": "level", "label": "等级"}, {"value": "json", "label": "JSON"}]}, {"id": "fg", "type": "text", "label": "文字色", "default": "#000000", "placeholder": "#RRGGBB 或 #RGB"}, {"id": "bg", "type": "text", "label": "背景色", "default": "#ffffff", "placeholder": "#RRGGBB 或 #RGB"}], "compose": "{format}\n{fg},{bg}", "example": "detail\n#000000,#ffffff", "submitLabel": "检测", "hint": "填文字色与背景色，一次给出对比度、WCAG 等级与双色卡；AA ≥4.5，AAA ≥7。", "empty": "输入文字色与背景色，再点击「检测」查看对比度", "presets": [{"label": "黑白", "values": {"format": "detail", "fg": "#000000", "bg": "#ffffff"}}, {"label": "深蓝白", "values": {"format": "detail", "fg": "#165dff", "bg": "#ffffff"}}, {"label": "纯灰", "values": {"format": "detail", "fg": "#777777", "bg": "#ffffff"}}, {"label": "空内容", "values": {"format": "detail", "fg": "", "bg": ""}}], "viz": "swatches", "key": "contrast"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "workspace": {"model": "W-11", "relation": "R4", "layout": "compare-2col", "result": "rv05", "live": true, "liveWhen": "^#?[0-9a-fA-F]{3,6}$", "meter": {"max": 21, "pattern": "对比度\\s*([\\d.]+)", "label": "对比度"}}, "result": {"view": "rv05"}, "fields": [{"id": "format", "type": "segment", "label": "输出格式", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "ratio", "label": "数值"}, {"value": "level", "label": "等级"}, {"value": "json", "label": "JSON"}]}, {"id": "fg", "type": "text", "label": "文字色", "default": "#000000", "placeholder": "#RRGGBB 或 #RGB"}, {"id": "bg", "type": "text", "label": "背景色", "default": "#ffffff", "placeholder": "#RRGGBB 或 #RGB"}], "compose": "{format}\n{fg},{bg}", "example": "detail\n#000000,#ffffff", "submitLabel": "检测", "hint": "选两组颜色，左侧常驻对照：对比度、AA（≥4.5）/ AAA（≥7）与双色卡同步更新。", "empty": "输入文字色与背景色，再点击「检测」查看对比度", "presets": [{"label": "黑白", "values": {"format": "detail", "fg": "#000000", "bg": "#ffffff"}}, {"label": "深蓝白", "values": {"format": "detail", "fg": "#165dff", "bg": "#ffffff"}}, {"label": "纯灰", "values": {"format": "detail", "fg": "#777777", "bg": "#ffffff"}}, {"label": "空内容", "values": {"format": "detail", "fg": "", "bg": ""}}], "key": "contrast"};</script>
 <script src="../../assets/toolsets/color.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
