@@ -3039,6 +3039,16 @@
       if (facts.length) html += '<p class="ws-formula">' + esc(facts[facts.length - 1]) + "</p>";
       return html;
     }
+    function renderPxMm(raw) {
+      var text = String(raw);
+      var m = text.match(/(\d+)px\s*@\s*(\d+)dpi\s*=\s*([\d.]+)\s*mm（([\d.]+)\s*cm）/);
+      var px = m ? m[1] : "—", dpi = m ? m[2] : "—", mm = m ? m[3] : "—", cm = m ? m[4] : "—";
+      var sub = m ? px + " px @ " + dpi + " dpi" : "—";
+      return '<div class="ws-pxmm" role="group" aria-label="' + esc(sub + " = " + mm + " mm，" + cm + " cm") + '">' +
+        '<div class="ws-pxmm-hero"><small>毫米</small><b>' + esc(mm + " mm") + '</b><span>' + esc(sub) + '</span></div>' +
+        '<div class="ws-pxmm-facts"><span><small>厘米</small><b>' + esc(cm + " cm") + '</b></span><span><small>DPI</small><b>' + esc(dpi) + '</b></span></div>' +
+        '</div>';
+    }
     function renderPpiGauge(raw) {
       var text = String(raw);
       var dm = text.match(/对角线像素\s*(\d+)\s*px（([\d.]+)\s*英寸）/);
@@ -3512,6 +3522,7 @@
           : ws.layout === "mm-px" ? renderMmPx(raw)
           : ws.layout === "scale-area" ? renderScaleArea(raw)
           : ws.layout === "ppi-gauge" ? renderPpiGauge(raw)
+          : ws.layout === "px-mm" ? renderPxMm(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

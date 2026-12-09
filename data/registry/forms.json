@@ -34215,6 +34215,78 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "px2mm": {
+   "toolset": "image",
+   "fields": [
+    {
+     "id": "px",
+     "type": "number",
+     "label": "像素（px）",
+     "default": "1000",
+     "min": 1,
+     "max": 100000,
+     "required": true,
+     "placeholder": "1–100000"
+    },
+    {
+     "id": "dpi",
+     "type": "number",
+     "label": "DPI",
+     "default": "300",
+     "min": 1,
+     "max": 2400,
+     "required": true,
+     "placeholder": "1–2400"
+    }
+   ],
+   "compose": "{px},{dpi}",
+   "composeMode": "raw",
+   "example": "1000,300",
+   "submitLabel": "计算",
+   "hint": "输入像素与 DPI，换算毫米与厘米（px ÷ DPI × 25.4）；样本 1000px@300 → 84.67 mm。",
+   "empty": "输入像素与 DPI，查看物理尺寸",
+   "result": {
+    "view": "rv05",
+    "errorMatch": "^(格式：|\\(DPI)"
+   },
+   "presets": [
+    {
+     "label": "1000@300",
+     "values": {
+      "px": "1000",
+      "dpi": "300"
+     }
+    },
+    {
+     "label": "3000@300",
+     "values": {
+      "px": "3000",
+      "dpi": "300"
+     }
+    },
+    {
+     "label": "1920@72",
+     "values": {
+      "px": "1920",
+      "dpi": "72"
+     }
+    },
+    {
+     "label": "2480@300",
+     "values": {
+      "px": "2480",
+      "dpi": "300"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "px-mm",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }
