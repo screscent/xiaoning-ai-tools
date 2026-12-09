@@ -205,6 +205,8 @@ IMG_WORKSPACES = {
              "hint": "选择图片后运行，查看尺寸、宽高比、原图体积、JPEG 0.8 估算与总像素。"},
     "jpeg": {"model": "W-05", "relation": "R4", "layout": "image-jpeg", "result": "rv09",
              "hint": "选择图片并设定质量（1–100）后运行，预览压缩结果、估算体积并下载 JPEG。"},
+    "png": {"model": "W-05", "relation": "R4", "layout": "image-png", "result": "rv09",
+            "hint": "选择图片后运行，无损重编码为 PNG，预览结果、估算体积并下载。"},
 }
 
 
