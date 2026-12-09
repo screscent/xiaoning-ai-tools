@@ -199,6 +199,31 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderCrc16Frame(raw) {
+      var text = String(raw);
+      var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
+      if (!m || (m[2] + m[3]).toUpperCase() !== m[1].toUpperCase()) {
+        var lsC16 = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsC16[0] || raw) + "</p>" +
+          (lsC16.length > 1 ? '<p class="result-details">' + esc(lsC16.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var hex = m[1].toUpperCase(), hi = m[2].toUpperCase(), lo = m[3].toUpperCase(), decimal = m[4];
+      var inputEl = document.getElementById("ff_value");
+      var inputText = inputEl ? String(inputEl.value) : "";
+      var bytes = Array.from(new TextEncoder().encode(inputText)).length;
+      var standard = inputText === "123456789";
+      var label = "CRC16/MODBUS " + hex + "，十进制 " + decimal + "，高字节在前 " + hi + " " + lo +
+        "，RTU 低字节先发 " + lo + " " + hi + "，输入 " + bytes + " 字节";
+      return '<div class="ws-crc16" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-crc16-head"><span>CRC16/MODBUS</span>' + (standard ? "<em>标准样本 check</em>" : "<em>UTF-8 文本</em>") + "</div>" +
+        '<p class="ws-crc16-main"><code>' + hex + "</code><span>十进制 <b>" + esc(decimal) + "</b></span></p>" +
+        '<p class="ws-crc16-facts"><span>UTF-8 <b>' + bytes + "</b> 字节</span><span>init <b>0xFFFF</b></span><span>poly <b>0xA001</b></span></p>" +
+        '<div class="ws-crc16-orders">' +
+        '<div class="ws-crc16-order"><small>数值展示 · 高字节在前</small><p><code>' + hi + "</code><code>" + lo + "</code></p><em>raw 原文顺序</em></div>" +
+        '<div class="ws-crc16-order rtu"><small>Modbus RTU · 低字节先发</small><p><code>' + lo + '</code><span aria-hidden="true">→</span><code>' + hi + "</code></p><em>线上 CRC 发送顺序</em></div>" +
+        "</div>" +
+        '<p class="ws-crc16-note">仅计算 CRC 校验值，不包含设备地址、功能码或寄存器数据；本工具不拼装完整报文。</p></div>';
+    }
     function renderHashAllLedger(raw) {
       var text = String(raw);
       var bm = text.match(/UTF-8 字节:\s*(\d+)/);
@@ -1728,6 +1753,7 @@
           : ws.layout === "hash-batch-rows" ? renderHashBatchRows(raw)
           : ws.layout === "adler-split" ? renderAdlerSplit(raw)
           : ws.layout === "hash-all-ledger" ? renderHashAllLedger(raw)
+          : ws.layout === "crc16-frame" ? renderCrc16Frame(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
