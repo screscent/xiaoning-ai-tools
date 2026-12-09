@@ -13620,10 +13620,10 @@
    "compose": "{v} {unit}",
    "example": "1 MB",
    "submitLabel": "换算",
-   "hint": "输入数值并选择单位，点击「换算」查看数据体积换算结果。",
-   "empty": "输入数值并选择单位后点击「换算」",
+   "hint": "输入数值并选择单位，下方即时给出十进制/二进制单位换算网格。",
+   "empty": "输入数值与单位，查看换算",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -13654,7 +13654,14 @@
       "unit": "bit"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "datasize-grid",
+    "result": "rv05",
+    "live": true
+   }
   },
   "base::crc8": {
    "toolset": "base",

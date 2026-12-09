@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="datasize">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入数值并选择单位，点击「换算」查看数据体积换算结果。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="datasize" data-workspace="W-05" data-relation="R4">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入数值并选择单位，下方即时给出十进制/二进制单位换算网格。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入数值并选择单位后点击「换算」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入数值与单位，查看换算</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/base/conv.html">任意进制互转</a><a class="chip" href="../../tools/base/all.html">多进制视图</a><a class="chip" href="../../tools/base/bits.html">32 位展开</a><a class="chip" href="../../tools/base/ops.html">位运算</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "datasize"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "v", "type": "number", "label": "数值", "default": "1", "step": "any", "placeholder": "例如 1"}, {"id": "unit", "type": "select", "label": "单位", "default": "MB", "options": ["bit", "B", "KB", "MB", "GB", "TB", "KiB", "MiB", "GiB", "TiB"]}], "compose": "{v} {unit}", "example": "1 MB", "submitLabel": "换算", "hint": "输入数值并选择单位，点击「换算」查看数据体积换算结果。", "empty": "输入数值并选择单位后点击「换算」", "result": {"primaryIndex": 0}, "presets": [{"label": "1 MB", "values": {"v": "1", "unit": "MB"}}, {"label": "1 GiB", "values": {"v": "1", "unit": "GiB"}}, {"label": "500 MB", "values": {"v": "500", "unit": "MB"}}, {"label": "8 bit", "values": {"v": "8", "unit": "bit"}}], "key": "datasize"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "v", "type": "number", "label": "数值", "default": "1", "step": "any", "placeholder": "例如 1"}, {"id": "unit", "type": "select", "label": "单位", "default": "MB", "options": ["bit", "B", "KB", "MB", "GB", "TB", "KiB", "MiB", "GiB", "TiB"]}], "compose": "{v} {unit}", "example": "1 MB", "submitLabel": "换算", "hint": "输入数值并选择单位，下方即时给出十进制/二进制单位换算网格。", "empty": "输入数值与单位，查看换算", "result": {"view": "rv05"}, "presets": [{"label": "1 MB", "values": {"v": "1", "unit": "MB"}}, {"label": "1 GiB", "values": {"v": "1", "unit": "GiB"}}, {"label": "500 MB", "values": {"v": "500", "unit": "MB"}}, {"label": "8 bit", "values": {"v": "8", "unit": "bit"}}], "workspace": {"model": "W-05", "relation": "R4", "layout": "datasize-grid", "result": "rv05", "live": true}, "key": "datasize"};</script>
 <script src="../../assets/toolsets/base.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

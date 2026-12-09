@@ -198,6 +198,29 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderDatasizeGrid(raw) {
+      var text = String(raw);
+      var im = text.match(/^输入\s+(\S+)\s+(\S+)/m);
+      var rows = [];
+      var re = /^(bit|B|KB|MB|GB|KiB|MiB|GiB)\s+(\S+)$/gm, m;
+      while ((m = re.exec(text))) rows.push([m[1], m[2]]);
+      if (!im || rows.length < 8) {
+        var ls5 = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls5[0] || raw) + "</p>" +
+          (ls5.length > 1 ? '<p class="result-details">' + esc(ls5.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var active = im[2];
+      var cards = rows.map(function (r) {
+        return '<figure class="ws-ds-cell' + (r[0] === active ? " is-active" : "") + '"><figcaption>' + r[0] +
+          '</figcaption><b>' + esc(r[1]) + "</b></figure>";
+      }).join("");
+      var bytes = (rows.filter(function (r) { return r[0] === "B"; })[0] || [])[1] || "";
+      return '<div class="ws-ds" role="img" aria-label="' + esc(im[1] + " " + active) + ' 的单位换算">' +
+        '<p class="ws-ds-hero">' + esc(im[1]) + " " + esc(active) + "</p>" +
+        '<div class="ws-ds-grid">' + cards + "</div></div>" +
+        '<div class="ws-ds-facts"><span>输入 ' + esc(im[1] + " " + active) + "</span><span>字节 " + esc(bytes) +
+        "</span><span>口径 1000 / 1024</span></div>";
+    }
     function renderCrcBadge(raw) {
       var text = String(raw);
       var m = text.match(/CRC-8\s*0x([0-9a-fA-F]+)（(\d+)）/);
@@ -1012,6 +1035,7 @@
           : ws.layout === "conv-pipe" ? renderConvPipe(raw)
           : ws.layout === "cp-tiles" ? renderCpTiles(raw)
           : ws.layout === "crc-badge" ? renderCrcBadge(raw)
+          : ws.layout === "datasize-grid" ? renderDatasizeGrid(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
