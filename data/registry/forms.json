@@ -13976,10 +13976,10 @@
    "compose": "{value}",
    "example": "2001:db8::1",
    "submitLabel": "计算",
-   "hint": "输入 IPv6 地址（支持 :: 缩写），点击「计算」查看 IPv6 补全结果。",
-   "empty": "输入 IPv6 后点击「计算」",
+   "hint": "输入 IPv6 地址（支持 :: 缩写），下方即时展开为 8 组四位十六进制并对照原压缩形式。",
+   "empty": "输入 IPv6，查看 8 组展开与压缩形式",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -14006,7 +14006,14 @@
       "value": "2001:DB8::FF00:42:8329"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "ipv6-octets",
+    "result": "rv05",
+    "live": true
+   }
   },
   "leb128": {
    "toolset": "base",

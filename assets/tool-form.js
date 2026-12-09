@@ -198,6 +198,24 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderIpv6Octets(raw) {
+      var text = String(raw);
+      var m = text.match(/^完整\s+([0-9a-fA-F]{1,4}(?::[0-9a-fA-F]{1,4}){7})\s*\n压缩\s+(\S+)/m);
+      if (!m) {
+        var ls6 = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls6[0] || raw) + "</p>" +
+          (ls6.length > 1 ? '<p class="result-details">' + esc(ls6.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var groups = m[1].split(":").map(function (g) { return g.padStart(4, "0").toLowerCase(); });
+      var cells = groups.map(function (g, i) {
+        return '<span class="ws-ip-group' + (/^0{4}$/.test(g) ? " zero" : "") + '">' +
+          "<small>" + String(i + 1).padStart(2, "0") + "</small><b>" + g + "</b></span>";
+      }).join("");
+      return '<div class="ws-ipv6" role="img" aria-label="完整 IPv6 ' + esc(groups.join(":")) + '，压缩形式 ' + esc(m[2]) + '">' +
+        '<div class="ws-ip-groups">' + cells + "</div>" +
+        '<p class="ws-ip-compress"><span>压缩</span><code>' + esc(m[2]) + "</code></p>" +
+        '<div class="ws-ip-facts"><span>8 组</span><span>128 位</span><span>每组 16 位</span></div></div>';
+    }
     function renderHexdumpGrid(raw) {
       var text = String(raw);
       var lines = text.split(/\r?\n/);
@@ -1230,6 +1248,7 @@
           : ws.layout === "gray-bitpair" ? renderGrayBitpair(raw)
           : ws.layout === "hex-byte-track" ? renderHexByteTrack(raw)
           : ws.layout === "hexdump-grid" ? renderHexdumpGrid(raw)
+          : ws.layout === "ipv6-octets" ? renderIpv6Octets(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
