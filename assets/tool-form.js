@@ -3039,6 +3039,22 @@
       if (facts.length) html += '<p class="ws-formula">' + esc(facts[facts.length - 1]) + "</p>";
       return html;
     }
+    function renderBitsBudget(raw) {
+      var text = String(raw);
+      var sm = text.match(/(\d+)\s*[×x]\s*(\d+)\s*@\s*(\d+)bit/);
+      var um = text.match(/未压缩\s*([\d.]+)\s*MB/);
+      var am = text.match(/含 Alpha 通道（4 通道）/);
+      var cm = text.match(/(\d+)\s*通道/);
+      var jm = text.match(/JPEG 约\s*([\d.]+)\s*MB/);
+      var src = sm ? sm[1] + " × " + sm[2] + " @" + sm[3] + "bit" : "—";
+      var unc = um ? um[1] + " MB" : "—";
+      var chs = am ? "含 Alpha 通道（4 通道）" : (cm ? cm[1] + " 通道" : "—");
+      var jpg = jm ? "约 " + jm[1] + " MB" : "—";
+      return '<div class="ws-bits" role="group" aria-label="未压缩 ' + esc(unc) + "，" + esc(src) + "，" + esc(chs) + "，JPEG " + esc(jpg) + '">' +
+        '<div class="ws-bits-hero"><small>未压缩</small><b>' + esc(unc) + '</b><span>' + esc(src) + '</span></div>' +
+        '<div class="ws-bits-facts"><span><small>通道</small><b>' + esc(chs) + '</b></span><span><small>JPEG 估算</small><b>' + esc(jpg) + '</b></span></div>' +
+        '</div>';
+    }
     function renderDensityLadder(raw) {
       var text = String(raw);
       var g = function (tag) {
@@ -3441,6 +3457,7 @@
           : ws.layout === "crop-ratio" ? renderCropRatio(raw)
           : ws.layout === "fmt-verdict" ? renderFmtVerdict(raw)
           : ws.layout === "density-ladder" ? renderDensityLadder(raw)
+          : ws.layout === "bits-budget" ? renderBitsBudget(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

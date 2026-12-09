@@ -33854,6 +33854,108 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "imgbits": {
+   "toolset": "image",
+   "fields": [
+    {
+     "id": "w",
+     "type": "number",
+     "label": "宽度（px）",
+     "default": "1920",
+     "min": 1,
+     "max": 20000,
+     "required": true,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "h",
+     "type": "number",
+     "label": "高度（px）",
+     "default": "1080",
+     "min": 1,
+     "max": 20000,
+     "required": true,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "bits",
+     "type": "select",
+     "label": "位深",
+     "default": "24",
+     "required": true,
+     "options": [
+      {
+       "value": "8",
+       "label": "8bit（灰度/索引）"
+      },
+      {
+       "value": "16",
+       "label": "16bit（高精度灰度）"
+      },
+      {
+       "value": "24",
+       "label": "24bit（RGB）"
+      },
+      {
+       "value": "32",
+       "label": "32bit（RGBA）"
+      }
+     ]
+    }
+   ],
+   "compose": "{w},{h},{bits}",
+   "composeMode": "raw",
+   "example": "1920,1080,24",
+   "submitLabel": "计算",
+   "hint": "输入宽高与位深，得到未压缩体积、通道说明与 JPEG 10:1 估算；样本 1920×1080@24 → 5.93 MB。",
+   "empty": "输入尺寸与位深，查看未压缩体积",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^未压缩",
+    "errorMatch": "^(格式：|参数：)"
+   },
+   "presets": [
+    {
+     "label": "1080p@24",
+     "values": {
+      "w": "1920",
+      "h": "1080",
+      "bits": "24"
+     }
+    },
+    {
+     "label": "4K@24",
+     "values": {
+      "w": "3840",
+      "h": "2160",
+      "bits": "24"
+     }
+    },
+    {
+     "label": "1080p@32",
+     "values": {
+      "w": "1920",
+      "h": "1080",
+      "bits": "32"
+     }
+    },
+    {
+     "label": "800×600@8",
+     "values": {
+      "w": "800",
+      "h": "600",
+      "bits": "8"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "bits-budget",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }
