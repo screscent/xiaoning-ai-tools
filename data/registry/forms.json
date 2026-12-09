@@ -1744,10 +1744,10 @@
    "compose": "{sex},{h},{waist},{neck},{hip}",
    "example": "m,175,85,38",
    "submitLabel": "计算",
-   "hint": "选择性别并填写身高与围度（女性需填臀围），一次给出体脂率、男女分级与参考区间。",
-   "empty": "选择性别并填写身高与围度后点击「计算」；女性需填臀围",
+   "hint": "选择性别并填写身高与围度（女性需填臀围），下方即时给出体脂率、男女分级与参考区间。",
+   "empty": "选择性别并填写身高与围度，查看体脂率；女性需填臀围",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
@@ -1790,7 +1790,15 @@
       "hip": "90"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "bodyfat-gauge",
+    "result": "rv05",
+    "live": true
+   }
   },
   "macro": {
    "toolset": "health",

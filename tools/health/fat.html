@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="fat">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选择性别并填写身高与围度（女性需填臀围），一次给出体脂率、男女分级与参考区间。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="fat" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选择性别并填写身高与围度（女性需填臀围），下方即时给出体脂率、男女分级与参考区间。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">选择性别并填写身高与围度后点击「计算」；女性需填臀围</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">选择性别并填写身高与围度，查看体脂率；女性需填臀围</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/health/bmi.html">BMI 与体型</a><a class="chip" href="../../tools/health/bmr.html">基础代谢 BMR</a><a class="chip" href="../../tools/health/tdee.html">每日消耗 TDEE</a><a class="chip" href="../../tools/health/water.html">每日饮水</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "fat"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "sex", "type": "segment", "label": "性别", "default": "m", "options": [{"value": "m", "label": "男"}, {"value": "f", "label": "女"}]}, {"id": "h", "type": "number", "label": "身高（cm）", "default": "175", "min": 120, "max": 230, "step": 1, "placeholder": "例如 175"}, {"id": "waist", "type": "number", "label": "腰围（cm）", "default": "85", "min": 50, "max": 200, "step": 1, "placeholder": "例如 85"}, {"id": "neck", "type": "number", "label": "颈围（cm）", "default": "38", "min": 20, "max": 80, "step": 1, "placeholder": "例如 38"}, {"id": "hip", "type": "number", "label": "臀围（cm，女必填）", "default": "", "min": 50, "max": 200, "step": 1, "placeholder": "女性填写，男性可留空", "requiredWhen": {"field": "sex", "value": "f"}}], "compose": "{sex},{h},{waist},{neck},{hip}", "example": "m,175,85,38", "submitLabel": "计算", "hint": "选择性别并填写身高与围度（女性需填臀围），一次给出体脂率、男女分级与参考区间。", "empty": "选择性别并填写身高与围度后点击「计算」；女性需填臀围", "result": {"primaryIndex": 1}, "presets": [{"label": "男 175/85/38", "values": {"sex": "m", "h": "175", "waist": "85", "neck": "38", "hip": ""}}, {"label": "女 165/75/32/95", "values": {"sex": "f", "h": "165", "waist": "75", "neck": "32", "hip": "95"}}, {"label": "男 180/95/40", "values": {"sex": "m", "h": "180", "waist": "95", "neck": "40", "hip": ""}}, {"label": "女 160/70/30/90", "values": {"sex": "f", "h": "160", "waist": "70", "neck": "30", "hip": "90"}}], "key": "fat"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "sex", "type": "segment", "label": "性别", "default": "m", "options": [{"value": "m", "label": "男"}, {"value": "f", "label": "女"}]}, {"id": "h", "type": "number", "label": "身高（cm）", "default": "175", "min": 120, "max": 230, "step": 1, "placeholder": "例如 175"}, {"id": "waist", "type": "number", "label": "腰围（cm）", "default": "85", "min": 50, "max": 200, "step": 1, "placeholder": "例如 85"}, {"id": "neck", "type": "number", "label": "颈围（cm）", "default": "38", "min": 20, "max": 80, "step": 1, "placeholder": "例如 38"}, {"id": "hip", "type": "number", "label": "臀围（cm，女必填）", "default": "", "min": 50, "max": 200, "step": 1, "placeholder": "女性填写，男性可留空", "requiredWhen": {"field": "sex", "value": "f"}}], "compose": "{sex},{h},{waist},{neck},{hip}", "example": "m,175,85,38", "submitLabel": "计算", "hint": "选择性别并填写身高与围度（女性需填臀围），下方即时给出体脂率、男女分级与参考区间。", "empty": "选择性别并填写身高与围度，查看体脂率；女性需填臀围", "result": {"view": "rv05"}, "presets": [{"label": "男 175/85/38", "values": {"sex": "m", "h": "175", "waist": "85", "neck": "38", "hip": ""}}, {"label": "女 165/75/32/95", "values": {"sex": "f", "h": "165", "waist": "75", "neck": "32", "hip": "95"}}, {"label": "男 180/95/40", "values": {"sex": "m", "h": "180", "waist": "95", "neck": "40", "hip": ""}}, {"label": "女 160/70/30/90", "values": {"sex": "f", "h": "160", "waist": "70", "neck": "30", "hip": "90"}}], "composeMode": "raw", "workspace": {"model": "W-03", "relation": "R3", "layout": "bodyfat-gauge", "result": "rv05", "live": true}, "key": "fat"};</script>
 <script src="../../assets/toolsets/health.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

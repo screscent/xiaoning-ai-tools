@@ -1070,6 +1070,39 @@
         '<span><small>≈ 香蕉</small><b>' + esc(banana) + " 根</b></span></div>" +
         '<p class="ws-burn-note">' + esc(m5 ? m5[1] : "MET 估算，实际因强度与体型而异") + "</p></div>";
     }
+    function renderBodyfatGauge(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^(男|女) ｜ ([\d.]+) cm ｜ 腰 ([\d.]+) ｜ 颈 ([\d.]+)(?: ｜ 臀 ([\d.]+))?$/m);
+      var m2 = text.match(/^体脂率 ([\d.]+)%（(.+)）$/m);
+      var m3 = text.match(/^参考：(.+)$/m);
+      var m4 = text.match(/^提示：(.+)$/m);
+      if (!m1 || !m2) {
+        var lsFat = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsFat[0] || raw) + "</p>" +
+          (lsFat.length > 1 ? '<p class="result-details">' + esc(lsFat.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var sex = m1[1], h = m1[2], waist = m1[3], neck = m1[4], hip = m1[5] || "";
+      var bf = m2[1], tag = m2[2], ref = m3 ? m3[1] : "";
+      var cl = tag === "偏低" ? "low" : tag === "正常" ? "ok" : tag === "偏高" ? "high" : "obese";
+      var b = sex === "男" ? [10, 20, 25] : [18, 28, 33];
+      var span = 35;
+      var ws = [b[0] - 5, b[1] - b[0], b[2] - b[1], 40 - b[2]].map(function (x) { return (x / span * 100).toFixed(1) + "%"; });
+      var pos = Math.max(0, Math.min(100, (parseFloat(bf) - 5) / span * 100));
+      var facts = '<span><small>性别</small><b>' + esc(sex) + "</b></span>" +
+        '<span><small>身高</small><b>' + esc(h) + ' cm</b></span>' +
+        '<span><small>腰围</small><b>' + esc(waist) + ' cm</b></span>' +
+        '<span><small>颈围</small><b>' + esc(neck) + ' cm</b></span>' +
+        (hip ? '<span><small>臀围</small><b>' + esc(hip) + ' cm</b></span>' : "");
+      var label = sex + "，身高 " + h + " cm，腰 " + waist + "，颈 " + neck + (hip ? "，臀 " + hip : "") + "，体脂率 " + bf + "%，" + tag;
+      return '<div class="ws-fat" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-fat-head"><span>体脂率 · US Navy</span><em class="is-' + cl + '">' + esc(tag) + "</em></div>" +
+        '<p class="ws-fat-hero"><b>' + esc(bf) + '</b><span>% 体脂率</span><small>' + esc(sex) + " · " + esc(h) + " cm · 腰 " + esc(waist) + " · 颈 " + esc(neck) + "</small></p>" +
+        '<div class="ws-fat-track" aria-hidden="true"><span class="z low" style="width:' + ws[0] + '"></span><span class="z ok" style="width:' + ws[1] + '"></span><span class="z high" style="width:' + ws[2] + '"></span><span class="z obese" style="width:' + ws[3] + '"></span><i class="ws-fat-pin" style="left:' + pos.toFixed(1) + '%"></i></div>' +
+        '<div class="ws-fat-marks"><span>' + b[0] + " " + (sex === "男" ? "偏低" : "偏低") + "</span><span>" + b[1] + " " + (sex === "男" ? "正常" : "正常") + "</span><span>" + b[2] + " " + (sex === "男" ? "偏高" : "偏高") + "</span></div>" +
+        '<div class="ws-fat-facts">' + facts + "</div>" +
+        '<p class="ws-fat-ref">' + esc(ref) + "</p>" +
+        '<p class="ws-fat-note">' + esc(m4 ? m4[1] : "US Navy 公式估算，仅作趋势参考；围度需量水平位置") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2673,6 +2706,7 @@
           : ws.layout === "bp-band" ? renderBpBand(raw)
           : ws.layout === "bpavg-summary" ? renderBpavgSummary(raw)
           : ws.layout === "burn-meter" ? renderBurnMeter(raw)
+          : ws.layout === "bodyfat-gauge" ? renderBodyfatGauge(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
