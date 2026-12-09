@@ -35110,6 +35110,79 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "tip": {
+   "toolset": "math",
+   "fields": [
+    {
+     "id": "amt",
+     "type": "number",
+     "label": "消费金额",
+     "default": "200",
+     "min": 0,
+     "max": 1000000000000,
+     "required": true,
+     "placeholder": "例如 200"
+    },
+    {
+     "id": "pct",
+     "type": "number",
+     "label": "小费比例（%）",
+     "default": "10",
+     "min": 0,
+     "max": 1000,
+     "required": true,
+     "placeholder": "例如 10"
+    }
+   ],
+   "compose": "{amt},{pct}",
+   "composeMode": "raw",
+   "example": "200,10",
+   "submitLabel": "计算",
+   "hint": "输入消费金额与小费比例，得到小费和合计；样本 200 元 10% → 小费 20.00，合计 220.00。",
+   "empty": "输入消费与小费比例，查看合计",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^小费",
+    "errorMatch": "^(格式：)"
+   },
+   "presets": [
+    {
+     "label": "200/10",
+     "values": {
+      "amt": "200",
+      "pct": "10"
+     }
+    },
+    {
+     "label": "88/15",
+     "values": {
+      "amt": "88",
+      "pct": "15"
+     }
+    },
+    {
+     "label": "500/5",
+     "values": {
+      "amt": "500",
+      "pct": "5"
+     }
+    },
+    {
+     "label": "300/0",
+     "values": {
+      "amt": "300",
+      "pct": "0"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "tip-split",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

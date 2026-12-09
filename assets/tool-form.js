@@ -3159,6 +3159,16 @@
         '<div class="ws-pay-facts"><span><small>原价</small><b>' + esc(price) + '</b></span><span><small>折扣</small><b>' + esc(off) + ' 折</b></span></div>' +
         '</div>';
     }
+    function renderTipSplit(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/小费\s*([\d.]+)\s*·\s*合计\s*([\d.]+)/);
+      var tip = m ? m[1] : "—", total = m ? m[2] : "—";
+      var amt = m ? (Number(total) - Number(tip)).toFixed(2) : "—";
+      return '<div class="ws-tip" role="group" aria-label="' + esc(text) + '">' +
+        '<div class="ws-tip-hero"><small>合计</small><b>' + esc(total) + '</b><span>小费 ' + esc(tip) + '</span></div>' +
+        '<div class="ws-tip-facts"><span><small>消费</small><b>' + esc(amt) + '</b></span><span><small>小费</small><b>' + esc(tip) + '</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3672,6 +3682,7 @@
           : ws.layout === "percent-meter" ? renderPercentMeter(raw)
           : ws.layout === "take-amount" ? renderTakeAmount(raw)
           : ws.layout === "pay-verdict" ? renderPayVerdict(raw)
+          : ws.layout === "tip-split" ? renderTipSplit(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
