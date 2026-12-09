@@ -3039,6 +3039,19 @@
       if (facts.length) html += '<p class="ws-formula">' + esc(facts[facts.length - 1]) + "</p>";
       return html;
     }
+    function renderScaleArea(raw) {
+      var text = String(raw);
+      var sm = text.match(/新尺寸\s*(\d+)\s*[×x]\s*(\d+)/);
+      var am = text.match(/面积变为原图\s*([\d.]+)%/);
+      var size = sm ? sm[1] + " × " + sm[2] : "—";
+      var area = am ? am[1] + "%" : "—";
+      var pct = am ? Number(am[1]) : 0;
+      var bw = Math.max(0, Math.min(100, Math.round(pct)));
+      return '<div class="ws-pct" role="group" aria-label="新尺寸 ' + esc(size) + "，面积变为原图 " + esc(area) + '">' +
+        '<div class="ws-pct-hero"><small>新尺寸</small><b>' + esc(size) + '</b><span>面积变为原图 ' + esc(area) + '</span></div>' +
+        '<div class="ws-pct-bar" role="img" aria-label="面积 ' + esc(area) + '"><div class="ws-pct-track"><i style="width:' + bw + '%"></i></div><span>' + esc(area) + '</span></div>' +
+        '</div>';
+    }
     function renderMmPx(raw) {
       var text = String(raw);
       var m = text.match(/(\d+(?:\.\d+)?)mm\s*@\s*(\d+)dpi\s*=\s*(\d+)\s*px/);
@@ -3485,6 +3498,7 @@
           : ws.layout === "bits-budget" ? renderBitsBudget(raw)
           : ws.layout === "print-sheet" ? renderPrintSheet(raw)
           : ws.layout === "mm-px" ? renderMmPx(raw)
+          : ws.layout === "scale-area" ? renderScaleArea(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

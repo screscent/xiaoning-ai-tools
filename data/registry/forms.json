@@ -34116,6 +34116,94 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "pctscale": {
+   "toolset": "image",
+   "fields": [
+    {
+     "id": "w",
+     "type": "number",
+     "label": "原宽（px）",
+     "default": "1920",
+     "min": 1,
+     "max": 20000,
+     "required": true,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "h",
+     "type": "number",
+     "label": "原高（px）",
+     "default": "1080",
+     "min": 1,
+     "max": 20000,
+     "required": true,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "pct",
+     "type": "number",
+     "label": "缩放百分比（%）",
+     "default": "50",
+     "min": 1,
+     "max": 1000,
+     "step": 1,
+     "required": true,
+     "placeholder": "1–1000"
+    }
+   ],
+   "compose": "{w},{h},{pct}",
+   "composeMode": "raw",
+   "example": "1920,1080,50",
+   "submitLabel": "计算",
+   "hint": "输入原尺寸与缩放百分比，得到新尺寸与面积变化；样本 1920×1080@50% → 960×540，面积 25.00%。",
+   "empty": "输入原尺寸与百分比，查看缩放结果",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^新尺寸",
+    "errorMatch": "^(参数：|参数需)"
+   },
+   "presets": [
+    {
+     "label": "50%",
+     "values": {
+      "w": "1920",
+      "h": "1080",
+      "pct": "50"
+     }
+    },
+    {
+     "label": "200%",
+     "values": {
+      "w": "1920",
+      "h": "1080",
+      "pct": "200"
+     }
+    },
+    {
+     "label": "75%",
+     "values": {
+      "w": "3840",
+      "h": "2160",
+      "pct": "75"
+     }
+    },
+    {
+     "label": "33%",
+     "values": {
+      "w": "1080",
+      "h": "1080",
+      "pct": "33"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "scale-area",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }
