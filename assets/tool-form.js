@@ -464,6 +464,25 @@
         '<span><small>安全性</small><b>已淘汰</b></span></div>' +
         '<p class="ws-md4-note">MD4 输出 128 位摘要，已被证明不安全（可构造碰撞），仅用于兼容旧系统或校验历史数据；不要用于密码或签名。空格与换行按原文计入，空文本为 31d6cfe0…。</p></div>';
     }
+    function renderMd5Seal(raw) {
+      var text = String(raw);
+      var m = text.trim().match(/^([0-9a-fA-F]{32})$/);
+      if (!m) return '<pre class="result-code"><code>' + esc(text) + "</code></pre>";
+      var hex = m[1].toLowerCase();
+      var inputEl = document.getElementById("ff_value");
+      var inputText = inputEl ? String(inputEl.value) : "";
+      var bytes = Array.from(new TextEncoder().encode(inputText)).length;
+      var standard = inputText === "123456789";
+      var label = "MD5 " + hex + "，输入 " + bytes + " 字节，128 位摘要，32 位十六进制，已不安全";
+      return '<div class="ws-md5" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-md5-head"><span>MD5 · 128 位摘要</span>' + (standard ? "<em>标准样本 check</em>" : "<em>UTF-8 原文</em>") + "</div>" +
+        '<p class="ws-md5-main"><code>' + hex + "</code></p>" +
+        '<div class="ws-md5-facts"><span><small>UTF-8 字节</small><b>' + bytes + "</b></span>" +
+        '<span><small>摘要</small><b>128 位</b></span>' +
+        '<span><small>十六进制</small><b>32 位</b></span>' +
+        '<span><small>安全性</small><b>已不安全</b></span></div>' +
+        '<p class="ws-md5-note">MD5 输出 128 位摘要，已存在实用碰撞攻击，不应再用于签名或口令存储；仅建议校验非对抗性数据完整性。空格与换行按原文计入，空文本为 d41d8cd9…。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2030,6 +2049,7 @@
           : ws.layout === "xxhash32-block" ? renderXxhash32Block(raw)
           : ws.layout === "gitblob-seal" ? renderGitblobSeal(raw)
           : ws.layout === "md4-seal" ? renderMd4Seal(raw)
+          : ws.layout === "md5-seal" ? renderMd5Seal(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
