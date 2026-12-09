@@ -125,6 +125,25 @@
       clearTimeout(liveTimer);
       liveTimer = setTimeout(function () { if (liveComplete()) submit(true); }, 240);
     }
+    function renderBand(raw) {
+      var text = String(raw), stops = [], m;
+      var re = /(-?\d+)%\s+(#[0-9a-fA-F]{3,8})/g;
+      while ((m = re.exec(text))) stops.push({ label: m[1] + "%", hex: m[2] });
+      if (!stops.length) {
+        var re2 = /(--p-\d+):\s*(#[0-9a-fA-F]{3,8})/g;
+        while ((m = re2.exec(text))) stops.push({ label: m[1], hex: m[2] });
+      }
+      if (!stops.length) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      return '<div class="rv-band' + (stops.length > 5 ? " is-nine" : "") + '">' + stops.map(function (s) {
+        return '<figure class="rv-band-cell"><span class="rv-band-chip" style="background:' + esc(s.hex) +
+          '"></span><figcaption><span class="rv-band-pct">' + esc(s.label) + '</span><code class="rv-band-hex">' +
+          esc(s.hex) + "</code></figcaption></figure>";
+      }).join("") + "</div>";
+    }
     function renderBars(raw) {
       var text = String(raw);
       var hm = text.match(/颜色\s*(#[0-9a-fA-F]{3,8})/) || text.match(/(#[0-9a-fA-F]{3,8})/);
@@ -352,7 +371,9 @@
         card.innerHTML = renderDecision(raw);
       } else if (view === "rv05" || view === "RV-05") {
         card.innerHTML = ws.layout === "inline-strip" ? renderStrip(raw)
-          : (ws.layout === "merge-live" ? renderHero(raw) : renderCompare(raw));
+          : ws.layout === "merge-live" ? renderHero(raw)
+          : ws.layout === "tone-band" ? renderBand(raw)
+          : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
       } else if (view === "rv02" || view === "RV-02") {

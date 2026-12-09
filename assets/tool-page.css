@@ -294,6 +294,18 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .rv-bar-track{display:block;height:10px;border-radius:999px;background:var(--line-200);overflow:hidden}
 .rv-bar-fill{display:block;height:100%;border-radius:999px;min-width:2px;transition:width .15s ease-out}
 .rv-bar-val{font-size:13px;color:var(--ink-700);font-variant-numeric:tabular-nums;text-align:right}
+/* v8 工作区：W-05 预览优先（R4 常驻色阶带） */
+.rv-band{display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:8px}
+.rv-band-cell{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.rv-band-chip{display:block;height:64px;border-radius:10px;border:1px solid rgba(0,0,0,.12)}
+.rv-band-cell figcaption{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rv-band-pct{font-size:12px;color:var(--ink-500);font-variant-numeric:tabular-nums}
+.rv-band-hex{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900);font-variant-numeric:tabular-nums;word-break:break-all}
+@media (max-width:640px){
+  .rv-band:not(.is-nine){grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .rv-band.is-nine{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rv-band-chip{height:56px}
+}
 @media (max-width:800px){
   .tool-workspace .ws-grid{grid-template-columns:1fr}
   .ws-preview{position:static}
