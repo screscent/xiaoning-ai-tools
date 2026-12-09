@@ -33502,6 +33502,107 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "cropcenter": {
+   "toolset": "image",
+   "fields": [
+    {
+     "id": "w",
+     "type": "number",
+     "label": "原图宽（px）",
+     "default": "1920",
+     "min": 1,
+     "max": 20000,
+     "required": true,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "h",
+     "type": "number",
+     "label": "原图高（px）",
+     "default": "1080",
+     "min": 1,
+     "max": 20000,
+     "required": true,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "rw",
+     "type": "number",
+     "label": "比例前项（宽）",
+     "default": "4",
+     "min": 1,
+     "max": 1000,
+     "required": true,
+     "placeholder": "如 4"
+    },
+    {
+     "id": "rh",
+     "type": "number",
+     "label": "比例后项（高）",
+     "default": "3",
+     "min": 1,
+     "max": 1000,
+     "required": true,
+     "placeholder": "如 3"
+    }
+   ],
+   "compose": "{w},{h},{rw},{rh}",
+   "composeMode": "raw",
+   "example": "1920,1080,4,3",
+   "submitLabel": "计算",
+   "hint": "输入原图宽高与目标比例前/后项，居中裁剪并给出裁剪框、坐标与裁掉像素；样本 1920×1080、4:3 → 1440×1080。",
+   "empty": "输入原图与目标比例，查看裁剪结果",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^裁剪框",
+    "errorMatch": "^(参数：|尺寸需大于)"
+   },
+   "presets": [
+    {
+     "label": "4:3",
+     "values": {
+      "w": "1920",
+      "h": "1080",
+      "rw": "4",
+      "rh": "3"
+     }
+    },
+    {
+     "label": "16:9",
+     "values": {
+      "w": "1920",
+      "h": "1080",
+      "rw": "16",
+      "rh": "9"
+     }
+    },
+    {
+     "label": "1:1",
+     "values": {
+      "w": "1920",
+      "h": "1080",
+      "rw": "1",
+      "rh": "1"
+     }
+    },
+    {
+     "label": "3:4",
+     "values": {
+      "w": "1920",
+      "h": "1080",
+      "rw": "3",
+      "rh": "4"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "crop-center",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

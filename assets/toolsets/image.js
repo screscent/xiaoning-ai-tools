@@ -40,7 +40,7 @@ function cropCenter(s){
   const ratio=rw/rh;
   let cw=w,chh=Math.round(w/ratio);
   if(chh>h){chh=h;cw=Math.round(h*ratio)}
-  return '裁剪框 '+cw+' × '+chh+'\n坐标 x='+Math.round((w-cw)/2)+' y='+Math.round((h-chh)/2)+'\n裁掉像素 '+((w*h)-(cw*chh));
+  return '原图 '+w+' × '+h+'\n裁剪框 '+cw+' × '+chh+'\n坐标 x='+Math.round((w-cw)/2)+' y='+Math.round((h-chh)/2)+'\n裁掉像素 '+((w*h)-(cw*chh));
 }
 function wmTile(s){
   const p=imNums(s,5);if(!p)return '参数：画布宽, 画布高, 水印宽, 水印高, 间距';

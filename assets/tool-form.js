@@ -3039,6 +3039,27 @@
       if (facts.length) html += '<p class="ws-formula">' + esc(facts[facts.length - 1]) + "</p>";
       return html;
     }
+    function renderCropCenter(raw) {
+      var text = String(raw);
+      var om = text.match(/原图\s*(\d+)\s*[×x]\s*(\d+)/);
+      var cm = text.match(/裁剪框\s*(\d+)\s*[×x]\s*(\d+)/);
+      var xm = text.match(/坐标\s*x=(-?\d+)\s*y=(-?\d+)/);
+      var dm = text.match(/裁掉像素\s*([\d,]+)/);
+      var ow = om ? Number(om[1]) : 0, oh = om ? Number(om[2]) : 0;
+      var cw = cm ? Number(cm[1]) : 0, ch = cm ? Number(cm[2]) : 0;
+      var pos = xm ? xm[1] + ", " + xm[2] : "—";
+      var cut = dm ? dm[1] : "—";
+      var wp = ow > 0 ? Math.max(1, Math.min(100, Math.round(cw / ow * 100))) : 100;
+      var hp = oh > 0 ? Math.max(1, Math.min(100, Math.round(ch / oh * 100))) : 100;
+      var boardW = oh > 0 ? Math.max(60, Math.min(560, Math.round(180 * ow / oh))) : 180;
+      var crop = cw + " × " + ch, orig = ow + " × " + oh;
+      return '<div class="ws-crop" role="group" aria-label="裁剪框 ' + esc(crop) + "，坐标 " + esc(pos) + "，裁掉像素 " + esc(cut) + "，原图 " + esc(orig) + '">' +
+        '<div class="ws-crop-hero"><small>裁剪框</small><b>' + esc(crop) + '</b><span>原图 ' + esc(orig) + ' · 坐标 x=' + esc(xm ? xm[1] : "—") + ' y=' + esc(xm ? xm[2] : "—") + '</span></div>' +
+        '<div class="ws-crop-frame" style="width:' + boardW + 'px" role="img" aria-label="裁剪框：原图 ' + esc(orig) + "，裁剪 " + esc(crop) + '">' +
+        '<div class="ws-crop-box" style="width:' + wp + '%;height:' + hp + '%"><span>' + esc(crop) + '</span></div></div>' +
+        '<div class="ws-crop-facts"><span><small>坐标</small><b>' + esc(pos) + '</b></span><span><small>裁掉像素</small><b>' + esc(cut) + '</b></span></div>' +
+        '</div>';
+    }
     function renderBleedFrame(raw) {
       var text = String(raw);
       var om = text.match(/含出血\s*(\d+)\s*[×x]\s*(\d+)\s*mm/);
@@ -3373,6 +3394,7 @@
           : ws.layout === "resize-scale" ? renderResizeScale(raw)
           : ws.layout === "b64-pair" ? renderB64Pair(raw)
           : ws.layout === "bleed-frame" ? renderBleedFrame(raw)
+          : ws.layout === "crop-center" ? renderCropCenter(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
