@@ -198,6 +198,37 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderSignextFill(raw) {
+      var text = String(raw);
+      var m = text.match(/^符号位\s*([01])｜扩展到\s*(\d+)\s*位\s*\n无符号\s*(\d+)（0x([0-9A-Fa-f]+)）\s*\n有符号\s*(-?\d+)\s*\n二进制\s*([01]+)/m);
+      if (!m) {
+        var lsSx = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsSx[0] || raw) + "</p>" +
+          (lsSx.length > 1 ? '<p class="result-details">' + esc(lsSx.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var sign = m[1], target = parseInt(m[2], 10), unsigned = m[3], hex = m[4], signed = m[5], bits = m[6];
+      var wEl = document.getElementById("ff_w");
+      var sourceWidth = wEl ? parseInt(wEl.value, 10) : NaN;
+      var canSplit = bits.length === target && sourceWidth >= 1 && sourceWidth < target && (target - sourceWidth) > 0;
+      if (!canSplit) {
+        return '<p class="result-primary">无符号 ' + esc(unsigned) + "（0x" + esc(hex) + "）｜有符号 " + esc(signed) + "</p>" +
+          '<p class="result-details">符号位 ' + sign + "｜二进制 " + esc(bits) + "</p>";
+      }
+      var extCount = target - sourceWidth;
+      var cells = "";
+      for (var i = 0; i < bits.length; i++) {
+        var area = i < extCount ? "ext" : "orig";
+        var isSign = i === extCount;
+        cells += '<i class="ws-sx-bit ' + area + (bits.charAt(i) === "1" ? " on" : "") + (isSign ? " sign" : "") + '">' + bits.charAt(i) + "</i>";
+        if ((i + 1) % 4 === 0 && i !== bits.length - 1) cells += '<span class="ws-sx-gap"></span>';
+      }
+      return '<div class="ws-signext" role="img" aria-label="符号位 ' + sign + '，从 ' + sourceWidth + ' 位扩展到 ' + target + ' 位，新增 ' + extCount + ' 位，无符号 ' + unsigned + '，有符号 ' + signed + '">' +
+        '<p class="ws-sx-summary">符号位 <b>' + sign + "</b><span>新增 " + extCount + " 位，全部填 " + sign + "</span></p>" +
+        '<div class="ws-sx-bits">' + cells + "</div>" +
+        '<div class="ws-sx-legend"><span class="ext">新增高位 ' + extCount + " 位</span><span class=\"orig\">原始 " + sourceWidth + " 位（首格为原符号位）</span></div>" +
+        '<div class="ws-sx-values"><span><small>无符号</small><b>' + esc(unsigned) + '</b><code>0x' + esc(hex) + "</code></span>" +
+        '<span class="signed"><small>有符号</small><b>' + esc(signed) + "</b></span></div></div>";
+    }
     function renderParityCheckbits(raw) {
       var text = String(raw);
       var m = text.match(/^1 的个数\s*(\d+)（位宽\s*(\d+)）\s*\n偶校验位\s*([01])｜奇校验位\s*([01])\s*\n二进制\s*([01]+)/m);
@@ -1375,6 +1406,7 @@
           : ws.layout === "mask-bitwall" ? renderMaskBitwall(raw)
           : ws.layout === "ops-bitlanes" ? renderOpsBitlanes(raw)
           : ws.layout === "parity-checkbits" ? renderParityCheckbits(raw)
+          : ws.layout === "signext-fill" ? renderSignextFill(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

@@ -14351,10 +14351,10 @@
    "compose": "{n} {w} {t}",
    "example": "255 8 16",
    "submitLabel": "计算",
-   "hint": "输入数值、原位宽与目标位宽，点击「计算」查看符号扩展结果。",
-   "empty": "输入数值后点击「计算」",
+   "hint": "输入数值、原位宽与更大的目标位宽，下方即时区分新增符号位与原数值位，并给出有符号解释。",
+   "empty": "输入数值与位宽，查看符号扩展",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -14389,7 +14389,14 @@
       "t": "16"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "signext-fill",
+    "result": "rv05",
+    "live": true
+   }
   },
   "twos": {
    "toolset": "base",

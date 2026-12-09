@@ -672,3 +672,21 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-parity-cards em{font-style:normal;font-size:12px;color:var(--ink-400)}
 .ws-parity-note{margin:0;font-size:12px;color:var(--ink-400)}
 @media (max-width:640px){.ws-parity-bit{width:20px;height:25px;font-size:12px}.ws-parity-bits{gap:5px 8px}.ws-parity-cards{grid-template-columns:minmax(0,1fr)}}
+.ws-sx-summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:0 0 9px;font-size:13px;color:var(--ink-500)}
+.ws-sx-summary b{font:22px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--blue-700)}
+.ws-sx-bits{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin:0 0 7px}
+.ws-sx-gap{flex:0 0 7px}
+.ws-sx-bit{display:inline-flex;align-items:center;justify-content:center;width:23px;height:28px;border:1px solid transparent;border-radius:6px;background:var(--line-100);color:var(--ink-400);font:13px/1 ui-monospace,Menlo,Consolas,monospace;font-style:normal}
+.ws-sx-bit.orig.on{background:var(--blue-600);color:var(--card)}
+.ws-sx-bit.ext{border-color:var(--line-teal);background:var(--teal-050);color:var(--teal-700)}
+.ws-sx-bit.ext.on{background:var(--teal-700);color:var(--card)}
+.ws-sx-bit.sign{box-shadow:0 0 0 2px var(--blue-600)}
+.ws-sx-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px;font-size:12px;color:var(--ink-500)}
+.ws-sx-legend .ext{color:var(--teal-700)}
+.ws-sx-values{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:8px}
+.ws-sx-values>span{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 10px;padding:8px 10px;border:1px solid var(--line-blue);border-radius:10px;background:var(--blue-050);min-width:0}
+.ws-sx-values>span.signed{border-color:var(--line-teal);background:var(--teal-050)}
+.ws-sx-values small{font-size:12px;color:var(--ink-500)}
+.ws-sx-values b{font:18px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900);overflow-wrap:anywhere}
+.ws-sx-values code{grid-column:2;font-size:12px;color:var(--blue-700);overflow-wrap:anywhere}
+@media (max-width:640px){.ws-sx-bit{width:18px;height:24px;font-size:12px}.ws-sx-gap{flex-basis:4px}.ws-sx-values{grid-template-columns:minmax(0,1fr)}}

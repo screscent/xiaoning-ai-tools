@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="signext">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入数值、原位宽与目标位宽，点击「计算」查看符号扩展结果。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="signext" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入数值、原位宽与更大的目标位宽，下方即时区分新增符号位与原数值位，并给出有符号解释。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入数值后点击「计算」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入数值与位宽，查看符号扩展</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/base/conv.html">任意进制互转</a><a class="chip" href="../../tools/base/all.html">多进制视图</a><a class="chip" href="../../tools/base/bits.html">32 位展开</a><a class="chip" href="../../tools/base/ops.html">位运算</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "signext"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "n", "type": "text", "label": "数值（支持 0x / 0b / 0o / 十进制）", "default": "255", "placeholder": "例如 255 / 0x0f / 0b1010"}, {"id": "w", "type": "number", "label": "原位宽（1~32）", "default": "8", "min": "1", "max": "32", "step": "1", "placeholder": "例如 8"}, {"id": "t", "type": "number", "label": "目标位宽（需大于原位宽）", "default": "16", "min": "2", "max": "32", "step": "1", "placeholder": "例如 16"}], "compose": "{n} {w} {t}", "example": "255 8 16", "submitLabel": "计算", "hint": "输入数值、原位宽与目标位宽，点击「计算」查看符号扩展结果。", "empty": "输入数值后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "255/8/16", "values": {"n": "255", "w": "8", "t": "16"}}, {"label": "127/8/16", "values": {"n": "127", "w": "8", "t": "16"}}, {"label": "5/4/8", "values": {"n": "5", "w": "4", "t": "8"}}, {"label": "0x0f/8/16", "values": {"n": "0x0f", "w": "8", "t": "16"}}], "key": "signext"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "n", "type": "text", "label": "数值（支持 0x / 0b / 0o / 十进制）", "default": "255", "placeholder": "例如 255 / 0x0f / 0b1010"}, {"id": "w", "type": "number", "label": "原位宽（1~32）", "default": "8", "min": "1", "max": "32", "step": "1", "placeholder": "例如 8"}, {"id": "t", "type": "number", "label": "目标位宽（需大于原位宽）", "default": "16", "min": "2", "max": "32", "step": "1", "placeholder": "例如 16"}], "compose": "{n} {w} {t}", "example": "255 8 16", "submitLabel": "计算", "hint": "输入数值、原位宽与更大的目标位宽，下方即时区分新增符号位与原数值位，并给出有符号解释。", "empty": "输入数值与位宽，查看符号扩展", "result": {"view": "rv05"}, "presets": [{"label": "255/8/16", "values": {"n": "255", "w": "8", "t": "16"}}, {"label": "127/8/16", "values": {"n": "127", "w": "8", "t": "16"}}, {"label": "5/4/8", "values": {"n": "5", "w": "4", "t": "8"}}, {"label": "0x0f/8/16", "values": {"n": "0x0f", "w": "8", "t": "16"}}], "workspace": {"model": "W-03", "relation": "R3", "layout": "signext-fill", "result": "rv05", "live": true}, "key": "signext"};</script>
 <script src="../../assets/toolsets/base.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
