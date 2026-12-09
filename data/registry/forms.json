@@ -15672,10 +15672,10 @@
    "compose": "{value}",
    "example": "hello",
    "submitLabel": "计算",
-   "hint": "粘贴文本，点击「计算」查看全算法摘要对比（MD5/SHA/CRC32）。",
-   "empty": "输入文本后点击「计算」",
+   "hint": "输入文本，下方即时对比 MD5、SHA-1、SHA-256、SHA-512 与 CRC32，并标注摘要位宽；CRC32 为校验和。",
+   "empty": "输入文本，查看五种哈希结果",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -15702,7 +15702,14 @@
       "value": "Hello, World!"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "hash-all-ledger",
+    "result": "rv05",
+    "live": true
+   }
   },
   "crc16": {
    "toolset": "hash",

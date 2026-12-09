@@ -199,6 +199,27 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderHashAllLedger(raw) {
+      var text = String(raw);
+      var bm = text.match(/UTF-8 字节:\s*(\d+)/);
+      if (!bm) return '<pre class="result-code"><code>' + esc(text) + "</code></pre>";
+      var tail = text.slice(bm.index + bm[0].length);
+      var defs = [["MD5", 128, "摘要"], ["SHA-1", 160, "摘要"], ["SHA-256", 256, "摘要"], ["SHA-512", 512, "摘要"], ["CRC32", 32, "校验和"]];
+      var rows = [];
+      defs.forEach(function (d) {
+        var re = new RegExp("(?:^|\\n)" + d[0].replace("-", "\\-") + ":\\s*([0-9a-fA-F]+)");
+        var m = tail.match(re);
+        if (m) rows.push({ name: d[0], bits: d[1], kind: d[2], hex: m[1] });
+      });
+      if (rows.length !== 5) return '<pre class="result-code"><code>' + esc(text) + "</code></pre>";
+      var body = rows.map(function (r) {
+        return '<div class="ws-hall-row' + (r.name === "CRC32" ? " crc" : "") + '" role="listitem">' +
+          '<span class="ws-hall-name"><b>' + r.name + '</b><small>' + r.bits + " 位 · " + r.kind + "</small></span>" +
+          '<code class="ws-hall-hex">' + esc(r.hex) + "</code></div>";
+      }).join("");
+      return '<div class="ws-hall" role="list" aria-label="五种哈希结果">' +
+        '<p class="ws-hall-bytes">UTF-8 <b>' + esc(bm[1]) + "</b> 字节 · 完整 HEX，可整段复制</p>" + body + "</div>";
+    }
     function renderAdlerSplit(raw) {
       var text = String(raw);
       var m = text.match(/^输入字节\s*(\d+)\s*\nAdler-32:\s*([0-9a-fA-F]{8})\s*\n十进制:\s*(\d+)\s*\n提示：\s*(.+)$/m);
@@ -1706,6 +1727,7 @@
           : ws.layout === "hash-crc-seal" ? renderHashCrcSeal(raw)
           : ws.layout === "hash-batch-rows" ? renderHashBatchRows(raw)
           : ws.layout === "adler-split" ? renderAdlerSplit(raw)
+          : ws.layout === "hash-all-ledger" ? renderHashAllLedger(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
