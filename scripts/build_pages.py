@@ -215,6 +215,8 @@ IMG_WORKSPACES = {
                "hint": "选择图片并设定目标宽度（1–8000）后运行，高度等比缩放，预览结果、估算体积并下载。"},
     "quality": {"model": "W-05", "relation": "R4", "layout": "image-quality", "result": "rv09",
                 "hint": "选择图片并设定质量（1–100）后运行，预览 JPEG 结果、估算体积并下载。"},
+    "square": {"model": "W-05", "relation": "R4", "layout": "image-square", "result": "rv09", "paramLabel": "边长", "paramFallback": "短边",
+               "hint": "选择图片并设定边长（留空取短边）后运行，居中裁剪为方形，预览结果并下载。"},
 }
 
 
