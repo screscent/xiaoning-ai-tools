@@ -3180,6 +3180,20 @@
         '<div class="ws-sum-facts"><span><small>个数</small><b>' + esc(n) + '</b></span><span><small>求积</small><b>' + esc(prod) + '</b></span></div>' +
         '</div>';
     }
+    function renderStatsLedger(raw) {
+      var text = String(raw);
+      var nm = text.match(/个数\s*(\d+)/);
+      var sm = text.match(/(?:^|\n)和\s*(-?[\d.]+)/);
+      var am = text.match(/均值\s*(-?[\d.]+)/);
+      var mm = text.match(/中位数\s*(-?[\d.]+)/);
+      var em = text.match(/最小\s*(-?[\d.]+)\s*\/\s*最大\s*(-?[\d.]+)/);
+      var n = nm ? nm[1] : "—", sum = sm ? sm[1] : "—", avg = am ? am[1] : "—";
+      var med = mm ? mm[1] : "—", range = em ? em[1] + "–" + em[2] : "—";
+      return '<div class="ws-stats" role="group" aria-label="个数 ' + esc(n) + "，和 " + esc(sum) + "，均值 " + esc(avg) + "，中位数 " + esc(med) + "，最小 " + esc(em ? em[1] : "—") + " 最大 " + esc(em ? em[2] : "—") + '">' +
+        '<div class="ws-stats-hero"><small>均值</small><b>' + esc(avg) + '</b><span>中位数 ' + esc(med) + '</span></div>' +
+        '<div class="ws-stats-facts"><span><small>个数</small><b>' + esc(n) + '</b></span><span><small>和</small><b>' + esc(sum) + '</b></span><span><small>极值</small><b>' + esc(range) + '</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3695,6 +3709,7 @@
           : ws.layout === "pay-verdict" ? renderPayVerdict(raw)
           : ws.layout === "tip-split" ? renderTipSplit(raw)
           : ws.layout === "sum-product" ? renderSumProduct(raw)
+          : ws.layout === "stats-ledger" ? renderStatsLedger(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
