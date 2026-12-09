@@ -633,6 +633,31 @@
         "</div>" +
         '<p class="ws-format-note">仅做格式规范化，不校验哈希是否与某段原文匹配；长度按去除分隔符后的十六进制字符数计算。</p></div>';
     }
+    function renderVerifyVerdict(raw) {
+      var text = String(raw);
+      if (/^首行写期望哈希/.test(text)) {
+        return '<p class="result-primary">首行写期望哈希</p>' +
+          '<p class="result-details">第一行粘贴期望哈希，其后换行写原文；末行换行会被去掉。</p>';
+      }
+      if (/^哈希长度\s*\d+\s*无法识别/.test(text)) {
+        return '<p class="result-primary">无法识别哈希长度</p><p class="result-details">' + esc(text) + "</p>";
+      }
+      var m = text.match(/^([✓✗])\s*(匹配|不匹配)[｜|]\s*算法\s*([A-Za-z0-9-]+)\s*\n期望:\s*([0-9a-fA-F]+)\s*\n实际:\s*([0-9a-fA-F]+)/m);
+      if (!m) {
+        var lsVf = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsVf[0] || raw) + "</p>" +
+          (lsVf.length > 1 ? '<p class="result-details">' + esc(lsVf.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var ok = m[1] === "✓", verdict = m[2], algo = m[3].toUpperCase(), want = m[4].toLowerCase(), got = m[5].toLowerCase();
+      var label = "哈希比对，" + verdict + "，算法 " + algo + "，期望 " + want + "，实际 " + got;
+      return '<div class="ws-verify' + (ok ? " ok" : " bad") + '" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-verify-head"><span>HASH VERIFY · 比对判定</span><em>' + esc(algo) + "</em></div>" +
+        '<p class="ws-verify-verdict"><b>' + m[1] + "</b><span>" + esc(verdict) + "</span></p>" +
+        '<div class="ws-verify-rows">' +
+        '<div class="ws-verify-row"><small>期望</small><code>' + esc(want) + "</code></div>" +
+        '<div class="ws-verify-row"><small>实际</small><code>' + esc(got) + "</code></div></div>" +
+        '<p class="ws-verify-note">按首行哈希长度自动识别算法（8 CRC32 / 32 MD5 / 40 SHA-1 / 64 SHA-256 / 96 SHA-384 / 128 SHA-512）；原文保留内部换行、去掉末尾换行，期望值按小写比较。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2220,6 +2245,7 @@
           : ws.layout === "sum8-fold" ? renderSum8Fold(raw)
           : ws.layout === "xor8-fold" ? renderXor8Fold(raw)
           : ws.layout === "format-strip" ? renderFormatStrip(raw)
+          : ws.layout === "verify-verdict" ? renderVerifyVerdict(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

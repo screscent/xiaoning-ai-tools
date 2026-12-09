@@ -1125,3 +1125,20 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-format-row code{font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900);overflow-wrap:anywhere;word-break:break-all;min-width:0}
 .ws-format-note{margin:0;font-size:12px;line-height:1.6;color:var(--ink-400)}
 @media (max-width:640px){.ws-format-len code{font-size:28px}.ws-format-row{grid-template-columns:minmax(0,1fr);gap:3px}}
+.ws-verify{display:grid;gap:10px;min-width:0}
+.ws-verify-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ws-verify-head>span{font:13px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-500);letter-spacing:.03em}
+.ws-verify-head em{font-style:normal;font-size:12px;line-height:1.4;padding:3px 8px;border-radius:999px;color:var(--blue-700);background:var(--blue-050);border:1px solid var(--line-blue)}
+.ws-verify-verdict{display:flex;align-items:center;gap:10px;margin:0}
+.ws-verify-verdict b{font:28px/1 ui-monospace,Menlo,Consolas,monospace;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.ws-verify-verdict span{font-size:20px;font-weight:600}
+.ws-verify.ok .ws-verify-verdict b{color:var(--teal-700);background:var(--teal-050);border:1px solid var(--line-teal)}
+.ws-verify.ok .ws-verify-verdict span{color:var(--teal-700)}
+.ws-verify.bad .ws-verify-verdict b{color:var(--amber-600);background:var(--amber-050);border:1px solid var(--line-amber-strong)}
+.ws-verify.bad .ws-verify-verdict span{color:var(--amber-600)}
+.ws-verify-rows{display:grid;gap:6px;min-width:0}
+.ws-verify-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line-100);border-radius:8px;background:var(--bg-050);min-width:0}
+.ws-verify-row small{font-size:12px;line-height:1.6;color:var(--ink-400)}
+.ws-verify-row code{font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900);overflow-wrap:anywhere;word-break:break-all;min-width:0}
+.ws-verify-note{margin:0;font-size:12px;line-height:1.6;color:var(--ink-400)}
+@media (max-width:640px){.ws-verify-row{grid-template-columns:minmax(0,1fr);gap:3px}}

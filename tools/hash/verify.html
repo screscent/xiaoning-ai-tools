@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="verify">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行粘贴期望哈希，其后为原文文本；点击「计算」自动按长度识别算法并比对。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="verify" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行粘贴期望哈希，其后为原文文本；下方即时按长度识别算法并给出匹配/不匹配判定。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入期望哈希与原文后点击「计算」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入期望哈希与原文，查看比对结果</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/hash/md5.html">MD5</a><a class="chip" href="../../tools/hash/sha1.html">SHA-1</a><a class="chip" href="../../tools/hash/sha256.html">SHA-256</a><a class="chip" href="../../tools/hash/sha512.html">SHA-512</a></div></section>
 <details class="advanced-input">
@@ -43,7 +40,7 @@ hello。适合批量或脚本化输入。</p>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "verify"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 6, "label": "首行期望哈希，其后为原文", "default": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\nhello", "placeholder": "第一行粘贴期望哈希，其后为原文；如 64 位 SHA-256 换行 hello"}], "compose": "{value}", "example": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\nhello", "submitLabel": "计算", "hint": "首行粘贴期望哈希，其后为原文文本；点击「计算」自动按长度识别算法并比对。", "empty": "输入期望哈希与原文后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "匹配样本", "values": {"value": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\nhello"}}, {"label": "不匹配样本", "values": {"value": "0000000000000000000000000000000000000000000000000000000000000000\nhello"}}, {"label": "MD5 匹配", "values": {"value": "5d41402abc4b2a76b9719d911017c592\nhello"}}, {"label": "多行原文", "values": {"value": "683376e290829b482c2655745caffa7a1dccfa10afaa62dac2b42dd6c68d0f83\nline1\nline2"}}], "key": "verify"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 6, "label": "首行期望哈希，其后为原文", "default": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\nhello", "placeholder": "第一行粘贴期望哈希，其后为原文；如 64 位 SHA-256 换行 hello"}], "compose": "{value}", "example": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\nhello", "submitLabel": "计算", "composeMode": "raw", "hint": "首行粘贴期望哈希，其后为原文文本；下方即时按长度识别算法并给出匹配/不匹配判定。", "empty": "输入期望哈希与原文，查看比对结果", "result": {"view": "rv05"}, "presets": [{"label": "匹配样本", "values": {"value": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\nhello"}}, {"label": "不匹配样本", "values": {"value": "0000000000000000000000000000000000000000000000000000000000000000\nhello"}}, {"label": "MD5 匹配", "values": {"value": "5d41402abc4b2a76b9719d911017c592\nhello"}}, {"label": "多行原文", "values": {"value": "683376e290829b482c2655745caffa7a1dccfa10afaa62dac2b42dd6c68d0f83\nline1\nline2"}}], "workspace": {"model": "W-03", "relation": "R3", "layout": "verify-verdict", "result": "rv05", "live": true}, "key": "verify"};</script>
 <script src="../../assets/toolsets/hash.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

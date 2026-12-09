@@ -17219,10 +17219,11 @@
    "compose": "{value}",
    "example": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\nhello",
    "submitLabel": "计算",
-   "hint": "首行粘贴期望哈希，其后为原文文本；点击「计算」自动按长度识别算法并比对。",
-   "empty": "输入期望哈希与原文后点击「计算」",
+   "composeMode": "raw",
+   "hint": "首行粘贴期望哈希，其后为原文文本；下方即时按长度识别算法并给出匹配/不匹配判定。",
+   "empty": "输入期望哈希与原文，查看比对结果",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -17249,7 +17250,14 @@
       "value": "683376e290829b482c2655745caffa7a1dccfa10afaa62dac2b42dd6c68d0f83\nline1\nline2"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "verify-verdict",
+    "result": "rv05",
+    "live": true
+   }
   },
   "format": {
    "toolset": "hash",
