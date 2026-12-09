@@ -582,6 +582,29 @@
         '<span><small>算法</small><b>Σ字节 mod 256</b></span></div>' +
         '<p class="ws-sum8-note">SUM8 把所有 UTF-8 字节相加并对 256 取模，只得到 8 位校验和；它不能发现顺序调换等错误，也不具备抗碰撞能力，仅适合简单完整性提示。空格与换行按原文字节计入，空文本为 0x00。</p></div>';
     }
+    function renderXor8Fold(raw) {
+      var text = String(raw);
+      var m = text.match(/^XOR8\s*([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)\s*\n字节数\s*(\d+)/);
+      if (!m) {
+        var lsXo = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsXo[0] || raw) + "</p>" +
+          (lsXo.length > 1 ? '<p class="result-details">' + esc(lsXo.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var hex = m[1].toUpperCase(), decimal = m[2], bytes = m[3];
+      var inputEl = document.getElementById("ff_value");
+      var inputText = inputEl ? String(inputEl.value) : "";
+      var standard = inputText === "123456789";
+      var label = "XOR8 0x" + hex + "，十进制 " + decimal + "，输入 " + bytes +
+        " 字节，逐字节异或";
+      return '<div class="ws-xor8" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-xor8-head"><span>XOR8 · 8 位异或校验</span>' + (standard ? "<em>9 字节样本</em>" : "<em>UTF-8 原文</em>") + "</div>" +
+        '<p class="ws-xor8-main"><code>0x' + hex + "</code><span>十进制 <b>" + esc(decimal) + "</b></span></p>" +
+        '<div class="ws-xor8-facts"><span><small>UTF-8 字节</small><b>' + esc(bytes) + "</b></span>" +
+        '<span><small>校验和</small><b>0x' + hex + "</b></span>" +
+        '<span><small>十进制</small><b>' + esc(decimal) + "</b></span>" +
+        '<span><small>算法</small><b>逐字节 XOR</b></span></div>' +
+        '<p class="ws-xor8-note">XOR8 把全部 UTF-8 字节依次异或，只保留 8 位结果；它能发现单字节错误，但对成对字节变化、顺序调换不敏感，仅适合简单完整性提示。空格与换行按原文计入，空文本为 0x00。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2154,6 +2177,7 @@
           : ws.layout === "sha512-seal" ? renderSha512Seal(raw)
           : ws.layout === "sha384-seal" ? renderSha384Seal(raw)
           : ws.layout === "sum8-fold" ? renderSum8Fold(raw)
+          : ws.layout === "xor8-fold" ? renderXor8Fold(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

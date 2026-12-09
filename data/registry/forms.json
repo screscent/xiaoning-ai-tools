@@ -16325,12 +16325,13 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "粘贴文本，点击「计算」查看 XOR8 校验值与字节数。",
-   "empty": "输入文本后点击「计算」",
+   "hint": "输入文本，下方即时显示 XOR8 校验值（逐字节异或）、十进制与字节数；标准样本 123456789 → 31（49）。",
+   "empty": "输入文本，查看 XOR8 校验值",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -16357,7 +16358,14 @@
       "value": "小凝"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "xor8-fold",
+    "result": "rv05",
+    "live": true
+   }
   },
   "murmur3": {
    "toolset": "hash",
