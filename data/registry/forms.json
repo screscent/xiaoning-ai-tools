@@ -15893,12 +15893,13 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "粘贴文本，点击「计算」查看 CRC-16/XMODEM 校验值与十进制值。",
-   "empty": "输入文本后点击「计算」",
+   "hint": "输入文本，下方即时显示 CRC-16/XMODEM 校验值与十进制；init 0000、poly 1021、无反射，标准样本 123456789 → 31C3。",
+   "empty": "输入文本，查看 CRC-16/XMODEM 校验值",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -15925,7 +15926,14 @@
       "value": "小凝"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "xmodem-init0",
+    "result": "rv05",
+    "live": true
+   }
   },
   "crc32": {
    "toolset": "hash",
