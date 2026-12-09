@@ -861,6 +861,29 @@
         '<span><small>位宽</small><b>32 位</b></span></div>' +
         '<p class="ws-c32-note">CRC32 是 IEEE 802.3 校验和，用于完整性校验，不是加密哈希，不能用于口令或签名。</p></div>';
     }
+    function renderCrc32cSeal(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/^CRC32C \(Castagnoli\)\s*([0-9a-fA-F]{8})\s*\n十进制\s*(\d+)$/m);
+      if (!m) {
+        var lsC32C = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsC32C[0] || raw) + "</p>" +
+          (lsC32C.length > 1 ? '<p class="result-details">' + esc(lsC32C.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var hex = m[1].toUpperCase(), decimal = m[2];
+      var inputEl = document.getElementById("ff_value");
+      var inputText = inputEl ? String(inputEl.value) : "";
+      var bytes = Array.from(new TextEncoder().encode(inputText)).length;
+      var standard = inputText === "123456789";
+      var label = "CRC32C " + hex + "，十进制 " + decimal + "，UTF-8 " + bytes + " 字节";
+      return '<div class="ws-c32 c32c" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-c32-head"><span>CRC32C · Castagnoli 校验和</span>' + (standard ? "<em>标准样本 check</em>" : "<em>UTF-8 文本</em>") + "</div>" +
+        '<p class="ws-c32-main"><code>' + hex + "</code><span>十进制 <b>" + esc(decimal) + "</b></span></p>" +
+        '<div class="ws-c32-facts"><span><small>UTF-8 字节</small><b>' + bytes + "</b></span>" +
+        '<span><small>多项式</small><b>0x82F63B78</b></span>' +
+        '<span><small>初值 / 异或</small><b>0xFFFFFFFF</b></span>' +
+        '<span><small>位宽</small><b>32 位</b></span></div>' +
+        '<p class="ws-c32-note">CRC32C 是 Castagnoli 校验和，用于完整性校验（iSCSI/ext4 等），不是加密哈希，不能用于口令或签名。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2457,6 +2480,7 @@
           : ws.layout === "uuid-name-card" ? renderUuidNameCard(raw)
           : ws.layout === "uuid-v5-card" ? renderUuidV5Card(raw)
           : ws.layout === "crc32-seal" ? renderCrc32Seal(raw)
+          : ws.layout === "crc32c-seal" ? renderCrc32cSeal(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
