@@ -81,6 +81,23 @@
                     return '<div class="img-meta-row"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>';
                   }).join("") + "</div>" +
                   '<p class="img-name">' + esc(it.name) + "</p>";
+              } else if (cfg.workspace && v && v.dataUrl) {
+                var outKB = Math.round(v.dataUrl.length * 0.75 / 1024);
+                var srcKB = Math.round(it.src.length * 0.75 / 1024);
+                var qNum = Number(param);
+                var qShow = Math.max(1, Math.min(100, qNum || 80));
+                var baseName = v.name;
+                var dlName = (it.name.replace(/\.[^.]+$/, "") || "img") + "_" + baseName;
+                var outAria = "输出 " + baseName + "，质量 " + qShow + "，估算体积 ~" + outKB + " KB";
+                card.className = "img-card img-card-ws img-card-out";
+                card.innerHTML = '<img class="img-preview" src="' + v.dataUrl + '" alt="' + esc(baseName) + '">' +
+                  '<div class="img-meta" role="img" aria-label="' + esc(outAria) + '">' +
+                  '<div class="img-meta-row"><span>输出文件</span><b>' + esc(baseName) + "</b></div>" +
+                  '<div class="img-meta-row"><span>质量</span><b>' + esc(qShow) + "</b></div>" +
+                  '<div class="img-meta-row"><span>估算体积</span><b>~' + esc(outKB) + " KB</b></div>" +
+                  '<div class="img-meta-row"><span>原图体积</span><b>~' + esc(srcKB) + " KB</b></div>" +
+                  "</div>" +
+                  '<a class="img-download" download="' + esc(dlName) + '" href="' + v.dataUrl + '">下载 JPEG</a>';
               } else if (v && v.dataUrl) {
                 var base = (it.name.replace(/\.[^.]+$/, "") || "img");
                 var dn = base + "_" + v.name;
