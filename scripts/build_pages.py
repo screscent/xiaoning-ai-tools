@@ -223,6 +223,8 @@ IMG_WORKSPACES = {
             "hint": "选择图片后运行，读取尺寸（宽×高）、总像素与百万像素。"},
     "dpi": {"model": "W-05", "relation": "R4", "layout": "image-dpi", "result": "rv09",
             "hint": "选择图片后运行，按 72/150/300 DPI 换算可打印物理尺寸（厘米）。"},
+    "ratio": {"model": "W-05", "relation": "R4", "layout": "image-ratio", "result": "rv09",
+              "hint": "选择图片后运行，约分宽高比并匹配最接近的常用比例。"},
 }
 
 
