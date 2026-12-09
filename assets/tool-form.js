@@ -3209,6 +3209,15 @@
         '<div class="ws-var-facts"><span><small>样本数</small><b>' + esc(n) + '</b></span><span><small>均值</small><b>' + esc(mean) + '</b></span><span><small>方差</small><b>' + esc(pv + " · " + sv) + '</b></span></div>' +
         '</div>';
     }
+    function renderCombBadge(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/C\((\d+),\s*(\d+)\)\s*=\s*(-?\d+)/);
+      var n = m ? m[1] : "—", k = m ? m[2] : "—", v = m ? m[3] : "—";
+      return '<div class="ws-comb" role="group" aria-label="' + esc(text) + "，组合数 " + esc(v) + '">' +
+        '<div class="ws-comb-hero"><small>组合数</small><b>' + esc(v) + '</b><span>C(' + esc(n) + ',' + esc(k) + ')</span></div>' +
+        '<div class="ws-comb-facts"><span><small>n</small><b>' + esc(n) + '</b></span><span><small>k</small><b>' + esc(k) + '</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3726,6 +3735,7 @@
           : ws.layout === "sum-product" ? renderSumProduct(raw)
           : ws.layout === "stats-ledger" ? renderStatsLedger(raw)
           : ws.layout === "variance-split" ? renderVarianceSplit(raw)
+          : ws.layout === "comb-badge" ? renderCombBadge(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
