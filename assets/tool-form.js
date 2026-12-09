@@ -3039,6 +3039,24 @@
       if (facts.length) html += '<p class="ws-formula">' + esc(facts[facts.length - 1]) + "</p>";
       return html;
     }
+    function renderResizeScale(raw) {
+      var text = String(raw);
+      var om = text.match(/原图\s*(\d+)\s*[×x]\s*(\d+)/);
+      var tm = text.match(/目标\s*(\d+)\s*[×x]\s*(\d+)/);
+      var sm = text.match(/缩放\s*([\d.]+)%/);
+      var pm = text.match(/目标像素\s*([\d.]+)\s*MP/);
+      var tw = tm ? Number(tm[1]) : 0, th = tm ? Number(tm[2]) : 0;
+      var pct = sm ? Number(sm[1]) : 0;
+      var ow = om ? Number(om[1]) : 0, oh = om ? Number(om[2]) : 0;
+      var bw = Math.max(1, Math.min(100, Math.round(pct)));
+      var target = tw + " × " + th, orig = ow + " × " + oh;
+      var scale = sm ? sm[1] + "%" : "—", mp = pm ? pm[1] + " MP" : "—";
+      return '<div class="ws-resize" role="group" aria-label="目标 ' + esc(target) + "，缩放 " + esc(scale) + "，目标像素 " + esc(mp) + "，原图 " + esc(orig) + '">' +
+        '<div class="ws-resize-hero"><small>目标尺寸</small><b>' + esc(target) + '</b><span>原图 ' + esc(orig) + '</span></div>' +
+        '<div class="ws-resize-meter" role="img" aria-label="缩放 ' + esc(scale) + '"><div class="ws-resize-track"><i style="width:' + bw + '%"></i></div><span>缩放 ' + esc(scale) + '</span></div>' +
+        '<div class="ws-resize-facts"><span><small>缩放</small><b>' + esc(scale) + '</b></span><span><small>目标像素</small><b>' + esc(mp) + '</b></span></div>' +
+        '</div>';
+    }
     function renderRatioMeter(raw) {
       var text = String(raw);
       var om = text.match(/原始\s*(\d+)\s*:\s*(\d+)/);
@@ -3310,6 +3328,7 @@
           : ws.layout === "fit-canvas" ? renderFitCanvas(raw)
           : ws.layout === "pixel-metrics" ? renderPixelMetrics(raw)
           : ws.layout === "ratio-meter" ? renderRatioMeter(raw)
+          : ws.layout === "resize-scale" ? renderResizeScale(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

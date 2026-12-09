@@ -33272,6 +33272,90 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "imgresize": {
+   "toolset": "image",
+   "fields": [
+    {
+     "id": "w",
+     "type": "number",
+     "label": "原宽（px）",
+     "default": "1920",
+     "min": 1,
+     "max": 20000,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "h",
+     "type": "number",
+     "label": "原高（px）",
+     "default": "1080",
+     "min": 1,
+     "max": 20000,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "tw",
+     "type": "number",
+     "label": "目标宽（px）",
+     "default": "1280",
+     "min": 1,
+     "max": 20000,
+     "placeholder": "1–20000"
+    }
+   ],
+   "compose": "{w},{h},{tw}",
+   "composeMode": "raw",
+   "example": "1920,1080,1280",
+   "submitLabel": "计算",
+   "hint": "输入原宽高清与目标宽，等比算出目标高、缩放百分比与目标像素；样本 1920×1080→1280×720 / 66.7%。",
+   "empty": "输入尺寸与目标宽，查看缩放结果",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^目标 ",
+    "errorMatch": "^格式："
+   },
+   "presets": [
+    {
+     "label": "1080p→1280",
+     "values": {
+      "w": "1920",
+      "h": "1080",
+      "tw": "1280"
+     }
+    },
+    {
+     "label": "4K→1920",
+     "values": {
+      "w": "3840",
+      "h": "2160",
+      "tw": "1920"
+     }
+    },
+    {
+     "label": "方图→512",
+     "values": {
+      "w": "1080",
+      "h": "1080",
+      "tw": "512"
+     }
+    },
+    {
+     "label": "3000→1500",
+     "values": {
+      "w": "3000",
+      "h": "2000",
+      "tw": "1500"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "resize-scale",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }
