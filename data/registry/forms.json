@@ -34964,6 +34964,79 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "percentof": {
+   "toolset": "math",
+   "fields": [
+    {
+     "id": "p",
+     "type": "number",
+     "label": "百分比（%）",
+     "default": "15",
+     "min": 0,
+     "max": 1000000000000,
+     "required": true,
+     "placeholder": "例如 15"
+    },
+    {
+     "id": "b",
+     "type": "number",
+     "label": "基数",
+     "default": "200",
+     "min": 0,
+     "max": 1000000000000,
+     "required": true,
+     "placeholder": "例如 200"
+    }
+   ],
+   "compose": "{p},{b}",
+   "composeMode": "raw",
+   "example": "15,200",
+   "submitLabel": "计算",
+   "hint": "输入百分比与基数，得到按百分比取数结果；样本 200 的 15% = 30.00。",
+   "empty": "输入百分比与基数，查看取数结果",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^.+\\s的\\s.+\\s=",
+    "errorMatch": "^(格式：)"
+   },
+   "presets": [
+    {
+     "label": "15/200",
+     "values": {
+      "p": "15",
+      "b": "200"
+     }
+    },
+    {
+     "label": "8/500",
+     "values": {
+      "p": "8",
+      "b": "500"
+     }
+    },
+    {
+     "label": "120/80",
+     "values": {
+      "p": "120",
+      "b": "80"
+     }
+    },
+    {
+     "label": "0/200",
+     "values": {
+      "p": "0",
+      "b": "200"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "take-amount",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

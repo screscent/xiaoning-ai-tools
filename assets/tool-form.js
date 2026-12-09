@@ -3141,6 +3141,15 @@
         '<div class="ws-pct-facts"><span><small>份数</small><b>' + esc(a) + '</b></span><span><small>总数</small><b>' + esc(b) + '</b></span></div>' +
         '</div>';
     }
+    function renderTakeAmount(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/^([\d.]+)\s*的\s*([\d.]+)%\s*=\s*([\d.]+)$/);
+      var b = m ? m[1] : "—", p = m ? m[2] : "—", val = m ? m[3] : "—";
+      return '<div class="ws-take" role="group" aria-label="' + esc(text) + "，取数 " + esc(val) + '">' +
+        '<div class="ws-take-hero"><small>取数</small><b>' + esc(val) + '</b><span>' + esc(text) + '</span></div>' +
+        '<div class="ws-take-facts"><span><small>基数</small><b>' + esc(b) + '</b></span><span><small>百分比</small><b>' + esc(p === "—" ? "—" : p + "%") + '</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3652,6 +3661,7 @@
           : ws.layout === "wm-frame" ? renderWmFrame(raw)
           : ws.layout === "tile-repeat" ? renderTileRepeat(raw)
           : ws.layout === "percent-meter" ? renderPercentMeter(raw)
+          : ws.layout === "take-amount" ? renderTakeAmount(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
