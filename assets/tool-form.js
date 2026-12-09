@@ -198,6 +198,47 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderHexdumpGrid(raw) {
+      var text = String(raw);
+      var lines = text.split(/\r?\n/);
+      var rows = [];
+      for (var li = 0; li < lines.length; li++) {
+        var line = lines[li];
+        if (!/^[0-9a-fA-F]{8}\s/.test(line)) continue;
+        var off = line.slice(0, 8);
+        var rest = line.slice(8);
+        var pipe = rest.indexOf("|");
+        if (pipe < 0) continue;
+        var hexPart = rest.slice(0, pipe).trim();
+        var lastPipe = rest.lastIndexOf("|");
+        var ascii = rest.slice(pipe + 1, lastPipe > pipe ? lastPipe : rest.length);
+        var bytes = hexPart ? hexPart.split(/\s+/).filter(function (b) { return /^[0-9a-fA-F]{2}$/.test(b); }) : [];
+        if (!bytes.length && hexPart) continue;
+        rows.push({ off: off, bytes: bytes, ascii: ascii });
+      }
+      if (!rows.length) {
+        var lsHd = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsHd[0] || raw) + "</p>" +
+          (lsHd.length > 1 ? '<p class="result-details">' + esc(lsHd.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var tm = text.match(/共\s*(\d+)\s*字节/);
+      var total = tm ? parseInt(tm[1], 10) : rows.reduce(function (n, r) { return n + r.bytes.length; }, 0);
+      var limit = 64;
+      var shown = rows.slice(0, limit);
+      var body = shown.map(function (r) {
+        var cells = r.bytes.map(function (b) { return '<i class="ws-hd-byte">' + esc(b.toLowerCase()) + "</i>"; }).join("");
+        return '<div class="ws-hd-row">' +
+          '<span class="ws-hd-off">' + esc(r.off) + "</span>" +
+          '<span class="ws-hd-hex">' + cells + "</span>" +
+          '<span class="ws-hd-asc">' + esc(r.ascii) + "</span></div>";
+      }).join("");
+      return '<div class="ws-hexdump" role="img" aria-label="HEX 转储，共 ' + total + " 字节，" + rows.length + ' 行">' +
+        '<div class="ws-hd-head"><span>偏移</span><span>HEX（UTF-8 字节）</span><span>ASCII</span></div>' +
+        body +
+        '<div class="ws-hd-facts"><span>' + total + " 字节</span><span>" + rows.length + " 行</span>" +
+        (rows.length > limit ? '<span class="ws-hd-more">仅显示前 ' + limit + " 行，完整转储可复制</span>" : "") +
+        "</div></div>";
+    }
     function renderHexByteTrack(raw) {
       var text = String(raw);
       var m = text.match(/^分组\s+([0-9a-f]{2}(?:\s+[0-9a-f]{2})*)\s*\n共\s*(\d+)\s*字节/m);
@@ -1188,6 +1229,7 @@
           : ws.layout === "f16-word" ? renderF16Word(raw)
           : ws.layout === "gray-bitpair" ? renderGrayBitpair(raw)
           : ws.layout === "hex-byte-track" ? renderHexByteTrack(raw)
+          : ws.layout === "hexdump-grid" ? renderHexdumpGrid(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

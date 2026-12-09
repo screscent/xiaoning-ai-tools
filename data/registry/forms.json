@@ -13870,10 +13870,10 @@
    "compose": "{value}",
    "example": "Hello",
    "submitLabel": "计算",
-   "hint": "粘贴文本，点击「计算」查看偏移/十六进制/ASCII 转储。",
-   "empty": "输入文本后点击「计算」",
+   "hint": "粘贴文本，下方即时显示偏移 / HEX / ASCII 三列转储（按 UTF-8 编码）。",
+   "empty": "输入文本，查看偏移 / HEX / ASCII 转储",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -13900,7 +13900,14 @@
       "value": "0123456789abcdefg"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "hexdump-grid",
+    "result": "rv05",
+    "live": true
+   }
   },
   "grouphex": {
    "toolset": "base",
