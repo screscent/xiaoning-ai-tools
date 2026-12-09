@@ -1452,10 +1452,10 @@
    "compose": "{v} {unit}",
    "example": "5.6 mmol/L",
    "submitLabel": "换算",
-   "hint": "输入血糖值并选单位，一次给出换算值、空腹分级与就医提示。",
-   "empty": "输入血糖值并选择单位后点击「换算」",
+   "hint": "输入血糖值并选单位，下方即时给出双单位换算、空腹分级与就医提示。",
+   "empty": "输入血糖值并选择单位，查看换算与空腹分级",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
@@ -1486,7 +1486,15 @@
       "unit": "mg/dL"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "glucose-dial",
+    "result": "rv05",
+    "live": true
+   }
   },
   "ideal": {
    "toolset": "health",

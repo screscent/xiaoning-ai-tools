@@ -1103,6 +1103,34 @@
         '<p class="ws-fat-ref">' + esc(ref) + "</p>" +
         '<p class="ws-fat-note">' + esc(m4 ? m4[1] : "US Navy 公式估算，仅作趋势参考；围度需量水平位置") + "</p></div>";
     }
+    function renderGlucoseDial(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^([\d.]+) (mmol\/L|mg\/dL)$/m);
+      var m2 = text.match(/^换算：([\d.]+) (mmol\/L|mg\/dL)$/m);
+      var m3 = text.match(/^空腹分级：(.+)（3\.9~6\.1 mmol\/L 正常）$/m);
+      var m4 = text.match(/^提示：(.+)$/m);
+      if (!m1 || !m2 || !m3) {
+        var lsGlu = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsGlu[0] || raw) + "</p>" +
+          (lsGlu.length > 1 ? '<p class="result-details">' + esc(lsGlu.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var inV = m1[1], inU = m1[2], cvV = m2[1], cvU = m2[2], level = m3[1];
+      var mmol = inU === "mmol/L" ? inV : cvV;
+      var mg = inU === "mg/dL" ? inV : cvV;
+      var cl = level === "偏低" ? "low" : level === "正常" ? "ok" : level === "空腹血糖受损" ? "pre" : "dm";
+      var pos = Math.max(0, Math.min(100, (parseFloat(mmol) - 2) / 10 * 100));
+      var label = "血糖 " + inV + " " + inU + "，换算 " + cvV + " " + cvU + "，空腹分级 " + level;
+      return '<div class="ws-glu" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-glu-head"><span>血糖 · 双单位换算</span><em class="is-' + cl + '">' + esc(level) + "</em></div>" +
+        '<p class="ws-glu-hero"><b>' + esc(mmol) + '</b><span>mmol/L</span><small>≈ ' + esc(mg) + " mg/dL · 输入 " + esc(inV) + " " + esc(inU) + "</small></p>" +
+        '<div class="ws-glu-track" aria-hidden="true"><span class="z low" style="width:19%"></span><span class="z ok" style="width:22%"></span><span class="z pre" style="width:9%"></span><span class="z dm" style="width:50%"></span><i class="ws-glu-pin" style="left:' + pos.toFixed(1) + '%"></i></div>' +
+        '<div class="ws-glu-marks"><span>3.9 偏低</span><span>6.1 受损</span><span>7.0 诊断线</span></div>' +
+        '<div class="ws-glu-facts"><span><small>输入值</small><b>' + esc(inV) + " " + esc(inU) + "</b></span>" +
+        '<span><small>换算值</small><b>' + esc(cvV) + " " + esc(cvU) + "</b></span>" +
+        '<span><small>空腹参考</small><b>3.9~6.1 mmol/L</b></span>' +
+        '<span><small>换算系数</small><b>18</b></span></div>' +
+        '<p class="ws-glu-note">' + esc(m4 ? m4[1] : "仅空腹参考；餐后/随机血糖标准不同，确诊请就医") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2707,6 +2735,7 @@
           : ws.layout === "bpavg-summary" ? renderBpavgSummary(raw)
           : ws.layout === "burn-meter" ? renderBurnMeter(raw)
           : ws.layout === "bodyfat-gauge" ? renderBodyfatGauge(raw)
+          : ws.layout === "glucose-dial" ? renderGlucoseDial(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
