@@ -14412,10 +14412,10 @@
    "compose": "{value}",
    "example": "ffffffff",
    "submitLabel": "计算",
-   "hint": "输入十六进制位模式，点击「计算」查看位宽、无符号与有符号补码。",
-   "empty": "输入十六进制后点击「计算」",
+   "hint": "输入 1~16 位 HEX，下方即时按字符数确定位宽，展示符号位、完整二进制与无符号/有符号补码。",
+   "empty": "输入 HEX，查看位宽与补码解释",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -14442,7 +14442,14 @@
       "value": "8000"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "twos-complement-wall",
+    "result": "rv05",
+    "live": true
+   }
   },
   "xorstr": {
    "toolset": "base",

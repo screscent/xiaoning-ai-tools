@@ -198,6 +198,30 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderTwosWall(raw) {
+      var text = String(raw);
+      var m = text.match(/^位宽\s*(\d+)\s*\n无符号:\s*(\d+)\s*\n有符号\(补码\):\s*(-?\d+)\s*\n二进制:\s*([01\s]+)/m);
+      if (!m) {
+        var lsTw = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsTw[0] || raw) + "</p>" +
+          (lsTw.length > 1 ? '<p class="result-details">' + esc(lsTw.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var width = parseInt(m[1], 10), unsigned = m[2], signed = m[3], bits = m[4].replace(/\s+/g, "");
+      if (bits.length !== width || !/^[01]+$/.test(bits)) {
+        return '<p class="result-primary">无符号 ' + esc(unsigned) + "｜有符号补码 " + esc(signed) + "</p>" +
+          '<p class="result-details">位宽 ' + width + "｜二进制 " + esc(m[4].trim()) + "</p>";
+      }
+      var cells = "";
+      for (var i = 0; i < bits.length; i++) {
+        cells += '<i class="ws-tw-bit' + (bits.charAt(i) === "1" ? " on" : "") + (i === 0 ? " sign" : "") + '">' + bits.charAt(i) + "</i>";
+        if ((i + 1) % 4 === 0 && i !== bits.length - 1) cells += '<span class="ws-tw-gap"></span>';
+      }
+      return '<div class="ws-twos" role="img" aria-label="位宽 ' + width + '，符号位 ' + bits.charAt(0) + '，无符号 ' + unsigned + '，有符号补码 ' + signed + '">' +
+        '<p class="ws-tw-meta"><span>位宽 <b>' + width + "</b> 位</span><span>符号位 <b>" + bits.charAt(0) + "</b></span><small>位宽 = HEX 字符数 × 4</small></p>" +
+        '<div class="ws-tw-bits">' + cells + "</div>" +
+        '<div class="ws-tw-values"><span><small>无符号</small><b>' + esc(unsigned) + "</b></span>" +
+        '<span class="signed"><small>有符号补码</small><b>' + esc(signed) + "</b></span></div></div>";
+    }
     function renderSignextFill(raw) {
       var text = String(raw);
       var m = text.match(/^符号位\s*([01])｜扩展到\s*(\d+)\s*位\s*\n无符号\s*(\d+)（0x([0-9A-Fa-f]+)）\s*\n有符号\s*(-?\d+)\s*\n二进制\s*([01]+)/m);
@@ -1407,6 +1431,7 @@
           : ws.layout === "ops-bitlanes" ? renderOpsBitlanes(raw)
           : ws.layout === "parity-checkbits" ? renderParityCheckbits(raw)
           : ws.layout === "signext-fill" ? renderSignextFill(raw)
+          : ws.layout === "twos-complement-wall" ? renderTwosWall(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

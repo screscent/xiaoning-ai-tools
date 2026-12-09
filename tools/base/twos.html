@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="twos">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入十六进制位模式，点击「计算」查看位宽、无符号与有符号补码。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="twos" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入 1~16 位 HEX，下方即时按字符数确定位宽，展示符号位、完整二进制与无符号/有符号补码。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入十六进制后点击「计算」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入 HEX，查看位宽与补码解释</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/base/conv.html">任意进制互转</a><a class="chip" href="../../tools/base/all.html">多进制视图</a><a class="chip" href="../../tools/base/bits.html">32 位展开</a><a class="chip" href="../../tools/base/ops.html">位运算</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "twos"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "label": "十六进制位模式（1~16 位，可带 0x/空格）", "default": "ffffffff", "placeholder": "例如 ffffffff / 7fffffff / 80 / 8000"}], "compose": "{value}", "example": "ffffffff", "submitLabel": "计算", "hint": "输入十六进制位模式，点击「计算」查看位宽、无符号与有符号补码。", "empty": "输入十六进制后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "ffffffff", "values": {"value": "ffffffff"}}, {"label": "7fffffff", "values": {"value": "7fffffff"}}, {"label": "80", "values": {"value": "80"}}, {"label": "8000", "values": {"value": "8000"}}], "key": "twos"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "label": "十六进制位模式（1~16 位，可带 0x/空格）", "default": "ffffffff", "placeholder": "例如 ffffffff / 7fffffff / 80 / 8000"}], "compose": "{value}", "example": "ffffffff", "submitLabel": "计算", "hint": "输入 1~16 位 HEX，下方即时按字符数确定位宽，展示符号位、完整二进制与无符号/有符号补码。", "empty": "输入 HEX，查看位宽与补码解释", "result": {"view": "rv05"}, "presets": [{"label": "ffffffff", "values": {"value": "ffffffff"}}, {"label": "7fffffff", "values": {"value": "7fffffff"}}, {"label": "80", "values": {"value": "80"}}, {"label": "8000", "values": {"value": "8000"}}], "workspace": {"model": "W-03", "relation": "R3", "layout": "twos-complement-wall", "result": "rv05", "live": true}, "key": "twos"};</script>
 <script src="../../assets/toolsets/base.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
