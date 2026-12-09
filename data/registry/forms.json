@@ -16157,12 +16157,13 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "粘贴文本，点击「计算」查看 FNV-1a 32/64 位哈希。",
-   "empty": "输入文本后点击「计算」",
+   "hint": "输入文本，下方即时显示 FNV-1a 32/64 位哈希；非加密散列，标准样本 123456789 → bb86b11c / 06d5573923c6cdfc。",
+   "empty": "输入文本，查看 FNV-1a 32/64 位哈希",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
@@ -16189,7 +16190,14 @@
       "value": "小凝"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "fnv-dual",
+    "result": "rv05",
+    "live": true
+   }
   },
   "javahash": {
    "toolset": "hash",

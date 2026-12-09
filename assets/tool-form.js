@@ -319,6 +319,32 @@
         '<span><small>每字节运算</small><b>h×65599+b</b></span></div>' +
         '<p class="ws-sdbm-note">SDBM 从 0 开始逐字节乘 65599 加字节值并取 32 位，没有多项式与反射；与 DJB2（初值 5381、乘 33）不同。它只是非加密散列；空格与换行按原文计入，空文本结果为 0。</p></div>';
     }
+    function renderFnvDual(raw) {
+      var text = String(raw);
+      var m = text.match(/^输入字节\s*(\d+)\s*\nFNV-1a 32:\s*([0-9a-fA-F]{8})\s*\nFNV-1a 64:\s*([0-9a-fA-F]{16})/);
+      if (!m) {
+        var lsFv = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsFv[0] || raw) + "</p>" +
+          (lsFv.length > 1 ? '<p class="result-details">' + esc(lsFv.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var bytes = m[1], h32 = m[2].toLowerCase(), h64 = m[3].toLowerCase();
+      var inputEl = document.getElementById("ff_value");
+      var inputText = inputEl ? String(inputEl.value) : "";
+      var standard = inputText === "123456789";
+      var label = "FNV-1a 32 位 " + h32 + "，64 位 " + h64 + "，输入 " + bytes +
+        " 字节，初值 811c9dc5 / cbf29ce484222325，非加密哈希";
+      return '<div class="ws-fnv" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-fnv-head"><span>FNV-1a · 32/64 位</span>' + (standard ? "<em>标准样本 check</em>" : "<em>UTF-8 原文</em>") + "</div>" +
+        '<div class="ws-fnv-rows">' +
+        '<p class="ws-fnv-row"><small>32 位</small><code>' + h32 + "</code></p>" +
+        '<p class="ws-fnv-row is-64"><small>64 位</small><code>' + h64 + "</code></p>" +
+        "</div>" +
+        '<div class="ws-fnv-facts"><span><small>UTF-8 字节</small><b>' + esc(bytes) + "</b></span>" +
+        '<span><small>32 位初值</small><b>811c9dc5</b></span>' +
+        '<span><small>64 位初值</small><b>cbf29ce484222325</b></span>' +
+        '<span><small>每字节</small><b>异或后乘质数</b></span></div>' +
+        '<p class="ws-fnv-note">FNV-1a 每字节先与当前值异或、再乘质数（32 位 01000193、64 位 100000001b3）；两位宽初值不同但步进相同。它只是非加密散列；空格与换行按原文计入，空文本结果即两个初值。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -1879,6 +1905,7 @@
           : ws.layout === "xmodem-init0" ? renderXmodemInit0(raw)
           : ws.layout === "djb2-badge" ? renderDjb2Badge(raw)
           : ws.layout === "sdbm-badge" ? renderSdbmBadge(raw)
+          : ws.layout === "fnv-dual" ? renderFnvDual(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
