@@ -1321,6 +1321,34 @@
         '<div class="ws-pace-preds">' + preds + "</div>" +
         '<p class="ws-pace-note">' + esc(tip ? tip[1] : "按等配速估算，实际受坡度/天气/补给影响") + "</p></div>";
     }
+    function renderPregainBand(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^孕前 BMI ([\d.]+)（(.+)）$/m);
+      var m2 = text.match(/^孕周 (\d+)（(.+)）$/m);
+      var m3 = text.match(/^全孕期推荐增重 ([\d.]+)~([\d.]+) kg$/m);
+      var m4 = text.match(/^当前周参考 ([\d.]+)~([\d.]+) kg$/m);
+      var m5 = text.match(/^增重速度：(.+)$/m);
+      var m6 = text.match(/^提示：(.+)$/m);
+      if (!m1 || !m2 || !m3 || !m4) {
+        var lsPg = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsPg[0] || raw) + "</p>" +
+          (lsPg.length > 1 ? '<p class="result-details">' + esc(lsPg.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var bmi = m1[1], cat = m1[2], wk = m2[1], stage = m2[2], lo = m3[1], hi = m3[2], clo = m4[1], chi = m4[2];
+      var curPct = parseFloat(hi) > 0 ? Math.min(100, parseFloat(chi) / parseFloat(hi) * 100) : 0;
+      var label = "孕前 BMI " + bmi + "（" + cat + "），孕周 " + wk + "（" + stage + "），全孕期推荐 " + lo + "~" + hi + " kg，当前周参考 " + clo + "~" + chi + " kg";
+      return '<div class="ws-pg" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-pg-head"><span>孕期增重 · 推荐区间</span><em>' + esc(cat) + "</em></div>" +
+        '<p class="ws-pg-hero"><b>' + esc(lo) + '–' + esc(hi) + '</b><span>kg 全孕期</span><small>孕周 ' + esc(wk) + " · " + esc(stage) + "</small></p>" +
+        '<div class="ws-pg-track" aria-hidden="true"><span class="ws-pg-band"></span><i class="ws-pg-pin" style="left:' + curPct.toFixed(1) + '%"></i></div>' +
+        '<div class="ws-pg-marks"><span>0 kg</span><span>当前周参考 ' + esc(clo) + "~" + esc(chi) + ' kg</span><span>' + esc(hi) + ' kg</span></div>' +
+        '<div class="ws-pg-facts"><span><small>孕前 BMI</small><b>' + esc(bmi) + "</b></span>" +
+        '<span><small>孕周</small><b>' + esc(wk) + " 周</b></span>" +
+        '<span><small>阶段</small><b>' + esc(stage) + "</b></span>" +
+        '<span><small>当前周参考</small><b>' + esc(clo) + "~" + esc(chi) + " kg</b></span></div>" +
+        '<p class="ws-pg-speed">' + esc(m5 ? m5[1] : "中晚孕期约 0.3~0.5 kg/周") + "</p>" +
+        '<p class="ws-pg-note">' + esc(m6 ? m6[1] : "个体差异大，请以产检医生评估为准") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2932,6 +2960,7 @@
           : ws.layout === "macro-stack" ? renderMacroStack(raw)
           : ws.layout === "orm-range" ? renderOrmRange(raw)
           : ws.layout === "pace-predict" ? renderPacePredict(raw)
+          : ws.layout === "pregain-band" ? renderPregainBand(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
