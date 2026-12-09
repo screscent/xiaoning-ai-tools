@@ -151,6 +151,19 @@
       if (view) card.dataset.resultView = view;
       if (view === "rv07" || view === "RV-07") {
         card.innerHTML = '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
+      } else if (view === "rv02" || view === "RV-02") {
+        var rows = raw.split(/\r?\n/).map(function (line) {
+          var m = line.match(/^(.*?)\s*(?:=|:|：)\s*(.+)$/);
+          return m ? [m[1].trim(), m[2].trim()] : null;
+        }).filter(Boolean);
+        if (rows.length >= 2) {
+          card.innerHTML = '<table class="result-table"><tbody>' + rows.map(function (r) {
+            return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>";
+          }).join("") + "</tbody></table>";
+        } else {
+          card.innerHTML = '<p class="result-primary">' + esc(head) + "</p>" +
+            (rest ? '<p class="result-details">' + esc(rest).replace(/\n/g, "<br>") + "</p>" : "");
+        }
       } else {
         card.innerHTML = '<p class="result-primary">' + esc(head) + "</p>" +
           (rest ? '<p class="result-details">' + esc(rest).replace(/\n/g, "<br>") + "</p>" : "");
