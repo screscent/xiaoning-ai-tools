@@ -13401,10 +13401,10 @@
    "compose": "{dir}{value}",
    "example": "5",
    "submitLabel": "换算",
-   "hint": "选择方向，输入非负整数，点击「换算」查看格雷码互转结果。",
-   "empty": "输入数值后点击「换算」",
+   "hint": "选择方向并输入非负整数，下方即时给出二进制/格雷码位串对照。",
+   "empty": "输入数值，查看格雷码对照",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -13435,7 +13435,14 @@
       "value": "7"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "gray-bitpair",
+    "result": "rv05",
+    "live": true
+   }
   },
   "rotate": {
    "toolset": "base",

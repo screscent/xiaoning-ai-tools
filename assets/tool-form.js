@@ -198,6 +198,30 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderGrayBitpair(raw) {
+      var text = String(raw);
+      var em = text.match(/^二进制\s*([01]+)\s*\n格雷码\s*(\d+)（0b([01]+)）/m);
+      var dm = text.match(/^格雷码\s*(\d+)\s*→\s*二进制\s*([01]+)/m);
+      var bin, gray, bDec, gDec, mode;
+      if (em) { bin = em[1]; gDec = em[2]; gray = em[3]; bDec = parseInt(bin, 2); mode = "编码"; }
+      else if (dm) { gDec = dm[1]; bin = dm[2]; gray = Number(gDec).toString(2); bDec = parseInt(bin, 2); mode = "解码"; }
+      if (!bin || !gray) {
+        var ls10 = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls10[0] || raw) + "</p>" +
+          (ls10.length > 1 ? '<p class="result-details">' + esc(ls10.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var w = Math.max(bin.length, gray.length);
+      function cells(bits, cls) {
+        bits = bits.padStart(w, "0");
+        var out = "";
+        for (var i = 0; i < bits.length; i++) out += '<i class="ws-gray-bit ' + cls + (bits.charAt(i) === "1" ? " on" : "") + '">' + bits.charAt(i) + "</i>";
+        return out;
+      }
+      return '<div class="ws-gray" role="img" aria-label="二进制 ' + esc(bin) + '，格雷码 ' + esc(gray) + '">' +
+        '<div class="ws-gray-row"><span class="ws-gray-label">二进制</span><div class="ws-gray-bits">' + cells(bin, "bin") + "</div></div>" +
+        '<div class="ws-gray-row"><span class="ws-gray-label">格雷码</span><div class="ws-gray-bits">' + cells(gray, "gray") + "</div></div></div>" +
+        '<div class="ws-gray-facts"><span>二进制 ' + bDec + "</span><span>格雷码 " + esc(gDec) + "</span><span>方向 " + mode + "</span></div>";
+    }
     function renderF16Word(raw) {
       var text = String(raw);
       var hm = text.match(/(?:float16 位模式|半精度)\s*0x([0-9A-Fa-f]{4})/);
@@ -1136,6 +1160,7 @@
           : ws.layout === "expr-equation" ? renderExprEquation(raw)
           : ws.layout === "float-segments" ? renderFloatSegments(raw)
           : ws.layout === "f16-word" ? renderF16Word(raw)
+          : ws.layout === "gray-bitpair" ? renderGrayBitpair(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
