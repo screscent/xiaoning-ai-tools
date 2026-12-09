@@ -3051,6 +3051,29 @@
         (note ? '<div class="ws-social-note">' + esc(note) + '</div>' : '') +
         '</div>';
     }
+    function renderSpriteGrid(raw) {
+      var text = String(raw);
+      var gm = text.match(/网格\s*(\d+)\s*[×x]\s*(\d+)/);
+      var cm = text.match(/画布\s*(\d+)\s*[×x]\s*(\d+)\s*px/);
+      var lm = text.match(/最后一行使用\s*(\d+)\s*格/);
+      var cols = gm ? Number(gm[1]) : 0, rows = gm ? Number(gm[2]) : 0;
+      var cw = cm ? Number(cm[1]) : 0, ch = cm ? Number(cm[2]) : 0;
+      var last = lm ? Number(lm[1]) : 0;
+      var size = cm ? cw + " × " + ch + " px" : "—";
+      var gridTxt = cols + " × " + rows;
+      var total = cols * rows, filled = (rows - 1) * cols + last;
+      var LIMIT = 480, shown = Math.min(total, LIMIT);
+      var cells = "";
+      for (var i = 0; i < shown; i++) {
+        cells += i < filled ? "<i></i>" : '<i class="is-gap"></i>';
+      }
+      var extra = total > LIMIT ? '<span class="ws-sprite-cap">仅示意前 ' + shown + ' 格（共 ' + total + ' 格）</span>' : "";
+      return '<div class="ws-sprite" role="group" aria-label="网格 ' + esc(gridTxt) + "，画布 " + esc(size) + "，最后一行 " + esc(last) + ' 格">' +
+        '<div class="ws-sprite-hero"><small>画布</small><b>' + esc(size) + '</b><span>网格 ' + esc(gridTxt) + ' · 最后一行 ' + esc(last) + ' 格</span></div>' +
+        '<div class="ws-sprite-grid" role="img" aria-label="网格示意 ' + esc(cols) + " 列 " + esc(rows) + " 行，末行 " + esc(last) + ' 格" style="grid-template-columns:repeat(' + cols + ',minmax(10px,1fr))">' + cells + '</div>' + extra +
+        '<div class="ws-sprite-facts"><span><small>网格</small><b>' + esc(gridTxt) + '</b></span><span><small>最后一行</small><b>' + esc(last) + ' 格</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3557,6 +3580,7 @@
           : ws.layout === "px-mm" ? renderPxMm(raw)
           : ws.layout === "safe-frame" ? renderSafeFrame(raw)
           : ws.layout === "social-spec" ? renderSocialSpec(raw)
+          : ws.layout === "sprite-grid" ? renderSpriteGrid(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

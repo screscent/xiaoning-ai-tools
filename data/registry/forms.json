@@ -34468,6 +34468,107 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "spritegrid": {
+   "toolset": "image",
+   "fields": [
+    {
+     "id": "n",
+     "type": "number",
+     "label": "数量（张）",
+     "default": "10",
+     "min": 1,
+     "max": 20000,
+     "required": true,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "cols",
+     "type": "number",
+     "label": "列数",
+     "default": "5",
+     "min": 1,
+     "max": 1000,
+     "required": true,
+     "placeholder": "1–1000"
+    },
+    {
+     "id": "w",
+     "type": "number",
+     "label": "单格宽（px）",
+     "default": "64",
+     "min": 1,
+     "max": 20000,
+     "required": true,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "h",
+     "type": "number",
+     "label": "单格高（px）",
+     "default": "64",
+     "min": 1,
+     "max": 20000,
+     "required": true,
+     "placeholder": "1–20000"
+    }
+   ],
+   "compose": "{n},{cols},{w},{h}",
+   "composeMode": "raw",
+   "example": "10,5,64,64",
+   "submitLabel": "计算",
+   "hint": "输入数量/列数/单格尺寸，得到网格行列、画布尺寸与末行格数；样本 10 张 5 列 64² → 320×128。",
+   "empty": "输入数量与单格尺寸，查看精灵图网格",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^网格",
+    "errorMatch": "^(参数：|参数需)"
+   },
+   "presets": [
+    {
+     "label": "10/5/64",
+     "values": {
+      "n": "10",
+      "cols": "5",
+      "w": "64",
+      "h": "64"
+     }
+    },
+    {
+     "label": "8/4/96",
+     "values": {
+      "n": "8",
+      "cols": "4",
+      "w": "96",
+      "h": "96"
+     }
+    },
+    {
+     "label": "12/6/48",
+     "values": {
+      "n": "12",
+      "cols": "6",
+      "w": "48",
+      "h": "48"
+     }
+    },
+    {
+     "label": "6/3/128",
+     "values": {
+      "n": "6",
+      "cols": "3",
+      "w": "128",
+      "h": "128"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "sprite-grid",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }
