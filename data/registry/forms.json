@@ -14952,10 +14952,10 @@
    "compose": "{a} {b}",
    "example": "255 15",
    "submitLabel": "对比",
-   "hint": "输入两个数值（支持 0x/0b），点击「对比」查看差异位计算结果。",
-   "empty": "输入 A、B 两个数值后点击「对比」",
+   "hint": "输入两个数值（支持 0x/0b），下方即时给出 A/B/XOR 三行位差异。",
+   "empty": "输入 A、B 两个数值，查看位差异",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -14986,7 +14986,14 @@
       "b": "1"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-11",
+    "relation": "R2",
+    "layout": "diff-rows",
+    "result": "rv05",
+    "live": true
+   }
   },
   "bcd": {
    "toolset": "base",

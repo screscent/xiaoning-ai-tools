@@ -198,6 +198,39 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderDiffRows(raw) {
+      var text = String(raw);
+      var ab = text.match(/A\s*0x([0-9a-fA-F]+)[｜|]B\s*0x([0-9a-fA-F]+)/);
+      var xm = text.match(/XOR\s*0x([0-9a-fA-F]+)（(-?\d+)）/);
+      var dm = text.match(/差异位\s*(\d+)\s*个(?:：([^\n]+))?/);
+      var bin = text.match(/二进制\s*([01]{32})/);
+      if (!ab || !xm || !bin) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var aBits = (parseInt(ab[1], 16) >>> 0).toString(2).padStart(32, "0");
+      var bBits = (parseInt(ab[2], 16) >>> 0).toString(2).padStart(32, "0");
+      var xBits = bin[1];
+      function row(label, bits) {
+        var groups = [];
+        for (var g = 0; g < 8; g++) {
+          var cs = "";
+          for (var i = 0; i < 4; i++) {
+            var pos = g * 4 + i, bit = bits.charAt(pos), diff = xBits.charAt(pos) === "1";
+            cs += '<i class="ws-bit' + (bit === "1" ? " on" : "") + (diff ? " diff" : "") + '">' + bit + "</i>";
+          }
+          groups.push('<span class="ws-diff-group">' + cs + "</span>");
+        }
+        return '<div class="ws-diff-row"><span class="ws-diff-label">' + label + '</span><div class="ws-diff-bits">' + groups.join("") + "</div></div>";
+      }
+      var diffN = dm ? dm[1] : "0";
+      var posText = dm && dm[2] ? dm[2].trim() : "—";
+      return '<div class="ws-diff" role="img" aria-label="A 0x' + esc(ab[1]) + ' 与 B 0x' + esc(ab[2]) + ' 差异 ' + diffN + ' 位，XOR 0x' + esc(xm[1]) + '">' +
+        row("A", aBits) + row("B", bBits) + row("XOR", xBits) + "</div>" +
+        '<div class="ws-diff-facts"><span>XOR 0x' + esc(xm[1]) + "（" + esc(xm[2]) + "）</span>" +
+        "<span>差异位 " + esc(diffN) + " 个</span><span>位置 " + esc(posText) + "</span></div>";
+    }
     function renderExtractChip(raw) {
       var text = String(raw);
       var fm = text.match(/字段值\s*(-?\d+)（0x([0-9a-fA-F]+)）/);
@@ -840,6 +873,7 @@
           : ws.layout === "field-window" ? renderFieldWindow(raw)
           : ws.layout === "bit-flip-pair" ? renderBitFlipPair(raw)
           : ws.layout === "extract-chip" ? renderExtractChip(raw)
+          : ws.layout === "diff-rows" ? renderDiffRows(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
