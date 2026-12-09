@@ -339,6 +339,17 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
   .ws-mix-chip{height:56px}
   .ws-mix-hex{font-size:12px}
 }
+/* v8 工作区：W-11 和谐色条（R2：角色 + HEX 多格内联） */
+.ws-harmony{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:10px}
+.ws-harmony-cell{margin:0;display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--line-200);border-radius:12px;background:var(--card);min-width:0}
+.ws-harmony-chip{display:block;height:72px;border-radius:10px;border:1px solid rgba(0,0,0,.12)}
+.ws-harmony-cell figcaption{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ws-harmony-label{font-size:12px;font-weight:600;color:var(--ink-500)}
+.ws-harmony-hex{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900);font-variant-numeric:tabular-nums;word-break:break-all}
+@media (max-width:640px){
+  .ws-harmony{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .ws-harmony-chip{height:56px}
+}
 @media (max-width:800px){
   .tool-workspace .ws-grid{grid-template-columns:1fr}
   .ws-preview{position:static}

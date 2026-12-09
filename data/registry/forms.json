@@ -30345,7 +30345,6 @@
   "color::complement": {
    "toolset": "color",
    "composeMode": "raw",
-   "viz": "swatches",
    "fields": [
     {
      "id": "format",
@@ -30378,8 +30377,8 @@
    "compose": "{format}\n{color}",
    "example": "detail\n#165DFF",
    "submitLabel": "生成",
-   "hint": "从主色生成补色与三元色；档位可选。",
-   "empty": "输入颜色，再点击「生成」",
+   "hint": "输入原色，原色 / 补色 / 两组三元色并排；档位切换时格数随之变化。",
+   "empty": "输入原色，点击「生成」查看和谐色",
    "presets": [
     {
      "label": "品牌蓝",
@@ -30409,7 +30408,18 @@
       "color": ""
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-11",
+    "relation": "R2",
+    "layout": "harmony-strip",
+    "result": "rv05",
+    "live": true,
+    "liveWhen": "^#?[0-9a-fA-F]{3,6}$"
+   },
+   "result": {
+    "view": "rv05"
+   }
   },
   "color::grayscale": {
    "toolset": "color",

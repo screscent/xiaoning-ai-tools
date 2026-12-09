@@ -125,6 +125,21 @@
       clearTimeout(liveTimer);
       liveTimer = setTimeout(function () { if (liveComplete()) submit(true); }, 240);
     }
+    function renderHarmony(raw) {
+      var text = String(raw), cells = [], m;
+      var re = /(原色|补色|三元色)\s*(#[0-9a-fA-F]{3,8})/g;
+      while ((m = re.exec(text))) cells.push({ label: m[1], hex: m[2] });
+      if (!cells.length) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      return '<div class="ws-harmony">' + cells.map(function (c) {
+        return '<figure class="ws-harmony-cell"><span class="ws-harmony-chip" style="background:' + esc(c.hex) +
+          '"></span><figcaption><span class="ws-harmony-label">' + esc(c.label) + '</span><code class="ws-harmony-hex">' +
+          esc(c.hex) + "</code></figcaption></figure>";
+      }).join("") + "</div>";
+    }
     function renderMix(raw) {
       var text = String(raw);
       var res = (text.match(/颜色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
@@ -427,6 +442,7 @@
           : ws.layout === "merge-live" ? renderHero(raw)
           : ws.layout === "tone-band" ? renderBand(raw)
           : ws.layout === "mix-fuse" ? renderMix(raw)
+          : ws.layout === "harmony-strip" ? renderHarmony(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
