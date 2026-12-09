@@ -3039,6 +3039,17 @@
       if (facts.length) html += '<p class="ws-formula">' + esc(facts[facts.length - 1]) + "</p>";
       return html;
     }
+    function renderMmPx(raw) {
+      var text = String(raw);
+      var m = text.match(/(\d+(?:\.\d+)?)mm\s*@\s*(\d+)dpi\s*=\s*(\d+)\s*px/);
+      var mm = m ? m[1] : "—", dpi = m ? m[2] : "—", px = m ? m[3] : "—";
+      var sub = m ? mm + " mm @ " + dpi + " dpi" : "—";
+      var formula = m ? mm + " ÷ 25.4 × " + dpi + " = " + px + " px" : "—";
+      return '<div class="ws-mmp" role="group" aria-label="' + esc(mm + " mm @ " + dpi + " dpi = " + px + " px") + '">' +
+        '<div class="ws-mmp-hero"><small>像素</small><b>' + esc(px + " px") + '</b><span>' + esc(sub) + '</span></div>' +
+        '<div class="ws-mmp-formula">' + esc(formula) + '</div>' +
+        '</div>';
+    }
     function renderPrintSheet(raw) {
       var text = String(raw);
       var pm = text.match(/像素\s*(\d+)\s*[×x]\s*(\d+)\s*@\s*(\d+)dpi/);
@@ -3473,6 +3484,7 @@
           : ws.layout === "density-ladder" ? renderDensityLadder(raw)
           : ws.layout === "bits-budget" ? renderBitsBudget(raw)
           : ws.layout === "print-sheet" ? renderPrintSheet(raw)
+          : ws.layout === "mm-px" ? renderMmPx(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
