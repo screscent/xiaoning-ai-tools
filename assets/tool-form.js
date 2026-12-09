@@ -198,6 +198,32 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderHexByteTrack(raw) {
+      var text = String(raw);
+      var m = text.match(/^分组\s+([0-9a-f]{2}(?:\s+[0-9a-f]{2})*)\s*\n共\s*(\d+)\s*字节/m);
+      if (!m) {
+        var lsHex = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsHex[0] || raw) + "</p>" +
+          (lsHex.length > 1 ? '<p class="result-details">' + esc(lsHex.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var bytes = m[1].trim().split(/\s+/);
+      var total = parseInt(m[2], 10) || bytes.length;
+      var inputEl = document.getElementById("ff_value");
+      var compact = inputEl ? String(inputEl.value).trim().replace(/^0x/i, "").replace(/[\s:_-]/g, "") : "";
+      var odd = /^[0-9a-f]+$/i.test(compact) && compact.length % 2 === 1;
+      var limit = 256;
+      var shown = bytes.slice(0, limit);
+      var cards = shown.map(function (b, i) {
+        return '<span class="ws-hex-byte' + (odd && i === 0 ? " pad" : "") + '">' +
+          "<small>" + String(i).padStart(2, "0") + "</small><b>" + esc(b) + "</b></span>";
+      }).join("");
+      return '<div class="ws-hexbytes" role="img" aria-label="分组 ' + esc(m[1].trim()) + '，共 ' + total + ' 字节">' +
+        '<div class="ws-hex-track">' + cards + "</div>" +
+        '<div class="ws-hex-facts"><span>' + total + " 字节</span><span>" + (total * 8) + " 位</span>" +
+        (odd ? '<span class="ws-hex-padnote">奇数位，首个字节由左侧补 0 得到</span>' : "") +
+        (bytes.length > limit ? '<span class="ws-hex-more">仅显示前 ' + limit + " 字节，完整分组可复制</span>" : "") +
+        "</div></div>";
+    }
     function renderGrayBitpair(raw) {
       var text = String(raw);
       var em = text.match(/^二进制\s*([01]+)\s*\n格雷码\s*(\d+)（0b([01]+)）/m);
@@ -1161,6 +1187,7 @@
           : ws.layout === "float-segments" ? renderFloatSegments(raw)
           : ws.layout === "f16-word" ? renderF16Word(raw)
           : ws.layout === "gray-bitpair" ? renderGrayBitpair(raw)
+          : ws.layout === "hex-byte-track" ? renderHexByteTrack(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

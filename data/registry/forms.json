@@ -13916,10 +13916,10 @@
    "compose": "{value}",
    "example": "deadbeef",
    "submitLabel": "计算",
-   "hint": "粘贴 HEX 串（可含 0x 或空格/冒号/下划线），点击「计算」查看十六进制分组。",
-   "empty": "输入 HEX 串后点击「计算」",
+   "hint": "粘贴 HEX 串（可含 0x 或空格/冒号/下划线），下方即时按字节分组并标出奇数位补零。",
+   "empty": "输入 HEX 串，查看逐字节分组",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -13946,7 +13946,14 @@
       "value": "FF:00:AA"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "hex-byte-track",
+    "result": "rv05",
+    "live": true
+   }
   },
   "ipv6full": {
    "toolset": "base",

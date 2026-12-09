@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="grouphex">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">粘贴 HEX 串（可含 0x 或空格/冒号/下划线），点击「计算」查看十六进制分组。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="grouphex" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">粘贴 HEX 串（可含 0x 或空格/冒号/下划线），下方即时按字节分组并标出奇数位补零。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入 HEX 串后点击「计算」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入 HEX 串，查看逐字节分组</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/base/conv.html">任意进制互转</a><a class="chip" href="../../tools/base/all.html">多进制视图</a><a class="chip" href="../../tools/base/bits.html">32 位展开</a><a class="chip" href="../../tools/base/ops.html">位运算</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "grouphex"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "label": "HEX 串（可含 0x 或空格/冒号/下划线）", "default": "deadbeef", "placeholder": "例如 deadbeef / 0x1234 5678 / FF:00:AA"}], "compose": "{value}", "example": "deadbeef", "submitLabel": "计算", "hint": "粘贴 HEX 串（可含 0x 或空格/冒号/下划线），点击「计算」查看十六进制分组。", "empty": "输入 HEX 串后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "deadbeef", "values": {"value": "deadbeef"}}, {"label": "0x1234 5678", "values": {"value": "0x1234 5678"}}, {"label": "奇数位", "values": {"value": "abc"}}, {"label": "冒号分隔", "values": {"value": "FF:00:AA"}}], "key": "grouphex"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "label": "HEX 串（可含 0x 或空格/冒号/下划线）", "default": "deadbeef", "placeholder": "例如 deadbeef / 0x1234 5678 / FF:00:AA"}], "compose": "{value}", "example": "deadbeef", "submitLabel": "计算", "hint": "粘贴 HEX 串（可含 0x 或空格/冒号/下划线），下方即时按字节分组并标出奇数位补零。", "empty": "输入 HEX 串，查看逐字节分组", "result": {"view": "rv05"}, "presets": [{"label": "deadbeef", "values": {"value": "deadbeef"}}, {"label": "0x1234 5678", "values": {"value": "0x1234 5678"}}, {"label": "奇数位", "values": {"value": "abc"}}, {"label": "冒号分隔", "values": {"value": "FF:00:AA"}}], "workspace": {"model": "W-03", "relation": "R3", "layout": "hex-byte-track", "result": "rv05", "live": true}, "key": "grouphex"};</script>
 <script src="../../assets/toolsets/base.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
