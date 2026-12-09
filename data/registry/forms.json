@@ -3855,37 +3855,37 @@
      "id": "w",
      "type": "number",
      "label": "体重（kg）",
-     "default": "70",
+     "default": "60",
      "min": 20,
      "max": 250,
      "step": 1,
-     "placeholder": "例如 70"
+     "placeholder": "例如 60"
     },
     {
      "id": "min",
      "type": "number",
-     "label": "运动（分钟）",
-     "default": "30",
+     "label": "运动（分钟，可选）",
+     "default": "",
      "min": 0,
      "max": 300,
      "step": 5,
-     "placeholder": "例如 30"
+     "placeholder": "留空按 0"
     }
    ],
    "compose": "{w},{min}",
-   "example": "70,30",
+   "example": "60,0",
    "submitLabel": "计算",
-   "hint": "填写体重与运动分钟，一次给出建议饮水量、参考区间与杯数，并显示份量条。",
-   "empty": "填写体重与运动分钟后点击「计算」",
+   "hint": "填写体重与运动分钟（可选），下方即时给出每日建议饮水量、参考区间、杯数与构成。",
+   "empty": "填写体重，查看每日饮水量；运动分钟可选",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
-     "label": "70kg 30min",
+     "label": "50kg 0min",
      "values": {
-      "w": "70",
-      "min": "30"
+      "w": "50",
+      "min": "0"
      }
     },
     {
@@ -3896,20 +3896,28 @@
      }
     },
     {
+     "label": "70kg 30min",
+     "values": {
+      "w": "70",
+      "min": "30"
+     }
+    },
+    {
      "label": "80kg 60min",
      "values": {
       "w": "80",
       "min": "60"
      }
-    },
-    {
-     "label": "70kg 0min",
-     "values": {
-      "w": "70",
-      "min": "0"
-     }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "water-cylinder",
+    "result": "rv05",
+    "live": true
+   }
   },
   "principal": {
    "toolset": "finance",

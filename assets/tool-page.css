@@ -1625,3 +1625,28 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-step-facts b{font:13px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
 .ws-step-note{margin:0;font-size:12px;line-height:1.55;color:var(--ink-400)}
 @media (max-width:640px){.ws-step-hero b{font-size:28px}}
+.ws-water{display:grid;gap:10px;min-width:0}
+.ws-water-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ws-water-head>span{font:13px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-500);letter-spacing:.03em}
+.ws-water-head em{font-style:normal;font-size:12px;line-height:1.4;padding:3px 8px;border-radius:999px;border:1px solid var(--line-teal);background:var(--teal-050);color:var(--teal-700)}
+.ws-water-body{display:grid;grid-template-columns:66px minmax(0,1fr);gap:14px;align-items:stretch}
+.ws-water-tankwrap{display:grid;grid-template-columns:46px 16px;gap:4px;align-items:stretch}
+.ws-water-tank{position:relative;height:132px;border:1px solid var(--line-blue);border-radius:10px 10px 6px 6px;background:var(--blue-050);overflow:hidden}
+.ws-water-fill{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--blue-600);opacity:.85}
+.ws-water-mark{position:absolute;left:0;right:0;height:1px;background:var(--ink-400);opacity:.45}
+.ws-water-ticks{display:flex;flex-direction:column;justify-content:space-between;height:132px;font-size:12px;color:var(--ink-400);font-variant-numeric:tabular-nums}
+.ws-water-side{display:grid;gap:8px;align-content:start;min-width:0}
+.ws-water-hero{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;margin:0}
+.ws-water-hero b{font:32px/1.05 ui-monospace,Menlo,Consolas,monospace;color:var(--blue-700)}
+.ws-water-hero span{font-size:13px;color:var(--ink-500)}
+.ws-water-hero small{flex-basis:100%;font-size:13px;color:var(--ink-400)}
+.ws-water-range{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:7px 10px;border:1px solid var(--line-blue);border-radius:10px;background:var(--blue-050)}
+.ws-water-range small{font-size:12px;color:var(--ink-500)}
+.ws-water-range b{font:13px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
+.ws-water-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ws-water-facts>span{display:grid;gap:3px;padding:7px 9px;border:1px solid var(--line-blue);border-radius:10px;background:var(--blue-050);min-width:0}
+.ws-water-facts small{font-size:12px;line-height:1.4;color:var(--ink-500)}
+.ws-water-facts b{font:13px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
+.ws-water-formula{margin:0;font-size:12px;line-height:1.55;color:var(--ink-500)}
+.ws-water-note{margin:0;font-size:12px;line-height:1.55;color:var(--ink-400)}
+@media (max-width:640px){.ws-water-hero b{font-size:28px}.ws-water-body{grid-template-columns:58px minmax(0,1fr);gap:10px}.ws-water-tankwrap{grid-template-columns:40px 14px}}

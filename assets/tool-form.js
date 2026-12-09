@@ -1456,6 +1456,33 @@
         '<div class="ws-step-facts"><span><small>步数</small><b>' + esc(steps) + ' 步</b></span><span><small>体重</small><b>' + esc(kg) + ' kg</b></span><span><small>步幅</small><b>' + esc(stride) + " cm</b></span></div>" +
         '<p class="ws-step-note">' + esc(tip ? tip[1] : "按步行估算，速度与地形会影响实际消耗") + "</p></div>";
     }
+    function renderWaterCylinder(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^([\d.]+) kg ｜ 运动 ([\d.]+) 分钟$/m);
+      var m2 = text.match(/^建议饮水 (\d+) ml\/天（约 ([\d.]+) L）$/m);
+      var m3 = text.match(/^参考区间 (\d+)~(\d+) ml（±15%）｜约 (\d+) 杯（250ml）$/m);
+      var m4 = text.match(/^构成：(.+)$/m);
+      var tip = text.match(/^提示：(.+)$/m);
+      if (!m1 || !m2 || !m3) {
+        var lsWt = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsWt[0] || raw) + "</p>" +
+          (lsWt.length > 1 ? '<p class="result-details">' + esc(lsWt.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var kg = m1[1], min = m1[2], ml = m2[1], l = m2[2], lo = m3[1], hi = m3[2], cups = m3[3];
+      var formula = m4 ? m4[1] : (kg + " kg × 35 ml + " + min + " 分钟 × 12 ml");
+      var fill = Math.min(100, parseFloat(ml) / 4000 * 100);
+      var label = "体重 " + kg + " kg，运动 " + min + " 分钟，建议饮水 " + ml + " ml（约 " + l + " L），参考区间 " + lo + "~" + hi + " ml，约 " + cups + " 杯 250ml";
+      return '<div class="ws-water" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-water-head"><span>饮水 · 每日建议量</span><em>≈ ' + esc(cups) + " 杯</em></div>" +
+        '<div class="ws-water-body"><div class="ws-water-tankwrap" aria-hidden="true">' +
+        '<div class="ws-water-tank"><div class="ws-water-fill" style="height:' + fill.toFixed(1) + '%"></div><i class="ws-water-mark" style="bottom:50%"></i><i class="ws-water-mark" style="bottom:75%"></i><i class="ws-water-mark" style="bottom:100%"></i></div>' +
+        '<div class="ws-water-ticks"><span>4L</span><span>3L</span><span>2L</span><span>0</span></div></div>' +
+        '<div class="ws-water-side"><p class="ws-water-hero"><b>' + esc(ml) + '</b><span>ml / 天</span><small>约 ' + esc(l) + " L · 建议总量</small></p>" +
+        '<div class="ws-water-range"><small>参考区间 ±15%</small><b>' + esc(lo) + " ~ " + esc(hi) + ' ml</b></div>' +
+        '<div class="ws-water-facts"><span><small>体重</small><b>' + esc(kg) + ' kg</b></span><span><small>运动</small><b>' + esc(min) + ' 分钟</b></span><span><small>杯数</small><b>' + esc(cups) + " 杯</b></span></div></div></div>" +
+        '<p class="ws-water-formula">构成：' + esc(formula) + "</p>" +
+        '<p class="ws-water-note">' + esc(tip ? tip[1] : "高温、哺乳期需额外增加；分次小口喝") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -3070,6 +3097,7 @@
           : ws.layout === "pregain-band" ? renderPregainBand(raw)
           : ws.layout === "protein-daily" ? renderProteinDaily(raw)
           : ws.layout === "sitting-break" ? renderSittingBreak(raw)
+          : ws.layout === "water-cylinder" ? renderWaterCylinder(raw)
           : ws.layout === "steps-route" ? renderStepsRoute(raw)
           : ws.layout === "sodium-cap" ? renderSodiumCap(raw)
           : renderCompare(raw);
