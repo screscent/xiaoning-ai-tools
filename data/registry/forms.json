@@ -14659,10 +14659,10 @@
    "compose": "{value}",
    "example": "755",
    "submitLabel": "换算",
-   "hint": "输入 3~4 位八进制或 9 位 rwx 符号，点击「换算」查看权限转换结果。",
-   "empty": "输入八进制或符号权限后点击「换算」",
+   "hint": "输入 3~4 位八进制或 9 位 rwx 符号，下方即时显示所有者/组/其他权限矩阵；特殊位请用 4 位八进制。",
+   "empty": "输入八进制或 rwx 符号，查看权限矩阵",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -14689,7 +14689,14 @@
       "value": "rwxr-xr-x"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "chmod-matrix",
+    "result": "rv05",
+    "live": true
+   }
   },
   "bitset": {
    "toolset": "base",

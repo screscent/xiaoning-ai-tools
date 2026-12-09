@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="chmod">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入 3~4 位八进制或 9 位 rwx 符号，点击「换算」查看权限转换结果。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="chmod" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入 3~4 位八进制或 9 位 rwx 符号，下方即时显示所有者/组/其他权限矩阵；特殊位请用 4 位八进制。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入八进制或符号权限后点击「换算」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入八进制或 rwx 符号，查看权限矩阵</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/base/conv.html">任意进制互转</a><a class="chip" href="../../tools/base/all.html">多进制视图</a><a class="chip" href="../../tools/base/bits.html">32 位展开</a><a class="chip" href="../../tools/base/ops.html">位运算</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "chmod"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "label": "权限（八进制或 rwx 符号）", "default": "755", "placeholder": "例如 755 / 2755 / rwxr-xr-x"}], "compose": "{value}", "example": "755", "submitLabel": "换算", "hint": "输入 3~4 位八进制或 9 位 rwx 符号，点击「换算」查看权限转换结果。", "empty": "输入八进制或符号权限后点击「换算」", "result": {"primaryIndex": 0}, "presets": [{"label": "755", "values": {"value": "755"}}, {"label": "2755 setgid", "values": {"value": "2755"}}, {"label": "644", "values": {"value": "644"}}, {"label": "符号输入", "values": {"value": "rwxr-xr-x"}}], "key": "chmod"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "label": "权限（八进制或 rwx 符号）", "default": "755", "placeholder": "例如 755 / 2755 / rwxr-xr-x"}], "compose": "{value}", "example": "755", "submitLabel": "换算", "hint": "输入 3~4 位八进制或 9 位 rwx 符号，下方即时显示所有者/组/其他权限矩阵；特殊位请用 4 位八进制。", "empty": "输入八进制或 rwx 符号，查看权限矩阵", "result": {"view": "rv05"}, "presets": [{"label": "755", "values": {"value": "755"}}, {"label": "2755 setgid", "values": {"value": "2755"}}, {"label": "644", "values": {"value": "644"}}, {"label": "符号输入", "values": {"value": "rwxr-xr-x"}}], "workspace": {"model": "W-03", "relation": "R3", "layout": "chmod-matrix", "result": "rv05", "live": true}, "key": "chmod"};</script>
 <script src="../../assets/toolsets/base.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

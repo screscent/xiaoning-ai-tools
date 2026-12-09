@@ -199,6 +199,33 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderChmodMatrix(raw) {
+      var text = String(raw);
+      var om = text.match(/^所有者\s+([r-][w-][x-])｜组\s+([r-][w-][x-])｜其他\s+([r-][w-][x-])/m);
+      var sm = text.match(/^符号:\s*([r-]{1}[w-]{1}[x-]{1}[r-]{1}[w-]{1}[x-]{1}[r-]{1}[w-]{1}[x-]{1})/m);
+      var oct = text.match(/^八进制:\s*([0-7]{3,4})/m);
+      var sp = text.match(/^特殊位:\s*(.+)$/m);
+      if (!om) {
+        var lsCh = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsCh[0] || raw) + "</p>" +
+          (lsCh.length > 1 ? '<p class="result-details">' + esc(lsCh.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var roles = [["所有者", om[1]], ["组", om[2]], ["其他", om[3]]];
+      function roleValue(g) { return (g.charAt(0) === "r" ? 4 : 0) | (g.charAt(1) === "w" ? 2 : 0) | (g.charAt(2) === "x" ? 1 : 0); }
+      var rows = roles.map(function (role) {
+        var name = role[0], g = role[1], cells = "";
+        ["r", "w", "x"].forEach(function (perm, i) {
+          var on = g.charAt(i) === perm;
+          cells += '<span class="ws-chmod-perm' + (on ? " on" : " off") + '">' + (on ? perm : "–") + "</span>";
+        });
+        return '<div class="ws-chmod-row"><span class="ws-chmod-role">' + name + '</span><span class="ws-chmod-perms">' + cells + '</span><b class="ws-chmod-num">' + roleValue(g) + "</b></div>";
+      }).join("");
+      var special = sp ? sp[1].trim() : "未提供（9 位符号模式不含 s/t）";
+      return '<div class="ws-chmod" role="group" aria-label="权限矩阵 ' + esc(sm ? sm[1] : om[1] + om[2] + om[3]) + '">' +
+        '<p class="ws-chmod-head"><code>' + esc(oct ? oct[1] : "") + "</code><span>" + esc(sm ? sm[1] : om[1] + om[2] + om[3]) + "</span></p>" +
+        '<div class="ws-chmod-cols"><span>角色</span><span>读 / 写 / 执行</span><span>值</span></div>' + rows +
+        '<p class="ws-chmod-special"><small>特殊位</small><b>' + esc(special) + "</b></p></div>";
+    }
     function renderClzZeroRange(raw) {
       var text = String(raw);
       var m = text.match(/^32 位\s*([01\s]+)\s*\n前导零\s*(\d+)\s*位/m);
@@ -1526,6 +1553,7 @@
           : ws.layout === "xor-keycycle" ? renderXorKeycycle(raw)
           : ws.layout === "zigzag-map" ? renderZigzagMap(raw)
           : ws.layout === "clz-zerorange" ? renderClzZeroRange(raw)
+          : ws.layout === "chmod-matrix" ? renderChmodMatrix(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
