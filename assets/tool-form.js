@@ -223,6 +223,30 @@
         '<span><small>输入反射</small><b>refin/refout</b></span></div>' +
         '<p class="ws-arc-note">与 CRC16/MODBUS 使用相同多项式，但 ARC 初值为 0000、MODBUS 为 FFFF，所以同一文本结果不同；空格与换行按原文计入。</p></div>';
     }
+    function renderCcittParams(raw) {
+      var text = String(raw);
+      var m = text.match(/^CRC16\/CCITT-FALSE\s*([0-9A-Fa-f]{4})\s*\n十进制\s*(\d+)/);
+      if (!m) {
+        var lsCc = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsCc[0] || raw) + "</p>" +
+          (lsCc.length > 1 ? '<p class="result-details">' + esc(lsCc.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var hex = m[1].toUpperCase(), decimal = m[2];
+      var inputEl = document.getElementById("ff_value");
+      var inputText = inputEl ? String(inputEl.value) : "";
+      var bytes = Array.from(new TextEncoder().encode(inputText)).length;
+      var standard = inputText === "123456789";
+      var label = "CRC-16/CCITT-FALSE " + hex + "，十进制 " + decimal + "，输入 " + bytes +
+        " 字节，init FFFF，多项式 1021，无反射；标准样本 123456789 得 29B1";
+      return '<div class="ws-ccitt" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-ccitt-head"><span>CRC-16/CCITT-FALSE</span>' + (standard ? "<em>标准样本 check</em>" : "<em>UTF-8 原文</em>") + "</div>" +
+        '<p class="ws-ccitt-main"><code>' + hex + "</code><span>十进制 <b>" + esc(decimal) + "</b></span></p>" +
+        '<div class="ws-ccitt-facts"><span><small>UTF-8 字节</small><b>' + bytes + "</b></span>" +
+        '<span><small>初值 init</small><b>0xFFFF</b></span>' +
+        '<span><small>多项式 poly</small><b>0x1021</b></span>' +
+        '<span><small>输入反射</small><b>无（MSB-first）</b></span></div>' +
+        '<p class="ws-ccitt-note">与 CRC-16/XMODEM 同为多项式 1021，但 CCITT-FALSE 初值为 FFFF（XMODEM 为 0000）；与 MODBUS/ARC 的反射多项式 A001 也不同。空格与换行按原文计入。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -1779,6 +1803,7 @@
           : ws.layout === "hash-all-ledger" ? renderHashAllLedger(raw)
           : ws.layout === "crc16-frame" ? renderCrc16Frame(raw)
           : ws.layout === "arc-register" ? renderArcRegister(raw)
+          : ws.layout === "ccitt-params" ? renderCcittParams(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
