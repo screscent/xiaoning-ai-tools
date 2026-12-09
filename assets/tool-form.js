@@ -125,6 +125,25 @@
       clearTimeout(liveTimer);
       liveTimer = setTimeout(function () { if (liveComplete()) submit(true); }, 240);
     }
+    function renderHero(raw) {
+      var text = String(raw);
+      var hex = swatchesFrom(text)[0] || "";
+      var rgb = (text.match(/rgb\(([^)]+)\)/) || [])[1] || "";
+      if (!hex && !rgb) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var parts = rgb ? rgb.split(",").map(function (s) { return s.trim(); }) : [];
+      var html = "";
+      if (hex) html += '<div class="ws-hero-chip" style="background:' + esc(hex) + '" aria-label="颜色 ' + esc(hex) + '"></div>';
+      if (hex) html += '<p class="ws-hero-hex">' + esc(hex) + "</p>";
+      if (rgb) html += '<p class="ws-hero-rgb">rgb(<b>' + esc(rgb) + "</b>)</p>";
+      if (parts.length === 3) html += '<div class="ws-hero-parts">' + ["R", "G", "B"].map(function (k, i) {
+        return '<span class="ws-hero-part"><em>' + k + "</em>" + esc(parts[i]) + "</span>";
+      }).join("") + "</div>";
+      return html;
+    }
     function renderRuler(raw) {
       var text = String(raw);
       var lumM = text.match(/相对亮度\s*([\d.]+)/);
@@ -298,7 +317,8 @@
       } else if (view === "rv10" || view === "RV-10") {
         card.innerHTML = renderDecision(raw);
       } else if (view === "rv05" || view === "RV-05") {
-        card.innerHTML = ws.layout === "inline-strip" ? renderStrip(raw) : renderCompare(raw);
+        card.innerHTML = ws.layout === "inline-strip" ? renderStrip(raw)
+          : (ws.layout === "merge-live" ? renderHero(raw) : renderCompare(raw));
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
       } else if (view === "rv02" || view === "RV-02") {

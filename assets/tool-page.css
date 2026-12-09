@@ -268,6 +268,19 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
   .rv-primary{font-size:20px}
   .rv-facts{grid-template-columns:1fr}
 }
+/* v8 工作区：W-02 即时转换（R3 融合：色块即产物，输入与产物同屏） */
+.ws-merge-grid{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:16px;align-items:start}
+.ws-merge-stage{min-width:0}
+.ws-hero .ws-hero-chip{width:100%;height:140px;border-radius:12px;border:1px solid rgba(0,0,0,.12);margin:0 0 10px}
+.ws-hero-hex{margin:0 0 6px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-500);word-break:break-all}
+.ws-hero-rgb{margin:0 0 10px;font-size:18px;font-weight:700;color:var(--ink-900);font-variant-numeric:tabular-nums;word-break:break-word}
+.ws-hero-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ws-hero-part{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--line-200);border-radius:10px;background:var(--card);font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink-900)}
+.ws-hero-part em{font-style:normal;font-size:12px;font-weight:600;color:var(--ink-500)}
+@media (max-width:800px){
+  .ws-merge-grid{grid-template-columns:1fr}
+  .ws-hero .ws-hero-chip{height:96px}
+}
 @media (max-width:800px){
   .tool-workspace .ws-grid{grid-template-columns:1fr}
   .ws-preview{position:static}

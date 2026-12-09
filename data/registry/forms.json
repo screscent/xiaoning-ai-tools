@@ -29094,7 +29094,6 @@
   "color::hex2rgb": {
    "toolset": "color",
    "composeMode": "raw",
-   "viz": "swatches",
    "fields": [
     {
      "id": "format",
@@ -29131,8 +29130,8 @@
    "compose": "{format}\n{value}",
    "example": "detail\n#165DFF",
    "submitLabel": "转换",
-   "hint": "输入 HEX 转 RGB；详情一次给 rgb、分量与 HEX 分量。",
-   "empty": "输入 HEX 色值，再点击「转换」",
+   "hint": "输入 HEX，右侧色块与 RGB 分量实时联动；详情/数值/CSS/JSON 四档输出。",
+   "empty": "输入 HEX 色值，右侧即时显示颜色与 RGB",
    "presets": [
     {
      "label": "品牌蓝",
@@ -29162,7 +29161,18 @@
       "value": ""
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-02",
+    "relation": "R3",
+    "layout": "merge-live",
+    "result": "rv05",
+    "live": true,
+    "liveWhen": "^#?[0-9a-fA-F]{3,6}$"
+   },
+   "result": {
+    "view": "rv05"
+   }
   },
   "color::rgb2hex": {
    "toolset": "color",
