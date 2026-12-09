@@ -211,6 +211,8 @@ IMG_WORKSPACES = {
              "hint": "选择图片后运行，以 0.9 质量转换为 WebP，预览结果、估算体积并下载。"},
     "thumb": {"model": "W-05", "relation": "R4", "layout": "image-thumb", "result": "rv09",
               "hint": "选择图片后运行，最长边压到 1280px（不放大），预览结果、估算体积并下载 JPEG。"},
+    "resize": {"model": "W-05", "relation": "R4", "layout": "image-resize", "result": "rv09", "paramLabel": "目标宽度",
+               "hint": "选择图片并设定目标宽度（1–8000）后运行，高度等比缩放，预览结果、估算体积并下载。"},
 }
 
 
