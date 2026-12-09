@@ -9,19 +9,47 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/design/index.html">图像与设计</a> / <a href="../../tools/image/index.html">图片尺寸与体积工具集</a> / 像素与打印尺寸</div>
-<h1>像素与打印尺寸</h1><p class="lead">宽高 → 总像素 / 百万像素 / 300dpi 打印厘米</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">图像与设计 · 图片尺寸与体积工具集</div>
+  <h1>像素与打印尺寸</h1>
+  <p class="lead">宽高 → 总像素 / 百万像素 / 300dpi 打印厘米</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-workspace" data-form="imgpixels" data-workspace="W-03" data-relation="R3">
+  <div class="ws-grid">
+    <div class="ws-preview">
+      <div id="resultCard" class="result-card is-empty" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入宽高，查看像素与打印尺寸</p></div>
+    </div>
+    <div class="ws-controls">
+      <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入宽高，即时查看总像素、百万像素、最简比例与 300dpi 打印厘米；样本 1920×1080 → 2,073,600 px / 16.3×9.1 cm。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+      <div id="toolFormFields" class="form-grid"></div>
+      <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+      <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+      <div class="actions form-actions">
+        <button id="formRun" class="primary" type="button">计算</button>
+        <button id="formReset" class="ghost" type="button">重置</button>
+        <button id="formCopy" class="ghost" type="button">复制结果</button>
+        <span id="formMsg" class="msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/image/imgratio.html">宽高比计算</a><a class="chip" href="../../tools/image/imgresize.html">等比缩放</a><a class="chip" href="../../tools/image/imgdpi.html">DPI 与打印尺寸</a><a class="chip" href="../../tools/image/px2mm.html">像素转毫米</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：1920,1080。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "imgpixels"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "w", "type": "number", "label": "宽度（px）", "default": "1920", "min": 1, "max": 20000, "placeholder": "1–20000"}, {"id": "h", "type": "number", "label": "高度（px）", "default": "1080", "min": 1, "max": 20000, "placeholder": "1–20000"}], "compose": "{w},{h}", "composeMode": "raw", "example": "1920,1080", "submitLabel": "计算", "hint": "输入宽高，即时查看总像素、百万像素、最简比例与 300dpi 打印厘米；样本 1920×1080 → 2,073,600 px / 16.3×9.1 cm。", "empty": "输入宽高，查看像素与打印尺寸", "result": {"view": "rv05", "primaryMatch": "^总像素", "errorMatch": "^格式："}, "presets": [{"label": "1080p", "values": {"w": "1920", "h": "1080"}}, {"label": "4K", "values": {"w": "3840", "h": "2160"}}, {"label": "方图 1080²", "values": {"w": "1080", "h": "1080"}}, {"label": "印刷 3000×2000", "values": {"w": "3000", "h": "2000"}}], "workspace": {"model": "W-03", "relation": "R3", "layout": "pixel-metrics", "result": "rv05", "live": true}, "key": "imgpixels"};</script>
 <script src="../../assets/toolsets/image.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

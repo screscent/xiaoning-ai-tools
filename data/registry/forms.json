@@ -33130,6 +33130,77 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "imgpixels": {
+   "toolset": "image",
+   "fields": [
+    {
+     "id": "w",
+     "type": "number",
+     "label": "宽度（px）",
+     "default": "1920",
+     "min": 1,
+     "max": 20000,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "h",
+     "type": "number",
+     "label": "高度（px）",
+     "default": "1080",
+     "min": 1,
+     "max": 20000,
+     "placeholder": "1–20000"
+    }
+   ],
+   "compose": "{w},{h}",
+   "composeMode": "raw",
+   "example": "1920,1080",
+   "submitLabel": "计算",
+   "hint": "输入宽高，即时查看总像素、百万像素、最简比例与 300dpi 打印厘米；样本 1920×1080 → 2,073,600 px / 16.3×9.1 cm。",
+   "empty": "输入宽高，查看像素与打印尺寸",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^总像素",
+    "errorMatch": "^格式："
+   },
+   "presets": [
+    {
+     "label": "1080p",
+     "values": {
+      "w": "1920",
+      "h": "1080"
+     }
+    },
+    {
+     "label": "4K",
+     "values": {
+      "w": "3840",
+      "h": "2160"
+     }
+    },
+    {
+     "label": "方图 1080²",
+     "values": {
+      "w": "1080",
+      "h": "1080"
+     }
+    },
+    {
+     "label": "印刷 3000×2000",
+     "values": {
+      "w": "3000",
+      "h": "2000"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "pixel-metrics",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

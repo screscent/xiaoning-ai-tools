@@ -3039,6 +3039,26 @@
       if (facts.length) html += '<p class="ws-formula">' + esc(facts[facts.length - 1]) + "</p>";
       return html;
     }
+    function renderPixelMetrics(raw) {
+      var text = String(raw);
+      var sm = text.match(/尺寸\s*(\d+)\s*[×x]\s*(\d+)/);
+      var tm = text.match(/总像素\s*([\d,]+)/);
+      var mm = text.match(/约\s*([\d.]+)\s*百万像素/);
+      var rm = text.match(/最简比例\s*(\S+)/);
+      var pm = text.match(/@300dpi\s*打印\s*([\d.]+)\s*[×x]\s*([\d.]+)\s*cm/);
+      var size = sm ? sm[1] + " × " + sm[2] : "—";
+      var total = tm ? tm[1] : "—";
+      var mp = mm ? "约 " + mm[1] + " MP" : "—";
+      var ratio = rm ? rm[1] : "—";
+      var print = pm ? pm[1] + " × " + pm[2] + " cm" : "—";
+      return '<div class="ws-pixel" role="group" aria-label="总像素 ' + esc(total) + "，尺寸 " + esc(size) + "，" + esc(mp) + "，比例 " + esc(ratio) + "，300dpi 打印 " + esc(print) + '">' +
+        '<div class="ws-pixel-hero"><small>总像素</small><b>' + esc(total) + '</b><span>尺寸 ' + esc(size) + '</span></div>' +
+        '<div class="ws-pixel-grid">' +
+        '<div class="ws-pixel-tile"><small>百万像素</small><b>' + esc(mp) + '</b></div>' +
+        '<div class="ws-pixel-tile"><small>最简比例</small><b>' + esc(ratio) + '</b></div>' +
+        '<div class="ws-pixel-tile is-wide"><small>@300dpi 打印</small><b>' + esc(print) + '</b></div>' +
+        '</div></div>';
+    }
     function renderFitCanvas(raw) {
       var text = String(raw);
       var km = text.match(/缩放比\s*([\d.]+)/);
@@ -3267,6 +3287,7 @@
           : ws.layout === "steps-route" ? renderStepsRoute(raw)
           : ws.layout === "sodium-cap" ? renderSodiumCap(raw)
           : ws.layout === "fit-canvas" ? renderFitCanvas(raw)
+          : ws.layout === "pixel-metrics" ? renderPixelMetrics(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
