@@ -13555,10 +13555,10 @@
    "compose": "{value}",
    "example": "12345678",
    "submitLabel": "翻转",
-   "hint": "输入偶数位十六进制（可带 0x），点击「翻转」查看字节序转换结果。",
-   "empty": "输入偶数位十六进制后点击「翻转」",
+   "hint": "输入偶数位十六进制（可带 0x），下方即时给出高/低字节序列与反转结果。",
+   "empty": "输入偶数位十六进制，查看字节序",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -13585,7 +13585,14 @@
       "value": "123"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "endian-bytes",
+    "result": "rv05",
+    "live": true
+   }
   },
   "datasize": {
    "toolset": "base",

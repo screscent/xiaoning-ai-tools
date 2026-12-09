@@ -198,6 +198,31 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderEndianBytes(raw) {
+      var text = String(raw);
+      var om = text.match(/原始:\s*0x([0-9a-f]+)/i);
+      var hm = text.match(/高字节在前:\s*([0-9a-f ]+)/i);
+      var lm = text.match(/低字节在前:\s*([0-9a-f ]+)/i);
+      var rm = text.match(/反转后:\s*0x([0-9a-f]+)/i);
+      var bm = text.match(/字节数\s*(\d+)/);
+      if (!om || !hm || !lm || !rm) {
+        var ls6 = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls6[0] || raw) + "</p>" +
+          (ls6.length > 1 ? '<p class="result-details">' + esc(ls6.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      function bytes(line, cls) {
+        return line.trim().split(/\s+/).map(function (b) {
+          return '<i class="ws-endian-byte ' + cls + '">' + esc(b.toUpperCase()) + "</i>";
+        }).join("");
+      }
+      var n = bm ? bm[1] : "0";
+      return '<div class="ws-endian" role="img" aria-label="原始 0x' + esc(om[1]) + '，反转后 0x' + esc(rm[1]) + '">' +
+        '<p class="ws-endian-rev">反转后 <b>0x' + esc(rm[1].toUpperCase()) + "</b></p>" +
+        '<div class="ws-endian-row"><span class="ws-endian-label">高字节在前</span><div class="ws-endian-bytes">' + bytes(hm[1], "hi") + "</div></div>" +
+        '<div class="ws-endian-row"><span class="ws-endian-label">低字节在前</span><div class="ws-endian-bytes">' + bytes(lm[1], "lo") + "</div></div></div>" +
+        '<div class="ws-endian-facts"><span>字节数 ' + esc(n) + "</span><span>原始 0x" + esc(om[1].toUpperCase()) +
+        "</span><span>反转 0x" + esc(rm[1].toUpperCase()) + "</span></div>";
+    }
     function renderDatasizeGrid(raw) {
       var text = String(raw);
       var im = text.match(/^输入\s+(\S+)\s+(\S+)/m);
@@ -1036,6 +1061,7 @@
           : ws.layout === "cp-tiles" ? renderCpTiles(raw)
           : ws.layout === "crc-badge" ? renderCrcBadge(raw)
           : ws.layout === "datasize-grid" ? renderDatasizeGrid(raw)
+          : ws.layout === "endian-bytes" ? renderEndianBytes(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

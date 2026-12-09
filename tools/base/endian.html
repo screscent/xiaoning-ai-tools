@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="endian">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入偶数位十六进制（可带 0x），点击「翻转」查看字节序转换结果。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="endian" data-workspace="W-05" data-relation="R4">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入偶数位十六进制（可带 0x），下方即时给出高/低字节序列与反转结果。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入偶数位十六进制后点击「翻转」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入偶数位十六进制，查看字节序</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/base/conv.html">任意进制互转</a><a class="chip" href="../../tools/base/all.html">多进制视图</a><a class="chip" href="../../tools/base/bits.html">32 位展开</a><a class="chip" href="../../tools/base/ops.html">位运算</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "endian"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "label": "十六进制（偶数位，可带 0x）", "default": "12345678", "placeholder": "例如 12345678 / 0xa1b2"}], "compose": "{value}", "example": "12345678", "submitLabel": "翻转", "hint": "输入偶数位十六进制（可带 0x），点击「翻转」查看字节序转换结果。", "empty": "输入偶数位十六进制后点击「翻转」", "result": {"primaryIndex": 0}, "presets": [{"label": "四字节", "values": {"value": "12345678"}}, {"label": "两字节", "values": {"value": "0xa1b2"}}, {"label": "单字节", "values": {"value": "ff"}}, {"label": "奇数位错误", "values": {"value": "123"}}], "key": "endian"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "label": "十六进制（偶数位，可带 0x）", "default": "12345678", "placeholder": "例如 12345678 / 0xa1b2"}], "compose": "{value}", "example": "12345678", "submitLabel": "翻转", "hint": "输入偶数位十六进制（可带 0x），下方即时给出高/低字节序列与反转结果。", "empty": "输入偶数位十六进制，查看字节序", "result": {"view": "rv05"}, "presets": [{"label": "四字节", "values": {"value": "12345678"}}, {"label": "两字节", "values": {"value": "0xa1b2"}}, {"label": "单字节", "values": {"value": "ff"}}, {"label": "奇数位错误", "values": {"value": "123"}}], "workspace": {"model": "W-05", "relation": "R4", "layout": "endian-bytes", "result": "rv05", "live": true}, "key": "endian"};</script>
 <script src="../../assets/toolsets/base.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
