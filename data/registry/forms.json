@@ -30290,8 +30290,8 @@
    "compose": "{format}\n{from},{to},{ratio}",
    "example": "detail\n#ff0000,#0000ff,50",
    "submitLabel": "混合",
-   "hint": "输两色与 B 权重，一次给出混合色、A/B 回显与 rgb；权重 0 全 A，100 全 B。",
-   "empty": "输入两色与比例，再点击「混合」查看结果",
+   "hint": "输两色与 B 权重，A / B / 混合三色同屏，权重条与 rgb 即时更新。",
+   "empty": "输入两色与权重，点击「混合」查看结果",
    "presets": [
     {
      "label": "红蓝 50%",
@@ -30330,7 +30330,17 @@
      }
     }
    ],
-   "viz": "swatches"
+   "workspace": {
+    "model": "W-11",
+    "relation": "R3",
+    "layout": "mix-fuse",
+    "result": "rv05",
+    "live": true,
+    "liveWhen": "^#?[0-9a-fA-F]{3,6}$"
+   },
+   "result": {
+    "view": "rv05"
+   }
   },
   "color::complement": {
    "toolset": "color",

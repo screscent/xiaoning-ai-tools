@@ -125,6 +125,28 @@
       clearTimeout(liveTimer);
       liveTimer = setTimeout(function () { if (liveComplete()) submit(true); }, 240);
     }
+    function renderMix(raw) {
+      var text = String(raw);
+      var res = (text.match(/颜色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      var ab = text.match(/A\s*(#[0-9a-fA-F]{3,8})[^\n]*?B\s*(#[0-9a-fA-F]{3,8})[^\n]*?([\d.]+)%/);
+      var rgb = (text.match(/rgb\(([^)]+)\)/) || [])[1];
+      if (!res || !ab) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var w = Math.max(0, Math.min(100, Number(ab[3])));
+      function cell(label, hex, isRes) {
+        return '<figure class="ws-mix-cell' + (isRes ? " is-result" : "") + '">' +
+          '<span class="ws-mix-chip" style="background:' + esc(hex) + '"></span>' +
+          '<figcaption><span class="ws-mix-label">' + esc(label) + '</span><code class="ws-mix-hex">' + esc(hex) + "</code></figcaption></figure>";
+      }
+      return '<div class="ws-mix">' + cell("A", ab[1]) + cell("B", ab[2]) + cell("混合", res, true) + "</div>" +
+        '<div class="ws-mix-weight"><span class="ws-mix-weight-track" role="meter" aria-label="B 权重" aria-valuenow="' + w +
+        '" aria-valuemin="0" aria-valuemax="100"><span class="ws-mix-weight-fill" style="width:' + w +
+        '%"></span></span><span class="ws-mix-weight-label">B 权重 ' + w + "%</span></div>" +
+        (rgb ? '<p class="ws-mix-rgb">rgb(' + esc(rgb) + ")</p>" : "");
+    }
     function renderShadow(raw) {
       var text = String(raw);
       var m = text.match(/box-shadow:\s*([^;\n]+);?/);
@@ -404,6 +426,7 @@
         card.innerHTML = ws.layout === "inline-strip" ? renderStrip(raw)
           : ws.layout === "merge-live" ? renderHero(raw)
           : ws.layout === "tone-band" ? renderBand(raw)
+          : ws.layout === "mix-fuse" ? renderMix(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
