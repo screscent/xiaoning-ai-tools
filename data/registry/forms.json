@@ -33956,6 +33956,93 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "imgdpi": {
+   "toolset": "image",
+   "fields": [
+    {
+     "id": "w",
+     "type": "number",
+     "label": "宽度（px）",
+     "default": "3000",
+     "min": 1,
+     "max": 20000,
+     "required": true,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "h",
+     "type": "number",
+     "label": "高度（px）",
+     "default": "2000",
+     "min": 1,
+     "max": 20000,
+     "required": true,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "dpi",
+     "type": "number",
+     "label": "DPI",
+     "default": "300",
+     "min": 1,
+     "max": 2400,
+     "required": true,
+     "placeholder": "1–2400"
+    }
+   ],
+   "compose": "{w},{h},{dpi}",
+   "composeMode": "raw",
+   "example": "3000,2000,300",
+   "submitLabel": "计算",
+   "hint": "输入像素宽高与 DPI，换算英寸与厘米打印尺寸；样本 3000×2000@300 → 25.4×16.9 cm。",
+   "empty": "输入像素与 DPI，查看打印尺寸",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^像素",
+    "errorMatch": "^(格式：|\\(DPI)"
+   },
+   "presets": [
+    {
+     "label": "3000×2000@300",
+     "values": {
+      "w": "3000",
+      "h": "2000",
+      "dpi": "300"
+     }
+    },
+    {
+     "label": "1080p@72",
+     "values": {
+      "w": "1920",
+      "h": "1080",
+      "dpi": "72"
+     }
+    },
+    {
+     "label": "A4@300",
+     "values": {
+      "w": "3508",
+      "h": "2480",
+      "dpi": "300"
+     }
+    },
+    {
+     "label": "1080@150",
+     "values": {
+      "w": "1080",
+      "h": "1080",
+      "dpi": "150"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "print-sheet",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

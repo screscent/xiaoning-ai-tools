@@ -3039,6 +3039,20 @@
       if (facts.length) html += '<p class="ws-formula">' + esc(facts[facts.length - 1]) + "</p>";
       return html;
     }
+    function renderPrintSheet(raw) {
+      var text = String(raw);
+      var pm = text.match(/像素\s*(\d+)\s*[×x]\s*(\d+)\s*@\s*(\d+)dpi/);
+      var im = text.match(/打印\s*([\d.]+)\s*[×x]\s*([\d.]+)\s*英寸/);
+      var cm = text.match(/打印\s*([\d.]+)\s*[×x]\s*([\d.]+)\s*cm/);
+      var src = pm ? "像素 " + pm[1] + " × " + pm[2] + " @ " + pm[3] + "dpi" : "—";
+      var dpi = pm ? pm[3] : "—";
+      var inch = im ? im[1] + " × " + im[2] : "—";
+      var size = cm ? cm[1] + " × " + cm[2] + " cm" : "—";
+      return '<div class="ws-print" role="group" aria-label="打印 ' + esc(size) + "，" + esc(src) + "，英寸 " + esc(inch) + '">' +
+        '<div class="ws-print-hero"><small>打印尺寸</small><b>' + esc(size) + '</b><span>' + esc(src) + '</span></div>' +
+        '<div class="ws-print-facts"><span><small>英寸</small><b>' + esc(inch) + '</b></span><span><small>DPI</small><b>' + esc(dpi) + '</b></span></div>' +
+        '</div>';
+    }
     function renderBitsBudget(raw) {
       var text = String(raw);
       var sm = text.match(/(\d+)\s*[×x]\s*(\d+)\s*@\s*(\d+)bit/);
@@ -3458,6 +3472,7 @@
           : ws.layout === "fmt-verdict" ? renderFmtVerdict(raw)
           : ws.layout === "density-ladder" ? renderDensityLadder(raw)
           : ws.layout === "bits-budget" ? renderBitsBudget(raw)
+          : ws.layout === "print-sheet" ? renderPrintSheet(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
