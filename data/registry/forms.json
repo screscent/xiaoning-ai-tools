@@ -2226,10 +2226,10 @@
    "compose": "{v}",
    "example": "7\n6.5\n8",
    "submitLabel": "计算",
-   "hint": "每行一天的睡眠小时数，一次给出均值、债/盈余分级、范围、达标天数与建议。",
-   "empty": "每行输入一天睡眠小时数后点击「计算」",
+   "hint": "每行输入一天睡眠小时数，下方即时给出平均、债务分级、达标天数与补觉建议。",
+   "empty": "每行输入一天睡眠小时数，查看睡眠债与达标天数",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
@@ -2256,7 +2256,15 @@
       "v": "7\n7\n6\n6\n7\n9\n9"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "sleep-debt-bars",
+    "result": "rv05",
+    "live": true
+   }
   },
   "bac": {
    "toolset": "health",

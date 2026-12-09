@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="sleepdebt">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">每行一天的睡眠小时数，一次给出均值、债/盈余分级、范围、达标天数与建议。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="sleepdebt" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">每行输入一天睡眠小时数，下方即时给出平均、债务分级、达标天数与补觉建议。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">每行输入一天睡眠小时数后点击「计算」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">每行输入一天睡眠小时数，查看睡眠债与达标天数</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/health/bmi.html">BMI 与体型</a><a class="chip" href="../../tools/health/bmr.html">基础代谢 BMR</a><a class="chip" href="../../tools/health/tdee.html">每日消耗 TDEE</a><a class="chip" href="../../tools/health/water.html">每日饮水</a></div></section>
 <details class="advanced-input">
@@ -44,7 +41,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "sleepdebt"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "v", "type": "text", "multiline": true, "rows": 5, "label": "每日睡眠（每行一天，单位小时）", "default": "7\n6.5\n8", "placeholder": "每行一天，如 7"}], "compose": "{v}", "example": "7\n6.5\n8", "submitLabel": "计算", "hint": "每行一天的睡眠小时数，一次给出均值、债/盈余分级、范围、达标天数与建议。", "empty": "每行输入一天睡眠小时数后点击「计算」", "result": {"primaryIndex": 1}, "presets": [{"label": "3 天记录", "values": {"v": "7\n6.5\n8"}}, {"label": "7 天不足", "values": {"v": "6\n6\n6.5\n7\n6\n5.5\n7"}}, {"label": "7 天达标", "values": {"v": "8\n8\n8\n8\n8\n8\n8"}}, {"label": "周末补觉", "values": {"v": "7\n7\n6\n6\n7\n9\n9"}}], "key": "sleepdebt"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "v", "type": "text", "multiline": true, "rows": 5, "label": "每日睡眠（每行一天，单位小时）", "default": "7\n6.5\n8", "placeholder": "每行一天，如 7"}], "compose": "{v}", "example": "7\n6.5\n8", "submitLabel": "计算", "hint": "每行输入一天睡眠小时数，下方即时给出平均、债务分级、达标天数与补觉建议。", "empty": "每行输入一天睡眠小时数，查看睡眠债与达标天数", "result": {"view": "rv05"}, "presets": [{"label": "3 天记录", "values": {"v": "7\n6.5\n8"}}, {"label": "7 天不足", "values": {"v": "6\n6\n6.5\n7\n6\n5.5\n7"}}, {"label": "7 天达标", "values": {"v": "8\n8\n8\n8\n8\n8\n8"}}, {"label": "周末补觉", "values": {"v": "7\n7\n6\n6\n7\n9\n9"}}], "composeMode": "raw", "workspace": {"model": "W-03", "relation": "R3", "layout": "sleep-debt-bars", "result": "rv05", "live": true}, "key": "sleepdebt"};</script>
 <script src="../../assets/toolsets/health.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

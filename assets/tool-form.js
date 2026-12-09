@@ -1535,6 +1535,39 @@
         '<p class="ws-whtr-ref">参考：' + esc(m3 ? m3[1] : "<0.5 健康目标（WHO）；≥0.5 需关注，≥0.6 风险显著") + "</p>" +
         '<p class="ws-whtr-note">' + esc(tip ? tip[1] : "仅作筛查参考，不能替代医学诊断") + "</p></div>";
     }
+    function renderSleepDebtBars(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^记录 (\d+) 天 ｜ ([\d.]+)~([\d.]+) 小时$/m);
+      var m2 = text.match(/^平均 ([\d.]+) 小时（目标 8）$/m);
+      var m3d = text.match(/^累计睡眠债 ([\d.]+) 小时（(.+)）$/m);
+      var m3s = text.match(/^累计盈余 ([\d.]+) 小时（充足）$/m);
+      var m4 = text.match(/^达标 (\d+)\/(\d+) 天（≥8 小时）$/m);
+      var m5 = text.match(/^(建议：.+)$/m);
+      var tip = text.match(/^提示：(.+)$/m);
+      if (!m1 || !m2 || (!m3d && !m3s) || !m4) {
+        var lsSd = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsSd[0] || raw) + "</p>" +
+          (lsSd.length > 1 ? '<p class="result-details">' + esc(lsSd.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var days = m1[1], min = m1[2], max = m1[3], avg = m2[1], enough = m4[1], total = m4[2];
+      var level = m3d ? m3d[2] : "充足", surplus = m3s ? m3s[1] : "", debt = m3d ? m3d[1] : "";
+      var debtLabel = m3d ? "睡眠债" : "盈余", debtValue = (m3d ? debt : surplus) + " 小时";
+      var cl = level === "充足" ? "ok" : level === "轻度" ? "edge" : "over";
+      var ta = document.getElementById("ff_v");
+      var vals = [];
+      if (ta) { vals = String(ta.value).split(/[\s,，]+/).filter(Boolean).map(Number).filter(function (n) { return isFinite(n) && n >= 0 && n <= 24; }); }
+      if (vals.length > 31) { vals = vals.slice(0, 31); }
+      var bars = vals.map(function (v) { return '<span class="ws-debt-bar' + (v >= 8 ? " is-ok" : "") + '" style="height:' + Math.min(100, v / 12 * 100).toFixed(1) + '%"></span>'; }).join("");
+      var label = "记录 " + days + " 天，平均 " + avg + " 小时，" + (m3d ? "累计睡眠债 " + debt + " 小时（" + level + "）" : "累计盈余 " + surplus + " 小时（充足）") + "，达标 " + enough + "/" + total + " 天";
+      return '<div class="ws-debt" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-debt-head"><span>睡眠 · 债务与达标</span><em class="is-' + cl + '">' + esc(level) + "</em></div>" +
+        '<p class="ws-debt-hero"><b>' + esc(avg) + '</b><span>小时 / 天</span><small>记录 ' + esc(days) + " 天 · 范围 " + esc(min) + "~" + esc(max) + " 小时（目标 8）</small></p>" +
+        '<div class="ws-debt-bars" aria-hidden="true">' + bars + '<i class="ws-debt-target" style="bottom:66.7%"></i></div>' +
+        '<div class="ws-debt-legend"><span>0h</span><span>8h 目标</span><span>12h+</span></div>' +
+        '<div class="ws-debt-facts"><span><small>平均</small><b>' + esc(avg) + ' 小时</b></span><span><small>达标</small><b>' + esc(enough) + "/" + esc(total) + ' 天</b></span><span><small>' + debtLabel + '</small><b>' + esc(debtValue) + '</b></span><span><small>范围</small><b>' + esc(min) + "~" + esc(max) + " 小时</b></span></div>" +
+        '<p class="ws-debt-advice">' + esc(m5 ? m5[1] : "建议：保持规律作息") + "</p>" +
+        '<p class="ws-debt-note">' + esc(tip ? tip[1] : "按 8 小时目标估算，个体需求有差异") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -3149,6 +3182,7 @@
           : ws.layout === "pregain-band" ? renderPregainBand(raw)
           : ws.layout === "protein-daily" ? renderProteinDaily(raw)
           : ws.layout === "sitting-break" ? renderSittingBreak(raw)
+          : ws.layout === "sleep-debt-bars" ? renderSleepDebtBars(raw)
           : ws.layout === "whtr-band" ? renderWhtrBand(raw)
           : ws.layout === "water-timeline" ? renderWaterTimeline(raw)
           : ws.layout === "water-cylinder" ? renderWaterCylinder(raw)
