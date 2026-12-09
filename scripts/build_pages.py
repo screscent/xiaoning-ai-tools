@@ -199,6 +199,12 @@ IMG_PARAMS = {
     "name": {"k": "p", "label": "文件名前缀", "default": "image"},
 }
 
+# 图片页逐轮升级的工作区档案（未登记的页保持旧版，单轮只加一页）
+IMG_WORKSPACES = {
+    "info": {"model": "W-04", "relation": "R3", "layout": "image-info", "result": "rv09",
+             "hint": "选择图片后运行，查看尺寸、宽高比、原图体积、JPEG 0.8 估算与总像素。"},
+}
+
 
 def build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html, schema_key=None):
     cfg = dict(form)
@@ -362,9 +368,16 @@ def build_tool_page(tool, toolset, cat, rel):
         return page_shell(tool["name"] + " · 小凝 AI 工具集", tool["desc"], rel, body, f"tools/{toolset['id']}/{tool['id']}.html")
     if tool.get("runtime") == "image":
         cfg = IMG_PARAMS.get(tool["id"], {})
+        ws = IMG_WORKSPACES.get(tool["id"])
+        ws_attr = (f' data-image-tool="{tool["id"]}" data-workspace="{ws["model"]}" data-relation="{ws["relation"]}"'
+                   if ws else "")
+        ws_hint = f'<p class="panel-sub">{esc(ws["hint"])}</p>' if ws else ''
+        init_cfg = {"key": tool["id"], "params": cfg}
+        if ws:
+            init_cfg["workspace"] = ws
         body = crumb + head + f"""
-<section class="panel">
-  <label>选择图片（可多选；单张 ≤10MB，数据仅在本机处理）</label>
+<section class="panel"{ws_attr}>
+  {ws_hint}<label>选择图片（可多选；单张 ≤10MB，数据仅在本机处理）</label>
   <div class="actions"><button id="pick" class="primary" type="button">选择图片</button><input type="file" id="file" accept="image/*" multiple hidden><span id="fname" class="msg"></span></div>
   <div id="imgParams" class="img-params"></div>
   <div class="actions"><button id="run" class="primary" type="button">运行</button><span id="msg" class="msg"></span></div>
@@ -373,7 +386,7 @@ def build_tool_page(tool, toolset, cat, rel):
 <section class="panel"><h2>相关工具</h2><div class="chips">{rel_html or '<span class="muted">暂无</span>'}</div></section>
 <script src="{rel}assets/toolsets/imageproc.js"></script>
 <script src="{rel}assets/image-runtime.js"></script>
-<script>XN_IMAGE_TOOL.init({json.dumps({'key': tool['id'], 'params': cfg}, ensure_ascii=False)});</script>
+<script>XN_IMAGE_TOOL.init({json.dumps(init_cfg, ensure_ascii=False)});</script>
 """
         return page_shell(tool["name"] + " · 小凝 AI 工具集", tool["desc"], rel, body, f"tools/{toolset['id']}/{tool['id']}.html")
     body = crumb + head + f"""

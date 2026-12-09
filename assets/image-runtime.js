@@ -68,7 +68,20 @@
             return Promise.resolve(fn({ src: it.src, param: param })).then(function (v) {
               var card = document.createElement("div");
               card.className = "img-card";
-              if (v && v.dataUrl) {
+              if (cfg.workspace && typeof v === "string") {
+                var rows = v.split(/\r?\n/).filter(function (x) { return x.trim(); }).map(function (line) {
+                  var i = line.indexOf(":");
+                  return i < 0 ? null : [line.slice(0, i).trim(), line.slice(i + 1).trim()];
+                }).filter(Boolean);
+                var aria = rows.map(function (r) { return r[0] + " " + r[1]; }).join("，");
+                card.className = "img-card img-card-ws";
+                card.innerHTML = '<img class="img-preview" src="' + it.src + '" alt="' + esc(it.name) + '">' +
+                  '<div class="img-meta" role="img" aria-label="' + esc(aria) + '">' +
+                  rows.map(function (r) {
+                    return '<div class="img-meta-row"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>';
+                  }).join("") + "</div>" +
+                  '<p class="img-name">' + esc(it.name) + "</p>";
+              } else if (v && v.dataUrl) {
                 var base = (it.name.replace(/\.[^.]+$/, "") || "img");
                 var dn = base + "_" + v.name;
                 card.innerHTML = '<img src="' + v.dataUrl + '" alt="结果">' +
