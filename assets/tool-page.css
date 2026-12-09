@@ -427,3 +427,13 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-invert-item{display:inline-flex;align-items:center;gap:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
 .ws-invert-chip{display:inline-block;width:40px;height:40px;border-radius:8px;border:1px solid rgba(0,0,0,.12)}
 .ws-invert-rgb{margin:0;font-size:13px;color:var(--ink-500);font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+/* v8 工作区：W-02 三通道内联（R2：色块 + R/G/B 三格） */
+.ws-triple-head{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.ws-triple-swatch{width:64px;height:64px;border-radius:10px;border:1px solid rgba(0,0,0,.12)}
+.ws-triple-hex{font:16px/1.3 ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--ink-900)}
+.ws-triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ws-triple-cell{display:flex;align-items:center;gap:8px;margin:0;padding:8px;border:1px solid var(--line-200);border-radius:10px;background:var(--card);min-width:0}
+.ws-triple-chip{width:20px;height:20px;border-radius:6px;border:1px solid rgba(0,0,0,.12);flex:0 0 auto}
+.ws-triple-cell figcaption{display:flex;align-items:baseline;gap:6px;font-size:13px;color:var(--ink-500);min-width:0}
+.ws-triple-name{font-weight:600}
+.ws-triple-cell b{font-size:16px;color:var(--ink-900);font-variant-numeric:tabular-nums}

@@ -30813,7 +30813,6 @@
   "color::hsl2rgb": {
    "toolset": "color",
    "composeMode": "raw",
-   "viz": "swatches",
    "fields": [
     {
      "id": "format",
@@ -30866,8 +30865,8 @@
    "compose": "{format}\n{h},{s},{l}",
    "example": "detail\n219,100,54",
    "submitLabel": "生成",
-   "hint": "调 H/S/L 三档，实时得到颜色与 RGB；档位可选。",
-   "empty": "调 H/S/L 或选预设，点击「生成」",
+   "hint": "调 H/S/L，色块与 R/G/B 三格即时联动，通道值可直接抄写。",
+   "empty": "调 H/S/L，点击「生成」查看 RGB",
    "presets": [
     {
      "label": "红",
@@ -30905,7 +30904,17 @@
       "l": "50"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-02",
+    "relation": "R2",
+    "layout": "rgb-triple",
+    "result": "rv06",
+    "live": true
+   },
+   "result": {
+    "view": "rv06"
+   }
   },
   "color::contrastpick": {
    "toolset": "color",
