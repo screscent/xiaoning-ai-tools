@@ -15203,10 +15203,10 @@
    "compose": "{value}",
    "example": "255",
    "submitLabel": "转换",
-   "hint": "输入十进制或带 0x/0b/0o 前缀的数值，点击「转换」查看多进制视图结果。",
-   "empty": "输入一个数值后点击「转换」",
+   "hint": "输入十进制或带 0x/0b/0o 前缀的数值，下方即时给出 DEC/HEX/BIN/OCT 四卡视图。",
+   "empty": "输入数值，查看多进制视图",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -15233,7 +15233,14 @@
       "value": "0o377"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "radix-cards",
+    "result": "rv05",
+    "live": true
+   }
   },
   "conv": {
    "toolset": "base",

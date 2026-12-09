@@ -198,6 +198,30 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderRadixCards(raw) {
+      var text = String(raw);
+      var lines = text.split(/\r?\n/), map = {};
+      for (var i = 0; i < lines.length; i++) {
+        var m = lines[i].match(/^(DEC|HEX|BIN|OCT):\s*(.+)$/);
+        if (m) map[m[1]] = m[2].trim();
+      }
+      if (!map.DEC || !map.HEX || !map.BIN || !map.OCT) {
+        var ls1 = lines.map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls1[0] || raw) + "</p>" +
+          (ls1.length > 1 ? '<p class="result-details">' + esc(ls1.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var defs = [["DEC", "10"], ["HEX", "16"], ["BIN", "2"], ["OCT", "8"]];
+      var cards = defs.map(function (d) {
+        return '<figure class="ws-radix-card"><figcaption><span class="ws-radix-name">' + d[0] +
+          '</span><span class="ws-radix-base">' + d[1] + '</span></figcaption><b class="ws-radix-val">' +
+          esc(map[d[0]]) + "</b></figure>";
+      }).join("");
+      var neg = map.DEC.charAt(0) === "-";
+      var width = map.BIN.replace("-", "").length;
+      return '<div class="ws-radix" role="img" aria-label="' + esc(map.DEC) + ' 的多进制视图">' + cards + "</div>" +
+        '<div class="ws-radix-facts"><span>输入 ' + esc(map.DEC) + "</span><span>符号 " + (neg ? "负" : "正") +
+        "</span><span>位宽 " + width + "</span></div>";
+    }
     function renderBatchTable(raw) {
       var text = String(raw);
       var hm = text.match(/^目标\s*(\d+)\s*进制（(\d+)\s*个）：/m);
@@ -927,6 +951,7 @@
           : ws.layout === "diff-rows" ? renderDiffRows(raw)
           : ws.layout === "bcd-pair" ? renderBcdPair(raw)
           : ws.layout === "batch-table" ? renderBatchTable(raw)
+          : ws.layout === "radix-cards" ? renderRadixCards(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
