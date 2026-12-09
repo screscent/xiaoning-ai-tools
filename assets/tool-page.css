@@ -997,3 +997,16 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-xxhash-facts b{font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-700);overflow-wrap:anywhere}
 .ws-xxhash-note{margin:0;font-size:12px;line-height:1.6;color:var(--ink-400)}
 @media (max-width:640px){.ws-xxhash-main code{font-size:28px}.ws-xxhash-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ws-gitblob{display:grid;gap:10px;min-width:0}
+.ws-gitblob-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ws-gitblob-head>span{font:13px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-500);letter-spacing:.03em}
+.ws-gitblob-head em{font-style:normal;font-size:12px;line-height:1.4;padding:3px 8px;border-radius:999px;color:var(--blue-700);background:var(--blue-050);border:1px solid var(--line-blue)}
+.ws-gitblob-main{margin:0;min-width:0}
+.ws-gitblob-main code{display:block;font:24px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--blue-700);letter-spacing:.03em;overflow-wrap:anywhere;word-break:break-all;min-width:0}
+.ws-gitblob-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ws-gitblob-facts>span{display:grid;gap:3px;padding:8px 10px;border:1px solid var(--line-100);border-radius:8px;background:var(--bg-050);min-width:0}
+.ws-gitblob-facts small{font-size:12px;line-height:1.35;color:var(--ink-400)}
+.ws-gitblob-facts b{font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-700);overflow-wrap:anywhere}
+.ws-gitblob-note{margin:0;font-size:12px;line-height:1.6;color:var(--ink-400)}
+.ws-gitblob-note code{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-700);background:var(--bg-050);border-radius:4px;padding:1px 4px}
+@media (max-width:640px){.ws-gitblob-main code{font-size:18px}.ws-gitblob-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}

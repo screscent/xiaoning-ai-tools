@@ -417,6 +417,30 @@
         '<span><small>分块</small><b>16 字节</b></span></div>' +
         '<p class="ws-xxhash-note">xxHash32 以 seed 0 起步；长度 ≥16 时用 v1–v4 四通道累加，尾部按 4 字节/单字节处理，最后 avalanche。它不是加密哈希；空格与换行按原文计入，空文本经 avalanche 后为 02cc5d05。</p></div>';
     }
+    function renderGitblobSeal(raw) {
+      var text = String(raw);
+      var m = text.match(/^Git Blob SHA-1\s*\n([0-9a-fA-F]{40})\s*\n说明：/);
+      if (!m) {
+        var lsGb = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsGb[0] || raw) + "</p>" +
+          (lsGb.length > 1 ? '<p class="result-details">' + esc(lsGb.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var hex = m[1].toLowerCase();
+      var inputEl = document.getElementById("ff_value");
+      var inputText = inputEl ? String(inputEl.value) : "";
+      var bytes = Array.from(new TextEncoder().encode(inputText)).length;
+      var standard = inputText === "123456789";
+      var label = "Git blob SHA-1 " + hex + "，输入 " + bytes +
+        " 字节，头 blob " + bytes + " 加 NUL，40 位十六进制，与 git hash-object 一致";
+      return '<div class="ws-gitblob" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-gitblob-head"><span>Git blob · SHA-1 印章</span>' + (standard ? "<em>标准样本 check</em>" : "<em>UTF-8 原文</em>") + "</div>" +
+        '<p class="ws-gitblob-main"><code>' + hex + "</code></p>" +
+        '<div class="ws-gitblob-facts"><span><small>UTF-8 字节</small><b>' + bytes + "</b></span>" +
+        '<span><small>摘要</small><b>SHA-1 / 160 位</b></span>' +
+        '<span><small>blob 头</small><b>blob ' + bytes + ' + NUL</b></span>' +
+        '<span><small>对照</small><b>git hash-object</b></span></div>' +
+        '<p class="ws-gitblob-note">与 git 一致：先拼 <code>blob &lt;字节数&gt;\\0</code> 再加内容本体，对整体做 SHA-1；因此同一文本在不同长度下摘要不同。空格与换行按原文计入，空内容也有固定摘要（空 blob）。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -1981,6 +2005,7 @@
           : ws.layout === "javahash-sign" ? renderJavahashSign(raw)
           : ws.layout === "murmur3-mix" ? renderMurmur3Mix(raw)
           : ws.layout === "xxhash32-block" ? renderXxhash32Block(raw)
+          : ws.layout === "gitblob-seal" ? renderGitblobSeal(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

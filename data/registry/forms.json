@@ -16477,12 +16477,13 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "粘贴文本，点击「计算」查看 Git Blob SHA-1（与 git hash-object 一致）。",
-   "empty": "输入文本后点击「计算」",
+   "hint": "输入文本，下方即时显示 Git blob SHA-1（与 git hash-object 一致）；按 UTF-8 字节加 blob 头，标准样本 123456789 → e2e107ac…（40 位十六进制）。",
+   "empty": "输入文本，查看 Git blob SHA-1",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
@@ -16509,7 +16510,14 @@
       "value": "小凝"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "gitblob-seal",
+    "result": "rv05",
+    "live": true
+   }
   },
   "md5": {
    "toolset": "hash",
