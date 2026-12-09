@@ -17111,10 +17111,11 @@
    "compose": "{value}",
    "example": "salt,100000\npassword",
    "submitLabel": "计算",
-   "hint": "首行写「盐,迭代次数」，其后为密码；点击「计算」查看 PBKDF2-HMAC-SHA256 派生结果。",
-   "empty": "输入盐、迭代次数与密码后点击「计算」",
+   "composeMode": "raw",
+   "hint": "首行写「盐,迭代次数」，其后为密码；下方即时显示 PBKDF2-HMAC-SHA256 派生密钥、盐与迭代。",
+   "empty": "输入盐与密码，查看派生密钥",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -17141,7 +17142,14 @@
       "value": "salt,100000\n小凝"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "pbkdf2-derive",
+    "result": "rv05",
+    "live": true
+   }
   },
   "uuidv3": {
    "toolset": "hash",

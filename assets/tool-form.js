@@ -759,6 +759,32 @@
         '<span><small>编码</small><b>HEX（小写）</b></span></div>' +
         '<p class="ws-hmac-note">首行作为密钥，其余行作为消息并保留内部换行；长度按 JS 字符数计。SHA-512 适合高安全场景，签名较长，复制时注意完整 128 位 HEX。</p></div>';
     }
+    function renderPbkdf2Derive(raw) {
+      var text = String(raw);
+      if (/^首行写/.test(text)) {
+        return '<p class="result-primary">首行写「盐,迭代次数」</p>' +
+          '<p class="result-details">第一行如 salt,100000；第二行起为密码，内部换行会保留。</p>';
+      }
+      if (/WebCrypto/.test(text)) {
+        return '<p class="result-primary">当前环境不支持 WebCrypto</p><p class="result-details">请使用较新的浏览器打开本页。</p>';
+      }
+      var m = text.match(/^算法\s*PBKDF2-HMAC-SHA256\s*\n盐\s*(.+?)｜迭代\s*(\d+)｜长度\s*(\d+)\s*位\s*\n([0-9a-fA-F]{64})/m);
+      if (!m) {
+        var lsPb = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsPb[0] || raw) + "</p>" +
+          (lsPb.length > 1 ? '<p class="result-details">' + esc(lsPb.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var salt = m[1], iter = m[2], bits = m[3], key = m[4].toLowerCase();
+      var label = "PBKDF2-HMAC-SHA256 派生密钥，" + key + "，盐 " + salt + "，迭代 " + iter + "，长度 " + bits + " 位";
+      return '<div class="ws-pbkdf2" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-pbkdf2-head"><span>PBKDF2-HMAC-SHA256 · 派生密钥</span><em>' + esc(bits) + " 位 · 64 HEX</em></div>" +
+        '<code class="ws-pbkdf2-key">' + esc(key) + "</code>" +
+        '<div class="ws-pbkdf2-facts"><span><small>盐</small><b>' + esc(salt) + "</b></span>" +
+        '<span><small>迭代</small><b>' + esc(iter) + "</b></span>" +
+        '<span><small>长度</small><b>' + esc(bits) + " 位</b></span>" +
+        '<span><small>算法</small><b>PBKDF2-HMAC-SHA256</b></span></div>' +
+        '<p class="ws-pbkdf2-note">首行「盐,迭代次数」，其后为密码并保留内部换行；迭代会被限制在 1000~1000000（缺省 100000），输出固定 256 位。低迭代仅用于测试，生产请使用较高迭代。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2351,6 +2377,7 @@
           : ws.layout === "hmac-md5-sign" ? renderHmacMd5Sign(raw)
           : ws.layout === "hmac-sha1-sign" ? renderHmacSha1Sign(raw)
           : ws.layout === "hmac-sha512-sign" ? renderHmacSha512Sign(raw)
+          : ws.layout === "pbkdf2-derive" ? renderPbkdf2Derive(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
