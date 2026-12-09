@@ -837,6 +837,30 @@
         '<span><small>格式</small><b>8-4-4-4-12</b></span></div>' +
         '<p class="ws-uuid-note">UUID v5 由 SHA-1(命名空间字节 + 名称) 生成，并设置版本位 5 与变体位；相比 v3 抗碰撞更强，同一命名空间与名称的结果稳定可复现。</p></div>';
     }
+    function renderCrc32Seal(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/^([0-9a-fA-F]{8})$/);
+      if (!m) {
+        var lsC32 = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsC32[0] || raw) + "</p>" +
+          (lsC32.length > 1 ? '<p class="result-details">' + esc(lsC32.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var hex = m[1].toUpperCase();
+      var decimal = String(parseInt(hex, 16) >>> 0);
+      var inputEl = document.getElementById("ff_value");
+      var inputText = inputEl ? String(inputEl.value) : "";
+      var bytes = Array.from(new TextEncoder().encode(inputText)).length;
+      var standard = inputText === "123456789";
+      var label = "CRC32 " + hex + "，十进制 " + decimal + "，UTF-8 " + bytes + " 字节";
+      return '<div class="ws-c32" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-c32-head"><span>CRC32 · 校验和</span>' + (standard ? "<em>标准样本 check</em>" : "<em>UTF-8 文本</em>") + "</div>" +
+        '<p class="ws-c32-main"><code>' + hex + "</code><span>十进制 <b>" + esc(decimal) + "</b></span></p>" +
+        '<div class="ws-c32-facts"><span><small>UTF-8 字节</small><b>' + bytes + "</b></span>" +
+        '<span><small>多项式</small><b>0xEDB88320</b></span>' +
+        '<span><small>初值 / 异或</small><b>0xFFFFFFFF</b></span>' +
+        '<span><small>位宽</small><b>32 位</b></span></div>' +
+        '<p class="ws-c32-note">CRC32 是 IEEE 802.3 校验和，用于完整性校验，不是加密哈希，不能用于口令或签名。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2432,6 +2456,7 @@
           : ws.layout === "pbkdf2-derive" ? renderPbkdf2Derive(raw)
           : ws.layout === "uuid-name-card" ? renderUuidNameCard(raw)
           : ws.layout === "uuid-v5-card" ? renderUuidV5Card(raw)
+          : ws.layout === "crc32-seal" ? renderCrc32Seal(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

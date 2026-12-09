@@ -15951,10 +15951,10 @@
    "compose": "{value}",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "粘贴文本，点击「计算」查看 CRC32 8 位十六进制校验和。",
-   "empty": "输入文本后点击「计算」",
+   "hint": "粘贴文本，下方即时生成 CRC32 8 位十六进制校验和；标准样本 123456789 → cbf43926。",
+   "empty": "输入文本，查看 CRC32 校验和",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -15981,7 +15981,15 @@
       "value": "小凝"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "crc32-seal",
+    "result": "rv05",
+    "live": true
+   }
   },
   "crc32c": {
    "toolset": "hash",
