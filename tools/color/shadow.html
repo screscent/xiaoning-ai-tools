@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="color::shadow">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">调偏移/模糊/扩散与颜色，一次给出 CSS、颜色与参数回显；透明度 0–100%。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="color::shadow" data-workspace="W-05" data-relation="R4">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">调偏移/模糊/扩散与颜色，阴影预览卡实时更新，下方给出可复制的 CSS。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">调整参数，再点击「生成」查看阴影</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv07" aria-live="polite"><p class="result-empty">调整参数，点击「生成」查看阴影</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/color/hex2rgb.html">HEX 转 RGB</a><a class="chip" href="../../tools/color/rgb2hex.html">RGB 转 HEX</a><a class="chip" href="../../tools/color/hex2hsl.html">HEX 转 HSL</a><a class="chip" href="../../tools/color/hsl2hex.html">HSL 转 HEX</a></div></section>
 <details class="advanced-input">
@@ -43,7 +40,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "shadow"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出格式", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "css", "label": "CSS"}, {"value": "value", "label": "值"}, {"value": "json", "label": "JSON"}]}, {"id": "color", "type": "text", "label": "HEX 颜色", "default": "#000000", "placeholder": "#RRGGBB 或 #RGB"}, {"id": "x", "type": "stepper", "label": "X 偏移", "default": "0", "min": -50, "max": 50, "step": 1}, {"id": "y", "type": "stepper", "label": "Y 偏移", "default": "4", "min": -50, "max": 50, "step": 1}, {"id": "blur", "type": "stepper", "label": "模糊", "default": "12", "min": 0, "max": 100, "step": 1}, {"id": "spread", "type": "stepper", "label": "扩散", "default": "0", "min": -50, "max": 50, "step": 1}, {"id": "alpha", "type": "stepper", "label": "透明度 %", "default": "12", "min": 0, "max": 100, "step": 1}], "compose": "{format}\n{x},{y},{blur},{spread},{color},{alpha}", "example": "detail\n0,4,12,0,#000000,12", "submitLabel": "生成", "hint": "调偏移/模糊/扩散与颜色，一次给出 CSS、颜色与参数回显；透明度 0–100%。", "empty": "调整参数，再点击「生成」查看阴影", "presets": [{"label": "默认柔光", "values": {"format": "detail", "color": "#000000", "x": "0", "y": "4", "blur": "12", "spread": "0", "alpha": "12"}}, {"label": "深色硬影", "values": {"format": "detail", "color": "#000000", "x": "0", "y": "2", "blur": "0", "spread": "0", "alpha": "60"}}, {"label": "彩色光晕", "values": {"format": "detail", "color": "#165dff", "x": "0", "y": "0", "blur": "24", "spread": "4", "alpha": "30"}}, {"label": "空内容", "values": {"format": "detail", "color": "", "x": "0", "y": "4", "blur": "12", "spread": "0", "alpha": "12"}}], "viz": "swatches", "key": "shadow"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出格式", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "css", "label": "CSS"}, {"value": "value", "label": "值"}, {"value": "json", "label": "JSON"}]}, {"id": "color", "type": "text", "label": "HEX 颜色", "default": "#000000", "placeholder": "#RRGGBB 或 #RGB"}, {"id": "x", "type": "stepper", "label": "X 偏移", "default": "0", "min": -50, "max": 50, "step": 1}, {"id": "y", "type": "stepper", "label": "Y 偏移", "default": "4", "min": -50, "max": 50, "step": 1}, {"id": "blur", "type": "stepper", "label": "模糊", "default": "12", "min": 0, "max": 100, "step": 1}, {"id": "spread", "type": "stepper", "label": "扩散", "default": "0", "min": -50, "max": 50, "step": 1}, {"id": "alpha", "type": "stepper", "label": "透明度 %", "default": "12", "min": 0, "max": 100, "step": 1}], "compose": "{format}\n{x},{y},{blur},{spread},{color},{alpha}", "example": "detail\n0,4,12,0,#000000,12", "submitLabel": "生成", "hint": "调偏移/模糊/扩散与颜色，阴影预览卡实时更新，下方给出可复制的 CSS。", "empty": "调整参数，点击「生成」查看阴影", "presets": [{"label": "默认柔光", "values": {"format": "detail", "color": "#000000", "x": "0", "y": "4", "blur": "12", "spread": "0", "alpha": "12"}}, {"label": "深色硬影", "values": {"format": "detail", "color": "#000000", "x": "0", "y": "2", "blur": "0", "spread": "0", "alpha": "60"}}, {"label": "彩色光晕", "values": {"format": "detail", "color": "#165dff", "x": "0", "y": "0", "blur": "24", "spread": "4", "alpha": "30"}}, {"label": "空内容", "values": {"format": "detail", "color": "", "x": "0", "y": "4", "blur": "12", "spread": "0", "alpha": "12"}}], "workspace": {"model": "W-05", "relation": "R4", "layout": "shadow-preview", "result": "rv07", "live": true, "liveWhen": "^#?[0-9a-fA-F]{3,6}$"}, "result": {"view": "rv07"}, "key": "shadow"};</script>
 <script src="../../assets/toolsets/color.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

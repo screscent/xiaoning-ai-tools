@@ -125,6 +125,22 @@
       clearTimeout(liveTimer);
       liveTimer = setTimeout(function () { if (liveComplete()) submit(true); }, 240);
     }
+    function renderShadow(raw) {
+      var text = String(raw);
+      var m = text.match(/box-shadow:\s*([^;\n]+);?/);
+      var value = m ? m[1].trim() : "";
+      var lines = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+      if (!value && lines.length && /^-?\d/.test(lines[0])) value = lines[0];
+      if (!value) {
+        return '<p class="result-primary">' + esc(lines[0] || raw) + "</p>" +
+          (lines.length > 1 ? '<p class="result-details">' + esc(lines.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var facts = lines.filter(function (l) { return !/^box-shadow:/.test(l) && l !== value && !/^\{/.test(l); });
+      return '<div class="rv-shadow-stage"><div class="rv-shadow-card" style="box-shadow:' + esc(value) +
+        '" aria-label="阴影预览 ' + esc(value) + '"></div></div>' +
+        '<pre class="rv-code">box-shadow: ' + esc(value) + ";</pre>" +
+        (facts.length ? '<div class="rv-shadow-facts">' + facts.map(function (f) { return "<span>" + esc(f) + "</span>"; }).join("") + "</div>" : "");
+    }
     function renderGradient(raw) {
       var text = String(raw);
       var gradM = text.match(/linear-gradient\([^)]*\)/);
@@ -390,8 +406,8 @@
           : ws.layout === "tone-band" ? renderBand(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
-        card.innerHTML = ws.layout === "gradient-fill"
-          ? renderGradient(raw)
+        card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
+          : ws.layout === "shadow-preview" ? renderShadow(raw)
           : '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
       } else if (view === "rv02" || view === "RV-02") {
         var rows = raw.split(/\r?\n/).map(function (line) {

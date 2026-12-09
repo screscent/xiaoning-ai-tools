@@ -30171,8 +30171,8 @@
    "compose": "{format}\n{x},{y},{blur},{spread},{color},{alpha}",
    "example": "detail\n0,4,12,0,#000000,12",
    "submitLabel": "生成",
-   "hint": "调偏移/模糊/扩散与颜色，一次给出 CSS、颜色与参数回显；透明度 0–100%。",
-   "empty": "调整参数，再点击「生成」查看阴影",
+   "hint": "调偏移/模糊/扩散与颜色，阴影预览卡实时更新，下方给出可复制的 CSS。",
+   "empty": "调整参数，点击「生成」查看阴影",
    "presets": [
     {
      "label": "默认柔光",
@@ -30223,7 +30223,17 @@
      }
     }
    ],
-   "viz": "swatches"
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "shadow-preview",
+    "result": "rv07",
+    "live": true,
+    "liveWhen": "^#?[0-9a-fA-F]{3,6}$"
+   },
+   "result": {
+    "view": "rv07"
+   }
   },
   "color::mix": {
    "toolset": "color",

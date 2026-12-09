@@ -313,6 +313,13 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 @media (max-width:640px){
   .rv-grad-band{height:96px}
 }
+/* v8 工作区：W-05 预览常驻（R4：阴影预览卡 + CSS） */
+.rv-shadow-stage{display:flex;align-items:center;justify-content:center;padding:24px;border-radius:12px;background:var(--bg-050);border:1px solid var(--line-200);margin:0 0 10px}
+.rv-shadow-card{width:120px;height:84px;border-radius:12px;background:var(--card)}
+.rv-shadow-facts{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--ink-500)}
+@media (max-width:640px){
+  .rv-shadow-stage{padding:16px}
+}
 @media (max-width:800px){
   .tool-workspace .ws-grid{grid-template-columns:1fr}
   .ws-preview{position:static}
