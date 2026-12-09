@@ -519,10 +519,10 @@
    "compose": "{sex},{w},{h},{age}",
    "example": "m,70,175,30",
    "submitLabel": "计算",
-   "hint": "选择性别并填写体重、身高、年龄，一次给出 BMR、三档活动消耗与减脂/增肌参考。",
-   "empty": "选择性别并填写体重/身高/年龄后点击「计算」",
+   "hint": "选择性别并填写体重、身高、年龄，下方即时给出 BMR、三档活动消耗与减脂/增肌参考。",
+   "empty": "选择性别并填写体重/身高/年龄，查看 BMR 与活动消耗",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
@@ -561,7 +561,15 @@
       "age": "25"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "bmr-burn-card",
+    "result": "rv05",
+    "live": true
+   }
   },
   "tdee": {
    "toolset": "health",

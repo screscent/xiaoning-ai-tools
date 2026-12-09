@@ -1240,3 +1240,31 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-bmi-advice{margin:0;font-size:13px;line-height:1.5;color:var(--ink-700)}
 .ws-bmi-note{margin:0;font-size:12px;line-height:1.55;color:var(--ink-400)}
 @media (max-width:640px){.ws-bmi-hero b{font-size:28px}.ws-bmi-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.ws-bmr{display:grid;gap:10px;min-width:0}
+.ws-bmr-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ws-bmr-head>span{font:13px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-500);letter-spacing:.03em}
+.ws-bmr-head em{font-style:normal;font-size:12px;line-height:1.4;padding:3px 8px;border-radius:999px;border:1px solid var(--line-blue);background:var(--blue-050);color:var(--blue-700)}
+.ws-bmr-hero{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:0}
+.ws-bmr-hero b{font:32px/1.05 ui-monospace,Menlo,Consolas,monospace;color:var(--blue-700)}
+.ws-bmr-hero span{font-size:13px;color:var(--ink-500)}
+.ws-bmr-hero small{flex-basis:100%;font-size:13px;color:var(--ink-400);font-variant-numeric:tabular-nums}
+.ws-bmr-acts{display:grid;gap:7px}
+.ws-bmr-row{display:grid;grid-template-columns:96px minmax(0,1fr) 64px;align-items:center;gap:10px;font-size:12px;color:var(--ink-500)}
+.ws-bmr-row i{display:block;height:9px;border-radius:999px;background:var(--blue-050);border:1px solid var(--line-blue);overflow:hidden}
+.ws-bmr-row i b{display:block;height:100%;border-radius:999px;background:var(--blue-600)}
+.ws-bmr-row.mid i b{background:var(--teal-700)}
+.ws-bmr-row.high i b{background:var(--ink-amber)}
+.ws-bmr-row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-700)}
+.ws-bmr-goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ws-bmr-goals>span{display:grid;gap:3px;padding:8px 10px;border-radius:10px;border:1px solid var(--line-blue);background:var(--blue-050);min-width:0}
+.ws-bmr-goals .gain{border-color:var(--line-teal);background:var(--teal-050)}
+.ws-bmr-goals .cut{border-color:var(--line-amber-strong);background:var(--amber-050)}
+.ws-bmr-goals small{font-size:12px;color:var(--ink-500)}
+.ws-bmr-goals b{font:16px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
+.ws-bmr-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ws-bmr-facts>span{display:grid;gap:3px;padding:8px 10px;border:1px solid var(--line-blue);border-radius:10px;background:var(--blue-050);min-width:0}
+.ws-bmr-facts small{font-size:12px;line-height:1.4;color:var(--ink-500)}
+.ws-bmr-facts b{font:13px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
+.ws-bmr-note{margin:0;font-size:12px;line-height:1.55;color:var(--ink-400)}
+@media (max-width:640px){.ws-bmr-hero b{font-size:28px}.ws-bmr-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-bmr-row{grid-template-columns:84px minmax(0,1fr) 56px}}

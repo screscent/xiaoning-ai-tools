@@ -942,6 +942,38 @@
         '<p class="ws-bmi-advice">' + esc(advice) + "</p>" +
         '<p class="ws-bmi-note">中国成人标准：BMI &lt;18.5 偏瘦，18.5–23.9 正常，24–27.9 超重，≥28 肥胖；孕期、肌肉量高人群仅供参考。</p></div>';
     }
+    function renderBmrCard(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^(男|女) ｜ ([\d.]+) kg ｜ ([\d.]+) cm ｜ ([\d.]+) 岁$/m);
+      var m2 = text.match(/^基础代谢 BMR (\d+) kcal\/天$/m);
+      var m3 = text.match(/^活动消耗：久坐 (\d+) ｜ 中度 (\d+) ｜ 高强度 (\d+) kcal$/m);
+      var m4 = text.match(/^减脂参考 (\d+) kcal（-500）｜增肌参考 (\d+) kcal（\+300）$/m);
+      if (!m1 || !m2 || !m3) {
+        var lsBmr = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsBmr[0] || raw) + "</p>" +
+          (lsBmr.length > 1 ? '<p class="result-details">' + esc(lsBmr.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var sex = m1[1], w = m1[2], h = m1[3], age = m1[4], bmr = m2[1];
+      var sed = m3[1], mid = m3[2], high = m3[3];
+      var cut = m4 ? m4[1] : "", gain = m4 ? m4[2] : "";
+      var hiN = parseFloat(high) || 1;
+      function pct(v) { return Math.max(0, Math.min(100, Math.round(parseFloat(v) / hiN * 100))); }
+      var label = sex + "，" + w + " kg，" + h + " cm，" + age + " 岁，BMR " + bmr + " kcal/天，中度活动 " + mid + " kcal，减脂 " + cut + " kcal，增肌 " + gain + " kcal";
+      return '<div class="ws-bmr" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-bmr-head"><span>基础代谢 BMR · Mifflin-St Jeor</span><em>' + esc(sex) + "</em></div>" +
+        '<p class="ws-bmr-hero"><b>' + esc(bmr) + '</b><span>kcal/天</span><small>' + esc(w) + " kg · " + esc(h) + " cm · " + esc(age) + " 岁</small></p>" +
+        '<div class="ws-bmr-acts">' +
+        '<div class="ws-bmr-row"><span>久坐 ×1.2</span><i><b style="width:' + pct(sed) + '%"></b></i><em>' + esc(sed) + "</em></div>" +
+        '<div class="ws-bmr-row mid"><span>中度 ×1.55</span><i><b style="width:' + pct(mid) + '%"></b></i><em>' + esc(mid) + "</em></div>" +
+        '<div class="ws-bmr-row high"><span>高强度 ×1.9</span><i><b style="width:' + pct(high) + '%"></b></i><em>' + esc(high) + "</em></div></div>" +
+        '<div class="ws-bmr-goals"><span class="cut"><small>减脂参考 -500</small><b>' + esc(cut) + " kcal</b></span>" +
+        '<span class="gain"><small>增肌参考 +300</small><b>' + esc(gain) + " kcal</b></span></div>" +
+        '<div class="ws-bmr-facts"><span><small>性别</small><b>' + esc(sex) + "</b></span>" +
+        '<span><small>体重</small><b>' + esc(w) + ' kg</b></span>' +
+        '<span><small>身高</small><b>' + esc(h) + ' cm</b></span>' +
+        '<span><small>年龄</small><b>' + esc(age) + ' 岁</b></span></div>' +
+        '<p class="ws-bmr-note">Mifflin-St Jeor 估算，个体差异 ±10%；活动系数为常用参考，实际消耗受训练量、体成分与疾病影响。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2541,6 +2573,7 @@
           : ws.layout === "crc32c-seal" ? renderCrc32cSeal(raw)
           : ws.layout === "bac-gauge" ? renderBacGauge(raw)
           : ws.layout === "bmi-scale" ? renderBmiScale(raw)
+          : ws.layout === "bmr-burn-card" ? renderBmrCard(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
