@@ -13718,10 +13718,10 @@
    "compose": "{s}",
    "example": "A",
    "submitLabel": "计算",
-   "hint": "输入任意文本，点击「计算」查看码点计算结果（含 UTF-8 字节）。",
-   "empty": "输入文本后点击「计算」",
+   "hint": "输入任意文本，下方逐字符给出 U+ 码点、十进制与 UTF-8 字节统计。",
+   "empty": "输入文本，查看逐字符码点",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -13748,7 +13748,14 @@
       "s": "😀"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "cp-tiles",
+    "result": "rv05",
+    "live": true
+   }
   },
   "hexdump": {
    "toolset": "base",

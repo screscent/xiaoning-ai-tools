@@ -198,6 +198,31 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderCpTiles(raw) {
+      var text = String(raw);
+      var cm = text.match(/字符数:\s*(\d+)/);
+      var dm = text.match(/码点\(十进制\):\s*([^\n]*)/);
+      var hm = text.match(/码点\(十六进制\):\s*([^\n]*)/);
+      var bm = text.match(/UTF-8 字节:\s*([^\n]*)/);
+      if (!cm || !dm || !hm) {
+        var ls3 = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls3[0] || raw) + "</p>" +
+          (ls3.length > 1 ? '<p class="result-details">' + esc(ls3.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var decs = dm[1].trim().split(/\s+/).filter(Boolean);
+      var hexs = hm[1].trim().split(/\s+/).filter(Boolean);
+      var tiles = "";
+      for (var i = 0; i < hexs.length; i++) {
+        var code = parseInt(hexs[i].replace("U+", ""), 16);
+        var ch = String.fromCodePoint(code);
+        tiles += '<figure class="ws-cp-tile"><b>' + esc(ch) + '</b><code>' + esc(hexs[i]) + "</code><small>" + esc(decs[i] || "") + "</small></figure>";
+      }
+      var bytes = bm && bm[1].trim() ? bm[1].trim().split(/\s+/).length : 0;
+      var range = hexs.length ? (hexs.length > 1 ? hexs[0] + "–" + hexs[hexs.length - 1] : hexs[0]) : "—";
+      return '<div class="ws-cp" role="img" aria-label="' + esc(cm[1]) + ' 个字符的码点视图">' + tiles + "</div>" +
+        '<div class="ws-cp-facts"><span>字符数 ' + esc(cm[1]) + "</span><span>UTF-8 字节 " + bytes +
+        "</span><span>范围 " + esc(range) + "</span></div>";
+    }
     function renderConvPipe(raw) {
       var text = String(raw).trim();
       var m = text.match(/^(\S+)\s*\((\d+)\)\s*=\s*(\S+)\s*\((\d+)\)$/);
@@ -969,6 +994,7 @@
           : ws.layout === "batch-table" ? renderBatchTable(raw)
           : ws.layout === "radix-cards" ? renderRadixCards(raw)
           : ws.layout === "conv-pipe" ? renderConvPipe(raw)
+          : ws.layout === "cp-tiles" ? renderCpTiles(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
