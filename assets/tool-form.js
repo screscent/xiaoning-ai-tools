@@ -672,6 +672,13 @@
     }
     function renderHashBatchRows(raw) {
       var text = String(raw);
+      if (/^请输入至少一条文本/.test(text)) {
+        return '<p class="result-primary">请输入至少一条文本</p>' +
+          '<p class="result-details">算法由上方下拉框选择；每行一条文本，空行会自动忽略。</p>';
+      }
+      if (/^参数无效/.test(text)) {
+        return '<p class="result-primary">参数无效</p><p class="result-details">' + esc(text) + "</p>";
+      }
       var lines = text.split(/\r?\n/);
       var rows = [];
       for (var i = 0; i < lines.length; i++) {
@@ -683,15 +690,20 @@
         return '<pre class="result-code"><code>' + esc(text) + "</code></pre>";
       }
       var algEl = document.getElementById("ff_alg");
-      var alg = algEl ? algEl.value.toUpperCase() : "HASH";
+      var alg = "HASH";
+      if (algEl) {
+        var algOp = algEl.options && algEl.options[algEl.selectedIndex];
+        alg = (algOp && algOp.textContent ? algOp.textContent : algEl.value).trim().toUpperCase();
+      }
       var body = rows.map(function (r, i) {
         return '<div class="ws-hb-row" role="row"><span class="ws-hb-index" role="cell">' + String(i + 1).padStart(2, "0") + '</span>' +
           '<span class="ws-hb-text" role="cell">' + esc(r.text) + '</span>' +
           '<code class="ws-hb-hash" role="cell">' + esc(r.hash) + "</code></div>";
       }).join("");
-      return '<div class="ws-hbatch" role="table" aria-label="批量哈希结果，共 ' + esc(cm[1]) + ' 条">' +
+      return '<div class="ws-hbatch" role="table" aria-label="批量哈希结果，算法 ' + esc(alg) + "，共 " + esc(cm[1]) + ' 条，仅显示前 12 位">' +
         '<div class="ws-hb-head" role="row"><span>#</span><span>原文摘要（最多 40 字）</span><span>哈希前 12 位</span></div>' + body +
-        '<p class="ws-hb-facts"><span>共 <b>' + esc(cm[1]) + "</b> 条</span><span>" + esc(alg) + "</span><span>仅显示前 12 位，非完整哈希</span></p></div>";
+        '<p class="ws-hb-facts"><span>共 <b>' + esc(cm[1]) + "</b> 条</span><span>" + esc(alg) + "</span><span>仅显示前 12 位，非完整哈希</span></p>" +
+        '<p class="ws-hb-note">每行按 trim 后的原文计算，空行忽略；超过 40 字只展示前 40 字。需要完整 32/40/64 位哈希请使用对应单算法页面。</p></div>';
     }
     function renderHashCrcSeal(raw) {
       var text = String(raw);
