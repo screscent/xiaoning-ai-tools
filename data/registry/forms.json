@@ -2399,10 +2399,10 @@
    "compose": "{age},{rest},{max}",
    "example": "30,60",
    "submitLabel": "计算",
-   "hint": "填写年龄与静息心率（最大心率可选），一次给出心率储备、五档区间与有氧建议。",
-   "empty": "填写年龄与静息心率后点击「计算」；最大心率可选",
+   "hint": "填写年龄与静息心率（最大心率可选），下方即时给出心率储备、五档区间与有氧建议。",
+   "empty": "填写年龄与静息心率，查看心率储备五区间；最大心率可选",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -2437,7 +2437,15 @@
       "max": ""
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "hrr-zones",
+    "result": "rv05",
+    "live": true
+   }
   },
   "waterplan": {
    "toolset": "health",

@@ -1131,6 +1131,40 @@
         '<span><small>换算系数</small><b>18</b></span></div>' +
         '<p class="ws-glu-note">' + esc(m4 ? m4[1] : "仅空腹参考；餐后/随机血糖标准不同，确诊请就医") + "</p></div>";
     }
+    function renderHrrZones(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^最大心率 (\d+)（(.+)）｜静息 (\d+) ｜储备 (\d+)$/m);
+      var adv = text.match(/^建议：日常有氧取 60-80% 区间（(\d+)~(\d+) bpm）$/m);
+      var tip = text.match(/^提示：(.+)$/m);
+      var zones = [], re = /^(\d+-\d+)% (热身|燃脂|有氧|无氧|极限) (\d+)~(\d+)$/gm, z;
+      while ((z = re.exec(text))) zones.push({ pct: z[1], name: z[2], lo: z[3], hi: z[4] });
+      if (!m1 || zones.length !== 5) {
+        var lsHrr = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsHrr[0] || raw) + "</p>" +
+          (lsHrr.length > 1 ? '<p class="result-details">' + esc(lsHrr.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var max = m1[1], source = m1[2], rest = m1[3], res = m1[4];
+      var auto = source.indexOf("估算") === 0;
+      var rows = zones.map(function (x) {
+        var on = x.name === "有氧";
+        return '<div class="ws-hrr-row' + (on ? " is-active" : "") + '"><span class="p">' + esc(x.pct) + '%</span><b>' + esc(x.name) + '</b><em>' + esc(x.lo) + "~" + esc(x.hi) + "</em></div>";
+      }).join("");
+      var segs = zones.map(function (x) {
+        return '<span class="seg ' + (x.name === "有氧" ? "active " : "") + "z" + (zones.indexOf(x) + 1) + '"></span>';
+      }).join("");
+      var label = "最大心率 " + max + " bpm，" + source + "，静息 " + rest + "，储备 " + res + "，有氧区间 " + (adv ? adv[1] + "~" + adv[2] : "") + " bpm";
+      return '<div class="ws-hrr" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-hrr-head"><span>心率储备 · Karvonen</span><em class="' + (auto ? "is-auto" : "is-custom") + '">' + (auto ? "估算" : "自定义") + "</em></div>" +
+        '<p class="ws-hrr-hero"><b>' + esc(max) + '</b><span>bpm 最大心率</span><small>静息 ' + esc(rest) + " · 储备 " + esc(res) + " bpm</small></p>" +
+        '<div class="ws-hrr-track" aria-hidden="true">' + segs + "</div>" +
+        '<div class="ws-hrr-rows">' + rows + "</div>" +
+        '<div class="ws-hrr-facts"><span><small>最大心率</small><b>' + esc(max) + ' bpm</b></span>' +
+        '<span><small>静息心率</small><b>' + esc(rest) + ' bpm</b></span>' +
+        '<span><small>储备</small><b>' + esc(res) + ' bpm</b></span>' +
+        '<span><small>来源</small><b>' + esc(source) + "</b></span></div>" +
+        (adv ? '<p class="ws-hrr-advice">日常有氧取 60–80% 区间：<b>' + esc(adv[1]) + "~" + esc(adv[2]) + " bpm</b></p>" : "") +
+        '<p class="ws-hrr-note">' + esc(tip ? tip[1] : "Karvonen 公式，服用影响心率药物者请遵医嘱") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2736,6 +2770,7 @@
           : ws.layout === "burn-meter" ? renderBurnMeter(raw)
           : ws.layout === "bodyfat-gauge" ? renderBodyfatGauge(raw)
           : ws.layout === "glucose-dial" ? renderGlucoseDial(raw)
+          : ws.layout === "hrr-zones" ? renderHrrZones(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
