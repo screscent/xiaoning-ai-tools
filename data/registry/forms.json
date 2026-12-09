@@ -33415,6 +33415,93 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "bleed": {
+   "toolset": "image",
+   "fields": [
+    {
+     "id": "w",
+     "type": "number",
+     "label": "成品宽（mm）",
+     "default": "210",
+     "min": 1,
+     "max": 20000,
+     "required": true,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "h",
+     "type": "number",
+     "label": "成品高（mm）",
+     "default": "297",
+     "min": 1,
+     "max": 20000,
+     "required": true,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "bleed",
+     "type": "number",
+     "label": "出血（mm）",
+     "default": "3",
+     "min": 0,
+     "max": 100,
+     "required": true,
+     "placeholder": "0–100"
+    }
+   ],
+   "compose": "{w},{h},{bleed}",
+   "composeMode": "raw",
+   "example": "210,297,3",
+   "submitLabel": "计算",
+   "hint": "输入成品宽高与出血毫米，算出含出血总尺寸；样本 A4 210×297、出血 3 → 216×303 mm。",
+   "empty": "输入成品尺寸与出血，查看含出血尺寸",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^含出血",
+    "errorMatch": "^(参数：|参数需)"
+   },
+   "presets": [
+    {
+     "label": "A4",
+     "values": {
+      "w": "210",
+      "h": "297",
+      "bleed": "3"
+     }
+    },
+    {
+     "label": "A5",
+     "values": {
+      "w": "148",
+      "h": "210",
+      "bleed": "3"
+     }
+    },
+    {
+     "label": "名片",
+     "values": {
+      "w": "90",
+      "h": "54",
+      "bleed": "3"
+     }
+    },
+    {
+     "label": "无出血",
+     "values": {
+      "w": "100",
+      "h": "100",
+      "bleed": "0"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "bleed-frame",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

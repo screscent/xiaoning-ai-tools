@@ -3039,6 +3039,25 @@
       if (facts.length) html += '<p class="ws-formula">' + esc(facts[facts.length - 1]) + "</p>";
       return html;
     }
+    function renderBleedFrame(raw) {
+      var text = String(raw);
+      var om = text.match(/含出血\s*(\d+)\s*[×x]\s*(\d+)\s*mm/);
+      var bm = text.match(/四边各加\s*(\d+)\s*mm/);
+      var fm = text.match(/成品尺寸\s*(\d+)\s*[×x]\s*(\d+)\s*mm/);
+      var ow = om ? Number(om[1]) : 0, oh = om ? Number(om[2]) : 0;
+      var fw = fm ? Number(fm[1]) : 0, fh = fm ? Number(fm[2]) : 0;
+      var bw = bm ? bm[1] + " mm" : "—";
+      var outer = ow + " × " + oh + " mm", inner = fw + " × " + fh + " mm";
+      var wp = ow > 0 ? Math.max(1, Math.min(100, Math.round(fw / ow * 100))) : 100;
+      var hp = oh > 0 ? Math.max(1, Math.min(100, Math.round(fh / oh * 100))) : 100;
+      var boardW = oh > 0 ? Math.max(60, Math.min(560, Math.round(180 * ow / oh))) : 180;
+      return '<div class="ws-bleed" role="group" aria-label="含出血 ' + esc(outer) + "，成品 " + esc(inner) + "，四边各加 " + esc(bw) + '">' +
+        '<div class="ws-bleed-hero"><small>含出血</small><b>' + esc(outer) + '</b><span>成品 ' + esc(inner) + '</span></div>' +
+        '<div class="ws-bleed-frame" style="width:' + boardW + 'px" role="img" aria-label="出血框 ' + esc(outer) + "，成品区 " + esc(inner) + '">' +
+        '<div class="ws-bleed-inner" style="width:' + wp + '%;height:' + hp + '%"><span>' + esc(fw + " × " + fh) + '</span></div></div>' +
+        '<div class="ws-bleed-facts"><span><small>四边各加</small><b>' + esc(bw) + '</b></span><span><small>成品尺寸</small><b>' + esc(inner) + '</b></span></div>' +
+        '</div>';
+    }
     function renderB64Pair(raw) {
       var text = String(raw);
       var om = text.match(/原始\s*([\d,]+)\s*B（([\d.]+)\s*KB）/);
@@ -3353,6 +3372,7 @@
           : ws.layout === "ratio-meter" ? renderRatioMeter(raw)
           : ws.layout === "resize-scale" ? renderResizeScale(raw)
           : ws.layout === "b64-pair" ? renderB64Pair(raw)
+          : ws.layout === "bleed-frame" ? renderBleedFrame(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
