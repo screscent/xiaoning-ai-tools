@@ -139,6 +139,22 @@
         '<p class="ws-slider-hex">' + esc(hex) + "</p>" +
         '<p class="ws-slider-formula">' + [hsl, rgb].filter(Boolean).map(esc).join(" ｜ ") + "</p>";
     }
+    function renderInvert(raw) {
+      var text = String(raw);
+      var old = (text.match(/原色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      var inv = (text.match(/反色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      var rgb = (text.match(/RGB\s*([\d,\s]+)/) || [])[1];
+      if (!old || !inv) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      return '<p class="ws-invert-primary">反色 ' + esc(inv) + "</p>" +
+        '<div class="ws-invert-pair">' +
+        '<span class="ws-invert-item"><i class="ws-invert-chip" style="background:' + esc(old) + '" aria-label="原色 ' + esc(old) + '"></i>原色 ' + esc(old) + "</span>" +
+        '<span class="ws-invert-item"><i class="ws-invert-chip" style="background:' + esc(inv) + '" aria-label="反色 ' + esc(inv) + '"></i>反色 ' + esc(inv) + "</span>" +
+        "</div>" + (rgb ? '<p class="ws-invert-rgb">RGB ' + esc(rgb.trim()) + "</p>" : "");
+    }
     function renderDarkenScale(raw) {
       var text = String(raw);
       var nu = (text.match(/颜色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
@@ -607,7 +623,7 @@
       if (view === "rv06" || view === "RV-06") {
         card.innerHTML = renderBars(raw);
       } else if (view === "rv01" || view === "RV-01") {
-        card.innerHTML = renderRuler(raw);
+        card.innerHTML = ws.layout === "invert-split" ? renderInvert(raw) : renderRuler(raw);
       } else if (view === "rv09" || view === "RV-09") {
         card.innerHTML = renderAlphaStage(raw);
       } else if (view === "rv10" || view === "RV-10") {

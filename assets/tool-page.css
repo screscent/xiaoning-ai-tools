@@ -421,3 +421,9 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-darken-meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:var(--ink-500);font-variant-numeric:tabular-nums}
 .ws-darken-origin{display:inline-block;width:32px;height:32px;border-radius:8px;border:1px solid rgba(0,0,0,.12);vertical-align:middle;margin-right:6px}
 @media (max-width:640px){.ws-darken-chip{height:96px}}
+/* v8 工作区：W-01 提交式反色（R1：主值 + 双小样） */
+.ws-invert-primary{margin:0 0 10px;font-size:24px;font-weight:700;color:var(--ink-900);font-variant-numeric:tabular-nums;word-break:break-all}
+.ws-invert-pair{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:0 0 8px;font-size:13px;color:var(--ink-700)}
+.ws-invert-item{display:inline-flex;align-items:center;gap:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.ws-invert-chip{display:inline-block;width:40px;height:40px;border-radius:8px;border:1px solid rgba(0,0,0,.12)}
+.ws-invert-rgb{margin:0;font-size:13px;color:var(--ink-500);font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}

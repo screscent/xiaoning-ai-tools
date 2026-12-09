@@ -248,7 +248,7 @@ def build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html, schema_
         ws_attr = f' data-workspace="{esc(model)}"' if model else ""
         rel_attr = f' data-relation="{esc(relation)}"' if relation else ""
         card_rv = f' data-result-view="{esc(result_view)}"' if result_view else ""
-        if ws.get("layout") == "stack-separated":
+        if ws.get("layout") in ("stack-separated", "invert-split"):
             work = f"""
 <section class="tool-workspace ws-separated" data-form="{esc(form_marker)}"{shape_attr}{ws_attr}{rel_attr}>
   <section class="panel tool-form-panel">
