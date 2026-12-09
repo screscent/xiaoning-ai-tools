@@ -14274,10 +14274,10 @@
    "compose": "{value} {w}",
    "example": "5 8",
    "submitLabel": "计算",
-   "hint": "输入数值与位宽（1~32），点击「计算」查看 1 的个数与奇偶校验位。",
-   "empty": "输入数值后点击「计算」",
+   "hint": "输入数值与位宽（1~32），下方即时显示参与统计的低位、1 的个数与偶/奇校验位。",
+   "empty": "输入数值与位宽，查看置位和校验位",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -14308,7 +14308,14 @@
       "w": "8"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "parity-checkbits",
+    "result": "rv05",
+    "live": true
+   }
   },
   "signext": {
    "toolset": "base",

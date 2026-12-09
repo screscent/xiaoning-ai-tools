@@ -7185,7 +7185,7 @@ function parityBit(s){
   const n=intOf(p[0]),w=Number(p[1])||8;
   if(!Number.isInteger(n)||!(w>=1&&w<=32))return '参数无效：数值, 位宽(1~32)';
   const x=n>>>0,mask=w===32?0xffffffff:((1<<w)-1);
-  const low=x&mask;
+  const low=(x&mask)>>>0;
   let cnt=0;
   for(let i=0;i<w;i++)if((low>>>i)&1)cnt++;
   return '1 的个数 '+cnt+'（位宽 '+w+'）\n偶校验位 '+(cnt%2)+'｜奇校验位 '+((cnt%2)^1)+'\n二进制 '+low.toString(2).padStart(w,'0');

@@ -198,6 +198,32 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderParityCheckbits(raw) {
+      var text = String(raw);
+      var m = text.match(/^1 的个数\s*(\d+)（位宽\s*(\d+)）\s*\n偶校验位\s*([01])｜奇校验位\s*([01])\s*\n二进制\s*([01]+)/m);
+      if (!m) {
+        var lsParity = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsParity[0] || raw) + "</p>" +
+          (lsParity.length > 1 ? '<p class="result-details">' + esc(lsParity.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var count = parseInt(m[1], 10), width = parseInt(m[2], 10), even = m[3], odd = m[4], bits = m[5];
+      if (bits.length !== width || !/^[01]+$/.test(bits)) {
+        return '<p class="result-primary">1 的个数 ' + esc(m[1]) + "（位宽 " + esc(m[2]) + "）</p>" +
+          '<p class="result-details">偶校验位 ' + esc(even) + "｜奇校验位 " + esc(odd) + "<br>二进制 " + esc(bits) + "</p>";
+      }
+      var groups = [];
+      for (var end = bits.length; end > 0; end -= 4) {
+        var start = Math.max(0, end - 4), cells = "";
+        for (var i = start; i < end; i++) cells += '<i class="ws-parity-bit' + (bits.charAt(i) === "1" ? " on" : "") + '">' + bits.charAt(i) + "</i>";
+        groups.unshift('<span class="ws-parity-group">' + cells + "</span>");
+      }
+      return '<div class="ws-parity" role="img" aria-label="位宽 ' + width + '，1 的个数 ' + count + '，偶校验位 ' + even + '，奇校验位 ' + odd + '">' +
+        '<div class="ws-parity-bits">' + groups.join("") + "</div>" +
+        '<p class="ws-parity-count">1 的个数 <b>' + count + "</b><span>/ 位宽 " + width + "</span></p>" +
+        '<div class="ws-parity-cards"><span class="even"><small>偶校验位</small><b>' + even + "</b><em>使 1 的总数保持偶数</em></span>" +
+        '<span class="odd"><small>奇校验位</small><b>' + odd + "</b><em>使 1 的总数保持奇数</em></span></div>" +
+        '<p class="ws-parity-note">仅统计位宽内的低位；超出部分先被掩码截断。</p></div>';
+    }
     function renderOpsBitlanes(raw) {
       var text = String(raw);
       var m = text.match(/^(-?\d+)\s*(<<|>>>|>>|\^|&|\||~)\s*(-?\d*)\s*=\s*(-?\d+)（0x([0-9a-fA-F]+)）/);
@@ -1348,6 +1374,7 @@
           : ws.layout === "leb128-chain" ? renderLeb128Chain(raw)
           : ws.layout === "mask-bitwall" ? renderMaskBitwall(raw)
           : ws.layout === "ops-bitlanes" ? renderOpsBitlanes(raw)
+          : ws.layout === "parity-checkbits" ? renderParityCheckbits(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
