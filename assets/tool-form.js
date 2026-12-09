@@ -707,6 +707,32 @@
         '<span><small>编码</small><b>HEX（小写）</b></span></div>' +
         '<p class="ws-hmac-note">首行作为密钥，其余行作为消息并保留内部换行；长度按 JS 字符数计。MD5 仅用于兼容旧系统，新设计请优先 HMAC-SHA256。</p></div>';
     }
+    function renderHmacSha1Sign(raw) {
+      var text = String(raw);
+      if (/^首行写密钥/.test(text)) {
+        return '<p class="result-primary">首行写密钥，其后为消息</p>' +
+          '<p class="result-details">第一行是密钥；第二行起为消息，内部换行会保留。</p>';
+      }
+      if (/WebCrypto/.test(text)) {
+        return '<p class="result-primary">当前环境不支持 WebCrypto</p><p class="result-details">请使用较新的浏览器打开本页。</p>';
+      }
+      var m = text.match(/^算法\s*HMAC-SHA1\s*\n密钥长度\s*(\d+)[｜|]\s*消息长度\s*(\d+)\s*\n([0-9a-fA-F]{40})/m);
+      if (!m) {
+        var lsHs1 = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsHs1[0] || raw) + "</p>" +
+          (lsHs1.length > 1 ? '<p class="result-details">' + esc(lsHs1.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var keyLen = m[1], msgLen = m[2], sig = m[3].toLowerCase();
+      var label = "HMAC-SHA1 签名，" + sig + "，密钥长度 " + keyLen + "，消息长度 " + msgLen;
+      return '<div class="ws-hmac sha1" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-hmac-head"><span>HMAC-SHA1 · 消息签名</span><em>160 位 · 40 HEX</em></div>' +
+        '<code class="ws-hmac-sig">' + esc(sig) + "</code>" +
+        '<div class="ws-hmac-facts"><span><small>密钥长度</small><b>' + esc(keyLen) + " 字符</b></span>" +
+        '<span><small>消息长度</small><b>' + esc(msgLen) + " 字符</b></span>" +
+        '<span><small>输出</small><b>160 位</b></span>' +
+        '<span><small>编码</small><b>HEX（小写）</b></span></div>' +
+        '<p class="ws-hmac-note">首行作为密钥，其余行作为消息并保留内部换行；长度按 JS 字符数计。SHA-1 仅用于兼容旧系统，新设计请优先 HMAC-SHA256。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2297,6 +2323,7 @@
           : ws.layout === "verify-verdict" ? renderVerifyVerdict(raw)
           : ws.layout === "hmac-sign" ? renderHmacSign(raw)
           : ws.layout === "hmac-md5-sign" ? renderHmacMd5Sign(raw)
+          : ws.layout === "hmac-sha1-sign" ? renderHmacSha1Sign(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

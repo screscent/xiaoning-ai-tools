@@ -16999,10 +16999,11 @@
    "compose": "{value}",
    "example": "key\nhello",
    "submitLabel": "计算",
-   "hint": "首行写密钥，其后为消息；点击「计算」查看 HMAC-SHA1 签名。",
-   "empty": "输入密钥与消息后点击「计算」",
+   "composeMode": "raw",
+   "hint": "首行写密钥，其后为消息；下方即时显示 HMAC-SHA1 签名、密钥长度与消息长度。",
+   "empty": "输入密钥与消息，查看 HMAC-SHA1 签名",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -17029,7 +17030,14 @@
       "value": "密钥\nhello"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "hmac-sha1-sign",
+    "result": "rv05",
+    "live": true
+   }
   },
   "hmacsha512": {
    "toolset": "hash",

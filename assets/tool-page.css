@@ -1148,6 +1148,7 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-hmac-head em{font-style:normal;font-size:12px;line-height:1.4;padding:3px 8px;border-radius:999px;color:var(--blue-700);background:var(--blue-050);border:1px solid var(--line-blue)}
 .ws-hmac-sig{font:15px/1.55 ui-monospace,Menlo,Consolas,monospace;color:var(--blue-700);letter-spacing:.02em;overflow-wrap:anywhere;word-break:break-all;padding:10px;border:1px solid var(--line-blue);border-radius:8px;background:var(--blue-050)}
 .ws-hmac.md5 .ws-hmac-sig{font-size:18px}
+.ws-hmac.sha1 .ws-hmac-sig{font-size:16px}
 .ws-hmac-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .ws-hmac-facts>span{display:grid;gap:3px;padding:8px 10px;border:1px solid var(--line-100);border-radius:8px;background:var(--bg-050);min-width:0}
 .ws-hmac-facts small{font-size:12px;line-height:1.35;color:var(--ink-400)}
