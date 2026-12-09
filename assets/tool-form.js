@@ -3039,6 +3039,27 @@
       if (facts.length) html += '<p class="ws-formula">' + esc(facts[facts.length - 1]) + "</p>";
       return html;
     }
+    function renderFitCanvas(raw) {
+      var text = String(raw);
+      var km = text.match(/缩放比\s*([\d.]+)/);
+      var fm = text.match(/适配尺寸\s*(\d+)\s*[×x]\s*(\d+)/);
+      var pm = text.match(/留边\s*左右\s*(-?\d+)\s*[｜|]\s*上下\s*(-?\d+)/);
+      var fw = fm ? Number(fm[1]) : 0, fh = fm ? Number(fm[2]) : 0;
+      var lr = pm ? Number(pm[1]) : 0, tb = pm ? Number(pm[2]) : 0;
+      var cw = fw + lr * 2, ch = fh + tb * 2;
+      var wp = cw > 0 ? Math.max(1, Math.min(100, Math.round(fw / cw * 100))) : 100;
+      var hp = ch > 0 ? Math.max(1, Math.min(100, Math.round(fh / ch * 100))) : 100;
+      var bw = ch > 0 ? Math.max(60, Math.min(560, Math.round(180 * cw / ch))) : 180;
+      var box = fw + " × " + fh;
+      return '<div class="ws-fit">' +
+        '<div class="ws-fit-board" style="width:' + bw + 'px" role="img" aria-label="画布适配示意：' + esc(box + "，留边左右 " + lr + "，上下 " + tb) + '">' +
+        '<div class="ws-fit-box" style="width:' + wp + '%;height:' + hp + '%"><span>' + esc(box) + '</span></div></div>' +
+        '<div class="ws-facts">' +
+        '<p class="ws-ratio">缩放比 ' + esc(km ? km[1] : "—") + '</p>' +
+        '<p class="ws-line">适配尺寸 ' + esc(box) + '</p>' +
+        '<p class="ws-line">留边 左右 ' + esc(lr) + '｜上下 ' + esc(tb) + '</p>' +
+        '</div></div>';
+    }
     function renderCompare(raw) {
       var text = String(raw);
       var colors = swatchesFrom(text);
@@ -3103,6 +3124,8 @@
     }
     function setResult(text) {
       var raw = String(text == null ? "" : text);
+      var em = cfg.result && cfg.result.errorMatch;
+      if (em && new RegExp(em).test(raw)) { setError(raw); return; }
       var head, rest;
       var split = cfg.result && cfg.result.primarySplit;
       if (split) {
@@ -3243,6 +3266,7 @@
           : ws.layout === "water-cylinder" ? renderWaterCylinder(raw)
           : ws.layout === "steps-route" ? renderStepsRoute(raw)
           : ws.layout === "sodium-cap" ? renderSodiumCap(raw)
+          : ws.layout === "fit-canvas" ? renderFitCanvas(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

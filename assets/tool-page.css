@@ -1774,3 +1774,8 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .img-name{margin:0;font-size:12px;line-height:1.55;color:var(--ink-400);word-break:break-all}
 .img-card-out{display:grid;gap:8px}
 .img-card a.img-download{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line-blue);border-radius:10px;background:var(--blue-050);color:var(--blue-700);font-size:13px;font-weight:600;justify-self:start;line-height:1.2}
+.ws-fit{display:grid;gap:12px}
+.ws-fit-board{position:relative;height:180px;margin:0 auto;max-width:100%;border:1px dashed var(--line-200);border-radius:10px;background:var(--bg-050);overflow:hidden}
+.ws-fit-box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;min-width:8px;min-height:8px;border:1px solid var(--line-blue);background:var(--blue-050)}
+.ws-fit-box span{font-size:12px;line-height:1.2;color:var(--ink-700);white-space:nowrap}
+.ws-line{margin:0;font-size:13px;line-height:1.5;color:var(--ink-700);font-variant-numeric:tabular-nums}

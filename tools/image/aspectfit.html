@@ -9,19 +9,47 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/design/index.html">图像与设计</a> / <a href="../../tools/image/index.html">图片尺寸与体积工具集</a> / 适配画布</div>
-<h1>适配画布</h1><p class="lead">原图 + 画布 → 等比缩放与留边</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">图像与设计 · 图片尺寸与体积工具集</div>
+  <h1>适配画布</h1>
+  <p class="lead">原图 + 画布 → 等比缩放与留边</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-workspace" data-form="aspectfit" data-workspace="W-03" data-relation="R3">
+  <div class="ws-grid">
+    <div class="ws-preview">
+      <div id="resultCard" class="result-card is-empty" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入原图与画布尺寸，查看适配结果</p></div>
+    </div>
+    <div class="ws-controls">
+      <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入原图与画布尺寸，等比缩放到画布内并计算四周留边；样本 1920×1080 → 1080×608，留边左右 0｜上下 236。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+      <div id="toolFormFields" class="form-grid"></div>
+      <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+      <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+      <div class="actions form-actions">
+        <button id="formRun" class="primary" type="button">计算适配</button>
+        <button id="formReset" class="ghost" type="button">重置</button>
+        <button id="formCopy" class="ghost" type="button">复制结果</button>
+        <span id="formMsg" class="msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/image/imgpixels.html">像素与打印尺寸</a><a class="chip" href="../../tools/image/imgratio.html">宽高比计算</a><a class="chip" href="../../tools/image/imgresize.html">等比缩放</a><a class="chip" href="../../tools/image/imgdpi.html">DPI 与打印尺寸</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：1920, 1080, 1080, 1080。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "aspectfit"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "ow", "type": "number", "label": "原图宽度（px）", "default": "1920", "min": 1, "max": 20000, "placeholder": "1–20000"}, {"id": "oh", "type": "number", "label": "原图高度（px）", "default": "1080", "min": 1, "max": 20000, "placeholder": "1–20000"}, {"id": "cw", "type": "number", "label": "画布宽度（px）", "default": "1080", "min": 1, "max": 20000, "placeholder": "1–20000"}, {"id": "ch", "type": "number", "label": "画布高度（px）", "default": "1080", "min": 1, "max": 20000, "placeholder": "1–20000"}], "compose": "{ow},{oh},{cw},{ch}", "composeMode": "raw", "example": "1920, 1080, 1080, 1080", "submitLabel": "计算适配", "hint": "输入原图与画布尺寸，等比缩放到画布内并计算四周留边；样本 1920×1080 → 1080×608，留边左右 0｜上下 236。", "empty": "输入原图与画布尺寸，查看适配结果", "result": {"view": "rv05", "primaryMatch": "^适配尺寸", "errorMatch": "^(参数：|尺寸需大于 0)"}, "presets": [{"label": "方图 1080²", "values": {"ow": "1920", "oh": "1080", "cw": "1080", "ch": "1080"}}, {"label": "竖屏 1080×1920", "values": {"ow": "1920", "oh": "1080", "cw": "1080", "ch": "1920"}}, {"label": "横屏 1920×1080", "values": {"ow": "1080", "oh": "1920", "cw": "1920", "ch": "1080"}}, {"label": "社交 1200×630", "values": {"ow": "1080", "oh": "1080", "cw": "1200", "ch": "630"}}], "workspace": {"model": "W-03", "relation": "R3", "layout": "fit-canvas", "result": "rv05", "live": true}, "key": "aspectfit"};</script>
 <script src="../../assets/toolsets/image.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

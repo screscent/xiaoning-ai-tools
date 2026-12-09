@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-09",
+ "updated": "2026-12-11",
  "forms": {
   "ing": {
    "toolset": "life",
@@ -33033,6 +33033,103 @@
      }
     }
    ]
+  },
+  "aspectfit": {
+   "toolset": "image",
+   "fields": [
+    {
+     "id": "ow",
+     "type": "number",
+     "label": "原图宽度（px）",
+     "default": "1920",
+     "min": 1,
+     "max": 20000,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "oh",
+     "type": "number",
+     "label": "原图高度（px）",
+     "default": "1080",
+     "min": 1,
+     "max": 20000,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "cw",
+     "type": "number",
+     "label": "画布宽度（px）",
+     "default": "1080",
+     "min": 1,
+     "max": 20000,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "ch",
+     "type": "number",
+     "label": "画布高度（px）",
+     "default": "1080",
+     "min": 1,
+     "max": 20000,
+     "placeholder": "1–20000"
+    }
+   ],
+   "compose": "{ow},{oh},{cw},{ch}",
+   "composeMode": "raw",
+   "example": "1920, 1080, 1080, 1080",
+   "submitLabel": "计算适配",
+   "hint": "输入原图与画布尺寸，等比缩放到画布内并计算四周留边；样本 1920×1080 → 1080×608，留边左右 0｜上下 236。",
+   "empty": "输入原图与画布尺寸，查看适配结果",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^适配尺寸",
+    "errorMatch": "^(参数：|尺寸需大于 0)"
+   },
+   "presets": [
+    {
+     "label": "方图 1080²",
+     "values": {
+      "ow": "1920",
+      "oh": "1080",
+      "cw": "1080",
+      "ch": "1080"
+     }
+    },
+    {
+     "label": "竖屏 1080×1920",
+     "values": {
+      "ow": "1920",
+      "oh": "1080",
+      "cw": "1080",
+      "ch": "1920"
+     }
+    },
+    {
+     "label": "横屏 1920×1080",
+     "values": {
+      "ow": "1080",
+      "oh": "1920",
+      "cw": "1920",
+      "ch": "1080"
+     }
+    },
+    {
+     "label": "社交 1200×630",
+     "values": {
+      "ow": "1080",
+      "oh": "1080",
+      "cw": "1200",
+      "ch": "630"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "fit-canvas",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }
