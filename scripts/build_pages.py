@@ -248,7 +248,7 @@ def build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html, schema_
         ws_attr = f' data-workspace="{esc(model)}"' if model else ""
         rel_attr = f' data-relation="{esc(relation)}"' if relation else ""
         card_rv = f' data-result-view="{esc(result_view)}"' if result_view else ""
-        if ws.get("layout") == "inline-strip":
+        if ws.get("layout") in ("inline-strip", "decision-card"):
             work = f"""
 <section class="panel tool-workspace" data-form="{esc(form_marker)}"{shape_attr}{ws_attr}{rel_attr}>
   <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">{esc(hint)}</p></div><span id="resultState" class="panel-tag">等待输入</span></div>

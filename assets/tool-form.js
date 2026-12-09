@@ -125,6 +125,31 @@
       clearTimeout(liveTimer);
       liveTimer = setTimeout(function () { if (liveComplete()) submit(true); }, 240);
     }
+    function renderDecision(raw) {
+      var text = String(raw);
+      var bg = (text.match(/背景\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      var best = (text.match(/建议文字色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      var options = [], m;
+      var re = /(黑字|白字)\s*([\d.]+)\s*[:：]\s*1\s*[（(]([^）)]+)[）)]/g;
+      while ((m = re.exec(text))) options.push({ name: m[1], ratio: m[2], grade: m[3], hex: m[1] === "黑字" ? "#000000" : "#ffffff" });
+      if (!bg || !best || !options.length) {
+        var lines = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lines[0] || raw) + "</p>" +
+          (lines.length > 1 ? '<p class="result-details">' + esc(lines.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      return '<div class="ws-decision">' +
+        '<div class="ws-decision-sample" style="background:' + esc(bg) + ';color:' + esc(best) +
+        '" aria-label="推荐文字色 ' + esc(best) + ' 在背景 ' + esc(bg) + ' 上的示例"><span>示例文字 Aa 123</span></div>' +
+        '<p class="ws-decision-verdict" role="status">建议文字色 <code>' + esc(best) + "</code></p>" +
+        '<ul class="ws-options">' + options.map(function (o) {
+          var isBest = o.hex.toLowerCase() === best.toLowerCase();
+          var fail = /未/.test(o.grade);
+          return '<li class="ws-option' + (isBest ? " is-best" : "") + '">' +
+            '<span class="ws-chip-sm" style="background:' + esc(o.hex) + '"></span>' +
+            '<span class="ws-option-name">' + esc(o.name) + " <b>" + esc(o.ratio) + '</b> : 1</span>' +
+            '<span class="ws-grade ' + (fail ? "is-fail" : "is-pass") + '">' + esc(o.grade) + "</span></li>";
+        }).join("") + "</ul></div>";
+    }
     function renderStrip(raw) {
       var text = String(raw);
       var lines = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
@@ -240,7 +265,9 @@
       card.className = "result-card is-success";
       var view = (cfg.result && cfg.result.view) || cfg.resultView || "";
       if (view) card.dataset.resultView = view;
-      if (view === "rv05" || view === "RV-05") {
+      if (view === "rv10" || view === "RV-10") {
+        card.innerHTML = renderDecision(raw);
+      } else if (view === "rv05" || view === "RV-05") {
         card.innerHTML = ws.layout === "inline-strip" ? renderStrip(raw) : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";

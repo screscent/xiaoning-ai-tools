@@ -30755,7 +30755,6 @@
   "color::contrastpick": {
    "toolset": "color",
    "composeMode": "raw",
-   "viz": "swatches",
    "fields": [
     {
      "id": "format",
@@ -30788,8 +30787,8 @@
    "compose": "{format}\n{bg}",
    "example": "detail\n#165DFF",
    "submitLabel": "生成",
-   "hint": "输入背景色，给出黑/白文字建议与对比度；档位可选。",
-   "empty": "输入背景色，点击「生成」",
+   "hint": "输入背景色，先给推荐文字色结论，再列黑字/白字两方案的对比度与等级。",
+   "empty": "输入背景色，点击「生成」查看文字色建议",
    "presets": [
     {
      "label": "品牌蓝",
@@ -30819,7 +30818,18 @@
       "bg": ""
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-06",
+    "relation": "R4",
+    "layout": "decision-card",
+    "result": "rv10",
+    "live": true,
+    "liveWhen": "^#?[0-9a-fA-F]{3,6}$"
+   },
+   "result": {
+    "view": "rv10"
+   }
   },
   "color::hexshort": {
    "toolset": "color",

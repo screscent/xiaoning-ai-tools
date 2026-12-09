@@ -231,6 +231,24 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
   .ws-cell{padding:8px;gap:6px}
   .ws-cell-hex{font-size:12px}
 }
+/* v8 工作区：W-06 决策卡（R4 常驻结论 + 双方案证据行） */
+.ws-decision{display:flex;flex-direction:column;gap:12px}
+.ws-decision-sample{display:flex;align-items:center;justify-content:center;min-height:88px;padding:14px;border:1px solid rgba(0,0,0,.12);border-radius:10px;font-size:20px;font-weight:600;line-height:1.4;text-align:center;word-break:break-word}
+.ws-decision-verdict{margin:0;font-size:16px;font-weight:700;color:var(--ink-900)}
+.ws-decision-verdict code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--blue-700);background:var(--blue-050);border:1px solid var(--line-blue);border-radius:6px;padding:2px 6px}
+.ws-options{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ws-option{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line-200);border-radius:10px;background:var(--card)}
+.ws-option.is-best{border-color:var(--line-blue);background:var(--blue-050)}
+.ws-chip-sm{display:block;width:20px;height:20px;border-radius:6px;border:1px solid rgba(0,0,0,.12)}
+.ws-option-name{font-size:14px;color:var(--ink-700);font-variant-numeric:tabular-nums}
+.ws-option-name b{color:var(--ink-900)}
+.ws-grade{font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;border:1px solid var(--line-teal-strong);background:var(--teal-050);color:var(--teal-700);white-space:nowrap}
+.ws-grade.is-fail{border-color:var(--line-amber-strong);background:var(--amber-050);color:var(--ink-amber)}
+@media (max-width:640px){
+  .ws-option{grid-template-columns:20px minmax(0,1fr);row-gap:6px}
+  .ws-grade{grid-column:2}
+  .ws-decision-sample{font-size:18px;min-height:76px}
+}
 @media (max-width:800px){
   .tool-workspace .ws-grid{grid-template-columns:1fr}
   .ws-preview{position:static}
