@@ -31019,7 +31019,6 @@
   "color::cssvars": {
    "toolset": "color",
    "composeMode": "raw",
-   "viz": "swatches",
    "fields": [
     {
      "id": "format",
@@ -31052,8 +31051,8 @@
    "compose": "{format}\n{color}",
    "example": "detail\n#165DFF",
    "submitLabel": "生成",
-   "hint": "基准色生成 6 档 CSS 变量，色卡与变量一一对应。",
-   "empty": "输入基准色，点击「生成」",
+   "hint": "基准色生成 6 档 CSS 变量，常驻变量带把变量名与色值一一对应。",
+   "empty": "输入基准色，点击「生成」查看变量",
    "presets": [
     {
      "label": "品牌蓝",
@@ -31083,7 +31082,18 @@
       "color": ""
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "var-band",
+    "result": "rv05",
+    "live": true,
+    "liveWhen": "^#?[0-9a-fA-F]{3,6}$"
+   },
+   "result": {
+    "view": "rv05"
+   }
   },
   "devref::http": {
    "toolset": "devref",

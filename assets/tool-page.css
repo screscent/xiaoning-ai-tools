@@ -390,3 +390,14 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-kelvin-title{margin:0 0 6px;font-size:20px;font-weight:700;color:var(--ink-900);font-variant-numeric:tabular-nums}
 .ws-kelvin-meta{margin:0;font-size:13px;color:var(--ink-500);font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
 @media (max-width:640px){.ws-kelvin-chip{height:96px}}
+/* v8 工作区：W-05 变量色带（R4：6 档变量名 + 色值） */
+.ws-vars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.ws-vars-cell{margin:0;display:flex;flex-direction:column;gap:6px;padding:6px;border:1px solid var(--line-200);border-radius:12px;background:var(--card);min-width:0}
+.ws-vars-chip{display:block;height:64px;border-radius:10px;border:1px solid rgba(0,0,0,.12)}
+.ws-vars-cell figcaption{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ws-vars-name{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-700);word-break:break-all}
+.ws-vars-hex{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-500);word-break:break-all}
+@media (max-width:640px){
+  .ws-vars{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ws-vars-chip{height:52px}
+}

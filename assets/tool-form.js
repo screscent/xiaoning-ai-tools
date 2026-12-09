@@ -139,6 +139,25 @@
         '<p class="ws-slider-hex">' + esc(hex) + "</p>" +
         '<p class="ws-slider-formula">' + [hsl, rgb].filter(Boolean).map(esc).join(" ｜ ") + "</p>";
     }
+    function renderVarBand(raw) {
+      var text = String(raw), cells = [], m;
+      var re = /--color-(\d+):\s*(#[0-9a-fA-F]{3,8})/g;
+      while ((m = re.exec(text))) cells.push({ name: "--color-" + m[1], hex: m[2] });
+      if (!cells.length) {
+        var re2 = /"(\d+)":"(#[0-9a-fA-F]{3,8})"/g;
+        while ((m = re2.exec(text))) cells.push({ name: "--color-" + m[1], hex: m[2] });
+      }
+      if (!cells.length) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      return '<div class="ws-vars">' + cells.map(function (c) {
+        return '<figure class="ws-vars-cell"><span class="ws-vars-chip" style="background:' + esc(c.hex) +
+          '"></span><figcaption><span class="ws-vars-name">' + esc(c.name) + '</span><code class="ws-vars-hex">' +
+          esc(c.hex) + "</code></figcaption></figure>";
+      }).join("") + "</div>";
+    }
     function renderKelvin(raw) {
       var text = String(raw);
       var km = text.match(/(\d+)K\s*近似色\s*(#[0-9a-fA-F]{3,8})/);
@@ -526,6 +545,7 @@
           : ws.layout === "slider-hex" ? renderSliderHex(raw)
           : ws.layout === "short-pair" ? renderShortPair(raw)
           : ws.layout === "kelvin-hero" ? renderKelvin(raw)
+          : ws.layout === "var-band" ? renderVarBand(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
