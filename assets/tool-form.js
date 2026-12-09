@@ -1349,6 +1349,34 @@
         '<p class="ws-pg-speed">' + esc(m5 ? m5[1] : "中晚孕期约 0.3~0.5 kg/周") + "</p>" +
         '<p class="ws-pg-note">' + esc(m6 ? m6[1] : "个体差异大，请以产检医生评估为准") + "</p></div>";
     }
+    function renderProteinDaily(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^([\d.]+) kg ｜ 系数 ([\d.]+)（(.+)）$/m);
+      var m2 = text.match(/^每日蛋白质 (\d+) g（区间 (\d+)~(\d+) g）$/m);
+      var m3 = text.match(/^三餐参考：早 (\d+) g ｜ 午 (\d+) g ｜ 晚 (\d+) g$/m);
+      var tip = text.match(/^提示：(.+)$/m);
+      if (!m1 || !m2 || !m3) {
+        var lsPr = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsPr[0] || raw) + "</p>" +
+          (lsPr.length > 1 ? '<p class="result-details">' + esc(lsPr.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var w = m1[1], f = m1[2], level = m1[3], target = m2[1], lo = m2[2], hi = m2[3];
+      var meals = [
+        { n: "早餐", g: m3[1] }, { n: "午餐", g: m3[2] }, { n: "晚餐", g: m3[3] }
+      ].map(function (x) {
+        return '<span class="ws-pr-chip"><small>' + x.n + '</small><b>' + x.g + " g</b></span>";
+      }).join("");
+      var label = w + " kg，系数 " + f + "（" + level + "），每日蛋白质 " + target + " g，区间 " + lo + "~" + hi + " g，三餐 " + m3[1] + "/" + m3[2] + "/" + m3[3] + " g";
+      return '<div class="ws-pr" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-pr-head"><span>每日蛋白质 · 目标与分配</span><em>' + esc(level) + " · 系数 " + esc(f) + "</em></div>" +
+        '<p class="ws-pr-hero"><b>' + esc(target) + '</b><span>g / 天</span><small>' + esc(w) + " kg × " + esc(f) + " · 区间 " + esc(lo) + "~" + esc(hi) + " g</small></p>" +
+        '<div class="ws-pr-facts"><span><small>体重</small><b>' + esc(w) + ' kg</b></span>' +
+        '<span><small>系数</small><b>' + esc(f) + "</b></span>" +
+        '<span><small>区间下限</small><b>' + esc(lo) + ' g</b></span>' +
+        '<span><small>区间上限</small><b>' + esc(hi) + ' g</b></span></div>' +
+        '<div class="ws-pr-meals">' + meals + "</div>" +
+        '<p class="ws-pr-note">' + esc(tip ? tip[1] : "区间按 ±0.2 g/kg 估算，肾病患者请遵医嘱") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2961,6 +2989,7 @@
           : ws.layout === "orm-range" ? renderOrmRange(raw)
           : ws.layout === "pace-predict" ? renderPacePredict(raw)
           : ws.layout === "pregain-band" ? renderPregainBand(raw)
+          : ws.layout === "protein-daily" ? renderProteinDaily(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

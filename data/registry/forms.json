@@ -1236,10 +1236,10 @@
    "compose": "{w},{f}",
    "example": "60,1.2",
    "submitLabel": "计算",
-   "hint": "调整体重并选择活动强度，一次给出蛋白质目标、区间、三餐分配与系数说明。",
-   "empty": "调整体重并选择活动强度后点击「计算」",
+   "hint": "调整体重并选择活动强度，下方即时给出蛋白质目标、区间、三餐分配与系数说明。",
+   "empty": "调整体重并选择活动强度，查看蛋白质目标",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
@@ -1270,7 +1270,15 @@
       "f": "2"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "protein-daily",
+    "result": "rv05",
+    "live": true
+   }
   },
   "sleepneed": {
    "toolset": "health",

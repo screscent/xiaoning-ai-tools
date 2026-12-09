@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="protein">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">调整体重并选择活动强度，一次给出蛋白质目标、区间、三餐分配与系数说明。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="protein" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">调整体重并选择活动强度，下方即时给出蛋白质目标、区间、三餐分配与系数说明。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">调整体重并选择活动强度后点击「计算」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">调整体重并选择活动强度，查看蛋白质目标</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/health/bmi.html">BMI 与体型</a><a class="chip" href="../../tools/health/bmr.html">基础代谢 BMR</a><a class="chip" href="../../tools/health/tdee.html">每日消耗 TDEE</a><a class="chip" href="../../tools/health/water.html">每日饮水</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "protein"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "w", "type": "stepper", "label": "体重（kg）", "default": "60", "min": 20, "max": 250, "step": 1, "placeholder": "20–250"}, {"id": "f", "type": "select", "label": "活动强度", "default": "1.2", "options": [{"value": "1", "label": "基础（久坐少运动，系数 1.0）"}, {"value": "1.2", "label": "日常（一般活动，系数 1.2）"}, {"value": "1.6", "label": "增肌（规律训练，系数 1.6）"}, {"value": "2", "label": "高强度（大量训练/体力工作，系数 2.0）"}]}], "compose": "{w},{f}", "example": "60,1.2", "submitLabel": "计算", "hint": "调整体重并选择活动强度，一次给出蛋白质目标、区间、三餐分配与系数说明。", "empty": "调整体重并选择活动强度后点击「计算」", "result": {"primaryIndex": 1}, "presets": [{"label": "60kg 日常", "values": {"w": "60", "f": "1.2"}}, {"label": "70kg 增肌", "values": {"w": "70", "f": "1.6"}}, {"label": "55kg 基础", "values": {"w": "55", "f": "1"}}, {"label": "80kg 高强度", "values": {"w": "80", "f": "2"}}], "key": "protein"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "w", "type": "stepper", "label": "体重（kg）", "default": "60", "min": 20, "max": 250, "step": 1, "placeholder": "20–250"}, {"id": "f", "type": "select", "label": "活动强度", "default": "1.2", "options": [{"value": "1", "label": "基础（久坐少运动，系数 1.0）"}, {"value": "1.2", "label": "日常（一般活动，系数 1.2）"}, {"value": "1.6", "label": "增肌（规律训练，系数 1.6）"}, {"value": "2", "label": "高强度（大量训练/体力工作，系数 2.0）"}]}], "compose": "{w},{f}", "example": "60,1.2", "submitLabel": "计算", "hint": "调整体重并选择活动强度，下方即时给出蛋白质目标、区间、三餐分配与系数说明。", "empty": "调整体重并选择活动强度，查看蛋白质目标", "result": {"view": "rv05"}, "presets": [{"label": "60kg 日常", "values": {"w": "60", "f": "1.2"}}, {"label": "70kg 增肌", "values": {"w": "70", "f": "1.6"}}, {"label": "55kg 基础", "values": {"w": "55", "f": "1"}}, {"label": "80kg 高强度", "values": {"w": "80", "f": "2"}}], "composeMode": "raw", "workspace": {"model": "W-03", "relation": "R3", "layout": "protein-daily", "result": "rv05", "live": true}, "key": "protein"};</script>
 <script src="../../assets/toolsets/health.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
