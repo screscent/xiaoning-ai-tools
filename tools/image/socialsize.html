@@ -9,19 +9,47 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/design/index.html">图像与设计</a> / <a href="../../tools/image/index.html">图片尺寸与体积工具集</a> / 社媒尺寸速查</div>
-<h1>社媒尺寸速查</h1><p class="lead">平台 → 推荐封面/配图尺寸</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">图像与设计 · 图片尺寸与体积工具集</div>
+  <h1>社媒尺寸速查</h1>
+  <p class="lead">平台 → 推荐封面/配图尺寸</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-workspace" data-form="socialsize" data-workspace="W-03" data-relation="R3">
+  <div class="ws-grid">
+    <div class="ws-preview">
+      <div id="resultCard" class="result-card is-empty" data-result-view="rv05" aria-live="polite"><p class="result-empty">选择平台，查看推荐尺寸</p></div>
+    </div>
+    <div class="ws-controls">
+      <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选择平台，查看推荐尺寸与比例；样本 wechat → 900 × 383 px（2.35:1）。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+      <div id="toolFormFields" class="form-grid"></div>
+      <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+      <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+      <div class="actions form-actions">
+        <button id="formRun" class="primary" type="button">查尺寸</button>
+        <button id="formReset" class="ghost" type="button">重置</button>
+        <button id="formCopy" class="ghost" type="button">复制结果</button>
+        <span id="formMsg" class="msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/image/imgpixels.html">像素与打印尺寸</a><a class="chip" href="../../tools/image/imgratio.html">宽高比计算</a><a class="chip" href="../../tools/image/imgresize.html">等比缩放</a><a class="chip" href="../../tools/image/imgdpi.html">DPI 与打印尺寸</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：wechat。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "socialsize"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "key", "type": "select", "label": "平台", "default": "wechat", "required": true, "options": [{"value": "wechat", "label": "公众号 wechat"}, {"value": "xhs", "label": "小红书 xhs"}, {"value": "douyin", "label": "抖音 douyin"}, {"value": "video", "label": "视频号 video"}, {"value": "taobao", "label": "淘宝 taobao"}, {"value": "instagram", "label": "Instagram"}]}], "compose": "{key}", "composeMode": "raw", "example": "wechat", "submitLabel": "查尺寸", "hint": "选择平台，查看推荐尺寸与比例；样本 wechat → 900 × 383 px（2.35:1）。", "empty": "选择平台，查看推荐尺寸", "result": {"view": "rv05", "errorMatch": "^可选："}, "presets": [{"label": "公众号", "values": {"key": "wechat"}}, {"label": "小红书", "values": {"key": "xhs"}}, {"label": "抖音", "values": {"key": "douyin"}}, {"label": "视频号", "values": {"key": "video"}}, {"label": "淘宝", "values": {"key": "taobao"}}, {"label": "Instagram", "values": {"key": "instagram"}}], "workspace": {"model": "W-03", "relation": "R3", "layout": "social-spec", "result": "rv05", "live": true}, "key": "socialsize"};</script>
 <script src="../../assets/toolsets/image.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

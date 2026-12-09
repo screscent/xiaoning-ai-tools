@@ -34375,6 +34375,99 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "socialsize": {
+   "toolset": "image",
+   "fields": [
+    {
+     "id": "key",
+     "type": "select",
+     "label": "平台",
+     "default": "wechat",
+     "required": true,
+     "options": [
+      {
+       "value": "wechat",
+       "label": "公众号 wechat"
+      },
+      {
+       "value": "xhs",
+       "label": "小红书 xhs"
+      },
+      {
+       "value": "douyin",
+       "label": "抖音 douyin"
+      },
+      {
+       "value": "video",
+       "label": "视频号 video"
+      },
+      {
+       "value": "taobao",
+       "label": "淘宝 taobao"
+      },
+      {
+       "value": "instagram",
+       "label": "Instagram"
+      }
+     ]
+    }
+   ],
+   "compose": "{key}",
+   "composeMode": "raw",
+   "example": "wechat",
+   "submitLabel": "查尺寸",
+   "hint": "选择平台，查看推荐尺寸与比例；样本 wechat → 900 × 383 px（2.35:1）。",
+   "empty": "选择平台，查看推荐尺寸",
+   "result": {
+    "view": "rv05",
+    "errorMatch": "^可选："
+   },
+   "presets": [
+    {
+     "label": "公众号",
+     "values": {
+      "key": "wechat"
+     }
+    },
+    {
+     "label": "小红书",
+     "values": {
+      "key": "xhs"
+     }
+    },
+    {
+     "label": "抖音",
+     "values": {
+      "key": "douyin"
+     }
+    },
+    {
+     "label": "视频号",
+     "values": {
+      "key": "video"
+     }
+    },
+    {
+     "label": "淘宝",
+     "values": {
+      "key": "taobao"
+     }
+    },
+    {
+     "label": "Instagram",
+     "values": {
+      "key": "instagram"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "social-spec",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

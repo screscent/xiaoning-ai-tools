@@ -3039,6 +3039,18 @@
       if (facts.length) html += '<p class="ws-formula">' + esc(facts[facts.length - 1]) + "</p>";
       return html;
     }
+    function renderSocialSpec(raw) {
+      var lines = String(raw).split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+      var head = lines[0] || "";
+      var m = head.match(/^(.+?)：(\d+)\s*[×x]\s*(\d+)\s*px（(.+?)）$/);
+      var plat = m ? m[1] : head, w = m ? m[2] : "—", h = m ? m[3] : "—", ratio = m ? m[4] : "—";
+      var note = lines.slice(1).join(" ");
+      var size = w + " × " + h + " px";
+      return '<div class="ws-social" role="group" aria-label="' + esc(plat + " " + size + "，" + ratio + (note ? "，" + note : "")) + '">' +
+        '<div class="ws-social-hero"><small>' + esc(plat) + '</small><b>' + esc(size) + '</b><i>' + esc(ratio) + '</i></div>' +
+        (note ? '<div class="ws-social-note">' + esc(note) + '</div>' : '') +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3544,6 +3556,7 @@
           : ws.layout === "ppi-gauge" ? renderPpiGauge(raw)
           : ws.layout === "px-mm" ? renderPxMm(raw)
           : ws.layout === "safe-frame" ? renderSafeFrame(raw)
+          : ws.layout === "social-spec" ? renderSocialSpec(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
