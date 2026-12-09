@@ -1401,6 +1401,33 @@
         '<span><small>步数目标</small><b>' + esc(steps) + "</b></span></div>" +
         '<p class="ws-sit-note">' + esc(tip ? tip[1] : "连续久坐 >90 分钟风险升高，设闹钟提醒") + "</p></div>";
     }
+    function renderSodiumCap(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^食盐 ([\d.]+) g（约 ([\d.]+) 茶匙）$/m);
+      var m2 = text.match(/^钠 (\d+) mg$/m);
+      var m3 = text.match(/^占每日上限（2000 mg）(\d+)%（(适宜|临界|超量)）$/m);
+      var m4 = text.match(/^≈ 酱油 ([\d.]+) ml（按 150 mg 钠\/ml）$/m);
+      var tip = text.match(/^提示：(.+)$/m);
+      if (!m1 || !m2 || !m3) {
+        var lsNa = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsNa[0] || raw) + "</p>" +
+          (lsNa.length > 1 ? '<p class="result-details">' + esc(lsNa.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var salt = m1[1], tsp = m1[2], mg = m2[1], pct = m3[1], level = m3[2], soy = m4 ? m4[1] : "";
+      var cl = level === "适宜" ? "ok" : level === "临界" ? "edge" : "over";
+      var fill = Math.min(100, parseFloat(pct) / 2);
+      var label = "食盐 " + salt + " g，钠 " + mg + " mg，占每日上限 " + pct + "%（" + level + "），约酱油 " + soy + " ml";
+      return '<div class="ws-na" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-na-head"><span>食盐 · 钠含量与上限</span><em class="is-' + cl + '">' + esc(level) + "</em></div>" +
+        '<p class="ws-na-hero"><b>' + esc(mg) + '</b><span>mg 钠</span><small>食盐 ' + esc(salt) + " g · 约 " + esc(tsp) + " 茶匙</small></p>" +
+        '<div class="ws-na-track" aria-hidden="true"><span class="ws-na-fill" style="width:' + fill.toFixed(1) + '%"></span><i class="ws-na-limit" style="left:50%"></i></div>' +
+        '<div class="ws-na-marks"><span>0</span><span>100% 上限</span><span>200%</span></div>' +
+        '<div class="ws-na-facts"><span><small>食盐</small><b>' + esc(salt) + ' g</b></span>' +
+        '<span><small>茶匙</small><b>' + esc(tsp) + ' 茶匙</b></span>' +
+        '<span><small>上限占比</small><b>' + esc(pct) + '%</b></span>' +
+        '<span><small>酱油等价</small><b>' + esc(soy) + " ml</b></span></div>" +
+        '<p class="ws-na-note">' + esc(tip ? tip[1] : "中国居民膳食建议每日食盐 ≤5 g（钠 ≤2000 mg）") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -3015,6 +3042,7 @@
           : ws.layout === "pregain-band" ? renderPregainBand(raw)
           : ws.layout === "protein-daily" ? renderProteinDaily(raw)
           : ws.layout === "sitting-break" ? renderSittingBreak(raw)
+          : ws.layout === "sodium-cap" ? renderSodiumCap(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="sodium">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写食盐克数，一次给出钠含量、每日上限占比、分级与酱油等价。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="sodium" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写食盐克数，下方即时给出钠含量、每日上限占比、分级与酱油等价。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">填写食盐克数后点击「计算」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">填写食盐克数，查看钠含量与上限占比</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/health/bmi.html">BMI 与体型</a><a class="chip" href="../../tools/health/bmr.html">基础代谢 BMR</a><a class="chip" href="../../tools/health/tdee.html">每日消耗 TDEE</a><a class="chip" href="../../tools/health/water.html">每日饮水</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "sodium"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "g", "type": "stepper", "label": "食盐（g）", "default": "5", "min": 0.1, "max": 50, "step": 0.5, "placeholder": "0.1–50"}], "compose": "{g}", "example": "5", "submitLabel": "计算", "hint": "填写食盐克数，一次给出钠含量、每日上限占比、分级与酱油等价。", "empty": "填写食盐克数后点击「计算」", "result": {"primaryIndex": 1}, "presets": [{"label": "3 g", "values": {"g": "3"}}, {"label": "5 g", "values": {"g": "5"}}, {"label": "6 g", "values": {"g": "6"}}, {"label": "10 g", "values": {"g": "10"}}], "key": "sodium"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "g", "type": "stepper", "label": "食盐（g）", "default": "5", "min": 0.1, "max": 50, "step": 0.5, "placeholder": "0.1–50"}], "compose": "{g}", "example": "5", "submitLabel": "计算", "hint": "填写食盐克数，下方即时给出钠含量、每日上限占比、分级与酱油等价。", "empty": "填写食盐克数，查看钠含量与上限占比", "result": {"view": "rv05"}, "presets": [{"label": "3 g", "values": {"g": "3"}}, {"label": "5 g", "values": {"g": "5"}}, {"label": "6 g", "values": {"g": "6"}}, {"label": "10 g", "values": {"g": "10"}}], "composeMode": "raw", "workspace": {"model": "W-03", "relation": "R3", "layout": "sodium-cap", "result": "rv05", "live": true}, "key": "sodium"};</script>
 <script src="../../assets/toolsets/health.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

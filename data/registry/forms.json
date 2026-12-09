@@ -1403,10 +1403,10 @@
    "compose": "{g}",
    "example": "5",
    "submitLabel": "计算",
-   "hint": "填写食盐克数，一次给出钠含量、每日上限占比、分级与酱油等价。",
-   "empty": "填写食盐克数后点击「计算」",
+   "hint": "填写食盐克数，下方即时给出钠含量、每日上限占比、分级与酱油等价。",
+   "empty": "填写食盐克数，查看钠含量与上限占比",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
@@ -1433,7 +1433,15 @@
       "g": "10"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "sodium-cap",
+    "result": "rv05",
+    "live": true
+   }
   },
   "glucose": {
    "toolset": "health",
