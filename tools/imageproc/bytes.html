@@ -12,8 +12,8 @@
 <h1>文件体积明细</h1><p class="lead">原始字节、KB、MB 一览</p>
 <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label>选择图片（可多选；单张 ≤10MB，数据仅在本机处理）</label>
+<section class="panel" data-image-tool="bytes" data-workspace="W-05" data-relation="R4">
+  <p class="panel-sub">选择图片后运行，读取原始字节与 KB/MB 体积明细。</p><label>选择图片（可多选；单张 ≤10MB，数据仅在本机处理）</label>
   <div class="actions"><button id="pick" class="primary" type="button">选择图片</button><input type="file" id="file" accept="image/*" multiple hidden><span id="fname" class="msg"></span></div>
   <div id="imgParams" class="img-params"></div>
   <div class="actions"><button id="run" class="primary" type="button">运行</button><span id="msg" class="msg"></span></div>
@@ -22,7 +22,7 @@
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/imageproc/info.html">图片信息</a><a class="chip" href="../../tools/imageproc/jpeg.html">压缩为 JPEG</a><a class="chip" href="../../tools/imageproc/png.html">转换为 PNG</a><a class="chip" href="../../tools/imageproc/webp.html">转换为 WebP</a></div></section>
 <script src="../../assets/toolsets/imageproc.js"></script>
 <script src="../../assets/image-runtime.js"></script>
-<script>XN_IMAGE_TOOL.init({"key": "bytes", "params": {}});</script>
+<script>XN_IMAGE_TOOL.init({"key": "bytes", "params": {}, "workspace": {"model": "W-05", "relation": "R4", "layout": "image-bytes", "result": "rv09", "hint": "选择图片后运行，读取原始字节与 KB/MB 体积明细。"}});</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
