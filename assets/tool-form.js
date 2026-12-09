@@ -271,6 +271,30 @@
         '<span><small>输入反射</small><b>无（MSB-first）</b></span></div>' +
         '<p class="ws-xmodem-note">与 CRC-16/CCITT-FALSE 同为多项式 1021，但 XMODEM 初值为 0000（CCITT-FALSE 为 FFFF）；与 MODBUS/ARC 的反射多项式 A001 也不同。空格与换行按原文计入。</p></div>';
     }
+    function renderDjb2Badge(raw) {
+      var text = String(raw);
+      var m = text.match(/^DJB2\s+([0-9a-fA-F]{8})\s*\n十进制\s*(\d+)/);
+      if (!m) {
+        var lsDj = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsDj[0] || raw) + "</p>" +
+          (lsDj.length > 1 ? '<p class="result-details">' + esc(lsDj.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var hex = m[1].toLowerCase(), decimal = m[2];
+      var inputEl = document.getElementById("ff_value");
+      var inputText = inputEl ? String(inputEl.value) : "";
+      var bytes = Array.from(new TextEncoder().encode(inputText)).length;
+      var standard = inputText === "123456789";
+      var label = "DJB2 " + hex + "，十进制 " + decimal + "，输入 " + bytes +
+        " 字节，32 位散列，初值 5381，非加密哈希";
+      return '<div class="ws-djb2" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-djb2-head"><span>DJB2 · 32 位字符串哈希</span>' + (standard ? "<em>标准样本 check</em>" : "<em>UTF-8 原文</em>") + "</div>" +
+        '<p class="ws-djb2-main"><code>' + hex + "</code><span>十进制 <b>" + esc(decimal) + "</b></span></p>" +
+        '<div class="ws-djb2-facts"><span><small>UTF-8 字节</small><b>' + bytes + "</b></span>" +
+        '<span><small>位宽</small><b>32</b></span>' +
+        '<span><small>初始值</small><b>5381</b></span>' +
+        '<span><small>每字节运算</small><b>h×33+b</b></span></div>' +
+        '<p class="ws-djb2-note">DJB2 从 5381 开始逐字节乘 33 加字节值并取 32 位，没有多项式与反射；它只是非加密散列，不能当密码摘要使用。空格与换行按原文计入，空文本结果为初值 5381。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -1829,6 +1853,7 @@
           : ws.layout === "arc-register" ? renderArcRegister(raw)
           : ws.layout === "ccitt-params" ? renderCcittParams(raw)
           : ws.layout === "xmodem-init0" ? renderXmodemInit0(raw)
+          : ws.layout === "djb2-badge" ? renderDjb2Badge(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
