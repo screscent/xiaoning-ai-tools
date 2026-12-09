@@ -15378,10 +15378,10 @@
    "compose": "{alg}\n{text}",
    "example": "md5\nhello\nworld\nabc",
    "submitLabel": "计算",
-   "hint": "选择算法并粘贴多行文本，点击「计算」查看批量哈希（显示前 12 位）。",
-   "empty": "输入文本后点击「计算」",
+   "hint": "选择算法并粘贴多行文本，下方即时逐行显示原文与哈希前 12 位；空行忽略，每条原文最多展示 40 字。",
+   "empty": "输入至少一条文本，查看逐行哈希",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -15412,7 +15412,14 @@
       "text": "小凝\n测试\n你好"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "hash-batch-rows",
+    "result": "rv05",
+    "live": true
+   }
   },
   "all": {
    "toolset": "base",

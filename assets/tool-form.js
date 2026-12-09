@@ -199,6 +199,29 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderHashBatchRows(raw) {
+      var text = String(raw);
+      var lines = text.split(/\r?\n/);
+      var rows = [];
+      for (var i = 0; i < lines.length; i++) {
+        var m = lines[i].match(/^([0-9a-f]{12})  (.*)$/);
+        if (m) rows.push({ hash: m[1], text: m[2] });
+      }
+      var cm = text.match(/共\s*(\d+)\s*条（显示前\s*12\s*位）/);
+      if (!rows.length || !cm) {
+        return '<pre class="result-code"><code>' + esc(text) + "</code></pre>";
+      }
+      var algEl = document.getElementById("ff_alg");
+      var alg = algEl ? algEl.value.toUpperCase() : "HASH";
+      var body = rows.map(function (r, i) {
+        return '<div class="ws-hb-row" role="row"><span class="ws-hb-index" role="cell">' + String(i + 1).padStart(2, "0") + '</span>' +
+          '<span class="ws-hb-text" role="cell">' + esc(r.text) + '</span>' +
+          '<code class="ws-hb-hash" role="cell">' + esc(r.hash) + "</code></div>";
+      }).join("");
+      return '<div class="ws-hbatch" role="table" aria-label="批量哈希结果，共 ' + esc(cm[1]) + ' 条">' +
+        '<div class="ws-hb-head" role="row"><span>#</span><span>原文摘要（最多 40 字）</span><span>哈希前 12 位</span></div>' + body +
+        '<p class="ws-hb-facts"><span>共 <b>' + esc(cm[1]) + "</b> 条</span><span>" + esc(alg) + "</span><span>仅显示前 12 位，非完整哈希</span></p></div>";
+    }
     function renderHashCrcSeal(raw) {
       var text = String(raw);
       var m = text.match(/^CRC-8\/ATM\s*([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/m);
@@ -1663,6 +1686,7 @@
           : ws.layout === "rotate-orbit" ? renderRotateOrbit(raw)
           : ws.layout === "popcount-positions" ? renderPopcountPositions(raw)
           : ws.layout === "hash-crc-seal" ? renderHashCrcSeal(raw)
+          : ws.layout === "hash-batch-rows" ? renderHashBatchRows(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
