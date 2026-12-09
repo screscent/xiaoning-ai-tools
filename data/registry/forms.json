@@ -15009,10 +15009,10 @@
    "compose": "{value}",
    "example": "1234",
    "submitLabel": "转换",
-   "hint": "输入十进制数字或 0x 开头的 BCD 十六进制，点击「转换」查看 BCD 转换结果。",
-   "empty": "输入十进制数字或 0x 开头的 BCD 后点击「转换」",
+   "hint": "输入十进制数字或 0x 开头的 BCD，下方即时给出十进制 ⟷ BCD 双排对照。",
+   "empty": "输入十进制或 BCD，查看对照",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -15039,7 +15039,14 @@
       "value": "0x12a4"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-02",
+    "relation": "R2",
+    "layout": "bcd-pair",
+    "result": "rv05",
+    "live": true
+   }
   },
   "batch": {
    "toolset": "hash",

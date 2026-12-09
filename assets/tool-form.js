@@ -198,6 +198,33 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderBcdPair(raw) {
+      var text = String(raw).trim();
+      var dm = text.match(/^十进制\s*(\d+)\s*→\s*BCD\s*0x([0-9a-fA-F]+)/);
+      var bm = text.match(/^BCD\s*0x([0-9a-fA-F]+)\s*→\s*十进制\s*(\d+)/);
+      if (!dm && !bm) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var dec = dm ? dm[1] : bm[2];
+      var bcd = dm ? dm[2] : bm[1];
+      if (bcd.length % 2) bcd = "0" + bcd;
+      var dir = dm ? "十进制→BCD" : "BCD→十进制";
+      var glyph = dm ? "→" : "←";
+      function chips(str, cls) {
+        var out = "";
+        for (var i = 0; i < str.length; i++) out += '<i class="' + cls + '">' + esc(str.charAt(i)) + "</i>";
+        return out;
+      }
+      return '<div class="ws-bcd" role="img" aria-label="十进制 ' + esc(dec) + ' 与 BCD 0x' + esc(bcd) + ' 对照，方向 ' + dir + '">' +
+        '<div class="ws-bcd-side"><span class="ws-bcd-label">十进制</span><div class="ws-bcd-chips">' + chips(dec, "ws-bcd-chip") + "</div></div>" +
+        '<div class="ws-bcd-arrow"><span class="ws-bcd-glyph">' + glyph + '</span><span class="ws-bcd-dir">' + dir + "</span></div>" +
+        '<div class="ws-bcd-side"><span class="ws-bcd-label">BCD</span><div class="ws-bcd-chips">' + chips(bcd, "ws-bcd-chip hex") + "</div></div>" +
+        "</div>" +
+        '<div class="ws-bcd-facts"><span>十进制 ' + esc(dec) + "</span><span>BCD 0x" + esc(bcd) + "</span>" +
+        "<span>位数 " + dec.length + "</span><span>方向 " + dir + "</span></div>";
+    }
     function renderDiffRows(raw) {
       var text = String(raw);
       var ab = text.match(/A\s*0x([0-9a-fA-F]+)[｜|]B\s*0x([0-9a-fA-F]+)/);
@@ -874,6 +901,7 @@
           : ws.layout === "bit-flip-pair" ? renderBitFlipPair(raw)
           : ws.layout === "extract-chip" ? renderExtractChip(raw)
           : ws.layout === "diff-rows" ? renderDiffRows(raw)
+          : ws.layout === "bcd-pair" ? renderBcdPair(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
