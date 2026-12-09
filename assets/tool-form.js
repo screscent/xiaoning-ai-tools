@@ -198,6 +198,40 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderLeb128Chain(raw) {
+      var text = String(raw);
+      var em = text.match(/^LEB128 编码\s*(\d+)\s*字节\s*\n([0-9A-Fa-f]{2}(?:\s+[0-9A-Fa-f]{2})*)\s*\n十进制\s*(\S+)/m);
+      var dm = text.match(/^LEB128 解码\s*\n(\d+)\s*\n字节\s*(\d+)/m);
+      var bytes = [], value = "", count = 0, mode = "";
+      if (em) {
+        bytes = em[2].trim().split(/\s+/);
+        count = parseInt(em[1], 10) || bytes.length;
+        value = em[3]; mode = "编码";
+      } else if (dm) {
+        value = dm[1]; count = parseInt(dm[2], 10) || 0; mode = "解码";
+        var inputEl = document.getElementById("ff_value");
+        var hex = inputEl ? String(inputEl.value).replace(/0x/gi, "").replace(/[^0-9a-f]/gi, "") : "";
+        for (var i = 0; i + 1 < hex.length && bytes.length < count; i += 2) bytes.push(hex.slice(i, i + 2));
+      }
+      if (!bytes.length || (em && bytes.length !== count) || (dm && bytes.length < count)) {
+        var lsLeb = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsLeb[0] || raw) + "</p>" +
+          (lsLeb.length > 1 ? '<p class="result-details">' + esc(lsLeb.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var cells = bytes.map(function (h, i) {
+        var b = parseInt(h, 16);
+        var cont = (b & 0x80) !== 0;
+        var low = (b & 0x7f).toString(2).padStart(7, "0");
+        return '<span class="ws-leb-byte' + (cont ? " cont" : " stop") + '">' +
+          "<small>" + String(i + 1).padStart(2, "0") + "</small><b>" + h.toUpperCase() + "</b>" +
+          '<em>' + (cont ? "续" : "止") + "</em><code>" + low + "</code></span>";
+      }).join("");
+      return '<div class="ws-leb" role="img" aria-label="LEB128 ' + mode + '，' + count + ' 字节，数值 ' + esc(value) + '">' +
+        '<div class="ws-leb-chain">' + cells + "</div>" +
+        '<div class="ws-leb-facts"><span>' + (mode === "编码" ? count + " 字节" : "消费 " + count + " 字节") + "</span>" +
+        '<span>十进制 ' + esc(value) + "</span><span>方向 " + mode + "</span>" +
+        '<span class="ws-leb-hint">最高位 1=继续，0=终止；低 7 位为载荷</span></div></div>';
+    }
     function renderIpv6Octets(raw) {
       var text = String(raw);
       var m = text.match(/^完整\s+([0-9a-fA-F]{1,4}(?::[0-9a-fA-F]{1,4}){7})\s*\n压缩\s+(\S+)/m);
@@ -1249,6 +1283,7 @@
           : ws.layout === "hex-byte-track" ? renderHexByteTrack(raw)
           : ws.layout === "hexdump-grid" ? renderHexdumpGrid(raw)
           : ws.layout === "ipv6-octets" ? renderIpv6Octets(raw)
+          : ws.layout === "leb128-chain" ? renderLeb128Chain(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

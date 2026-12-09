@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="leb128">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选择编码/解码，输入整数或 HEX 字节，点击「计算」查看 LEB128 变长整数结果。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="leb128" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选择编码/解码并输入整数或 HEX 字节，下方即时展示每个字节的续位、低 7 位与数值。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入数值或字节后点击「计算」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入数值或 HEX 字节，查看 LEB128 字节链</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/base/conv.html">任意进制互转</a><a class="chip" href="../../tools/base/all.html">多进制视图</a><a class="chip" href="../../tools/base/bits.html">32 位展开</a><a class="chip" href="../../tools/base/ops.html">位运算</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "leb128"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "mode", "type": "select", "label": "模式", "default": "enc", "options": [{"value": "enc", "label": "编码：整数 → 字节"}, {"value": "dec", "label": "解码：HEX 字节 → 整数"}]}, {"id": "value", "type": "text", "label": "整数 / HEX 字节", "default": "624485", "placeholder": "例如 624485 / E5 8E 26"}], "compose": "{mode} {value}", "example": "enc 624485", "submitLabel": "计算", "hint": "选择编码/解码，输入整数或 HEX 字节，点击「计算」查看 LEB128 变长整数结果。", "empty": "输入数值或字节后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "编码 624485", "values": {"mode": "enc", "value": "624485"}}, {"label": "编码 0", "values": {"mode": "enc", "value": "0"}}, {"label": "编码 127", "values": {"mode": "enc", "value": "127"}}, {"label": "解码 E5 8E 26", "values": {"mode": "dec", "value": "E5 8E 26"}}], "key": "leb128"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "mode", "type": "select", "label": "模式", "default": "enc", "options": [{"value": "enc", "label": "编码：整数 → 字节"}, {"value": "dec", "label": "解码：HEX 字节 → 整数"}]}, {"id": "value", "type": "text", "label": "整数 / HEX 字节", "default": "624485", "placeholder": "例如 624485 / E5 8E 26"}], "compose": "{mode} {value}", "example": "enc 624485", "submitLabel": "计算", "hint": "选择编码/解码并输入整数或 HEX 字节，下方即时展示每个字节的续位、低 7 位与数值。", "empty": "输入数值或 HEX 字节，查看 LEB128 字节链", "result": {"view": "rv05"}, "presets": [{"label": "编码 624485", "values": {"mode": "enc", "value": "624485"}}, {"label": "编码 0", "values": {"mode": "enc", "value": "0"}}, {"label": "编码 127", "values": {"mode": "enc", "value": "127"}}, {"label": "解码 E5 8E 26", "values": {"mode": "dec", "value": "E5 8E 26"}}], "workspace": {"model": "W-03", "relation": "R3", "layout": "leb128-chain", "result": "rv05", "live": true}, "key": "leb128"};</script>
 <script src="../../assets/toolsets/base.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

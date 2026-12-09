@@ -14045,10 +14045,10 @@
    "compose": "{mode} {value}",
    "example": "enc 624485",
    "submitLabel": "计算",
-   "hint": "选择编码/解码，输入整数或 HEX 字节，点击「计算」查看 LEB128 变长整数结果。",
-   "empty": "输入数值或字节后点击「计算」",
+   "hint": "选择编码/解码并输入整数或 HEX 字节，下方即时展示每个字节的续位、低 7 位与数值。",
+   "empty": "输入数值或 HEX 字节，查看 LEB128 字节链",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -14079,7 +14079,14 @@
       "value": "E5 8E 26"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "leb128-chain",
+    "result": "rv05",
+    "live": true
+   }
   },
   "mask": {
    "toolset": "base",
