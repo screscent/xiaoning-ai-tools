@@ -229,6 +229,8 @@ IMG_WORKSPACES = {
               "hint": "选择图片后运行，读取原始字节与 KB/MB 体积明细。"},
     "name": {"model": "W-05", "relation": "R4", "layout": "image-name", "result": "rv09", "paramLabel": "前缀", "list": True,
              "hint": "选择图片并设定文件名前缀后运行，预览 01/02/03 序号命名。"},
+    "gray": {"model": "W-05", "relation": "R4", "layout": "image-gray", "result": "rv09",
+             "hint": "选择图片后运行，按亮度加权转为灰度，预览结果、估算体积并下载 JPEG。"},
 }
 
 

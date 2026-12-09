@@ -99,7 +99,7 @@
                 var pRaw = cfg.workspace.paramLabel ? (param !== "" ? param : (cfg.workspace.paramFallback || "默认")) : qShow;
                 var qRow = paramInput ? '<div class="img-meta-row"><span>' + esc(cfg.workspace.paramLabel || "质量") + '</span><b>' + esc(pRaw) + "</b></div>" : "";
                 var dlLabel = /\.png$/i.test(baseName) ? "下载 PNG" : /\.webp$/i.test(baseName) ? "下载 WebP" : "下载 JPEG";
-                var outAria = "输出 " + baseName + (paramInput ? "，" + (cfg.workspace.paramLabel || "质量") + " " + pRaw : "") + "，估算体积 ~" + outKB + " KB";
+                var outAria = "输出 " + baseName + (paramInput ? "，" + (cfg.workspace.paramLabel || "质量") + " " + pRaw : "") + "，估算体积 ~" + outKB + " KB，原图体积 ~" + srcKB + " KB";
                 card.className = "img-card img-card-ws img-card-out";
                 card.innerHTML = '<img class="img-preview" src="' + v.dataUrl + '" alt="' + esc(baseName) + '">' +
                   '<div class="img-meta" role="img" aria-label="' + esc(outAria) + '">' +
