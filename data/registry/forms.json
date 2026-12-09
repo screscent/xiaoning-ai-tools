@@ -29707,8 +29707,8 @@
    "compose": "{format}\n{color},{alpha}",
    "example": "detail\n#ff0000,50",
    "submitLabel": "转换",
-   "hint": "选颜色、调不透明度，一次给出 rgba()、原色与 hex8；0% 全透明，100% 不透明。",
-   "empty": "输入颜色并调不透明度，再点击「转换」查看 rgba()",
+   "hint": "选颜色、调不透明度，棋盘底上直接看透明效果，并给出 rgba() 与 hex8。",
+   "empty": "输入颜色并调不透明度，点击「转换」",
    "presets": [
     {
      "label": "纯红 50%",
@@ -29743,7 +29743,17 @@
      }
     }
    ],
-   "viz": "swatches"
+   "workspace": {
+    "model": "W-05",
+    "relation": "R3",
+    "layout": "alpha-stage",
+    "result": "rv09",
+    "live": true,
+    "liveWhen": "^#?[0-9a-fA-F]{3,6}$"
+   },
+   "result": {
+    "view": "rv09"
+   }
   },
   "color::contrast": {
    "toolset": "color",

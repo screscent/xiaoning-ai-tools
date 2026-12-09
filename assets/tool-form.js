@@ -139,6 +139,22 @@
         '<p class="ws-slider-hex">' + esc(hex) + "</p>" +
         '<p class="ws-slider-formula">' + [hsl, rgb].filter(Boolean).map(esc).join(" ｜ ") + "</p>";
     }
+    function renderAlphaStage(raw) {
+      var text = String(raw);
+      var rgba = (text.match(/rgba\([^)]*\)/) || [])[0];
+      var old = (text.match(/原色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      var h8 = (text.match(/hex8\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      if (!rgba) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      return '<div class="ws-alpha-stage"><div class="ws-alpha-chip" style="background:' + esc(rgba) +
+        '" aria-label="' + esc(rgba) + '"></div></div>' +
+        '<div class="ws-alpha-facts"><span>' + esc(rgba) + "</span>" +
+        (old ? "<span>原色 " + esc(old) + "</span>" : "") +
+        (h8 ? "<span>hex8 " + esc(h8) + "</span>" : "") + "</div>";
+    }
     function renderLightenPair(raw) {
       var text = String(raw);
       var nu = (text.match(/颜色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
@@ -573,6 +589,8 @@
         card.innerHTML = renderBars(raw);
       } else if (view === "rv01" || view === "RV-01") {
         card.innerHTML = renderRuler(raw);
+      } else if (view === "rv09" || view === "RV-09") {
+        card.innerHTML = renderAlphaStage(raw);
       } else if (view === "rv10" || view === "RV-10") {
         card.innerHTML = renderDecision(raw);
       } else if (view === "rv05" || view === "RV-05") {
