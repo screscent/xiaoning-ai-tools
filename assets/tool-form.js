@@ -1377,6 +1377,30 @@
         '<div class="ws-pr-meals">' + meals + "</div>" +
         '<p class="ws-pr-note">' + esc(tip ? tip[1] : "区间按 ±0.2 g/kg 估算，肾病患者请遵医嘱") + "</p></div>";
     }
+    function renderSittingBreak(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^久坐 ([\d.]+) 小时（(良好|一般|偏高|高)）$/m);
+      var m2 = text.match(/^建议起身：每 45~60 分钟 1 次（约 (\d+)~(\d+) 次\/天）$/m);
+      var m3 = text.match(/^抵消活动：每日中等强度 (\d+) 分钟（按每小时 5 分钟）$/m);
+      var m4 = text.match(/^步数目标：(.+)$/m);
+      var tip = text.match(/^提示：(.+)$/m);
+      if (!m1 || !m2 || !m3) {
+        var lsSit = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsSit[0] || raw) + "</p>" +
+          (lsSit.length > 1 ? '<p class="result-details">' + esc(lsSit.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var h = m1[1], level = m1[2], lo = m2[1], hi = m2[2], offset = m3[1], steps = m4 ? m4[1] : "6000~8000 步";
+      var cl = level === "良好" ? "good" : level === "一般" ? "mid" : level === "偏高" ? "high" : "bad";
+      var label = "久坐 " + h + " 小时（" + level + "），建议起身约 " + lo + "~" + hi + " 次/天，抵消活动 " + offset + " 分钟，步数目标 " + steps;
+      return '<div class="ws-sit" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-sit-head"><span>久坐 · 起身建议</span><em class="is-' + cl + '">' + esc(level) + "</em></div>" +
+        '<p class="ws-sit-hero"><b>' + esc(lo) + '–' + esc(hi) + '</b><span>次 / 天 起身</span><small>久坐 ' + esc(h) + " 小时 · 每 45~60 分钟 1 次" + "</small></p>" +
+        '<div class="ws-sit-facts"><span><small>久坐</small><b>' + esc(h) + ' 小时</b></span>' +
+        '<span><small>分级</small><b>' + esc(level) + "</b></span>" +
+        '<span><small>抵消活动</small><b>' + esc(offset) + ' 分钟</b></span>' +
+        '<span><small>步数目标</small><b>' + esc(steps) + "</b></span></div>" +
+        '<p class="ws-sit-note">' + esc(tip ? tip[1] : "连续久坐 >90 分钟风险升高，设闹钟提醒") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2990,6 +3014,7 @@
           : ws.layout === "pace-predict" ? renderPacePredict(raw)
           : ws.layout === "pregain-band" ? renderPregainBand(raw)
           : ws.layout === "protein-daily" ? renderProteinDaily(raw)
+          : ws.layout === "sitting-break" ? renderSittingBreak(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

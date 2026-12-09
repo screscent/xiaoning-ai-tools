@@ -1346,10 +1346,10 @@
    "compose": "{h}",
    "example": "8",
    "submitLabel": "计算",
-   "hint": "填写每天久坐小时数，一次给出久坐分级、起身频次、抵消活动与步数目标。",
-   "empty": "填写久坐小时数后点击「计算」",
+   "hint": "填写每天久坐小时数，下方即时给出久坐分级、起身频次、抵消活动与步数目标。",
+   "empty": "填写久坐小时数，查看起身与活动建议",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
@@ -1376,7 +1376,15 @@
       "h": "10"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "sitting-break",
+    "result": "rv05",
+    "live": true
+   }
   },
   "sodium": {
    "toolset": "health",
