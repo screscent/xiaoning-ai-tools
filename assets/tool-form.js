@@ -1428,6 +1428,34 @@
         '<span><small>酱油等价</small><b>' + esc(soy) + " ml</b></span></div>" +
         '<p class="ws-na-note">' + esc(tip ? tip[1] : "中国居民膳食建议每日食盐 ≤5 g（钠 ≤2000 mg）") + "</p></div>";
     }
+    function renderStepsRoute(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^步数 (\d+) ｜ 体重 ([\d.]+) kg ｜ 步幅 ([\d.]+) cm$/m);
+      var m2 = text.match(/^距离 ([\d.]+) km$/m);
+      var m3 = text.match(/^消耗约 (\d+) kcal$/m);
+      var m4 = text.match(/^≈ 米饭 ([\d.]+) 碗 ｜ ≈ 香蕉 ([\d.]+) 根$/m);
+      var m5 = text.match(/^步数分级 (偏少|一般|达标|活跃)（.+）$/m);
+      var tip = text.match(/^提示：(.+)$/m);
+      if (!m1 || !m2 || !m3 || !m5) {
+        var lsSt = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsSt[0] || raw) + "</p>" +
+          (lsSt.length > 1 ? '<p class="result-details">' + esc(lsSt.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var steps = m1[1], kg = m1[2], stride = m1[3], dist = m2[1], kcal = m3[1], level = m5[1];
+      var rice = m4 ? m4[1] : "", banana = m4 ? m4[2] : "";
+      var cl = level === "偏少" ? "low" : level === "一般" ? "edge" : "ok";
+      var fill = Math.min(100, parseFloat(steps) / 12000 * 100);
+      var label = "步数 " + steps + " 步，距离 " + dist + " km，消耗约 " + kcal + " kcal，米饭 " + rice + " 碗、香蕉 " + banana + " 根，分级 " + level;
+      return '<div class="ws-step" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-step-head"><span>步数 · 距离与热量</span><em class="is-' + cl + '">' + esc(level) + "</em></div>" +
+        '<p class="ws-step-hero"><b>' + esc(dist) + '</b><span>km 距离</span><small>' + esc(steps) + " 步 · 步幅 " + esc(stride) + " cm · 体重 " + esc(kg) + " kg</small></p>" +
+        '<div class="ws-step-track" aria-hidden="true"><span class="ws-step-fill" style="width:' + fill.toFixed(1) + '%"></span><i class="ws-step-mark" style="left:41.7%"></i><i class="ws-step-mark" style="left:66.7%"></i><i class="ws-step-mark" style="left:100%"></i></div>' +
+        '<div class="ws-step-marks"><span>0</span><span>5k</span><span>8k</span><span>12k</span></div>' +
+        '<div class="ws-step-burn"><span class="ws-step-kcal"><small>消耗</small><b>' + esc(kcal) + "</b> kcal</span>" +
+        '<span class="ws-step-food"><span><small>≈ 米饭</small><b>' + esc(rice) + '</b> 碗</span><span><small>≈ 香蕉</small><b>' + esc(banana) + "</b> 根</span></span></div>" +
+        '<div class="ws-step-facts"><span><small>步数</small><b>' + esc(steps) + ' 步</b></span><span><small>体重</small><b>' + esc(kg) + ' kg</b></span><span><small>步幅</small><b>' + esc(stride) + " cm</b></span></div>" +
+        '<p class="ws-step-note">' + esc(tip ? tip[1] : "按步行估算，速度与地形会影响实际消耗") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -3042,6 +3070,7 @@
           : ws.layout === "pregain-band" ? renderPregainBand(raw)
           : ws.layout === "protein-daily" ? renderProteinDaily(raw)
           : ws.layout === "sitting-break" ? renderSittingBreak(raw)
+          : ws.layout === "steps-route" ? renderStepsRoute(raw)
           : ws.layout === "sodium-cap" ? renderSodiumCap(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {

@@ -2386,10 +2386,10 @@
    "compose": "{s},{w},{stride}",
    "example": "8000,70",
    "submitLabel": "计算",
-   "hint": "填写步数与体重（步幅可选），一次给出距离、消耗、双主食等价与步数分级。",
-   "empty": "填写步数与体重后点击「计算」；步幅可选",
+   "hint": "填写步数与体重（步幅可选），下方即时给出距离、消耗、双主食等价与步数分级。",
+   "empty": "填写步数与体重，查看距离与热量；步幅可选",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
@@ -2424,7 +2424,15 @@
       "stride": "75"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "steps-route",
+    "result": "rv05",
+    "live": true
+   }
   },
   "hrr": {
    "toolset": "health",
