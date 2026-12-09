@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="waist">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写腰围与身高（臀围可选），一次给出腰高比分级与（可选）腰臀比参考。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="waist" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">填写腰围与身高（臀围可选），下方即时给出腰高比、分级与可选腰臀比。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">填写腰围与身高后点击「计算」；臀围可选，用于额外计算腰臀比</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">填写腰围与身高，查看腰高比；臀围可选</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/health/bmi.html">BMI 与体型</a><a class="chip" href="../../tools/health/bmr.html">基础代谢 BMR</a><a class="chip" href="../../tools/health/tdee.html">每日消耗 TDEE</a><a class="chip" href="../../tools/health/water.html">每日饮水</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "waist"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "w", "type": "number", "label": "腰围（cm）", "default": "80", "min": 40, "max": 200, "step": 1, "placeholder": "例如 80"}, {"id": "h", "type": "number", "label": "身高（cm）", "default": "175", "min": 100, "max": 250, "step": 1, "placeholder": "例如 175"}, {"id": "hip", "type": "number", "label": "臀围（cm，可选）", "default": "", "min": 40, "max": 200, "step": 1, "placeholder": "可选，填了才算腰臀比"}], "compose": "{w},{h},{hip}", "example": "80,175", "submitLabel": "计算", "hint": "填写腰围与身高（臀围可选），一次给出腰高比分级与（可选）腰臀比参考。", "empty": "填写腰围与身高后点击「计算」；臀围可选，用于额外计算腰臀比", "result": {"primaryIndex": 1}, "presets": [{"label": "腰80 高175", "values": {"w": "80", "h": "175", "hip": ""}}, {"label": "腰92 高170", "values": {"w": "92", "h": "170", "hip": ""}}, {"label": "腰102 高170", "values": {"w": "102", "h": "170", "hip": ""}}, {"label": "含臀围 95", "values": {"w": "80", "h": "175", "hip": "95"}}], "key": "waist"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "w", "type": "number", "label": "腰围（cm）", "default": "80", "min": 40, "max": 200, "step": 1, "placeholder": "例如 80"}, {"id": "h", "type": "number", "label": "身高（cm）", "default": "175", "min": 100, "max": 250, "step": 1, "placeholder": "例如 175"}, {"id": "hip", "type": "number", "label": "臀围（cm，可选）", "default": "", "min": 40, "max": 200, "step": 1, "placeholder": "可选，填了才算腰臀比"}], "compose": "{w},{h},{hip}", "example": "80,175", "submitLabel": "计算", "hint": "填写腰围与身高（臀围可选），下方即时给出腰高比、分级与可选腰臀比。", "empty": "填写腰围与身高，查看腰高比；臀围可选", "result": {"view": "rv05"}, "presets": [{"label": "腰80 高175", "values": {"w": "80", "h": "175", "hip": ""}}, {"label": "腰92 高170", "values": {"w": "92", "h": "170", "hip": ""}}, {"label": "腰102 高170", "values": {"w": "102", "h": "170", "hip": ""}}, {"label": "含臀围 95", "values": {"w": "80", "h": "175", "hip": "95"}}], "composeMode": "raw", "workspace": {"model": "W-03", "relation": "R3", "layout": "whtr-band", "result": "rv05", "live": true}, "key": "waist"};</script>
 <script src="../../assets/toolsets/health.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

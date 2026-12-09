@@ -1685,10 +1685,10 @@
    "compose": "{w},{h},{hip}",
    "example": "80,175",
    "submitLabel": "计算",
-   "hint": "填写腰围与身高（臀围可选），一次给出腰高比分级与（可选）腰臀比参考。",
-   "empty": "填写腰围与身高后点击「计算」；臀围可选，用于额外计算腰臀比",
+   "hint": "填写腰围与身高（臀围可选），下方即时给出腰高比、分级与可选腰臀比。",
+   "empty": "填写腰围与身高，查看腰高比；臀围可选",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
@@ -1723,7 +1723,15 @@
       "hip": "95"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "whtr-band",
+    "result": "rv05",
+    "live": true
+   }
   },
   "fat": {
    "toolset": "health",

@@ -1507,6 +1507,34 @@
         '<div class="ws-waterplan-facts"><span><small>体重</small><b>' + esc(kg) + ' kg</b></span><span><small>目标</small><b>' + esc(total) + ' ml</b></span><span><small>每段</small><b>' + esc(per) + ' ml</b></span><span><small>杯数</small><b>' + esc(cups) + " 杯</b></span></div>" +
         '<p class="ws-waterplan-note">' + esc(tip ? tip[1] : "运动或高温额外补充，睡前少量以免夜起") + "</p></div>";
     }
+    function renderWhtrBand(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^腰 ([\d.]+) cm ｜ 高 ([\d.]+) cm$/m);
+      var m2 = text.match(/^腰高比 ([\d.]+)（(.+)）$/m);
+      var m3 = text.match(/^参考：(.+)$/m);
+      var m4 = text.match(/^腰臀比 ([\d.]+)（(.+)）$/m);
+      var tip = text.match(/^提示：(.+)$/m);
+      if (!m1 || !m2) {
+        var lsWh = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsWh[0] || raw) + "</p>" +
+          (lsWh.length > 1 ? '<p class="result-details">' + esc(lsWh.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var waist = m1[1], height = m1[2], ratio = m2[1], level = m2[2];
+      var hip = m4 ? m4[1] : "", hipRef = m4 ? m4[2] : "";
+      var cl = level === "偏低" ? "low" : level === "正常" ? "ok" : level.indexOf("高（") === 0 ? "over" : "edge";
+      var pin = Math.max(0, Math.min(100, (parseFloat(ratio) - 0.3) / 0.4 * 100));
+      var label = "腰围 " + waist + " cm，身高 " + height + " cm，腰高比 " + ratio + "，分级 " + level + (hip ? "，腰臀比 " + hip : "");
+      var hipBlock = hip ? '<div class="ws-whtr-hip"><small>腰臀比</small><b>' + esc(hip) + '</b><span>' + esc(hipRef) + "</span></div>" : "";
+      return '<div class="ws-whtr" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-whtr-head"><span>腰高比 · WHtR</span><em class="is-' + cl + '">' + esc(level) + "</em></div>" +
+        '<p class="ws-whtr-hero"><b>' + esc(ratio) + '</b><span>腰高比</span><small>腰 ' + esc(waist) + " cm · 高 " + esc(height) + " cm</small></p>" +
+        '<div class="ws-whtr-track" aria-hidden="true"><span class="ws-whtr-zone z-low"></span><span class="ws-whtr-zone z-ok"></span><span class="ws-whtr-zone z-edge"></span><span class="ws-whtr-zone z-over"></span><i class="ws-whtr-pin" style="left:' + pin.toFixed(1) + '%"></i></div>' +
+        '<div class="ws-whtr-ticks"><span>0.3</span><span>0.4</span><span>0.5</span><span>0.6</span><span>0.7</span></div>' +
+        '<div class="ws-whtr-facts"><span><small>腰围</small><b>' + esc(waist) + ' cm</b></span><span><small>身高</small><b>' + esc(height) + ' cm</b></span><span><small>腰高比</small><b>' + esc(ratio) + "</b></span></div>" +
+        hipBlock +
+        '<p class="ws-whtr-ref">参考：' + esc(m3 ? m3[1] : "<0.5 健康目标（WHO）；≥0.5 需关注，≥0.6 风险显著") + "</p>" +
+        '<p class="ws-whtr-note">' + esc(tip ? tip[1] : "仅作筛查参考，不能替代医学诊断") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -3121,6 +3149,7 @@
           : ws.layout === "pregain-band" ? renderPregainBand(raw)
           : ws.layout === "protein-daily" ? renderProteinDaily(raw)
           : ws.layout === "sitting-break" ? renderSittingBreak(raw)
+          : ws.layout === "whtr-band" ? renderWhtrBand(raw)
           : ws.layout === "water-timeline" ? renderWaterTimeline(raw)
           : ws.layout === "water-cylinder" ? renderWaterCylinder(raw)
           : ws.layout === "steps-route" ? renderStepsRoute(raw)
