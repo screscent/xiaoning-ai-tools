@@ -198,6 +198,46 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderOpsBitlanes(raw) {
+      var text = String(raw);
+      var m = text.match(/^(-?\d+)\s*(<<|>>>|>>|\^|&|\||~)\s*(-?\d*)\s*=\s*(-?\d+)（0x([0-9a-fA-F]+)）/);
+      if (!m) {
+        var lsOps = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsOps[0] || raw) + "</p>" +
+          (lsOps.length > 1 ? '<p class="result-details">' + esc(lsOps.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var a = m[1], op = m[2], b = m[3], signed = m[4], hex = m[5];
+      function bits32(n) { return (Number(n) >>> 0).toString(2).padStart(32, "0"); }
+      function groups(bits) {
+        var out = "";
+        for (var i = 0; i < 32; i += 4) {
+          var cells = "";
+          for (var j = i; j < i + 4; j++) cells += '<i class="ws-ops-bit' + (bits.charAt(j) === "1" ? " on" : "") + '">' + bits.charAt(j) + "</i>";
+          out += '<span class="ws-ops-group">' + cells + "</span>";
+        }
+        return out;
+      }
+      var aBits = bits32(a), bBits = bits32(b || 0), rBits = bits32(signed);
+      var bLabel = op === "~" ? "B 忽略" : ((op === "<<" || op === ">>" || op === ">>>") ? "B 移位量" : "B");
+      var lanes = [
+        { label: "A", bits: aBits, cls: "a" },
+        { label: bLabel, bits: bBits, cls: "b" + (op === "~" ? " ignored" : "") },
+        { label: "结果", bits: rBits, cls: "r" }
+      ].map(function (lane) {
+        return '<div class="ws-ops-lane ' + lane.cls + '"><span class="ws-ops-label">' + esc(lane.label) + "</span>" +
+          '<div class="ws-ops-bits">' + groups(lane.bits) + "</div></div>";
+      }).join("");
+      var hint = op === "~" ? "按位取反只使用 A，B 不参与运算" :
+        (op === ">>" ? "算术右移保留符号位；移位计数按 JavaScript 32 位规则处理" :
+          op === ">>>" ? "无符号右移高位补 0；移位计数按 JavaScript 32 位规则处理" :
+            op === "<<" ? "左移按 32 位整数处理；移位计数按 JavaScript 规则取低 5 位" :
+              "逐位运算：A 与 B 的每一位按运算符得到结果");
+      return '<div class="ws-ops" role="img" aria-label="' + esc(a + " " + op + " " + b) + ' = ' + signed + '，十六进制 0x' + esc(hex) + '">' +
+        '<p class="ws-ops-main"><code>' + esc(a + " " + op + " " + b) + '</code><b>= ' + esc(signed) + "</b><span>0x" + esc(hex.padStart(8, "0").toUpperCase()) + "</span></p>" +
+        lanes +
+        '<div class="ws-ops-facts"><span>有符号结果 ' + esc(signed) + "</span><span>无符号 32 位 " + (Number(signed) >>> 0) + "</span><span>运算符 " + esc(op) + "</span>" +
+        '<small>' + esc(hint) + "</small></div></div>";
+    }
     function renderMaskBitwall(raw) {
       var text = String(raw);
       var m = text.match(/^位宽\s*(\d+)\s*\n掩码:\s*(0x[0-9A-Fa-f]+)（十进制\s*(\d+)）\s*\n无符号上限:\s*(\d+)\s*\n有符号范围:\s*(-?\d+)\s*~\s*(-?\d+)\s*\n二进制:\s*([01]+)/m);
@@ -1307,6 +1347,7 @@
           : ws.layout === "ipv6-octets" ? renderIpv6Octets(raw)
           : ws.layout === "leb128-chain" ? renderLeb128Chain(raw)
           : ws.layout === "mask-bitwall" ? renderMaskBitwall(raw)
+          : ws.layout === "ops-bitlanes" ? renderOpsBitlanes(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

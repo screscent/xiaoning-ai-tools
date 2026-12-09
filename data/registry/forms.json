@@ -14203,10 +14203,10 @@
    "compose": "{a} {op} {b}",
    "example": "12 & 10",
    "submitLabel": "计算",
-   "hint": "输入数值并选择运算符，点击「计算」查看位运算结果。",
-   "empty": "输入数值后点击「计算」",
+   "hint": "输入 32 位整数并选择运算符，下方即时显示算式结果、HEX 与 A/B/结果位轨；~ 忽略 B。",
+   "empty": "输入数值并选择运算符，查看逐位结果",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -14241,7 +14241,14 @@
       "b": "0"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "ops-bitlanes",
+    "result": "rv05",
+    "live": true
+   }
   },
   "parity": {
    "toolset": "base",
