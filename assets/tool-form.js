@@ -648,8 +648,9 @@
           '<span class="ws-hall-name"><b>' + r.name + '</b><small>' + r.bits + " 位 · " + r.kind + "</small></span>" +
           '<code class="ws-hall-hex">' + esc(r.hex) + "</code></div>";
       }).join("");
-      return '<div class="ws-hall" role="list" aria-label="五种哈希结果">' +
-        '<p class="ws-hall-bytes">UTF-8 <b>' + esc(bm[1]) + "</b> 字节 · 完整 HEX，可整段复制</p>" + body + "</div>";
+      return '<div class="ws-hall" role="list" aria-label="五种哈希结果，UTF-8 ' + esc(bm[1]) + ' 字节，MD5/SHA-1 为兼容用途，CRC32 为校验和">' +
+        '<p class="ws-hall-bytes">UTF-8 <b>' + esc(bm[1]) + "</b> 字节 · 完整 HEX，可整段复制</p>" + body +
+        '<p class="ws-hall-note">MD5 / SHA-1 仅用于兼容与快速校验，不再适合安全场景；SHA-256 / SHA-512 为当前推荐摘要，CRC32 是 32 位校验和。</p></div>';
     }
     function renderAdlerSplit(raw) {
       var text = String(raw);

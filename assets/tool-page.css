@@ -848,6 +848,7 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-hall-hex{font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900);white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
 .ws-hall-row.crc .ws-hall-name b{color:var(--teal-700)}
 .ws-hall-row.crc .ws-hall-hex{color:var(--teal-700)}
+.ws-hall-note{margin:9px 0 0;padding-top:9px;border-top:1px solid var(--line-100);font-size:12px;line-height:1.6;color:var(--ink-400)}
 @media (max-width:640px){.ws-hall-row{grid-template-columns:minmax(0,1fr);gap:4px;padding:9px 4px}.ws-hall-name{grid-template-columns:auto 1fr;align-items:baseline;gap:8px}}
 .ws-crc16{display:grid;gap:10px;min-width:0}
 .ws-crc16-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
