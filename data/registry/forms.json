@@ -31947,6 +31947,53 @@
      }
     }
    ]
+  },
+  "devref::make": {
+   "toolset": "devref",
+   "composeMode": "raw",
+   "layout": "split",
+   "shape": "AP-11",
+   "resultView": "RV-07",
+   "fields": [
+    {
+     "id": "query",
+     "type": "text",
+     "label": "关键词",
+     "default": "变量",
+     "placeholder": "如 变量 / 目标依赖 / 伪目标 / 函数"
+    }
+   ],
+   "compose": "{query}",
+   "example": "变量",
+   "submitLabel": "查询",
+   "hint": "关键词大小写无关；左侧查询、右侧直接给可复制的 Makefile 片段，改完先 make -n 干跑。",
+   "empty": "输入关键词（如 变量 / 目标依赖 / 伪目标），点击「查询」查看 Makefile 片段",
+   "presets": [
+    {
+     "label": "变量",
+     "values": {
+      "query": "变量"
+     }
+    },
+    {
+     "label": "目标依赖",
+     "values": {
+      "query": "目标依赖"
+     }
+    },
+    {
+     "label": "伪目标",
+     "values": {
+      "query": "伪目标"
+     }
+    },
+    {
+     "label": "未命中",
+     "values": {
+      "query": "xyz"
+     }
+    }
+   ]
   }
  }
 }

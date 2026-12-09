@@ -210,15 +210,21 @@ def build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html, schema_
     hint = form.get("hint") or "填写参数后点击运行。"
     empty = form.get("empty") or "填写参数后点击运行查看结果"
     example = form.get("example") or ""
-    return crumb + f"""
+    shape = form.get("shape") or ""
+    result_view = form.get("resultView") or ((form.get("result") or {}).get("view") or "")
+    layout = form.get("layout") or "stack"
+    shape_attr = f' data-shape="{esc(shape)}"' if shape else ""
+    rv_attr = f' data-result-view="{esc(result_view)}"' if result_view else ""
+    hero = f"""
 <section class="tool-hero">
   <div class="tool-kicker">{esc(kicker)}</div>
   <h1>{esc(tool['name'])}</h1>
   <p class="lead">{esc(tool['desc'])}</p>
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
-</section>
-<section class="panel tool-form-panel" data-form="{esc(form_marker)}">
+</section>""".strip("\n")
+    form_panel = f"""
+<section class="panel tool-form-panel" data-form="{esc(form_marker)}"{shape_attr}>
   <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">{esc(hint)}</p></div><span class="panel-tag">表单模式</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
@@ -229,11 +235,17 @@ def build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html, schema_
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
+</section>""".strip("\n")
+    result_panel = f"""
+<section class="panel result-panel"{rv_attr}>
   <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">{esc(empty)}</p></div>
-</section>
+</section>""".strip("\n")
+    if layout == "split":
+        work = f'<div class="tool-work tool-work-split">\n{form_panel}\n{result_panel}\n</div>'
+    else:
+        work = form_panel + "\n" + result_panel
+    return crumb + "\n" + hero + "\n" + work + f"""
 <section class="panel"><h2>相关工具</h2><div class="chips">{rel_html or '<span class="muted">暂无</span>'}</div></section>
 <details class="advanced-input">
   <summary>高级：直接输入原始参数</summary>

@@ -6624,19 +6624,58 @@ function nginxRef(s){
   }
   return '失败：未找到「'+raw+'」，可试 反向代理 / HTTPS / 限流 / 缓存';
 }
-const MAKE_REF={
- var:{n:'变量',a:['变量'],t:'APP=myapp\nCC ?= gcc      # 可被环境覆盖\n说明：$(APP) 引用；:= 立即展开，= 延迟展开。'},
- target:{n:'目标与依赖',a:['规则'],t:'app: main.o util.o\n\t$(CC) -o $@ $^\n说明：目标: 依赖后跟一个 Tab 缩进的命令。'},
- phony:{n:'伪目标',a:['phony'],t:'.PHONY: clean test\nclean:\n\trm -f *.o app\n说明：声明不对应文件的目标，避免同名文件干扰。'},
- pattern:{n:'模式规则',a:['模式'],t:'%.o: %.c\n\t$(CC) -c $< -o $@\n说明：% 通配，$< 首个依赖，$@ 目标。'},
- auto:{n:'自动变量',a:['变量','auto'],t:'$@  目标名\n$<  第一个依赖\n$^  全部依赖（去重）\n$?  比目标新的依赖\n$*  模式匹配的主干'},
- func:{n:'常用函数',a:['函数'],t:'$(wildcard *.c)\n$(patsubst %.c,%.o,$(SRC))\n$(shell date +%Y)\n$(foreach f,$(SRC),...)'},
- shell:{n:'执行命令',a:['命令'],t:'NOW := $(shell date +%s)\n说明：构建期执行并捕获 stdout。'},
- dep:{n:'依赖关系',a:['依赖'],t:'install: build\n\tnpm ci\n说明：一行多个目标共享命令可用 ; 或独立规则。'},
- include:{n:'包含文件',a:['include'],t:'include config.mk\n-include .env\n说明：-include 缺失时不报错。'},
- cond:{n:'条件判断',a:['条件'],t:'ifeq ($(ENV),prod)\nCFLAGS += -O2\nelse\nCFLAGS += -g\nendif'}
-};
-function makeRef(s){return xnRef(MAKE_REF,s,'Makefile 速查')}
+const MAKE_REF=[
+ ['var','变量','APP=myapp\nCC ?= gcc      # 可被环境覆盖','变量定义与展开','基础','$(APP) 引用；:= 立即展开，= 延迟展开',['变量']],
+ ['target','目标与依赖','app: main.o util.o\n\t$(CC) -o $@ $^','目标、依赖与命令','规则','目标: 依赖后跟一个 Tab 缩进的命令',['规则','目标依赖']],
+ ['phony','伪目标','.PHONY: clean test\nclean:\n\trm -f *.o app','声明不对应文件的目标','规则','避免同名文件干扰',['phony']],
+ ['pattern','模式规则','%.o: %.c\n\t$(CC) -c $< -o $@','批量模式规则','规则','% 通配，$< 首个依赖，$@ 目标',['模式']],
+ ['auto','自动变量','$@  目标名\n$<  第一个依赖\n$^  全部依赖（去重）\n$?  比目标新的依赖\n$*  模式匹配的主干','自动变量速记','变量','最常用的是 $@ 与 $<',['变量','auto']],
+ ['func','常用函数','$(wildcard *.c)\n$(patsubst %.c,%.o,$(SRC))\n$(shell date +%Y)','Makefile 内置函数','函数','$(foreach f,$(SRC),...) 可遍历',['函数']],
+ ['shell','执行命令','NOW := $(shell date +%s)','构建期执行并捕获输出','函数','慎用，影响可复现性',['命令']],
+ ['dep','依赖关系','install: build\n\tnpm ci','目标之间的依赖','规则','一行多个目标可共享命令',['依赖']],
+ ['include','包含文件','include config.mk\n-include .env','拆分与可选包含','组织','-include 缺失时不报错',['include']],
+ ['cond','条件判断','ifeq ($(ENV),prod)\nCFLAGS += -O2\nelse\nCFLAGS += -g\nendif','按条件设置变量','组织','endif 必须闭合',['条件']],
+ ['default','默认目标','all: build test','第一个目标即默认','基础','make 不带参数执行第一个目标',['默认']],
+ ['clean','清理规则','clean:\n\trm -rf build','清理构建产物','规则','配合 .PHONY 使用',['清理']]
+];
+const MAKE_CAT_ORDER=['基础','规则','变量','函数','组织'];
+function makeDetail([key,name,code,desc,cat,tip]){
+  return [name+' — '+desc,'分类：'+cat,'示例：\n'+code,'说明：'+desc,'提示：'+tip].join('\n');
+}
+function makeRef(s){
+  const raw=String(s).trim();
+  if(!raw)return '请输入关键词（如 变量 / 目标依赖 / 伪目标 / 函数）';
+  const toks=raw.toLowerCase().split(/[\s,，、/]+/).filter(t=>t&&t!=='make'&&t!=='makefile');
+  if(!toks.length)return '请输入关键词（如 变量 / 目标依赖 / 伪目标 / 函数）';
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const has=(hay,t)=>/^[a-z0-9._-]+$/.test(t)
+    ?new RegExp('(^|[^a-z0-9])'+esc(t)+'([^a-z0-9]|$)').test(hay)
+    :hay.includes(t);
+  const q=raw.toLowerCase();
+  const exact=MAKE_REF.find(([key,name,,, , ,aliases])=>key===q||name.toLowerCase()===q||(aliases||[]).some(x=>x.toLowerCase()===q));
+  if(exact)return makeDetail(exact);
+  if(toks.length===1){
+    const one=MAKE_REF.find(([key,name,,, , ,aliases])=>key===toks[0]||name.toLowerCase()===toks[0]||(aliases||[]).some(x=>x.toLowerCase()===toks[0]));
+    if(one)return makeDetail(one);
+  }
+  let hit=MAKE_REF.filter(([key,name,code,desc,cat,tip,aliases])=>{
+    const hay=[key,name,desc,cat,tip].concat(aliases||[]).join(' ').toLowerCase();
+    return toks.every(t=>t.length>=2&&has(hay,t));
+  });
+  if(!hit.length){
+    hit=MAKE_REF.filter(([key,name,code])=>toks.every(t=>t.length>=2&&code.toLowerCase().includes(t)));
+  }
+  if(hit.length===1)return makeDetail(hit[0]);
+  if(hit.length>1){
+    const groups=[];
+    for(const cat of MAKE_CAT_ORDER){
+      const rows=hit.filter(x=>x[4]===cat);
+      if(rows.length)groups.push('['+cat+']\n'+rows.map(([key,name,code,desc])=>name+' — '+desc).join('\n'));
+    }
+    return '匹配 '+hit.length+' 条：\n'+groups.join('\n');
+  }
+  return '失败：未找到「'+raw+'」，可试 变量 / 目标依赖 / 伪目标 / 函数';
+}
 
 const GEN={ http:httpStatus,mime:mimeType,cron:cronExplain,git:gitHelp,port:portLookup,jwt:jwtDecode,header:httpHeader,commit:ccCheck,method:httpMethod,semver:semverCheck,docker:dockerHelp,sql:sqlRef,ssh:sshRef,curl:curlRef,regex:regexRef,datefmt:dateFmt,naming:namingRef,gitignore:gitignoreRef,httpcache:httpCacheRef,cors:corsRef,dockerfile:dockerfileRef,k8s:k8sRef,nginx:nginxRef,make:makeRef };
 

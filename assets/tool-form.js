@@ -147,8 +147,14 @@
         rest = lines.filter(function (_, i) { return i !== idx; }).join("\n").trim();
       }
       card.className = "result-card is-success";
-      card.innerHTML = '<p class="result-primary">' + esc(head) + "</p>" +
-        (rest ? '<p class="result-details">' + esc(rest).replace(/\n/g, "<br>") + "</p>" : "");
+      var view = (cfg.result && cfg.result.view) || cfg.resultView || "";
+      if (view) card.dataset.resultView = view;
+      if (view === "rv07" || view === "RV-07") {
+        card.innerHTML = '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
+      } else {
+        card.innerHTML = '<p class="result-primary">' + esc(head) + "</p>" +
+          (rest ? '<p class="result-details">' + esc(rest).replace(/\n/g, "<br>") + "</p>" : "");
+      }
       card.dataset.raw = raw;
       renderSwatches(raw);
       renderMeter(raw);
