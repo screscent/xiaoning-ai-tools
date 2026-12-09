@@ -199,6 +199,35 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderClzZeroRange(raw) {
+      var text = String(raw);
+      var m = text.match(/^32 位\s*([01\s]+)\s*\n前导零\s*(\d+)\s*位/m);
+      if (!m) {
+        var lsClz = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsClz[0] || raw) + "</p>" +
+          (lsClz.length > 1 ? '<p class="result-details">' + esc(lsClz.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var bits = m[1].replace(/\s+/g, ""), count = parseInt(m[2], 10);
+      if (bits.length !== 32 || !/^[01]+$/.test(bits)) {
+        return '<p class="result-primary">前导零 ' + esc(m[2]) + " 位</p><p class=\"result-details\">32 位 " + esc(m[1].trim()) + "</p>";
+      }
+      var first = bits.indexOf("1");
+      var firstBit = first >= 0 ? 31 - first : null;
+      var cells = "";
+      for (var i = 0; i < 32; i++) {
+        var isLead = i < count;
+        var isFirst = i === first;
+        cells += '<i class="ws-clz-bit' + (isLead ? " lead" : " valid") + (bits.charAt(i) === "1" ? " on" : "") + (isFirst ? " first" : "") + '">' + bits.charAt(i) + "</i>";
+        if ((i + 1) % 8 === 0 && i !== 31) cells += '<span class="ws-clz-gap"></span>';
+      }
+      var hex = "0x" + parseInt(bits.slice(0, 16), 2).toString(16).padStart(8, "0") + parseInt(bits.slice(16), 2).toString(16).padStart(8, "0");
+      return '<div class="ws-clz" role="img" aria-label="前导零 ' + count + ' 位，首个 1 位置 ' + (firstBit == null ? "无（全零）" : "bit " + firstBit) + '">' +
+        '<p class="ws-clz-main"><b>' + count + '</b><span>个前导零</span><code>' + esc(hex.toUpperCase()) + "</code></p>" +
+        '<div class="ws-clz-bits">' + cells + "</div>" +
+        '<div class="ws-clz-facts"><span>' + (firstBit == null ? "全零：没有首个 1" : "首个 1 位于 bit " + firstBit + "（从 0 开始）") + "</span>" +
+        '<span>有效位 ' + (32 - count) + "</span></div>" +
+        '<p class="ws-clz-legend"><span class="lead">前导零</span><span class="first">首个 1</span><span class="valid">其余有效位</span></p></div>';
+    }
     function renderZigzagMap(raw) {
       var text = String(raw);
       var em = text.match(/^ZigZag 编码\s*\n(-?\d+)\s*→\s*(\d+)\s*\n十六进制\s*(0x[0-9A-Fa-f]+)/m);
@@ -1496,6 +1525,7 @@
           : ws.layout === "twos-complement-wall" ? renderTwosWall(raw)
           : ws.layout === "xor-keycycle" ? renderXorKeycycle(raw)
           : ws.layout === "zigzag-map" ? renderZigzagMap(raw)
+          : ws.layout === "clz-zerorange" ? renderClzZeroRange(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

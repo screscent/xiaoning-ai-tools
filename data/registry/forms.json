@@ -14606,10 +14606,10 @@
    "compose": "{n}",
    "example": "255",
    "submitLabel": "计算",
-   "hint": "输入 0~0xFFFFFFFF 的无符号整数，点击「计算」查看前导零计算结果。",
-   "empty": "输入一个无符号整数后点击「计算」",
+   "hint": "输入 0~0xFFFFFFFF 的无符号整数，下方即时标出 32 位前导零区间、首个 1 的位置与计数。",
+   "empty": "输入无符号整数，查看前导零区间",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -14636,7 +14636,14 @@
       "n": "0x80000000"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "clz-zerorange",
+    "result": "rv05",
+    "live": true
+   }
   },
   "chmod": {
    "toolset": "base",
