@@ -3091,6 +3091,29 @@
         '<div class="ws-tile-facts"><span><small>整图</small><b>' + esc(whole) + ' px</b></span><span><small>单块</small><b>' + esc(block) + '</b></span><span><small>块数</small><b>' + n + ' 块</b></span></div>' +
         '</div>';
     }
+    function renderWmFrame(raw) {
+      var text = String(raw);
+      var cm = text.match(/画布\s*(\d+)\s*[×x]\s*(\d+)/);
+      var wm = text.match(/水印\s*(\d+)\s*[×x]\s*(\d+)/);
+      var pm = text.match(/位置\s*([a-z]+)/i);
+      var zm = text.match(/坐标\s*x=(-?\d+),\s*y=(-?\d+)/);
+      var rm = text.match(/右下角版权位\s*x=(-?\d+),\s*y=(-?\d+)/);
+      var W = cm ? Number(cm[1]) : 0, H = cm ? Number(cm[2]) : 0;
+      var ww = wm ? Number(wm[1]) : 0, wh = wm ? Number(wm[2]) : 0;
+      var pos = pm ? pm[1].toLowerCase() : "—";
+      var coord = zm ? "x=" + zm[1] + ", y=" + zm[2] : "—";
+      var copy = rm ? "x=" + rm[1] + ", y=" + rm[2] : "—";
+      var lp = W > 0 && zm ? Math.max(0, Math.min(100, Number(zm[1]) / W * 100)).toFixed(1) : "0.0";
+      var tp = H > 0 && zm ? Math.max(0, Math.min(100, Number(zm[2]) / H * 100)).toFixed(1) : "0.0";
+      var wp = W > 0 ? Math.min(100, ww / W * 100).toFixed(1) : "0.0";
+      var hp = H > 0 ? Math.min(100, wh / H * 100).toFixed(1) : "0.0";
+      var sub = cm && wm ? "画布 " + W + " × " + H + " px · 水印 " + ww + " × " + wh + " px · 位置 " + pos : "—";
+      return '<div class="ws-wm" role="group" aria-label="坐标 ' + esc(coord) + "，位置 " + esc(pos) + "，画布 " + esc(W + " × " + H) + " px，水印 " + esc(ww + " × " + wh) + ' px">' +
+        '<div class="ws-wm-hero"><small>坐标</small><b>' + esc(coord) + '</b><span>' + esc(sub) + '</span></div>' +
+        '<div class="ws-wm-canvas" role="img" aria-label="画布 ' + esc(W + " × " + H) + '，水印位于 ' + esc(pos) + '"><span class="ws-wm-block" style="left:' + lp + '%;top:' + tp + '%;width:' + wp + '%;height:' + hp + '%">水印</span></div>' +
+        '<div class="ws-wm-facts"><span><small>位置</small><b>' + esc(pos) + '</b></span><span><small>版权位</small><b>' + esc(copy) + '</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3599,6 +3622,7 @@
           : ws.layout === "social-spec" ? renderSocialSpec(raw)
           : ws.layout === "sprite-grid" ? renderSpriteGrid(raw)
           : ws.layout === "tile-grid" ? renderTileGrid(raw)
+          : ws.layout === "wm-frame" ? renderWmFrame(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

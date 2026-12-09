@@ -9,19 +9,47 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/design/index.html">图像与设计</a> / <a href="../../tools/image/index.html">图片尺寸与体积工具集</a> / 水印坐标</div>
-<h1>水印坐标</h1><p class="lead">画布与水印尺寸 + 九宫格位置 → 坐标</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">图像与设计 · 图片尺寸与体积工具集</div>
+  <h1>水印坐标</h1>
+  <p class="lead">画布与水印尺寸 + 九宫格位置 → 坐标</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-workspace" data-form="wmpos" data-workspace="W-03" data-relation="R3">
+  <div class="ws-grid">
+    <div class="ws-preview">
+      <div id="resultCard" class="result-card is-empty" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入画布与水印尺寸，查看水印坐标</p></div>
+    </div>
+    <div class="ws-controls">
+      <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入画布与水印尺寸、选择九宫位置，得到水印坐标与右下版权位；边距固定 20px，样本 1920×1080 右下 → x=1700, y=1000。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+      <div id="toolFormFields" class="form-grid"></div>
+      <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+      <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+      <div class="actions form-actions">
+        <button id="formRun" class="primary" type="button">计算</button>
+        <button id="formReset" class="ghost" type="button">重置</button>
+        <button id="formCopy" class="ghost" type="button">复制结果</button>
+        <span id="formMsg" class="msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/image/imgpixels.html">像素与打印尺寸</a><a class="chip" href="../../tools/image/imgratio.html">宽高比计算</a><a class="chip" href="../../tools/image/imgresize.html">等比缩放</a><a class="chip" href="../../tools/image/imgdpi.html">DPI 与打印尺寸</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：1920,1080,200,60,br。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "wmpos"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "w", "type": "number", "label": "画布宽（px）", "default": "1920", "min": 1, "max": 60000, "required": true, "placeholder": "1–60000"}, {"id": "h", "type": "number", "label": "画布高（px）", "default": "1080", "min": 1, "max": 60000, "required": true, "placeholder": "1–60000"}, {"id": "ww", "type": "number", "label": "水印宽（px）", "default": "200", "min": 1, "max": 60000, "required": true, "placeholder": "1–60000"}, {"id": "wh", "type": "number", "label": "水印高（px）", "default": "60", "min": 1, "max": 60000, "required": true, "placeholder": "1–60000"}, {"id": "pos", "type": "select", "label": "位置", "default": "br", "required": true, "options": [{"value": "tl", "label": "左上 tl"}, {"value": "tr", "label": "右上 tr"}, {"value": "bl", "label": "左下 bl"}, {"value": "br", "label": "右下 br"}, {"value": "c", "label": "居中 c"}]}], "compose": "{w},{h},{ww},{wh},{pos}", "composeMode": "raw", "example": "1920,1080,200,60,br", "submitLabel": "计算", "hint": "输入画布与水印尺寸、选择九宫位置，得到水印坐标与右下版权位；边距固定 20px，样本 1920×1080 右下 → x=1700, y=1000。", "empty": "输入画布与水印尺寸，查看水印坐标", "result": {"view": "rv05", "primaryMatch": "^画布", "errorMatch": "^(格式：)"}, "presets": [{"label": "1920×1080 右下", "values": {"w": "1920", "h": "1080", "ww": "200", "wh": "60", "pos": "br"}}, {"label": "1080² 居中", "values": {"w": "1080", "h": "1080", "ww": "120", "wh": "40", "pos": "c"}}, {"label": "1200×800 左上", "values": {"w": "1200", "h": "800", "ww": "160", "wh": "50", "pos": "tl"}}, {"label": "800×600 左下", "values": {"w": "800", "h": "600", "ww": "100", "wh": "30", "pos": "bl"}}], "workspace": {"model": "W-03", "relation": "R3", "layout": "wm-frame", "result": "rv05", "live": true}, "key": "wmpos"};</script>
 <script src="../../assets/toolsets/image.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

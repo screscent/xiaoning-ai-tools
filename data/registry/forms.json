@@ -34642,6 +34642,140 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "wmpos": {
+   "toolset": "image",
+   "fields": [
+    {
+     "id": "w",
+     "type": "number",
+     "label": "画布宽（px）",
+     "default": "1920",
+     "min": 1,
+     "max": 60000,
+     "required": true,
+     "placeholder": "1–60000"
+    },
+    {
+     "id": "h",
+     "type": "number",
+     "label": "画布高（px）",
+     "default": "1080",
+     "min": 1,
+     "max": 60000,
+     "required": true,
+     "placeholder": "1–60000"
+    },
+    {
+     "id": "ww",
+     "type": "number",
+     "label": "水印宽（px）",
+     "default": "200",
+     "min": 1,
+     "max": 60000,
+     "required": true,
+     "placeholder": "1–60000"
+    },
+    {
+     "id": "wh",
+     "type": "number",
+     "label": "水印高（px）",
+     "default": "60",
+     "min": 1,
+     "max": 60000,
+     "required": true,
+     "placeholder": "1–60000"
+    },
+    {
+     "id": "pos",
+     "type": "select",
+     "label": "位置",
+     "default": "br",
+     "required": true,
+     "options": [
+      {
+       "value": "tl",
+       "label": "左上 tl"
+      },
+      {
+       "value": "tr",
+       "label": "右上 tr"
+      },
+      {
+       "value": "bl",
+       "label": "左下 bl"
+      },
+      {
+       "value": "br",
+       "label": "右下 br"
+      },
+      {
+       "value": "c",
+       "label": "居中 c"
+      }
+     ]
+    }
+   ],
+   "compose": "{w},{h},{ww},{wh},{pos}",
+   "composeMode": "raw",
+   "example": "1920,1080,200,60,br",
+   "submitLabel": "计算",
+   "hint": "输入画布与水印尺寸、选择九宫位置，得到水印坐标与右下版权位；边距固定 20px，样本 1920×1080 右下 → x=1700, y=1000。",
+   "empty": "输入画布与水印尺寸，查看水印坐标",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^画布",
+    "errorMatch": "^(格式：)"
+   },
+   "presets": [
+    {
+     "label": "1920×1080 右下",
+     "values": {
+      "w": "1920",
+      "h": "1080",
+      "ww": "200",
+      "wh": "60",
+      "pos": "br"
+     }
+    },
+    {
+     "label": "1080² 居中",
+     "values": {
+      "w": "1080",
+      "h": "1080",
+      "ww": "120",
+      "wh": "40",
+      "pos": "c"
+     }
+    },
+    {
+     "label": "1200×800 左上",
+     "values": {
+      "w": "1200",
+      "h": "800",
+      "ww": "160",
+      "wh": "50",
+      "pos": "tl"
+     }
+    },
+    {
+     "label": "800×600 左下",
+     "values": {
+      "w": "800",
+      "h": "600",
+      "ww": "100",
+      "wh": "30",
+      "pos": "bl"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "wm-frame",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }
