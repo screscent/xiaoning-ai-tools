@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="bits">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入十进制或带 0x/0b/0o 前缀的数值，点击「展开」查看 32 位展开结果。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="bits" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入数值（0x/0b/0o 或十进制），下方即时给出 32 位位图与置位信息。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入一个数值后点击「展开」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入数值，查看 32 位形态</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/base/conv.html">任意进制互转</a><a class="chip" href="../../tools/base/all.html">多进制视图</a><a class="chip" href="../../tools/base/ops.html">位运算</a><a class="chip" href="../../tools/base/cp.html">字符码点</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "bits"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "n", "type": "text", "label": "数值（支持 0x/0b/0o）", "default": "255", "placeholder": "例如 255 / 0xff / 0b11111111"}], "compose": "{n}", "example": "255", "submitLabel": "展开", "hint": "输入十进制或带 0x/0b/0o 前缀的数值，点击「展开」查看 32 位展开结果。", "empty": "输入一个数值后点击「展开」", "result": {"primaryIndex": 0}, "presets": [{"label": "十进制", "values": {"n": "255"}}, {"label": "十六进制", "values": {"n": "0xff"}}, {"label": "单比特", "values": {"n": "1"}}, {"label": "零", "values": {"n": "0"}}], "key": "bits"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "n", "type": "text", "label": "数值（支持 0x/0b/0o）", "default": "255", "placeholder": "例如 255 / 0xff / 0b11111111"}], "compose": "{n}", "example": "255", "submitLabel": "展开", "hint": "输入数值（0x/0b/0o 或十进制），下方即时给出 32 位位图与置位信息。", "empty": "输入数值，查看 32 位形态", "result": {"view": "rv05"}, "presets": [{"label": "十进制", "values": {"n": "255"}}, {"label": "十六进制", "values": {"n": "0xff"}}, {"label": "单比特", "values": {"n": "1"}}, {"label": "零", "values": {"n": "0"}}], "workspace": {"model": "W-03", "relation": "R3", "layout": "bits-inline", "result": "rv05", "live": true}, "key": "bits"};</script>
 <script src="../../assets/toolsets/base.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

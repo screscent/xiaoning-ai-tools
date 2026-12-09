@@ -14562,10 +14562,10 @@
    "compose": "{n}",
    "example": "255",
    "submitLabel": "展开",
-   "hint": "输入十进制或带 0x/0b/0o 前缀的数值，点击「展开」查看 32 位展开结果。",
-   "empty": "输入一个数值后点击「展开」",
+   "hint": "输入数值（0x/0b/0o 或十进制），下方即时给出 32 位位图与置位信息。",
+   "empty": "输入数值，查看 32 位形态",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -14592,7 +14592,14 @@
       "n": "0"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "bits-inline",
+    "result": "rv05",
+    "live": true
+   }
   },
   "bitrev": {
    "toolset": "base",

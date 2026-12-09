@@ -139,6 +139,32 @@
         '<p class="ws-slider-hex">' + esc(hex) + "</p>" +
         '<p class="ws-slider-formula">' + [hsl, rgb].filter(Boolean).map(esc).join(" ｜ ") + "</p>";
     }
+    function renderBitsInline(raw) {
+      var text = String(raw);
+      var m = text.match(/32\s*位:\s*([01\s]+)/);
+      if (!m) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var bits = m[1].replace(/\s+/g, "").slice(-32).padStart(32, "0");
+      var count = (text.match(/置位个数:\s*(\d+)/) || [])[1] || "0";
+      var un = (text.match(/无符号值:\s*(\d+)/) || [])[1] || "";
+      var idx = (text.match(/置位下标:\s*([^\n]+)/) || [])[1] || "";
+      var highest = /^\d/.test(idx.trim()) ? idx.trim().split(/[,\s]+/)[0] : "无";
+      var groups = [];
+      for (var g = 0; g < 8; g++) {
+        var cells = "";
+        for (var i = 0; i < 4; i++) {
+          var bit = bits.charAt(g * 4 + i);
+          cells += '<i class="ws-bit' + (bit === "1" ? " on" : "") + '">' + bit + "</i>";
+        }
+        groups.push('<span class="ws-bits-group">' + cells + "</span>");
+      }
+      return '<div class="ws-bits" aria-label="无符号值 ' + esc(un) + '">' + groups.join("") + "</div>" +
+        '<div class="ws-bits-facts"><span>置位 ' + esc(count) + "</span><span>无符号 " + esc(un) +
+        "</span><span>最高位 " + esc(highest) + "</span></div>";
+    }
     function renderRgbTriple(raw) {
       var text = String(raw);
       var hex = (text.match(/颜色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
@@ -660,6 +686,7 @@
           : ws.layout === "hsl-gauge" ? renderHslGauge(raw)
           : ws.layout === "lighten-pair" ? renderLightenPair(raw)
           : ws.layout === "darken-scale" ? renderDarkenScale(raw)
+          : ws.layout === "bits-inline" ? renderBitsInline(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
