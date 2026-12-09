@@ -1483,6 +1483,30 @@
         '<p class="ws-water-formula">构成：' + esc(formula) + "</p>" +
         '<p class="ws-water-note">' + esc(tip ? tip[1] : "高温、哺乳期需额外增加；分次小口喝") + "</p></div>";
     }
+    function renderWaterTimeline(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^每日目标 (\d+) ml（([\d.]+) kg × 35 ml）｜约 (\d+) 杯（250ml）$/m);
+      var list = [];
+      var re = /^(\d{2}:\d{2}(?:（次日）)?)\s{2}(\S+)\s{2}(\d+) ml$/gm;
+      var mm;
+      while ((mm = re.exec(text))) { list.push({ time: mm[1], label: mm[2], ml: mm[3] }); }
+      var tip = text.match(/^提示：(.+)$/m);
+      if (!m1 || list.length < 6) {
+        var lsWp = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsWp[0] || raw) + "</p>" +
+          (lsWp.length > 1 ? '<p class="result-details">' + esc(lsWp.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var total = m1[1], kg = m1[2], cups = m1[3], per = list[0].ml;
+      var label = "体重 " + kg + " kg，每日目标 " + total + " ml，约 " + cups + " 杯，起床后 " + list[0].time + " 起每 2 小时 " + per + " ml";
+      return '<div class="ws-waterplan" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-waterplan-head"><span>饮水 · 分时段计划</span><em>≈ ' + esc(cups) + " 杯</em></div>" +
+        '<p class="ws-waterplan-hero"><b>' + esc(total) + '</b><span>ml / 天</span><small>' + esc(kg) + " kg × 35 ml · 每 2 小时 " + esc(per) + " ml</small></p>" +
+        '<ol class="ws-waterplan-slots">' + list.map(function (x) {
+          return '<li><span class="ws-waterplan-time">' + esc(x.time) + '</span><span class="ws-waterplan-label">' + esc(x.label) + '</span><b>' + esc(x.ml) + " ml</b></li>";
+        }).join("") + "</ol>" +
+        '<div class="ws-waterplan-facts"><span><small>体重</small><b>' + esc(kg) + ' kg</b></span><span><small>目标</small><b>' + esc(total) + ' ml</b></span><span><small>每段</small><b>' + esc(per) + ' ml</b></span><span><small>杯数</small><b>' + esc(cups) + " 杯</b></span></div>" +
+        '<p class="ws-waterplan-note">' + esc(tip ? tip[1] : "运动或高温额外补充，睡前少量以免夜起") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -3097,6 +3121,7 @@
           : ws.layout === "pregain-band" ? renderPregainBand(raw)
           : ws.layout === "protein-daily" ? renderProteinDaily(raw)
           : ws.layout === "sitting-break" ? renderSittingBreak(raw)
+          : ws.layout === "water-timeline" ? renderWaterTimeline(raw)
           : ws.layout === "water-cylinder" ? renderWaterCylinder(raw)
           : ws.layout === "steps-route" ? renderStepsRoute(raw)
           : ws.layout === "sodium-cap" ? renderSodiumCap(raw)

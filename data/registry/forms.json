@@ -2542,10 +2542,10 @@
    "compose": "{kg},{wake}",
    "example": "70,07:00",
    "submitLabel": "计算",
-   "hint": "填写体重与起床时间，一次给出目标水量、杯数与 6 个时段分配（跨 0 点标注次日）。",
-   "empty": "填写体重与起床时间后点击「计算」",
+   "hint": "填写体重与起床时间，下方即时给出每日目标、杯数与六时段分配（跨 0 点标注次日）。",
+   "empty": "填写体重与起床时间，查看分时段饮水计划",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -2570,13 +2570,21 @@
      }
     },
     {
-     "label": "55kg 07:30",
+     "label": "70kg 20:00 跨午夜",
      "values": {
-      "kg": "55",
-      "wake": "07:30"
+      "kg": "70",
+      "wake": "20:00"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "water-timeline",
+    "result": "rv05",
+    "live": true
+   }
   },
   "orm": {
    "toolset": "health",

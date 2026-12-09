@@ -1650,3 +1650,24 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-water-formula{margin:0;font-size:12px;line-height:1.55;color:var(--ink-500)}
 .ws-water-note{margin:0;font-size:12px;line-height:1.55;color:var(--ink-400)}
 @media (max-width:640px){.ws-water-hero b{font-size:28px}.ws-water-body{grid-template-columns:58px minmax(0,1fr);gap:10px}.ws-water-tankwrap{grid-template-columns:40px 14px}}
+.ws-waterplan{display:grid;gap:10px;min-width:0}
+.ws-waterplan-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ws-waterplan-head>span{font:13px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-500);letter-spacing:.03em}
+.ws-waterplan-head em{font-style:normal;font-size:12px;line-height:1.4;padding:3px 8px;border-radius:999px;border:1px solid var(--line-teal);background:var(--teal-050);color:var(--teal-700)}
+.ws-waterplan-hero{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;margin:0}
+.ws-waterplan-hero b{font:32px/1.05 ui-monospace,Menlo,Consolas,monospace;color:var(--blue-700)}
+.ws-waterplan-hero span{font-size:13px;color:var(--ink-500)}
+.ws-waterplan-hero small{flex-basis:100%;font-size:13px;color:var(--ink-400)}
+.ws-waterplan-slots{list-style:none;margin:0;padding:0 0 0 14px;display:grid;gap:2px;border-left:1px solid var(--line-blue)}
+.ws-waterplan-slots li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--line-blue)}
+.ws-waterplan-slots li:last-child{border-bottom:0}
+.ws-waterplan-slots li::before{content:"";position:absolute;left:-19px;top:50%;width:7px;height:7px;border-radius:999px;background:var(--blue-600);transform:translateY(-50%)}
+.ws-waterplan-time{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--blue-700);font-variant-numeric:tabular-nums}
+.ws-waterplan-label{font-size:13px;color:var(--ink-500)}
+.ws-waterplan-slots b{font:13px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
+.ws-waterplan-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ws-waterplan-facts>span{display:grid;gap:3px;padding:7px 9px;border:1px solid var(--line-blue);border-radius:10px;background:var(--blue-050);min-width:0}
+.ws-waterplan-facts small{font-size:12px;line-height:1.4;color:var(--ink-500)}
+.ws-waterplan-facts b{font:13px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
+.ws-waterplan-note{margin:0;font-size:12px;line-height:1.55;color:var(--ink-400)}
+@media (max-width:640px){.ws-waterplan-hero b{font-size:28px}.ws-waterplan-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
