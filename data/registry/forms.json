@@ -15617,10 +15617,10 @@
    "compose": "{value}",
    "example": "hello",
    "submitLabel": "计算",
-   "hint": "粘贴文本，点击「计算」查看 Adler-32 校验和与十进制值。",
-   "empty": "输入文本后点击「计算」",
+   "hint": "输入文本，下方即时显示 Adler-32 校验值、十进制、UTF-8 字节数与 A/B 累加器；模数 65521。",
+   "empty": "输入文本，查看 Adler-32 与 A/B 累加器",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -15647,7 +15647,14 @@
       "value": "Hello, World!"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "adler-split",
+    "result": "rv05",
+    "live": true
+   }
   },
   "hash::all": {
    "toolset": "hash",

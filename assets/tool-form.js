@@ -199,6 +199,24 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderAdlerSplit(raw) {
+      var text = String(raw);
+      var m = text.match(/^输入字节\s*(\d+)\s*\nAdler-32:\s*([0-9a-fA-F]{8})\s*\n十进制:\s*(\d+)\s*\n提示：\s*(.+)$/m);
+      if (!m) {
+        var lsAd = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsAd[0] || raw) + "</p>" +
+          (lsAd.length > 1 ? '<p class="result-details">' + esc(lsAd.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var bytes = m[1], hex = m[2].toUpperCase(), decimal = m[3], note = m[4];
+      var value = parseInt(hex, 16) >>> 0;
+      var a = value & 0xffff, b = (value >>> 16) & 0xffff;
+      function h16(n) { return n.toString(16).toUpperCase().padStart(4, "0"); }
+      return '<div class="ws-adler" role="img" aria-label="Adler-32 ' + hex + '，十进制 ' + decimal + '，A ' + a + '，B ' + b + '">' +
+        '<p class="ws-adler-main"><code>' + hex + "</code><span>十进制 " + esc(decimal) + "</span><span>" + bytes + " 字节</span></p>" +
+        '<div class="ws-adler-parts"><span class="a"><small>A · 低 16 位</small><b>' + h16(a) + '</b><em>' + a + "</em></span>" +
+        '<span class="b"><small>B · 高 16 位</small><b>' + h16(b) + '</b><em>' + b + "</em></span></div>" +
+        '<p class="ws-adler-note">' + esc(note) + " · 模数 65521</p></div>";
+    }
     function renderHashBatchRows(raw) {
       var text = String(raw);
       var lines = text.split(/\r?\n/);
@@ -1687,6 +1705,7 @@
           : ws.layout === "popcount-positions" ? renderPopcountPositions(raw)
           : ws.layout === "hash-crc-seal" ? renderHashCrcSeal(raw)
           : ws.layout === "hash-batch-rows" ? renderHashBatchRows(raw)
+          : ws.layout === "adler-split" ? renderAdlerSplit(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
