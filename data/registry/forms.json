@@ -34891,6 +34891,79 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "percent": {
+   "toolset": "math",
+   "fields": [
+    {
+     "id": "a",
+     "type": "number",
+     "label": "份数",
+     "default": "25",
+     "min": 0,
+     "max": 1000000000000,
+     "required": true,
+     "placeholder": "例如 25"
+    },
+    {
+     "id": "b",
+     "type": "number",
+     "label": "总数",
+     "default": "200",
+     "min": 0,
+     "max": 1000000000000,
+     "required": true,
+     "placeholder": "例如 200"
+    }
+   ],
+   "compose": "{a},{b}",
+   "composeMode": "raw",
+   "example": "25,200",
+   "submitLabel": "计算",
+   "hint": "输入份数与总数，得到占比百分比与占比条；样本 25/200 → 12.50%。",
+   "empty": "输入份数与总数，查看百分比占比",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^.+\\s是\\s.+\\s的",
+    "errorMatch": "^(格式：)"
+   },
+   "presets": [
+    {
+     "label": "25/200",
+     "values": {
+      "a": "25",
+      "b": "200"
+     }
+    },
+    {
+     "label": "15/200",
+     "values": {
+      "a": "15",
+      "b": "200"
+     }
+    },
+    {
+     "label": "3/8",
+     "values": {
+      "a": "3",
+      "b": "8"
+     }
+    },
+    {
+     "label": "120/500",
+     "values": {
+      "a": "120",
+      "b": "500"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "percent-meter",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

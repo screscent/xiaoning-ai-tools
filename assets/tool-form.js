@@ -3130,6 +3130,17 @@
         '<div class="ws-rep-facts"><span><small>平铺数</small><b>' + esc(total) + ' 个</b></span><span><small>X 起点</small><b>' + esc(xs) + '</b></span><span><small>Y 起点</small><b>' + esc(ys) + '</b></span></div>' +
         '</div>';
     }
+    function renderPercentMeter(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/^([\d.]+)\s*是\s*([\d.]+)\s*的\s*([\d.]+)%/);
+      var a = m ? m[1] : "—", b = m ? m[2] : "—", pct = m ? m[3] : "—";
+      var w = m ? Math.max(0, Math.min(100, Number(pct))).toFixed(1) : "0.0";
+      return '<div class="ws-pct" role="group" aria-label="' + esc(text) + "，占比 " + esc(pct === "—" ? "—" : pct + "%") + '">' +
+        '<div class="ws-pct-hero"><small>占比</small><b>' + esc(pct === "—" ? "—" : pct + "%") + '</b><span>' + esc(text) + '</span></div>' +
+        '<div class="ws-pct-bar" role="img" aria-label="占比条 ' + esc(pct) + ' / 100"><div class="ws-pct-track"><i style="width:' + w + '%"></i></div><span>' + esc(pct === "—" ? "—" : pct + "%") + '</span></div>' +
+        '<div class="ws-pct-facts"><span><small>份数</small><b>' + esc(a) + '</b></span><span><small>总数</small><b>' + esc(b) + '</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3640,6 +3651,7 @@
           : ws.layout === "tile-grid" ? renderTileGrid(raw)
           : ws.layout === "wm-frame" ? renderWmFrame(raw)
           : ws.layout === "tile-repeat" ? renderTileRepeat(raw)
+          : ws.layout === "percent-meter" ? renderPercentMeter(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
