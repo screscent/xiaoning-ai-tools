@@ -1222,6 +1222,42 @@
         '<span><small>BMI22 点</small><b>' + esc(w22) + ' kg</b></span></div>' +
         '<p class="ws-ideal-note">' + esc(m5 ? m5[1] : "区间比单点更实用；肌肉量/骨架差异较大") + "</p></div>";
     }
+    function renderMacroStack(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^([\d.]+) kg ｜ 目标 (\d+) kcal$/m);
+      var mp = text.match(/^蛋白质 (\d+) g（(\d+) kcal，1\.6g\/kg）$/m);
+      var mf = text.match(/^脂肪 (\d+) g（(\d+) kcal，25%）$/m);
+      var mc = text.match(/^碳水 (\d+) g（(\d+) kcal）$/m);
+      var mpct = text.match(/^占比：蛋白 (\d+)% ｜ 脂肪 (\d+)% ｜ 碳水 (\d+)%$/m);
+      var note = text.match(/^注：(.+)$/m);
+      if (!m1 || !mp || !mf || !mc || !mpct) {
+        var lsMac = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsMac[0] || raw) + "</p>" +
+          (lsMac.length > 1 ? '<p class="result-details">' + esc(lsMac.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var w = m1[1], kcal = m1[2];
+      var pG = mp[1], pK = mp[2], fG = mf[1], fK = mf[2], cG = mc[1], cK = mc[2];
+      var pP = mpct[1], fP = mpct[2], cP = mpct[3];
+      var rows = [
+        { name: "蛋白质", g: pG, k: pK, p: pP, cls: "p" },
+        { name: "脂肪", g: fG, k: fK, p: fP, cls: "f" },
+        { name: "碳水", g: cG, k: cK, p: cP, cls: "c" }
+      ].map(function (r) {
+        return '<div class="ws-mac-row ' + r.cls + '"><span class="n">' + r.name + "</span>" +
+          '<span class="g">' + r.g + ' g</span><span class="k">' + r.k + ' kcal</span><span class="p">' + r.p + "%</span>" +
+          '<i><b style="width:' + r.p + '%"></b></i></div>';
+      }).join("");
+      var label = w + " kg，目标 " + kcal + " kcal，蛋白质 " + pG + " g/" + pP + "%，脂肪 " + fG + " g/" + fP + "%，碳水 " + cG + " g/" + cP + "%";
+      return '<div class="ws-mac" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-mac-head"><span>三大营养素 · 每日分配</span><em>按目标热量</em></div>' +
+        '<p class="ws-mac-hero"><b>' + esc(kcal) + '</b><span>kcal 目标</span><small>' + esc(w) + " kg · 蛋白 1.6 g/kg · 脂肪 25%</small></p>" +
+        '<div class="ws-mac-rows">' + rows + "</div>" +
+        '<div class="ws-mac-facts"><span><small>体重</small><b>' + esc(w) + ' kg</b></span>' +
+        '<span><small>蛋白质</small><b>' + esc(pG) + ' g</b></span>' +
+        '<span><small>脂肪</small><b>' + esc(fG) + ' g</b></span>' +
+        '<span><small>碳水</small><b>' + esc(cG) + ' g</b></span></div>' +
+        '<p class="ws-mac-note">' + esc(note ? note[1] : "增肌可把蛋白提到 1.8-2.2g/kg；减脂保持蛋白、优先减碳水") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2830,6 +2866,7 @@
           : ws.layout === "hrr-zones" ? renderHrrZones(raw)
           : ws.layout === "hrzone-ladder" ? renderHrzoneLadder(raw)
           : ws.layout === "ideal-weight-band" ? renderIdealBand(raw)
+          : ws.layout === "macro-stack" ? renderMacroStack(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

@@ -1843,10 +1843,10 @@
    "compose": "{w},{k}",
    "example": "70,2000",
    "submitLabel": "计算",
-   "hint": "填写体重与每日目标热量，一次给出三大营养素克数、热量与占比，并附增肌/减脂提示。",
-   "empty": "填写体重与每日热量后点击「计算」",
+   "hint": "填写体重与每日目标热量，下方即时给出三大营养素克数、热量与占比，并附增肌/减脂提示。",
+   "empty": "填写体重与每日热量，查看三大营养素分配",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
@@ -1877,7 +1877,15 @@
       "k": "1500"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "macro-stack",
+    "result": "rv05",
+    "live": true
+   }
   },
   "hrzone": {
    "toolset": "health",
