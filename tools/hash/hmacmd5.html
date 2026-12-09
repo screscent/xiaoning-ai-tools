@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="hmacmd5">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行写密钥，其后为消息；点击「计算」查看 HMAC-MD5 签名。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="hmacmd5" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行写密钥，其后为消息；下方即时显示 HMAC-MD5 签名、密钥长度与消息长度。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入密钥与消息后点击「计算」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入密钥与消息，查看 HMAC-MD5 签名</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/hash/md5.html">MD5</a><a class="chip" href="../../tools/hash/sha1.html">SHA-1</a><a class="chip" href="../../tools/hash/sha256.html">SHA-256</a><a class="chip" href="../../tools/hash/sha512.html">SHA-512</a></div></section>
 <details class="advanced-input">
@@ -43,7 +40,7 @@ hello。适合批量或脚本化输入。</p>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "hmacmd5"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 6, "label": "首行密钥，其后为消息", "default": "key\nhello", "placeholder": "第一行写密钥，其后每行为消息；如 key 换行 hello"}], "compose": "{value}", "example": "key\nhello", "submitLabel": "计算", "hint": "首行写密钥，其后为消息；点击「计算」查看 HMAC-MD5 签名。", "empty": "输入密钥与消息后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "标准样本", "values": {"value": "key\nhello"}}, {"label": "多行消息", "values": {"value": "key\nline1\nline2"}}, {"label": "中文消息", "values": {"value": "key\n小凝"}}, {"label": "中文密钥", "values": {"value": "密钥\nhello"}}], "key": "hmacmd5"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 6, "label": "首行密钥，其后为消息", "default": "key\nhello", "placeholder": "第一行写密钥，其后每行为消息；如 key 换行 hello"}], "compose": "{value}", "example": "key\nhello", "submitLabel": "计算", "composeMode": "raw", "hint": "首行写密钥，其后为消息；下方即时显示 HMAC-MD5 签名、密钥长度与消息长度。", "empty": "输入密钥与消息，查看 HMAC-MD5 签名", "result": {"view": "rv05"}, "presets": [{"label": "标准样本", "values": {"value": "key\nhello"}}, {"label": "多行消息", "values": {"value": "key\nline1\nline2"}}, {"label": "中文消息", "values": {"value": "key\n小凝"}}, {"label": "中文密钥", "values": {"value": "密钥\nhello"}}], "workspace": {"model": "W-03", "relation": "R3", "layout": "hmac-md5-sign", "result": "rv05", "live": true}, "key": "hmacmd5"};</script>
 <script src="../../assets/toolsets/hash.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
