@@ -16701,12 +16701,13 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "粘贴文本，点击「计算」查看 SHA-384 96 位十六进制摘要。",
-   "empty": "输入文本后点击「计算」",
+   "hint": "输入文本，下方即时显示 SHA-384 的 384 位摘要（96 位十六进制）；标准样本 123456789 → eb455d56…。",
+   "empty": "输入文本，查看 SHA-384 摘要",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -16733,7 +16734,14 @@
       "value": "小凝"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "sha384-seal",
+    "result": "rv05",
+    "live": true
+   }
   },
   "sha512": {
    "toolset": "hash",
