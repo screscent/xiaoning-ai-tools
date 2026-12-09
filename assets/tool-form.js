@@ -198,6 +198,46 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderBitFlipPair(raw) {
+      var text = String(raw);
+      var bm = text.match(/位号\s*(\d+)[｜|]\s*([A-Za-z]+)/);
+      var before = text.match(/原值\s*0x([0-9a-fA-F]+)（(-?\d+)）/);
+      var after = text.match(/结果\s*0x([0-9a-fA-F]+)（(-?\d+)）/);
+      var bin = text.match(/二进制\s*([01]{32})/);
+      if (!bm || !before || !after || !bin) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var b = Number(bm[1]), act = bm[2];
+      var beforeBits = (Number(before[2]) >>> 0).toString(2).padStart(32, "0");
+      var afterBits = bin[1];
+      var beforeBit = beforeBits.charAt(31 - b);
+      var afterBit = afterBits.charAt(31 - b);
+      function strip(bits) {
+        var groups = [];
+        for (var g = 0; g < 8; g++) {
+          var cs = "";
+          for (var i = 0; i < 4; i++) {
+            var pos = g * 4 + i;
+            cs += '<i class="ws-bit' + (bits.charAt(pos) === "1" ? " on" : "") + (31 - pos === b ? " target" : "") + '">' + bits.charAt(pos) + "</i>";
+          }
+          groups.push('<span class="ws-flip-group">' + cs + "</span>");
+        }
+        return groups.join("");
+      }
+      return '<div class="ws-flip" role="img" aria-label="第 ' + b + ' 位 ' + esc(act) + '，原值 ' + esc(before[2]) + ' 结果 ' + esc(after[2]) + '">' +
+        '<div class="ws-flip-head"><span>位 <b>' + b + "</b> · " + esc(act) + "</span>" +
+        '<div class="ws-flip-cards"><span class="ws-flip-cell"><small>原值位</small><span class="ws-flip-card' + (beforeBit === "1" ? " on" : "") + '">' + beforeBit + "</span></span>" +
+        '<span class="ws-flip-arrow">→</span>' +
+        '<span class="ws-flip-cell"><small>结果位</small><span class="ws-flip-card' + (afterBit === "1" ? " on" : "") + '">' + afterBit + "</span></span></div></div>" +
+        '<div class="ws-flip-row"><span class="ws-flip-label">原值</span><div class="ws-flip-bits">' + strip(beforeBits) + "</div></div>" +
+        '<div class="ws-flip-row"><span class="ws-flip-label">结果</span><div class="ws-flip-bits">' + strip(afterBits) + "</div></div>" +
+        "</div>" +
+        '<div class="ws-flip-facts"><span>原值 0x' + esc(before[1]) + "（" + esc(before[2]) + "）</span>" +
+        "<span>结果 0x" + esc(after[1]) + "（" + esc(after[2]) + "）</span>" +
+        "<span>位号 " + b + "</span><span>操作 " + esc(act) + "</span></div>";
+    }
     function renderFieldWindow(raw) {
       var text = String(raw);
       var mm = text.match(/掩码\s*0x([0-9a-fA-F]+)[｜|]\s*起始位\s*(\d+)[｜|]\s*位宽\s*(\d+)/);
@@ -750,6 +790,7 @@
           : ws.layout === "bits-inline" ? renderBitsInline(raw)
           : ws.layout === "bitrev-mirror" ? renderBitrevMirror(raw)
           : ws.layout === "field-window" ? renderFieldWindow(raw)
+          : ws.layout === "bit-flip-pair" ? renderBitFlipPair(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

@@ -14804,10 +14804,10 @@
    "compose": "{n} {bit} {act}",
    "example": "0 3 set",
    "submitLabel": "执行",
-   "hint": "输入数值与位号（0~31），选择置位/清位/翻转，点击「执行」查看位操作结果。",
-   "empty": "输入数值与位号、选择操作后点击「执行」",
+   "hint": "输入数值与位号（0~31），选择置位/清位/翻转，下方即时给位卡与 32 位上下文对照。",
+   "empty": "输入数值与位号，查看位操作结果",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -14842,7 +14842,14 @@
       "act": "toggle"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-11",
+    "relation": "R4",
+    "layout": "bit-flip-pair",
+    "result": "rv05",
+    "live": true
+   }
   },
   "bitfield": {
    "toolset": "base",
