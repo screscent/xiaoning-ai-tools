@@ -17265,10 +17265,11 @@
    "compose": "{value}",
    "example": "2CF24DBA-5FB0A30E-26E83B2A-C5B9E29E-1B161E5C-1FA7425E-73043362-938B9824",
    "submitLabel": "计算",
-   "hint": "粘贴任意格式的哈希（可含空格/短横/冒号）；点击「计算」输出小写、大写与每 8 位分组。",
-   "empty": "输入哈希值后点击「计算」",
+   "composeMode": "raw",
+   "hint": "粘贴任意格式的哈希（可含空格/短横/冒号），下方即时输出去分隔符后的小写、大写、每 8 位分组与长度。",
+   "empty": "输入哈希值，查看规范化结果",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -17295,7 +17296,14 @@
       "value": "abcdef12"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "format-strip",
+    "result": "rv05",
+    "live": true
+   }
   },
   "outline": {
    "toolset": "agent",

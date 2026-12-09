@@ -605,6 +605,34 @@
         '<span><small>算法</small><b>逐字节 XOR</b></span></div>' +
         '<p class="ws-xor8-note">XOR8 把全部 UTF-8 字节依次异或，只保留 8 位结果；它能发现单字节错误，但对成对字节变化、顺序调换不敏感，仅适合简单完整性提示。空格与换行按原文计入，空文本为 0x00。</p></div>';
     }
+    function renderFormatStrip(raw) {
+      var text = String(raw);
+      if (/^请输入哈希值/.test(text)) {
+        return '<p class="result-primary">请输入哈希值</p>' +
+          '<p class="result-details">可粘贴带空格、短横或冒号的哈希，至少 8 位十六进制字符。</p>';
+      }
+      if (/^格式：/.test(text)) {
+        return '<p class="result-primary">无法识别哈希</p><p class="result-details">' + esc(text) + "</p>";
+      }
+      var m = text.match(/^小写\s*([0-9a-f]+)\s*\n大写\s*([0-9A-F]+)\s*\n每 8 位\s*(.+)\s*\n长度\s*(\d+)\s*位/m);
+      if (!m) {
+        var lsFm = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsFm[0] || raw) + "</p>" +
+          (lsFm.length > 1 ? '<p class="result-details">' + esc(lsFm.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var lower = m[1].toLowerCase(), upper = m[2].toUpperCase(), grouped = m[3].trim(), len = m[4];
+      var groups = grouped.split(/\s+/).filter(Boolean);
+      var label = "哈希格式化，" + len + " 位，共 " + groups.length + " 组，已去除分隔符";
+      return '<div class="ws-format" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-format-head"><span>HASH FORMAT · 规范化</span><em>' + esc(len) + " 位 · " + groups.length + " 组</em></div>" +
+        '<p class="ws-format-len"><code>' + esc(len) + " 位</code><span>已去除分隔符，统一为纯 HEX</span></p>" +
+        '<div class="ws-format-rows">' +
+        '<div class="ws-format-row"><small>小写</small><code>' + esc(lower) + "</code></div>" +
+        '<div class="ws-format-row"><small>大写</small><code>' + esc(upper) + "</code></div>" +
+        '<div class="ws-format-row"><small>每 8 位</small><code>' + esc(grouped) + "</code></div>" +
+        "</div>" +
+        '<p class="ws-format-note">仅做格式规范化，不校验哈希是否与某段原文匹配；长度按去除分隔符后的十六进制字符数计算。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2191,6 +2219,7 @@
           : ws.layout === "sha384-seal" ? renderSha384Seal(raw)
           : ws.layout === "sum8-fold" ? renderSum8Fold(raw)
           : ws.layout === "xor8-fold" ? renderXor8Fold(raw)
+          : ws.layout === "format-strip" ? renderFormatStrip(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
