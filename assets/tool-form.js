@@ -811,6 +811,32 @@
         '<span><small>格式</small><b>8-4-4-4-12</b></span></div>' +
         '<p class="ws-uuid-note">UUID v3 由 MD5(命名空间字节 + 名称) 生成，并设置版本位 3 与变体位；同一命名空间与名称的结果稳定可复现。</p></div>';
     }
+    function renderUuidV5Card(raw) {
+      var text = String(raw);
+      if (/^格式：/.test(text)) {
+        return '<p class="result-primary">格式：命名空间|名称</p>' +
+          '<p class="result-details">命名空间可用 dns/url/oid/x500 或标准 UUID，例如 dns|example.com。</p>';
+      }
+      if (/^命名空间无效/.test(text)) {
+        return '<p class="result-primary">命名空间无效</p><p class="result-details">' + esc(text) + "</p>";
+      }
+      var m = text.match(/^UUID v5：([0-9a-fA-F-]{36})\s*\n命名空间\s*(.+?)｜名称\s*([\s\S]*)$/m);
+      if (!m) {
+        var lsU5 = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsU5[0] || raw) + "</p>" +
+          (lsU5.length > 1 ? '<p class="result-details">' + esc(lsU5.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var uuid = m[1].toLowerCase(), ns = m[2], name = m[3];
+      var label = "UUID v5，" + uuid + "，命名空间 " + ns + "，名称 " + name;
+      return '<div class="ws-uuid v5" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-uuid-head"><span>UUID v5 · 命名空间哈希</span><em>v5 · SHA-1</em></div>' +
+        '<code class="ws-uuid-main">' + esc(uuid) + "</code>" +
+        '<div class="ws-uuid-facts"><span><small>命名空间</small><b>' + esc(ns) + "</b></span>" +
+        '<span><small>名称</small><b>' + esc(name) + "</b></span>" +
+        '<span><small>版本</small><b>5（SHA-1）</b></span>' +
+        '<span><small>格式</small><b>8-4-4-4-12</b></span></div>' +
+        '<p class="ws-uuid-note">UUID v5 由 SHA-1(命名空间字节 + 名称) 生成，并设置版本位 5 与变体位；相比 v3 抗碰撞更强，同一命名空间与名称的结果稳定可复现。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2405,6 +2431,7 @@
           : ws.layout === "hmac-sha512-sign" ? renderHmacSha512Sign(raw)
           : ws.layout === "pbkdf2-derive" ? renderPbkdf2Derive(raw)
           : ws.layout === "uuid-name-card" ? renderUuidNameCard(raw)
+          : ws.layout === "uuid-v5-card" ? renderUuidV5Card(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
