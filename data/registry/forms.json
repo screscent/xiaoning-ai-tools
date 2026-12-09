@@ -16749,12 +16749,13 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "粘贴文本，点击「计算」查看 SHA-512 128 位十六进制摘要。",
-   "empty": "输入文本后点击「计算」",
+   "hint": "输入文本，下方即时显示 SHA-512 的 512 位摘要（128 位十六进制）；标准样本 123456789 → d9e6762d…。",
+   "empty": "输入文本，查看 SHA-512 摘要",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -16781,7 +16782,14 @@
       "value": "小凝"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "sha512-seal",
+    "result": "rv05",
+    "live": true
+   }
   },
   "md4": {
    "toolset": "hash",

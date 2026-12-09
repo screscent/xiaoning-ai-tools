@@ -521,6 +521,25 @@
         '<span><small>状态</small><b>推荐</b></span></div>' +
         '<p class="ws-sha256-note">SHA-256 输出 256 位摘要，目前没有已知实用碰撞，适合校验完整性与一般安全用途；口令存储仍建议使用专用慢哈希。空格与换行按原文计入，空文本为 e3b0c442…。</p></div>';
     }
+    function renderSha512Seal(raw) {
+      var text = String(raw);
+      var m = text.trim().match(/^([0-9a-fA-F]{128})$/);
+      if (!m) return '<pre class="result-code"><code>' + esc(text) + "</code></pre>";
+      var hex = m[1].toLowerCase();
+      var inputEl = document.getElementById("ff_value");
+      var inputText = inputEl ? String(inputEl.value) : "";
+      var bytes = Array.from(new TextEncoder().encode(inputText)).length;
+      var standard = inputText === "123456789";
+      var label = "SHA-512 " + hex + "，输入 " + bytes + " 字节，512 位摘要，128 位十六进制";
+      return '<div class="ws-sha512" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-sha512-head"><span>SHA-512 · 512 位摘要</span>' + (standard ? "<em>标准样本 check</em>" : "<em>UTF-8 原文</em>") + "</div>" +
+        '<p class="ws-sha512-main"><code>' + hex + "</code></p>" +
+        '<div class="ws-sha512-facts"><span><small>UTF-8 字节</small><b>' + bytes + "</b></span>" +
+        '<span><small>摘要</small><b>512 位</b></span>' +
+        '<span><small>十六进制</small><b>128 位</b></span>' +
+        '<span><small>状态</small><b>推荐</b></span></div>' +
+        '<p class="ws-sha512-note">SHA-512 输出 512 位摘要，属于 SHA-2 家族，目前无已知实用碰撞；适合完整性校验与一般安全用途。空格与换行按原文计入，空文本为 cf83e135…。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2090,6 +2109,7 @@
           : ws.layout === "md5-seal" ? renderMd5Seal(raw)
           : ws.layout === "sha1-seal" ? renderSha1Seal(raw)
           : ws.layout === "sha256-seal" ? renderSha256Seal(raw)
+          : ws.layout === "sha512-seal" ? renderSha512Seal(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
