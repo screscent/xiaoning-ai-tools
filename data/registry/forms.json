@@ -29233,8 +29233,8 @@
    "compose": "{format}\n{r},{g},{b}",
    "example": "hex\n255,0,0",
    "submitLabel": "转换",
-   "hint": "RGB 转 HEX；详情一次给颜色、rgb 与简写判定。",
-   "empty": "调整 R/G/B，再点击「转换」",
+   "hint": "调 R/G/B 三个通道，HEX、简写与三条通道比例条即时更新（步进即产物）。",
+   "empty": "调整 R/G/B，下方即时显示 HEX",
    "presets": [
     {
      "label": "纯红",
@@ -29273,7 +29273,16 @@
      }
     }
    ],
-   "viz": "swatches"
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "channel-bars",
+    "result": "rv06",
+    "live": true
+   },
+   "result": {
+    "view": "rv06"
+   }
   },
   "color::hex2hsl": {
    "toolset": "color",

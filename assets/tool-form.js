@@ -125,6 +125,38 @@
       clearTimeout(liveTimer);
       liveTimer = setTimeout(function () { if (liveComplete()) submit(true); }, 240);
     }
+    function renderBars(raw) {
+      var text = String(raw);
+      var hm = text.match(/颜色\s*(#[0-9a-fA-F]{3,8})/) || text.match(/(#[0-9a-fA-F]{3,8})/);
+      var hex = hm ? hm[1] : "";
+      var rgb = (text.match(/rgb\(([^)]+)\)/) || [])[1] || "";
+      var shortM = text.match(/简写\s*(#[0-9a-fA-F]{3,8}|不可简写)/);
+      var short = shortM ? shortM[1] : "";
+      if (!hex && !rgb) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var vals = rgb ? rgb.split(",").map(function (s) { return parseInt(s, 10); }) : [];
+      var chan = ["R", "G", "B"], cols = ["rgb(255,59,48)", "rgb(52,199,89)", "rgb(0,122,255)"];
+      var html = '<div class="rv-hero-row">';
+      if (hex) html += '<span class="rv-swatch" style="background:' + esc(hex) + '" aria-label="颜色 ' + esc(hex) + '"></span>';
+      html += '<div class="rv-hero-meta"><p class="rv-hex">' + esc(hex || "—") + "</p>";
+      if (short) html += '<span class="rv-short">简写 ' + esc(short) + "</span>";
+      if (rgb) html += '<p class="rv-rgb">rgb(' + esc(rgb) + ")</p>";
+      html += "</div></div>";
+      if (vals.length === 3) {
+        html += '<div class="rv-bars">' + vals.map(function (v, i) {
+          v = isNaN(v) ? 0 : Math.max(0, Math.min(255, v));
+          var w = (v / 255) * 100;
+          return '<div class="rv-bar" role="meter" aria-label="' + chan[i] + ' 通道" aria-valuenow="' + v +
+            '" aria-valuemin="0" aria-valuemax="255"><span class="rv-bar-label">' + chan[i] +
+            '</span><span class="rv-bar-track"><span class="rv-bar-fill" style="width:' + w.toFixed(1) +
+            "%;background:" + cols[i] + '"></span></span><span class="rv-bar-val">' + v + "</span></div>";
+        }).join("") + "</div>";
+      }
+      return html;
+    }
     function renderHero(raw) {
       var text = String(raw);
       var hex = swatchesFrom(text)[0] || "";
@@ -312,7 +344,9 @@
       card.className = "result-card is-success";
       var view = (cfg.result && cfg.result.view) || cfg.resultView || "";
       if (view) card.dataset.resultView = view;
-      if (view === "rv01" || view === "RV-01") {
+      if (view === "rv06" || view === "RV-06") {
+        card.innerHTML = renderBars(raw);
+      } else if (view === "rv01" || view === "RV-01") {
         card.innerHTML = renderRuler(raw);
       } else if (view === "rv10" || view === "RV-10") {
         card.innerHTML = renderDecision(raw);
