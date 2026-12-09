@@ -3169,6 +3169,17 @@
         '<div class="ws-tip-facts"><span><small>消费</small><b>' + esc(amt) + '</b></span><span><small>小费</small><b>' + esc(tip) + '</b></span></div>' +
         '</div>';
     }
+    function renderSumProduct(raw) {
+      var text = String(raw);
+      var nm = text.match(/个数\s*(\d+)/);
+      var sm = text.match(/求和\s*(-?[\d.]+)/);
+      var pm = text.match(/求积\s*(-?[\d.]+)/);
+      var n = nm ? nm[1] : "—", sum = sm ? sm[1] : "—", prod = pm ? pm[1] : "—";
+      return '<div class="ws-sum" role="group" aria-label="个数 ' + esc(n) + "，求和 " + esc(sum) + "，求积 " + esc(prod) + '">' +
+        '<div class="ws-sum-hero"><small>求和</small><b>' + esc(sum) + '</b><span>求积 ' + esc(prod) + '</span></div>' +
+        '<div class="ws-sum-facts"><span><small>个数</small><b>' + esc(n) + '</b></span><span><small>求积</small><b>' + esc(prod) + '</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3683,6 +3694,7 @@
           : ws.layout === "take-amount" ? renderTakeAmount(raw)
           : ws.layout === "pay-verdict" ? renderPayVerdict(raw)
           : ws.layout === "tip-split" ? renderTipSplit(raw)
+          : ws.layout === "sum-product" ? renderSumProduct(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
