@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="color::grayscale">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">原色转灰度，附建议文字色与对比度；档位可选。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="color::grayscale" data-workspace="W-11" data-relation="R2">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入原色，原色与灰度色并排，事实行给灰度值与建议文字色、对比度。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入颜色，再点击「生成」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入颜色，点击「生成」查看灰度</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/color/hex2rgb.html">HEX 转 RGB</a><a class="chip" href="../../tools/color/rgb2hex.html">RGB 转 HEX</a><a class="chip" href="../../tools/color/hex2hsl.html">HEX 转 HSL</a><a class="chip" href="../../tools/color/hsl2hex.html">HSL 转 HEX</a></div></section>
 <details class="advanced-input">
@@ -43,7 +40,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "grayscale"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "viz": "swatches", "fields": [{"id": "format", "type": "segment", "label": "输出档位", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "value", "label": "灰度值"}, {"value": "css", "label": "CSS"}]}, {"id": "color", "type": "text", "label": "HEX 色值", "default": "#165DFF", "placeholder": "#RRGGBB 或 #RGB"}], "compose": "{format}\n{color}", "example": "detail\n#165DFF", "submitLabel": "生成", "hint": "原色转灰度，附建议文字色与对比度；档位可选。", "empty": "输入颜色，再点击「生成」", "presets": [{"label": "品牌蓝", "values": {"format": "detail", "color": "#165DFF"}}, {"label": "纯红", "values": {"format": "detail", "color": "#ff0000"}}, {"label": "中灰", "values": {"format": "detail", "color": "#808080"}}, {"label": "空内容", "values": {"format": "detail", "color": ""}}], "key": "grayscale"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出档位", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "value", "label": "灰度值"}, {"value": "css", "label": "CSS"}]}, {"id": "color", "type": "text", "label": "HEX 色值", "default": "#165DFF", "placeholder": "#RRGGBB 或 #RGB"}], "compose": "{format}\n{color}", "example": "detail\n#165DFF", "submitLabel": "生成", "hint": "输入原色，原色与灰度色并排，事实行给灰度值与建议文字色、对比度。", "empty": "输入颜色，点击「生成」查看灰度", "presets": [{"label": "品牌蓝", "values": {"format": "detail", "color": "#165DFF"}}, {"label": "纯红", "values": {"format": "detail", "color": "#ff0000"}}, {"label": "中灰", "values": {"format": "detail", "color": "#808080"}}, {"label": "空内容", "values": {"format": "detail", "color": ""}}], "workspace": {"model": "W-11", "relation": "R2", "layout": "gray-pair", "result": "rv05", "live": true, "liveWhen": "^#?[0-9a-fA-F]{3,6}$"}, "result": {"view": "rv05"}, "key": "grayscale"};</script>
 <script src="../../assets/toolsets/color.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

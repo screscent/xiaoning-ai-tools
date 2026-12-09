@@ -350,6 +350,20 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
   .ws-harmony{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .ws-harmony-chip{height:56px}
 }
+/* v8 工作区：W-11 原色对照（R2：原色/灰度双格 + 事实行） */
+.ws-gray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 10px}
+.ws-gray-cell{margin:0;display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--line-200);border-radius:12px;background:var(--card);min-width:0}
+.ws-gray-chip{display:block;height:72px;border-radius:10px;border:1px solid rgba(0,0,0,.12)}
+.ws-gray-cell figcaption{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ws-gray-label{font-size:12px;font-weight:600;color:var(--ink-500)}
+.ws-gray-hex{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900);font-variant-numeric:tabular-nums;word-break:break-all}
+.ws-gray-facts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:var(--ink-500)}
+.ws-gray-facts code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
+.ws-gray-tag{font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;border:1px solid var(--line-teal-strong);background:var(--teal-050);color:var(--teal-700)}
+.ws-gray-tag.is-fail{border-color:var(--line-amber-strong);background:var(--amber-050);color:var(--ink-amber)}
+@media (max-width:640px){
+  .ws-gray-chip{height:56px}
+}
 @media (max-width:800px){
   .tool-workspace .ws-grid{grid-template-columns:1fr}
   .ws-preview{position:static}

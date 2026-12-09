@@ -125,6 +125,33 @@
       clearTimeout(liveTimer);
       liveTimer = setTimeout(function () { if (liveComplete()) submit(true); }, 240);
     }
+    function renderGrayPair(raw) {
+      var text = String(raw);
+      var orig = (text.match(/原色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      var gray = (text.match(/灰度色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      var gv = (text.match(/灰度值\s*([\d.]+)/) || [])[1];
+      var pct = (text.match(/灰度值\s*[\d.]+\s*[（(]([\d.]+)%/) || [])[1];
+      var tip = (text.match(/建议文字色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      var ratio = (text.match(/对比度\s*([\d.]+)\s*:\s*1/) || [])[1];
+      var lvl = (text.match(/·\s*(AAA 通过|AA 通过|未达标)/) || [])[1];
+      if (!orig || !gray) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      function cell(label, hex) {
+        return '<figure class="ws-gray-cell"><span class="ws-gray-chip" style="background:' + esc(hex) +
+          '"></span><figcaption><span class="ws-gray-label">' + esc(label) + '</span><code class="ws-gray-hex">' + esc(hex) + "</code></figcaption></figure>";
+      }
+      var fail = lvl === "未达标";
+      return '<div class="ws-gray">' + cell("原色", orig) + cell("灰度色", gray) + "</div>" +
+        '<div class="ws-gray-facts">' +
+        (gv ? "<span>灰度值 " + esc(gv) + (pct ? "（" + esc(pct) + "%）" : "") + "</span>" : "") +
+        (tip ? "<span>建议文字色 <code>" + esc(tip) + "</code></span>" : "") +
+        (ratio ? "<span>对比度 " + esc(ratio) + " : 1</span>" : "") +
+        (lvl ? '<span class="ws-gray-tag ' + (fail ? "is-fail" : "is-pass") + '">' + esc(lvl) + "</span>" : "") +
+        "</div>";
+    }
     function renderHarmony(raw) {
       var text = String(raw), cells = [], m;
       var re = /(原色|补色|三元色)\s*(#[0-9a-fA-F]{3,8})/g;
@@ -443,6 +470,7 @@
           : ws.layout === "tone-band" ? renderBand(raw)
           : ws.layout === "mix-fuse" ? renderMix(raw)
           : ws.layout === "harmony-strip" ? renderHarmony(raw)
+          : ws.layout === "gray-pair" ? renderGrayPair(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
