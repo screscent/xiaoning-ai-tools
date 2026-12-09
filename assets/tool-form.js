@@ -733,6 +733,32 @@
         '<span><small>编码</small><b>HEX（小写）</b></span></div>' +
         '<p class="ws-hmac-note">首行作为密钥，其余行作为消息并保留内部换行；长度按 JS 字符数计。SHA-1 仅用于兼容旧系统，新设计请优先 HMAC-SHA256。</p></div>';
     }
+    function renderHmacSha512Sign(raw) {
+      var text = String(raw);
+      if (/^首行写密钥/.test(text)) {
+        return '<p class="result-primary">首行写密钥，其后为消息</p>' +
+          '<p class="result-details">第一行是密钥；第二行起为消息，内部换行会保留。</p>';
+      }
+      if (/WebCrypto/.test(text)) {
+        return '<p class="result-primary">当前环境不支持 WebCrypto</p><p class="result-details">请使用较新的浏览器打开本页。</p>';
+      }
+      var m = text.match(/^算法\s*HMAC-SHA512\s*\n密钥长度\s*(\d+)[｜|]\s*消息长度\s*(\d+)\s*\n([0-9a-fA-F]{128})/m);
+      if (!m) {
+        var lsHs5 = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsHs5[0] || raw) + "</p>" +
+          (lsHs5.length > 1 ? '<p class="result-details">' + esc(lsHs5.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var keyLen = m[1], msgLen = m[2], sig = m[3].toLowerCase();
+      var label = "HMAC-SHA512 签名，" + sig + "，密钥长度 " + keyLen + "，消息长度 " + msgLen;
+      return '<div class="ws-hmac sha512" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-hmac-head"><span>HMAC-SHA512 · 消息签名</span><em>512 位 · 128 HEX</em></div>' +
+        '<code class="ws-hmac-sig">' + esc(sig) + "</code>" +
+        '<div class="ws-hmac-facts"><span><small>密钥长度</small><b>' + esc(keyLen) + " 字符</b></span>" +
+        '<span><small>消息长度</small><b>' + esc(msgLen) + " 字符</b></span>" +
+        '<span><small>输出</small><b>512 位</b></span>' +
+        '<span><small>编码</small><b>HEX（小写）</b></span></div>' +
+        '<p class="ws-hmac-note">首行作为密钥，其余行作为消息并保留内部换行；长度按 JS 字符数计。SHA-512 适合高安全场景，签名较长，复制时注意完整 128 位 HEX。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2324,6 +2350,7 @@
           : ws.layout === "hmac-sign" ? renderHmacSign(raw)
           : ws.layout === "hmac-md5-sign" ? renderHmacMd5Sign(raw)
           : ws.layout === "hmac-sha1-sign" ? renderHmacSha1Sign(raw)
+          : ws.layout === "hmac-sha512-sign" ? renderHmacSha512Sign(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
