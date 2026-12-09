@@ -2185,10 +2185,10 @@
    "compose": "{w},{vol},{abv},{h}",
    "example": "70,500,5,2",
    "submitLabel": "计算",
-   "hint": "填写体重、饮酒量、酒精度与经过时间，一次给出峰值/当前 BAC、标准杯与代谢时间，并提示是否适合驾车。",
-   "empty": "填写体重、饮酒量、酒精度与已过时间后点击「计算」",
+   "hint": "填写体重、饮酒量、酒精度与经过时间，下方即时给出峰值/当前 BAC、标准杯与代谢时间，并提示是否适合驾车。",
+   "empty": "填写体重、饮酒量、酒精度与已过时间，查看 BAC 估算",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
@@ -2227,7 +2227,15 @@
       "h": "2"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "bac-gauge",
+    "result": "rv05",
+    "live": true
+   }
   },
   "steps": {
    "toolset": "health",

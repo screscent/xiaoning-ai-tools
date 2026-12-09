@@ -884,6 +884,34 @@
         '<span><small>位宽</small><b>32 位</b></span></div>' +
         '<p class="ws-c32-note">CRC32C 是 Castagnoli 校验和，用于完整性校验（iSCSI/ext4 等），不是加密哈希，不能用于口令或签名。</p></div>';
     }
+    function renderBacGauge(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^([\d.]+) kg ｜ ([\d.]+) ml × ([\d.]+)% ｜ 纯酒精 ([\d.]+) g$/m);
+      var m2 = text.match(/^峰值 BAC ≈ ([\d.]+)‰ ｜ 当前（([\d.]+) h）≈ ([\d.]+)‰$/m);
+      var m3 = text.match(/^约 (\d+) 标准杯（10 g\/杯）｜ 完全代谢约 ([\d.]+) 小时$/m);
+      if (!m1 || !m2 || !m3) {
+        var lsBac = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsBac[0] || raw) + "</p>" +
+          (lsBac.length > 1 ? '<p class="result-details">' + esc(lsBac.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var w = m1[1], vol = m1[2], abv = m1[3], pure = m1[4];
+      var peak = m2[1], hours = m2[2], now = m2[3], cups = m3[1], meta = m3[2];
+      var warn = /⚠ 当前仍高于 0\.2‰/.test(text);
+      var ratio = parseFloat(peak) > 0 ? Math.min(100, Math.round(parseFloat(now) / parseFloat(peak) * 100)) : 0;
+      var label = "当前 BAC " + now + "‰，峰值 " + peak + "‰，约 " + cups + " 标准杯，完全代谢约 " + meta + " 小时" + (warn ? "，高于 0.2‰ 请勿驾车" : "");
+      return '<div class="ws-bac" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-bac-head"><span>血液酒精浓度 · BAC 估算</span>' + (warn ? "<em>高于 0.2‰ · 勿驾车</em>" : "<em>低于 0.2‰</em>") + "</div>" +
+        '<p class="ws-bac-hero"><b>' + esc(now) + '</b><span>‰ 当前</span><small>峰值 ' + esc(peak) + "‰ · 已过 " + esc(hours) + " h</small></p>" +
+        '<div class="ws-bac-bar" aria-hidden="true"><span class="ws-bac-fill" style="width:' + ratio + '%"></span><i class="ws-bac-limit" style="left:50%"></i></div>' +
+        '<div class="ws-bac-marks"><span>0</span><span>0.2‰ 驾车线</span><span>' + esc(peak) + '‰ 峰值</span></div>' +
+        '<div class="ws-bac-facts"><span><small>体重</small><b>' + esc(w) + ' kg</b></span>' +
+        '<span><small>饮酒</small><b>' + esc(vol) + " ml × " + esc(abv) + "%</b></span>" +
+        '<span><small>纯酒精</small><b>' + esc(pure) + ' g</b></span>' +
+        '<span><small>标准杯</small><b>' + esc(cups) + ' 杯</b></span>' +
+        '<span><small>完全代谢</small><b>' + esc(meta) + ' 小时</b></span></div>' +
+        (warn ? '<p class="ws-bac-warn">当前仍高于 0.2‰，请勿驾车；酒精代谢因人而异，请以执法检测为准。</p>' : "") +
+        '<p class="ws-bac-note">估算值，个体差异大（性别/肝功能/进食），不可作为执法依据。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2481,6 +2509,7 @@
           : ws.layout === "uuid-v5-card" ? renderUuidV5Card(raw)
           : ws.layout === "crc32-seal" ? renderCrc32Seal(raw)
           : ws.layout === "crc32c-seal" ? renderCrc32cSeal(raw)
+          : ws.layout === "bac-gauge" ? renderBacGauge(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
