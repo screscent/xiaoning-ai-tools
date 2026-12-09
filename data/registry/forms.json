@@ -29621,8 +29621,8 @@
    "compose": "{format}\n{color},{amount}",
    "example": "detail\n#ffffff,20",
    "submitLabel": "变暗",
-   "hint": "选颜色、调幅度，一次给出新色、原色与 rgb；幅度 0 不变，100 到黑。",
-   "empty": "输入颜色并调幅度，再点击「变暗」查看新色",
+   "hint": "选颜色、调幅度，压暗结果常驻大色块，幅度刻度显示压了多少；0 不变，100 到黑。",
+   "empty": "输入颜色并调幅度，点击「变暗」",
    "presets": [
     {
      "label": "纯白 -20",
@@ -29657,7 +29657,17 @@
      }
     }
    ],
-   "viz": "swatches"
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "darken-scale",
+    "result": "rv05",
+    "live": true,
+    "liveWhen": "^#?[0-9a-fA-F]{3,6}$"
+   },
+   "result": {
+    "view": "rv05"
+   }
   },
   "color::rgba": {
    "toolset": "color",

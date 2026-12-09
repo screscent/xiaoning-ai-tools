@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="color::darken">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选颜色、调幅度，一次给出新色、原色与 rgb；幅度 0 不变，100 到黑。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="color::darken" data-workspace="W-05" data-relation="R4">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选颜色、调幅度，压暗结果常驻大色块，幅度刻度显示压了多少；0 不变，100 到黑。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入颜色并调幅度，再点击「变暗」查看新色</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入颜色并调幅度，点击「变暗」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/color/hex2rgb.html">HEX 转 RGB</a><a class="chip" href="../../tools/color/rgb2hex.html">RGB 转 HEX</a><a class="chip" href="../../tools/color/hex2hsl.html">HEX 转 HSL</a><a class="chip" href="../../tools/color/hsl2hex.html">HSL 转 HEX</a></div></section>
 <details class="advanced-input">
@@ -43,7 +40,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "darken"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出格式", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "hex", "label": "HEX"}, {"value": "rgb", "label": "数值"}, {"value": "css", "label": "CSS"}]}, {"id": "color", "type": "text", "label": "HEX 色值", "default": "#ffffff", "placeholder": "#RRGGBB 或 #RGB"}, {"id": "amount", "type": "stepper", "label": "幅度 %", "default": "20", "min": 0, "max": 100, "step": 1}], "compose": "{format}\n{color},{amount}", "example": "detail\n#ffffff,20", "submitLabel": "变暗", "hint": "选颜色、调幅度，一次给出新色、原色与 rgb；幅度 0 不变，100 到黑。", "empty": "输入颜色并调幅度，再点击「变暗」查看新色", "presets": [{"label": "纯白 -20", "values": {"format": "detail", "color": "#ffffff", "amount": "20"}}, {"label": "纯红 -20", "values": {"format": "detail", "color": "#ff0000", "amount": "20"}}, {"label": "深蓝 -50", "values": {"format": "detail", "color": "#1a2b3c", "amount": "50"}}, {"label": "空内容", "values": {"format": "detail", "color": "", "amount": "20"}}], "viz": "swatches", "key": "darken"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出格式", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "hex", "label": "HEX"}, {"value": "rgb", "label": "数值"}, {"value": "css", "label": "CSS"}]}, {"id": "color", "type": "text", "label": "HEX 色值", "default": "#ffffff", "placeholder": "#RRGGBB 或 #RGB"}, {"id": "amount", "type": "stepper", "label": "幅度 %", "default": "20", "min": 0, "max": 100, "step": 1}], "compose": "{format}\n{color},{amount}", "example": "detail\n#ffffff,20", "submitLabel": "变暗", "hint": "选颜色、调幅度，压暗结果常驻大色块，幅度刻度显示压了多少；0 不变，100 到黑。", "empty": "输入颜色并调幅度，点击「变暗」", "presets": [{"label": "纯白 -20", "values": {"format": "detail", "color": "#ffffff", "amount": "20"}}, {"label": "纯红 -20", "values": {"format": "detail", "color": "#ff0000", "amount": "20"}}, {"label": "深蓝 -50", "values": {"format": "detail", "color": "#1a2b3c", "amount": "50"}}, {"label": "空内容", "values": {"format": "detail", "color": "", "amount": "20"}}], "workspace": {"model": "W-05", "relation": "R4", "layout": "darken-scale", "result": "rv05", "live": true, "liveWhen": "^#?[0-9a-fA-F]{3,6}$"}, "result": {"view": "rv05"}, "key": "darken"};</script>
 <script src="../../assets/toolsets/color.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

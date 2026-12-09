@@ -139,6 +139,25 @@
         '<p class="ws-slider-hex">' + esc(hex) + "</p>" +
         '<p class="ws-slider-formula">' + [hsl, rgb].filter(Boolean).map(esc).join(" ｜ ") + "</p>";
     }
+    function renderDarkenScale(raw) {
+      var text = String(raw);
+      var nu = (text.match(/颜色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      var old = (text.match(/原色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      var rgb = (text.match(/rgb\(([^)]+)\)/) || [])[1];
+      if (!nu || !old) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var amtEl = document.getElementById("ff_amount");
+      var amt = amtEl ? Math.max(0, Math.min(100, Number(amtEl.value || 0))) : 0;
+      return '<div class="ws-darken-chip" style="background:' + esc(nu) + '" aria-label="' + esc(nu) + '"></div>' +
+        '<div class="ws-darken-scale" role="meter" aria-label="压暗幅度" aria-valuenow="' + amt +
+        '" aria-valuemin="0" aria-valuemax="100"><span class="ws-darken-fill" style="width:' + amt + '%"></span></div>' +
+        '<div class="ws-darken-meta"><span>幅度 ' + amt + '%</span><span>原色 <i class="ws-darken-origin" style="background:' +
+        esc(old) + '"></i>' + esc(old) + "</span>" +
+        (rgb ? "<span>" + esc(nu) + " ｜ rgb(" + esc(rgb) + ")</span>" : "") + "</div>";
+    }
     function renderAlphaStage(raw) {
       var text = String(raw);
       var rgba = (text.match(/rgba\([^)]*\)/) || [])[0];
@@ -606,6 +625,7 @@
           : ws.layout === "var-band" ? renderVarBand(raw)
           : ws.layout === "hsl-gauge" ? renderHslGauge(raw)
           : ws.layout === "lighten-pair" ? renderLightenPair(raw)
+          : ws.layout === "darken-scale" ? renderDarkenScale(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
