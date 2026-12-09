@@ -35037,6 +35037,79 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "discount": {
+   "toolset": "math",
+   "fields": [
+    {
+     "id": "price",
+     "type": "number",
+     "label": "原价",
+     "default": "199",
+     "min": 0,
+     "max": 1000000000000,
+     "required": true,
+     "placeholder": "例如 199"
+    },
+    {
+     "id": "off",
+     "type": "number",
+     "label": "折扣（折）",
+     "default": "8.5",
+     "min": 0,
+     "max": 10,
+     "required": true,
+     "placeholder": "0–10，如 8.5"
+    }
+   ],
+   "compose": "{price},{off}",
+   "composeMode": "raw",
+   "example": "199,8.5",
+   "submitLabel": "计算",
+   "hint": "输入原价与折扣（8.5 表示 8.5 折），得到到手价与省额；样本 199 元 8.5 折 → 到手 169.15。",
+   "empty": "输入原价与折扣，查看到手价",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^原价",
+    "errorMatch": "^(格式：)"
+   },
+   "presets": [
+    {
+     "label": "199/8.5",
+     "values": {
+      "price": "199",
+      "off": "8.5"
+     }
+    },
+    {
+     "label": "100/9",
+     "values": {
+      "price": "100",
+      "off": "9"
+     }
+    },
+    {
+     "label": "299/7.5",
+     "values": {
+      "price": "299",
+      "off": "7.5"
+     }
+    },
+    {
+     "label": "50/10",
+     "values": {
+      "price": "50",
+      "off": "10"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "pay-verdict",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

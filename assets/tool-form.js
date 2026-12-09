@@ -3150,6 +3150,15 @@
         '<div class="ws-take-facts"><span><small>基数</small><b>' + esc(b) + '</b></span><span><small>百分比</small><b>' + esc(p === "—" ? "—" : p + "%") + '</b></span></div>' +
         '</div>';
     }
+    function renderPayVerdict(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/原价\s*([\d.]+)\s*·\s*([\d.]+)\s*折\s*→\s*到手\s*([\d.]+)（省\s*([\d.]+)）/);
+      var price = m ? m[1] : "—", off = m ? m[2] : "—", pay = m ? m[3] : "—", save = m ? m[4] : "—";
+      return '<div class="ws-pay" role="group" aria-label="' + esc(text) + '">' +
+        '<div class="ws-pay-hero"><small>到手</small><b>' + esc(pay) + '</b><span>省 ' + esc(save) + '</span></div>' +
+        '<div class="ws-pay-facts"><span><small>原价</small><b>' + esc(price) + '</b></span><span><small>折扣</small><b>' + esc(off) + ' 折</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3662,6 +3671,7 @@
           : ws.layout === "tile-repeat" ? renderTileRepeat(raw)
           : ws.layout === "percent-meter" ? renderPercentMeter(raw)
           : ws.layout === "take-amount" ? renderTakeAmount(raw)
+          : ws.layout === "pay-verdict" ? renderPayVerdict(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
