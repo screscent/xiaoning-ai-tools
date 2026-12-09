@@ -231,6 +231,8 @@ IMG_WORKSPACES = {
              "hint": "选择图片并设定文件名前缀后运行，预览 01/02/03 序号命名。"},
     "gray": {"model": "W-05", "relation": "R4", "layout": "image-gray", "result": "rv09",
              "hint": "选择图片后运行，按亮度加权转为灰度，预览结果、估算体积并下载 JPEG。"},
+    "radius": {"model": "W-05", "relation": "R4", "layout": "image-radius", "result": "rv09", "paramLabel": "圆角半径",
+               "hint": "选择图片并设定圆角半径（默认 12px）后运行，预览结果、估算体积并下载 PNG。"},
 }
 
 
