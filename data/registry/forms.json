@@ -34776,6 +34776,121 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "wmtile": {
+   "toolset": "image",
+   "fields": [
+    {
+     "id": "W",
+     "type": "number",
+     "label": "画布宽（px）",
+     "default": "1920",
+     "min": 1,
+     "max": 60000,
+     "required": true,
+     "placeholder": "1–60000"
+    },
+    {
+     "id": "H",
+     "type": "number",
+     "label": "画布高（px）",
+     "default": "1080",
+     "min": 1,
+     "max": 60000,
+     "required": true,
+     "placeholder": "1–60000"
+    },
+    {
+     "id": "w",
+     "type": "number",
+     "label": "水印宽（px）",
+     "default": "200",
+     "min": 1,
+     "max": 60000,
+     "required": true,
+     "placeholder": "1–60000"
+    },
+    {
+     "id": "h",
+     "type": "number",
+     "label": "水印高（px）",
+     "default": "60",
+     "min": 1,
+     "max": 60000,
+     "required": true,
+     "placeholder": "1–60000"
+    },
+    {
+     "id": "g",
+     "type": "number",
+     "label": "间距（px）",
+     "default": "20",
+     "min": 0,
+     "max": 60000,
+     "required": true,
+     "placeholder": "0–60000"
+    }
+   ],
+   "compose": "{W},{H},{w},{h},{g}",
+   "composeMode": "raw",
+   "example": "1920,1080,200,60,20",
+   "submitLabel": "计算",
+   "hint": "输入画布与水印尺寸、间距，得到可平铺行列、总数与 X/Y 起点；样本 1920×1080 水印 200×60 间距 20 → 8×13=104。",
+   "empty": "输入画布与水印尺寸，查看平铺方案",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^可平铺",
+    "errorMatch": "^(参数：|尺寸需|水印过大)"
+   },
+   "presets": [
+    {
+     "label": "1920×1080/200×60/20",
+     "values": {
+      "W": "1920",
+      "H": "1080",
+      "w": "200",
+      "h": "60",
+      "g": "20"
+     }
+    },
+    {
+     "label": "1080²/120×40/10",
+     "values": {
+      "W": "1080",
+      "H": "1080",
+      "w": "120",
+      "h": "40",
+      "g": "10"
+     }
+    },
+    {
+     "label": "1200×800/160×50/25",
+     "values": {
+      "W": "1200",
+      "H": "800",
+      "w": "160",
+      "h": "50",
+      "g": "25"
+     }
+    },
+    {
+     "label": "1000²/100²/0",
+     "values": {
+      "W": "1000",
+      "H": "1000",
+      "w": "100",
+      "h": "100",
+      "g": "0"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "tile-repeat",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

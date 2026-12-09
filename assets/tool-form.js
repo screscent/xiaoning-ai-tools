@@ -3114,6 +3114,22 @@
         '<div class="ws-wm-facts"><span><small>位置</small><b>' + esc(pos) + '</b></span><span><small>版权位</small><b>' + esc(copy) + '</b></span></div>' +
         '</div>';
     }
+    function renderTileRepeat(raw) {
+      var text = String(raw);
+      var hm = text.match(/可平铺\s*(\d+)\s*列\s*[×x]\s*(\d+)\s*行\s*=\s*(\d+)\s*个/);
+      var xm = text.match(/X 起点\s*(.+)/);
+      var ym = text.match(/Y 起点\s*(.+)/);
+      var cols = hm ? Number(hm[1]) : 0, rows = hm ? Number(hm[2]) : 0, total = hm ? Number(hm[3]) : 0;
+      var xs = xm ? xm[1].trim() : "—", ys = ym ? ym[1].trim() : "—";
+      var LIMIT = 400, shown = Math.min(cols * rows, LIMIT), cells = "";
+      for (var i = 0; i < shown; i++) cells += "<i></i>";
+      var extra = cols * rows > LIMIT ? '<span class="ws-rep-cap">仅示意前 ' + shown + ' 格（共 ' + total + ' 个）</span>' : "";
+      return '<div class="ws-rep" role="group" aria-label="可平铺 ' + esc(cols + " 列 × " + rows + " 行 = " + total + " 个") + "，X 起点 " + esc(xs) + "，Y 起点 " + esc(ys) + '">' +
+        '<div class="ws-rep-hero"><small>平铺</small><b>' + esc(cols + " 列 × " + rows + " 行") + '</b><span>共 ' + esc(total) + ' 个</span></div>' +
+        '<div class="ws-rep-grid" role="img" aria-label="平铺示意 ' + esc(cols + " 列 " + rows + " 行，共 " + total + " 个") + '" style="grid-template-columns:repeat(' + cols + ',minmax(8px,1fr))">' + cells + '</div>' + extra +
+        '<div class="ws-rep-facts"><span><small>平铺数</small><b>' + esc(total) + ' 个</b></span><span><small>X 起点</small><b>' + esc(xs) + '</b></span><span><small>Y 起点</small><b>' + esc(ys) + '</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3623,6 +3639,7 @@
           : ws.layout === "sprite-grid" ? renderSpriteGrid(raw)
           : ws.layout === "tile-grid" ? renderTileGrid(raw)
           : ws.layout === "wm-frame" ? renderWmFrame(raw)
+          : ws.layout === "tile-repeat" ? renderTileRepeat(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
