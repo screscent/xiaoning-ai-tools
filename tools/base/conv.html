@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="conv">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入数值与源/目标进制，点击「转换」得到进制转换计算结果。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="conv" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入数值与源/目标进制，下方即时给出源→目标转换流水线。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入数值与进制后点击「转换」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入数值与进制，查看转换</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/base/all.html">多进制视图</a><a class="chip" href="../../tools/base/bits.html">32 位展开</a><a class="chip" href="../../tools/base/ops.html">位运算</a><a class="chip" href="../../tools/base/cp.html">字符码点</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "conv"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "label": "数值", "default": "ff", "placeholder": "例如 ff 或 255"}, {"id": "from", "type": "number", "label": "源进制（2~36）", "default": "16", "min": 2, "max": 36, "step": 1, "placeholder": "例如 16"}, {"id": "to", "type": "number", "label": "目标进制（2~36）", "default": "10", "min": 2, "max": 36, "step": 1, "placeholder": "例如 10"}], "compose": "{value} {from} {to}", "example": "ff 16 10", "submitLabel": "转换", "hint": "输入数值与源/目标进制，点击「转换」得到进制转换计算结果。", "empty": "输入数值与进制后点击「转换」", "result": {"primaryIndex": 0}, "presets": [{"label": "十六转十", "values": {"value": "ff", "from": "16", "to": "10"}}, {"label": "十转十六", "values": {"value": "255", "from": "10", "to": "16"}}, {"label": "二转十", "values": {"value": "1111", "from": "2", "to": "10"}}, {"label": "非法值", "values": {"value": "zz", "from": "10", "to": "2"}}], "key": "conv"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "label": "数值", "default": "ff", "placeholder": "例如 ff 或 255"}, {"id": "from", "type": "number", "label": "源进制（2~36）", "default": "16", "min": 2, "max": 36, "step": 1, "placeholder": "例如 16"}, {"id": "to", "type": "number", "label": "目标进制（2~36）", "default": "10", "min": 2, "max": 36, "step": 1, "placeholder": "例如 10"}], "compose": "{value} {from} {to}", "example": "ff 16 10", "submitLabel": "转换", "hint": "输入数值与源/目标进制，下方即时给出源→目标转换流水线。", "empty": "输入数值与进制，查看转换", "result": {"view": "rv05"}, "presets": [{"label": "十六转十", "values": {"value": "ff", "from": "16", "to": "10"}}, {"label": "十转十六", "values": {"value": "255", "from": "10", "to": "16"}}, {"label": "二转十", "values": {"value": "1111", "from": "2", "to": "10"}}, {"label": "非法值", "values": {"value": "zz", "from": "10", "to": "2"}}], "workspace": {"model": "W-03", "relation": "R3", "layout": "conv-pipe", "result": "rv05", "live": true}, "key": "conv"};</script>
 <script src="../../assets/toolsets/base.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

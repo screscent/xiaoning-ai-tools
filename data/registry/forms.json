@@ -15276,10 +15276,10 @@
    "compose": "{value} {from} {to}",
    "example": "ff 16 10",
    "submitLabel": "转换",
-   "hint": "输入数值与源/目标进制，点击「转换」得到进制转换计算结果。",
-   "empty": "输入数值与进制后点击「转换」",
+   "hint": "输入数值与源/目标进制，下方即时给出源→目标转换流水线。",
+   "empty": "输入数值与进制，查看转换",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -15314,7 +15314,14 @@
       "to": "2"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "conv-pipe",
+    "result": "rv05",
+    "live": true
+   }
   },
   "cv": {
    "toolset": "num",

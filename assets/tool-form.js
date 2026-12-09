@@ -198,6 +198,22 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderConvPipe(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/^(\S+)\s*\((\d+)\)\s*=\s*(\S+)\s*\((\d+)\)$/);
+      if (!m) {
+        var ls2 = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls2[0] || raw) + "</p>" +
+          (ls2.length > 1 ? '<p class="result-details">' + esc(ls2.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      return '<div class="ws-conv" role="img" aria-label="' + esc(m[1]) + "（" + m[2] + " 进制）转换为 " + esc(m[3]) + "（" + m[4] + ' 进制）">' +
+        '<span class="ws-conv-src"><b>' + esc(m[1]) + '</b><small>源 ' + m[2] + " 进制</small></span>" +
+        '<span class="ws-conv-arrow"><i>→</i><small>' + m[2] + " → " + m[4] + "</small></span>" +
+        '<span class="ws-conv-dst"><b>' + esc(m[3]) + '</b><small>目标 ' + m[4] + " 进制</small></span>" +
+        "</div>" +
+        '<div class="ws-conv-facts"><span>源 ' + m[2] + " 进制</span><span>目标 " + m[4] + " 进制</span>" +
+        "<span>结果位数 " + m[3].length + "</span></div>";
+    }
     function renderRadixCards(raw) {
       var text = String(raw);
       var lines = text.split(/\r?\n/), map = {};
@@ -952,6 +968,7 @@
           : ws.layout === "bcd-pair" ? renderBcdPair(raw)
           : ws.layout === "batch-table" ? renderBatchTable(raw)
           : ws.layout === "radix-cards" ? renderRadixCards(raw)
+          : ws.layout === "conv-pipe" ? renderConvPipe(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
