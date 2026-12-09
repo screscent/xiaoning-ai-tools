@@ -15048,6 +15048,75 @@
     "live": true
    }
   },
+  "base::batch": {
+   "toolset": "base",
+   "fields": [
+    {
+     "id": "to",
+     "type": "number",
+     "label": "目标进制（2~36）",
+     "default": "16",
+     "min": 2,
+     "max": 36,
+     "step": 1,
+     "placeholder": "例如 16"
+    },
+    {
+     "id": "values",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "值列表（每行一个）",
+     "default": "255\n0x10\n0b1010",
+     "placeholder": "每行一个值，支持 0x/0b/0o/十进制"
+    }
+   ],
+   "compose": "{to}\n{values}",
+   "example": "16\n255\n0x10",
+   "submitLabel": "转换",
+   "hint": "输入目标进制（2~36）与每行一个值，下方即时给出逐行转换表。",
+   "empty": "输入目标进制与值列表，查看批量结果",
+   "result": {
+    "view": "rv05"
+   },
+   "presets": [
+    {
+     "label": "十六进制",
+     "values": {
+      "to": "16",
+      "values": "255\n0x10\n0b1010"
+     }
+    },
+    {
+     "label": "二进制",
+     "values": {
+      "to": "2",
+      "values": "255\n10"
+     }
+    },
+    {
+     "label": "36 进制",
+     "values": {
+      "to": "36",
+      "values": "35\n1295"
+     }
+    },
+    {
+     "label": "含非法行",
+     "values": {
+      "to": "8",
+      "values": "8\nabc\n0x1F"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "batch-table",
+    "result": "rv05",
+    "live": true
+   }
+  },
   "batch": {
    "toolset": "hash",
    "fields": [

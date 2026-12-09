@@ -198,6 +198,30 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderBatchTable(raw) {
+      var text = String(raw);
+      var hm = text.match(/^目标\s*(\d+)\s*进制（(\d+)\s*个）：/m);
+      if (!hm) {
+        var ls0 = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls0[0] || raw) + "</p>" +
+          (ls0.length > 1 ? '<p class="result-details">' + esc(ls0.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var to = hm[1], total = hm[2], rowsHtml = "", ok = 0, bad = 0;
+      var lines = text.split(/\r?\n/).slice(1).filter(function (l) { return l.trim(); });
+      for (var i = 0; i < lines.length; i++) {
+        var m = lines[i].match(/^(.*?)\s*→\s*(.*)$/);
+        if (!m) continue;
+        var out = m[2].trim(), isBad = out.indexOf("无法解析") >= 0;
+        if (isBad) bad++; else ok++;
+        rowsHtml += "<tr><td>" + esc(m[1]) + '</td><td class="ws-batch-out' + (isBad ? " is-bad" : "") + '">' + esc(out) + "</td></tr>";
+      }
+      return '<div class="ws-batch" role="img" aria-label="目标 ' + esc(to) + " 进制，" + esc(total) + ' 项结果">' +
+        '<div class="ws-batch-head"><span class="ws-batch-badge">目标 ' + esc(to) + ' 进制</span><span class="ws-batch-count">' + esc(total) + " 项</span></div>" +
+        '<table class="ws-batch-table"><thead><tr><th>输入</th><th>结果</th></tr></thead><tbody>' + rowsHtml + "</tbody></table>" +
+        "</div>" +
+        '<div class="ws-batch-facts"><span>目标 ' + esc(to) + "</span><span>输入 " + esc(total) + "</span>" +
+        "<span>成功 " + ok + "</span><span>失败 " + bad + "</span></div>";
+    }
     function renderBcdPair(raw) {
       var text = String(raw).trim();
       var dm = text.match(/^十进制\s*(\d+)\s*→\s*BCD\s*0x([0-9a-fA-F]+)/);
@@ -902,6 +926,7 @@
           : ws.layout === "extract-chip" ? renderExtractChip(raw)
           : ws.layout === "diff-rows" ? renderDiffRows(raw)
           : ws.layout === "bcd-pair" ? renderBcdPair(raw)
+          : ws.layout === "batch-table" ? renderBatchTable(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
