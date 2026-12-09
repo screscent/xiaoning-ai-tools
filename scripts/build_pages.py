@@ -227,6 +227,8 @@ IMG_WORKSPACES = {
               "hint": "选择图片后运行，约分宽高比并匹配最接近的常用比例。"},
     "bytes": {"model": "W-05", "relation": "R4", "layout": "image-bytes", "result": "rv09",
               "hint": "选择图片后运行，读取原始字节与 KB/MB 体积明细。"},
+    "name": {"model": "W-05", "relation": "R4", "layout": "image-name", "result": "rv09", "paramLabel": "前缀", "list": True,
+             "hint": "选择图片并设定文件名前缀后运行，预览 01/02/03 序号命名。"},
 }
 
 

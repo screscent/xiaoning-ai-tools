@@ -69,18 +69,26 @@
               var card = document.createElement("div");
               card.className = "img-card";
               if (cfg.workspace && typeof v === "string") {
-                var rows = v.split(/\r?\n/).filter(function (x) { return x.trim(); }).map(function (line) {
+                var lines = v.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+                var rows = lines.map(function (line) {
                   var i = line.indexOf(":");
                   return i < 0 ? null : [line.slice(0, i).trim(), line.slice(i + 1).trim()];
                 }).filter(Boolean);
-                var aria = rows.map(function (r) { return r[0] + " " + r[1]; }).join("，");
+                var note = "";
+                if (!rows.length && cfg.workspace.list) {
+                  var noteIdx = lines.findIndex(function (x) { return x.charAt(0) === "（"; });
+                  if (noteIdx >= 0) { note = lines[noteIdx]; }
+                  var files = lines.filter(function (x, idx) { return idx !== noteIdx; });
+                  rows = files.map(function (x, idx) { return ["文件 " + (idx + 1), x]; });
+                }
+                var aria = rows.map(function (r) { return r[0] + " " + r[1]; }).join("，") + (note ? "，" + note : "");
                 card.className = "img-card img-card-ws";
                 card.innerHTML = '<img class="img-preview" src="' + it.src + '" alt="' + esc(it.name) + '">' +
                   '<div class="img-meta" role="img" aria-label="' + esc(aria) + '">' +
                   rows.map(function (r) {
                     return '<div class="img-meta-row"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>';
                   }).join("") + "</div>" +
-                  '<p class="img-name">' + esc(it.name) + "</p>";
+                  '<p class="img-name">' + esc(it.name) + (note ? " · " + esc(note) : "") + "</p>";
               } else if (cfg.workspace && v && v.dataUrl) {
                 var outKB = Math.round(v.dataUrl.length * 0.75 / 1024);
                 var srcKB = Math.round(it.src.length * 0.75 / 1024);
