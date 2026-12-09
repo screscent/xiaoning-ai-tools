@@ -3039,6 +3039,29 @@
       if (facts.length) html += '<p class="ws-formula">' + esc(facts[facts.length - 1]) + "</p>";
       return html;
     }
+    function renderB64Pair(raw) {
+      var text = String(raw);
+      var om = text.match(/原始\s*([\d,]+)\s*B（([\d.]+)\s*KB）/);
+      var cm = text.match(/Base64 字符\s*([\d,]+)/);
+      var vm = text.match(/Base64 体积\s*([\d.]+)\s*KB/);
+      var em = text.match(/膨胀\s*([\d.]+)%/);
+      var zm = text.match(/原始\s*([\d,]+)\s*B｜Base64\s*([\d,]+)\s*字符｜膨胀\s*([\d.]+)%/);
+      var orig, chars, vol, exp;
+      if (om && cm && vm && em) {
+        orig = om[1] + " B（" + om[2] + " KB）"; chars = cm[1]; vol = vm[1] + " KB"; exp = em[1] + "%";
+      } else if (zm) {
+        orig = zm[1] + " B"; chars = zm[2]; vol = "0 KB"; exp = zm[3] + "%";
+      } else {
+        orig = "—"; chars = "—"; vol = "—"; exp = "—";
+      }
+      var pct = exp === "—" ? 0 : Number(exp.replace("%", ""));
+      var bw = Math.max(0, Math.min(100, Math.round(pct)));
+      return '<div class="ws-b64" role="group" aria-label="原始 ' + esc(orig) + "，Base64 字符 " + esc(chars) + "，Base64 体积 " + esc(vol) + "，膨胀 " + esc(exp) + '">' +
+        '<div class="ws-b64-hero"><small>Base64 字符</small><b>' + esc(chars) + '</b><span>原始 ' + esc(orig) + '</span></div>' +
+        '<div class="ws-b64-facts"><span><small>Base64 体积</small><b>' + esc(vol) + '</b></span><span><small>膨胀</small><b>' + esc(exp) + '</b></span></div>' +
+        '<div class="ws-b64-bar" role="img" aria-label="膨胀 ' + esc(exp) + '"><div class="ws-b64-track"><i style="width:' + bw + '%"></i></div><span>膨胀 ' + esc(exp) + '</span></div>' +
+        '</div>';
+    }
     function renderResizeScale(raw) {
       var text = String(raw);
       var om = text.match(/原图\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3329,6 +3352,7 @@
           : ws.layout === "pixel-metrics" ? renderPixelMetrics(raw)
           : ws.layout === "ratio-meter" ? renderRatioMeter(raw)
           : ws.layout === "resize-scale" ? renderResizeScale(raw)
+          : ws.layout === "b64-pair" ? renderB64Pair(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -3366,6 +3390,7 @@
         if (f.type !== "number" && f.type !== "stepper") return;
         var el = inputs[f.id];
         if (!el) return;
+        if (f.required && el.value === "" && !bad) { bad = f.label + "不能为空"; }
         if (el.value !== "" && isNaN(Number(el.value))) bad = f.label + "需要填写数字";
         if (f.min != null && el.value !== "" && Number(el.value) < f.min) bad = f.label + "不能小于 " + f.min;
         if (f.max != null && el.value !== "" && Number(el.value) > f.max) bad = f.label + "不能大于 " + f.max;

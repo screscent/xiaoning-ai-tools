@@ -33356,6 +33356,65 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "b64size": {
+   "toolset": "image",
+   "fields": [
+    {
+     "id": "bytes",
+     "type": "number",
+     "label": "原始字节（B）",
+     "default": "204800",
+     "min": 0,
+     "max": 1000000000,
+     "placeholder": "0–1000000000",
+     "required": true
+    }
+   ],
+   "compose": "{bytes}",
+   "composeMode": "raw",
+   "example": "204800",
+   "submitLabel": "计算",
+   "hint": "输入原始字节数，换算 Base64 字符数、体积与膨胀率；样本 204,800 B → 273,068 字符 / 266.7 KB。",
+   "empty": "输入原始字节，查看 Base64 体积",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^Base64 字符",
+    "errorMatch": "^格式："
+   },
+   "presets": [
+    {
+     "label": "100KB",
+     "values": {
+      "bytes": "102400"
+     }
+    },
+    {
+     "label": "200KB",
+     "values": {
+      "bytes": "204800"
+     }
+    },
+    {
+     "label": "1MB",
+     "values": {
+      "bytes": "1048576"
+     }
+    },
+    {
+     "label": "0",
+     "values": {
+      "bytes": "0"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "b64-pair",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }
