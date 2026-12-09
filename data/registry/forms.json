@@ -33201,6 +33201,77 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "imgratio": {
+   "toolset": "image",
+   "fields": [
+    {
+     "id": "w",
+     "type": "number",
+     "label": "宽度（px）",
+     "default": "1920",
+     "min": 1,
+     "max": 20000,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "h",
+     "type": "number",
+     "label": "高度（px）",
+     "default": "1080",
+     "min": 1,
+     "max": 20000,
+     "placeholder": "1–20000"
+    }
+   ],
+   "compose": "{w},{h}",
+   "composeMode": "raw",
+   "example": "1920,1080",
+   "submitLabel": "计算",
+   "hint": "输入宽高，即时查看最简比、宽高比与近似常用比例；样本 1920×1080 → 16:9 / 1.778。",
+   "empty": "输入宽高，查看画面比例",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^最简比",
+    "errorMatch": "^格式："
+   },
+   "presets": [
+    {
+     "label": "16:9",
+     "values": {
+      "w": "1920",
+      "h": "1080"
+     }
+    },
+    {
+     "label": "4:3",
+     "values": {
+      "w": "1440",
+      "h": "1080"
+     }
+    },
+    {
+     "label": "方图",
+     "values": {
+      "w": "1080",
+      "h": "1080"
+     }
+    },
+    {
+     "label": "竖图",
+     "values": {
+      "w": "1080",
+      "h": "1440"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "ratio-meter",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

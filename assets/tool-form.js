@@ -3039,6 +3039,27 @@
       if (facts.length) html += '<p class="ws-formula">' + esc(facts[facts.length - 1]) + "</p>";
       return html;
     }
+    function renderRatioMeter(raw) {
+      var text = String(raw);
+      var om = text.match(/原始\s*(\d+)\s*:\s*(\d+)/);
+      var sm = text.match(/最简比\s*(\S+)/);
+      var rm = text.match(/宽高比\s*([\d.]+)/);
+      var nm = text.match(/近似\s*(\S+)/);
+      var w = om ? Number(om[1]) : 0, h = om ? Number(om[2]) : 0;
+      var max = Math.max(w, h);
+      var wp = max > 0 ? Math.max(1, Math.round(w / max * 100)) : 100;
+      var hp = max > 0 ? Math.max(1, Math.round(h / max * 100)) : 100;
+      var simple = sm ? sm[1] : "—", ratio = rm ? rm[1] : "—", near = nm ? nm[1] : "—";
+      var orig = w + ":" + h;
+      return '<div class="ws-ratio2" role="group" aria-label="最简比 ' + esc(simple) + "，宽高比 " + esc(ratio) + "，近似 " + esc(near) + "，宽度 " + esc(w) + "，高度 " + esc(h) + '">' +
+        '<div class="ws-ratio2-hero"><small>最简比</small><b>' + esc(simple) + '</b><span>原始 ' + esc(orig) + '</span></div>' +
+        '<div class="ws-ratio2-bars" role="img" aria-label="宽度 ' + esc(w) + "，高度 " + esc(h) + '">' +
+        '<div class="ws-ratio2-row"><span>宽</span><div class="ws-ratio2-track"><i class="is-w" style="width:' + wp + '%"></i></div><b>' + esc(w) + '</b></div>' +
+        '<div class="ws-ratio2-row"><span>高</span><div class="ws-ratio2-track"><i class="is-h" style="width:' + hp + '%"></i></div><b>' + esc(h) + '</b></div>' +
+        '</div>' +
+        '<div class="ws-ratio2-facts"><span><small>宽高比</small><b>' + esc(ratio) + '</b></span><span><small>近似</small><b>' + esc(near) + '</b></span></div>' +
+        '</div>';
+    }
     function renderPixelMetrics(raw) {
       var text = String(raw);
       var sm = text.match(/尺寸\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3288,6 +3309,7 @@
           : ws.layout === "sodium-cap" ? renderSodiumCap(raw)
           : ws.layout === "fit-canvas" ? renderFitCanvas(raw)
           : ws.layout === "pixel-metrics" ? renderPixelMetrics(raw)
+          : ws.layout === "ratio-meter" ? renderRatioMeter(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
