@@ -30684,7 +30684,6 @@
   "color::colortemp": {
    "toolset": "color",
    "composeMode": "raw",
-   "viz": "swatches",
    "fields": [
     {
      "id": "format",
@@ -30719,8 +30718,8 @@
    "compose": "{format}\n{k}",
    "example": "detail\n5600",
    "submitLabel": "生成",
-   "hint": "选场景预设或调 K，得到近似色、RGB 与场景说明。",
-   "empty": "选择色温，点击「生成」",
+   "hint": "选场景预设或调 K，常驻色块与「K · 场景」即时更新，附 HEX/RGB。",
+   "empty": "选择色温，点击「生成」查看颜色",
    "presets": [
     {
      "label": "烛光 1900",
@@ -30750,7 +30749,17 @@
       "k": "6500"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-10",
+    "relation": "R4",
+    "layout": "kelvin-hero",
+    "result": "rv05",
+    "live": true
+   },
+   "result": {
+    "view": "rv05"
+   }
   },
   "color::hsl2rgb": {
    "toolset": "color",

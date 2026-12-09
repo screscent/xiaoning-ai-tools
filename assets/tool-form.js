@@ -139,6 +139,21 @@
         '<p class="ws-slider-hex">' + esc(hex) + "</p>" +
         '<p class="ws-slider-formula">' + [hsl, rgb].filter(Boolean).map(esc).join(" ｜ ") + "</p>";
     }
+    function renderKelvin(raw) {
+      var text = String(raw);
+      var km = text.match(/(\d+)K\s*近似色\s*(#[0-9a-fA-F]{3,8})/);
+      if (!km) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var k = km[1], hex = km[2];
+      var scene = (text.match(/场景\s*(\S+)/) || [])[1] || "";
+      var rgb = (text.match(/RGB\s*([\d,\s]+)/) || [])[1] || "";
+      return '<div class="ws-kelvin-chip" style="background:' + esc(hex) + '" aria-label="' + esc(k) + "K " + esc(scene) + '"></div>' +
+        '<p class="ws-kelvin-title">' + esc(k) + "K" + (scene ? " · " + esc(scene) : "") + "</p>" +
+        '<p class="ws-kelvin-meta">' + esc(hex) + (rgb ? " ｜ RGB " + esc(rgb.trim()) : "") + "</p>";
+    }
     function renderShortPair(raw) {
       var text = String(raw);
       var orig = (text.match(/原输入\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
@@ -510,6 +525,7 @@
           : ws.layout === "gray-pair" ? renderGrayPair(raw)
           : ws.layout === "slider-hex" ? renderSliderHex(raw)
           : ws.layout === "short-pair" ? renderShortPair(raw)
+          : ws.layout === "kelvin-hero" ? renderKelvin(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="color::colortemp">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选场景预设或调 K，得到近似色、RGB 与场景说明。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="color::colortemp" data-workspace="W-10" data-relation="R4">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选场景预设或调 K，常驻色块与「K · 场景」即时更新，附 HEX/RGB。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">选择色温，点击「生成」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">选择色温，点击「生成」查看颜色</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/color/hex2rgb.html">HEX 转 RGB</a><a class="chip" href="../../tools/color/rgb2hex.html">RGB 转 HEX</a><a class="chip" href="../../tools/color/hex2hsl.html">HEX 转 HSL</a><a class="chip" href="../../tools/color/hsl2hex.html">HSL 转 HEX</a></div></section>
 <details class="advanced-input">
@@ -43,7 +40,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "colortemp"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "viz": "swatches", "fields": [{"id": "format", "type": "segment", "label": "输出档位", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "hex", "label": "HEX"}, {"value": "css", "label": "CSS"}]}, {"id": "k", "type": "stepper", "label": "色温 K", "default": "5600", "min": 1000, "max": 15000, "step": 100}], "compose": "{format}\n{k}", "example": "detail\n5600", "submitLabel": "生成", "hint": "选场景预设或调 K，得到近似色、RGB 与场景说明。", "empty": "选择色温，点击「生成」", "presets": [{"label": "烛光 1900", "values": {"format": "detail", "k": "1900"}}, {"label": "白炽 2700", "values": {"format": "detail", "k": "2700"}}, {"label": "日光 5600", "values": {"format": "detail", "k": "5600"}}, {"label": "冷白 6500", "values": {"format": "detail", "k": "6500"}}], "key": "colortemp"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出档位", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "hex", "label": "HEX"}, {"value": "css", "label": "CSS"}]}, {"id": "k", "type": "stepper", "label": "色温 K", "default": "5600", "min": 1000, "max": 15000, "step": 100}], "compose": "{format}\n{k}", "example": "detail\n5600", "submitLabel": "生成", "hint": "选场景预设或调 K，常驻色块与「K · 场景」即时更新，附 HEX/RGB。", "empty": "选择色温，点击「生成」查看颜色", "presets": [{"label": "烛光 1900", "values": {"format": "detail", "k": "1900"}}, {"label": "白炽 2700", "values": {"format": "detail", "k": "2700"}}, {"label": "日光 5600", "values": {"format": "detail", "k": "5600"}}, {"label": "冷白 6500", "values": {"format": "detail", "k": "6500"}}], "workspace": {"model": "W-10", "relation": "R4", "layout": "kelvin-hero", "result": "rv05", "live": true}, "result": {"view": "rv05"}, "key": "colortemp"};</script>
 <script src="../../assets/toolsets/color.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
