@@ -1297,10 +1297,10 @@
    "compose": "{age}",
    "example": "30",
    "submitLabel": "计算",
-   "hint": "填写年龄，一次给出年龄段、建议睡眠时长、作息与小睡建议。",
-   "empty": "填写年龄后点击「计算」查看建议睡眠",
+   "hint": "填写年龄，下方即时给出年龄段、建议睡眠时长与作息/小睡建议。",
+   "empty": "填写年龄，查看建议睡眠时长",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
@@ -1327,7 +1327,15 @@
       "age": "70"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "sleep-need-rail",
+    "result": "rv05",
+    "live": true
+   }
   },
   "sitting": {
    "toolset": "health",

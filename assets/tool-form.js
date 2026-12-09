@@ -1568,6 +1568,32 @@
         '<p class="ws-debt-advice">' + esc(m5 ? m5[1] : "建议：保持规律作息") + "</p>" +
         '<p class="ws-debt-note">' + esc(tip ? tip[1] : "按 8 小时目标估算，个体需求有差异") + "</p></div>";
     }
+    function renderSleepNeedRail(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^年龄 ([\d.]+) 岁（(.+)）$/m);
+      var m2 = text.match(/^建议睡眠 (.+) 小时$/m);
+      var m3 = text.match(/^作息建议：(.+)$/m);
+      var m4 = text.match(/^小睡：(.+)$/m);
+      var tip = text.match(/^提示：(.+)$/m);
+      if (!m1 || !m2) {
+        var lsSn = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsSn[0] || raw) + "</p>" +
+          (lsSn.length > 1 ? '<p class="result-details">' + esc(lsSn.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var age = m1[1], group = m1[2], range = m2[1];
+      var groups = [["学龄前 <6", "10~13"], ["学龄 6~13", "9~11"], ["青少年 14~17", "8~10"], ["成人 18~64", "7~9"], ["老年 ≥65", "7~8"]];
+      var chips = groups.map(function (g) {
+        var active = group === g[0];
+        return '<span class="ws-sneed-chip' + (active ? " is-active" : "") + '"><small>' + esc(g[0]) + '</small><b>' + esc(g[1]) + "</b></span>";
+      }).join("");
+      var label = "年龄 " + age + " 岁，" + group + "，建议睡眠 " + range + " 小时";
+      return '<div class="ws-sneed" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-sneed-head"><span>睡眠 · 年龄建议</span><em>' + esc(group) + "</em></div>" +
+        '<p class="ws-sneed-hero"><b>' + esc(range) + '</b><span>小时 / 天</span><small>年龄 ' + esc(age) + " 岁 · " + esc(group) + "</small></p>" +
+        '<div class="ws-sneed-rail" aria-hidden="true">' + chips + "</div>" +
+        '<div class="ws-sneed-advice"><p><small>作息</small>' + esc(m3 ? m3[1] : "固定起床时间，周末波动 ≤1 小时") + '</p><p><small>小睡</small>' + esc(m4 ? m4[1] : "午间 20~30 分钟，避免傍晚后小睡") + "</p></div>" +
+        '<p class="ws-sneed-note">' + esc(tip ? tip[1] : "长期失眠或白天嗜睡请就医") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -3182,6 +3208,7 @@
           : ws.layout === "pregain-band" ? renderPregainBand(raw)
           : ws.layout === "protein-daily" ? renderProteinDaily(raw)
           : ws.layout === "sitting-break" ? renderSittingBreak(raw)
+          : ws.layout === "sleep-need-rail" ? renderSleepNeedRail(raw)
           : ws.layout === "sleep-debt-bars" ? renderSleepDebtBars(raw)
           : ws.layout === "whtr-band" ? renderWhtrBand(raw)
           : ws.layout === "water-timeline" ? renderWaterTimeline(raw)

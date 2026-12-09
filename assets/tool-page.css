@@ -1721,3 +1721,23 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-debt-advice{margin:0;font-size:12px;line-height:1.55;color:var(--ink-700)}
 .ws-debt-note{margin:0;font-size:12px;line-height:1.55;color:var(--ink-400)}
 @media (max-width:640px){.ws-debt-hero b{font-size:28px}.ws-debt-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ws-sneed{display:grid;gap:10px;min-width:0}
+.ws-sneed-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ws-sneed-head>span{font:13px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-500);letter-spacing:.03em}
+.ws-sneed-head em{font-style:normal;font-size:12px;line-height:1.4;padding:3px 8px;border-radius:999px;border:1px solid var(--line-teal);background:var(--teal-050);color:var(--teal-700)}
+.ws-sneed-hero{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:0}
+.ws-sneed-hero b{font:32px/1.05 ui-monospace,Menlo,Consolas,monospace;color:var(--blue-700)}
+.ws-sneed-hero span{font-size:13px;color:var(--ink-500)}
+.ws-sneed-hero small{flex-basis:100%;font-size:13px;color:var(--ink-400)}
+.ws-sneed-rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.ws-sneed-chip{display:grid;gap:2px;text-align:center;padding:7px 4px;border:1px solid var(--line-blue);border-radius:10px;background:var(--blue-050);min-width:0}
+.ws-sneed-chip small{font-size:12px;line-height:1.35;color:var(--ink-500)}
+.ws-sneed-chip b{font:13px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-700)}
+.ws-sneed-chip.is-active{border-color:var(--line-teal-strong);background:var(--teal-050)}
+.ws-sneed-chip.is-active small{color:var(--teal-700)}
+.ws-sneed-chip.is-active b{color:var(--ink-900)}
+.ws-sneed-advice{display:grid;gap:6px}
+.ws-sneed-advice p{margin:0;font-size:12px;line-height:1.55;color:var(--ink-700)}
+.ws-sneed-advice small{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:999px;background:var(--blue-050);border:1px solid var(--line-blue);font-size:12px;color:var(--ink-500)}
+.ws-sneed-note{margin:0;font-size:12px;line-height:1.55;color:var(--ink-400)}
+@media (max-width:640px){.ws-sneed-hero b{font-size:28px}.ws-sneed-rail{grid-template-columns:repeat(2,minmax(0,1fr))}}
