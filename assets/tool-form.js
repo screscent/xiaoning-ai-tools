@@ -139,6 +139,29 @@
         '<p class="ws-slider-hex">' + esc(hex) + "</p>" +
         '<p class="ws-slider-formula">' + [hsl, rgb].filter(Boolean).map(esc).join(" ｜ ") + "</p>";
     }
+    function renderHslGauge(raw) {
+      var text = String(raw);
+      var hex = (text.match(/颜色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      var hm = text.match(/色相\s*(\d+)°/);
+      var sm = text.match(/饱和度\s*(\d+)%/);
+      var lm = text.match(/亮度\s*(\d+)%/);
+      if (!hex || !hm || !sm || !lm) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var rows = [
+        { name: "色相", val: hm[1] + "°", pct: Number(hm[1]) / 359 * 100, bg: "linear-gradient(90deg,rgb(255,59,48),rgb(255,204,0),rgb(52,199,89),rgb(0,122,255),rgb(175,82,222),rgb(255,59,48))" },
+        { name: "饱和度", val: sm[1] + "%", pct: Number(sm[1]), bg: esc(hex) },
+        { name: "亮度", val: lm[1] + "%", pct: Number(lm[1]), bg: esc(hex) }
+      ];
+      return '<div class="ws-gauge-chip" style="background:' + esc(hex) + '" aria-label="颜色 ' + esc(hex) + '"></div>' +
+        rows.map(function (r) {
+          return '<div class="ws-gauge-row"><span class="ws-gauge-name">' + r.name + "</span>" +
+            '<span class="ws-gauge-track"><span class="ws-gauge-fill" style="width:' + r.pct.toFixed(1) + "%;background:" + r.bg + '"></span></span>' +
+            '<span class="ws-gauge-val">' + esc(r.val) + "</span></div>";
+        }).join("");
+    }
     function renderVarBand(raw) {
       var text = String(raw), cells = [], m;
       var re = /--color-(\d+):\s*(#[0-9a-fA-F]{3,8})/g;
@@ -546,6 +569,7 @@
           : ws.layout === "short-pair" ? renderShortPair(raw)
           : ws.layout === "kelvin-hero" ? renderKelvin(raw)
           : ws.layout === "var-band" ? renderVarBand(raw)
+          : ws.layout === "hsl-gauge" ? renderHslGauge(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

@@ -401,3 +401,11 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
   .ws-vars{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ws-vars-chip{height:52px}
 }
+/* v8 工作区：W-05 三分量刻度（R3：色块 + H/S/L 三行） */
+.ws-gauge-chip{height:96px;border-radius:12px;border:1px solid rgba(0,0,0,.12);margin:0 0 12px}
+.ws-gauge-row{display:grid;grid-template-columns:64px minmax(0,1fr) 56px;gap:10px;align-items:center;min-height:24px;margin:0 0 6px}
+.ws-gauge-name{font-size:13px;color:var(--ink-700);font-weight:600}
+.ws-gauge-track{display:block;height:8px;border-radius:999px;background:var(--line-200);overflow:hidden}
+.ws-gauge-fill{display:block;height:100%;border-radius:999px;transition:width .15s ease-out}
+.ws-gauge-val{font-size:13px;color:var(--ink-900);font-variant-numeric:tabular-nums;text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace}
+@media (max-width:640px){.ws-gauge-chip{height:80px}}

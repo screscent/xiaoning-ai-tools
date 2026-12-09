@@ -29323,8 +29323,8 @@
    "compose": "{format}\n{value}",
    "example": "css\n#FF0000",
    "submitLabel": "转换",
-   "hint": "输入 HEX 转 HSL；详情一次给 hsl 与三分量解释。",
-   "empty": "输入 HEX 色值，再点击「转换」",
+   "hint": "输入 HEX，色块与 H/S/L 三行刻度即时联动，分量一目了然。",
+   "empty": "输入 HEX，点击「生成」查看 HSL",
    "presets": [
     {
      "label": "品牌蓝",
@@ -29355,7 +29355,17 @@
      }
     }
    ],
-   "viz": "swatches"
+   "workspace": {
+    "model": "W-05",
+    "relation": "R3",
+    "layout": "hsl-gauge",
+    "result": "rv05",
+    "live": true,
+    "liveWhen": "^#?[0-9a-fA-F]{3,6}$"
+   },
+   "result": {
+    "view": "rv05"
+   }
   },
   "color::hsl2hex": {
    "toolset": "color",
