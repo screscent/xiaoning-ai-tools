@@ -199,6 +199,30 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderArcRegister(raw) {
+      var text = String(raw);
+      var m = text.match(/^CRC-16\/ARC\s*([0-9A-Fa-f]{4})\s*\n十进制\s*(\d+)/);
+      if (!m) {
+        var lsArc = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsArc[0] || raw) + "</p>" +
+          (lsArc.length > 1 ? '<p class="result-details">' + esc(lsArc.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var hex = m[1].toUpperCase(), decimal = m[2];
+      var inputEl = document.getElementById("ff_value");
+      var inputText = inputEl ? String(inputEl.value) : "";
+      var bytes = Array.from(new TextEncoder().encode(inputText)).length;
+      var standard = inputText === "123456789";
+      var label = "CRC-16/ARC " + hex + "，十进制 " + decimal + "，输入 " + bytes +
+        " 字节，init 0000，反射多项式 A001；与 MODBUS 的初值不同";
+      return '<div class="ws-arc" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-arc-head"><span>CRC-16/ARC</span>' + (standard ? "<em>标准样本 check</em>" : "<em>UTF-8 原文</em>") + "</div>" +
+        '<p class="ws-arc-main"><code>' + hex + "</code><span>十进制 <b>" + esc(decimal) + "</b></span></p>" +
+        '<div class="ws-arc-facts"><span><small>UTF-8 字节</small><b>' + bytes + "</b></span>" +
+        '<span><small>初值 init</small><b>0x0000</b></span>' +
+        '<span><small>反射多项式</small><b>0xA001</b></span>' +
+        '<span><small>输入反射</small><b>refin/refout</b></span></div>' +
+        '<p class="ws-arc-note">与 CRC16/MODBUS 使用相同多项式，但 ARC 初值为 0000、MODBUS 为 FFFF，所以同一文本结果不同；空格与换行按原文计入。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -1754,6 +1778,7 @@
           : ws.layout === "adler-split" ? renderAdlerSplit(raw)
           : ws.layout === "hash-all-ledger" ? renderHashAllLedger(raw)
           : ws.layout === "crc16-frame" ? renderCrc16Frame(raw)
+          : ws.layout === "arc-register" ? renderArcRegister(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
