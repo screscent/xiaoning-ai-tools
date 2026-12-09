@@ -1165,6 +1165,35 @@
         (adv ? '<p class="ws-hrr-advice">日常有氧取 60–80% 区间：<b>' + esc(adv[1]) + "~" + esc(adv[2]) + " bpm</b></p>" : "") +
         '<p class="ws-hrr-note">' + esc(tip ? tip[1] : "Karvonen 公式，服用影响心率药物者请遵医嘱") + "</p></div>";
     }
+    function renderHrzoneLadder(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^(\d+) 岁 ｜ 最大心率 (\d+) bpm（220−年龄）$/m);
+      var tip = text.match(/^提示：(.+)$/m);
+      var zones = [], re = /^(热身|燃脂|有氧|无氧|极限) (\d+)–(\d+) bpm（(\d+)~(\d+)%）$/gm, z;
+      while ((z = re.exec(text))) zones.push({ name: z[1], lo: z[2], hi: z[3], a: z[4], b: z[5] });
+      if (!m1 || zones.length !== 5) {
+        var lsHz = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsHz[0] || raw) + "</p>" +
+          (lsHz.length > 1 ? '<p class="result-details">' + esc(lsHz.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var age = m1[1], max = m1[2];
+      var rows = zones.map(function (x, i) {
+        var on = x.name === "燃脂";
+        return '<div class="ws-hrz-row' + (on ? " is-active" : "") + '"><span class="n">' + esc(x.name) + "</span>" +
+          '<span class="p">' + esc(x.a) + "~" + esc(x.b) + '%</span>' +
+          '<em>' + esc(x.lo) + "–" + esc(x.hi) + " bpm</em></div>";
+      }).join("");
+      var label = age + " 岁，最大心率 " + max + " bpm，五档区间 " + zones.map(function (x) { return x.name + " " + x.lo + "–" + x.hi; }).join("，");
+      return '<div class="ws-hrz" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-hrz-head"><span>最大心率 · 五档区间</span><em>220−年龄</em></div>' +
+        '<p class="ws-hrz-hero"><b>' + esc(max) + '</b><span>bpm 最大心率</span><small>' + esc(age) + " 岁 · 按最大心率百分比划分</small></p>" +
+        '<div class="ws-hrz-facts"><span><small>年龄</small><b>' + esc(age) + ' 岁</b></span>' +
+        '<span><small>最大心率</small><b>' + esc(max) + ' bpm</b></span>' +
+        '<span><small>公式</small><b>220−年龄</b></span>' +
+        '<span><small>档位</small><b>5 档</b></span></div>' +
+        '<div class="ws-hrz-rows">' + rows + "</div>" +
+        '<p class="ws-hrz-note">' + esc(tip ? tip[1] : "新手先练燃脂区；长期训练者可改用 208−0.7×年龄") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2771,6 +2800,7 @@
           : ws.layout === "bodyfat-gauge" ? renderBodyfatGauge(raw)
           : ws.layout === "glucose-dial" ? renderGlucoseDial(raw)
           : ws.layout === "hrr-zones" ? renderHrrZones(raw)
+          : ws.layout === "hrzone-ladder" ? renderHrzoneLadder(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

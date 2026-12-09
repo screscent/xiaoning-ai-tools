@@ -1888,10 +1888,10 @@
    "compose": "{age}",
    "example": "30",
    "submitLabel": "计算",
-   "hint": "填写年龄，一次给出最大心率与热身/燃脂/有氧/无氧/极限五区间 bpm。",
-   "empty": "填写年龄后点击「计算」",
+   "hint": "填写年龄，下方即时给出最大心率与热身/燃脂/有氧/无氧/极限五区间 bpm。",
+   "empty": "填写年龄，查看最大心率与五档区间",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -1918,7 +1918,15 @@
       "age": "50"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "hrzone-ladder",
+    "result": "rv05",
+    "live": true
+   }
   },
   "bp": {
    "toolset": "health",
