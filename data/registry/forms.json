@@ -2628,10 +2628,10 @@
    "compose": "{act},{kg},{min}",
    "example": "跑步,70,30",
    "submitLabel": "计算",
-   "hint": "选择项目并填写体重与时长，一次给出 MET 消耗、双主食等价、强度分级与提示。",
-   "empty": "选择项目并填写体重与时长后点击「计算」",
+   "hint": "选择项目并填写体重与时长，下方即时给出 MET 消耗、米饭/香蕉等价与强度分级。",
+   "empty": "选择项目并填写体重与时长，查看热量消耗",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
@@ -2666,7 +2666,15 @@
       "min": "60"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "burn-meter",
+    "result": "rv05",
+    "live": true
+   }
   },
   "food": {
    "toolset": "life",

@@ -1043,6 +1043,33 @@
         (chips ? '<div class="ws-bpa-chips">' + chips + "</div>" : "") +
         '<p class="ws-bpa-note">' + esc(m6 ? m6[1] : "单次测量误差大，建议取 7 天早晚平均") + "</p></div>";
     }
+    function renderBurnMeter(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^(.+?) · ([\d.]+) kg × ([\d.]+) 分钟（MET ([\d.]+)）$/m);
+      var m2 = text.match(/^消耗约 (\d+) kcal$/m);
+      var m3 = text.match(/^≈ 米饭 ([\d.]+) 碗 ｜ ≈ 香蕉 ([\d.]+) 根$/m);
+      var m4 = text.match(/^强度参考：MET ([\d.]+) 属(.+)$/m);
+      var m5 = text.match(/^提示：(.+)$/m);
+      if (!m1 || !m2 || !m4) {
+        var lsBurn = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsBurn[0] || raw) + "</p>" +
+          (lsBurn.length > 1 ? '<p class="result-details">' + esc(lsBurn.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var act = m1[1], kg = m1[2], min = m1[3], met = m1[4], kcal = m2[1], level = m4[2];
+      var rice = m3 ? m3[1] : "", banana = m3 ? m3[2] : "";
+      var cl = level === "低强度" ? "low" : level === "中等强度" ? "mid" : "high";
+      var label = act + "，" + kg + " kg，" + min + " 分钟，MET " + met + "，消耗约 " + kcal + " kcal，强度 " + level;
+      return '<div class="ws-burn" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-burn-head"><span>运动热量 · MET 估算</span><em class="is-' + cl + '">' + esc(level) + "</em></div>" +
+        '<p class="ws-burn-hero"><b>' + esc(kcal) + '</b><span>kcal</span><small>' + esc(act) + " · MET " + esc(met) + "</small></p>" +
+        '<div class="ws-burn-facts"><span><small>项目</small><b>' + esc(act) + "</b></span>" +
+        '<span><small>体重</small><b>' + esc(kg) + ' kg</b></span>' +
+        '<span><small>时长</small><b>' + esc(min) + ' 分钟</b></span>' +
+        '<span><small>MET</small><b>' + esc(met) + "</b></span></div>" +
+        '<div class="ws-burn-eq"><span><small>≈ 米饭</small><b>' + esc(rice) + ' 碗</b></span>' +
+        '<span><small>≈ 香蕉</small><b>' + esc(banana) + " 根</b></span></div>" +
+        '<p class="ws-burn-note">' + esc(m5 ? m5[1] : "MET 估算，实际因强度与体型而异") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2645,6 +2672,7 @@
           : ws.layout === "bmr-burn-card" ? renderBmrCard(raw)
           : ws.layout === "bp-band" ? renderBpBand(raw)
           : ws.layout === "bpavg-summary" ? renderBpavgSummary(raw)
+          : ws.layout === "burn-meter" ? renderBurnMeter(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
