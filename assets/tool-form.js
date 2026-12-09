@@ -109,6 +109,7 @@
       if (raw && !raw.dataset.userEdited) raw.value = v;
     }
     function liveComplete() {
+      if (ws.liveSubmitIncomplete) return true;
       var ok = true;
       cfg.fields.forEach(function (f) {
         if (f.type !== "text" || f.multiline) return;
@@ -197,6 +198,39 @@
         '<div class="ws-mirror-facts"><span>原值 ' + esc(om[1]) + "</span><span>反转 " + esc(rm[1]) + "</span>" +
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
+    }
+    function renderXorKeycycle(raw) {
+      var text = String(raw);
+      var hm = text.match(/^HEX\s*([0-9a-fA-F ]*)$/m);
+      if (!hm) {
+        var lsXor = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsXor[0] || raw) + "</p>" +
+          (lsXor.length > 1 ? '<p class="result-details">' + esc(lsXor.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var hexText = hm[1].trim();
+      var bytes = hexText ? hexText.split(/\s+/) : [];
+      var bm = text.match(/^Base64\s*(.*)$/m);
+      var keyEl = document.getElementById("ff_key");
+      var keyText = keyEl ? String(keyEl.value) : "";
+      var keyBytes = keyText ? Array.from(new TextEncoder().encode(keyText)) : [];
+      var validBytes = bytes.every(function (b) { return /^[0-9a-fA-F]{2}$/.test(b); });
+      if (!validBytes || (bytes.length && !keyBytes.length)) {
+        return '<pre class="result-code"><code>' + esc(text) + "</code></pre>";
+      }
+      var limit = 256;
+      var cards = bytes.slice(0, limit).map(function (b, i) {
+        var ki = i % keyBytes.length;
+        var kh = keyBytes[ki].toString(16).padStart(2, "0");
+        return '<span class="ws-xor-byte"><b>' + b.toLowerCase() + "</b><small>密钥 " + kh + "·" + ki + "</small></span>";
+      }).join("");
+      var base64 = bm ? bm[1].trim() : "";
+      return '<div class="ws-xor" role="img" aria-label="XOR 结果 ' + bytes.length + ' 字节，密钥 ' + keyBytes.length + ' 字节循环">' +
+        '<div class="ws-xor-track">' + cards + (bytes.length ? "" : '<span class="ws-xor-emptybytes">0 字节（空文本）</span>') + "</div>" +
+        '<p class="ws-xor-facts"><span>' + bytes.length + " 字节</span><span>密钥 " + keyBytes.length + " 字节循环</span>" +
+        (bytes.length > limit ? '<span>仅显示前 ' + limit + " 张字节卡，完整 HEX 可复制</span>" : "") + "</p>" +
+        '<div class="ws-xor-encoding"><span><small>HEX</small><code>' + esc(hexText || "（空）") + "</code></span>" +
+        '<span><small>Base64</small><code>' + esc(base64 || (bytes.length > 4096 ? "超过 4096 字节，不生成 Base64" : "（空）")) + "</code></span></div>" +
+        '<p class="ws-xor-note">XOR 仅用于简单编码/混淆，不提供现代加密安全性。</p></div>';
     }
     function renderTwosWall(raw) {
       var text = String(raw);
@@ -1432,6 +1466,7 @@
           : ws.layout === "parity-checkbits" ? renderParityCheckbits(raw)
           : ws.layout === "signext-fill" ? renderSignextFill(raw)
           : ws.layout === "twos-complement-wall" ? renderTwosWall(raw)
+          : ws.layout === "xor-keycycle" ? renderXorKeycycle(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

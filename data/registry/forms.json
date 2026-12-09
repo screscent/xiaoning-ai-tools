@@ -14474,10 +14474,10 @@
    "compose": "{key}|{text}",
    "example": "k|hello",
    "submitLabel": "计算",
-   "hint": "输入密钥与文本，点击「计算」查看文本 XOR 的 HEX 与 Base64 密文。",
-   "empty": "输入密钥与文本后点击「计算」",
+   "hint": "输入密钥与文本，下方即时按 UTF-8 字节展示循环密钥 XOR、HEX 与 Base64；XOR 仅作简单混淆，不是现代加密。",
+   "empty": "输入密钥与文本，查看 XOR 字节与编码",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -14508,7 +14508,15 @@
       "text": "A"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "xor-keycycle",
+    "result": "rv05",
+    "live": true,
+    "liveSubmitIncomplete": true
+   }
   },
   "zigzag": {
    "toolset": "base",
