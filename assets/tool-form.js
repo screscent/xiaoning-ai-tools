@@ -1292,6 +1292,35 @@
         '<p class="ws-orm-diff">两公式差 <b>' + esc(diff) + "%</b>（" + esc(trust) + "）</p>" +
         '<p class="ws-orm-note">' + esc(tip ? tip[1] : "公式对 1~10 次较准，>12 次误差增大") + "</p></div>";
     }
+    function renderPacePredict(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^距离 ([\d.]+) km ｜ 用时 (.+)$/m);
+      var m2 = text.match(/^配速 ([\d:]+) \/km ｜ 时速 ([\d.]+) km\/h$/m);
+      var m3 = text.match(/^预测：5K (.+?) ｜ 10K (.+?) ｜ 半马 (.+?) ｜ 全马 (.+)$/m);
+      var tip = text.match(/^提示：(.+)$/m);
+      if (!m1 || !m2 || !m3) {
+        var lsPace = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsPace[0] || raw) + "</p>" +
+          (lsPace.length > 1 ? '<p class="result-details">' + esc(lsPace.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var dist = m1[1], dur = m1[2], pace = m2[1], speed = m2[2];
+      var preds = [
+        { name: "5K", t: m3[1] }, { name: "10K", t: m3[2] },
+        { name: "半马", t: m3[3] }, { name: "全马", t: m3[4] }
+      ].map(function (p) {
+        return '<span class="ws-pace-chip"><small>' + p.name + '</small><b>' + esc(p.t) + "</b></span>";
+      }).join("");
+      var label = "距离 " + dist + " km，用时 " + dur + "，配速 " + pace + " /km，时速 " + speed + " km/h，5K " + m3[1] + "，10K " + m3[2] + "，半马 " + m3[3] + "，全马 " + m3[4];
+      return '<div class="ws-pace" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-pace-head"><span>配速 · 距离与用时</span><em>等配速预测</em></div>' +
+        '<p class="ws-pace-hero"><b>' + esc(pace) + '</b><span>/km 配速</span><small>距离 ' + esc(dist) + " km · 用时 " + esc(dur) + " · 时速 " + esc(speed) + " km/h</small></p>" +
+        '<div class="ws-pace-facts"><span><small>距离</small><b>' + esc(dist) + ' km</b></span>' +
+        '<span><small>用时</small><b>' + esc(dur) + '</b></span>' +
+        '<span><small>配速</small><b>' + esc(pace) + ' /km</b></span>' +
+        '<span><small>时速</small><b>' + esc(speed) + ' km/h</b></span></div>' +
+        '<div class="ws-pace-preds">' + preds + "</div>" +
+        '<p class="ws-pace-note">' + esc(tip ? tip[1] : "按等配速估算，实际受坡度/天气/补给影响") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2902,6 +2931,7 @@
           : ws.layout === "ideal-weight-band" ? renderIdealBand(raw)
           : ws.layout === "macro-stack" ? renderMacroStack(raw)
           : ws.layout === "orm-range" ? renderOrmRange(raw)
+          : ws.layout === "pace-predict" ? renderPacePredict(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
