@@ -912,6 +912,36 @@
         (warn ? '<p class="ws-bac-warn">当前仍高于 0.2‰，请勿驾车；酒精代谢因人而异，请以执法检测为准。</p>' : "") +
         '<p class="ws-bac-note">估算值，个体差异大（性别/肝功能/进食），不可作为执法依据。</p></div>';
     }
+    function renderBmiScale(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^([\d.]+) kg × ([\d.]+) cm$/m);
+      var m2 = text.match(/^BMI ([\d.]+)（(偏瘦|正常|超重|肥胖)）$/m);
+      var m3 = text.match(/^健康体重区间 ([\d.]+)~([\d.]+) kg（BMI 18\.5~23\.9）$/m);
+      var m4 = text.match(/^建议：(.+)$/m);
+      if (!m1 || !m2 || !m3 || !m4) {
+        var lsBmi = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsBmi[0] || raw) + "</p>" +
+          (lsBmi.length > 1 ? '<p class="result-details">' + esc(lsBmi.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var w = m1[1], h = m1[2], bmi = m2[1], tag = m2[2];
+      var lo = m3[1], hi = m3[2], advice = m4[1];
+      var level = tag === "偏瘦" ? "thin" : tag === "正常" ? "ok" : tag === "超重" ? "over" : "obese";
+      var pos = Math.max(0, Math.min(100, (parseFloat(bmi) - 15) / 17 * 100));
+      var label = "BMI " + bmi + "，" + tag + "，健康体重区间 " + lo + "~" + hi + " kg，" + advice;
+      return '<div class="ws-bmi" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-bmi-head"><span>BMI · 中国成人体型</span><em class="is-' + level + '">' + esc(tag) + "</em></div>" +
+        '<p class="ws-bmi-hero"><b>' + esc(bmi) + '</b><span>BMI</span><small>' + esc(w) + " kg · " + esc(h) + " cm</small></p>" +
+        '<div class="ws-bmi-track" aria-hidden="true">' +
+        '<span class="z thin"></span><span class="z ok"></span><span class="z over"></span><span class="z obese"></span>' +
+        '<i class="ws-bmi-pin" style="left:' + pos.toFixed(1) + '%"></i></div>' +
+        '<div class="ws-bmi-marks"><span>18.5 偏瘦</span><span>24 超重</span><span>28 肥胖</span></div>' +
+        '<div class="ws-bmi-facts"><span><small>体重</small><b>' + esc(w) + ' kg</b></span>' +
+        '<span><small>身高</small><b>' + esc(h) + ' cm</b></span>' +
+        '<span><small>健康下限</small><b>' + esc(lo) + ' kg</b></span>' +
+        '<span><small>健康上限</small><b>' + esc(hi) + ' kg</b></span></div>' +
+        '<p class="ws-bmi-advice">' + esc(advice) + "</p>" +
+        '<p class="ws-bmi-note">中国成人标准：BMI &lt;18.5 偏瘦，18.5–23.9 正常，24–27.9 超重，≥28 肥胖；孕期、肌肉量高人群仅供参考。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2510,6 +2540,7 @@
           : ws.layout === "crc32-seal" ? renderCrc32Seal(raw)
           : ws.layout === "crc32c-seal" ? renderCrc32cSeal(raw)
           : ws.layout === "bac-gauge" ? renderBacGauge(raw)
+          : ws.layout === "bmi-scale" ? renderBmiScale(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

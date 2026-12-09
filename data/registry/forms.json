@@ -283,10 +283,10 @@
    "compose": "{w},{h}",
    "example": "60,170",
    "submitLabel": "计算",
-   "hint": "调整体重与身高，一次给出 BMI、中国成人体型分级、健康体重区间与差值建议。",
-   "empty": "调整体重与身高后点击「计算」查看 BMI",
+   "hint": "调整体重与身高，下方即时给出 BMI、中国成人体型分级、健康体重区间与差值建议。",
+   "empty": "调整体重与身高，查看 BMI 与体型分级",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
@@ -317,7 +317,15 @@
       "h": "180"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "bmi-scale",
+    "result": "rv05",
+    "live": true
+   }
   },
   "pmt": {
    "toolset": "finance",
