@@ -30484,7 +30484,6 @@
   "color::blend": {
    "toolset": "color",
    "composeMode": "raw",
-   "viz": "swatches",
    "fields": [
     {
      "id": "format",
@@ -30533,8 +30532,8 @@
    "compose": "{format}\n{fg},{alpha},{bg}",
    "example": "detail\n#165DFF,50,#ffffff",
    "submitLabel": "计算",
-   "hint": "前景按不透明度叠到背景，三色卡对照；档位可选。",
-   "empty": "填写前景/背景与不透明度，点击「计算」",
+   "hint": "前景按不透明度叠到背景：前景 / 背景 / 叠加三格同屏对照，公式与色值一起给出。",
+   "empty": "填写前景/背景与不透明度，点击「计算」查看叠加色",
    "presets": [
     {
      "label": "蓝白 50",
@@ -30572,7 +30571,18 @@
       "alpha": "50"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-11",
+    "relation": "R2",
+    "layout": "inline-strip",
+    "result": "rv05",
+    "live": true,
+    "liveWhen": "^#?[0-9a-fA-F]{3,6}$"
+   },
+   "result": {
+    "view": "rv05"
+   }
   },
   "color::colortemp": {
    "toolset": "color",

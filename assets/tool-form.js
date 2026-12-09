@@ -125,6 +125,32 @@
       clearTimeout(liveTimer);
       liveTimer = setTimeout(function () { if (liveComplete()) submit(true); }, 240);
     }
+    function renderStrip(raw) {
+      var text = String(raw);
+      var lines = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+      var re = /([\u4e00-\u9fa5A-Za-z]{2,6})\s*(#[0-9a-fA-F]{3,8})/g;
+      var m, cells = [], seen = {};
+      while ((m = re.exec(text))) {
+        var key = m[1] + m[2];
+        if (seen[key]) continue;
+        seen[key] = 1;
+        cells.push({ label: m[1], hex: m[2] });
+        if (cells.length >= 3) break;
+      }
+      var facts = lines.filter(function (l) { return !/#[0-9a-fA-F]{3,8}/.test(l); });
+      if (!cells.length) {
+        return '<p class="result-primary">' + esc(lines[0] || raw) + "</p>" +
+          (lines.length > 1 ? '<p class="result-details">' + esc(lines.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var html = '<div class="ws-strip">' + cells.map(function (c, i) {
+        return '<figure class="ws-cell' + (i === 0 ? " is-result" : "") + '">' +
+          '<span class="ws-chip-lg" style="background:' + esc(c.hex) + '"></span>' +
+          '<figcaption><span class="ws-cell-label">' + esc(c.label) + '</span>' +
+          '<code class="ws-cell-hex">' + esc(c.hex) + "</code></figcaption></figure>";
+      }).join("") + "</div>";
+      if (facts.length) html += '<p class="ws-formula">' + esc(facts[facts.length - 1]) + "</p>";
+      return html;
+    }
     function renderCompare(raw) {
       var text = String(raw);
       var colors = swatchesFrom(text);
@@ -215,7 +241,7 @@
       var view = (cfg.result && cfg.result.view) || cfg.resultView || "";
       if (view) card.dataset.resultView = view;
       if (view === "rv05" || view === "RV-05") {
-        card.innerHTML = renderCompare(raw);
+        card.innerHTML = ws.layout === "inline-strip" ? renderStrip(raw) : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
       } else if (view === "rv02" || view === "RV-02") {

@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="color::blend">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">前景按不透明度叠到背景，三色卡对照；档位可选。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="color::blend" data-workspace="W-11" data-relation="R2">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">前景按不透明度叠到背景：前景 / 背景 / 叠加三格同屏对照，公式与色值一起给出。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">填写前景/背景与不透明度，点击「计算」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">填写前景/背景与不透明度，点击「计算」查看叠加色</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/color/hex2rgb.html">HEX 转 RGB</a><a class="chip" href="../../tools/color/rgb2hex.html">RGB 转 HEX</a><a class="chip" href="../../tools/color/hex2hsl.html">HEX 转 HSL</a><a class="chip" href="../../tools/color/hsl2hex.html">HSL 转 HEX</a></div></section>
 <details class="advanced-input">
@@ -43,7 +40,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "blend"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "viz": "swatches", "fields": [{"id": "format", "type": "segment", "label": "输出档位", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "hex", "label": "HEX"}, {"value": "css", "label": "CSS"}]}, {"id": "fg", "type": "text", "label": "前景色", "default": "#165DFF", "placeholder": "#RRGGBB 或 #RGB"}, {"id": "bg", "type": "text", "label": "背景色", "default": "#ffffff", "placeholder": "#RRGGBB 或 #RGB"}, {"id": "alpha", "type": "stepper", "label": "不透明度 %", "default": "50", "min": 0, "max": 100, "step": 5}], "compose": "{format}\n{fg},{alpha},{bg}", "example": "detail\n#165DFF,50,#ffffff", "submitLabel": "计算", "hint": "前景按不透明度叠到背景，三色卡对照；档位可选。", "empty": "填写前景/背景与不透明度，点击「计算」", "presets": [{"label": "蓝白 50", "values": {"format": "detail", "fg": "#165DFF", "bg": "#ffffff", "alpha": "50"}}, {"label": "红黄 30", "values": {"format": "detail", "fg": "#ff0000", "bg": "#ffff00", "alpha": "30"}}, {"label": "黑灰 80", "values": {"format": "detail", "fg": "#000000", "bg": "#808080", "alpha": "80"}}, {"label": "空内容", "values": {"format": "detail", "fg": "", "bg": "#ffffff", "alpha": "50"}}], "key": "blend"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出档位", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "hex", "label": "HEX"}, {"value": "css", "label": "CSS"}]}, {"id": "fg", "type": "text", "label": "前景色", "default": "#165DFF", "placeholder": "#RRGGBB 或 #RGB"}, {"id": "bg", "type": "text", "label": "背景色", "default": "#ffffff", "placeholder": "#RRGGBB 或 #RGB"}, {"id": "alpha", "type": "stepper", "label": "不透明度 %", "default": "50", "min": 0, "max": 100, "step": 5}], "compose": "{format}\n{fg},{alpha},{bg}", "example": "detail\n#165DFF,50,#ffffff", "submitLabel": "计算", "hint": "前景按不透明度叠到背景：前景 / 背景 / 叠加三格同屏对照，公式与色值一起给出。", "empty": "填写前景/背景与不透明度，点击「计算」查看叠加色", "presets": [{"label": "蓝白 50", "values": {"format": "detail", "fg": "#165DFF", "bg": "#ffffff", "alpha": "50"}}, {"label": "红黄 30", "values": {"format": "detail", "fg": "#ff0000", "bg": "#ffff00", "alpha": "30"}}, {"label": "黑灰 80", "values": {"format": "detail", "fg": "#000000", "bg": "#808080", "alpha": "80"}}, {"label": "空内容", "values": {"format": "detail", "fg": "", "bg": "#ffffff", "alpha": "50"}}], "workspace": {"model": "W-11", "relation": "R2", "layout": "inline-strip", "result": "rv05", "live": true, "liveWhen": "^#?[0-9a-fA-F]{3,6}$"}, "result": {"view": "rv05"}, "key": "blend"};</script>
 <script src="../../assets/toolsets/color.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

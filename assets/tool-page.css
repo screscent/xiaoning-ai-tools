@@ -215,6 +215,22 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-tag{font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;border:1px solid var(--line-teal-strong);background:var(--teal-050);color:var(--teal-700)}
 .ws-tag.is-fail{border-color:var(--line-amber-strong);background:var(--amber-050);color:var(--ink-amber)}
 .ws-preview .cf-meter-box{margin-top:0}
+/* v8 工作区：W-11 内联对照条（R2：产物就在对照格内） */
+.ws-inline{margin-top:14px;border-style:solid;background:var(--bg-050)}
+.ws-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ws-cell{display:flex;flex-direction:column;gap:8px;margin:0;padding:10px;border:1px solid var(--line-200);border-radius:12px;background:var(--card);min-width:0}
+.ws-cell.is-result{border-color:var(--line-blue);background:var(--blue-050)}
+.ws-chip-lg{display:block;width:100%;height:40px;border-radius:10px;border:1px solid rgba(0,0,0,.12)}
+.ws-cell figcaption{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ws-cell-label{font-size:12px;font-weight:600;color:var(--ink-500)}
+.ws-cell.is-result .ws-cell-label{color:var(--blue-700)}
+.ws-cell-hex{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;color:var(--ink-900);word-break:break-all}
+.ws-formula{margin:10px 0 0;font-size:13px;color:var(--ink-500)}
+@media (max-width:640px){
+  .ws-strip{gap:6px}
+  .ws-cell{padding:8px;gap:6px}
+  .ws-cell-hex{font-size:12px}
+}
 @media (max-width:800px){
   .tool-workspace .ws-grid{grid-template-columns:1fr}
   .ws-preview{position:static}
