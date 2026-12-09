@@ -13259,10 +13259,10 @@
    "compose": "{value}",
    "example": "3.14159",
    "submitLabel": "换算",
-   "hint": "输入十进制小数，或 0x 位模式，点击「换算」查看 IEEE754 位模式结果。",
-   "empty": "输入数值或位模式后点击「换算」",
+   "hint": "输入十进制小数，或 0x 位模式，下方即时给出 IEEE754 主值、hex 与符号/指数/尾数分段。",
+   "empty": "输入数值或位模式，查看浮点分段",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -13289,7 +13289,14 @@
       "value": "0x40490fdb"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "float-segments",
+    "result": "rv05",
+    "live": true
+   }
   },
   "float16": {
    "toolset": "base",

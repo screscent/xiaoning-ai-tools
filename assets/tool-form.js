@@ -198,6 +198,31 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderFloatSegments(raw) {
+      var text = String(raw);
+      var lines = text.split(/\r?\n/);
+      var hexRows = [];
+      for (var i = 0; i < lines.length; i++) {
+        var hm = lines[i].match(/^(?:单精度\s+)?(float32|float64)\s*(0x[0-9A-F]+)?(?:\s*=\s*([^（]+?))?(?:（还原\s*([^）]+)）)?$/i);
+        if (hm && (hm[2] || hm[3])) hexRows.push({ kind: hm[1].toLowerCase(), hex: hm[2] || "", restore: (hm[4] || hm[3] || "").trim() });
+      }
+      var sm = text.match(/(float32|float64)\s*段：符号\s*(\d+)｜指数\s*(0x[0-9A-F]+)（(\d+)）｜尾数\s*(0x[0-9A-F]+)/i);
+      if (!hexRows.length || !sm) {
+        var ls8 = lines.map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls8[0] || raw) + "</p>" +
+          (ls8.length > 1 ? '<p class="result-details">' + esc(ls8.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var main = hexRows[0];
+      var segs = [["符号", sm[2], "sign"], ["指数", sm[3] + "（" + sm[4] + "）", "exp"], ["尾数", sm[5], "mant"]];
+      return '<div class="ws-float" role="img" aria-label="' + esc(sm[1]) + " 符号 " + sm[2] + " 指数 " + esc(sm[3]) + " 尾数 " + esc(sm[5]) + '">' +
+        (main.restore ? '<p class="ws-float-main">' + esc(main.restore) + "</p>" : "") +
+        '<div class="ws-float-hexes">' + hexRows.map(function (r) {
+          return '<span><small>' + r.kind + "</small>" + (r.hex ? "<code>" + esc(r.hex) + "</code>" : "") + "</span>";
+        }).join("") + "</div>" +
+        '<div class="ws-float-segs">' + segs.map(function (s) {
+          return '<figure class="ws-float-seg ' + s[2] + '"><figcaption>' + s[0] + "</figcaption><b>" + esc(s[1]) + "</b></figure>";
+        }).join("") + "</div></div>";
+    }
     function renderExprEquation(raw) {
       var text = String(raw);
       var first = text.split(/\r?\n/)[0] || "";
@@ -1080,6 +1105,7 @@
           : ws.layout === "datasize-grid" ? renderDatasizeGrid(raw)
           : ws.layout === "endian-bytes" ? renderEndianBytes(raw)
           : ws.layout === "expr-equation" ? renderExprEquation(raw)
+          : ws.layout === "float-segments" ? renderFloatSegments(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
