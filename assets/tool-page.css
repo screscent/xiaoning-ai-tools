@@ -1872,3 +1872,9 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-cropr-row:first-child{border-top:0}
 .ws-cropr-row>span{font-size:12px;line-height:1.4;color:var(--ink-500)}
 .ws-cropr-row>b{font:600 14px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900);text-align:right;word-break:break-all}
+.ws-fmt{display:grid;gap:12px}
+.ws-fmt-hero{display:grid;gap:4px;padding:14px 16px;border:1px solid var(--line-200);border-radius:10px;background:var(--bg-050)}
+.ws-fmt-hero small{font-size:12px;line-height:1.3;color:var(--ink-500)}
+.ws-fmt-hero b{font:700 28px/1.15 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900);word-break:break-word}
+.ws-fmt-hero span{font-size:12px;line-height:1.4;color:var(--ink-400)}
+.ws-fmt-note{padding:10px 14px;border:1px solid var(--line-200);border-left:3px solid var(--blue-600);border-radius:10px;background:var(--card);font-size:14px;line-height:1.6;color:var(--ink-700)}

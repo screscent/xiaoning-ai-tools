@@ -3039,6 +3039,16 @@
       if (facts.length) html += '<p class="ws-formula">' + esc(facts[facts.length - 1]) + "</p>";
       return html;
     }
+    function renderFmtVerdict(raw) {
+      var text = String(raw).trim();
+      var at = text.indexOf("｜");
+      var fmt = at >= 0 ? text.slice(0, at).trim() : text;
+      var note = at >= 0 ? text.slice(at + 1).trim() : "";
+      return '<div class="ws-fmt" role="group" aria-label="推荐 ' + esc(fmt) + (note ? "，" + esc(note) : "") + '">' +
+        '<div class="ws-fmt-hero"><small>推荐格式</small><b>' + esc(fmt) + '</b><span>按用途场景推荐</span></div>' +
+        (note ? '<div class="ws-fmt-note">' + esc(note) + '</div>' : '') +
+        '</div>';
+    }
     function renderCropRatio(raw) {
       var text = String(raw);
       var om = text.match(/原图\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3414,6 +3424,7 @@
           : ws.layout === "bleed-frame" ? renderBleedFrame(raw)
           : ws.layout === "crop-center" ? renderCropCenter(raw)
           : ws.layout === "crop-ratio" ? renderCropRatio(raw)
+          : ws.layout === "fmt-verdict" ? renderFmtVerdict(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

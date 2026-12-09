@@ -33688,6 +33688,99 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "fmtpick": {
+   "toolset": "image",
+   "fields": [
+    {
+     "id": "key",
+     "type": "select",
+     "label": "用途场景",
+     "default": "photo",
+     "required": true,
+     "options": [
+      {
+       "value": "photo",
+       "label": "照片 photo"
+      },
+      {
+       "value": "screenshot",
+       "label": "截图 screenshot"
+      },
+      {
+       "value": "logo",
+       "label": "Logo logo"
+      },
+      {
+       "value": "transparent",
+       "label": "透明图 transparent"
+      },
+      {
+       "value": "icon",
+       "label": "图标 icon"
+      },
+      {
+       "value": "text",
+       "label": "文字图 text"
+      }
+     ]
+    }
+   ],
+   "compose": "{key}",
+   "composeMode": "raw",
+   "example": "photo",
+   "submitLabel": "选型",
+   "hint": "选择用途场景，给出推荐格式与理由；样本 photo → JPEG / WebP / AVIF，照片优先 AVIF、JPEG 回退。",
+   "empty": "选择用途场景，查看推荐格式",
+   "result": {
+    "view": "rv05",
+    "errorMatch": "^可选："
+   },
+   "presets": [
+    {
+     "label": "照片",
+     "values": {
+      "key": "photo"
+     }
+    },
+    {
+     "label": "截图",
+     "values": {
+      "key": "screenshot"
+     }
+    },
+    {
+     "label": "Logo",
+     "values": {
+      "key": "logo"
+     }
+    },
+    {
+     "label": "透明",
+     "values": {
+      "key": "transparent"
+     }
+    },
+    {
+     "label": "图标",
+     "values": {
+      "key": "icon"
+     }
+    },
+    {
+     "label": "文字",
+     "values": {
+      "key": "text"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "fmt-verdict",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }
