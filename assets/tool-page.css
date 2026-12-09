@@ -450,4 +450,7 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-mirror-group{display:inline-flex;gap:2px}
 .ws-mirror-axis{display:flex;align-items:center;gap:8px;padding-left:36px;font-size:12px;color:var(--ink-500)}
 .ws-mirror-facts{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--ink-500);font-variant-numeric:tabular-nums}
+.ws-bit.field{border:1px solid var(--line-amber-strong);background:var(--amber-050);color:var(--ink-amber)}
+.ws-bit.on.field{background:var(--amber-600);color:var(--card)}
+.ws-field-facts{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--ink-500);font-variant-numeric:tabular-nums}
 @media (max-width:640px){.ws-bit{width:13px;height:20px;font-size:12px}.ws-bits{gap:6px;flex-wrap:wrap;overflow-x:visible}.ws-mirror-bits{flex-wrap:wrap;overflow-x:visible;gap:4px}.ws-mirror-group{gap:1px}.ws-mirror-label{flex:0 0 24px}}

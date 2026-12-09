@@ -198,6 +198,34 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderFieldWindow(raw) {
+      var text = String(raw);
+      var mm = text.match(/掩码\s*0x([0-9a-fA-F]+)[｜|]\s*起始位\s*(\d+)[｜|]\s*位宽\s*(\d+)/);
+      var fm = text.match(/字段值\s*0x([0-9a-fA-F]+)/);
+      var rm = text.match(/结果\s*0x([0-9a-fA-F]+)（(-?\d+)）/);
+      var bm = text.match(/二进制\s*([01]{32})/);
+      if (!mm || !rm || !bm) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var sh = Number(mm[2]), w = Number(mm[3]), bits = bm[1], groups = [];
+      for (var g = 0; g < 8; g++) {
+        var cs = "";
+        for (var i = 0; i < 4; i++) {
+          var pos = g * 4 + i, b = 31 - pos, bit = bits.charAt(pos);
+          var inWin = b >= sh && b < sh + w;
+          cs += '<i class="ws-bit' + (bit === "1" ? " on" : "") + (inWin ? " field" : "") + '">' + bit + "</i>";
+        }
+        groups.push('<span class="ws-bits-group">' + cs + "</span>");
+      }
+      return '<div class="ws-bits ws-field" role="img" aria-label="结果 0x' + esc(rm[1]) + '，插入窗口 第 ' + sh + ' 位起 ' + w + ' 位">' +
+        groups.join("") + "</div>" +
+        '<div class="ws-field-facts"><span>结果 0x' + esc(rm[1]) + "（" + esc(rm[2]) + "）</span>" +
+        (fm ? "<span>字段 0x" + esc(fm[1]) + "</span>" : "") +
+        "<span>起始位 " + sh + "</span><span>位宽 " + w + "</span>" +
+        "<span>掩码 0x" + esc(mm[1]) + "</span></div>";
+    }
     function renderRgbTriple(raw) {
       var text = String(raw);
       var hex = (text.match(/颜色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
@@ -721,6 +749,7 @@
           : ws.layout === "darken-scale" ? renderDarkenScale(raw)
           : ws.layout === "bits-inline" ? renderBitsInline(raw)
           : ws.layout === "bitrev-mirror" ? renderBitrevMirror(raw)
+          : ws.layout === "field-window" ? renderFieldWindow(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

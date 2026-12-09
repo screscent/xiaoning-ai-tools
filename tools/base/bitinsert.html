@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="bitinsert">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入原值、字段值、起始位与位宽，点击「写入」查看位插入结果。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="bitinsert" data-workspace="W-05" data-relation="R4">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入原值、字段值、起始位与位宽，下方即时给出 32 位结果与插入窗口。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入原值、字段值、起始位与位宽后点击「写入」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入参数，查看位插入结果</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/base/conv.html">任意进制互转</a><a class="chip" href="../../tools/base/all.html">多进制视图</a><a class="chip" href="../../tools/base/bits.html">32 位展开</a><a class="chip" href="../../tools/base/ops.html">位运算</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "bitinsert"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "n", "type": "text", "label": "原值（支持 0x/0b）", "default": "0", "placeholder": "例如 0 / 0xff / 0b1010"}, {"id": "val", "type": "text", "label": "字段值（支持 0x/0b）", "default": "5", "placeholder": "例如 5 / 0xF / 0b101"}, {"id": "shift", "type": "number", "label": "起始位（0~31）", "default": "4", "min": 0, "max": 31, "step": 1, "placeholder": "例如 4"}, {"id": "width", "type": "number", "label": "位宽（1~32）", "default": "4", "min": 1, "max": 32, "step": 1, "placeholder": "例如 4"}], "compose": "{n} {val} {shift} {width}", "example": "0 5 4 4", "submitLabel": "写入", "hint": "输入原值、字段值、起始位与位宽，点击「写入」查看位插入结果。", "empty": "输入原值、字段值、起始位与位宽后点击「写入」", "result": {"primaryIndex": 0}, "presets": [{"label": "默认写入", "values": {"n": "0", "val": "5", "shift": "4", "width": "4"}}, {"label": "清低半字节", "values": {"n": "0xff", "val": "0", "shift": "0", "width": "4"}}, {"label": "高位字节", "values": {"n": "0", "val": "0xF", "shift": "8", "width": "8"}}, {"label": "二进制写入", "values": {"n": "0b0", "val": "0b101", "shift": "2", "width": "3"}}], "key": "bitinsert"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "n", "type": "text", "label": "原值（支持 0x/0b）", "default": "0", "placeholder": "例如 0 / 0xff / 0b1010"}, {"id": "val", "type": "text", "label": "字段值（支持 0x/0b）", "default": "5", "placeholder": "例如 5 / 0xF / 0b101"}, {"id": "shift", "type": "number", "label": "起始位（0~31）", "default": "4", "min": 0, "max": 31, "step": 1, "placeholder": "例如 4"}, {"id": "width", "type": "number", "label": "位宽（1~32）", "default": "4", "min": 1, "max": 32, "step": 1, "placeholder": "例如 4"}], "compose": "{n} {val} {shift} {width}", "example": "0 5 4 4", "submitLabel": "写入", "hint": "输入原值、字段值、起始位与位宽，下方即时给出 32 位结果与插入窗口。", "empty": "输入参数，查看位插入结果", "result": {"view": "rv05"}, "presets": [{"label": "默认写入", "values": {"n": "0", "val": "5", "shift": "4", "width": "4"}}, {"label": "清低半字节", "values": {"n": "0xff", "val": "0", "shift": "0", "width": "4"}}, {"label": "高位字节", "values": {"n": "0", "val": "0xF", "shift": "8", "width": "8"}}, {"label": "二进制写入", "values": {"n": "0b0", "val": "0b101", "shift": "2", "width": "3"}}], "workspace": {"model": "W-05", "relation": "R4", "layout": "field-window", "result": "rv05", "live": true}, "key": "bitinsert"};</script>
 <script src="../../assets/toolsets/base.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
