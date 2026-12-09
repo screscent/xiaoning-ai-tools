@@ -198,6 +198,35 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderF16Word(raw) {
+      var text = String(raw);
+      var hm = text.match(/(?:float16 位模式|半精度)\s*0x([0-9A-Fa-f]{4})/);
+      var bm = text.match(/^二进制\s*([01]{16})/m);
+      var dm = text.match(/^十进制\s*(\S+)/m);
+      var sm = text.match(/符号\s*(\d+)｜指数\s*(\d+)｜尾数\s*(\d+)/);
+      if (!hm) {
+        var ls9 = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls9[0] || raw) + "</p>" +
+          (ls9.length > 1 ? '<p class="result-details">' + esc(ls9.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var hex = hm[1].toUpperCase();
+      var bits = bm ? bm[1] : parseInt(hex, 16).toString(2).padStart(16, "0");
+      var groups = [];
+      for (var g = 0; g < 4; g++) {
+        var cells = "";
+        for (var i = 0; i < 4; i++) {
+          var bit = bits.charAt(g * 4 + i);
+          cells += '<i class="ws-f16-bit' + (bit === "1" ? " on" : "") + '">' + bit + "</i>";
+        }
+        groups.push('<span class="ws-f16-group">' + cells + "</span>");
+      }
+      return '<div class="ws-f16" role="img" aria-label="float16 0x' + esc(hex) + '">' +
+        '<p class="ws-f16-hex">0x' + esc(hex) + "</p>" +
+        '<div class="ws-f16-word">' + groups.join("") + "</div>" +
+        '<div class="ws-f16-facts">' + (dm ? "<span>十进制 " + esc(dm[1]) + "</span>" : "") +
+        (sm ? "<span>符号 " + sm[1] + "</span><span>指数 " + sm[2] + "</span><span>尾数 " + sm[3] + "</span>" : "") +
+        "</div></div>";
+    }
     function renderFloatSegments(raw) {
       var text = String(raw);
       var lines = text.split(/\r?\n/);
@@ -1106,6 +1135,7 @@
           : ws.layout === "endian-bytes" ? renderEndianBytes(raw)
           : ws.layout === "expr-equation" ? renderExprEquation(raw)
           : ws.layout === "float-segments" ? renderFloatSegments(raw)
+          : ws.layout === "f16-word" ? renderF16Word(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

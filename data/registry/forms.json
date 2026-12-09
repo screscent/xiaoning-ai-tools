@@ -13328,10 +13328,10 @@
    "compose": "{mode} {value}",
    "example": "enc 1.5",
    "submitLabel": "换算",
-   "hint": "选择编码/解码，输入十进制数或 0x 位模式，点击「换算」查看半精度浮点结果。",
-   "empty": "输入数值或位模式后点击「换算」",
+   "hint": "选择编码/解码并输入数值或位模式，下方即时给出 16 位字与解码事实。",
+   "empty": "输入数值或位模式，查看半精度位字",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -13362,7 +13362,14 @@
       "value": "0x3E00"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "f16-word",
+    "result": "rv05",
+    "live": true
+   }
   },
   "gray": {
    "toolset": "base",
