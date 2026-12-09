@@ -974,6 +974,43 @@
         '<span><small>年龄</small><b>' + esc(age) + ' 岁</b></span></div>' +
         '<p class="ws-bmr-note">Mifflin-St Jeor 估算，个体差异 ±10%；活动系数为常用参考，实际消耗受训练量、体成分与疾病影响。</p></div>';
     }
+    function renderBpBand(raw) {
+      var text = String(raw);
+      var m1 = text.match(/^(\d+)\/(\d+) mmHg（诊室血压）$/m);
+      var m2 = text.match(/^分级：(.+)$/m);
+      var m3 = text.match(/^建议：(.+)$/m);
+      var m4 = text.match(/^提示：(.+)$/m);
+      if (!m1 || !m2 || !m3) {
+        var lsBp = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsBp[0] || raw) + "</p>" +
+          (lsBp.length > 1 ? '<p class="result-details">' + esc(lsBp.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var sbp = m1[1], dbp = m1[2], level = m2[1], advice = m3[1];
+      var bands = [
+        { key: "偏低血压", range: "<90/60" },
+        { key: "正常", range: "<120/<80" },
+        { key: "正常高值", range: "120–139/80–89" },
+        { key: "1 级高血压（轻度）", range: "140–159/90–99" },
+        { key: "2 级高血压（中度）", range: "160–179/100–109" },
+        { key: "3 级高血压（重度）", range: "≥180/≥110" }
+      ];
+      var cls = level === "偏低血压" ? "low" : level === "正常" ? "ok" : level === "正常高值" ? "pre" : level.indexOf("1 级") === 0 ? "g1" : level.indexOf("2 级") === 0 ? "g2" : "g3";
+      var rows = bands.map(function (b) {
+        var on = b.key === level;
+        return '<div class="ws-bp-row' + (on ? " is-active " + cls : "") + '"><span>' + esc(b.range) + "</span><b>" + esc(b.key) + "</b></div>";
+      }).join("");
+      var label = "血压 " + sbp + "/" + dbp + " mmHg，分级 " + level + "，" + advice;
+      return '<div class="ws-bp" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-bp-head"><span>血压分级 · 中国指南</span><em class="is-' + cls + '">' + esc(level) + "</em></div>" +
+        '<p class="ws-bp-hero"><b>' + esc(sbp) + '/' + esc(dbp) + '</b><span>mmHg</span><small>诊室血压 · 单次结果</small></p>' +
+        '<div class="ws-bp-band">' + rows + "</div>" +
+        '<p class="ws-bp-advice">' + esc(advice) + "</p>" +
+        '<div class="ws-bp-facts"><span><small>收缩压</small><b>' + esc(sbp) + ' mmHg</b></span>' +
+        '<span><small>舒张压</small><b>' + esc(dbp) + ' mmHg</b></span>' +
+        '<span><small>分级</small><b>' + esc(level) + "</b></span>" +
+        '<span><small>口径</small><b>诊室血压</b></span></div>' +
+        '<p class="ws-bp-note">' + esc(m4 ? m4[1] : "单次测量不能诊断，请就医确认") + "</p></div>";
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2574,6 +2611,7 @@
           : ws.layout === "bac-gauge" ? renderBacGauge(raw)
           : ws.layout === "bmi-scale" ? renderBmiScale(raw)
           : ws.layout === "bmr-burn-card" ? renderBmrCard(raw)
+          : ws.layout === "bp-band" ? renderBpBand(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

@@ -1931,10 +1931,10 @@
    "compose": "{s}/{d}",
    "example": "120/80",
    "submitLabel": "计算",
-   "hint": "填写收缩压与舒张压，一次给出中国指南分级与对应建议，单次结果不作诊断。",
-   "empty": "填写收缩压与舒张压后点击「计算」",
+   "hint": "填写收缩压与舒张压，下方即时给出中国指南分级与对应建议；单次结果不作诊断。",
+   "empty": "填写收缩压与舒张压，查看血压分级",
    "result": {
-    "primaryIndex": 1
+    "view": "rv05"
    },
    "presets": [
     {
@@ -1965,7 +1965,15 @@
       "d": "100"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "bp-band",
+    "result": "rv05",
+    "live": true
+   }
   },
   "pace": {
    "toolset": "health",
