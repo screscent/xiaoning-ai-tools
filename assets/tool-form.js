@@ -3074,6 +3074,23 @@
         '<div class="ws-sprite-facts"><span><small>网格</small><b>' + esc(gridTxt) + '</b></span><span><small>最后一行</small><b>' + esc(last) + ' 格</b></span></div>' +
         '</div>';
     }
+    function renderTileGrid(raw) {
+      var text = String(raw);
+      var im = text.match(/整图\s*(\d+)\s*[×x]\s*(\d+)/);
+      var bm = text.match(/单块\s*(\d+)\s*[×x]\s*(\d+)/);
+      var re = /第\s*(\d+)\s*块\s*x=(-?\d+)\s*y=(-?\d+)\s*(\d+)\s*[×x]\s*(\d+)/g, m, cells = "", n = 0;
+      while ((m = re.exec(text))) {
+        n++;
+        cells += '<span class="ws-tile-cell"><b>' + esc(m[1]) + '</b><small>x=' + esc(m[2]) + ' y=' + esc(m[3]) + '</small></span>';
+      }
+      var whole = im ? im[1] + " × " + im[2] : "—";
+      var block = bm ? bm[1] + " × " + bm[2] + " px" : "—";
+      return '<div class="ws-tile" role="group" aria-label="单块 ' + esc(block) + "，整图 " + esc(whole) + " px，" + n + ' 块">' +
+        '<div class="ws-tile-hero"><small>单块</small><b>' + esc(block) + '</b><span>整图 ' + esc(whole) + ' px</span></div>' +
+        '<div class="ws-tile-grid" role="img" aria-label="九宫格切块示意，' + n + ' 块">' + cells + '</div>' +
+        '<div class="ws-tile-facts"><span><small>整图</small><b>' + esc(whole) + ' px</b></span><span><small>单块</small><b>' + esc(block) + '</b></span><span><small>块数</small><b>' + n + ' 块</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3581,6 +3598,7 @@
           : ws.layout === "safe-frame" ? renderSafeFrame(raw)
           : ws.layout === "social-spec" ? renderSocialSpec(raw)
           : ws.layout === "sprite-grid" ? renderSpriteGrid(raw)
+          : ws.layout === "tile-grid" ? renderTileGrid(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

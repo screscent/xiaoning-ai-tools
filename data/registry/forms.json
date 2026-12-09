@@ -34569,6 +34569,79 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "tile9": {
+   "toolset": "image",
+   "fields": [
+    {
+     "id": "w",
+     "type": "number",
+     "label": "整图宽（px）",
+     "default": "1080",
+     "min": 3,
+     "max": 60000,
+     "required": true,
+     "placeholder": "≥3"
+    },
+    {
+     "id": "h",
+     "type": "number",
+     "label": "整图高（px）",
+     "default": "1080",
+     "min": 3,
+     "max": 60000,
+     "required": true,
+     "placeholder": "≥3"
+    }
+   ],
+   "compose": "{w},{h}",
+   "composeMode": "raw",
+   "example": "1080,1080",
+   "submitLabel": "计算",
+   "hint": "输入整图宽高，按 3×3 九宫格均分得到单块尺寸与 9 块坐标；样本 1080² → 单块 360²。",
+   "empty": "输入整图宽高，查看九宫格切块",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^整图",
+    "errorMatch": "^(格式：)"
+   },
+   "presets": [
+    {
+     "label": "1080²",
+     "values": {
+      "w": "1080",
+      "h": "1080"
+     }
+    },
+    {
+     "label": "1200²",
+     "values": {
+      "w": "1200",
+      "h": "1200"
+     }
+    },
+    {
+     "label": "1920×1080",
+     "values": {
+      "w": "1920",
+      "h": "1080"
+     }
+    },
+    {
+     "label": "900²",
+     "values": {
+      "w": "900",
+      "h": "900"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "tile-grid",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }
