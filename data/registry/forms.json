@@ -17165,10 +17165,11 @@
    "compose": "{value}",
    "example": "dns|example.com",
    "submitLabel": "计算",
-   "hint": "输入「命名空间|名称」，命名空间可用 dns/url/oid/x500 或标准 UUID；点击「计算」查看 UUID v3。",
-   "empty": "输入「命名空间|名称」后点击「计算」",
+   "composeMode": "raw",
+   "hint": "输入「命名空间|名称」，命名空间可用 dns/url/oid/x500 或标准 UUID；下方即时生成 UUID v3。",
+   "empty": "输入「命名空间|名称」，查看 UUID v3",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -17195,7 +17196,14 @@
       "value": "dns|小凝"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "uuid-name-card",
+    "result": "rv05",
+    "live": true
+   }
   },
   "uuidv5": {
    "toolset": "hash",

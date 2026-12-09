@@ -785,6 +785,32 @@
         '<span><small>算法</small><b>PBKDF2-HMAC-SHA256</b></span></div>' +
         '<p class="ws-pbkdf2-note">首行「盐,迭代次数」，其后为密码并保留内部换行；迭代会被限制在 1000~1000000（缺省 100000），输出固定 256 位。低迭代仅用于测试，生产请使用较高迭代。</p></div>';
     }
+    function renderUuidNameCard(raw) {
+      var text = String(raw);
+      if (/^格式：/.test(text)) {
+        return '<p class="result-primary">格式：命名空间|名称</p>' +
+          '<p class="result-details">命名空间可用 dns/url/oid/x500 或标准 UUID，例如 dns|example.com。</p>';
+      }
+      if (/^命名空间无效/.test(text)) {
+        return '<p class="result-primary">命名空间无效</p><p class="result-details">' + esc(text) + "</p>";
+      }
+      var m = text.match(/^UUID v3：([0-9a-fA-F-]{36})\s*\n命名空间\s*(.+?)｜名称\s*([\s\S]*)$/m);
+      if (!m) {
+        var lsUu = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsUu[0] || raw) + "</p>" +
+          (lsUu.length > 1 ? '<p class="result-details">' + esc(lsUu.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var uuid = m[1].toLowerCase(), ns = m[2], name = m[3];
+      var label = "UUID v3，" + uuid + "，命名空间 " + ns + "，名称 " + name;
+      return '<div class="ws-uuid" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-uuid-head"><span>UUID v3 · 命名空间哈希</span><em>v3 · MD5</em></div>' +
+        '<code class="ws-uuid-main">' + esc(uuid) + "</code>" +
+        '<div class="ws-uuid-facts"><span><small>命名空间</small><b>' + esc(ns) + "</b></span>" +
+        '<span><small>名称</small><b>' + esc(name) + "</b></span>" +
+        '<span><small>版本</small><b>3（MD5）</b></span>' +
+        '<span><small>格式</small><b>8-4-4-4-12</b></span></div>' +
+        '<p class="ws-uuid-note">UUID v3 由 MD5(命名空间字节 + 名称) 生成，并设置版本位 3 与变体位；同一命名空间与名称的结果稳定可复现。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2378,6 +2404,7 @@
           : ws.layout === "hmac-sha1-sign" ? renderHmacSha1Sign(raw)
           : ws.layout === "hmac-sha512-sign" ? renderHmacSha512Sign(raw)
           : ws.layout === "pbkdf2-derive" ? renderPbkdf2Derive(raw)
+          : ws.layout === "uuid-name-card" ? renderUuidNameCard(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
