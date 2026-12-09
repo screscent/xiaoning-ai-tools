@@ -33781,6 +33781,79 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "hidpi": {
+   "toolset": "image",
+   "fields": [
+    {
+     "id": "w",
+     "type": "number",
+     "label": "1x 宽（px）",
+     "default": "24",
+     "min": 1,
+     "max": 20000,
+     "required": true,
+     "placeholder": "1–20000"
+    },
+    {
+     "id": "h",
+     "type": "number",
+     "label": "1x 高（px）",
+     "default": "24",
+     "min": 1,
+     "max": 20000,
+     "required": true,
+     "placeholder": "1–20000"
+    }
+   ],
+   "compose": "{w},{h}",
+   "composeMode": "raw",
+   "example": "24,24",
+   "submitLabel": "计算",
+   "hint": "输入 1x 基准宽高，得到 1x/2x/3x 三档尺寸；样本 24×24 → 48×48、72×72。",
+   "empty": "输入 1x 基准尺寸，查看多倍图",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^@1x",
+    "errorMatch": "^(参数：|尺寸需大于)"
+   },
+   "presets": [
+    {
+     "label": "24×24",
+     "values": {
+      "w": "24",
+      "h": "24"
+     }
+    },
+    {
+     "label": "48×48",
+     "values": {
+      "w": "48",
+      "h": "48"
+     }
+    },
+    {
+     "label": "96×96",
+     "values": {
+      "w": "96",
+      "h": "96"
+     }
+    },
+    {
+     "label": "375×667",
+     "values": {
+      "w": "375",
+      "h": "667"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "density-ladder",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

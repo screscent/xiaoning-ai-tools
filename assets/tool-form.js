@@ -3039,6 +3039,21 @@
       if (facts.length) html += '<p class="ws-formula">' + esc(facts[facts.length - 1]) + "</p>";
       return html;
     }
+    function renderDensityLadder(raw) {
+      var text = String(raw);
+      var g = function (tag) {
+        var m = text.match(new RegExp("@" + tag + "\\s*(\\d+)\\s*[×x]\\s*(\\d+)"));
+        return m ? m[1] + " × " + m[2] : "—";
+      };
+      var one = g("1x"), two = g("2x"), three = g("3x");
+      return '<div class="ws-dpi" role="group" aria-label="1x ' + esc(one) + "，2x " + esc(two) + "，3x " + esc(three) + '">' +
+        '<div class="ws-dpi-hero"><small>基准 @1x</small><b>' + esc(one) + '</b><span>按 1x/2x/3x 导出</span></div>' +
+        '<div class="ws-dpi-rows">' +
+        '<div class="ws-dpi-row"><i>1x</i><b>' + esc(one) + '</b></div>' +
+        '<div class="ws-dpi-row"><i>2x</i><b>' + esc(two) + '</b></div>' +
+        '<div class="ws-dpi-row"><i>3x</i><b>' + esc(three) + '</b></div>' +
+        '</div></div>';
+    }
     function renderFmtVerdict(raw) {
       var text = String(raw).trim();
       var at = text.indexOf("｜");
@@ -3425,6 +3440,7 @@
           : ws.layout === "crop-center" ? renderCropCenter(raw)
           : ws.layout === "crop-ratio" ? renderCropRatio(raw)
           : ws.layout === "fmt-verdict" ? renderFmtVerdict(raw)
+          : ws.layout === "density-ladder" ? renderDensityLadder(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
