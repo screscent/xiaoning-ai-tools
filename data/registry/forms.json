@@ -29525,8 +29525,8 @@
    "compose": "{format}\n{color},{amount}",
    "example": "detail\n#ff0000,20",
    "submitLabel": "变亮",
-   "hint": "选颜色、调幅度，一次给出新色、原色与 rgb；幅度 0 不变，100 到白。",
-   "empty": "输入颜色并调幅度，再点击「变亮」查看新色",
+   "hint": "选颜色、调幅度，原色与变亮结果并排对照；0 不变，100 到白。",
+   "empty": "输入颜色并调幅度，点击「变亮」",
    "presets": [
     {
      "label": "品牌蓝 +15",
@@ -29561,7 +29561,17 @@
      }
     }
    ],
-   "viz": "swatches"
+   "workspace": {
+    "model": "W-11",
+    "relation": "R2",
+    "layout": "lighten-pair",
+    "result": "rv05",
+    "live": true,
+    "liveWhen": "^#?[0-9a-fA-F]{3,6}$"
+   },
+   "result": {
+    "view": "rv05"
+   }
   },
   "color::darken": {
    "toolset": "color",

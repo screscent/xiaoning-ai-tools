@@ -139,6 +139,23 @@
         '<p class="ws-slider-hex">' + esc(hex) + "</p>" +
         '<p class="ws-slider-formula">' + [hsl, rgb].filter(Boolean).map(esc).join(" ｜ ") + "</p>";
     }
+    function renderLightenPair(raw) {
+      var text = String(raw);
+      var nu = (text.match(/颜色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      var old = (text.match(/原色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
+      var rgb = (text.match(/rgb\(([^)]+)\)/) || [])[1];
+      if (!nu || !old) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      function cell(label, hex) {
+        return '<figure class="ws-gray-cell"><span class="ws-gray-chip" style="background:' + esc(hex) +
+          '"></span><figcaption><span class="ws-gray-label">' + esc(label) + '</span><code class="ws-gray-hex">' + esc(hex) + "</code></figcaption></figure>";
+      }
+      return '<div class="ws-gray">' + cell("原色", old) + cell("变亮", nu) + "</div>" +
+        '<div class="ws-gray-facts">' + (rgb ? "<span>rgb(" + esc(rgb) + ")</span>" : "") + "</div>";
+    }
     function renderHslGauge(raw) {
       var text = String(raw);
       var hex = (text.match(/颜色\s*(#[0-9a-fA-F]{3,8})/) || [])[1];
@@ -570,6 +587,7 @@
           : ws.layout === "kelvin-hero" ? renderKelvin(raw)
           : ws.layout === "var-band" ? renderVarBand(raw)
           : ws.layout === "hsl-gauge" ? renderHslGauge(raw)
+          : ws.layout === "lighten-pair" ? renderLightenPair(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
