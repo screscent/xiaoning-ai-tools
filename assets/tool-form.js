@@ -198,6 +198,28 @@
         (hm ? "<span>0x" + esc(hm[1].toLowerCase()) + "</span>" : "") +
         "<span>位宽 " + w + "</span></div>";
     }
+    function renderMaskBitwall(raw) {
+      var text = String(raw);
+      var m = text.match(/^位宽\s*(\d+)\s*\n掩码:\s*(0x[0-9A-Fa-f]+)（十进制\s*(\d+)）\s*\n无符号上限:\s*(\d+)\s*\n有符号范围:\s*(-?\d+)\s*~\s*(-?\d+)\s*\n二进制:\s*([01]+)/m);
+      if (!m) {
+        var lsMask = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsMask[0] || raw) + "</p>" +
+          (lsMask.length > 1 ? '<p class="result-details">' + esc(lsMask.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var width = parseInt(m[1], 10), bits = m[7], groups = [];
+      for (var end = bits.length; end > 0; end -= 4) {
+        var start = Math.max(0, end - 4);
+        var cells = "";
+        for (var i = start; i < end; i++) cells += '<i class="ws-mask-bit on">' + bits.charAt(i) + "</i>";
+        groups.unshift('<span class="ws-mask-group">' + cells + "</span>");
+      }
+      return '<div class="ws-mask" role="img" aria-label="位宽 ' + width + '，掩码 ' + esc(m[2]) + '，无符号上限 ' + m[4] + '，有符号范围 ' + m[5] + ' 到 ' + m[6] + '">' +
+        '<p class="ws-mask-hex">' + esc(m[2]) + '<small>十进制 ' + esc(m[3]) + "</small></p>" +
+        '<div class="ws-mask-bits">' + groups.join("") + "</div>" +
+        '<div class="ws-mask-ranges"><span><small>无符号范围</small><b>0 ~ ' + esc(m[4]) + "</b></span>" +
+        '<span class="signed"><small>有符号范围</small><b>' + esc(m[5]) + " ~ " + esc(m[6]) + "</b></span></div>" +
+        '<div class="ws-mask-facts"><span>位宽 ' + width + " 位</span><span>" + bits.length + " 个置位</span></div></div>";
+    }
     function renderLeb128Chain(raw) {
       var text = String(raw);
       var em = text.match(/^LEB128 编码\s*(\d+)\s*字节\s*\n([0-9A-Fa-f]{2}(?:\s+[0-9A-Fa-f]{2})*)\s*\n十进制\s*(\S+)/m);
@@ -1284,6 +1306,7 @@
           : ws.layout === "hexdump-grid" ? renderHexdumpGrid(raw)
           : ws.layout === "ipv6-octets" ? renderIpv6Octets(raw)
           : ws.layout === "leb128-chain" ? renderLeb128Chain(raw)
+          : ws.layout === "mask-bitwall" ? renderMaskBitwall(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

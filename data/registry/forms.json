@@ -14105,10 +14105,10 @@
    "compose": "{value}",
    "example": "8",
    "submitLabel": "计算",
-   "hint": "输入位宽（1~53），点击「计算」查看掩码、取值范围与二进制。",
-   "empty": "输入位宽后点击「计算」",
+   "hint": "输入位宽（1~53），下方即时查看掩码 HEX、分组二进制与有符号/无符号范围。",
+   "empty": "输入位宽，查看掩码与取值范围",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -14135,7 +14135,14 @@
       "value": "53"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "mask-bitwall",
+    "result": "rv05",
+    "live": true
+   }
   },
   "ops": {
    "toolset": "base",

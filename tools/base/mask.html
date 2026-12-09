@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="mask">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入位宽（1~53），点击「计算」查看掩码、取值范围与二进制。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="mask" data-workspace="W-03" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入位宽（1~53），下方即时查看掩码 HEX、分组二进制与有符号/无符号范围。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入位宽后点击「计算」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入位宽，查看掩码与取值范围</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/base/conv.html">任意进制互转</a><a class="chip" href="../../tools/base/all.html">多进制视图</a><a class="chip" href="../../tools/base/bits.html">32 位展开</a><a class="chip" href="../../tools/base/ops.html">位运算</a></div></section>
 <details class="advanced-input">
@@ -42,7 +39,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "mask"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "number", "label": "位宽（1~53）", "default": "8", "min": "1", "max": "53", "step": "1", "placeholder": "例如 8 / 16 / 32 / 53"}], "compose": "{value}", "example": "8", "submitLabel": "计算", "hint": "输入位宽（1~53），点击「计算」查看掩码、取值范围与二进制。", "empty": "输入位宽后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "8", "values": {"value": "8"}}, {"label": "16", "values": {"value": "16"}}, {"label": "32", "values": {"value": "32"}}, {"label": "53", "values": {"value": "53"}}], "key": "mask"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "number", "label": "位宽（1~53）", "default": "8", "min": "1", "max": "53", "step": "1", "placeholder": "例如 8 / 16 / 32 / 53"}], "compose": "{value}", "example": "8", "submitLabel": "计算", "hint": "输入位宽（1~53），下方即时查看掩码 HEX、分组二进制与有符号/无符号范围。", "empty": "输入位宽，查看掩码与取值范围", "result": {"view": "rv05"}, "presets": [{"label": "8", "values": {"value": "8"}}, {"label": "16", "values": {"value": "16"}}, {"label": "32", "values": {"value": "32"}}, {"label": "53", "values": {"value": "53"}}], "workspace": {"model": "W-03", "relation": "R3", "layout": "mask-bitwall", "result": "rv05", "live": true}, "key": "mask"};</script>
 <script src="../../assets/toolsets/base.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
