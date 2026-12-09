@@ -16213,12 +16213,13 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "粘贴文本，点击「计算」查看 Java hashCode 与十六进制值。",
-   "empty": "输入文本后点击「计算」",
+   "hint": "输入文本，下方即时显示 Java hashCode 的有符号十进制与十六进制；UTF-16 码元、可为负，标准样本 123456789 → -1867378635 / 0x90b21035。",
+   "empty": "输入文本，查看 Java hashCode",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -16245,7 +16246,14 @@
       "value": "小凝"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "javahash-sign",
+    "result": "rv05",
+    "live": true
+   }
   },
   "sum8": {
    "toolset": "hash",

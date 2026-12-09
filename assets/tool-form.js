@@ -345,6 +345,30 @@
         '<span><small>每字节</small><b>异或后乘质数</b></span></div>' +
         '<p class="ws-fnv-note">FNV-1a 每字节先与当前值异或、再乘质数（32 位 01000193、64 位 100000001b3）；两位宽初值不同但步进相同。它只是非加密散列；空格与换行按原文计入，空文本结果即两个初值。</p></div>';
     }
+    function renderJavahashSign(raw) {
+      var text = String(raw);
+      var m = text.match(/^Java hashCode\s*(-?\d+)\s*\n十六进制\s*0x([0-9a-fA-F]+)/);
+      if (!m) {
+        var lsJv = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsJv[0] || raw) + "</p>" +
+          (lsJv.length > 1 ? '<p class="result-details">' + esc(lsJv.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var decimal = m[1], hex = m[2].toLowerCase();
+      var inputEl = document.getElementById("ff_value");
+      var inputText = inputEl ? String(inputEl.value) : "";
+      var units = inputText.length;
+      var standard = inputText === "123456789";
+      var label = "Java hashCode " + decimal + "，十六进制 0x" + hex + "，输入 " + units +
+        " 个 UTF-16 码元，有符号 32 位";
+      return '<div class="ws-java" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-java-head"><span>Java hashCode · 有符号 32 位</span>' + (standard ? "<em>标准样本 check</em>" : "<em>UTF-16 原文</em>") + "</div>" +
+        '<p class="ws-java-main"><code>' + esc(decimal) + "</code><span>十六进制 <b>0x" + hex + "</b></span></p>" +
+        '<div class="ws-java-facts"><span><small>UTF-16 码元</small><b>' + units + "</b></span>" +
+        '<span><small>位宽</small><b>32</b></span>' +
+        '<span><small>数值范围</small><b>有符号</b></span>' +
+        '<span><small>算法</small><b>h×31+c</b></span></div>' +
+        '<p class="ws-java-note">Java String.hashCode 按 UTF-16 码元逐位 h×31+c，结果为有符号 32 位，可能为负；空文本为 0。中文通常占 1 个码元、emoji 占 2 个码元。空格与换行按原文计入。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -1906,6 +1930,7 @@
           : ws.layout === "djb2-badge" ? renderDjb2Badge(raw)
           : ws.layout === "sdbm-badge" ? renderSdbmBadge(raw)
           : ws.layout === "fnv-dual" ? renderFnvDual(raw)
+          : ws.layout === "javahash-sign" ? renderJavahashSign(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
