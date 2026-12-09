@@ -658,6 +658,32 @@
         '<div class="ws-verify-row"><small>实际</small><code>' + esc(got) + "</code></div></div>" +
         '<p class="ws-verify-note">按首行哈希长度自动识别算法（8 CRC32 / 32 MD5 / 40 SHA-1 / 64 SHA-256 / 96 SHA-384 / 128 SHA-512）；原文保留内部换行、去掉末尾换行，期望值按小写比较。</p></div>';
     }
+    function renderHmacSign(raw) {
+      var text = String(raw);
+      if (/^首行写密钥/.test(text)) {
+        return '<p class="result-primary">首行写密钥，其后为消息</p>' +
+          '<p class="result-details">第一行是密钥；第二行起为消息，内部换行会保留。</p>';
+      }
+      if (/WebCrypto/.test(text)) {
+        return '<p class="result-primary">当前环境不支持 WebCrypto</p><p class="result-details">请使用较新的浏览器打开本页。</p>';
+      }
+      var m = text.match(/^算法\s*HMAC-SHA256\s*\n密钥长度\s*(\d+)[｜|]\s*消息长度\s*(\d+)\s*\n([0-9a-fA-F]{64})/m);
+      if (!m) {
+        var lsHm = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lsHm[0] || raw) + "</p>" +
+          (lsHm.length > 1 ? '<p class="result-details">' + esc(lsHm.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var keyLen = m[1], msgLen = m[2], sig = m[3].toLowerCase();
+      var label = "HMAC-SHA256 签名，" + sig + "，密钥长度 " + keyLen + "，消息长度 " + msgLen;
+      return '<div class="ws-hmac" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-hmac-head"><span>HMAC-SHA256 · 消息签名</span><em>256 位 · 64 HEX</em></div>' +
+        '<code class="ws-hmac-sig">' + esc(sig) + "</code>" +
+        '<div class="ws-hmac-facts"><span><small>密钥长度</small><b>' + esc(keyLen) + " 字符</b></span>" +
+        '<span><small>消息长度</small><b>' + esc(msgLen) + " 字符</b></span>" +
+        '<span><small>输出</small><b>256 位</b></span>' +
+        '<span><small>编码</small><b>HEX（小写）</b></span></div>' +
+        '<p class="ws-hmac-note">首行作为密钥，其余行作为消息并保留内部换行；长度按 JS 字符数计（中文按 1 字符）。签名用于验证消息完整性与来源，密钥需保密。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2246,6 +2272,7 @@
           : ws.layout === "xor8-fold" ? renderXor8Fold(raw)
           : ws.layout === "format-strip" ? renderFormatStrip(raw)
           : ws.layout === "verify-verdict" ? renderVerifyVerdict(raw)
+          : ws.layout === "hmac-sign" ? renderHmacSign(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
