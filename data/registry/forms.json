@@ -16589,12 +16589,13 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "粘贴文本，点击「计算」查看 SHA-1 40 位十六进制摘要。",
-   "empty": "输入文本后点击「计算」",
+   "hint": "输入文本，下方即时显示 SHA-1 的 160 位摘要（40 位十六进制）；已不推荐用于安全场景；标准样本 123456789 → f7c3bc1d…。",
+   "empty": "输入文本，查看 SHA-1 摘要",
    "result": {
-    "primaryIndex": 0
+    "view": "rv05"
    },
    "presets": [
     {
@@ -16621,7 +16622,14 @@
       "value": "小凝"
      }
     }
-   ]
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "sha1-seal",
+    "result": "rv05",
+    "live": true
+   }
   },
   "sha256": {
    "toolset": "hash",

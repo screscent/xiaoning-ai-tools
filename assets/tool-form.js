@@ -483,6 +483,25 @@
         '<span><small>安全性</small><b>已不安全</b></span></div>' +
         '<p class="ws-md5-note">MD5 输出 128 位摘要，已存在实用碰撞攻击，不应再用于签名或口令存储；仅建议校验非对抗性数据完整性。空格与换行按原文计入，空文本为 d41d8cd9…。</p></div>';
     }
+    function renderSha1Seal(raw) {
+      var text = String(raw);
+      var m = text.trim().match(/^([0-9a-fA-F]{40})$/);
+      if (!m) return '<pre class="result-code"><code>' + esc(text) + "</code></pre>";
+      var hex = m[1].toLowerCase();
+      var inputEl = document.getElementById("ff_value");
+      var inputText = inputEl ? String(inputEl.value) : "";
+      var bytes = Array.from(new TextEncoder().encode(inputText)).length;
+      var standard = inputText === "123456789";
+      var label = "SHA-1 " + hex + "，输入 " + bytes + " 字节，160 位摘要，40 位十六进制，已不推荐用于安全场景";
+      return '<div class="ws-sha1" role="img" aria-label="' + esc(label) + '">' +
+        '<div class="ws-sha1-head"><span>SHA-1 · 160 位摘要</span>' + (standard ? "<em>标准样本 check</em>" : "<em>UTF-8 原文</em>") + "</div>" +
+        '<p class="ws-sha1-main"><code>' + hex + "</code></p>" +
+        '<div class="ws-sha1-facts"><span><small>UTF-8 字节</small><b>' + bytes + "</b></span>" +
+        '<span><small>摘要</small><b>160 位</b></span>' +
+        '<span><small>十六进制</small><b>40 位</b></span>' +
+        '<span><small>安全性</small><b>已不推荐</b></span></div>' +
+        '<p class="ws-sha1-note">SHA-1 输出 160 位摘要，已出现实用碰撞，不建议用于签名、证书或口令存储；可用于旧系统兼容与非对抗性校验。空格与换行按原文计入，空文本为 da39a3ee…。</p></div>';
+    }
     function renderCrc16Frame(raw) {
       var text = String(raw);
       var m = text.match(/^CRC16\/MODBUS\s*([0-9A-Fa-f]{4})\s*\n高字节在前\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s*\n十进制\s*(\d+)/);
@@ -2050,6 +2069,7 @@
           : ws.layout === "gitblob-seal" ? renderGitblobSeal(raw)
           : ws.layout === "md4-seal" ? renderMd4Seal(raw)
           : ws.layout === "md5-seal" ? renderMd5Seal(raw)
+          : ws.layout === "sha1-seal" ? renderSha1Seal(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
