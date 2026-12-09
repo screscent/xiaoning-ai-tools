@@ -3039,6 +3039,26 @@
       if (facts.length) html += '<p class="ws-formula">' + esc(facts[facts.length - 1]) + "</p>";
       return html;
     }
+    function renderSafeFrame(raw) {
+      var text = String(raw);
+      var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
+      var xm = text.match(/偏移\s*x=(-?\d+)\s*y=(-?\d+)/);
+      var mm = text.match(/边距\s*([\d.]+)%（四边）/);
+      var sw = sm ? Number(sm[1]) : 0, sh = sm ? Number(sm[2]) : 0;
+      var dx = xm ? Number(xm[1]) : 0, dy = xm ? Number(xm[2]) : 0;
+      var margin = mm ? mm[1] : "—";
+      var cw = sw + dx * 2, ch = sh + dy * 2;
+      var wp = cw > 0 ? Math.max(1, Math.min(100, Math.round(sw / cw * 100))) : 100;
+      var hp = ch > 0 ? Math.max(1, Math.min(100, Math.round(sh / ch * 100))) : 100;
+      var bw = ch > 0 ? Math.max(60, Math.min(560, Math.round(180 * cw / ch))) : 180;
+      var safe = sw + " × " + sh;
+      return '<div class="ws-safe" role="group" aria-label="安全区 ' + esc(safe) + "，偏移 x=" + esc(dx) + " y=" + esc(dy) + "，边距 " + esc(margin) + '%">' +
+        '<div class="ws-safe-hero"><small>安全区</small><b>' + esc(safe) + '</b><span>边距 ' + esc(margin) + '%（四边）</span></div>' +
+        '<div class="ws-safe-frame" style="width:' + bw + 'px" role="img" aria-label="安全框：安全区 ' + esc(safe) + "，偏移 x=" + esc(dx) + " y=" + esc(dy) + '">' +
+        '<div class="ws-safe-inner" style="width:' + wp + '%;height:' + hp + '%"><span>' + esc(safe) + '</span></div></div>' +
+        '<div class="ws-safe-facts"><span><small>偏移</small><b>x=' + esc(dx) + ' y=' + esc(dy) + '</b></span><span><small>边距</small><b>' + esc(margin) + '%</b></span></div>' +
+        '</div>';
+    }
     function renderPxMm(raw) {
       var text = String(raw);
       var m = text.match(/(\d+)px\s*@\s*(\d+)dpi\s*=\s*([\d.]+)\s*mm（([\d.]+)\s*cm）/);
@@ -3523,6 +3543,7 @@
           : ws.layout === "scale-area" ? renderScaleArea(raw)
           : ws.layout === "ppi-gauge" ? renderPpiGauge(raw)
           : ws.layout === "px-mm" ? renderPxMm(raw)
+          : ws.layout === "safe-frame" ? renderSafeFrame(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
