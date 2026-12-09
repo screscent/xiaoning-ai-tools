@@ -125,6 +125,21 @@
       clearTimeout(liveTimer);
       liveTimer = setTimeout(function () { if (liveComplete()) submit(true); }, 240);
     }
+    function renderGradient(raw) {
+      var text = String(raw);
+      var gradM = text.match(/linear-gradient\([^)]*\)/);
+      if (!gradM) {
+        var ls = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(ls[0] || raw) + "</p>" +
+          (ls.length > 1 ? '<p class="result-details">' + esc(ls.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var grad = gradM[0];
+      var facts = text.split(/\r?\n/).map(function (s) { return s.trim(); })
+        .filter(function (l) { return l && !/^linear-gradient/.test(l); });
+      return '<div class="rv-grad-band" style="background:' + esc(grad) + '" aria-label="渐变预览 ' + esc(grad) + '"></div>' +
+        '<pre class="rv-code">' + esc(grad) + "</pre>" +
+        (facts.length ? '<div class="rv-grad-facts">' + facts.map(function (f) { return "<span>" + esc(f) + "</span>"; }).join("") + "</div>" : "");
+    }
     function renderBand(raw) {
       var text = String(raw), stops = [], m;
       var re = /(-?\d+)%\s+(#[0-9a-fA-F]{3,8})/g;
@@ -375,7 +390,9 @@
           : ws.layout === "tone-band" ? renderBand(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
-        card.innerHTML = '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
+        card.innerHTML = ws.layout === "gradient-fill"
+          ? renderGradient(raw)
+          : '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
       } else if (view === "rv02" || view === "RV-02") {
         var rows = raw.split(/\r?\n/).map(function (line) {
           var m = line.match(/^(.*?)\s*(?:=|:|：)\s*(.+)$/);

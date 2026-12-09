@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="color::gradient">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选起止色与角度，一次给出 CSS、双色与角度回显；角度 0–360 循环。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="color::gradient" data-workspace="W-05" data-relation="R3">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选起止色与角度，渐变带即时预览，下方给出可复制的 CSS；角度 0–360。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入两色与角度，再点击「生成」查看渐变</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv07" aria-live="polite"><p class="result-empty">输入两色与角度，点击「生成」查看渐变</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/color/hex2rgb.html">HEX 转 RGB</a><a class="chip" href="../../tools/color/rgb2hex.html">RGB 转 HEX</a><a class="chip" href="../../tools/color/hex2hsl.html">HEX 转 HSL</a><a class="chip" href="../../tools/color/hsl2hex.html">HSL 转 HEX</a></div></section>
 <details class="advanced-input">
@@ -43,7 +40,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "gradient"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出格式", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "css", "label": "CSS"}, {"value": "stops", "label": "色标"}, {"value": "json", "label": "JSON"}]}, {"id": "from", "type": "text", "label": "起始色", "default": "#165dff", "placeholder": "#RRGGBB 或 #RGB"}, {"id": "to", "type": "text", "label": "结束色", "default": "#ffffff", "placeholder": "#RRGGBB 或 #RGB"}, {"id": "angle", "type": "stepper", "label": "角度 °", "default": "90", "min": 0, "max": 360, "step": 1}], "compose": "{format}\n{from},{to},{angle}", "example": "detail\n#165dff,#ffffff,90", "submitLabel": "生成", "hint": "选起止色与角度，一次给出 CSS、双色与角度回显；角度 0–360 循环。", "empty": "输入两色与角度，再点击「生成」查看渐变", "presets": [{"label": "蓝白 180°", "values": {"format": "detail", "from": "#165dff", "to": "#ffffff", "angle": "180"}}, {"label": "红黄 90°", "values": {"format": "detail", "from": "#ff0000", "to": "#ffff00", "angle": "90"}}, {"label": "深色 45°", "values": {"format": "detail", "from": "#1a2b3c", "to": "#0f1720", "angle": "45"}}, {"label": "空内容", "values": {"format": "detail", "from": "", "to": "", "angle": "90"}}], "viz": "swatches", "key": "gradient"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出格式", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "css", "label": "CSS"}, {"value": "stops", "label": "色标"}, {"value": "json", "label": "JSON"}]}, {"id": "from", "type": "text", "label": "起始色", "default": "#165dff", "placeholder": "#RRGGBB 或 #RGB"}, {"id": "to", "type": "text", "label": "结束色", "default": "#ffffff", "placeholder": "#RRGGBB 或 #RGB"}, {"id": "angle", "type": "stepper", "label": "角度 °", "default": "90", "min": 0, "max": 360, "step": 1}], "compose": "{format}\n{from},{to},{angle}", "example": "detail\n#165dff,#ffffff,90", "submitLabel": "生成", "hint": "选起止色与角度，渐变带即时预览，下方给出可复制的 CSS；角度 0–360。", "empty": "输入两色与角度，点击「生成」查看渐变", "presets": [{"label": "蓝白 180°", "values": {"format": "detail", "from": "#165dff", "to": "#ffffff", "angle": "180"}}, {"label": "红黄 90°", "values": {"format": "detail", "from": "#ff0000", "to": "#ffff00", "angle": "90"}}, {"label": "深色 45°", "values": {"format": "detail", "from": "#1a2b3c", "to": "#0f1720", "angle": "45"}}, {"label": "空内容", "values": {"format": "detail", "from": "", "to": "", "angle": "90"}}], "workspace": {"model": "W-05", "relation": "R3", "layout": "gradient-fill", "result": "rv07", "live": true, "liveWhen": "^#?[0-9a-fA-F]{3,6}$"}, "result": {"view": "rv07"}, "key": "gradient"};</script>
 <script src="../../assets/toolsets/color.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

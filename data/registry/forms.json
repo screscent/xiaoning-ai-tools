@@ -30035,8 +30035,8 @@
    "compose": "{format}\n{from},{to},{angle}",
    "example": "detail\n#165dff,#ffffff,90",
    "submitLabel": "生成",
-   "hint": "选起止色与角度，一次给出 CSS、双色与角度回显；角度 0–360 循环。",
-   "empty": "输入两色与角度，再点击「生成」查看渐变",
+   "hint": "选起止色与角度，渐变带即时预览，下方给出可复制的 CSS；角度 0–360。",
+   "empty": "输入两色与角度，点击「生成」查看渐变",
    "presets": [
     {
      "label": "蓝白 180°",
@@ -30075,7 +30075,17 @@
      }
     }
    ],
-   "viz": "swatches"
+   "workspace": {
+    "model": "W-05",
+    "relation": "R3",
+    "layout": "gradient-fill",
+    "result": "rv07",
+    "live": true,
+    "liveWhen": "^#?[0-9a-fA-F]{3,6}$"
+   },
+   "result": {
+    "view": "rv07"
+   }
   },
   "color::shadow": {
    "toolset": "color",
