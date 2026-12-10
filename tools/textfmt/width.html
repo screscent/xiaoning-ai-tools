@@ -9,19 +9,42 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/text/index.html">文本与内容</a> / <a href="../../tools/textfmt/index.html">文本整理与格式</a> / 全角半角互转</div>
-<h1>全角半角互转</h1><p class="lead">选择方向，转换全角/半角字符</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">文本与内容 · 文本整理与格式</div>
+  <h1>全角半角互转</h1>
+  <p class="lead">选择方向，转换全角/半角字符</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-workspace" data-form="textfmt::width" data-workspace="W-03" data-relation="R2">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">f2h 处理 U+FF01–FF5E 与全角空格 U+3000；h2f 处理 U+0021–007E 与普通空格。中文汉字与 。、 等区段外字符不动；，；！？ 等全角 ASCII 标点会转换，Tab、NBSP 与换行不动。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">开始转换</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">选择方向并粘贴文本；空正文不能转换</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/textfmt/en2cn.html">英文标点转中文</a><a class="chip" href="../../tools/textfmt/cn2en.html">中文标点转英文</a><a class="chip" href="../../tools/textfmt/space.html">中英文加空格</a><a class="chip" href="../../tools/textfmt/cipher.html">轻量文本混淆</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：f2h
+ＡＢＣ。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "width"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "direction", "type": "select", "label": "转换方向", "default": "f2h", "options": [{"value": "f2h", "label": "全角 → 半角（Ａ→A，　→空格）"}, {"value": "h2f", "label": "半角 → 全角（A→Ａ，空格→　）"}]}, {"id": "body", "type": "text", "multiline": true, "rows": 10, "label": "待转换文本", "default": "ＡＢＣ１２３！？　中文", "placeholder": "转换全角 ASCII 区段/半角可见 ASCII 与普通空格；中文汉字、。、Tab、换行不动"}], "compose": "{direction}\n{body}", "composeMode": "values", "example": "f2h\nＡＢＣ", "submitLabel": "开始转换", "hint": "f2h 处理 U+FF01–FF5E 与全角空格 U+3000；h2f 处理 U+0021–007E 与普通空格。中文汉字与 。、 等区段外字符不动；，；！？ 等全角 ASCII 标点会转换，Tab、NBSP 与换行不动。", "empty": "选择方向并粘贴文本；空正文不能转换", "result": {"view": "rv05", "allowPlainOutput": true}, "presets": [{"label": "全角英文数字", "values": {"direction": "f2h", "body": "ＡＢＣｘｙｚ１２３"}}, {"label": "全角空格标点", "values": {"direction": "f2h", "body": "Ａ！Ｂ？　Ｃ"}}, {"label": "反向 h2f", "values": {"direction": "h2f", "body": "ABC 123!?"}}, {"label": "中文与 Tab", "values": {"direction": "f2h", "body": "中文。、\tＡＢＣ\n下一行"}}], "workspace": {"model": "W-03", "relation": "R2", "layout": "width-text", "result": "rv05", "live": false, "copyRaw": true}, "key": "width"};</script>
 <script src="../../assets/toolsets/textfmt.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

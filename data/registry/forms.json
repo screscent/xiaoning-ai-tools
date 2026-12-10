@@ -37694,6 +37694,27 @@
     {"label": "句首大写", "values": {"mode": "sentence", "body": "hello. world! how are you?"}}
    ],
    "workspace": {"model": "W-03", "relation": "R2", "layout": "case-text", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "textfmt::width": {
+   "toolset": "textfmt",
+   "fields": [
+    {"id": "direction", "type": "select", "label": "转换方向", "default": "f2h", "options": [{"value": "f2h", "label": "全角 → 半角（Ａ→A，　→空格）"}, {"value": "h2f", "label": "半角 → 全角（A→Ａ，空格→　）"}]},
+    {"id": "body", "type": "text", "multiline": true, "rows": 10, "label": "待转换文本", "default": "ＡＢＣ１２３！？　中文", "placeholder": "转换全角 ASCII 区段/半角可见 ASCII 与普通空格；中文汉字、。、Tab、换行不动"}
+   ],
+   "compose": "{direction}\n{body}",
+   "composeMode": "values",
+   "example": "f2h\nＡＢＣ",
+   "submitLabel": "开始转换",
+   "hint": "f2h 处理 U+FF01–FF5E 与全角空格 U+3000；h2f 处理 U+0021–007E 与普通空格。中文汉字与 。、 等区段外字符不动；，；！？ 等全角 ASCII 标点会转换，Tab、NBSP 与换行不动。",
+   "empty": "选择方向并粘贴文本；空正文不能转换",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "全角英文数字", "values": {"direction": "f2h", "body": "ＡＢＣｘｙｚ１２３"}},
+    {"label": "全角空格标点", "values": {"direction": "f2h", "body": "Ａ！Ｂ？　Ｃ"}},
+    {"label": "反向 h2f", "values": {"direction": "h2f", "body": "ABC 123!?"}},
+    {"label": "中文与 Tab", "values": {"direction": "f2h", "body": "中文。、\tＡＢＣ\n下一行"}}
+   ],
+   "workspace": {"model": "W-03", "relation": "R2", "layout": "width-text", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

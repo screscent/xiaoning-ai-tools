@@ -4345,6 +4345,20 @@
           '<span><small>结构变化</small><b data-flattened="' + (m.flattened ? "1" : "0") + '">' + (m.flattened ? "已压平" : "保留换行") + '</b></span></div>' +
         '<p class="case-note">title 只把 ASCII 字母词的首字母大写、其余小写；sentence 识别 <code>. ! ? 。 ！ ？</code> 后的 ASCII 字母。snake/kebab/camel 会把空白、下划线、连字符及小写/数字后的大写边界作为分词依据，不保留多行结构。</p></div>';
     }
+    function renderWidthText(raw, warning, meta) {
+      var m = meta && meta.width ? meta.width : { direction: "f2h", matched: 0, length: 0, lines: 0, changed: false };
+      var name = m.direction === "h2f" ? "半角 → 全角" : "全角 → 半角";
+      var aria = "全角半角转换，" + name + "，匹配 " + m.matched + " 个字符，原文 " + m.length + " 个 UTF-16 码元，" + (m.changed ? "有变化" : "无变化");
+      return '<div class="ws-width" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="width-head"><span class="width-mode" data-direction="' + esc(m.direction) + '">' + esc(name) + '</span><span>' + (m.changed ? "已生成对应宽度字符" : "没有匹配字符，原文保持不变") + '</span></div>' +
+        '<div class="width-card"><small>CONVERTED TEXT · 中文与换行按原样保留</small><pre class="width-text"><code>' + esc(raw) + '</code></pre></div>' +
+        '<div class="width-stats"><span><small>匹配字符</small><b data-matched="' + m.matched + '">' + m.matched + '</b></span>' +
+          '<span><small>原文 UTF-16 码元</small><b data-length="' + m.length + '">' + m.length + '</b></span>' +
+          '<span><small>行数</small><b data-lines="' + m.lines + '">' + m.lines + '</b></span>' +
+          '<span><small>是否变化</small><b data-changed="' + (m.changed ? "1" : "0") + '">' + (m.changed ? "有变化" : "无变化") + '</b></span></div>' +
+        (m.matched === 0 ? '<p class="width-zero" role="status">没有可转换字符：中文汉字、。、Tab、NBSP 与换行不在本工具范围内。</p>' : '') +
+        '<p class="width-note">f2h 仅处理 U+FF01–FF5E 与 U+3000 全角空格；h2f 仅处理 U+0021–007E 与普通空格。中文汉字和“。、”等区段外字符不变，“，；！？”等全角 ASCII 标点会转换；空格在 U+0020 与 U+3000 之间映射。复制只含结果文本。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5474,6 +5488,7 @@
           : ws.layout === "unique-lines" ? renderUniqueLines(raw, warning, meta)
           : ws.layout === "sort-lines" ? renderSortLines(raw, warning, meta)
           : ws.layout === "case-text" ? renderCaseText(raw, warning, meta)
+          : ws.layout === "width-text" ? renderWidthText(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5547,7 +5562,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
