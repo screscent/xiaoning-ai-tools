@@ -37488,6 +37488,26 @@
     {"label": "末尾换行", "values": {"a": "a\n"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "remove-blank-lines", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "textfmt::blank2one": {
+   "toolset": "textfmt",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "待处理多行文本", "default": "a\n\n\n\nb", "placeholder": "多个连续空行压成一个；仅空格/U+3000 空行参与，Tab/NBSP 会阻断"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "a\n\n\n\nb",
+   "submitLabel": "压缩连续空行",
+   "hint": "连续两个及以上空行段 → 一个空行（\\n\\n）；仅空格和全角空格空行参与，Tab/NBSP 不匹配。非空行首尾空白不处理。",
+   "empty": "输入文本后压缩；空文本匹配数为 0",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "多空行", "values": {"a": "a\n\n\n\nb"}},
+    {"label": "空格全角行", "values": {"a": "a\n \n　\n\nb"}},
+    {"label": "Tab 边界", "values": {"a": "a\n\n\t\n\nb"}},
+    {"label": "空文本", "values": {"a": ""}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "blank-lines-to-one", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

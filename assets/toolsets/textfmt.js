@@ -4299,9 +4299,12 @@ function tfRmBlank(s){
   return x
 }
 function tfBlankToOne(s){
+  const body=String(s==null?'':s);
   let n=0;
-  const out=String(s).replace(/(?:\r?\n[ \u3000]*){2,}/g,m=>{n++;return '\n\n'});
-  return out+'\n\n压缩连续空行 '+n+' 处';
+  const out=body.replace(/(?:\r?\n[ \u3000]*){2,}/g,m=>{n++;return '\n\n'});
+  const x=new String(out);
+  x.__xnBlankToOne={matches:n,beforeLines:body.split(/\r?\n/).length,afterLines:out.split('\n').length,changed:out!==body};
+  return x
 }
 function tfSqueezeSpace(s){
   let n=0;
