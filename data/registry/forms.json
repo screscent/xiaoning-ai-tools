@@ -36651,6 +36651,29 @@
     {"label": "双空列表", "values": {"a": "", "b": ""}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "multiset-ledger", "result": "rv05", "live": false}
+  },
+  "diff::linematch": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 9, "label": "左侧列表（每行一项）", "default": "hello world\ngamma", "placeholder": "最多处理左侧前 50 个非空行"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 9, "label": "右侧列表（每行一项）", "default": "hello there\ngamma", "placeholder": "右侧每行最多匹配一次"},
+    {"id": "threshold", "type": "number", "default": 40, "min": 5, "max": 95, "step": 5, "required": true, "label": "灵敏度阈值（%）", "hint": "5–95；越高越严格"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "左侧列表 + 单独一行 === + 右侧列表；阈值独立设置",
+   "submitLabel": "开始匹配",
+   "hint": "按相邻字符组合计算行相似度，为左侧每行贪心匹配未占用的右侧行；阈值 5–95%。左侧最多处理 50 行，结果最多展示 30 行。",
+   "empty": "填写左右非空行列表后开始相似匹配；空行不参与",
+   "result": {"view": "rv05", "primaryMatch": "^匹配", "errorMatch": "^左右两侧都需有非空行"},
+   "presets": [
+    {"label": "部分相似", "values": {"a": "hello world\ngamma", "b": "hello there\ngamma", "threshold": 40}},
+    {"label": "完全一致", "values": {"a": "alpha beta\ngamma", "b": "alpha beta\ngamma", "threshold": 40}},
+    {"label": "右侧不可复用", "values": {"a": "ab\nab", "b": "ab", "threshold": 40}},
+    {"label": "空侧错误", "values": {"a": "", "b": "abc", "threshold": 40}}
+   ],
+   "runtimeGlobals": {"__XN_THRESH": {"field": "threshold", "divisor": 100}},
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "match-ledger", "result": "rv05", "live": false}
   }
  }
 }

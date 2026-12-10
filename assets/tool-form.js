@@ -3420,6 +3420,38 @@
         '<p class="ws-lev-note">' + esc(rawNote) + '；长度按 trim 后的 Unicode 码点计数，每段最多 400 码点。</p>' +
         '</div>';
     }
+    function renderLineMatch(raw) {
+      var text = String(raw).trim();
+      var lines = text.split("\n");
+      var hm = lines[0].match(/^匹配\s*(\d+)\s*\/\s*(\d+)\s*行（灵敏度\s*(\d+)%）$/);
+      if (!hm) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var matched = Number(hm[1]), total = Number(hm[2]), threshold = hm[3];
+      var rows = [];
+      for (var i = 1; i < lines.length; i++) {
+        var line = lines[i], m = line.match(/^L(\d+) ↔ R(\d+)（(\d+)%）([\s\S]*)$/);
+        if (m) rows.push({ kind: "match", left: m[1], right: m[2], pct: m[3], source: m[4] });
+        else if ((m = line.match(/^L(\d+) ↔ 无匹配 ([\s\S]*)$/))) rows.push({ kind: "miss", left: m[1], right: "", pct: "", source: m[2] });
+        else return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      }
+      var missed = Math.max(0, total - matched), hidden = Math.max(0, total - rows.length);
+      var aria = "匹配 " + matched + " / " + total + " 行，灵敏度 " + threshold + "%；" + rows.map(function (r) {
+        return "L" + r.left + (r.kind === "match" ? " 匹配 R" + r.right + "，" + r.pct + "%" : " 无匹配") + "，原文 " + r.source;
+      }).join("；");
+      return '<div class="ws-lm" role="group" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' +
+        '<div class="ws-lm-hero"><div><small>行匹配</small><b data-matched="' + matched + '" data-total="' + total + '">' + matched + '<span> / ' + total + '</span></b></div><i data-threshold="' + threshold + '">灵敏度 ' + threshold + '%</i></div>' +
+        '<div class="ws-lm-stats"><span class="match"><small>已匹配</small><b>' + matched + '</b></span><span class="miss"><small>总未匹配</small><b>' + missed + '</b></span><span><small>当前展示</small><b>' + rows.length + ' 行</b></span></div>' +
+        '<div class="ws-lm-rows">' + rows.map(function (r) {
+          var pair = r.kind === "match"
+            ? '<span class="ln">L' + esc(r.left) + '</span><i class="arrow" aria-hidden="true">→</i><span class="ln right">R' + esc(r.right) + '</span><b class="pct">' + esc(r.pct) + '%</b>'
+            : '<span class="ln">L' + esc(r.left) + '</span><i class="arrow" aria-hidden="true">→</i><span class="no-match">无匹配</span>';
+          var rowAria = "L" + r.left + (r.kind === "match" ? " 匹配 R" + r.right + "，相似度 " + r.pct + "%" : " 无匹配") + "；原文 " + r.source;
+          return '<div class="ws-lm-row ' + r.kind + '" data-kind="' + r.kind + '" data-left="' + esc(r.left) + '" data-right="' + esc(r.right) + '" data-pct="' + esc(r.pct) + '" aria-label="' + esc(rowAria).replace(/"/g, "&quot;") + '">' +
+            '<div class="pair">' + pair + '</div><code class="src">' + esc(r.source) + '</code></div>';
+        }).join("") + '</div>' +
+        (hidden > 0 ? '<p class="more">另有 ' + hidden + ' 行未在结果中展示；最多输出 30 行，这不代表它们未匹配。</p>' : '') +
+        (total === 50 ? '<p class="limit">左侧仅处理前 50 个非空行；若左侧更长，后续行未参与匹配。</p>' : '') +
+        '<p class="ws-lm-note">行号是空行过滤后的序号；右侧每行最多被占用一次。左侧原文在 raw 中最多保留前 24 个 JavaScript 字符。</p></div>';
+    }
     function renderMultiset(raw) {
       var text = String(raw).trim();
       var same = text.match(/^忽略顺序后一致（共\s*(\d+)\s*种行）$/);
@@ -4363,6 +4395,7 @@
           : ws.layout === "blank-verdict" ? renderBlankVerdict(raw)
           : ws.layout === "char-splice" ? renderCharSplice(raw)
           : ws.layout === "multiset-ledger" ? renderMultiset(raw)
+          : ws.layout === "match-ledger" ? renderLineMatch(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -4418,6 +4451,14 @@
         }
       });
       if (bad) { setError(bad); return; }
+      var runtimeGlobals = cfg.runtimeGlobals || {};
+      Object.keys(runtimeGlobals).forEach(function (name) {
+        var spec = runtimeGlobals[name];
+        if (!spec || !spec.field || !inputs[spec.field]) return;
+        var val = Number(inputs[spec.field].value);
+        if (spec.divisor) val = val / Number(spec.divisor);
+        window[name] = val;
+      });
       var input = compose(cfg.compose, values(), cfg.composeMode === "raw");
       var raw = $("in"); if (raw) { raw.value = input; raw.dataset.userEdited = ""; }
       if (msg) msg.textContent = "";
