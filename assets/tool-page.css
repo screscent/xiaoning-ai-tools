@@ -2266,3 +2266,18 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-ratio-row b{font:600 15px/1.35 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900);text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .ws-ratio-note{margin:0;font-size:12px;line-height:1.5;color:var(--ink-400)}
 @media (max-width:560px){.ws-ratio-hero{grid-template-columns:1fr}.ws-ratio-hero span{justify-self:start}.ws-ratio-row{grid-template-columns:1fr 56px minmax(80px,auto);gap:6px;padding:8px 10px}}
+.tool-workspace[data-form="diff::stats"] #toolFormFields{grid-template-columns:1fr 1fr}
+.tool-workspace[data-form="diff::stats"] #toolFormFields .form-field.is-wide{grid-column:auto}
+.ws-diffstats{display:grid;gap:12px}
+.ws-diffstats-hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 10px;padding:14px 16px;border:1px solid var(--line-200);border-radius:10px;background:var(--bg-050)}
+.ws-diffstats-hero small{grid-column:1 / -1;font-size:12px;color:var(--ink-500)}
+.ws-diffstats-hero b{font:700 28px/1.15 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
+.ws-diffstats-hero span{font-size:12px;color:var(--ink-500);justify-self:end}
+.ws-diffstats-rows{display:grid;gap:8px}
+.ws-diffstat{display:grid;grid-template-columns:72px 42px 1fr;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line-200);border-radius:10px;background:var(--card)}
+.ws-diffstat>span{font-size:13px;color:var(--ink-700)}
+.ws-diffstat>b{font:600 15px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900);text-align:right}
+.ws-diffstat>i{display:block;height:8px;border-radius:999px;background:var(--bg-050);overflow:hidden}
+.ws-diffstat>i>em{display:block;height:100%;border-radius:999px;background:var(--line-blue)}
+.ws-diffstat.add>i>em{background:var(--line-teal)}.ws-diffstat.del>i>em{background:var(--line-amber-strong)}
+@media (max-width:700px){.tool-workspace[data-form="diff::stats"] #toolFormFields{grid-template-columns:1fr}.tool-workspace[data-form="diff::stats"] #toolFormFields .form-field.is-wide{grid-column:1 / -1}.ws-diffstats-hero{grid-template-columns:1fr}.ws-diffstats-hero span{justify-self:start}}

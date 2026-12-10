@@ -36310,6 +36310,53 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "diff::stats": {
+   "toolset": "diff",
+   "fields": [
+    {
+     "id": "a",
+     "type": "text",
+     "multiline": true,
+     "rows": 9,
+     "label": "原文",
+     "default": "alpha\nbeta\ngamma",
+     "placeholder": "粘贴原始文本，逐行比较"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "multiline": true,
+     "rows": 9,
+     "label": "新文",
+     "default": "alpha\nbeta2\ngamma\ndelta",
+     "placeholder": "粘贴修改后的文本，逐行比较"
+    }
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原文 + 换行 === 换行 + 新文",
+   "submitLabel": "统计差异",
+   "hint": "左右粘贴两段文本，自动按行计算新增、删除、相同行与 LCS 行相似度；无需手动输入分隔符。",
+   "empty": "填写原文与新文后统计差异；一侧为空也可比较",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "行相似度",
+    "errorMatch": "^(用一行|文本过大)"
+   },
+   "presets": [
+    {"label": "局部修改", "values": {"a": "alpha\nbeta\ngamma", "b": "alpha\nbeta2\ngamma\ndelta"}},
+    {"label": "完全一致", "values": {"a": "a\nb", "b": "a\nb"}},
+    {"label": "完全不同", "values": {"a": "a\nb", "b": "c\nd"}},
+    {"label": "中文示例", "values": {"a": "一\n二\n三", "b": "一\n三\n四"}}
+   ],
+   "workspace": {
+    "model": "W-11",
+    "relation": "R1",
+    "layout": "diff-stats",
+    "result": "rv05",
+    "live": false
+   }
   }
  }
 }

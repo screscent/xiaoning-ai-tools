@@ -3361,6 +3361,24 @@
         '<div class="ws-pv-facts"><span><small>输入</small><b>' + esc(n) + '</b></span><span><small>结论</small><b>' + esc(isPrime ? "质数" : (factor ? "合数" : "偶数/合数")) + '</b></span></div>' +
         '</div>';
     }
+    function renderDiffStats(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/新增行\s*(\d+)\s*\n删除行\s*(\d+)\s*\n相同行\s*(\d+)\s*\n行相似度\s*([\d.]+)%/);
+      if (!m) return '<p class="result-primary">' + esc(text) + '</p>';
+      var add = Number(m[1]), del = Number(m[2]), same = Number(m[3]), sim = m[4];
+      var max = Math.max(add, del, same, 1);
+      var rows = [
+        { key: "add", label: "新增行", value: add, cls: "add" },
+        { key: "del", label: "删除行", value: del, cls: "del" },
+        { key: "same", label: "相同行", value: same, cls: "same" }
+      ];
+      var aria = "行相似度 " + sim + "%，新增 " + add + " 行，删除 " + del + " 行，相同 " + same + " 行";
+      return '<div class="ws-diffstats" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="ws-diffstats-hero"><small>行相似度</small><b>' + esc(sim) + '%</b><span>LCS 行级统计</span></div>' +
+        '<div class="ws-diffstats-rows">' + rows.map(function (r) {
+          return '<div class="ws-diffstat ' + r.cls + '"><span>' + r.label + '</span><b>' + r.value + '</b><i aria-hidden="true"><em style="width:' + (r.value / max * 100).toFixed(1) + '%"></em></i></div>';
+        }).join("") + '</div></div>';
+    }
     function renderRatioSplit(raw) {
       var text = String(raw).trim();
       var lines = text.split(/\r?\n/).filter(Boolean);
@@ -3956,6 +3974,7 @@
           : ws.layout === "fact-seal" ? renderFactSeal(raw)
           : ws.layout === "gcd-divisors" ? renderGcdDivisors(raw)
           : ws.layout === "ratio-split" ? renderRatioSplit(raw)
+          : ws.layout === "diff-stats" ? renderDiffStats(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -4157,7 +4176,7 @@
       el.addEventListener("input", updatePreview);
       el.addEventListener("change", updatePreview);
       el.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") { e.preventDefault(); submit(); }
+        if (e.key === "Enter" && (el.tagName !== "TEXTAREA" || e.ctrlKey || e.metaKey)) { e.preventDefault(); submit(); }
       });
     });
 
