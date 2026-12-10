@@ -1313,14 +1313,17 @@ function punctSqueeze(s){
   return x
 }
 function stripListNo(s){
-  const rows=String(s).split(/\r?\n/);
-  let n=0;
+  const rows=String(s==null?'':s).split(/\r?\n/);
+  let changed=0;const flags=[];
   const out=rows.map(line=>{
     const r=line.replace(/^\s*(?:[-*•·]\s+|\d+[.、)]\s*|[（(]\d+[)）]\s*)/,'');
-    if(r!==line)n++;
+    if(r!==line){changed++;flags.push(1)}else flags.push(0);
     return r;
   });
-  return out.join('\n')+'\n\n共去掉 '+n+' 行编号/符号';
+  const text=out.join('\n');
+  const x=new String(text);
+  x.__xnDenumber={original:rows.length,changed,unchanged:rows.length-changed,flags};
+  return x
 }
 function lineWrap(input){
   let pre,suf,body,legacy=false;

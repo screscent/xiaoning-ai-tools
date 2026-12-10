@@ -4389,6 +4389,32 @@
         (m.matches === 0 ? '<p class="punct-zero" role="status">没有发现同一标点的连续重复；不同标点交替（如 !?!?）不会合并。</p>' : '') +
         '<p class="punct-note">仅处理 <code>，。！？；：、… , . ! ? ; :</code> 的同字符连续段；不 trim、不跨行。注意 <code>……</code> 会压成单个 <code>…</code>，如需保留六点省略号请先确认后再复制。</p></div>';
     }
+    function renderDenumberRows(raw, warning, meta) {
+      var m = meta && meta.denumber ? meta.denumber : { original: 0, changed: 0, unchanged: 0, flags: [] };
+      var flags = Array.isArray(m.flags) ? m.flags : [];
+      var rows = raw.split("\n"), keptIdx = 0, limit = 50, count = Math.min(limit, m.original || rows.length);
+      var list = [];
+      for (var i = 0; i < count; i++) {
+        var changed = flags[i] === 1;
+        var text = rows[keptIdx++] || "";
+        var empty = text === "";
+        var tag = changed ? "已清理" : (empty ? "空行保留" : "原样保留");
+        list.push('<div class="denum-row ' + (changed ? "is-changed" : "is-kept") + '" data-original="' + (i + 1) + '" data-changed="' + (changed ? "1" : "0") + '" aria-label="原第 ' + (i + 1) + ' 行，' + tag + '">' +
+          '<span class="denum-no">原 ' + (i + 1) + '</span><span class="denum-state">' + tag + '</span>' +
+          (empty ? '<span class="denum-empty">（空行）</span>' : '<code>' + esc(text) + '</code>') + '</div>');
+      }
+      var aria = "去除行首编号，原始 " + m.original + " 行，已清理 " + m.changed + " 行，原样保留 " + m.unchanged + " 行";
+      return '<div class="ws-denum" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="denum-warning" role="note">数字编号后的空格可选：<code>1.5 版本</code> 也可能被清理为 <code>5 版本</code>，请核对版本号与年份。</div>' +
+        '<div class="denum-list" data-original="' + (m.original || rows.length) + '">' + list.join("") + '</div>' +
+        ((m.original || rows.length) > limit ? '<p class="denum-more">仅显示前 ' + limit + ' 行；完整结果在下方文本与复制内容中。</p>' : '') +
+        '<div class="denum-stats"><span><small>原始行数</small><b data-original="' + m.original + '">' + m.original + '</b></span>' +
+          '<span><small>已清理</small><b data-changed="' + m.changed + '">' + m.changed + '</b></span>' +
+          '<span><small>原样保留</small><b data-unchanged="' + m.unchanged + '">' + m.unchanged + '</b></span></div>' +
+        (m.changed === 0 ? '<p class="denum-zero" role="status">没有发现可去除的行首编号；普通行与空行保持原样。</p>' : '') +
+        '<details class="denum-raw"><summary>查看完整清理文本</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
+        '<p class="denum-note">支持 <code>1.</code>、<code>1、</code>、<code>1)</code>、<code>（1）</code>、<code>(1)</code> 与 <code>- * • ·</code> 项目符号；项目符号后需要空白。只处理行首，不删除空行、不改行中内容。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5521,6 +5547,7 @@
           : ws.layout === "width-text" ? renderWidthText(raw, warning, meta)
           : ws.layout === "byte-stats" ? renderByteStats(raw, warning, meta)
           : ws.layout === "punct-text" ? renderPunctText(raw, warning, meta)
+          : ws.layout === "denumber-rows" ? renderDenumberRows(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5594,7 +5621,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

@@ -37755,6 +37755,26 @@
     {"label": "省略号", "values": {"a": "等等……真的吗……"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "punct-text", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "textfmt::denumber": {
+   "toolset": "textfmt",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "待清理的清单", "default": "1. 苹果\n（2）香蕉\n- 橙子", "placeholder": "去掉行首数字/括号编号与 - * • · 项目符号；不改行中内容，空行保留"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "1. 第一项",
+   "submitLabel": "去除行首编号",
+   "hint": "支持 1. / 1、/ 1) / （1）/ (1) 与 - * • ·；数字编号后不要求空格，因此 1.5 版本 也可能被删成 5 版本。行首缩进随前缀清除，普通行与空行保留。",
+   "empty": "输入清单后清理；空文本按 1 个保留空行处理",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "数字编号", "values": {"a": "1. 苹果\n2、香蕉\n3) 橙子"}},
+    {"label": "括号与符号", "values": {"a": "（1）甲\n(2) 乙\n- 丙\n* 丁\n• 戊\n· 己"}},
+    {"label": "版本号边界", "values": {"a": "1.5 版本\n2024、计划\n普通 2. 句\n  3. 缩进"}},
+    {"label": "空文本", "values": {"a": ""}}
+   ],
+   "workspace": {"model": "W-03", "relation": "R2", "layout": "denumber-rows", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
