@@ -36965,6 +36965,26 @@
     {"label": "emoji", "values": {"a": "👋 a"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "urlencode-hero", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::urld": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "百分号编码文本（URL 组件）", "default": "q%3D%E4%BD%A0%E5%A5%BD%20%E4%B8%96%E7%95%8C%26tag%3D%F0%9F%91%8B", "placeholder": "例如 hello%20world；+ 会保持加号，不会转成空格"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "百分号编码的 URL 组件",
+   "submitLabel": "解码文本",
+   "hint": "按 decodeURIComponent 还原：%20 为空格，+ 保持加号；非法 % 序列、残缺或无效 UTF-8 会报错，不自动修补。",
+   "empty": "粘贴百分号编码文本后解码；空输入会得到空文本",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "默认示例", "values": {"a": "q%3D%E4%BD%A0%E5%A5%BD%20%E4%B8%96%E7%95%8C%26tag%3D%F0%9F%91%8B"}},
+    {"label": "中文与 emoji", "values": {"a": "%E4%BD%A0%E5%A5%BD%20%F0%9F%91%8B"}},
+    {"label": "加号与保留符", "values": {"a": "a+b%20c%2F%3F%3D%26"}},
+    {"label": "空字符串", "values": {"a": ""}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "url-decoded-plain", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

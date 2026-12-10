@@ -3693,20 +3693,21 @@
           '<span><small>体积比</small><b data-ratio="' + ratio + '">' + ratio + '</b></span></div>' +
         '<p class="b64-note">标准 Base64（含 + / = 填充），不折行、不做 URL-safe 替换；只改变表示，不加密。解码请使用 Base64 解码页。</p></div>';
     }
-    function renderDecodedText(raw) {
+    function renderDecodedText(raw, mode) {
+      var urlMode = mode === "url";
       var text = String(raw);
       var bytes = new TextEncoder().encode(text).length;
       var points = [...text].length;
       var lines = text === "" ? 0 : text.split("\n").length;
       var aria = "解码文本，UTF-8 字节 " + bytes + "，Unicode 码点 " + points + "，行数 " + lines;
-      return '<div class="ws-b64d" role="group" aria-label="' + esc(aria) + '">' +
-        (text === "" ? '<p class="decoded-empty" role="status"><strong>解码结果为空字符串</strong><span>输入为空或仅含空白；已作为成功结果处理，可复制空内容。</span></p>' :
+      return '<div class="ws-b64d' + (urlMode ? ' ws-urld' : '') + '" role="group" aria-label="' + esc(aria) + '">' +
+        (text === "" ? '<p class="decoded-empty" role="status"><strong>解码结果为空字符串</strong><span>' + (urlMode ? "输入为空；已作为成功结果处理，可复制空内容。" : "输入为空或仅含空白；已作为成功结果处理，可复制空内容。") + '</span></p>' :
           '<div class="decoded-card"><small>DECODED TEXT · UTF-8</small><pre class="decoded-text"><code>' + esc(text) + '</code></pre></div>') +
         '<div class="decoded-stats">' +
           '<span><small>UTF-8 字节</small><b data-bytes="' + bytes + '">' + bytes + '</b></span>' +
           '<span><small>Unicode 码点</small><b data-points="' + points + '">' + points + '</b></span>' +
           '<span><small>行数</small><b data-lines="' + lines + '">' + lines + '</b></span></div>' +
-        '<p class="decoded-note">已忽略 ASCII 空白并兼容标准/URL-safe 字母表，自动补 =；非法字符或非法 UTF-8 会报错，不以替换字符掩盖损坏。</p></div>';
+        '<p class="decoded-note">' + (urlMode ? "按 decodeURIComponent 还原百分号序列：%20 是空格，+ 保持加号；非法 % 或无效 UTF-8 会报错，不自动修补。" : "已忽略 ASCII 空白并兼容标准/URL-safe 字母表，自动补 =；非法字符或非法 UTF-8 会报错，不以替换字符掩盖损坏。") + '</p></div>';
     }
     function renderUrlEncode(raw) {
       var encoded = String(raw);
@@ -4818,6 +4819,7 @@
           : ws.layout === "base64-hero" ? renderBase64Hero(raw)
           : ws.layout === "base64-decoded-text" ? renderDecodedText(raw)
           : ws.layout === "urlencode-hero" ? renderUrlEncode(raw)
+          : ws.layout === "url-decoded-plain" ? renderDecodedText(raw, "url")
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
