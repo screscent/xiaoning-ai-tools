@@ -3743,6 +3743,22 @@
           '<span><small>字节 token</small><b data-tokens="' + bytes + '">' + bytes + '</b></span></div>' +
         '<p class="hex-note">每个 UTF-8 字节两位小写 hex，字节间一个空格；不加 0x。' + (bytes > 4000 ? "结果较长，已改用完整文本显示，复制内容不变。" : "逐字节 chip 与原始输出一一对应。") + '</p></div>';
     }
+    function renderSizeGauge(raw) {
+      var lines = String(raw).split("\n");
+      var lm = lines[0].match(/^Base64 长度 (\d+)（填充 (\d+)）$/);
+      var bm = lines[1].match(/^原始大小 (\d+) 字节（([^）]+)）$/);
+      var rm = lines[2].match(/^体积膨胀 (.+)$/);
+      if (!lm || !bm || !rm || lines.length !== 3) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var chars = Number(lm[1]), pad = Number(lm[2]), bytes = Number(bm[1]), human = bm[2], ratio = rm[1];
+      var aria = "原始大小 " + bytes + " 字节，" + human + "；Base64 长度 " + chars + "，填充 " + pad + "，体积膨胀 " + ratio;
+      return '<div class="ws-size" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="size-hero"><small>原始大小 · 解码后字节</small><strong data-bytes="' + bytes + '">' + bytes + '<em>B</em></strong><span data-human="' + esc(human) + '">' + esc(human) + '</span></div>' +
+        '<div class="size-stats"><span><small>Base64 字符</small><b data-chars="' + chars + '">' + chars + '</b></span>' +
+          '<span><small>填充 =</small><b data-pad="' + pad + '">' + pad + '</b></span>' +
+          '<span><small>体积膨胀</small><b data-ratio="' + esc(ratio) + '">' + esc(ratio) + '</b></span></div>' +
+        (bytes === 0 ? '<p class="size-zero" role="status">空 Base64 的原始字节为 0；膨胀率不适用。</p>' : '') +
+        '<p class="size-note">按严格 Base64 解码后的字节计数，不做 UTF-8 文本解码；data URI 仅取 ;base64 后的内容，空白与 URL-safe 字符会先归一。KB/MB 按 1024 进制。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -4839,6 +4855,7 @@
           : ws.layout === "urlencode-hero" ? renderUrlEncode(raw)
           : ws.layout === "url-decoded-plain" ? renderDecodedText(raw, "url")
           : ws.layout === "hex-byte-stream" ? renderHexStream(raw)
+          : ws.layout === "b64-size-gauge" ? renderSizeGauge(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

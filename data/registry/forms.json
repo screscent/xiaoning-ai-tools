@@ -37005,6 +37005,26 @@
     {"label": "emoji", "values": {"a": "👋 a"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "hex-byte-stream", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::size": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "Base64 / data URI", "default": "SGVsbG8sIOWwj+WHnQ==", "placeholder": "粘贴 Base64；支持 data:...;base64, 前缀、空白与 URL-safe"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "Base64 字符串或 data URI",
+   "submitLabel": "计算大小",
+   "hint": "严格解码后统计原始字节，不做 UTF-8 文本解码；支持 data URI 的 ;base64 前缀、ASCII 空白、URL-safe 与缺填充，KB/MB 按 1024 进制。",
+   "empty": "输入 Base64 后计算原始字节与膨胀率；空输入按 0 字节处理",
+   "result": {"view": "rv05"},
+   "presets": [
+    {"label": "默认中英", "values": {"a": "SGVsbG8sIOWwj+WHnQ=="}},
+    {"label": "无填充中文", "values": {"a": "5L2g5aW977yM5LiW55WM"}},
+    {"label": "data URI", "values": {"a": "data:text/plain;base64,aGVsbG8="}},
+    {"label": "空字符串", "values": {"a": ""}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "b64-size-gauge", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

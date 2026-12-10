@@ -845,14 +845,22 @@ function encAuto(s){
   return '未识别为编码串，按原文编码\n\nBase64: '+b64e(t)+'\nURL: '+encodeURIComponent(t)+'\nHex: '+hexE(t);
 }
 function b64DecodeSize(s){
-  const t=String(s).trim().replace(/^data:[^,]*,/,'').replace(/^base64,/i,'').replace(/\s+/g,'');
-  if(!t)return '输入 Base64 字符串';
-  if(!/^[A-Za-z0-9+/=_-]+$/.test(t))return '包含非法字符（仅允许 A-Z a-z 0-9 + / = - _）';
-  const pad=(t.match(/=+$/)||[''])[0].length;
-  const bytes=Math.floor(t.length*3/4)-pad;
-  const size=bytes>=1048576?(bytes/1048576).toFixed(2)+' MB':bytes>=1024?(bytes/1024).toFixed(2)+' KB':bytes+' B';
-  return 'Base64 长度 '+t.length+'（填充 '+pad+'）\n原始大小 '+bytes+' 字节（'+size+'）\n体积膨胀 '+
-    (bytes?((t.length/bytes-1)*100).toFixed(1)+'%':'n/a');
+  const fail=(msg)=>{const e=new String(msg);e.__xnError=1;return e};
+  try{
+    let t=String(s==null?'':s).trim();
+    if(/^data:/i.test(t)){const comma=t.indexOf(',');if(comma<0||!/;base64/i.test(t.slice(0,comma)))return fail('Base64 体积计算失败：data URI 必须包含 ;base64 声明和逗号内容');t=t.slice(comma+1)}
+    t=t.replace(/^base64,/i,'').replace(/\s+/g,'').replace(/-/g,'+').replace(/_/g,'/');
+    if(!t){return 'Base64 长度 0（填充 0）\n原始大小 0 字节（0 B）\n体积膨胀 —'}
+    if(!/^[A-Za-z0-9+/]+={0,2}$/.test(t))return fail('Base64 体积计算失败：包含非法字符或填充位置不正确');
+    const pad=(t.match(/=+$/)||[''])[0].length;
+    const chars=t.length;
+    const mod=t.length%4;if(mod===1)return fail('Base64 体积计算失败：长度无效，无法解码');
+    if(mod===2||mod===3)t+='='.repeat(4-mod);
+    const bin=atob(t);const bytes=bin.length;
+    const size=bytes>=1048576?(bytes/1048576).toFixed(2)+' MB':bytes>=1024?(bytes/1024).toFixed(2)+' KB':bytes+' B';
+    const ratio=bytes?((chars/bytes-1)*100).toFixed(1)+'%':'—';
+    return 'Base64 长度 '+chars+'（填充 '+pad+'）\n原始大小 '+bytes+' 字节（'+size+'）\n体积膨胀 '+ratio;
+  }catch(e){return fail('Base64 体积计算失败：'+String(e&&e.message?e.message:e))}
 }
 function hexPretty(s){
   const t=String(s).trim();
