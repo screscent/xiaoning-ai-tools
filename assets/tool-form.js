@@ -4442,6 +4442,19 @@
         '<div class="ini-limits" role="note"><strong>解析边界</strong><span>INI 值不做数字/布尔推断，行内 # 与后续 = 保留；重复节合并、重复键后者覆盖。JSON 深层对象会变成 [object Object]，数组按字符串拼接；不是完整配置标准实现。</span></div>' +
         '<p class="ini-note">仅整行 <code>;</code>/<code>#</code> 注释会跳过；顶层键在没有 section 时直接进入 JSON 根对象。错误会指出 JSON 语法原因或无法解析的 INI 段。</p></div>';
     }
+    function renderQsJson(raw, warning, meta) {
+      var m = meta && meta.qsJson;
+      var direction = m ? m.direction : (raw.trim().startsWith("{") ? "json2qs" : "qs2json");
+      var isJson = direction === "qs2json";
+      var keys = m ? m.keys : 0, duplicates = m ? m.duplicateKeys : 0, pairs = m && m.pairs ? m.pairs.length : 0;
+      var empty = raw === "(无参数)";
+      return '<div class="ws-qsj" role="group" aria-label="' + (isJson ? "查询串转 JSON" : "JSON 转查询串") + '，键 ' + keys + '，参数项 ' + pairs + '，重复键 ' + duplicates + '">' +
+        '<div class="qsj-head"><span class="qsj-direction" data-direction="' + esc(direction) + '">' + (isJson ? "QUERY → JSON" : "JSON → QUERY") + '</span><small>按 trim 后首字符自动识别；仅 { 开头走 JSON 分支</small></div>' +
+        (empty ? '<p class="qsj-empty" role="status"><strong>没有生成查询参数</strong><span>空对象、顶层 null 或空数组不会产生 key=value；原始结果为“(无参数)”。</span></p>' :
+          '<div class="qsj-card"><small>' + (isJson ? "JSON OUTPUT · 所有值均为字符串，重复键为数组" : "QUERY STRING · 数组值重复展开，使用表单 URL 编码") + '</small><pre class="qsj-text"><code>' + esc(raw) + '</code></pre></div>') +
+        '<div class="qsj-stats"><span><small>' + (isJson ? "顶层键" : "JSON 键") + '</small><b data-keys="' + keys + '">' + keys + '</b></span><span><small>参数项</small><b data-pairs="' + pairs + '">' + pairs + '</b></span><span><small>重复键</small><b data-duplicates="' + duplicates + '">' + duplicates + '</b></span></div>' +
+        '<div class="qsj-limits" role="note"><strong>类型与 URL 边界</strong><span>query 值不做数字/布尔推断；JSON 顶层 null 跳过，数组内 null 为字符串 null，对象值为 [object Object]。只有 http(s) 且含 ? 的完整 URL 会截取查询串；[] 与 null 按查询串解析。</span></div></div>';
+    }
     function renderBulkCodec(raw, warning, meta) {
       if (!meta || !meta.bulk) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.bulk, rows = m.rows || [], shown = rows.slice(0, 100);
@@ -5738,6 +5751,7 @@
           : ws.layout === "join-result" ? renderJoinResult(raw, warning, meta)
           : ws.layout === "clean-url" ? renderCleanUrl(raw, warning, meta)
           : ws.layout === "bulk-url-codec" ? renderBulkCodec(raw, warning, meta)
+          : ws.layout === "qs-json" ? renderQsJson(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5811,7 +5825,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

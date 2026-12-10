@@ -38019,6 +38019,26 @@
     {"label": "空列表", "values": {"mode": "e", "text": "  \n"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "bulk-url-codec", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::qsjson": {
+   "toolset": "url",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "查询串或 JSON 对象", "default": "a=1&a=2&b=hello+world", "placeholder": "trim 后以 { 开头按 JSON→查询串，否则查询串→JSON；[] 与 null 也走查询串分支"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "a=1&b=2",
+   "submitLabel": "开始互转",
+   "hint": "查询串→JSON 时重复键转数组、值均为字符串；JSON→查询串时数组值重复展开，顶层 null 跳过，对象值变为 [object Object]。仅 http(s) 且含 ? 的完整 URL 会自动截取查询串。",
+   "empty": "输入查询串或 { 开头的 JSON 对象后开始转换",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "重复键转数组", "values": {"a": "a=1&a=2&b=hello+world"}},
+    {"label": "JSON 数组展开", "values": {"a": "{\"a\":[1,2],\"b\":true,\"c\":null,\"e\":{\"x\":1}}"}},
+    {"label": "完整 HTTP URL", "values": {"a": "https://x.com/p?a=1&b=2#hash"}},
+    {"label": "非法 JSON", "values": {"a": "{bad"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "qs-json", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

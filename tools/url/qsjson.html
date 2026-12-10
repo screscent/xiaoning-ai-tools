@@ -9,19 +9,41 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/format/index.html">格式与编码</a> / <a href="../../tools/url/index.html">URL 解析与构造</a> / 查询串与 JSON 互转</div>
-<h1>查询串与 JSON 互转</h1><p class="lead">以 { 开头按 JSON→查询串，否则查询串→JSON（重复键转数组）</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">格式与编码 · URL 解析与构造</div>
+  <h1>查询串与 JSON 互转</h1>
+  <p class="lead">以 { 开头按 JSON→查询串，否则查询串→JSON（重复键转数组）</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-workspace" data-form="url::qsjson" data-workspace="W-01" data-relation="R2">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">查询串→JSON 时重复键转数组、值均为字符串；JSON→查询串时数组值重复展开，顶层 null 跳过，对象值变为 [object Object]。仅 http(s) 且含 ? 的完整 URL 会自动截取查询串。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">开始互转</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入查询串或 { 开头的 JSON 对象后开始转换</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/url/parse.html">URL 结构解析</a><a class="chip" href="../../tools/url/qsparse.html">查询参数解析</a><a class="chip" href="../../tools/url/qsbuild.html">查询串构造</a><a class="chip" href="../../tools/url/join.html">相对路径拼接</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：a=1&amp;b=2。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "qsjson"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "查询串或 JSON 对象", "default": "a=1&a=2&b=hello+world", "placeholder": "trim 后以 { 开头按 JSON→查询串，否则查询串→JSON；[] 与 null 也走查询串分支"}], "compose": "{a}", "composeMode": "raw", "example": "a=1&b=2", "submitLabel": "开始互转", "hint": "查询串→JSON 时重复键转数组、值均为字符串；JSON→查询串时数组值重复展开，顶层 null 跳过，对象值变为 [object Object]。仅 http(s) 且含 ? 的完整 URL 会自动截取查询串。", "empty": "输入查询串或 { 开头的 JSON 对象后开始转换", "result": {"view": "rv05", "allowPlainOutput": true}, "presets": [{"label": "重复键转数组", "values": {"a": "a=1&a=2&b=hello+world"}}, {"label": "JSON 数组展开", "values": {"a": "{\"a\":[1,2],\"b\":true,\"c\":null,\"e\":{\"x\":1}}"}}, {"label": "完整 HTTP URL", "values": {"a": "https://x.com/p?a=1&b=2#hash"}}, {"label": "非法 JSON", "values": {"a": "{bad"}}], "workspace": {"model": "W-01", "relation": "R2", "layout": "qs-json", "result": "rv05", "live": false, "copyRaw": true}, "key": "qsjson"};</script>
 <script src="../../assets/toolsets/url.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

@@ -973,30 +973,33 @@ function uBulk(s){
   const x=new String(text);x.__xnBulk={mode,rows,total:rows.length,failed:rows.filter(r=>!r.ok).length};return x
 }
 function uQsJson(s){
-  const t=String(s).trim();
-  if(!t)return '粘贴查询串（a=1&b=2）或 JSON 对象';
+  const t=String(s==null?'':s).trim();
+  if(!t){const e=new String('请输入查询串（a=1&b=2）或以 { 开头的 JSON 对象');e.__xnError='1';return e}
   if(t.startsWith('{')){
-    let o;try{o=JSON.parse(t)}catch(e){return 'JSON 解析失败：'+e.message}
-    if(!o||typeof o!=='object'||Array.isArray(o))return '需要 JSON 对象';
-    const p=new URLSearchParams();
+    let o;try{o=JSON.parse(t)}catch(e){const x=new String('JSON 解析失败：'+e.message);x.__xnError='1';return x}
+    if(!o||typeof o!=='object'||Array.isArray(o)){const x=new String('需要 JSON 对象');x.__xnError='1';return x}
+    const p=new URLSearchParams(),pairs=[];
     Object.keys(o).forEach(k=>{
       const v=o[k];
-      if(Array.isArray(v))v.forEach(x=>p.append(k,x));
-      else if(v!==null&&v!==undefined)p.append(k,v);
+      if(Array.isArray(v))v.forEach(x=>{p.append(k,x);pairs.push({key:k,value:String(x)})});
+      else if(v!==null&&v!==undefined){p.append(k,v);pairs.push({key:k,value:String(v)})}
     });
-    return p.toString()||'(无参数)';
+    const text=p.toString()||'(无参数)';
+    const x=new String(text);x.__xnQsJson={direction:'json2qs',rawText:text,pairs,keys:Object.keys(o).length,duplicateKeys:0};return x
   }
   let q=t;
   const qi=q.indexOf('?');
   if(/^https?:\/\//i.test(q)&&qi>=0)q=q.slice(qi+1);
   q=q.replace(/^\?/,'').split('#')[0];
-  const p=new URLSearchParams(q);
-  const out={};
+  const p=new URLSearchParams(q),out={},pairs=[];
   for(const [k,v] of p){
+    pairs.push({key:k,value:v});
     if(k in out)out[k]=Array.isArray(out[k])?[...out[k],v]:[out[k],v];
     else out[k]=v;
   }
-  return JSON.stringify(out,null,2);
+  const text=JSON.stringify(out,null,2),keys=Object.keys(out);
+  const duplicateKeys=keys.filter(k=>Array.isArray(out[k])).length;
+  const x=new String(text);x.__xnQsJson={direction:'qs2json',rawText:text,object:out,pairs,keys:keys.length,duplicateKeys};return x
 }
 function uNorm(s){
   const t=String(s).trim();
