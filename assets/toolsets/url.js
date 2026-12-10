@@ -902,7 +902,18 @@ function illuminanceConv(s){
     '参考：办公室 300~500 lux｜阅读 500｜阴天室外 1000~10000｜晴天 100000+';
 }
 function tempConv(s){const q=parseUnitQ(s);if(!q)return '格式：100 c（或 212 f / 300 k）';const u=q.u;let c;if(u==='c'||u==='℃'||u==='摄氏')c=q.v;else if(u==='f'||u==='℉'||u==='华氏')c=(q.v-32)*5/9;else if(u==='k'||u==='开尔文')c=q.v-273.15;else return '单位可选：c / f / k';return '摄氏度 = '+fmtNum(c)+'\n华氏度 = '+fmtNum(c*9/5+32)+'\n开尔文 = '+fmtNum(c+273.15)}
-function urlParts(s){const t=s.trim();try{const u=new URL(t);const q=[...u.searchParams.entries()];let out='协议: '+u.protocol+'\n主机: '+u.hostname+'\n端口: '+(u.port||'(默认)')+'\n路径: '+u.pathname+'\n查询: '+(u.search||'(无)')+'\n锚点: '+(u.hash||'(无)')+'\n参数: '+q.length+' 个';if(q.length)out+='\n'+q.map(([k,v])=>'  '+k+' = '+v).join('\n');return out}catch(e){return 'URL 无效：'+e.message}}
+function urlParts(s){
+  const t=String(s==null?'':s).trim();
+  if(!t){const e=new String('请输入完整绝对 URL，例如 https://example.com/path?a=1');e.__xnError='1';return e}
+  try{
+    const u=new URL(t),q=[...u.searchParams.entries()];
+    let out='协议: '+u.protocol+'\n主机: '+u.hostname+'\n端口: '+(u.port||'(默认)')+'\n路径: '+u.pathname+'\n查询: '+(u.search||'(无)')+'\n锚点: '+(u.hash||'(无)')+'\n参数: '+q.length+' 个';
+    if(q.length)out+='\n'+q.map(([k,v])=>'  '+k+' = '+v).join('\n');
+    const x=new String(out);
+    x.__xnUrlParts={protocol:u.protocol,hostname:u.hostname,port:u.port||'(默认)',pathname:u.pathname,search:u.search||'(无)',hash:u.hash||'(无)',params:q.map(([key,value])=>({key,value}))};
+    return x
+  }catch(e){const x=new String('URL 无效：'+e.message+'；请使用包含协议的绝对 URL，本工具不自动补 https://');x.__xnError='1';return x}
+}
 function qsParse(s){const t=s.trim().replace(/^\?/,'');if(!t)return '格式：a=1&b=2';const p=new URLSearchParams(t);const rows=[];for(const [k,v] of p)rows.push(k+' = '+v);return rows.length?rows.join('\n'):'(无参数)'}
 function qsBuild(s){const lines=s.split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length)return '每行一个 key=value';const p=new URLSearchParams();let bad=0;for(const l of lines){const i=l.indexOf('=');if(i<0){bad++;continue}p.append(l.slice(0,i).trim(),l.slice(i+1).trim())}return p.toString()+(bad?'\n(忽略 '+bad+' 行缺 = 的行)':'')}
 function urlJoin(s){const p=s.trim().split(/\s+/);if(p.length<2)return '格式：https://a.com/dir/ page.html';try{return new URL(p[1],p[0]).href}catch(e){return 'URL 无效：'+e.message}}

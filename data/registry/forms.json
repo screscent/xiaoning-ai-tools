@@ -37896,6 +37896,26 @@
     {"label": "纯空白", "values": {"a": "   "}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "punct-en", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::parse": {
+   "toolset": "url",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 6, "label": "完整绝对 URL", "default": "https://example.com:8443/a/b?x=1&x=2&q=hello+world#section", "placeholder": "例如 https://example.com/path?a=1#top；需包含协议，相对路径会报错"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "https://example.com/?a=1",
+   "submitLabel": "解析 URL",
+   "hint": "使用浏览器 URL 解析规则查看协议、主机、端口、路径、原始查询串与锚点；参数按出现顺序解码，重复键保留。不会发起网络请求，也不会自动补全协议。",
+   "empty": "输入完整绝对 URL 后开始解析",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "完整 URL", "values": {"a": "https://user:pass@example.com:8443/a/b%20c?x=1&x=2&q=hello+world#frag%201"}},
+    {"label": "默认端口", "values": {"a": "https://example.com"}},
+    {"label": "无主机 scheme", "values": {"a": "mailto:test@example.com"}},
+    {"label": "无效相对 URL", "values": {"a": "foo/bar"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R1", "layout": "url-structure", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

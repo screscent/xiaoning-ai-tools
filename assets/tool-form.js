@@ -4442,6 +4442,24 @@
         '<div class="ini-limits" role="note"><strong>解析边界</strong><span>INI 值不做数字/布尔推断，行内 # 与后续 = 保留；重复节合并、重复键后者覆盖。JSON 深层对象会变成 [object Object]，数组按字符串拼接；不是完整配置标准实现。</span></div>' +
         '<p class="ini-note">仅整行 <code>;</code>/<code>#</code> 注释会跳过；顶层键在没有 section 时直接进入 JSON 根对象。错误会指出 JSON 语法原因或无法解析的 INI 段。</p></div>';
     }
+    function renderUrlStructure(raw, warning, meta) {
+      if (!meta || !meta.urlParts) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.urlParts, params = m.params || [], shown = params.slice(0, 50);
+      function field(label, value, cls) {
+        return '<div class="url-part' + (cls ? ' ' + cls : '') + '"><dt>' + esc(label) + '</dt><dd>' + (value ? esc(value) : '<span class="url-empty-value">(空)</span>') + '</dd></div>';
+      }
+      var rows = shown.map(function (p, i) {
+        return '<tr data-param-index="' + i + '"><td>' + (i + 1) + '</td><th scope="row">' + esc(p.key) + '</th><td>' + esc(p.value) + '</td></tr>';
+      }).join("");
+      return '<div class="ws-url" role="group" aria-label="URL 协议 ' + esc(m.protocol) + '，主机 ' + esc(m.hostname || "(空)") + '，参数 ' + params.length + ' 个">' +
+        '<dl class="url-parts">' + field("协议", m.protocol) + field("主机", m.hostname || "(空)", "is-wide") + field("端口", m.port) +
+          field("路径", m.pathname, "is-wide") + field("查询串（原始）", m.search, "is-wide") + field("锚点（原始）", m.hash, "is-wide") + '</dl>' +
+        '<section class="url-params"><div class="url-params-head"><h3>查询参数</h3><span data-param-total="' + params.length + '">' + params.length + ' 个 · 解码值 · 保留重复顺序</span></div>' +
+          (params.length ? '<div class="url-table-wrap"><table><caption class="sr-only">按出现顺序排列的 URL 查询参数</caption><thead><tr><th scope="col">#</th><th scope="col">键</th><th scope="col">值</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+            (params.length > 50 ? '<p class="url-more">仅显示前 50 条，另有 ' + (params.length - 50) + ' 条；“复制全部”的文本报告包含全部 ' + params.length + ' 条。</p>' : '') :
+            '<p class="url-no-params" role="status">此 URL 没有查询参数；空查询串“?”也可能被 URL 规范化为空。</p>') + '</section>' +
+        '<p class="url-note">字段使用 WHATWG URL 解析结果：路径/查询/锚点保留百分号编码，参数表显示 URLSearchParams 解码值（+ 为空格）。不展示 userinfo，不发起网络请求，也不代表目标地址可访问。</p></div>';
+    }
     function renderPunctEn(raw, warning, meta) {
       if (!meta || !meta.punctEn) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.punctEn, counts = m.byPunct || {};
@@ -5654,6 +5672,7 @@
           : ws.layout === "space-normalize" ? renderSpaceText(raw, warning, meta)
           : ws.layout === "punct-cn" ? renderPunctCn(raw, warning, meta)
           : ws.layout === "punct-en" ? renderPunctEn(raw, warning, meta)
+          : ws.layout === "url-structure" ? renderUrlStructure(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5727,7 +5746,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
