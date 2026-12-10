@@ -3918,6 +3918,21 @@
           '<span><small>输出字符</small><b data-chars="' + text.length + '">' + text.length + '</b></span></div>' +
         '<p class="unie-note">每个码点都转义，ASCII 也不例外；BMP 为 \\uXXXX（小写、至少 4 位），emoji 等增补平面为 \\u{XXXXX}，不拆 UTF-16 代理对。不做 NFC 规范化；孤立代理按自身码元转义；外层不加引号。</p></div>';
     }
+    function renderUnicodeDecode(raw, warning, meta) {
+      var text = String(raw);
+      var display = text.replace(/\0/g, "\u2400");
+      var points = [...text].length;
+      var decoded = meta && meta.decoded != null ? meta.decoded : 0;
+      var unresolved = meta && meta.unresolved != null ? meta.unresolved : 0;
+      var aria = "Unicode 还原文本，码点 " + points + "，已解序列 " + decoded + "，未解析片段 " + unresolved + (warning ? "；含保留片段警告" : "");
+      return '<div class="ws-unid" role="group" aria-label="' + esc(aria) + '">' +
+        (warning ? '<p class="unid-warning" role="status">' + esc(warning) + '</p>' : '') +
+        '<div class="unid-card"><small>DECODED TEXT</small><pre class="unid-text"><code>' + esc(display) + '</code></pre></div>' +
+        '<div class="unid-stats"><span><small>Unicode 码点</small><b data-points="' + points + '">' + points + '</b></span>' +
+          '<span><small>已解序列</small><b data-decoded="' + decoded + '">' + decoded + '</b></span>' +
+          '<span><small>未解析片段</small><b data-unresolved="' + unresolved + '">' + unresolved + '</b></span></div>' +
+        '<p class="unid-note">支持 \\uXXXX 与 \\u{...}（hex 大小写均可）；不做完整 JSON/JS 反转义，\\n、\\t、\\\\ 不特殊处理。非法、不完整或超范围的 \\u 片段原样保留并警告；NUL 显示为 ␀，复制保留原值。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -4793,7 +4808,7 @@
       if (state) state.textContent = "需要调整";
       var out = $("out"); if (out) out.textContent = String(text || "");
     }
-    function setResult(text, warning) {
+    function setResult(text, warning, meta) {
       if (text && typeof text === "object" && text.__xnError) { setError(String(text)); return; }
       var raw = String(text == null ? "" : text);
       var em = cfg.result && cfg.result.errorMatch;
@@ -5024,6 +5039,7 @@
           : ws.layout === "rot13-text" ? renderRot13Text(raw)
           : ws.layout === "caesar-shift-text" ? renderCaesarShift(raw)
           : ws.layout === "unicode-escape-stream" ? renderUnicodeEscape(raw)
+          : ws.layout === "unicode-decoded-text" ? renderUnicodeDecode(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5097,7 +5113,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "");
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

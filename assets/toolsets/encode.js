@@ -6853,7 +6853,31 @@ function b58d(s){
   try{const text=new TextDecoder().decode(new Uint8Array(arr));if(text.includes('\uFFFD')){const x=new String(text);x.__xnWarning='字节不是有效 UTF-8，显示中可能含替换字符';return x}return text}catch(e){return fail('Base58 解码失败：'+String(e&&e.message?e:e))}
 }
 function uniE(s){return [...s].map(c=>{const cp=c.codePointAt(0);return cp>0xFFFF?'\\u{'+cp.toString(16)+'}':'\\u'+cp.toString(16).padStart(4,'0')}).join('')}
-function uniD(s){return s.replace(/\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})/g,(m,a,b)=>String.fromCodePoint(parseInt(a||b,16)))}
+function uniD(s){
+  const input=String(s==null?'':s);
+  if(!input.trim()){const e=new String('Unicode 反转义失败：请输入至少一个字符');e.__xnError=1;return e}
+  let out='',decoded=0,unresolved=0,i=0;
+  while(i<input.length){
+    if(input[i]==='\\'&&input[i+1]==='u'){
+      const rest=input.slice(i+2);
+      let m=rest.match(/^\{([0-9a-fA-F]+)\}/);
+      let cpText='',width=0,braced=false;
+      if(m){cpText=m[1];width=m[0].length+2;braced=true}
+      else{m=rest.match(/^([0-9a-fA-F]{4})/);if(m){cpText=m[1];width=6}}
+      if(m){
+        const cp=parseInt(cpText,16);
+        if(cp<=0x10FFFF){out+=String.fromCodePoint(cp);decoded++;i+=width;continue}
+        unresolved++;out+=input.slice(i,i+width);i+=width;continue;
+      }
+      unresolved++;out+='\\u';i+=2;continue;
+    }
+    out+=input[i];i++;
+  }
+  const x=new String(out);
+  x.__xnDecoded=decoded;x.__xnUnresolved=unresolved;
+  if(unresolved)x.__xnWarning=unresolved+' 个 \\u 片段不完整、非法或码点超范围，已原样保留';
+  return x
+}
 
 function bomTool(s){
   const i=String(s).indexOf('\n');
