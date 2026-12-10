@@ -35975,6 +35975,63 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "lcm": {
+   "toolset": "math",
+   "fields": [
+    {
+     "id": "nums",
+     "type": "text",
+     "label": "整数列表（逗号或空格分隔）",
+     "default": "4,6",
+     "required": true,
+     "placeholder": "至少 2 个，如 4,6"
+    }
+   ],
+   "compose": "{nums}",
+   "composeMode": "raw",
+   "example": "4,6",
+   "submitLabel": "计算",
+   "hint": "输入至少两个整数（逗号或空格分隔），得到最小公倍数；样本 4,6 → 12。",
+   "empty": "输入至少两个整数后点击「计算」",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^最小公倍数",
+    "errorMatch": "^(格式：)"
+   },
+   "presets": [
+    {
+     "label": "4,6",
+     "values": {
+      "nums": "4,6"
+     }
+    },
+    {
+     "label": "12,18",
+     "values": {
+      "nums": "12,18"
+     }
+    },
+    {
+     "label": "3,5,7",
+     "values": {
+      "nums": "3,5,7"
+     }
+    },
+    {
+     "label": "8,12,20",
+     "values": {
+      "nums": "8,12,20"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "lcm-badge",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

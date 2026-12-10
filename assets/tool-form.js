@@ -3312,6 +3312,18 @@
         (roots ? '<div class="ws-quad-roots">' + roots + '</div>' : '') +
         '</div>';
     }
+    function renderLcmBadge(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/^最小公倍数\s*(-?[\d.eE+]+)$/);
+      var v = m ? m[1] : "—";
+      var input = "";
+      try { input = (document.getElementById("ff_nums") || {}).value || ""; } catch (e) {}
+      var n = input ? input.split(/[\s,，]+/).filter(Boolean).length : 0;
+      return '<div class="ws-lcm" role="group" aria-label="最小公倍数 ' + esc(v) + '，' + esc(n) + ' 个数">' +
+        '<div class="ws-lcm-hero"><small>最小公倍数</small><b>' + esc(v) + '</b><span>' + esc(n) + ' 个数</span></div>' +
+        '<div class="ws-lcm-facts"><span><small>输入</small><b>' + esc(input || "—") + '</b></span><span><small>个数</small><b>' + esc(n) + '</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3838,6 +3850,7 @@
           : ws.layout === "change-rate" ? renderChangeRate(raw)
           : ws.layout === "frac-reduce" ? renderFracReduce(raw)
           : ws.layout === "quad-roots" ? renderQuadRoots(raw)
+          : ws.layout === "lcm-badge" ? renderLcmBadge(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
