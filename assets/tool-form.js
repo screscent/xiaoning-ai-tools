@@ -3273,6 +3273,17 @@
         '<div class="ws-round-facts"><span><small>原值</small><b>' + esc(v) + '</b></span><span><small>位数</small><b>' + esc(d) + '</b></span></div>' +
         '</div>';
     }
+    function renderChangeRate(raw) {
+      var text = String(raw);
+      var lm = text.match(/^(增长|下降)\s*([\d.]+)%/m);
+      var vm = text.match(/原值\s*(-?[\d.eE+]+)\s*→\s*新值\s*(-?[\d.eE+]+)/);
+      var dir = lm ? lm[1] : "—", pct = lm ? lm[2] + "%" : "—";
+      var oldV = vm ? vm[1] : "—", newV = vm ? vm[2] : "—";
+      return '<div class="ws-chg" role="group" aria-label="' + esc(text.replace(/\n/g, "，")) + '">' +
+        '<div class="ws-chg-hero"><small>变化幅度</small><b>' + esc(pct) + '</b><span>' + esc(dir) + '</span></div>' +
+        '<div class="ws-chg-facts"><span><small>原值</small><b>' + esc(oldV) + '</b></span><span><small>新值</small><b>' + esc(newV) + '</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3796,6 +3807,7 @@
           : ws.layout === "prime-range" ? renderPrimeRange(raw)
           : ws.layout === "sci-card" ? renderSciCard(raw)
           : ws.layout === "round-result" ? renderRoundResult(raw)
+          : ws.layout === "change-rate" ? renderChangeRate(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

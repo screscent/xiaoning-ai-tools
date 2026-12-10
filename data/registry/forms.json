@@ -35763,6 +35763,77 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "pctchange": {
+   "toolset": "math",
+   "fields": [
+    {
+     "id": "old",
+     "type": "number",
+     "label": "原值",
+     "default": "100",
+     "step": "any",
+     "required": true,
+     "placeholder": "原值不为 0"
+    },
+    {
+     "id": "new",
+     "type": "number",
+     "label": "新值",
+     "default": "120",
+     "step": "any",
+     "required": true,
+     "placeholder": "例如 120"
+    }
+   ],
+   "compose": "{old},{new}",
+   "composeMode": "raw",
+   "example": "100,120",
+   "submitLabel": "计算",
+   "hint": "输入原值与新值，得到增长或下降百分比；原值不为 0，负原值按绝对值作分母；样本 100→120 增长 20.00%。",
+   "empty": "输入原值与新值后点击「计算」",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^(增长|下降)",
+    "errorMatch": "^(参数：)"
+   },
+   "presets": [
+    {
+     "label": "100→120",
+     "values": {
+      "old": "100",
+      "new": "120"
+     }
+    },
+    {
+     "label": "200→150",
+     "values": {
+      "old": "200",
+      "new": "150"
+     }
+    },
+    {
+     "label": "80→80",
+     "values": {
+      "old": "80",
+      "new": "80"
+     }
+    },
+    {
+     "label": "-100→-50",
+     "values": {
+      "old": "-100",
+      "new": "-50"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "change-rate",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }
