@@ -37508,6 +37508,26 @@
     {"label": "空文本", "values": {"a": ""}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "blank-lines-to-one", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "textfmt::squeezespace": {
+   "toolset": "textfmt",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "待处理多行文本", "default": "a  b　　c", "placeholder": "仅 2+ 普通空格/全角空格压成 1 个；Tab/NBSP 不处理，行首行尾不 trim"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "a  b",
+   "submitLabel": "压缩连续空格",
+   "hint": "逐行把 2+ 普通空格或全角空格压成 1 个普通空格；Tab、NBSP 不匹配，不跨行、不删除换行，行首行尾只压不删。",
+   "empty": "输入文本后压缩；空文本匹配数为 0",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "行内多空格", "values": {"a": "a  b　　c"}},
+    {"label": "行首行尾", "values": {"a": "   a   "}},
+    {"label": "Tab 边界", "values": {"a": "a\t\tb"}},
+    {"label": "空文本", "values": {"a": ""}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "squeeze-spaces", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

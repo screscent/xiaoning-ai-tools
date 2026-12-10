@@ -4307,9 +4307,12 @@ function tfBlankToOne(s){
   return x
 }
 function tfSqueezeSpace(s){
+  const body=String(s==null?'':s);
   let n=0;
-  const out=String(s).split(/\r?\n/).map(l=>l.replace(/[ \u3000]{2,}/g,m=>{n++;return ' '})).join('\n');
-  return out+'\n\n压缩连续空格 '+n+' 处';
+  const out=body.split(/\r?\n/).map(l=>l.replace(/[ \u3000]{2,}/g,m=>{n++;return ' '})).join('\n');
+  const x=new String(out);
+  x.__xnSqueeze={matches:n,lines:body.split(/\r?\n/).length,changed:out!==body};
+  return x
 }
 function tfQuoteAll(s){
   const rows=String(s).split(/\r?\n/);

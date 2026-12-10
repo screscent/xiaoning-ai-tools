@@ -4152,6 +4152,17 @@
           '<span><small>结果行数</small><b data-after="' + m.afterLines + '">' + m.afterLines + '</b></span></div>' +
         '<p class="b2one-note">仅匹配连续两个及以上“换行 + 空格/全角空格”的空行段，并替换为一个空行（\\n\\n）。Tab、NBSP 与其它空白行不参与匹配，会阻断连续段；非空行首尾空白不处理。唯一空行也可能计入匹配数，但文本不变。</p></div>';
     }
+    function renderSqueezeSpaces(raw, warning, meta) {
+      var m = meta && meta.squeeze ? meta.squeeze : { matches: 0, lines: 0, changed: false };
+      var aria = "连续空格压缩，替换 " + m.matches + " 段，" + m.lines + " 行，" + (m.changed ? "有变化" : "无变化");
+      return '<div class="ws-squeeze" role="group" aria-label="' + esc(aria) + '">' +
+        (raw ? '<div class="squeeze-card"><small>COMPACTED SPACES · 行首行尾只压不删</small><pre class="squeeze-text"><code>' + esc(raw) + '</code></pre></div>' :
+          '<p class="squeeze-empty" role="status"><strong>空文本</strong><span>没有需要压缩的空格；可复制空内容。</span></p>') +
+        '<div class="squeeze-stats"><span><small>替换段数</small><b data-matches="' + m.matches + '">' + m.matches + '</b></span>' +
+          '<span><small>行数</small><b data-lines="' + m.lines + '">' + m.lines + '</b></span>' +
+          '<span><small>是否变化</small><b data-changed="' + (m.changed ? "1" : "0") + '">' + (m.changed ? "有变化" : "无变化") + '</b></span></div>' +
+        '<p class="squeeze-note">仅把每行 2 个及以上普通空格或全角空格压成 1 个普通空格；Tab、NBSP 与其它空白不匹配，不跨行、不删除换行。行首/行尾空格同样只压缩，不做 trim；复制只含结果文本。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5272,6 +5283,7 @@
           : ws.layout === "trim-lines-result" ? renderTrimLinesResult(raw, warning, meta)
           : ws.layout === "remove-blank-lines" ? renderRemoveBlankLines(raw, warning, meta)
           : ws.layout === "blank-lines-to-one" ? renderBlankLinesToOne(raw, warning, meta)
+          : ws.layout === "squeeze-spaces" ? renderSqueezeSpaces(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5345,7 +5357,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
