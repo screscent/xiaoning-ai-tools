@@ -4273,14 +4273,20 @@ function mdTableTranspose(s){
 
 // ===== R1608 文本整理补充（去重 / 排序 / 空白 / 引号 / 替换）=====
 function tfUniqLines(s){
-  const rows=String(s).split(/\r?\n/);
-  const seen=new Set();const out=[];let n=0;
-  for(const r of rows){
-    const k=r.trim();
-    if(seen.has(k)){n++;continue}
-    seen.add(k);out.push(r);
-  }
-  return out.join('\n')+'\n\n去重 '+n+' 行，剩余 '+out.length+' 行';
+  const rows=String(s==null?'':s).split(/\r?\n/);
+  const counts=new Map();
+  rows.forEach(r=>{const k=r.trim();counts.set(k,(counts.get(k)||0)+1)});
+  let groups=0;counts.forEach(n=>{if(n>1)groups++});
+  const seen=new Map();const out=[];const flags=[],firstOf=[],keptSourceRows=[];let removed=0;
+  rows.forEach((r,idx)=>{
+    const k=r.trim(),lineNo=idx+1;
+    if(seen.has(k)){removed++;flags.push(0);firstOf.push(seen.get(k));return}
+    seen.set(k,lineNo);out.push(r);flags.push(1);firstOf.push(lineNo);keptSourceRows.push(lineNo);
+  });
+  const text=out.join('\n');
+  const x=new String(text);
+  x.__xnUnique={original:rows.length,kept:out.length,removed,groups,flags,firstOf,keptSourceRows};
+  return x
 }
 function tfSortLines(s){
   const lines=String(s).split(/\r?\n/);

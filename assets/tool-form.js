@@ -4274,6 +4274,40 @@
         (rows.length ? '<details class="wrap-raw"><summary>查看完整包裹文本</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' : '') +
         '<p class="wrap-note">正文每行先去掉首尾空白（含 Tab、NBSP、全角空格），纯空白行删除，再添加原样前缀与后缀；前后缀不会 trim。输出以 LF 连接且不额外添加末尾换行，复制只含包裹文本。</p></div>';
     }
+    function renderUniqueLines(raw, warning, meta) {
+      var m = meta && meta.unique ? meta.unique : { original: 0, kept: 0, removed: 0, groups: 0, flags: [], firstOf: [] };
+      var flags = Array.isArray(m.flags) ? m.flags : [], firstOf = Array.isArray(m.firstOf) ? m.firstOf : [];
+      var rows = raw.split("\n");
+      var originalRows = m.original || rows.length;
+      var pct = originalRows ? Math.round(m.kept / originalRows * 100) : 0;
+      var limit = 50, count = Math.min(limit, originalRows);
+      var list = [];
+      var rawParts = rows;
+      var keptIdx = 0;
+      for (var i = 0; i < count; i++) {
+        var kept = flags[i] === 1;
+        var text = kept ? (rawParts[keptIdx++] || "") : "";
+        var first = firstOf[i] || i + 1;
+        var empty = kept && text === "";
+        var tag = kept ? (empty ? "保留空行" : "保留") : ("删除 · 重复自原 " + first + " 行");
+        list.push('<div class="uniq-row ' + (kept ? "is-kept" : "is-removed") + '" data-original="' + (i + 1) + '" data-kept="' + (kept ? "1" : "0") + '" data-first="' + first + '" aria-label="原第 ' + (i + 1) + ' 行，' + tag + '">' +
+          '<span class="uniq-no">原 ' + (i + 1) + '</span><span class="uniq-state">' + tag + '</span>' +
+          (kept ? '<code>' + esc(text) + '</code>' : '<span class="uniq-dropped">同键内容不再保留</span>') + '</div>');
+      }
+      var aria = "行去重结果，原始 " + m.original + " 行，保留 " + m.kept + " 行，删除 " + m.removed + " 行，重复组 " + m.groups + " 个";
+      return '<div class="ws-uniq" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="uniq-progress"><div><strong data-pct="' + pct + '">保留率 ' + pct + '%</strong><span>重复组 ' + m.groups + ' 个 ｜ 首次原始行保留</span></div>' +
+          '<div class="uniq-track" role="img" aria-label="保留率 ' + pct + '%"><i style="width:' + pct + '%"></i></div></div>' +
+        '<div class="uniq-list" data-original="' + originalRows + '">' + list.join("") + '</div>' +
+        (originalRows > limit ? '<p class="uniq-more">仅显示前 ' + limit + ' 个原始行；完整 ' + m.kept + ' 行保留结果在下方文本与复制内容中。</p>' : '') +
+        '<div class="uniq-stats"><span><small>原始行数</small><b data-original="' + m.original + '">' + m.original + '</b></span>' +
+          '<span><small>保留行数</small><b data-kept="' + m.kept + '">' + m.kept + '</b></span>' +
+          '<span><small>删除重复</small><b data-removed="' + m.removed + '">' + m.removed + '</b></span>' +
+          '<span><small>重复组</small><b data-groups="' + m.groups + '">' + m.groups + '</b></span></div>' +
+        (m.removed === 0 ? '<p class="uniq-zero" role="status">没有发现 trim 后相同的重复行；原文已完整保留。</p>' : '') +
+        '<details class="uniq-raw"><summary>查看完整保留文本</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
+        '<p class="uniq-note">判重键是每行 <code>trim()</code> 后的文本，因此首尾空格、Tab、NBSP 与全角空格不影响相等判断；但保留的是第一次出现的原始行，不会 trim 输出。大小写敏感，空行也参与去重。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5400,6 +5434,7 @@
           : ws.layout === "line-numbers" ? renderLineNumbers(raw, warning, meta)
           : ws.layout === "subst-result" ? renderSubstResult(raw, warning, meta)
           : ws.layout === "wrap-rows" ? renderWrapRows(raw, warning, meta)
+          : ws.layout === "unique-lines" ? renderUniqueLines(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5473,7 +5508,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

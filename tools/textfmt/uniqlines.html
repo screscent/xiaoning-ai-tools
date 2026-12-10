@@ -9,19 +9,43 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/text/index.html">文本与内容</a> / <a href="../../tools/textfmt/index.html">文本整理与格式</a> / 行去重</div>
-<h1>行去重</h1><p class="lead">重复行只保留首次出现，附删除条数</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">文本与内容 · 文本整理与格式</div>
+  <h1>行去重</h1>
+  <p class="lead">重复行只保留首次出现，附删除条数</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-workspace" data-form="textfmt::uniqlines" data-workspace="W-03" data-relation="R2">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">按每行 trim 后的内容判重（忽略首尾空白），保留第一次出现的原始行；后续同键行删除。空行也参与去重，A 与 a 不算重复。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">开始去重</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入文本后去重；空文本按 1 个空行保留</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/textfmt/en2cn.html">英文标点转中文</a><a class="chip" href="../../tools/textfmt/cn2en.html">中文标点转英文</a><a class="chip" href="../../tools/textfmt/space.html">中英文加空格</a><a class="chip" href="../../tools/textfmt/cipher.html">轻量文本混淆</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：a
+a
+b。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "uniqlines"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "待去重的多行文本", "default": "alpha\nalpha\nbeta", "placeholder": "按每行 trim 后的文本判重；首次出现的原始行会保留，大小写敏感"}], "compose": "{a}", "composeMode": "raw", "example": "a\na\nb", "submitLabel": "开始去重", "hint": "按每行 trim 后的内容判重（忽略首尾空白），保留第一次出现的原始行；后续同键行删除。空行也参与去重，A 与 a 不算重复。", "empty": "输入文本后去重；空文本按 1 个空行保留", "result": {"view": "rv05", "allowPlainOutput": true}, "presets": [{"label": "完全重复", "values": {"a": "a\na\nb"}}, {"label": "trim 变体", "values": {"a": "a\n a \n\ta\nA"}}, {"label": "空白行重复", "values": {"a": "a\n\nb\n   \n"}}, {"label": "空文本", "values": {"a": ""}}], "workspace": {"model": "W-03", "relation": "R2", "layout": "unique-lines", "result": "rv05", "live": false, "copyRaw": true}, "key": "uniqlines"};</script>
 <script src="../../assets/toolsets/textfmt.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
