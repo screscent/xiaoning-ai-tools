@@ -36462,6 +36462,27 @@
     {"label": "代码词语", "values": {"a": "abc def", "b": "abc xyz"}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "word-tokens", "result": "rv05", "live": false}
+  },
+  "diff::sets": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 9, "label": "A 列表（每行一项）", "default": "a\nb\nc", "placeholder": "例如 a\\nb\\nc"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 9, "label": "B 列表（每行一项）", "default": "b\nc\nd", "placeholder": "例如 b\\nc\\nd"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "A 列表 + 换行 === 换行 + B 列表",
+   "submitLabel": "计算集合",
+   "hint": "按行去重后比较 A 独有、B 独有、交集与并集；每行一项，保留首次出现顺序。无需手输 ===。",
+   "empty": "填写两份列表后计算集合归属",
+   "result": {"view": "rv05", "primaryMatch": "^A 独有", "errorMatch": "^用一行"},
+   "presets": [
+    {"label": "部分交集", "values": {"a": "a\nb\nc", "b": "b\nc\nd"}},
+    {"label": "重复去重", "values": {"a": "a\na\nb", "b": "a\nb"}},
+    {"label": "无交集", "values": {"a": "a", "b": "b"}},
+    {"label": "双空列表", "values": {"a": "", "b": ""}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "set-ledger", "result": "rv05", "live": false}
   }
  }
 }

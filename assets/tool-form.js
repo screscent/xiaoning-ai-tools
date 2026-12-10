@@ -3361,6 +3361,34 @@
         '<div class="ws-pv-facts"><span><small>输入</small><b>' + esc(n) + '</b></span><span><small>结论</small><b>' + esc(isPrime ? "质数" : (factor ? "合数" : "偶数/合数")) + '</b></span></div>' +
         '</div>';
     }
+    function renderSetLedger(raw) {
+      var text = String(raw).trim();
+      var lines = text.split("\n");
+      var head = lines[0] || "";
+      var hm = head.match(/^A 独有\s*(\d+)｜B 独有\s*(\d+)｜交集\s*(\d+)｜并集\s*(\d+)$/);
+      if (!hm) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var sections = [];
+      var current = null;
+      for (var i = 1; i < lines.length; i++) {
+        var sm = lines[i].match(/^--- (A 独有|B 独有|交集) \((\d+)\) ---$/);
+        if (sm) { current = { key: sm[1], count: sm[2], items: [] }; sections.push(current); }
+        else if (current && lines[i] !== "") current.items.push(lines[i]);
+      }
+      var expected = ["A 独有", "B 独有", "交集"];
+      if (sections.length !== 3 || sections.some(function (s, i) { return s.key !== expected[i]; })) {
+        return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      }
+      var counts = [{ k: "A 独有", v: hm[1], cls: "a-only" }, { k: "B 独有", v: hm[2], cls: "b-only" }, { k: "交集", v: hm[3], cls: "common" }, { k: "并集", v: hm[4], cls: "union" }];
+      var aria = "A 独有 " + hm[1] + "，B 独有 " + hm[2] + "，交集 " + hm[3] + "，并集 " + hm[4] + "；" + sections.map(function (s) { return s.key + "：" + s.items.join("、"); }).join("；");
+      var ariaAttr = esc(aria).replace(/"/g, "&quot;");
+      return '<div class="ws-sets" role="group" aria-label="' + ariaAttr + '">' +
+        '<div class="ws-sets-counts">' + counts.map(function (c) { return '<span class="' + c.cls + '"><small>' + c.k + '</small><b>' + c.v + '</b></span>'; }).join("") + '</div>' +
+        '<div class="ws-sets-grid">' + sections.map(function (s) {
+          var empty = s.items.length === 1 && s.items[0] === "(无)";
+          var items = empty ? '<span class="empty">(无)</span>' : s.items.map(function (item) { return '<span>' + esc(item) + '</span>'; }).join("");
+          return '<section class="ws-set-card ' + (s.key === "A 独有" ? "a-only" : s.key === "B 独有" ? "b-only" : "common") + '"><h3>' + s.key + ' <b>' + s.count + '</b></h3><div>' + items + '</div></section>';
+        }).join("") + '</div><p class="ws-sets-note">并集数量 = A 独有 + B 独有 + 交集；下方仅列 A 独有、B 独有与交集，不重复生成并集清单。</p></div>';
+    }
     function renderWordTokens(raw) {
       var text = String(raw).trim();
       var m = text.match(/^([\s\S]*?)\n\n新增词\s*(\d+)｜删除词\s*(\d+)$/);
@@ -4070,6 +4098,7 @@
           : ws.layout === "first-locate" ? renderFirstLocate(raw)
           : ws.layout === "norm-verdict" ? renderNormVerdict(raw)
           : ws.layout === "word-tokens" ? renderWordTokens(raw)
+          : ws.layout === "set-ledger" ? renderSetLedger(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

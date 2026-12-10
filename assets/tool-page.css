@@ -2354,3 +2354,16 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-words-facts small{font-size:12px;color:var(--ink-500)}.ws-words-facts b{font:600 20px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}.ws-words-facts .add b{color:var(--teal-700)}.ws-words-facts .del b{color:var(--ink-amber)}
 .ws-words-note{margin:0;font-size:12px;line-height:1.55;color:var(--ink-400)}
 @media (max-width:700px){.tool-workspace[data-form="diff::words"] #toolFormFields{grid-template-columns:1fr}.tool-workspace[data-form="diff::words"] #toolFormFields .form-field.is-wide{grid-column:1 / -1}.ws-words-facts{grid-template-columns:1fr}}
+.tool-workspace[data-form="diff::sets"] #toolFormFields{grid-template-columns:1fr 1fr}
+.tool-workspace[data-form="diff::sets"] #toolFormFields .form-field.is-wide{grid-column:auto}
+.ws-sets{display:grid;gap:12px}
+.ws-sets-counts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ws-sets-counts>span{display:grid;gap:3px;padding:9px 11px;border:1px solid var(--line-200);border-radius:10px;background:var(--card)}
+.ws-sets-counts small{font-size:12px;color:var(--ink-500)}.ws-sets-counts b{font:600 20px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
+.ws-sets-counts .a-only b{color:var(--ink-amber)}.ws-sets-counts .b-only b{color:var(--blue-700)}.ws-sets-counts .common b{color:var(--teal-700)}
+.ws-sets-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ws-set-card{min-width:0;padding:10px 12px;border:1px solid var(--line-200);border-radius:10px;background:var(--card)}
+.ws-set-card h3{display:flex;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:13px;line-height:1.4;color:var(--ink-700)}.ws-set-card h3 b{font:600 13px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-500)}
+.ws-set-card>div{display:flex;flex-wrap:wrap;gap:6px;max-height:260px;overflow:auto}.ws-set-card>div>span{font:600 13px/1.35 ui-monospace,Menlo,Consolas,monospace;padding:4px 8px;border:1px solid var(--line-200);border-radius:8px;background:var(--bg-050);color:var(--ink-900);overflow-wrap:anywhere}
+.ws-set-card.a-only{border-color:var(--line-amber-strong)}.ws-set-card.b-only{border-color:var(--line-blue)}.ws-set-card.common{border-color:var(--line-teal)}
+.ws-set-card>div>.empty{font-weight:400;color:var(--ink-400);background:transparent;border-style:dashed}
+.ws-sets-note{margin:0;font-size:12px;line-height:1.5;color:var(--ink-400)}
+@media (max-width:760px){.tool-workspace[data-form="diff::sets"] #toolFormFields{grid-template-columns:1fr}.tool-workspace[data-form="diff::sets"] #toolFormFields .form-field.is-wide{grid-column:1 / -1}.ws-sets-counts{grid-template-columns:1fr 1fr}.ws-sets-grid{grid-template-columns:1fr}}
