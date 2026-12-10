@@ -37408,6 +37408,26 @@
     {"label": "空字符串", "values": {"a": ""}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "regexesc-result", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::roundtrip": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "待校验文本", "default": "A中👋", "placeholder": "检查 UTF-8、UTF-16LE 与 Base64(UTF-8) 三条往返路径"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "A中👋",
+   "submitLabel": "开始往返校验",
+   "hint": "UTF-8/Base64 使用非 fatal 解码；孤立代理可能显示 ✗，UTF-16LE 按码元保留。检查逐字一致，不做 NFC/NFD 或字形规范化。",
+   "empty": "输入文本后校验；空文本三条路径均一致",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "A中👋", "values": {"a": "A中👋"}},
+    {"label": "纯 ASCII", "values": {"a": "keyboard"}},
+    {"label": "多行文本", "values": {"a": "第一行\n第二行\t!"}},
+    {"label": "空文本", "values": {"a": ""}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "roundtrip-seal", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

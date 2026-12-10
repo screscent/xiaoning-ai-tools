@@ -4081,6 +4081,28 @@
           '<span><small>输出字符</small><b data-output="' + m.outputLength + '">' + m.outputLength + '</b></span></div>' +
         '<p class="regex-note">转义 . * + ? ^ $ { } ( ) | [ ] \\ 共 14 个元字符；不转义 - 与 /，也不处理字符类内部的特殊位置规则。/ 作为正则字面量定界符时需按宿主语言另行处理；本页不做正则匹配测试。</p></div>';
     }
+    function renderRoundtripSeal(raw, warning, meta) {
+      var m = meta && meta.round ? meta.round : { utf8: { ok: false, bytes: 0 }, utf16: { ok: false, bytes: 0 }, base64: { ok: false, chars: 0 }, units: 0, points: 0 };
+      var paths = [
+        { key: "utf8", name: "UTF-8", ok: m.utf8.ok, metric: m.utf8.bytes + " 字节", note: "非 fatal UTF-8 解码" },
+        { key: "utf16", name: "UTF-16LE", ok: m.utf16.ok, metric: m.utf16.bytes + " 字节", note: "按 UTF-16 码元还原" },
+        { key: "base64", name: "Base64", ok: m.base64.ok, metric: m.base64.chars + " 字符", note: "UTF-8 字节 → Base64 → UTF-8" }
+      ];
+      var cards = paths.map(function (p) {
+        return '<article class="rt-card ' + (p.ok ? "ok" : "bad") + '" data-path="' + p.key + '" data-ok="' + (p.ok ? "1" : "0") + '">' +
+          '<div><strong>' + p.name + '</strong><span class="rt-state">' + (p.ok ? "✓ 一致" : "✗ 有差异") + '</span></div>' +
+          '<b>' + p.metric + '</b><small>' + p.note + '</small></article>';
+      }).join("");
+      var allOk = paths.every(function (p) { return p.ok; });
+      var aria = "编码往返校验，" + paths.map(function (p) { return p.name + (p.ok ? "一致" : "有差异"); }).join("，");
+      return '<div class="ws-round" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="rt-head"><span class="rt-badge ' + (allOk ? "ok" : "warn") + '">' + (allOk ? "三条路径均逐字还原" : "存在未逐字还原的路径") + '</span>' +
+          '<small>' + m.units + ' UTF-16 码元 ｜ ' + m.points + ' Unicode 码点</small></div>' +
+        (warning ? '<p class="rt-warning" role="status">' + esc(warning) + '</p>' : '') +
+        '<div class="rt-grid">' + cards + '</div>' +
+        '<details class="rt-raw"><summary>查看/复制文本报告</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
+        '<p class="rt-note">UTF-8 与 Base64 使用非 fatal 解码，孤立代理可能被替换为 U+FFFD 而显示 ✗；UTF-16LE 按码元保留，即使文本不是合法 Unicode 也可能 ✓。不做 NFC/NFD 规范化或字形一致性检查。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5196,6 +5218,7 @@
           : ws.layout === "homoglyph-ledger" ? renderHomoglyphLedger(raw, warning, meta)
           : ws.layout === "urlsafe-ledger" ? renderUrlSafeLedger(raw, warning, meta)
           : ws.layout === "regexesc-result" ? renderRegexEscaped(raw, warning, meta)
+          : ws.layout === "roundtrip-seal" ? renderRoundtripSeal(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5269,7 +5292,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

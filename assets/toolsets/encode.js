@@ -7060,17 +7060,28 @@ function regexescTool(s){
   return x
 }
 function roundtripTool(s){
-  const t=String(s);
+  const t=String(s==null?'':s);
   const u8=new TextEncoder().encode(t);
-  const back8=new TextDecoder().decode(u8);
+  const decoder=new TextDecoder();
+  const back8=decoder.decode(u8);
   const u16=new Uint8Array(t.length*2);
   for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);u16[i*2]=c&255;u16[i*2+1]=c>>8;}
   let back16='';for(let i=0;i<u16.length;i+=2)back16+=String.fromCharCode(u16[i]|(u16[i+1]<<8));
-  const b64=btoa(String.fromCharCode(...u8));
-  const back64=new TextDecoder().decode(Uint8Array.from(atob(b64),c=>c.charCodeAt(0)));
-  return 'UTF-8 往返 '+(back8===t?'✓':'✗')+'（'+u8.length+' 字节）\n'+
-    'UTF-16LE 往返 '+(back16===t?'✓':'✗')+'（'+u16.length+' 字节）\n'+
-    'Base64 往返 '+(back64===t?'✓':'✗')+'（'+b64.length+' 字符）';
+  let binary='';const CHUNK=0x8000;
+  for(let i=0;i<u8.length;i+=CHUNK)binary+=String.fromCharCode(...u8.subarray(i,i+CHUNK));
+  const b64=btoa(binary);
+  const bin64=atob(b64);const bytes64=new Uint8Array(bin64.length);
+  for(let i=0;i<bin64.length;i++)bytes64[i]=bin64.charCodeAt(i);
+  const back64=decoder.decode(bytes64);
+  const utf8Ok=back8===t,utf16Ok=back16===t,base64Ok=back64===t;
+  const raw='UTF-8 往返 '+(utf8Ok?'✓':'✗')+'（'+u8.length+' 字节）\n'+
+    'UTF-16LE 往返 '+(utf16Ok?'✓':'✗')+'（'+u16.length+' 字节）\n'+
+    'Base64 往返 '+(base64Ok?'✓':'✗')+'（'+b64.length+' 字符）';
+  const x=new String(raw);
+  x.__xnRound={utf8:{ok:utf8Ok,bytes:u8.length},utf16:{ok:utf16Ok,bytes:u16.length},base64:{ok:base64Ok,chars:b64.length},
+    units:t.length,points:[...t].length};
+  if(!(utf8Ok&&utf16Ok&&base64Ok))x.__xnWarning='部分路径未逐字还原：UTF-8/Base64 的非 fatal 解码可能把孤立代理替换为 U+FFFD；UTF-16LE 仅保证码元往返';
+  return x
 }
 function charsetTool(s){
   const t=String(s);let ascii=0,cjk=0,emoji=0,ctrl=0,other=0;
