@@ -36695,6 +36695,27 @@
     {"label": "重复序列", "values": {"a": "a\nb\na", "b": "a\na"}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "lcs-sequence", "result": "rv05", "live": false}
+  },
+  "diff::jaccard": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 9, "label": "A 列表（每行一项）", "default": "a\nb\nc", "placeholder": "trim 后忽略空行并去重"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 9, "label": "B 列表（每行一项）", "default": "b\nc\nd", "placeholder": "忽略顺序与重复次数"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "A 列表 + 单独一行 === + B 列表",
+   "submitLabel": "计算相似度",
+   "hint": "按 trim 后的非空行集合计算：交集 ÷ 并集 ×100%；忽略顺序、重复次数与空行，不输出成员清单。",
+   "empty": "填写 A、B 行列表后计算 Jaccard；空行忽略",
+   "result": {"view": "rv05", "primaryMatch": "^(交集|两段均为空)", "errorMatch": "^用一行"},
+   "presets": [
+    {"label": "部分交集", "values": {"a": "a\nb\nc", "b": "b\nc\nd"}},
+    {"label": "完全一致", "values": {"a": "a\na\nb", "b": "b\na"}},
+    {"label": "无交集", "values": {"a": "a", "b": "b"}},
+    {"label": "双空列表", "values": {"a": "", "b": ""}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "jaccard-gauge", "result": "rv05", "live": false}
   }
  }
 }

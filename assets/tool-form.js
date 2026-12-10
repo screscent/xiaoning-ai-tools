@@ -3420,6 +3420,24 @@
         '<p class="ws-lev-note">' + esc(rawNote) + '；长度按 trim 后的 Unicode 码点计数，每段最多 400 码点。</p>' +
         '</div>';
     }
+    function renderJaccard(raw) {
+      var text = String(raw).trim();
+      if (text === "两段均为空") {
+        return '<div class="ws-jac is-empty" role="status" aria-label="两段均为空，没有可比较的非空行">' +
+          '<div class="ws-jac-empty"><strong>两段均为空</strong><p>没有可比较的非空行，因此不计算交集、并集或 0/0 百分比。请至少在一侧添加一个非空行。</p></div>' +
+          '<p class="ws-jac-note">输入会 trim、忽略空行并去重；只要一侧有非空行，就会正常计算 Jaccard。</p></div>';
+      }
+      var m = text.match(/^交集\s*(\d+)\n并集\s*(\d+)\nJaccard\s*([\d.]+)%$/);
+      if (!m) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var inter = m[1], uni = m[2], pct = m[3], width = Math.max(0, Math.min(100, parseFloat(pct) || 0));
+      var aria = "交集 " + inter + " 行，并集 " + uni + " 行，Jaccard " + pct + "%";
+      return '<div class="ws-jac" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="ws-jac-hero"><small>Jaccard 相似度</small><b data-pct="' + esc(pct) + '">' + esc(pct) + '%</b>' +
+          '<div class="ws-jac-track" role="img" aria-label="Jaccard ' + esc(pct) + '%"><i data-width="' + width.toFixed(2) + '" style="width:' + width.toFixed(2) + '%"></i></div>' +
+          '<p>交集 ÷ 并集 × 100%；分母是两侧不同值的并集，不是较短一侧。</p></div>' +
+        '<div class="ws-jac-facts"><span class="inter"><small>交集</small><b data-inter="' + inter + '">' + inter + ' 行</b></span><span class="union"><small>并集</small><b data-union="' + uni + '">' + uni + ' 行</b></span></div>' +
+        '<p class="ws-jac-note">按 trim 后的非空行去重；忽略顺序与重复次数，不列出成员，也不计算 A/B 独有项。</p></div>';
+    }
     function renderLcsSequence(raw) {
       var text = String(raw);
       var lines = text.split("\n");
@@ -4429,6 +4447,7 @@
           : ws.layout === "multiset-ledger" ? renderMultiset(raw)
           : ws.layout === "match-ledger" ? renderLineMatch(raw)
           : ws.layout === "lcs-sequence" ? renderLcsSequence(raw)
+          : ws.layout === "jaccard-gauge" ? renderJaccard(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
