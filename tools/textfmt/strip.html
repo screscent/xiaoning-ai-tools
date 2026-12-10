@@ -9,19 +9,42 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/text/index.html">文本与内容</a> / <a href="../../tools/textfmt/index.html">文本整理与格式</a> / 去 HTML / Markdown 标记</div>
-<h1>去 HTML / Markdown 标记</h1><p class="lead">粘贴富文本，输出纯文本（保留换行结构）</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">文本与内容 · 文本整理与格式</div>
+  <h1>去 HTML / Markdown 标记</h1>
+  <p class="lead">粘贴富文本，输出纯文本（保留换行结构）</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-workspace" data-form="textfmt::strip" data-workspace="W-01" data-relation="R2">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">script/style 整段删除，其它标签变空格；链接保留文字、图片保留 alt；仅还原 nbsp/amp/lt/gt/quot 五个实体。代码围栏与表格可能残留标记，空白会折叠并 trim。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">转为纯文本</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">粘贴含 HTML / Markdown 标记的文本后清理；空输入不处理</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/textfmt/en2cn.html">英文标点转中文</a><a class="chip" href="../../tools/textfmt/cn2en.html">中文标点转英文</a><a class="chip" href="../../tools/textfmt/space.html">中英文加空格</a><a class="chip" href="../../tools/textfmt/cipher.html">轻量文本混淆</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：# Title
+**bold**。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "strip"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "含 HTML / Markdown 的文本", "default": "<h1>Hello<\/h1><p>World<\/p>", "placeholder": "删除常见标签与 Markdown 标记，保留文字；不是完整 HTML/Markdown 解析器"}], "compose": "{a}", "composeMode": "raw", "example": "# Title\n**bold**", "submitLabel": "转为纯文本", "hint": "script/style 整段删除，其它标签变空格；链接保留文字、图片保留 alt；仅还原 nbsp/amp/lt/gt/quot 五个实体。代码围栏与表格可能残留标记，空白会折叠并 trim。", "empty": "粘贴含 HTML / Markdown 标记的文本后清理；空输入不处理", "result": {"view": "rv05", "allowPlainOutput": true}, "presets": [{"label": "HTML 脚本", "values": {"a": "<script>alert(1)<\/script><style>.x{}<\/style><h1>Hello<\/h1><p>World<\/p>"}}, {"label": "Markdown 文档", "values": {"a": "# Title\n**bold** *em* `code`\n- item\n> quote"}}, {"label": "链接图片与实体", "values": {"a": "[text](https://x) ![alt](img.png)\n&nbsp;&amp;&lt;&gt;&quot;&#39;"}}, {"label": "代码与表格局限", "values": {"a": "```js\nconst x=1;\n```\n| A | B |\n|---|---|\n| 1 | 2 |"}}], "workspace": {"model": "W-01", "relation": "R2", "layout": "strip-marks", "result": "rv05", "live": false, "copyRaw": true}, "key": "strip"};</script>
 <script src="../../assets/toolsets/textfmt.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

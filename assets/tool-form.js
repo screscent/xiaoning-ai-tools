@@ -4415,6 +4415,18 @@
         '<details class="denum-raw"><summary>查看完整清理文本</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
         '<p class="denum-note">支持 <code>1.</code>、<code>1、</code>、<code>1)</code>、<code>（1）</code>、<code>(1)</code> 与 <code>- * • ·</code> 项目符号；项目符号后需要空白。只处理行首，不删除空行、不改行中内容。</p></div>';
     }
+    function renderStripMarks(raw, warning, meta) {
+      var m = meta && meta.strip ? meta.strip : { inputLines: 0, outputLines: 0, inputLength: 0, outputLength: 0, changed: false };
+      var aria = "去除 HTML Markdown 标记，结果 " + m.outputLines + " 行，" + m.outputLength + " 个 UTF-16 码元，" + (m.changed ? "有变化" : "仅空白规范化");
+      return '<div class="ws-strip" role="group" aria-label="' + esc(aria) + '">' +
+        (raw ? '<div class="strip-card"><small>PLAIN TEXT · 标记已按内置规则清理</small><pre class="strip-text"><code>' + esc(raw) + '</code></pre></div>' :
+          '<p class="strip-empty" role="status"><strong>清理结果为空文本</strong><span>正文可能只有 script/style 等被整段删除的内容；可复制空内容。</span></p>') +
+        '<div class="strip-stats"><span><small>输入行数</small><b data-input-lines="' + m.inputLines + '">' + m.inputLines + '</b></span>' +
+          '<span><small>结果行数</small><b data-output-lines="' + m.outputLines + '">' + m.outputLines + '</b></span>' +
+          '<span><small>结果 UTF-16 码元</small><b data-length="' + m.outputLength + '">' + m.outputLength + '</b></span></div>' +
+        '<div class="strip-limits" role="note"><strong>范围提示</strong><span>只还原 nbsp、amp、lt、gt、quot 五个实体；代码围栏可能留下语言名，Markdown 表格管道与分隔行基本保留。不是完整 HTML/Markdown 解析器。</span></div>' +
+        '<p class="strip-note">script/style 整段删除，其它标签替换为空格；链接保留文字、图片保留 alt；标题、强调、行内代码、列表与引用按旧规则清理；连续空格/Tab 折叠，最多保留一个空行并 trim。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5548,6 +5560,7 @@
           : ws.layout === "byte-stats" ? renderByteStats(raw, warning, meta)
           : ws.layout === "punct-text" ? renderPunctText(raw, warning, meta)
           : ws.layout === "denumber-rows" ? renderDenumberRows(raw, warning, meta)
+          : ws.layout === "strip-marks" ? renderStripMarks(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5621,7 +5634,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

@@ -1201,14 +1201,18 @@ function cipherMix(s){
   return 'ROT47：'+rot47(s)+'\nAtbash：'+atbash(s)+'\n反转：'+[...s].reverse().join('')
 }
 function stripMarks(s){
-  if(!s.trim())return '粘贴含 HTML / Markdown 标记的文本';
-  let t=s.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<style[\s\S]*?<\/style>/gi,'');
+  const input=String(s==null?'':s);
+  if(!input.trim()){const e=new String('粘贴含 HTML / Markdown 标记的文本');e.__xnError='1';return e}
+  let t=input.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<style[\s\S]*?<\/style>/gi,'');
   t=t.replace(/<[^>]+>/g,' ');
   t=t.replace(/!\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1');
   t=t.replace(/^#{1,6}\s+/gm,'').replace(/(\*\*|__)(.*?)\1/g,'$2').replace(/(\*|_)(.*?)\1/g,'$2');
   t=t.replace(/`{1,3}([^`]*)`{1,3}/g,'$1').replace(/^\s*[-*+]\s+/gm,'').replace(/^\s*>\s?/gm,'');
   t=t.replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"');
-  return t.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim()
+  const out=t.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+  const x=new String(out);
+  x.__xnStrip={inputLines:input.split(/\r?\n/).length,outputLines:out===''?0:out.split('\n').length,inputLength:input.length,outputLength:out.length,changed:out!==input};
+  return x
 }
 function iniJson(s){
   const t=s.trim();
