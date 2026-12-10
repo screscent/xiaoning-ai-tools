@@ -3420,6 +3420,28 @@
         '<p class="ws-lev-note">' + esc(rawNote) + '；长度按 trim 后的 Unicode 码点计数，每段最多 400 码点。</p>' +
         '</div>';
     }
+    function renderBlankVerdict(raw) {
+      var text = String(raw).trim();
+      var steps = '<div class="ws-blank-steps" aria-label="比较口径：先删除空行，再逐行去除首尾空白；不合并行内空格，不忽略大小写"><span>① 删除空行</span><i aria-hidden="true">→</i><span>② 每行 trim</span><em>不合并行内空格 · 不忽略大小写</em></div>';
+      var same = text === "忽略空行与行首尾空白后：完全一致";
+      if (same) {
+        return '<div class="ws-blank is-same" role="group" aria-label="忽略空行与行首尾空白后完全一致">' + steps +
+          '<div class="ws-blank-hero"><small>过滤后比较</small><b>完全一致</b><span>仅表示过滤后的文本相同，不是逐字相同</span></div>' +
+          '<p class="ws-blank-note">空行、纯空白行与每行首尾空白不参与比较；行内空格和大小写仍保留。</p></div>';
+      }
+      var m = text.match(/^忽略空行后仍不同\n新增行\s*(\d+)｜删除行\s*(\d+)$/);
+      if (!m) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var add = Number(m[1]), del = Number(m[2]), total = add + del;
+      var addPct = total > 0 ? add / total * 100 : 0;
+      var delPct = total > 0 ? del / total * 100 : 0;
+      var aria = "忽略空行后仍不同，新增 " + add + " 行，删除 " + del + " 行；仅统计 LCS 增减，不显示具体差异行";
+      var barAria = total > 0 ? "新增占增减总数 " + addPct.toFixed(2) + "%，删除占 " + delPct.toFixed(2) + "%" : "新增和删除计数均为 0";
+      return '<div class="ws-blank is-different" role="group" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' + steps +
+        '<div class="ws-blank-hero"><small>过滤后比较</small><b>仍不同</b><span>仅显示新增 / 删除行数</span></div>' +
+        '<div class="ws-blank-facts"><span class="add"><small>新增行</small><b data-add="' + add + '">' + add + '</b></span><span class="del"><small>删除行</small><b data-del="' + del + '">' + del + '</b></span></div>' +
+        (total > 0 ? '<div class="ws-blank-scale" role="img" aria-label="' + esc(barAria) + '"><i class="del" data-del-width="' + delPct.toFixed(2) + '" style="width:' + delPct.toFixed(2) + '%"></i><i class="add" data-add-width="' + addPct.toFixed(2) + '" style="width:' + addPct.toFixed(2) + '%"></i></div>' : '') +
+        '<p class="ws-blank-note">计数来自过滤后文本的 LCS；0 是有效结果。本页不展示具体差异行，行内空格与大小写不同仍会计入。</p></div>';
+    }
     function renderCommonLines(raw) {
       var text = String(raw).trim();
       if (text === "无公共行") {
@@ -4258,6 +4280,7 @@
           : ws.layout === "html-source" ? renderHtmlSource(raw)
           : ws.layout === "lcs-line-ledger" ? renderNumberedLines(raw)
           : ws.layout === "common-order-list" ? renderCommonLines(raw)
+          : ws.layout === "blank-verdict" ? renderBlankVerdict(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

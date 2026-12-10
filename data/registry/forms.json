@@ -36588,6 +36588,27 @@
     {"label": "无公共行", "values": {"a": "a", "b": "b"}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "common-order-list", "result": "rv05", "live": false}
+  },
+  "diff::ignoreblank": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 9, "label": "原文", "default": " a \n\nb\n", "placeholder": "逐行比较；空行和行首尾空白会被忽略"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 9, "label": "新文", "default": "a\nb\n", "placeholder": "行内连续空格和大小写仍参与比较"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原文 + 单独一行 === + 新文",
+   "submitLabel": "比较空白差异",
+   "hint": "只删除空行并 trim 每行首尾空白；不合并行内连续空格、不忽略大小写。不同态仅给 LCS 新增/删除行数。",
+   "empty": "填写两段文本后，忽略空行与每行首尾空白进行比较",
+   "result": {"view": "rv05", "primaryMatch": "^忽略空行", "errorMatch": "^两段文本"},
+   "presets": [
+    {"label": "仅空白差异", "values": {"a": " a \n\nb\n", "b": "a\nb\n"}},
+    {"label": "仍有增删", "values": {"a": "a\nb", "b": "a\nc\nd"}},
+    {"label": "行内空格敏感", "values": {"a": "a  b", "b": "a b"}},
+    {"label": "双空文本", "values": {"a": "", "b": ""}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "blank-verdict", "result": "rv05", "live": false}
   }
  }
 }
