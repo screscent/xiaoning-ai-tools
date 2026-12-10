@@ -4463,6 +4463,19 @@
         '<details class="base-original"><summary>查看原始输入</summary><code>' + esc(m.original) + '</code></details>' +
         '<p class="base-note">query 与 hash 不参与目录/文件名计算；端口保留在 Origin 中。末尾斜杠表示文件名（末段）为空。复制全部报告仍使用旧版五行文本。</p></div>';
     }
+    function renderSlugText(raw, warning, meta) {
+      if (!meta || !meta.slug) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.slug;
+      var aria = "生成的 slug " + m.slug + "，字符数 " + m.outputLength + "，分段 " + m.segments;
+      return '<div class="ws-slug" role="group" data-fallback="' + (m.fallback ? "1" : "0") + '" data-segments="' + m.segments + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="slug-card' + (m.fallback ? ' is-fallback' : '') + '"><small>ASCII SLUG · 单个输出，多行也会合并</small><pre class="slug-value"><code>' + esc(m.slug) + '</code></pre></div>' +
+        '<div class="slug-stats"><span><small>输出 UTF-16 码元</small><b data-length="' + m.outputLength + '">' + m.outputLength + '</b></span>' +
+          '<span><small>连字符分段</small><b data-segments="' + m.segments + '">' + m.segments + '</b></span>' +
+          '<span><small>原 ASCII 词元</small><b data-runs="' + m.asciiAlnumRuns + '">' + m.asciiAlnumRuns + '</b></span></div>' +
+        (m.fallback ? '<p class="slug-warn" role="status"><strong>没有可保留的 ASCII 字母或数字</strong><span>当前复制的是旧版提示“(无 ASCII 字符可转)”，不是运行错误；请加入 a–z 或 0–9。</span></p>' : '') +
+        (m.hasNonAscii && !m.fallback ? '<p class="slug-warn" role="status"><strong>非 ASCII 字符不会转写</strong><span>中文、全角字母、emoji 与重音字符会作为分隔内容或被删除，不会变成拼音；例如 <code>café</code> 可能得到 <code>caf</code>。</span></p>' : '') +
+        '<p class="slug-note">统一转小写；连续的非 <code>a-z0-9</code> 字符（含空格、标点、换行）折成一个 <code>-</code>，再去掉首尾连字符。不会逐行生成多个 slug，也不保证唯一性或长度限制。</p></div>';
+    }
     function renderMergedQuery(raw, warning, meta) {
       if (!meta || !meta.qsmerge) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.qsmerge, rows = m.rows || [];
@@ -5914,6 +5927,7 @@
           : ws.layout === "sorted-query" ? renderSortedQuery(raw, warning, meta)
           : ws.layout === "removed-params" ? renderRemovedParams(raw, warning, meta)
           : ws.layout === "query-set-merge" ? renderMergedQuery(raw, warning, meta)
+          : ws.layout === "slug-text" ? renderSlugText(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5987,7 +6001,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

@@ -5743,7 +5743,15 @@ function uQsMerge(s){
     collapsed:rows.filter(r=>r.collapsed).length,rows};
   const x=new String(a.href);x.__xnQsMerge=meta;return x;
 }
-function uSlug(s){const t=String(s).trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return t||'(无 ASCII 字符可转)'}
+function uSlug(s){
+  const original=String(s==null?'':s),t=original.trim();
+  const core=t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  const fallback=!core,slug=core||'(无 ASCII 字符可转)';
+  const runs=(t.match(/[a-z0-9]+/gi)||[]).length;
+  const x=new String(slug);
+  x.__xnSlug={slug,inputLength:original.length,outputLength:slug.length,segments:core?core.split('-').length:0,asciiAlnumRuns:runs,fallback,hasNonAscii:/[^\x00-\x7F]/.test(t)};
+  return x;
+}
 function uUrlExt(s){const t=String(s).trim();const m=t.match(/\.([a-z0-9]+)(?:[?#]|$)/i);if(!m)return '未识别到扩展名';const map={html:'text/html',htm:'text/html',css:'text/css',js:'text/javascript',json:'application/json',xml:'application/xml',txt:'text/plain',csv:'text/csv',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',svg:'image/svg+xml',pdf:'application/pdf',zip:'application/zip',mp4:'video/mp4',mp3:'audio/mpeg'};const ext=m[1].toLowerCase();return '扩展名 .'+ext+'\nMIME '+(map[ext]||'（未收录）')}
 function uUrlList(s){const list=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!list.length)return '每行一个 URL';const out=[];for(const x of list){try{out.push(new URL(x).href)}catch(e){}}const uniq=[...new Set(out)].sort();return '输入 '+list.length+' 条，有效 '+out.length+' 条，去重后 '+uniq.length+' 条\n'+uniq.join('\n')}
 function uUrlMask(s){const t=String(s).trim();try{const u=new URL(t);let n=0;for(const k of [...u.searchParams.keys()]){if(/^(token|access_token|refresh_token|key|apikey|api_key|secret|password|passwd|pwd|sign|signature|auth|session|sid|cookie)$/i.test(k)){u.searchParams.set(k,'***');n++}}return u.href+'\n已脱敏 '+n+' 个参数'}catch(e){return 'URL 无效：'+e.message}}

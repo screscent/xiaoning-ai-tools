@@ -38267,6 +38267,27 @@
     {"label": "无效 URL", "values": {"a": "https://a.com/p?a=1", "b": "foo"}}
    ],
    "workspace": {"model": "W-11", "relation": "R2", "layout": "query-set-merge", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::slug": {
+   "toolset": "url",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 5, "label": "标题或文本", "default": "  Hello, World!  ", "placeholder": "输入英文标题、文件名或一段文本；多行会合并为一个 slug"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "Hello, World!",
+   "submitLabel": "生成 slug",
+   "copyLabel": "复制 slug",
+   "hint": "只保留 ASCII 字母与数字：转小写，连续非字母数字折为连字符并去掉首尾连字符。中文不会转拼音，重音字符不会自动转写；多行也只生成一个 slug。",
+   "empty": "输入标题或文本后生成 ASCII slug",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "英文标题", "values": {"a": "  Hello, World!  "}},
+    {"label": "中英混合", "values": {"a": "100% 纯中文 Guide"}},
+    {"label": "重音与标点", "values": {"a": "café déjà vu & HTML5"}},
+    {"label": "纯中文", "values": {"a": "中文标题"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "slug-text", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
