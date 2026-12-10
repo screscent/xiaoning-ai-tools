@@ -5685,7 +5685,20 @@ function uResolve(s){
   try{const u=new URL(relative,base),href=u.href,x=new String(href);x.__xnResolve={base,relative,href,protocol:u.protocol,hostname:u.hostname||''};return x}
   catch(e){const x=new String('URL 无效：'+e.message+'；基址需为绝对 URL，多行相对内容会直接连接');x.__xnError='1';return x}
 }
-function uQsSort(s){const t=String(s).trim();try{const u=new URL(t);const m=[];u.searchParams.forEach((v,k)=>m.push([k,v]));m.sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));return t.split('?')[0]+(m.length?'?'+m.map(([k,v])=>encodeURIComponent(k)+'='+encodeURIComponent(v)).join('&'):'')}catch(e){return 'URL 无效：'+e.message}}
+function uQsSort(s){
+  const t=String(s==null?'':s).trim();
+  if(!t){const e=new String('请输入包含协议的绝对 URL');e.__xnError='1';return e}
+  try{
+    const u=new URL(t),m=[];
+    u.searchParams.forEach((v,k)=>m.push([k,v]));
+    m.sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
+    const hadQuery=t.includes('?'),prefix=t.split('?')[0];
+    const raw=prefix+(m.length?'?'+m.map(([k,v])=>encodeURIComponent(k)+'='+encodeURIComponent(v)).join('&'):'');
+    const x=new String(raw);
+    x.__xnQsSort={url:raw,prefix,params:m.map(([k,v])=>({key:k,value:v})),hadQuery,hashDropped:hadQuery&&/#/.test(t)};
+    return x;
+  }catch(e){const x=new String('URL 无效：'+e.message);x.__xnError='1';return x}
+}
 function uQsRemove(s){const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(lines.length<2)return '第一行写要移除的参数（逗号分隔），第二行写 URL';const drop=lines[0].split(/[,，]/).map(x=>x.trim()).filter(Boolean);let u;try{u=new URL(lines.slice(1).join(''))}catch(e){return 'URL 无效：'+e.message}drop.forEach(k=>u.searchParams.delete(k));return u.href+'\n移除参数 '+drop.length+' 个'}
 function uQsMerge(s){const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(lines.length<2)return '两行各写一个 URL';let a,b;try{a=new URL(lines[0]);b=new URL(lines[1])}catch(e){return 'URL 无效：'+e.message}b.searchParams.forEach((v,k)=>a.searchParams.set(k,v));return a.href}
 function uSlug(s){const t=String(s).trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return t||'(无 ASCII 字符可转)'}

@@ -4460,6 +4460,21 @@
         '<details class="base-original"><summary>查看原始输入</summary><code>' + esc(m.original) + '</code></details>' +
         '<p class="base-note">query 与 hash 不参与目录/文件名计算；端口保留在 Origin 中。末尾斜杠表示文件名（末段）为空。复制全部报告仍使用旧版五行文本。</p></div>';
     }
+    function renderSortedQuery(raw, warning, meta) {
+      if (!meta || !meta.qssort) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.qssort, params = m.params || [], shown = params.slice(0, 100);
+      var aria = "排序后 URL，参数 " + params.length + " 项，" + (m.hashDropped ? "原锚点已丢弃" : (m.hadQuery ? "原 URL 无锚点" : "无 query，锚点按原前缀保留"));
+      return '<div class="ws-qssort" role="group" data-param-count="' + params.length + '" data-hash-dropped="' + (m.hashDropped ? "1" : "0") + '" aria-label="' + esc(aria) + '">' +
+        '<div class="qssort-card"><small>SORTED QUERY URL · 键后值排序 / 重新编码</small><pre class="qssort-url"><code>' + esc(m.url) + '</code></pre></div>' +
+        '<div class="qssort-head"><h3>参数顺序</h3><b>' + params.length + ' 项</b></div>' +
+        (params.length ? '<ol class="qssort-params">' + shown.map(function (p, i) {
+          return '<li data-param-index="' + i + '"><b>' + (i + 1) + '</b><code class="qssort-key">' + esc(p.key) + '</code><span>=</span><code class="qssort-value">' + esc(p.value) + '</code></li>';
+        }).join("") + '</ol>' + (params.length > 100 ? '<p class="qssort-more">仅显示前 100 项；完整 URL 与复制结果包含全部 ' + params.length + ' 项。</p>' : '') :
+          '<p class="qssort-empty">没有查询参数；输出不会额外添加 <code>?</code>。</p>') +
+        (m.hashDropped ? '<p class="qssort-warn" role="status"><strong>原锚点已随查询串丢弃</strong><span>输入含 <code>?</code> 与 <code>#</code>，旧实现只取第一个 <code>?</code> 前的前缀，因此 <code>#</code> 后内容没有保留。本页未擅自改变该行为。</span></p>' : '') +
+        (!m.hadQuery && m.url.indexOf("#") >= 0 ? '<p class="qssort-kept" role="status">原 URL 没有 <code>?</code>，因此 <code>#</code> 锚点保留在前缀中。</p>' : '') +
+        '<p class="qssort-note">先按参数名、同键再按参数值做 <code>localeCompare</code> 排序；重复键会按值重排，不去重。键值重新用 <code>encodeURIComponent</code> 编码，空格为 <code>%20</code>；<code>?</code> 前的协议、主机与路径文本保留原始写法。与 norm 不同，本页会按值二级排序，且有 <code>?</code> 时不保留锚点。</p></div>';
+    }
     function renderUrlCompare(raw, warning, meta) {
       if (!meta || !meta.compare) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.compare, rows = m.rows || [];
@@ -5852,6 +5867,7 @@
           : ws.layout === "url-compare" ? renderUrlCompare(raw, warning, meta)
           : ws.layout === "base-parts" ? renderBaseParts(raw, warning, meta)
           : ws.layout === "resolved-url" ? renderResolvedUrl(raw, warning, meta)
+          : ws.layout === "sorted-query" ? renderSortedQuery(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5925,7 +5941,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
