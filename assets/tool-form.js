@@ -4442,6 +4442,19 @@
         '<div class="ini-limits" role="note"><strong>解析边界</strong><span>INI 值不做数字/布尔推断，行内 # 与后续 = 保留；重复节合并、重复键后者覆盖。JSON 深层对象会变成 [object Object]，数组按字符串拼接；不是完整配置标准实现。</span></div>' +
         '<p class="ini-note">仅整行 <code>;</code>/<code>#</code> 注释会跳过；顶层键在没有 section 时直接进入 JSON 根对象。错误会指出 JSON 语法原因或无法解析的 INI 段。</p></div>';
     }
+    function renderQueryBuilt(raw, warning, meta) {
+      if (!meta || !meta.qsBuild) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.qsBuild, ignored = m.ignoredLines || [];
+      return '<div class="ws-qb" role="group" aria-label="接受 ' + esc(m.accepted) + ' 行，忽略 ' + esc(m.ignored) + ' 行，生成查询串">' +
+        '<div class="qb-card' + (m.query ? '' : ' is-empty-query') + '"><div class="qb-card-head"><small>QUERY STRING · 仅编码后的参数，不含忽略警告</small>' +
+          '<button class="qb-copy" type="button" data-qsbuild-copy aria-label="只复制生成的查询串">复制查询串</button></div>' +
+          (m.query ? '<pre class="qb-text"><code>' + esc(m.query) + '</code></pre>' : '<p class="qb-empty" role="status"><strong>查询串为空</strong><span>没有接受的 key=value 行；若下方有忽略行，请补上 = 后重试。</span></p>') + '</div>' +
+        '<div class="qb-stats"><span><small>接受行数</small><b data-accepted="' + esc(m.accepted) + '">' + esc(m.accepted) + '</b></span><span><small>忽略行数</small><b data-ignored="' + esc(m.ignored) + '">' + esc(m.ignored) + '</b></span></div>' +
+        (ignored.length ? '<section class="qb-ignored"><h3>缺 <code>=</code> 的忽略行</h3><ol>' + ignored.map(function (r) {
+          return '<li data-ignored-line="' + r.line + '"><b>第 ' + r.line + ' 行</b><code>' + esc(r.text) + '</code></li>';
+        }).join("") + '</ol></section>' : '<p class="qb-ok" role="status">所有非空行都已接受；空行不计入输入行，也不会进入查询串。</p>') +
+        '<p class="qb-note">每行按第一个 <code>=</code> 分割，键和值分别 trim；重复键保留。顶部“复制全部报告”仍复制旧格式（查询串 + 忽略行数），本卡按钮只复制查询串。</p></div>';
+    }
     function renderQueryRows(raw, warning, meta) {
       if (!meta || !meta.qsRows) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var rows = meta.qsRows.rows || [], shown = rows.slice(0, 50);
@@ -5687,6 +5700,7 @@
           : ws.layout === "punct-en" ? renderPunctEn(raw, warning, meta)
           : ws.layout === "url-structure" ? renderUrlStructure(raw, warning, meta)
           : ws.layout === "query-rows" ? renderQueryRows(raw, warning, meta)
+          : ws.layout === "query-built" ? renderQueryBuilt(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5760,7 +5774,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
@@ -5945,7 +5959,18 @@
     });
     card.addEventListener("click", function (event) {
       var target = event.target;
-      var button = target && target.closest ? target.closest("[data-cipher-copy]") : null;
+      var cipherButton = target && target.closest ? target.closest("[data-cipher-copy]") : null;
+      var qsButton = target && target.closest ? target.closest("[data-qsbuild-copy]") : null;
+      if (qsButton && card.contains(qsButton)) {
+        var queryCode = qsButton.closest(".qb-card")?.querySelector(".qb-text code");
+        var query = queryCode ? queryCode.textContent : "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(query).then(function () { if (msg) msg.textContent = "已复制查询串"; })
+            .catch(function () { if (msg) msg.textContent = "复制失败"; });
+        } else if (msg) msg.textContent = "复制不可用";
+        return;
+      }
+      var button = cipherButton;
       if (!button || !card.contains(button)) return;
       var code = button.closest(".cipher-card")?.querySelector(".cipher-text code");
       var text = code ? code.textContent : "";

@@ -37936,6 +37936,27 @@
     {"label": "无参数", "values": {"a": "&&"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "query-rows", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::qsbuild": {
+   "toolset": "url",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "每行一个 key=value", "default": "a=1\nb=2", "placeholder": "q=hello world\ncity=中文\n重复键可写多行；首个 = 之后的内容保留"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "a=1\nb=2",
+   "submitLabel": "生成查询串",
+   "copyLabel": "复制全部报告",
+   "hint": "逐行 trim，空行忽略；首个 = 分割，重复键、空键和空值保留。使用 URLSearchParams 编码；缺少 = 的行会忽略并在下方标出物理行号。",
+   "empty": "每行输入 key=value 后生成查询串",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "基础与重复", "values": {"a": "a=1\nb=2\na=3"}},
+    {"label": "中文与特殊字符", "values": {"a": "q=hello world&city=中文\nx=100%=ok\ne=😀"}},
+    {"label": "空键值与多等号", "values": {"a": "a=\n=v\nx=a=b"}},
+    {"label": "含忽略行", "values": {"a": "a=1\nbadline\n\nb=2\nNO_EQUALS"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "query-built", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

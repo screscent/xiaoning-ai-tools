@@ -922,7 +922,20 @@ function qsParse(s){
   const text=rows.length?rows.map(x=>x.key+' = '+x.value).join('\n'):'(无参数)';
   const x=new String(text);x.__xnQsParse={rows,count:rows.length};return x
 }
-function qsBuild(s){const lines=s.split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length)return '每行一个 key=value';const p=new URLSearchParams();let bad=0;for(const l of lines){const i=l.indexOf('=');if(i<0){bad++;continue}p.append(l.slice(0,i).trim(),l.slice(i+1).trim())}return p.toString()+(bad?'\n(忽略 '+bad+' 行缺 = 的行)':'')}
+function qsBuild(s){
+  const input=String(s==null?'':s),lines=input.split('\n'),p=new URLSearchParams(),ignoredLines=[];
+  let accepted=0;
+  lines.forEach((raw,idx)=>{
+    const l=raw.trim();if(!l)return;
+    const i=l.indexOf('=');
+    if(i<0){ignoredLines.push({line:idx+1,text:l});return}
+    p.append(l.slice(0,i).trim(),l.slice(i+1).trim());accepted++;
+  });
+  if(!accepted&&!ignoredLines.length){const e=new String('请每行输入一个 key=value，例如 a=1');e.__xnError='1';return e}
+  const query=p.toString(),ignored=ignoredLines.length;
+  const text=query+(ignored?'\n(忽略 '+ignored+' 行缺 = 的行)':'');
+  const x=new String(text);x.__xnQsBuild={query,accepted,ignored,ignoredLines};return x
+}
 function urlJoin(s){const p=s.trim().split(/\s+/);if(p.length<2)return '格式：https://a.com/dir/ page.html';try{return new URL(p[1],p[0]).href}catch(e){return 'URL 无效：'+e.message}}
 function urlClean(s){const t=s.trim();try{const u=new URL(t);const drop=[];for(const k of [...u.searchParams.keys()]){if(/^(utm_.*|ga_.*|fbclid|gclid|yclid|msclkid|spm|scm|from|ref|source)$/i.test(k)){drop.push(k);u.searchParams.delete(k)}}return u.href+(drop.length?'\n已移除追踪参数: '+drop.join(', '):'\n(未发现追踪参数)')}catch(e){return 'URL 无效：'+e.message}}
 function uBulk(s){
