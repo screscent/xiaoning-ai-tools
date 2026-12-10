@@ -4315,8 +4315,16 @@ function tfSqueezeSpace(s){
   return x
 }
 function tfQuoteAll(s){
-  const rows=String(s).split(/\r?\n/);
-  return rows.map(r=>'"'+r.replace(/"/g,'""')+'"').join('\n')+'\n\n已加引号 '+rows.length+' 行';
+  const rows=String(s==null?'':s).split(/\r?\n/);
+  let escapedQuotes=0,emptyLines=0;
+  const out=rows.map(r=>{
+    if(r==='')emptyLines++;
+    escapedQuotes+=(r.match(/"/g)||[]).length;
+    return '"'+r.replace(/"/g,'""')+'"';
+  }).join('\n');
+  const x=new String(out);
+  x.__xnQuote={lines:rows.length,escapedQuotes,emptyLines};
+  return x
 }
 function tfUnquote(s){
   const rows=String(s).split(/\r?\n/);let n=0;
