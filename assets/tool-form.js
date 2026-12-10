@@ -3826,6 +3826,20 @@
           '<span><small>填充 =</small><b data-pad="' + pad + '">' + pad + '</b></span></div>' +
         '<p class="b32-note">RFC4648 大写 A–Z2–7，按 UTF-8 字节编码，末尾按 8 字符组补 =；不做解码或 Base32hex 变体。</p></div>';
     }
+    function renderBase32Decode(raw, warning) {
+      var text = String(raw);
+      var bytes = new TextEncoder().encode(text).length;
+      var points = [...text].length;
+      var lines = text === "" ? 0 : text.split("\n").length;
+      var aria = "Base32 解码文本，UTF-8 字节 " + bytes + "，码点 " + points + "，行数 " + lines + (warning ? "；含替换字符警告" : "");
+      return '<div class="ws-b32d" role="group" aria-label="' + esc(aria) + '">' +
+        (warning ? '<p class="b32d-warning" role="status">' + esc(warning) + '</p>' : '') +
+        '<div class="b32d-card"><small>DECODED TEXT</small><pre class="b32d-text"><code>' + esc(text) + '</code></pre></div>' +
+        '<div class="b32d-stats"><span><small>UTF-8 字节</small><b data-bytes="' + bytes + '">' + bytes + '</b></span>' +
+          '<span><small>Unicode 码点</small><b data-points="' + points + '">' + points + '</b></span>' +
+          '<span><small>行数</small><b data-lines="' + lines + '">' + lines + '</b></span></div>' +
+        '<p class="b32d-note">支持小写、ASCII 空白和省略末尾 =；仅 A–Z2–7 合法，填充只能位于末尾。非 UTF-8 字节按替换字符显示并提示。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -4701,7 +4715,7 @@
       if (state) state.textContent = "需要调整";
       var out = $("out"); if (out) out.textContent = String(text || "");
     }
-    function setResult(text) {
+    function setResult(text, warning) {
       if (text && typeof text === "object" && text.__xnError) { setError(String(text)); return; }
       var raw = String(text == null ? "" : text);
       var em = cfg.result && cfg.result.errorMatch;
@@ -4926,6 +4940,7 @@
           : ws.layout === "hex-pretty-rows" ? renderHexPretty(raw)
           : ws.layout === "auto-decode-result" ? renderAutoResult(raw)
           : ws.layout === "base32-hero" ? renderBase32Hero(raw)
+          : ws.layout === "base32-decoded-text" ? renderBase32Decode(raw, warning)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -4999,7 +5014,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "");
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

@@ -37085,6 +37085,26 @@
     {"label": "emoji", "values": {"a": "👋 a"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "base32-hero", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::b32d": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "Base32（A–Z2–7）", "default": "MZXW6YTBOI======", "placeholder": "可小写、含空白或省略末尾 =；0/1/8/9 非法"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "RFC4648 Base32 文本",
+   "submitLabel": "解码文本",
+   "hint": "支持小写、ASCII 空白和省略末尾 =；仅 A–Z2–7 合法，= 只能位于末尾；非 UTF-8 字节会显示替换字符警告。",
+   "empty": "输入 Base32 后解码；空输入或纯填充会提示需要有效字符",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "foobar", "values": {"a": "MZXW6YTBOI======"}},
+    {"label": "小写 foo", "values": {"a": "mzxw6==="}},
+    {"label": "缺填充 fooba", "values": {"a": "MZXW6YTB"}},
+    {"label": "空字符串", "values": {"a": ""}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "base32-decoded-text", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

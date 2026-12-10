@@ -6814,7 +6814,20 @@ function mdTableSort(s){
 
 const B32='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 function b32e(s){const b=new TextEncoder().encode(s);let bits=0,val=0,out='';for(const x of b){val=(val<<8)|x;bits+=8;while(bits>=5){out+=B32[(val>>>(bits-5))&31];bits-=5}}if(bits>0)out+=B32[(val<<(5-bits))&31];while(out.length%8)out+='=';return out}
-function b32d(s){const t=s.toUpperCase().replace(/=+$/,'').replace(/\s+/g,'');let bits=0,val=0,out=[];for(const c of t){const i=B32.indexOf(c);if(i<0)return '(无效 Base32)';val=(val<<5)|i;bits+=5;if(bits>=8){out.push((val>>>(bits-8))&255);bits-=8}}try{return new TextDecoder().decode(new Uint8Array(out))}catch(e){return '(解码失败)'}}
+function b32d(s){
+  const fail=(msg)=>{const e=new String(msg);e.__xnError=1;return e};
+  const t=String(s==null?'':s).replace(/\s+/g,'').toUpperCase();
+  if(!t||/^=+$/.test(t))return fail('Base32 解码失败：请输入至少一个有效字符');
+  const eq=t.indexOf('=');
+  const body=eq>=0?t.slice(0,eq):t;
+  const pad=eq>=0?t.slice(eq):'';
+  if(!body||!/^[A-Z2-7]+$/.test(body))return fail('Base32 解码失败：仅允许 A–Z2–7，0/1/8/9 不是合法字符');
+  if(pad&&!/^={1,6}$/.test(pad))return fail('Base32 解码失败：= 只能位于末尾且最多 6 个');
+  if(pad&&(body.length+pad.length)%8!==0)return fail('Base32 解码失败：含填充时总长度应为 8 的倍数');
+  let bits=0,val=0,out=[];
+  for(const c of body){const i=B32.indexOf(c);val=(val<<5)|i;bits+=5;if(bits>=8){out.push((val>>>(bits-8))&255);bits-=8}}
+  try{const text=new TextDecoder().decode(new Uint8Array(out));if(text.includes('\uFFFD')){const x=new String(text);x.__xnWarning='字节不是有效 UTF-8，显示中可能含替换字符';return x}return text}catch(e){return fail('Base32 解码失败：'+String(e&&e.message?e:e))}
+}
 const B58='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 function b58e(s){const b=new TextEncoder().encode(s);let n=0n;for(const x of b)n=n*256n+BigInt(x);let out='';while(n>0n){out=B58[Number(n%58n)]+out;n/=58n}for(const x of b){if(x===0)out='1'+out;else break}return out||'1'}
 function b58d(s){let n=0n;for(const c of s.trim()){const i=B58.indexOf(c);if(i<0)return '(无效 Base58)';n=n*58n+BigInt(i)}const arr=[];while(n>0n){arr.unshift(Number(n%256n));n/=256n}for(const c of s.trim()){if(c==='1')arr.unshift(0);else break}try{return new TextDecoder().decode(new Uint8Array(arr))}catch(e){return '(解码失败)'}}
