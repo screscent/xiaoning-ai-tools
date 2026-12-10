@@ -6928,17 +6928,23 @@ function newlineTool(s){
   return x
 }
 function surrogateTool(s){
-  const t=String(s);let pairs=0,lone=0;const pos=[];
+  const t=String(s==null?'':s);let pairs=0,lone=0;const pos=[];const all=[];
   for(let i=0;i<t.length;i++){
     const c=t.charCodeAt(i);
     if(c>=0xD800&&c<=0xDBFF){
       const n=t.charCodeAt(i+1);
       if(n>=0xDC00&&n<=0xDFFF){pairs++;i++;}
-      else{lone++;pos.push('第 '+(i+1)+' 位高代理');}
-    }else if(c>=0xDC00&&c<=0xDFFF){lone++;pos.push('第 '+(i+1)+' 位低代理');}
+      else{lone++;all.push({index:i+1,kind:'high'});pos.push('第 '+(i+1)+' 位高代理');}
+    }else if(c>=0xDC00&&c<=0xDFFF){lone++;all.push({index:i+1,kind:'low'});pos.push('第 '+(i+1)+' 位低代理');}
   }
-  return 'UTF-16 码元 '+t.length+' 个\n代理对 '+pairs+' 组 / 孤立代理 '+lone+' 处'+
+  const remaining=Math.max(0,lone-pos.slice(0,8).length);
+  let raw='UTF-16 码元 '+t.length+' 个\n代理对 '+pairs+' 组 / 孤立代理 '+lone+' 处'+
     (pos.length?'\n孤立位置：'+pos.slice(0,8).join('；'):'\n未发现孤立代理');
+  if(remaining>0)raw+='\n另有 '+remaining+' 处未列出';
+  const x=new String(raw);
+  x.__xnSurrogate={units:t.length,points:[...t].length,pairs,lone,positions:all.slice(0,8),remaining};
+  if(lone>0)x.__xnWarning='发现 '+lone+' 处孤立代理；文本可能被截断或损坏，本工具只报告不自动修复';
+  return x
 }
 function csvqTool(s){
   const i=String(s).indexOf('\n');

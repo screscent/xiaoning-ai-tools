@@ -3978,6 +3978,25 @@
         '<div class="nl-card"><small>TEXT PREVIEW · ␍␊=CRLF · ␍=CR · ␊=LF</small><pre class="nl-text"><code>' + esc(visualizeNewlines(text)) + '</code></pre></div>' +
         '<p class="nl-note">浏览器 textarea 会把输入的 CRLF/CR 归一为 LF，因此页面输入通常只检测到 LF；直接原始输入/API 中的 CRLF 计一次、不重复计 LF。主换行平票按 CRLF → LF → CR，0 处显示“无换行”。不处理 U+2028/U+2029，不 trim、不补末尾换行；输出可为真实 CRLF/CR，复制不含可见符号。</p></div>';
     }
+    function renderSurrogateLedger(raw, warning, meta) {
+      var m = meta && meta.surrogate ? meta.surrogate : { units: 0, points: 0, pairs: 0, lone: 0, positions: [], remaining: 0 };
+      var aria = "代理对检查，UTF-16 码元 " + m.units + "，码点 " + m.points + "，代理对 " + m.pairs + "，孤立代理 " + m.lone;
+      var positions = (m.positions || []).map(function (p) {
+        return '<li><span class="sur-pos">第 ' + p.index + ' 码元</span><span class="sur-kind ' + (p.kind === "high" ? "high" : "low") + '">' + (p.kind === "high" ? "高代理" : "低代理") + '</span></li>';
+      }).join("");
+      return '<div class="ws-sur" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="sur-head"><span class="sur-badge ' + (m.lone ? "bad" : "ok") + '">' + (m.lone ? "发现 " + m.lone + " 处孤立代理" : "未发现孤立代理") + '</span>' +
+          '<small>位置按 UTF-16 码元从 1 开始</small></div>' +
+        (warning ? '<p class="sur-warning" role="status">' + esc(warning) + '</p>' : '') +
+        '<div class="sur-stats"><span><small>UTF-16 码元</small><b data-units="' + m.units + '">' + m.units + '</b></span>' +
+          '<span><small>Unicode 码点</small><b data-points="' + m.points + '">' + m.points + '</b></span>' +
+          '<span><small>合法代理对</small><b data-pairs="' + m.pairs + '">' + m.pairs + '</b></span>' +
+          '<span><small>孤立代理</small><b data-lone="' + m.lone + '">' + m.lone + '</b></span></div>' +
+        (positions ? '<ol class="sur-positions">' + positions + '</ol>' : '') +
+        (m.remaining ? '<p class="sur-more">另有 ' + m.remaining + ' 处未列出（最多显示前 8 处）</p>' : '') +
+        '<details class="sur-raw"><summary>查看可复制的文本报告</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
+        '<p class="sur-note">合法 emoji 的两个 UTF-16 码元计 1 组代理对、1 个码点；家庭 emoji 等 ZWJ 序列含多个码点，不按一个字形计数。孤立代理只报告，不自动修复。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5087,6 +5106,7 @@
           : ws.layout === "unicode-decoded-text" ? renderUnicodeDecode(raw, warning, meta)
           : ws.layout === "bom-text" ? renderBomText(raw, warning, meta)
           : ws.layout === "newline-text" ? renderNewlineText(raw, warning, meta)
+          : ws.layout === "surrogate-ledger" ? renderSurrogateLedger(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5160,7 +5180,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

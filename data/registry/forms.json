@@ -37276,6 +37276,26 @@
     {"label": "空正文", "values": {"op": "detect", "a": ""}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "newline-text", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::surrogate": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "待检查文本", "default": "A👋中", "placeholder": "粘贴 emoji 或可能被截断的文本；位置按 UTF-16 码元从 1 开始"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "A👋中",
+   "submitLabel": "检查代理对",
+   "hint": "统计 UTF-16 码元、Unicode 码点、合法代理对与孤立高低代理；孤立位置最多列出前 8 个，只报告不修复。",
+   "empty": "输入文本后检查；空文本会显示四项计数均为 0",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "单 emoji", "values": {"a": "👋"}},
+    {"label": "家庭 emoji", "values": {"a": "👨‍👩‍👧‍👦"}},
+    {"label": "中英混合", "values": {"a": "A👋中"}},
+    {"label": "空文本", "values": {"a": ""}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "surrogate-ledger", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
