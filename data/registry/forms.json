@@ -36609,6 +36609,27 @@
     {"label": "双空文本", "values": {"a": "", "b": ""}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "blank-verdict", "result": "rv05", "live": false}
+  },
+  "diff::char": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 9, "label": "原文", "default": "hello world", "placeholder": "粘贴原始文本"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 9, "label": "新文", "default": "hello there", "placeholder": "粘贴新文本"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原文 + 单独一行 === + 新文",
+   "submitLabel": "定位字符差异",
+   "hint": "按最长公共前缀/后缀夹出首个差异片段；位置从 1 开始，使用 JS 字符计数。左右片段各最多 120 字符，不是 LCS 或完整编辑路径。",
+   "empty": "填写两段文本后定位首个字符差异；一侧为空也可比较",
+   "result": {"view": "rv05", "primaryMatch": "^(首个差异|两段文本完全相同)", "errorMatch": "^两段文本用单独一行"},
+   "presets": [
+    {"label": "中间替换", "values": {"a": "hello world", "b": "hello there"}},
+    {"label": "共同后缀", "values": {"a": "abcdef", "b": "abXYZef"}},
+    {"label": "完全一致", "values": {"a": "abc", "b": "abc"}},
+    {"label": "单侧为空", "values": {"a": "", "b": "abc"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "char-splice", "result": "rv05", "live": false}
   }
  }
 }

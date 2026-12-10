@@ -3420,6 +3420,47 @@
         '<p class="ws-lev-note">' + esc(rawNote) + '；长度按 trim 后的 Unicode 码点计数，每段最多 400 码点。</p>' +
         '</div>';
     }
+    function renderCharSplice(raw) {
+      var text = String(raw).trim();
+      var same = text.match(/^两段文本完全相同（(\d+) 字符）$/);
+      if (same) {
+        return '<div class="ws-char is-same" role="group" aria-label="两段文本完全相同，长度 ' + same[1] + ' 个程序字符">' +
+          '<div class="ws-char-hero"><small>字符比较</small><b>完全一致</b><span>长度 ' + esc(same[1]) + ' 字符</span></div>' +
+          '<p class="ws-char-note">长度按 JavaScript 字符串长度计数；没有需要显示的左右差异片段。</p></div>';
+      }
+      var firstEnd = text.indexOf("\n");
+      var head = firstEnd >= 0 ? text.slice(0, firstEnd) : "";
+      var hm = head.match(/^首个差异在第\s*(\d+)\s*字符｜共同后缀\s*(\d+)(?:\s*字符)?$/);
+      var delMarker = "\n- 左删「", insMarker = "\n+ 右增「";
+      var delStart = text.indexOf(delMarker, firstEnd);
+      if (!hm || delStart < 0) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var candidates = [], searchAt = delStart + delMarker.length, at;
+      while ((at = text.indexOf(insMarker, searchAt)) >= 0) {
+        var possibleDel = text.slice(delStart + delMarker.length, at);
+        var possibleIns = text.slice(at + insMarker.length);
+        if (possibleDel.slice(-1) === "」" && possibleIns.slice(-1) === "」") candidates.push(at);
+        searchAt = at + insMarker.length;
+      }
+      if (candidates.length !== 1) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var insStart = candidates[0];
+      var delRaw = text.slice(delStart + delMarker.length, insStart);
+      delRaw = delRaw.slice(0, -1);
+      var insRaw = text.slice(insStart + insMarker.length);
+      insRaw = insRaw.slice(0, -1);
+      var pos = hm[1], suffix = hm[2];
+      var atLimit = delRaw.length >= 120 || insRaw.length >= 120;
+      var aria = "首个差异在第 " + pos + " 字符，共同后缀 " + suffix + " 字符；左删 " + (delRaw || "空字符串") + "；右增 " + (insRaw || "空字符串");
+      function side(kind, label, mark, value) {
+        return '<section class="ws-char-side ' + kind + '"><h3><i aria-hidden="true">' + mark + '</i>' + label + '</h3>' +
+          (value === "" ? '<code class="is-empty">空字符串</code>' : '<code>' + esc(value) + '</code>') + '</section>';
+      }
+      return '<div class="ws-char" role="group" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' +
+        '<div class="ws-char-hero"><div><small>首个差异位置</small><b data-pos="' + pos + '">' + pos + '<span> 字符</span></b></div><i data-suffix="' + suffix + '">共同后缀 ' + suffix + ' 字符</i></div>' +
+        '<p class="ws-char-prefix">从左向右首个不同字符，位置从 1 开始；后缀按相同字符数计算。</p>' +
+        '<div class="ws-char-splice">' + side("del", "左删", "−", delRaw) + side("ins", "右增", "+", insRaw) + '</div>' +
+        (atLimit ? '<p class="ws-char-limit" role="status">至少一侧片段达到 120 字符上限；原始片段可能更长，未显示部分不能据此推断。</p>' : '') +
+        '<p class="ws-char-note">公共前后缀夹出连续片段；每侧最多 120 字符，位置与长度使用 JavaScript 字符单元（emoji 可能占 2 个单元）。这不是 LCS 或完整编辑路径。</p></div>';
+    }
     function renderBlankVerdict(raw) {
       var text = String(raw).trim();
       var steps = '<div class="ws-blank-steps" aria-label="比较口径：先删除空行，再逐行去除首尾空白；不合并行内空格，不忽略大小写"><span>① 删除空行</span><i aria-hidden="true">→</i><span>② 每行 trim</span><em>不合并行内空格 · 不忽略大小写</em></div>';
@@ -4281,6 +4322,7 @@
           : ws.layout === "lcs-line-ledger" ? renderNumberedLines(raw)
           : ws.layout === "common-order-list" ? renderCommonLines(raw)
           : ws.layout === "blank-verdict" ? renderBlankVerdict(raw)
+          : ws.layout === "char-splice" ? renderCharSplice(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
