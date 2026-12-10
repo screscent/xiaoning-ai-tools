@@ -1285,15 +1285,22 @@ function tfWidth(input){
   return x
 }
 function tfBytes(s){
-  const t=String(s);
-  if(!t)return '粘贴文本，统计字符与字节';
+  const t=String(s==null?'':s);
+  if(!t){const e=new String('粘贴文本，统计字符与字节');e.__xnError='1';return e}
   const chars=[...t].length;
   const utf8=new TextEncoder().encode(t).length;
+  const utf16=t.length*2;
   const cjk=(t.match(/[\u4e00-\u9fa5]/g)||[]).length;
-  return '字符数: '+chars+'\nUTF-8 字节: '+utf8+'\nUTF-16 字节: '+(t.length*2)+
-    '\n中文: '+cjk+'\n行数: '+t.split(/\r?\n/).length+
-    '\n微博(140字): '+(chars<=140?'可取':'超出 '+(chars-140))+
-    '\n短信(70字/条): '+Math.ceil(chars/70)+' 条';
+  const lines=t.split(/\r?\n/).length;
+  const weiboOver=Math.max(0,chars-140);
+  const sms=Math.ceil(chars/70);
+  const report='字符数: '+chars+'\nUTF-8 字节: '+utf8+'\nUTF-16 字节: '+utf16+
+    '\n中文: '+cjk+'\n行数: '+lines+
+    '\n微博(140字): '+(chars<=140?'可取':'超出 '+weiboOver)+
+    '\n短信(70字/条): '+sms+' 条';
+  const x=new String(report);
+  x.__xnBytes={chars,utf8,utf16,cjk,lines,weiboOk:chars<=140,weiboOver,sms};
+  return x
 }
 
 // ===== 文本整理补充（重复标点 / 去编号 / 行包裹）=====

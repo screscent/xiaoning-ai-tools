@@ -37715,6 +37715,26 @@
     {"label": "中文与 Tab", "values": {"direction": "f2h", "body": "中文。、\tＡＢＣ\n下一行"}}
    ],
    "workspace": {"model": "W-03", "relation": "R2", "layout": "width-text", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "textfmt::bytes": {
+   "toolset": "textfmt",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "待统计文本", "default": "abc中文👋", "placeholder": "按 Unicode 码点计字符；emoji ZWJ 序列会包含多个码点，UTF-16 字节按码元数 ×2"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "Hello 中文",
+   "submitLabel": "开始统计",
+   "hint": "统计码点数、UTF-8/UTF-16 字节、CJK 基本汉字与行数；微博按 140 码点、短信按 ceil(码点数/70) 粗略估算，不是运营商真实计费。",
+   "empty": "粘贴文本后统计；空字符串不生成有效计量",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "ASCII", "values": {"a": "Hello 123"}},
+    {"label": "中文", "values": {"a": "中文测试"}},
+    {"label": "Emoji ZWJ", "values": {"a": "👨‍👩‍👧‍👦"}},
+    {"label": "141 字超出", "values": {"a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "byte-stats", "result": "rv05", "live": false, "copyRaw": false}
   }
  }
 }

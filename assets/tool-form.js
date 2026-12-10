@@ -4359,6 +4359,23 @@
         (m.matched === 0 ? '<p class="width-zero" role="status">没有可转换字符：中文汉字、。、Tab、NBSP 与换行不在本工具范围内。</p>' : '') +
         '<p class="width-note">f2h 仅处理 U+FF01–FF5E 与 U+3000 全角空格；h2f 仅处理 U+0021–007E 与普通空格。中文汉字和“。、”等区段外字符不变，“，；！？”等全角 ASCII 标点会转换；空格在 U+0020 与 U+3000 之间映射。复制只含结果文本。</p></div>';
     }
+    function renderByteStats(raw, warning, meta) {
+      var m = meta && meta.bytes ? meta.bytes : { chars: 0, utf8: 0, utf16: 0, cjk: 0, lines: 0, weiboOk: true, weiboOver: 0, sms: 1 };
+      var pct = Math.min(100, Math.round(m.chars / 140 * 100));
+      var weiboText = m.weiboOk ? ("140 字内可取 · 剩余 " + Math.max(0, 140 - m.chars) + " 码点") : ("超出 " + m.weiboOver + " 码点");
+      var aria = "字符字节统计，码点 " + m.chars + "，UTF-8 " + m.utf8 + " 字节，UTF-16 " + m.utf16 + " 字节，CJK 基本汉字 " + m.cjk + "，" + m.lines + " 行；微博" + weiboText + "；短信估算 " + m.sms + " 条";
+      return '<div class="ws-bytes" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="byte-hero"><span><small>Unicode 码点</small><b data-chars="' + m.chars + '">' + m.chars + '</b><em>字符数（非视觉字素）</em></span>' +
+          '<span><small>UTF-8</small><b data-utf8="' + m.utf8 + '">' + m.utf8 + '</b><em>字节</em></span>' +
+          '<span><small>UTF-16</small><b data-utf16="' + m.utf16 + '">' + m.utf16 + '</b><em>字节（码元 ×2）</em></span></div>' +
+        '<div class="byte-facts"><span><small>CJK 基本汉字</small><b data-cjk="' + m.cjk + '">' + m.cjk + '</b></span>' +
+          '<span><small>行数</small><b data-lines="' + m.lines + '">' + m.lines + '</b></span>' +
+          '<span><small>短信估算</small><b data-sms="' + m.sms + '">' + m.sms + ' 条</b></span></div>' +
+        '<div class="byte-weibo' + (m.weiboOk ? '' : ' is-over') + '"><div><strong data-weibo="' + (m.weiboOk ? "ok" : "over") + '">微博 140 字：' + esc(weiboText) + '</strong><b>' + m.chars + ' / 140</b></div>' +
+          '<div class="byte-track" role="img" aria-label="微博 140 码点使用 ' + pct + '%' + (m.weiboOk ? '' : '，已超出') + '"><i style="width:' + pct + '%"></i></div></div>' +
+        '<details class="byte-raw" open><summary>查看/复制完整统计报告</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
+        '<p class="byte-note">码点数使用 <code>[...text]</code>，ZWJ 表情等可能含多个码点；UTF-16 字节按 <code>text.length × 2</code>。中文仅统计 U+4E00–9FA5 基本区；短信为 <code>ceil(码点数 / 70)</code> 的粗估，不代表运营商真实分段或费用。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5489,6 +5506,7 @@
           : ws.layout === "sort-lines" ? renderSortLines(raw, warning, meta)
           : ws.layout === "case-text" ? renderCaseText(raw, warning, meta)
           : ws.layout === "width-text" ? renderWidthText(raw, warning, meta)
+          : ws.layout === "byte-stats" ? renderByteStats(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5562,7 +5580,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
