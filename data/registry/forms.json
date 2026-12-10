@@ -38181,6 +38181,27 @@
     {"label": "mailto", "values": {"a": "mailto:x@y.com"}}
    ],
    "workspace": {"model": "W-01", "relation": "R1", "layout": "base-parts", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::resolve": {
+   "toolset": "url",
+   "fields": [
+    {"id": "base", "type": "text", "label": "基址 URL", "default": "https://a.com/dir/page.html", "placeholder": "https://example.com/dir/page.html"},
+    {"id": "rel", "type": "text", "multiline": true, "rows": 5, "label": "相对引用（多行将直接连接）", "default": "sub?a=1#h", "placeholder": "../next、/root、?q=1 或 //cdn/x；多行之间不会自动插入 / 或换行"}
+   ],
+   "compose": "{base}\n{rel}",
+   "composeMode": "raw",
+   "example": "https://a.com/dir/ page.html",
+   "submitLabel": "解析绝对 URL",
+   "hint": "按 WHATWG URL 规则解析一个相对引用：第一行是基址，后续所有非空行会去掉换行后直接拼接，不是批量解析。空格会自动编码，支持 ..、根路径、query/hash 与协议相对地址。",
+   "empty": "填写基址与相对引用后解析",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "文件与 query", "values": {"base": "https://a.com/dir/page.html", "rel": "sub?a=1#h"}},
+    {"label": "回退与根", "values": {"base": "https://a.com/dir/page.html", "rel": "../x"}},
+    {"label": "协议相对", "values": {"base": "https://a.com/dir/", "rel": "//cdn.com/x"}},
+    {"label": "多行连接", "values": {"base": "https://a.com/dir/", "rel": "a\nb"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R1", "layout": "resolved-url", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
