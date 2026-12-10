@@ -3361,6 +3361,25 @@
         '<div class="ws-pv-facts"><span><small>输入</small><b>' + esc(n) + '</b></span><span><small>结论</small><b>' + esc(isPrime ? "质数" : (factor ? "合数" : "偶数/合数")) + '</b></span></div>' +
         '</div>';
     }
+    function renderFirstLocate(raw) {
+      var text = String(raw).trim();
+      var same = text.match(/^两段文本完全一致（长度\s*(\d+)）$/);
+      if (same) {
+        var len = same[1];
+        return '<div class="ws-first is-same" role="group" aria-label="两段文本完全一致，长度 ' + esc(len) + '">' +
+          '<div class="ws-first-hero"><small>比较结果</small><b>完全一致</b><span>长度 ' + esc(len) + '</span></div>' +
+          '<p class="ws-first-note">逐字符比较未发现差异；长度按原文字符计数。</p></div>';
+      }
+      var m = text.match(/^首个差异：原文第\s*(\d+)\s*行第\s*(\d+)\s*列（字符偏移\s*(\d+)）\s*\n原文:\s*("[\s\S]*")\s*\n新文:\s*("[\s\S]*")$/);
+      if (!m) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var line = m[1], col = m[2], offset = m[3], a = m[4], b = m[5];
+      var aria = '首个差异位于原文第 ' + line + ' 行第 ' + col + ' 列，字符偏移 ' + offset + '；原文上下文 ' + a + '，新文上下文 ' + b;
+      var ariaAttr = esc(aria).replace(/"/g, "&quot;");
+      return '<div class="ws-first" role="group" aria-label="' + ariaAttr + '">' +
+        '<div class="ws-first-hero"><small>首个差异位置</small><b>' + esc(line) + ':' + esc(col) + '</b><span>偏移 ' + esc(offset) + '</span></div>' +
+        '<div class="ws-first-meta"><span>行、列从 1 开始</span><span>字符偏移从 0 开始</span></div>' +
+        '<div class="ws-first-context"><span><small>原文上下文</small><code>' + esc(a) + '</code></span><span><small>新文上下文</small><code>' + esc(b) + '</code></span></div></div>';
+    }
     function renderPatchView(raw) {
       var text = String(raw).replace(/\n$/, "");
       var lines = text.split("\n");
@@ -4013,6 +4032,7 @@
           : ws.layout === "diff-stats" ? renderDiffStats(raw)
           : ws.layout === "sim-gauge" ? renderSimGauge(raw)
           : ws.layout === "patch-view" ? renderPatchView(raw)
+          : ws.layout === "first-locate" ? renderFirstLocate(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

@@ -36399,6 +36399,27 @@
     {"label": "仅新增行", "values": {"a": "one", "b": "one\ntwo"}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "patch-view", "result": "rv05", "live": false}
+  },
+  "diff::first": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 9, "label": "原文", "default": "hello world", "placeholder": "粘贴原始文本"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 9, "label": "新文", "default": "hello there", "placeholder": "粘贴新文本"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原文 + 换行 === 换行 + 新文",
+   "submitLabel": "定位首个差异",
+   "hint": "逐字符定位第一处不同，显示原文行列、从 0 开始的字符偏移和双侧上下文；无需手输 ===。",
+   "empty": "填写原文和新文后定位首个差异",
+   "result": {"view": "rv05", "primaryMatch": "^(首个差异|两段文本完全一致)", "errorMatch": "^用一行"},
+   "presets": [
+    {"label": "单行差异", "values": {"a": "hello world", "b": "hello there"}},
+    {"label": "多行差异", "values": {"a": "abc\ndef", "b": "abc\ndeg"}},
+    {"label": "完全一致", "values": {"a": "abc", "b": "abc"}},
+    {"label": "前缀缺失", "values": {"a": "abc", "b": "abcd"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "first-locate", "result": "rv05", "live": false}
   }
  }
 }
