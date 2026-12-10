@@ -37876,6 +37876,26 @@
     {"label": "纯空白", "values": {"a": "   "}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "punct-cn", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "textfmt::cn2en": {
+   "toolset": "textfmt",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "待转换中文标点文本", "default": "你好，世界！", "placeholder": "全局映射 ，。！？：；（）“”‘’；不做中文邻接判断或引号左右配对，不 trim"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "（中文）",
+   "submitLabel": "转为英文标点",
+   "hint": "全局替换常用中文标点为 ASCII：，。！？：；（）与中文弯/单引号。引号开闭都归一为同一种英文引号；顿号、省略号、破折号、书名号和全角数字不转换。",
+   "empty": "输入文本后开始转换；空文本与纯空白原样返回",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "十二类映射", "values": {"a": "，。！？：；（）“”‘’"}},
+    {"label": "引号归一", "values": {"a": "“双引号”与‘单引号’"}},
+    {"label": "括号与不支持符号", "values": {"a": "（中文） 、…—《》【】「」 ３．１４"}},
+    {"label": "纯空白", "values": {"a": "   "}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "punct-en", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

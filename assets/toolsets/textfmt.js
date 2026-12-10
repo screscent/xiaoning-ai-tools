@@ -1190,8 +1190,15 @@ function enPunctToCn(s){
   return x
 }
 function cnPunctToEn(s){
-  const M={'，':',','。':'.','！':'!','？':'?','：':':','；':';','（':'(',')':')','“':'"','”':'"','‘':"'",'’':"'"};
-  return [...s].map(c=>M[c]||c).join('')
+  const input=String(s==null?'':s);
+  const M={'，':',','。':'.','！':'!','？':'?','：':':','；':';','（':'(','）':')','“':'"','”':'"','‘':"'",'’':"'"};
+  const K={'，':'comma','。':'period','！':'exclamation','？':'question','：':'colon','；':'semicolon','（':'lparen','）':'rparen','“':'doubleOpen','”':'doubleClose','‘':'singleOpen','’':'singleClose'};
+  const byPunct={comma:0,period:0,exclamation:0,question:0,colon:0,semicolon:0,lparen:0,rparen:0,doubleOpen:0,doubleClose:0,singleOpen:0,singleClose:0};
+  let converted=0;
+  const out=[...input].map(c=>{if(Object.prototype.hasOwnProperty.call(M,c)){byPunct[K[c]]++;converted++;return M[c]}return c}).join('');
+  const x=new String(out);
+  x.__xnPunctEn={converted,byPunct,changed:out!==input,inputLength:[...input].length};
+  return x
 }
 function cjkSpace(s){
   const input=String(s==null?'':s);

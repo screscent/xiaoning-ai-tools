@@ -4442,6 +4442,26 @@
         '<div class="ini-limits" role="note"><strong>解析边界</strong><span>INI 值不做数字/布尔推断，行内 # 与后续 = 保留；重复节合并、重复键后者覆盖。JSON 深层对象会变成 [object Object]，数组按字符串拼接；不是完整配置标准实现。</span></div>' +
         '<p class="ini-note">仅整行 <code>;</code>/<code>#</code> 注释会跳过；顶层键在没有 section 时直接进入 JSON 根对象。错误会指出 JSON 语法原因或无法解析的 INI 段。</p></div>';
     }
+    function renderPunctEn(raw, warning, meta) {
+      if (!meta || !meta.punctEn) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.punctEn, counts = m.byPunct || {};
+      var items = [
+        ["comma", "逗号", "， → ,"], ["period", "句号", "。 → ."], ["exclamation", "叹号", "！ → !"], ["question", "问号", "？ → ?"],
+        ["colon", "冒号", "： → :"], ["semicolon", "分号", "； → ;"], ["lparen", "左括号", "（ → ("], ["rparen", "右括号", "） → )"],
+        ["doubleOpen", "左双引号", "“ → \""], ["doubleClose", "右双引号", "” → \""], ["singleOpen", "左单引号", "‘ → '"], ["singleClose", "右单引号", "’ → '"]
+      ];
+      var chips = items.map(function (it) {
+        var n = Number(counts[it[0]] || 0);
+        return '<span class="punct-en-stat' + (n ? ' is-active' : '') + '" data-count="' + it[0] + '"><small>' + esc(it[1]) + '</small><b>' + n + '</b><em>' + esc(it[2]) + '</em></span>';
+      }).join("");
+      return '<div class="ws-punct-en" role="group" aria-label="中文标点转 ASCII ' + esc(m.converted) + ' 处，输入 ' + esc(m.inputLength) + ' 个码点">' +
+        '<div class="punct-en-head"><span class="punct-en-total" data-total="' + esc(m.converted) + '">已转换 <b>' + esc(m.converted) + '</b> 处</span><small>' + (m.changed ? '全局字符映射，不要求中文邻接' : '未发现可映射的中文标点') + '</small></div>' +
+        (raw ? '<div class="punct-en-card"><small>ASCII PUNCTUATION TEXT · ' + (raw.trim() ? '可复制转换结果' : '结果只含空白字符，已原样保留') + '</small><pre class="punct-en-text"><code>' + esc(raw) + '</code></pre></div>' :
+          '<p class="punct-en-empty" role="status"><strong>输入与结果均为空文本</strong><span>空字符串原样返回；只有空格或换行时也不会被 trim。</span></p>') +
+        '<div class="punct-en-grid">' + chips + '</div>' +
+        '<div class="punct-en-limits" role="note"><strong>映射边界</strong><span>这是逐字符全局替换，不理解句子结构。弯引号开闭都归一为同一个 ASCII 引号；不做配对、嵌套转义或代码块豁免。右全角括号漏转已在本轮修复。</span></div>' +
+        '<p class="punct-en-note">顿号、省略号、破折号、书名号、方头括号、直角引号与全角数字不在映射中；已有 ASCII 标点保持不变，输入首尾空白也会保留。</p></div>';
+    }
     function renderPunctCn(raw, warning, meta) {
       if (!meta || !meta.punctCn) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.punctCn, counts = m.byPunct || {};
@@ -5633,6 +5653,7 @@
           : ws.layout === "cipher-mix" ? renderCipherMix(raw, warning, meta)
           : ws.layout === "space-normalize" ? renderSpaceText(raw, warning, meta)
           : ws.layout === "punct-cn" ? renderPunctCn(raw, warning, meta)
+          : ws.layout === "punct-en" ? renderPunctEn(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5706,7 +5727,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
