@@ -37428,6 +37428,26 @@
     {"label": "空文本", "values": {"a": ""}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "roundtrip-seal", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::charset": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "待分析文本", "default": "Hello 中文👋\n", "placeholder": "按互斥码点区间统计；CJK 仅基本汉字，Emoji 仅 U+1F000–1FAFF"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "Hello 中文👋",
+   "submitLabel": "分析字符集",
+   "hint": "ASCII 可见/CJK 基本汉字/Emoji 区段/控制/其他互斥统计；日文、CJK 扩展、é、ZWJ 等计入其他。全部码点 ≤0x7F 时建议 ASCII（含换行/Tab），否则 UTF-8。",
+   "empty": "输入文本后分析；空文本五类均为 0，建议 ASCII",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "混合文本", "values": {"a": "Hello 中文👋\n"}},
+    {"label": "纯 ASCII", "values": {"a": "abc 123"}},
+    {"label": "控制字符", "values": {"a": "Hello\n\t"}},
+    {"label": "空文本", "values": {"a": ""}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "charset-profile", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

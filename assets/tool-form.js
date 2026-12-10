@@ -4103,6 +4103,22 @@
         '<details class="rt-raw"><summary>查看/复制文本报告</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
         '<p class="rt-note">UTF-8 与 Base64 使用非 fatal 解码，孤立代理可能被替换为 U+FFFD 而显示 ✗；UTF-16LE 按码元保留，即使文本不是合法 Unicode 也可能 ✓。不做 NFC/NFD 规范化或字形一致性检查。</p></div>';
     }
+    function renderCharsetProfile(raw, warning, meta) {
+      var m = meta && meta.charset ? meta.charset : { ascii: 0, cjk: 0, emoji: 0, ctrl: 0, other: 0, total: 0, asciiOnly: true, recommendation: "ASCII", bytes: 0 };
+      var rows = [["ascii", "ASCII 可见", "U+0020–007E", m.ascii], ["cjk", "CJK 基本汉字", "U+4E00–9FFF", m.cjk], ["emoji", "Emoji 区段", "U+1F000–1FAFF", m.emoji], ["ctrl", "控制字符", "U+0000–001F / 007F", m.ctrl], ["other", "其他非 ASCII", "其它码点", m.other]];
+      var bars = rows.map(function (r) {
+        var pct = m.total ? Math.round(r[3] / m.total * 100) : 0;
+        return '<div class="cs-row" data-kind="' + r[0] + '"><div><strong>' + r[1] + '</strong><small>' + r[2] + '</small></div>' +
+          '<div class="cs-track" aria-hidden="true"><i style="width:' + pct + '%"></i></div><b data-count="' + r[0] + '">' + r[3] + '</b><span>' + pct + '%</span></div>';
+      }).join("");
+      var aria = "字符集分析，总码点 " + m.total + "，ASCII " + m.ascii + "，CJK " + m.cjk + "，Emoji " + m.emoji + "，控制 " + m.ctrl + "，其他 " + m.other + "，建议 " + m.recommendation;
+      return '<div class="ws-charset" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="cs-head"><span class="cs-badge ' + (m.asciiOnly ? "ascii" : "utf8") + '">建议编码 ' + m.recommendation + '</span>' +
+          '<small>UTF-8 编码后 ' + m.bytes + ' 字节 ｜ 总码点 ' + m.total + '</small></div>' +
+        '<div class="cs-rows">' + bars + '</div>' +
+        '<details class="cs-raw"><summary>查看/复制文本报告</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
+        '<p class="cs-note">分类为互斥码点区间：CJK 仅 U+4E00–9FFF，Emoji 仅 U+1F000–1FAFF；日文假名、CJK 扩展、é、ZWJ、© 等计入“其他”。这不是语言识别或完整 Unicode Script/Emoji 属性；控制字符仍属于 ASCII 兼容范围，因此含换行不改变 ASCII 建议。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5219,6 +5235,7 @@
           : ws.layout === "urlsafe-ledger" ? renderUrlSafeLedger(raw, warning, meta)
           : ws.layout === "regexesc-result" ? renderRegexEscaped(raw, warning, meta)
           : ws.layout === "roundtrip-seal" ? renderRoundtripSeal(raw, warning, meta)
+          : ws.layout === "charset-profile" ? renderCharsetProfile(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5292,7 +5309,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

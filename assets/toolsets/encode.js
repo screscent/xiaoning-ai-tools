@@ -7084,16 +7084,23 @@ function roundtripTool(s){
   return x
 }
 function charsetTool(s){
-  const t=String(s);let ascii=0,cjk=0,emoji=0,ctrl=0,other=0;
-  for(const ch of t){
+  const t=String(s==null?'':s);let ascii=0,cjk=0,emoji=0,ctrl=0,other=0;
+  const chars=[...t];
+  for(const ch of chars){
     const cp=ch.codePointAt(0);
     if(cp<=0x7f){if(cp<0x20||cp===0x7f)ctrl++;else ascii++;}
     else if(cp>=0x4e00&&cp<=0x9fff)cjk++;
     else if(cp>=0x1f000&&cp<=0x1faff)emoji++;
     else other++;
   }
-  return 'ASCII '+ascii+' / 中文 '+cjk+' / Emoji '+emoji+' / 控制 '+ctrl+' / 其他非 ASCII '+other+
-    '\n建议编码：'+(ascii===t.length?'ASCII':'UTF-8')+'\n总字符 '+[...t].length+' 个';
+  const asciiOnly=chars.every(ch=>ch.codePointAt(0)<=0x7f);
+  const recommendation=asciiOnly?'ASCII':'UTF-8';
+  const bytes=new TextEncoder().encode(t).length;
+  const raw='ASCII '+ascii+' / 中文 '+cjk+' / Emoji '+emoji+' / 控制 '+ctrl+' / 其他非 ASCII '+other+
+    '\n建议编码：'+recommendation+'\n总字符 '+chars.length+' 个';
+  const x=new String(raw);
+  x.__xnCharset={ascii,cjk,emoji,ctrl,other,total:chars.length,asciiOnly,recommendation,bytes};
+  return x
 }
 const GEN={ b64e:b64e,b64d:b64d,urle:urlEncodeTool,urld:urlDecodeTool,hex:hexE,auto:encAuto,size:b64DecodeSize,hexpretty:hexPretty, b32e:b32e,b32d:b32d,b58e:b58e,b58d:b58d,rot13:rot13,caesar3:caesar,uniE:uniE,uniD:uniD,bom:bomTool,newline:newlineTool,surrogate:surrogateTool,csvq:csvqTool,zerowidth:zerowidthTool,homoglyph:homoglyphTool,urlsafe:urlsafeTool,regexesc:regexescTool,roundtrip:roundtripTool,charset:charsetTool };
 
