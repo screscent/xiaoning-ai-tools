@@ -35689,6 +35689,80 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "roundm": {
+   "toolset": "math",
+   "fields": [
+    {
+     "id": "v",
+     "type": "number",
+     "label": "数字",
+     "default": "3.14159",
+     "min": -1000000000000,
+     "max": 1000000000000,
+     "required": true,
+     "placeholder": "例如 3.14159"
+    },
+    {
+     "id": "d",
+     "type": "number",
+     "label": "小数位",
+     "default": "2",
+     "min": 0,
+     "max": 10,
+     "step": 1,
+     "required": true,
+     "placeholder": "0–10"
+    }
+   ],
+   "compose": "{v},{d}",
+   "composeMode": "raw",
+   "example": "3.14159,2",
+   "submitLabel": "舍入",
+   "hint": "输入数字与保留位数（0–10），得到固定小数位结果（含补零）；样本 3.14159 保留 2 位 → 3.14。",
+   "empty": "输入数字与小数位后点击「舍入」",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "保留",
+    "errorMatch": "^(参数：)"
+   },
+   "presets": [
+    {
+     "label": "3.14159/2",
+     "values": {
+      "v": "3.14159",
+      "d": "2"
+     }
+    },
+    {
+     "label": "2.5/0",
+     "values": {
+      "v": "2.5",
+      "d": "0"
+     }
+    },
+    {
+     "label": "123.456/10",
+     "values": {
+      "v": "123.456",
+      "d": "10"
+     }
+    },
+    {
+     "label": "-1.005/2",
+     "values": {
+      "v": "-1.005",
+      "d": "2"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "round-result",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

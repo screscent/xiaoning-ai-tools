@@ -3264,6 +3264,15 @@
         '<div class="ws-sci-facts"><span><small>输入</small><b>' + esc(lhs) + '</b></span><span><small>尾数</small><b>' + esc(mant) + '</b></span></div>' +
         '</div>';
     }
+    function renderRoundResult(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/^(-?[\d.eE+]+)\s*保留\s*(\d+)\s*位\s*=\s*(-?[\d.]+)$/);
+      var v = m ? m[1] : "—", d = m ? m[2] : "—", val = m ? m[3] : "—";
+      return '<div class="ws-round" role="group" aria-label="' + esc(text) + '">' +
+        '<div class="ws-round-hero"><small>舍入结果</small><b>' + esc(val) + '</b><span>保留 ' + esc(d) + ' 位</span></div>' +
+        '<div class="ws-round-facts"><span><small>原值</small><b>' + esc(v) + '</b></span><span><small>位数</small><b>' + esc(d) + '</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3786,6 +3795,7 @@
           : ws.layout === "fib-seal" ? renderFibSeal(raw)
           : ws.layout === "prime-range" ? renderPrimeRange(raw)
           : ws.layout === "sci-card" ? renderSciCard(raw)
+          : ws.layout === "round-result" ? renderRoundResult(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
