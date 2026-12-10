@@ -37025,6 +37025,26 @@
     {"label": "空字符串", "values": {"a": ""}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "b64-size-gauge", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::hexpretty": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "Hex 或普通文本", "default": "41 42 43 44 45 46 47 48 49 4a", "placeholder": "可含 0x、空格、逗号、冒号或连字符；非偶数 Hex 按文本 UTF-8 编码"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "Hex 字符串或普通文本",
+   "submitLabel": "分组美化",
+   "hint": "偶数位 Hex 清洗后按每行 8 字节分组；其它输入按原文 UTF-8 转 Hex（文本回退），界面会明确显示模式。",
+   "empty": "输入 Hex 或普通文本；空输入会提示需要填写",
+   "result": {"view": "rv05"},
+   "presets": [
+    {"label": "Hex 10 字节", "values": {"a": "41 42 43 44 45 46 47 48 49 4a"}},
+    {"label": "0x 与逗号", "values": {"a": "0x41,0x42,0x43"}},
+    {"label": "文本回退", "values": {"a": "hello"}},
+    {"label": "中文文本", "values": {"a": "你好"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "hex-pretty-rows", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

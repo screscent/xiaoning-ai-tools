@@ -864,7 +864,7 @@ function b64DecodeSize(s){
 }
 function hexPretty(s){
   const t=String(s).trim();
-  if(!t)return '输入十六进制或文本';
+  if(!t){const e=new String('请输入 Hex 或文本');e.__xnError=1;return e}
   const cleaned=t.replace(/0x/gi,'').replace(/[\s,:-]+/g,'');
   if(/^[0-9a-fA-F]+$/.test(cleaned)&&cleaned.length%2===0&&cleaned.length>=2){
     const groups=cleaned.match(/.{1,2}/g);

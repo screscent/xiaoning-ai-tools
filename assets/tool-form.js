@@ -3759,6 +3759,22 @@
         (bytes === 0 ? '<p class="size-zero" role="status">空 Base64 的原始字节为 0；膨胀率不适用。</p>' : '') +
         '<p class="size-note">按严格 Base64 解码后的字节计数，不做 UTF-8 文本解码；data URI 仅取 ;base64 后的内容，空白与 URL-safe 字符会先归一。KB/MB 按 1024 进制。</p></div>';
     }
+    function renderHexPretty(raw) {
+      var lines = String(raw).split("\n");
+      var hm = lines[0].match(/^(十六进制|文本转十六进制)（(\d+) 字节）$/);
+      if (!hm || lines.length < 2) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var textMode = hm[1] === "文本转十六进制";
+      var bytes = Number(hm[2]);
+      var rows = lines.slice(1).filter(Boolean);
+      var rowBytes = rows.map(function (r) { return r.split(" ").filter(Boolean).length; });
+      var aria = (textMode ? "文本 UTF-8 模式" : "Hex 模式") + "，共 " + bytes + " 字节，" + rows.length + " 行，每行最多 8 字节";
+      return '<div class="ws-hexpretty' + (textMode ? ' text-mode' : ' hex-mode') + '" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="hp-head"><span class="hp-mode">' + (textMode ? '文本模式 · UTF-8 回退' : 'HEX 模式') + '</span>' +
+          '<span class="hp-count" data-bytes="' + bytes + '">' + bytes + ' 字节 · ' + rows.length + ' 行</span></div>' +
+        (textMode ? '<p class="hp-notice">输入不是偶数位 Hex，已将原始文本按 UTF-8 编码后整理；这不代表 Hex 校验通过。</p>' : '') +
+        '<pre class="hp-rows">' + rows.map(function (r, i) { return '<code class="hp-row" data-row="' + (i + 1) + '" data-count="' + rowBytes[i] + '">' + esc(r) + '</code>'; }).join("\n") + '</pre>' +
+        '<p class="hp-note">每行最多 8 字节；Hex 模式去除 0x、空白、逗号、冒号和连字符，保留原字母大小写；文本回退使用原始输入。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -4856,6 +4872,7 @@
           : ws.layout === "url-decoded-plain" ? renderDecodedText(raw, "url")
           : ws.layout === "hex-byte-stream" ? renderHexStream(raw)
           : ws.layout === "b64-size-gauge" ? renderSizeGauge(raw)
+          : ws.layout === "hex-pretty-rows" ? renderHexPretty(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
