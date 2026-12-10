@@ -339,7 +339,7 @@
 - [Base58 编码](https://screscent.github.io/xiaoning-ai-tools/tools/encode/b58e.html)：文本 → Base58（比特币字母表）
 - [Base58 解码](https://screscent.github.io/xiaoning-ai-tools/tools/encode/b58d.html)：Base58 → 文本（含前导 1 处理）
 - [ROT13 编解码](https://screscent.github.io/xiaoning-ai-tools/tools/encode/rot13.html)：英文字母位移 13，自反
-- [凯撒密码 +3](https://screscent.github.io/xiaoning-ai-tools/tools/encode/caesar3.html)：英文字母位移 3（加密/解密同式）
+- [凯撒密码 +3](https://screscent.github.io/xiaoning-ai-tools/tools/encode/caesar3.html)：英文字母固定位移 +3；还原需反向位移 3
 - [Unicode 转义](https://screscent.github.io/xiaoning-ai-tools/tools/encode/uniE.html)：文本 → \uXXXX / \u{XXXXX}
 - [Unicode 反转义](https://screscent.github.io/xiaoning-ai-tools/tools/encode/uniD.html)：\uXXXX / \u{XXXXX} → 文本
 - [BOM 检测处理](https://screscent.github.io/xiaoning-ai-tools/tools/encode/bom.html)：检测/添加/移除 UTF-8 BOM，附 EF BB BF
