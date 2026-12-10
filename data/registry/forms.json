@@ -38288,6 +38288,27 @@
     {"label": "纯中文", "values": {"a": "中文标题"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "slug-text", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::urlext": {
+   "toolset": "url",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 5, "label": "URL 或包含文件名的文本", "default": "https://a.com/files/report.PDF?x=1#h", "placeholder": "不要求绝对 URL；会扫描整段文本中第一个符合 ?/#/结尾边界的扩展名"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "https://a.com/files/report.pdf",
+   "submitLabel": "识别扩展名",
+   "copyLabel": "复制识别结果",
+   "hint": "按旧版正则取第一个“点+字母数字”且后接 ?、# 或结尾的候选，不是 pathname 解析，也不取最后扩展名。未知 MIME 与无匹配是两种状态。",
+   "empty": "输入文件 URL 或文本后识别扩展名与 MIME",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "常见 PDF", "values": {"a": "https://a.com/files/report.PDF?x=1#h"}},
+    {"label": "未知 .gz", "values": {"a": "https://a.com/a.tar.gz"}},
+    {"label": "目录版本号", "values": {"a": "https://a.com/v1.2/download"}},
+    {"label": "query 伪扩展", "values": {"a": "https://a.com/p?x=.css"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "extension-card", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

@@ -4463,6 +4463,19 @@
         '<details class="base-original"><summary>查看原始输入</summary><code>' + esc(m.original) + '</code></details>' +
         '<p class="base-note">query 与 hash 不参与目录/文件名计算；端口保留在 Origin 中。末尾斜杠表示文件名（末段）为空。复制全部报告仍使用旧版五行文本。</p></div>';
     }
+    function renderExtensionCard(raw, warning, meta) {
+      if (!meta || !meta.urlext) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.urlext;
+      var aria = m.matched ? "识别到扩展名 ." + m.ext + "，MIME " + m.mime + (m.known ? "，已收录" : "，未收录") : "未识别到扩展名";
+      return '<div class="ws-urlext" role="group" data-matched="' + (m.matched ? "1" : "0") + '" data-known="' + (m.known ? "1" : "0") + '" aria-label="' + escAttr(aria) + '">' +
+        (m.matched ? '<div class="urlext-card' + (m.known ? '' : ' is-unknown') + '"><small>EXTENSION · 第一个符合边界的候选</small><strong class="urlext-ext">.' + esc(m.ext) + '</strong>' +
+          '<div class="urlext-mime"><code>' + esc(m.mime) + '</code><span>' + (m.known ? 'MIME 已收录' : '扩展名已识别 · MIME 未收录') + '</span></div></div>' :
+          '<p class="urlext-none" role="status"><strong>未识别到扩展名</strong><span>需要“点 + 至少一个 ASCII 字母/数字”，且该段后面紧跟 <code>?</code>、<code>#</code> 或文本结尾；空输入也显示此状态。</span></p>') +
+        '<dl class="urlext-facts"><div><dt>匹配起点（码元）</dt><dd data-index="' + m.index + '">' + (m.index >= 0 ? m.index : '—') + '</dd></div><div><dt>trim 后输入长度</dt><dd>' + m.inputLength + '</dd></div></dl>' +
+        (m.matched && !m.known ? '<p class="urlext-warn" role="status">该扩展名不在旧版固定 MIME 表中，因此保留“（未收录）”，不代表扩展名无效。</p>' : '') +
+        '<details class="urlext-original"><summary>查看 trim 后的输入</summary><code>' + esc(m.original || "(空)") + '</code></details>' +
+        '<p class="urlext-note">本页不校验 URL，也不解析 pathname：会扫描整段文本（包括 query/hash 与普通文本），取第一个合格候选，不取最后一个扩展名。例如 <code>v1.2/download</code> 不匹配，<code>a.tar.gz</code> 取 <code>.gz</code>。复制结果保持旧版一/两行文本。</p></div>';
+    }
     function renderSlugText(raw, warning, meta) {
       if (!meta || !meta.slug) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.slug;
@@ -5928,6 +5941,7 @@
           : ws.layout === "removed-params" ? renderRemovedParams(raw, warning, meta)
           : ws.layout === "query-set-merge" ? renderMergedQuery(raw, warning, meta)
           : ws.layout === "slug-text" ? renderSlugText(raw, warning, meta)
+          : ws.layout === "extension-card" ? renderExtensionCard(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -6001,7 +6015,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

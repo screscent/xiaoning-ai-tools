@@ -9,19 +9,41 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/format/index.html">格式与编码</a> / <a href="../../tools/url/index.html">URL 解析与构造</a> / 扩展名与 MIME</div>
-<h1>扩展名与 MIME</h1><p class="lead">从路径识别扩展名与类型</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">格式与编码 · URL 解析与构造</div>
+  <h1>扩展名与 MIME</h1>
+  <p class="lead">从路径识别扩展名与类型</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-workspace" data-form="url::urlext" data-workspace="W-01" data-relation="R2">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">按旧版正则取第一个“点+字母数字”且后接 ?、# 或结尾的候选，不是 pathname 解析，也不取最后扩展名。未知 MIME 与无匹配是两种状态。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">识别扩展名</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制识别结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入文件 URL 或文本后识别扩展名与 MIME</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/url/parse.html">URL 结构解析</a><a class="chip" href="../../tools/url/qsparse.html">查询参数解析</a><a class="chip" href="../../tools/url/qsbuild.html">查询串构造</a><a class="chip" href="../../tools/url/join.html">相对路径拼接</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：https://a.com/files/report.pdf。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "urlext"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "a", "type": "text", "multiline": true, "rows": 5, "label": "URL 或包含文件名的文本", "default": "https://a.com/files/report.PDF?x=1#h", "placeholder": "不要求绝对 URL；会扫描整段文本中第一个符合 ?/#/结尾边界的扩展名"}], "compose": "{a}", "composeMode": "raw", "example": "https://a.com/files/report.pdf", "submitLabel": "识别扩展名", "copyLabel": "复制识别结果", "hint": "按旧版正则取第一个“点+字母数字”且后接 ?、# 或结尾的候选，不是 pathname 解析，也不取最后扩展名。未知 MIME 与无匹配是两种状态。", "empty": "输入文件 URL 或文本后识别扩展名与 MIME", "result": {"view": "rv05", "allowPlainOutput": true}, "presets": [{"label": "常见 PDF", "values": {"a": "https://a.com/files/report.PDF?x=1#h"}}, {"label": "未知 .gz", "values": {"a": "https://a.com/a.tar.gz"}}, {"label": "目录版本号", "values": {"a": "https://a.com/v1.2/download"}}, {"label": "query 伪扩展", "values": {"a": "https://a.com/p?x=.css"}}], "workspace": {"model": "W-01", "relation": "R2", "layout": "extension-card", "result": "rv05", "live": false, "copyRaw": true}, "key": "urlext"};</script>
 <script src="../../assets/toolsets/url.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
