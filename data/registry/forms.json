@@ -38160,6 +38160,27 @@
     {"label": "无效 URL", "values": {"a": "foo", "b": "https://a.com"}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "url-compare", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::base": {
+   "toolset": "url",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 6, "label": "完整 URL", "default": "https://a.com:8443/dir/page.html?x=1#h", "placeholder": "https://example.com/dir/page.html；query/hash 不参与目录和文件名计算"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "https://a.com/dir/page.html",
+   "submitLabel": "拆分目录基准",
+   "copyLabel": "复制全部报告",
+   "hint": "目录是 pathname 去掉最后一段，文件名是最后一段；相对基准为 origin + 目录。末尾斜杠表示文件名为空。mailto 等无 origin 的 scheme 不生成 HTTP 风格基准。",
+   "empty": "输入完整 URL 后拆分 origin、目录与文件名",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "文件与目录", "values": {"a": "https://a.com:8443/dir/page.html?x=1#h"}},
+    {"label": "末尾斜杠", "values": {"a": "https://a.com/dir/"}},
+    {"label": "根路径", "values": {"a": "https://a.com"}},
+    {"label": "mailto", "values": {"a": "mailto:x@y.com"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R1", "layout": "base-parts", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

@@ -4442,6 +4442,16 @@
         '<div class="ini-limits" role="note"><strong>解析边界</strong><span>INI 值不做数字/布尔推断，行内 # 与后续 = 保留；重复节合并、重复键后者覆盖。JSON 深层对象会变成 [object Object]，数组按字符串拼接；不是完整配置标准实现。</span></div>' +
         '<p class="ini-note">仅整行 <code>;</code>/<code>#</code> 注释会跳过；顶层键在没有 section 时直接进入 JSON 根对象。错误会指出 JSON 语法原因或无法解析的 INI 段。</p></div>';
     }
+    function renderBaseParts(raw, warning, meta) {
+      if (!meta || !meta.base) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.base;
+      return '<div class="ws-base" role="group" aria-label="URL 目录基准，' + (m.hasOrigin ? '有 origin' : '无 origin') + '，文件名 ' + (m.file || '(无)') + '">' +
+        '<div class="base-card"><div class="base-head"><small>RELATIVE BASE · ORIGIN + 目录</small>' + (m.hasOrigin ? '<button type="button" class="base-copy" data-base-copy aria-label="复制相对基准 URL">复制基准</button>' : '') + '</div>' +
+          (m.baseUrl ? '<pre class="base-url"><code>' + esc(m.baseUrl) + '</code></pre>' : '<p class="base-na">不适用：该 scheme 没有 origin，不能生成 HTTP 风格相对基准。</p>') + '</div>' +
+        '<dl class="base-facts"><div><dt>Origin</dt><dd>' + esc(m.originText) + '</dd></div><div><dt>目录</dt><dd>' + esc(m.dir || '(不适用)') + '</dd></div><div><dt>文件名 / 末段</dt><dd>' + esc(m.file || '(无)') + '</dd></div></dl>' +
+        '<details class="base-original"><summary>查看原始输入</summary><code>' + esc(m.original) + '</code></details>' +
+        '<p class="base-note">query 与 hash 不参与目录/文件名计算；端口保留在 Origin 中。末尾斜杠表示文件名（末段）为空。复制全部报告仍使用旧版五行文本。</p></div>';
+    }
     function renderUrlCompare(raw, warning, meta) {
       if (!meta || !meta.compare) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.compare, rows = m.rows || [];
@@ -5832,6 +5842,7 @@
           : ws.layout === "segment-list" ? renderSegments(raw, warning, meta)
           : ws.layout === "found-links" ? renderFoundLinks(raw, warning, meta)
           : ws.layout === "url-compare" ? renderUrlCompare(raw, warning, meta)
+          : ws.layout === "base-parts" ? renderBaseParts(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5905,7 +5916,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
@@ -6091,6 +6102,16 @@
     card.addEventListener("click", function (event) {
       var target = event.target;
       var cipherButton = target && target.closest ? target.closest("[data-cipher-copy]") : null;
+      var baseButton = target && target.closest ? target.closest("[data-base-copy]") : null;
+      if (baseButton && card.contains(baseButton)) {
+        var baseCode = baseButton.closest(".base-card")?.querySelector(".base-url code");
+        var baseText = baseCode ? baseCode.textContent : "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(baseText).then(function () { if (msg) msg.textContent = "已复制基准"; })
+            .catch(function () { if (msg) msg.textContent = "复制失败"; });
+        } else if (msg) msg.textContent = "复制不可用";
+        return;
+      }
       var normButton = target && target.closest ? target.closest("[data-norm-copy]") : null;
       if (normButton && card.contains(normButton)) {
         var normCode = normButton.closest(".norm-card")?.querySelector(".norm-text code");

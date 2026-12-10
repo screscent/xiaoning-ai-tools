@@ -1084,14 +1084,18 @@ function uCompare(s){
   const x=new String(text);x.__xnCompare={rows,diffCount:diff.length,identical};return x
 }
 function uBase(s){
-  const t=String(s).trim();
+  const t=String(s==null?'':s).trim();
+  if(!t){const e=new String('请输入绝对 URL');e.__xnError='1';return e}
   try{
-    const u=new URL(t);
+    const u=new URL(t),hasOrigin=u.origin!=='null';
     const dir=u.pathname.replace(/[^/]*$/,'');
     const file=u.pathname.slice(dir.length);
-    return '原始: '+t+'\nOrigin: '+u.origin+'\n目录: '+dir+
-      '\n文件名: '+(file||'(无)')+'\n相对基准: '+u.origin+dir;
-  }catch(e){return 'URL 无效：'+e.message}
+    const origin=hasOrigin?u.origin:'不适用（该 scheme 无 origin）';
+    const baseUrl=hasOrigin?u.origin+dir:'';
+    const text='原始: '+t+'\nOrigin: '+origin+'\n目录: '+(dir||'(不适用)')+
+      '\n文件名: '+(file||'(无)')+'\n相对基准: '+(baseUrl||'不适用（该 scheme 无 origin）');
+    const x=new String(text);x.__xnBase={original:t,origin:u.origin,originText:origin,dir,file,baseUrl,hasOrigin};return x
+  }catch(e){const x=new String('URL 无效：'+e.message+'；请使用绝对 URL');x.__xnError='1';return x}
 }
 
 function parseCSV(text){const rows=[];let row=[],f='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else{if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}}if(f.length||row.length){row.push(f);rows.push(row)}return rows}
