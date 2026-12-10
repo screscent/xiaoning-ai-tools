@@ -3420,6 +3420,38 @@
         '<p class="ws-lev-note">' + esc(rawNote) + '；长度按 trim 后的 Unicode 码点计数，每段最多 400 码点。</p>' +
         '</div>';
     }
+    function renderLcsSequence(raw) {
+      var text = String(raw);
+      var lines = text.split("\n");
+      if (lines.length && lines[lines.length - 1] === "") lines.pop();
+      var hm = lines[0] && lines[0].match(/^LCS 长度\s*(\d+)$/);
+      if (!hm || lines[1] !== "公共行：") return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var distance = Number(hm[1]);
+      var values = [], total = distance, sawNone = false, bad = false;
+      for (var i = 2; i < lines.length; i++) {
+        var line = lines[i];
+        var tail = line.match(/^  …（共\s*(\d+)\s*行）$/);
+        if (tail) { total = Number(tail[1]); continue; }
+        if (line === "（无）") { sawNone = true; continue; }
+        if (line.slice(0, 2) !== "  ") { bad = true; break; }
+        values.push(line.slice(2));
+      }
+      if (bad || (sawNone && values.length) || (!sawNone && values.length === 0 && distance > 0)) {
+        return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      }
+      var hidden = Math.max(0, total - values.length);
+      var aria = "LCS 长度 " + distance + "，完整公共行 " + total + " 行，当前显示 " + values.length + " 行；" +
+        (values.length ? values.map(function (v, i) { return "第 " + (i + 1) + " 行 " + (v === "" ? "空字符串" : v); }).join("；") : "无公共行");
+      return '<div class="ws-lcs" role="group" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' +
+        '<div class="ws-lcs-hero"><div><small>LCS 长度</small><b data-distance="' + distance + '">' + distance + '<span> 行</span></b></div><i data-total="' + total + '">完整公共行 ' + total + ' 行</i></div>' +
+        '<p class="ws-lcs-prefix">按子序列顺序排列，保留重复项；精确逐行比较，不去空行、不 trim。</p>' +
+        (values.length ? '<ol class="ws-lcs-list">' + values.map(function (v, i) {
+          var rowAria = "公共行第 " + (i + 1) + " 条，" + (v === "" ? "空字符串" : v);
+          return '<li class="ws-lcs-item' + (v === "" ? " is-blank" : "") + '" data-index="' + (i + 1) + '" data-value="' + esc(v).replace(/"/g, "&quot;") + '" aria-label="' + esc(rowAria).replace(/"/g, "&quot;") + '"><span class="num" aria-hidden="true">' + (i + 1) + '</span>' + (v === "" ? '<code class="empty-line">空行</code>' : '<code>' + esc(v) + '</code>') + '</li>';
+        }).join("") + '</ol>' : '<p class="ws-lcs-none" role="status">（无）没有共同行</p>') +
+        (hidden > 0 ? '<p class="more">已列出 ' + values.length + ' / ' + total + ' 条，另有 ' + hidden + ' 条未列出；最多显示前 50 条，未列出的值不会补造。</p>' : '') +
+        '<p class="ws-lcs-note">长度是完整最长公共子序列的行数；清单最多前 50 条。空字符串与空行按算法真实参与，因此双空输入可能得到一个空公共行。</p></div>';
+    }
     function renderLineMatch(raw) {
       var text = String(raw).trim();
       var lines = text.split("\n");
@@ -4396,6 +4428,7 @@
           : ws.layout === "char-splice" ? renderCharSplice(raw)
           : ws.layout === "multiset-ledger" ? renderMultiset(raw)
           : ws.layout === "match-ledger" ? renderLineMatch(raw)
+          : ws.layout === "lcs-sequence" ? renderLcsSequence(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

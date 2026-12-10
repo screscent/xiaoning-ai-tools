@@ -36674,6 +36674,27 @@
    ],
    "runtimeGlobals": {"__XN_THRESH": {"field": "threshold", "divisor": 100}},
    "workspace": {"model": "W-11", "relation": "R1", "layout": "match-ledger", "result": "rv05", "live": false}
+  },
+  "diff::lcs": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 9, "label": "原文", "default": "alpha\nbeta\ngamma", "placeholder": "精确逐行比较，空行也参与"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 9, "label": "新文", "default": "alpha\nbeta2\ngamma\ndelta", "placeholder": "不忽略行首尾空格"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原文 + 单独一行 === + 新文",
+   "submitLabel": "计算 LCS",
+   "hint": "精确逐行计算最长公共子序列：不去空行、不 trim，保留顺序与重复行。最多列出前 50 条；行数乘积超过 40 万会提示过大。",
+   "empty": "填写两段文本后计算最长公共子序列；空行也按真实行参与",
+   "result": {"view": "rv05", "primaryMatch": "^LCS 长度", "errorMatch": "^文本过大"},
+   "presets": [
+    {"label": "局部修改", "values": {"a": "alpha\nbeta\ngamma", "b": "alpha\nbeta2\ngamma\ndelta"}},
+    {"label": "完全一致", "values": {"a": "a\nb", "b": "a\nb"}},
+    {"label": "无公共行", "values": {"a": "a", "b": "b"}},
+    {"label": "重复序列", "values": {"a": "a\nb\na", "b": "a\na"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "lcs-sequence", "result": "rv05", "live": false}
   }
  }
 }
