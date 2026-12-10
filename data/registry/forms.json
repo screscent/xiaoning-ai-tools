@@ -37065,6 +37065,26 @@
     {"label": "未识别 hello", "values": {"a": "hello"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "auto-decode-result", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::b32e": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "明文（UTF-8）", "default": "foobar", "placeholder": "输入要编码的文本；支持中文/emoji，空字符串也可编码"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "任意 UTF-8 文本",
+   "submitLabel": "生成 Base32",
+   "hint": "RFC4648 大写 A–Z2–7 字母表，按 UTF-8 字节编码并保留 = 填充；不做解码或 Base32hex 变体。",
+   "empty": "输入文本后生成 Base32；空字符串是合法输入，结果仍为空",
+   "result": {"view": "rv05"},
+   "presets": [
+    {"label": "foobar", "values": {"a": "foobar"}},
+    {"label": "foo", "values": {"a": "foo"}},
+    {"label": "中文你好", "values": {"a": "你好"}},
+    {"label": "emoji", "values": {"a": "👋 a"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "base32-hero", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

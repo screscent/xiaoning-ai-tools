@@ -3810,6 +3810,22 @@
         '<pre class="auto-decoded"><code>' + esc(body) + '</code></pre>' +
         '<p class="auto-note">识别顺序：URL %XX → 偶数 Hex（≥2字节）→ Base64（≥8字符）；短串可能有歧义，专用编码页可精确处理。</p></div>';
     }
+    function renderBase32Hero(raw) {
+      var encoded = String(raw);
+      if (encoded && !/^[A-Z2-7]+={0,6}$/.test(encoded)) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var pad = (encoded.match(/=+$/) || [""])[0].length;
+      var sourceEl = $("ff_a") || $("in");
+      var source = sourceEl ? sourceEl.value : "";
+      var bytes = new TextEncoder().encode(source).length;
+      var aria = "UTF-8 字节 " + bytes + "，Base32 字符 " + encoded.length + "，填充 " + pad;
+      return '<div class="ws-b32" role="group" aria-label="' + esc(aria) + '">' +
+        (encoded ? '<div class="b32-hero"><small>BASE32 · RFC4648</small><code class="b32-value">' + esc(encoded) + '</code></div>' :
+          '<p class="b32-empty" role="status"><strong>空字符串的 Base32 仍为空</strong><span>编码已完成；可复制空内容。</span></p>') +
+        '<div class="b32-stats"><span><small>UTF-8 字节</small><b data-bytes="' + bytes + '">' + bytes + '</b></span>' +
+          '<span><small>Base32 字符</small><b data-chars="' + encoded.length + '">' + encoded.length + '</b></span>' +
+          '<span><small>填充 =</small><b data-pad="' + pad + '">' + pad + '</b></span></div>' +
+        '<p class="b32-note">RFC4648 大写 A–Z2–7，按 UTF-8 字节编码，末尾按 8 字符组补 =；不做解码或 Base32hex 变体。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -4909,6 +4925,7 @@
           : ws.layout === "b64-size-gauge" ? renderSizeGauge(raw)
           : ws.layout === "hex-pretty-rows" ? renderHexPretty(raw)
           : ws.layout === "auto-decode-result" ? renderAutoResult(raw)
+          : ws.layout === "base32-hero" ? renderBase32Hero(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
