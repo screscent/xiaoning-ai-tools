@@ -914,7 +914,14 @@ function urlParts(s){
     return x
   }catch(e){const x=new String('URL 无效：'+e.message+'；请使用包含协议的绝对 URL，本工具不自动补 https://');x.__xnError='1';return x}
 }
-function qsParse(s){const t=s.trim().replace(/^\?/,'');if(!t)return '格式：a=1&b=2';const p=new URLSearchParams(t);const rows=[];for(const [k,v] of p)rows.push(k+' = '+v);return rows.length?rows.join('\n'):'(无参数)'}
+function qsParse(s){
+  const t=String(s==null?'':s).trim().replace(/^\?/,'');
+  if(!t){const e=new String('请输入查询串，例如 a=1&b=2；完整 URL 请先使用“URL 结构解析”');e.__xnError='1';return e}
+  const p=new URLSearchParams(t),rows=[];
+  for(const [key,value] of p)rows.push({key,value});
+  const text=rows.length?rows.map(x=>x.key+' = '+x.value).join('\n'):'(无参数)';
+  const x=new String(text);x.__xnQsParse={rows,count:rows.length};return x
+}
 function qsBuild(s){const lines=s.split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length)return '每行一个 key=value';const p=new URLSearchParams();let bad=0;for(const l of lines){const i=l.indexOf('=');if(i<0){bad++;continue}p.append(l.slice(0,i).trim(),l.slice(i+1).trim())}return p.toString()+(bad?'\n(忽略 '+bad+' 行缺 = 的行)':'')}
 function urlJoin(s){const p=s.trim().split(/\s+/);if(p.length<2)return '格式：https://a.com/dir/ page.html';try{return new URL(p[1],p[0]).href}catch(e){return 'URL 无效：'+e.message}}
 function urlClean(s){const t=s.trim();try{const u=new URL(t);const drop=[];for(const k of [...u.searchParams.keys()]){if(/^(utm_.*|ga_.*|fbclid|gclid|yclid|msclkid|spm|scm|from|ref|source)$/i.test(k)){drop.push(k);u.searchParams.delete(k)}}return u.href+(drop.length?'\n已移除追踪参数: '+drop.join(', '):'\n(未发现追踪参数)')}catch(e){return 'URL 无效：'+e.message}}

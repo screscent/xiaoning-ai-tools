@@ -37916,6 +37916,26 @@
     {"label": "无效相对 URL", "values": {"a": "foo/bar"}}
    ],
    "workspace": {"model": "W-01", "relation": "R1", "layout": "url-structure", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::qsparse": {
+   "toolset": "url",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 8, "label": "查询串（可带开头 ?）", "default": "?a=1&a=2&q=hello+world", "placeholder": "a=1&b=2；只去掉开头一个 ?，不会从完整 URL 自动提取查询串"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "a=1&b=2",
+   "submitLabel": "解析参数",
+   "hint": "按顺序解析并解码每个键值对，重复键保留；无 = 的片段按空值处理。只去除开头 ?，完整 URL 请先使用 URL 结构解析；非法百分号编码按原样保留。",
+   "empty": "输入 a=1&b=2 形式的查询串后解析",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "基础与重复", "values": {"a": "?a=1&a=2&b=hello"}},
+    {"label": "空键空值与无等号", "values": {"a": "a=&=v&flag"}},
+    {"label": "解码与非法%", "values": {"a": "city=%E4%B8%AD&q=hello+world&bad=%ZZ"}},
+    {"label": "无参数", "values": {"a": "&&"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "query-rows", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

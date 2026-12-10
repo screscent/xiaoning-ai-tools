@@ -4442,6 +4442,19 @@
         '<div class="ini-limits" role="note"><strong>解析边界</strong><span>INI 值不做数字/布尔推断，行内 # 与后续 = 保留；重复节合并、重复键后者覆盖。JSON 深层对象会变成 [object Object]，数组按字符串拼接；不是完整配置标准实现。</span></div>' +
         '<p class="ini-note">仅整行 <code>;</code>/<code>#</code> 注释会跳过；顶层键在没有 section 时直接进入 JSON 根对象。错误会指出 JSON 语法原因或无法解析的 INI 段。</p></div>';
     }
+    function renderQueryRows(raw, warning, meta) {
+      if (!meta || !meta.qsRows) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var rows = meta.qsRows.rows || [], shown = rows.slice(0, 50);
+      var body = shown.map(function (r, i) {
+        return '<tr data-qs-index="' + i + '"><td>' + (i + 1) + '</td><th scope="row">' + (r.key === "" ? '<span class="qs-empty-token">(空键)</span>' : esc(r.key)) + '</th><td>' + (r.value === "" ? '<span class="qs-empty-token">(空字符串)</span>' : esc(r.value)) + '</td></tr>';
+      }).join("");
+      return '<div class="ws-qs" role="group" aria-label="查询参数 ' + rows.length + ' 个，按顺序显示键与解码值">' +
+        '<div class="qs-head"><b data-count="' + rows.length + '">' + rows.length + '</b><span>个参数 · 重复键不合并 · 值已解码</span></div>' +
+        (rows.length ? '<div class="qs-table-wrap"><table><caption class="sr-only">按顺序排列的查询参数</caption><thead><tr><th scope="col">#</th><th scope="col">键</th><th scope="col">值</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
+          (rows.length > 50 ? '<p class="qs-more">仅显示前 50 条，另有 ' + (rows.length - 50) + ' 条；复制结果包含全部 ' + rows.length + ' 行。</p>' : '') :
+          '<p class="qs-empty" role="status"><strong>没有解析出参数</strong><span>分隔符之间没有有效键值对；原始结果仍为“(无参数)”，可复制。</span></p>') +
+        '<p class="qs-note">只去掉输入开头的一个 <code>?</code>，不会从完整 URL 或 #锚点中自动截取；无 <code>=</code> 的片段按空值处理，非法百分号编码按原样保留。</p></div>';
+    }
     function renderUrlStructure(raw, warning, meta) {
       if (!meta || !meta.urlParts) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.urlParts, params = m.params || [], shown = params.slice(0, 50);
@@ -5673,6 +5686,7 @@
           : ws.layout === "punct-cn" ? renderPunctCn(raw, warning, meta)
           : ws.layout === "punct-en" ? renderPunctEn(raw, warning, meta)
           : ws.layout === "url-structure" ? renderUrlStructure(raw, warning, meta)
+          : ws.layout === "query-rows" ? renderQueryRows(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5746,7 +5760,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
