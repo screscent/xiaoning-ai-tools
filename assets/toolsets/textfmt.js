@@ -4288,16 +4288,29 @@ function tfUniqLines(s){
   x.__xnUnique={original:rows.length,kept:out.length,removed,groups,flags,firstOf,keptSourceRows};
   return x
 }
-function tfSortLines(s){
-  const lines=String(s).split(/\r?\n/);
-  const mode=(lines[0]||'').trim().toLowerCase();
-  const modes=['asc','desc','len'];
-  const body=modes.includes(mode)?lines.slice(1):lines;
-  const arr=[...body];
-  if(mode==='desc')arr.sort((a,b)=>b.localeCompare(a,'zh'));
-  else if(mode==='len')arr.sort((a,b)=>a.length-b.length||a.localeCompare(b,'zh'));
-  else arr.sort((a,b)=>a.localeCompare(b,'zh'));
-  return arr.join('\n')+'\n\n排序方式 '+(modes.includes(mode)?mode:'asc')+'，共 '+arr.length+' 行';
+function tfSortLines(input){
+  let mode='asc',body;
+  if(input && typeof input==='object'){
+    mode=String(input.mode||'asc').trim().toLowerCase();body=String(input.body==null?'':input.body);
+  }else{
+    const lines=String(input==null?'':input).split(/\r?\n/);
+    const first=(lines[0]||'').trim().toLowerCase();
+    const modes=['asc','desc','len'];
+    mode=modes.includes(first)?first:'asc';
+    body=modes.includes(first)?lines.slice(1).join('\n'):lines.join('\n');
+  }
+  if(!['asc','desc','len'].includes(mode))mode='asc';
+  const rows=body.split(/\r?\n/);
+  const arr=rows.map((text,index)=>({text,source:index+1}));
+  if(mode==='desc')arr.sort((a,b)=>b.text.localeCompare(a.text,'zh'));
+  else if(mode==='len')arr.sort((a,b)=>a.text.length-b.text.length||a.text.localeCompare(b.text,'zh'));
+  else arr.sort((a,b)=>a.text.localeCompare(b.text,'zh'));
+  const out=arr.map(x=>x.text);
+  const sourceRows=arr.map(x=>x.source);
+  const text=out.join('\n');
+  const x=new String(text);
+  x.__xnSort={mode,original:rows.length,emptyLines:rows.filter(r=>r==='').length,sourceRows,changedPositions:sourceRows.filter((s,i)=>s!==i+1).length};
+  return x
 }
 function tfTrimLines(s){
   const rows=String(s==null?'':s).split(/\r?\n/);let n=0;

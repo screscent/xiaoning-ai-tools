@@ -4308,6 +4308,29 @@
         '<details class="uniq-raw"><summary>查看完整保留文本</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
         '<p class="uniq-note">判重键是每行 <code>trim()</code> 后的文本，因此首尾空格、Tab、NBSP 与全角空格不影响相等判断；但保留的是第一次出现的原始行，不会 trim 输出。大小写敏感，空行也参与去重。</p></div>';
     }
+    function renderSortLines(raw, warning, meta) {
+      var m = meta && meta.sort ? meta.sort : { mode: "asc", original: 0, emptyLines: 0, sourceRows: [], changedPositions: 0 };
+      var rows = raw.split("\n"), sources = Array.isArray(m.sourceRows) ? m.sourceRows : [];
+      var limit = 50, visible = rows.slice(0, limit);
+      var list = visible.map(function (line, i) {
+        var src = sources[i] || i + 1, moved = src !== i + 1, empty = line === "";
+        return '<div class="sort-row' + (moved ? ' is-moved' : '') + '" data-new="' + (i + 1) + '" data-source="' + src + '" data-moved="' + (moved ? "1" : "0") + '" aria-label="新位置第 ' + (i + 1) + ' 行，来自原第 ' + src + ' 行' + (empty ? '，空行' : '') + '">' +
+          '<span class="sort-pos">新 ' + (i + 1) + '</span><span class="sort-src">原 ' + src + (moved ? " · 移动" : " · 未变") + '</span>' +
+          (empty ? '<span class="sort-empty">空行</span>' : '<code>' + esc(line) + '</code>') + '</div>';
+      }).join("");
+      var modeName = { asc: "字典升序", desc: "字典降序", len: "长度优先" }[m.mode] || m.mode;
+      var aria = "行排序结果，" + modeName + "，共 " + m.original + " 行，空行 " + m.emptyLines + "，位置变化 " + m.changedPositions + " 行";
+      return '<div class="ws-sort" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="sort-head"><span class="sort-mode" data-mode="' + esc(m.mode) + '">' + esc(modeName) + '</span><small>行数 ' + m.original + ' ｜ 空行 ' + m.emptyLines + ' ｜ 位置变化 ' + m.changedPositions + '</small></div>' +
+        '<div class="sort-list" data-rows="' + rows.length + '">' + list + '</div>' +
+        (rows.length > limit ? '<p class="sort-more">仅显示前 ' + limit + ' 个输出行；完整 ' + rows.length + ' 行仍在下方文本与复制结果中。</p>' : '') +
+        '<div class="sort-stats"><span><small>总行数</small><b data-lines="' + m.original + '">' + m.original + '</b></span>' +
+          '<span><small>空行</small><b data-empty="' + m.emptyLines + '">' + m.emptyLines + '</b></span>' +
+          '<span><small>位置变化</small><b data-moved="' + m.changedPositions + '">' + m.changedPositions + '</b></span>' +
+          '<span><small>排序模式</small><b class="sort-mode-value" data-mode-value="' + esc(m.mode) + '">' + esc(modeName) + '</b></span></div>' +
+        '<details class="sort-raw"><summary>查看完整排序文本</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
+        '<p class="sort-note">不 trim、不去重、不删除空行；字典序使用 <code>localeCompare(..., "zh")</code>，长度按 UTF-16 码元计算，同长度再按字典序。排序规则与当前浏览器 locale 相关；复制只含排序后的文本。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5435,6 +5458,7 @@
           : ws.layout === "subst-result" ? renderSubstResult(raw, warning, meta)
           : ws.layout === "wrap-rows" ? renderWrapRows(raw, warning, meta)
           : ws.layout === "unique-lines" ? renderUniqueLines(raw, warning, meta)
+          : ws.layout === "sort-lines" ? renderSortLines(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5508,7 +5532,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
