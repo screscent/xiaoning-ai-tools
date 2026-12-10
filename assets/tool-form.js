@@ -105,12 +105,13 @@
       }
     }
     function updatePreview() {
-      var v = compose(cfg.compose, values(), cfg.composeMode === "raw");
+      var vals = values();
+      var v = cfg.composeMode === "values" ? JSON.stringify(vals) : compose(cfg.compose, vals, cfg.composeMode === "raw");
       if (preview) preview.textContent = v || "…";
       renderSwatches(v);
       renderMeter(v);
       var raw = $("in");
-      if (raw && !raw.dataset.userEdited) raw.value = v;
+      if (raw && cfg.composeMode !== "values" && !raw.dataset.userEdited) raw.value = v;
     }
     function liveComplete() {
       if (ws.liveSubmitIncomplete) return true;
@@ -4236,6 +4237,21 @@
         '<details class="ln-raw"><summary>查看完整编号文本</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
         '<p class="ln-note">每个物理行都编号，包括空行和末尾换行产生的最后一个空行；序号按总行数右对齐，后接 <code>. </code>。不 trim、不展开 Tab，原文行首/行尾空格保留；输出不额外添加末尾换行。复制内容包含行号，不含统计与报告。</p></div>';
     }
+    function renderSubstResult(raw, warning, meta) {
+      var m = meta && meta.subst ? meta.subst : { from: "", to: "", matches: 0, bodyLines: 0, changed: false };
+      var aria = "字面量替换结果，匹配 " + m.matches + " 处，正文 " + m.bodyLines + " 行，" + (m.changed ? "有变化" : "无变化");
+      return '<div class="ws-subst" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="subst-query"><span><small>查找</small><code data-from="' + esc(m.from).replace(/"/g, "&quot;") + '">' + esc(m.from) + '</code></span>' +
+          '<b aria-hidden="true">→</b>' +
+          '<span><small>替换为</small><code data-to="' + esc(m.to).replace(/"/g, "&quot;") + '">' + (m.to === "" ? "（空字符串）" : esc(m.to)) + '</code></span></div>' +
+        (raw ? '<div class="subst-card"><small>REPLACED TEXT · 字面量全局替换</small><pre class="subst-text"><code>' + esc(raw) + '</code></pre></div>' :
+          '<p class="subst-empty" role="status"><strong>替换结果为空文本</strong><span>正文或替换结果为空；可复制空内容。</span></p>') +
+        '<div class="subst-stats"><span><small>匹配处数</small><b data-matches="' + m.matches + '">' + m.matches + '</b></span>' +
+          '<span><small>正文行数</small><b data-lines="' + m.bodyLines + '">' + m.bodyLines + '</b></span>' +
+          '<span><small>是否变化</small><b data-changed="' + (m.changed ? "1" : "0") + '">' + (m.changed ? "有变化" : "无变化") + '</b></span></div>' +
+        (m.matches === 0 ? '<p class="subst-zero" role="status">没有找到匹配，正文保持不变。查找按区分大小写的完整字面量进行。</p>' : '') +
+        '<p class="subst-note">查找词与替换词都按普通字符串处理：<code>.</code>、<code>*</code>、<code>[</code> 不是正则；<code>$&amp;</code>、<code>$1</code> 也不会被展开。查找词不能为空，替换词与正文可以为空；不自动 trim 首尾空格。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5360,6 +5376,7 @@
           : ws.layout === "quote-rows" ? renderQuoteRows(raw, warning, meta)
           : ws.layout === "unquote-rows" ? renderUnquoteRows(raw, warning, meta)
           : ws.layout === "line-numbers" ? renderLineNumbers(raw, warning, meta)
+          : ws.layout === "subst-result" ? renderSubstResult(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5424,8 +5441,8 @@
         if (spec.divisor) val = val / Number(spec.divisor);
         window[name] = val;
       });
-      var input = compose(cfg.compose, values(), cfg.composeMode === "raw");
-      var raw = $("in"); if (raw) { raw.value = input; raw.dataset.userEdited = ""; }
+      var input = cfg.composeMode === "values" ? values() : compose(cfg.compose, values(), cfg.composeMode === "raw");
+      var raw = $("in"); if (raw && cfg.composeMode !== "values") { raw.value = input; raw.dataset.userEdited = ""; }
       if (msg) msg.textContent = "";
       run.disabled = true;
       if (!silent) setLoading();
@@ -5433,7 +5450,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

@@ -9,19 +9,42 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/text/index.html">文本与内容</a> / <a href="../../tools/textfmt/index.html">文本整理与格式</a> / 批量替换</div>
-<h1>批量替换</h1><p class="lead">设置查找与替换词，正文批量替换</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">文本与内容 · 文本整理与格式</div>
+  <h1>批量替换</h1>
+  <p class="lead">设置查找与替换词，正文批量替换</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-workspace" data-form="textfmt::subst" data-workspace="W-03" data-relation="R2">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">全局替换所有匹配，按字面量、区分大小写；不把 . * [ 当正则，也不展开 $&amp;、$1。仅查找内容不能为空，替换词与正文可为空。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">执行替换</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">填写查找内容与正文后替换；空正文会得到空结果</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/textfmt/en2cn.html">英文标点转中文</a><a class="chip" href="../../tools/textfmt/cn2en.html">中文标点转英文</a><a class="chip" href="../../tools/textfmt/space.html">中英文加空格</a><a class="chip" href="../../tools/textfmt/cipher.html">轻量文本混淆</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：apple|苹果
+apple pie。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "subst"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "from", "type": "text", "label": "查找内容", "default": "apple", "placeholder": "按字面量匹配，区分大小写；不能只留空字符串"}, {"id": "to", "type": "text", "label": "替换为", "default": "苹果", "placeholder": "可为空；$&、$1 等按普通文本插入"}, {"id": "body", "type": "text", "multiline": true, "rows": 10, "label": "正文", "default": "apple\napple pie\nbanana", "placeholder": "粘贴待替换正文；可为空，首尾空格与换行会保留"}], "compose": "{from}|{to}\n{body}", "composeMode": "values", "example": "apple|苹果\napple pie", "submitLabel": "执行替换", "hint": "全局替换所有匹配，按字面量、区分大小写；不把 . * [ 当正则，也不展开 $&、$1。仅查找内容不能为空，替换词与正文可为空。", "empty": "填写查找内容与正文后替换；空正文会得到空结果", "result": {"view": "rv05", "allowPlainOutput": true}, "presets": [{"label": "多次替换", "values": {"from": "apple", "to": "苹果", "body": "apple\napple pie\nbanana"}}, {"label": "正则元字符", "values": {"from": "a.b", "to": "X", "body": "a.b aXb a.b"}}, {"label": "美元符号原样", "values": {"from": "a", "to": "$& $1 $$", "body": "a"}}, {"label": "空查找错误", "values": {"from": "", "to": "X", "body": "abc"}}], "workspace": {"model": "W-03", "relation": "R2", "layout": "subst-result", "result": "rv05", "live": false, "copyRaw": true}, "key": "subst"};</script>
 <script src="../../assets/toolsets/textfmt.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

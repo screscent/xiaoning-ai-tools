@@ -37588,6 +37588,28 @@
     {"label": "空文本", "values": {"a": ""}}
    ],
    "workspace": {"model": "W-12", "relation": "R2", "layout": "line-numbers", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "textfmt::subst": {
+   "toolset": "textfmt",
+   "fields": [
+    {"id": "from", "type": "text", "label": "查找内容", "default": "apple", "placeholder": "按字面量匹配，区分大小写；不能只留空字符串"},
+    {"id": "to", "type": "text", "label": "替换为", "default": "苹果", "placeholder": "可为空；$&、$1 等按普通文本插入"},
+    {"id": "body", "type": "text", "multiline": true, "rows": 10, "label": "正文", "default": "apple\napple pie\nbanana", "placeholder": "粘贴待替换正文；可为空，首尾空格与换行会保留"}
+   ],
+   "compose": "{from}|{to}\n{body}",
+   "composeMode": "values",
+   "example": "apple|苹果\napple pie",
+   "submitLabel": "执行替换",
+   "hint": "全局替换所有匹配，按字面量、区分大小写；不把 . * [ 当正则，也不展开 $&、$1。仅查找内容不能为空，替换词与正文可为空。",
+   "empty": "填写查找内容与正文后替换；空正文会得到空结果",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "多次替换", "values": {"from": "apple", "to": "苹果", "body": "apple\napple pie\nbanana"}},
+    {"label": "正则元字符", "values": {"from": "a.b", "to": "X", "body": "a.b aXb a.b"}},
+    {"label": "美元符号原样", "values": {"from": "a", "to": "$& $1 $$", "body": "a"}},
+    {"label": "空查找错误", "values": {"from": "", "to": "X", "body": "abc"}}
+   ],
+   "workspace": {"model": "W-03", "relation": "R2", "layout": "subst-result", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

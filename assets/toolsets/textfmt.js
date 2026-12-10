@@ -4343,15 +4343,22 @@ function tfLineNum(s){
   x.__xnLineNum={lines:rows.length,width:w,last:rows.length,emptyLines:emptyFlags.filter(Boolean).length,emptyFlags};
   return x
 }
-function tfSubst(s){
-  const lines=String(s).split(/\r?\n/);
-  const m=(lines[0]||'').match(/^(.*?)[|｜](.*)$/);
-  if(!m)return '参数：设置「查找」与「替换」，正文批量替换';
-  const from=m[1],to=m[2];
-  if(!from)return '查找内容不能为空';
-  const body=lines.slice(1).join('\n');
+function tfSubst(input){
+  let from,to,body;
+  if(input && typeof input==='object'){
+    from=String(input.from==null?'':input.from);to=String(input.to==null?'':input.to);body=String(input.body==null?'':input.body);
+  }else{
+    const lines=String(input==null?'':input).split(/\r?\n/);
+    const m=(lines[0]||'').match(/^(.*?)[|｜](.*)$/);
+    if(!m){const e=new String('参数：设置「查找」与「替换」，正文批量替换');e.__xnError='1';return e}
+    from=m[1];to=m[2];body=lines.slice(1).join('\n');
+  }
+  if(!from){const e=new String('查找内容不能为空');e.__xnError='1';return e}
   const n=body.split(from).length-1;
-  return body.split(from).join(to)+'\n\n替换 '+n+' 处：「'+from+'」→「'+to+'」';
+  const out=body.split(from).join(to);
+  const x=new String(out);
+  x.__xnSubst={from,to,matches:n,bodyLines:body.split(/\r?\n/).length,changed:out!==body};
+  return x
 }
 
 const GEN={ en2cn:enPunctToCn,cn2en:cnPunctToEn,space:cjkSpace,cipher:cipherMix,strip:stripMarks,ini:iniJson,case:tfCase,width:tfWidth,bytes:tfBytes,punctrepeat:punctSqueeze,denumber:stripListNo,wrap:lineWrap,uniqlines:tfUniqLines,sortlines:tfSortLines,trimlines:tfTrimLines,rmblank:tfRmBlank,blank2one:tfBlankToOne,squeezespace:tfSqueezeSpace,quoteall:tfQuoteAll,unquote:tfUnquote,linenum:tfLineNum,subst:tfSubst };
