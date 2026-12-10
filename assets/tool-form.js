@@ -4442,6 +4442,19 @@
         '<div class="ini-limits" role="note"><strong>解析边界</strong><span>INI 值不做数字/布尔推断，行内 # 与后续 = 保留；重复节合并、重复键后者覆盖。JSON 深层对象会变成 [object Object]，数组按字符串拼接；不是完整配置标准实现。</span></div>' +
         '<p class="ini-note">仅整行 <code>;</code>/<code>#</code> 注释会跳过；顶层键在没有 section 时直接进入 JSON 根对象。错误会指出 JSON 语法原因或无法解析的 INI 段。</p></div>';
     }
+    function renderBulkCodec(raw, warning, meta) {
+      if (!meta || !meta.bulk) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.bulk, rows = m.rows || [], shown = rows.slice(0, 100);
+      var body = shown.map(function (r, i) {
+        return '<tr class="' + (r.ok ? 'is-ok' : 'is-fail') + '" data-bulk-index="' + i + '"><td>' + (i + 1) + '</td><th scope="row"><span class="bulk-state">' + (r.ok ? '成功' : '失败') + '</span></th>' +
+          '<td class="bulk-source">' + esc(r.source) + '</td><td class="bulk-value"><span class="bulk-result-text">' + esc(r.value) + '</span>' + (r.ok ? '' : '<small>decodeURIComponent 失败，已保留原文</small>') + '</td></tr>';
+      }).join("");
+      return '<div class="ws-bulk" role="group" aria-label="批量处理 ' + m.total + ' 行，失败 ' + m.failed + ' 行，方向 ' + (m.mode === 'e' ? '编码' : '解码') + '">' +
+        '<div class="bulk-stats"><span><small>总行数</small><b data-total="' + m.total + '">' + m.total + '</b></span><span><small>成功</small><b data-success="' + (m.total - m.failed) + '">' + (m.total - m.failed) + '</b></span><span class="' + (m.failed ? 'has-fail' : '') + '"><small>失败</small><b data-failed="' + m.failed + '">' + m.failed + '</b></span></div>' +
+        '<div class="bulk-table-wrap"><table><caption class="sr-only">逐行 URL ' + (m.mode === 'e' ? '编码' : '解码') + '结果</caption><thead><tr><th scope="col">#</th><th scope="col">状态</th><th scope="col">原文</th><th scope="col">结果</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
+        (rows.length > 100 ? '<p class="bulk-more">仅显示前 100 行，另有 ' + (rows.length - 100) + ' 行；复制完整报告包含全部 ' + rows.length + ' 行。</p>' : '') +
+        '<p class="bulk-note">空行已忽略；每行独立 trim 与处理。解码使用 decodeURIComponent，<code>+</code> 保持加号；失败行不中断后续行，旧报告中仍带“(解码失败)”前缀。</p></div>';
+    }
     function renderCleanUrl(raw, warning, meta) {
       if (!meta || !meta.urlClean) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.urlClean, removed = m.removed || [];
@@ -5724,6 +5737,7 @@
           : ws.layout === "query-built" ? renderQueryBuilt(raw, warning, meta)
           : ws.layout === "join-result" ? renderJoinResult(raw, warning, meta)
           : ws.layout === "clean-url" ? renderCleanUrl(raw, warning, meta)
+          : ws.layout === "bulk-url-codec" ? renderBulkCodec(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5797,7 +5811,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

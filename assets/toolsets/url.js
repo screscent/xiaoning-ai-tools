@@ -959,16 +959,18 @@ function urlClean(s){
   }catch(e){const x=new String('URL 无效：'+e.message+'；请使用包含协议的绝对 URL');x.__xnError='1';return x}
 }
 function uBulk(s){
-  const lines=String(s).split(/\r?\n/);
+  const lines=String(s==null?'':s).split(/\r?\n/);
   const mode=(lines.shift()||'').trim().toLowerCase();
-  if(mode!=='e'&&mode!=='d')return '首行写 e（编码）或 d（解码），其后每行一条';
-  const rows=lines.map(x=>x.trim()).filter(Boolean);
-  if(!rows.length)return '方向后每行一条文本或 URL';
-  const out=rows.map(x=>{
-    if(mode==='e')return encodeURIComponent(x);
-    try{return decodeURIComponent(x)}catch(err){return '(解码失败) '+x}
+  if(mode!=='e'&&mode!=='d'){const e=new String('首行写 e（编码）或 d（解码），其后每行一条');e.__xnError='1';return e}
+  const sources=lines.map(x=>x.trim()).filter(Boolean);
+  if(!sources.length){const e=new String('请在方向行之后输入至少一条文本或 URL');e.__xnError='1';return e}
+  const rows=sources.map(source=>{
+    if(mode==='e')return {source,value:encodeURIComponent(source),ok:true};
+    try{return {source,value:decodeURIComponent(source),ok:true}}catch(err){return {source,value:source,ok:false}}
   });
-  return out.join('\n')+'\n\n共 '+rows.length+' 行';
+  const out=rows.map(r=>r.ok?r.value:'(解码失败) '+r.value);
+  const text=out.join('\n')+'\n\n共 '+rows.length+' 行';
+  const x=new String(text);x.__xnBulk={mode,rows,total:rows.length,failed:rows.filter(r=>!r.ok).length};return x
 }
 function uQsJson(s){
   const t=String(s).trim();

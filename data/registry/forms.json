@@ -37998,6 +37998,27 @@
     {"label": "无效 URL", "values": {"a": "foo"}}
    ],
    "workspace": {"model": "W-01", "relation": "R1", "layout": "clean-url", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::bulk": {
+   "toolset": "url",
+   "fields": [
+    {"id": "mode", "type": "segment", "label": "处理方向", "default": "e", "options": [{"value": "e", "label": "编码 e"}, {"value": "d", "label": "解码 d"}]},
+    {"id": "text", "type": "text", "multiline": true, "rows": 10, "label": "每行一条文本或 URL", "default": "中文 a&b\nhttps://example.com/?x=1", "placeholder": "空行会忽略；每行 trim；解码失败不会中断后续行"}
+   ],
+   "compose": "{mode}\n{text}",
+   "composeMode": "raw",
+   "example": "e\n中文",
+   "submitLabel": "开始批量处理",
+   "hint": "编码使用 encodeURIComponent；解码使用 decodeURIComponent，+ 保持加号。每行独立处理，非法 % 或 UTF-8 编码只让该行失败；结果末尾保留旧版“共 N 行”报告。",
+   "empty": "选择方向并输入至少一行后开始处理",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "编码多行", "values": {"mode": "e", "text": "中文 a&b\n😀"}},
+    {"label": "解码与失败", "values": {"mode": "d", "text": "%E4%B8%AD%E6%96%87\nhello+world\n%ZZ\n%E0%A4%A"}},
+    {"label": "空行过滤", "values": {"mode": "e", "text": "a\n\n   \nb"}},
+    {"label": "空列表", "values": {"mode": "e", "text": "  \n"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "bulk-url-codec", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

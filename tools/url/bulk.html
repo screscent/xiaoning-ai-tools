@@ -9,19 +9,42 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/format/index.html">格式与编码</a> / <a href="../../tools/url/index.html">URL 解析与构造</a> / 批量 URL 编解码</div>
-<h1>批量 URL 编解码</h1><p class="lead">选择编码或解码方向，批量处理 URL 清单</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">格式与编码 · URL 解析与构造</div>
+  <h1>批量 URL 编解码</h1>
+  <p class="lead">选择编码或解码方向，批量处理 URL 清单</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-workspace" data-form="url::bulk" data-workspace="W-01" data-relation="R2">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">编码使用 encodeURIComponent；解码使用 decodeURIComponent，+ 保持加号。每行独立处理，非法 % 或 UTF-8 编码只让该行失败；结果末尾保留旧版“共 N 行”报告。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">开始批量处理</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">选择方向并输入至少一行后开始处理</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/url/parse.html">URL 结构解析</a><a class="chip" href="../../tools/url/qsparse.html">查询参数解析</a><a class="chip" href="../../tools/url/qsbuild.html">查询串构造</a><a class="chip" href="../../tools/url/join.html">相对路径拼接</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：e
+中文。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "bulk"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "mode", "type": "segment", "label": "处理方向", "default": "e", "options": [{"value": "e", "label": "编码 e"}, {"value": "d", "label": "解码 d"}]}, {"id": "text", "type": "text", "multiline": true, "rows": 10, "label": "每行一条文本或 URL", "default": "中文 a&b\nhttps://example.com/?x=1", "placeholder": "空行会忽略；每行 trim；解码失败不会中断后续行"}], "compose": "{mode}\n{text}", "composeMode": "raw", "example": "e\n中文", "submitLabel": "开始批量处理", "hint": "编码使用 encodeURIComponent；解码使用 decodeURIComponent，+ 保持加号。每行独立处理，非法 % 或 UTF-8 编码只让该行失败；结果末尾保留旧版“共 N 行”报告。", "empty": "选择方向并输入至少一行后开始处理", "result": {"view": "rv05", "allowPlainOutput": true}, "presets": [{"label": "编码多行", "values": {"mode": "e", "text": "中文 a&b\n😀"}}, {"label": "解码与失败", "values": {"mode": "d", "text": "%E4%B8%AD%E6%96%87\nhello+world\n%ZZ\n%E0%A4%A"}}, {"label": "空行过滤", "values": {"mode": "e", "text": "a\n\n   \nb"}}, {"label": "空列表", "values": {"mode": "e", "text": "  \n"}}], "workspace": {"model": "W-01", "relation": "R2", "layout": "bulk-url-codec", "result": "rv05", "live": false, "copyRaw": true}, "key": "bulk"};</script>
 <script src="../../assets/toolsets/url.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
