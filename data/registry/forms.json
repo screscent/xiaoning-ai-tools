@@ -35500,6 +35500,65 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "fib": {
+   "toolset": "math",
+   "fields": [
+    {
+     "id": "n",
+     "type": "number",
+     "label": "序号 n",
+     "default": "10",
+     "min": 1,
+     "max": 300,
+     "required": true,
+     "placeholder": "1–300 的整数"
+    }
+   ],
+   "compose": "{n}",
+   "composeMode": "raw",
+   "example": "10",
+   "submitLabel": "计算",
+   "hint": "输入序号 n（1–300），得到第 n 项斐波那契数；样本 F(10) = 55，F(100) 为 21 位大数。",
+   "empty": "输入序号后点击「计算」",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^F\\(",
+    "errorMatch": "^(参数：)"
+   },
+   "presets": [
+    {
+     "label": "10",
+     "values": {
+      "n": "10"
+     }
+    },
+    {
+     "label": "20",
+     "values": {
+      "n": "20"
+     }
+    },
+    {
+     "label": "50",
+     "values": {
+      "n": "50"
+     }
+    },
+    {
+     "label": "100",
+     "values": {
+      "n": "100"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "fib-seal",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

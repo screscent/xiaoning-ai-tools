@@ -3227,6 +3227,16 @@
         '<div class="ws-perm-facts"><span><small>n</small><b>' + esc(n) + '</b></span><span><small>k</small><b>' + esc(k) + '</b></span></div>' +
         '</div>';
     }
+    function renderFibSeal(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/F\((\d+)\)\s*=\s*(\d+)/);
+      var n = m ? m[1] : "—", v = m ? m[2] : "—";
+      var digits = m ? String(v.length) : "—", last = m ? v.slice(-1) : "—";
+      return '<div class="ws-fib" role="group" aria-label="' + esc(text) + "，位数 " + esc(digits) + "，末位 " + esc(last) + '">' +
+        '<div class="ws-fib-hero"><small>F(n)</small><b>' + esc(v) + '</b><span>F(' + esc(n) + ')</span></div>' +
+        '<div class="ws-fib-facts"><span><small>位数</small><b>' + esc(digits) + '</b></span><span><small>末位</small><b>' + esc(last) + '</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3746,6 +3756,7 @@
           : ws.layout === "variance-split" ? renderVarianceSplit(raw)
           : ws.layout === "comb-badge" ? renderCombBadge(raw)
           : ws.layout === "perm-badge" ? renderPermBadge(raw)
+          : ws.layout === "fib-seal" ? renderFibSeal(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
