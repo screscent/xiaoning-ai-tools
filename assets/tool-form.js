@@ -4186,6 +4186,34 @@
         '<details class="quote-raw"><summary>查看完整 quoted 文本</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
         '<p class="quote-note">每个物理行（包括空行与末尾换行产生的最后一个空行）生成一个双引号字段；内部每个 <code>"</code> 双写为 <code>""</code>。不 trim、不改 Tab，输出行以 LF 连接且不额外添加末尾换行；复制只含字段文本，不含行号、统计与报告。</p></div>';
     }
+    function renderUnquoteRows(raw, warning, meta) {
+      var m = meta && meta.unquote ? meta.unquote : { lines: 0, restored: 0, unchanged: 0, emptied: 0, flags: [] };
+      var rows = raw.split("\n");
+      var flags = Array.isArray(m.flags) ? m.flags : [];
+      var pct = m.lines ? Math.round(m.restored / m.lines * 100) : 0;
+      var limit = 50;
+      var visible = rows.slice(0, limit);
+      var list = visible.map(function (line, i) {
+        var done = flags[i] === 1;
+        var emptyOut = line === "";
+        var tag = done && emptyOut ? "还原为空" : (!done && emptyOut ? "空行" : (done ? "已还原" : "原样保留"));
+        return '<div class="unq-row' + (done ? ' is-restored' : ' is-kept') + '" data-row="' + (i + 1) + '" data-restored="' + (done ? "1" : "0") + '" aria-label="第 ' + (i + 1) + ' 行，' + tag + '">' +
+          '<span class="unq-no" aria-hidden="true">' + (i + 1) + '</span>' +
+          '<span class="unq-state">' + tag + '</span>' +
+          '<code>' + esc(line) + '</code></div>';
+      }).join("");
+      var aria = "逐行去引号，共 " + m.lines + " 行，已还原 " + m.restored + " 行，原样保留 " + m.unchanged + " 行，还原为空 " + m.emptied + " 行，还原率 " + pct + "%" + (rows.length > limit ? "，仅显示前 50 行" : "");
+      return '<div class="ws-unq" role="group" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' +
+        '<div class="unq-progress"><div class="unq-progress-head"><strong data-pct="' + pct + '">还原率 ' + pct + '%</strong><span data-emptied="' + m.emptied + '">已还原 ' + m.restored + ' / ' + m.lines + ' 行 ｜ 还原为空 ' + m.emptied + ' 行</span></div>' +
+          '<div class="unq-track" role="img" aria-label="还原率 ' + pct + '%"><i style="width:' + pct + '%"></i></div></div>' +
+        '<div class="unq-list" data-rows="' + rows.length + '">' + list + '</div>' +
+        (rows.length > limit ? '<p class="unq-more">仅渲染前 ' + limit + ' 行；完整 ' + rows.length + ' 行仍在下方文本与复制结果中，不会截断。</p>' : '') +
+        '<div class="unq-stats"><span><small>总行数</small><b data-lines="' + m.lines + '">' + m.lines + '</b></span>' +
+          '<span><small>已还原</small><b data-restored="' + m.restored + '">' + m.restored + '</b></span>' +
+          '<span><small>原样保留</small><b data-unchanged="' + m.unchanged + '">' + m.unchanged + '</b></span></div>' +
+        '<details class="unq-raw"><summary>查看完整还原文本</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
+        '<p class="unq-note">仅处理整行以 <code>"</code> 开头并以 <code>"</code> 结尾的行：去掉外层引号，并把内部 <code>""</code> 还原为 <code>"</code>。行首/行尾空格或额外字符会使该行原样保留；不 trim、不合并跨行 CSV 字段。空字段 <code>""</code> 会还原为空文本，复制只含最终文本。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5308,6 +5336,7 @@
           : ws.layout === "blank-lines-to-one" ? renderBlankLinesToOne(raw, warning, meta)
           : ws.layout === "squeeze-spaces" ? renderSqueezeSpaces(raw, warning, meta)
           : ws.layout === "quote-rows" ? renderQuoteRows(raw, warning, meta)
+          : ws.layout === "unquote-rows" ? renderUnquoteRows(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5381,7 +5410,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

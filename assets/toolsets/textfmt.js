@@ -4327,9 +4327,13 @@ function tfQuoteAll(s){
   return x
 }
 function tfUnquote(s){
-  const rows=String(s).split(/\r?\n/);let n=0;
-  const out=rows.map(r=>{const m=r.match(/^"(.*)"$/);if(!m)return r;n++;return m[1].replace(/""/g,'"')});
-  return out.join('\n')+'\n\n去除成对引号 '+n+' 行';
+  const rows=String(s==null?'':s).split(/\r?\n/);let restored=0,emptied=0;
+  const flags=[];
+  const out=rows.map(r=>{const m=r.match(/^"(.*)"$/);if(!m){flags.push(0);return r}restored++;flags.push(1);if(m[1]==='')emptied++;return m[1].replace(/""/g,'"')});
+  const text=out.join('\n');
+  const x=new String(text);
+  x.__xnUnquote={lines:rows.length,restored,unchanged:rows.length-restored,emptied,flags};
+  return x
 }
 function tfLineNum(s){
   const rows=String(s).split(/\r?\n/);const w=String(rows.length).length;
