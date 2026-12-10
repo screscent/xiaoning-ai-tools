@@ -36378,6 +36378,27 @@
     {"label": "空文本", "values": {"a": "", "b": ""}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "sim-gauge", "result": "rv05", "live": false}
+  },
+  "diff::unified": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 9, "label": "原文", "default": "alpha\nbeta\ngamma", "placeholder": "粘贴原始文本"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 9, "label": "新文", "default": "alpha\nbeta2\ngamma\ndelta", "placeholder": "粘贴修改后的文本"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原文 + 换行 === 换行 + 新文",
+   "submitLabel": "生成补丁",
+   "hint": "生成 unified diff 风格的逐行补丁；保留 +/- 前缀，可直接复制原始结果。无需手输 ===。",
+   "empty": "填写原文和新文后生成补丁",
+   "result": {"view": "rv05", "primaryMatch": "^--- 原文", "errorMatch": "^(用一行|文本过大)"},
+   "presets": [
+    {"label": "局部修改", "values": {"a": "alpha\nbeta\ngamma", "b": "alpha\nbeta2\ngamma\ndelta"}},
+    {"label": "完全一致", "values": {"a": "a\nb", "b": "a\nb"}},
+    {"label": "完全不同", "values": {"a": "a", "b": "b"}},
+    {"label": "仅新增行", "values": {"a": "one", "b": "one\ntwo"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "patch-view", "result": "rv05", "live": false}
   }
  }
 }

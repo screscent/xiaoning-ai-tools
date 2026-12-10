@@ -3361,6 +3361,28 @@
         '<div class="ws-pv-facts"><span><small>输入</small><b>' + esc(n) + '</b></span><span><small>结论</small><b>' + esc(isPrime ? "质数" : (factor ? "合数" : "偶数/合数")) + '</b></span></div>' +
         '</div>';
     }
+    function renderPatchView(raw) {
+      var text = String(raw).replace(/\n$/, "");
+      var lines = text.split("\n");
+      if (lines.length < 3 || lines[0] !== "--- 原文" || lines[1] !== "+++ 新文" || lines[2] !== "@@") {
+        return '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
+      }
+      var add = 0, del = 0, context = 0;
+      var rows = lines.map(function (line, i) {
+        var cls = "context";
+        if (i === 0 || i === 1) cls = "head";
+        else if (i === 2) cls = "hunk";
+        else if (line.charAt(0) === "+") { cls = "add"; add++; }
+        else if (line.charAt(0) === "-") { cls = "del"; del++; }
+        else { context++; }
+        return '<div class="ws-patch-line ' + cls + '"><span aria-hidden="true">' + (i + 1) + "</span><code>" + esc(line || " ") + "</code></div>";
+      }).join("");
+      var aria = "统一差异补丁，新增 " + add + " 行，删除 " + del + " 行，上下文 " + context + " 行；可复制完整原始补丁";
+      return '<div class="ws-patch" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="ws-patch-head"><span>unified diff 风格</span><div><b class="add">+' + add + '</b><b class="del">-' + del + '</b><b>上下文 ' + context + '</b></div></div>' +
+        '<div class="ws-patch-code">' + rows + '</div>' +
+        '<p class="ws-patch-note">当前生成器不包含行号区间、文件名时间戳或 git 元数据；复制内容仍为原始补丁文本。</p></div>';
+    }
     function renderSimGauge(raw) {
       var text = String(raw).trim();
       var m = text.match(/^字符二元组相似度:\s*([\d.]+)%\s*\n原文长度\s*(\d+)｜新文长度\s*(\d+)$/);
@@ -3990,6 +4012,7 @@
           : ws.layout === "ratio-split" ? renderRatioSplit(raw)
           : ws.layout === "diff-stats" ? renderDiffStats(raw)
           : ws.layout === "sim-gauge" ? renderSimGauge(raw)
+          : ws.layout === "patch-view" ? renderPatchView(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

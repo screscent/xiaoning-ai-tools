@@ -2299,3 +2299,18 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-simgauge-facts b{font:600 15px/1.35 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
 .ws-simgauge-note{margin:0;font-size:12px;line-height:1.55;color:var(--ink-400)}
 @media (max-width:700px){.tool-workspace[data-form="diff::sim"] #toolFormFields{grid-template-columns:1fr}.tool-workspace[data-form="diff::sim"] #toolFormFields .form-field.is-wide{grid-column:1 / -1}.ws-simgauge-main{flex-direction:column;text-align:center}.ws-simgauge .copy{justify-items:center}.ws-simgauge-facts{grid-template-columns:1fr}}
+.tool-workspace[data-form="diff::unified"] #toolFormFields{grid-template-columns:1fr 1fr}
+.tool-workspace[data-form="diff::unified"] #toolFormFields .form-field.is-wide{grid-column:auto}
+.ws-patch{display:grid;gap:10px;min-width:0}
+.ws-patch-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--ink-500)}
+.ws-patch-head>div{display:flex;gap:10px}.ws-patch-head b{font:600 12px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-700)}
+.ws-patch-head b.add{color:var(--teal-700)}.ws-patch-head b.del{color:var(--ink-amber)}
+.ws-patch-code{max-height:460px;overflow:auto;border:1px solid var(--line-200);border-radius:10px;background:var(--bg-050);padding:8px 0}
+.ws-patch-line{display:grid;grid-template-columns:42px minmax(0,1fr);min-width:max-content;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.ws-patch-line>span{padding:0 8px;text-align:right;color:var(--ink-400);user-select:none;border-right:1px solid var(--line-200)}
+.ws-patch-line>code{padding:0 12px 0 8px;white-space:pre;color:var(--ink-700)}
+.ws-patch-line.head>code,.ws-patch-line.hunk>code{color:var(--blue-700);font-weight:600}
+.ws-patch-line.add{background:var(--teal-050)}.ws-patch-line.add>code{color:var(--teal-700)}
+.ws-patch-line.del{background:var(--amber-050)}.ws-patch-line.del>code{color:var(--ink-amber)}
+.ws-patch-note{margin:0;font-size:12px;line-height:1.5;color:var(--ink-400)}
+@media (max-width:700px){.tool-workspace[data-form="diff::unified"] #toolFormFields{grid-template-columns:1fr}.tool-workspace[data-form="diff::unified"] #toolFormFields .form-field.is-wide{grid-column:1 / -1}.ws-patch-line{grid-template-columns:34px minmax(0,1fr)}}
