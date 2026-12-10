@@ -6880,16 +6880,27 @@ function uniD(s){
 }
 
 function bomTool(s){
-  const i=String(s).indexOf('\n');
-  const head=(i<0?'detect':String(s).slice(0,i)).trim().toLowerCase();
-  const body=i<0?String(s):String(s).slice(i+1);
-  const has=body.startsWith('\uFEFF');
-  if(head==='add')return 'BOM 已添加：EF BB BF\n首字符 U+FEFF（'+body.length+' 个字符）';
-  if(head==='remove'){
-    const out=has?body.slice(1):body;
-    return has?'BOM 已移除：EF BB BF\n剩余 '+out.length+' 个字符':'未检测到 BOM，内容未变';
+  const input=String(s==null?'':s);
+  const nl=input.indexOf('\n');
+  const head=(nl<0?'detect':input.slice(0,nl)).trim().toLowerCase();
+  const body=nl<0?input:input.slice(nl+1);
+  const op=['add','remove','detect'].includes(head)?head:'detect';
+  const leading=(body.match(/^\uFEFF+/)||[''])[0].length;
+  const total=(body.match(/\uFEFF/g)||[]).length;
+  let out=body,changed=false;
+  if(op==='add'&&leading===0){out='\uFEFF'+body;changed=true}
+  if(op==='remove'&&leading>0){out=body.slice(1);changed=true}
+  const x=new String(out);
+  x.__xnBom={op,hadBom:leading>0,leading,total,chars:body.length,points:[...body].length,changed,
+    remainingLeading:(out.match(/^\uFEFF+/)||[''])[0].length,
+    remainingTotal:(out.match(/\uFEFF/g)||[]).length};
+  if(leading>1||total>leading){
+    const parts=[];
+    if(leading>1)parts.push(op==='remove'?'开头有 '+leading+' 个连续 BOM，本次只移除一个':'开头有 '+leading+' 个连续 BOM，均保留');
+    if(total>leading)parts.push('正文中间另有 '+(total-leading)+' 个 U+FEFF，未处理');
+    x.__xnWarning=parts.join('；');
   }
-  return 'BOM '+(has?'存在':'不存在')+'\nUTF-8 BOM 字节：EF BB BF\n内容 '+body.length+' 个字符';
+  return x
 }
 function newlineTool(s){
   const i=String(s).indexOf('\n');

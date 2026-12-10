@@ -3933,6 +3933,28 @@
           '<span><small>未解析片段</small><b data-unresolved="' + unresolved + '">' + unresolved + '</b></span></div>' +
         '<p class="unid-note">支持 \\uXXXX 与 \\u{...}（hex 大小写均可）；不做完整 JSON/JS 反转义，\\n、\\t、\\\\ 不特殊处理。非法、不完整或超范围的 \\u 片段原样保留并警告；NUL 显示为 ␀，复制保留原值。</p></div>';
     }
+    function renderBomText(raw, warning, meta) {
+      var text = String(raw);
+      var bom = meta && meta.bom ? meta.bom : null;
+      var op = bom ? bom.op : "detect";
+      var leading = bom ? bom.remainingLeading : 0;
+      var total = bom ? bom.remainingTotal : (text.match(/\uFEFF/g) || []).length;
+      var points = [...text].length;
+      var opLabels = { detect: "检测 BOM", add: "添加 BOM", remove: "移除开头 BOM" };
+      var badge = op === "add" ? (bom && bom.changed ? "已添加 BOM" : "已有 BOM，未重复添加")
+        : op === "remove" ? (bom && bom.changed ? "已移除开头 BOM" : "未检测到 BOM，内容未变")
+        : (leading > 0 ? "检测到 BOM" : "未检测到 BOM");
+      var display = text.replace(/\uFEFF/g, "[FEFF]");
+      var aria = "BOM " + (opLabels[op] || op) + "，结果开头 BOM " + leading + "，全文 U+FEFF " + total + "，码点 " + points + (warning ? "；另有保留提示" : "");
+      return '<div class="ws-bom" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="bom-head"><span class="bom-badge">' + esc(badge) + '</span><small>UTF-8 BOM = U+FEFF = EF BB BF</small></div>' +
+        (warning ? '<p class="bom-warning" role="status">' + esc(warning) + '</p>' : '') +
+        '<div class="bom-stats"><span><small>结果开头 BOM</small><b data-leading="' + leading + '">' + leading + '</b></span>' +
+          '<span><small>结果全文 U+FEFF</small><b data-total="' + total + '">' + total + '</b></span>' +
+          '<span><small>Unicode 码点</small><b data-points="' + points + '">' + points + '</b></span></div>' +
+        '<div class="bom-card"><small>TEXT PREVIEW · [FEFF] 仅为可见标记</small><pre class="bom-text"><code>' + esc(display) + '</code></pre></div>' +
+        '<p class="bom-note">只处理正文最前面的一个 BOM；添加时已有 BOM 不会重复，移除时开头连续多个只去第一个，正文中间的 U+FEFF 保留。复制结果为原始文本（含真实 U+FEFF），不含 [FEFF] 标记。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5040,6 +5062,7 @@
           : ws.layout === "caesar-shift-text" ? renderCaesarShift(raw)
           : ws.layout === "unicode-escape-stream" ? renderUnicodeEscape(raw)
           : ws.layout === "unicode-decoded-text" ? renderUnicodeDecode(raw, warning, meta)
+          : ws.layout === "bom-text" ? renderBomText(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5113,7 +5136,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

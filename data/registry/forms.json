@@ -37225,6 +37225,31 @@
     {"label": "混合异常", "values": {"a": "A\\u4e2d \\u12 \\u{110000}"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "unicode-decoded-text", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::bom": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "op", "type": "select", "label": "操作", "default": "detect", "options": [
+     {"value": "detect", "label": "检测 BOM（不修改）"},
+     {"value": "add", "label": "添加 UTF-8 BOM（已有则不重复）"},
+     {"value": "remove", "label": "移除开头一个 BOM"}
+    ]},
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "正文（不含操作首行）", "default": "\uFEFFHello, BOM", "placeholder": "可直接粘贴含 U+FEFF 的文本；开头 BOM 会在预览中显示为 [FEFF]"}
+   ],
+   "compose": "{op}\n{a}",
+   "composeMode": "raw",
+   "example": "detect\nHello",
+   "submitLabel": "执行",
+   "hint": "检测/添加/移除正文开头的 U+FEFF（UTF-8 BOM = EF BB BF）；添加不重复，移除只去第一个，正文中间的 U+FEFF 保留。",
+   "empty": "输入正文后执行；空正文也可添加或检测 BOM",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "无 BOM", "values": {"op": "detect", "a": "Hello"}},
+    {"label": "带 BOM", "values": {"op": "detect", "a": "\uFEFFHello, BOM"}},
+    {"label": "添加 BOM", "values": {"op": "add", "a": "Hello"}},
+    {"label": "移除 BOM", "values": {"op": "remove", "a": "\uFEFFHello, BOM"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "bom-text", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
