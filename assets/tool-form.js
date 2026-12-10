@@ -4010,6 +4010,27 @@
         '<div class="csvq-card"><small>CONVERTED TEXT</small><pre class="csvq-text"><code>' + esc(raw) + '</code></pre></div>' +
         '<p class="csvq-note">' + (un ? "逐行解析逗号与双引号，“”→\"，字段用 | 连接；引号外的普通字符按原样保留。" : "每行按 | 拆字段；含逗号、双引号或换行的字段加双引号，内部 \" 翻倍；| 本身无需 CSV 转义。") + '空行计 1 行 1 个空字段；复制只含转换结果，不含统计。</p></div>';
     }
+    function renderZeroWidthLedger(raw, warning, meta) {
+      var m = meta && meta.zero ? meta.zero : { op: "detect", counts: {}, total: 0, positions: [], remaining: 0, removed: 0, chars: 0 };
+      var defs = [["200B", "U+200B", "零宽空格"], ["200C", "U+200C", "零宽非连接符"], ["200D", "U+200D", "零宽连接符"], ["2060", "U+2060", "词连接符"], ["FEFF", "U+FEFF", "BOM"]];
+      var rows = defs.map(function (d) {
+        var n = m.counts[d[0]] || 0;
+        return '<span class="zw-row' + (n ? ' hit' : '') + '"><code>' + d[1] + '</code><small>' + d[2] + '</small><b data-count="' + d[0] + '">' + n + '</b></span>';
+      }).join("");
+      var positions = (m.positions || []).map(function (p) { return '<li>第 ' + p.index + ' 码元 · U+' + p.code.toString(16).toUpperCase().padStart(4, "0") + '</li>'; }).join("");
+      var clean = m.op === "clean";
+      var aria = (clean ? "清理零宽字符" : "检测零宽字符") + "，共 " + m.total + " 处";
+      return '<div class="ws-zw" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="zw-head"><span class="zw-badge ' + (m.total ? "bad" : "ok") + '">' + (clean ? (m.removed ? "已移除 " + m.removed + " 处" : "没有可移除字符") : (m.total ? "发现 " + m.total + " 处隐藏字符" : "未发现目标零宽字符")) + '</span>' +
+          '<small>仅检测 U+200B / 200C / 200D / 2060 / FEFF</small></div>' +
+        (warning ? '<p class="zw-warning" role="status">' + esc(warning) + '</p>' : '') +
+        '<div class="zw-counts">' + rows + '</div>' +
+        (positions ? '<div class="zw-positions"><small>位置（UTF-16 码元，从 1 开始）</small><ul>' + positions + '</ul></div>' : '') +
+        (m.remaining ? '<p class="zw-more">另有 ' + m.remaining + ' 个位置未列出（最多前 12 个）</p>' : '') +
+        (clean ? '<div class="zw-card"><small>CLEANED TEXT · ' + m.chars + ' 个 Unicode 码点</small><pre class="zw-text"><code>' + esc(raw) + '</code></pre></div>' :
+          '<details class="zw-raw" open><summary>检测报告</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>') +
+        '<p class="zw-note">不清理 U+00A0、普通空格、换行、Tab 或其它 Unicode 空白；正文中的 FEFF 也按目标字符处理。删除 U+200D 可能改变 emoji 组合显示；复制 clean 结果只含清理后文本。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5121,6 +5142,7 @@
           : ws.layout === "newline-text" ? renderNewlineText(raw, warning, meta)
           : ws.layout === "surrogate-ledger" ? renderSurrogateLedger(raw, warning, meta)
           : ws.layout === "csv-field-rows" ? renderCsvFieldRows(raw, warning, meta)
+          : ws.layout === "zerowidth-ledger" ? renderZeroWidthLedger(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5194,7 +5216,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

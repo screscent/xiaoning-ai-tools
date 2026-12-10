@@ -6988,18 +6988,28 @@ function csvqTool(s){
   return x
 }
 function zerowidthTool(s){
-  const i=String(s).indexOf('\n');
-  const mode=(i<0?'detect':String(s).slice(0,i)).trim().toLowerCase();
-  const body=i<0?String(s):String(s).slice(i+1);
-  const MAP={'\u200B':'U+200B 零宽空格','\u200C':'U+200C 零宽非连接','\u200D':'U+200D 零宽连接','\u2060':'U+2060 词连接','\uFEFF':'U+FEFF BOM'};
-  const cnt={};let total=0;
-  for(const ch of body){if(MAP[ch]){cnt[ch]=(cnt[ch]||0)+1;total++;}}
-  if(mode==='clean'){
-    let out='';for(const ch of body)if(!MAP[ch])out+=ch;
-    return '已清理零宽字符 '+total+' 处\n剩余 '+out.length+' 个字符\n'+out;
+  const input=String(s==null?'':s);
+  const nl=input.indexOf('\n');
+  const mode=(nl<0?'detect':input.slice(0,nl)).trim().toLowerCase();
+  const body=nl<0?input:input.slice(nl+1);
+  const MAP={'\u200B':'U+200B 零宽空格','\u200C':'U+200C 零宽非连接符','\u200D':'U+200D 零宽连接符','\u2060':'U+2060 词连接符','\uFEFF':'U+FEFF BOM'};
+  const counts={"200B":0,"200C":0,"200D":0,"2060":0,"FEFF":0};
+  const positions=[];let total=0;
+  for(let i=0;i<body.length;i++){
+    const ch=body[i];
+    if(MAP[ch]){total++;counts[ch.charCodeAt(0).toString(16).toUpperCase()]= (counts[ch.charCodeAt(0).toString(16).toUpperCase()]||0)+1;positions.push({index:i+1,code:ch.charCodeAt(0)});}
   }
-  if(!total)return '未发现零宽字符';
-  return '零宽字符 '+total+' 处\n'+Object.keys(cnt).map(k=>'  '+MAP[k]+' × '+cnt[k]).join('\n');
+  const clean=mode==='clean';
+  const out=clean?[...body].filter(ch=>!MAP[ch]).join(''):body;
+  let raw;
+  if(clean)raw=out;
+  else if(!total)raw='未发现零宽字符';
+  else raw='零宽字符 '+total+' 处\n'+Object.keys(MAP).filter(k=>body.includes(k)).map(k=>'  '+MAP[k]+' × '+(counts[k.charCodeAt(0).toString(16).toUpperCase()]||0)).join('\n');
+  const x=new String(raw);
+  x.__xnZero={op:clean?'clean':'detect',counts,total,positions:positions.slice(0,12),remaining:Math.max(0,positions.length-12),
+    removed:clean?total:0,changed:clean&&total>0,chars:[...out].length,units:out.length};
+  if(clean&&total)x.__xnWarning='已移除 '+total+' 处目标字符；若用于 emoji ZWJ 序列，删除 U+200D 可能改变显示';
+  return x
 }
 function homoglyphTool(s){
   const MAP={'а':'a','е':'e','о':'o','р':'p','с':'c','х':'x','у':'y','і':'i','ѕ':'s','ԁ':'d','ν':'v','α':'a','ο':'o','ρ':'p','τ':'t','υ':'u','χ':'x'};

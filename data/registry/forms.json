@@ -37320,6 +37320,30 @@
     {"label": "空行", "values": {"op": "escape", "a": "a|b\n\nc|d"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "csv-field-rows", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::zerowidth": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "op", "type": "select", "label": "操作", "default": "detect", "options": [
+     {"value": "detect", "label": "检测五类零宽/BOM 字符"},
+     {"value": "clean", "label": "清理五类字符并输出纯文本"}
+    ]},
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "正文（不含操作首行）", "default": "A\u200BB\u200DC\uFEFF", "placeholder": "粘贴含零宽字符的文本；不可见字符会按码点统计，位置按 UTF-16 码元"}
+   ],
+   "compose": "{op}\n{a}",
+   "composeMode": "raw",
+   "example": "detect\nA\\u200BB",
+   "submitLabel": "执行",
+   "hint": "检测 U+200B/200C/200D/2060/FEFF；不清理普通空格、NBSP 或其它空白。clean 只输出清理后文本，不混入报告。",
+   "empty": "输入正文后检测或清理；空文本计数为 0",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "三类混合", "values": {"op": "detect", "a": "A\u200BB\u200DC\uFEFF"}},
+    {"label": "五类各一", "values": {"op": "detect", "a": "\u200B\u200C\u200D\u2060\uFEFF"}},
+    {"label": "清理混合", "values": {"op": "clean", "a": "A\u200BB\u200DC\uFEFF"}},
+    {"label": "空文本", "values": {"op": "detect", "a": ""}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "zerowidth-ledger", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
