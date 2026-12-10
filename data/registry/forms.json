@@ -37977,6 +37977,27 @@
     {"label": "无效基址", "values": {"base": "foo/bar", "rel": "page.html"}}
    ],
    "workspace": {"model": "W-01", "relation": "R1", "layout": "join-result", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::clean": {
+   "toolset": "url",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 6, "label": "待清理的完整 URL", "default": "https://example.com/p?utm_source=news&id=42&utm_medium=mail#section", "placeholder": "https://example.com/page?id=1&utm_source=x；只处理 query，不处理 hash"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "https://example.com/?utm_source=x&id=1",
+   "submitLabel": "清理追踪参数",
+   "copyLabel": "复制全部报告",
+   "hint": "删除 utm_*、ga_*、fbclid、gclid、yclid、msclkid、spm、scm、from、ref、source（忽略大小写）；同名参数全部删除，其它参数与 hash 保留。规则固定，不是完整隐私扫描。",
+   "empty": "输入完整 URL 后清理常见追踪参数",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "UTM 与业务参数", "values": {"a": "https://a.com/p?utm_source=x&id=1&utm_medium=y#h"}},
+    {"label": "点击 ID 与 ref", "values": {"a": "https://a.com/?fbclid=f&gclid=g&ref=r&id=2"}},
+    {"label": "重复与 hash", "values": {"a": "https://a.com/p?utm_source=x&utm_source=y#utm_source=keep"}},
+    {"label": "无效 URL", "values": {"a": "foo"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R1", "layout": "clean-url", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

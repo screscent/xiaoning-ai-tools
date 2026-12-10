@@ -945,7 +945,19 @@ function urlJoin(s){
     x.__xnUrlJoin={base,relative,href:text,protocol:u.protocol,hostname:u.hostname||''};return x
   }catch(e){const x=new String('URL 无效：'+e.message+'；基址需为绝对 URL，相对引用不能包含未编码空格');x.__xnError='1';return x}
 }
-function urlClean(s){const t=s.trim();try{const u=new URL(t);const drop=[];for(const k of [...u.searchParams.keys()]){if(/^(utm_.*|ga_.*|fbclid|gclid|yclid|msclkid|spm|scm|from|ref|source)$/i.test(k)){drop.push(k);u.searchParams.delete(k)}}return u.href+(drop.length?'\n已移除追踪参数: '+drop.join(', '):'\n(未发现追踪参数)')}catch(e){return 'URL 无效：'+e.message}}
+function urlClean(s){
+  const t=String(s==null?'':s).trim();
+  if(!t){const e=new String('请输入包含协议的绝对 URL，例如 https://example.com/?utm_source=x');e.__xnError='1';return e}
+  try{
+    const u=new URL(t),originalHref=u.href,drop=[];
+    for(const k of [...u.searchParams.keys()]){
+      if(/^(utm_.*|ga_.*|fbclid|gclid|yclid|msclkid|spm|scm|from|ref|source)$/i.test(k)){drop.push(k);u.searchParams.delete(k)}
+    }
+    const cleanedUrl=u.href;
+    const text=cleanedUrl+(drop.length?'\n已移除追踪参数: '+drop.join(', '):'\n(未发现追踪参数)');
+    const x=new String(text);x.__xnUrlClean={cleanedUrl,removed:drop,found:drop.length,originalHref};return x
+  }catch(e){const x=new String('URL 无效：'+e.message+'；请使用包含协议的绝对 URL');x.__xnError='1';return x}
+}
 function uBulk(s){
   const lines=String(s).split(/\r?\n/);
   const mode=(lines.shift()||'').trim().toLowerCase();
