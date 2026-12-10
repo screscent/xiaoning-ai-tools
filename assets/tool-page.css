@@ -2161,3 +2161,14 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-chg-facts small{font-size:12px;line-height:1.3;color:var(--ink-500)}
 .ws-chg-facts b{font:600 15px/1.35 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
 @media (max-width:560px){.ws-chg-facts{grid-template-columns:1fr}.ws-chg-hero{grid-template-columns:1fr}.ws-chg-hero span{justify-self:start}}
+.ws-frac{display:grid;gap:12px}
+.ws-frac-hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 10px;padding:14px 16px;border:1px solid var(--line-200);border-radius:10px;background:var(--bg-050)}
+.ws-frac-hero small{grid-column:1 / -1;font-size:12px;line-height:1.3;color:var(--ink-500)}
+.ws-frac-hero b{font:700 28px/1.15 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
+.ws-frac-hero span{font-size:12px;line-height:1;font-weight:600;padding:4px 8px;border-radius:999px;background:var(--blue-050);color:var(--blue-700);justify-self:end}
+.ws-frac-int{grid-column:1 / -1;font-style:normal;font-size:13px;line-height:1.4;color:var(--ink-500)}
+.ws-frac-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ws-frac-facts>span{display:grid;gap:3px;padding:10px 12px;border:1px solid var(--line-200);border-radius:10px;background:var(--card)}
+.ws-frac-facts small{font-size:12px;line-height:1.3;color:var(--ink-500)}
+.ws-frac-facts b{font:600 15px/1.35 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
+@media (max-width:560px){.ws-frac-facts{grid-template-columns:1fr}.ws-frac-hero{grid-template-columns:1fr}.ws-frac-hero span{justify-self:start}}

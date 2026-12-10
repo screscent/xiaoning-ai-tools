@@ -35834,6 +35834,63 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "fracsimp": {
+   "toolset": "math",
+   "fields": [
+    {
+     "id": "frac",
+     "type": "text",
+     "label": "分数（a/b 或 a,b）",
+     "default": "12/18",
+     "required": true,
+     "placeholder": "如 12/18 或 12, 18"
+    }
+   ],
+   "compose": "{frac}",
+   "composeMode": "raw",
+   "example": "12/18",
+   "submitLabel": "化简",
+   "hint": "输入分子分母（a/b 或 a,b），得到最简分数；样本 12/18 → 2/3，分母不能为 0。",
+   "empty": "输入分数后点击「化简」",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "=",
+    "errorMatch": "^(参数：|分母不能为 0)"
+   },
+   "presets": [
+    {
+     "label": "12/18",
+     "values": {
+      "frac": "12/18"
+     }
+    },
+    {
+     "label": "24/36",
+     "values": {
+      "frac": "24/36"
+     }
+    },
+    {
+     "label": "-6/8",
+     "values": {
+      "frac": "-6/8"
+     }
+    },
+    {
+     "label": "7/3",
+     "values": {
+      "frac": "7/3"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "frac-reduce",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

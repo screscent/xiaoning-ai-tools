@@ -3284,6 +3284,16 @@
         '<div class="ws-chg-facts"><span><small>原值</small><b>' + esc(oldV) + '</b></span><span><small>新值</small><b>' + esc(newV) + '</b></span></div>' +
         '</div>';
     }
+    function renderFracReduce(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/^(-?\d+)\/(-?\d+)\s*=\s*(-?\d+)\/(-?\d+)(?:\s*=\s*(-?\d+))?$/);
+      var oa = m ? m[1] : "—", ob = m ? m[2] : "—", na = m ? m[3] : "—", nb = m ? m[4] : "—", integer = m ? m[5] : "";
+      return '<div class="ws-frac" role="group" aria-label="' + esc(text) + '">' +
+        '<div class="ws-frac-hero"><small>最简分数</small><b>' + esc(na + "/" + nb) + '</b><span>' + esc(oa + "/" + ob) + '</span>' +
+        (integer != null && integer !== "" ? '<i class="ws-frac-int">= ' + esc(integer) + '</i>' : '') + '</div>' +
+        '<div class="ws-frac-facts"><span><small>分子</small><b>' + esc(na) + '</b></span><span><small>分母</small><b>' + esc(nb) + '</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3808,6 +3818,7 @@
           : ws.layout === "sci-card" ? renderSciCard(raw)
           : ws.layout === "round-result" ? renderRoundResult(raw)
           : ws.layout === "change-rate" ? renderChangeRate(raw)
+          : ws.layout === "frac-reduce" ? renderFracReduce(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
