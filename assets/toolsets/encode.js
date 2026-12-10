@@ -7052,9 +7052,12 @@ function urlsafeTool(s){
   return x
 }
 function regexescTool(s){
+  const t=String(s==null?'':s);
   let n=0;
-  const out=String(s).replace(/[.*+?^${}()|[\]\\]/g,m=>{n++;return '\\'+m;});
-  return '转义元字符 '+n+' 个\n'+out;
+  const out=t.replace(/[.*+?^${}()|[\]\\]/g,m=>{n++;return '\\'+m;});
+  const x=new String(out);
+  x.__xnRegex={count:n,sourceLength:[...t].length,outputLength:out.length,changed:n>0};
+  return x
 }
 function roundtripTool(s){
   const t=String(s);

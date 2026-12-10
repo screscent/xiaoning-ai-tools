@@ -37388,6 +37388,26 @@
     {"label": "空字符串", "values": {"a": ""}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "urlsafe-ledger", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::regexesc": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "普通文本", "default": "price $5.00?", "placeholder": "例如 a.b? 或 C:\\temp；只转义正则元字符，不生成完整 /regex/"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "price $5.00?",
+   "submitLabel": "生成转义",
+   "hint": "转义 . * + ? ^ $ { } ( ) | [ ] \\ 共 14 个元字符；不转义 - 和 /，不处理字符类内特殊位置规则，也不做正则匹配测试。",
+   "empty": "输入普通文本后生成转义；空字符串结果也为空",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "价格", "values": {"a": "price $5.00?"}},
+    {"label": "全部元字符", "values": {"a": ".*+?^${}()|[]\\"}},
+    {"label": "路径与斜杠", "values": {"a": "C:\\temp/a-b"}},
+    {"label": "空字符串", "values": {"a": ""}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "regexesc-result", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

@@ -4070,6 +4070,17 @@
         '<div class="urlsafe-card"><small>encodeURIComponent 结果 · 复制即此文本</small><pre class="urlsafe-text"><code>' + esc(raw) + '</code></pre></div>' +
         '<p class="urlsafe-note">unreserved 仅 A–Z a–z 0–9 - . _ ~。:/?#[]@!$&amp;\'()*+,;= 是保留字符，不等于非法或危险；作为组件值时通常需编码。以运行时为准：!\'()* 虽非 unreserved，但 encodeURIComponent 仍保留。</p></div>';
     }
+    function renderRegexEscaped(raw, warning, meta) {
+      var m = meta && meta.regex ? meta.regex : { count: 0, sourceLength: 0, outputLength: 0, changed: false };
+      var aria = "正则转义结果，元字符 " + m.count + "，原字符 " + m.sourceLength + "，输出字符 " + m.outputLength;
+      return '<div class="ws-regex" role="group" aria-label="' + esc(aria) + '">' +
+        (raw ? '<div class="regex-card"><small>REGEX ESCAPED · 复制仅含结果</small><pre class="regex-text"><code>' + esc(raw) + '</code></pre></div>' :
+          '<p class="regex-empty" role="status"><strong>空字符串无需转义</strong><span>结果仍为空，可复制空内容。</span></p>') +
+        '<div class="regex-stats"><span><small>转义元字符</small><b data-count="' + m.count + '">' + m.count + '</b></span>' +
+          '<span><small>原字符（码点）</small><b data-source="' + m.sourceLength + '">' + m.sourceLength + '</b></span>' +
+          '<span><small>输出字符</small><b data-output="' + m.outputLength + '">' + m.outputLength + '</b></span></div>' +
+        '<p class="regex-note">转义 . * + ? ^ $ { } ( ) | [ ] \\ 共 14 个元字符；不转义 - 与 /，也不处理字符类内部的特殊位置规则。/ 作为正则字面量定界符时需按宿主语言另行处理；本页不做正则匹配测试。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5184,6 +5195,7 @@
           : ws.layout === "zerowidth-ledger" ? renderZeroWidthLedger(raw, warning, meta)
           : ws.layout === "homoglyph-ledger" ? renderHomoglyphLedger(raw, warning, meta)
           : ws.layout === "urlsafe-ledger" ? renderUrlSafeLedger(raw, warning, meta)
+          : ws.layout === "regexesc-result" ? renderRegexEscaped(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5257,7 +5269,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
