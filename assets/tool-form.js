@@ -3775,6 +3775,41 @@
         '<pre class="hp-rows">' + rows.map(function (r, i) { return '<code class="hp-row" data-row="' + (i + 1) + '" data-count="' + rowBytes[i] + '">' + esc(r) + '</code>'; }).join("\n") + '</pre>' +
         '<p class="hp-note">每行最多 8 字节；Hex 模式去除 0x、空白、逗号、冒号和连字符，保留原字母大小写；文本回退使用原始输入。</p></div>';
     }
+    function renderAutoResult(raw) {
+      var text = String(raw);
+      var lines = text.split("\n");
+      var mode = "", title = "", body = "", warning = "";
+      if (lines[0] === "未识别为编码串，按原文编码") mode = "fallback";
+      else {
+        var m = lines[0].match(/^识别为\s*(URL 编码|十六进制（\d+ 字节）|Base64)$/);
+        if (!m || lines[1] !== "解码结果") return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+        title = m[1]; mode = title.indexOf("URL") === 0 ? "url" : title.indexOf("十六进制") === 0 ? "hex" : "base64";
+        var hintAt = lines.indexOf("提示：字节不是有效 UTF-8，显示中可能含替换字符。");
+        if (hintAt >= 0) { warning = lines[hintAt]; lines.splice(hintAt, 1); }
+        body = lines.slice(2).join("\n");
+      }
+      if (mode === "fallback") {
+        var values = {};
+        for (var i = 2; i < lines.length; i++) {
+          var fm = lines[i].match(/^(Base64|URL|Hex): ([\s\S]*)$/);
+          if (fm) values[fm[1]] = fm[2];
+        }
+        if (!("Base64" in values && "URL" in values && "Hex" in values)) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+        var cards = ["Base64", "URL", "Hex"].map(function (k) {
+          return '<article class="auto-encode-card"><small>' + k + '</small><code>' + esc(values[k]) + '</code></article>';
+        }).join("");
+        return '<div class="ws-auto fallback" role="group" aria-label="未识别为单一编码；同时给出 Base64、URL、Hex 三种编码">' +
+          '<div class="auto-head"><span class="auto-mode">未识别 · 三种编码回退</span></div>' +
+          '<p class="auto-note">未命中 URL / Hex / Base64 的识别条件；以下均按原文计算，不代表原文一定不是某种编码。</p>' +
+          '<div class="auto-encode-grid">' + cards + '</div></div>';
+      }
+      var aria = "识别为 " + title + (warning ? "；含非 UTF-8 替换字符警告" : "");
+      return '<div class="ws-auto ' + mode + '" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="auto-head"><span class="auto-mode">' + esc(title) + '</span></div>' +
+        (warning ? '<p class="auto-warning" role="status">' + esc(warning) + '</p>' : '') +
+        '<pre class="auto-decoded"><code>' + esc(body) + '</code></pre>' +
+        '<p class="auto-note">识别顺序：URL %XX → 偶数 Hex（≥2字节）→ Base64（≥8字符）；短串可能有歧义，专用编码页可精确处理。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -4873,6 +4908,7 @@
           : ws.layout === "hex-byte-stream" ? renderHexStream(raw)
           : ws.layout === "b64-size-gauge" ? renderSizeGauge(raw)
           : ws.layout === "hex-pretty-rows" ? renderHexPretty(raw)
+          : ws.layout === "auto-decode-result" ? renderAutoResult(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

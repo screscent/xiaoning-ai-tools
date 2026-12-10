@@ -826,17 +826,17 @@ function b64d(s){const fail=(msg)=>{const e=new String(msg);e.__xnError=1;return
 // ===== 编码基础补充（自动识别 / Base64 体积反算 / Hex 美化）=====
 function encAuto(s){
   const t=String(s).trim();
-  if(!t)return '输入文本或编码串';
+  if(!t){const e=new String('请输入文本或编码串');e.__xnError=1;return e}
   if(/%[0-9A-Fa-f]{2}/.test(t)){
     let d;
-    try{d=decodeURIComponent(t)}catch(e){d='(URL 解码失败)'}
+    try{d=decodeURIComponent(t)}catch(e){const x=new String('URL 解码失败：百分号序列或 UTF-8 无效，请检查是否被截断');x.__xnError=1;return x}
     return '识别为 URL 编码\n解码结果\n'+d;
   }
   const hexClean=t.replace(/0x/gi,'').replace(/[\s,:-]+/g,'');
   if(/^[0-9a-fA-F]+$/.test(hexClean)&&hexClean.length%2===0&&hexClean.length>=4){
     const a=hexClean.match(/.{1,2}/g);
-    return '识别为十六进制（'+a.length+' 字节）\n解码结果\n'+
-      new TextDecoder().decode(new Uint8Array(a.map(h=>parseInt(h,16))));
+    const text=new TextDecoder().decode(new Uint8Array(a.map(h=>parseInt(h,16))));
+    return '识别为十六进制（'+a.length+' 字节）\n解码结果\n'+text+(text.includes('\uFFFD')?'\n提示：字节不是有效 UTF-8，显示中可能含替换字符。':'');
   }
   if(/^[A-Za-z0-9+/=_-]{8,}$/.test(t)){
     const d=b64SafeDecode(t);
