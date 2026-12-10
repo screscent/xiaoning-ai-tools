@@ -1032,12 +1032,14 @@ function uHostList(s){
   const x=new String(text);x.__xnHosts={rows:list.map(([host,count])=>({host,count})),failedRows,total:rows.length,failed:bad,emptyHosts:m.get('')||0};return x
 }
 function uToMd(s){
-  const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!rows.length)return '每行一个 URL，输出 Markdown 链接';
-  return rows.map(u=>{
-    try{const x=new URL(u);const label=(x.hostname+x.pathname).replace(/\/$/,'');return '['+label+']('+u+')'}
-    catch(e){return '[无效链接]('+u+')'}
-  }).join('\n')+'\n\n共 '+rows.length+' 条';
+  const rows=String(s==null?'':s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!rows.length){const e=new String('请每行输入一个 URL；无效行也会保留 Markdown 占位');e.__xnError='1';return e}
+  const items=rows.map(source=>{
+    try{const x=new URL(source);const label=(x.hostname+x.pathname).replace(/\/$/,'');return {source,label,markdown:'['+label+']('+source+')',ok:true}}
+    catch(e){return {source,label:'',markdown:'[无效链接]('+source+')',ok:false}}
+  });
+  const text=items.map(x=>x.markdown).join('\n')+'\n\n共 '+rows.length+' 条';
+  const x=new String(text);x.__xnToMd={rows:items,total:rows.length,failed:items.filter(r=>!r.ok).length};return x
 }
 function uSegments(s){
   const t=String(s).trim();

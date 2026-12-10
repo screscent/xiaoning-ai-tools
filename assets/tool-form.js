@@ -4442,6 +4442,17 @@
         '<div class="ini-limits" role="note"><strong>解析边界</strong><span>INI 值不做数字/布尔推断，行内 # 与后续 = 保留；重复节合并、重复键后者覆盖。JSON 深层对象会变成 [object Object]，数组按字符串拼接；不是完整配置标准实现。</span></div>' +
         '<p class="ini-note">仅整行 <code>;</code>/<code>#</code> 注释会跳过；顶层键在没有 section 时直接进入 JSON 根对象。错误会指出 JSON 语法原因或无法解析的 INI 段。</p></div>';
     }
+    function renderMdLinks(raw, warning, meta) {
+      if (!meta || !meta.toMd) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.toMd, rows = m.rows || [], shown = rows.slice(0, 100);
+      return '<div class="ws-mdlinks" role="group" aria-label="Markdown 链接 ' + m.total + ' 条，失败 ' + m.failed + ' 条">' +
+        '<div class="mdl-stats"><span><small>总行数</small><b data-total="' + m.total + '">' + m.total + '</b></span><span><small>有效 URL</small><b data-success="' + (m.total - m.failed) + '">' + (m.total - m.failed) + '</b></span><span><small>无效占位</small><b data-failed="' + m.failed + '">' + m.failed + '</b></span></div>' +
+        '<ol class="mdl-list">' + shown.map(function (r, i) {
+          return '<li class="' + (r.ok ? 'is-ok' : 'is-fail') + '" data-md-index="' + i + '"><div><b>' + (i + 1) + '</b><span>' + (r.ok ? '成功' : '无效') + '</span></div><code>' + esc(r.markdown) + '</code></li>';
+        }).join("") + '</ol>' +
+        (rows.length > 100 ? '<p class="mdl-more">仅显示前 100 行，另有 ' + (rows.length - 100) + ' 行；复制结果包含全部 ' + rows.length + ' 条。</p>' : '') +
+        '<p class="mdl-note">链接目标保留原始输入，标签只含主机名+路径（无 query/hash、去末尾斜杠）。此处仅显示 Markdown 原文，不渲染链接；括号、空格等特殊字符未自动转义。</p></div>';
+    }
     function renderHostCount(raw, warning, meta, errorText) {
       var m = meta && meta.hosts;
       if (!m) return '<pre class="result-code"><code>' + esc(errorText || raw) + '</code></pre>';
@@ -5782,6 +5793,7 @@
           : ws.layout === "qs-json" ? renderQsJson(raw, warning, meta)
           : ws.layout === "norm-url" ? renderNormUrl(raw, warning, meta)
           : ws.layout === "host-count" ? renderHostCount(raw, warning, meta)
+          : ws.layout === "md-links" ? renderMdLinks(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5855,7 +5867,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

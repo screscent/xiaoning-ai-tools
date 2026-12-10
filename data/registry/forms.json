@@ -38080,6 +38080,26 @@
     {"label": "全部无效", "values": {"a": "foo\na.com/path"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "host-count", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::tomd": {
+   "toolset": "url",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "每行一个 URL", "default": "https://a.com/p?x=1#h\nhttps://b.com/", "placeholder": "https://example.com/path；目标保留原始输入，标签只含主机+路径"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "https://a.com/x",
+   "submitLabel": "生成 Markdown",
+   "hint": "标签为主机名+路径并去掉末尾斜杠，不含 query/hash；链接目标保留原始输入。无效行输出 [无效链接](原文)。不自动转义括号或空格，复杂链接需按 Markdown 语法手工调整。",
+   "empty": "输入 URL 列表后生成 Markdown 链接",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "基础链接", "values": {"a": "https://a.com/p?x=1#h\nhttps://b.com/"}},
+    {"label": "无效与 mailto", "values": {"a": "foo\nmailto:x@y.com\nhttps://a.com/x"}},
+    {"label": "括号与空格", "values": {"a": "https://a.com/a(b)\nhttps://a.com/a b"}},
+    {"label": "全部无效", "values": {"a": "foo\na.com/path"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "md-links", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
