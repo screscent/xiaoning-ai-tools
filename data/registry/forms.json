@@ -35632,6 +35632,63 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "scinote": {
+   "toolset": "math",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "label": "数字或科学计数法",
+     "default": "123456789",
+     "required": true,
+     "placeholder": "如 0.000123 / 1.23e-4"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "123456789",
+   "submitLabel": "转换",
+   "hint": "输入普通数字得到科学计数法，或输入 1.23e-4 这类 E 记法展开为十进制；样本 123456789 → 1.234568 × 10⁸。",
+   "empty": "输入数字后点击「转换」",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "=",
+    "errorMatch": "^(参数：|无法解析)"
+   },
+   "presets": [
+    {
+     "label": "123456789",
+     "values": {
+      "value": "123456789"
+     }
+    },
+    {
+     "label": "0.000123",
+     "values": {
+      "value": "0.000123"
+     }
+    },
+    {
+     "label": "1.23e-4",
+     "values": {
+      "value": "1.23e-4"
+     }
+    },
+    {
+     "label": "0",
+     "values": {
+      "value": "0"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "sci-card",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

@@ -3251,6 +3251,19 @@
         '<div class="ws-prime-list">' + esc(list || "（区间内无质数）") + '</div>' +
         '</div>';
     }
+    function renderSciCard(raw) {
+      var text = String(raw).trim();
+      var parts = text.split("=").map(function (s) { return s.trim(); });
+      var lhs = parts[0] || "—", rhs = parts.slice(1).join("=").trim() || "—";
+      var sm = rhs.match(/^([\d.]+)\s*×\s*10([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)$/);
+      var mant = sm ? sm[1] : "—", exp = sm ? sm[2] : "—";
+      var hero = sm ? mant + " × 10" + exp : rhs;
+      var chip = sm ? "10" + exp : lhs;
+      return '<div class="ws-sci" role="group" aria-label="' + esc(text) + '">' +
+        '<div class="ws-sci-hero"><small>转换结果</small><b>' + esc(hero) + '</b><span>' + esc(chip) + '</span></div>' +
+        '<div class="ws-sci-facts"><span><small>输入</small><b>' + esc(lhs) + '</b></span><span><small>尾数</small><b>' + esc(mant) + '</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3772,6 +3785,7 @@
           : ws.layout === "perm-badge" ? renderPermBadge(raw)
           : ws.layout === "fib-seal" ? renderFibSeal(raw)
           : ws.layout === "prime-range" ? renderPrimeRange(raw)
+          : ws.layout === "sci-card" ? renderSciCard(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
