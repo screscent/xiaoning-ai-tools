@@ -3887,6 +3887,22 @@
           '<span><small>行数</small><b data-lines="' + lines + '">' + lines + '</b></span></div>' +
         '<p class="rot13-note">仅对 A–Z / a–z 循环位移 13；中文、é 等非 ASCII 字母、数字、标点、emoji 与空白保持不变。ROT13 自反，但不是加密；NUL 显示为 ␀，复制保留原值。</p></div>';
     }
+    function renderCaesarShift(raw) {
+      var text = String(raw);
+      var display = text.replace(/\0/g, "\u2400");
+      var letters = (text.match(/[A-Za-z]/g) || []).length;
+      var points = [...text].length;
+      var others = points - letters;
+      var lines = text === "" ? 0 : text.split("\n").length;
+      var aria = "Caesar 位移 +3 结果，ASCII 字母 " + letters + "，其他字符 " + others + "，行数 " + lines;
+      return '<div class="ws-caesar" role="group" aria-label="' + esc(aria) + '">' +
+        (text ? '<div class="caesar-card"><small>CAESAR · SHIFT +3</small><pre class="caesar-text"><code>' + esc(display) + '</code></pre></div>' :
+          '<p class="caesar-empty" role="status"><strong>空字符串转换后仍为空</strong><span>没有字母可位移；可复制空内容。</span></p>') +
+        '<div class="caesar-stats"><span><small>ASCII 字母</small><b data-letters="' + letters + '">' + letters + '</b></span>' +
+          '<span><small>其他字符</small><b data-others="' + others + '">' + others + '</b></span>' +
+          '<span><small>行数</small><b data-lines="' + lines + '">' + lines + '</b></span></div>' +
+        '<p class="caesar-note">固定 +3：X/Y/Z 回绕为 A/B/C（小写同理）；中文、é 等非 ASCII 字母、数字、标点、emoji 与空白不变。还原需反向位移 3（−3），连续 +3 不会解密；不是安全加密。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -4991,6 +5007,7 @@
           : ws.layout === "base58-token" ? renderBase58Token(raw)
           : ws.layout === "base58-decoded-text" ? renderBase58Decode(raw, warning)
           : ws.layout === "rot13-text" ? renderRot13Text(raw)
+          : ws.layout === "caesar-shift-text" ? renderCaesarShift(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

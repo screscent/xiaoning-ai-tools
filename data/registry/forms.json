@@ -37165,6 +37165,26 @@
     {"label": "空字符串", "values": {"a": ""}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "rot13-text", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::caesar3": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "原文", "default": "Hello, World!", "placeholder": "仅 ASCII 英文字母按 +3 位移；XYZ 回绕到 ABC"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "Hello, World!",
+   "submitLabel": "位移 +3",
+   "hint": "固定 +3，X/Y/Z 回绕为 A/B/C；其他字符原样保留。还原需反向位移 3（−3），连续 +3 不会解密；不是安全加密。",
+   "empty": "输入文本后位移；空字符串是合法输入，结果也为空",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "Hello", "values": {"a": "Hello, World!"}},
+    {"label": "全字母句", "values": {"a": "The quick brown fox jumps over the lazy dog"}},
+    {"label": "XYZ 回绕", "values": {"a": "XYZxyz"}},
+    {"label": "空字符串", "values": {"a": ""}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "caesar-shift-text", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
