@@ -38245,6 +38245,28 @@
     {"label": "无效 URL", "values": {"keys": "a", "url": "foo"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "removed-params", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::qsmerge": {
+   "toolset": "url",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 5, "label": "URL A · 基底（保留地址与 hash）", "required": true, "default": "https://a.com/p?a=1&a=2&keep=0#ha", "placeholder": "https://a.com/path?a=1&keep=0#hash"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 5, "label": "URL B · 覆盖参数来源（只取 query）", "required": true, "default": "https://b.com/x?a=3&b=4&b=5#hb", "placeholder": "https://b.com/other?a=3&new=2#ignored"}
+   ],
+   "compose": "{a}\n{b}",
+   "composeMode": "raw",
+   "example": "https://a.com/p?a=1&a=2&keep=0#ha\nhttps://b.com/x?a=3&b=4&b=5#hb",
+   "submitLabel": "合并查询参数",
+   "copyLabel": "复制合并后的 URL",
+   "hint": "以 A 为基底，用 B 的同名参数覆盖并补充 B 独有键；这是 set 覆盖，不是追加。A 的同名旧值会折叠，B 重复键取最后值；协议、主机、路径与 hash 均保留 A。",
+   "empty": "填写 A/B 两个绝对 URL 后进行覆盖合并",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "同名覆盖", "values": {"a": "https://a.com/p?a=1&a=2&keep=0#ha", "b": "https://b.com/x?a=3&b=4&b=5#hb"}},
+    {"label": "B 新键多值", "values": {"a": "https://a.com/p?keep=1", "b": "https://b.com/?x=1&x=2&y=3"}},
+    {"label": "仅 A 保留", "values": {"a": "https://a.com/p?a=1&a=2&keep=0#ha", "b": "https://b.com/other"}},
+    {"label": "无效 URL", "values": {"a": "https://a.com/p?a=1", "b": "foo"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R2", "layout": "query-set-merge", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

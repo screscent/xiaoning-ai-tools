@@ -4463,6 +4463,29 @@
         '<details class="base-original"><summary>查看原始输入</summary><code>' + esc(m.original) + '</code></details>' +
         '<p class="base-note">query 与 hash 不参与目录/文件名计算；端口保留在 Origin 中。末尾斜杠表示文件名（末段）为空。复制全部报告仍使用旧版五行文本。</p></div>';
     }
+    function renderMergedQuery(raw, warning, meta) {
+      if (!meta || !meta.qsmerge) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.qsmerge, rows = m.rows || [];
+      var aria = "合并后 URL，覆盖同名键 " + m.covered + "，B 新增键 " + m.added + "，最终参数值 " + m.after;
+      return '<div class="ws-qsmerge" role="group" data-covered="' + m.covered + '" data-added="' + m.added + '" data-after="' + m.after + '" aria-label="' + esc(aria) + '">' +
+        '<div class="qsmerge-card"><small>MERGED URL · 以 A 为基底，B 只覆盖查询参数</small><pre class="qsmerge-url"><code>' + esc(m.href) + '</code></pre></div>' +
+        '<div class="qsmerge-stats"><span><small>覆盖同名键</small><b data-covered="' + m.covered + '">' + m.covered + '</b></span>' +
+          '<span><small>B 新增键</small><b data-added="' + m.added + '">' + m.added + '</b></span>' +
+          '<span><small>最终参数值</small><b data-after="' + m.after + '">' + m.after + '</b></span></div>' +
+        (rows.length ? '<ol class="qsmerge-rows">' + rows.map(function (r) {
+          var tag = r.source === "B" ? (r.aValues.length ? "B 覆盖" : "B 新增") : "A 保留";
+          var displayValue = r.source === "A" && r.aValues.length > 1 ? r.aValues.join(" | ") : r.value;
+          var detail = r.source === "B"
+            ? (r.aValues.length ? "A 原有 " + r.aValues.length + " 个值 → 已折叠" : "B 出现 " + r.bOccurrences + " 次，取最后值")
+            : (r.aValues.length > 1 ? "A 未被 B 覆盖，保留 " + r.aValues.length + " 个值" : "A 未被 B 覆盖");
+          return '<li class="source-' + (r.source === "B" ? "b" : "a") + (r.collapsed ? " is-collapsed" : "") + '" data-merge-key="' + escAttr(r.key) + '" data-source="' + r.source + '" data-b-occurrences="' + r.bOccurrences + '">' +
+            '<div><code class="qsmerge-key">' + esc(r.key) + '</code><span>=</span><code class="qsmerge-value">' + esc(displayValue) + '</code></div>' +
+            '<span class="qsmerge-tag">' + tag + '</span><small>' + detail + '</small></li>';
+        }).join("") + '</ol>' : '<p class="qsmerge-empty" role="status">合并后没有查询参数；不会额外添加 <code>?</code>。</p>') +
+        (m.collapsed ? '<p class="qsmerge-warn" role="status"><strong>' + m.collapsed + ' 个 A 同名多值键被折叠</strong><span>这些键被 B 覆盖后只保留一个最终值；B 自身重复出现的键也只取最后值。</span></p>' : '') +
+        (m.beforeB === 0 ? '<p class="qsmerge-warn" role="status"><strong>B 没有提供查询参数</strong><span>结果保留 A 的 query、路径与 hash；B 的主机和路径不会替换 A。</span></p>' : '') +
+        '<p class="qsmerge-note">这是 <code>set</code> 覆盖合并，不是 append：B 同名键会删除 A 的全部旧值，并沿用 A 中该键首次出现的位置；B 新键追加到末尾。协议、主机、路径与 hash 均来自 A。复制结果只有最终 URL。</p></div>';
+    }
     function renderRemovedParams(raw, warning, meta) {
       if (!meta || !meta.qsremove) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.qsremove, keys = m.keys || [];
@@ -5890,6 +5913,7 @@
           : ws.layout === "resolved-url" ? renderResolvedUrl(raw, warning, meta)
           : ws.layout === "sorted-query" ? renderSortedQuery(raw, warning, meta)
           : ws.layout === "removed-params" ? renderRemovedParams(raw, warning, meta)
+          : ws.layout === "query-set-merge" ? renderMergedQuery(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5963,7 +5987,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
