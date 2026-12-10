@@ -37468,6 +37468,26 @@
     {"label": "空文本", "values": {"a": ""}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "trim-lines-result", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "textfmt::rmblank": {
+   "toolset": "textfmt",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "待处理多行文本", "default": "alpha\n  \nbeta\n\t\n gamma ", "placeholder": "删除空行和纯空白行；非空行首尾空白不做 trim"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "a\n\nb",
+   "submitLabel": "删除空白行",
+   "hint": "空行、空格/Tab、NBSP、全角空格行都会删除；非空行原样保留。剩余行以 LF 连接，末尾换行形成的空行也会删除。",
+   "empty": "输入文本后处理；全空正文会得到空结果",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "普通空行", "values": {"a": "alpha\n\nbeta"}},
+    {"label": "空白行混合", "values": {"a": "a\n   \nb\n\t\nc"}},
+    {"label": "全空正文", "values": {"a": " \n\t\n　"}},
+    {"label": "末尾换行", "values": {"a": "a\n"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "remove-blank-lines", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

@@ -4291,8 +4291,12 @@ function tfTrimLines(s){
   return x
 }
 function tfRmBlank(s){
-  const rows=String(s).split(/\r?\n/);const out=rows.filter(r=>r.trim()!=='');
-  return out.join('\n')+'\n\n删除空行 '+(rows.length-out.length)+' 行，剩余 '+out.length+' 行';
+  const rows=String(s==null?'':s).split(/\r?\n/);
+  const out=rows.filter(r=>r.trim()!=='');
+  const text=out.join('\n');
+  const x=new String(text);
+  x.__xnRmBlank={original:rows.length,deleted:rows.length-out.length,remaining:out.length};
+  return x
 }
 function tfBlankToOne(s){
   let n=0;

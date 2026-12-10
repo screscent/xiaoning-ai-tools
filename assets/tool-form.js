@@ -4130,6 +4130,17 @@
           '<span><small>空行</small><b data-empty="' + m.emptyLines + '">' + m.emptyLines + '</b></span></div>' +
         '<p class="trim-note">仅去掉每行开头/结尾的空白（含 Tab、NBSP 与全角空格），行内空格不变；不删除空行、不排序、不去重。CRLF 归一为 LF，末尾换行形成的空行也保留；复制只含清理后文本。</p></div>';
     }
+    function renderRemoveBlankLines(raw, warning, meta) {
+      var m = meta && meta.rmblank ? meta.rmblank : { original: 0, deleted: 0, remaining: 0 };
+      var aria = "删除空白行结果，原始 " + m.original + " 行，删除 " + m.deleted + " 行，剩余 " + m.remaining + " 行";
+      return '<div class="ws-rmblank" role="group" aria-label="' + esc(aria) + '">' +
+        (raw ? '<div class="rmblank-card"><small>REMAINING LINES · 非空行内容原样保留</small><pre class="rmblank-text"><code>' + esc(raw) + '</code></pre></div>' :
+          '<p class="rmblank-empty" role="status"><strong>没有剩余行</strong><span>所有行都是空行或纯空白行；可复制空内容。</span></p>') +
+        '<div class="rmblank-stats"><span><small>原始行数</small><b data-original="' + m.original + '">' + m.original + '</b></span>' +
+          '<span><small>删除空白行</small><b data-deleted="' + m.deleted + '">' + m.deleted + '</b></span>' +
+          '<span><small>剩余行数</small><b data-remaining="' + m.remaining + '">' + m.remaining + '</b></span></div>' +
+        '<p class="rmblank-note">空行、空格/Tab 行、NBSP 与全角空格行都会删除；非空行的首尾空白不做 trim。剩余行以 LF 连接，末尾换行形成的空行也会被删除，因此结果不保留末尾换行。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5248,6 +5259,7 @@
           : ws.layout === "roundtrip-seal" ? renderRoundtripSeal(raw, warning, meta)
           : ws.layout === "charset-profile" ? renderCharsetProfile(raw, warning, meta)
           : ws.layout === "trim-lines-result" ? renderTrimLinesResult(raw, warning, meta)
+          : ws.layout === "remove-blank-lines" ? renderRemoveBlankLines(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5321,7 +5333,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
