@@ -4214,6 +4214,28 @@
         '<details class="unq-raw"><summary>查看完整还原文本</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
         '<p class="unq-note">仅处理整行以 <code>"</code> 开头并以 <code>"</code> 结尾的行：去掉外层引号，并把内部 <code>""</code> 还原为 <code>"</code>。行首/行尾空格或额外字符会使该行原样保留；不 trim、不合并跨行 CSV 字段。空字段 <code>""</code> 会还原为空文本，复制只含最终文本。</p></div>';
     }
+    function renderLineNumbers(raw, warning, meta) {
+      var m = meta && meta.linenum ? meta.linenum : { lines: 0, width: 1, last: 0, emptyLines: 0, emptyFlags: [] };
+      var rows = raw.split("\n");
+      var flags = Array.isArray(m.emptyFlags) ? m.emptyFlags : [];
+      var limit = 50;
+      var visible = rows.slice(0, limit);
+      var list = visible.map(function (line, i) {
+        var isEmpty = flags[i] === 1;
+        return '<div class="ln-row' + (isEmpty ? ' is-empty' : '') + '" data-row="' + (i + 1) + '" aria-label="第 ' + (i + 1) + ' 行' + (isEmpty ? '，空行' : '') + '">' +
+          '<code>' + esc(line) + '</code>' + (isEmpty ? '<small class="ln-empty-tag">空行</small>' : '') + '</div>';
+      }).join("");
+      var aria = "行号结果，共 " + m.lines + " 行，序号宽度 " + m.width + " 位，末行编号 " + m.last + "，空行 " + m.emptyLines + " 行" + (rows.length > limit ? "，仅显示前 50 行，完整结果可展开或复制" : "");
+      return '<div class="ws-ln" role="group" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' +
+        '<div class="ln-head"><small>NUMBERED LINES · 行号属于复制内容</small><span data-visible="' + visible.length + '">可见 ' + visible.length + ' / ' + rows.length + ' 行 ｜ 空行 ' + m.emptyLines + '</span></div>' +
+        '<div class="ln-list" data-rows="' + rows.length + '">' + list + '</div>' +
+        (rows.length > limit ? '<p class="ln-more">仅渲染前 ' + limit + ' 行；完整 ' + rows.length + ' 行仍在下方文本与复制结果中，不会截断。</p>' : '') +
+        '<div class="ln-stats"><span><small>总行数</small><b data-lines="' + m.lines + '">' + m.lines + '</b></span>' +
+          '<span><small>序号宽度</small><b data-width="' + m.width + '">' + m.width + ' 位</b></span>' +
+          '<span><small>末行编号</small><b data-last="' + m.last + '">' + m.last + '</b></span></div>' +
+        '<details class="ln-raw"><summary>查看完整编号文本</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
+        '<p class="ln-note">每个物理行都编号，包括空行和末尾换行产生的最后一个空行；序号按总行数右对齐，后接 <code>. </code>。不 trim、不展开 Tab，原文行首/行尾空格保留；输出不额外添加末尾换行。复制内容包含行号，不含统计与报告。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5337,6 +5359,7 @@
           : ws.layout === "squeeze-spaces" ? renderSqueezeSpaces(raw, warning, meta)
           : ws.layout === "quote-rows" ? renderQuoteRows(raw, warning, meta)
           : ws.layout === "unquote-rows" ? renderUnquoteRows(raw, warning, meta)
+          : ws.layout === "line-numbers" ? renderLineNumbers(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5410,7 +5433,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

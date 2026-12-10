@@ -4336,8 +4336,12 @@ function tfUnquote(s){
   return x
 }
 function tfLineNum(s){
-  const rows=String(s).split(/\r?\n/);const w=String(rows.length).length;
-  return rows.map((r,i)=>String(i+1).padStart(w,' ')+'. '+r).join('\n')+'\n\n已加行号 '+rows.length+' 行';
+  const rows=String(s==null?'':s).split(/\r?\n/);const w=String(rows.length).length;
+  const emptyFlags=[];
+  const out=rows.map((r,i)=>{if(r==='')emptyFlags.push(1);else emptyFlags.push(0);return String(i+1).padStart(w,' ')+'. '+r}).join('\n');
+  const x=new String(out);
+  x.__xnLineNum={lines:rows.length,width:w,last:rows.length,emptyLines:emptyFlags.filter(Boolean).length,emptyFlags};
+  return x
 }
 function tfSubst(s){
   const lines=String(s).split(/\r?\n/);

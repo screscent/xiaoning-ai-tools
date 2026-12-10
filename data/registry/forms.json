@@ -37568,6 +37568,26 @@
     {"label": "空文本", "values": {"a": ""}}
    ],
    "workspace": {"model": "W-03", "relation": "R2", "layout": "unquote-rows", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "textfmt::linenum": {
+   "toolset": "textfmt",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "待编号的多行文本", "default": "alpha\nbeta\ngamma", "placeholder": "每行添加右对齐序号；空行、行首行尾空格与 Tab 都保留"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "a\nb",
+   "submitLabel": "添加行号",
+   "hint": "每个物理行（包括空行和末尾换行产生的空行）都编号；序号宽度按总行数右对齐，行号与 \". \" 会进入复制结果。",
+   "empty": "输入文本后编号；空文本也会得到 1 行 \"1. \"",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "普通多行", "values": {"a": "alpha\nbeta\ngamma"}},
+    {"label": "空行与缩进", "values": {"a": "  alpha  \n\tbeta\n\ngamma"}},
+    {"label": "末尾换行", "values": {"a": "a\nb\n"}},
+    {"label": "空文本", "values": {"a": ""}}
+   ],
+   "workspace": {"model": "W-12", "relation": "R2", "layout": "line-numbers", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
