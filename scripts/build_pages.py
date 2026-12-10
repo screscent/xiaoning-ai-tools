@@ -386,7 +386,8 @@ def build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html, schema_
 def build_tool_page(tool, toolset, cat, rel):
     related = [t for t in load("tools.json") if t["toolset"] == toolset["id"] and t["id"] != tool["id"]][:4]
     rel_html = "".join(f'<a class="chip" href="{rel}tools/{toolset["id"]}/{t["id"]}.html">{esc(t["name"])}</a>' for t in related if t["status"] == "migrated")
-    crumb = f'\n<div class="crumb"><a href="{rel}index.html">首页</a> / <a href="{rel}c/{cat["id"]}/index.html">{esc(cat["name"])}</a> / <a href="{rel}tools/{toolset["id"]}/index.html">{esc(toolset["name"])}</a> / {esc(tool["name"])}</div>\n'
+    ts_crumb_name = toolset.get("crumb_name") or toolset["name"]
+    crumb = f'\n<div class="crumb"><a href="{rel}index.html">首页</a> / <a href="{rel}c/{cat["id"]}/index.html">{esc(cat["name"])}</a> / <a href="{rel}tools/{toolset["id"]}/index.html">{esc(ts_crumb_name)}</a> / {esc(tool["name"])}</div>\n'
     head = f"<h1>{esc(tool['name'])}</h1><p class=\"lead\">{esc(tool['desc'])}</p>\n<p class=\"author-line\">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>\n"
     ns_key = toolset["id"] + "::" + tool["id"]
     schema_key = ns_key if ns_key in FORM_SCHEMAS else tool["id"]
@@ -441,7 +442,7 @@ def build_toolset_page(ts, tools, cat, rel):
         badge = "新页" if t["status"] == "migrated" else "旧版"
         cards.append(f'<a class="card" href="{href}"><span class="badge {t["status"]}">{badge}</span><h3>{esc(t["name"])}</h3><p>{esc(t["desc"])}</p><span class="more">打开 →</span></a>')
     body = f"""
-<div class="crumb"><a href="{rel}index.html">首页</a> / <a href="{rel}c/{cat['id']}/index.html">{esc(cat['name'])}</a> / {esc(ts['name'])}</div>
+<div class="crumb"><a href="{rel}index.html">首页</a> / <a href="{rel}c/{cat['id']}/index.html">{esc(cat['name'])}</a> / {esc(ts.get('crumb_name') or ts['name'])}</div>
 <h1>{esc(ts['name'])}</h1><p class="lead">{esc(cat['desc'])} · 共 {len(tools)} 个工具</p>
 <div class="search"><input id="q" placeholder="在本工具集内搜索…"><span id="cnt" class="muted">{len(tools)} 个</span></div>
 <section class="grid" id="grid">{''.join(cards)}</section>
