@@ -37145,6 +37145,26 @@
     {"label": "空字符串", "values": {"a": ""}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "base58-decoded-text", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::rot13": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "原文", "default": "Hello, World!", "placeholder": "仅 ASCII 英文字母会被替换；中文、数字、标点与空白保留"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "Hello, World!",
+   "submitLabel": "转换一次",
+   "hint": "仅替换 A–Z / a–z，其他字符原样保留；连续转换两次还原。ROT13 是字母混淆，不是加密。",
+   "empty": "输入文本后转换；空字符串是合法输入，结果也为空",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "Hello World", "values": {"a": "Hello, World!"}},
+    {"label": "全字母句", "values": {"a": "The quick brown fox jumps over the lazy dog"}},
+    {"label": "中英混合", "values": {"a": "中文 café 👋 0123"}},
+    {"label": "空字符串", "values": {"a": ""}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "rot13-text", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
