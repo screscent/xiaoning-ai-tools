@@ -36091,6 +36091,66 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "factorial": {
+   "toolset": "math",
+   "fields": [
+    {
+     "id": "n",
+     "type": "number",
+     "label": "n（0–170）",
+     "default": "10",
+     "min": 0,
+     "max": 170,
+     "step": 1,
+     "required": true,
+     "placeholder": "0–170 的整数"
+    }
+   ],
+   "compose": "{n}",
+   "composeMode": "raw",
+   "example": "10",
+   "submitLabel": "计算",
+   "hint": "输入 0–170 的整数得到阶乘；样本 10! = 3628800，170! 以科学计数法显示。",
+   "empty": "输入 0–170 的整数后点击「计算」",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "! =",
+    "errorMatch": "^\\(0~170"
+   },
+   "presets": [
+    {
+     "label": "0",
+     "values": {
+      "n": "0"
+     }
+    },
+    {
+     "label": "5",
+     "values": {
+      "n": "5"
+     }
+    },
+    {
+     "label": "10",
+     "values": {
+      "n": "10"
+     }
+    },
+    {
+     "label": "20",
+     "values": {
+      "n": "20"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "fact-seal",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

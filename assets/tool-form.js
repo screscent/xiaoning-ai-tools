@@ -3335,6 +3335,18 @@
         '<div class="ws-pv-facts"><span><small>输入</small><b>' + esc(n) + '</b></span><span><small>结论</small><b>' + esc(isPrime ? "质数" : (factor ? "合数" : "偶数/合数")) + '</b></span></div>' +
         '</div>';
     }
+    function renderFactSeal(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/^(\d+)!\s*=\s*([\d.eE+-]+)$/);
+      var n = m ? m[1] : "—", v = m ? m[2] : "—";
+      var plain = /^\d+$/.test(v);
+      var digits = plain ? String(v.length) : "—";
+      var notation = plain ? "整数" : (/e/i.test(v) ? "科学计数法" : "—");
+      return '<div class="ws-fact" role="group" aria-label="' + esc(text) + (plain ? "，位数 " + esc(digits) : "") + '">' +
+        '<div class="ws-fact-hero"><small>阶乘</small><b>' + esc(v) + '</b><span>' + esc(n + "!") + '</span></div>' +
+        '<div class="ws-fact-facts"><span><small>位数</small><b>' + esc(digits) + '</b></span><span><small>记法</small><b>' + esc(notation) + '</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3863,6 +3875,7 @@
           : ws.layout === "quad-roots" ? renderQuadRoots(raw)
           : ws.layout === "lcm-badge" ? renderLcmBadge(raw)
           : ws.layout === "prime-verdict" ? renderPrimeVerdict(raw)
+          : ws.layout === "fact-seal" ? renderFactSeal(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
