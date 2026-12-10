@@ -2367,3 +2367,14 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-set-card>div>.empty{font-weight:400;color:var(--ink-400);background:transparent;border-style:dashed}
 .ws-sets-note{margin:0;font-size:12px;line-height:1.5;color:var(--ink-400)}
 @media (max-width:760px){.tool-workspace[data-form="diff::sets"] #toolFormFields{grid-template-columns:1fr}.tool-workspace[data-form="diff::sets"] #toolFormFields .form-field.is-wide{grid-column:1 / -1}.ws-sets-counts{grid-template-columns:1fr 1fr}.ws-sets-grid{grid-template-columns:1fr}}
+.tool-workspace[data-form="diff::side"] #toolFormFields{grid-template-columns:1fr 1fr}
+.tool-workspace[data-form="diff::side"] #toolFormFields .form-field.is-wide{grid-column:auto}
+.ws-side{display:grid;gap:10px;min-width:0}.ws-side-scroll{max-height:520px;overflow:auto;border:1px solid var(--line-200);border-radius:10px;background:var(--card)}
+.ws-side table{width:100%;min-width:560px;border-collapse:collapse;table-layout:fixed;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace}.ws-side caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ws-side th{position:sticky;top:0;z-index:1;background:var(--bg-050);color:var(--ink-500);font:600 12px/1.4 system-ui,-apple-system,sans-serif;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-200)}
+.ws-side th:nth-child(1){width:52px}.ws-side th:nth-child(2){width:48px}.ws-side th:nth-child(3),.ws-side th:nth-child(4){width:calc((100% - 100px)/2)}
+.ws-side td{padding:7px 10px;border-bottom:1px solid var(--line-100);vertical-align:top;color:var(--ink-700)}.ws-side tr:last-child td{border-bottom:0}
+.ws-side td.num{text-align:right;color:var(--ink-400);user-select:none}.ws-side td.mark{text-align:center;font-weight:700;color:var(--ink-amber);user-select:none}.ws-side td code{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.ws-side tr.diff td{background:var(--amber-050)}.ws-side tr.diff td.mark{box-shadow:inset 3px 0 0 var(--ink-amber)}.ws-side td.is-empty code{color:var(--ink-400)}
+.ws-side-foot{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;line-height:1.5;color:var(--ink-500)}.ws-side-foot b{color:var(--ink-900)}.ws-side-foot strong{color:var(--ink-amber);font-weight:600}
+@media (max-width:760px){.tool-workspace[data-form="diff::side"] #toolFormFields{grid-template-columns:1fr}.tool-workspace[data-form="diff::side"] #toolFormFields .form-field.is-wide{grid-column:1 / -1}}

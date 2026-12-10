@@ -3361,6 +3361,41 @@
         '<div class="ws-pv-facts"><span><small>输入</small><b>' + esc(n) + '</b></span><span><small>结论</small><b>' + esc(isPrime ? "质数" : (factor ? "合数" : "偶数/合数")) + '</b></span></div>' +
         '</div>';
     }
+    function renderSideRows(raw) {
+      var text = String(raw).replace(/\s+$/, "");
+      var lines = text.split("\n");
+      var summary = text.match(/共\s*(\d+)\s*行（\*\s*标为不同行，按行号对齐）\s*$/);
+      if (!summary || lines.length < 3) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var total = Number(summary[1]);
+      var rows = [];
+      for (var i = 1; i < lines.length; i++) {
+        var line = lines[i];
+        if (/^共\s*\d+\s*行/.test(line) || line === "") continue;
+        var prefix = line.match(/^\s*(\d+)([* ])([\s\S]*)$/);
+        if (!prefix) continue;
+        var rest = prefix[3];
+        var sep = rest.indexOf(" │ ", 20);
+        if (sep < 0) continue;
+        var left = rest.slice(0, sep).replace(/\s+$/, "");
+        var right = rest.slice(sep + 3);
+        var diff = prefix[2] === "*";
+        rows.push({ n: prefix[1], diff: diff, a: left, b: right });
+      }
+      if (!rows.length && total !== 0) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var rowHtml = rows.map(function (r) {
+        var aLabel = r.a === "" ? "空" : r.a;
+        var bLabel = r.b === "" ? "空" : r.b;
+        var aria = "第 " + r.n + " 行，" + (r.diff ? "不同" : "相同") + "；原文 " + aLabel + "；新文 " + bLabel;
+        var ariaAttr = esc(aria).replace(/"/g, "&quot;");
+        return '<tr class="' + (r.diff ? "diff" : "same") + '" aria-label="' + ariaAttr + '"><td class="num">' + esc(r.n) + '</td><td class="mark" aria-hidden="true">' + (r.diff ? "*" : "") + '</td><td class="left' + (r.a === "" ? " is-empty" : "") + '"' + (r.a === "" ? ' data-empty="true"' : "") + '><code>' + (r.a === "" ? "—" : esc(r.a)) + '</code></td><td class="right' + (r.b === "" ? " is-empty" : "") + '"' + (r.b === "" ? ' data-empty="true"' : "") + '><code>' + (r.b === "" ? "—" : esc(r.b)) + '</code></td></tr>';
+      }).join("");
+      var truncated = total > rows.length;
+      var aria = "按行号并排比较，共 " + total + " 行，当前显示 " + rows.length + " 行；星号表示不同行";
+      var ariaAttr = esc(aria).replace(/"/g, "&quot;");
+      return '<div class="ws-side" role="group" aria-label="' + ariaAttr + '">' +
+        '<div class="ws-side-scroll"><table><caption>按行号对齐的原文与新文</caption><thead><tr><th scope="col">#</th><th scope="col">状态</th><th scope="col">原文</th><th scope="col">新文</th></tr></thead><tbody>' + rowHtml + '</tbody></table></div>' +
+        '<div class="ws-side-foot"><span>共 <b>' + total + '</b> 行</span><span>* 为不同行</span><span>按行号对齐，不是 LCS 行对齐</span>' + (truncated ? '<strong>仅显示前 ' + rows.length + ' 行；完整内容可复制</strong>' : '') + '</div></div>';
+    }
     function renderSetLedger(raw) {
       var text = String(raw).trim();
       var lines = text.split("\n");
@@ -4099,6 +4134,7 @@
           : ws.layout === "norm-verdict" ? renderNormVerdict(raw)
           : ws.layout === "word-tokens" ? renderWordTokens(raw)
           : ws.layout === "set-ledger" ? renderSetLedger(raw)
+          : ws.layout === "side-rows" ? renderSideRows(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -4345,8 +4381,9 @@
       if (msg) msg.textContent = "已重置";
     });
     if (copy) copy.addEventListener("click", function () {
-      var text = (card.dataset.raw || "").trim();
-      if (!text) { if (msg) msg.textContent = "还没有结果"; return; }
+      var rawText = card.dataset.raw || "";
+      var text = ws.copyRaw ? rawText : rawText.trim();
+      if (!text.trim()) { if (msg) msg.textContent = "还没有结果"; return; }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () { if (msg) msg.textContent = "已复制"; })
           .catch(function () { if (msg) msg.textContent = "复制失败"; });

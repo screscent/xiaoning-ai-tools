@@ -36483,6 +36483,27 @@
     {"label": "双空列表", "values": {"a": "", "b": ""}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "set-ledger", "result": "rv05", "live": false}
+  },
+  "diff::side": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 9, "label": "原文", "default": "a\nb", "placeholder": "粘贴原始文本"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 9, "label": "新文", "default": "a\nc", "placeholder": "粘贴新文本"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原文 + 单独一行 === + 新文",
+   "submitLabel": "并排比较",
+   "hint": "按相同行号左右对照，* 标出不同行；不是 LCS 行对齐，缺失行显示为空。无需手输 ===。",
+   "empty": "填写原文和新文后生成行号对照表",
+   "result": {"view": "rv05", "primaryMatch": "按行号对齐", "errorMatch": "两段文本用单独一行"},
+   "presets": [
+    {"label": "第2行不同", "values": {"a": "a\nb", "b": "a\nc"}},
+    {"label": "完全一致", "values": {"a": "a", "b": "a"}},
+    {"label": "右侧缺行", "values": {"a": "a\nb", "b": "a"}},
+    {"label": "右侧多行", "values": {"a": "a", "b": "a\nb"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "side-rows", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
