@@ -1066,21 +1066,22 @@ function uFind(s){
   const x=new String(text);x.__xnFind={found:m.length,unique:uniq.length,shown:shown.length,truncated,links:shown};return x
 }
 function uCompare(s){
-  const p=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(p.length<2)return '两行各写一个 URL';
+  const p=String(s==null?'':s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(p.length<2||!p[0]||!p[1]){const e=new String('请填写 URL A 与 URL B');e.__xnError='1';return e}
   let a,b;
-  try{a=new URL(p[0]);b=new URL(p[1])}catch(e){return 'URL 无效：'+e.message}
-  const rows=[
-    ['协议',a.protocol,b.protocol],
-    ['主机',a.hostname,b.hostname],
-    ['端口',a.port||'(默认)',b.port||'(默认)'],
-    ['路径',a.pathname,b.pathname],
-    ['查询',a.search||'(无)',b.search||'(无)'],
-    ['锚点',a.hash||'(无)',b.hash||'(无)']
+  try{a=new URL(p[0]);b=new URL(p[1])}catch(e){const x=new String('URL 无效：'+e.message+'；请检查 A/B 是否为绝对 URL');x.__xnError='1';return x}
+  const defs=[
+    ['protocol','协议',a.protocol,b.protocol],
+    ['hostname','主机',a.hostname,b.hostname],
+    ['port','端口',a.port||'(默认)',b.port||'(默认)'],
+    ['pathname','路径',a.pathname,b.pathname],
+    ['search','查询',a.search||'(无)',b.search||'(无)'],
+    ['hash','锚点',a.hash||'(无)',b.hash||'(无)']
   ];
-  const diff=rows.filter(r=>r[1]!==r[2]);
-  if(!diff.length)return '两个 URL 各组成部分完全一致';
-  return '差异 '+diff.length+' 项：\n'+diff.map(([k,x,y])=>k+': '+x+' → '+y).join('\n');
+  const rows=defs.map(([key,label,av,bv])=>({key,label,a:av,b:bv,diff:av!==bv}));
+  const diff=rows.filter(r=>r.diff),identical=!diff.length;
+  const text=identical?'两个 URL 各组成部分完全一致':'差异 '+diff.length+' 项：\n'+diff.map(r=>r.label+': '+r.a+' → '+r.b).join('\n');
+  const x=new String(text);x.__xnCompare={rows,diffCount:diff.length,identical};return x
 }
 function uBase(s){
   const t=String(s).trim();

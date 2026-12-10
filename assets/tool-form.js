@@ -4442,6 +4442,17 @@
         '<div class="ini-limits" role="note"><strong>解析边界</strong><span>INI 值不做数字/布尔推断，行内 # 与后续 = 保留；重复节合并、重复键后者覆盖。JSON 深层对象会变成 [object Object]，数组按字符串拼接；不是完整配置标准实现。</span></div>' +
         '<p class="ini-note">仅整行 <code>;</code>/<code>#</code> 注释会跳过；顶层键在没有 section 时直接进入 JSON 根对象。错误会指出 JSON 语法原因或无法解析的 INI 段。</p></div>';
     }
+    function renderUrlCompare(raw, warning, meta) {
+      if (!meta || !meta.compare) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.compare, rows = m.rows || [];
+      return '<div class="ws-ucmp" role="group" aria-label="两个 URL 对比，差异 ' + m.diffCount + ' 项">' +
+        '<div class="ucmp-summary ' + (m.identical ? 'is-same' : 'is-diff') + '" data-diff-count="' + m.diffCount + '"><strong>' + (m.identical ? '六个字段完全一致' : '发现 ' + m.diffCount + ' 项差异') + '</strong><span>' + (m.identical ? '规范化后的协议、主机、端口、路径、查询与锚点均相同。' : '下表保留全部六项；黄色“不同”行为差异，复制报告只含变更项。') + '</span></div>' +
+        '<div class="ucmp-table-wrap"><table><caption class="sr-only">URL A 与 URL B 的六字段对照</caption><thead><tr><th scope="col">字段</th><th scope="col">URL A</th><th scope="col">URL B</th><th scope="col">状态</th></tr></thead><tbody>' +
+          rows.map(function (r) {
+            return '<tr class="' + (r.diff ? 'is-diff' : 'is-same') + '" data-field="' + esc(r.key) + '" data-diff="' + (r.diff ? '1' : '0') + '"><th scope="row">' + esc(r.label) + '</th><td data-label="A">' + esc(r.a) + '</td><td data-label="B">' + esc(r.b) + '</td><td><span class="ucmp-state">' + (r.diff ? '不同' : '相同') + '</span></td></tr>';
+          }).join("") + '</tbody></table></div>' +
+        '<p class="ucmp-note">默认端口可能被 URL 规范化；查询串按原始顺序与编码比较，不做参数级或语义比较。账号密码与 origin 不在六字段内；不会访问两个地址。</p></div>';
+    }
     function renderFoundLinks(raw, warning, meta) {
       if (!meta || !meta.find) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.find, links = m.links || [];
@@ -5820,6 +5831,7 @@
           : ws.layout === "md-links" ? renderMdLinks(raw, warning, meta)
           : ws.layout === "segment-list" ? renderSegments(raw, warning, meta)
           : ws.layout === "found-links" ? renderFoundLinks(raw, warning, meta)
+          : ws.layout === "url-compare" ? renderUrlCompare(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5893,7 +5905,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

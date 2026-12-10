@@ -38140,6 +38140,26 @@
     {"label": "无链接", "values": {"a": "裸域名 a.com 与 ftp://x；没有 http 链接"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "found-links", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::compare": {
+   "toolset": "url",
+   "fields": [
+    {"id": "a", "type": "text", "label": "URL A", "default": "https://a.com/x?a=1#h", "placeholder": "https://a.com/x?a=1#h"},
+    {"id": "b", "type": "text", "label": "URL B", "default": "http://b.com/y?a=2&b=3#k", "placeholder": "https://b.com/y?a=2#k"}
+   ],
+   "compose": "{a}\n{b}",
+   "example": "https://a.com/x\nhttps://b.com/x",
+   "submitLabel": "开始对比",
+   "hint": "比较协议、主机、端口、路径、查询串和锚点；默认端口规范化后相同，查询按原始顺序与编码比较。不比较账号密码、origin 或参数级语义。",
+   "empty": "填写两个绝对 URL 后开始对比",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "完全相同", "values": {"a": "https://a.com/x?a=1#h", "b": "https://a.com/x?a=1#h"}},
+    {"label": "五项差异", "values": {"a": "https://a.com/x?a=1#h", "b": "http://b.com/y?a=2&b=3#k"}},
+    {"label": "默认端口", "values": {"a": "https://a.com/x", "b": "https://a.com:443/x"}},
+    {"label": "无效 URL", "values": {"a": "foo", "b": "https://a.com"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "url-compare", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
