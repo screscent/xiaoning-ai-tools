@@ -36737,6 +36737,27 @@
     {"label": "无共同词", "values": {"a": "abc", "b": "xyz"}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "cosine-vector", "result": "rv05", "live": false}
+  },
+  "diff::hamming": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 9, "label": "原文（Unicode 码点）", "default": "abcde", "placeholder": "需与新文等长"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 9, "label": "新文（Unicode 码点）", "default": "aXcYe", "placeholder": "只比较相同位置的字符"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原文 + 单独一行 === + 新文",
+   "submitLabel": "计算距离",
+   "hint": "按 Unicode 码点逐位置比较，两段必须等长；距离只统计替换，不做增删。差异位置从 1 开始，最多列前 20 个。",
+   "empty": "填写两段等长文本后计算汉明距离；空字符串之间也可比较",
+   "result": {"view": "rv05", "primaryMatch": "^汉明距离", "errorMatch": "^长度不同"},
+   "presets": [
+    {"label": "两处不同", "values": {"a": "abcde", "b": "aXcYe"}},
+    {"label": "完全一致", "values": {"a": "abc", "b": "abc"}},
+    {"label": "长度不同", "values": {"a": "abc", "b": "ab"}},
+    {"label": "emoji 码点", "values": {"a": "😀a", "b": "😃b"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "hamming-positions", "result": "rv05", "live": false}
   }
  }
 }

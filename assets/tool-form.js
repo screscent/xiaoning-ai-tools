@@ -3420,6 +3420,26 @@
         '<p class="ws-lev-note">' + esc(rawNote) + '；长度按 trim 后的 Unicode 码点计数，每段最多 400 码点。</p>' +
         '</div>';
     }
+    function renderHamming(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/^汉明距离\s*(\d+)\n长度\s*(\d+)\n差异位置\s*([\s\S]*)$/);
+      if (!m) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var distance = Number(m[1]), length = Number(m[2]), tail = m[3].trim();
+      var none = tail === "无", truncated = /…$/.test(tail);
+      var numsText = tail.replace(/\s*…\s*$/, "").trim();
+      var positions = none ? [] : (numsText ? numsText.split(/\s*,\s*/).map(Number) : []);
+      if (!none && positions.some(function (n) { return !Number.isInteger(n) || n < 1; })) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var aria = "汉明距离 " + distance + "，长度 " + length + " 个码点；" + (none ? "无差异位置" : "差异位置 " + positions.join("、") + (truncated ? "；仅显示前20个，后续未列出" : ""));
+      return '<div class="ws-ham" role="group" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' +
+        '<div class="ws-ham-hero"><div><small>汉明距离</small><b data-distance="' + distance + '">' + distance + '<span> 处</span></b></div><i data-length="' + length + '">长度 ' + length + ' 码点</i></div>' +
+        '<div class="ws-ham-positions"><h3>差异位置 <span>从 1 开始</span></h3>' +
+          (none ? '<p class="none">无 · 每个对应码点都相同</p>' : '<div>' + positions.map(function (n) {
+            return '<span class="pos" data-pos="' + n + '" aria-label="第 ' + n + ' 个字符不同">' + n + '</span>';
+          }).join("") + (truncated ? '<i class="ellipsis" aria-label="还有未列出的差异位置">…</i>' : '') + '</div>') +
+        '</div>' +
+        (truncated ? '<p class="more">仅列出前 20 个差异位置；后续位置未列出，距离 ' + distance + ' 是完整差异数。</p>' : '') +
+        '<p class="ws-ham-note">按 Unicode 码点比较；只统计相同位置的不同字符，不支持增删，因此长度不同会报错。</p></div>';
+    }
     function renderCosine(raw) {
       var text = String(raw).trim();
       var m = text.match(/^余弦相似度\s*([\d.]+)%\n词数\s*(\d+)\s*\/\s*(\d+)$/);
@@ -4462,6 +4482,7 @@
           : ws.layout === "lcs-sequence" ? renderLcsSequence(raw)
           : ws.layout === "jaccard-gauge" ? renderJaccard(raw)
           : ws.layout === "cosine-vector" ? renderCosine(raw)
+          : ws.layout === "hamming-positions" ? renderHamming(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
