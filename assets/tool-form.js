@@ -3574,14 +3574,25 @@
           '<ol class="url-params">' + rows.join("") + '</ol>') +
         '<p class="url-note">仅比较 http(s) 的 origin + pathname 与查询参数；参数键排序，同名值按出现顺序全部保留。hash、账号密码不参与比较；?a 与 ?a= 视为相同空值。</p></div>';
     }
-    function renderEnvDiff(raw) {
+    function renderEnvDiff(raw, headerMode) {
       var text = String(raw);
-      if (text.trim() === ".env 完全一致") {
-        return '<div class="ws-env"><p class="env-same" role="status"><strong>.env 完全一致</strong>' +
-          '<span>变量键与每个键的赋值顺序均一致；空行、整行注释和 export 写法不影响比较。</span></p></div>';
+      var cfg = headerMode ? {
+        sameRaw: "头完全一致", sameTitle: "头完全一致", sameDesc: "头名与每个字段的重复值顺序均一致；空行、头名大小写和值首尾空白不影响比较。",
+        headRe: /^HTTP 头 (\d+) \/ (\d+)$/, unit: "头字段", countLabel: "唯一头名 原 / 新",
+        ariaA: "原唯一头名 ", ariaB: "，新唯一头名 ", wrap: "ws-env ws-header",
+        note: "头名统一小写并按排序比较；重复头按出现顺序全部保留，不合并 Cookie。仅支持 Name: value 行，不支持状态行、注释或 HTTP/2 伪头；值内冒号保留。"
+      } : {
+        sameRaw: ".env 完全一致", sameTitle: ".env 完全一致", sameDesc: "变量键与每个键的赋值顺序均一致；空行、整行注释和 export 写法不影响比较。",
+        headRe: /^环境变量 (\d+) \/ (\d+)$/, unit: "变量", countLabel: "唯一键 原 / 新",
+        ariaA: "原变量键 ", ariaB: "，新变量键 ", wrap: "ws-env",
+        note: "按变量键排序，同键多次赋值按出现顺序全部比较，不模拟 shell 的“最后值生效”；值保留引号与 $VAR 原文，不做插值。行内 # 注释属于值；无等号或空变量名会报错。"
+      };
+      if (text.trim() === cfg.sameRaw) {
+        return '<div class="' + cfg.wrap + '"><p class="env-same" role="status"><strong>' + cfg.sameTitle + '</strong>' +
+          '<span>' + cfg.sameDesc + '</span></p></div>';
       }
       var lines = text.split("\n");
-      var km = lines[0].match(/^环境变量 (\d+) \/ (\d+)$/);
+      var km = lines[0].match(cfg.headRe);
       if (!km) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var aCount = Number(km[1]), bCount = Number(km[2]);
       var counts = { added: 0, removed: 0, changed: 0 };
@@ -3609,7 +3620,7 @@
           return '<span class="vals" data-side="' + side + '" data-count="' + vals.length + '">' +
             vals.map(function (v, vi) { return '<code class="eval" data-index="' + vi + '">' + esc(v) + '</code>'; }).join("") + '</span>';
         }
-        var aria = "变量 " + key + "，" + label + "；原值 " + (oldVals === null ? "不存在" : JSON.stringify(oldVals)) +
+        var aria = cfg.unit + " " + key + "，" + label + "；原值 " + (oldVals === null ? "不存在" : JSON.stringify(oldVals)) +
           "；新值 " + (newVals === null ? "不存在" : JSON.stringify(newVals));
         rows.push('<li class="env-row ' + kind + '" data-kind="' + kind + '" data-key="' + esc(key).replace(/"/g, "&quot;") + '" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' +
           '<span class="tag">' + label + '</span><code class="ekey">' + esc(key) + '</code>' +
@@ -3619,18 +3630,18 @@
       }
       var same = aCount - counts.removed - counts.changed;
       var total = rows.length;
-      var ariaAll = "原变量键 " + aCount + "，新变量键 " + bCount + "；变更 " + total +
+      var ariaAll = cfg.ariaA + aCount + cfg.ariaB + bCount + "；变更 " + total +
         "，修改 " + counts.changed + "，新增 " + counts.added + "，删除 " + counts.removed + "，相同 " + same;
       function stat(cls, label, value, attr) { return '<span class="' + cls + '"><small>' + label + '</small><b ' + attr + '>' + value + '</b></span>'; }
-      return '<div class="ws-env" role="group" aria-label="' + esc(ariaAll) + '">' +
+      return '<div class="' + cfg.wrap + '" role="group" aria-label="' + esc(ariaAll) + '">' +
         '<div class="env-stats">' +
-          '<span class="keys"><small>唯一键 原 / 新</small><b><i data-a="' + aCount + '">' + aCount + '</i><em>/</em><i data-b="' + bCount + '">' + bCount + '</i></b></span>' +
+          '<span class="keys"><small>' + cfg.countLabel + '</small><b><i data-a="' + aCount + '">' + aCount + '</i><em>/</em><i data-b="' + bCount + '">' + bCount + '</i></b></span>' +
           stat("changed", "修改 ~", counts.changed, 'data-changed="' + counts.changed + '"') +
           stat("added", "新增 +", counts.added, 'data-added="' + counts.added + '"') +
           stat("removed", "删除 −", counts.removed, 'data-removed="' + counts.removed + '"') +
           stat("same", "相同 =", same, 'data-same="' + same + '"') +
         '</div><ol class="env-rows">' + rows.join("") + '</ol>' +
-        '<p class="env-note">按变量键排序，同键多次赋值按出现顺序全部比较，不模拟 shell 的“最后值生效”；值保留引号与 $VAR 原文，不做插值。行内 # 注释属于值；无等号或空变量名会报错。</p></div>';
+        '<p class="env-note">' + cfg.note + '</p></div>';
     }
     function renderDamerau(raw) {
       var text = String(raw).trim();
@@ -4716,7 +4727,8 @@
           : ws.layout === "json-path-ledger" ? renderJsonDiff(raw)
           : ws.layout === "number-row-ledger" ? renderNumberRows(raw)
           : ws.layout === "url-param-ledger" ? renderUrlDiff(raw)
-          : ws.layout === "env-key-ledger" ? renderEnvDiff(raw)
+          : ws.layout === "env-key-ledger" ? renderEnvDiff(raw, false)
+          : ws.layout === "http-header-ledger" ? renderEnvDiff(raw, true)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

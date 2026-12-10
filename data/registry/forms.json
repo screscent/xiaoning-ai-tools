@@ -36863,6 +36863,27 @@
     {"label": "完全一致", "values": {"a": "# one\nA=\"x\"\nB=$HOME", "b": "# two\nA=\"x\"\nB=$HOME"}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "env-key-ledger", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "diff::diffheaders": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 12, "label": "原 HTTP 头", "default": "Content-Type: application/json\nX-Request-ID: 100\nX-Old: remove\nSet-Cookie: a=1; Path=/", "placeholder": "Name: value；每行一个，不含状态行"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 12, "label": "新 HTTP 头", "default": "content-type: application/json\nX-Request-ID: 200\nX-New: add\nSet-Cookie: a=1; Path=/", "placeholder": "Name: value；支持重复头，值内冒号保留"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原 HTTP 头 + 单独一行 === + 新 HTTP 头",
+   "submitLabel": "比较头部",
+   "hint": "只比较 Name: value 头行：空行忽略，头名转小写，值首尾空白归一；重复头按顺序全部保留，不支持状态行、注释或 HTTP/2 伪头。",
+   "empty": "粘贴两组 HTTP 头（每行 Name: value），或载入示例；不会发送任何请求",
+   "result": {"view": "rv05", "primaryMatch": "^(HTTP 头|头完全一致)", "errorMatch": "^(原头部|新头部|用一行 ===)"},
+   "presets": [
+    {"label": "默认示例", "values": {"a": "Content-Type: application/json\nX-Request-ID: 100\nX-Old: remove\nSet-Cookie: a=1; Path=/", "b": "content-type: application/json\nX-Request-ID: 200\nX-New: add\nSet-Cookie: a=1; Path=/"}},
+    {"label": "重复 Set-Cookie", "values": {"a": "Set-Cookie: a=1\nSet-Cookie: b=2", "b": "Set-Cookie: a=1"}},
+    {"label": "大小写与空白", "values": {"a": "Content-Type: application/json\nX-A:  x  ", "b": "content-type:application/json\nx-a: x"}},
+    {"label": "完全一致", "values": {"a": "Accept: text/html\nCache-Control: no-cache", "b": "accept: text/html\ncache-control: no-cache"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "http-header-ledger", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
