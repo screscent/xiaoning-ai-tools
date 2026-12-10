@@ -1016,17 +1016,20 @@ function uNorm(s){
 }
 // ===== URL 补充（域名清单 / Markdown 链接 / 路径分段）=====
 function uHostList(s){
-  const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!rows.length)return '每行一个 URL';
-  const m=new Map();let bad=0;
-  rows.forEach(u=>{
+  const input=String(s==null?'':s),physical=input.split(/\r?\n/);
+  const rows=physical.map(x=>x.trim()).filter(Boolean);
+  if(!rows.length){const e=new String('请每行输入一个包含协议的绝对 URL');e.__xnError='1';return e}
+  const m=new Map(),failedRows=[];let bad=0;
+  physical.forEach((raw,idx)=>{
+    const u=raw.trim();if(!u)return;
     try{const h=new URL(u).hostname;m.set(h,(m.get(h)||0)+1)}
-    catch(e){bad++}
+    catch(e){bad++;failedRows.push({line:idx+1,text:u})}
   });
-  if(!m.size)return '未解析出有效 URL（共 '+rows.length+' 行，失败 '+bad+'）';
+  if(!m.size){const text='未解析出有效 URL（共 '+rows.length+' 行，失败 '+bad+'）';const x=new String(text);x.__xnHosts={rows:[],failedRows,total:rows.length,failed:bad,emptyHosts:0};return x}
   const list=[...m.entries()].sort((a,b)=>b[1]-a[1]);
-  return '共 '+list.length+' 个域名 / '+rows.length+' 条 URL'+(bad?'（失败 '+bad+'）':'')+'\n'+
+  const text='共 '+list.length+' 个域名 / '+rows.length+' 条 URL'+(bad?'（失败 '+bad+'）':'')+'\n'+
     list.map(([h,c])=>h+' ×'+c).join('\n');
+  const x=new String(text);x.__xnHosts={rows:list.map(([host,count])=>({host,count})),failedRows,total:rows.length,failed:bad,emptyHosts:m.get('')||0};return x
 }
 function uToMd(s){
   const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);

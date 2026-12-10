@@ -38060,6 +38060,26 @@
     {"label": "非层级 scheme", "values": {"a": "mailto:test@example.com?b=2&a=1#h"}}
    ],
    "workspace": {"model": "W-01", "relation": "R1", "layout": "norm-url", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::hosts": {
+   "toolset": "url",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "每行一个绝对 URL", "default": "https://a.com/x\nhttps://b.com:8443/y\nhttps://a.com/z", "placeholder": "https://example.com/path；不自动补协议；端口不计入 hostname"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "https://a.com/x\nhttps://a.com/y",
+   "submitLabel": "提取并统计",
+   "hint": "按 hostname 聚合：去掉端口与 userinfo，IPv6 保留方括号；次数降序、同次数保持首次出现顺序。解析失败行列在下方；mailto 等无主机 scheme 会单独标记。",
+   "empty": "输入 URL 列表后提取域名",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "重复计数", "values": {"a": "https://a.com/x\nhttps://b.com/y\nhttps://a.com/z"}},
+    {"label": "失败与空主机", "values": {"a": "https://a.com/x\nfoo\nmailto:test@example.com\na.com"}},
+    {"label": "IPv6 与端口", "values": {"a": "https://[2001:db8::1]:8443/x\nhttps://b.com:443/y\nhttps://b.com/z"}},
+    {"label": "全部无效", "values": {"a": "foo\na.com/path"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "host-count", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

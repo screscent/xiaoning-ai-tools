@@ -4442,6 +4442,22 @@
         '<div class="ini-limits" role="note"><strong>解析边界</strong><span>INI 值不做数字/布尔推断，行内 # 与后续 = 保留；重复节合并、重复键后者覆盖。JSON 深层对象会变成 [object Object]，数组按字符串拼接；不是完整配置标准实现。</span></div>' +
         '<p class="ini-note">仅整行 <code>;</code>/<code>#</code> 注释会跳过；顶层键在没有 section 时直接进入 JSON 根对象。错误会指出 JSON 语法原因或无法解析的 INI 段。</p></div>';
     }
+    function renderHostCount(raw, warning, meta, errorText) {
+      var m = meta && meta.hosts;
+      if (!m) return '<pre class="result-code"><code>' + esc(errorText || raw) + '</code></pre>';
+      var rows = m.rows || [], failed = m.failedRows || [], shown = rows.slice(0, 50), max = Math.max.apply(null, rows.map(function (r) { return r.count; }).concat([1]));
+      var list = shown.map(function (r) {
+        var pct = Math.round(r.count / max * 100);
+        var host = r.host ? esc(r.host) : '<span class="host-empty">(无主机 scheme)</span>';
+        return '<li data-host="' + esc(r.host) + '"><code>' + host + '</code><span class="host-bar" role="img" aria-label="出现 ' + r.count + ' 次，相对最高频次 ' + pct + '%"><i style="width:' + pct + '%"></i></span><b>×' + r.count + '</b></li>';
+      }).join("");
+      return '<div class="ws-hosts" role="group" aria-label="URL ' + m.total + ' 条，主机键 ' + rows.length + ' 个，失败 ' + m.failed + ' 条">' +
+        '<div class="host-stats"><span><small>URL 行数</small><b data-total="' + m.total + '">' + m.total + '</b></span><span><small>主机键</small><b data-hosts="' + rows.length + '">' + rows.length + '</b></span><span><small>解析失败</small><b data-failed="' + m.failed + '">' + m.failed + '</b></span></div>' +
+        (rows.length ? '<section class="host-list"><h3>域名与次数</h3><ul>' + list + '</ul>' + (rows.length > 50 ? '<p class="host-more">仅显示前 50 个主机键，另有 ' + (rows.length - 50) + ' 个；复制报告包含完整统计。</p>' : '') + '</section>' : '') +
+        (failed.length ? '<section class="host-failed"><h3>无效行 <b>' + failed.length + '</b></h3><ol>' + failed.map(function (r) { return '<li data-failed-line="' + r.line + '"><b>第 ' + r.line + ' 行</b><code>' + esc(r.text) + '</code></li>'; }).join("") + '</ol></section>' : '<p class="host-ok" role="status">所有非空行均解析成功；次数按 hostname 聚合，不含端口。</p>') +
+        (m.emptyHosts ? '<p class="host-empty-note">其中 ' + m.emptyHosts + ' 条属于 mailto 等无主机 scheme；旧统计保留为空主机键，不代表有效域名。</p>' : '') +
+        '<p class="host-note">不自动补协议、不去重 URL、不合并子域名，也不进行 DNS 或可达性检查。条形长度仅表示本批相对频次，具体次数以右侧数字为准。</p></div>';
+    }
     function renderNormUrl(raw, warning, meta) {
       if (!meta || !meta.norm) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.norm, params = m.params || [], shown = params.slice(0, 50);
@@ -5765,6 +5781,7 @@
           : ws.layout === "bulk-url-codec" ? renderBulkCodec(raw, warning, meta)
           : ws.layout === "qs-json" ? renderQsJson(raw, warning, meta)
           : ws.layout === "norm-url" ? renderNormUrl(raw, warning, meta)
+          : ws.layout === "host-count" ? renderHostCount(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5838,7 +5855,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
