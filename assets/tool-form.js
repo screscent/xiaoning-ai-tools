@@ -3708,6 +3708,22 @@
           '<span><small>行数</small><b data-lines="' + lines + '">' + lines + '</b></span></div>' +
         '<p class="decoded-note">已忽略 ASCII 空白并兼容标准/URL-safe 字母表，自动补 =；非法字符或非法 UTF-8 会报错，不以替换字符掩盖损坏。</p></div>';
     }
+    function renderUrlEncode(raw) {
+      var encoded = String(raw);
+      if (!/^[\x00-\x7F]*$/.test(encoded)) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var sourceEl = $("ff_a") || $("in");
+      var source = sourceEl ? sourceEl.value : "";
+      var bytes = new TextEncoder().encode(source).length;
+      var ratio = bytes ? ((encoded.length / bytes) * 100).toFixed(2) + "%" : "—";
+      var aria = "UTF-8 字节 " + bytes + "，编码字符 " + encoded.length + "，体积比 " + (bytes ? ratio : "空输入不计算");
+      return '<div class="ws-urlenc" data-encoded="' + esc(encoded).replace(/"/g, "&quot;") + '" role="group" aria-label="' + esc(aria) + '">' +
+        (encoded ? '<div class="urlenc-hero"><small>ENCODED · UTF-8</small><code class="urlenc-value">' + esc(encoded) + '</code></div>' :
+          '<p class="urlenc-empty" role="status"><strong>空字符串的编码结果仍为空</strong><span>编码已完成；可使用“复制结果”复制空内容。</span></p>') +
+        '<div class="urlenc-stats"><span><small>原 UTF-8 字节</small><b data-bytes="' + bytes + '">' + bytes + '</b></span>' +
+          '<span><small>编码字符</small><b data-chars="' + encoded.length + '">' + encoded.length + '</b></span>' +
+          '<span><small>体积比</small><b data-ratio="' + ratio + '">' + ratio + '</b></span></div>' +
+        '<p class="urlenc-note">按 encodeURIComponent 编码整个文本为一个 URL 组件：空格 %20，= &amp; / ? 等也会编码；!\u0027()* 等保留字符以标准函数结果为准。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -4801,6 +4817,7 @@
           : ws.layout === "exact-line-ledger" ? renderExactLines(raw)
           : ws.layout === "base64-hero" ? renderBase64Hero(raw)
           : ws.layout === "base64-decoded-text" ? renderDecodedText(raw)
+          : ws.layout === "urlencode-hero" ? renderUrlEncode(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

@@ -36945,6 +36945,26 @@
     {"label": "空字符串", "values": {"a": ""}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "base64-decoded-text", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::urle": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "待编码文本（URL 组件）", "default": "q=你好 世界&tag=👋", "placeholder": "整段文本按一个 URL 组件编码，= & / ? 等也会编码"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "任意 UTF-8 文本",
+   "submitLabel": "生成编码",
+   "hint": "使用 encodeURIComponent：空格为 %20，中文/emoji 按 UTF-8 编码；整段作为一个组件，=、&、/、? 也会编码，不做表单 + 空格模式。",
+   "empty": "输入文本后生成百分号编码；空字符串是合法输入，结果仍为空",
+   "result": {"view": "rv05"},
+   "presets": [
+    {"label": "默认示例", "values": {"a": "q=你好 世界&tag=👋"}},
+    {"label": "空格与保留符", "values": {"a": "a b/c?d=e&f"}},
+    {"label": "中文世界", "values": {"a": "你好，世界"}},
+    {"label": "emoji", "values": {"a": "👋 a"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "urlencode-hero", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

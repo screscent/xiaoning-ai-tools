@@ -870,6 +870,7 @@ function hexPretty(s){
   return '文本转十六进制（'+hex.length+' 字节）\n'+rows.join('\n');
 }
 function urlE(s){return encodeURIComponent(s)}
+function urlEncodeTool(s){try{return encodeURIComponent(String(s==null?'':s))}catch(e){const x=new String('URL 编码失败：存在孤立的 UTF-16 代理项，请检查是否粘贴了被截断的 emoji');x.__xnError=1;return x}}
 function urlD(s){try{return decodeURIComponent(s)}catch(e){return 'URL 解码失败：'+e.message}}
 function hexE(s){return [...new TextEncoder().encode(s)].map(b=>b.toString(16).padStart(2,'0')).join(' ')}
 function ts2iso(s){const t=s.trim();const n=/^\d+$/.test(t)?Number(t):NaN;const d=isNaN(n)?new Date(t):new Date(t.length>=13?n:n*1000);if(isNaN(d))return '(无法解析)';return `ISO: ${d.toISOString()}\n本地: ${d.toLocaleString('zh-CN')}\n秒: ${Math.floor(d.getTime()/1000)}`}
@@ -6940,6 +6941,6 @@ function charsetTool(s){
   return 'ASCII '+ascii+' / 中文 '+cjk+' / Emoji '+emoji+' / 控制 '+ctrl+' / 其他非 ASCII '+other+
     '\n建议编码：'+(ascii===t.length?'ASCII':'UTF-8')+'\n总字符 '+[...t].length+' 个';
 }
-const GEN={ b64e:b64e,b64d:b64d,urle:urlE,urld:urlD,hex:hexE,auto:encAuto,size:b64DecodeSize,hexpretty:hexPretty, b32e:b32e,b32d:b32d,b58e:b58e,b58d:b58d,rot13:rot13,caesar3:caesar,uniE:uniE,uniD:uniD,bom:bomTool,newline:newlineTool,surrogate:surrogateTool,csvq:csvqTool,zerowidth:zerowidthTool,homoglyph:homoglyphTool,urlsafe:urlsafeTool,regexesc:regexescTool,roundtrip:roundtripTool,charset:charsetTool };
+const GEN={ b64e:b64e,b64d:b64d,urle:urlEncodeTool,urld:urlD,hex:hexE,auto:encAuto,size:b64DecodeSize,hexpretty:hexPretty, b32e:b32e,b32d:b32d,b58e:b58e,b58d:b58d,rot13:rot13,caesar3:caesar,uniE:uniE,uniD:uniD,bom:bomTool,newline:newlineTool,surrogate:surrogateTool,csvq:csvqTool,zerowidth:zerowidthTool,homoglyph:homoglyphTool,urlsafe:urlsafeTool,regexesc:regexescTool,roundtrip:roundtripTool,charset:charsetTool };
 
 window.TOOLSET_GEN=GEN;
