@@ -37185,6 +37185,26 @@
     {"label": "空字符串", "values": {"a": ""}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "caesar-shift-text", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::uniE": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "原文", "default": "A中👋", "placeholder": "每个码点都会转义，包括 ASCII；emoji 输出为 \\u{1f44b}"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "A中👋",
+   "submitLabel": "生成转义",
+   "hint": "每个 Unicode 码点都转义（ASCII 也转）；BMP 用 \\uXXXX，增补平面用 \\u{...}，小写 hex；不做 NFC 规范化，外层不加引号。",
+   "empty": "输入原文后生成转义；空字符串是合法输入，结果也为空",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "A中👋", "values": {"a": "A中👋"}},
+    {"label": "Hello", "values": {"a": "Hello, World!"}},
+    {"label": "换行与 Tab", "values": {"a": "A\nB\tC"}},
+    {"label": "空字符串", "values": {"a": ""}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "unicode-escape-stream", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

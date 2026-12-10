@@ -3903,6 +3903,21 @@
           '<span><small>行数</small><b data-lines="' + lines + '">' + lines + '</b></span></div>' +
         '<p class="caesar-note">固定 +3：X/Y/Z 回绕为 A/B/C（小写同理）；中文、é 等非 ASCII 字母、数字、标点、emoji 与空白不变。还原需反向位移 3（−3），连续 +3 不会解密；不是安全加密。</p></div>';
     }
+    function renderUnicodeEscape(raw) {
+      var text = String(raw);
+      var escapes = text ? text.match(/\\u(?:\{[0-9a-f]+\}|[0-9a-f]{4})/g) || [] : [];
+      var expected = 0;
+      var sourceEl = $("ff_a");
+      if (sourceEl) expected = [...sourceEl.value].length;
+      var aria = "Unicode 转义结果，源码点 " + expected + "，转义序列 " + escapes.length + "，输出字符 " + text.length;
+      return '<div class="ws-unie" role="group" aria-label="' + esc(aria) + '">' +
+        (text ? '<div class="unie-card"><small>UNICODE ESCAPE · BMP \\uXXXX / 增补平面 \\u{...}</small><pre class="unie-text"><code>' + esc(text) + '</code></pre></div>' :
+          '<p class="unie-empty" role="status"><strong>空字符串的转义结果仍为空</strong><span>没有码点需要转义；可复制空内容。</span></p>') +
+        '<div class="unie-stats"><span><small>Unicode 码点</small><b data-points="' + expected + '">' + expected + '</b></span>' +
+          '<span><small>转义序列</small><b data-escapes="' + escapes.length + '">' + escapes.length + '</b></span>' +
+          '<span><small>输出字符</small><b data-chars="' + text.length + '">' + text.length + '</b></span></div>' +
+        '<p class="unie-note">每个码点都转义，ASCII 也不例外；BMP 为 \\uXXXX（小写、至少 4 位），emoji 等增补平面为 \\u{XXXXX}，不拆 UTF-16 代理对。不做 NFC 规范化；孤立代理按自身码元转义；外层不加引号。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5008,6 +5023,7 @@
           : ws.layout === "base58-decoded-text" ? renderBase58Decode(raw, warning)
           : ws.layout === "rot13-text" ? renderRot13Text(raw)
           : ws.layout === "caesar-shift-text" ? renderCaesarShift(raw)
+          : ws.layout === "unicode-escape-stream" ? renderUnicodeEscape(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
