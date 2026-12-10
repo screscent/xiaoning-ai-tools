@@ -5762,7 +5762,17 @@ function uUrlExt(s){
   x.__xnUrlExt={matched:!!m,ext,mime,known:!!(ext&&map[ext]),index:m?m.index:-1,inputLength:t.length,original:t};
   return x;
 }
-function uUrlList(s){const list=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!list.length)return '每行一个 URL';const out=[];for(const x of list){try{out.push(new URL(x).href)}catch(e){}}const uniq=[...new Set(out)].sort();return '输入 '+list.length+' 条，有效 '+out.length+' 条，去重后 '+uniq.length+' 条\n'+uniq.join('\n')}
+function uUrlList(s){
+  const list=String(s==null?'':s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!list.length){const e=new String('每行一个 URL');e.__xnUrlList={input:0,valid:0,invalid:0,unique:0,urls:[],emptyInput:true};return e}
+  const out=[];
+  for(const x of list){try{out.push(new URL(x).href)}catch(e){}}
+  const uniq=[...new Set(out)].sort();
+  const raw='输入 '+list.length+' 条，有效 '+out.length+' 条，去重后 '+uniq.length+' 条\n'+uniq.join('\n');
+  const x=new String(raw);
+  x.__xnUrlList={input:list.length,valid:out.length,invalid:list.length-out.length,unique:uniq.length,urls:uniq,emptyInput:false};
+  return x;
+}
 function uUrlMask(s){const t=String(s).trim();try{const u=new URL(t);let n=0;for(const k of [...u.searchParams.keys()]){if(/^(token|access_token|refresh_token|key|apikey|api_key|secret|password|passwd|pwd|sign|signature|auth|session|sid|cookie)$/i.test(k)){u.searchParams.set(k,'***');n++}}return u.href+'\n已脱敏 '+n+' 个参数'}catch(e){return 'URL 无效：'+e.message}}
 function uUrlCheck(s){const t=String(s).trim();let u;try{u=new URL(t)}catch(e){return '不合法：'+e.message}const issues=[];if(!/^https?:$/.test(u.protocol))issues.push('协议不是 http/https');if(u.port&&(Number(u.port)<1||Number(u.port)>65535))issues.push('端口超出范围');if(t.length>2048)issues.push('长度超过 2048');if(u.hostname.includes('..'))issues.push('域名含连续点');return (issues.length?'可疑：\n- '+issues.join('\n- '):'合法 URL')+'\n协议 '+u.protocol+'\n主机 '+u.hostname+(u.port?'\n端口 '+u.port:'')+'\n路径 '+u.pathname+'\n长度 '+t.length}
 function uFormDecode(s){const t=String(s).trim();try{return decodeURIComponent(t.replace(/\+/g,' '))}catch(e){return '解码失败：'+e.message}}

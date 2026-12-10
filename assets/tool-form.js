@@ -4463,6 +4463,23 @@
         '<details class="base-original"><summary>查看原始输入</summary><code>' + esc(m.original) + '</code></details>' +
         '<p class="base-note">query 与 hash 不参与目录/文件名计算；端口保留在 Origin 中。末尾斜杠表示文件名（末段）为空。复制全部报告仍使用旧版五行文本。</p></div>';
     }
+    function renderUrlList(raw, warning, meta) {
+      if (!meta || !meta.urllist) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.urllist, urls = m.urls || [], shown = urls.slice(0, 100);
+      var aria = "URL 整理，输入非空行 " + m.input + "，有效 " + m.valid + "，去重 " + m.unique + "，未解析差值 " + m.invalid;
+      return '<div class="ws-urllist" role="group" data-input="' + m.input + '" data-valid="' + m.valid + '" data-unique="' + m.unique + '" data-invalid="' + m.invalid + '" data-empty-input="' + (m.emptyInput ? "1" : "0") + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="urllist-stats"><span><small>输入非空行</small><b data-input="' + m.input + '">' + m.input + '</b></span>' +
+          '<span><small>解析有效（含重复）</small><b data-valid="' + m.valid + '">' + m.valid + '</b></span>' +
+          '<span><small>规范化去重后</small><b data-unique="' + m.unique + '">' + m.unique + '</b></span>' +
+          '<span><small>未解析差值</small><b data-invalid="' + m.invalid + '">' + m.invalid + '</b></span></div>' +
+        (m.emptyInput ? '<p class="urllist-empty" role="status"><strong>每行一个 URL</strong><span>请输入包含协议的绝对地址；空白行不会计入输入条数。</span></p>' : '') +
+        (!m.emptyInput && urls.length ? '<ol class="urllist-items">' + shown.map(function (u, i) {
+          return '<li data-url-index="' + i + '"><b>' + (i + 1) + '</b><code>' + esc(u) + '</code></li>';
+        }).join("") + '</ol>' : '') +
+        (urls.length > 100 ? '<p class="urllist-more" role="status">仅显示前 100 条，共 ' + urls.length + ' 条；完整清单与复制结果包含全部 URL。</p>' : '') +
+        (!m.emptyInput && m.invalid > 0 ? '<p class="urllist-warn" role="status"><strong>' + (m.valid === 0 ? '没有有效 URL；' : '') + m.invalid + ' 条未通过绝对 URL 解析</strong><span>旧实现会静默忽略这些行，未保留行号或失败原因；“未解析差值”=输入非空行数−有效数。不会自动补协议。</span></p>' : '') +
+        '<p class="urllist-note">每行先 trim，再用 <code>new URL</code> 取规范化 <code>href</code>；重复项按规范化结果去重，最后使用默认字符串排序（不是 localeCompare）。hash/query 不同仍算不同 URL。清单只显示文本，不会自动访问。</p></div>';
+    }
     function renderExtensionCard(raw, warning, meta) {
       if (!meta || !meta.urlext) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.urlext;
@@ -5942,6 +5959,7 @@
           : ws.layout === "query-set-merge" ? renderMergedQuery(raw, warning, meta)
           : ws.layout === "slug-text" ? renderSlugText(raw, warning, meta)
           : ws.layout === "extension-card" ? renderExtensionCard(raw, warning, meta)
+          : ws.layout === "url-list" ? renderUrlList(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -6015,7 +6033,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

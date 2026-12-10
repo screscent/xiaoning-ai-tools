@@ -38309,6 +38309,27 @@
     {"label": "query 伪扩展", "values": {"a": "https://a.com/p?x=.css"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "extension-card", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::urllist": {
+   "toolset": "url",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 8, "label": "URL 列表（每行一个）", "default": "https://b.com\nhttps://a.com\nhttps://b.com", "placeholder": "https://example.com/a\nhttps://example.com/b；只接受可解析的绝对 URL，不自动补协议"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "https://b.com\nhttps://a.com\nhttps://b.com",
+   "submitLabel": "整理 URL 列表",
+   "copyLabel": "复制完整结果",
+   "hint": "忽略空白行；逐行解析绝对 URL，按规范化 href 去重并进行默认字符串排序。无效行会被静默忽略，界面只给输入与有效数差值，不提供未经实测的失败原因。",
+   "empty": "粘贴多行 URL 后统计有效项、去重并排序",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "重复与排序", "values": {"a": "https://b.com\nhttps://a.com\nhttps://b.com"}},
+    {"label": "空行与无效", "values": {"a": "foo\n\nhttps://a.com\n  \nrelative/path"}},
+    {"label": "规范化与 hash", "values": {"a": "HTTPS://A.COM:443/x\nhttps://a.com/x\nhttps://a.com/#h\nhttps://a.com/"}},
+    {"label": "全部无效", "values": {"a": "foo\nrelative/path"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "url-list", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
