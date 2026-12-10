@@ -4442,6 +4442,15 @@
         '<div class="ini-limits" role="note"><strong>解析边界</strong><span>INI 值不做数字/布尔推断，行内 # 与后续 = 保留；重复节合并、重复键后者覆盖。JSON 深层对象会变成 [object Object]，数组按字符串拼接；不是完整配置标准实现。</span></div>' +
         '<p class="ini-note">仅整行 <code>;</code>/<code>#</code> 注释会跳过；顶层键在没有 section 时直接进入 JSON 根对象。错误会指出 JSON 语法原因或无法解析的 INI 段。</p></div>';
     }
+    function renderJoinResult(raw, warning, meta) {
+      if (!meta || !meta.urlJoin) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.urlJoin;
+      return '<div class="ws-join" role="group" aria-label="最终 URL 协议 ' + esc(m.protocol) + '，主机 ' + esc(m.hostname || "(空)") + '">' +
+        '<div class="join-card"><small>FINAL URL · 仅文本结果，不会自动打开</small><pre class="join-text"><code>' + esc(m.href) + '</code></pre></div>' +
+        '<div class="join-facts"><span><small>协议</small><b>' + esc(m.protocol) + '</b></span><span><small>主机</small><b>' + esc(m.hostname || "(空)") + '</b></span></div>' +
+        '<dl class="join-inputs"><div><dt>基址</dt><dd>' + esc(m.base) + '</dd></div><div><dt>相对引用</dt><dd>' + esc(m.relative) + '</dd></div></dl>' +
+        '<p class="join-note">解析遵循 WHATWG URL：文件基址的最后一段会被相对引用替换，以 / 结尾的基址按目录处理；<code>//host</code> 可切换主机。可解析不代表可访问或安全，本工具不发起请求，也不把结果转成可点击链接。</p></div>';
+    }
     function renderQueryBuilt(raw, warning, meta) {
       if (!meta || !meta.qsBuild) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.qsBuild, ignored = m.ignoredLines || [];
@@ -5701,6 +5710,7 @@
           : ws.layout === "url-structure" ? renderUrlStructure(raw, warning, meta)
           : ws.layout === "query-rows" ? renderQueryRows(raw, warning, meta)
           : ws.layout === "query-built" ? renderQueryBuilt(raw, warning, meta)
+          : ws.layout === "join-result" ? renderJoinResult(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5774,7 +5784,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

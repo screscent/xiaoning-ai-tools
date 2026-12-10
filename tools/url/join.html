@@ -9,19 +9,41 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/format/index.html">格式与编码</a> / <a href="../../tools/url/index.html">URL 解析与构造</a> / 相对路径拼接</div>
-<h1>相对路径拼接</h1><p class="lead">填写基准 URL 与相对路径，计算绝对地址</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">格式与编码 · URL 解析与构造</div>
+  <h1>相对路径拼接</h1>
+  <p class="lead">填写基准 URL 与相对路径，计算绝对地址</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-workspace" data-form="url::join" data-workspace="W-01" data-relation="R1">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">按 WHATWG URL 规则把相对引用解析到基址：目录/文件基址、..、根路径、query、hash 与协议相对地址均遵循浏览器行为。不会发起访问或校验目标安全性。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">生成最终 URL</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">填写基址与相对引用后生成最终 URL</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/url/parse.html">URL 结构解析</a><a class="chip" href="../../tools/url/qsparse.html">查询参数解析</a><a class="chip" href="../../tools/url/qsbuild.html">查询串构造</a><a class="chip" href="../../tools/url/clean.html">去追踪参数</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：https://a.com/dir/ page.html。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "join"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "base", "type": "text", "label": "基址 URL", "default": "https://a.com/dir/page.html", "placeholder": "https://example.com/dir/page.html"}, {"id": "rel", "type": "text", "label": "相对路径或引用", "default": "sub?a=1#h", "placeholder": "../next、/root、?q=1、#anchor 或 //cdn.example.com/x"}], "compose": "{base} {rel}", "example": "https://a.com/dir/ page.html", "submitLabel": "生成最终 URL", "hint": "按 WHATWG URL 规则把相对引用解析到基址：目录/文件基址、..、根路径、query、hash 与协议相对地址均遵循浏览器行为。不会发起访问或校验目标安全性。", "empty": "填写基址与相对引用后生成最终 URL", "result": {"view": "rv05", "allowPlainOutput": true}, "presets": [{"label": "目录相对", "values": {"base": "https://a.com/dir/", "rel": "page.html"}}, {"label": "回退与根路径", "values": {"base": "https://a.com/dir/page.html", "rel": "../x"}}, {"label": "协议相对", "values": {"base": "https://a.com/dir/", "rel": "//cdn.com/x"}}, {"label": "无效基址", "values": {"base": "foo/bar", "rel": "page.html"}}], "workspace": {"model": "W-01", "relation": "R1", "layout": "join-result", "result": "rv05", "live": false, "copyRaw": true}, "key": "join"};</script>
 <script src="../../assets/toolsets/url.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

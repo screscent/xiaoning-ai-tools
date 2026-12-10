@@ -37957,6 +37957,26 @@
     {"label": "含忽略行", "values": {"a": "a=1\nbadline\n\nb=2\nNO_EQUALS"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "query-built", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::join": {
+   "toolset": "url",
+   "fields": [
+    {"id": "base", "type": "text", "label": "基址 URL", "default": "https://a.com/dir/page.html", "placeholder": "https://example.com/dir/page.html"},
+    {"id": "rel", "type": "text", "label": "相对路径或引用", "default": "sub?a=1#h", "placeholder": "../next、/root、?q=1、#anchor 或 //cdn.example.com/x"}
+   ],
+   "compose": "{base} {rel}",
+   "example": "https://a.com/dir/ page.html",
+   "submitLabel": "生成最终 URL",
+   "hint": "按 WHATWG URL 规则把相对引用解析到基址：目录/文件基址、..、根路径、query、hash 与协议相对地址均遵循浏览器行为。不会发起访问或校验目标安全性。",
+   "empty": "填写基址与相对引用后生成最终 URL",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "目录相对", "values": {"base": "https://a.com/dir/", "rel": "page.html"}},
+    {"label": "回退与根路径", "values": {"base": "https://a.com/dir/page.html", "rel": "../x"}},
+    {"label": "协议相对", "values": {"base": "https://a.com/dir/", "rel": "//cdn.com/x"}},
+    {"label": "无效基址", "values": {"base": "foo/bar", "rel": "page.html"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R1", "layout": "join-result", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

@@ -936,7 +936,15 @@ function qsBuild(s){
   const text=query+(ignored?'\n(忽略 '+ignored+' 行缺 = 的行)':'');
   const x=new String(text);x.__xnQsBuild={query,accepted,ignored,ignoredLines};return x
 }
-function urlJoin(s){const p=s.trim().split(/\s+/);if(p.length<2)return '格式：https://a.com/dir/ page.html';try{return new URL(p[1],p[0]).href}catch(e){return 'URL 无效：'+e.message}}
+function urlJoin(s){
+  const p=String(s==null?'':s).trim().split(/\s+/);
+  if(p.length<2||!p[0]||!p[1]){const e=new String('请填写基址 URL 与相对引用，例如 https://a.com/dir/ 和 page.html');e.__xnError='1';return e}
+  const base=p[0],relative=p[1];
+  try{
+    const u=new URL(relative,base),text=u.href,x=new String(text);
+    x.__xnUrlJoin={base,relative,href:text,protocol:u.protocol,hostname:u.hostname||''};return x
+  }catch(e){const x=new String('URL 无效：'+e.message+'；基址需为绝对 URL，相对引用不能包含未编码空格');x.__xnError='1';return x}
+}
 function urlClean(s){const t=s.trim();try{const u=new URL(t);const drop=[];for(const k of [...u.searchParams.keys()]){if(/^(utm_.*|ga_.*|fbclid|gclid|yclid|msclkid|spm|scm|from|ref|source)$/i.test(k)){drop.push(k);u.searchParams.delete(k)}}return u.href+(drop.length?'\n已移除追踪参数: '+drop.join(', '):'\n(未发现追踪参数)')}catch(e){return 'URL 无效：'+e.message}}
 function uBulk(s){
   const lines=String(s).split(/\r?\n/);
