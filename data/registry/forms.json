@@ -37856,6 +37856,26 @@
     {"label": "纯空白", "values": {"a": "   "}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "space-normalize", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "textfmt::en2cn": {
+   "toolset": "textfmt",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "待转换文本", "default": "你好,世界!", "placeholder": "仅当 , . ! ? : ; ( ) 的左邻或右邻是 U+4E00–U+9FA5 中文时转换；不处理引号，不 trim"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "中文,ABC",
+   "submitLabel": "转为中文标点",
+   "hint": "逐字符检查中文邻接，不是整段含中文就全局替换。英文句、数字小数、时间、空格或换行阻隔的标点通常保留；引号、方括号、省略号整体与破折号不在映射内。",
+   "empty": "输入文本后开始转换；空文本与纯空白原样返回",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "八类标点", "values": {"a": "你好,世界.你好!世界?你好:世界;你好(世界)"}},
+    {"label": "英文与数字例外", "values": {"a": "Hello, world! 中文3.14 12:30中文"}},
+    {"label": "括号与省略号", "values": {"a": "中文(ABC) 中文... 中文(ABC)中文"}},
+    {"label": "纯空白", "values": {"a": "   "}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "punct-cn", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

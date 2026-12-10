@@ -4442,6 +4442,25 @@
         '<div class="ini-limits" role="note"><strong>解析边界</strong><span>INI 值不做数字/布尔推断，行内 # 与后续 = 保留；重复节合并、重复键后者覆盖。JSON 深层对象会变成 [object Object]，数组按字符串拼接；不是完整配置标准实现。</span></div>' +
         '<p class="ini-note">仅整行 <code>;</code>/<code>#</code> 注释会跳过；顶层键在没有 section 时直接进入 JSON 根对象。错误会指出 JSON 语法原因或无法解析的 INI 段。</p></div>';
     }
+    function renderPunctCn(raw, warning, meta) {
+      if (!meta || !meta.punctCn) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.punctCn, counts = m.byPunct || {};
+      var items = [
+        ["comma", "逗号", ", → ，"], ["period", "句号", ". → 。"], ["exclamation", "叹号", "! → ！"], ["question", "问号", "? → ？"],
+        ["colon", "冒号", ": → ："], ["semicolon", "分号", "; → ；"], ["lparen", "左括号", "( → （"], ["rparen", "右括号", ") → ）"]
+      ];
+      var chips = items.map(function (it) {
+        var n = Number(counts[it[0]] || 0);
+        return '<span class="punct-cn-stat' + (n ? ' is-active' : '') + '" data-count="' + it[0] + '"><small>' + esc(it[1]) + '</small><b>' + n + '</b><em>' + esc(it[2]) + '</em></span>';
+      }).join("");
+      return '<div class="ws-punct-cn" role="group" aria-label="中文语境标点转换 ' + esc(m.converted) + ' 处，输入 ' + esc(m.inputLength) + ' 个码点">' +
+        '<div class="punct-cn-head"><span class="punct-cn-total" data-total="' + esc(m.converted) + '">已转换 <b>' + esc(m.converted) + '</b> 处</span><small>' + (m.changed ? '仅替换满足中文邻接条件的标点' : '未发现满足邻接条件的可转换标点') + '</small></div>' +
+        (raw ? '<div class="punct-cn-card"><small>CONVERTED TEXT · ' + (raw.trim() ? '可复制转换结果' : '结果只含空白字符，已原样保留') + '</small><pre class="punct-cn-text"><code>' + esc(raw) + '</code></pre></div>' :
+          '<p class="punct-cn-empty" role="status"><strong>输入与结果均为空文本</strong><span>空字符串原样返回；只有空格或换行时也不会被 trim。</span></p>') +
+        '<div class="punct-cn-grid">' + chips + '</div>' +
+        '<div class="punct-cn-limits" role="note"><strong>判定边界</strong><span>只看目标标点左右相邻的一个字符是否属于 U+4E00–U+9FA5，不理解整句语言。小数、时间、英文句、空格或换行阻隔可能不转；括号可能只转一侧，连续句点不会整体变成省略号。</span></div>' +
+        '<p class="punct-cn-note">引号、方括号、花括号、尖括号、破折号、连字符与斜杠不在映射中；本工具不做引号左右配对，也不扩展到 emoji 或扩展 CJK。</p></div>';
+    }
     function renderSpaceText(raw, warning, meta) {
       var m = meta && meta.space ? meta.space : { added: 0, outputLines: raw ? raw.split("\n").length : 0, inputLength: 0, outputLength: [...raw].length, changed: false };
       return '<div class="ws-space" role="group" aria-label="新增边界空格 ' + esc(m.added) + ' 个，输出 ' + esc(m.outputLines) + ' 行，' + (m.changed ? "内容有变化" : "内容未变化") + '">' +
@@ -5613,6 +5632,7 @@
           : ws.layout === "ini-json" ? renderIniJson(raw, warning, meta)
           : ws.layout === "cipher-mix" ? renderCipherMix(raw, warning, meta)
           : ws.layout === "space-normalize" ? renderSpaceText(raw, warning, meta)
+          : ws.layout === "punct-cn" ? renderPunctCn(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5686,7 +5706,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

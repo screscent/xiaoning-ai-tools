@@ -1176,13 +1176,18 @@ function probationPay(s){
 // ===== 文本整理与格式（标点 / 空格 / 轻加密 / 去标记 / INI）=====
 function isCJK(c){return /[\u4e00-\u9fa5]/.test(c||'')}
 function enPunctToCn(s){
+  const input=String(s==null?'':s);
   const M={',':'，','.':'。','!':'！','?':'？',':':'：',';':'；','(':'（',')':'）'};
-  let o='';
-  for(let i=0;i<s.length;i++){
-    const c=s[i];
-    if(M[c]&&(isCJK(s[i-1])||isCJK(s[i+1])))o+=M[c];else o+=c;
+  const K={',':'comma','.':'period','!':'exclamation','?':'question',':':'colon',';':'semicolon','(':'lparen',')':'rparen'};
+  const byPunct={comma:0,period:0,exclamation:0,question:0,colon:0,semicolon:0,lparen:0,rparen:0};
+  let o='',converted=0;
+  for(let i=0;i<input.length;i++){
+    const c=input[i];
+    if(M[c]&&(isCJK(input[i-1])||isCJK(input[i+1]))){o+=M[c];byPunct[K[c]]++;converted++}else o+=c;
   }
-  return o
+  const x=new String(o);
+  x.__xnPunctCn={converted,byPunct,changed:o!==input,inputLength:[...input].length};
+  return x
 }
 function cnPunctToEn(s){
   const M={'，':',','。':'.','！':'!','？':'?','：':':','；':';','（':'(',')':')','“':'"','”':'"','‘':"'",'’':"'"};
