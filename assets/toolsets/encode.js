@@ -822,7 +822,7 @@ function suffixAdd(s){
   return '为 '+body.length+' 行添加后缀「'+suf+'」\n\n'+body.map(l=>l+suf).join('\n');
 }
 function b64e(s){const bytes=new TextEncoder().encode(String(s));let binary='';const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk)binary+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));return btoa(binary)}
-function b64d(s){try{return new TextDecoder().decode(Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0)))}catch(e){return 'Base64 解码失败：'+e.message}}
+function b64d(s){const fail=(msg)=>{const e=new String(msg);e.__xnError=1;return e};let bytes;try{let t=String(s==null?'':s).replace(/[ \t\r\n\f]+/g,'').replace(/-/g,'+').replace(/_/g,'/');if(!t)return '';const mod=t.length%4;if(mod===2||mod===3)t+='='.repeat(4-mod);const bin=atob(t);bytes=Uint8Array.from(bin,c=>c.charCodeAt(0))}catch(e){return fail('Base64 解码失败：'+String(e&&e.message?e.message:e))}try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes)}catch(e){return fail('UTF-8 解码失败：'+String(e&&e.message?e.message:e))}}
 // ===== 编码基础补充（自动识别 / Base64 体积反算 / Hex 美化）=====
 function encAuto(s){
   const t=String(s).trim();

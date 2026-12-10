@@ -36925,6 +36925,26 @@
     {"label": "emoji", "values": {"a": "👋 a"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "base64-hero", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::b64d": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "Base64（标准或 URL-safe）", "default": "SGVsbG8sIOWwj+WHnQ==", "placeholder": "粘贴 Base64；可含换行/空白，支持 URL-safe 与缺填充"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "标准或 URL-safe Base64 文本",
+   "submitLabel": "解码文本",
+   "hint": "忽略 ASCII 空白，支持 +/ 与 -_，自动补 =；按严格 UTF-8 解码，非法字符或非法字节会报错而不是显示替换字符。",
+   "empty": "粘贴 Base64 后解码为 UTF-8 文本；空输入会得到空文本",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "默认中英", "values": {"a": "SGVsbG8sIOWwj+WHnQ=="}},
+    {"label": "中文无填充", "values": {"a": "5L2g5aW977yM5LiW55WM"}},
+    {"label": "URL-safe", "values": {"a": "8J-RiyBh"}},
+    {"label": "空字符串", "values": {"a": ""}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "base64-decoded-text", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

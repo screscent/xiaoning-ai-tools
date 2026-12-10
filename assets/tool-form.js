@@ -3693,6 +3693,21 @@
           '<span><small>体积比</small><b data-ratio="' + ratio + '">' + ratio + '</b></span></div>' +
         '<p class="b64-note">标准 Base64（含 + / = 填充），不折行、不做 URL-safe 替换；只改变表示，不加密。解码请使用 Base64 解码页。</p></div>';
     }
+    function renderDecodedText(raw) {
+      var text = String(raw);
+      var bytes = new TextEncoder().encode(text).length;
+      var points = [...text].length;
+      var lines = text === "" ? 0 : text.split("\n").length;
+      var aria = "解码文本，UTF-8 字节 " + bytes + "，Unicode 码点 " + points + "，行数 " + lines;
+      return '<div class="ws-b64d" role="group" aria-label="' + esc(aria) + '">' +
+        (text === "" ? '<p class="decoded-empty" role="status"><strong>解码结果为空字符串</strong><span>输入为空或仅含空白；已作为成功结果处理，可复制空内容。</span></p>' :
+          '<div class="decoded-card"><small>DECODED TEXT · UTF-8</small><pre class="decoded-text"><code>' + esc(text) + '</code></pre></div>') +
+        '<div class="decoded-stats">' +
+          '<span><small>UTF-8 字节</small><b data-bytes="' + bytes + '">' + bytes + '</b></span>' +
+          '<span><small>Unicode 码点</small><b data-points="' + points + '">' + points + '</b></span>' +
+          '<span><small>行数</small><b data-lines="' + lines + '">' + lines + '</b></span></div>' +
+        '<p class="decoded-note">已忽略 ASCII 空白并兼容标准/URL-safe 字母表，自动补 =；非法字符或非法 UTF-8 会报错，不以替换字符掩盖损坏。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -4569,6 +4584,7 @@
       var out = $("out"); if (out) out.textContent = String(text || "");
     }
     function setResult(text) {
+      if (text && typeof text === "object" && text.__xnError) { setError(String(text)); return; }
       var raw = String(text == null ? "" : text);
       var em = cfg.result && cfg.result.errorMatch;
       if (em && new RegExp(em).test(raw)) { setError(raw); return; }
@@ -4784,6 +4800,7 @@
           : ws.layout === "http-header-ledger" ? renderEnvDiff(raw, true)
           : ws.layout === "exact-line-ledger" ? renderExactLines(raw)
           : ws.layout === "base64-hero" ? renderBase64Hero(raw)
+          : ws.layout === "base64-decoded-text" ? renderDecodedText(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -4854,8 +4871,10 @@
       run.disabled = true;
       if (!silent) setLoading();
       Promise.resolve().then(function () { return fn(input); }).then(function (v) {
+        if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
-        if (isBad(text)) setError(text); else setResult(text);
+        if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
+        else setResult(text);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
