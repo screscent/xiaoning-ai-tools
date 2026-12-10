@@ -1239,13 +1239,18 @@ function iniJson(s){
   }
   return JSON.stringify(root,null,2)
 }
-function tfCase(s){
-  const lines=String(s).split(/\r?\n/);
-  const mode=(lines[0]||'').trim().toLowerCase();
+function tfCase(input){
   const modes=['lower','upper','title','sentence','snake','kebab','camel'];
-  if(!modes.includes(mode))return '首行写模式：lower / upper / title / sentence / snake / kebab / camel';
-  const t=lines.slice(1).join('\n');
-  if(!t.trim())return '模式后粘贴文本';
+  let mode,t;
+  if(input && typeof input==='object'){
+    mode=String(input.mode||'').trim().toLowerCase();t=String(input.body==null?'':input.body);
+  }else{
+    const lines=String(input==null?'':input).split(/\r?\n/);
+    mode=(lines[0]||'').trim().toLowerCase();t=lines.slice(1).join('\n');
+  }
+  if(!modes.includes(mode)){const e=new String('不支持的模式：可选 lower / upper / title / sentence / snake / kebab / camel');e.__xnError='1';return e}
+  if(!t.trim()){const e=new String('模式后粘贴文本');e.__xnError='1';return e}
+  const inputLines=t.split(/\r?\n/).length;
   const words=t.replace(/[_\-\s]+/g,' ').replace(/([a-z0-9])([A-Z])/g,'$1 $2').trim().split(/\s+/).filter(Boolean);
   let out;
   if(mode==='lower')out=t.toLowerCase();
@@ -1255,7 +1260,9 @@ function tfCase(s){
   else if(mode==='snake')out=words.map(w=>w.toLowerCase()).join('_');
   else if(mode==='kebab')out=words.map(w=>w.toLowerCase()).join('-');
   else out=words.map((w,i)=>i?w[0].toUpperCase()+w.slice(1).toLowerCase():w.toLowerCase()).join('');
-  return '模式: '+mode+'\n'+out;
+  const x=new String(out);
+  x.__xnCase={mode,inputLines,outputLines:out.split('\n').length,flattened:['snake','kebab','camel'].includes(mode)};
+  return x
 }
 function tfWidth(s){
   const lines=String(s).split(/\r?\n/);

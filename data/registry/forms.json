@@ -37673,6 +37673,27 @@
     {"label": "空行与重复", "values": {"mode": "asc", "body": "b\n\na\nb\n   "}}
    ],
    "workspace": {"model": "W-12", "relation": "R2", "layout": "sort-lines", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "textfmt::case": {
+   "toolset": "textfmt",
+   "fields": [
+    {"id": "mode", "type": "select", "label": "转换模式", "default": "camel", "options": [{"value": "lower", "label": "全部小写（保留换行）"}, {"value": "upper", "label": "全部大写（保留换行）"}, {"value": "title", "label": "英文标题式：ASCII 词首大写"}, {"value": "sentence", "label": "句首大写：. ! ? 。！？ 后的 ASCII 字母"}, {"value": "snake", "label": "snake_case：分词并压平多行"}, {"value": "kebab", "label": "kebab-case：分词并压平多行"}, {"value": "camel", "label": "camelCase：分词并压平多行"}]},
+    {"id": "body", "type": "text", "multiline": true, "rows": 10, "label": "待转换文本", "default": "helloWorld foo_bar-baz", "placeholder": "lower/upper 保留结构；title/sentence 仅处理 ASCII 英文；命名模式会把换行也作为分隔符"}
+   ],
+   "compose": "{mode}\n{body}",
+   "composeMode": "values",
+   "example": "camel\nhello world",
+   "submitLabel": "开始转换",
+   "hint": "7 种模式沿用旧实现：title 不是完整英文标题语法；sentence 识别 . ! ? 与 。！？ 后的 ASCII 字母；snake/kebab/camel 会把空格、换行、下划线、连字符都作为分隔符并压成一行。",
+   "empty": "选择模式并粘贴文本；空正文不能转换",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "标题规范化", "values": {"mode": "title", "body": "hello world's API"}},
+    {"label": "snake_case", "values": {"mode": "snake", "body": "helloWorld foo_bar-baz"}},
+    {"label": "camelCase", "values": {"mode": "camel", "body": "hello world foo_bar-baz"}},
+    {"label": "句首大写", "values": {"mode": "sentence", "body": "hello. world! how are you?"}}
+   ],
+   "workspace": {"model": "W-03", "relation": "R2", "layout": "case-text", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

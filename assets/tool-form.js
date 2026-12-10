@@ -4331,6 +4331,20 @@
         '<details class="sort-raw"><summary>查看完整排序文本</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
         '<p class="sort-note">不 trim、不去重、不删除空行；字典序使用 <code>localeCompare(..., "zh")</code>，长度按 UTF-16 码元计算，同长度再按字典序。排序规则与当前浏览器 locale 相关；复制只含排序后的文本。</p></div>';
     }
+    function renderCaseText(raw, warning, meta) {
+      var m = meta && meta.case ? meta.case : { mode: "", inputLines: 0, outputLines: 0, flattened: false };
+      var names = { lower: "全部小写", upper: "全部大写", title: "英文标题式", sentence: "句首大写", snake: "snake_case", kebab: "kebab-case", camel: "camelCase" };
+      var name = names[m.mode] || m.mode;
+      var aria = "大小写与命名转换，" + name + "，输入 " + m.inputLines + " 行，输出 " + m.outputLines + " 行" + (m.flattened ? "，命名模式已压平为一行" : "，保留换行");
+      return '<div class="ws-case" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="case-head"><span class="case-mode" data-mode="' + esc(m.mode) + '">' + esc(name) + '</span><span class="case-shape">' + (m.flattened ? "分隔符分词 · 多行压平为一行" : "保留原文换行与空格") + '</span></div>' +
+        (raw ? '<div class="case-card"><small>CONVERTED TEXT · 复制不含模式前缀</small><pre class="case-text"><code>' + esc(raw) + '</code></pre></div>' :
+          '<p class="case-empty" role="status"><strong>转换结果为空文本</strong><span>当前转换没有产生字符；可复制空内容，或调整模式与正文。</span></p>') +
+        '<div class="case-stats"><span><small>输入行数</small><b data-input-lines="' + m.inputLines + '">' + m.inputLines + '</b></span>' +
+          '<span><small>输出行数</small><b data-output-lines="' + m.outputLines + '">' + m.outputLines + '</b></span>' +
+          '<span><small>结构变化</small><b data-flattened="' + (m.flattened ? "1" : "0") + '">' + (m.flattened ? "已压平" : "保留换行") + '</b></span></div>' +
+        '<p class="case-note">title 只把 ASCII 字母词的首字母大写、其余小写；sentence 识别 <code>. ! ? 。 ！ ？</code> 后的 ASCII 字母。snake/kebab/camel 会把空白、下划线、连字符及小写/数字后的大写边界作为分词依据，不保留多行结构。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5459,6 +5473,7 @@
           : ws.layout === "wrap-rows" ? renderWrapRows(raw, warning, meta)
           : ws.layout === "unique-lines" ? renderUniqueLines(raw, warning, meta)
           : ws.layout === "sort-lines" ? renderSortLines(raw, warning, meta)
+          : ws.layout === "case-text" ? renderCaseText(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5532,7 +5547,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
