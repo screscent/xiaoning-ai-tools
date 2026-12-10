@@ -36985,6 +36985,26 @@
     {"label": "空字符串", "values": {"a": ""}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "url-decoded-plain", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::hex": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "待编码文本（UTF-8）", "default": "A 中", "placeholder": "输入文本，将每个 UTF-8 字节转为两位小写 hex"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "任意 UTF-8 文本",
+   "submitLabel": "生成 Hex",
+   "hint": "每个 UTF-8 字节输出两位小写 hex，字节之间一个空格；不加 0x，输出为单行（原文换行会编码为 0a）。",
+   "empty": "输入文本后生成 Hex；空字符串会得到空 Hex",
+   "result": {"view": "rv05"},
+   "presets": [
+    {"label": "默认 A 中", "values": {"a": "A 中"}},
+    {"label": "ASCII Hello", "values": {"a": "Hello"}},
+    {"label": "中文世界", "values": {"a": "你好，世界"}},
+    {"label": "emoji", "values": {"a": "👋 a"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "hex-byte-stream", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

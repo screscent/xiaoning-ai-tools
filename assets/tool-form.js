@@ -3725,6 +3725,24 @@
           '<span><small>体积比</small><b data-ratio="' + ratio + '">' + ratio + '</b></span></div>' +
         '<p class="urlenc-note">按 encodeURIComponent 编码整个文本为一个 URL 组件：空格 %20，= &amp; / ? 等也会编码；!\u0027()* 等保留字符以标准函数结果为准。</p></div>';
     }
+    function renderHexStream(raw) {
+      var hex = String(raw);
+      if (hex && !/^(?:[0-9a-f]{2})(?: [0-9a-f]{2})*$/.test(hex)) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var tokens = hex ? hex.split(" ") : [];
+      var bytes = tokens.length;
+      var chips = bytes && bytes <= 4000 ? '<div class="hex-bytes" data-count="' + bytes + '">' +
+        tokens.map(function (h, i) { return '<code class="hex-byte" data-index="' + i + '">' + h + '</code>'; }).join("") + '</div>' :
+        '<pre class="hex-full"><code>' + esc(hex) + '</code></pre>';
+      if (!hex) chips = "";
+      var aria = "UTF-8 字节 " + bytes + "，Hex 字符 " + hex.length + (bytes > 4000 ? "，长结果使用完整文本" : "，逐字节显示");
+      return '<div class="ws-hex" role="group" aria-label="' + esc(aria) + '">' +
+        (hex ? '<div class="hex-hero"><small>HEX · UTF-8 BYTES</small>' + chips + '</div>' :
+          '<p class="hex-empty" role="status"><strong>空字符串的 Hex 结果为空</strong><span>编码已完成；可复制空内容。</span></p>') +
+        '<div class="hex-stats"><span><small>UTF-8 字节</small><b data-bytes="' + bytes + '">' + bytes + '</b></span>' +
+          '<span><small>Hex 字符（含空格）</small><b data-chars="' + hex.length + '">' + hex.length + '</b></span>' +
+          '<span><small>字节 token</small><b data-tokens="' + bytes + '">' + bytes + '</b></span></div>' +
+        '<p class="hex-note">每个 UTF-8 字节两位小写 hex，字节间一个空格；不加 0x。' + (bytes > 4000 ? "结果较长，已改用完整文本显示，复制内容不变。" : "逐字节 chip 与原始输出一一对应。") + '</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -4820,6 +4838,7 @@
           : ws.layout === "base64-decoded-text" ? renderDecodedText(raw)
           : ws.layout === "urlencode-hero" ? renderUrlEncode(raw)
           : ws.layout === "url-decoded-plain" ? renderDecodedText(raw, "url")
+          : ws.layout === "hex-byte-stream" ? renderHexStream(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
