@@ -3361,6 +3361,36 @@
         '<div class="ws-pv-facts"><span><small>输入</small><b>' + esc(n) + '</b></span><span><small>结论</small><b>' + esc(isPrime ? "质数" : (factor ? "合数" : "偶数/合数")) + '</b></span></div>' +
         '</div>';
     }
+    function renderRatioSplit(raw) {
+      var text = String(raw).trim();
+      var lines = text.split(/\r?\n/).filter(Boolean);
+      var rows = [];
+      lines.forEach(function (line) {
+        var m = line.match(/^第\s*(\d+)\s*份[：:]\s*(-?[\d.]+)$/);
+        if (m) rows.push({ index: Number(m[1]), amount: m[2] });
+      });
+      if (!rows.length || rows.length !== lines.length) return '<p class="result-primary">' + esc(text) + '</p>';
+      var input = ($("in") || {}).value || "";
+      var parts = input.split(/[\s,]+/).filter(Boolean).map(Number);
+      var total = parts.length ? parts.pop() : NaN;
+      var ratios = parts;
+      var sum = ratios.reduce(function (a, b) { return a + (isFinite(b) ? b : 0); }, 0);
+      var totalText = isFinite(total) ? total.toFixed(2) : "—";
+      var segments = rows.map(function (row, i) {
+        var ratio = isFinite(ratios[i]) && sum > 0 ? Math.max(0, ratios[i] / sum * 100) : 0;
+        row.pct = ratio;
+        return '<i class="seg s' + (i % 3) + '" style="width:' + ratio.toFixed(2) + '%"></i>';
+      }).join("");
+      var details = rows.map(function (row) {
+        return '<div class="ws-ratio-row"><span class="idx">第 ' + row.index + ' 份</span><span class="pct">' + row.pct.toFixed(1) + '%</span><b>' + esc(row.amount) + '</b></div>';
+      }).join("");
+      var aria = "总额 " + totalText + "，共 " + rows.length + " 份；" + rows.map(function (r) { return "第 " + r.index + " 份 " + r.amount + "，占 " + r.pct.toFixed(1) + "%"; }).join("；");
+      return '<div class="ws-ratiosplit" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="ws-ratio-hero"><small>分配总额</small><b>' + totalText + '</b><span>' + rows.length + ' 份</span></div>' +
+        '<div class="ws-ratio-track" aria-hidden="true">' + segments + '</div>' +
+        '<div class="ws-ratio-table">' + details + '</div>' +
+        '<p class="ws-ratio-note">金额按原算法保留两位小数；因四舍五入，分项之和可能与总额存在微小尾差。</p></div>';
+    }
     function renderGcdDivisors(raw) {
       var text = String(raw).trim();
       var m = text.match(/^最大公约数\s+(\d+)$/);
@@ -3925,6 +3955,7 @@
           : ws.layout === "prime-verdict" ? renderPrimeVerdict(raw)
           : ws.layout === "fact-seal" ? renderFactSeal(raw)
           : ws.layout === "gcd-divisors" ? renderGcdDivisors(raw)
+          : ws.layout === "ratio-split" ? renderRatioSplit(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

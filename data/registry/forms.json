@@ -36264,6 +36264,52 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "math::ratio": {
+   "toolset": "math",
+   "fields": [
+    {
+     "id": "ratios",
+     "type": "text",
+     "label": "比例项（逗号或空格分隔，至少 1 项）",
+     "default": "1,2,3",
+     "required": true,
+     "placeholder": "例如 1,2,3 或 2 3 5"
+    },
+    {
+     "id": "total",
+     "type": "number",
+     "label": "分配总数",
+     "default": "600",
+     "min": 0,
+     "step": "0.01",
+     "required": true
+    }
+   ],
+   "compose": "{ratios},{total}",
+   "composeMode": "raw",
+   "example": "1,2,3,600",
+   "submitLabel": "计算分配",
+   "hint": "比例项可任意多个；总数单独填写。金额保留两位小数，不做尾差自动找平。",
+   "empty": "填写比例项和分配总数后计算",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "第 1 份",
+    "errorMatch": "^(格式|比例项)"
+   },
+   "presets": [
+    {"label": "1:2:3 / 600", "values": {"ratios": "1,2,3", "total": "600"}},
+    {"label": "1:2 / 100", "values": {"ratios": "1,2", "total": "100"}},
+    {"label": "2:3:5 / 1000", "values": {"ratios": "2,3,5", "total": "1000"}},
+    {"label": "1:1:1 / 300", "values": {"ratios": "1,1,1", "total": "300"}}
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "ratio-split",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }
