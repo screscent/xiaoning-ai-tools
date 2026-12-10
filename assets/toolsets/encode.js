@@ -6830,7 +6830,28 @@ function b32d(s){
 }
 const B58='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 function b58e(s){const b=new TextEncoder().encode(String(s==null?'':s));let n=0n;for(const x of b)n=n*256n+BigInt(x);let out='';while(n>0n){out=B58[Number(n%58n)]+out;n/=58n}for(const x of b){if(x===0)out='1'+out;else break}return out}
-function b58d(s){let n=0n;for(const c of s.trim()){const i=B58.indexOf(c);if(i<0)return '(无效 Base58)';n=n*58n+BigInt(i)}const arr=[];while(n>0n){arr.unshift(Number(n%256n));n/=256n}for(const c of s.trim()){if(c==='1')arr.unshift(0);else break}try{return new TextDecoder().decode(new Uint8Array(arr))}catch(e){return '(解码失败)'}}
+function b58d(s){
+  const fail=(msg)=>{const e=new String(msg);e.__xnError=1;return e};
+  const raw=String(s==null?'':s);
+  const t=raw.replace(/^[\t\n\v\f\r ]+|[\t\n\v\f\r ]+$/g,'');
+  if(!t)return fail('Base58 解码失败：请输入至少一个有效字符');
+  const chars=[...t];
+  for(let i=0;i<chars.length;i++){
+    const c=chars[i];
+    if(B58.indexOf(c)>=0)continue;
+    if(/\s/.test(c))return fail('Base58 解码失败：第 '+(i+1)+' 个字符是内部空白；仅允许首尾空白');
+    if('0OIl'.includes(c))return fail('Base58 解码失败：第 '+(i+1)+' 个字符 `'+c+'` 不属于比特币字母表（不含 0/O/I/l）');
+    return fail('Base58 解码失败：第 '+(i+1)+' 个字符 `'+c+'` 非法');
+  }
+  const lead=(t.match(/^1+/)||[''])[0].length;
+  const body=t.slice(lead);
+  let n=0n;
+  for(const c of body)n=n*58n+BigInt(B58.indexOf(c));
+  const arr=[];
+  while(n>0n){arr.unshift(Number(n%256n));n/=256n}
+  for(let i=0;i<lead;i++)arr.unshift(0);
+  try{const text=new TextDecoder().decode(new Uint8Array(arr));if(text.includes('\uFFFD')){const x=new String(text);x.__xnWarning='字节不是有效 UTF-8，显示中可能含替换字符';return x}return text}catch(e){return fail('Base58 解码失败：'+String(e&&e.message?e:e))}
+}
 function uniE(s){return [...s].map(c=>{const cp=c.codePointAt(0);return cp>0xFFFF?'\\u{'+cp.toString(16)+'}':'\\u'+cp.toString(16).padStart(4,'0')}).join('')}
 function uniD(s){return s.replace(/\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})/g,(m,a,b)=>String.fromCodePoint(parseInt(a||b,16)))}
 

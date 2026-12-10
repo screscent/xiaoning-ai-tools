@@ -3856,6 +3856,21 @@
           '<span><small>开头连续 1</small><b data-leading="' + leading + '">' + leading + '</b></span></div>' +
         '<p class="b58-note">按 UTF-8 字节进行大端 BigInt 转换；无填充，字母表不含 0/O/I/l。每个前导 0x00 字节补一个开头 1；不包含 Base58Check 校验和。</p></div>';
     }
+    function renderBase58Decode(raw, warning) {
+      var text = String(raw);
+      var display = text.replace(/\0/g, "\u2400");
+      var bytes = new TextEncoder().encode(text).length;
+      var points = [...text].length;
+      var lines = text === "" ? 0 : text.split("\n").length;
+      var aria = "Base58 解码文本，UTF-8 字节 " + bytes + "，码点 " + points + "，行数 " + lines + (warning ? "；含替换字符警告" : "");
+      return '<div class="ws-b58d" role="group" aria-label="' + esc(aria) + '">' +
+        (warning ? '<p class="b58d-warning" role="status">' + esc(warning) + '</p>' : '') +
+        '<div class="b58d-card"><small>DECODED TEXT · NUL 显示为 ␀</small><pre class="b58d-text"><code>' + esc(display) + '</code></pre></div>' +
+        '<div class="b58d-stats"><span><small>UTF-8 字节</small><b data-bytes="' + bytes + '">' + bytes + '</b></span>' +
+          '<span><small>Unicode 码点</small><b data-points="' + points + '">' + points + '</b></span>' +
+          '<span><small>行数</small><b data-lines="' + lines + '">' + lines + '</b></span></div>' +
+        '<p class="b58d-note">仅容忍首尾 ASCII 空白，内部空白不忽略；开头每个 1 对应一个 0x00 字节。NUL 在可见区显示为 ␀，复制结果仍为原始文本；非 UTF-8 字节按替换字符显示并提示；不校验 Base58Check。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -4958,6 +4973,7 @@
           : ws.layout === "base32-hero" ? renderBase32Hero(raw)
           : ws.layout === "base32-decoded-text" ? renderBase32Decode(raw, warning)
           : ws.layout === "base58-token" ? renderBase58Token(raw)
+          : ws.layout === "base58-decoded-text" ? renderBase58Decode(raw, warning)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
