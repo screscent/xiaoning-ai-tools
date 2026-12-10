@@ -3324,6 +3324,17 @@
         '<div class="ws-lcm-facts"><span><small>输入</small><b>' + esc(input || "—") + '</b></span><span><small>个数</small><b>' + esc(n) + '</b></span></div>' +
         '</div>';
     }
+    function renderPrimeVerdict(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/^(-?\d+)\s+(是质数|不是质数)(?:（可被\s*(\d+)\s*整除）)?$/);
+      var n = m ? m[1] : "—", verdict = m ? m[2] : "—", factor = m && m[3] ? "可被 " + m[3] + " 整除" : "";
+      var isPrime = verdict === "是质数";
+      return '<div class="ws-pv" role="group" aria-label="' + esc(text) + '">' +
+        '<div class="ws-pv-hero"><small>判定</small><b>' + esc(verdict) + '</b><span>' + esc(n) + '</span>' +
+        (factor ? '<i class="ws-pv-factor">' + esc(factor) + '</i>' : '') + '</div>' +
+        '<div class="ws-pv-facts"><span><small>输入</small><b>' + esc(n) + '</b></span><span><small>结论</small><b>' + esc(isPrime ? "质数" : (factor ? "合数" : "偶数/合数")) + '</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3851,6 +3862,7 @@
           : ws.layout === "frac-reduce" ? renderFracReduce(raw)
           : ws.layout === "quad-roots" ? renderQuadRoots(raw)
           : ws.layout === "lcm-badge" ? renderLcmBadge(raw)
+          : ws.layout === "prime-verdict" ? renderPrimeVerdict(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

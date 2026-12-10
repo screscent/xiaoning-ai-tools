@@ -36032,6 +36032,65 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "prime": {
+   "toolset": "math",
+   "fields": [
+    {
+     "id": "n",
+     "type": "number",
+     "label": "整数 n",
+     "default": "97",
+     "min": 2,
+     "max": 1000000000000,
+     "required": true,
+     "placeholder": "≥2 的整数"
+    }
+   ],
+   "compose": "{n}",
+   "composeMode": "raw",
+   "example": "97",
+   "submitLabel": "判定",
+   "hint": "输入一个大于 1 的整数，判断是否为质数；合数会给出一个可整除因子，如 91 可被 7 整除。",
+   "empty": "输入整数后点击「判定」",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "是质数|不是质数",
+    "errorMatch": "^\\(请输入"
+   },
+   "presets": [
+    {
+     "label": "97",
+     "values": {
+      "n": "97"
+     }
+    },
+    {
+     "label": "100",
+     "values": {
+      "n": "100"
+     }
+    },
+    {
+     "label": "91",
+     "values": {
+      "n": "91"
+     }
+    },
+    {
+     "label": "2",
+     "values": {
+      "n": "2"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "prime-verdict",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }
