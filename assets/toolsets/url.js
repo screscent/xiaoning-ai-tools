@@ -1002,13 +1002,17 @@ function uQsJson(s){
   const x=new String(text);x.__xnQsJson={direction:'qs2json',rawText:text,object:out,pairs,keys:keys.length,duplicateKeys};return x
 }
 function uNorm(s){
-  const t=String(s).trim();
-  if(!t)return '粘贴 URL，规范化并排序参数';
-  let u;try{u=new URL(t)}catch(e){return 'URL 无效：'+e.message}
+  const t=String(s==null?'':s).trim();
+  if(!t){const e=new String('请输入要规范化的绝对 URL');e.__xnError='1';return e}
+  let u;try{u=new URL(t)}catch(e){const x=new String('URL 无效：'+e.message+'；请使用包含协议的绝对 URL');x.__xnError='1';return x}
+  const originalHref=u.href,hashRemoved=!!u.hash;
   u.hash='';
   u.searchParams.sort();
   const qs=u.searchParams.toString();
-  return u.origin+u.pathname+(qs?'?'+qs:'')+'\n\n已去锚点并按键排序参数';
+  const normalizedUrl=u.origin==='null'?u.href:u.origin+u.pathname+(qs?'?'+qs:'');
+  const params=[...u.searchParams.entries()].map(([key,value])=>({key,value}));
+  const text=normalizedUrl+'\n\n已去锚点并按键排序参数';
+  const x=new String(text);x.__xnNorm={normalizedUrl,originalHref,hashRemoved,params,scheme:u.protocol};return x
 }
 // ===== URL 补充（域名清单 / Markdown 链接 / 路径分段）=====
 function uHostList(s){

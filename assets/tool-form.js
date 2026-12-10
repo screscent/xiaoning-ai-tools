@@ -4442,6 +4442,18 @@
         '<div class="ini-limits" role="note"><strong>解析边界</strong><span>INI 值不做数字/布尔推断，行内 # 与后续 = 保留；重复节合并、重复键后者覆盖。JSON 深层对象会变成 [object Object]，数组按字符串拼接；不是完整配置标准实现。</span></div>' +
         '<p class="ini-note">仅整行 <code>;</code>/<code>#</code> 注释会跳过；顶层键在没有 section 时直接进入 JSON 根对象。错误会指出 JSON 语法原因或无法解析的 INI 段。</p></div>';
     }
+    function renderNormUrl(raw, warning, meta) {
+      if (!meta || !meta.norm) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.norm, params = m.params || [], shown = params.slice(0, 50);
+      return '<div class="ws-norm" role="group" aria-label="规范化 URL，参数 ' + params.length + ' 项，' + (m.hashRemoved ? '已移除锚点' : '原 URL 无锚点') + '">' +
+        '<div class="norm-card"><div class="norm-head"><small>NORMALIZED URL · 已去锚点 / 参数名排序</small><button type="button" class="norm-copy" data-norm-copy aria-label="只复制规范化 URL">复制 URL</button></div>' +
+          '<pre class="norm-text"><code>' + esc(m.normalizedUrl) + '</code></pre></div>' +
+        '<div class="norm-facts"><span><small>协议</small><b>' + esc(m.scheme) + '</b></span><span><small>参数项</small><b data-param-count="' + params.length + '">' + params.length + '</b></span><span><small>锚点</small><b data-hash-removed="' + (m.hashRemoved ? '1' : '0') + '">' + (m.hashRemoved ? '已移除' : '原本无') + '</b></span></div>' +
+        (params.length ? '<div class="norm-params"><h3>参数顺序</h3><div>' + shown.map(function (p) { return '<span><code>' + esc(p.key) + '</code><b>' + esc(p.value) + '</b></span>'; }).join("") + '</div>' +
+          (params.length > 50 ? '<p>仅预览前 50 项，完整 URL 与复制结果包含全部 ' + params.length + ' 项。</p>' : '') + '</div>' : '<p class="norm-empty-params">没有查询参数；不会额外添加 <code>?</code>。</p>') +
+        '<details class="norm-original"><summary>查看规范化前的 URL</summary><code>' + esc(m.originalHref) + '</code></details>' +
+        '<p class="norm-note">排序只按参数名，同名参数保持原相对顺序且不去重；默认端口、路径与编码按 URL 规则序列化。顶部“复制全部报告”仍复制 URL + 旧版说明。</p></div>';
+    }
     function renderQsJson(raw, warning, meta) {
       var m = meta && meta.qsJson;
       var direction = m ? m.direction : (raw.trim().startsWith("{") ? "json2qs" : "qs2json");
@@ -5752,6 +5764,7 @@
           : ws.layout === "clean-url" ? renderCleanUrl(raw, warning, meta)
           : ws.layout === "bulk-url-codec" ? renderBulkCodec(raw, warning, meta)
           : ws.layout === "qs-json" ? renderQsJson(raw, warning, meta)
+          : ws.layout === "norm-url" ? renderNormUrl(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5825,7 +5838,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
@@ -6011,6 +6024,16 @@
     card.addEventListener("click", function (event) {
       var target = event.target;
       var cipherButton = target && target.closest ? target.closest("[data-cipher-copy]") : null;
+      var normButton = target && target.closest ? target.closest("[data-norm-copy]") : null;
+      if (normButton && card.contains(normButton)) {
+        var normCode = normButton.closest(".norm-card")?.querySelector(".norm-text code");
+        var normText = normCode ? normCode.textContent : "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(normText).then(function () { if (msg) msg.textContent = "已复制规范化 URL"; })
+            .catch(function () { if (msg) msg.textContent = "复制失败"; });
+        } else if (msg) msg.textContent = "复制不可用";
+        return;
+      }
       var cleanButton = target && target.closest ? target.closest("[data-clean-copy]") : null;
       if (cleanButton && card.contains(cleanButton)) {
         var cleanCode = cleanButton.closest(".clean-card")?.querySelector(".clean-text code");

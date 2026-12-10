@@ -38039,6 +38039,27 @@
     {"label": "非法 JSON", "values": {"a": "{bad"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "qs-json", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::norm": {
+   "toolset": "url",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 6, "label": "待规范化 URL", "default": "https://example.com/p?b=2&a=1#section", "placeholder": "https://example.com/p?b=2&a=1#hash；将移除锚点并按参数名排序"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "https://a.com/?b=2&a=1",
+   "submitLabel": "规范化 URL",
+   "copyLabel": "复制全部报告",
+   "hint": "使用 URL 序列化规范路径与默认端口，移除锚点，并按参数名排序；同名参数保持原相对顺序、不去重。非层级 scheme（如 mailto）保留自身协议内容。",
+   "empty": "输入绝对 URL 后开始规范化",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "排序与去锚点", "values": {"a": "https://a.com/p?b=2&a=1#h"}},
+    {"label": "重复键保序", "values": {"a": "https://a.com/p?a=2&a=1&a=1"}},
+    {"label": "默认端口与路径", "values": {"a": "http://a.com:80/a/../b?z=&a=x+y#h"}},
+    {"label": "非层级 scheme", "values": {"a": "mailto:test@example.com?b=2&a=1#h"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R1", "layout": "norm-url", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
