@@ -3218,6 +3218,15 @@
         '<div class="ws-comb-facts"><span><small>n</small><b>' + esc(n) + '</b></span><span><small>k</small><b>' + esc(k) + '</b></span></div>' +
         '</div>';
     }
+    function renderPermBadge(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/P\((\d+),\s*(\d+)\)\s*=\s*(-?\d+)/);
+      var n = m ? m[1] : "—", k = m ? m[2] : "—", v = m ? m[3] : "—";
+      return '<div class="ws-perm" role="group" aria-label="' + esc(text) + "，排列数 " + esc(v) + '">' +
+        '<div class="ws-perm-hero"><small>排列数</small><b>' + esc(v) + '</b><span>P(' + esc(n) + ',' + esc(k) + ')</span></div>' +
+        '<div class="ws-perm-facts"><span><small>n</small><b>' + esc(n) + '</b></span><span><small>k</small><b>' + esc(k) + '</b></span></div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3736,6 +3745,7 @@
           : ws.layout === "stats-ledger" ? renderStatsLedger(raw)
           : ws.layout === "variance-split" ? renderVarianceSplit(raw)
           : ws.layout === "comb-badge" ? renderCombBadge(raw)
+          : ws.layout === "perm-badge" ? renderPermBadge(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

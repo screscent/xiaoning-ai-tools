@@ -35427,6 +35427,79 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "perm": {
+   "toolset": "math",
+   "fields": [
+    {
+     "id": "n",
+     "type": "number",
+     "label": "n（总数）",
+     "default": "5",
+     "min": 0,
+     "max": 1000,
+     "required": true,
+     "placeholder": "非负整数"
+    },
+    {
+     "id": "k",
+     "type": "number",
+     "label": "k（排列数）",
+     "default": "2",
+     "min": 0,
+     "max": 1000,
+     "required": true,
+     "placeholder": "非负整数"
+    }
+   ],
+   "compose": "{n},{k}",
+   "composeMode": "raw",
+   "example": "5,2",
+   "submitLabel": "计算",
+   "hint": "输入 n 与 k，得到排列数 P(n,k)；样本 P(5,2) = 20，k>n 时为 0。",
+   "empty": "输入 n 与 k，查看排列数",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^P\\(",
+    "errorMatch": "^(参数：)"
+   },
+   "presets": [
+    {
+     "label": "5,2",
+     "values": {
+      "n": "5",
+      "k": "2"
+     }
+    },
+    {
+     "label": "10,3",
+     "values": {
+      "n": "10",
+      "k": "3"
+     }
+    },
+    {
+     "label": "6,4",
+     "values": {
+      "n": "6",
+      "k": "4"
+     }
+    },
+    {
+     "label": "52,5",
+     "values": {
+      "n": "52",
+      "k": "5"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "perm-badge",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }
