@@ -6903,22 +6903,29 @@ function bomTool(s){
   return x
 }
 function newlineTool(s){
-  const i=String(s).indexOf('\n');
-  const head=(i<0?'detect':String(s).slice(0,i)).trim().toLowerCase();
-  const body=i<0?String(s):String(s).slice(i+1);
-  let crlf=0,lf=0,cr=0;
-  for(let k=0;k<body.length;k++){
-    const c=body[k];
-    if(c==='\r'){if(body[k+1]==='\n'){crlf++;k++;}else cr++;}
-    else if(c==='\n')lf++;
-  }
-  if(head==='lf'||head==='crlf'||head==='cr'){
-    const target=head==='lf'?'\n':head==='crlf'?'\r\n':'\r';
-    const out=body.replace(/\r\n|\r|\n/g,target);
-    return '已转换为 '+head.toUpperCase()+'：'+(crlf+lf+cr)+' 处换行\n字符数 '+out.length;
-  }
-  const top=(crlf>=lf&&crlf>=cr)?'CRLF':(lf>=cr?'LF':'CR');
-  return 'CRLF '+crlf+' / LF '+lf+' / CR '+cr+'\n主换行：'+top+'\n总换行 '+(crlf+lf+cr)+' 处';
+  const input=String(s==null?'':s);
+  const nl=input.indexOf('\n');
+  const head=(nl<0?'detect':input.slice(0,nl)).trim().toLowerCase();
+  const body=nl<0?input:input.slice(nl+1);
+  const op=['lf','crlf','cr'].includes(head)?head:'detect';
+  const count=(t)=>{
+    let crlf=0,lf=0,cr=0;
+    for(let k=0;k<t.length;k++){
+      const c=t[k];
+      if(c==='\r'){if(t[k+1]==='\n'){crlf++;k++;}else cr++;}
+      else if(c==='\n')lf++;
+    }
+    const total=crlf+lf+cr;
+    const main=total===0?'none':(crlf>=lf&&crlf>=cr?'CRLF':(lf>=cr?'LF':'CR'));
+    return {crlf,lf,cr,total,main};
+  };
+  const before=count(body);
+  const out=op==='detect'?body:body.replace(/\r\n|\r|\n/g,op==='lf'?'\n':op==='crlf'?'\r\n':'\r');
+  const after=count(out);
+  const x=new String(out);
+  x.__xnNewline={op,before,after,changed:out!==body};
+  if(op!=='detect'&&before.total>0&&!x.changed)x.__xnWarning='原文已经全部是目标换行，内容未变';
+  return x
 }
 function surrogateTool(s){
   const t=String(s);let pairs=0,lone=0;const pos=[];

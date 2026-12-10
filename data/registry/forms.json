@@ -37250,6 +37250,32 @@
     {"label": "移除 BOM", "values": {"op": "remove", "a": "\uFEFFHello, BOM"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "bom-text", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::newline": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "op", "type": "select", "label": "操作", "default": "detect", "options": [
+     {"value": "detect", "label": "检测换行（不修改）"},
+     {"value": "lf", "label": "统一为 LF（\\n）"},
+     {"value": "crlf", "label": "统一为 CRLF（\\r\\n）"},
+     {"value": "cr", "label": "统一为 CR（\\r）"}
+    ]},
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "正文（不含操作首行）", "default": "第一行\n第二行\n第三行", "placeholder": "浏览器会把粘贴的 CRLF/CR 归一为 LF；输出仍可转换为真实 CRLF/CR"}
+   ],
+   "compose": "{op}\n{a}",
+   "composeMode": "raw",
+   "example": "detect\n第一行\n第二行",
+   "submitLabel": "执行",
+   "hint": "浏览器 textarea 会把输入换行归一为 LF；本页可统计 LF，并把输出转换为真实 CRLF/CR 后复制。不 trim、不补末尾换行。",
+   "empty": "输入正文后检测或转换；空正文也会显示无换行",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "LF 三行", "values": {"op": "detect", "a": "A\nB\nC"}},
+    {"label": "转 CRLF", "values": {"op": "crlf", "a": "A\nB\nC"}},
+    {"label": "转 CR", "values": {"op": "cr", "a": "A\nB\nC"}},
+    {"label": "空正文", "values": {"op": "detect", "a": ""}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "newline-text", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

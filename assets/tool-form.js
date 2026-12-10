@@ -3955,6 +3955,29 @@
         '<div class="bom-card"><small>TEXT PREVIEW · [FEFF] 仅为可见标记</small><pre class="bom-text"><code>' + esc(display) + '</code></pre></div>' +
         '<p class="bom-note">只处理正文最前面的一个 BOM；添加时已有 BOM 不会重复，移除时开头连续多个只去第一个，正文中间的 U+FEFF 保留。复制结果为原始文本（含真实 U+FEFF），不含 [FEFF] 标记。</p></div>';
     }
+    function visualizeNewlines(text) {
+      return text.replace(/\r\n/g, "\u240d\u240a").replace(/\r/g, "\u240d").replace(/\n/g, "\u240a");
+    }
+    function renderNewlineText(raw, warning, meta) {
+      var text = String(raw);
+      var nl = meta && meta.newline ? meta.newline : null;
+      var after = nl ? nl.after : { crlf: 0, lf: 0, cr: 0, total: 0, main: "none" };
+      var before = nl ? nl.before : after;
+      var op = nl ? nl.op : "detect";
+      var labels = { detect: "换行检测", lf: "已转为 LF", crlf: "已转为 CRLF", cr: "已转为 CR" };
+      var mainLabel = after.main === "none" ? "无换行" : after.main;
+      var changedNote = op !== "detect" && before.total !== after.total ? "换行总数由 " + before.total + " 变为 " + after.total : "";
+      var aria = (labels[op] || op) + "，CRLF " + after.crlf + "，LF " + after.lf + "，CR " + after.cr + "，主换行 " + mainLabel;
+      return '<div class="ws-newline" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="nl-head"><span class="nl-badge">' + esc(labels[op] || op) + '</span><small>主换行：' + esc(mainLabel) + ' ｜ 总计 ' + after.total + ' 处</small></div>' +
+        (warning ? '<p class="nl-warning" role="status">' + esc(warning) + '</p>' : '') +
+        '<div class="nl-stats"><span><small>CRLF</small><b data-crlf="' + after.crlf + '">' + after.crlf + '</b></span>' +
+          '<span><small>LF</small><b data-lf="' + after.lf + '">' + after.lf + '</b></span>' +
+          '<span><small>CR</small><b data-cr="' + after.cr + '">' + after.cr + '</b></span></div>' +
+        '<p class="nl-meta" data-before-crlf="' + before.crlf + '" data-before-lf="' + before.lf + '" data-before-cr="' + before.cr + '">转换前 CRLF ' + before.crlf + ' / LF ' + before.lf + ' / CR ' + before.cr + (changedNote ? '；' + esc(changedNote) : '') + '</p>' +
+        '<div class="nl-card"><small>TEXT PREVIEW · ␍␊=CRLF · ␍=CR · ␊=LF</small><pre class="nl-text"><code>' + esc(visualizeNewlines(text)) + '</code></pre></div>' +
+        '<p class="nl-note">浏览器 textarea 会把输入的 CRLF/CR 归一为 LF，因此页面输入通常只检测到 LF；直接原始输入/API 中的 CRLF 计一次、不重复计 LF。主换行平票按 CRLF → LF → CR，0 处显示“无换行”。不处理 U+2028/U+2029，不 trim、不补末尾换行；输出可为真实 CRLF/CR，复制不含可见符号。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5063,6 +5086,7 @@
           : ws.layout === "unicode-escape-stream" ? renderUnicodeEscape(raw)
           : ws.layout === "unicode-decoded-text" ? renderUnicodeDecode(raw, warning, meta)
           : ws.layout === "bom-text" ? renderBomText(raw, warning, meta)
+          : ws.layout === "newline-text" ? renderNewlineText(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5136,7 +5160,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
