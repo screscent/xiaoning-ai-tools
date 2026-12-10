@@ -36884,6 +36884,27 @@
     {"label": "完全一致", "values": {"a": "Accept: text/html\nCache-Control: no-cache", "b": "accept: text/html\ncache-control: no-cache"}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "http-header-ledger", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "diff::diff": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 12, "label": "原文本", "default": "a\nb\nc", "placeholder": "粘贴原文本；空行和空白会参与比较"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 12, "label": "新文本", "default": "a\nx\nc\nd", "placeholder": "粘贴新文本；按精确行 LCS 对齐"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原文本 + 单独一行 === + 新文本",
+   "submitLabel": "比较行差异",
+   "hint": "精确逐行 LCS：保留顺序、重复行、空行和行首/行尾空白；不忽略空白，不生成行号或 unified hunk。行数乘积上限 40 万。",
+   "empty": "粘贴两段文本，或载入示例；空行、重复行和空白都会参与精确比较",
+   "result": {"view": "rv05", "primaryMatch": "^[+\\-=]", "errorMatch": "^(文本过大|用一行 ===)"},
+   "presets": [
+    {"label": "默认示例", "values": {"a": "a\nb\nc", "b": "a\nx\nc\nd"}},
+    {"label": "重复行", "values": {"a": "a\na\nb", "b": "a\nb\nb"}},
+    {"label": "空行变化", "values": {"a": "a\n\nb", "b": "a\nx\nb"}},
+    {"label": "完全一致", "values": {"a": "line 1\nline 2\nline 3", "b": "line 1\nline 2\nline 3"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "exact-line-ledger", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

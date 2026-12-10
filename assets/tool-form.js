@@ -3643,6 +3643,38 @@
         '</div><ol class="env-rows">' + rows.join("") + '</ol>' +
         '<p class="env-note">' + cfg.note + '</p></div>';
     }
+    function renderExactLines(raw) {
+      var lines = String(raw).split("\n");
+      var counts = { added: 0, removed: 0, same: 0 };
+      var rows = [];
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i];
+        var m = line.match(/^([+\-=])( [\s\S]*)$/);
+        if (!m) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+        var sign = m[1], text = line.slice(2);
+        var kind = sign === "+" ? "added" : sign === "-" ? "removed" : "same";
+        counts[kind]++;
+        var label = kind === "added" ? "新增" : kind === "removed" ? "删除" : "相同";
+        var empty = text === "";
+        var aria = "第 " + (i + 1) + " 条结果，" + label + "，" + (empty ? "空行" : "内容 " + text);
+        rows.push('<li class="exact-row ' + kind + '" data-kind="' + kind + '" data-index="' + (i + 1) + '" data-empty="' + (empty ? "1" : "0") + '" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' +
+          '<span class="sign" aria-hidden="true">' + sign + '</span><span class="tag">' + label + '</span>' +
+          '<code class="line-text' + (empty ? ' is-empty' : '') + '">' + (empty ? '<span class="empty-mark">空行</span>' : esc(text)) + '</code></li>');
+      }
+      var total = rows.length;
+      var allSame = counts.added === 0 && counts.removed === 0;
+      var ariaAll = "结果共 " + total + " 行；新增 " + counts.added + "，删除 " + counts.removed + "，相同 " + counts.same + (allSame ? "；所有行一致" : "");
+      function stat(cls, label, value, attr) { return '<span class="' + cls + '"><small>' + label + '</small><b ' + attr + '>' + value + '</b></span>'; }
+      return '<div class="ws-lines" role="group" aria-label="' + esc(ariaAll) + '">' +
+        (allSame ? '<p class="lines-same" role="status"><strong>所有行一致</strong><span>没有新增或删除行；下方仍按原顺序显示全部相同行。</span></p>' : '') +
+        '<div class="line-stats">' +
+          stat("total", "结果行", total, 'data-total="' + total + '"') +
+          stat("added", "新增 +", counts.added, 'data-added="' + counts.added + '"') +
+          stat("removed", "删除 −", counts.removed, 'data-removed="' + counts.removed + '"') +
+          stat("same", "相同 =", counts.same, 'data-same="' + counts.same + '"') +
+        '</div><ol class="exact-lines">' + rows.join("") + '</ol>' +
+        '<p class="lines-note">精确逐行 LCS：保留顺序、重复行、空行和行首/行尾空白；不做忽略空白、行号或 unified hunk。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -4729,6 +4761,7 @@
           : ws.layout === "url-param-ledger" ? renderUrlDiff(raw)
           : ws.layout === "env-key-ledger" ? renderEnvDiff(raw, false)
           : ws.layout === "http-header-ledger" ? renderEnvDiff(raw, true)
+          : ws.layout === "exact-line-ledger" ? renderExactLines(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
