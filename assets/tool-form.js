@@ -3294,6 +3294,24 @@
         '<div class="ws-frac-facts"><span><small>分子</small><b>' + esc(na) + '</b></span><span><small>分母</small><b>' + esc(nb) + '</b></span></div>' +
         '</div>';
     }
+    function renderQuadRoots(raw) {
+      var text = String(raw).trim();
+      var dm = text.match(/判别式\s*(-?[\d.eE+]+)/);
+      var linear = /^a 不能为 0/.test(text);
+      var d = dm ? dm[1] : "—";
+      var kind = linear ? "一次方程" : (d === "—" ? "—" : (Number(d) > 0 ? "两实根" : Number(d) === 0 ? "重根" : "无实根"));
+      var roots = text.split("\n").slice(1).filter(Boolean).map(function (line) {
+        return '<div class="ws-quad-root">' + esc(line) + '</div>';
+      }).join("");
+      var rem = text.match(/判别式\s*[-\d.eE+]+\s*[^\n：]*：\s*(重根 x = [-\d.eE+]+)/);
+      if (rem) roots = '<div class="ws-quad-root">' + esc(rem[1]) + '</div>';
+      var am = text.match(/a 不能为 0（降为一次方程：x = ([-\d.eE+]+)/);
+      if (am) roots = '<div class="ws-quad-root">x = ' + esc(am[1]) + '</div>';
+      return '<div class="ws-quad" role="group" aria-label="' + esc(text.replace(/\n/g, "，")) + '">' +
+        '<div class="ws-quad-hero"><small>判别式</small><b>' + esc(linear ? "a = 0" : d) + '</b><span>' + esc(kind) + '</span></div>' +
+        (roots ? '<div class="ws-quad-roots">' + roots + '</div>' : '') +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3819,6 +3837,7 @@
           : ws.layout === "round-result" ? renderRoundResult(raw)
           : ws.layout === "change-rate" ? renderChangeRate(raw)
           : ws.layout === "frac-reduce" ? renderFracReduce(raw)
+          : ws.layout === "quad-roots" ? renderQuadRoots(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
