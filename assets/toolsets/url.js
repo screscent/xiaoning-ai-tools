@@ -5699,7 +5699,27 @@ function uQsSort(s){
     return x;
   }catch(e){const x=new String('URL 无效：'+e.message);x.__xnError='1';return x}
 }
-function uQsRemove(s){const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(lines.length<2)return '第一行写要移除的参数（逗号分隔），第二行写 URL';const drop=lines[0].split(/[,，]/).map(x=>x.trim()).filter(Boolean);let u;try{u=new URL(lines.slice(1).join(''))}catch(e){return 'URL 无效：'+e.message}drop.forEach(k=>u.searchParams.delete(k));return u.href+'\n移除参数 '+drop.length+' 个'}
+function uQsRemove(s){
+  const rawLines=String(s==null?'':s).split(/\r?\n/);
+  const keyLine=(rawLines[0]||'').trim();
+  const target=rawLines.slice(1).map(x=>x.trim()).filter(Boolean).join('');
+  if(!keyLine){const e=new String('请输入要移除的参数名，多个名称用逗号分隔');e.__xnError='1';return e}
+  if(!target){const e=new String('请在下一行填写包含协议的绝对 URL');e.__xnError='1';return e}
+  const drop=keyLine.split(/[,，]/).map(x=>x.trim()).filter(Boolean);
+  let u;
+  try{u=new URL(target)}catch(e){const x=new String('URL 无效：'+e.message+'；请使用包含协议的绝对 URL');x.__xnError='1';return x}
+  const requestedMap=new Map();
+  drop.forEach(k=>{const row=requestedMap.get(k)||{key:k,requests:0,matched:0};row.requests++;requestedMap.set(k,row)});
+  let before=0;
+  u.searchParams.forEach((v,k)=>{before++;const row=requestedMap.get(k);if(row)row.matched++});
+  drop.forEach(k=>u.searchParams.delete(k));
+  let after=0;u.searchParams.forEach(()=>{after++});
+  const keys=[...requestedMap.values()],removed=keys.reduce((n,r)=>n+r.matched,0);
+  const raw=u.href+'\n移除参数 '+drop.length+' 个';
+  const x=new String(raw);
+  x.__xnQsRemove={href:u.href,requested:drop.length,removed,before,after,hash:u.hash,keys};
+  return x;
+}
 function uQsMerge(s){const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(lines.length<2)return '两行各写一个 URL';let a,b;try{a=new URL(lines[0]);b=new URL(lines[1])}catch(e){return 'URL 无效：'+e.message}b.searchParams.forEach((v,k)=>a.searchParams.set(k,v));return a.href}
 function uSlug(s){const t=String(s).trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return t||'(无 ASCII 字符可转)'}
 function uUrlExt(s){const t=String(s).trim();const m=t.match(/\.([a-z0-9]+)(?:[?#]|$)/i);if(!m)return '未识别到扩展名';const map={html:'text/html',htm:'text/html',css:'text/css',js:'text/javascript',json:'application/json',xml:'application/xml',txt:'text/plain',csv:'text/csv',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',svg:'image/svg+xml',pdf:'application/pdf',zip:'application/zip',mp4:'video/mp4',mp3:'audio/mpeg'};const ext=m[1].toLowerCase();return '扩展名 .'+ext+'\nMIME '+(map[ext]||'（未收录）')}

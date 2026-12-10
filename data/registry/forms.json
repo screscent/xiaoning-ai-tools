@@ -38223,6 +38223,28 @@
     {"label": "无效 URL", "values": {"a": "foo"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "sorted-query", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::qsremove": {
+   "toolset": "url",
+   "fields": [
+    {"id": "keys", "type": "text", "label": "要删除的参数名", "required": true, "default": "utm_source,utm_medium", "placeholder": "多个名称用英文或中文逗号分隔；区分大小写"},
+    {"id": "url", "type": "text", "multiline": true, "rows": 6, "label": "目标 URL", "required": true, "default": "https://a.com/p?utm_source=x&utm_medium=y&id=42#overview", "placeholder": "https://example.com/path?a=1&a=2；多行内容会直接连接"}
+   ],
+   "compose": "{keys}\n{url}",
+   "composeMode": "raw",
+   "example": "utm_source,utm_medium\nhttps://a.com/p?utm_source=x&utm_medium=y&id=42#overview",
+   "submitLabel": "删除指定参数",
+   "copyLabel": "复制全部结果",
+   "hint": "第一行填写参数名，支持中英文逗号；第二行起填写一个绝对 URL（多行会直接连接）。每个键会删除全部同名值，区分大小写；结果中的“请求键条目”不等于“实际删除值数”。",
+   "empty": "填写参数名与 URL 后删除指定查询参数",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "跟踪参数", "values": {"keys": "utm_source，utm_medium", "url": "https://a.com/p?utm_source=x&utm_medium=y&id=42#overview"}},
+    {"label": "同名全删", "values": {"keys": "tag,tag", "url": "https://a.com/p?tag=a&tag=b&keep=1"}},
+    {"label": "未命中与大小写", "values": {"keys": "zz,A", "url": "https://a.com/p?a=1"}},
+    {"label": "无效 URL", "values": {"keys": "a", "url": "foo"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "removed-params", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

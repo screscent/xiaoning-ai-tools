@@ -6,6 +6,9 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c];
     });
   }
+  function escAttr(s) {
+    return esc(s).replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
   function compose(tpl, values, exact) {
     var out = String(tpl || "").replace(/\{(\w+)(?::(\d+))?\}/g, function (_, k, pad) {
       var v = values[k] == null ? "" : String(values[k]);
@@ -4460,6 +4463,24 @@
         '<details class="base-original"><summary>查看原始输入</summary><code>' + esc(m.original) + '</code></details>' +
         '<p class="base-note">query 与 hash 不参与目录/文件名计算；端口保留在 Origin 中。末尾斜杠表示文件名（末段）为空。复制全部报告仍使用旧版五行文本。</p></div>';
     }
+    function renderRemovedParams(raw, warning, meta) {
+      if (!meta || !meta.qsremove) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.qsremove, keys = m.keys || [];
+      var aria = "删除参数结果，请求键条目 " + m.requested + "，实际删除参数值 " + m.removed + "，剩余 " + m.after;
+      return '<div class="ws-qsrm" role="group" data-requested="' + m.requested + '" data-removed="' + m.removed + '" data-before="' + m.before + '" data-after="' + m.after + '" aria-label="' + esc(aria) + '">' +
+        '<div class="qsrm-card"><div class="qsrm-head"><small>RESULT URL · 同名参数全部删除</small><button type="button" class="qsrm-copy" data-qsrm-copy aria-label="只复制删除后的 URL">只复制 URL</button></div>' +
+          '<pre class="qsrm-url"><code>' + esc(m.href) + '</code></pre></div>' +
+        '<div class="qsrm-stats"><span><small>请求键条目</small><b data-requested="' + m.requested + '">' + m.requested + '</b></span>' +
+          '<span><small>实际删除参数值</small><b data-removed="' + m.removed + '">' + m.removed + '</b></span>' +
+          '<span><small>剩余参数值</small><b data-after="' + m.after + '">' + m.after + '</b></span></div>' +
+        (keys.length ? '<ol class="qsrm-keys">' + keys.map(function (r) {
+          return '<li class="' + (r.matched ? 'is-hit' : 'is-miss') + '" data-remove-key="' + escAttr(r.key) + '" data-requests="' + r.requests + '" data-matched="' + r.matched + '">' +
+            '<code>' + esc(r.key) + '</code><span>' + (r.matched ? '删除 ' + r.matched + ' 个值' : '未出现') + '</span><small>请求 ' + r.requests + ' 次</small></li>';
+        }).join("") + '</ol>' : '<p class="qsrm-warn" role="status"><strong>没有有效的参数名</strong><span>首行只有逗号或空白，未执行删除；请求键条目为 0。</span></p>') +
+        (keys.length && m.removed === 0 ? '<p class="qsrm-warn" role="status"><strong>没有参数值被删除</strong><span>请检查键名拼写与大小写；请求 ' + m.requested + ' 个条目不等于命中 ' + m.requested + ' 个参数。</span></p>' : '') +
+        (m.hash ? '<p class="qsrm-kept" role="status">原 URL 的 hash 锚点保留：<code>' + esc(m.hash) + '</code></p>' : '') +
+        '<p class="qsrm-note">键名按 URL 解码后的查询键精确匹配，区分大小写；<code>a b</code> 可匹配 <code>a%20b</code>，而 <code>a%20b</code> 按字面键名处理。重复请求会重复计数，但同名值只删除一次。复制全部结果仍保留旧版“移除参数 N 个”摘要，其中 N 是请求条目数，不是实际删除值数。</p></div>';
+    }
     function renderSortedQuery(raw, warning, meta) {
       if (!meta || !meta.qssort) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.qssort, params = m.params || [], shown = params.slice(0, 100);
@@ -5868,6 +5889,7 @@
           : ws.layout === "base-parts" ? renderBaseParts(raw, warning, meta)
           : ws.layout === "resolved-url" ? renderResolvedUrl(raw, warning, meta)
           : ws.layout === "sorted-query" ? renderSortedQuery(raw, warning, meta)
+          : ws.layout === "removed-params" ? renderRemovedParams(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5941,7 +5963,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
@@ -6127,6 +6149,16 @@
     card.addEventListener("click", function (event) {
       var target = event.target;
       var cipherButton = target && target.closest ? target.closest("[data-cipher-copy]") : null;
+      var qsrmButton = target && target.closest ? target.closest("[data-qsrm-copy]") : null;
+      if (qsrmButton && card.contains(qsrmButton)) {
+        var qsrmCode = qsrmButton.closest(".qsrm-card")?.querySelector(".qsrm-url code");
+        var qsrmText = qsrmCode ? qsrmCode.textContent : "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(qsrmText).then(function () { if (msg) msg.textContent = "已复制 URL"; })
+            .catch(function () { if (msg) msg.textContent = "复制失败"; });
+        } else if (msg) msg.textContent = "复制不可用";
+        return;
+      }
       var baseButton = target && target.closest ? target.closest("[data-base-copy]") : null;
       if (baseButton && card.contains(baseButton)) {
         var baseCode = baseButton.closest(".base-card")?.querySelector(".base-url code");
