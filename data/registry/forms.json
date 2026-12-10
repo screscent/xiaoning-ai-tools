@@ -36821,6 +36821,27 @@
     {"label": "完全一致", "values": {"a": "1.5\n-2\n0", "b": "1.5\n-2\n0"}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "number-row-ledger", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "diff::diffurl": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "label": "原 URL（http/https）", "default": "https://example.com/search?q=hello&page=1&sort=price&tag=a&tag=b", "placeholder": "https://example.com/path?a=1"},
+    {"id": "b", "type": "text", "label": "新 URL（http/https）", "default": "https://example.com/search?q=hello&page=2&tag=a&tag=c&utm_source=news", "placeholder": "https://example.com/path?a=2"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原 URL + 单独一行 === + 新 URL",
+   "submitLabel": "比较 URL",
+   "hint": "仅支持 http(s)：比较 origin + pathname 与查询参数；参数键排序，同名值按顺序全部保留；hash 与账号密码不参与比较。",
+   "empty": "粘贴两个完整 http(s) URL，比较地址路径与查询参数；不会发起网络请求",
+   "result": {"view": "rv05", "primaryMatch": "^(路径|参数)", "errorMatch": "^(URL 解析失败|用一行 ===)"},
+   "presets": [
+    {"label": "默认示例", "values": {"a": "https://example.com/search?q=hello&page=1&sort=price&tag=a&tag=b", "b": "https://example.com/search?q=hello&page=2&tag=a&tag=c&utm_source=news"}},
+    {"label": "路径不同", "values": {"a": "https://example.com/old?a=1", "b": "https://example.com/new?a=1"}},
+    {"label": "重复与空值", "values": {"a": "https://example.com/p?tag=a&tag=b&empty=", "b": "https://example.com/p?tag=a&empty=1"}},
+    {"label": "一致（忽略锚点）", "values": {"a": "https://example.com/p?a=1#x", "b": "https://example.com/p?a=1#y"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "url-param-ledger", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

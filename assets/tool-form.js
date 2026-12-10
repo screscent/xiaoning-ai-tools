@@ -3507,6 +3507,73 @@
         '<ol class="ws-num-rows">' + rows.join("") + '</ol>' +
         '<p class="ws-num-note">行号为原始文本行号：空行不计入有效行数，也不会产生事件；两侧按相同行号比较，不做自动行对齐。变化率 = 差值 ÷ |原值|，原值为 0 时显示 —。</p></div>';
     }
+    function renderUrlDiff(raw) {
+      var lines = String(raw).split("\n");
+      var pm = lines[0].match(/^路径(一致|不同)：([\s\S]*)$/);
+      if (!pm || !/^参数差异：/.test(lines[1] || "")) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var samePath = pm[1] === "一致";
+      var oldPath = pm[2], newPath = "";
+      if (!samePath) {
+        var arrow = oldPath.indexOf(" → ");
+        if (arrow < 0) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+        newPath = oldPath.slice(arrow + 3); oldPath = oldPath.slice(0, arrow);
+      }
+      var noDiff = lines[1] === "参数差异：无";
+      var counts = { added: 0, removed: 0, changed: 0 };
+      var rows = [];
+      for (var i = 2; i < lines.length; i++) {
+        var line = lines[i];
+        if (!line) continue;
+        var em = line.match(/^([+\-~]) ([\s\S]*)$/);
+        if (!em) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+        var sign = em[1], rest = em[2], key = "", oldVals = null, newVals = null, parsed = null;
+        try {
+          if (sign === "~") {
+            var cm = rest.match(/^("(?:[^"\\]|\\.)*") = ([\s\S]*)$/);
+            if (!cm) throw new Error("bad changed grammar");
+            key = JSON.parse(cm[1]); parsed = JSON.parse(cm[2]);
+            oldVals = parsed.a; newVals = parsed.b;
+          } else {
+            var am = rest.match(/^("(?:[^"\\]|\\.)*") = ([\s\S]*)$/);
+            if (!am) throw new Error("bad list grammar");
+            key = JSON.parse(am[1]); var vals = JSON.parse(am[2]);
+            if (sign === "+") { newVals = vals; oldVals = null; } else { oldVals = vals; newVals = null; }
+          }
+        } catch (e) { return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>'; }
+        var kind = sign === "+" ? "added" : sign === "-" ? "removed" : "changed";
+        counts[kind]++;
+        var label = kind === "added" ? "新增" : kind === "removed" ? "删除" : "修改";
+        function valsHtml(vals, side) {
+          if (vals === null) return '<span class="vals missing" data-side="' + side + '">—</span>';
+          if (!vals.length) return '<span class="vals" data-side="' + side + '"><span class="pval empty">(无值)</span></span>';
+          return '<span class="vals" data-side="' + side + '" data-count="' + vals.length + '">' +
+            vals.map(function (v, vi) { return '<code class="pval" data-index="' + vi + '">' + esc(v) + '</code>'; }).join("") + '</span>';
+        }
+        var aria = "参数 " + key + "，" + label + "；原值 " + (oldVals === null ? "不存在" : JSON.stringify(oldVals)) +
+          "；新值 " + (newVals === null ? "不存在" : JSON.stringify(newVals));
+        rows.push('<li class="param-row ' + kind + '" data-kind="' + kind + '" data-key="' + esc(key).replace(/"/g, "&quot;") + '" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' +
+          '<span class="tag">' + label + '</span><code class="pkey">' + esc(key) + '</code>' +
+          '<span class="value-grid"><span class="side"><small>原</small>' + valsHtml(oldVals, "a") + '</span>' +
+          '<span class="path-arrow" aria-hidden="true">→</span>' +
+          '<span class="side"><small>新</small>' + valsHtml(newVals, "b") + '</span></span></li>');
+      }
+      var total = rows.length;
+      var ariaAll = (samePath ? "地址路径一致 " + oldPath : "地址路径不同，原 " + oldPath + "，新 " + newPath) +
+        "；参数变更 " + total + "，新增 " + counts.added + "，删除 " + counts.removed + "，修改 " + counts.changed;
+      return '<div class="ws-url" role="group" aria-label="' + esc(ariaAll) + '">' +
+        '<div class="url-path ' + (samePath ? "same" : "different") + '" data-path="' + (samePath ? "same" : "different") + '">' +
+          '<span class="path-state">' + (samePath ? "路径一致" : "路径不同") + '</span>' +
+          '<div class="path-urls"><code class="old-path">' + esc(oldPath) + '</code>' +
+          (samePath ? "" : '<span class="path-arrow" aria-hidden="true">→</span><code class="new-path">' + esc(newPath) + '</code>') + '</div></div>' +
+        (noDiff ? '<p class="url-no-diff" role="status"><strong>参数差异：无</strong><span>所有同名参数的值及顺序均一致。</span></p>' :
+          '<div class="url-stats">' +
+            '<span class="total"><small>参数变更</small><b data-total="' + total + '">' + total + '</b></span>' +
+            '<span class="added"><small>新增 +</small><b data-added="' + counts.added + '">' + counts.added + '</b></span>' +
+            '<span class="removed"><small>删除 −</small><b data-removed="' + counts.removed + '">' + counts.removed + '</b></span>' +
+            '<span class="changed"><small>修改 ~</small><b data-changed="' + counts.changed + '">' + counts.changed + '</b></span></div>' +
+          '<ol class="url-params">' + rows.join("") + '</ol>') +
+        '<p class="url-note">仅比较 http(s) 的 origin + pathname 与查询参数；参数键排序，同名值按出现顺序全部保留。hash、账号密码不参与比较；?a 与 ?a= 视为相同空值。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -4590,6 +4657,7 @@
           : ws.layout === "damerau-hero" ? renderDamerau(raw)
           : ws.layout === "json-path-ledger" ? renderJsonDiff(raw)
           : ws.layout === "number-row-ledger" ? renderNumberRows(raw)
+          : ws.layout === "url-param-ledger" ? renderUrlDiff(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

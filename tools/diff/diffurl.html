@@ -9,19 +9,41 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/dev/index.html">开发与代码</a> / <a href="../../tools/diff/index.html">文本差异对比</a> / URL 参数差异</div>
-<h1>URL 参数差异</h1><p class="lead">比较路径与查询参数增删改</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">开发与代码 · 文本差异对比</div>
+  <h1>URL 参数差异</h1>
+  <p class="lead">比较路径与查询参数增删改</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-workspace" data-form="diff::diffurl" data-workspace="W-11" data-relation="R1">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">仅支持 http(s)：比较 origin + pathname 与查询参数；参数键排序，同名值按顺序全部保留；hash 与账号密码不参与比较。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">比较 URL</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">粘贴两个完整 http(s) URL，比较地址路径与查询参数；不会发起网络请求</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/diff/diff.html">行级差异</a><a class="chip" href="../../tools/diff/stats.html">差异统计</a><a class="chip" href="../../tools/diff/sim.html">文本相似度</a><a class="chip" href="../../tools/diff/unified.html">统一 diff 格式</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：原 URL + 单独一行 === + 新 URL。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "diffurl"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "a", "type": "text", "label": "原 URL（http/https）", "default": "https://example.com/search?q=hello&page=1&sort=price&tag=a&tag=b", "placeholder": "https://example.com/path?a=1"}, {"id": "b", "type": "text", "label": "新 URL（http/https）", "default": "https://example.com/search?q=hello&page=2&tag=a&tag=c&utm_source=news", "placeholder": "https://example.com/path?a=2"}], "compose": "{a}\n===\n{b}", "composeMode": "raw", "example": "原 URL + 单独一行 === + 新 URL", "submitLabel": "比较 URL", "hint": "仅支持 http(s)：比较 origin + pathname 与查询参数；参数键排序，同名值按顺序全部保留；hash 与账号密码不参与比较。", "empty": "粘贴两个完整 http(s) URL，比较地址路径与查询参数；不会发起网络请求", "result": {"view": "rv05", "primaryMatch": "^(路径|参数)", "errorMatch": "^(URL 解析失败|用一行 ===)"}, "presets": [{"label": "默认示例", "values": {"a": "https://example.com/search?q=hello&page=1&sort=price&tag=a&tag=b", "b": "https://example.com/search?q=hello&page=2&tag=a&tag=c&utm_source=news"}}, {"label": "路径不同", "values": {"a": "https://example.com/old?a=1", "b": "https://example.com/new?a=1"}}, {"label": "重复与空值", "values": {"a": "https://example.com/p?tag=a&tag=b&empty=", "b": "https://example.com/p?tag=a&empty=1"}}, {"label": "一致（忽略锚点）", "values": {"a": "https://example.com/p?a=1#x", "b": "https://example.com/p?a=1#y"}}], "workspace": {"model": "W-11", "relation": "R1", "layout": "url-param-ledger", "result": "rv05", "live": false, "copyRaw": true}, "key": "diffurl"};</script>
 <script src="../../assets/toolsets/diff.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
