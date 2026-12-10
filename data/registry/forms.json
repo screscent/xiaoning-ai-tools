@@ -36357,6 +36357,27 @@
     "result": "rv05",
     "live": false
    }
+  },
+  "diff::sim": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 8, "label": "原文", "default": "hello world", "placeholder": "粘贴原始文本"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 8, "label": "新文", "default": "hello world", "placeholder": "粘贴新文本"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原文 + 换行 === 换行 + 新文",
+   "submitLabel": "计算相似度",
+   "hint": "比较相邻字符组合（二元组）的重合程度；不是行差异或语义相似度。无需手动输入分隔符。",
+   "empty": "填写两段文本后计算相似度；空文本也可比较",
+   "result": {"view": "rv05", "primaryMatch": "字符二元组相似度", "errorMatch": "^用一行"},
+   "presets": [
+    {"label": "相同句子", "values": {"a": "hello world", "b": "hello world"}},
+    {"label": "局部相似", "values": {"a": "hello world", "b": "hello there"}},
+    {"label": "完全不同", "values": {"a": "abc", "b": "xyz"}},
+    {"label": "空文本", "values": {"a": "", "b": ""}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "sim-gauge", "result": "rv05", "live": false}
   }
  }
 }

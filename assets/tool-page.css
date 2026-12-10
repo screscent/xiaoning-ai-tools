@@ -2281,3 +2281,21 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-diffstat>i>em{display:block;height:100%;border-radius:999px;background:var(--line-blue)}
 .ws-diffstat.add>i>em{background:var(--line-teal)}.ws-diffstat.del>i>em{background:var(--line-amber-strong)}
 @media (max-width:700px){.tool-workspace[data-form="diff::stats"] #toolFormFields{grid-template-columns:1fr}.tool-workspace[data-form="diff::stats"] #toolFormFields .form-field.is-wide{grid-column:1 / -1}.ws-diffstats-hero{grid-template-columns:1fr}.ws-diffstats-hero span{justify-self:start}}
+.tool-workspace[data-form="diff::sim"] #toolFormFields{grid-template-columns:1fr 1fr}
+.tool-workspace[data-form="diff::sim"] #toolFormFields .form-field.is-wide{grid-column:auto}
+.ws-simgauge{display:grid;gap:12px}
+.ws-simgauge-main{display:flex;align-items:center;gap:18px;padding:16px;border:1px solid var(--line-200);border-radius:10px;background:var(--bg-050)}
+.ws-simgauge .ring{flex:0 0 132px;width:132px;height:132px;border-radius:50%;display:grid;place-items:center}
+.ws-simgauge .ring>span{width:104px;height:104px;border-radius:50%;background:var(--card);display:grid;align-content:center;justify-items:center;gap:3px}
+.ws-simgauge .ring b{font:700 24px/1.1 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
+.ws-simgauge .ring small{font-size:12px;color:var(--ink-500)}
+.ws-simgauge .copy{min-width:0;display:grid;gap:6px}
+.ws-simgauge .copy>small{font-size:12px;color:var(--ink-500)}
+.ws-simgauge .copy>strong{font-size:16px;line-height:1.4;color:var(--ink-900)}
+.ws-simgauge .copy>p{margin:0;font-size:13px;line-height:1.6;color:var(--ink-500)}
+.ws-simgauge-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ws-simgauge-facts>span{display:grid;gap:3px;padding:10px 12px;border:1px solid var(--line-200);border-radius:10px;background:var(--card)}
+.ws-simgauge-facts small{font-size:12px;color:var(--ink-500)}
+.ws-simgauge-facts b{font:600 15px/1.35 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
+.ws-simgauge-note{margin:0;font-size:12px;line-height:1.55;color:var(--ink-400)}
+@media (max-width:700px){.tool-workspace[data-form="diff::sim"] #toolFormFields{grid-template-columns:1fr}.tool-workspace[data-form="diff::sim"] #toolFormFields .form-field.is-wide{grid-column:1 / -1}.ws-simgauge-main{flex-direction:column;text-align:center}.ws-simgauge .copy{justify-items:center}.ws-simgauge-facts{grid-template-columns:1fr}}

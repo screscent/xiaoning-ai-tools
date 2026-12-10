@@ -3361,6 +3361,20 @@
         '<div class="ws-pv-facts"><span><small>输入</small><b>' + esc(n) + '</b></span><span><small>结论</small><b>' + esc(isPrime ? "质数" : (factor ? "合数" : "偶数/合数")) + '</b></span></div>' +
         '</div>';
     }
+    function renderSimGauge(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/^字符二元组相似度:\s*([\d.]+)%\s*\n原文长度\s*(\d+)｜新文长度\s*(\d+)$/);
+      if (!m) return '<p class="result-primary">' + esc(text) + '</p>';
+      var pct = m[1], a = Number(m[2]), b = Number(m[3]);
+      var deg = Math.max(0, Math.min(100, parseFloat(pct))) * 3.6;
+      var noBigrams = a < 2 && b < 2;
+      var aria = "字符二元组相似度 " + pct + "%，原文长度 " + a + "，新文长度 " + b + (noBigrams ? "；两段均不足两个字符，没有可比较的二元组，按现算法为 100%" : "");
+      return '<div class="ws-simgauge" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="ws-simgauge-main"><div class="ring" role="img" aria-label="相似度 ' + esc(pct) + '%" style="background:conic-gradient(var(--blue-600) ' + deg.toFixed(1) + 'deg,var(--blue-050) 0)"><span><b>' + esc(pct) + '%</b><small>相似度</small></span></div>' +
+        '<div class="copy"><small>字符二元组</small><strong>相邻字符组合的重合程度</strong><p>按二元组 multiset 交集计算，不等同于行差异或语义相似。</p></div></div>' +
+        '<div class="ws-simgauge-facts"><span><small>原文长度</small><b>' + a + ' 字符</b></span><span><small>新文长度</small><b>' + b + ' 字符</b></span></div>' +
+        (noBigrams ? '<p class="ws-simgauge-note">两段均不足两个字符，没有可比较的二元组；当前算法在总数为 0 时返回 100%。</p>' : '<p class="ws-simgauge-note">长度按 JavaScript 字符计数；结果保留两位小数。</p>') + '</div>';
+    }
     function renderDiffStats(raw) {
       var text = String(raw).trim();
       var m = text.match(/新增行\s*(\d+)\s*\n删除行\s*(\d+)\s*\n相同行\s*(\d+)\s*\n行相似度\s*([\d.]+)%/);
@@ -3975,6 +3989,7 @@
           : ws.layout === "gcd-divisors" ? renderGcdDivisors(raw)
           : ws.layout === "ratio-split" ? renderRatioSplit(raw)
           : ws.layout === "diff-stats" ? renderDiffStats(raw)
+          : ws.layout === "sim-gauge" ? renderSimGauge(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
