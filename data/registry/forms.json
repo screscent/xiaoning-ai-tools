@@ -36546,6 +36546,27 @@
     {"label": "HTML 特殊字符", "values": {"a": "<img src=x onerror=\"window.__xnXss=1\">", "b": "<b>新文本</b>"}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "html-source", "result": "rv05", "live": false}
+  },
+  "diff::numbered": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 9, "label": "原文", "default": "alpha\nbeta\ngamma", "placeholder": "粘贴原始文本"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 9, "label": "新文", "default": "alpha\nbeta2\ngamma\ndelta", "placeholder": "粘贴修改后的文本"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原文 + 单独一行 === + 新文",
+   "submitLabel": "生成行号差异",
+   "hint": "按 LCS 对齐并分别显示原文/新文行号；− 为删除、+ 为新增。最多输出前 300 行，行数乘积超过 40 万会提示过大。无需手输 ===。",
+   "empty": "填写原文和新文后生成 LCS 双行号差异；空文本也可比较",
+   "result": {"view": "rv05", "primaryMatch": "\\S", "errorMatch": "^文本过大"},
+   "presets": [
+    {"label": "局部修改", "values": {"a": "alpha\nbeta\ngamma", "b": "alpha\nbeta2\ngamma\ndelta"}},
+    {"label": "完全一致", "values": {"a": "a\nb", "b": "a\nb"}},
+    {"label": "右侧缺行", "values": {"a": "a\nb", "b": "a"}},
+    {"label": "重复行 LCS", "values": {"a": "a\nb\na", "b": "a\na"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "lcs-line-ledger", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

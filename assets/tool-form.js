@@ -3420,6 +3420,39 @@
         '<p class="ws-lev-note">' + esc(rawNote) + '；长度按 trim 后的 Unicode 码点计数，每段最多 400 码点。</p>' +
         '</div>';
     }
+    function renderNumberedLines(raw) {
+      var text = String(raw);
+      var lines = text.split("\n");
+      var counts = { same: 0, del: 0, ins: 0 };
+      var rows = lines.map(function (line, i) {
+        var m = line.match(/^ (\s*)(\d+) (\s*)(\d+)  ([\s\S]*)$/);
+        var kind = "same", oldLine = "", newLine = "", value = "";
+        if (m) { oldLine = m[2]; newLine = m[4]; value = m[5]; }
+        else if ((m = line.match(/^-(\s*)(\d+) {6}([\s\S]*)$/))) { kind = "del"; oldLine = m[2]; value = m[3]; }
+        else if ((m = line.match(/^ {4}(\s*)(\d+) \+([\s\S]*)$/))) { kind = "ins"; newLine = m[2]; value = m[3]; }
+        else return null;
+        counts[kind] += 1;
+        var label = kind === "same" ? "相同" : kind === "del" ? "删除" : "新增";
+        var mark = kind === "same" ? "=" : kind === "del" ? "−" : "+";
+        var oldText = oldLine || "无", newText = newLine || "无";
+        var aria = "条目 " + (i + 1) + "，" + label + "；原文行号 " + oldText + "，新文行号 " + newText + "；正文 " + (value || "空");
+        return '<div class="ws-num-row ' + kind + '" data-kind="' + kind + '" data-old="' + esc(oldLine) + '" data-new="' + esc(newLine) + '" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' +
+          '<span class="ln old' + (oldLine ? "" : " missing") + '" aria-hidden="true">' + (oldLine ? esc(oldLine) : "—") + '</span>' +
+          '<span class="ln new' + (newLine ? "" : " missing") + '" aria-hidden="true">' + (newLine ? esc(newLine) : "—") + '</span>' +
+          '<span class="state"><i aria-hidden="true">' + mark + '</i>' + label + '</span>' +
+          '<code' + (value === "" ? ' data-empty="true"' : "") + '>' + esc(value) + '</code></div>';
+      });
+      if (!rows.length || rows.some(function (r) { return r === null; })) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var total = rows.length;
+      var atLimit = total === 300;
+      var aria = "LCS 双行号差异，相同 " + counts.same + " 行，删除 " + counts.del + " 行，新增 " + counts.ins + " 行，当前输出 " + total + " 行" + (atLimit ? "；已达到 300 行上限，若有后续结果则未生成" : "");
+      var cards = [{ k: "same", label: "相同", v: counts.same }, { k: "del", label: "删除", v: counts.del }, { k: "ins", label: "新增", v: counts.ins }, { k: "total", label: "输出行", v: total }];
+      return '<div class="ws-num" role="group" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' +
+        '<div class="ws-num-counts">' + cards.map(function (c) { return '<span class="' + c.k + '"><small>' + c.label + '</small><b data-count="' + c.k + '">' + c.v + '</b></span>'; }).join("") + '</div>' +
+        '<div class="ws-num-rows">' + rows.join("") + '</div>' +
+        (atLimit ? '<p class="ws-num-limit" role="status">已达到 300 个输出行上限；若 LCS 结果超过 300 行，后续内容未生成。算法未提供总行数，因此不虚构截断数量。</p>' : '') +
+        '<p class="ws-num-note">LCS 对齐；原文/新文行号分别累计，— 表示该侧无对应行；行号在界面中去除对齐填充，正文保留原始空格。</p></div>';
+    }
     function renderHtmlSource(raw) {
       var text = String(raw).trim();
       var lines = text.split("\n");
@@ -4202,6 +4235,7 @@
           : ws.layout === "side-rows" ? renderSideRows(raw)
           : ws.layout === "distance-hero" ? renderDistanceHero(raw)
           : ws.layout === "html-source" ? renderHtmlSource(raw)
+          : ws.layout === "lcs-line-ledger" ? renderNumberedLines(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
