@@ -4283,9 +4283,12 @@ function tfSortLines(s){
   return arr.join('\n')+'\n\n排序方式 '+(modes.includes(mode)?mode:'asc')+'，共 '+arr.length+' 行';
 }
 function tfTrimLines(s){
-  const rows=String(s).split(/\r?\n/);let n=0;
+  const rows=String(s==null?'':s).split(/\r?\n/);let n=0;
   const out=rows.map(r=>{const t=r.replace(/^[\s\u3000]+|[\s\u3000]+$/g,'');if(t!==r)n++;return t});
-  return out.join('\n')+'\n\n清理 '+n+' 行首尾空白';
+  const text=out.join('\n');
+  const x=new String(text);
+  x.__xnTrim={lines:rows.length,changedLines:n,emptyLines:out.filter(r=>r==='').length};
+  return x
 }
 function tfRmBlank(s){
   const rows=String(s).split(/\r?\n/);const out=rows.filter(r=>r.trim()!=='');

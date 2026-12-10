@@ -4119,6 +4119,17 @@
         '<details class="cs-raw"><summary>查看/复制文本报告</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
         '<p class="cs-note">分类为互斥码点区间：CJK 仅 U+4E00–9FFF，Emoji 仅 U+1F000–1FAFF；日文假名、CJK 扩展、é、ZWJ、© 等计入“其他”。这不是语言识别或完整 Unicode Script/Emoji 属性；控制字符仍属于 ASCII 兼容范围，因此含换行不改变 ASCII 建议。</p></div>';
     }
+    function renderTrimLinesResult(raw, warning, meta) {
+      var m = meta && meta.trim ? meta.trim : { lines: 0, changedLines: 0, emptyLines: 0 };
+      var aria = "逐行 trim 结果，" + m.lines + " 行，变更 " + m.changedLines + " 行，空行 " + m.emptyLines;
+      return '<div class="ws-trim" role="group" aria-label="' + esc(aria) + '">' +
+        (raw ? '<div class="trim-card"><small>TRIMMED TEXT · 空行保留</small><pre class="trim-text"><code>' + esc(raw) + '</code></pre></div>' :
+          '<p class="trim-empty" role="status"><strong>结果为空文本</strong><span>原有空行仍按行计数；可复制空内容。</span></p>') +
+        '<div class="trim-stats"><span><small>总行数</small><b data-lines="' + m.lines + '">' + m.lines + '</b></span>' +
+          '<span><small>变更行</small><b data-changed="' + m.changedLines + '">' + m.changedLines + '</b></span>' +
+          '<span><small>空行</small><b data-empty="' + m.emptyLines + '">' + m.emptyLines + '</b></span></div>' +
+        '<p class="trim-note">仅去掉每行开头/结尾的空白（含 Tab、NBSP 与全角空格），行内空格不变；不删除空行、不排序、不去重。CRLF 归一为 LF，末尾换行形成的空行也保留；复制只含清理后文本。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5236,6 +5247,7 @@
           : ws.layout === "regexesc-result" ? renderRegexEscaped(raw, warning, meta)
           : ws.layout === "roundtrip-seal" ? renderRoundtripSeal(raw, warning, meta)
           : ws.layout === "charset-profile" ? renderCharsetProfile(raw, warning, meta)
+          : ws.layout === "trim-lines-result" ? renderTrimLinesResult(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5309,7 +5321,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

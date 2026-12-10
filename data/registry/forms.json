@@ -37448,6 +37448,26 @@
     {"label": "空文本", "values": {"a": ""}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "charset-profile", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "textfmt::trimlines": {
+   "toolset": "textfmt",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "待处理多行文本", "default": "  alpha  \n\tbeta\t\n\n gamma　", "placeholder": "逐行去掉首尾空白；空行与行数保留，行内空格不变"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "  alpha  \n beta ",
+   "submitLabel": "逐行 trim",
+   "hint": "仅去每行首尾空白（含 Tab、NBSP、全角空格），保留空行与行数；CRLF 归一为 LF，末尾换行形成的空行也保留。",
+   "empty": "输入文本后处理；空文本按 1 个空行处理",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "缩进清单", "values": {"a": "  alpha  \n\tbeta\t\n\n gamma　"}},
+    {"label": "纯空白行", "values": {"a": "  \n\t\n"}},
+    {"label": "行内空格", "values": {"a": "  a  b  \n c　d "}},
+    {"label": "空文本", "values": {"a": ""}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "trim-lines-result", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
