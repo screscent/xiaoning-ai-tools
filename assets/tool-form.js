@@ -4442,6 +4442,16 @@
         '<div class="ini-limits" role="note"><strong>解析边界</strong><span>INI 值不做数字/布尔推断，行内 # 与后续 = 保留；重复节合并、重复键后者覆盖。JSON 深层对象会变成 [object Object]，数组按字符串拼接；不是完整配置标准实现。</span></div>' +
         '<p class="ini-note">仅整行 <code>;</code>/<code>#</code> 注释会跳过；顶层键在没有 section 时直接进入 JSON 根对象。错误会指出 JSON 语法原因或无法解析的 INI 段。</p></div>';
     }
+    function renderFoundLinks(raw, warning, meta) {
+      if (!meta || !meta.find) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.find, links = m.links || [];
+      return '<div class="ws-find" role="group" aria-label="发现 ' + m.found + ' 次，去重 ' + m.unique + ' 条，展示 ' + m.shown + ' 条">' +
+        '<div class="find-stats"><span><small>发现次数</small><b data-found="' + m.found + '">' + m.found + '</b></span><span><small>去重链接</small><b data-unique="' + m.unique + '">' + m.unique + '</b></span><span><small>本报告列出</small><b data-shown="' + m.shown + '">' + m.shown + '</b></span></div>' +
+        (links.length ? '<ol class="find-list">' + links.map(function (u, i) { return '<li data-found-index="' + i + '"><b>' + (i + 1) + '</b><code>' + esc(u) + '</code></li>'; }).join("") + '</ol>' :
+          '<p class="find-empty" role="status"><strong>未发现 http(s) 链接</strong><span>裸域名、ftp、mailto 与相对链接不在提取范围；空正文也会显示此状态。</span></p>') +
+        (m.truncated ? '<p class="find-more" role="status">去重后超过 30 条；当前列表与复制报告只包含前 30 条和省略号，旧实现没有保留后续链接。</p>' : '') +
+        '<p class="find-note">正则不是完整 URL 语法分析：中文 。，；、 与括号等会被截断，英文 . , ; 可能留在末尾；请按需要清理。列表只显示文本，不会自动打开链接。</p></div>';
+    }
     function renderSegments(raw, warning, meta) {
       if (!meta || !meta.segments) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.segments, rows = m.segments || [];
@@ -5809,6 +5819,7 @@
           : ws.layout === "host-count" ? renderHostCount(raw, warning, meta)
           : ws.layout === "md-links" ? renderMdLinks(raw, warning, meta)
           : ws.layout === "segment-list" ? renderSegments(raw, warning, meta)
+          : ws.layout === "found-links" ? renderFoundLinks(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5882,7 +5893,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

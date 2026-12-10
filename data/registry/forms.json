@@ -38120,6 +38120,26 @@
     {"label": "相对 query", "values": {"a": "a?x=1#h"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "segment-list", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::find": {
+   "toolset": "url",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 12, "label": "包含链接的正文", "default": "见 https://a.com/x。重复 https://a.com/x 与 https://b.com/y,", "placeholder": "粘贴文章、聊天记录或 Markdown；仅提取 http(s)，不是完整 HTML/URL 解析器"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "https://a.com/x https://a.com/x",
+   "submitLabel": "提取链接",
+   "hint": "按旧正则提取并首次去重：中文 。，；、 与括号等会被截断，英文 . , ; 可能保留在末尾。最多列出并复制前 30 个唯一链接，超出显示省略号；不识别裸域名、ftp 或 mailto。",
+   "empty": "粘贴正文后提取 http(s) 链接",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "重复与中文标点", "values": {"a": "见 https://a.com/x。和 https://a.com/x，以及 https://b.com/y；"}},
+    {"label": "英文标点", "values": {"a": "https://a.com/x. https://b.com/y, https://c.com/z;"}},
+    {"label": "Markdown 与括号", "values": {"a": "[https://a.com/a](https://a.com/a) 与 https://b.com/a(b)"}},
+    {"label": "无链接", "values": {"a": "裸域名 a.com 与 ftp://x；没有 http 链接"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "found-links", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

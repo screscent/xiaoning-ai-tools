@@ -1058,12 +1058,12 @@ function uSegments(s){
 }
 // ===== URL 再补充（正文找链接 / 两链接对比 / 基址拆分）=====
 function uFind(s){
-  const t=String(s);
+  const t=String(s==null?'':s);
   const m=t.match(/https?:\/\/[^\s"'<>()[\]{}，。；、]+/gi)||[];
-  if(!m.length)return '未发现 http(s) 链接';
-  const uniq=[...new Set(m)];
-  return '发现 '+m.length+' 条｜去重 '+uniq.length+' 条\n'+
-    uniq.slice(0,30).join('\n')+(uniq.length>30?'\n…':'');
+  if(!m.length){const text='未发现 http(s) 链接';const x=new String(text);x.__xnFind={found:0,unique:0,shown:0,truncated:false,links:[]};return x}
+  const uniq=[...new Set(m)],shown=uniq.slice(0,30),truncated=uniq.length>30;
+  const text='发现 '+m.length+' 条｜去重 '+uniq.length+' 条\n'+shown.join('\n')+(truncated?'\n…':'');
+  const x=new String(text);x.__xnFind={found:m.length,unique:uniq.length,shown:shown.length,truncated,links:shown};return x
 }
 function uCompare(s){
   const p=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
