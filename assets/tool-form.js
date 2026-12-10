@@ -3420,6 +3420,36 @@
         '<p class="ws-lev-note">' + esc(rawNote) + '；长度按 trim 后的 Unicode 码点计数，每段最多 400 码点。</p>' +
         '</div>';
     }
+    function renderJsonDiff(raw) {
+      var text = String(raw).trim();
+      if (text === "结构完全一致") {
+        return '<div class="ws-json"><p class="same" role="status"><strong>结构完全一致</strong><span>对象键、数组长度、类型和值均未发现差异。</span></p></div>';
+      }
+      var lines = text.split("\n").filter(function (line) { return /^[+\-~] /.test(line); });
+      if (!lines.length || lines.length !== text.split("\n").length) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var counts = { added: 0, removed: 0, changed: 0 };
+      var events = lines.map(function (line, index) {
+        var sign = line.charAt(0);
+        var kind = sign === "+" ? "added" : sign === "-" ? "removed" : "changed";
+        counts[kind]++;
+        var body = line.slice(2);
+        var pm = body.match(/^(\$[\s\S]*?)(?:：| = )([\s\S]*)$/);
+        var path = pm ? pm[1] : body, detail = pm ? pm[2] : "";
+        var typeLabel = kind === "added" ? "新增" : kind === "removed" ? "删除" : "修改";
+        var aria = "第 " + (index + 1) + " 项，" + typeLabel + "，路径 " + path + (detail ? "，详情 " + detail : "");
+        return '<li class="event ' + kind + '" data-kind="' + kind + '" data-path="' + esc(path).replace(/"/g, "&quot;") + '" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' +
+          '<span class="sign" aria-hidden="true">' + sign + '</span><div class="event-body"><code class="path">' + esc(path) + '</code>' +
+          (detail ? '<code class="detail">' + esc(detail) + '</code>' : '') + '</div></li>';
+      });
+      var aria = "共 " + lines.length + " 项变更；新增 " + counts.added + "，删除 " + counts.removed + "，修改 " + counts.changed;
+      return '<div class="ws-json" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="ws-json-stats"><span class="total"><small>总变更</small><b data-total="' + lines.length + '">' + lines.length + '</b></span>' +
+          '<span class="added"><small>新增 +</small><b data-added="' + counts.added + '">' + counts.added + '</b></span>' +
+          '<span class="removed"><small>删除 −</small><b data-removed="' + counts.removed + '">' + counts.removed + '</b></span>' +
+          '<span class="changed"><small>修改 ~</small><b data-changed="' + counts.changed + '">' + counts.changed + '</b></span></div>' +
+        '<ol class="ws-json-events">' + events.join("") + '</ol>' +
+        '<p class="ws-json-note">路径以 $ 为根：对象使用 .key，数组使用 [i]；数组长度变化与共同索引变化分别列出。对象键按排序后递归，不忽略数组顺序。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -4274,17 +4304,20 @@
     }
     function setEmpty() {
       card.className = "result-card is-empty";
+      card.dataset.raw = "";
       card.innerHTML = '<p class="result-empty">' + esc(cfg.empty || "输入参数后点击运行") + "</p>";
       if (state) state.textContent = "等待输入";
       var out = $("out"); if (out) out.textContent = "";
     }
     function setLoading() {
       card.className = "result-card is-loading";
+      card.dataset.raw = "";
       card.innerHTML = '<p class="result-empty">计算中…</p>';
       if (state) state.textContent = "计算中";
     }
     function setError(text) {
       card.className = "result-card is-error";
+      card.dataset.raw = String(text == null ? "" : text);
       card.innerHTML = '<p class="result-error">' + esc(text) + "</p>";
       if (state) state.textContent = "需要调整";
       var out = $("out"); if (out) out.textContent = String(text || "");
@@ -4498,6 +4531,7 @@
           : ws.layout === "cosine-vector" ? renderCosine(raw)
           : ws.layout === "hamming-positions" ? renderHamming(raw)
           : ws.layout === "damerau-hero" ? renderDamerau(raw)
+          : ws.layout === "json-path-ledger" ? renderJsonDiff(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

@@ -36779,6 +36779,27 @@
     {"label": "双空文本", "values": {"a": "", "b": ""}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "damerau-hero", "result": "rv05", "live": false}
+  },
+  "diff::diffjson": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 12, "label": "原 JSON", "default": "{\n  \"name\": \"a\",\n  \"n\": 1,\n  \"old\": true,\n  \"arr\": [1, 2]\n}", "placeholder": "粘贴第一份合法 JSON"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 12, "label": "新 JSON", "default": "{\n  \"name\": \"b\",\n  \"n\": 1,\n  \"added\": \"x\",\n  \"arr\": [1, 2, 3]\n}", "placeholder": "粘贴第二份合法 JSON"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原 JSON + 单独一行 === + 新 JSON",
+   "submitLabel": "比较 JSON",
+   "hint": "两侧分别解析后按结构路径比较：对象键排序，数组检查长度和共同索引；不格式化原文、不忽略数组顺序。",
+   "empty": "粘贴两段合法 JSON 后比较结构路径；两侧都需能独立解析",
+   "result": {"view": "rv05", "primaryMatch": "^(\\+ |- |~ |结构完全一致)", "errorMatch": "^(JSON 解析失败|用一行 ===)"},
+   "presets": [
+    {"label": "对象增删改", "values": {"a": "{\n  \"name\": \"a\",\n  \"n\": 1,\n  \"old\": true,\n  \"arr\": [1, 2]\n}", "b": "{\n  \"name\": \"b\",\n  \"n\": 1,\n  \"added\": \"x\",\n  \"arr\": [1, 2, 3]\n}"}},
+    {"label": "数组变化", "values": {"a": "[1,2]", "b": "[1,9,3]"}},
+    {"label": "类型变化", "values": {"a": "{\"a\":\"1\"}", "b": "{\"a\":1}"}},
+    {"label": "完全一致", "values": {"a": "{\"a\":[1,null]}", "b": "{\"a\":[1,null]}"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "json-path-ledger", "result": "rv05", "live": false}
   }
  }
 }
