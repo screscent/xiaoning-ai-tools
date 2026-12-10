@@ -6829,7 +6829,7 @@ function b32d(s){
   try{const text=new TextDecoder().decode(new Uint8Array(out));if(text.includes('\uFFFD')){const x=new String(text);x.__xnWarning='字节不是有效 UTF-8，显示中可能含替换字符';return x}return text}catch(e){return fail('Base32 解码失败：'+String(e&&e.message?e:e))}
 }
 const B58='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
-function b58e(s){const b=new TextEncoder().encode(s);let n=0n;for(const x of b)n=n*256n+BigInt(x);let out='';while(n>0n){out=B58[Number(n%58n)]+out;n/=58n}for(const x of b){if(x===0)out='1'+out;else break}return out||'1'}
+function b58e(s){const b=new TextEncoder().encode(String(s==null?'':s));let n=0n;for(const x of b)n=n*256n+BigInt(x);let out='';while(n>0n){out=B58[Number(n%58n)]+out;n/=58n}for(const x of b){if(x===0)out='1'+out;else break}return out}
 function b58d(s){let n=0n;for(const c of s.trim()){const i=B58.indexOf(c);if(i<0)return '(无效 Base58)';n=n*58n+BigInt(i)}const arr=[];while(n>0n){arr.unshift(Number(n%256n));n/=256n}for(const c of s.trim()){if(c==='1')arr.unshift(0);else break}try{return new TextDecoder().decode(new Uint8Array(arr))}catch(e){return '(解码失败)'}}
 function uniE(s){return [...s].map(c=>{const cp=c.codePointAt(0);return cp>0xFFFF?'\\u{'+cp.toString(16)+'}':'\\u'+cp.toString(16).padStart(4,'0')}).join('')}
 function uniD(s){return s.replace(/\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})/g,(m,a,b)=>String.fromCodePoint(parseInt(a||b,16)))}

@@ -37105,6 +37105,26 @@
     {"label": "空字符串", "values": {"a": ""}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "base32-decoded-text", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::b58e": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "原文（UTF-8 文本）", "default": "foobar", "placeholder": "按 UTF-8 字节编码；不会自动去除首尾空白"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "任意 UTF-8 文本",
+   "submitLabel": "编码 Base58",
+   "hint": "比特币字母表（不含 0/O/I/l），无填充；每个前导 0x00 字节编码为开头的 1；空字符串仍为空。",
+   "empty": "输入原文后编码；空字符串是合法输入，结果也为空",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "foobar", "values": {"a": "foobar"}},
+    {"label": "hello world", "values": {"a": "hello world"}},
+    {"label": "前导 NUL", "values": {"a": "\u0000\u0000abc"}},
+    {"label": "空字符串", "values": {"a": ""}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "base58-token", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

@@ -3840,6 +3840,22 @@
           '<span><small>行数</small><b data-lines="' + lines + '">' + lines + '</b></span></div>' +
         '<p class="b32d-note">支持小写、ASCII 空白和省略末尾 =；仅 A–Z2–7 合法，填充只能位于末尾。非 UTF-8 字节按替换字符显示并提示。</p></div>';
     }
+    function renderBase58Token(raw) {
+      var token = String(raw);
+      if (token && !/^[1-9A-HJ-NP-Za-km-z]+$/.test(token)) return '<pre class="result-code"><code>' + esc(token) + '</code></pre>';
+      var sourceEl = $("ff_a") || $("in");
+      var source = sourceEl ? sourceEl.value : "";
+      var bytes = new TextEncoder().encode(source).length;
+      var leading = (token.match(/^1+/) || [""])[0].length;
+      var aria = "Base58 编码，UTF-8 字节 " + bytes + "，Base58 字符 " + token.length + "，开头连续 1 " + leading;
+      return '<div class="ws-b58" role="group" aria-label="' + esc(aria) + '">' +
+        (token ? '<div class="b58-hero"><small>BASE58 · BITCOIN ALPHABET</small><code class="b58-value">' + esc(token) + '</code></div>' :
+          '<p class="b58-empty" role="status"><strong>空字符串的 Base58 仍为空</strong><span>空字节串不产生前导 1；只有输入中的 0x00 字节才编码为开头的 1。可复制空内容。</span></p>') +
+        '<div class="b58-stats"><span><small>UTF-8 字节</small><b data-bytes="' + bytes + '">' + bytes + '</b></span>' +
+          '<span><small>Base58 字符</small><b data-chars="' + token.length + '">' + token.length + '</b></span>' +
+          '<span><small>开头连续 1</small><b data-leading="' + leading + '">' + leading + '</b></span></div>' +
+        '<p class="b58-note">按 UTF-8 字节进行大端 BigInt 转换；无填充，字母表不含 0/O/I/l。每个前导 0x00 字节补一个开头 1；不包含 Base58Check 校验和。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -4941,6 +4957,7 @@
           : ws.layout === "auto-decode-result" ? renderAutoResult(raw)
           : ws.layout === "base32-hero" ? renderBase32Hero(raw)
           : ws.layout === "base32-decoded-text" ? renderBase32Decode(raw, warning)
+          : ws.layout === "base58-token" ? renderBase58Token(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
