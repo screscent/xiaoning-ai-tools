@@ -3997,6 +3997,19 @@
         '<details class="sur-raw"><summary>查看可复制的文本报告</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
         '<p class="sur-note">合法 emoji 的两个 UTF-16 码元计 1 组代理对、1 个码点；家庭 emoji 等 ZWJ 序列含多个码点，不按一个字形计数。孤立代理只报告，不自动修复。</p></div>';
     }
+    function renderCsvFieldRows(raw, warning, meta) {
+      var m = meta && meta.csv ? meta.csv : { op: "escape", lines: 0, fields: 0, quoted: 0, unterminated: 0 };
+      var un = m.op === "unescape";
+      var aria = (un ? "CSV 转竖线" : "竖线转 CSV") + "，" + m.lines + " 行，" + m.fields + " 字段" + (warning ? "；有未闭合引号警告" : "");
+      return '<div class="ws-csvq" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="csvq-head"><span class="csvq-badge">' + (un ? 'CSV → |' : '| → CSV') + '</span><small>行级转换 · 不支持引号内换行的多行记录</small></div>' +
+        (warning ? '<p class="csvq-warning" role="status">' + esc(warning) + '</p>' : '') +
+        '<div class="csvq-stats"><span><small>行数</small><b data-lines="' + m.lines + '">' + m.lines + '</b></span>' +
+          '<span><small>字段数</small><b data-fields="' + m.fields + '">' + m.fields + '</b></span>' +
+          '<span><small>' + (un ? "未闭合引号行" : "加引号字段") + '</small><b data-metric="' + (un ? m.unterminated : m.quoted) + '">' + (un ? m.unterminated : m.quoted) + '</b></span></div>' +
+        '<div class="csvq-card"><small>CONVERTED TEXT</small><pre class="csvq-text"><code>' + esc(raw) + '</code></pre></div>' +
+        '<p class="csvq-note">' + (un ? "逐行解析逗号与双引号，“”→\"，字段用 | 连接；引号外的普通字符按原样保留。" : "每行按 | 拆字段；含逗号、双引号或换行的字段加双引号，内部 \" 翻倍；| 本身无需 CSV 转义。") + '空行计 1 行 1 个空字段；复制只含转换结果，不含统计。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5107,6 +5120,7 @@
           : ws.layout === "bom-text" ? renderBomText(raw, warning, meta)
           : ws.layout === "newline-text" ? renderNewlineText(raw, warning, meta)
           : ws.layout === "surrogate-ledger" ? renderSurrogateLedger(raw, warning, meta)
+          : ws.layout === "csv-field-rows" ? renderCsvFieldRows(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5180,7 +5194,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

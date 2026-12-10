@@ -6947,13 +6947,16 @@ function surrogateTool(s){
   return x
 }
 function csvqTool(s){
-  const i=String(s).indexOf('\n');
-  const mode=(i<0?'escape':String(s).slice(0,i)).trim().toLowerCase();
-  const body=i<0?String(s):String(s).slice(i+1);
+  const input=String(s==null?'':s);
+  const nl=input.indexOf('\n');
+  const mode=(nl<0?'escape':input.slice(0,nl)).trim().toLowerCase();
+  const body=nl<0?input:input.slice(nl+1);
   const lines=body.split('\n');
+  let fields=0,quoted=0,unterminated=0;
+  let outLines;
   if(mode==='unescape'){
-    const out=lines.map(line=>{
-      const fields=[];let cur='',inQ=false;
+    outLines=lines.map(line=>{
+      const row=[];let cur='',inQ=false;
       for(let k=0;k<line.length;k++){
         const c=line[k];
         if(inQ){
@@ -6961,18 +6964,28 @@ function csvqTool(s){
           else cur+=c;
         }else{
           if(c==='"')inQ=true;
-          else if(c===','){fields.push(cur);cur='';}
+          else if(c===','){row.push(cur);cur='';}
           else cur+=c;
         }
       }
-      fields.push(cur);
-      return fields.join('|');
+      if(inQ)unterminated++;
+      row.push(cur);fields+=row.length;
+      return row.join('|');
     });
-    return '已反转义 '+out.length+' 行（字段用 | 分隔）\n'+out.join('\n');
+  }else{
+    outLines=lines.map(line=>{
+      const row=line.split('|');fields+=row.length;
+      return row.map(f=>{
+        if(/[",\n\r]/.test(f)){quoted++;return '"'+f.replace(/"/g,'""')+'"'}
+        return f;
+      }).join(',');
+    });
   }
-  const out=lines.map(line=>line.split('|').map(f=>/[",\n\r]/.test(f)?'"'+f.replace(/"/g,'""')+'"':f).join(','));
-  const changed=out.join('\n')!==body;
-  return '已转义 '+out.length+' 行'+(changed?'（含需加引号字段）':'（无需转义）')+'\n'+out.join('\n');
+  const out=outLines.join('\n');
+  const x=new String(out);
+  x.__xnCsv={op:mode==='unescape'?'unescape':'escape',lines:lines.length,fields,quoted,unterminated};
+  if(unterminated)x.__xnWarning=unterminated+' 行存在未闭合引号，已按行尾结束并保留已解析内容';
+  return x
 }
 function zerowidthTool(s){
   const i=String(s).indexOf('\n');

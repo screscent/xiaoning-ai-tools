@@ -37296,6 +37296,30 @@
     {"label": "空文本", "values": {"a": ""}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "surrogate-ledger", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::csvq": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "op", "type": "select", "label": "转换方向", "default": "escape", "options": [
+     {"value": "escape", "label": "竖线 | → CSV（加引号/转义）"},
+     {"value": "unescape", "label": "CSV → 竖线 |（去引号）"}
+    ]},
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "正文（不含模式首行）", "default": "名称|备注\n苹果,红|\"特价\"", "placeholder": "每行一条记录，字段用 | 或逗号分隔；不支持引号内换行的多行 CSV 记录"}
+   ],
+   "compose": "{op}\n{a}",
+   "composeMode": "raw",
+   "example": "escape\na|b",
+   "submitLabel": "执行转换",
+   "hint": "行级转换：含逗号/引号的字段会加双引号并把 \" 翻倍；CSV 还原逐行解析。空行计 1 行 1 个空字段，不支持引号内换行。",
+   "empty": "输入正文后转换；空正文按 1 行 1 个空字段处理",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "含逗号", "values": {"op": "escape", "a": "名称|备注\n苹果,红|普通"}},
+    {"label": "含引号", "values": {"op": "escape", "a": "名称|台词\n小明|\"你好\""}},
+    {"label": "CSV 还原", "values": {"op": "unescape", "a": "名称,备注\n\"苹果,红\",\"\"\"特价\"\"\""}},
+    {"label": "空行", "values": {"op": "escape", "a": "a|b\n\nc|d"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "csv-field-rows", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
