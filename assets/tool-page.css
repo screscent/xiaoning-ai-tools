@@ -2343,3 +2343,14 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-norm-facts .add b{color:var(--teal-700)}.ws-norm-facts .del b{color:var(--ink-amber)}
 .ws-norm-note{margin:0;font-size:12px;line-height:1.5;color:var(--ink-500)}
 @media (max-width:700px){.tool-workspace[data-form="diff::norm"] #toolFormFields{grid-template-columns:1fr}.tool-workspace[data-form="diff::norm"] #toolFormFields .form-field.is-wide{grid-column:1 / -1}.ws-norm-hero{grid-template-columns:1fr}.ws-norm-hero span{justify-self:start}.ws-norm-facts{grid-template-columns:1fr}}
+.tool-workspace[data-form="diff::words"] #toolFormFields{grid-template-columns:1fr 1fr}
+.tool-workspace[data-form="diff::words"] #toolFormFields .form-field.is-wide{grid-column:auto}
+.ws-words{display:grid;gap:12px}
+.ws-words-sequence{display:flex;flex-wrap:wrap;gap:6px;padding:12px;border:1px solid var(--line-200);border-radius:10px;background:var(--bg-050);max-height:320px;overflow:auto}
+.ws-words-sequence>span{font:600 13px/1.35 ui-monospace,Menlo,Consolas,monospace;padding:4px 8px;border:1px solid var(--line-200);border-radius:8px;background:var(--card);color:var(--ink-700);overflow-wrap:anywhere}
+.ws-words-sequence>span.add{border-color:var(--line-teal);background:var(--teal-050);color:var(--teal-700)}.ws-words-sequence>span.del{border-color:var(--line-amber-strong);background:var(--amber-050);color:var(--ink-amber)}
+.ws-words-sequence>span.empty{font-weight:400;color:var(--ink-500)}
+.ws-words-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ws-words-facts>span{display:grid;gap:3px;padding:10px 12px;border:1px solid var(--line-200);border-radius:10px;background:var(--card)}
+.ws-words-facts small{font-size:12px;color:var(--ink-500)}.ws-words-facts b{font:600 20px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}.ws-words-facts .add b{color:var(--teal-700)}.ws-words-facts .del b{color:var(--ink-amber)}
+.ws-words-note{margin:0;font-size:12px;line-height:1.55;color:var(--ink-400)}
+@media (max-width:700px){.tool-workspace[data-form="diff::words"] #toolFormFields{grid-template-columns:1fr}.tool-workspace[data-form="diff::words"] #toolFormFields .form-field.is-wide{grid-column:1 / -1}.ws-words-facts{grid-template-columns:1fr}}

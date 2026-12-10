@@ -3361,6 +3361,23 @@
         '<div class="ws-pv-facts"><span><small>输入</small><b>' + esc(n) + '</b></span><span><small>结论</small><b>' + esc(isPrime ? "质数" : (factor ? "合数" : "偶数/合数")) + '</b></span></div>' +
         '</div>';
     }
+    function renderWordTokens(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/^([\s\S]*?)\n\n新增词\s*(\d+)｜删除词\s*(\d+)$/);
+      if (!m) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var sequence = m[1].trim();
+      var add = m[2], del = m[3];
+      var tokens = sequence ? sequence.split(/\s+/).map(function (token) {
+        var cls = token.charAt(0) === "+" ? "add" : token.charAt(0) === "-" ? "del" : "same";
+        return '<span class="' + cls + '">' + esc(token) + '</span>';
+      }).join("") : '<span class="empty">没有可显示的词元</span>';
+      var aria = "词级差异，新增词 " + add + "，删除词 " + del + "；序列 " + (sequence || "空");
+      var ariaAttr = esc(aria).replace(/"/g, "&quot;");
+      return '<div class="ws-words" role="group" aria-label="' + ariaAttr + '">' +
+        '<div class="ws-words-sequence">' + tokens + '</div>' +
+        '<div class="ws-words-facts"><span class="add"><small>新增词</small><b>' + add + '</b></span><span class="del"><small>删除词</small><b>' + del + '</b></span></div>' +
+        '<p class="ws-words-note">中文按单字切分；英文、数字与下划线按连续词处理。相同 token 无前缀，+ 为新增，- 为删除。</p></div>';
+    }
     function renderNormVerdict(raw) {
       var text = String(raw).trim();
       var same = text.match(/^忽略空白与大小写后：完全一致（原文\s*(\d+)\s*字符）$/);
@@ -4052,6 +4069,7 @@
           : ws.layout === "patch-view" ? renderPatchView(raw)
           : ws.layout === "first-locate" ? renderFirstLocate(raw)
           : ws.layout === "norm-verdict" ? renderNormVerdict(raw)
+          : ws.layout === "word-tokens" ? renderWordTokens(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

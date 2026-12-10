@@ -36441,6 +36441,27 @@
     {"label": "完全不同", "values": {"a": "a", "b": "b"}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "norm-verdict", "result": "rv05", "live": false}
+  },
+  "diff::words": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 9, "label": "原文", "default": "hello world", "placeholder": "粘贴原始文本"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 9, "label": "新文", "default": "hello there", "placeholder": "粘贴新文本"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原文 + 换行 === 换行 + 新文",
+   "submitLabel": "比较词语",
+   "hint": "按词元比较并保留顺序；中文按单字，英文/数字/下划线按连续词。无需手输 ===。",
+   "empty": "填写两段文本后比较词级差异",
+   "result": {"view": "rv05", "primaryMatch": "新增词", "errorMatch": "^(用一行|文本过大)"},
+   "presets": [
+    {"label": "英文换词", "values": {"a": "hello world", "b": "hello there"}},
+    {"label": "中文逐字", "values": {"a": "你好 世界", "b": "你好 小凝"}},
+    {"label": "完全一致", "values": {"a": "a", "b": "a"}},
+    {"label": "代码词语", "values": {"a": "abc def", "b": "abc xyz"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "word-tokens", "result": "rv05", "live": false}
   }
  }
 }
