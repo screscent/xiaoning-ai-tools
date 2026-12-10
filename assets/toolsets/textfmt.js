@@ -1197,8 +1197,13 @@ function cjkSpace(s){
 function rot47(s){return [...s].map(c=>{const n=c.charCodeAt(0);return n>=33&&n<=126?String.fromCharCode(33+((n-33+47)%94)):c}).join('')}
 function atbash(s){return s.replace(/[a-zA-Z]/g,c=>{const b=c<='Z'?65:97;return String.fromCharCode(b+25-(c.charCodeAt(0)-b))})}
 function cipherMix(s){
-  if(!s.trim())return '输入文本，输出 ROT47 / Atbash / 反转 三种结果';
-  return 'ROT47：'+rot47(s)+'\nAtbash：'+atbash(s)+'\n反转：'+[...s].reverse().join('')
+  const input=String(s==null?'':s);
+  if(!input.trim()){const e=new String('请输入非空文本；空格、换行与 Tab 本身不算有效内容');e.__xnError='1';return e}
+  const rot47Value=rot47(input),atbashValue=atbash(input),reversed=[...input].reverse().join('');
+  const text='ROT47：'+rot47Value+'\nAtbash：'+atbashValue+'\n反转：'+reversed;
+  const x=new String(text);
+  x.__xnCipher={rot47:rot47Value,atbash:atbashValue,reversed,inputLength:[...input].length,inputLines:input.split(/\r?\n/).length};
+  return x
 }
 function stripMarks(s){
   const input=String(s==null?'':s);

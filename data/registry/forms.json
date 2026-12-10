@@ -37815,6 +37815,27 @@
     {"label": "非法行", "values": {"a": "[s]\na=1\nBADLINE"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "ini-json", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "textfmt::cipher": {
+   "toolset": "textfmt",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "待混淆文本", "default": "Hello, World! 123", "placeholder": "非空输入不 trim；首尾空格、换行与 Tab 会参与变换"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "abcXYZ",
+   "submitLabel": "开始变换",
+   "copyLabel": "复制全部",
+   "hint": "一次得到 ROT47、Atbash 与码点反转三种结果。ROT47 仅处理 ASCII 33–126，Atbash 仅替换 ASCII 字母并保留大小写；其它字符原样保留。这是轻量混淆演示，不是加密。",
+   "empty": "输入非空文本后开始变换；空输入不处理",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "英文与标点", "values": {"a": "Hello, World! 123"}},
+    {"label": "中文与 emoji", "values": {"a": "中文 OK 😀"}},
+    {"label": "多行与 Tab", "values": {"a": "a\nb\tc"}},
+    {"label": "纯空白错误", "values": {"a": " \t "}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R1", "layout": "cipher-mix", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

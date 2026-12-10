@@ -4442,6 +4442,28 @@
         '<div class="ini-limits" role="note"><strong>解析边界</strong><span>INI 值不做数字/布尔推断，行内 # 与后续 = 保留；重复节合并、重复键后者覆盖。JSON 深层对象会变成 [object Object]，数组按字符串拼接；不是完整配置标准实现。</span></div>' +
         '<p class="ini-note">仅整行 <code>;</code>/<code>#</code> 注释会跳过；顶层键在没有 section 时直接进入 JSON 根对象。错误会指出 JSON 语法原因或无法解析的 INI 段。</p></div>';
     }
+    function renderCipherMix(raw, warning, meta) {
+      if (!meta || !meta.cipher) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.cipher;
+      var items = [
+        { key: "rot47", name: "ROT47", index: "01", desc: "ASCII 33–126 位移 47；其它字符不变", value: m.rot47 },
+        { key: "atbash", name: "Atbash", index: "02", desc: "ASCII 字母镜像；保留大小写", value: m.atbash },
+        { key: "reversed", name: "反转", index: "03", desc: "按 Unicode 码点倒序；不合并字素簇", value: m.reversed }
+      ];
+      var cards = items.map(function (it) {
+        return '<article class="cipher-card" data-cipher-card="' + esc(it.key) + '">' +
+          '<div class="cipher-card-head"><div><span class="cipher-index">' + esc(it.index) + '</span><h3>' + esc(it.name) + '</h3></div>' +
+          '<button class="cipher-copy" type="button" data-cipher-copy="' + esc(it.key) + '" data-cipher-label="' + esc(it.name) + '" aria-label="复制 ' + esc(it.name) + ' 结果">复制</button></div>' +
+          '<small>' + esc(it.desc) + '</small>' +
+          '<pre class="cipher-text"><code>' + esc(it.value) + '</code></pre></article>';
+      }).join("");
+      return '<div class="ws-cipher" role="group" aria-label="ROT47、Atbash、反转三种结果；输入 ' + esc(m.inputLength) + ' 个码点，' + esc(m.inputLines) + ' 行">' +
+        '<div class="cipher-grid">' + cards + '</div>' +
+        '<div class="cipher-stats"><span><small>输入码点</small><b data-length="' + esc(m.inputLength) + '">' + esc(m.inputLength) + '</b></span>' +
+          '<span><small>输入行数</small><b data-lines="' + esc(m.inputLines) + '">' + esc(m.inputLines) + '</b></span>' +
+          '<span><small>独立结果</small><b>3 <em>种</em></b></span></div>' +
+        '<p class="cipher-note">三种变换都是轻量混淆/演示，不是加密；非空输入不 trim，首尾空格、换行与 Tab 均参与变换。emoji ZWJ 组合、旗帜和附加符号在“反转”后可能拆散。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5577,6 +5599,7 @@
           : ws.layout === "denumber-rows" ? renderDenumberRows(raw, warning, meta)
           : ws.layout === "strip-marks" ? renderStripMarks(raw, warning, meta)
           : ws.layout === "ini-json" ? renderIniJson(raw, warning, meta)
+          : ws.layout === "cipher-mix" ? renderCipherMix(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5650,7 +5673,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
@@ -5832,6 +5855,18 @@
       updatePreview();
       if (ws.live || ws.initialRun) submit(true); else setEmpty();
       if (msg) msg.textContent = "已重置";
+    });
+    card.addEventListener("click", function (event) {
+      var target = event.target;
+      var button = target && target.closest ? target.closest("[data-cipher-copy]") : null;
+      if (!button || !card.contains(button)) return;
+      var code = button.closest(".cipher-card")?.querySelector(".cipher-text code");
+      var text = code ? code.textContent : "";
+      var label = button.getAttribute("data-cipher-label") || "变换";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { if (msg) msg.textContent = "已复制 " + label; })
+          .catch(function () { if (msg) msg.textContent = "复制失败"; });
+      } else if (msg) msg.textContent = "复制不可用";
     });
     if (copy) copy.addEventListener("click", function () {
       var rawText = card.dataset.raw || "";
