@@ -38100,6 +38100,26 @@
     {"label": "全部无效", "values": {"a": "foo\na.com/path"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "md-links", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::segments": {
+   "toolset": "url",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 6, "label": "URL 或路径", "default": "https://a.com/a/b/c?x=1#h", "placeholder": "https://a.com/a/b/ 或 /a/b/；仅 http(s) 自动提取 pathname"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "/a/b/c/",
+   "submitLabel": "拆分路径",
+   "hint": "绝对 http(s) URL 只取 pathname；普通路径原样拆分，不去掉 ?/#。首尾与重复斜杠不产生空段；每段尝试 URL 解码，失败保留原文。不会访问文件系统或判断资源是否存在。",
+   "empty": "输入 URL 或路径后查看分段",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "URL 多段", "values": {"a": "https://a.com/a/b/c?x=1#h"}},
+    {"label": "重复斜杠与根", "values": {"a": "/a//b/c/"}},
+    {"label": "编码与非法%", "values": {"a": "https://a.com/a%20b/%E4%B8%AD/%ZZ"}},
+    {"label": "相对 query", "values": {"a": "a?x=1#h"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "segment-list", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

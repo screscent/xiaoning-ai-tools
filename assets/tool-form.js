@@ -4442,6 +4442,20 @@
         '<div class="ini-limits" role="note"><strong>解析边界</strong><span>INI 值不做数字/布尔推断，行内 # 与后续 = 保留；重复节合并、重复键后者覆盖。JSON 深层对象会变成 [object Object]，数组按字符串拼接；不是完整配置标准实现。</span></div>' +
         '<p class="ini-note">仅整行 <code>;</code>/<code>#</code> 注释会跳过；顶层键在没有 section 时直接进入 JSON 根对象。错误会指出 JSON 语法原因或无法解析的 INI 段。</p></div>';
     }
+    function renderSegments(raw, warning, meta) {
+      if (!meta || !meta.segments) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.segments, rows = m.segments || [];
+      var kind = { url: "HTTP URL · 仅 pathname", path: "普通路径 · 原样拆分", "url-fallback": "URL 解析失败 · 已回退原串" }[m.sourceKind] || m.sourceKind;
+      return '<div class="ws-segs" role="group" aria-label="路径 ' + rows.length + ' 段，来源 ' + esc(kind) + '">' +
+        '<div class="seg-head"><span class="seg-kind" data-kind="' + esc(m.sourceKind) + '">' + esc(kind) + '</span><b data-count="' + rows.length + '">' + rows.length + ' 段</b></div>' +
+        (rows.length ? '<ol class="seg-list">' + rows.map(function (r, i) {
+          return '<li data-seg-index="' + i + '"><b>' + (i + 1) + '</b><div><code class="seg-value">' + esc(r.value) + '</code>' +
+            (r.raw !== r.value ? '<small>原始：' + esc(r.raw) + '</small>' : '') +
+            (r.decoded ? '' : '<em>解码失败，保留原文</em>') + '</div></li>';
+        }).join("") + '</ol><section class="seg-last"><small>末段 · 文件名 / 资源</small><strong>' + esc(m.last) + '</strong></section>' :
+          '<p class="seg-root" role="status"><strong>路径为空（根路径）</strong><span>没有可列出的路径段；这不是错误，也不代表已访问该地址。</span></p>') +
+        '<p class="seg-note">普通路径不会去掉 <code>?</code> 或 <code>#</code>；首尾与重复斜杠不产生空段。解码仅用于展示，原始段在有变化时保留。</p></div>';
+    }
     function renderMdLinks(raw, warning, meta) {
       if (!meta || !meta.toMd) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.toMd, rows = m.rows || [], shown = rows.slice(0, 100);
@@ -5794,6 +5808,7 @@
           : ws.layout === "norm-url" ? renderNormUrl(raw, warning, meta)
           : ws.layout === "host-count" ? renderHostCount(raw, warning, meta)
           : ws.layout === "md-links" ? renderMdLinks(raw, warning, meta)
+          : ws.layout === "segment-list" ? renderSegments(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5867,7 +5882,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

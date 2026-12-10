@@ -1042,15 +1042,19 @@ function uToMd(s){
   const x=new String(text);x.__xnToMd={rows:items,total:rows.length,failed:items.filter(r=>!r.ok).length};return x
 }
 function uSegments(s){
-  const t=String(s).trim();
-  if(!t)return '输入 URL 或路径，如 https://a.com/x/y/';
-  let path=t;
-  try{if(/^https?:\/\//i.test(t))path=new URL(t).pathname}catch(e){}
-  const segs=path.replace(/^\/+|\/+$/g,'').split('/').filter(Boolean)
-    .map(x=>{try{return decodeURIComponent(x)}catch(e){return x}});
-  if(!segs.length)return '路径为空（根路径）';
-  return '共 '+segs.length+' 段：\n'+segs.map((x,i)=>'  '+(i+1)+'. '+x).join('\n')+
+  const t=String(s==null?'':s).trim();
+  if(!t){const e=new String('请输入 URL 或路径，例如 https://a.com/x/y/ 或 /x/y/');e.__xnError='1';return e}
+  let path=t,sourceKind='path';
+  if(/^https?:\/\//i.test(t)){
+    try{path=new URL(t).pathname;sourceKind='url'}catch(e){sourceKind='url-fallback'}
+  }
+  const rawSegs=path.replace(/^\/+|\/+$/g,'').split('/').filter(Boolean);
+  const segments=rawSegs.map(raw=>{try{return {raw,value:decodeURIComponent(raw),decoded:true}}catch(e){return {raw,value:raw,decoded:false}}});
+  if(!segments.length){const text='路径为空（根路径）';const x=new String(text);x.__xnSegments={segments:[],sourceKind,last:'',count:0,path};return x}
+  const segs=segments.map(x=>x.value);
+  const text='共 '+segs.length+' 段：\n'+segs.map((x,i)=>'  '+(i+1)+'. '+x).join('\n')+
     '\n\n末段（文件名/资源）: '+segs[segs.length-1];
+  const x=new String(text);x.__xnSegments={segments,sourceKind,last:segs[segs.length-1],count:segs.length,path};return x
 }
 // ===== URL 再补充（正文找链接 / 两链接对比 / 基址拆分）=====
 function uFind(s){
