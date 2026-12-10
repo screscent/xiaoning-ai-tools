@@ -9,19 +9,41 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/dev/index.html">开发与代码</a> / <a href="../../tools/diff/index.html">文本差异对比</a> / .env 差异</div>
-<h1>.env 差异</h1><p class="lead">按 KEY 比较新增/删除/改值</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">开发与代码 · 文本差异对比</div>
+  <h1>.env 差异</h1>
+  <p class="lead">按 KEY 比较新增/删除/改值</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-workspace" data-form="diff::diffenv" data-workspace="W-11" data-relation="R1">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">忽略空行和整行 # 注释；支持 export KEY=；值内 = 保留；同键多次赋值按顺序比较，不做引号反转义或 $VAR 插值。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">比较变量</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">粘贴两份 .env（KEY=VALUE），或载入示例；空行和 # 注释会被忽略</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/diff/diff.html">行级差异</a><a class="chip" href="../../tools/diff/stats.html">差异统计</a><a class="chip" href="../../tools/diff/sim.html">文本相似度</a><a class="chip" href="../../tools/diff/unified.html">统一 diff 格式</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：原 .env + 单独一行 === + 新 .env。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "diffenv"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "a", "type": "text", "multiline": true, "rows": 12, "label": "原 .env", "default": "# 开发环境\nAPP_ENV=dev\nAPI_URL=https://api.example.com/v1\nDEBUG=true\nOLD_TOKEN=remove-me", "placeholder": "KEY=VALUE；# 开头为注释"}, {"id": "b", "type": "text", "multiline": true, "rows": 12, "label": "新 .env", "default": "# 生产环境\nAPP_ENV=prod\nAPI_URL=https://api.example.com/v1\nDEBUG=false\nNEW_KEY=hello", "placeholder": "KEY=VALUE；支持 export KEY="}], "compose": "{a}\n===\n{b}", "composeMode": "raw", "example": "原 .env + 单独一行 === + 新 .env", "submitLabel": "比较变量", "hint": "忽略空行和整行 # 注释；支持 export KEY=；值内 = 保留；同键多次赋值按顺序比较，不做引号反转义或 $VAR 插值。", "empty": "粘贴两份 .env（KEY=VALUE），或载入示例；空行和 # 注释会被忽略", "result": {"view": "rv05", "primaryMatch": "^(环境变量|\\.env)", "errorMatch": "^(原环境|新环境|用一行 ===)"}, "presets": [{"label": "默认示例", "values": {"a": "# 开发环境\nAPP_ENV=dev\nAPI_URL=https://api.example.com/v1\nDEBUG=true\nOLD_TOKEN=remove-me", "b": "# 生产环境\nAPP_ENV=prod\nAPI_URL=https://api.example.com/v1\nDEBUG=false\nNEW_KEY=hello"}}, {"label": "export 与注释", "values": {"a": "# old\nA=1\n\nB=2", "b": "export A=1\nB=2\n# new"}}, {"label": "重复与值内等号", "values": {"a": "A=1\nA=2\nURL=a=b", "b": "A=1\nURL=a=c"}}, {"label": "完全一致", "values": {"a": "# one\nA=\"x\"\nB=$HOME", "b": "# two\nA=\"x\"\nB=$HOME"}}], "workspace": {"model": "W-11", "relation": "R1", "layout": "env-key-ledger", "result": "rv05", "live": false, "copyRaw": true}, "key": "diffenv"};</script>
 <script src="../../assets/toolsets/diff.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
