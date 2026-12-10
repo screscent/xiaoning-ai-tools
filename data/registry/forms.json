@@ -36630,6 +36630,27 @@
     {"label": "单侧为空", "values": {"a": "", "b": "abc"}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "char-splice", "result": "rv05", "live": false}
+  },
+  "diff::multiset": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 9, "label": "A 列表（每行一项，重复计数）", "default": "a\na\nb\nc", "placeholder": "例如 a\\na\\nb\\nc"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 9, "label": "B 列表（每行一项，重复计数）", "default": "a\nb\nd\nd", "placeholder": "例如 a\\nb\\nd\\nd"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "A 列表 + 单独一行 === + B 列表",
+   "submitLabel": "比较出现次数",
+   "hint": "逐行 trim、忽略空行并统计出现次数；忽略顺序，但重复次数不同仍算不同。×N 是两侧次数差；每侧最多列 10 种。",
+   "empty": "填写 A、B 行列表后比较每项出现次数；空行忽略",
+   "result": {"view": "rv05", "primaryMatch": "^忽略顺序后", "errorMatch": "^两段文本用单独一行"},
+   "presets": [
+    {"label": "次数不同", "values": {"a": "a\na\nb\nc", "b": "a\nb\nd\nd"}},
+    {"label": "顺序与次数一致", "values": {"a": "a\na\nb", "b": "a\nb\na"}},
+    {"label": "单侧独有", "values": {"a": "a", "b": "b"}},
+    {"label": "双空列表", "values": {"a": "", "b": ""}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "multiset-ledger", "result": "rv05", "live": false}
   }
  }
 }

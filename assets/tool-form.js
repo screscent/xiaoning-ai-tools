@@ -3420,6 +3420,45 @@
         '<p class="ws-lev-note">' + esc(rawNote) + '；长度按 trim 后的 Unicode 码点计数，每段最多 400 码点。</p>' +
         '</div>';
     }
+    function renderMultiset(raw) {
+      var text = String(raw).trim();
+      var same = text.match(/^忽略顺序后一致（共\s*(\d+)\s*种行）$/);
+      if (same) {
+        var kinds = Number(same[1]);
+        return '<div class="ws-ms is-same" role="group" aria-label="忽略顺序后一致，共 ' + kinds + ' 种行">' +
+          '<div class="ws-ms-hero"><small>出现次数比较</small><b>一致</b><i>共 ' + kinds + ' 种行</i></div>' +
+          '<p class="ws-ms-note">顺序不影响结论；每个值的出现次数也相同。' + (kinds === 0 ? '两侧没有非空行，因此为 0 种。' : '') + '</p></div>';
+      }
+      var lines = text.split("\n");
+      var hm = lines[0].match(/^忽略顺序后不一致：左多\s*(\d+)\s*种｜右多\s*(\d+)\s*种$/);
+      if (!hm || lines.length < 2) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var counts = { del: Number(hm[1]), ins: Number(hm[2]) };
+      var items = { del: [], ins: [] };
+      for (var i = 1; i < lines.length; i++) {
+        var line = lines[i], kind = line.charAt(0) === "-" ? "del" : line.charAt(0) === "+" ? "ins" : "";
+        if (!kind || line.charAt(1) !== " ") return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+        var body = line.slice(2), dm = body.match(/^(.*) ×(\d+)$/);
+        if (!dm) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+        items[kind].push({ value: dm[1], delta: Number(dm[2]) });
+      }
+      function col(kind, title, hint) {
+        var list = items[kind], total = counts[kind], hidden = Math.max(0, total - list.length);
+        var body = list.length ? list.map(function (it) {
+          var aria = title + "，" + it.value + "，次数差 " + it.delta;
+          return '<li class="ws-ms-item" data-kind="' + kind + '" data-value="' + esc(it.value).replace(/"/g, "&quot;") + '" data-delta="' + it.delta + '" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '"><code>' + esc(it.value) + '</code><b>×' + it.delta + '</b></li>';
+        }).join("") : '<p class="empty">该侧没有数量更多的值</p>';
+        return '<section class="ws-ms-col ' + kind + '"><h3>' + title + '<span><b data-count="' + kind + '">' + total + '</b> 种</span></h3><p class="ws-ms-colhint">' + hint + '</p><ul>' + body + '</ul>' +
+          (hidden > 0 ? '<p class="more">另有 ' + hidden + ' 种未列出；每侧最多显示 10 种。</p>' : '') + '</section>';
+      }
+      var aria = "忽略顺序后不一致，左多 " + counts.del + " 种，右多 " + counts.ins + " 种；" +
+        "左栏 " + items.del.map(function (x) { return x.value + " 差 " + x.delta + " 次"; }).join("、") +
+        "；右栏 " + items.ins.map(function (x) { return x.value + " 差 " + x.delta + " 次"; }).join("、");
+      return '<div class="ws-ms" role="group" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' +
+        '<div class="ws-ms-hero"><small>出现次数比较</small><b>仍有数量差</b><i>×N = 次数差</i></div>' +
+        '<div class="ws-ms-counts"><span class="del"><small>左多（A 比 B）</small><b>' + counts.del + ' 种</b></span><span class="ins"><small>右多（B 比 A）</small><b>' + counts.ins + ' 种</b></span></div>' +
+        '<div class="ws-ms-grid">' + col("del", "− 左多", "A 的出现次数更高") + col("ins", "+ 右多", "B 的出现次数更高") + '</div>' +
+        '<p class="ws-ms-note">逐行 trim、忽略空行；种类数按不同值计数，×N 是次数差。清单沿用算法顺序，每侧最多 10 项；不计算交集/并集。</p></div>';
+    }
     function renderCharSplice(raw) {
       var text = String(raw).trim();
       var same = text.match(/^两段文本完全相同（(\d+) 字符）$/);
@@ -4323,6 +4362,7 @@
           : ws.layout === "common-order-list" ? renderCommonLines(raw)
           : ws.layout === "blank-verdict" ? renderBlankVerdict(raw)
           : ws.layout === "char-splice" ? renderCharSplice(raw)
+          : ws.layout === "multiset-ledger" ? renderMultiset(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
