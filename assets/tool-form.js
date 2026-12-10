@@ -3420,6 +3420,27 @@
         '<p class="ws-lev-note">' + esc(rawNote) + '；长度按 trim 后的 Unicode 码点计数，每段最多 400 码点。</p>' +
         '</div>';
     }
+    function renderCommonLines(raw) {
+      var text = String(raw).trim();
+      if (text === "无公共行") {
+        return '<div class="ws-common is-empty" role="status" aria-label="无公共行，共 0 条">' +
+          '<div class="ws-common-hero"><small>公共行</small><b data-count="0">0<span> 条</span></b></div>' +
+          '<div class="ws-common-empty"><strong>没有找到共同非空行</strong><p>检查两侧拼写与大小写；比较会忽略行首尾空白和空行，但不会自动忽略大小写。</p></div>' +
+          '<p class="ws-common-note">结果按 A 的首次出现顺序生成；A 内重复值只保留一次。</p></div>';
+      }
+      var m = text.match(/^公共行\s*(\d+)\s*条：\n([\s\S]*)$/);
+      if (!m) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var count = Number(m[1]);
+      var values = m[2].split("\n");
+      if (values.length !== count || values.some(function (v) { return v === ""; })) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var aria = "公共行 " + count + " 条，按 A 首次出现顺序：" + values.join("、");
+      return '<div class="ws-common" role="group" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' +
+        '<div class="ws-common-hero"><small>公共行</small><b data-count="' + count + '">' + count + '<span> 条</span></b><i>A 顺序 · 已去重</i></div>' +
+        '<ol class="ws-common-list">' + values.map(function (v, i) {
+          return '<li class="ws-common-item" data-index="' + (i + 1) + '" data-value="' + esc(v).replace(/"/g, "&quot;") + '"><span class="num" aria-hidden="true">' + (i + 1) + '</span><code>' + esc(v) + '</code></li>';
+        }).join("") + '</ol>' +
+        '<p class="ws-common-note">两侧均已 trim 并忽略空行；B 仅用于判断成员是否存在，不决定输出顺序。</p></div>';
+    }
     function renderNumberedLines(raw) {
       var text = String(raw);
       var lines = text.split("\n");
@@ -4236,6 +4257,7 @@
           : ws.layout === "distance-hero" ? renderDistanceHero(raw)
           : ws.layout === "html-source" ? renderHtmlSource(raw)
           : ws.layout === "lcs-line-ledger" ? renderNumberedLines(raw)
+          : ws.layout === "common-order-list" ? renderCommonLines(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

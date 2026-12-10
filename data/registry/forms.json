@@ -36567,6 +36567,27 @@
     {"label": "重复行 LCS", "values": {"a": "a\nb\na", "b": "a\na"}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "lcs-line-ledger", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "diff::common": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 9, "label": "A 列表（每行一项）", "default": "alpha\nbeta\ngamma", "placeholder": "结果按 A 中的首次出现顺序输出"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 9, "label": "B 列表（每行一项）", "default": "gamma\nbeta\ndelta", "placeholder": "用于判断哪些值共同存在"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "A 列表 + 单独一行 === + B 列表",
+   "submitLabel": "提取公共行",
+   "hint": "两侧逐行 trim 并忽略空行；B 只提供成员集合，结果按 A 的首次出现顺序输出且 A 内去重。不是 LCS，也不输出 A/B 独有项。",
+   "empty": "填写 A、B 两份列表后提取公共行；空行会被忽略",
+   "result": {"view": "rv05", "primaryMatch": "^(公共行|无公共行)", "errorMatch": "^两段文本"},
+   "presets": [
+    {"label": "部分公共", "values": {"a": "alpha\nbeta\ngamma", "b": "gamma\nbeta\ndelta"}},
+    {"label": "A 顺序优先", "values": {"a": "a\nb", "b": "b\na"}},
+    {"label": "重复与空白", "values": {"a": "  beta  \n\nbeta\n ", "b": "beta\n beta "}},
+    {"label": "无公共行", "values": {"a": "a", "b": "b"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "common-order-list", "result": "rv05", "live": false}
   }
  }
 }
