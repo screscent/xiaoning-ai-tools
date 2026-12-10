@@ -3420,6 +3420,47 @@
         '<p class="ws-lev-note">' + esc(rawNote) + '；长度按 trim 后的 Unicode 码点计数，每段最多 400 码点。</p>' +
         '</div>';
     }
+    function renderHtmlSource(raw) {
+      var text = String(raw).trim();
+      var lines = text.split("\n");
+      if (lines.length < 2 || lines[0] !== '<div class="diff">' || lines[lines.length - 1] !== "</div>") {
+        return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      }
+      var sourceLines = lines.slice(1, -1);
+      var counts = { same: 0, del: 0, ins: 0 };
+      var rows = sourceLines.map(function (line, i) {
+        var kind = /^<div class="del">[\s\S]*<\/div>$/.test(line) ? "del"
+          : /^<div class="ins">[\s\S]*<\/div>$/.test(line) ? "ins"
+          : /^<div>[\s\S]*<\/div>$/.test(line) ? "same" : "";
+        if (!kind) return null;
+        counts[kind] += 1;
+        var label = kind === "same" ? "相同" : kind === "del" ? "删除" : "新增";
+        var mark = kind === "same" ? "=" : kind === "del" ? "−" : "+";
+        var aria = "条目 " + (i + 1) + "，" + label + "；HTML 源码 " + line;
+        return '<div class="ws-html-row ' + kind + '" data-kind="' + kind + '" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' +
+          '<span class="num" aria-hidden="true">' + (i + 1) + '</span>' +
+          '<span class="state"><i aria-hidden="true">' + mark + '</i>' + label + '</span>' +
+          '<code>' + esc(line) + '</code></div>';
+      });
+      if (rows.some(function (r) { return r === null; })) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var total = rows.length;
+      var atLimit = total === 200;
+      var aria = "HTML 差异源码，相同 " + counts.same + " 条，删除 " + counts.del + " 条，新增 " + counts.ins + " 条，当前输出 " + total + " 条" + (atLimit ? "；已达到 200 条上限，若有后续结果则未生成" : "");
+      var cards = [
+        { k: "same", label: "相同", v: counts.same },
+        { k: "del", label: "删除", v: counts.del },
+        { k: "ins", label: "新增", v: counts.ins },
+        { k: "total", label: "输出条目", v: total }
+      ];
+      return '<div class="ws-html" role="group" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' +
+        '<div class="ws-html-counts">' + cards.map(function (c) {
+          return '<span class="' + c.k + '"><small>' + c.label + '</small><b data-count="' + c.k + '">' + c.v + '</b></span>';
+        }).join("") + '</div>' +
+        '<div class="ws-html-source">' + rows.join("") + '</div>' +
+        (atLimit ? '<p class="ws-html-limit" role="status">已达到 200 个输出条目上限；若原始结果超过 200 条，后续内容未生成。算法未提供总行数，因此这里不虚构截断数量。</p>' : '') +
+        '<p class="ws-html-note">按相同行号比较，不是 LCS 对齐；行号是输出条目序号。以下为 HTML 源码文本，输入中的 &amp;、&lt;、&gt; 已转义，不会作为网页标签执行。</p>' +
+        '</div>';
+    }
     function renderSetLedger(raw) {
       var text = String(raw).trim();
       var lines = text.split("\n");
@@ -4160,6 +4201,7 @@
           : ws.layout === "set-ledger" ? renderSetLedger(raw)
           : ws.layout === "side-rows" ? renderSideRows(raw)
           : ws.layout === "distance-hero" ? renderDistanceHero(raw)
+          : ws.layout === "html-source" ? renderHtmlSource(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

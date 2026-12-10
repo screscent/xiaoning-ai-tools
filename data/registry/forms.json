@@ -36525,6 +36525,27 @@
     {"label": "空串对比", "values": {"a": "", "b": "abc"}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "distance-hero", "result": "rv05", "live": false}
+  },
+  "diff::html": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 9, "label": "原文", "default": "alpha\nbeta\ngamma", "placeholder": "粘贴原始文本"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 9, "label": "新文", "default": "alpha\nbeta2\ngamma\ndelta", "placeholder": "粘贴修改后的文本"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原文 + 单独一行 === + 新文",
+   "submitLabel": "生成 HTML",
+   "hint": "按相同行号生成带 del/ins class 的 HTML 源码；不是 LCS 对齐，最多输出前 200 个条目。标签会转义，结果只显示和复制源码，不会执行。",
+   "empty": "填写原文和新文后生成带 del/ins class 的 HTML 片段",
+   "result": {"view": "rv05", "primaryMatch": "^<div class=\"diff\">$", "errorMatch": "^两段文本用单独一行"},
+   "presets": [
+    {"label": "局部修改", "values": {"a": "alpha\nbeta\ngamma", "b": "alpha\nbeta2\ngamma\ndelta"}},
+    {"label": "完全一致", "values": {"a": "a\nb", "b": "a\nb"}},
+    {"label": "右侧缺行", "values": {"a": "a\nb", "b": "a"}},
+    {"label": "HTML 特殊字符", "values": {"a": "<img src=x onerror=\"window.__xnXss=1\">", "b": "<b>新文本</b>"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "html-source", "result": "rv05", "live": false}
   }
  }
 }
