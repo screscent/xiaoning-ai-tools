@@ -3237,6 +3237,20 @@
         '<div class="ws-fib-facts"><span><small>位数</small><b>' + esc(digits) + '</b></span><span><small>末位</small><b>' + esc(last) + '</b></span></div>' +
         '</div>';
     }
+    function renderPrimeRange(raw) {
+      var text = String(raw);
+      var hm = text.match(/区间\s*(-?\d+)–(-?\d+)\s*质数\s*(\d+)\s*个/);
+      var lines = text.split("\n");
+      var list = lines.slice(1).join("\n").trim();
+      var items = list ? list.split(/,\s*/).map(function (s) { return s.trim(); }).filter(function (s) { return s && s !== "…"; }) : [];
+      var count = hm ? hm[3] : "—", lo = hm ? hm[1] : "—", hi = hm ? hm[2] : "—";
+      var first = items.length ? items[0] : "—", last = items.length ? items[items.length - 1] : "—";
+      return '<div class="ws-prime" role="group" aria-label="区间 ' + esc(lo + "–" + hi) + " 质数 " + esc(count) + " 个，首质数 " + esc(first) + "，末质数 " + esc(last) + '">' +
+        '<div class="ws-prime-hero"><small>质数个数</small><b>' + esc(count) + '</b><span>区间 ' + esc(lo + "–" + hi) + '</span></div>' +
+        '<div class="ws-prime-facts"><span><small>首质数</small><b>' + esc(first) + '</b></span><span><small>末质数</small><b>' + esc(last) + '</b></span></div>' +
+        '<div class="ws-prime-list">' + esc(list || "（区间内无质数）") + '</div>' +
+        '</div>';
+    }
     function renderSafeFrame(raw) {
       var text = String(raw);
       var sm = text.match(/安全区\s*(\d+)\s*[×x]\s*(\d+)/);
@@ -3757,6 +3771,7 @@
           : ws.layout === "comb-badge" ? renderCombBadge(raw)
           : ws.layout === "perm-badge" ? renderPermBadge(raw)
           : ws.layout === "fib-seal" ? renderFibSeal(raw)
+          : ws.layout === "prime-range" ? renderPrimeRange(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

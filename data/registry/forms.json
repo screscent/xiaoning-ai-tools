@@ -35559,6 +35559,79 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "primes": {
+   "toolset": "math",
+   "fields": [
+    {
+     "id": "lo",
+     "type": "number",
+     "label": "起始",
+     "default": "1",
+     "min": -1000000000,
+     "max": 1000000000,
+     "required": true,
+     "placeholder": "整数"
+    },
+    {
+     "id": "hi",
+     "type": "number",
+     "label": "结束",
+     "default": "100",
+     "min": -1000000000,
+     "max": 1000000000,
+     "required": true,
+     "placeholder": "整数"
+    }
+   ],
+   "compose": "{lo},{hi}",
+   "composeMode": "raw",
+   "example": "1,100",
+   "submitLabel": "计算",
+   "hint": "输入起止整数，得到区间质数个数与列表；样本 1–100 共 25 个，100–200 共 21 个。",
+   "empty": "输入起止整数后点击「计算」",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "^区间",
+    "errorMatch": "^(参数：|区间过大)"
+   },
+   "presets": [
+    {
+     "label": "1,100",
+     "values": {
+      "lo": "1",
+      "hi": "100"
+     }
+    },
+    {
+     "label": "100,200",
+     "values": {
+      "lo": "100",
+      "hi": "200"
+     }
+    },
+    {
+     "label": "1000,1100",
+     "values": {
+      "lo": "1000",
+      "hi": "1100"
+     }
+    },
+    {
+     "label": "50,50",
+     "values": {
+      "lo": "50",
+      "hi": "50"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "prime-range",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }
