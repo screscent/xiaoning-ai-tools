@@ -3361,6 +3361,27 @@
         '<div class="ws-pv-facts"><span><small>输入</small><b>' + esc(n) + '</b></span><span><small>结论</small><b>' + esc(isPrime ? "质数" : (factor ? "合数" : "偶数/合数")) + '</b></span></div>' +
         '</div>';
     }
+    function renderGcdDivisors(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/^最大公约数\s+(\d+)$/);
+      if (!m) return '<p class="result-primary">' + esc(text) + '</p>';
+      var gcd = Number(m[1]);
+      var rawInput = ($("in") || {}).value || "";
+      var nums = rawInput.split(/[\s,]+/).filter(Boolean);
+      var divisors = [];
+      var note = "";
+      if (gcd === 0) note = "所有输入均为 0；0 的约数不逐一列举。";
+      else if (gcd > 100000) note = "公约数较多，仅显示最大公约数；可复制原始结果。";
+      else {
+        for (var i = 1; i <= gcd; i++) if (gcd % i === 0) divisors.push(i);
+      }
+      var chips = divisors.length ? '<div class="ws-gcd-list"><small>共同约数</small><div>' + divisors.map(function (d) { return '<span>' + d + '</span>'; }).join("") + '</div></div>' : "";
+      var aria = "最大公约数 " + gcd + "，输入 " + nums.length + " 个整数" + (divisors.length ? "，共同约数 " + divisors.join("、") : "，" + note);
+      return '<div class="ws-gcd" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="ws-gcd-hero"><small>最大公约数</small><b>' + gcd + '</b><span>' + nums.length + ' 个整数</span></div>' +
+        chips + (note ? '<p class="ws-gcd-note">' + esc(note) + '</p>' : "") +
+        '<div class="ws-gcd-facts"><span><small>输入个数</small><b>' + nums.length + '</b></span><span><small>约数个数</small><b>' + (divisors.length || "—") + '</b></span></div></div>';
+    }
     function renderFactSeal(raw) {
       var text = String(raw).trim();
       var m = text.match(/^(\d+)!\s*=\s*([\d.eE+-]+)$/);
@@ -3903,6 +3924,7 @@
           : ws.layout === "lcm-badge" ? renderLcmBadge(raw)
           : ws.layout === "prime-verdict" ? renderPrimeVerdict(raw)
           : ws.layout === "fact-seal" ? renderFactSeal(raw)
+          : ws.layout === "gcd-divisors" ? renderGcdDivisors(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -3937,10 +3959,10 @@
       if (typeof fn !== "function") { setError("工具实现未加载：" + key); return; }
       var bad = null;
       cfg.fields.forEach(function (f) {
-        if (f.type !== "number" && f.type !== "stepper") return;
         var el = inputs[f.id];
         if (!el) return;
-        if (f.required && el.value === "" && !bad) { bad = f.label + "不能为空"; }
+        if (f.required && f.type !== "hidden" && el.value.trim() === "" && !bad) { bad = f.label + "不能为空"; }
+        if (f.type !== "number" && f.type !== "stepper") return;
         if (el.value !== "" && isNaN(Number(el.value))) bad = f.label + "需要填写数字";
         if (f.min != null && el.value !== "" && Number(el.value) < f.min) bad = f.label + "不能小于 " + f.min;
         if (f.max != null && el.value !== "" && Number(el.value) > f.max) bad = f.label + "不能大于 " + f.max;
