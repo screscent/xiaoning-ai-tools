@@ -37344,6 +37344,30 @@
     {"label": "空文本", "values": {"op": "detect", "a": ""}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "zerowidth-ledger", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::homoglyph": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "op", "type": "select", "label": "操作", "default": "detect", "options": [
+     {"value": "detect", "label": "仅检测本表 17 个形近字符"},
+     {"value": "replace", "label": "按本表替换为建议拉丁字母"}
+    ]},
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "正文（不含操作首行）", "default": "pаypаl", "placeholder": "仅识别本表列出的西里尔/希腊字符，不是全量同形字库"}
+   ],
+   "compose": "{op}\n{a}",
+   "composeMode": "raw",
+   "example": "detect\npаypаl",
+   "submitLabel": "执行",
+   "hint": "有限映射：仅 17 个常见西里尔/希腊形近字母；位置按 UTF-16 码元，最多列前 20 处。不能据此判定钓鱼或恶意。",
+   "empty": "输入正文后检测或替换；空文本命中数为 0",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "西里尔混合", "values": {"op": "detect", "a": "pаypаl"}},
+    {"label": "希腊 ο", "values": {"op": "detect", "a": "αο"}},
+    {"label": "普通文本", "values": {"op": "detect", "a": "abc 中文"}},
+    {"label": "替换 pаypаl", "values": {"op": "replace", "a": "pаypаl"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "homoglyph-ledger", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

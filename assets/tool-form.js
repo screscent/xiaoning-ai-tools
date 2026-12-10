@@ -4031,6 +4031,24 @@
           '<details class="zw-raw" open><summary>检测报告</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>') +
         '<p class="zw-note">不清理 U+00A0、普通空格、换行、Tab 或其它 Unicode 空白；正文中的 FEFF 也按目标字符处理。删除 U+200D 可能改变 emoji 组合显示；复制 clean 结果只含清理后文本。</p></div>';
     }
+    function renderHomoglyphLedger(raw, warning, meta) {
+      var m = meta && meta.homo ? meta.homo : { op: "detect", hits: 0, positions: [], remaining: 0, distinct: 0, changed: false, chars: 0 };
+      var replace = m.op === "replace";
+      var rows = (m.positions || []).map(function (h) {
+        return '<li><span class="hg-pos">第 ' + h.index + ' 码元</span><code>' + esc(h.char) + ' U+' + h.cp.toString(16).toUpperCase().padStart(4, "0") + '</code><span class="hg-arrow">→</span><b>' + esc(h.suggestion) + '</b></li>';
+      }).join("");
+      var aria = (replace ? "按有限映射替换" : "同形字符检测") + "，命中 " + m.hits + " 处";
+      return '<div class="ws-hg" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="hg-head"><span class="hg-badge ' + (m.hits ? "bad" : "ok") + '">' + (replace ? (m.changed ? "已替换 " + m.hits + " 处" : "没有可替换命中") : (m.hits ? "命中 " + m.hits + " 处" : "本表未发现命中")) + '</span>' +
+          '<small>仅 17 个西里尔/希腊字符的小样本映射</small></div>' +
+        '<div class="hg-stats"><span><small>命中总数</small><b data-hits="' + m.hits + '">' + m.hits + '</b></span><span><small>不同字符</small><b data-distinct="' + m.distinct + '">' + m.distinct + '</b></span>' +
+          '<span><small>' + (replace ? "结果码点" : "未列出") + '</small><b>' + (replace ? m.chars : m.remaining) + '</b></span></div>' +
+        (rows ? '<ol class="hg-positions">' + rows + '</ol>' : '') +
+        (m.remaining ? '<p class="hg-more">…其余 ' + m.remaining + ' 处（最多显示前 20 处）</p>' : '') +
+        (replace ? '<div class="hg-card"><small>REPLACED TEXT</small><pre class="hg-text"><code>' + esc(raw) + '</code></pre></div>' :
+          '<details class="hg-raw"><summary>查看文本报告</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>') +
+        '<p class="hg-note">这不是全量 Unicode 同形字库，不能据此判定钓鱼或恶意；未列出的字符不检测、不替换。位置按 UTF-16 码元从 1 开始，替换仅按本表逐字符映射。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5143,6 +5161,7 @@
           : ws.layout === "surrogate-ledger" ? renderSurrogateLedger(raw, warning, meta)
           : ws.layout === "csv-field-rows" ? renderCsvFieldRows(raw, warning, meta)
           : ws.layout === "zerowidth-ledger" ? renderZeroWidthLedger(raw, warning, meta)
+          : ws.layout === "homoglyph-ledger" ? renderHomoglyphLedger(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5216,7 +5235,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

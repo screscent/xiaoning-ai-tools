@@ -7013,10 +7013,22 @@ function zerowidthTool(s){
 }
 function homoglyphTool(s){
   const MAP={'а':'a','е':'e','о':'o','р':'p','с':'c','х':'x','у':'y','і':'i','ѕ':'s','ԁ':'d','ν':'v','α':'a','ο':'o','ρ':'p','τ':'t','υ':'u','χ':'x'};
-  const t=String(s),hits=[];
-  for(let i=0;i<t.length;i++){const c=t[i];if(MAP[c])hits.push('第 '+(i+1)+' 位 '+c+' → '+MAP[c]);}
-  if(!hits.length)return '未发现常见同形字符（西里尔/希腊形近字母）';
-  return '同形字符 '+hits.length+' 处\n'+hits.slice(0,20).join('\n')+(hits.length>20?'\n…其余 '+(hits.length-20)+' 处':'');
+  const input=String(s==null?'':s);
+  const nl=input.indexOf('\n');
+  const mode=(nl<0?'detect':input.slice(0,nl)).trim().toLowerCase();
+  const t=nl<0?input:input.slice(nl+1);
+  const replace=mode==='replace';
+  const hits=[];
+  for(let i=0;i<t.length;i++){const c=t[i];if(MAP[c])hits.push({index:i+1,char:c,cp:c.codePointAt(0),suggestion:MAP[c]});}
+  const out=replace?[...t].map(c=>MAP[c]||c).join(''):t;
+  let raw;
+  if(replace)raw=out;
+  else if(!hits.length)raw='未发现常见同形字符（西里尔/希腊形近字母）';
+  else raw='同形字符 '+hits.length+' 处\n'+hits.slice(0,20).map(h=>'第 '+h.index+' 位 '+h.char+' → '+h.suggestion).join('\n')+(hits.length>20?'\n…其余 '+(hits.length-20)+' 处':'');
+  const x=new String(raw);
+  x.__xnHomo={op:replace?'replace':'detect',hits:hits.length,positions:hits.slice(0,20),remaining:Math.max(0,hits.length-20),
+    distinct:new Set(hits.map(h=>h.char)).size,changed:replace&&hits.length>0,chars:[...out].length};
+  return x
 }
 function urlsafeTool(s){
   const t=String(s),safe=/[A-Za-z0-9\-_.~]/,unsafe=[];
