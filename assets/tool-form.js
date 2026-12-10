@@ -3450,6 +3450,63 @@
         '<ol class="ws-json-events">' + events.join("") + '</ol>' +
         '<p class="ws-json-note">路径以 $ 为根：对象使用 .key，数组使用 [i]；数组长度变化与共同索引变化分别列出。对象键按排序后递归，不忽略数组顺序。</p></div>';
     }
+    function renderNumberRows(raw) {
+      var text = String(raw);
+      var lines = text.split(/\r?\n/);
+      var sm = lines[0].match(/^行数 (\d+) \/ (\d+)$/);
+      if (!sm) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      if (lines.length === 2 && lines[1] === "两侧都没有有效数字") {
+        return '<div class="ws-num"><p class="num-empty" role="status"><strong>两侧都没有有效数字</strong>' +
+          '<span>空行不计入行数；请在任一侧填入数字后再比较。</span></p></div>';
+      }
+      var counts = { changed: 0, added: 0, removed: 0, same: 0 };
+      var rows = [];
+      for (var i = 1; i < lines.length; i++) {
+        var line = lines[i];
+        if (!line) continue;
+        var m = line.match(/^([~ +\-])(\d+): ([\s\S]*)$/);
+        if (!m) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+        var sign = m[1], no = m[2], body = m[3];
+        var kind = sign === "+" ? "added" : sign === "-" ? "removed" : sign === "~" ? "changed" : "same";
+        counts[kind]++;
+        var label = kind === "added" ? "新增" : kind === "removed" ? "删除" : kind === "changed" ? "修改" : "相同";
+        var pair = body, delta = "", pct = "", zeroBase = false;
+        var dm = body.match(/^([\s\S]*?)（Δ([^，]+)，([^）]+)）$/);
+        if (dm) {
+          pair = dm[1]; delta = dm[2]; pct = dm[3];
+          zeroBase = pct === "—";
+        } else {
+          var am = body.match(/^([\s\S]*?)（(新增|删除)）$/);
+          if (am) pair = am[1];
+        }
+        var pm = pair.split(" → ");
+        var oldV = pm.length === 2 ? pm[0] : pair, newV = pm.length === 2 ? pm[1] : "";
+        var aria = "第 " + no + " 行，" + label + "，" + oldV + " 变为 " + newV +
+          (delta ? "，差值 " + delta : "") + (pct ? "，变化率 " + (zeroBase ? "不计算，原值为0" : pct) : "");
+        rows.push('<li class="num-row ' + kind + '" data-kind="' + kind + '" data-line="' + no + '" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' +
+          '<span class="row-no">#' + no + '</span><span class="tag">' + label + '</span>' +
+          '<span class="pair"><code class="old">' + esc(oldV) + '</code><span class="arrow" aria-hidden="true">→</span><code class="new">' + esc(newV) + '</code></span>' +
+          (delta ? '<span class="delta" data-delta="' + esc(delta) + '">Δ' + esc(delta) + '</span>' : '<span class="delta na">—</span>') +
+          (pct ? '<span class="pct' + (zeroBase ? ' zero' : '') + '" data-pct="' + esc(pct) + '"' + (zeroBase ? ' title="原值为 0，不计算百分比"' : '') + '>' + esc(pct) + (zeroBase ? '<small>基数0</small>' : '') + '</span>' : '<span class="pct na">—</span>') +
+          '</li>');
+      }
+      var total = rows.length;
+      var ariaAll = "原有效行数 " + sm[1] + "，新有效行数 " + sm[2] + "；共 " + total +
+        " 行；修改 " + counts.changed + "，新增 " + counts.added + "，删除 " + counts.removed + "，相同 " + counts.same;
+      function stat(cls, label, value, attr) {
+        return '<span class="' + cls + '"><small>' + label + '</small><b ' + attr + '>' + value + '</b></span>';
+      }
+      return '<div class="ws-num" role="group" aria-label="' + esc(ariaAll) + '">' +
+        '<div class="ws-num-stats">' +
+          '<span class="rows"><small>有效行数 原 / 新</small><b><i data-a="' + sm[1] + '">' + sm[1] + '</i><em>/</em><i data-b="' + sm[2] + '">' + sm[2] + '</i></b></span>' +
+          stat("changed", "修改 ~", counts.changed, 'data-changed="' + counts.changed + '"') +
+          stat("added", "新增 +", counts.added, 'data-added="' + counts.added + '"') +
+          stat("removed", "删除 −", counts.removed, 'data-removed="' + counts.removed + '"') +
+          stat("same", "相同 =", counts.same, 'data-same="' + counts.same + '"') +
+        '</div>' +
+        '<ol class="ws-num-rows">' + rows.join("") + '</ol>' +
+        '<p class="ws-num-note">行号为原始文本行号：空行不计入有效行数，也不会产生事件；两侧按相同行号比较，不做自动行对齐。变化率 = 差值 ÷ |原值|，原值为 0 时显示 —。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -4532,6 +4589,7 @@
           : ws.layout === "hamming-positions" ? renderHamming(raw)
           : ws.layout === "damerau-hero" ? renderDamerau(raw)
           : ws.layout === "json-path-ledger" ? renderJsonDiff(raw)
+          : ws.layout === "number-row-ledger" ? renderNumberRows(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

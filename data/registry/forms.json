@@ -36800,6 +36800,27 @@
     {"label": "完全一致", "values": {"a": "{\"a\":[1,null]}", "b": "{\"a\":[1,null]}"}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "json-path-ledger", "result": "rv05", "live": false}
+  },
+  "diff::diffnumbers": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 12, "label": "原数字（每行一个）", "default": "100\n200\n0\n-5", "placeholder": "例如 100；空行忽略，非法行会指出行号"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 12, "label": "新数字（每行一个）", "default": "120\n150\n5\n-5\n8", "placeholder": "与原数字按相同原始行号比较"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原数字每行一个 + 单独一行 === + 新数字每行一个",
+   "submitLabel": "比较数字",
+   "hint": "按原始行号比较，不排序、不去重；空行忽略但不删除行号；支持负数、小数和科学计数法，变化率以 |原值| 为分母，原值为 0 时显示 —。",
+   "empty": "粘贴两组数字（每行一个），或载入示例后比较；非法行会提示侧别与行号",
+   "result": {"view": "rv05", "primaryMatch": "^(行数 |~| |\\+|-|两侧都没有)", "errorMatch": "^(原数字第|新数字第|用一行 ===)"},
+   "presets": [
+    {"label": "默认示例", "values": {"a": "100\n200\n0\n-5", "b": "120\n150\n5\n-5\n8"}},
+    {"label": "增删行", "values": {"a": "1\n2\n3", "b": "1"}},
+    {"label": "负数与零", "values": {"a": "-5\n0\n-5", "b": "-10\n5\n-5"}},
+    {"label": "完全一致", "values": {"a": "1.5\n-2\n0", "b": "1.5\n-2\n0"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "number-row-ledger", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
