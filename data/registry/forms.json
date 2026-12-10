@@ -36420,6 +36420,27 @@
     {"label": "前缀缺失", "values": {"a": "abc", "b": "abcd"}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "first-locate", "result": "rv05", "live": false}
+  },
+  "diff::norm": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 9, "label": "原文", "default": "Hello   World\n A ", "placeholder": "粘贴原始文本"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 9, "label": "新文", "default": "hello world\na", "placeholder": "粘贴新文本"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原文 + 换行 === 换行 + 新文",
+   "submitLabel": "忽略格式比较",
+   "hint": "合并连续空白、去除 CR 和行首尾空白并忽略大小写后比较；不等于逐字相同。无需手输 ===。",
+   "empty": "填写两段文本后进行归一化比较",
+   "result": {"view": "rv05", "primaryMatch": "^忽略空白与大小写后", "errorMatch": "^用一行"},
+   "presets": [
+    {"label": "仅空白大小写", "values": {"a": "Hello   World\n A ", "b": "hello world\na"}},
+    {"label": "仍有一行不同", "values": {"a": "a\nb", "b": "a\nc"}},
+    {"label": "简单大小写", "values": {"a": "A B", "b": "a b"}},
+    {"label": "完全不同", "values": {"a": "a", "b": "b"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "norm-verdict", "result": "rv05", "live": false}
   }
  }
 }

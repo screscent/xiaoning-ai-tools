@@ -3361,6 +3361,24 @@
         '<div class="ws-pv-facts"><span><small>输入</small><b>' + esc(n) + '</b></span><span><small>结论</small><b>' + esc(isPrime ? "质数" : (factor ? "合数" : "偶数/合数")) + '</b></span></div>' +
         '</div>';
     }
+    function renderNormVerdict(raw) {
+      var text = String(raw).trim();
+      var same = text.match(/^忽略空白与大小写后：完全一致（原文\s*(\d+)\s*字符）$/);
+      if (same) {
+        return '<div class="ws-norm is-same" role="group" aria-label="忽略空白与大小写后完全一致，原文 ' + same[1] + ' 字符">' +
+          '<div class="ws-norm-hero"><small>归一化比较</small><b>完全一致</b><span>原文 ' + esc(same[1]) + ' 字符</span></div>' +
+          '<div class="ws-norm-rules"><span>连续空白合并</span><span>行首尾 trim</span><span>去除 CR</span><span>忽略大小写</span></div>' +
+          '<p class="ws-norm-note">这不表示两段原文逐字相同，只表示应用上述规则后一致。</p></div>';
+      }
+      var m = text.match(/^忽略空白与大小写后仍不同\s*\n新增行\s*(\d+)｜删除行\s*(\d+)｜相同行\s*(\d+)$/);
+      if (!m) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var add = m[1], del = m[2], sameCount = m[3];
+      var aria = '忽略空白与大小写后仍不同，新增 ' + add + ' 行，删除 ' + del + ' 行，相同 ' + sameCount + ' 行';
+      return '<div class="ws-norm" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="ws-norm-hero"><small>归一化比较</small><b>仍不同</b><span>查看行计数</span></div>' +
+        '<div class="ws-norm-rules"><span>连续空白合并</span><span>行首尾 trim</span><span>去除 CR</span><span>忽略大小写</span></div>' +
+        '<div class="ws-norm-facts"><span class="add"><small>新增行</small><b>' + add + '</b></span><span class="del"><small>删除行</small><b>' + del + '</b></span><span class="same"><small>相同行</small><b>' + sameCount + '</b></span></div></div>';
+    }
     function renderFirstLocate(raw) {
       var text = String(raw).trim();
       var same = text.match(/^两段文本完全一致（长度\s*(\d+)）$/);
@@ -4033,6 +4051,7 @@
           : ws.layout === "sim-gauge" ? renderSimGauge(raw)
           : ws.layout === "patch-view" ? renderPatchView(raw)
           : ws.layout === "first-locate" ? renderFirstLocate(raw)
+          : ws.layout === "norm-verdict" ? renderNormVerdict(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
