@@ -3675,6 +3675,24 @@
         '</div><ol class="exact-lines">' + rows.join("") + '</ol>' +
         '<p class="lines-note">精确逐行 LCS：保留顺序、重复行、空行和行首/行尾空白；不做忽略空白、行号或 unified hunk。</p></div>';
     }
+    function renderBase64Hero(raw) {
+      var b64 = String(raw);
+      if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(b64)) {
+        return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      }
+      var padding = b64.slice(-2) === "==" ? 2 : b64.slice(-1) === "=" ? 1 : 0;
+      var bytes = b64.length ? (b64.length / 4) * 3 - padding : 0;
+      var ratio = bytes ? ((b64.length / bytes) * 100).toFixed(2) + "%" : "—";
+      var aria = "Base64 字符 " + b64.length + "，UTF-8 字节 " + bytes + "，体积比 " + (bytes ? ratio : "空输入不计算");
+      return '<div class="ws-b64" role="group" aria-label="' + esc(aria) + '">' +
+        (b64 ? '<div class="b64-hero"><small>BASE64 · UTF-8</small><code class="b64-value">' + esc(b64) + '</code></div>' :
+          '<p class="b64-empty" role="status"><strong>空字符串的 Base64 仍为空字符串</strong><span>编码已完成；可以使用“复制结果”复制空内容。</span></p>') +
+        '<div class="b64-stats">' +
+          '<span><small>UTF-8 字节</small><b data-bytes="' + bytes + '">' + bytes + '</b></span>' +
+          '<span><small>Base64 字符</small><b data-chars="' + b64.length + '">' + b64.length + '</b></span>' +
+          '<span><small>体积比</small><b data-ratio="' + ratio + '">' + ratio + '</b></span></div>' +
+        '<p class="b64-note">标准 Base64（含 + / = 填充），不折行、不做 URL-safe 替换；只改变表示，不加密。解码请使用 Base64 解码页。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -4530,6 +4548,7 @@
     function setEmpty() {
       card.className = "result-card is-empty";
       card.dataset.raw = "";
+      delete card.dataset.hasResult;
       card.innerHTML = '<p class="result-empty">' + esc(cfg.empty || "输入参数后点击运行") + "</p>";
       if (state) state.textContent = "等待输入";
       var out = $("out"); if (out) out.textContent = "";
@@ -4537,12 +4556,14 @@
     function setLoading() {
       card.className = "result-card is-loading";
       card.dataset.raw = "";
+      delete card.dataset.hasResult;
       card.innerHTML = '<p class="result-empty">计算中…</p>';
       if (state) state.textContent = "计算中";
     }
     function setError(text) {
       card.className = "result-card is-error";
       card.dataset.raw = String(text == null ? "" : text);
+      delete card.dataset.hasResult;
       card.innerHTML = '<p class="result-error">' + esc(text) + "</p>";
       if (state) state.textContent = "需要调整";
       var out = $("out"); if (out) out.textContent = String(text || "");
@@ -4762,6 +4783,7 @@
           : ws.layout === "env-key-ledger" ? renderEnvDiff(raw, false)
           : ws.layout === "http-header-ledger" ? renderEnvDiff(raw, true)
           : ws.layout === "exact-line-ledger" ? renderExactLines(raw)
+          : ws.layout === "base64-hero" ? renderBase64Hero(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -4785,6 +4807,7 @@
           (rest ? '<p class="result-details">' + esc(rest).replace(/\n/g, "<br>") + "</p>" : "");
       }
       card.dataset.raw = raw;
+      card.dataset.hasResult = "1";
       renderSwatches(raw);
       renderMeter(raw);
       if (state) state.textContent = "已完成";
@@ -5018,7 +5041,7 @@
     if (copy) copy.addEventListener("click", function () {
       var rawText = card.dataset.raw || "";
       var text = ws.copyRaw ? rawText : rawText.trim();
-      if (!text.trim()) { if (msg) msg.textContent = "还没有结果"; return; }
+      if (!text && !(rawText === "" && card.dataset.hasResult === "1")) { if (msg) msg.textContent = "还没有结果"; return; }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () { if (msg) msg.textContent = "已复制"; })
           .catch(function () { if (msg) msg.textContent = "复制失败"; });

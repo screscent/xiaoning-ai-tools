@@ -821,7 +821,7 @@ function suffixAdd(s){
   const body=lines.slice(1);
   return '为 '+body.length+' 行添加后缀「'+suf+'」\n\n'+body.map(l=>l+suf).join('\n');
 }
-function b64e(s){return btoa(String.fromCharCode(...new TextEncoder().encode(s)))}
+function b64e(s){const bytes=new TextEncoder().encode(String(s));let binary='';const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk)binary+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));return btoa(binary)}
 function b64d(s){try{return new TextDecoder().decode(Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0)))}catch(e){return 'Base64 解码失败：'+e.message}}
 // ===== 编码基础补充（自动识别 / Base64 体积反算 / Hex 美化）=====
 function encAuto(s){

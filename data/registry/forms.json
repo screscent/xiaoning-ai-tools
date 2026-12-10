@@ -36905,6 +36905,26 @@
     {"label": "完全一致", "values": {"a": "line 1\nline 2\nline 3", "b": "line 1\nline 2\nline 3"}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "exact-line-ledger", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::b64e": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "明文（UTF-8）", "default": "Hello, 小凝", "placeholder": "输入要编码的文本；支持中文与 emoji，空字符串也可编码"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "任意 UTF-8 文本",
+   "submitLabel": "生成 Base64",
+   "hint": "先将文本按 UTF-8 编码为字节，再做标准 Base64；保留 = 填充，不折行、不做 URL-safe 替换。",
+   "empty": "输入文本后生成 Base64；空字符串是合法输入，会得到空 Base64",
+   "result": {"view": "rv05", "primaryMatch": "."},
+   "presets": [
+    {"label": "默认中英", "values": {"a": "Hello, 小凝"}},
+    {"label": "英文 hello", "values": {"a": "hello"}},
+    {"label": "中文世界", "values": {"a": "你好，世界"}},
+    {"label": "emoji", "values": {"a": "👋 a"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "base64-hero", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
