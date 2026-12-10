@@ -4442,6 +4442,18 @@
         '<div class="ini-limits" role="note"><strong>解析边界</strong><span>INI 值不做数字/布尔推断，行内 # 与后续 = 保留；重复节合并、重复键后者覆盖。JSON 深层对象会变成 [object Object]，数组按字符串拼接；不是完整配置标准实现。</span></div>' +
         '<p class="ini-note">仅整行 <code>;</code>/<code>#</code> 注释会跳过；顶层键在没有 section 时直接进入 JSON 根对象。错误会指出 JSON 语法原因或无法解析的 INI 段。</p></div>';
     }
+    function renderSpaceText(raw, warning, meta) {
+      var m = meta && meta.space ? meta.space : { added: 0, outputLines: raw ? raw.split("\n").length : 0, inputLength: 0, outputLength: [...raw].length, changed: false };
+      return '<div class="ws-space" role="group" aria-label="新增边界空格 ' + esc(m.added) + ' 个，输出 ' + esc(m.outputLines) + ' 行，' + (m.changed ? "内容有变化" : "内容未变化") + '">' +
+        '<div class="space-head"><span class="space-verdict" data-changed="' + (m.changed ? "1" : "0") + '">' + (m.changed ? "已整理 · 内容有变化" : "内容已符合当前规则") + '</span><small>只处理中文与 ASCII 字母/数字的直接相邻边界</small></div>' +
+        (raw ? '<div class="space-card"><small>NORMALIZED TEXT · 可复制整理结果</small><pre class="space-text"><code>' + esc(raw) + '</code></pre></div>' :
+          '<p class="space-empty" role="status"><strong>整理结果为空文本</strong><span>输入为空或只有空格、Tab、换行；复制按钮仍可取回空结果。</span></p>') +
+        '<div class="space-stats"><span><small>新增边界空格</small><b data-added="' + esc(m.added) + '">' + esc(m.added) + '</b></span>' +
+          '<span><small>输出行数</small><b data-lines="' + esc(m.outputLines) + '">' + esc(m.outputLines) + '</b></span>' +
+          '<span><small>码点长度</small><b data-length="' + esc(m.outputLength) + '">' + esc(m.outputLength) + '</b></span></div>' +
+        '<div class="space-limits" role="note"><strong>适用边界</strong><span>中文仅指 U+4E00–U+9FA5；字母和数字仅指 ASCII。标点、下划线、连字符、斜杠、emoji 与中文之间不补；扩展 CJK、全角字母数字不在范围内。</span></div>' +
+        '<p class="space-note">连续空格/Tab 会折叠为一个空格，换行两侧空格会被清理，整体首尾空白会去除；不会专门删除空行，也不识别 Markdown 代码块。</p></div>';
+    }
     function renderCipherMix(raw, warning, meta) {
       if (!meta || !meta.cipher) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.cipher;
@@ -5600,6 +5612,7 @@
           : ws.layout === "strip-marks" ? renderStripMarks(raw, warning, meta)
           : ws.layout === "ini-json" ? renderIniJson(raw, warning, meta)
           : ws.layout === "cipher-mix" ? renderCipherMix(raw, warning, meta)
+          : ws.layout === "space-normalize" ? renderSpaceText(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5673,7 +5686,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

@@ -37836,6 +37836,26 @@
     {"label": "纯空白错误", "values": {"a": " \t "}}
    ],
    "workspace": {"model": "W-01", "relation": "R1", "layout": "cipher-mix", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "textfmt::space": {
+   "toolset": "textfmt",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "中英混排文本", "default": "使用Python3开发AI", "placeholder": "仅在 U+4E00–U+9FA5 中文与 ASCII 字母/数字直接相邻时补空格；同时折叠空格/Tab、清理行边空格"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "中文ABC",
+   "submitLabel": "开始整理",
+   "hint": "中文与英文字母/数字之间补一个空格，并压缩连续空格/Tab、清理换行两侧空格与整体首尾空白。标点、下划线、斜杠和 emoji 与中文之间不会自动补空格。",
+   "empty": "输入混排文本后开始整理；空文本与纯空白会得到空结果",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "中英与数字", "values": {"a": "中文ABC123测试"}},
+    {"label": "多余空白", "values": {"a": "  中文ABC \t 123  \n  第二行\t测试  "}},
+    {"label": "标点与符号边界", "values": {"a": "中文，ABC。123（中文）「ABC」\n中文_ABC 中文-ABC 中文/ABC 中文😀ABC"}},
+    {"label": "纯空白", "values": {"a": "   "}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "space-normalize", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

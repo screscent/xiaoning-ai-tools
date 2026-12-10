@@ -1189,10 +1189,15 @@ function cnPunctToEn(s){
   return [...s].map(c=>M[c]||c).join('')
 }
 function cjkSpace(s){
-  let t=s.replace(/[ \t]+/g,' ');
+  const input=String(s==null?'':s);
+  const added=(input.match(/(?=[\u4e00-\u9fa5][A-Za-z0-9])|(?=[A-Za-z0-9][\u4e00-\u9fa5])/g)||[]).length;
+  let t=input.replace(/[ \t]+/g,' ');
   t=t.replace(/([\u4e00-\u9fa5])([A-Za-z0-9])/g,'$1 $2');
   t=t.replace(/([A-Za-z0-9])([\u4e00-\u9fa5])/g,'$1 $2');
-  return t.replace(/ +/g,' ').replace(/ *\n */g,'\n').trim()
+  const out=t.replace(/ +/g,' ').replace(/ *\n */g,'\n').trim();
+  const x=new String(out);
+  x.__xnSpace={added,inputLines:input.split(/\r?\n/).length,outputLines:out===''?0:out.split('\n').length,inputLength:[...input].length,outputLength:[...out].length,changed:out!==input};
+  return x
 }
 function rot47(s){return [...s].map(c=>{const n=c.charCodeAt(0);return n>=33&&n<=126?String.fromCharCode(33+((n-33+47)%94)):c}).join('')}
 function atbash(s){return s.replace(/[a-zA-Z]/g,c=>{const b=c<='Z'?65:97;return String.fromCharCode(b+25-(c.charCodeAt(0)-b))})}
