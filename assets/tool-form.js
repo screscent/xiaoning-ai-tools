@@ -3420,6 +3420,19 @@
         '<p class="ws-lev-note">' + esc(rawNote) + '；长度按 trim 后的 Unicode 码点计数，每段最多 400 码点。</p>' +
         '</div>';
     }
+    function renderCosine(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/^余弦相似度\s*([\d.]+)%\n词数\s*(\d+)\s*\/\s*(\d+)$/);
+      if (!m) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var pct = m[1], a = m[2], b = m[3], width = Math.max(0, Math.min(100, parseFloat(pct) || 0));
+      var aria = "余弦相似度 " + pct + "%，原文词数 " + a + "，新文词数 " + b;
+      return '<div class="ws-cos" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="ws-cos-hero"><small>词频余弦相似度</small><b data-pct="' + esc(pct) + '">' + esc(pct) + '%</b>' +
+          '<div class="ws-cos-track" role="img" aria-label="余弦相似度 ' + esc(pct) + '%"><i data-width="' + width.toFixed(2) + '" style="width:' + width.toFixed(2) + '%"></i></div>' +
+          '<p>忽略词序，保留重复词的词频权重；百分比来自两个词频向量的夹角。</p></div>' +
+        '<div class="ws-cos-facts"><span><small>原文 token 总数</small><b data-a="' + a + '">' + a + '</b></span><span><small>新文 token 总数</small><b data-b="' + b + '">' + b + '</b></span></div>' +
+        '<p class="ws-cos-note">英文/数字/下划线连续串按一个词并转小写，中文每个汉字按单字；词数是总频次，不是不同词种类。未提供共同词或向量维度明细。</p></div>';
+    }
     function renderJaccard(raw) {
       var text = String(raw).trim();
       if (text === "两段均为空") {
@@ -4448,6 +4461,7 @@
           : ws.layout === "match-ledger" ? renderLineMatch(raw)
           : ws.layout === "lcs-sequence" ? renderLcsSequence(raw)
           : ws.layout === "jaccard-gauge" ? renderJaccard(raw)
+          : ws.layout === "cosine-vector" ? renderCosine(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

@@ -36716,6 +36716,27 @@
     {"label": "双空列表", "values": {"a": "", "b": ""}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "jaccard-gauge", "result": "rv05", "live": false}
+  },
+  "diff::cosine": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 9, "label": "原文", "default": "hello world hello", "placeholder": "英文按词，中文按单字"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 9, "label": "新文", "default": "hello there", "placeholder": "标点和空白不参与词频"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原文 + 单独一行 === + 新文",
+   "submitLabel": "计算余弦",
+   "hint": "英文/数字/下划线按词并转小写，中文按单字，统计词频向量余弦；词数是 token 总频次。任一侧没有可识别词会提示错误。",
+   "empty": "填写两段文本后计算词频余弦相似度；两侧都需含可识别的英文、数字或中文",
+   "result": {"view": "rv05", "primaryMatch": "^余弦相似度", "errorMatch": "^有一侧没有可比较的词"},
+   "presets": [
+    {"label": "部分相似", "values": {"a": "hello world hello", "b": "hello there"}},
+    {"label": "大小写一致", "values": {"a": "Hello world", "b": "hello world"}},
+    {"label": "中文单字", "values": {"a": "你好 世界", "b": "你好 小凝"}},
+    {"label": "无共同词", "values": {"a": "abc", "b": "xyz"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "cosine-vector", "result": "rv05", "live": false}
   }
  }
 }
