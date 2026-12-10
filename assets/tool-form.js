@@ -4252,6 +4252,28 @@
         (m.matches === 0 ? '<p class="subst-zero" role="status">没有找到匹配，正文保持不变。查找按区分大小写的完整字面量进行。</p>' : '') +
         '<p class="subst-note">查找词与替换词都按普通字符串处理：<code>.</code>、<code>*</code>、<code>[</code> 不是正则；<code>$&amp;</code>、<code>$1</code> 也不会被展开。查找词不能为空，替换词与正文可以为空；不自动 trim 首尾空格。</p></div>';
     }
+    function renderWrapRows(raw, warning, meta) {
+      var m = meta && meta.wrap ? meta.wrap : { original: 0, kept: 0, deleted: 0, sourceRows: [], prefix: "", suffix: "" };
+      var rows = raw === "" ? [] : raw.split("\n");
+      var sources = Array.isArray(m.sourceRows) ? m.sourceRows : [];
+      var limit = 50, visible = rows.slice(0, limit);
+      var list = visible.map(function (line, i) {
+        return '<div class="wrap-row" data-row="' + (i + 1) + '" data-source="' + (sources[i] || "") + '" aria-label="来源第 ' + (sources[i] || "?") + ' 行，包裹结果">' +
+          '<span class="wrap-source">来源 ' + (sources[i] || "?") + '</span><code>' + esc(line) + '</code></div>';
+      }).join("");
+      var aria = "逐行包裹结果，原始 " + m.original + " 行，保留 " + m.kept + " 行，删除空白 " + m.deleted + " 行";
+      return '<div class="ws-wrap" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="wrap-query"><span><small>前缀</small><code data-prefix="' + esc(m.prefix).replace(/"/g, "&quot;") + '">' + (m.prefix === "" ? "（空）" : esc(m.prefix)) + '</code></span>' +
+          '<span><small>后缀</small><code data-suffix="' + esc(m.suffix).replace(/"/g, "&quot;") + '">' + (m.suffix === "" ? "（空）" : esc(m.suffix)) + '</code></span></div>' +
+        (rows.length ? '<div class="wrap-list" data-rows="' + rows.length + '">' + list + '</div>' :
+          '<p class="wrap-empty" role="status"><strong>没有可包裹的非空行</strong><span>原文 ' + m.original + ' 行均为空行或纯空白行，已全部删除；可复制空内容。</span></p>') +
+        (rows.length > limit ? '<p class="wrap-more">仅渲染前 ' + limit + ' 行；完整 ' + rows.length + ' 行仍在下方文本与复制结果中，不会截断。</p>' : '') +
+        '<div class="wrap-stats"><span><small>原始行数</small><b data-original="' + m.original + '">' + m.original + '</b></span>' +
+          '<span><small>保留行数</small><b data-kept="' + m.kept + '">' + m.kept + '</b></span>' +
+          '<span><small>删除空白行</small><b data-deleted="' + m.deleted + '">' + m.deleted + '</b></span></div>' +
+        (rows.length ? '<details class="wrap-raw"><summary>查看完整包裹文本</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' : '') +
+        '<p class="wrap-note">正文每行先去掉首尾空白（含 Tab、NBSP、全角空格），纯空白行删除，再添加原样前缀与后缀；前后缀不会 trim。输出以 LF 连接且不额外添加末尾换行，复制只含包裹文本。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5377,6 +5399,7 @@
           : ws.layout === "unquote-rows" ? renderUnquoteRows(raw, warning, meta)
           : ws.layout === "line-numbers" ? renderLineNumbers(raw, warning, meta)
           : ws.layout === "subst-result" ? renderSubstResult(raw, warning, meta)
+          : ws.layout === "wrap-rows" ? renderWrapRows(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5450,7 +5473,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

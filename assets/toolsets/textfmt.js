@@ -1301,15 +1301,26 @@ function stripListNo(s){
   });
   return out.join('\n')+'\n\n共去掉 '+n+' 行编号/符号';
 }
-function lineWrap(s){
-  const i=String(s).indexOf('\n');
-  if(i<0)return '首行写「前缀|后缀」（如 「|」），其后每行一个文本';
-  const cfg=String(s).slice(0,i).trim();
-  const m=cfg.match(/^(.*?)\s*[|｜]\s*(.*)$/);
-  if(!m)return '首行格式：前缀|后缀，如 【|】';
-  const rows=String(s).slice(i+1).split(/\r?\n/).filter(x=>x.trim()!=='');
-  if(!rows.length)return '其后每行一个文本';
-  return rows.map(r=>m[1]+r.trim()+m[2]).join('\n')+'\n\n共 '+rows.length+' 行';
+function lineWrap(input){
+  let pre,suf,body,legacy=false;
+  if(input && typeof input==='object'){
+    pre=String(input.prefix==null?'':input.prefix);suf=String(input.suffix==null?'':input.suffix);body=String(input.body==null?'':input.body);
+  }else{
+    const text=String(input==null?'':input);
+    const i=text.indexOf('\n');
+    if(i<0){const e=new String('首行写「前缀|后缀」（如 「|」），其后每行一个文本');e.__xnError='1';return e}
+    const cfg=text.slice(0,i).trim();
+    const m=cfg.match(/^(.*?)\s*[|｜]\s*(.*)$/);
+    if(!m){const e=new String('首行格式：前缀|后缀，如 【|】');e.__xnError='1';return e}
+    pre=m[1];suf=m[2];body=text.slice(i+1);legacy=true;
+  }
+  const rows=body.split(/\r?\n/),sourceRows=[],out=[];
+  let deleted=0;
+  rows.forEach((r,idx)=>{if(r.trim()===''){deleted++;return}sourceRows.push(idx+1);out.push(pre+r.trim()+suf)});
+  const text=out.join('\n');
+  const x=new String(text);
+  x.__xnWrap={original:rows.length,kept:out.length,deleted,sourceRows,prefix:pre,suffix:suf,legacy};
+  return x
 }
 
 // ===== 工程单位换算（压力 / 功率 / 能量 / 扭矩 / 流量）=====
