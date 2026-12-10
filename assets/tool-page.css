@@ -2378,3 +2378,16 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-side tr.diff td{background:var(--amber-050)}.ws-side tr.diff td.mark{box-shadow:inset 3px 0 0 var(--ink-amber)}.ws-side td.is-empty code{color:var(--ink-400)}
 .ws-side-foot{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;line-height:1.5;color:var(--ink-500)}.ws-side-foot b{color:var(--ink-900)}.ws-side-foot strong{color:var(--ink-amber);font-weight:600}
 @media (max-width:760px){.tool-workspace[data-form="diff::side"] #toolFormFields{grid-template-columns:1fr}.tool-workspace[data-form="diff::side"] #toolFormFields .form-field.is-wide{grid-column:1 / -1}}
+.tool-workspace[data-form="diff::lev"] #toolFormFields{grid-template-columns:1fr 1fr}
+.tool-workspace[data-form="diff::lev"] #toolFormFields .form-field.is-wide{grid-column:auto}
+.ws-lev{display:grid;gap:12px;min-width:0}.ws-lev-main{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,1.6fr);gap:16px;align-items:center;padding:16px;border:1px solid var(--line-200);border-radius:12px;background:var(--card)}
+.ws-lev-distance{display:grid;gap:4px;min-width:0}.ws-lev-distance small,.ws-lev-sim-head small,.ws-lev-facts small{font-size:12px;line-height:1.4;color:var(--ink-500)}
+.ws-lev-distance b{font:700 32px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900);font-variant-numeric:tabular-nums}.ws-lev-distance b span{font-size:14px;font-weight:600;color:var(--ink-500)}
+.ws-lev-distance em{font-style:normal;font-size:12px;line-height:1.5;color:var(--ink-400)}
+.ws-lev-sim{min-width:0}.ws-lev-sim-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.ws-lev-sim-head b{font:700 24px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--blue-700);font-variant-numeric:tabular-nums}
+.ws-lev-track{height:10px;margin:8px 0;width:100%;border-radius:999px;background:var(--line-200);overflow:hidden}.ws-lev-track i{display:block;height:100%;border-radius:inherit;background:var(--blue-600);transition:width 180ms ease-out}
+.ws-lev-denom{margin:0;font-size:12px;line-height:1.55;color:var(--ink-500)}
+.ws-lev-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ws-lev-facts>span{display:grid;gap:3px;padding:10px 12px;border:1px solid var(--line-200);border-radius:10px;background:var(--card)}
+.ws-lev-facts b{font:600 20px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900);font-variant-numeric:tabular-nums}
+.ws-lev-note{margin:0;font-size:12px;line-height:1.6;color:var(--ink-400)}
+@media (max-width:760px){.tool-workspace[data-form="diff::lev"] #toolFormFields{grid-template-columns:1fr}.tool-workspace[data-form="diff::lev"] #toolFormFields .form-field.is-wide{grid-column:1 / -1}.ws-lev-main{grid-template-columns:1fr;gap:12px}.ws-lev-distance{padding-bottom:12px;border-bottom:1px solid var(--line-100)}}

@@ -3396,6 +3396,30 @@
         '<div class="ws-side-scroll"><table><caption>按行号对齐的原文与新文</caption><thead><tr><th scope="col">#</th><th scope="col">状态</th><th scope="col">原文</th><th scope="col">新文</th></tr></thead><tbody>' + rowHtml + '</tbody></table></div>' +
         '<div class="ws-side-foot"><span>共 <b>' + total + '</b> 行</span><span>* 为不同行</span><span>按行号对齐，不是 LCS 行对齐</span>' + (truncated ? '<strong>仅显示前 ' + rows.length + ' 行；完整内容可复制</strong>' : '') + '</div></div>';
     }
+    function renderDistanceHero(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/^编辑距离\s+(\d+)（字符级）\n相似度\s+([\d.]+)%\n长度\s+(\d+)\s+vs\s+(\d+)(?:\n\n([\s\S]*))?$/);
+      if (!m) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var distance = m[1], pct = m[2], a = m[3], b = m[4], rawNote = m[5] || "新增/删除/替换各计 1 步";
+      var maxLen = Math.max(Number(a), Number(b));
+      var width = Math.max(0, Math.min(100, parseFloat(pct) || 0));
+      var emptyBoth = maxLen === 0;
+      var denomText = emptyBoth
+        ? "两段长度均为 0；算法分母兜底为 1，距离 0，因此相似度为 100.00%。"
+        : "相似度 = (1 − " + distance + " / " + maxLen + ") × 100%，分母为较长文本 " + maxLen + " 个字符。";
+      var aria = "编辑距离 " + distance + " 步，相似度 " + pct + "%，原文长度 " + a + " 个字符，新文长度 " + b + " 个字符；" + denomText;
+      var ariaAttr = esc(aria).replace(/"/g, "&quot;");
+      return '<div class="ws-lev" role="group" aria-label="' + ariaAttr + '">' +
+        '<div class="ws-lev-main">' +
+          '<div class="ws-lev-distance"><small>编辑距离</small><b data-distance="' + esc(distance) + '">' + esc(distance) + '<span> 步</span></b><em>字符级 · 增 / 删 / 替各 1 步</em></div>' +
+          '<div class="ws-lev-sim"><div class="ws-lev-sim-head"><small>相似度</small><b data-pct="' + esc(pct) + '">' + esc(pct) + '%</b></div>' +
+            '<div class="ws-lev-track" role="img" aria-label="相似度 ' + esc(pct) + '%"><i data-width="' + width.toFixed(2) + '" style="width:' + width.toFixed(2) + '%"></i></div>' +
+            '<p class="ws-lev-denom">' + esc(denomText) + '</p></div>' +
+        '</div>' +
+        '<div class="ws-lev-facts"><span><small>原文长度</small><b data-a="' + esc(a) + '">' + esc(a) + ' 字符</b></span><span><small>新文长度</small><b data-b="' + esc(b) + '">' + esc(b) + ' 字符</b></span></div>' +
+        '<p class="ws-lev-note">' + esc(rawNote) + '；长度按 trim 后的 Unicode 码点计数，每段最多 400 码点。</p>' +
+        '</div>';
+    }
     function renderSetLedger(raw) {
       var text = String(raw).trim();
       var lines = text.split("\n");
@@ -4135,6 +4159,7 @@
           : ws.layout === "word-tokens" ? renderWordTokens(raw)
           : ws.layout === "set-ledger" ? renderSetLedger(raw)
           : ws.layout === "side-rows" ? renderSideRows(raw)
+          : ws.layout === "distance-hero" ? renderDistanceHero(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

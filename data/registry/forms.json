@@ -36504,6 +36504,27 @@
     {"label": "右侧多行", "values": {"a": "a", "b": "a\nb"}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "side-rows", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "diff::lev": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 9, "label": "原文（trim 后 ≤400 码点）", "default": "kitten", "placeholder": "粘贴原始短文本"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 9, "label": "新文（trim 后 ≤400 码点）", "default": "sitting", "placeholder": "粘贴修改后的短文本"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原文 + 单独一行 === + 新文",
+   "submitLabel": "计算距离",
+   "hint": "按字符计算最小编辑距离，新增、删除、替换各 1 步；每段 trim 后最多 400 个 Unicode 码点。无需手输 ===。",
+   "empty": "填写两段文本后计算编辑距离与相似度；一侧为空也可比较",
+   "result": {"view": "rv05", "primaryMatch": "^编辑距离", "errorMatch": "^单段文本"},
+   "presets": [
+    {"label": "kitten / sitting", "values": {"a": "kitten", "b": "sitting"}},
+    {"label": "完全一致", "values": {"a": "abc", "b": "abc"}},
+    {"label": "一次插入", "values": {"a": "a", "b": "ab"}},
+    {"label": "空串对比", "values": {"a": "", "b": "abc"}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "distance-hero", "result": "rv05", "live": false}
   }
  }
 }
