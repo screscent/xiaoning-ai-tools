@@ -3420,6 +3420,20 @@
         '<p class="ws-lev-note">' + esc(rawNote) + '；长度按 trim 后的 Unicode 码点计数，每段最多 400 码点。</p>' +
         '</div>';
     }
+    function renderDamerau(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
+      if (!m) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var distance = m[1], pct = m[2], a = m[3], b = m[4], maxLen = Math.max(Number(a), Number(b));
+      var width = Math.max(0, Math.min(100, parseFloat(pct) || 0));
+      var denomText = maxLen === 0 ? "两段均为空，相似度分母兜底为 1，因此为 100.00%。" : "相似度 = (1 − " + distance + " / " + maxLen + ") × 100%，分母为较长文本 " + maxLen + " 个码点。";
+      var aria = "Damerau 距离 " + distance + "，相似度 " + pct + "%，原文长度 " + a + "，新文长度 " + b + "；" + denomText;
+      return '<div class="ws-dam" role="group" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' +
+        '<div class="ws-dam-main"><div class="ws-dam-distance"><small>Damerau 距离</small><b data-distance="' + distance + '">' + distance + '<span> 步</span></b><em>增 / 删 / 替 / 相邻转置各 1 步</em></div>' +
+          '<div class="ws-dam-sim"><div><small>相似度</small><b data-pct="' + pct + '">' + pct + '%</b></div><div class="ws-dam-track" role="img" aria-label="相似度 ' + pct + '%"><i data-width="' + width.toFixed(2) + '" style="width:' + width.toFixed(2) + '%"></i></div><p>' + esc(denomText) + '</p></div></div>' +
+        '<div class="ws-dam-facts"><span><small>原文长度</small><b data-a="' + a + '">' + a + ' 码点</b></span><span><small>新文长度</small><b data-b="' + b + '">' + b + ' 码点</b></span></div>' +
+        '<p class="ws-dam-note">按 Unicode 码点计算；转置仅指算法判定的相邻交叉交换，不代表任意距离搬家。字符数乘积上限 25 万；不提供实际编辑路径。</p></div>';
+    }
     function renderHamming(raw) {
       var text = String(raw).trim();
       var m = text.match(/^汉明距离\s*(\d+)\n长度\s*(\d+)\n差异位置\s*([\s\S]*)$/);
@@ -4483,6 +4497,7 @@
           : ws.layout === "jaccard-gauge" ? renderJaccard(raw)
           : ws.layout === "cosine-vector" ? renderCosine(raw)
           : ws.layout === "hamming-positions" ? renderHamming(raw)
+          : ws.layout === "damerau-hero" ? renderDamerau(raw)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)

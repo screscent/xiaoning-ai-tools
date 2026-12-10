@@ -36758,6 +36758,27 @@
     {"label": "emoji 码点", "values": {"a": "😀a", "b": "😃b"}}
    ],
    "workspace": {"model": "W-11", "relation": "R1", "layout": "hamming-positions", "result": "rv05", "live": false}
+  },
+  "diff::damerau": {
+   "toolset": "diff",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 9, "label": "原文（Unicode 码点）", "default": "ab", "placeholder": "粘贴原始文本"},
+    {"id": "b", "type": "text", "multiline": true, "rows": 9, "label": "新文（Unicode 码点）", "default": "ba", "placeholder": "相邻交换可按一次转置计算"}
+   ],
+   "compose": "{a}\n===\n{b}",
+   "composeMode": "raw",
+   "example": "原文 + 单独一行 === + 新文",
+   "submitLabel": "计算距离",
+   "hint": "支持增、删、替与特定相邻交叉转置，各计 1 步；按码点长度和较长文本计算相似度。字符数乘积超过 25 万会提示过长。",
+   "empty": "填写两段文本后计算 Damerau 距离；双空也可比较",
+   "result": {"view": "rv05", "primaryMatch": "^Damerau-Levenshtein", "errorMatch": "^文本过长"},
+   "presets": [
+    {"label": "相邻转置", "values": {"a": "ab", "b": "ba"}},
+    {"label": "完全一致", "values": {"a": "abc", "b": "abc"}},
+    {"label": "一次删除", "values": {"a": "abc", "b": "ab"}},
+    {"label": "双空文本", "values": {"a": "", "b": ""}}
+   ],
+   "workspace": {"model": "W-11", "relation": "R1", "layout": "damerau-hero", "result": "rv05", "live": false}
   }
  }
 }
