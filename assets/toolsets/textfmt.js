@@ -1215,33 +1215,41 @@ function stripMarks(s){
   return x
 }
 function iniJson(s){
-  const t=s.trim();
-  if(!t)return '粘贴 INI（[节] + key=value）或 JSON 对象';
+  const input=String(s==null?'':s);
+  const t=input.trim();
+  if(!t){const e=new String('粘贴 INI（[节] + key=value）或 JSON 对象');e.__xnError='1';return e}
   if(t.startsWith('{')){
-    let o;try{o=JSON.parse(t)}catch(e){return 'JSON 解析失败：'+e.message}
-    if(Array.isArray(o))return '需要 JSON 对象（顶层不能是数组）';
-    const out=[];
+    let o;try{o=JSON.parse(t)}catch(e){const x=new String('JSON 解析失败：'+e.message);x.__xnError='1';return x}
+    if(Array.isArray(o)){const x=new String('需要 JSON 对象（顶层不能是数组）');x.__xnError='1';return x}
+    const out=[];let sections=0,keys=0;
     for(const k of Object.keys(o)){
       const v=o[k];
       if(v&&typeof v==='object'&&!Array.isArray(v)){
+        sections++;
         out.push('['+k+']');
-        for(const kk of Object.keys(v))out.push(kk+'='+v[kk]);
+        for(const kk of Object.keys(v)){out.push(kk+'='+v[kk]);keys++}
         out.push('');
-      }else out.push(k+'='+v);
+      }else{out.push(k+'='+v);keys++}
     }
-    return out.join('\n').trim()
+    const text=out.join('\n').trim();
+    const x=new String(text);
+    x.__xnIni={direction:'json2ini',sections,keys};
+    return x
   }
-  const root={};let cur=root;let n=0;
+  const root={};let cur=root;let n=0;let sections=0,keys=0;
   for(const raw of t.split(/\r?\n/)){
     const line=raw.trim();
     if(!line||line.startsWith(';')||line.startsWith('#'))continue;
     const sec=line.match(/^\[(.+)\]$/);
-    if(sec){cur=root[sec[1]]=root[sec[1]]||{};n++;continue}
+    if(sec){if(!root[sec[1]])sections++;cur=root[sec[1]]=root[sec[1]]||{};n++;continue}
     const i=line.indexOf('=');
-    if(i<0)return '第 '+(n+1)+' 段无法解析：'+line;
-    cur[line.slice(0,i).trim()]=line.slice(i+1).trim();n++;
+    if(i<0){const e=new String('第 '+(n+1)+' 段无法解析：'+line);e.__xnError='1';return e}
+    const k=line.slice(0,i).trim();cur[k]=line.slice(i+1).trim();n++;keys++;
   }
-  return JSON.stringify(root,null,2)
+  const text=JSON.stringify(root,null,2);
+  const x=new String(text);
+  x.__xnIni={direction:'ini2json',sections,keys};
+  return x
 }
 function tfCase(input){
   const modes=['lower','upper','title','sentence','snake','kebab','camel'];

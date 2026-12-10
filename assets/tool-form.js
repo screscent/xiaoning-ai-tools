@@ -4427,6 +4427,21 @@
         '<div class="strip-limits" role="note"><strong>范围提示</strong><span>只还原 nbsp、amp、lt、gt、quot 五个实体；代码围栏可能留下语言名，Markdown 表格管道与分隔行基本保留。不是完整 HTML/Markdown 解析器。</span></div>' +
         '<p class="strip-note">script/style 整段删除，其它标签替换为空格；链接保留文字、图片保留 alt；标题、强调、行内代码、列表与引用按旧规则清理；连续空格/Tab 折叠，最多保留一个空行并 trim。</p></div>';
     }
+    function renderIniJson(raw, warning, meta) {
+      var m = meta && meta.ini ? meta.ini : { direction: "ini2json", sections: 0, keys: 0 };
+      var isJson = m.direction === "ini2json";
+      var name = isJson ? "INI → JSON" : "JSON → INI";
+      var aria = "配置转换方向 " + name + "，节 " + m.sections + "，键 " + m.keys;
+      return '<div class="ws-ini" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="ini-head"><span class="ini-direction" data-direction="' + esc(m.direction) + '">' + esc(name) + '</span><small>按输入首字符自动识别；不以 { 开头均按 INI 解析</small></div>' +
+        (raw ? '<div class="ini-card"><small>' + (isJson ? 'JSON OUTPUT · 值均为字符串' : 'INI OUTPUT · 仅展开一层对象') + '</small><pre class="ini-text"><code>' + esc(raw) + '</code></pre></div>' :
+          '<p class="ini-empty" role="status"><strong>转换结果为空文本</strong><span>空 JSON 对象等输入不会生成配置行；可复制空内容。</span></p>') +
+        '<div class="ini-stats"><span><small>节 / 对象数</small><b data-sections="' + m.sections + '">' + m.sections + '</b></span>' +
+          '<span><small>键数</small><b data-keys="' + m.keys + '">' + m.keys + '</b></span>' +
+          '<span><small>结果格式</small><b class="ini-format">' + (isJson ? "JSON" : "INI") + '</b></span></div>' +
+        '<div class="ini-limits" role="note"><strong>解析边界</strong><span>INI 值不做数字/布尔推断，行内 # 与后续 = 保留；重复节合并、重复键后者覆盖。JSON 深层对象会变成 [object Object]，数组按字符串拼接；不是完整配置标准实现。</span></div>' +
+        '<p class="ini-note">仅整行 <code>;</code>/<code>#</code> 注释会跳过；顶层键在没有 section 时直接进入 JSON 根对象。错误会指出 JSON 语法原因或无法解析的 INI 段。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5561,6 +5576,7 @@
           : ws.layout === "punct-text" ? renderPunctText(raw, warning, meta)
           : ws.layout === "denumber-rows" ? renderDenumberRows(raw, warning, meta)
           : ws.layout === "strip-marks" ? renderStripMarks(raw, warning, meta)
+          : ws.layout === "ini-json" ? renderIniJson(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5634,7 +5650,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
