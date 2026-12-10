@@ -36151,6 +36151,82 @@
     "result": "rv05",
     "live": true
    }
+  },
+  "math::bmi": {
+   "toolset": "math",
+   "fields": [
+    {
+     "id": "h",
+     "type": "number",
+     "label": "身高（cm）",
+     "default": "170",
+     "min": 100,
+     "max": 250,
+     "step": 1,
+     "required": true,
+     "scale": 0.01,
+     "placeholder": "100–250 cm"
+    },
+    {
+     "id": "w",
+     "type": "number",
+     "label": "体重（kg）",
+     "default": "60",
+     "min": 20,
+     "max": 250,
+     "step": 1,
+     "required": true,
+     "placeholder": "20–250 kg"
+    }
+   ],
+   "compose": "{h},{w}",
+   "composeMode": "raw",
+   "example": "1.7,60",
+   "submitLabel": "计算",
+   "hint": "按日常的厘米与公斤填写；计算时自动把身高换算为米。BMI 仅作一般参考，不替代专业评估。",
+   "empty": "填写身高和体重后点击「计算」查看 BMI 与体型档位",
+   "result": {
+    "view": "rv05",
+    "primaryMatch": "BMI",
+    "errorMatch": "^格式"
+   },
+   "presets": [
+    {
+     "label": "50kg 偏瘦",
+     "values": {
+      "h": "170",
+      "w": "50"
+     }
+    },
+    {
+     "label": "60kg 正常",
+     "values": {
+      "h": "170",
+      "w": "60"
+     }
+    },
+    {
+     "label": "75kg 超重",
+     "values": {
+      "h": "175",
+      "w": "75"
+     }
+    },
+    {
+     "label": "85kg 肥胖",
+     "values": {
+      "h": "170",
+      "w": "85"
+     }
+    }
+   ],
+   "workspace": {
+    "model": "W-03",
+    "relation": "R3",
+    "layout": "bmi-band",
+    "result": "rv05",
+    "live": true
+   }
   }
  }
 }

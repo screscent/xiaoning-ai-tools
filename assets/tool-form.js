@@ -56,7 +56,11 @@
 
     function values() {
       var o = {};
-      cfg.fields.forEach(function (f) { o[f.id] = inputs[f.id] ? inputs[f.id].value : f.default; });
+      cfg.fields.forEach(function (f) {
+        var v = inputs[f.id] ? inputs[f.id].value : f.default;
+        if (f.scale && v !== "" && isFinite(Number(v))) v = String(Number(v) * Number(f.scale));
+        o[f.id] = v;
+      });
       return o;
     }
     function swatchesFrom(text) {
@@ -911,6 +915,28 @@
         '<span><small>完全代谢</small><b>' + esc(meta) + ' 小时</b></span></div>' +
         (warn ? '<p class="ws-bac-warn">当前仍高于 0.2‰，请勿驾车；酒精代谢因人而异，请以执法检测为准。</p>' : "") +
         '<p class="ws-bac-note">估算值，个体差异大（性别/肝功能/进食），不可作为执法依据。</p></div>';
+    }
+    function renderBmiBand(raw) {
+      var text = String(raw).trim();
+      var m = text.match(/^BMI ([\d.]+)（(偏瘦|正常|超重|肥胖)）$/);
+      if (!m) return '<p class="result-primary">' + esc(text) + '</p>';
+      var bmi = parseFloat(m[1]), tag = m[2];
+      var level = tag === "偏瘦" ? "thin" : tag === "正常" ? "ok" : tag === "超重" ? "over" : "obese";
+      var pos = Math.max(0, Math.min(100, (bmi - 15) / 20 * 100));
+      var parts = (($("in") || {}).value || "").split(/[\s,]+/);
+      var hm = parseFloat(parts[0]), w = parseFloat(parts[1]);
+      var hasBody = isFinite(hm) && hm > 0 && isFinite(w);
+      var hcm = hasBody ? Math.round(hm * 100) : "—";
+      var low = hasBody ? (18.5 * hm * hm).toFixed(1) : "—";
+      var high = hasBody ? (23.9 * hm * hm).toFixed(1) : "—";
+      var aria = "BMI " + m[1] + "，" + tag + (hasBody ? "，身高 " + hcm + " 厘米，体重 " + w + " 公斤，参考健康体重 " + low + " 至 " + high + " 公斤" : "");
+      return '<div class="ws-bmiband" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="ws-bmiband-head"><small>BMI · 中国成人参考</small><em class="is-' + level + '">' + esc(tag) + '</em></div>' +
+        '<div class="ws-bmiband-hero"><b>' + esc(m[1]) + '</b><span>BMI</span></div>' +
+        '<div class="ws-bmiband-track" aria-hidden="true"><i class="z thin"></i><i class="z ok"></i><i class="z over"></i><i class="z obese"></i><i class="pin" style="left:' + pos.toFixed(1) + '%"></i></div>' +
+        '<div class="ws-bmiband-zones"><span>&lt;18.5 偏瘦</span><span>18.5–23.9 正常</span><span>24–27.9 超重</span><span>≥28 肥胖</span></div>' +
+        '<div class="ws-bmiband-facts"><span><small>身高</small><b>' + esc(hcm) + ' cm</b></span><span><small>体重</small><b>' + esc(w) + ' kg</b></span><span><small>健康体重参考</small><b>' + esc(low) + '–' + esc(high) + ' kg</b></span></div>' +
+        '<p class="ws-bmiband-note">按 BMI 18.5–23.9 反推的体重区间，仅供参考；孕期、儿童、肌肉量高或有特殊疾病人群请以专业评估为准。</p></div>';
     }
     function renderBmiScale(raw) {
       var text = String(raw);
@@ -3811,6 +3837,7 @@
           : ws.layout === "crc32-seal" ? renderCrc32Seal(raw)
           : ws.layout === "crc32c-seal" ? renderCrc32cSeal(raw)
           : ws.layout === "bac-gauge" ? renderBacGauge(raw)
+          : ws.layout === "bmi-band" ? renderBmiBand(raw)
           : ws.layout === "bmi-scale" ? renderBmiScale(raw)
           : ws.layout === "bmr-burn-card" ? renderBmrCard(raw)
           : ws.layout === "bp-band" ? renderBpBand(raw)
