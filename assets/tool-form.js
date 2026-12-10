@@ -4049,6 +4049,27 @@
           '<details class="hg-raw"><summary>查看文本报告</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>') +
         '<p class="hg-note">这不是全量 Unicode 同形字库，不能据此判定钓鱼或恶意；未列出的字符不检测、不替换。位置按 UTF-16 码元从 1 开始，替换仅按本表逐字符映射。</p></div>';
     }
+    function renderUrlSafeLedger(raw, warning, meta) {
+      var m = meta && meta.url ? meta.url : { chars: 0, unreserved: 0, nonUnreserved: 0, reserved: [], other: [], encodedLength: 0, changed: false };
+      var chips = function (list) {
+        return (list || []).map(function (r) {
+          var shown = r.char === " " ? "␠" : r.char;
+          return '<span class="url-chip"><code>' + esc(shown) + '</code><small>U+' + r.cp.toString(16).toUpperCase().padStart(4, "0") + '</small></span>';
+        }).join("");
+      };
+      var aria = "URL 组件字符检查，码点 " + m.chars + "，unreserved " + m.unreserved + "，非 unreserved " + m.nonUnreserved;
+      return '<div class="ws-urlsafe" role="group" aria-label="' + esc(aria) + '">' +
+        '<div class="urlsafe-head"><span class="urlsafe-badge ' + (m.changed ? "warn" : "ok") + '">' + (m.changed ? "编码后有变化" : "编码结果与原文相同") + '</span>' +
+          '<small>语境：作为 URL 组件值，不是完整 URL 合法性/安全校验</small></div>' +
+        '<div class="urlsafe-stats"><span><small>Unicode 码点</small><b data-chars="' + m.chars + '">' + m.chars + '</b></span>' +
+          '<span><small>unreserved</small><b data-unreserved="' + m.unreserved + '">' + m.unreserved + '</b></span>' +
+          '<span><small>非 unreserved</small><b data-non="' + m.nonUnreserved + '">' + m.nonUnreserved + '</b></span>' +
+          '<span><small>编码后字符</small><b data-encoded-length="' + m.encodedLength + '">' + m.encodedLength + '</b></span></div>' +
+        '<div class="urlsafe-groups"><div><small>保留/子分隔字符（完整 URL 中可有结构作用）</small><div class="url-chips">' + (chips(m.reserved) || '<span class="url-none">无</span>') + '</div></div>' +
+          '<div><small>其它非 unreserved 字符（去重）</small><div class="url-chips">' + (chips(m.other) || '<span class="url-none">无</span>') + '</div></div></div>' +
+        '<div class="urlsafe-card"><small>encodeURIComponent 结果 · 复制即此文本</small><pre class="urlsafe-text"><code>' + esc(raw) + '</code></pre></div>' +
+        '<p class="urlsafe-note">unreserved 仅 A–Z a–z 0–9 - . _ ~。:/?#[]@!$&amp;\'()*+,;= 是保留字符，不等于非法或危险；作为组件值时通常需编码。以运行时为准：!\'()* 虽非 unreserved，但 encodeURIComponent 仍保留。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5162,6 +5183,7 @@
           : ws.layout === "csv-field-rows" ? renderCsvFieldRows(raw, warning, meta)
           : ws.layout === "zerowidth-ledger" ? renderZeroWidthLedger(raw, warning, meta)
           : ws.layout === "homoglyph-ledger" ? renderHomoglyphLedger(raw, warning, meta)
+          : ws.layout === "urlsafe-ledger" ? renderUrlSafeLedger(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5235,7 +5257,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

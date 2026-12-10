@@ -7031,11 +7031,25 @@ function homoglyphTool(s){
   return x
 }
 function urlsafeTool(s){
-  const t=String(s),safe=/[A-Za-z0-9\-_.~]/,unsafe=[];
-  for(const ch of t){if(!safe.test(ch))unsafe.push(ch);}
-  return '字符 '+[...t].length+' 个；不安全 '+unsafe.length+' 个\n'+
-    (unsafe.length?'需编码：'+[...new Set(unsafe)].map(c=>JSON.stringify(c)).join(' '):'全部为 URL 安全字符')+
-    '\n编码结果：'+encodeURIComponent(t);
+  const t=String(s==null?'':s);
+  const unreserved=/[A-Za-z0-9\-._~]/;
+  const reservedSet=new Set(":/?#[]@!$&'()*+,;=");
+  const chars=[...t];
+  let unreservedCount=0;
+  const reservedMap=new Map(),otherMap=new Map();
+  for(const ch of chars){
+    if(unreserved.test(ch)){unreservedCount++;continue}
+    const cp=ch.codePointAt(0), key=ch;
+    const rec={char:ch,cp};
+    if(reservedSet.has(ch)){if(!reservedMap.has(key))reservedMap.set(key,rec)}
+    else if(!otherMap.has(key))otherMap.set(key,rec);
+  }
+  let encoded;
+  try{encoded=encodeURIComponent(t)}catch(e){const err=new String('URL 编码失败：文本含孤立 UTF-16 代理项，请先修复不完整字符');err.__xnError=1;return err}
+  const x=new String(encoded);
+  x.__xnUrlSafe={chars:chars.length,unreserved:unreservedCount,nonUnreserved:chars.length-unreservedCount,
+    reserved:[...reservedMap.values()],other:[...otherMap.values()],encodedLength:encoded.length,changed:encoded!==t};
+  return x
 }
 function regexescTool(s){
   let n=0;

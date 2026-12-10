@@ -37368,6 +37368,26 @@
     {"label": "替换 pаypаl", "values": {"op": "replace", "a": "pаypаl"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "homoglyph-ledger", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "encode::urlsafe": {
+   "toolset": "encode",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "待编码的 URL 组件值", "default": "a b&c=中文", "placeholder": "作为查询参数/路径段的值；不是完整 URL 语法校验"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "a b&c=中文",
+   "submitLabel": "检查并编码",
+   "hint": "unreserved 仅 A-Za-z0-9-._~；:/?&= 等保留字符在完整 URL 中可有结构作用，不等于非法。结果按 encodeURIComponent，!'()* 运行时仍保留。",
+   "empty": "输入文本后检查；空字符串编码结果也为空",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "组件值", "values": {"a": "a b&c=中文"}},
+    {"label": "完整 URL 示例", "values": {"a": "https://a.com/a?x=1&y=2"}},
+    {"label": "unreserved", "values": {"a": "abc-_.~0123"}},
+    {"label": "空字符串", "values": {"a": ""}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "urlsafe-ledger", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
