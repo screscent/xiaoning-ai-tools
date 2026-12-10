@@ -37735,6 +37735,26 @@
     {"label": "141 字超出", "values": {"a": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "byte-stats", "result": "rv05", "live": false, "copyRaw": false}
+  },
+  "textfmt::punctrepeat": {
+   "toolset": "textfmt",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 10, "label": "待整理文本", "default": "真的吗！！！我知道了。。。", "placeholder": "仅压缩同一标点的连续重复；!?!? 等混合重复不处理，…… 会变成 …"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "真的吗！！！",
+   "submitLabel": "压缩重复标点",
+   "hint": "连续 2 个及以上的同一集合标点压成 1 个；支持 ，。！？；：、… , . ! ? ; :。不同标点交替不匹配，不 trim、不跨行。",
+   "empty": "输入文本后压缩；空文本匹配数为 0",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "中文重复", "values": {"a": "真的吗！！！我知道了。。。"}},
+    {"label": "英文句点", "values": {"a": "Wait... What?! Really..."}},
+    {"label": "混合不匹配", "values": {"a": "!?!? ！？！？"}},
+    {"label": "省略号", "values": {"a": "等等……真的吗……"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "punct-text", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

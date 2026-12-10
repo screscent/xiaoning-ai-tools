@@ -1305,11 +1305,12 @@ function tfBytes(s){
 
 // ===== 文本整理补充（重复标点 / 去编号 / 行包裹）=====
 function punctSqueeze(s){
-  const t=String(s);
+  const t=String(s==null?'':s);
   let n=0;
   const out=t.replace(/([，。！？；：、…,.!?;:])\1+/g,m=>{n++;return m[0]});
-  if(!n)return '未发现重复标点 ✓\n\n'+t;
-  return '压缩 '+n+' 处重复标点\n\n'+out;
+  const x=new String(out);
+  x.__xnPunct={matches:n,lines:t.split(/\r?\n/).length,changed:out!==t};
+  return x
 }
 function stripListNo(s){
   const rows=String(s).split(/\r?\n/);

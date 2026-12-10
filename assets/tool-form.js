@@ -11,8 +11,9 @@
       var v = values[k] == null ? "" : String(values[k]);
       if (pad && /^\d+$/.test(v)) v = v.length < Number(pad) ? ("0".repeat(Number(pad) - v.length) + v) : v;
       return v;
-    }).replace(/,\s*$/, "");
-    return exact ? out : out.replace(/[ \t]+/g, " ").trim();
+    });
+    if (exact) return out;
+    return out.replace(/,\s*$/, "").replace(/[ \t]+/g, " ").trim();
   }
   function isBad(text) {
     return /^(格式[:：]|未收录|\(参数无效\)|参数无效|失败[:：]|请输入)/.test(String(text || "").trim());
@@ -4376,6 +4377,18 @@
         '<details class="byte-raw" open><summary>查看/复制完整统计报告</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
         '<p class="byte-note">码点数使用 <code>[...text]</code>，ZWJ 表情等可能含多个码点；UTF-16 字节按 <code>text.length × 2</code>。中文仅统计 U+4E00–9FA5 基本区；短信为 <code>ceil(码点数 / 70)</code> 的粗估，不代表运营商真实分段或费用。</p></div>';
     }
+    function renderPunctText(raw, warning, meta) {
+      var m = meta && meta.punct ? meta.punct : { matches: 0, lines: 0, changed: false };
+      var aria = "重复标点压缩，匹配 " + m.matches + " 段，" + m.lines + " 行，" + (m.changed ? "有变化" : "无变化");
+      return '<div class="ws-punct" role="group" aria-label="' + esc(aria) + '">' +
+        (raw ? '<div class="punct-card"><small>COMPACTED PUNCTUATION · 同一标点连续段压成一个</small><pre class="punct-text"><code>' + esc(raw) + '</code></pre></div>' :
+          '<p class="punct-empty" role="status"><strong>空文本</strong><span>没有可压缩的标点；可复制空内容。</span></p>') +
+        '<div class="punct-stats"><span><small>匹配段数</small><b data-matches="' + m.matches + '">' + m.matches + '</b></span>' +
+          '<span><small>行数</small><b data-lines="' + m.lines + '">' + m.lines + '</b></span>' +
+          '<span><small>是否变化</small><b data-changed="' + (m.changed ? "1" : "0") + '">' + (m.changed ? "有变化" : "无变化") + '</b></span></div>' +
+        (m.matches === 0 ? '<p class="punct-zero" role="status">没有发现同一标点的连续重复；不同标点交替（如 !?!?）不会合并。</p>' : '') +
+        '<p class="punct-note">仅处理 <code>，。！？；：、… , . ! ? ; :</code> 的同字符连续段；不 trim、不跨行。注意 <code>……</code> 会压成单个 <code>…</code>，如需保留六点省略号请先确认后再复制。</p></div>';
+    }
     function renderDamerau(raw) {
       var text = String(raw).trim();
       var m = text.match(/^Damerau-Levenshtein 距离\s*(\d+)\n相似度\s*([\d.]+)%\n长度\s*(\d+)\s*\/\s*(\d+)$/);
@@ -5507,6 +5520,7 @@
           : ws.layout === "case-text" ? renderCaseText(raw, warning, meta)
           : ws.layout === "width-text" ? renderWidthText(raw, warning, meta)
           : ws.layout === "byte-stats" ? renderByteStats(raw, warning, meta)
+          : ws.layout === "punct-text" ? renderPunctText(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -5580,7 +5594,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
