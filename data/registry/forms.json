@@ -38902,7 +38902,7 @@
     {"label": "三次重复", "values": {"paths": "/a/x.txt\n/b/x.txt\n/c/x.txt"}},
     {"label": "Windows 与尾斜杠", "values": {"paths": "C:\\a\\x.txt\nD:\\b\\x.txt\nC:/c/x.txt\n/a/\n/b/"}}
    ],
-   "workspace": {"model": "W-01", "relation": "R2", "layout": "dup-groups", "result": "rv05", "live": false, "copyRaw": true}
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "dup-groups", "result": "rv05", "live": false, "copyRaw": true, "initialRun": true, "presetToggle": true}
   },
   "path::url": {
    "toolset": "path",
