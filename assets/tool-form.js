@@ -4463,6 +4463,19 @@
         '<details class="base-original"><summary>查看原始输入</summary><code>' + esc(m.original) + '</code></details>' +
         '<p class="base-note">query 与 hash 不参与目录/文件名计算；端口保留在 Origin 中。末尾斜杠表示文件名（末段）为空。复制全部报告仍使用旧版五行文本。</p></div>';
     }
+    function renderTextPath(raw, warning, meta) {
+      if (!meta || !meta.pathParse) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.pathParse, segments = m.segments || [], ext = m.ext || "(无)";
+      var aria = "路径解析，" + (m.absolute ? "绝对路径" : "相对路径") + "，层级 " + segments.length + "，扩展名 " + ext;
+      return '<div class="ws-pathparse" role="group" data-absolute="' + (m.absolute ? "1" : "0") + '" data-depth="' + segments.length + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="pathparse-file"><small>FILE NAME · 最后一个非空路径段</small><div><strong>' + esc(m.file || "(空)") + '</strong><span class="pathparse-ext">.' + esc(m.ext || "无") + '</span></div>' +
+          '<p>主名 <code>' + esc(m.stem || "(空)") + '</code></p></div>' +
+        '<dl class="pathparse-facts"><div><dt>目录（归一化）</dt><dd>' + esc(m.dir || "(空)") + '</dd></div><div><dt>绝对路径</dt><dd>' + (m.absolute ? "是" : "否") + '</dd></div>' +
+          '<div><dt>层级 / 非空段</dt><dd data-depth="' + segments.length + '">' + segments.length + '</dd></div></dl>' +
+        (segments.length ? '<ol class="pathparse-segments" aria-label="路径分段">' + segments.map(function (s, i) { return '<li data-segment-index="' + i + '">' + esc(s) + '</li>'; }).join("") + '</ol>' : '<p class="pathparse-root">没有非空路径段；根路径的文件名为空。</p>') +
+        '<dl class="pathparse-original"><div><dt>归一化路径</dt><dd>' + esc(m.normalized) + '</dd></div><div><dt>原始输入</dt><dd>' + esc(m.original) + '</dd></div></dl>' +
+        '<p class="pathparse-note">这是文本解析，不访问文件系统，也不调用操作系统 path：反斜杠仅归一化为 <code>/</code>，不会折叠 <code>..</code>。只有文件名中不在首位的点才作为扩展名分隔符，因此 <code>.env</code> 无扩展名；尾斜杠不产生空文件名。旧版 <code>C:\\</code> 会得到目录/文件名 <code>C:</code>，并非完整 Windows 根语义。</p></div>';
+    }
     function renderFormDecoded(raw, warning, meta) {
       if (!meta || !meta.formdecode) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.formdecode, empty = m.decoded === "";
@@ -6003,6 +6016,7 @@
           : ws.layout === "masked-url" ? renderMaskedUrl(raw, warning, meta)
           : ws.layout === "check-verdict" ? renderCheckVerdict(raw, warning, meta)
           : ws.layout === "decoded-form" ? renderFormDecoded(raw, warning, meta)
+          : ws.layout === "path-parts" ? renderTextPath(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -6076,7 +6090,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

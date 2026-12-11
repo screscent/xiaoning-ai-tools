@@ -38431,6 +38431,27 @@
     {"label": "非法编码", "values": {"a": "%E0%A4%A"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "decoded-form", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "path::parse": {
+   "toolset": "path",
+   "fields": [
+    {"id": "a", "type": "text", "label": "文件路径", "default": "C:\\Users\\me\\file.txt", "placeholder": "/a/b/file.tar.gz 或 C:\\Users\\me\\file.txt"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "/a/b/report.pdf",
+   "submitLabel": "解析路径",
+   "copyLabel": "复制完整报告",
+   "hint": "纯文本解析，不访问磁盘：反斜杠归一为 /，不折叠 ..；点文件不算扩展名，尾斜杠不产生空文件名。C:\\ 等特殊根路径保留旧实现结果。",
+   "empty": "输入 Unix 或 Windows 路径后拆分目录、文件名与扩展名",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "Unix 文件", "values": {"a": "/a/b/report.tar.gz"}},
+    {"label": "Windows 路径", "values": {"a": "C:\\Users\\me\\file.txt"}},
+    {"label": "点文件", "values": {"a": ".env"}},
+    {"label": "根路径", "values": {"a": "/"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "path-parts", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

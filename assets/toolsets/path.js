@@ -4663,7 +4663,8 @@ function csvxFillDown(s){
 
 // ===== 路径与文件（解析 / 重命名预览 / 斜杠 / 大小 / 拼接）=====
 function fpParse(s){
-  const p=s.trim();if(!p)return '请输入文件路径';
+  const p=String(s==null?'':s).trim();
+  if(!p){const e=new String('请输入文件路径');e.__xnError='1';return e}
   const n=p.replace(/\\/g,'/');
   const abs=n.startsWith('/')||/^[A-Za-z]:\//.test(n);
   const segs=n.split('/').filter(Boolean);
@@ -4672,8 +4673,11 @@ function fpParse(s){
   const ext=i>0?file.slice(i+1):'';
   const stem=i>0?file.slice(0,i):file;
   const dir=n.slice(0,Math.max(0,n.lastIndexOf('/')))||(abs?'/':'');
-  return '路径: '+p+'\n绝对路径: '+(abs?'是':'否')+'\n目录: '+dir+
+  const raw='路径: '+p+'\n绝对路径: '+(abs?'是':'否')+'\n目录: '+dir+
     '\n文件名: '+file+'\n主名: '+stem+'\n扩展名: '+(ext||'(无)')+'\n层级: '+segs.length;
+  const x=new String(raw);
+  x.__xnPathParse={original:p,normalized:n,absolute:abs,dir,file,stem,ext,segments:segs.slice()};
+  return x;
 }
 function fpRename(s){
   const lines=String(s).split(/\r?\n/);
