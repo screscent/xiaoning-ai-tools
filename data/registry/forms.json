@@ -38755,6 +38755,27 @@
     {"label": "Windows 路径", "values": {"old": "C:\\a\\b", "next": "D:\\x", "paths": "C:\\a\\b\\1.txt\nC:/a/b/2.txt"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "prefix-rows", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "path::check": {
+   "toolset": "path",
+   "fields": [
+    {"id": "paths", "type": "text", "multiline": true, "rows": 8, "label": "待检查路径（每行一个，最多检查前 100 行）", "required": true, "default": "/a<b?.txt\n/a/./b\n/a/CON.txt\n/clean/path.txt", "placeholder": "/a<b?.txt\n/a/../b\n/a//b\nrelative.txt；只检查，不修改路径"}
+   ],
+   "compose": "{paths}",
+   "composeMode": "raw",
+   "example": "/a<b?.txt\n/a/CON.txt\n/clean.txt",
+   "submitLabel": "开始检查",
+   "copyLabel": "复制检查报告",
+   "hint": "按旧版七类启发式规则检查非法字符、点段、连续/末尾斜杠、长度、保留名和相对路径；不验证文件是否存在。只处理前 100 行。",
+   "empty": "输入路径后检查风险项（最多前 100 行）",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "常见风险", "values": {"paths": "/a<b?.txt\n/a/./b\n/a/CON.txt\n/clean/path.txt"}},
+    {"label": "斜杠与相对路径", "values": {"paths": "/a//b\n/a/dir/\nrelative.txt\n/\n~/x\nC:/a/b.txt"}},
+    {"label": "保留名与点段", "values": {"paths": "/a/prn\n/a/NUL.txt\n/a/com1.md\n..\n/a/..\n/a/../b"}},
+    {"label": "长度边界", "values": {"paths": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "pathcheck-issues", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

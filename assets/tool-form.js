@@ -4598,6 +4598,18 @@
         }).join("") + '</ol>' +
         '<p class="prefix-note">只有以旧前缀<b>开头</b>的行才会替换，文中出现不匹配；匹配区分大小写，反斜杠不归一。非空路径行不会自动 trim，行首或行尾空格会参与匹配并保留；新前缀可以为空。多个 <code>=&gt;</code> 按第一个分隔，剩余箭头属于新前缀。本工具不移动文件。</p></div>';
     }
+    function renderPathCheck(raw, warning, meta) {
+      if (!meta || !meta.pathcheck) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.pathcheck, rows = m.rows || [];
+      var aria = "路径检查，输入 " + m.total + " 行，已检查 " + m.checked + "，问题 " + m.issueRows + "，通过 " + m.cleanRows + "，未检查 " + m.omitted;
+      return '<div class="ws-pathcheck" role="group" data-total="' + m.total + '" data-checked="' + m.checked + '" data-issues="' + m.issueRows + '" data-clean="' + m.cleanRows + '" data-omitted="' + m.omitted + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="pathcheck-stats"><span><small>输入行数</small><b>' + m.total + '</b></span><span><small>已检查</small><b>' + m.checked + '</b></span><span><small>问题行</small><b>' + m.issueRows + '</b></span><span><small>通过</small><b>' + m.cleanRows + '</b></span></div>' +
+        (m.omitted ? '<p class="pathcheck-truncated" role="status"><strong>另有 ' + m.omitted + ' 行未检查</strong><span>旧实现只处理前 100 行，raw 也只包含这 100 行；请分批检查剩余路径。未检查行不计入“通过”。</span></p>' : '') +
+        '<ol class="pathcheck-list">' + rows.map(function (r) {
+          return '<li class="pathcheck-row ' + (r.clean ? 'is-clean' : 'is-issue') + '" data-row-index="' + (r.index - 1) + '" data-clean="' + (r.clean ? "1" : "0") + '"><b>' + r.index + '</b><div><code class="pathcheck-path">' + esc(r.path) + '</code>' + (r.clean ? '<span class="pathcheck-ok">✓ 未触发规则</span>' : '<ul>' + r.issues.map(function (issue) { return '<li>' + esc(issue) + '</li>'; }).join("") + '</ul>') + '</div><em>' + (r.clean ? "通过" : "✗ " + r.issues.length + " 项") + '</em></li>';
+        }).join("") + '</ol>' +
+        '<p class="pathcheck-note">这是文本启发式检查，不验证文件是否存在、权限或真实跨平台可用性。<code>C:/</code> 的冒号会触发旧“Windows 非法字符”规则；末尾 <code>..</code> 不一定触发点段提示；长度阈值为 <code>&gt;260</code>。检查不会修改路径，最多处理前 100 行。</p></div>';
+    }
     function renderJoinRows(raw, warning, meta) {
       if (!meta || !meta.join) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.join, rows = m.rows || [];
@@ -6222,6 +6234,7 @@
           : ws.layout === "sanitize-rows" ? renderSanitizeRows(raw, warning, meta)
           : ws.layout === "natsort-rows" ? renderNatsortRows(raw, warning, meta)
           : ws.layout === "prefix-rows" ? renderPrefixRows(raw, warning, meta)
+          : ws.layout === "pathcheck-issues" ? renderPathCheck(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -6295,7 +6308,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

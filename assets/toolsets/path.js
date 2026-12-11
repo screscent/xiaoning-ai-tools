@@ -4951,21 +4951,26 @@ function pathPrefixSwap(s){
   return x;
 }
 function pathCheck(s){
-  const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!rows.length)return '每行一个路径';
+  const rows=String(s==null?'':s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!rows.length){const e=new String('每行一个路径');e.__xnError='1';return e}
   const badChar=/[<>:"|?*\u0000-\u001f]/;
-  const res=rows.slice(0,100).map(p=>{
+  const checkedRows=rows.slice(0,100).map((path,index)=>{
     const issues=[];
-    if(badChar.test(p))issues.push('含 Windows 非法字符');
-    if(/(^|\/)\.{1,2}\//.test(p))issues.push('含 . 或 .. 段（建议规范化）');
-    if(/\/\//.test(p))issues.push('连续斜杠');
-    if(/\/$/.test(p)&&p.length>1)issues.push('末尾斜杠（多为目录）');
-    if(p.length>260)issues.push('长度 > 260（Windows 传统上限）');
-    if(/(^|\/)(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\.|$)/i.test(p))issues.push('Windows 保留名');
-    if(!p.startsWith('/')&&!/^[A-Za-z]:/.test(p)&&!p.startsWith('~'))issues.push('相对路径');
-    return (issues.length?'✗ ':'✓ ')+p+(issues.length?'\n   - '+issues.join('\n   - '):'');
+    if(badChar.test(path))issues.push('含 Windows 非法字符');
+    if(/(^|\/)\.{1,2}\//.test(path))issues.push('含 . 或 .. 段（建议规范化）');
+    if(/\/\//.test(path))issues.push('连续斜杠');
+    if(/\/$/.test(path)&&path.length>1)issues.push('末尾斜杠（多为目录）');
+    if(path.length>260)issues.push('长度 > 260（Windows 传统上限）');
+    if(/(^|\/)(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\.|$)/i.test(path))issues.push('Windows 保留名');
+    if(!path.startsWith('/')&&!/^[A-Za-z]:/.test(path)&&!path.startsWith('~'))issues.push('相对路径');
+    return {index:index+1,path,issues,clean:issues.length===0};
   });
-  return res.join('\n')+'\n\n检查 '+Math.min(rows.length,100)+' 条';
+  const res=checkedRows.map(r=>(r.clean?'✓ ':'✗ ')+r.path+(r.clean?'':'\n   - '+r.issues.join('\n   - ')));
+  const raw=res.join('\n')+'\n\n检查 '+checkedRows.length+' 条';
+  const x=new String(raw);
+  x.__xnPathCheck={total:rows.length,checked:checkedRows.length,omitted:rows.length-checkedRows.length,
+    issueRows:checkedRows.filter(r=>!r.clean).length,cleanRows:checkedRows.filter(r=>r.clean).length,rows:checkedRows};
+  return x;
 }
 
 // ===== 路径扩展（目录提取 / 扩展名替换 / 深度分析）=====
