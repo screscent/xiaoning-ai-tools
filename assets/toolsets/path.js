@@ -4995,7 +4995,7 @@ function extSwap(s){
   if(firstNL<0){const e=new String('首行写新扩展名（如 .md，留空为去掉），其后每行文件名');e.__xnError='1';return e}
   let ext=text.slice(0,firstNL).trim();
   const lines=text.slice(firstNL+1).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!lines.length){const e=new String('首行写新扩展名（如 .md，留空为去掉），其后每行文件名');e.__xnError='1';return e}
+  if(!lines.length){const e=new String('首行写新扩展名（如 .md，留空为去掉），其后每行文件名');e.__xnError='1';e.__xnField='paths';return e}
   if(ext&&ext[0]!=='.')ext='.'+ext;
   const processed=lines.slice(0,200);
   const rows=processed.map((source,index)=>{
