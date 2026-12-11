@@ -5009,20 +5009,24 @@ function extSwap(s){
   return x;
 }
 function pathDepth(s){
-  const p=String(s).trim();
-  if(!p)return '输入一个路径，如 /srv/app/logs/a.log';
+  const p=String(s==null?'':s).trim();
+  if(!p){const e=new String('输入一个路径，如 /srv/app/logs/a.log');e.__xnError='1';return e}
   const norm=p.replace(/\\/g,'/');
   const abs=norm.startsWith('/')||/^[A-Za-z]:\//.test(norm);
   const segs=norm.split('/').filter(x=>x&&x!=='.');
   const isDir=/\/$/.test(norm);
   const file=isDir?'(目录)':(segs[segs.length-1]||'');
   const dirs=isDir?segs:segs.slice(0,-1);
-  return p+'\n类型: '+(abs?'绝对路径':'相对路径')+
+  const dirPart=(abs?'/':'')+dirs.join('/'), deep=dirs.length>8;
+  const raw=p+'\n类型: '+(abs?'绝对路径':'相对路径')+
     '\n目录深度: '+dirs.length+
     '\n总段数: '+segs.length+
     '\n文件名: '+file+
-    '\n目录部分: '+(abs?'/':'')+dirs.join('/')+
-    (dirs.length>8?'\n⚠ 层级较深（>8），注意 Windows 260 字符上限':'');
+    '\n目录部分: '+dirPart+
+    (deep?'\n⚠ 层级较深（>8），注意 Windows 260 字符上限':'');
+  const x=new String(raw);
+  x.__xnDepth={original:p,absolute:abs,directory:isDir,depth:dirs.length,segments:segs.length,file,dirPart,deep};
+  return x;
 }
 
 // ===== 路径再补充（清单转 CSV / 大小合计 / 同名文件检测）=====
