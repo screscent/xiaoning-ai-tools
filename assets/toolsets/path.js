@@ -4861,18 +4861,23 @@ function fpzNorm(p){
   return (abs?'/':'')+segs.join('/');
 }
 function fpzRelcalc(s){
-  const i=String(s).indexOf('\n');
-  if(i<0)return '首行写基准目录，其后每行一个目标路径';
-  const base=fpzNorm(s.slice(0,i));
-  const targets=s.slice(i+1).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!targets.length)return '没有目标路径';
+  const text=String(s==null?'':s), i=text.indexOf('\n');
+  if(i<0){const e=new String('首行写基准目录，其后每行一个目标路径');e.__xnError='1';return e}
+  const base=fpzNorm(text.slice(0,i));
+  const targets=text.slice(i+1).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!targets.length){const e=new String('没有目标路径');e.__xnError='1';return e}
   const a=base.split('/').filter(Boolean);
-  return targets.map(t=>{
-    const b=fpzNorm(t).split('/').filter(Boolean);
+  const rows=targets.map((source,index)=>{
+    const normalized=fpzNorm(source), b=normalized.split('/').filter(Boolean);
     let k=0;while(k<a.length&&k<b.length&&a[k]===b[k])k++;
-    const rel=[...Array(a.length-k).fill('..'),...b.slice(k)].join('/')||'.';
-    return t+' → '+rel;
-  }).join('\n');
+    const up=a.length-k;
+    const rel=[...Array(up).fill('..'),...b.slice(k)].join('/')||'.';
+    return {index:index+1,source,normalized,rel,up,same:rel==='.'};
+  });
+  const raw=rows.map(r=>r.source+' → '+r.rel).join('\n');
+  const x=new String(raw);
+  x.__xnRelcalc={base,baseSegments:a.length,count:rows.length,same:rows.filter(r=>r.same).length,rows};
+  return x;
 }
 function fpzRenum(s){
   const lines=String(s).split(/\r?\n/);

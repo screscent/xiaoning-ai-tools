@@ -4539,6 +4539,19 @@
         }).join("") + '</ol>' +
         '<p class="rel-note">先按目录段求公共前缀，再按 <code>prefix.length + 1</code> 对原字符串切片；无公共段时不删除任何字符。反斜杠已在计算前归一为 <code>/</code>，点段与重复斜杠不做规范化，raw 保留旧箭头文本。</p></div>';
     }
+    function renderRelcalcRows(raw, warning, meta) {
+      if (!meta || !meta.relcalc) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.relcalc, rows = m.rows || [];
+      var baseText = m.base || "(空基准 · 0 段)";
+      var aria = "相对路径计算，归一基准 " + baseText + "，目标 " + m.count + "，同路径 " + m.same;
+      return '<div class="ws-relcalc" role="group" data-base="' + escAttr(m.base) + '" data-segments="' + m.baseSegments + '" data-count="' + m.count + '" data-same="' + m.same + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="relcalc-summary"><span class="relcalc-base"><small>归一基准 · ' + m.baseSegments + ' 段</small><b>' + esc(baseText) + '</b></span><span><small>目标行数</small><b>' + m.count + '</b></span><span><small>同路径</small><b>' + m.same + '</b></span></div>' +
+        '<ol class="relcalc-list">' + rows.map(function (r) {
+          var badge = r.same ? "同路径" : (r.up ? "回退 " + r.up + " 级" : "向下");
+          return '<li class="relcalc-row' + (r.up ? ' is-up' : '') + (r.same ? ' is-same' : '') + '" data-row-index="' + (r.index - 1) + '" data-rel="' + escAttr(r.rel) + '" data-up="' + r.up + '"><b class="relcalc-no">' + r.index + '</b><div class="relcalc-body"><code class="relcalc-source">' + esc(r.source) + '</code>' + (r.normalized !== r.source ? '<small>计算用：' + esc(r.normalized || "(空)") + '</small>' : '') + '<div class="relcalc-result"><span aria-hidden="true">→</span><code>' + esc(r.rel) + '</code></div></div><em>' + badge + '</em></li>';
+        }).join("") + '</ol>' +
+        '<p class="relcalc-note">基准的所有段都按目录处理，不会自动弹出最后的文件名；绝对根与盘符也只是普通段。计算前会归一 <code>\\</code>、空段和 <code>.</code>，绝对路径越界 <code>..</code> 丢弃，相对路径保留；raw 左侧仍显示目标原文本。此工具不访问文件系统，也不解析符号链接。</p></div>';
+    }
     function renderJoinRows(raw, warning, meta) {
       if (!meta || !meta.join) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.join, rows = m.rows || [];
@@ -6158,6 +6171,7 @@
           : ws.layout === "tree-lines" ? renderTreeLines(raw, warning, meta)
           : ws.layout === "extstat-bars" ? renderExtStatBars(raw, warning, meta)
           : ws.layout === "rel-strip" ? renderRelStrip(raw, warning, meta)
+          : ws.layout === "relcalc-rows" ? renderRelcalcRows(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -6231,7 +6245,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
