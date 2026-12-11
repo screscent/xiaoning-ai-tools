@@ -4880,19 +4880,24 @@ function fpzRelcalc(s){
   return x;
 }
 function fpzRenum(s){
-  const lines=String(s).split(/\r?\n/);
+  const lines=String(s==null?'':s).split(/\r?\n/);
   const tpl=(lines.shift()||'').trim();
-  if(!tpl)return '首行写命名模板，可用 {name} {ext} {i} {i:03d}';
+  if(!tpl){const e=new String('首行写命名模板，可用 {name} {ext} {i} {i:03d}');e.__xnError='1';return e}
   const names=lines.map(x=>x.trim()).filter(Boolean);
-  if(!names.length)return '模板后每行一个原文件名';
-  const pad=m=>{const mm=tpl.match(/\{i:0(\d)d\}/);return mm?String(m).padStart(+mm[1],'0'):String(m)};
-  return names.map((x,i)=>{
-    const k=x.lastIndexOf('.');
-    const stem=k>0?x.slice(0,k):x,ext=k>0?x.slice(k+1):'';
-    const out=tpl.replace(/\{i:0(\d)d\}/g,m=>pad(i+1)).replace(/\{i\}/g,String(i+1))
+  if(!names.length){const e=new String('模板后每行一个原文件名');e.__xnError='1';return e}
+  const first=tpl.match(/\{i:0(\d)d\}/), firstPad=first?+first[1]:null;
+  const pad=m=>firstPad?String(m).padStart(firstPad,'0'):String(m);
+  const rows=names.map((source,index)=>{
+    const k=source.lastIndexOf('.');
+    const stem=k>0?source.slice(0,k):source,ext=k>0?source.slice(k+1):'';
+    const output=tpl.replace(/\{i:0(\d)d\}/g,m=>pad(index+1)).replace(/\{i\}/g,String(index+1))
       .replace(/\{name\}/g,stem).replace(/\{ext\}/g,ext);
-    return (i+1)+'. '+out;
-  }).join('\n')+'\n\n共 '+names.length+' 个（仅预览，不修改文件）';
+    return {index:index+1,source,stem,ext,output,numbered:(index+1)+'. '+output};
+  });
+  const raw=rows.map(r=>r.numbered).join('\n')+'\n\n共 '+rows.length+' 个（仅预览，不修改文件）';
+  const x=new String(raw);
+  x.__xnRenum={template:tpl,count:rows.length,firstPad,rows};
+  return x;
 }
 function fpzSanitize(s){
   const names=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);

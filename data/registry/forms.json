@@ -38668,6 +38668,28 @@
     {"label": "盘符与同路径", "values": {"base": "C:\\a\\b", "targets": "C:\\a\\c\\x.txt\nD:\\z.txt\n/a/b"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "relcalc-rows", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "path::renum": {
+   "toolset": "path",
+   "fields": [
+    {"id": "template", "type": "text", "label": "命名模板", "required": true, "default": "{i:03d}_{name}.{ext}", "placeholder": "{name}、{ext}、{i}、{i:03d}；多个补零占位共用首个宽度"},
+    {"id": "names", "type": "text", "multiline": true, "rows": 8, "label": "原文件名（每行一个）", "required": true, "default": "a.md\nb.TXT", "placeholder": "archive.tar.gz\n.env\nnoext；仅预览，不会修改文件"}
+   ],
+   "compose": "{template}\n{names}",
+   "composeMode": "raw",
+   "example": "{i:03d}_{name}.{ext}\na.md\nb.txt",
+   "submitLabel": "生成重命名预览",
+   "copyLabel": "复制预览结果",
+   "hint": "支持 {name} {ext} {i} {i:03d}；补零宽度取第一个补零占位，多个不同宽度会共用该宽度。最后一个点的位置大于 0 才拆扩展名，.env 整体作为主名。",
+   "empty": "填写模板和文件名后生成编号重命名预览",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "默认编号", "values": {"template": "{i:03d}_{name}.{ext}", "names": "a.md\nb.TXT"}},
+    {"label": "多点与点开头", "values": {"template": "{i}-{name}-{ext}", "names": "archive.tar.gz\n.env\nnoext\n.hidden.txt"}},
+    {"label": "混合宽度", "values": {"template": "{i:02d}|{i:03d}|{i}", "names": "a.txt\nb.txt"}},
+    {"label": "未知占位", "values": {"template": "{i:04d}|{missing}|{name}|{ext}", "names": "a.txt"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "renum-preview", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

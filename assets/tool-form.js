@@ -4552,6 +4552,18 @@
         }).join("") + '</ol>' +
         '<p class="relcalc-note">基准的所有段都按目录处理，不会自动弹出最后的文件名；绝对根与盘符也只是普通段。计算前会归一 <code>\\</code>、空段和 <code>.</code>，绝对路径越界 <code>..</code> 丢弃，相对路径保留；raw 左侧仍显示目标原文本。此工具不访问文件系统，也不解析符号链接。</p></div>';
     }
+    function renderRenumPreview(raw, warning, meta) {
+      if (!meta || !meta.renum) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.renum, rows = m.rows || [];
+      var padText = m.firstPad ? String(m.firstPad) + " 位" : "未使用补零";
+      var aria = "批量重命名预览，文件 " + m.count + "，首个补零宽度 " + (m.firstPad || "无") + "，仅预览不修改文件";
+      return '<div class="ws-renum" role="group" data-count="' + m.count + '" data-pad="' + (m.firstPad || "") + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="renum-stats"><span><small>文件数</small><b>' + m.count + '</b></span><span><small>首个补零宽度</small><b>' + esc(padText) + '</b></span><span><small>执行方式</small><b>仅预览</b></span></div>' +
+        '<ol class="renum-list">' + rows.map(function (r) {
+          return '<li class="renum-row" data-row-index="' + (r.index - 1) + '" data-output="' + escAttr(r.output) + '"><b class="renum-no">' + r.index + '</b><div class="renum-body"><code class="renum-source">' + esc(r.source) + '</code><span class="renum-arrow" aria-hidden="true">→</span><code class="renum-output">' + esc(r.output) + '</code><small>主名 ' + esc(r.stem) + ' · 扩展名 ' + esc(r.ext || "(空)") + '</small></div></li>';
+        }).join("") + '</ol>' +
+        '<p class="renum-note">模板支持 <code>{name}</code>、<code>{ext}</code>、<code>{i}</code> 与 <code>{i:03d}</code>；补零宽度取模板中<b>第一个</b>补零占位，因此多个不同宽度的占位会共用该宽度。只有最后一个点的位置大于 0 时才拆分扩展名，<code>.env</code> 整体作为主名；未知占位保持字面。每行前的 <code>N. </code> 与末尾汇总也是旧版输出的一部分。本工具不会修改磁盘文件。</p></div>';
+    }
     function renderJoinRows(raw, warning, meta) {
       if (!meta || !meta.join) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.join, rows = m.rows || [];
@@ -6172,6 +6184,7 @@
           : ws.layout === "extstat-bars" ? renderExtStatBars(raw, warning, meta)
           : ws.layout === "rel-strip" ? renderRelStrip(raw, warning, meta)
           : ws.layout === "relcalc-rows" ? renderRelcalcRows(raw, warning, meta)
+          : ws.layout === "renum-preview" ? renderRenumPreview(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -6245,7 +6258,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
