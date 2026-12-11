@@ -4441,7 +4441,7 @@ function tfSubst(input){
     if(!m){const e=new String('参数：设置「查找」与「替换」，正文批量替换');e.__xnError='1';return e}
     from=m[1];to=m[2];body=lines.slice(1).join('\n');
   }
-  if(!from){const e=new String('查找内容不能为空');e.__xnError='1';return e}
+  if(!from){const e=new String('查找内容不能为空');e.__xnError='1';e.__xnField='from';return e}
   const n=body.split(from).length-1;
   const out=body.split(from).join(to);
   const x=new String(out);

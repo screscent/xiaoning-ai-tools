@@ -37609,7 +37609,7 @@
     {"label": "美元符号原样", "values": {"from": "a", "to": "$& $1 $$", "body": "a"}},
     {"label": "空查找错误", "values": {"from": "", "to": "X", "body": "abc"}}
    ],
-   "workspace": {"model": "W-03", "relation": "R2", "layout": "subst-result", "result": "rv05", "live": false, "copyRaw": true}
+   "workspace": {"model": "W-03", "relation": "R2", "layout": "subst-result", "result": "rv05", "live": false, "copyRaw": true, "initialRun": true, "presetToggle": true}
   },
   "textfmt::wrap": {
    "toolset": "textfmt",
