@@ -1320,7 +1320,7 @@ function tfWidth(input){
 }
 function tfBytes(s){
   const t=String(s==null?'':s);
-  if(!t){const e=new String('粘贴文本，统计字符与字节');e.__xnError='1';return e}
+  if(!t){const e=new String('粘贴文本，统计字符与字节');e.__xnError='1';e.__xnField='a';return e}
   const chars=[...t].length;
   const utf8=new TextEncoder().encode(t).length;
   const utf16=t.length*2;
