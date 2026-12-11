@@ -4463,6 +4463,21 @@
         '<details class="base-original"><summary>查看原始输入</summary><code>' + esc(m.original) + '</code></details>' +
         '<p class="base-note">query 与 hash 不参与目录/文件名计算；端口保留在 Origin 中。末尾斜杠表示文件名（末段）为空。复制全部报告仍使用旧版五行文本。</p></div>';
     }
+    function renderRenamePreview(raw, warning, meta) {
+      if (!meta || !meta.rename) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.rename, items = m.items || [], dupes = m.duplicateNames || [];
+      var aria = "重命名预览，共 " + m.count + " 项，变化 " + m.changed + " 项，重复新名 " + dupes.length + " 个";
+      return '<div class="ws-rename" role="group" data-count="' + m.count + '" data-changed="' + m.changed + '" data-duplicates="' + dupes.length + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="rename-stats"><span><small>预览文件数</small><b data-count="' + m.count + '">' + m.count + '</b></span><span><small>名称有变化</small><b data-changed="' + m.changed + '">' + m.changed + '</b></span><span><small>重复新名</small><b data-duplicates="' + dupes.length + '">' + dupes.length + '</b></span></div>' +
+        '<ol class="rename-list">' + items.map(function (r) {
+          return '<li data-rename-index="' + (r.index - 1) + '" data-original="' + escAttr(r.original) + '" data-renamed="' + escAttr(r.renamed) + '">' +
+            '<b class="rename-no">' + r.index + '</b><div class="rename-names"><span class="rename-old"><small>原名</small><code>' + esc(r.original) + '</code></span>' +
+            '<span class="rename-arrow" aria-hidden="true">→</span><span class="rename-new"><small>预览新名</small><code>' + esc(r.renamed) + '</code></span></div>' +
+            '<em>' + (r.ext ? '保留扩展 ' + esc(r.ext) : '无扩展，后缀加在整名后') + '</em></li>';
+        }).join("") + '</ol>' +
+        (dupes.length ? '<div class="rename-dupes" role="status"><strong>发现 ' + dupes.length + ' 个重复新名</strong><ul>' + dupes.map(function (d) { return '<li><code>' + esc(d.name) + '</code><span>×' + d.count + '</span></li>'; }).join("") + '</ul><p>只作警告，不会自动去重或编号消歧；请调整前后缀或原文件名。</p></div>' : '') +
+        '<p class="rename-note"><strong>仅预览，不修改文件。</strong>每行只填文件名；原输入的首尾空白会被去掉，空行忽略。最后一个点（位置需大于 0）之后的扩展保留，因此 <code>.env</code> 视为无扩展，<code>a.tar.gz</code> 只保留 <code>.gz</code>。复制内容仍是旧版编号清单与“共 N 个”汇总。</p></div>';
+    }
     function renderTextPath(raw, warning, meta) {
       if (!meta || !meta.pathParse) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.pathParse, segments = m.segments || [], ext = m.ext || "(无)";
@@ -6017,6 +6032,7 @@
           : ws.layout === "check-verdict" ? renderCheckVerdict(raw, warning, meta)
           : ws.layout === "decoded-form" ? renderFormDecoded(raw, warning, meta)
           : ws.layout === "path-parts" ? renderTextPath(raw, warning, meta)
+          : ws.layout === "rename-preview" ? renderRenamePreview(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -6090,7 +6106,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

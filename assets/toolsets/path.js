@@ -4680,16 +4680,22 @@ function fpParse(s){
   return x;
 }
 function fpRename(s){
-  const lines=String(s).split(/\r?\n/);
+  const lines=String(s==null?'':s).split(/\r?\n/);
   const cfg=(lines.shift()||'').split('|');
   const pre=cfg[0]||'',suf=cfg[1]||'';
   const names=lines.map(x=>x.trim()).filter(Boolean);
-  if(!names.length)return '首行「前缀|后缀」，其后每行一个文件名';
-  return names.map((x,i)=>{
-    const k=x.lastIndexOf('.');
-    const stem=k>0?x.slice(0,k):x,ext=k>0?x.slice(k):'';
-    return (i+1)+'. '+pre+stem+suf+ext;
-  }).join('\n')+'\n\n共 '+names.length+' 个（仅预览，不修改文件）';
+  if(!names.length){const e=new String('首行「前缀|后缀」，其后每行一个文件名');e.__xnError='1';return e}
+  const items=names.map((original,i)=>{
+    const k=original.lastIndexOf('.');
+    const stem=k>0?original.slice(0,k):original,ext=k>0?original.slice(k):'';
+    return {index:i+1,original,renamed:pre+stem+suf+ext,stem,ext};
+  });
+  const counts=new Map();items.forEach(r=>counts.set(r.renamed,(counts.get(r.renamed)||0)+1));
+  const duplicateNames=[...counts.entries()].filter(([,n])=>n>1).map(([name,count])=>({name,count}));
+  const raw=items.map(r=>r.index+'. '+r.renamed).join('\n')+'\n\n共 '+names.length+' 个（仅预览，不修改文件）';
+  const x=new String(raw);
+  x.__xnRename={prefix:pre,suffix:suf,count:items.length,changed:items.filter(r=>r.renamed!==r.original).length,duplicateNames,items};
+  return x;
 }
 function fpSlash(s){
   const p=s.trim();if(!p)return '请输入路径';

@@ -38452,6 +38452,29 @@
     {"label": "根路径", "values": {"a": "/"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "path-parts", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "path::rename": {
+   "toolset": "path",
+   "fields": [
+    {"id": "prefix", "type": "text", "label": "前缀", "default": "new_", "placeholder": "可留空，直接加在主名前"},
+    {"id": "suffix", "type": "text", "label": "后缀（加在主名与扩展名之间）", "default": "_v2", "placeholder": "可留空，例如 _v2"},
+    {"id": "names", "type": "text", "multiline": true, "rows": 7, "label": "文件名列表（每行一个）", "default": "a.txt\nb.tar.gz\n.env\nnoext", "placeholder": "a.txt\nb.tar.gz\n.env；空行会忽略，仅生成预览，不修改文件"}
+   ],
+   "compose": "{prefix}|{suffix}\n{names}",
+   "composeMode": "raw",
+   "example": "new_|_v2\na.txt",
+   "submitLabel": "生成重命名预览",
+   "copyLabel": "复制完整预览",
+   "hint": "每行文件名先 trim，空行忽略；最后一个点（位置 >0）后的扩展名保留，后缀插入主名与扩展名之间。仅文本预览，不写盘、不下载，重复新名只警告不自动消歧。",
+   "empty": "填写前后缀与文件名后生成逐项重命名预览",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "前后缀", "values": {"prefix": "new_", "suffix": "_v2", "names": "a.txt\nb.tar.gz\n.env\nnoext"}},
+    {"label": "空行与重复", "values": {"prefix": "same", "suffix": "", "names": "a.txt\n\n a.txt \nb.txt"}},
+    {"label": "空前后缀", "values": {"prefix": "", "suffix": "", "names": "a.txt\nb.tar.gz"}},
+    {"label": "空列表", "values": {"prefix": "new_", "suffix": "_v2", "names": "\n  \n"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "rename-preview", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
