@@ -4763,13 +4763,20 @@ function fpxPattern(pat){
   return new RegExp(re+'$');
 }
 function fpxGlob(s){
-  const lines=String(s).split(/\r?\n/).filter(x=>x.trim()!=='');
-  if(lines.length<2)return '首行写通配符（支持 * ? **），其后每行一个路径';
+  const lines=String(s==null?'':s).split(/\r?\n/).filter(x=>x.trim()!=='');
+  if(lines.length<2){const e=new String('首行写通配符（支持 * ? **），其后每行一个路径');e.__xnError='1';return e}
   const pat=lines[0].trim();
   let re;
-  try{re=fpxPattern(pat)}catch(e){return '通配符无效：'+e.message}
-  const hits=lines.slice(1).filter(x=>re.test(x.trim().replace(/\\/g,'/')));
-  return '匹配 '+hits.length+' / '+(lines.length-1)+'\n'+(hits.length?hits.join('\n'):'(无匹配)');
+  try{re=fpxPattern(pat)}catch(e){const x=new String('通配符无效：'+e.message);x.__xnError='1';return x}
+  const rows=lines.slice(1).map((source,index)=>{
+    const normalized=source.trim().replace(/\\/g,'/');
+    return {index:index+1,source,normalized,hit:re.test(normalized)};
+  });
+  const hits=rows.filter(r=>r.hit).map(r=>r.source);
+  const raw='匹配 '+hits.length+' / '+rows.length+'\n'+(hits.length?hits.join('\n'):'(无匹配)');
+  const x=new String(raw);
+  x.__xnGlob={pattern:pat,total:rows.length,hits:hits.length,misses:rows.length-hits.length,rows};
+  return x;
 }
 function fpxExt(s){
   const lines=String(s).split(/\r?\n/).filter(x=>x.trim()!=='');

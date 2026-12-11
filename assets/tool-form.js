@@ -4463,6 +4463,20 @@
         '<details class="base-original"><summary>查看原始输入</summary><code>' + esc(m.original) + '</code></details>' +
         '<p class="base-note">query 与 hash 不参与目录/文件名计算；端口保留在 Origin 中。末尾斜杠表示文件名（末段）为空。复制全部报告仍使用旧版五行文本。</p></div>';
     }
+    function renderGlobHits(raw, warning, meta) {
+      if (!meta || !meta.glob) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.glob, rows = m.rows || [], hits = rows.filter(function (r) { return r.hit; });
+      var aria = "通配符筛选，总路径 " + m.total + "，命中 " + m.hits + "，未命中 " + m.misses;
+      return '<div class="ws-glob" role="group" data-total="' + m.total + '" data-hits="' + m.hits + '" data-misses="' + m.misses + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="glob-stats"><span><small>候选路径</small><b>' + m.total + '</b></span><span><small>命中</small><b data-hits="' + m.hits + '">' + m.hits + '</b></span><span><small>未命中</small><b data-misses="' + m.misses + '">' + m.misses + '</b></span></div>' +
+        (hits.length ? '<ol class="glob-hits">' + hits.map(function (r) {
+          return '<li data-path-index="' + (r.index - 1) + '"><b>' + r.index + '</b><code>' + esc(r.source) + '</code></li>';
+        }).join("") + '</ol>' : '<p class="glob-empty" role="status"><strong>(无匹配)</strong><span>没有路径符合当前 pattern；未命中数为 ' + m.misses + '，原始结果与复制内容都保留“(无匹配)”占位。</span></p>') +
+        '<details class="glob-all"><summary>查看全部候选与命中状态</summary><ol>' + rows.map(function (r) {
+          return '<li class="' + (r.hit ? 'is-hit' : 'is-miss') + '" data-path-index="' + (r.index - 1) + '"><span>' + (r.hit ? '命中' : '未命中') + '</span><code>' + esc(r.source) + '</code></li>';
+        }).join("") + '</ol></details>' +
+        '<p class="glob-note">旧匹配器：<code>*</code> 不跨 <code>/</code>，<code>**</code> 可跨任意字符，<code>?</code> 匹配一个非斜杠字符；其它正则字符按字面处理，<code>[ab]</code> 不是字符类。模式首尾锚定，<code>src/**/*.js</code> 不会匹配缺少中间目录的 <code>src/a.js</code>。只筛选文本，不扫描磁盘。</p></div>';
+    }
     function renderJoinRows(raw, warning, meta) {
       if (!meta || !meta.join) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.join, rows = m.rows || [];
@@ -6077,6 +6091,7 @@
           : ws.layout === "slash-pair" ? renderSlashPair(raw, warning, meta)
           : ws.layout === "size-conversion" ? renderPathSize(raw, warning, meta)
           : ws.layout === "join-rows" ? renderJoinRows(raw, warning, meta)
+          : ws.layout === "glob-hits" ? renderGlobHits(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -6150,7 +6165,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

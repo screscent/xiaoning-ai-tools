@@ -9,19 +9,43 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/format/index.html">格式与编码</a> / <a href="../../tools/path/index.html">路径与文件</a> / 通配符匹配</div>
-<h1>通配符匹配</h1><p class="lead">通配符筛选路径（支持 * ? **）</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">格式与编码 · 路径与文件</div>
+  <h1>通配符匹配</h1>
+  <p class="lead">通配符筛选路径（支持 * ? **）</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-workspace" data-form="path::glob" data-workspace="W-01" data-relation="R2">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">* 不跨 /，** 跨任意字符，? 匹配单个非斜杠字符；其它正则字符按字面处理。不是 minimatch，[ab] 不是字符类，**/ 仍要求一个 /。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">筛选路径</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制命中结果</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入模式和路径列表后筛选命中项</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/path/parse.html">路径解析</a><a class="chip" href="../../tools/path/rename.html">批量重命名预览</a><a class="chip" href="../../tools/path/slash.html">斜杠互转</a><a class="chip" href="../../tools/path/size.html">文件大小换算</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：*.js
+a.js
+src/a.js。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "glob"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "pattern", "type": "text", "label": "通配符模式", "required": true, "default": "src/*.js", "placeholder": "*.js、src/*.js、src/**/*.js、a?.txt；[ab] 按字面处理"}, {"id": "paths", "type": "text", "multiline": true, "rows": 8, "label": "候选路径（每行一个）", "required": true, "default": "src/a.js\nsrc/deep/b.js\nsrc/a.ts\nsrc/deep/c.js", "placeholder": "a.js\nsrc/a.js\nsrc/deep/b.js；空行忽略，反斜杠会归一化后匹配"}], "compose": "{pattern}\n{paths}", "composeMode": "raw", "example": "*.js\na.js\nsrc/a.js", "submitLabel": "筛选路径", "copyLabel": "复制命中结果", "hint": "* 不跨 /，** 跨任意字符，? 匹配单个非斜杠字符；其它正则字符按字面处理。不是 minimatch，[ab] 不是字符类，**/ 仍要求一个 /。", "empty": "输入模式和路径列表后筛选命中项", "result": {"view": "rv05", "allowPlainOutput": true}, "presets": [{"label": "* 不跨目录", "values": {"pattern": "src/*.js", "paths": "src/a.js\nsrc/deep/b.js\nsrc/a.ts"}}, {"label": "** 跨目录", "values": {"pattern": "src/**/*.js", "paths": "src/a.js\nsrc/deep/b.js\nsrc/deep/x/c.ts"}}, {"label": "? 与字面字符", "values": {"pattern": "a?.txt", "paths": "a1.txt\na12.txt\na.txt"}}, {"label": "无匹配", "values": {"pattern": "*.css", "paths": "a.js\nb.txt"}}], "workspace": {"model": "W-01", "relation": "R2", "layout": "glob-hits", "result": "rv05", "live": false, "copyRaw": true}, "key": "glob"};</script>
 <script src="../../assets/toolsets/path.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
