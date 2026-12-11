@@ -5155,8 +5155,16 @@ function pathLevelStat(s){
     seg.forEach((x,i)=>cnt.set(i+1,(cnt.get(i+1)||0)+1));
   });
   const rows=[];
-  for(let i=1;i<=max;i++)rows.push('第 '+i+' 层：'+(cnt.get(i)||0)+' 条');
-  return '共 '+lines.length+' 个路径｜最大深度 '+max+'\n'+rows.join('\n');
+  const levels=[];
+  for(let i=1;i<=max;i++){
+    const count=cnt.get(i)||0;
+    rows.push('第 '+i+' 层：'+count+' 条');
+    levels.push({level:i,count,percent:lines.length?count/lines.length*100:0});
+  }
+  const raw='共 '+lines.length+' 个路径｜最大深度 '+max+'\n'+rows.join('\n');
+  const x=new String(raw);
+  x.__xnPathLevelStat={total:lines.length,max,levels};
+  return x;
 }
 
 // ===== 图片处理（本地 canvas：压缩 / 转格式 / 缩略图 / 信息 / 尺寸参数）=====

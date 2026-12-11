@@ -38945,6 +38945,27 @@
     {"label": "空行与首尾空格", "values": {"paths": "\n  /a/lead space  \n\n/tab\tx\n"}}
    ],
    "workspace": {"model": "W-12", "relation": "R2", "layout": "path-quote-rows", "result": "rv08", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}
+  },
+  "path::levelstat": {
+   "toolset": "path",
+   "fields": [
+    {"id": "paths", "type": "text", "multiline": true, "rows": 8, "label": "路径列表（每行一个）", "required": true, "default": "/a/x.txt\n/a/b/y.txt\nC:\\a\\b\\c.txt\n/a/z", "placeholder": "/a/x.txt\n/a/b/y.txt；每行 trim，反斜杠按路径分隔符归一，空段忽略"}
+   ],
+   "compose": "{paths}",
+   "composeMode": "raw",
+   "example": "/a/x.txt\n/a/b/y.txt",
+   "submitLabel": "统计层级",
+   "copyLabel": "复制完整报告",
+   "hint": "统计最大深度和每一层到达的路径数；同一路径可在多个层级计数。仅分析文本，不扫描真实目录。",
+   "empty": "输入多行路径后统计层级分布",
+   "result": {"view": "rv06", "allowPlainOutput": true},
+   "presets": [
+    {"label": "混合路径", "values": {"paths": "/a/x.txt\n/a/b/y.txt\nC:\\a\\b\\c.txt\n/a/z"}},
+    {"label": "Windows 与空格", "values": {"paths": "  C:\\a\\b\\c  \n /a/z \nD:\\x"}},
+    {"label": "点段与重复斜杠", "values": {"paths": "///a//b///c\n/a/./b/../c\n~/x"}},
+    {"label": "空行与根路径", "values": {"paths": "\n/\n///\n"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R1", "layout": "path-level-bars", "result": "rv06", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}
   }
  }
 }

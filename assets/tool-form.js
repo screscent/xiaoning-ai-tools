@@ -4726,6 +4726,21 @@
         '<details class="fileurl-raw"><summary>完整旧版报告</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
         '<p class="fileurl-note">仅做文本转换，不检查文件是否存在；不改成 <code>new URL</code>，不剥离 host，也不解析 query/hash。</p></div>';
     }
+    function renderPathLevels(raw, warning, meta) {
+      if (!meta || !meta.pathLevelStat) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.pathLevelStat, levels = m.levels || [];
+      var aria = "路径层级分布，共 " + m.total + " 条，最大深度 " + m.max;
+      var tsv = "层级\t路径数\t到达占比\n" + levels.map(function (x) { return x.level + "\t" + x.count + "\t" + x.percent.toFixed(1) + "%"; }).join("\n");
+      return '<div class="ws-pathlevels" role="group" data-total="' + m.total + '" data-max="' + m.max + '" data-tsv="' + escAttr(tsv) + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="levels-hero"><span><small>路径总数</small><strong>' + m.total + '</strong></span><span><small>最大深度</small><strong>' + m.max + '</strong></span><em>按非空路径段计算</em></div>' +
+        (levels.length ? '<ol class="level-list">' + levels.map(function (x) {
+          var pct = Math.max(0, Math.min(100, x.percent));
+          return '<li class="level-row" data-level="' + x.level + '" data-count="' + x.count + '" data-percent="' + x.percent.toFixed(1) + '"><b>第 ' + x.level + ' 层</b><span class="level-count">' + x.count + ' 条</span><span class="level-pct">' + x.percent.toFixed(1) + '%</span><span class="level-track" aria-hidden="true"><i style="width:' + pct.toFixed(1) + '%"></i></span></li>';
+        }).join("") + '</ol>' : '<p class="levels-empty" role="status">最大深度 0：路径中只有斜杠或空段，没有可统计的层级。</p>') +
+        '<div class="levels-actions"><button type="button" data-level-copy="tsv"' + (levels.length ? '' : ' disabled') + '>复制层级表 TSV</button></div>' +
+        '<details class="levels-raw"><summary>完整旧版报告</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
+        '<p class="levels-note">第 i 层统计<strong>深度至少为 i</strong> 的路径数，同一路径会在多个层级出现，因此各层数量不能相加当作互斥分组。<code>.</code>、<code>..</code>、<code>~</code> 和盘符均按普通段计数，不折叠路径。</p></div>';
+    }
     function renderPathQuote(raw, warning, meta) {
       if (!meta || !meta.pathQuote) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.pathQuote, rows = m.rows || [];
@@ -6113,6 +6128,8 @@
         card.innerHTML = renderFileUrl(raw, warning, meta);
       } else if (ws.layout === "path-quote-rows") {
         card.innerHTML = renderPathQuote(raw, warning, meta);
+      } else if (ws.layout === "path-level-bars") {
+        card.innerHTML = renderPathLevels(raw, warning, meta);
       } else if (view === "rv06" || view === "RV-06") {
         card.innerHTML = ws.layout === "rgb-triple" ? renderRgbTriple(raw) : renderBars(raw);
       } else if (view === "rv01" || view === "RV-01") {
@@ -6466,7 +6483,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v), v.__xnField); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
@@ -6651,6 +6668,15 @@
     });
     card.addEventListener("click", function (event) {
       var target = event.target;
+      var levelButton = target && target.closest ? target.closest("[data-level-copy]") : null;
+      if (levelButton && card.contains(levelButton)) {
+        var levelText = card.querySelector(".ws-pathlevels")?.dataset.tsv || "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(levelText).then(function () { if (msg) msg.textContent = "已复制"; })
+            .catch(function () { if (msg) msg.textContent = "复制失败"; });
+        } else if (msg) msg.textContent = "复制不可用";
+        return;
+      }
       var pathquoteButton = target && target.closest ? target.closest("[data-pathquote-copy]") : null;
       if (pathquoteButton && card.contains(pathquoteButton)) {
         var pathquoteText = pathquoteButton.closest(".pathquote-row")?.querySelector(".pathquote-output code")?.textContent || "";
