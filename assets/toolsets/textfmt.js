@@ -1282,8 +1282,8 @@ function tfCase(input){
     const lines=String(input==null?'':input).split(/\r?\n/);
     mode=(lines[0]||'').trim().toLowerCase();t=lines.slice(1).join('\n');
   }
-  if(!modes.includes(mode)){const e=new String('不支持的模式：可选 lower / upper / title / sentence / snake / kebab / camel');e.__xnError='1';return e}
-  if(!t.trim()){const e=new String('模式后粘贴文本');e.__xnError='1';return e}
+  if(!modes.includes(mode)){const e=new String('不支持的模式：可选 lower / upper / title / sentence / snake / kebab / camel');e.__xnError='1';e.__xnField='mode';return e}
+  if(!t.trim()){const e=new String('模式后粘贴文本');e.__xnError='1';e.__xnField='body';return e}
   const inputLines=t.split(/\r?\n/).length;
   const words=t.replace(/[_\-\s]+/g,' ').replace(/([a-z0-9])([A-Z])/g,'$1 $2').trim().split(/\s+/).filter(Boolean);
   let out;

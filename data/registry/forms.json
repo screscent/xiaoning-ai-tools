@@ -37693,7 +37693,7 @@
     {"label": "camelCase", "values": {"mode": "camel", "body": "hello world foo_bar-baz"}},
     {"label": "句首大写", "values": {"mode": "sentence", "body": "hello. world! how are you?"}}
    ],
-   "workspace": {"model": "W-03", "relation": "R2", "layout": "case-text", "result": "rv05", "live": false, "copyRaw": true}
+   "workspace": {"model": "W-03", "relation": "R2", "layout": "case-text", "result": "rv05", "live": false, "copyRaw": true, "initialRun": true, "presetToggle": true}
   },
   "textfmt::width": {
    "toolset": "textfmt",
