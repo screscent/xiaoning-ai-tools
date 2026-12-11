@@ -5031,8 +5031,8 @@ function pathDepth(s){
 
 // ===== 路径再补充（清单转 CSV / 大小合计 / 同名文件检测）=====
 function pathCsv(s){
-  const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!rows.length)return '每行一个路径';
+  const rows=String(s==null?'':s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!rows.length){const e=new String('每行一个路径');e.__xnError='1';return e}
   const split=p=>{
     const norm=p.replace(/\\/g,'/');
     const idx=norm.lastIndexOf('/');
@@ -5041,11 +5041,15 @@ function pathCsv(s){
     const dot=base.lastIndexOf('.');
     const stem=dot>0?base.slice(0,dot):base;
     const ext=dot>0?base.slice(dot+1):'';
-    return [dir,base,stem,ext];
+    return {dir,name:base,stem,ext};
   };
   const esc=v=>/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
-  const out=['path,dir,name,stem,ext'].concat(rows.map(r=>[r,...split(r)].map(esc).join(',')));
-  return out.join('\n')+'\n\n共 '+rows.length+' 条';
+  const records=rows.map((path,index)=>({index:index+1,path,...split(path)}));
+  const out=['path,dir,name,stem,ext'].concat(records.map(r=>[r.path,r.dir,r.name,r.stem,r.ext].map(esc).join(',')));
+  const raw=out.join('\n')+'\n\n共 '+rows.length+' 条';
+  const x=new String(raw);
+  x.__xnPathCsv={total:rows.length,columns:['path','dir','name','stem','ext'],rows:records};
+  return x;
 }
 function sizeSum(s){
   const rows=String(s).split(/\r?\n|,/).map(x=>x.trim()).filter(Boolean);
