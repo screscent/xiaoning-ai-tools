@@ -4975,16 +4975,20 @@ function pathCheck(s){
 
 // ===== 路径扩展（目录提取 / 扩展名替换 / 深度分析）=====
 function dirExtract(s){
-  const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!rows.length)return '每行一个路径，如 /a/b/c.txt';
-  const dirs=new Set();
+  const rows=String(s==null?'':s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!rows.length){const e=new String('每行一个路径，如 /a/b/c.txt');e.__xnError='1';return e}
+  const dirs=new Map();
   for(const p of rows){
     const q=p.replace(/\\/g,'/');
     const i=q.lastIndexOf('/');
-    dirs.add(i>0?q.slice(0,i):(i===0?'/':'(当前目录)'));
+    const dir=i>0?q.slice(0,i):(i===0?'/':'(当前目录)');
+    dirs.set(dir,(dirs.get(dir)||0)+1);
   }
-  const list=[...dirs];
-  return '共 '+list.length+' 个目录 / '+rows.length+' 条路径\n'+list.join('\n');
+  const list=[...dirs.keys()];
+  const raw='共 '+list.length+' 个目录 / '+rows.length+' 条路径\n'+list.join('\n');
+  const x=new String(raw);
+  x.__xnDirs={total:rows.length,count:list.length,rows:list.map((dir,index)=>({index:index+1,dir,sources:dirs.get(dir)}))};
+  return x;
 }
 function extSwap(s){
   const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
