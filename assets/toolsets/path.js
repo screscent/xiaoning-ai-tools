@@ -4833,17 +4833,21 @@ function fpxExtStat(s){
   return x;
 }
 function fpxRel(s){
-  const paths=String(s).split(/\r?\n/).map(x=>x.trim().replace(/\\/g,'/')).filter(Boolean);
-  if(paths.length<2)return '至少两行路径，自动去掉公共目录前缀';
+  const paths=String(s==null?'':s).split(/\r?\n/).map(x=>x.trim().replace(/\\/g,'/')).filter(Boolean);
+  if(paths.length<2){const e=new String('至少两行路径，自动去掉公共目录前缀');e.__xnError='1';return e}
   const dirs=paths.map(p=>{const i=p.lastIndexOf('/');return i>=0?p.slice(0,i):''});
   const segs=dirs[0].split('/').filter(Boolean);
   let n=0;
   while(n<segs.length&&dirs.every(d=>d.split('/').filter(Boolean)[n]===segs[n]))n++;
   const prefix='/'+segs.slice(0,n).join('/');
-  return '公共前缀: '+(n?prefix:'(无)')+'\n'+paths.map(p=>{
+  const rows=paths.map((p,index)=>{
     const rel=p.slice(n?prefix.length+1:0);
-    return p+' → '+rel;
-  }).join('\n');
+    return {index:index+1,source:p,dir:dirs[index],rel,leadingSlash:rel.startsWith('/')};
+  });
+  const raw='公共前缀: '+(n?prefix:'(无)')+'\n'+rows.map(r=>r.source+' → '+r.rel).join('\n');
+  const x=new String(raw);
+  x.__xnRel={prefix:n?prefix:'(无)',n,count:rows.length,rows};
+  return x;
 }
 function fpzNorm(p){
   const t=String(p).trim().replace(/\\/g,'/');

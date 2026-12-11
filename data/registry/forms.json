@@ -38625,6 +38625,27 @@
     {"label": "全部无扩展名", "values": {"paths": "README\nMakefile\nLICENSE"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "extstat-bars", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "path::rel": {
+   "toolset": "path",
+   "fields": [
+    {"id": "paths", "type": "text", "multiline": true, "rows": 8, "label": "路径列表（至少两行）", "required": true, "default": "/a/b/x.txt\n/a/b/c/y.txt\n/a/b/z.md", "placeholder": "/a/b/x.txt\n/a/b/c/y.txt\n/a/b/z.md；反斜杠会归一，空行忽略"}
+   ],
+   "compose": "{paths}",
+   "composeMode": "raw",
+   "example": "/a/b/x.txt\n/a/b/y.txt",
+   "submitLabel": "计算相对后缀",
+   "copyLabel": "复制结果",
+   "hint": "先按目录段求公共前缀，再按旧版固定字符位置删除前缀；这不是标准 path.relative。相对/绝对混合、重复斜杠和盘符路径可能留下前导斜杠或截断，请逐行核对。",
+   "empty": "输入至少两行路径后计算公共前缀与相对后缀",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "公共目录", "values": {"paths": "/a/b/x.txt\n/a/b/c/y.txt\n/a/b/z.md"}},
+    {"label": "无公共前缀", "values": {"paths": "/a/x.txt\n/b/y.txt"}},
+    {"label": "相对与混合", "values": {"paths": "a/b/x.txt\na/c/y.txt"}},
+    {"label": "点段与重复斜杠", "values": {"paths": "/a//b/x.txt\n/a/b/y.txt\n/a/./c/z.md\n/a/../d/q.txt"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "rel-strip", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

@@ -4527,6 +4527,18 @@
         }).join("") + '</ol>' +
         '<p class="extstat-note">“扩展名种类”只统计成功提取的末尾 ASCII 扩展名，不含无扩展名；无扩展名行始终在最后。数量按降序排列，同次数保持首次出现顺序。重复路径逐行计数，空行忽略。条形长度仅相对当前最大数量，不代表占总文件数的百分比。</p></div>';
     }
+    function renderRelStrip(raw, warning, meta) {
+      if (!meta || !meta.rel) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.rel, rows = m.rows || [], abnormal = rows.filter(function (r) { return r.leadingSlash; }).length;
+      var aria = "公共前缀 " + m.prefix + "，比较 " + m.n + " 段，共 " + m.count + " 行，前导斜杠结果 " + abnormal + " 行";
+      return '<div class="ws-rel" role="group" data-prefix="' + escAttr(m.prefix) + '" data-n="' + m.n + '" data-count="' + m.count + '" data-leading="' + abnormal + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="rel-summary"><span><small>公共前缀</small><b>' + esc(m.prefix) + '</b></span><span><small>比较段数</small><b>' + m.n + '</b></span><span><small>路径行数</small><b>' + m.count + '</b></span></div>' +
+        (abnormal ? '<p class="rel-warning" role="status"><strong>' + abnormal + ' 行结果带前导斜杠</strong><span>这是旧版按固定字符数切片的结果，不自动修复；相对路径、绝对/相对混合、重复斜杠或 Windows 盘符都可能触发。请对照原路径与实际结果，不要把它当作标准 path.relative。</span></p>' : '') +
+        '<ol class="rel-list">' + rows.map(function (r) {
+          return '<li class="rel-row' + (r.leadingSlash ? ' is-leading' : '') + '" data-row-index="' + (r.index - 1) + '" data-rel="' + escAttr(r.rel) + '"><b>' + r.index + '</b><div><code class="rel-source">' + esc(r.source) + '</code><span class="rel-arrow" aria-hidden="true">→</span><code class="rel-result">' + esc(r.rel || "(空字符串)") + '</code></div>' + (r.leadingSlash ? '<em>前导斜杠</em>' : '') + '</li>';
+        }).join("") + '</ol>' +
+        '<p class="rel-note">先按目录段求公共前缀，再按 <code>prefix.length + 1</code> 对原字符串切片；无公共段时不删除任何字符。反斜杠已在计算前归一为 <code>/</code>，点段与重复斜杠不做规范化，raw 保留旧箭头文本。</p></div>';
+    }
     function renderJoinRows(raw, warning, meta) {
       if (!meta || !meta.join) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.join, rows = m.rows || [];
@@ -6145,6 +6157,7 @@
           : ws.layout === "ext-hits" ? renderExtHits(raw, warning, meta)
           : ws.layout === "tree-lines" ? renderTreeLines(raw, warning, meta)
           : ws.layout === "extstat-bars" ? renderExtStatBars(raw, warning, meta)
+          : ws.layout === "rel-strip" ? renderRelStrip(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -6218,7 +6231,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
