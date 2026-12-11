@@ -1239,10 +1239,10 @@ function stripMarks(s){
 function iniJson(s){
   const input=String(s==null?'':s);
   const t=input.trim();
-  if(!t){const e=new String('粘贴 INI（[节] + key=value）或 JSON 对象');e.__xnError='1';return e}
+  if(!t){const e=new String('粘贴 INI（[节] + key=value）或 JSON 对象');e.__xnError='1';e.__xnField='a';return e}
   if(t.startsWith('{')){
-    let o;try{o=JSON.parse(t)}catch(e){const x=new String('JSON 解析失败：'+e.message);x.__xnError='1';return x}
-    if(Array.isArray(o)){const x=new String('需要 JSON 对象（顶层不能是数组）');x.__xnError='1';return x}
+    let o;try{o=JSON.parse(t)}catch(e){const x=new String('JSON 解析失败：'+e.message);x.__xnError='1';x.__xnField='a';return x}
+    if(Array.isArray(o)){const x=new String('需要 JSON 对象（顶层不能是数组）');x.__xnError='1';x.__xnField='a';return x}
     const out=[];let sections=0,keys=0;
     for(const k of Object.keys(o)){
       const v=o[k];
@@ -1265,7 +1265,7 @@ function iniJson(s){
     const sec=line.match(/^\[(.+)\]$/);
     if(sec){if(!root[sec[1]])sections++;cur=root[sec[1]]=root[sec[1]]||{};n++;continue}
     const i=line.indexOf('=');
-    if(i<0){const e=new String('第 '+(n+1)+' 段无法解析：'+line);e.__xnError='1';return e}
+    if(i<0){const e=new String('第 '+(n+1)+' 段无法解析：'+line);e.__xnError='1';e.__xnField='a';return e}
     const k=line.slice(0,i).trim();cur[k]=line.slice(i+1).trim();n++;keys++;
   }
   const text=JSON.stringify(root,null,2);

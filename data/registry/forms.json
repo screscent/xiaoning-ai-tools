@@ -37814,7 +37814,7 @@
     {"label": "重复与注释", "values": {"a": "[s]\na=1\na=2\nx=a=b\nnote=1 # 行内注释保留\n[s]\nb=3"}},
     {"label": "非法行", "values": {"a": "[s]\na=1\nBADLINE"}}
    ],
-   "workspace": {"model": "W-01", "relation": "R2", "layout": "ini-json", "result": "rv05", "live": false, "copyRaw": true}
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "ini-json", "result": "rv05", "live": false, "copyRaw": true, "initialRun": true, "presetToggle": true}
   },
   "textfmt::cipher": {
    "toolset": "textfmt",
