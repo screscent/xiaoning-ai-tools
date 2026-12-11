@@ -9,19 +9,42 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/format/index.html">格式与编码</a> / <a href="../../tools/path/index.html">路径与文件</a> / 路径加引号</div>
-<h1>路径加引号</h1><p class="lead">逐行判断是否需要 shell 引号，需要则单引号包裹</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">格式与编码 · 路径与文件</div>
+  <h1>路径加引号</h1>
+  <p class="lead">逐行判断是否需要 shell 引号，需要则单引号包裹</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-workspace" data-form="path::quote" data-workspace="W-12" data-relation="R2">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">逐行判断是否需要 shell 单引号；只按旧版安全字符白名单处理，非空行不 trim。仅生成文本，不执行命令。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div id="toolFormFields" class="form-grid"></div>
+  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+  <div class="actions form-actions">
+    <button id="formRun" class="primary" type="button">生成 shell 参数</button>
+    <button id="formReset" class="ghost" type="button">重置</button>
+    <button id="formCopy" class="ghost" type="button">复制完整报告</button>
+    <span id="formMsg" class="msg" aria-live="polite"></span>
+  </div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv08" aria-live="polite"><p class="result-empty">输入每行一个路径，生成可复制的 shell 参数</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/path/parse.html">路径解析</a><a class="chip" href="../../tools/path/rename.html">批量重命名预览</a><a class="chip" href="../../tools/path/slash.html">斜杠互转</a><a class="chip" href="../../tools/path/size.html">文件大小换算</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：/a/b.txt
+/a/b c.txt。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "quote"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "paths", "type": "text", "multiline": true, "rows": 8, "label": "路径列表（每行一个）", "required": true, "default": "/a/b.txt\n/a/b c.txt\n/a/it's.txt", "placeholder": "/a/b.txt\n/a/b c.txt；逐行判断，空行忽略，非空行首尾空格保留"}], "compose": "{paths}", "composeMode": "raw", "example": "/a/b.txt\n/a/b c.txt", "submitLabel": "生成 shell 参数", "copyLabel": "复制完整报告", "hint": "逐行判断是否需要 shell 单引号；只按旧版安全字符白名单处理，非空行不 trim。仅生成文本，不执行命令。", "empty": "输入每行一个路径，生成可复制的 shell 参数", "result": {"view": "rv08", "allowPlainOutput": true}, "presets": [{"label": "混合三行", "values": {"paths": "/a/b.txt\n/a/b c.txt\n/a/it's.txt"}}, {"label": "空格与中文", "values": {"paths": "/a/b c.txt\n/a/中文.txt\nC:\\a\\b.txt"}}, {"label": "shell 字符", "values": {"paths": "/a/$x#y?.txt\n/a;b&c|d.txt\n/a\"b.txt"}}, {"label": "空行与首尾空格", "values": {"paths": "\n  /a/lead space  \n\n/tab\tx\n"}}], "workspace": {"model": "W-12", "relation": "R2", "layout": "path-quote-rows", "result": "rv08", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}, "key": "quote"};</script>
 <script src="../../assets/toolsets/path.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

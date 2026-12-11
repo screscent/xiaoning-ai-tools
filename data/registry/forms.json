@@ -38924,6 +38924,27 @@
     {"label": "畸形编码", "values": {"path": "file:///a%ZZ/b.txt"}}
    ],
    "workspace": {"model": "W-02", "relation": "R1", "layout": "fileurl-pair", "result": "rv05", "live": true, "copyRaw": true, "emptyOnIncomplete": true, "presetToggle": true}
+  },
+  "path::quote": {
+   "toolset": "path",
+   "fields": [
+    {"id": "paths", "type": "text", "multiline": true, "rows": 8, "label": "路径列表（每行一个）", "required": true, "default": "/a/b.txt\n/a/b c.txt\n/a/it's.txt", "placeholder": "/a/b.txt\n/a/b c.txt；逐行判断，空行忽略，非空行首尾空格保留"}
+   ],
+   "compose": "{paths}",
+   "composeMode": "raw",
+   "example": "/a/b.txt\n/a/b c.txt",
+   "submitLabel": "生成 shell 参数",
+   "copyLabel": "复制完整报告",
+   "hint": "逐行判断是否需要 shell 单引号；只按旧版安全字符白名单处理，非空行不 trim。仅生成文本，不执行命令。",
+   "empty": "输入每行一个路径，生成可复制的 shell 参数",
+   "result": {"view": "rv08", "allowPlainOutput": true},
+   "presets": [
+    {"label": "混合三行", "values": {"paths": "/a/b.txt\n/a/b c.txt\n/a/it's.txt"}},
+    {"label": "空格与中文", "values": {"paths": "/a/b c.txt\n/a/中文.txt\nC:\\a\\b.txt"}},
+    {"label": "shell 字符", "values": {"paths": "/a/$x#y?.txt\n/a;b&c|d.txt\n/a\"b.txt"}},
+    {"label": "空行与首尾空格", "values": {"paths": "\n  /a/lead space  \n\n/tab\tx\n"}}
+   ],
+   "workspace": {"model": "W-12", "relation": "R2", "layout": "path-quote-rows", "result": "rv08", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}
   }
  }
 }

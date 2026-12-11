@@ -5136,7 +5136,13 @@ function pathQuote(s){
   if(!lines.length)return '每行一个路径';
   const q=l=>/^[A-Za-z0-9_./@%+=:,~-]+$/.test(l)?l:"'"+l.replace(/'/g,"'\\''")+"'";
   const out=lines.map(q);
-  return '需加引号 '+out.filter((x,i)=>x!==lines[i]).length+' / '+lines.length+' 条\n'+out.join('\n');
+  const quoted=out.filter((x,i)=>x!==lines[i]).length;
+  const raw='需加引号 '+quoted+' / '+lines.length+' 条\n'+out.join('\n');
+  const x=new String(raw);
+  x.__xnPathQuote={total:lines.length,quoted,rows:lines.map((source,i)=>({
+    index:i+1,source,output:out[i],quoted:out[i]!==source
+  }))};
+  return x;
 }
 function pathLevelStat(s){
   const lines=String(s).split(/\r?\n/).map(x=>x.trim().replace(/\\/g,'/')).filter(Boolean);

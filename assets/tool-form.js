@@ -4726,6 +4726,24 @@
         '<details class="fileurl-raw"><summary>完整旧版报告</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
         '<p class="fileurl-note">仅做文本转换，不检查文件是否存在；不改成 <code>new URL</code>，不剥离 host，也不解析 query/hash。</p></div>';
     }
+    function renderPathQuote(raw, warning, meta) {
+      if (!meta || !meta.pathQuote) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.pathQuote, rows = m.rows || [];
+      var plain = m.total - m.quoted;
+      var aria = "路径 shell 引号，共 " + m.total + " 条，需加引号 " + m.quoted + " 条";
+      return '<div class="ws-pathquote" role="group" data-total="' + m.total + '" data-quoted="' + m.quoted + '" aria-label="' + escAttr(aria) + '">' +
+        '<dl class="pathquote-stats"><div><dt>总路径</dt><dd>' + m.total + '</dd></div><div><dt>需加引号</dt><dd>' + m.quoted + '</dd></div><div><dt>原样保留</dt><dd>' + plain + '</dd></div></dl>' +
+        '<ol class="pathquote-list">' + rows.map(function (r) {
+          var escapedQuote = r.source.indexOf("'") >= 0;
+          var badge = escapedQuote ? "含单引号转义" : (r.quoted ? "已加引号" : "原样");
+          return '<li class="pathquote-row' + (r.quoted ? ' is-quoted' : '') + '" data-row-index="' + (r.index - 1) + '" data-quoted="' + (r.quoted ? "1" : "0") + '">' +
+            '<b class="pathquote-no">' + r.index + '</b><div class="pathquote-body"><div class="pathquote-source"><span>原文</span><code>' + esc(r.source) + '</code></div>' +
+            '<div class="pathquote-output"><span>shell</span><code>' + esc(r.output) + '</code></div></div>' +
+            '<div class="pathquote-side"><em>' + badge + '</em><button type="button" data-pathquote-copy="' + (r.index - 1) + '" aria-label="复制第 ' + r.index + ' 行 shell 结果">复制</button></div></li>';
+        }).join("") + '</ol>' +
+        '<details class="pathquote-raw"><summary>完整旧版报告</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
+        '<p class="pathquote-note">仅按旧版白名单 <code>[A-Za-z0-9_./@%+=:,~-]</code> 判断；非空行不做 trim。单引号写作 <code>\'\\\'\'</code>，双引号不转义。仅生成文本，不执行命令、不检查文件是否存在。</p></div>';
+    }
     function renderDupGroups(raw, warning, meta) {
       if (!meta || !meta.dupbase) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.dupbase, rows = m.rows || [];
@@ -6093,6 +6111,8 @@
       if (view) card.dataset.resultView = view;
       if (ws.layout === "fileurl-pair") {
         card.innerHTML = renderFileUrl(raw, warning, meta);
+      } else if (ws.layout === "path-quote-rows") {
+        card.innerHTML = renderPathQuote(raw, warning, meta);
       } else if (view === "rv06" || view === "RV-06") {
         card.innerHTML = ws.layout === "rgb-triple" ? renderRgbTriple(raw) : renderBars(raw);
       } else if (view === "rv01" || view === "RV-01") {
@@ -6446,7 +6466,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v), v.__xnField); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
@@ -6631,6 +6651,15 @@
     });
     card.addEventListener("click", function (event) {
       var target = event.target;
+      var pathquoteButton = target && target.closest ? target.closest("[data-pathquote-copy]") : null;
+      if (pathquoteButton && card.contains(pathquoteButton)) {
+        var pathquoteText = pathquoteButton.closest(".pathquote-row")?.querySelector(".pathquote-output code")?.textContent || "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pathquoteText).then(function () { if (msg) msg.textContent = "已复制"; })
+            .catch(function () { if (msg) msg.textContent = "复制失败"; });
+        } else if (msg) msg.textContent = "复制不可用";
+        return;
+      }
       var fileurlButton = target && target.closest ? target.closest("[data-fileurl-copy]") : null;
       if (fileurlButton && card.contains(fileurlButton)) {
         var fileurlCode = fileurlButton.closest(".fileurl-primary-card")?.querySelector(".fileurl-primary");
