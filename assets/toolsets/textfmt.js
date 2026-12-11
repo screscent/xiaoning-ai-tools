@@ -1224,7 +1224,7 @@ function cipherMix(s){
 }
 function stripMarks(s){
   const input=String(s==null?'':s);
-  if(!input.trim()){const e=new String('粘贴含 HTML / Markdown 标记的文本');e.__xnError='1';return e}
+  if(!input.trim()){const e=new String('粘贴含 HTML / Markdown 标记的文本');e.__xnError='1';e.__xnField='a';return e}
   let t=input.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<style[\s\S]*?<\/style>/gi,'');
   t=t.replace(/<[^>]+>/g,' ');
   t=t.replace(/!\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1');
