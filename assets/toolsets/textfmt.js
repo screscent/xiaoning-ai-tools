@@ -1215,7 +1215,7 @@ function rot47(s){return [...s].map(c=>{const n=c.charCodeAt(0);return n>=33&&n<
 function atbash(s){return s.replace(/[a-zA-Z]/g,c=>{const b=c<='Z'?65:97;return String.fromCharCode(b+25-(c.charCodeAt(0)-b))})}
 function cipherMix(s){
   const input=String(s==null?'':s);
-  if(!input.trim()){const e=new String('请输入非空文本；空格、换行与 Tab 本身不算有效内容');e.__xnError='1';return e}
+  if(!input.trim()){const e=new String('请输入非空文本；空格、换行与 Tab 本身不算有效内容');e.__xnError='1';e.__xnField='a';return e}
   const rot47Value=rot47(input),atbashValue=atbash(input),reversed=[...input].reverse().join('');
   const text='ROT47：'+rot47Value+'\nAtbash：'+atbashValue+'\n反转：'+reversed;
   const x=new String(text);
