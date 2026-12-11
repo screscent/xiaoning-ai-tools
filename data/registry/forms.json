@@ -38711,6 +38711,27 @@
     {"label": "长名与未变化", "values": {"names": "normal.TXT\n这个文件名没有非法字符.md"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "sanitize-rows", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "path::natsort": {
+   "toolset": "path",
+   "fields": [
+    {"id": "paths", "type": "text", "multiline": true, "rows": 8, "label": "路径或文件名（每行一个）", "required": true, "default": "a10.txt\na2.txt\na1.txt", "placeholder": "a10.txt\na2.txt\na1.txt；空行忽略，重复行保留"}
+   ],
+   "compose": "{paths}",
+   "composeMode": "raw",
+   "example": "a10.txt\na2.txt\na1.txt",
+   "submitLabel": "开始自然排序",
+   "copyLabel": "复制排序结果",
+   "hint": "使用中文 zh Collator，数字按数值比较，大小写不敏感但不合并；前导零或大小写等价项保持输入相对顺序。只排序，不去重。",
+   "empty": "输入多行路径后生成自然排序",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "数字与前导零", "values": {"paths": "a10.txt\na2.txt\na1.txt\na01.txt\na001.txt"}},
+    {"label": "大小写与中文", "values": {"paths": "B.txt\na.txt\nC.txt\nb.txt\n文件10.txt\n文件2.txt"}},
+    {"label": "多层路径", "values": {"paths": "a10/x.txt\na2/y.txt\na2/a.txt\na10/a.txt"}},
+    {"label": "重复与空行", "values": {"paths": "b.txt\na.txt\nb.txt\n a.txt \n\n"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "natsort-rows", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

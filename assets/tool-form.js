@@ -4575,6 +4575,17 @@
         }).join("") + '</ol>' +
         '<p class="sanitize-note">主名中的 <code>\\ / : * ? " &lt; &gt; |</code> 和控制符替换为 <code>_</code>，连续空白压缩，并去掉主名首尾点/空格；扩展名中的同类非法字符直接删除。Windows 保留名前加 <code>_</code>，纯点主名回退为 <code>untitled</code>。本工具<b>不截断超长名称</b>、不处理重名冲突，也不会修改磁盘文件。</p></div>';
     }
+    function renderNatsortRows(raw, warning, meta) {
+      if (!meta || !meta.natsort) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.natsort, rows = m.rows || [];
+      var aria = "自然排序结果，共 " + m.total + " 行，原文唯一 " + m.uniqueExact + "，重复行 " + m.duplicateRows;
+      return '<div class="ws-natsort" role="group" data-total="' + m.total + '" data-unique="' + m.uniqueExact + '" data-duplicates="' + m.duplicateRows + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="natsort-stats"><span><small>总行数</small><b>' + m.total + '</b></span><span><small>原文唯一</small><b>' + m.uniqueExact + '</b></span><span><small>重复行</small><b>' + m.duplicateRows + '</b></span></div>' +
+        '<ol class="natsort-list">' + rows.map(function (r) {
+          return '<li class="natsort-row' + (r.duplicate ? ' is-duplicate' : '') + '" data-position="' + r.position + '" data-source-index="' + r.sourceIndex + '"><b>' + r.position + '</b><code>' + esc(r.text) + '</code><span>原 #' + r.sourceIndex + (r.duplicate ? ' · 重复' : '') + '</span></li>';
+        }).join("") + '</ol>' +
+        '<p class="natsort-note">排序使用 <code>Intl.Collator("zh", {numeric:true, sensitivity:"base"})</code>：数字按数值比较，大小写不敏感但<b>不合并</b>；前导零或大小写等价项保持输入相对顺序。空行忽略，重复行全部保留；“原文唯一”按 trim 后完全相同的文本计数，不等同于排序等价类数量。原 # 指过滤空行后的非空行号。</p></div>';
+    }
     function renderJoinRows(raw, warning, meta) {
       if (!meta || !meta.join) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.join, rows = m.rows || [];
@@ -6197,6 +6208,7 @@
           : ws.layout === "relcalc-rows" ? renderRelcalcRows(raw, warning, meta)
           : ws.layout === "renum-preview" ? renderRenumPreview(raw, warning, meta)
           : ws.layout === "sanitize-rows" ? renderSanitizeRows(raw, warning, meta)
+          : ws.layout === "natsort-rows" ? renderNatsortRows(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -6270,7 +6282,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

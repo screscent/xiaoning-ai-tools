@@ -4918,10 +4918,18 @@ function fpzSanitize(s){
   return x;
 }
 function natsortPaths(s){
-  const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!rows.length)return '每行一个路径/文件名';
+  const rows=String(s==null?'':s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!rows.length){const e=new String('每行一个路径/文件名');e.__xnError='1';return e}
   const coll=new Intl.Collator('zh',{numeric:true,sensitivity:'base'});
-  return [...rows].sort(coll.compare).join('\n')+'\n\n共 '+rows.length+' 条（自然排序：a2 < a10）';
+  const ordered=rows.map((text,index)=>({sourceIndex:index+1,text})).sort((a,b)=>coll.compare(a.text,b.text));
+  const seen=new Set(rows), counts=new Map();
+  rows.forEach(t=>counts.set(t,(counts.get(t)||0)+1));
+  const view=ordered.map((r,index)=>({position:index+1,sourceIndex:r.sourceIndex,text:r.text,
+    duplicate:counts.get(r.text)>1}));
+  const raw=ordered.map(r=>r.text).join('\n')+'\n\n共 '+rows.length+' 条（自然排序：a2 < a10）';
+  const x=new String(raw);
+  x.__xnNatsort={total:rows.length,uniqueExact:seen.size,duplicateRows:rows.length-seen.size,rows:view};
+  return x;
 }
 function pathPrefixSwap(s){
   const i=String(s).indexOf('\n');
