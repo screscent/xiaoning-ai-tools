@@ -5804,7 +5804,15 @@ function uUrlCheck(s){
   x.__xnUrlCheck={verdict:issues.length?'suspicious':'valid',issues,protocol:u.protocol,hostname:u.hostname,port:u.port,pathname:u.pathname,length:t.length,href:u.href};
   return x;
 }
-function uFormDecode(s){const t=String(s).trim();try{return decodeURIComponent(t.replace(/\+/g,' '))}catch(e){return '解码失败：'+e.message}}
+function uFormDecode(s){
+  const t=String(s==null?'':s).trim();
+  const plusCount=(t.match(/\+/g)||[]).length,percentEscapeCount=(t.match(/%[0-9a-fA-F]{2}/g)||[]).length;
+  let decoded;
+  try{decoded=decodeURIComponent(t.replace(/\+/g,' '))}catch(e){const x=new String('解码失败：'+e.message+'；请检查非法 % 或残缺/非法 UTF-8 序列');x.__xnError='1';return x}
+  const x=new String(decoded);
+  x.__xnFormDecode={decoded,inputLength:t.length,outputLength:decoded.length,plusCount,percentEscapeCount};
+  return x;
+}
 
 const GEN={ parse:urlParts,qsparse:qsParse,qsbuild:qsBuild,join:urlJoin,clean:urlClean,bulk:uBulk,qsjson:uQsJson,norm:uNorm,hosts:uHostList,tomd:uToMd,segments:uSegments,find:uFind,compare:uCompare,base:uBase,resolve:uResolve,qssort:uQsSort,qsremove:uQsRemove,qsmerge:uQsMerge,slug:uSlug,urlext:uUrlExt,urllist:uUrlList,urlmask:uUrlMask,urlcheck:uUrlCheck,formdecode:uFormDecode };
 

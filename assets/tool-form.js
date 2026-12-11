@@ -4463,6 +4463,17 @@
         '<details class="base-original"><summary>查看原始输入</summary><code>' + esc(m.original) + '</code></details>' +
         '<p class="base-note">query 与 hash 不参与目录/文件名计算；端口保留在 Origin 中。末尾斜杠表示文件名（末段）为空。复制全部报告仍使用旧版五行文本。</p></div>';
     }
+    function renderFormDecoded(raw, warning, meta) {
+      if (!meta || !meta.formdecode) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.formdecode, empty = m.decoded === "";
+      var aria = "表单解码结果，输出长度 " + m.outputLength + "，加号转空格 " + m.plusCount + "，百分号序列 " + m.percentEscapeCount;
+      return '<div class="ws-formdecode" role="group" data-empty="' + (empty ? "1" : "0") + '" data-output-length="' + m.outputLength + '" aria-label="' + escAttr(aria) + '">' +
+        (empty ? '<p class="formdecode-empty" role="status"><strong>解码结果为空文本</strong><span>输入为空、纯空白或解码后为空；这是成功结果，可复制空内容。</span></p>' :
+          '<div class="formdecode-card"><small>DECODED FORM TEXT · 结果保留解码后的空格</small><pre class="formdecode-value"><code>' + esc(m.decoded) + '</code></pre></div>') +
+        '<div class="formdecode-stats"><span><small>trim 后输入码元</small><b>' + m.inputLength + '</b></span><span><small>输出 UTF-16 码元</small><b data-length="' + m.outputLength + '">' + m.outputLength + '</b></span>' +
+          '<span><small>字面 + → 空格</small><b data-plus="' + m.plusCount + '">' + m.plusCount + '</b></span><span><small>%XX 序列</small><b data-percent="' + m.percentEscapeCount + '">' + m.percentEscapeCount + '</b></span></div>' +
+        '<p class="formdecode-note">表单模式先去除原输入首尾空白，再把所有字面 <code>+</code> 替换为空格，最后执行 <code>decodeURIComponent</code>；因此 <code>%2B</code> 才会解出加号，解码后的首尾空格不会再次 trim。非法 <code>%</code> 或残缺 UTF-8 会报错，不自动修补，也不支持 GBK 等其它字符集。</p></div>';
+    }
     function renderCheckVerdict(raw, warning, meta) {
       if (!meta || !meta.urlcheck) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.urlcheck, issues = m.issues || [], valid = m.verdict === "valid";
@@ -5991,6 +6002,7 @@
           : ws.layout === "url-list" ? renderUrlList(raw, warning, meta)
           : ws.layout === "masked-url" ? renderMaskedUrl(raw, warning, meta)
           : ws.layout === "check-verdict" ? renderCheckVerdict(raw, warning, meta)
+          : ws.layout === "decoded-form" ? renderFormDecoded(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -6064,7 +6076,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
