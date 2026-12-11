@@ -5773,7 +5773,24 @@ function uUrlList(s){
   x.__xnUrlList={input:list.length,valid:out.length,invalid:list.length-out.length,unique:uniq.length,urls:uniq,emptyInput:false};
   return x;
 }
-function uUrlMask(s){const t=String(s).trim();try{const u=new URL(t);let n=0;for(const k of [...u.searchParams.keys()]){if(/^(token|access_token|refresh_token|key|apikey|api_key|secret|password|passwd|pwd|sign|signature|auth|session|sid|cookie)$/i.test(k)){u.searchParams.set(k,'***');n++}}return u.href+'\n已脱敏 '+n+' 个参数'}catch(e){return 'URL 无效：'+e.message}}
+function uUrlMask(s){
+  const t=String(s==null?'':s).trim();
+  if(!t){const e=new String('请输入包含协议的绝对 URL');e.__xnError='1';return e}
+  let u;
+  try{u=new URL(t)}catch(e){const x=new String('URL 无效：'+e.message+'；请使用包含协议的绝对 URL');x.__xnError='1';return x}
+  const sensitive=/^(token|access_token|refresh_token|key|apikey|api_key|secret|password|passwd|pwd|sign|signature|auth|session|sid|cookie)$/i;
+  const keyMap=new Map();let n=0;
+  for(const k of [...u.searchParams.keys()]){
+    if(!sensitive.test(k))continue;
+    n++;const row=keyMap.get(k)||{key:k,occurrences:0};row.occurrences++;keyMap.set(k,row);
+    u.searchParams.set(k,'***');
+  }
+  let remaining=0;u.searchParams.forEach(()=>{remaining++});
+  const raw=u.href+'\n已脱敏 '+n+' 个参数';
+  const x=new String(raw);
+  x.__xnUrlMask={href:u.href,count:n,keyCount:keyMap.size,keys:[...keyMap.values()],remaining,hash:u.hash};
+  return x;
+}
 function uUrlCheck(s){const t=String(s).trim();let u;try{u=new URL(t)}catch(e){return '不合法：'+e.message}const issues=[];if(!/^https?:$/.test(u.protocol))issues.push('协议不是 http/https');if(u.port&&(Number(u.port)<1||Number(u.port)>65535))issues.push('端口超出范围');if(t.length>2048)issues.push('长度超过 2048');if(u.hostname.includes('..'))issues.push('域名含连续点');return (issues.length?'可疑：\n- '+issues.join('\n- '):'合法 URL')+'\n协议 '+u.protocol+'\n主机 '+u.hostname+(u.port?'\n端口 '+u.port:'')+'\n路径 '+u.pathname+'\n长度 '+t.length}
 function uFormDecode(s){const t=String(s).trim();try{return decodeURIComponent(t.replace(/\+/g,' '))}catch(e){return '解码失败：'+e.message}}
 

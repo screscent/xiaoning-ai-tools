@@ -4463,6 +4463,22 @@
         '<details class="base-original"><summary>查看原始输入</summary><code>' + esc(m.original) + '</code></details>' +
         '<p class="base-note">query 与 hash 不参与目录/文件名计算；端口保留在 Origin 中。末尾斜杠表示文件名（末段）为空。复制全部报告仍使用旧版五行文本。</p></div>';
     }
+    function renderMaskedUrl(raw, warning, meta) {
+      if (!meta || !meta.urlmask) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.urlmask, keys = m.keys || [];
+      var aria = "URL 脱敏完成，原始命中参数项 " + m.count + "，涉及键名 " + m.keyCount + "，剩余参数值 " + m.remaining;
+      return '<div class="ws-urlmask" role="group" data-count="' + m.count + '" data-key-count="' + m.keyCount + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="urlmask-card"><small>MASKED URL · 仅替换内置完整键名的值</small><pre class="urlmask-url"><code>' + esc(m.href) + '</code></pre></div>' +
+        '<div class="urlmask-stats"><span><small>原始命中项</small><b data-count="' + m.count + '">' + m.count + '</b></span>' +
+          '<span><small>涉及键名</small><b data-key-count="' + m.keyCount + '">' + m.keyCount + '</b></span>' +
+          '<span><small>结果参数值</small><b data-remaining="' + m.remaining + '">' + m.remaining + '</b></span></div>' +
+        (keys.length ? '<ol class="urlmask-keys">' + keys.map(function (r) {
+          return '<li data-mask-key="' + escAttr(r.key) + '" data-occurrences="' + r.occurrences + '"><code>' + esc(r.key) + '</code><span>命中 ' + r.occurrences + ' 次</span></li>';
+        }).join("") + '</ol>' : '<p class="urlmask-zero" role="status"><strong>未命中内置敏感键名</strong><span>结果只经过 URL 序列化，参数值未替换。完整键名匹配且忽略大小写；<code>token_type</code>、<code>utm_token</code>、<code>session_id</code>、<code>monkey</code> 不命中。</span></p>') +
+        (keys.some(function (r) { return r.occurrences > 1; }) ? '<p class="urlmask-fold" role="status">重复同名键在 <code>set</code> 后折叠为一个 <code>***</code>；上方“原始命中项”按替换前的出现次数计数，因此可能大于最终星号参数项。</p>' : '') +
+        (m.hash ? '<p class="urlmask-hash" role="status">hash 已保留且未做敏感内容扫描；请自行确认其中没有秘密。</p>' : '') +
+        '<p class="urlmask-note">仅处理查询参数，不处理 path、hash 或其它位置；不识别未收录键名与值内容，也不能保证分享后绝对安全。复制结果包含脱敏 URL 与旧版“已脱敏 N 个参数”摘要。</p></div>';
+    }
     function renderUrlList(raw, warning, meta) {
       if (!meta || !meta.urllist) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.urllist, urls = m.urls || [], shown = urls.slice(0, 100);
@@ -5960,6 +5976,7 @@
           : ws.layout === "slug-text" ? renderSlugText(raw, warning, meta)
           : ws.layout === "extension-card" ? renderExtensionCard(raw, warning, meta)
           : ws.layout === "url-list" ? renderUrlList(raw, warning, meta)
+          : ws.layout === "masked-url" ? renderMaskedUrl(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -6033,7 +6050,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

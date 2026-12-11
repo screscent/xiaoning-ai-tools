@@ -38330,6 +38330,27 @@
     {"label": "全部无效", "values": {"a": "foo\nrelative/path"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "url-list", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "url::urlmask": {
+   "toolset": "url",
+   "fields": [
+    {"id": "a", "type": "text", "multiline": true, "rows": 6, "label": "待脱敏 URL", "default": "https://a.com/?token=FAKE_A&token=FAKE_B&q=hello#h", "placeholder": "https://example.com/?token=FAKE&keep=1；请只使用虚构或可公开的测试值"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "https://a.com/?token=FAKE&q=hello",
+   "submitLabel": "脱敏参数值",
+   "copyLabel": "复制脱敏结果",
+   "hint": "仅对内置敏感键名做完整匹配（忽略大小写），将同名参数值设为 ***；不扫描 path/hash，也不按值内容识别。原始命中项按出现次数计数，重复键 set 后会折叠。",
+   "empty": "输入 URL 后按内置参数名脱敏查询值",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "重复敏感键", "values": {"a": "https://a.com/?token=FAKE_A&token=FAKE_B&q=hello#h"}},
+    {"label": "多键与大小写", "values": {"a": "https://a.com/?TOKEN=FAKE_T&Api_Key=FAKE_K&session=FAKE_S&q=hello"}},
+    {"label": "未命中", "values": {"a": "https://a.com/?token_type=FAKE_T&session_id=FAKE_S&monkey=1"}},
+    {"label": "无效 URL", "values": {"a": "foo"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "masked-url", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
