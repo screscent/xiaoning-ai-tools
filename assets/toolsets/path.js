@@ -4991,14 +4991,22 @@ function dirExtract(s){
   return x;
 }
 function extSwap(s){
-  const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(rows.length<2)return '首行写新扩展名（如 .md，留空为去掉），其后每行文件名';
-  let ext=rows[0];
+  const text=String(s==null?'':s), firstNL=text.indexOf('\n');
+  if(firstNL<0){const e=new String('首行写新扩展名（如 .md，留空为去掉），其后每行文件名');e.__xnError='1';return e}
+  let ext=text.slice(0,firstNL).trim();
+  const lines=text.slice(firstNL+1).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length){const e=new String('首行写新扩展名（如 .md，留空为去掉），其后每行文件名');e.__xnError='1';return e}
   if(ext&&ext[0]!=='.')ext='.'+ext;
-  return rows.slice(1,201).map(line=>{
-    const m=line.match(/^(.*?)(\.[^./\\]+)?$/);
-    return line+' → '+(m[1]||line)+ext;
-  }).join('\n')+'\n\n共 '+(rows.length-1)+' 条（只替换最后一段扩展名，仅预览）';
+  const processed=lines.slice(0,200);
+  const rows=processed.map((source,index)=>{
+    const m=source.match(/^(.*?)(\.[^./\\]+)?$/);
+    const result=(m[1]||source)+ext;
+    return {index:index+1,source,result};
+  });
+  const raw=rows.map(r=>r.source+' → '+r.result).join('\n')+'\n\n共 '+lines.length+' 条（只替换最后一段扩展名，仅预览）';
+  const x=new String(raw);
+  x.__xnExtSwap={ext,total:lines.length,processed:rows.length,omitted:lines.length-rows.length,rows};
+  return x;
 }
 function pathDepth(s){
   const p=String(s).trim();

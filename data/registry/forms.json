@@ -38797,6 +38797,28 @@
     {"label": "重复与首次顺序", "values": {"paths": "/z/a.txt\n/a/b.txt\n/z/c.txt\n/a/b.txt"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "dir-list", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "path::extswap": {
+   "toolset": "path",
+   "fields": [
+    {"id": "ext", "type": "text", "label": "新扩展名（留空 = 去掉普通扩展名）", "default": ".md", "placeholder": ".md 或 md；自动补点，保留大小写"},
+    {"id": "paths", "type": "text", "multiline": true, "rows": 8, "label": "文件名或路径（每行一个）", "required": true, "default": "a.txt\nb\narchive.tar.gz", "placeholder": "a.txt\narchive.tar.gz\n.env；只替换最后一段扩展名"}
+   ],
+   "compose": "{ext}\n{paths}",
+   "composeMode": "raw",
+   "example": ".md\na.txt\nb.txt",
+   "submitLabel": "生成替换预览",
+   "copyLabel": "复制预览",
+   "hint": "新扩展名可省略点并保留大小写；留空会删除普通扩展名。.env 因整行回退会变成 .env.md，name. 会变成 name..md；最多处理前 200 行。",
+   "empty": "填写新扩展名和文件列表后生成预览",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "改为 Markdown", "values": {"ext": ".md", "paths": "a.txt\nb\narchive.tar.gz"}},
+    {"label": "去掉扩展名", "values": {"ext": "", "paths": "a.txt\narchive.tar.gz\n.env\nnoext"}},
+    {"label": "多点与隐藏文件", "values": {"ext": ".x", "paths": "archive.tar.gz\n.env\nhidden.txt\n/a.b/file\n/a.b/dir/\nname."}},
+    {"label": "大写与补点", "values": {"ext": "MD", "paths": "a.txt\nb.TXT"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "extswap-rows", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
