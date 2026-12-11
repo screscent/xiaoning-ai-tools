@@ -4794,19 +4794,26 @@ function fpxExt(s){
   return x;
 }
 function fpxTree(s){
-  const paths=String(s).split(/\r?\n/).map(x=>x.trim().replace(/\\/g,'/')).filter(Boolean);
-  if(!paths.length)return '每行一个文件路径';
+  const paths=String(s==null?'':s).split(/\r?\n/).map(x=>x.trim().replace(/\\/g,'/')).filter(Boolean);
+  if(!paths.length){const e=new String('每行一个文件路径');e.__xnError='1';return e}
   const root={};
   paths.forEach(p=>{
     let node=root;
     p.split('/').filter(Boolean).forEach(seg=>{node[seg]=node[seg]||{};node=node[seg]});
   });
+  const rows=[];
   const walk=(node,ind)=>Object.keys(node).sort().map(k=>{
     const kids=Object.keys(node[k]);
+    rows.push({name:k,depth:ind,kind:kids.length?'dir':'leaf',children:kids.length});
     const line='  '.repeat(ind)+(kids.length?'▸ ':'· ')+k;
     return kids.length?line+'\n'+walk(node[k],ind+1):line;
   }).join('\n');
-  return '共 '+paths.length+' 个路径\n'+walk(root,0);
+  const text=walk(root,0);
+  const raw='共 '+paths.length+' 个路径\n'+text;
+  const x=new String(raw);
+  x.__xnTree={count:paths.length,nodes:rows.length,dirs:rows.filter(r=>r.kind==='dir').length,
+    leaves:rows.filter(r=>r.kind==='leaf').length,maxDepth:rows.reduce((m,r)=>Math.max(m,r.depth),-1),rows};
+  return x;
 }
 function fpxExtStat(s){
   const items=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);

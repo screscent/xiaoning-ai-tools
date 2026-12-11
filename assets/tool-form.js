@@ -4496,6 +4496,20 @@
         }).join("") + '</ol></details>' +
         '<p class="ext-note">只检查路径末尾的 <code>.字母或数字</code> 扩展名并转小写比较；目录名中的点不参与，<code>archive.tar.md</code> 取 <code>.md</code>，<code>a.md.bak</code> 取 <code>.bak</code>。<code>a.md/</code>、<code>a.md?x</code>、<code>a.中</code> 和 <code>a.</code> 均不匹配。命中行保留原始文本，不做路径规范化。</p></div>';
     }
+    function renderTreeLines(raw, warning, meta) {
+      if (!meta || !meta.tree) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.tree, rows = m.rows || [];
+      var aria = "路径树，输入 " + m.count + " 行，唯一节点 " + m.nodes + "，目录 " + m.dirs + "，叶子 " + m.leaves;
+      var tree = rows.length ? '<ol class="tree-lines">' + rows.map(function (r) {
+        var dir = r.kind === "dir";
+        return '<li class="tree-line is-' + (dir ? "dir" : "leaf") + '" data-depth="' + r.depth + '" data-kind="' + r.kind + '" style="--tree-depth:' + r.depth + '">' +
+          '<span class="tree-marker" aria-hidden="true">' + (dir ? "▸" : "·") + '</span><code>' + esc(r.name) + '</code><small>' + (dir ? "目录 · " + r.children + " 项" : "叶子") + '</small></li>';
+      }).join("") + '</ol>' : '<p class="tree-empty" role="status"><strong>没有可显示的路径段</strong><span>输入行只有 `/` 或重复斜杠时会得到 0 个节点；路径行数仍计入统计，原始文本保留“共 N 个路径”和末尾换行。</span></p>';
+      return '<div class="ws-tree" role="group" data-count="' + m.count + '" data-nodes="' + m.nodes + '" data-dirs="' + m.dirs + '" data-leaves="' + m.leaves + '" data-max-depth="' + m.maxDepth + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="tree-stats"><span><small>路径行数</small><b>' + m.count + '</b></span><span><small>唯一节点</small><b>' + m.nodes + '</b></span><span><small>目录</small><b>' + m.dirs + '</b></span><span><small>叶子</small><b>' + m.leaves + '</b></span></div>' +
+        tree +
+        '<p class="tree-note">节点按名称的默认字典序排序（区分大小写），不是目录优先。目录仅因存在子节点而显示 <code>▸</code>，尾斜杠不会单独创建目录；重复路径计入“路径行数”，但不会重复生成节点。前导与重复 <code>/</code> 会被丢弃，<code>.</code> 和 <code>..</code> 作为普通名称保留。最大层级：' + (m.maxDepth >= 0 ? m.maxDepth + 1 : 0) + '。</p></div>';
+    }
     function renderJoinRows(raw, warning, meta) {
       if (!meta || !meta.join) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.join, rows = m.rows || [];
@@ -6112,6 +6126,7 @@
           : ws.layout === "join-rows" ? renderJoinRows(raw, warning, meta)
           : ws.layout === "glob-hits" ? renderGlobHits(raw, warning, meta)
           : ws.layout === "ext-hits" ? renderExtHits(raw, warning, meta)
+          : ws.layout === "tree-lines" ? renderTreeLines(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -6185,7 +6200,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
