@@ -4698,10 +4698,15 @@ function fpRename(s){
   return x;
 }
 function fpSlash(s){
-  const p=s.trim();if(!p)return '请输入路径';
+  const p=String(s==null?'':s).trim();
+  if(!p){const e=new String('请输入路径');e.__xnError='1';return e}
   const unix=p.replace(/\\/g,'/').replace(/\/{2,}/g,'/');
-  const win=unix.replace(/\//g,'\\');
-  return 'Unix: '+unix+'\nWindows: '+win;
+  const windows=unix.replace(/\//g,'\\');
+  const collapsedRuns=(p.match(/[\\/]{2,}/g)||[]).length;
+  const raw='Unix: '+unix+'\nWindows: '+windows;
+  const x=new String(raw);
+  x.__xnSlash={original:p,unix,windows,changed:unix!==p||windows!==p,collapsedRuns};
+  return x;
 }
 function fpSize(s){
   const t=String(s).trim().toLowerCase();

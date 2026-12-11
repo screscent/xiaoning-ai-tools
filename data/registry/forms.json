@@ -38475,6 +38475,27 @@
     {"label": "空列表", "values": {"prefix": "new_", "suffix": "_v2", "names": "\n  \n"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "rename-preview", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "path::slash": {
+   "toolset": "path",
+   "fields": [
+    {"id": "a", "type": "text", "label": "文件路径", "default": "C:\\Users\\me\\a//b\\", "placeholder": "C:\\Users\\me\\file.txt 或 a//b///c"}
+   ],
+   "compose": "{a}",
+   "composeMode": "raw",
+   "example": "C:\\Users\\me\\file.txt",
+   "submitLabel": "转换斜杠",
+   "copyLabel": "复制全部结果",
+   "hint": "先把反斜杠转为 /，再合并连续斜杠；尾斜杠和 .. 保留。UNC 前导双斜杠也会被压成单个，不是完整 UNC 保留模式。",
+   "empty": "输入路径后生成 Unix 与 Windows 两种斜杠写法",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "Windows 转 Unix", "values": {"a": "C:\\Users\\me\\file.txt"}},
+    {"label": "重复斜杠", "values": {"a": "a//b///c"}},
+    {"label": "UNC", "values": {"a": "\\\\server\\share\\file.txt"}},
+    {"label": "相对与尾斜杠", "values": {"a": "relative\\dir\\"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "slash-pair", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

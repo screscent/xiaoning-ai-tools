@@ -4463,6 +4463,20 @@
         '<details class="base-original"><summary>查看原始输入</summary><code>' + esc(m.original) + '</code></details>' +
         '<p class="base-note">query 与 hash 不参与目录/文件名计算；端口保留在 Origin 中。末尾斜杠表示文件名（末段）为空。复制全部报告仍使用旧版五行文本。</p></div>';
     }
+    function renderSlashPair(raw, warning, meta) {
+      if (!meta || !meta.slash) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.slash;
+      var aria = "斜杠转换，合并连续分隔符 " + m.collapsedRuns + " 段";
+      return '<div class="ws-slash" role="group" data-collapsed="' + m.collapsedRuns + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="slash-grid">' +
+          '<section class="slash-card" data-kind="unix"><div class="slash-head"><h3>Unix 风格</h3><button type="button" class="slash-copy" data-slash-copy="unix" aria-label="只复制 Unix 路径">复制 Unix</button></div><pre><code>' + esc(m.unix) + '</code></pre></section>' +
+          '<section class="slash-card" data-kind="windows"><div class="slash-head"><h3>Windows 风格</h3><button type="button" class="slash-copy" data-slash-copy="windows" aria-label="只复制 Windows 路径">复制 Windows</button></div><pre><code>' + esc(m.windows) + '</code></pre></section>' +
+        '</div>' +
+        '<div class="slash-facts"><span><small>连续分隔符段</small><b data-collapsed="' + m.collapsedRuns + '">' + m.collapsedRuns + '</b></span><span><small>转换状态</small><b>' + (m.changed ? "已规范化" : "形式未变化") + '</b></span></div>' +
+        (m.original.indexOf("\\\\") === 0 ? '<p class="slash-warn" role="status"><strong>UNC 前导双斜杠也会被合并</strong><span>旧逻辑不保留 <code>\\\\server\\share</code> 的双前导，结果会成为单前导路径；这里不是完整 UNC 规范化。</span></p>' : '') +
+        '<details class="slash-original"><summary>查看 trim 后的原始输入</summary><code>' + esc(m.original) + '</code></details>' +
+        '<p class="slash-note">先把所有反斜杠换成 <code>/</code>，再把连续多个 <code>/</code> 合并为一个；Windows 版基于合并后的结果反向替换。尾斜杠、盘符与 <code>..</code> 均保留，不做平台判断或路径存在性检查。复制全部仍为旧版 <code>Unix:</code> / <code>Windows:</code> 两行文本。</p></div>';
+    }
     function renderRenamePreview(raw, warning, meta) {
       if (!meta || !meta.rename) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.rename, items = m.items || [], dupes = m.duplicateNames || [];
@@ -6033,6 +6047,7 @@
           : ws.layout === "decoded-form" ? renderFormDecoded(raw, warning, meta)
           : ws.layout === "path-parts" ? renderTextPath(raw, warning, meta)
           : ws.layout === "rename-preview" ? renderRenamePreview(raw, warning, meta)
+          : ws.layout === "slash-pair" ? renderSlashPair(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -6106,7 +6121,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
@@ -6292,6 +6307,17 @@
     card.addEventListener("click", function (event) {
       var target = event.target;
       var cipherButton = target && target.closest ? target.closest("[data-cipher-copy]") : null;
+      var slashButton = target && target.closest ? target.closest("[data-slash-copy]") : null;
+      if (slashButton && card.contains(slashButton)) {
+        var slashKind = slashButton.dataset.slashCopy;
+        var slashCode = slashButton.closest(".slash-card")?.querySelector("pre code");
+        var slashText = slashCode ? slashCode.textContent : "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(slashText).then(function () { if (msg) msg.textContent = "已复制 " + (slashKind === "unix" ? "Unix" : "Windows"); })
+            .catch(function () { if (msg) msg.textContent = "复制失败"; });
+        } else if (msg) msg.textContent = "复制不可用";
+        return;
+      }
       var qsrmButton = target && target.closest ? target.closest("[data-qsrm-copy]") : null;
       if (qsrmButton && card.contains(qsrmButton)) {
         var qsrmCode = qsrmButton.closest(".qsrm-card")?.querySelector(".qsrm-url code");
