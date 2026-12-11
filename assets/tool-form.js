@@ -4510,6 +4510,23 @@
         tree +
         '<p class="tree-note">节点按名称的默认字典序排序（区分大小写），不是目录优先。目录仅因存在子节点而显示 <code>▸</code>，尾斜杠不会单独创建目录；重复路径计入“路径行数”，但不会重复生成节点。前导与重复 <code>/</code> 会被丢弃，<code>.</code> 和 <code>..</code> 作为普通名称保留。最大层级：' + (m.maxDepth >= 0 ? m.maxDepth + 1 : 0) + '。</p></div>';
     }
+    function renderExtStatBars(raw, warning, meta) {
+      if (!meta || !meta.extstat) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.extstat, rows = m.rows || [];
+      var all = rows.map(function (r) { return { ext: r.ext, count: r.count, none: false }; });
+      if (m.none > 0) all.push({ ext: "", count: m.none, none: true });
+      var max = Math.max.apply(null, all.map(function (r) { return r.count; }).concat([1]));
+      var aria = "扩展名统计，文件 " + m.total + "，扩展名种类 " + m.kinds + "，无扩展名 " + m.none;
+      return '<div class="ws-extstat" role="group" data-total="' + m.total + '" data-kinds="' + m.kinds + '" data-none="' + m.none + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="extstat-stats"><span><small>文件行数</small><b>' + m.total + '</b></span><span><small>扩展名种类</small><b>' + m.kinds + '</b></span><span><small>无扩展名</small><b>' + m.none + '</b></span></div>' +
+        '<ol class="extstat-list">' + all.map(function (r) {
+          var name = r.none ? "(无扩展名)" : "." + r.ext;
+          var width = Math.max(4, Math.round(r.count / max * 100));
+          return '<li class="extstat-row' + (r.none ? ' is-none' : '') + '" data-ext="' + escAttr(r.ext) + '" data-count="' + r.count + '">' +
+            '<code class="extstat-name">' + esc(name) + '</code><span class="extstat-track" aria-hidden="true"><i style="width:' + width + '%"></i></span><b class="extstat-count">×' + r.count + '</b></li>';
+        }).join("") + '</ol>' +
+        '<p class="extstat-note">“扩展名种类”只统计成功提取的末尾 ASCII 扩展名，不含无扩展名；无扩展名行始终在最后。数量按降序排列，同次数保持首次出现顺序。重复路径逐行计数，空行忽略。条形长度仅相对当前最大数量，不代表占总文件数的百分比。</p></div>';
+    }
     function renderJoinRows(raw, warning, meta) {
       if (!meta || !meta.join) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.join, rows = m.rows || [];
@@ -6127,6 +6144,7 @@
           : ws.layout === "glob-hits" ? renderGlobHits(raw, warning, meta)
           : ws.layout === "ext-hits" ? renderExtHits(raw, warning, meta)
           : ws.layout === "tree-lines" ? renderTreeLines(raw, warning, meta)
+          : ws.layout === "extstat-bars" ? renderExtStatBars(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -6200,7 +6218,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

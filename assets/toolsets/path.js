@@ -4816,17 +4816,21 @@ function fpxTree(s){
   return x;
 }
 function fpxExtStat(s){
-  const items=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!items.length)return '每行一个文件名或路径';
+  const items=String(s==null?'':s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!items.length){const e=new String('每行一个文件名或路径');e.__xnError='1';return e}
   const m=new Map();let none=0;
   items.forEach(x=>{
     const mm=x.match(/\.([A-Za-z0-9]+)$/);
     if(mm)m.set(mm[1].toLowerCase(),(m.get(mm[1].toLowerCase())||0)+1);
     else none++;
   });
-  const rows=[...m.entries()].sort((a,b)=>b[1]-a[1]).map(([k,v])=>'.'+k+'  ×'+v);
-  if(none)rows.push('(无扩展名)  ×'+none);
-  return '共 '+items.length+' 个文件 / '+m.size+' 种扩展名\n'+rows.join('\n');
+  const stats=[...m.entries()].sort((a,b)=>b[1]-a[1]).map(([ext,count])=>({ext,count}));
+  const lines=stats.map(r=>'.'+r.ext+'  ×'+r.count);
+  if(none)lines.push('(无扩展名)  ×'+none);
+  const raw='共 '+items.length+' 个文件 / '+m.size+' 种扩展名\n'+lines.join('\n');
+  const x=new String(raw);
+  x.__xnExtStat={total:items.length,kinds:m.size,none,rows:stats};
+  return x;
 }
 function fpxRel(s){
   const paths=String(s).split(/\r?\n/).map(x=>x.trim().replace(/\\/g,'/')).filter(Boolean);
