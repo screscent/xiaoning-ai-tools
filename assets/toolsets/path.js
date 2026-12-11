@@ -4900,20 +4900,22 @@ function fpzRenum(s){
   return x;
 }
 function fpzSanitize(s){
-  const names=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!names.length)return '每行一个文件名，清洗非法字符与保留名';
+  const names=String(s==null?'':s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!names.length){const e=new String('每行一个文件名，清洗非法字符与保留名');e.__xnError='1';return e}
   const resv=/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?$/i;
-  let changed=0;
-  const out=names.map(x=>{
-    const k=x.lastIndexOf('.');
-    const stem=k>0?x.slice(0,k):x,ext=k>0?x.slice(k):'';
+  const rows=names.map((source,index)=>{
+    const k=source.lastIndexOf('.');
+    const stem=k>0?source.slice(0,k):source,ext=k>0?source.slice(k):'';
     let y=stem.replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').replace(/\s+/g,' ').replace(/^[. ]+|[. ]+$/g,'')||'untitled';
     if(resv.test(y))y='_'+y;
-    const r=y+ext.replace(/[\\/:*?"<>|\u0000-\u001f]/g,'');
-    if(r!==x)changed++;
-    return x+' → '+r;
+    const result=y+ext.replace(/[\\/:*?"<>|\u0000-\u001f]/g,'');
+    return {index:index+1,source,result,changed:result!==source,stem,ext};
   });
-  return out.join('\n')+'\n\n修改 '+changed+' / '+names.length+' 个（仅预览，不修改文件）';
+  const changed=rows.filter(r=>r.changed).length;
+  const raw=rows.map(r=>r.source+' → '+r.result).join('\n')+'\n\n修改 '+changed+' / '+rows.length+' 个（仅预览，不修改文件）';
+  const x=new String(raw);
+  x.__xnSanitize={total:rows.length,changed,unchanged:rows.length-changed,rows};
+  return x;
 }
 function natsortPaths(s){
   const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
