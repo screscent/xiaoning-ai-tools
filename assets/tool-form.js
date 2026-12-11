@@ -6096,6 +6096,7 @@
     function setResult(text, warning, meta) {
       if (text && typeof text === "object" && text.__xnError) { setError(String(text)); return; }
       clearFieldError();
+      syncPresetSelection();
       var raw = String(text == null ? "" : text);
       var em = cfg.result && cfg.result.errorMatch;
       if (em && new RegExp(em).test(raw)) { setError(raw); return; }
