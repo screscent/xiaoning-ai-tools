@@ -38496,6 +38496,28 @@
     {"label": "相对与尾斜杠", "values": {"a": "relative\\dir\\"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "slash-pair", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "path::size": {
+   "toolset": "path",
+   "fields": [
+    {"id": "n", "type": "text", "label": "数值（不支持负数或科学计数法）", "default": "1.5", "placeholder": "例如 1536 或 1.5；多个小数点会报错"},
+    {"id": "unit", "type": "select", "label": "单位（1024 进制）", "default": "gb", "options": [{"value": "b", "label": "B · 字节"}, {"value": "kb", "label": "KB · 1024 B"}, {"value": "mb", "label": "MB · 1024 KB"}, {"value": "gb", "label": "GB · 1024 MB"}, {"value": "tb", "label": "TB · 1024 GB"}]}
+   ],
+   "compose": "{n} {unit}",
+   "composeMode": "raw",
+   "example": "1.5 gb",
+   "submitLabel": "换算大小",
+   "copyLabel": "复制换算报告",
+   "hint": "按 1024 进制换算；字节报告四舍五入，自动格式保留两位小数。最后一行统一折算为 KB，与输入单位无关。异常小数点或超出可计算范围会明确报错。",
+   "empty": "输入数值并选择单位后换算字节与可读大小",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "1536 B", "values": {"n": "1536", "unit": "b"}},
+    {"label": "2 KB", "values": {"n": "2", "unit": "kb"}},
+    {"label": "1.5 GB", "values": {"n": "1.5", "unit": "gb"}},
+    {"label": "非法多小数点", "values": {"n": "1.2.3", "unit": "b"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "size-conversion", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
