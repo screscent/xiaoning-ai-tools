@@ -5100,12 +5100,36 @@ function pathUrl(s){
   if(!t)return '输入本地路径或 file:// URL';
   if(/^file:\/\//i.test(t)){
     let p=t.replace(/^file:\/\//i,'');
-    try{p=decodeURIComponent(p)}catch(e){}
-    return '本地路径：'+p+'\nWindows 请去掉开头斜杠（/C:/x → C:/x）';
+    let decodeFailed=false;
+    try{p=decodeURIComponent(p)}catch(e){decodeFailed=true}
+    const raw='本地路径：'+p+'\nWindows 请去掉开头斜杠（/C:/x → C:/x）';
+    let authority='';
+    if(!p.startsWith('/')){
+      const first=p.split('/')[0]||'';
+      if(first&&!/^[A-Za-z]:$/.test(first))authority=first;
+    }
+    const x=new String(raw);
+    x.__xnPathUrl={mode:'decode',input:t,primary:p,slashAdded:false,
+      backslashes:(t.match(/\\/g)||[]).length,decodeFailed,authority,
+      windows:/^\/[A-Za-z]:(?:\/|$)/.test(p)};
+    return x;
   }
+  const backslashes=(t.match(/\\/g)||[]).length;
   const n=t.replace(/\\/g,'/');
-  const abs=n.startsWith('/')?n:'/'+n;
-  return 'file URL：file://'+encodeURI(abs).replace(/#/g,'%23').replace(/\?/g,'%3F');
+  const slashAdded=!n.startsWith('/');
+  const abs=slashAdded?'/'+n:n;
+  let encoded;
+  try{encoded=encodeURI(abs).replace(/#/g,'%23').replace(/\?/g,'%3F')}
+  catch(e){
+    const x=new String('编码失败：路径含孤立代理项，请移除异常字符后重试');
+    x.__xnError='1';x.__xnField='path';return x;
+  }
+  const primary='file://'+encoded;
+  const raw='file URL：'+primary;
+  const x=new String(raw);
+  x.__xnPathUrl={mode:'encode',input:t,primary,slashAdded,backslashes,
+    decodeFailed:false,authority:'',windows:false};
+  return x;
 }
 function pathQuote(s){
   const lines=String(s).split(/\r?\n/).filter(x=>x.trim());

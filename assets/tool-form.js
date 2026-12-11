@@ -58,6 +58,36 @@
       Object.keys(syncers).forEach(function (k) { syncers[k](); });
     }
 
+    function clearFieldError() {
+      Object.keys(inputs).forEach(function (k) {
+        var el = inputs[k];
+        if (!el || !el.getAttribute) return;
+        el.removeAttribute("aria-invalid");
+        el.removeAttribute("aria-describedby");
+        el.classList.remove("is-invalid");
+      });
+    }
+    function setFieldError(field) {
+      clearFieldError();
+      var el = field && inputs[field];
+      if (!el) return;
+      el.setAttribute("aria-invalid", "true");
+      el.setAttribute("aria-describedby", "formError");
+      el.classList.add("is-invalid");
+    }
+    function syncPresetSelection() {
+      if (!ws.presetToggle || !presets || !cfg.presets) return;
+      var buttons = presets.querySelectorAll(".preset-chip");
+      [].forEach.call(buttons, function (b, i) {
+        var p = cfg.presets[i] || {};
+        var matched = Object.keys(p.values || {}).every(function (k) {
+          return inputs[k] && String(inputs[k].value) === String(p.values[k]);
+        });
+        b.classList.toggle("active", matched);
+        b.setAttribute("aria-pressed", matched ? "true" : "false");
+      });
+    }
+
     function values() {
       var o = {};
       cfg.fields.forEach(function (f) {
@@ -116,6 +146,8 @@
       renderMeter(v);
       var raw = $("in");
       if (raw && cfg.composeMode !== "values" && !raw.dataset.userEdited) raw.value = v;
+      clearFieldError();
+      syncPresetSelection();
     }
     function liveComplete() {
       if (ws.liveSubmitIncomplete) return true;
@@ -133,7 +165,10 @@
     function scheduleLive() {
       if (!ws.live) return;
       clearTimeout(liveTimer);
-      liveTimer = setTimeout(function () { if (liveComplete()) submit(true); }, 240);
+      liveTimer = setTimeout(function () {
+        if (liveComplete()) submit(true);
+        else if (ws.emptyOnIncomplete) setEmpty();
+      }, 240);
     }
     function renderSliderHex(raw) {
       var text = String(raw);
@@ -4664,6 +4699,33 @@
         '<dl class="sizesum-facts"><div><dt>KB</dt><dd>' + m.kb + '</dd></div><div><dt>MB</dt><dd>' + m.mb + '</dd></div><div><dt>GB</dt><dd>' + m.gb + '</dd></div></dl>' +
         '<p class="sizesum-note">支持 B、KB、MB、GB、TB 与 字节/千字节/兆/吉；英文单位不区分大小写，无单位按字节。输入可用换行或英文逗号分隔。不支持负数、科学计数法、PB 与额外文字；非法或非有限数字会明确报错，不显示 NaN/Infinity。</p></div>';
     }
+    function renderFileUrl(raw, warning, meta) {
+      if (!meta || !meta.pathUrl) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.pathUrl;
+      var decode = m.mode === "decode";
+      var primary = String(m.primary == null ? "" : m.primary);
+      var direction = decode ? "file URL → 本地路径" : "本地路径 → file URL";
+      var copyLabel = decode ? "复制路径" : "复制 URL";
+      var facts = decode ? [
+        ["解码状态", m.decodeFailed ? "失败，保留原文" : "成功"],
+        ["Windows 盘符", m.windows ? "是，见下方提示" : "否"],
+        ["首段保留", m.authority ? m.authority : "无"]
+      ] : [
+        ["前导斜杠", m.slashAdded ? "已补 /" : "原有 /"],
+        ["反斜杠归一", m.backslashes + " 个"],
+        ["额外编码", "# → %23；? → %3F"]
+      ];
+      var aria = direction + "，主结果 " + primary;
+      return '<div class="ws-fileurl" role="group" data-mode="' + escAttr(m.mode) + '" data-primary="' + escAttr(primary) + '" data-slash-added="' + (m.slashAdded ? "1" : "0") + '" data-backslashes="' + m.backslashes + '" data-decode-failed="' + (m.decodeFailed ? "1" : "0") + '" data-authority="' + escAttr(m.authority || "") + '" data-windows="' + (m.windows ? "1" : "0") + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="fileurl-head"><span class="fileurl-direction">' + direction + '</span><span class="fileurl-mode">' + (decode ? "decodeURIComponent 整段解码" : "encodeURI + # ? 额外编码") + '</span></div>' +
+        '<section class="fileurl-primary-card"><h3>' + (decode ? "本地路径" : "file URL") + '<button type="button" data-fileurl-copy="primary" aria-label="' + escAttr(copyLabel + "（不含标签）") + '">' + copyLabel + '</button></h3><code class="fileurl-primary">' + esc(primary) + '</code></section>' +
+        '<dl class="fileurl-facts">' + facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join("") + '</dl>' +
+        (m.decodeFailed ? '<p class="fileurl-warn" role="status"><strong>解码未完成，已保留原文</strong><span>存在畸形百分号或不完整 UTF-8；旧实现会捕获错误并保留去掉 <code>file://</code> 后的整段文本。</span></p>' : '') +
+        (m.authority ? '<p class="fileurl-warn" role="status"><strong>首段 <code>' + esc(m.authority) + '</code> 未剥离</strong><span>旧规则不解析标准 URL host，因此它仍保留在路径中；本页不会自动删除。</span></p>' : '') +
+        (m.windows ? '<p class="fileurl-warn" role="status"><strong>Windows 提示</strong><span>如需 <code>C:/Users/...</code>，请手动去掉开头的 <code>/</code>；本页不会自动删除。</span></p>' : '') +
+        '<details class="fileurl-raw"><summary>完整旧版报告</summary><pre class="result-code"><code>' + esc(raw) + '</code></pre></details>' +
+        '<p class="fileurl-note">仅做文本转换，不检查文件是否存在；不改成 <code>new URL</code>，不剥离 host，也不解析 query/hash。</p></div>';
+    }
     function renderDupGroups(raw, warning, meta) {
       if (!meta || !meta.dupbase) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.dupbase, rows = m.rows || [];
@@ -5974,6 +6036,7 @@
       return html;
     }
     function setEmpty() {
+      clearFieldError();
       card.className = "result-card is-empty";
       card.dataset.raw = "";
       delete card.dataset.hasResult;
@@ -5988,16 +6051,18 @@
       card.innerHTML = '<p class="result-empty">计算中…</p>';
       if (state) state.textContent = "计算中";
     }
-    function setError(text) {
+    function setError(text, field) {
       card.className = "result-card is-error";
       card.dataset.raw = String(text == null ? "" : text);
       delete card.dataset.hasResult;
-      card.innerHTML = '<p class="result-error">' + esc(text) + "</p>";
+      card.innerHTML = '<p class="result-error" id="formError">' + esc(text) + "</p>";
+      setFieldError(field);
       if (state) state.textContent = "需要调整";
       var out = $("out"); if (out) out.textContent = String(text || "");
     }
     function setResult(text, warning, meta) {
       if (text && typeof text === "object" && text.__xnError) { setError(String(text)); return; }
+      clearFieldError();
       var raw = String(text == null ? "" : text);
       var em = cfg.result && cfg.result.errorMatch;
       if (em && new RegExp(em).test(raw)) { setError(raw); return; }
@@ -6026,7 +6091,9 @@
       card.className = "result-card is-success";
       var view = (cfg.result && cfg.result.view) || cfg.resultView || "";
       if (view) card.dataset.resultView = view;
-      if (view === "rv06" || view === "RV-06") {
+      if (ws.layout === "fileurl-pair") {
+        card.innerHTML = renderFileUrl(raw, warning, meta);
+      } else if (view === "rv06" || view === "RV-06") {
         card.innerHTML = ws.layout === "rgb-triple" ? renderRgbTriple(raw) : renderBars(raw);
       } else if (view === "rv01" || view === "RV-01") {
         card.innerHTML = ws.layout === "invert-split" ? renderInvert(raw) : renderRuler(raw);
@@ -6339,11 +6406,11 @@
       var key = cfg.key;
       var fn = gen[key];
       if (typeof fn !== "function") { setError("工具实现未加载：" + key); return; }
-      var bad = null;
+      var bad = null, badField = null;
       cfg.fields.forEach(function (f) {
         var el = inputs[f.id];
         if (!el) return;
-        if (f.required && f.type !== "hidden" && el.value.trim() === "" && !bad) { bad = f.label + "不能为空"; }
+        if (f.required && f.type !== "hidden" && el.value.trim() === "" && !bad) { bad = f.label + "不能为空"; badField = f.id; }
         if (f.type !== "number" && f.type !== "stepper") return;
         if (el.value !== "" && isNaN(Number(el.value))) bad = f.label + "需要填写数字";
         if (f.min != null && el.value !== "" && Number(el.value) < f.min) bad = f.label + "不能小于 " + f.min;
@@ -6361,7 +6428,7 @@
           if (dep && dep.value === f.requiredWhen.value && el.value === "") bad = f.label + "不能为空";
         }
       });
-      if (bad) { setError(bad); return; }
+      if (bad) { setError(bad, badField); return; }
       var runtimeGlobals = cfg.runtimeGlobals || {};
       Object.keys(runtimeGlobals).forEach(function (name) {
         var spec = runtimeGlobals[name];
@@ -6376,10 +6443,10 @@
       run.disabled = true;
       if (!silent) setLoading();
       Promise.resolve().then(function () { return fn(input); }).then(function (v) {
-        if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
+        if (v && typeof v === "object" && v.__xnError) { setError(String(v), v.__xnField); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
@@ -6564,6 +6631,16 @@
     });
     card.addEventListener("click", function (event) {
       var target = event.target;
+      var fileurlButton = target && target.closest ? target.closest("[data-fileurl-copy]") : null;
+      if (fileurlButton && card.contains(fileurlButton)) {
+        var fileurlCode = fileurlButton.closest(".fileurl-primary-card")?.querySelector(".fileurl-primary");
+        var fileurlText = fileurlCode ? fileurlCode.textContent : "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fileurlText).then(function () { if (msg) msg.textContent = "已复制"; })
+            .catch(function () { if (msg) msg.textContent = "复制失败"; });
+        } else if (msg) msg.textContent = "复制不可用";
+        return;
+      }
       var cipherButton = target && target.closest ? target.closest("[data-cipher-copy]") : null;
       var slashButton = target && target.closest ? target.closest("[data-slash-copy]") : null;
       if (slashButton && card.contains(slashButton)) {

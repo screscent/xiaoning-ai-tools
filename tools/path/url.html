@@ -9,19 +9,43 @@
 <nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/format/index.html">格式与编码</a> / <a href="../../tools/path/index.html">路径与文件</a> / 路径转 file URL</div>
-<h1>路径转 file URL</h1><p class="lead">本地路径 ↔ file:// URL 双向转换（自动百分号编码）</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">格式与编码 · 路径与文件</div>
+  <h1>路径转 file URL</h1>
+  <p class="lead">本地路径 ↔ file:// URL 双向转换（自动百分号编码）</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-workspace" data-form="path::url" data-layout="fileurl-pair" data-workspace="W-02" data-relation="R1">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入本地路径则编码为 file URL；输入 file:// 开头的文本则解码为路径。保留旧版非标准行为：不剥离 host，不自动去掉 Windows 盘符前的斜杠。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+  <div class="fileurl-controls">
+    <div id="toolFormFields" class="form-grid"></div>
+    <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+    <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+    <div class="actions form-actions">
+      <button id="formRun" class="primary" type="button">立即转换</button>
+      <button id="formReset" class="ghost" type="button">重置</button>
+      <button id="formCopy" class="ghost" type="button">复制完整报告</button>
+      <span id="formMsg" class="msg" aria-live="polite"></span>
+    </div>
+  </div>
+  <div id="resultCard" class="result-card is-empty" data-result-view="rv05" aria-live="polite"><p class="result-empty">输入本地路径或 file:// URL</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/path/parse.html">路径解析</a><a class="chip" href="../../tools/path/rename.html">批量重命名预览</a><a class="chip" href="../../tools/path/slash.html">斜杠互转</a><a class="chip" href="../../tools/path/size.html">文件大小换算</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：/Users/小凝/a b.txt。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "url"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "path", "type": "text", "label": "本地路径或 file:// URL", "required": true, "default": "/Users/小凝/报告 2026.txt", "placeholder": "例如 /Users/小凝/a b.txt 或 file:///Users/a%20b.txt"}], "compose": "{path}", "composeMode": "raw", "example": "/Users/小凝/a b.txt", "submitLabel": "立即转换", "copyLabel": "复制完整报告", "hint": "输入本地路径则编码为 file URL；输入 file:// 开头的文本则解码为路径。保留旧版非标准行为：不剥离 host，不自动去掉 Windows 盘符前的斜杠。", "empty": "输入本地路径或 file:// URL", "result": {"view": "rv05", "allowPlainOutput": true}, "presets": [{"label": "中文空格", "values": {"path": "/Users/小凝/报告 2026.txt"}}, {"label": "Windows #?", "values": {"path": "C:\\Projects\\a b#1?.txt"}}, {"label": "解码路径", "values": {"path": "file:///C:/Users/%E5%B0%8F%E5%87%9D/a%20b%23.txt"}}, {"label": "畸形编码", "values": {"path": "file:///a%ZZ/b.txt"}}], "workspace": {"model": "W-02", "relation": "R1", "layout": "fileurl-pair", "result": "rv05", "live": true, "copyRaw": true, "emptyOnIncomplete": true, "presetToggle": true}, "key": "url"};</script>
 <script src="../../assets/toolsets/path.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>

@@ -38903,6 +38903,27 @@
     {"label": "Windows 与尾斜杠", "values": {"paths": "C:\\a\\x.txt\nD:\\b\\x.txt\nC:/c/x.txt\n/a/\n/b/"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "dup-groups", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "path::url": {
+   "toolset": "path",
+   "fields": [
+    {"id": "path", "type": "text", "label": "本地路径或 file:// URL", "required": true, "default": "/Users/小凝/报告 2026.txt", "placeholder": "例如 /Users/小凝/a b.txt 或 file:///Users/a%20b.txt"}
+   ],
+   "compose": "{path}",
+   "composeMode": "raw",
+   "example": "/Users/小凝/a b.txt",
+   "submitLabel": "立即转换",
+   "copyLabel": "复制完整报告",
+   "hint": "输入本地路径则编码为 file URL；输入 file:// 开头的文本则解码为路径。保留旧版非标准行为：不剥离 host，不自动去掉 Windows 盘符前的斜杠。",
+   "empty": "输入本地路径或 file:// URL",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "中文空格", "values": {"path": "/Users/小凝/报告 2026.txt"}},
+    {"label": "Windows #?", "values": {"path": "C:\\Projects\\a b#1?.txt"}},
+    {"label": "解码路径", "values": {"path": "file:///C:/Users/%E5%B0%8F%E5%87%9D/a%20b%23.txt"}},
+    {"label": "畸形编码", "values": {"path": "file:///a%ZZ/b.txt"}}
+   ],
+   "workspace": {"model": "W-02", "relation": "R1", "layout": "fileurl-pair", "result": "rv05", "live": true, "copyRaw": true, "emptyOnIncomplete": true, "presetToggle": true}
   }
  }
 }
