@@ -37855,7 +37855,7 @@
     {"label": "标点与符号边界", "values": {"a": "中文，ABC。123（中文）「ABC」\n中文_ABC 中文-ABC 中文/ABC 中文😀ABC"}},
     {"label": "纯空白", "values": {"a": "   "}}
    ],
-   "workspace": {"model": "W-01", "relation": "R2", "layout": "space-normalize", "result": "rv05", "live": false, "copyRaw": true}
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "space-normalize", "result": "rv05", "live": false, "copyRaw": true, "initialRun": true, "presetToggle": true}
   },
   "textfmt::en2cn": {
    "toolset": "textfmt",
