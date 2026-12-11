@@ -38860,7 +38860,7 @@
     {"label": "多点与隐藏文件", "values": {"paths": "/a.b/archive.tar.gz\n.env\nnoext\nname."}},
     {"label": "Windows 与尾斜杠", "values": {"paths": "C:\\a\\b.txt\nC:/a/c.txt\n/a/b/\n/a\n/"}}
    ],
-   "workspace": {"model": "W-01", "relation": "R2", "layout": "csv-path-rows", "result": "rv05", "live": false, "copyRaw": true}
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "csv-path-rows", "result": "rv05", "live": false, "copyRaw": true, "initialRun": true, "presetToggle": true}
   },
   "path::sizesum": {
    "toolset": "path",
