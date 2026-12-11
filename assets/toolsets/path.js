@@ -4932,16 +4932,23 @@ function natsortPaths(s){
   return x;
 }
 function pathPrefixSwap(s){
-  const i=String(s).indexOf('\n');
-  if(i<0)return '首行写「旧前缀 => 新前缀」，其后为路径列表';
-  const cfg=s.slice(0,i).trim(),body=s.slice(i+1);
+  const text=String(s==null?'':s), i=text.indexOf('\n');
+  if(i<0){const e=new String('首行写「旧前缀 => 新前缀」，其后为路径列表');e.__xnError='1';return e}
+  const cfg=text.slice(0,i).trim(),body=text.slice(i+1);
   const m=cfg.match(/^(.+?)\s*=>\s*(.*)$/);
-  if(!m)return '首行格式：旧前缀 => 新前缀';
-  const rows=body.split(/\r?\n/).filter(x=>x.trim()!=='');
-  if(!rows.length)return '其后每行一个路径';
-  let hit=0;
-  const out=rows.map(r=>{if(r.startsWith(m[1])){hit++;return m[2]+r.slice(m[1].length)}return r});
-  return out.join('\n')+'\n\n替换 '+hit+' / '+rows.length+' 条';
+  if(!m){const e=new String('首行格式：旧前缀 => 新前缀');e.__xnError='1';return e}
+  const old=m[1],next=m[2];
+  const paths=body.split(/\r?\n/).filter(x=>x.trim()!=='');
+  if(!paths.length){const e=new String('其后每行一个路径');e.__xnError='1';return e}
+  const rows=paths.map((source,index)=>{
+    const hit=source.startsWith(old);
+    return {index:index+1,source,hit,result:hit?next+source.slice(old.length):source};
+  });
+  const hit=rows.filter(r=>r.hit).length;
+  const raw=rows.map(r=>r.result).join('\n')+'\n\n替换 '+hit+' / '+rows.length+' 条';
+  const x=new String(raw);
+  x.__xnPrefix={oldPrefix:old,newPrefix:next,total:rows.length,hit,miss:rows.length-hit,rows};
+  return x;
 }
 function pathCheck(s){
   const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);

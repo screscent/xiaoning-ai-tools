@@ -4586,6 +4586,18 @@
         }).join("") + '</ol>' +
         '<p class="natsort-note">排序使用 <code>Intl.Collator("zh", {numeric:true, sensitivity:"base"})</code>：数字按数值比较，大小写不敏感但<b>不合并</b>；前导零或大小写等价项保持输入相对顺序。空行忽略，重复行全部保留；“原文唯一”按 trim 后完全相同的文本计数，不等同于排序等价类数量。原 # 指过滤空行后的非空行号。</p></div>';
     }
+    function renderPrefixRows(raw, warning, meta) {
+      if (!meta || !meta.prefix) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.prefix, rows = m.rows || [];
+      var aria = "路径前缀替换，旧前缀 " + m.oldPrefix + "，新前缀 " + m.newPrefix + "，共 " + m.total + " 行，命中 " + m.hit + "，未命中 " + m.miss;
+      return '<div class="ws-prefix" role="group" data-total="' + m.total + '" data-hit="' + m.hit + '" data-miss="' + m.miss + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="prefix-map"><span><small>旧前缀</small><code>' + esc(m.oldPrefix) + '</code></span><b aria-hidden="true">→</b><span><small>新前缀</small><code>' + esc(m.newPrefix || "(空)") + '</code></span></div>' +
+        '<div class="prefix-stats"><span><small>路径行数</small><b>' + m.total + '</b></span><span><small>已替换</small><b>' + m.hit + '</b></span><span><small>未命中</small><b>' + m.miss + '</b></span></div>' +
+        '<ol class="prefix-list">' + rows.map(function (r) {
+          return '<li class="prefix-row ' + (r.hit ? 'is-hit' : 'is-miss') + '" data-row-index="' + (r.index - 1) + '" data-hit="' + (r.hit ? "1" : "0") + '" data-result="' + escAttr(r.result) + '"><b>' + r.index + '</b><div><code class="prefix-source">' + esc(r.source) + '</code><span aria-hidden="true">→</span><code class="prefix-result">' + esc(r.result) + '</code></div><em>' + (r.hit ? "已替换" : "未命中") + '</em></li>';
+        }).join("") + '</ol>' +
+        '<p class="prefix-note">只有以旧前缀<b>开头</b>的行才会替换，文中出现不匹配；匹配区分大小写，反斜杠不归一。非空路径行不会自动 trim，行首或行尾空格会参与匹配并保留；新前缀可以为空。多个 <code>=&gt;</code> 按第一个分隔，剩余箭头属于新前缀。本工具不移动文件。</p></div>';
+    }
     function renderJoinRows(raw, warning, meta) {
       if (!meta || !meta.join) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.join, rows = m.rows || [];
@@ -6209,6 +6221,7 @@
           : ws.layout === "renum-preview" ? renderRenumPreview(raw, warning, meta)
           : ws.layout === "sanitize-rows" ? renderSanitizeRows(raw, warning, meta)
           : ws.layout === "natsort-rows" ? renderNatsortRows(raw, warning, meta)
+          : ws.layout === "prefix-rows" ? renderPrefixRows(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -6282,7 +6295,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
