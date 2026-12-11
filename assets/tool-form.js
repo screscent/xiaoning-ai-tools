@@ -4463,6 +4463,19 @@
         '<details class="base-original"><summary>查看原始输入</summary><code>' + esc(m.original) + '</code></details>' +
         '<p class="base-note">query 与 hash 不参与目录/文件名计算；端口保留在 Origin 中。末尾斜杠表示文件名（末段）为空。复制全部报告仍使用旧版五行文本。</p></div>';
     }
+    function renderCheckVerdict(raw, warning, meta) {
+      if (!meta || !meta.urlcheck) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.urlcheck, issues = m.issues || [], valid = m.verdict === "valid";
+      var aria = (valid ? "合法 URL" : "可疑 URL") + "，问题 " + issues.length + " 项，协议 " + m.protocol + "，长度 " + m.length;
+      return '<div class="ws-urlcheck" role="group" data-verdict="' + escAttr(m.verdict) + '" data-issues="' + issues.length + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="urlcheck-verdict ' + (valid ? 'is-valid' : 'is-suspicious') + '"><strong>' + (valid ? '合法 URL' : '可疑 URL') + '</strong>' +
+          '<span>' + (valid ? '可被标准 URL 解析，且未命中现有启发式规则；不代表安全、可信或可访问。' : '命中 ' + issues.length + ' 项基础规则；以下是旧版检查给出的原因。') + '</span></div>' +
+        (issues.length ? '<ol class="urlcheck-issues">' + issues.map(function (x, i) { return '<li data-issue-index="' + i + '">' + esc(x) + '</li>'; }).join("") + '</ol>' : '') +
+        '<dl class="urlcheck-facts"><div><dt>协议</dt><dd>' + esc(m.protocol) + '</dd></div><div><dt>主机</dt><dd>' + esc(m.hostname || "(空)") + '</dd></div>' +
+          '<div><dt>端口</dt><dd>' + esc(m.port || "(未显式保留)") + '</dd></div><div><dt>原始长度（trim 后）</dt><dd data-length="' + m.length + '">' + m.length + '</dd></div></dl>' +
+        '<section class="urlcheck-path"><small>PATHNAME · 不含 query / hash</small><code>' + esc(m.pathname || "/") + '</code></section>' +
+        '<p class="urlcheck-note">长度按 trim 后的原始输入计算，不是规范化 href。越界端口通常在 URL 解析阶段直接判为“不合法”，不会再进入“端口超出范围”issue。本页不做 DNS、证书、可达性、恶意链接或端口安全扫描，也不会访问该地址。</p></div>';
+    }
     function renderMaskedUrl(raw, warning, meta) {
       if (!meta || !meta.urlmask) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.urlmask, keys = m.keys || [];
@@ -5977,6 +5990,7 @@
           : ws.layout === "extension-card" ? renderExtensionCard(raw, warning, meta)
           : ws.layout === "url-list" ? renderUrlList(raw, warning, meta)
           : ws.layout === "masked-url" ? renderMaskedUrl(raw, warning, meta)
+          : ws.layout === "check-verdict" ? renderCheckVerdict(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -6050,7 +6064,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
