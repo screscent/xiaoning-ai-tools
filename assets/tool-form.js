@@ -4463,6 +4463,21 @@
         '<details class="base-original"><summary>查看原始输入</summary><code>' + esc(m.original) + '</code></details>' +
         '<p class="base-note">query 与 hash 不参与目录/文件名计算；端口保留在 Origin 中。末尾斜杠表示文件名（末段）为空。复制全部报告仍使用旧版五行文本。</p></div>';
     }
+    function renderJoinRows(raw, warning, meta) {
+      if (!meta || !meta.join) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.join, rows = m.rows || [];
+      var labels = { joined: "已拼接", missing: "缺逗号", "absolute-rel": "首斜杠直通" };
+      var aria = "路径拼接共 " + m.count + " 行，成功 " + m.ok + "，首斜杠直通 " + m.absolute + "，缺逗号 " + m.missing;
+      return '<div class="ws-joinrows" role="group" data-count="' + m.count + '" data-ok="' + m.ok + '" data-missing="' + m.missing + '" data-absolute="' + m.absolute + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="joinrows-stats"><span><small>总行数</small><b>' + m.count + '</b></span><span><small>已拼接</small><b data-ok="' + m.ok + '">' + m.ok + '</b></span>' +
+          '<span><small>首斜杠直通</small><b data-absolute="' + m.absolute + '">' + m.absolute + '</b></span><span><small>缺逗号</small><b data-missing="' + m.missing + '">' + m.missing + '</b></span></div>' +
+        '<ol class="joinrows-list">' + rows.map(function (r) {
+          return '<li class="is-' + escAttr(r.status) + '" data-row-index="' + (r.index - 1) + '" data-status="' + escAttr(r.status) + '" data-result="' + escAttr(r.result) + '">' +
+            '<b class="joinrows-no">' + r.index + '</b><div class="joinrows-body"><code class="joinrows-source">' + esc(r.source) + '</code>' +
+            '<div class="joinrows-result"><span aria-hidden="true">→</span><code>' + esc(r.result) + '</code></div></div><span class="joinrows-badge">' + labels[r.status] + '</span></li>';
+        }).join("") + '</ol>' +
+        '<p class="joinrows-note">每行按<strong>第一个英文或中文逗号</strong>分割；空行忽略。相对段中的 <code>.</code> 跳过，<code>..</code> 弹出已有目录段，越界后不保留 <code>..</code>；若相对段以 <code>/</code> 开头则直接采用该值。这是文本段处理，不是 <code>new URL</code>，旧版 Windows 盘符结果可能带 <code>/C:/</code> 前缀。</p></div>';
+    }
     function renderPathSize(raw, warning, meta) {
       if (!meta || !meta.size) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.size;
@@ -6061,6 +6076,7 @@
           : ws.layout === "rename-preview" ? renderRenamePreview(raw, warning, meta)
           : ws.layout === "slash-pair" ? renderSlashPair(raw, warning, meta)
           : ws.layout === "size-conversion" ? renderPathSize(raw, warning, meta)
+          : ws.layout === "join-rows" ? renderJoinRows(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -6134,7 +6150,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

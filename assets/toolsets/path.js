@@ -4724,14 +4724,14 @@ function fpSize(s){
   return x;
 }
 function fpJoin(s){
-  const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!lines.length)return '每行「基准路径, 相对路径」，如 /a/b/c.txt, ../d.txt';
-  return lines.map(line=>{
-    const i=line.search(/[,，]/);
-    if(i<0)return line+' → (缺少逗号)';
-    const base=line.slice(0,i).trim().replace(/\\/g,'/');
-    const rel=line.slice(i+1).trim().replace(/\\/g,'/');
-    if(rel.startsWith('/'))return line+' → '+rel;
+  const lines=String(s==null?'':s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length){const e=new String('每行「基准路径, 相对路径」，如 /a/b/c.txt, ../d.txt');e.__xnError='1';return e}
+  const rows=lines.map((source,index)=>{
+    const i=source.search(/[,，]/);
+    if(i<0)return {index:index+1,source,result:'(缺少逗号)',status:'missing',base:'',rel:''};
+    const base=source.slice(0,i).trim().replace(/\\/g,'/');
+    const rel=source.slice(i+1).trim().replace(/\\/g,'/');
+    if(rel.startsWith('/'))return {index:index+1,source,result:rel,status:'absolute-rel',base,rel};
     const abs=base.startsWith('/')||/^[A-Za-z]:\//.test(base);
     const segs=base.split('/').filter(Boolean);
     if(!base.endsWith('/'))segs.pop();
@@ -4740,8 +4740,14 @@ function fpJoin(s){
       if(part==='..'){if(segs.length)segs.pop();continue}
       segs.push(part);
     }
-    return line+' → '+(abs?'/':'')+segs.join('/');
-  }).join('\n');
+    return {index:index+1,source,result:(abs?'/':'')+segs.join('/'),status:'joined',base,rel};
+  });
+  const raw=rows.map(r=>r.source+' → '+r.result).join('\n');
+  const x=new String(raw);
+  x.__xnJoin={count:rows.length,ok:rows.filter(r=>r.status==='joined').length,
+    missing:rows.filter(r=>r.status==='missing').length,
+    absolute:rows.filter(r=>r.status==='absolute-rel').length,rows};
+  return x;
 }
 function fpxPattern(pat){
   const s=pat.replace(/\\/g,'/');
