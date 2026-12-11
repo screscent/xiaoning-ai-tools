@@ -1306,8 +1306,8 @@ function tfWidth(input){
     const lines=String(input==null?'':input).split(/\r?\n/);
     mode=(lines[0]||'').trim().toLowerCase();t=lines.slice(1).join('\n');
   }
-  if(mode!=='f2h'&&mode!=='h2f'){const e=new String('方向无效：请选择 f2h（全角→半角）或 h2f（半角→全角）');e.__xnError='1';return e}
-  if(t===''){const e=new String('方向后粘贴文本');e.__xnError='1';return e}
+  if(mode!=='f2h'&&mode!=='h2f'){const e=new String('方向无效：请选择 f2h（全角→半角）或 h2f（半角→全角）');e.__xnError='1';e.__xnField='direction';return e}
+  if(t===''){const e=new String('方向后粘贴文本');e.__xnError='1';e.__xnField='body';return e}
   let n=0;
   const out=t.replace(mode==='f2h'?/[\uFF01-\uFF5E\u3000]/g:/[\u0021-\u007E ]/g,c=>{
     n++;
