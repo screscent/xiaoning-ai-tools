@@ -38561,6 +38561,28 @@
     {"label": "无匹配", "values": {"pattern": "*.css", "paths": "a.js\nb.txt"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "glob-hits", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "path::ext": {
+   "toolset": "path",
+   "fields": [
+    {"id": "exts", "type": "text", "label": "扩展名集合", "required": true, "default": ".md,.txt", "placeholder": ".md,.txt 或 md，json yml；逗号/中文逗号/空白分隔"},
+    {"id": "paths", "type": "text", "multiline": true, "rows": 8, "label": "候选路径（每行一个）", "required": true, "default": "README.md\nsrc/app.TXT\ndocs/guide.markdown\narchive.tar.md\na.md.bak", "placeholder": "a.md\nb.TXT\nsrc.dir/c.js；空行忽略，只检查末尾 ASCII 扩展名"}
+   ],
+   "compose": "{exts}\n{paths}",
+   "composeMode": "raw",
+   "example": ".md,.txt\na.md\nb.txt",
+   "submitLabel": "筛选路径",
+   "copyLabel": "复制命中结果",
+   "hint": "扩展名可用英文逗号、中文逗号或空白分隔；自动转小写并去掉前导点。只识别路径末尾的 .字母或数字，不做包含匹配，也不识别 .md/、.md?x、.中 或末尾点。",
+   "empty": "输入扩展名集合和路径列表后筛选命中项",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "文档与大小写", "values": {"exts": ".md,.txt", "paths": "README.md\nsrc/app.TXT\ndocs/guide.markdown\na.css"}},
+    {"label": "多点与末尾边界", "values": {"exts": "md", "paths": "archive.tar.md\na.md.bak\na.md/\na.md?x\na.中\na.\n.md"}},
+    {"label": "目录点与空行", "values": {"exts": ".js", "paths": "src/a.js\nsrc.dir/b.js\nsrc.dir/c.ts\n\n"}},
+    {"label": "无匹配", "values": {"exts": ".css", "paths": "a.js\nb.txt"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "ext-hits", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

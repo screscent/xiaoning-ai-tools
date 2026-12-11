@@ -4477,6 +4477,25 @@
         }).join("") + '</ol></details>' +
         '<p class="glob-note">旧匹配器：<code>*</code> 不跨 <code>/</code>，<code>**</code> 可跨任意字符，<code>?</code> 匹配一个非斜杠字符；其它正则字符按字面处理，<code>[ab]</code> 不是字符类。模式首尾锚定，<code>src/**/*.js</code> 不会匹配缺少中间目录的 <code>src/a.js</code>。只筛选文本，不扫描磁盘。</p></div>';
     }
+    function renderExtHits(raw, warning, meta) {
+      if (!meta || !meta.ext) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var m = meta.ext, rows = m.rows || [], hits = rows.filter(function (r) { return r.hit; });
+      var aria = "扩展名筛选，总路径 " + m.total + "，命中 " + m.hits + "，未命中 " + m.misses;
+      var requested = m.exts.length ? '<ol class="ext-chips" aria-label="请求的扩展名集合">' + m.exts.map(function (e, i) {
+        return '<li data-ext-index="' + i + '">.' + esc(e) + '</li>';
+      }).join("") + '</ol>' : '<strong class="ext-empty-set">未解析出扩展名（空集合）</strong>';
+      return '<div class="ws-ext" role="group" data-total="' + m.total + '" data-hits="' + m.hits + '" data-misses="' + m.misses + '" data-empty-set="' + (m.emptySet ? "1" : "0") + '" aria-label="' + escAttr(aria) + '">' +
+        '<div class="ext-request"><span>请求集合</span>' + requested + '</div>' +
+        '<div class="ext-stats"><span><small>候选路径</small><b>' + m.total + '</b></span><span><small>命中</small><b data-hits="' + m.hits + '">' + m.hits + '</b></span><span><small>未命中</small><b data-misses="' + m.misses + '">' + m.misses + '</b></span></div>' +
+        (m.emptySet ? '<p class="ext-warning" role="status"><strong>扩展名集合为空</strong><span>首行只含点、逗号或空白时会出现此状态。旧算法不会猜测默认扩展名，因此保留“命中 0 / N（）”的原始结果；请填写至少一个扩展名，例如 md,txt。</span></p>' : '') +
+        (hits.length ? '<ol class="ext-hits">' + hits.map(function (r) {
+          return '<li data-path-index="' + (r.index - 1) + '" data-ext="' + escAttr(r.ext) + '"><b>' + r.index + '</b><code>' + esc(r.source) + '</code><span>.' + esc(r.ext) + '</span></li>';
+        }).join("") + '</ol>' : '<p class="ext-empty" role="status"><strong>(无匹配)</strong><span>没有路径的末尾扩展名属于请求集合；未命中数为 ' + m.misses + '。原始结果与复制内容都保留“(无匹配)”占位。</span></p>') +
+        '<details class="ext-all"><summary>查看全部候选与末尾扩展名</summary><ol>' + rows.map(function (r) {
+          return '<li class="' + (r.hit ? 'is-hit' : 'is-miss') + '" data-path-index="' + (r.index - 1) + '" data-ext="' + escAttr(r.ext) + '"><span>' + (r.hit ? '命中' : '未命中') + '</span><code>' + esc(r.source) + '</code><b>' + (r.ext ? '.' + esc(r.ext) : '无合法末尾扩展名') + '</b></li>';
+        }).join("") + '</ol></details>' +
+        '<p class="ext-note">只检查路径末尾的 <code>.字母或数字</code> 扩展名并转小写比较；目录名中的点不参与，<code>archive.tar.md</code> 取 <code>.md</code>，<code>a.md.bak</code> 取 <code>.bak</code>。<code>a.md/</code>、<code>a.md?x</code>、<code>a.中</code> 和 <code>a.</code> 均不匹配。命中行保留原始文本，不做路径规范化。</p></div>';
+    }
     function renderJoinRows(raw, warning, meta) {
       if (!meta || !meta.join) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.join, rows = m.rows || [];
@@ -6092,6 +6111,7 @@
           : ws.layout === "size-conversion" ? renderPathSize(raw, warning, meta)
           : ws.layout === "join-rows" ? renderJoinRows(raw, warning, meta)
           : ws.layout === "glob-hits" ? renderGlobHits(raw, warning, meta)
+          : ws.layout === "ext-hits" ? renderExtHits(raw, warning, meta)
           : renderCompare(raw);
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
@@ -6165,7 +6185,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v)); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt } : null);
       }).catch(function (e) {
         setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

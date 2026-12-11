@@ -4779,14 +4779,19 @@ function fpxGlob(s){
   return x;
 }
 function fpxExt(s){
-  const lines=String(s).split(/\r?\n/).filter(x=>x.trim()!=='');
-  if(lines.length<2)return '首行写扩展名（逗号分隔，如 .md,.txt），其后每行一个路径';
+  const lines=String(s==null?'':s).split(/\r?\n/).filter(x=>x.trim()!=='');
+  if(lines.length<2){const e=new String('首行写扩展名（逗号分隔，如 .md,.txt），其后每行一个路径');e.__xnError='1';return e}
   const exts=lines[0].split(/[,，\s]+/).map(x=>x.trim().toLowerCase().replace(/^\./,'')).filter(Boolean);
-  const hits=lines.slice(1).filter(x=>{
-    const m=x.trim().match(/\.([A-Za-z0-9]+)$/);
-    return m&&exts.includes(m[1].toLowerCase());
+  const rows=lines.slice(1).map((source,index)=>{
+    const m=source.trim().match(/\.([A-Za-z0-9]+)$/);
+    const ext=m?m[1].toLowerCase():'';
+    return {index:index+1,source,ext,hit:!!m&&exts.includes(ext)};
   });
-  return '命中 '+hits.length+' / '+(lines.length-1)+'（'+exts.map(e=>'.'+e).join(' ')+'）\n'+(hits.length?hits.join('\n'):'(无匹配)');
+  const hits=rows.filter(r=>r.hit).map(r=>r.source);
+  const raw='命中 '+hits.length+' / '+rows.length+'（'+exts.map(e=>'.'+e).join(' ')+'）\n'+(hits.length?hits.join('\n'):'(无匹配)');
+  const x=new String(raw);
+  x.__xnExt={exts,total:rows.length,hits:hits.length,misses:rows.length-hits.length,emptySet:exts.length===0,rows};
+  return x;
 }
 function fpxTree(s){
   const paths=String(s).split(/\r?\n/).map(x=>x.trim().replace(/\\/g,'/')).filter(Boolean);
