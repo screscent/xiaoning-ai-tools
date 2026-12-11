@@ -5075,8 +5075,8 @@ function sizeSum(s){
   return x;
 }
 function dupBase(s){
-  const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!rows.length)return '每行一个路径，检查同名文件';
+  const rows=String(s==null?'':s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!rows.length){const e=new String('每行一个路径，检查同名文件');e.__xnError='1';return e}
   const m=new Map();
   for(const p of rows){
     const norm=p.replace(/\\/g,'/');
@@ -5085,9 +5085,14 @@ function dupBase(s){
     m.get(base).push(p);
   }
   const dups=[...m.entries()].filter(([,v])=>v.length>1);
-  if(!dups.length)return '未发现同名文件 ✓（共 '+rows.length+' 条路径）';
-  return '同名文件 '+dups.length+' 组（共 '+rows.length+' 条路径）\n'+
-    dups.map(([k,v])=>'\n'+k+' ×'+v.length+'\n'+v.map(x=>'  '+x).join('\n')).join('\n');
+  const groups=dups.map(([name,paths],index)=>({index:index+1,name,count:paths.length,paths}));
+  const duplicatePaths=groups.reduce((n,g)=>n+g.count,0);
+  const raw=dups.length?('同名文件 '+dups.length+' 组（共 '+rows.length+' 条路径）\n'+
+    dups.map(([k,v])=>'\n'+k+' ×'+v.length+'\n'+v.map(x=>'  '+x).join('\n')).join('\n'))
+    :'未发现同名文件 ✓（共 '+rows.length+' 条路径）';
+  const x=new String(raw);
+  x.__xnDupBase={total:rows.length,groups:groups.length,duplicatePaths,rows:groups};
+  return x;
 }
 // ===== 路径补充（file URL / shell 引号 / 层级分布）=====
 function pathUrl(s){

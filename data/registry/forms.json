@@ -38882,6 +38882,27 @@
     {"label": "非法与超大", "values": {"sizes": "1.2.3 MB"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "sizesum-total", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "path::dupbase": {
+   "toolset": "path",
+   "fields": [
+    {"id": "paths", "type": "text", "multiline": true, "rows": 8, "label": "路径列表（每行一个）", "required": true, "default": "/a/x.txt\n/b/x.txt\n/a/y.txt", "placeholder": "/a/x.txt\n/b/x.txt；按最后斜杠后的完整名称分组，区分大小写"}
+   ],
+   "compose": "{paths}",
+   "composeMode": "raw",
+   "example": "/a/x.txt\n/b/x.txt",
+   "submitLabel": "检测同名",
+   "copyLabel": "复制报告",
+   "hint": "按最后斜杠后的完整名称分组，区分大小写；完全相同的路径重复出现也算。只显示重复组，不检查文件是否真实存在。",
+   "empty": "输入路径后检测同名文件",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "跨目录同名", "values": {"paths": "/a/x.txt\n/b/x.txt\n/a/y.txt"}},
+    {"label": "大小写不同", "values": {"paths": "/a/x.txt\n/b/X.TXT\n/c/x.TXT"}},
+    {"label": "三次重复", "values": {"paths": "/a/x.txt\n/b/x.txt\n/c/x.txt"}},
+    {"label": "Windows 与尾斜杠", "values": {"paths": "C:\\a\\x.txt\nD:\\b\\x.txt\nC:/c/x.txt\n/a/\n/b/"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "dup-groups", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }
