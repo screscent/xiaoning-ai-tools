@@ -38861,6 +38861,27 @@
     {"label": "Windows 与尾斜杠", "values": {"paths": "C:\\a\\b.txt\nC:/a/c.txt\n/a/b/\n/a\n/"}}
    ],
    "workspace": {"model": "W-01", "relation": "R2", "layout": "csv-path-rows", "result": "rv05", "live": false, "copyRaw": true}
+  },
+  "path::sizesum": {
+   "toolset": "path",
+   "fields": [
+    {"id": "sizes", "type": "text", "multiline": true, "rows": 8, "label": "大小列表（换行或英文逗号分隔）", "required": true, "default": "1.5 GB\n200 MB\n1024", "placeholder": "1.5 GB\n200 MB\n1024；无单位按字节，不支持负数和科学计数法"}
+   ],
+   "compose": "{sizes}",
+   "composeMode": "raw",
+   "example": "1 GB\n512 MB\n1024",
+   "submitLabel": "计算合计",
+   "copyLabel": "复制结果",
+   "hint": "使用 1024 进制，支持 B/KB/MB/GB/TB 与 字节/千字节/兆/吉；无单位为字节。非法、NaN 或 Infinity 会明确报错。",
+   "empty": "输入多个大小后计算总字节与换算",
+   "result": {"view": "rv05", "allowPlainOutput": true},
+   "presets": [
+    {"label": "混合单位", "values": {"sizes": "1.5 GB\n200 MB\n1024"}},
+    {"label": "逗号与中文", "values": {"sizes": "1 KB, 2 KB,3MB\n1 字节\n2 千字节"}},
+    {"label": "零与小数", "values": {"sizes": "0\n0 KB\n1.25 MB"}},
+    {"label": "非法与超大", "values": {"sizes": "1.2.3 MB"}}
+   ],
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "sizesum-total", "result": "rv05", "live": false, "copyRaw": true}
   }
  }
 }

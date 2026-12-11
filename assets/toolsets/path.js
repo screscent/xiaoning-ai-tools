@@ -5052,21 +5052,27 @@ function pathCsv(s){
   return x;
 }
 function sizeSum(s){
-  const rows=String(s).split(/\r?\n|,/).map(x=>x.trim()).filter(Boolean);
-  if(!rows.length)return '每行一个大小，如 1.5 GB / 200 MB / 1024';
+  const rows=String(s==null?'':s).split(/\r?\n|,/).map(x=>x.trim()).filter(Boolean);
+  if(!rows.length){const e=new String('每行一个大小，如 1.5 GB / 200 MB / 1024');e.__xnError='1';return e}
   const U={b:1,kb:1024,mb:1048576,gb:1073741824,tb:1099511627776};
   const CN={字节:'b',千字节:'kb',兆:'mb',吉:'gb'};
   const norm=u=>{const t=String(u||'b').toLowerCase();return U[t]?t:(CN[t]||null)};
   let total=0;
   for(const r of rows){
     const m=r.match(/^([\d.]+)\s*([A-Za-z\u4e00-\u9fa5]+)?$/);
-    if(!m)return '无法解析：'+r;
+    if(!m){const e=new String('无法解析：'+r);e.__xnError='1';return e}
     const unit=norm(m[2]);
-    if(!unit)return '不支持单位：'+(m[2]||'');
-    total+=(+m[1])*U[unit];
+    if(!unit){const e=new String('不支持单位：'+(m[2]||''));e.__xnError='1';return e}
+    const value=(+m[1])*U[unit];
+    if(!Number.isFinite(value)){const e=new String('大小不是有限数字：'+r);e.__xnError='1';return e}
+    total+=value;
+    if(!Number.isFinite(total)){const e=new String('合计超出可表示范围：'+r);e.__xnError='1';return e}
   }
-  return '条目 '+rows.length+'｜合计 '+total+' 字节\n= '+(total/1024).toFixed(2)+' KB\n= '+
-    (total/1048576).toFixed(2)+' MB\n= '+(total/1073741824).toFixed(3)+' GB';
+  const kb=(total/1024).toFixed(2),mb=(total/1048576).toFixed(2),gb=(total/1073741824).toFixed(3);
+  const raw='条目 '+rows.length+'｜合计 '+total+' 字节\n= '+kb+' KB\n= '+mb+' MB\n= '+gb+' GB';
+  const x=new String(raw);
+  x.__xnSizeSum={count:rows.length,total,kb,mb,gb};
+  return x;
 }
 function dupBase(s){
   const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
