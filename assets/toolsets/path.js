@@ -4795,7 +4795,7 @@ function fpxExt(s){
 }
 function fpxTree(s){
   const paths=String(s==null?'':s).split(/\r?\n/).map(x=>x.trim().replace(/\\/g,'/')).filter(Boolean);
-  if(!paths.length){const e=new String('每行一个文件路径');e.__xnError='1';return e}
+  if(!paths.length){const e=new String('每行一个文件路径');e.__xnError='1';e.__xnField='paths';return e}
   const root={};
   paths.forEach(p=>{
     let node=root;

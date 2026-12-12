@@ -38603,7 +38603,7 @@
     {"label": "尾斜杠与空段", "values": {"paths": "dir/\nfile.txt/\nonly/\na//c.js"}},
     {"label": "绝对与点段", "values": {"paths": "/a/b.js\n/a/c.js\n../up.js\n./here.js\n/"}}
    ],
-   "workspace": {"model": "W-01", "relation": "R2", "layout": "tree-lines", "result": "rv05", "live": false, "copyRaw": true}
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "tree-lines", "result": "rv05", "live": false, "copyRaw": true, "initialRun": true, "presetToggle": true}
   },
   "path::extstat": {
    "toolset": "path",
