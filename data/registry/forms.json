@@ -38689,7 +38689,7 @@
     {"label": "混合宽度", "values": {"template": "{i:02d}|{i:03d}|{i}", "names": "a.txt\nb.txt"}},
     {"label": "未知占位", "values": {"template": "{i:04d}|{missing}|{name}|{ext}", "names": "a.txt"}}
    ],
-   "workspace": {"model": "W-01", "relation": "R2", "layout": "renum-preview", "result": "rv05", "live": false, "copyRaw": true}
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "renum-preview", "result": "rv05", "live": false, "copyRaw": true, "initialRun": true, "presetToggle": true}
   },
   "path::sanitize": {
    "toolset": "path",
