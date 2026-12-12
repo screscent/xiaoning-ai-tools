@@ -2882,6 +2882,7 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 @media (max-width:760px){.tool-workspace[data-form="color::lighten"] #presets .preset-chip{min-height:44px}.tool-workspace[data-form="color::lighten"] .segment{height:auto;min-height:50px}.tool-workspace[data-form="color::lighten"] .segment-btn{min-height:44px}}
 @media (max-width:760px){.tool-workspace[data-form="color::darken"] #presets .preset-chip{min-height:44px}.tool-workspace[data-form="color::darken"] .segment{height:auto;min-height:50px}.tool-workspace[data-form="color::darken"] .segment-btn{min-height:44px}}
 @media (max-width:760px){.tool-workspace[data-form="color::rgba"] #presets .preset-chip{min-height:44px}.tool-workspace[data-form="color::rgba"] .segment{height:auto;min-height:50px}.tool-workspace[data-form="color::rgba"] .segment-btn{min-height:44px}}
+@media (max-width:760px){.tool-workspace[data-form="color::contrast"] #presets .preset-chip{min-height:44px}.tool-workspace[data-form="color::contrast"] .segment{height:auto;min-height:50px}.tool-workspace[data-form="color::contrast"] .segment-btn{min-height:44px}}
 .tool-workspace[data-layout="fileurl-pair"]{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:20px;align-items:start}
 .tool-workspace[data-layout="fileurl-pair"]>.panel-head{grid-column:1 / -1}
 .fileurl-controls{min-width:0}.fileurl-controls #toolFormFields{grid-template-columns:minmax(0,1fr)}
