@@ -6450,15 +6450,16 @@
         if (!el) return;
         if (f.required && f.type !== "hidden" && el.value.trim() === "" && !bad) { bad = f.label + "不能为空"; badField = f.id; }
         if (f.type !== "number" && f.type !== "stepper") return;
-        if (el.value !== "" && isNaN(Number(el.value))) bad = f.label + "需要填写数字";
-        if (f.min != null && el.value !== "" && Number(el.value) < f.min) bad = f.label + "不能小于 " + f.min;
-        if (f.max != null && el.value !== "" && Number(el.value) > f.max) bad = f.label + "不能大于 " + f.max;
+        if ((el.validity && el.validity.badInput) || (el.value !== "" && isNaN(Number(el.value)))) { bad = f.label + "需要填写数字"; badField = f.id; }
+        if (f.min != null && el.value !== "" && Number(el.value) < f.min) { bad = f.label + "不能小于 " + f.min; badField = f.id; }
+        if (f.max != null && el.value !== "" && Number(el.value) > f.max) { bad = f.label + "不能大于 " + f.max; badField = f.id; }
         if (bad) return;
         if (f.maxField) {
           var other = inputs[f.maxField];
           if (other && other.value !== "" && el.value !== "" && Number(el.value) > Number(other.value)) {
             var ol = cfg.fields.filter(function (x) { return x.id === f.maxField; })[0];
             bad = f.label + "不能大于 " + (ol ? ol.label : f.maxField);
+            badField = f.id;
           }
         }
         if (f.requiredWhen) {
