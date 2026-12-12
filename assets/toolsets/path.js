@@ -4664,7 +4664,7 @@ function csvxFillDown(s){
 // ===== 路径与文件（解析 / 重命名预览 / 斜杠 / 大小 / 拼接）=====
 function fpParse(s){
   const p=String(s==null?'':s).trim();
-  if(!p){const e=new String('请输入文件路径');e.__xnError='1';return e}
+  if(!p){const e=new String('请输入文件路径');e.__xnError='1';e.__xnField='a';return e}
   const n=p.replace(/\\/g,'/');
   const abs=n.startsWith('/')||/^[A-Za-z]:\//.test(n);
   const segs=n.split('/').filter(Boolean);
