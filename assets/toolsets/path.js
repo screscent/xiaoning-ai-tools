@@ -4901,7 +4901,7 @@ function fpzRenum(s){
 }
 function fpzSanitize(s){
   const names=String(s==null?'':s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!names.length){const e=new String('每行一个文件名，清洗非法字符与保留名');e.__xnError='1';return e}
+  if(!names.length){const e=new String('每行一个文件名，清洗非法字符与保留名');e.__xnError='1';e.__xnField='names';return e}
   const resv=/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?$/i;
   const rows=names.map((source,index)=>{
     const k=source.lastIndexOf('.');

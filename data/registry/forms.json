@@ -38710,7 +38710,7 @@
     {"label": "控制符与点开头", "values": {"names": "a\u0000b\u001fc.txt\n tab \t name .txt\n.env\na?.b:c"}},
     {"label": "长名与未变化", "values": {"names": "normal.TXT\n这个文件名没有非法字符.md"}}
    ],
-   "workspace": {"model": "W-01", "relation": "R2", "layout": "sanitize-rows", "result": "rv05", "live": false, "copyRaw": true}
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "sanitize-rows", "result": "rv05", "live": false, "copyRaw": true, "initialRun": true, "presetToggle": true}
   },
   "path::natsort": {
    "toolset": "path",
