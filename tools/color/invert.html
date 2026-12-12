@@ -31,7 +31,7 @@
     </div>
   </section>
   <section class="panel result-panel" data-result-view="rv01">
-    <div class="panel-head"><h2>亮度结果</h2><span class="panel-tag">阈值 0.179</span></div>
+    <div class="panel-head"><h2>反色结果</h2><span class="panel-tag">RGB 通道反转</span></div>
     <div id="resultCard" class="result-card is-empty" data-result-view="rv01" aria-live="polite"><p class="result-empty">输入颜色，点击「生成」查看反色</p></div>
   </section>
 </section>
@@ -45,7 +45,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "invert"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出档位", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "hex", "label": "HEX"}, {"value": "css", "label": "CSS"}]}, {"id": "color", "type": "text", "label": "HEX 色值", "default": "#165DFF", "placeholder": "#RRGGBB 或 #RGB"}], "compose": "{format}\n{color}", "example": "detail\n#165DFF", "submitLabel": "生成", "hint": "输入原色，下方给出反色主值、原色/反色双小样与 RGB；一次提交查看结论。", "empty": "输入颜色，点击「生成」查看反色", "presets": [{"label": "品牌蓝", "values": {"format": "detail", "color": "#165DFF"}}, {"label": "纯红", "values": {"format": "detail", "color": "#ff0000"}}, {"label": "中灰", "values": {"format": "detail", "color": "#808080"}}, {"label": "空内容", "values": {"format": "detail", "color": ""}}], "workspace": {"model": "W-01", "relation": "R1", "layout": "invert-split", "result": "rv01", "initialRun": true}, "result": {"view": "rv01"}, "key": "invert"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出档位", "default": "detail", "options": [{"value": "detail", "label": "详情"}, {"value": "hex", "label": "HEX"}, {"value": "css", "label": "CSS"}]}, {"id": "color", "type": "text", "label": "HEX 色值", "default": "#165DFF", "placeholder": "#RRGGBB 或 #RGB"}], "compose": "{format}\n{color}", "example": "detail\n#165DFF", "submitLabel": "生成", "hint": "输入原色，下方给出反色主值、原色/反色双小样与 RGB；一次提交查看结论。", "empty": "输入颜色，点击「生成」查看反色", "presets": [{"label": "品牌蓝", "values": {"format": "detail", "color": "#165DFF"}}, {"label": "纯红", "values": {"format": "detail", "color": "#ff0000"}}, {"label": "中灰", "values": {"format": "detail", "color": "#808080"}}, {"label": "空内容", "values": {"format": "detail", "color": ""}}], "workspace": {"model": "W-01", "relation": "R1", "layout": "invert-split", "result": "rv01", "initialRun": true, "presetToggle": true}, "result": {"view": "rv01", "title": "反色结果", "tag": "RGB 通道反转"}, "key": "invert"};</script>
 <script src="../../assets/toolsets/color.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

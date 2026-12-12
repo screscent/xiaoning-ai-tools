@@ -31451,10 +31451,13 @@
     "relation": "R1",
     "layout": "invert-split",
     "result": "rv01",
-    "initialRun": true
+    "initialRun": true,
+    "presetToggle": true
    },
    "result": {
-    "view": "rv01"
+    "view": "rv01",
+    "title": "反色结果",
+    "tag": "RGB 通道反转"
    }
   },
   "color::blend": {

@@ -248,7 +248,10 @@ def build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html, schema_
     empty = form.get("empty") or "填写参数后点击运行查看结果"
     example = form.get("example") or ""
     shape = form.get("shape") or ""
-    result_view = form.get("resultView") or ((form.get("result") or {}).get("view") or "")
+    result_cfg = form.get("result") or {}
+    result_view = form.get("resultView") or (result_cfg.get("view") or "")
+    result_title = result_cfg.get("title") or "亮度结果"
+    result_tag = result_cfg.get("tag") or "阈值 0.179"
     layout = form.get("layout") or "stack"
     shape_attr = f' data-shape="{esc(shape)}"' if shape else ""
     rv_attr = f' data-result-view="{esc(result_view)}"' if result_view else ""
@@ -303,7 +306,7 @@ def build_tool_form_body(crumb, tool, toolset, cat, rel, form, rel_html, schema_
     </div>
   </section>
   <section class="panel result-panel"{rv_attr}>
-    <div class="panel-head"><h2>亮度结果</h2><span class="panel-tag">阈值 0.179</span></div>
+    <div class="panel-head"><h2>{esc(result_title)}</h2><span class="panel-tag">{esc(result_tag)}</span></div>
     <div id="resultCard" class="result-card is-empty"{card_rv} aria-live="polite"><p class="result-empty">{esc(empty)}</p></div>
   </section>
 </section>""".strip("\n")
