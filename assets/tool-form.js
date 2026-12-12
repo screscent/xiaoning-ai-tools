@@ -6463,7 +6463,7 @@
         }
         if (f.requiredWhen) {
           var dep = inputs[f.requiredWhen.field];
-          if (dep && dep.value === f.requiredWhen.value && el.value === "") bad = f.label + "不能为空";
+          if (dep && dep.value === f.requiredWhen.value && el.value === "") { bad = f.label + "不能为空"; badField = f.id; }
         }
       });
       if (bad) { setError(bad, badField); return; }

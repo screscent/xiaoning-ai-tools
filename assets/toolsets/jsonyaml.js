@@ -7167,7 +7167,7 @@ function jsonPtrSet(s){
   const doc=r.val;
   if(ptr==='/'){
     if(op==='remove')return '失败：根文档不可删除；如需清空请把 JSON 改成 {}';
-    if(!val.trim())return '请输入要设置的值（可直接写文本，或 JSON 字面量）';
+    if(!val.trim()){const err=new String('请输入要设置的值（可直接写文本，或 JSON 字面量）');err.__xnError='1';err.__xnField='value';return err;}
     let nv=val;try{nv=JSON.parse(val)}catch(e){}
     return JSON.stringify(nv,null,2);
   }
@@ -7196,7 +7196,7 @@ function jsonPtrSet(s){
       cur.splice(+last,1);
       return JSON.stringify(doc,null,2);
     }
-    if(!val.trim())return '请输入要设置的值（可直接写文本，或 JSON 字面量）';
+    if(!val.trim()){const err=new String('请输入要设置的值（可直接写文本，或 JSON 字面量）');err.__xnError='1';err.__xnField='value';return err;}
     let nv=val;try{nv=JSON.parse(val)}catch(e){}
     if(last==='-'){cur.push(nv);return JSON.stringify(doc,null,2);}
     if(!/^\d+$/.test(last))return '格式：数组下标需为非负整数，或用 - 追加';
@@ -7210,7 +7210,7 @@ function jsonPtrSet(s){
     delete cur[last];
     return JSON.stringify(doc,null,2);
   }
-  if(!val.trim())return '请输入要设置的值（可直接写文本，或 JSON 字面量）';
+  if(!val.trim()){const err=new String('请输入要设置的值（可直接写文本，或 JSON 字面量）');err.__xnError='1';err.__xnField='value';return err;}
   let nv=val;try{nv=JSON.parse(val)}catch(e){}
   cur[last]=nv;
   return JSON.stringify(doc,null,2);
