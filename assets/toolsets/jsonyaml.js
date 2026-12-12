@@ -7157,7 +7157,7 @@ function jsonPtrSet(s){
   const cfg=str.slice(0,i).split(',').map(x=>x.trim());
   const op=(cfg[0]||'').toLowerCase(), ptr=(cfg[1]||'').trim(), val=cfg.slice(2).join(',');
   if(op!=='set'&&op!=='remove')return '格式：第 1 行写 set,/路径,值 或 remove,/路径';
-  if(!ptr)return '请输入路径（以 / 开头；/ 表示根文档）';
+  if(!ptr){const err=new String('请输入路径（以 / 开头；/ 表示根文档）');err.__xnError='1';err.__xnField='path';return err;}
   if(ptr.charAt(0)!=='/')return '格式：路径需以 / 开头（如 /user/age）';
   if(/~(?![01])/.test(ptr))return '格式：路径「'+ptr+'」含非法转义（仅支持 ~0 / ~1）';
   const body=str.slice(i+1);
