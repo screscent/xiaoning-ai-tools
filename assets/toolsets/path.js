@@ -4865,7 +4865,7 @@ function fpzRelcalc(s){
   if(i<0){const e=new String('首行写基准目录，其后每行一个目标路径');e.__xnError='1';return e}
   const base=fpzNorm(text.slice(0,i));
   const targets=text.slice(i+1).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!targets.length){const e=new String('没有目标路径');e.__xnError='1';return e}
+  if(!targets.length){const e=new String('没有目标路径');e.__xnError='1';e.__xnField='targets';return e}
   const a=base.split('/').filter(Boolean);
   const rows=targets.map((source,index)=>{
     const normalized=fpzNorm(source), b=normalized.split('/').filter(Boolean);

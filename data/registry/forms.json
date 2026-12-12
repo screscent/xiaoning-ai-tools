@@ -38667,7 +38667,7 @@
     {"label": "点段与越界", "values": {"base": "a/b", "targets": "../x.txt\n../../y.txt\n/a/b/../c/z.txt"}},
     {"label": "盘符与同路径", "values": {"base": "C:\\a\\b", "targets": "C:\\a\\c\\x.txt\nD:\\z.txt\n/a/b"}}
    ],
-   "workspace": {"model": "W-01", "relation": "R2", "layout": "relcalc-rows", "result": "rv05", "live": false, "copyRaw": true}
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "relcalc-rows", "result": "rv05", "live": false, "copyRaw": true, "initialRun": true, "presetToggle": true}
   },
   "path::renum": {
    "toolset": "path",
