@@ -4939,7 +4939,7 @@ function pathPrefixSwap(s){
   if(!m){const e=new String('首行格式：旧前缀 => 新前缀');e.__xnError='1';return e}
   const old=m[1],next=m[2];
   const paths=body.split(/\r?\n/).filter(x=>x.trim()!=='');
-  if(!paths.length){const e=new String('其后每行一个路径');e.__xnError='1';return e}
+  if(!paths.length){const e=new String('其后每行一个路径');e.__xnError='1';e.__xnField='paths';return e}
   const rows=paths.map((source,index)=>{
     const hit=source.startsWith(old);
     return {index:index+1,source,hit,result:hit?next+source.slice(old.length):source};

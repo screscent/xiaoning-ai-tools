@@ -38754,7 +38754,7 @@
     {"label": "空新前缀", "values": {"old": "/a/b", "next": "", "paths": "/a/b/1.txt\n/a/b/2.txt"}},
     {"label": "Windows 路径", "values": {"old": "C:\\a\\b", "next": "D:\\x", "paths": "C:\\a\\b\\1.txt\nC:/a/b/2.txt"}}
    ],
-   "workspace": {"model": "W-01", "relation": "R2", "layout": "prefix-rows", "result": "rv05", "live": false, "copyRaw": true}
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "prefix-rows", "result": "rv05", "live": false, "copyRaw": true, "initialRun": true, "presetToggle": true}
   },
   "path::check": {
    "toolset": "path",
