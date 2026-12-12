@@ -34,6 +34,7 @@
     var ws = cfg.workspace || {};
     var wsLiveWhen = ws.liveWhen ? new RegExp(ws.liveWhen) : null;
     var liveTimer = null;
+    var submitSeq = 0, latestSubmit = 0;
     var root = $("toolFormFields");
     var run = $("formRun"), reset = $("formReset"), copy = $("formCopy");
     var msg = $("formMsg"), card = $("resultCard"), state = $("resultState"), preview = $("composePreview");
@@ -6075,6 +6076,8 @@
       rawOut.removeAttribute("role");
     }
     function setEmpty() {
+      latestSubmit = ++submitSeq;
+      if (run) run.disabled = false;
       clearFieldError();
       clearRawOutError();
       card.className = "result-card is-empty";
@@ -6451,9 +6454,11 @@
     }
     function submit(silent) {
       clearTimeout(liveTimer);
+      var requestId = ++submitSeq;
+      latestSubmit = requestId;
       var key = cfg.key;
       var fn = gen[key];
-      if (typeof fn !== "function") { setError("工具实现未加载：" + key); return; }
+      if (typeof fn !== "function") { if (requestId === latestSubmit) run.disabled = false; setError("工具实现未加载：" + key); return; }
       var bad = null, badField = null;
       cfg.fields.forEach(function (f) {
         var el = inputs[f.id];
@@ -6477,29 +6482,39 @@
           if (dep && dep.value === f.requiredWhen.value && el.value === "") { bad = f.label + "不能为空"; badField = f.id; }
         }
       });
-      if (bad) { setError(bad, badField); return; }
-      var runtimeGlobals = cfg.runtimeGlobals || {};
-      Object.keys(runtimeGlobals).forEach(function (name) {
-        var spec = runtimeGlobals[name];
-        if (!spec || !spec.field || !inputs[spec.field]) return;
-        var val = Number(inputs[spec.field].value);
-        if (spec.divisor) val = val / Number(spec.divisor);
-        window[name] = val;
-      });
-      var input = cfg.composeMode === "values" ? values() : compose(cfg.compose, values(), cfg.composeMode === "raw");
-      var raw = $("in"); if (raw && cfg.composeMode !== "values") { raw.value = input; raw.dataset.userEdited = ""; }
-      if (msg) msg.textContent = "";
+      if (bad) { if (requestId === latestSubmit) run.disabled = false; setError(bad, badField); return; }
+      var input;
+      try {
+        var runtimeGlobals = cfg.runtimeGlobals || {};
+        Object.keys(runtimeGlobals).forEach(function (name) {
+          var spec = runtimeGlobals[name];
+          if (!spec || !spec.field || !inputs[spec.field]) return;
+          var val = Number(inputs[spec.field].value);
+          if (spec.divisor) val = val / Number(spec.divisor);
+          window[name] = val;
+        });
+        input = cfg.composeMode === "values" ? values() : compose(cfg.compose, values(), cfg.composeMode === "raw");
+        var raw = $("in"); if (raw && cfg.composeMode !== "values") { raw.value = input; raw.dataset.userEdited = ""; }
+        if (msg) msg.textContent = "";
+      } catch (e) {
+        if (requestId === latestSubmit) {
+          setError("运行失败：" + (e && e.message ? e.message : e));
+          run.disabled = false;
+        }
+        return;
+      }
       run.disabled = true;
       if (!silent) setLoading();
       Promise.resolve().then(function () { return fn(input); }).then(function (v) {
+        if (requestId !== latestSubmit) return;
         if (v && typeof v === "object" && v.__xnError) { setError(String(v), v.__xnField); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
         else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
       }).catch(function (e) {
-        setError("运行失败：" + (e && e.message ? e.message : e));
+        if (requestId === latestSubmit) setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
-        run.disabled = false;
+        if (requestId === latestSubmit) run.disabled = false;
       });
     }
 
