@@ -4725,7 +4725,7 @@ function fpSize(s){
 }
 function fpJoin(s){
   const lines=String(s==null?'':s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!lines.length){const e=new String('每行「基准路径, 相对路径」，如 /a/b/c.txt, ../d.txt');e.__xnError='1';return e}
+  if(!lines.length){const e=new String('每行「基准路径, 相对路径」，如 /a/b/c.txt, ../d.txt');e.__xnError='1';e.__xnField='a';return e}
   const rows=lines.map((source,index)=>{
     const i=source.search(/[,，]/);
     if(i<0)return {index:index+1,source,result:'(缺少逗号)',status:'missing',base:'',rel:''};

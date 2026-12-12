@@ -38538,7 +38538,7 @@
     {"label": "首斜杠与缺逗号", "values": {"a": "/a/b/c.txt,/root/x\nno-comma\n/a/b/c.txt,../../../../x"}},
     {"label": "空列表", "values": {"a": "\n  \n"}}
    ],
-   "workspace": {"model": "W-01", "relation": "R2", "layout": "join-rows", "result": "rv05", "live": false, "copyRaw": true}
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "join-rows", "result": "rv05", "live": false, "copyRaw": true, "initialRun": true, "presetToggle": true}
   },
   "path::glob": {
    "toolset": "path",
