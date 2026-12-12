@@ -6450,6 +6450,7 @@
       var out = $("out"); if (out) out.textContent = raw;
     }
     function submit(silent) {
+      clearTimeout(liveTimer);
       var key = cfg.key;
       var fn = gen[key];
       if (typeof fn !== "function") { setError("工具实现未加载：" + key); return; }
