@@ -4711,10 +4711,10 @@ function fpSlash(s){
 function fpSize(s){
   const t=String(s==null?'':s).trim().toLowerCase();
   const m=t.match(/^([\d.]+)\s*(b|kb|mb|gb|tb|k|m|g|t)?$/);
-  if(!m){const e=new String('格式：1536 或 1.5 GB；不支持负数、科学计数法或未知单位');e.__xnError='1';return e}
+  if(!m){const e=new String('格式：1536 或 1.5 GB；不支持负数、科学计数法或未知单位');e.__xnError='1';e.__xnField='n';return e}
   const units={b:1,kb:1024,k:1024,mb:1048576,m:1048576,gb:1073741824,g:1073741824,tb:1099511627776,t:1099511627776};
   const bytes=Number(m[1])*(units[m[2]||'b']||1);
-  if(!Number.isFinite(bytes)){const e=new String('数值不是有限数或超出可计算范围；请检查小数点或改用较小的数值/单位');e.__xnError='1';return e}
+  if(!Number.isFinite(bytes)){const e=new String('数值不是有限数或超出可计算范围；请检查小数点或改用较小的数值/单位');e.__xnError='1';e.__xnField='n';return e}
   const fmt=n=>n>=1099511627776?(n/1099511627776).toFixed(2)+' TB':n>=1073741824?(n/1073741824).toFixed(2)+' GB':n>=1048576?(n/1048576).toFixed(2)+' MB':n>=1024?(n/1024).toFixed(2)+' KB':n+' B';
   const formatted=fmt(bytes),kbText=(bytes/1024).toFixed(2)+' KB',rounded=Math.round(bytes);
   const raw='输入: '+m[1]+' '+(m[2]||'B').toUpperCase()+'\n字节: '+rounded+
