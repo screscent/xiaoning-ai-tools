@@ -4684,7 +4684,7 @@ function fpRename(s){
   const cfg=(lines.shift()||'').split('|');
   const pre=cfg[0]||'',suf=cfg[1]||'';
   const names=lines.map(x=>x.trim()).filter(Boolean);
-  if(!names.length){const e=new String('首行「前缀|后缀」，其后每行一个文件名');e.__xnError='1';return e}
+  if(!names.length){const e=new String('首行「前缀|后缀」，其后每行一个文件名');e.__xnError='1';e.__xnField='names';return e}
   const items=names.map((original,i)=>{
     const k=original.lastIndexOf('.');
     const stem=k>0?original.slice(0,k):original,ext=k>0?original.slice(k):'';
