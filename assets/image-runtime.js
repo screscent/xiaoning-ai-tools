@@ -25,6 +25,7 @@
       var msg = el("msg"), fname = el("fname"), results = el("results"), params = el("imgParams");
       if (!pick || !file || !run || !msg || !results) return;
       var paramInput = null;
+      var runSeq = 0, latestRun = 0;
       if (cfg.params && cfg.params.label) {
         var p = cfg.params;
         var wrap = document.createElement("label");
@@ -59,13 +60,16 @@
         var fn = (window.TOOLSET_GEN || {})[cfg.key];
         if (!fn) { msg.textContent = "工具实现未加载"; return; }
         if (!files.length) { msg.textContent = "请先选择图片"; return; }
+        var runId = ++runSeq;
+        latestRun = runId;
         msg.textContent = "处理中…";
         results.innerHTML = "";
         var param = paramInput ? paramInput.value : "";
         var chain = Promise.resolve();
         files.forEach(function (it) {
           chain = chain.then(function () {
-            return Promise.resolve(fn({ src: it.src, param: param })).then(function (v) {
+            return Promise.resolve().then(function () { return fn({ src: it.src, param: param }); }).then(function (v) {
+              if (runId !== latestRun) return;
               var card = document.createElement("div");
               card.className = "img-card";
               if (cfg.workspace && typeof v === "string") {
@@ -120,6 +124,7 @@
               }
               results.appendChild(card);
             }).catch(function (e) {
+              if (runId !== latestRun) return;
               var card = document.createElement("div");
               card.className = "img-card";
               card.innerHTML = "<p>" + esc(it.name) + "</p><pre>失败：" + esc(e.message) + "</pre>";
@@ -127,7 +132,7 @@
             });
           });
         });
-        chain.then(function () { msg.textContent = "完成"; });
+        chain.then(function () { if (runId === latestRun) msg.textContent = "完成"; });
       });
     }
   };
