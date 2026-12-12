@@ -4817,7 +4817,7 @@ function fpxTree(s){
 }
 function fpxExtStat(s){
   const items=String(s==null?'':s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!items.length){const e=new String('每行一个文件名或路径');e.__xnError='1';return e}
+  if(!items.length){const e=new String('每行一个文件名或路径');e.__xnError='1';e.__xnField='paths';return e}
   const m=new Map();let none=0;
   items.forEach(x=>{
     const mm=x.match(/\.([A-Za-z0-9]+)$/);
