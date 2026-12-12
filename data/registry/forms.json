@@ -38560,7 +38560,7 @@
     {"label": "? 与字面字符", "values": {"pattern": "a?.txt", "paths": "a1.txt\na12.txt\na.txt"}},
     {"label": "无匹配", "values": {"pattern": "*.css", "paths": "a.js\nb.txt"}}
    ],
-   "workspace": {"model": "W-01", "relation": "R2", "layout": "glob-hits", "result": "rv05", "live": false, "copyRaw": true}
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "glob-hits", "result": "rv05", "live": false, "copyRaw": true, "initialRun": true, "presetToggle": true}
   },
   "path::ext": {
    "toolset": "path",
