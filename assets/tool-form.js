@@ -6588,14 +6588,26 @@
         hidden.value = f.default != null ? f.default : (opts[0] || { value: "" }).value;
         inputs[f.id] = hidden;
         box.appendChild(hidden);
+        var segButtons = [];
         function syncSeg() {
-          [].slice.call(box.querySelectorAll(".segment-btn")).forEach(function (x) {
+          segButtons.forEach(function (x) {
             var on = x.dataset.value === hidden.value;
             x.classList.toggle("active", on);
             x.setAttribute("aria-checked", on ? "true" : "false");
+            x.tabIndex = on ? 0 : -1;
           });
         }
-        opts.forEach(function (o) {
+        function chooseSeg(index, moveFocus) {
+          if (!segButtons.length) return;
+          var next = (index + segButtons.length) % segButtons.length;
+          var b = segButtons[next];
+          hidden.value = b.dataset.value;
+          syncSeg();
+          updatePreview();
+          if (moveFocus) b.focus();
+          if (ws.live) scheduleLive();
+        }
+        opts.forEach(function (o, index) {
           var b = document.createElement("button");
           b.type = "button";
           b.className = "segment-btn" + (o.value === hidden.value ? " active" : "");
@@ -6603,12 +6615,21 @@
           b.dataset.value = o.value;
           b.setAttribute("role", "radio");
           b.setAttribute("aria-checked", o.value === hidden.value ? "true" : "false");
-          b.addEventListener("click", function () {
-            hidden.value = o.value;
-            syncSeg();
-            updatePreview();
-            if (ws.live) scheduleLive();
+          b.tabIndex = o.value === hidden.value ? 0 : -1;
+          b.addEventListener("click", function () { chooseSeg(index, false); });
+          b.addEventListener("keydown", function (e) {
+            var current = segButtons.indexOf(document.activeElement);
+            if (current < 0) current = index;
+            var next = null;
+            if (e.key === "ArrowRight" || e.key === "ArrowDown") next = current + 1;
+            else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = current - 1;
+            else if (e.key === "Home") next = 0;
+            else if (e.key === "End") next = segButtons.length - 1;
+            if (next == null) return;
+            e.preventDefault();
+            chooseSeg(next, true);
           });
+          segButtons.push(b);
           box.appendChild(b);
         });
         syncers[f.id] = syncSeg;
