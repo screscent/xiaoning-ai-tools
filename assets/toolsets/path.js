@@ -4834,7 +4834,7 @@ function fpxExtStat(s){
 }
 function fpxRel(s){
   const paths=String(s==null?'':s).split(/\r?\n/).map(x=>x.trim().replace(/\\/g,'/')).filter(Boolean);
-  if(paths.length<2){const e=new String('至少两行路径，自动去掉公共目录前缀');e.__xnError='1';return e}
+  if(paths.length<2){const e=new String('至少两行路径，自动去掉公共目录前缀');e.__xnError='1';e.__xnField='paths';return e}
   const dirs=paths.map(p=>{const i=p.lastIndexOf('/');return i>=0?p.slice(0,i):''});
   const segs=dirs[0].split('/').filter(Boolean);
   let n=0;

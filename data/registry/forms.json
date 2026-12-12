@@ -38645,7 +38645,7 @@
     {"label": "相对与混合", "values": {"paths": "a/b/x.txt\na/c/y.txt"}},
     {"label": "点段与重复斜杠", "values": {"paths": "/a//b/x.txt\n/a/b/y.txt\n/a/./c/z.md\n/a/../d/q.txt"}}
    ],
-   "workspace": {"model": "W-01", "relation": "R2", "layout": "rel-strip", "result": "rv05", "live": false, "copyRaw": true}
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "rel-strip", "result": "rv05", "live": false, "copyRaw": true, "initialRun": true, "presetToggle": true}
   },
   "path::relcalc": {
    "toolset": "path",
