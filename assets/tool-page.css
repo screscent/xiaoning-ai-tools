@@ -2873,6 +2873,7 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 @media (max-width:760px){.tool-workspace[data-form="path::dupbase"] #presets .preset-chip{min-height:44px}}
 .form-field input.is-invalid,.form-field textarea.is-invalid{border-color:var(--line-error);outline-color:var(--line-error)}
 .preset-chip.active[aria-pressed="true"]{border-color:var(--line-blue);background:var(--blue-050);color:var(--blue-700);font-weight:700}
+@media (max-width:760px){.tool-workspace[data-form="color::luminance"] #presets .preset-chip{min-height:44px}.tool-workspace[data-form="color::luminance"] .segment{height:auto;min-height:50px}.tool-workspace[data-form="color::luminance"] .segment-btn{min-height:44px}}
 .tool-workspace[data-layout="fileurl-pair"]{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:20px;align-items:start}
 .tool-workspace[data-layout="fileurl-pair"]>.panel-head{grid-column:1 / -1}
 .fileurl-controls{min-width:0}.fileurl-controls #toolFormFields{grid-template-columns:minmax(0,1fr)}
