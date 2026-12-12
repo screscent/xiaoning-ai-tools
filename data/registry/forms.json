@@ -38731,7 +38731,7 @@
     {"label": "多层路径", "values": {"paths": "a10/x.txt\na2/y.txt\na2/a.txt\na10/a.txt"}},
     {"label": "重复与空行", "values": {"paths": "b.txt\na.txt\nb.txt\n a.txt \n\n"}}
    ],
-   "workspace": {"model": "W-01", "relation": "R2", "layout": "natsort-rows", "result": "rv05", "live": false, "copyRaw": true}
+   "workspace": {"model": "W-01", "relation": "R2", "layout": "natsort-rows", "result": "rv05", "live": false, "copyRaw": true, "initialRun": true, "presetToggle": true}
   },
   "path::prefix": {
    "toolset": "path",
