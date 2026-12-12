@@ -50,6 +50,7 @@
         var big = fs.filter(function (f) { return f.size > 10485760; })[0];
         if (big) { msg.textContent = "图片超过 10MB：" + big.name; return; }
         Promise.all(fs.map(readFile)).then(function (list) {
+          latestRun = ++runSeq;
           files = list;
           fname.textContent = list.length + " 张 · 首张 " + list[0].name;
           msg.textContent = "";
