@@ -6068,8 +6068,15 @@
       html += '</div>';
       return html;
     }
+    function clearRawOutError() {
+      var rawOut = $("out");
+      if (!rawOut) return;
+      rawOut.classList.remove("is-error");
+      rawOut.removeAttribute("role");
+    }
     function setEmpty() {
       clearFieldError();
+      clearRawOutError();
       card.className = "result-card is-empty";
       card.dataset.raw = "";
       delete card.dataset.hasResult;
@@ -6085,6 +6092,7 @@
       if (state) state.textContent = "计算中";
     }
     function setError(text, field) {
+      clearRawOutError();
       card.className = "result-card is-error";
       card.dataset.raw = String(text == null ? "" : text);
       delete card.dataset.hasResult;
@@ -6094,6 +6102,7 @@
       var out = $("out"); if (out) out.textContent = String(text || "");
     }
     function setResult(text, warning, meta) {
+      clearRawOutError();
       if (text && typeof text === "object" && text.__xnError) { setError(String(text)); return; }
       clearFieldError();
       syncPresetSelection();

@@ -7,6 +7,17 @@
   var run = document.getElementById("run");
   var copy = document.getElementById("copy");
 
+  function setOut(text,isError) {
+    if (!out) return;
+    out.textContent = String(text == null ? "" : text);
+    out.classList.toggle("is-error", !!isError);
+    if (isError) out.setAttribute("role", "alert");
+    else out.removeAttribute("role");
+  }
+  function render(r) {
+    setOut(r, r && typeof r === "object" && r.__xnError);
+    msg.textContent = "";
+  }
   function doRun() {
     var f = gen[key];
     if (typeof f !== "function") {
@@ -16,15 +27,14 @@
     try {
       var r = f(input.value);
       if (r && typeof r.then === "function") {
-        r.then(function (v) { out.textContent = String(v); msg.textContent = ""; })
-         .catch(function (e) { msg.textContent = "运行失败：" + e.message; });
+        r.then(render)
+         .catch(function (e) { setOut("", false); msg.textContent = "运行失败：" + (e && e.message ? e.message : e); });
       } else {
-        out.textContent = String(r);
-        msg.textContent = "";
+        render(r);
       }
     } catch (e) {
-      out.textContent = "";
-      msg.textContent = "运行失败：" + e.message;
+      setOut("", false);
+      msg.textContent = "运行失败：" + (e && e.message ? e.message : e);
     }
   }
 

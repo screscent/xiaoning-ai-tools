@@ -162,6 +162,7 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .advanced-input textarea{margin:10px 16px 0;width:calc(100% - 32px);min-height:140px}
 .advanced-input .actions{padding:0 16px}
 .advanced-input pre{margin:6px 16px 16px}
+#out.is-error{padding:10px 12px;border:1px solid var(--line-amber-strong);border-radius:9px;background:var(--amber-050);color:var(--ink-900)}
 @media(max-width:640px){
   .tool-hero{padding:20px 16px;border-radius:12px}
   .tool-hero h1{font-size:24px}
