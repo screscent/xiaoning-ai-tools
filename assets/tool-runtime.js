@@ -6,6 +6,7 @@
   var msg = document.getElementById("msg");
   var run = document.getElementById("run");
   var copy = document.getElementById("copy");
+  var rawSeq = 0, latestRaw = 0;
 
   function setOut(text,isError) {
     if (!out) return;
@@ -14,25 +15,33 @@
     if (isError) out.setAttribute("role", "alert");
     else out.removeAttribute("role");
   }
-  function render(r) {
+  function render(r, requestId) {
+    if (requestId !== latestRaw) return;
     setOut(r, r && typeof r === "object" && r.__xnError);
     msg.textContent = "";
   }
   function doRun() {
+    var requestId = ++rawSeq;
+    latestRaw = requestId;
     var f = gen[key];
     if (typeof f !== "function") {
-      msg.textContent = "工具实现未加载：" + key;
+      if (requestId === latestRaw) msg.textContent = "工具实现未加载：" + key;
       return;
     }
     try {
       var r = f(input.value);
       if (r && typeof r.then === "function") {
-        r.then(render)
-         .catch(function (e) { setOut("", false); msg.textContent = "运行失败：" + (e && e.message ? e.message : e); });
+        r.then(function (value) { render(value, requestId); })
+         .catch(function (e) {
+           if (requestId !== latestRaw) return;
+           setOut("", false);
+           msg.textContent = "运行失败：" + (e && e.message ? e.message : e);
+         });
       } else {
-        render(r);
+        render(r, requestId);
       }
     } catch (e) {
+      if (requestId !== latestRaw) return;
       setOut("", false);
       msg.textContent = "运行失败：" + (e && e.message ? e.message : e);
     }
