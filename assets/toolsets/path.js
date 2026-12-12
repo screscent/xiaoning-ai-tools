@@ -4952,7 +4952,7 @@ function pathPrefixSwap(s){
 }
 function pathCheck(s){
   const rows=String(s==null?'':s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!rows.length){const e=new String('每行一个路径');e.__xnError='1';return e}
+  if(!rows.length){const e=new String('每行一个路径');e.__xnError='1';e.__xnField='paths';return e}
   const badChar=/[<>:"|?*\u0000-\u001f]/;
   const checkedRows=rows.slice(0,100).map((path,index)=>{
     const issues=[];
