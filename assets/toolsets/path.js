@@ -4699,7 +4699,7 @@ function fpRename(s){
 }
 function fpSlash(s){
   const p=String(s==null?'':s).trim();
-  if(!p){const e=new String('请输入路径');e.__xnError='1';return e}
+  if(!p){const e=new String('请输入路径');e.__xnError='1';e.__xnField='a';return e}
   const unix=p.replace(/\\/g,'/').replace(/\/{2,}/g,'/');
   const windows=unix.replace(/\//g,'\\');
   const collapsedRuns=(p.match(/[\\/]{2,}/g)||[]).length;
