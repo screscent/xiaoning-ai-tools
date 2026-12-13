@@ -31644,6 +31644,47 @@
     {"label": "空内容", "values": {"value": ""}}
    ]
   },
+  "orgcode": {
+   "toolset": "verify",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "label": "9 位组织机构代码",
+     "default": "58314591-3",
+     "placeholder": "例如 D2143569-X"
+    }
+   ],
+   "compose": "{value}",
+   "example": "D2143569-X",
+   "submitLabel": "开始校验",
+   "hint": "8 位本体码 + 1 位校验位；按 GB 11714 权重计算，字母 A=10 至 Z=35。可含空格或连字符。",
+   "empty": "输入组织机构代码后开始校验",
+   "result": {
+    "view": "rv01",
+    "title": "校验结果",
+    "tag": "GB 11714",
+    "primaryIndex": 0,
+    "errorMatch": "^(格式：|✗)"
+   },
+   "workspace": {
+    "model": "W-01",
+    "relation": "R1",
+    "layout": "stack-separated",
+    "result": "rv01",
+    "live": true,
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {"label": "数字旧例", "values": {"value": "58314591-3"}},
+    {"label": "D2143569-X", "values": {"value": "D2143569-X"}},
+    {"label": "MA000100-X", "values": {"value": "MA000100-X"}},
+    {"label": "ABCDEFGH-5", "values": {"value": "ABCDEFGH-5"}}
+   ]
+  },
   "color::colortemp": {
    "toolset": "color",
    "composeMode": "raw",

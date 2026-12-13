@@ -1893,11 +1893,12 @@ function vinCheck(s){
     '\nWMI '+t.slice(0,3)+'｜产地 '+region+'\n年份代码 '+t[9]+' → '+(yi>=0?(1980+yi)+' / '+(2010+yi):'无法识别')+
     '\n提示：年份由代码循环推断，以铭牌为准';
 }
+const ORGCODE_T={A:10,B:11,C:12,D:13,E:14,F:15,G:16,H:17,I:18,J:19,K:20,L:21,M:22,N:23,O:24,P:25,Q:26,R:27,S:28,T:29,U:30,V:31,W:32,X:33,Y:34,Z:35};
 function orgCodeCheck(s){
   const t=s.trim().toUpperCase().replace(/[\s-]/g,'');
   if(!/^[0-9A-Z]{8}[0-9X]$/.test(t))return '格式：9 位组织机构代码（8 位本体 + 1 位校验，可为 X）';
   const W=[3,7,9,10,5,8,4,2];let sum=0,bad='';
-  for(let i=0;i<8;i++){const ch=t[i],v=/\d/.test(ch)?+ch:VIN_T[ch];if(v==null){bad='第 '+(i+1)+' 位非法字符 '+ch;break}sum+=v*W[i]}
+  for(let i=0;i<8;i++){const ch=t[i],v=/\d/.test(ch)?+ch:ORGCODE_T[ch];if(v==null){bad='第 '+(i+1)+' 位非法字符 '+ch;break}sum+=v*W[i]}
   if(bad)return '✗ '+bad;
   const r=11-sum%11,c=r===11?'0':(r===10?'X':String(r));
   return (t[8]===c?'✓ 校验位通过':'✗ 校验位不匹配（应为 '+c+'）')+'\n本体码 '+t.slice(0,8)+'\n提示：三证合一后多用 18 位统一社会信用代码';
