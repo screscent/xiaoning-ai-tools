@@ -5740,14 +5740,18 @@
         if (m) rows.push({ index: Number(m[1]), amount: m[2] });
       });
       if (!rows.length || rows.length !== lines.length) return '<p class="result-primary">' + esc(text) + '</p>';
+      var parser = window.XN_RATIO_INPUT && window.XN_RATIO_INPUT.parse;
+      if (typeof parser !== "function") return '<p class="result-primary">' + esc(text) + '</p>';
       var input = ($("in") || {}).value || "";
-      var parts = input.split(/[\s,]+/).filter(Boolean).map(Number);
-      var total = parts.length ? parts.pop() : NaN;
-      var ratios = parts;
-      var sum = ratios.reduce(function (a, b) { return a + (isFinite(b) ? b : 0); }, 0);
-      var totalText = isFinite(total) ? total.toFixed(2) : "—";
+      var parsed = parser(input);
+      var ratios = parsed.ratios;
+      var total = parsed.total;
+      var sum = ratios.reduce(function (a, b) { return a + b; }, 0);
+      var validRatios = ratios.length === rows.length && ratios.every(function (x) { return isFinite(x) && x >= 0; });
+      if (!validRatios || !isFinite(total) || !isFinite(sum) || sum <= 0) return '<p class="result-primary">' + esc(text) + '</p>';
+      var totalText = total.toFixed(2);
       var segments = rows.map(function (row, i) {
-        var ratio = isFinite(ratios[i]) && sum > 0 ? Math.max(0, ratios[i] / sum * 100) : 0;
+        var ratio = Math.max(0, ratios[i] / sum * 100);
         row.pct = ratio;
         return '<i class="seg s' + (i % 3) + '" style="width:' + ratio.toFixed(2) + '%"></i>';
       }).join("");
