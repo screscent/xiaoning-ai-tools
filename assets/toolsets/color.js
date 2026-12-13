@@ -33,14 +33,14 @@ function cMix(s){
   const ha=norm(p[0]),hb=norm(p[1]);
   if(!ha||!hb)return bad;
   const r=Number(p[2]);if(!isFinite(r))return bad;
-  const k=Math.max(0,Math.min(100,r))/100;
+  const pc=Math.max(0,Math.min(100,r)),k=pc/100;
   const A=rgbOf('#'+ha),B=rgbOf('#'+hb);
   const v=[0,1,2].map(i=>Math.round(A[i]+(B[i]-A[i])*k));
   const hex='#'+v.map(x=>x.toString(16).padStart(2,'0')).join('');
   if(mode==='rgb')return v.join(', ');
-  if(mode==='json')return JSON.stringify({from:'#'+ha,to:'#'+hb,ratio:Math.round(r),result:hex});
+  if(mode==='json')return JSON.stringify({from:'#'+ha,to:'#'+hb,ratio:pc,result:hex});
   if(mode==='hex')return hex;
-  return '颜色 '+hex+'\nA #'+ha+' ｜ B #'+hb+' ｜ B 权重 '+Math.round(r)+'%\nrgb('+v.join(', ')+')';
+  return '颜色 '+hex+'\nA #'+ha+' ｜ B #'+hb+' ｜ B 权重 '+pc+'%\nrgb('+v.join(', ')+')';
 }
 function cComplement(s){
   const str=String(s),m=str.match(/^(detail|comp|triad)\r?\n/);let mode='detail',t=str;
