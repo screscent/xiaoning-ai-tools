@@ -5764,8 +5764,10 @@
       var m = text.match(/^最大公约数\s+(\d+)$/);
       if (!m) return '<p class="result-primary">' + esc(text) + '</p>';
       var gcd = Number(m[1]);
-      var rawInput = ($("in") || {}).value || "";
-      var nums = rawInput.split(/[\s,]+/).filter(Boolean);
+      var rawInput = ($("ff_nums") || {}).value || "";
+      var parser = window.XN_GCD_INPUTS && window.XN_GCD_INPUTS.parse;
+      if (typeof parser !== "function") return '<p class="result-primary">' + esc(text) + "</p>";
+      var nums = parser(rawInput).values;
       var divisors = [];
       var note = "";
       if (gcd === 0) note = "所有输入均为 0；0 的约数不逐一列举。";
