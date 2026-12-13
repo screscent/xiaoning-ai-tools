@@ -2520,6 +2520,56 @@
         '<div class="ws-batch-facts"><span>目标 ' + esc(to) + "</span><span>输入 " + esc(total) + "</span>" +
         "<span>成功 " + ok + "</span><span>失败 " + bad + "</span></div>";
     }
+    function renderUtf8ByteRows(raw) {
+      var text = String(raw == null ? "" : raw), rows = [], format = "TSV", summary = "";
+      try {
+        if (text.charAt(0) === "[") {
+          var parsed = JSON.parse(text);
+          if (!Array.isArray(parsed)) throw new Error("not-array");
+          rows = parsed.map(function (r) {
+            if (!r || typeof r.cp !== "string" || typeof r.hex !== "string" || typeof r.char !== "string") throw new Error("bad-row");
+            return { cp: r.cp, hex: r.hex, char: r.char };
+          });
+          format = "JSON";
+        } else {
+          var tableMatch = text.match(/^字符\s+\d+\s*个，字节\s+\d+\s*个\n/);
+          if (tableMatch) {
+            format = "表格";
+            var nl = text.indexOf("\n");
+            summary = text.slice(0, nl);
+            text.slice(nl + 1).split("\n").forEach(function (line) {
+              var m = line.match(/^(U\+[0-9A-F]{4,})  ([0-9A-F]{2}(?: [0-9A-F]{2})*)  ([\s\S]*)$/);
+              if (m) rows.push({ cp: m[1], hex: m[2], char: m[3] });
+            });
+          } else {
+            var re = /(?:^|\n)(U\+[0-9A-F]{4,})\t([0-9A-F]{2}(?: [0-9A-F]{2})*)\t/g, match, starts = [];
+            while ((match = re.exec(text))) starts.push({ index: match.index, charStart: re.lastIndex, cp: match[1], hex: match[2] });
+            for (var si = 0; si < starts.length; si++) {
+              var item = starts[si], end = si + 1 < starts.length ? starts[si + 1].index : text.length;
+              rows.push({ cp: item.cp, hex: item.hex, char: text.slice(item.charStart, end) });
+            }
+          }
+        }
+      } catch (e) { rows = []; }
+      if (!rows.length) {
+        var lines = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<p class="result-primary">' + esc(lines[0] || text) + "</p>" +
+          (lines.length > 1 ? '<p class="result-details">' + esc(lines.slice(1).join("\n")).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      var limit = 200, shown = rows.slice(0, limit);
+      var body = shown.map(function (r) {
+        var visibleChar = String(r.char).replace(/\r/g, "\\r").replace(/\n/g, "\\n").replace(/\t/g, "\\t");
+        return "<tr><td>" + esc(r.cp) + "</td><td>" + esc(r.hex) + '</td><td class="ws-utf8-char">' + esc(visibleChar) + "</td></tr>";
+      }).join("");
+      var sm = summary.match(/字符\s+(\d+)\s*个，字节\s+(\d+)\s*个/);
+      var facts = "<span>记录 " + rows.length + "</span>" + (sm ? "<span>字符 " + esc(sm[1]) + "</span><span>UTF-8 字节 " + esc(sm[2]) + "</span>" : "<span>完整结果可复制</span>");
+      if (rows.length > limit) facts += '<span class="ws-utf8-more">仅显示前 ' + limit + " 条；完整 " + rows.length + " 条可复制</span>";
+      var regionLabel = "UTF-8 码点字节字符表，共 " + rows.length + " 条记录" + (rows.length > limit ? "，当前显示前 " + limit + " 条，完整结果可复制" : "");
+      return '<div class="ws-batch-head"><span class="ws-batch-badge">UTF-8 字节表</span><span class="ws-batch-count">' + esc(format) + " · " + rows.length + ' 条</span></div>' +
+        '<div class="ws-utf8-scroll" role="region" tabindex="0" aria-label="' + esc(regionLabel) + '">' +
+        '<table class="ws-batch-table ws-utf8-table"><thead><tr><th scope="col">码点</th><th scope="col">UTF-8 字节</th><th scope="col">字符</th></tr></thead><tbody>' +
+        body + "</tbody></table></div>" + '<div class="ws-batch-facts">' + facts + "</div>";
+    }
     function renderBcdPair(raw) {
       var text = String(raw).trim();
       var dm = text.match(/^十进制\s*(\d+)\s*→\s*BCD\s*0x([0-9a-fA-F]+)/);
@@ -6143,6 +6193,8 @@
         card.innerHTML = renderPathQuote(raw, warning, meta);
       } else if (ws.layout === "path-level-bars") {
         card.innerHTML = renderPathLevels(raw, warning, meta);
+      } else if (ws.layout === "utf8-byte-rows") {
+        card.innerHTML = renderUtf8ByteRows(raw);
       } else if (view === "rv06" || view === "RV-06") {
         card.innerHTML = ws.layout === "rgb-triple" ? renderRgbTriple(raw) : renderBars(raw);
       } else if (view === "rv01" || view === "RV-01") {

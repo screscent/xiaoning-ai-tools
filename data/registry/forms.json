@@ -29885,6 +29885,7 @@
    "submitLabel": "查看",
    "hint": "查看 UTF-8 字节；输出格式可选。",
    "empty": "粘贴文本，再点击「查看」",
+   "result": {"view": "rv08"},
    "presets": [
     {
      "label": "A小",
@@ -29914,7 +29915,8 @@
       "value": ""
      }
     }
-   ]
+   ],
+   "workspace": {"model": "W-12", "relation": "R2", "layout": "utf8-byte-rows", "result": "rv08", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}
   },
   "color::hex2rgb": {
    "toolset": "color",

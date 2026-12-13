@@ -17,8 +17,8 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="codec::utf8dump">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">查看 UTF-8 字节；输出格式可选。</p></div><span class="panel-tag">表单模式</span></div>
+<section class="panel tool-workspace" data-form="codec::utf8dump" data-workspace="W-12" data-relation="R2">
+  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">查看 UTF-8 字节；输出格式可选。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
   <div id="toolFormFields" class="form-grid"></div>
   <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
   <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
@@ -28,10 +28,7 @@
     <button id="formCopy" class="ghost" type="button">复制结果</button>
     <span id="formMsg" class="msg" aria-live="polite"></span>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴文本，再点击「查看」</p></div>
+  <div id="resultCard" class="result-card is-empty ws-inline" data-result-view="rv08" aria-live="polite"><p class="result-empty">粘贴文本，再点击「查看」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/codec/b64e.html">Base64 编码</a><a class="chip" href="../../tools/codec/b64d.html">Base64 解码</a><a class="chip" href="../../tools/codec/urle.html">URL 编码</a><a class="chip" href="../../tools/codec/urld.html">URL 解码</a></div></section>
 <details class="advanced-input">
@@ -43,7 +40,7 @@ A小。适合批量或脚本化输入。</p>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "utf8dump"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出格式", "default": "table", "options": [{"value": "table", "label": "表格"}, {"value": "tsv", "label": "TSV"}, {"value": "json", "label": "JSON"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "文本", "default": "A小", "placeholder": "粘贴要查看的文本"}], "compose": "{format}\n{value}", "example": "table\nA小", "submitLabel": "查看", "hint": "查看 UTF-8 字节；输出格式可选。", "empty": "粘贴文本，再点击「查看」", "presets": [{"label": "A小", "values": {"format": "table", "value": "A小"}}, {"label": "😀", "values": {"format": "table", "value": "😀"}}, {"label": "TSV A小", "values": {"format": "tsv", "value": "A小"}}, {"label": "空内容", "values": {"format": "table", "value": ""}}], "key": "utf8dump"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "format", "type": "segment", "label": "输出格式", "default": "table", "options": [{"value": "table", "label": "表格"}, {"value": "tsv", "label": "TSV"}, {"value": "json", "label": "JSON"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "文本", "default": "A小", "placeholder": "粘贴要查看的文本"}], "compose": "{format}\n{value}", "example": "table\nA小", "submitLabel": "查看", "hint": "查看 UTF-8 字节；输出格式可选。", "empty": "粘贴文本，再点击「查看」", "result": {"view": "rv08"}, "presets": [{"label": "A小", "values": {"format": "table", "value": "A小"}}, {"label": "😀", "values": {"format": "table", "value": "😀"}}, {"label": "TSV A小", "values": {"format": "tsv", "value": "A小"}}, {"label": "空内容", "values": {"format": "table", "value": ""}}], "workspace": {"model": "W-12", "relation": "R2", "layout": "utf8-byte-rows", "result": "rv08", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}, "key": "utf8dump"};</script>
 <script src="../../assets/toolsets/codec.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
