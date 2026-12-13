@@ -3617,11 +3617,13 @@ function cronNext(s){
   if(f.length!==5)return '参数无效：需要 5 段（分 时 日 月 周）';
   const mi=cronSet(f[0],0,59),ho=cronSet(f[1],0,23),da=cronSet(f[2],1,31),mo=cronSet(f[3],1,12),wd=cronSet(f[4],0,6);
   if(!mi||!ho||!da||!mo||!wd)return '参数无效：字段非法（分0-59 时0-23 日1-31 月1-12 周0-6）';
+  const domRestricted=!f[2].startsWith('*'),dowRestricted=!f[4].startsWith('*');
   const d=new Date();d.setSeconds(0,0);d.setMinutes(d.getMinutes()+1);
   const res=[];let guard=0;
   while(res.length<5&&guard<200000){
     guard++;
-    if(mo.has(d.getMonth()+1)&&da.has(d.getDate())&&wd.has(d.getDay())&&ho.has(d.getHours())&&mi.has(d.getMinutes()))res.push(new Date(d));
+    const dayMatch=domRestricted&&dowRestricted?(da.has(d.getDate())||wd.has(d.getDay())):(da.has(d.getDate())&&wd.has(d.getDay()));
+    if(mo.has(d.getMonth()+1)&&dayMatch&&ho.has(d.getHours())&&mi.has(d.getMinutes()))res.push(new Date(d));
     d.setMinutes(d.getMinutes()+1);
   }
   const p=n=>String(n).padStart(2,'0');

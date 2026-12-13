@@ -10014,7 +10014,19 @@
    "hint": "填写 cron 表达式，点击解析 cron 表达式解析结果。",
    "empty": "填写 cron 表达式后点击「解析」",
    "result": {
-    "primaryIndex": 0
+    "primaryIndex": 0,
+    "view": "rv01",
+    "title": "解析结果",
+    "tag": "本地时间"
+   },
+   "workspace": {
+    "model": "W-01",
+    "relation": "R1",
+    "layout": "stack-separated",
+    "result": "rv01",
+    "live": false,
+    "initialRun": false,
+    "presetToggle": true
    },
    "presets": [
     {
