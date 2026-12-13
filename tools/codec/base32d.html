@@ -17,21 +17,23 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="codec::base32d">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">粘贴 Base32 字符串；自动忽略空格与大小写。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">解码</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
-  </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴 Base32 字符串，再点击「解码」</p></div>
+<section class="tool-workspace ws-separated" data-form="codec::base32d" data-workspace="W-01" data-relation="R1">
+  <section class="panel tool-form-panel">
+    <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">粘贴 Base32 字符串；自动忽略空格与大小写。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+    <div id="toolFormFields" class="form-grid"></div>
+    <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+    <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+    <div class="actions form-actions">
+      <button id="formRun" class="primary" type="button">解码</button>
+      <button id="formReset" class="ghost" type="button">重置</button>
+      <button id="formCopy" class="ghost" type="button">复制结果</button>
+      <span id="formMsg" class="msg" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="panel result-panel" data-result-view="rv01">
+    <div class="panel-head"><h2>换算结果</h2><span class="panel-tag">RFC 4648</span></div>
+    <div id="resultCard" class="result-card is-empty" data-result-view="rv01" aria-live="polite"><p class="result-empty">粘贴 Base32 字符串，再点击「解码」</p></div>
+  </section>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/codec/b64e.html">Base64 编码</a><a class="chip" href="../../tools/codec/b64d.html">Base64 解码</a><a class="chip" href="../../tools/codec/urle.html">URL 编码</a><a class="chip" href="../../tools/codec/urld.html">URL 解码</a></div></section>
 <details class="advanced-input">
@@ -42,7 +44,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "base32d"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "Base32 字符串", "default": "JBSWY3DP", "placeholder": "粘贴 Base32（可含空格/分组/小写）"}], "compose": "{value}", "example": "JBSWY3DP", "submitLabel": "解码", "hint": "粘贴 Base32 字符串；自动忽略空格与大小写。", "empty": "粘贴 Base32 字符串，再点击「解码」", "presets": [{"label": "Hello", "values": {"value": "JBSWY3DP"}}, {"label": "分组粘贴", "values": {"value": "MZXW 6==="}}, {"label": "小写", "values": {"value": "jbswy3dp"}}, {"label": "空内容", "values": {"value": ""}}], "key": "base32d"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "Base32 字符串", "default": "JBSWY3DP", "placeholder": "粘贴 Base32（可含空格/分组/小写）"}], "compose": "{value}", "example": "JBSWY3DP", "submitLabel": "解码", "hint": "粘贴 Base32 字符串；自动忽略空格与大小写。", "empty": "粘贴 Base32 字符串，再点击「解码」", "presets": [{"label": "Hello", "values": {"value": "JBSWY3DP"}}, {"label": "分组粘贴", "values": {"value": "MZXW 6==="}}, {"label": "小写", "values": {"value": "jbswy3dp"}}, {"label": "空内容", "values": {"value": ""}}], "workspace": {"model": "W-01", "relation": "R1", "layout": "stack-separated", "result": "rv01", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}, "result": {"title": "换算结果", "tag": "RFC 4648", "view": "rv01"}, "key": "base32d"};</script>
 <script src="../../assets/toolsets/codec.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
