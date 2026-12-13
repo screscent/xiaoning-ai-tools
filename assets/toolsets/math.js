@@ -5,7 +5,9 @@ function mPercent(s){const [a,b]=s.split(/[\s,]+/).map(Number);if(!isFinite(a)||
 function mPercentOf(s){const [p,b]=s.split(/[\s,]+/).map(Number);if(!isFinite(p)||!isFinite(b))return '格式：15, 200';return `${b} 的 ${p}% = ${(b*p/100).toFixed(2)}`}
 function mDiscount(s){const [price,off]=s.split(/[\s,]+/).map(Number);if(!isFinite(price)||!isFinite(off))return '格式：199, 8.5（原价, 折扣）';const pay=price*off/10;return `原价 ${price} · ${off} 折 → 到手 ${pay.toFixed(2)}（省 ${(price-pay).toFixed(2)}）`}
 function mTip(s){const [amt,pct]=s.split(/[\s,]+/).map(Number);if(!isFinite(amt)||!isFinite(pct))return '格式：200, 10';const tip=amt*pct/100;return `小费 ${tip.toFixed(2)} · 合计 ${(amt+tip).toFixed(2)}`}
-function mBmi(s){const [h,w]=s.split(/[\s,]+/).map(Number);if(!isFinite(h)||!isFinite(w)||h<=0)return '格式：1.75, 70（米, 公斤）';const b=w/(h*h);const tag=b<18.5?'偏瘦':b<24?'正常':b<28?'超重':'肥胖';return `BMI ${b.toFixed(1)}（${tag}）`}
+function bmiCategory(value){const b=Number(value);return b<18.5?{level:'thin',tag:'偏瘦'}:b<24?{level:'ok',tag:'正常'}:b<28?{level:'over',tag:'超重'}:{level:'obese',tag:'肥胖'}}
+function mBmi(s){const [h,w]=s.split(/[\s,]+/).map(Number);if(!isFinite(h)||!isFinite(w)||h<=0)return '格式：1.75, 70（米, 公斤）';const b=w/(h*h);const text=b.toFixed(1),category=bmiCategory(Number(text));return `BMI ${text}（${category.tag}）`}
+window.XN_BMI_CATEGORY={categorize:bmiCategory};
 function gcd2(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a}
 function parseGcdInputs(s){const tokens=String(s).trim().split(/[\s,]+/).filter(Boolean);return {tokens:tokens,values:tokens.map(Number)}}
 function mGcd(s){const parsed=parseGcdInputs(s),a=parsed.values;if(a.length<2||a.some(x=>!Number.isFinite(x)||!Number.isInteger(x))){const e=new String('格式：12, 18');e.__xnError='1';e.__xnField='nums';return e}return '最大公约数 '+a.reduce((x,y)=>gcd2(x,y))}

@@ -962,7 +962,9 @@
       var m = text.match(/^BMI ([\d.]+)（(偏瘦|正常|超重|肥胖)）$/);
       if (!m) return '<p class="result-primary">' + esc(text) + '</p>';
       var bmi = parseFloat(m[1]), tag = m[2];
-      var level = tag === "偏瘦" ? "thin" : tag === "正常" ? "ok" : tag === "超重" ? "over" : "obese";
+      var category = window.XN_BMI_CATEGORY && window.XN_BMI_CATEGORY.categorize ? window.XN_BMI_CATEGORY.categorize(bmi) : null;
+      var level = category ? category.level : (tag === "偏瘦" ? "thin" : tag === "正常" ? "ok" : tag === "超重" ? "over" : "obese");
+      if (category) tag = category.tag;
       var pos = Math.max(0, Math.min(100, (bmi - 15) / 20 * 100));
       var parts = (($("in") || {}).value || "").split(/[\s,]+/);
       var hm = parseFloat(parts[0]), w = parseFloat(parts[1]);
@@ -977,7 +979,7 @@
         '<div class="ws-bmiband-track" aria-hidden="true"><i class="z thin"></i><i class="z ok"></i><i class="z over"></i><i class="z obese"></i><i class="pin" style="left:' + pos.toFixed(1) + '%"></i></div>' +
         '<div class="ws-bmiband-zones"><span>&lt;18.5 偏瘦</span><span>18.5–23.9 正常</span><span>24–27.9 超重</span><span>≥28 肥胖</span></div>' +
         '<div class="ws-bmiband-facts"><span><small>身高</small><b>' + esc(hcm) + ' cm</b></span><span><small>体重</small><b>' + esc(w) + ' kg</b></span><span><small>健康体重参考</small><b>' + esc(low) + '–' + esc(high) + ' kg</b></span></div>' +
-        '<p class="ws-bmiband-note">按 BMI 18.5–23.9 反推的体重区间，仅供参考；孕期、儿童、肌肉量高或有特殊疾病人群请以专业评估为准。</p></div>';
+        '<p class="ws-bmiband-note">按 BMI 18.5–23.9 反推的体重区间，仅供参考；孕期、儿童、肌肉量高或有特殊疾病人群请以专业评估为准。档位按展示的一位小数 BMI 判定；健康体重按 BMI 18.5–23.9 反推并保留一位小数，边界附近可能存在小幅差异。</p></div>';
     }
     function renderBmiScale(raw) {
       var text = String(raw);
