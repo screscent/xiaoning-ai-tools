@@ -91,7 +91,8 @@ function cBlend(s){
   const out=colToHex(fg[0]*a+bg[0]*(1-a),fg[1]*a+bg[1]*(1-a),fg[2]*a+bg[2]*(1-a));
   if(mode==='hex')return out;
   if(mode==='css')return '--blend: '+out+';';
-  return '叠加色 '+out+'\n前景 '+p[0]+' @'+Math.round(a*100)+'% ｜ 背景 '+p[2]+'\n公式：前景×'+Math.round(a*100)+'% + 背景×'+Math.round(100-a*100)+'%';
+  const fgPct=Number((a*100).toFixed(2)),bgPct=Number((100-fgPct).toFixed(2));
+  return '叠加色 '+out+'\n前景 '+p[0]+' @'+fgPct+'% ｜ 背景 '+p[2]+'\n公式：前景×'+fgPct+'% + 背景×'+bgPct+'%';
 }
 function cColorTemp(s){
   const str=String(s),m=str.match(/^(detail|hex|css)\r?\n/);let mode='detail',t=str;
