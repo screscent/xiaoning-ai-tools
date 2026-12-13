@@ -3642,12 +3642,24 @@ function tzAbbr(s){
   });
   return t+' 对应 '+list.length+' 个时区\n'+rows.join('\n')+(list.length>1?'\n注意：该缩写存在多义，按目标地区选择':'');
 }
+function isoWeekNumber(d){
+  const t=new Date(d.getTime());
+  const day=t.getUTCDay()||7;
+  t.setUTCDate(t.getUTCDate()+4-day);
+  const yearStart=new Date(0);yearStart.setUTCFullYear(t.getUTCFullYear(),0,1);yearStart.setUTCHours(0,0,0,0);
+  return Math.ceil(((t-yearStart)/86400000+1)/7);
+}
+function isoWeeksInYear(y){
+  const dec28=new Date(0);dec28.setUTCFullYear(y,11,28);dec28.setUTCHours(0,0,0,0);
+  return isoWeekNumber(dec28);
+}
 function isoWeekToDate(s){
   const m=String(s).trim().match(/^(\d{4})-?W(\d{1,2})(?:-(\d))?$/i);
   if(!m)return '格式：2026-W07-3（年-W周-星期，1=周一）';
   const y=+m[1],wk=+m[2],wd=+(m[3]||1);
   if(wk<1||wk>53||wd<1||wd>7)return '参数无效：周 1~53，星期 1~7';
-  const jan4=new Date(Date.UTC(y,0,4));
+  if(wk===53&&isoWeeksInYear(y)!==53)return y+' 年只有 52 个 ISO 周，不存在 W53';
+  const jan4=new Date(0);jan4.setUTCFullYear(y,0,4);jan4.setUTCHours(0,0,0,0);
   const dow=(jan4.getUTCDay()+6)%7;
   const d=new Date(jan4);d.setUTCDate(4-dow+(wk-1)*7+(wd-1));
   return y+'-W'+String(wk).padStart(2,'0')+'-'+wd+' → '+d.toISOString().slice(0,10);

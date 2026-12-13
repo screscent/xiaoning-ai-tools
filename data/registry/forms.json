@@ -10198,7 +10198,20 @@
    "hint": "填写年/周/星期，点击查询 ISO 周反查日期结果。",
    "empty": "填写年、周、星期后点击「查询」",
    "result": {
-    "primaryIndex": 0
+    "primaryIndex": 0,
+    "title": "ISO 日期",
+    "tag": "UTC 公历",
+    "view": "rv01",
+    "errorMatch": "^(格式|参数无效|\\d{4} 年只有)"
+   },
+   "workspace": {
+    "model": "W-01",
+    "relation": "R1",
+    "layout": "stack-separated",
+    "result": "rv01",
+    "live": false,
+    "initialRun": false,
+    "presetToggle": true
    },
    "presets": [
     {
