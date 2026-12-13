@@ -28687,8 +28687,9 @@
    "compose": "{value}",
    "example": "5bCP5YedIEFJIOW3peWFt+mbhg==",
    "submitLabel": "解码",
-   "hint": "Base64 解码成文本；自动识别 URL-safe。",
+   "hint": "Base64 解码为 UTF-8 文本；自动识别 URL-safe、缺填充与空白；非法 Base64 或 UTF-8 字节会明确报错。",
    "empty": "粘贴 Base64 字符串，再点击「解码」",
+   "result": {"title": "解码结果", "tag": "UTF-8", "view": "rv07", "allowPlainOutput": true},
    "presets": [
     {
      "label": "中文串",
@@ -28714,7 +28715,8 @@
       "value": ""
      }
     }
-   ]
+   ],
+   "workspace": {"model": "W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}
   },
   "codec::urle": {
    "toolset": "codec",

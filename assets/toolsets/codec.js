@@ -66,11 +66,14 @@ function b64e(s){
   return out;
 }
 function b64d(s){
+  const fail=(message)=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};
   const t=String(s).replace(/\s+/g,'');
-  if(!t)return '请输入 Base64 字符串';
+  if(!t)return fail('请输入 Base64 字符串');
   let b=t.replace(/-/g,'+').replace(/_/g,'/');
   while(b.length%4)b+='=';
-  try{return new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0)))}catch(e){return 'Base64 解码失败：'+e.message}
+  let bytes;
+  try{bytes=Uint8Array.from(atob(b),c=>c.charCodeAt(0))}catch(e){return fail('Base64 解码失败：'+e.message)}
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes)}catch(e){return fail('UTF-8 解码失败：字节不是有效 UTF-8 文本（非法字节或多字节字符被截断）')}
 }
 // ===== R1620 编码扩充：Base32 / Unicode 转义 / Quoted-Printable / Base58 / Adler-32 / UTF-8 字节表 =====
 const B32='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
