@@ -6161,7 +6161,16 @@
       syncPresetSelection();
       var raw = String(text == null ? "" : text);
       var em = cfg.result && cfg.result.errorMatch;
-      if (em && new RegExp(em).test(raw)) { setError(raw); return; }
+      if (em && new RegExp(em).test(raw)) {
+        var errorFields = cfg.result && cfg.result.errorFields, errorField = null;
+        if (errorFields) {
+          Object.keys(errorFields).some(function (prefix) {
+            if (raw.indexOf(prefix) === 0) { errorField = errorFields[prefix]; return true; }
+            return false;
+          });
+        }
+        setError(raw, errorField); return;
+      }
       var head, rest;
       var split = cfg.result && cfg.result.primarySplit;
       if (split) {
