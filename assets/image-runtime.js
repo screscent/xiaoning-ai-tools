@@ -26,6 +26,7 @@
       if (!pick || !file || !run || !msg || !results) return;
       var paramInput = null;
       var runSeq = 0, latestRun = 0;
+      var readSeq = 0, latestRead = 0;
       if (cfg.params && cfg.params.label) {
         var p = cfg.params;
         var wrap = document.createElement("label");
@@ -49,13 +50,19 @@
         if (!fs.length) return;
         var big = fs.filter(function (f) { return f.size > 10485760; })[0];
         if (big) { msg.textContent = "图片超过 10MB：" + big.name; return; }
+        var readId = ++readSeq;
+        latestRead = readId;
         Promise.all(fs.map(readFile)).then(function (list) {
+          if (readId !== latestRead) return;
           latestRun = ++runSeq;
           files = list;
           fname.textContent = list.length + " 张 · 首张 " + list[0].name;
           msg.textContent = "";
           results.innerHTML = "";
-        }).catch(function (e) { msg.textContent = e.message; });
+        }).catch(function (e) {
+          if (readId !== latestRead) return;
+          msg.textContent = e.message;
+        });
       });
       run.addEventListener("click", function () {
         var fn = (window.TOOLSET_GEN || {})[cfg.key];
