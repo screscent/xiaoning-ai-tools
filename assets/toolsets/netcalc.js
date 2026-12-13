@@ -6673,7 +6673,9 @@ function hostPort(s){
   return '主机 '+host+'\n端口 '+(port===null?'(未指定)':port)+(port!==null?'｜'+(port<=1023?'系统端口':port<=49151?'注册端口':'动态端口'):'')+'\n类型 '+kind+(scheme?'\n推测协议 '+scheme:'');
 }
 function ipChecksum(s){
-  const hex=String(s).replace(/0x/gi,'').replace(/[^0-9a-f]/gi,'');
+  const marked=String(s).replace(/0x/gi,'').replace(/\\x/gi,'');
+  if(/[^0-9a-f\s:;,#-]/i.test(marked))return '包含非 HEX 字符；请只输入 HEX 字节及空格、冒号、横线、逗号、分号、#、0x 或 \\x 前缀';
+  const hex=marked.replace(/[^0-9a-f]/gi,'');
   if(!hex||hex.length%4)return '输入 4 的倍数位 HEX（如 IPv4 首部 40 位）';
   let sum=0;
   for(let i=0;i<hex.length;i+=4)sum+=parseInt(hex.slice(i,i+4),16);

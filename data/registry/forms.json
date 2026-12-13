@@ -31589,6 +31589,49 @@
     "view": "rv05"
    }
   },
+  "ipchecksum": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "HEX 字节或 16 位字",
+     "default": "0001f203f4f5f6f7",
+     "placeholder": "例如 4500003c1c4640004006b1e6ac100001ac100002"
+    }
+   ],
+   "compose": "{value}",
+   "example": "0001f203f4f5f6f7",
+   "submitLabel": "计算校验和",
+   "hint": "按 16 位大端字求和；HEX 数字总数需为 4 的倍数。支持空白、冒号、横线、逗号、分号、#、0x 与 \\x 标记；不做完整 IPv4 首部合法性校验。",
+   "empty": "输入 HEX 后计算 16 位 Internet 校验和",
+   "result": {
+    "view": "rv01",
+    "title": "校验结果",
+    "tag": "16 位 Internet 校验和",
+    "primaryIndex": 0,
+    "errorMatch": "^(输入 4|包含非 HEX)"
+   },
+   "workspace": {
+    "model": "W-01",
+    "relation": "R1",
+    "layout": "stack-separated",
+    "result": "rv01",
+    "live": true,
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {"label": "已知向量", "values": {"value": "0001f203f4f5f6f7"}},
+    {"label": "单字 1234", "values": {"value": "1234"}},
+    {"label": "冒号分组", "values": {"value": "0001:f203:f4f5:f6f7"}},
+    {"label": "空内容", "values": {"value": ""}}
+   ]
+  },
   "color::colortemp": {
    "toolset": "color",
    "composeMode": "raw",
