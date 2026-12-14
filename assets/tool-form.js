@@ -6574,7 +6574,15 @@
       }
       run.disabled = true;
       if (!silent) setLoading();
-      Promise.resolve().then(function () { return fn(input); }).then(function (v) {
+      var genOptions = null;
+      if (cfg.genOptions) {
+        genOptions = {};
+        Object.keys(cfg.genOptions).forEach(function (optionName) {
+          var fieldId = cfg.genOptions[optionName];
+          if (inputs[fieldId]) genOptions[optionName] = inputs[fieldId].value;
+        });
+      }
+      Promise.resolve().then(function () { return genOptions ? fn(input, genOptions) : fn(input); }).then(function (v) {
         if (requestId !== latestSubmit) return;
         if (v && typeof v === "object" && v.__xnError) { setError(String(v), v.__xnField); return; }
         var text = String(v == null ? "" : v);

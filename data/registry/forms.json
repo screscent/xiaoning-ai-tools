@@ -24210,49 +24210,23 @@
   "csvx::filldown": {
    "toolset": "csvx",
    "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 8,
-     "label": "CSV（首行表头）",
-     "default": "name,city,city2\nTom,SH,\nAnn,,BJ\nBob,,",
-     "placeholder": "首行表头，其后粘贴数据行"
-    }
+    {"id": "direction", "type": "segment", "label": "填充方向", "default": "down", "options": [{"value": "down", "label": "向下：沿用上一行"}, {"value": "up", "label": "向上：保留下一行"}]},
+    {"id": "value", "type": "text", "multiline": true, "rows": 8, "is-wide": true, "label": "CSV（首行表头）", "default": "name,city,city2\nTom,SH,\nAnn,,BJ\nBob,,", "required": true, "placeholder": "首行表头，其后数据行；支持引号内逗号与换行"}
    ],
    "compose": "{value}",
+   "composeMode": "raw",
+   "genOptions": {"direction": "direction"},
    "example": "name,city,city2\nTom,SH,\nAnn,,BJ\nBob,,",
-   "submitLabel": "向下填充",
-   "hint": "首行表头，其后粘贴数据行；向下补全空白单元格（沿用同列上一行值）。",
-   "empty": "粘贴表头与数据行后点击「向下填充」",
-   "result": {
-    "primaryMatch": "^name,"
-   },
+   "submitLabel": "填充空白",
+   "hint": "空白单元格沿同列上一行或下一行继承；支持引号内逗号、换行与 \"\" 转义。高级 raw 兼容通道固定向下。",
+   "empty": "粘贴表头与至少一行数据后点击「填充空白」",
+   "result": {"title": "填充结果", "tag": "CSV", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^name,"},
+   "workspace": {"model": "W-12+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true},
    "presets": [
-    {
-     "label": "基本",
-     "values": {
-      "value": "name,city,city2\nTom,SH,\nAnn,,BJ\nBob,,"
-     }
-    },
-    {
-     "label": "无空格",
-     "values": {
-      "value": "name,city\nTom,SH\nAnn,BJ"
-     }
-    },
-    {
-     "label": "仅表头",
-     "values": {
-      "value": "name"
-     }
-    },
-    {
-     "label": "空串",
-     "values": {
-      "value": " "
-     }
-    }
+    {"label": "基本", "values": {"direction": "down", "value": "name,city,city2\nTom,SH,\nAnn,,BJ\nBob,,"}},
+    {"label": "无空格", "values": {"direction": "down", "value": "name,city\nTom,SH\nAnn,BJ"}},
+    {"label": "向上", "values": {"direction": "up", "value": "name,city,city2\nTom,SH,\nAnn,,BJ\nBob,,"}},
+    {"label": "仅表头", "values": {"direction": "down", "value": "name"}}
    ]
   },
   "csvx::headernorm": {

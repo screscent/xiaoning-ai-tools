@@ -4994,20 +4994,34 @@ function csvxTopN(s){
   }
   return out.map(r=>r.map(csvxJoinQuote).join(',')).join('\n')+'\n\n分组 '+groups.size+' 个｜每组取前 '+n+' 行';
 }
-function csvxFillDown(s){
-  const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(lines.length<2)return '需要表头与至少一行数据';
-  const split=l=>l.split(',').map(x=>x.trim());
-  const head=split(lines[0]);
-  const rows=lines.slice(1).map(split);
+function csvxFillDown(s,options){
+  const fail=(message,field)=>{const e=new String(message);e.__xnError=1;e.__xnField=field||'value';return e};
+  const hasDirection=options&&Object.prototype.hasOwnProperty.call(options,'direction');
+  const direction=hasDirection?options.direction:'down';
+  if(direction!=='down'&&direction!=='up')return fail('填充方向无效：请选择向下或向上','direction');
+  const text=String(s??'');
+  if(!text.trim())return fail('需要表头与至少一行数据','value');
+  const parsed=csvxJoinParse(text,1);
+  if(parsed.error)return fail(parsed.error,'value');
+  const records=parsed.records.filter(r=>!r.blank).map(r=>r.fields.map(v=>String(v.value).trim()));
+  if(records.length<2)return fail('需要表头与至少一行数据','value');
+  const head=records[0],width=head.length;
+  const rows=records.slice(1).map(r=>{
+    const row=r.slice();
+    while(row.length<width)row.push('');
+    return row;
+  });
   let filled=0;
-  for(let i=1;i<rows.length;i++){
-    for(let j=0;j<head.length;j++){
-      const cur=rows[i][j],prev=rows[i-1][j];
-      if((cur===undefined||cur==='')&&prev!==undefined&&prev!==''){rows[i][j]=prev;filled++}
+  const fillAt=(i,sourceI)=>{
+    for(let j=0;j<width;j++){
+      if(rows[i][j]===''&&rows[sourceI][j]!==''){rows[i][j]=rows[sourceI][j];filled++}
     }
-  }
-  return [head.join(','),...rows.map(r=>r.join(','))].join('\n')+'\n\n向下填充 '+filled+' 格';
+  };
+  if(direction==='down')for(let i=1;i<rows.length;i++)fillAt(i,i-1);
+  else for(let i=rows.length-2;i>=0;i--)fillAt(i,i+1);
+  const label=direction==='up'?'向上':'向下';
+  const quoteCell=(value,row)=>row.length===1&&String(value)===''?'""':csvxJoinQuote(value);
+  return [head,...rows].map(r=>r.map(v=>quoteCell(v,r)).join(',')).join('\n')+'\n\n'+label+'填充 '+filled+' 格';
 }
 // ===== CSV 高级补充（表头规范化 / 按行分块 / 删空值行）=====
 function csvHeaderNorm(s){
