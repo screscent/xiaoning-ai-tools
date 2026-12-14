@@ -17,26 +17,28 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="csvx::splitrows">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行写 列名,分隔符，其后粘贴 CSV；把单元格多值拆行（每值一行）。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">拆分多行</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
-  </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴列名与 CSV 后点击「拆分多行」</p></div>
+<section class="tool-workspace ws-separated" data-form="csvx::splitrows" data-workspace="W-12+W-01" data-relation="R1">
+  <section class="panel tool-form-panel">
+    <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">按字面分隔符拆分，不把 |、. 等当正则；每个片段先去首尾空格。保留空项会让连续/首尾分隔符生成空值行，跳过空项则不生成。其他列不 trim。高级 raw 独立使用首行 列名[,分隔符]，固定保留空项。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+    <div id="toolFormFields" class="form-grid"></div>
+    <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+    <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+    <div class="actions form-actions">
+      <button id="formRun" class="primary" type="button">拆分多行</button>
+      <button id="formReset" class="ghost" type="button">重置</button>
+      <button id="formCopy" class="ghost" type="button">复制结果</button>
+      <span id="formMsg" class="msg" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="panel result-panel" data-result-view="rv07">
+    <div class="panel-head"><h2>拆分结果</h2><span class="panel-tag">CSV</span></div>
+    <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">确认拆分列、分隔符与 CSV 后点击「拆分多行」</p></div>
+  </section>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/csvx/filter.html">按列筛选</a><a class="chip" href="../../tools/csvx/sort.html">按列排序</a><a class="chip" href="../../tools/csvx/dedup.html">按列去重</a><a class="chip" href="../../tools/csvx/math.html">列运算</a></div></section>
 <details class="advanced-input">
   <summary>高级：直接输入原始参数</summary>
-  <p class="muted">格式：tags,|
+  <p class="muted">格式：tags
 name,tags
 Tom,a|b
 Ann,c。适合批量或脚本化输入。</p>
@@ -45,7 +47,7 @@ Ann,c。适合批量或脚本化输入。</p>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "splitrows"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 8, "label": "列名,分隔符 + CSV", "default": "tags,|\nname,tags\nTom,a|b\nAnn,c", "placeholder": "首行写 列名,分隔符，其后粘贴 CSV"}], "compose": "{value}", "example": "tags,|\nname,tags\nTom,a|b\nAnn,c", "submitLabel": "拆分多行", "hint": "首行写 列名,分隔符，其后粘贴 CSV；把单元格多值拆行（每值一行）。", "empty": "粘贴列名与 CSV 后点击「拆分多行」", "result": {"primaryMatch": "^name,"}, "presets": [{"label": "竖线", "values": {"value": "tags,|\nname,tags\nTom,a|b\nAnn,c"}}, {"label": "分号", "values": {"value": "tags,;\nname,tags\nTom,a;b"}}, {"label": "缺列", "values": {"value": "zip,|\nname,tags\nTom,a|b"}}, {"label": "空串", "values": {"value": " "}}], "key": "splitrows"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "column", "type": "text", "label": "拆分列", "default": "tags", "placeholder": "如 tags；大小写敏感"}, {"id": "sep", "type": "text", "label": "分隔符（字面文本）", "default": "|", "placeholder": "如 |、;、||；不按正则解释"}, {"id": "emptyMode", "type": "segment", "label": "空片段策略", "default": "keep", "options": [{"value": "keep", "label": "保留空项"}, {"value": "drop", "label": "跳过空项"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV（首行表头）", "default": "name,tags\nTom,a|b\nAnn,c", "placeholder": "首行表头；支持引号内逗号、转义引号与嵌入换行"}], "compose": "{column}\n{value}", "composeMode": "raw", "genOptions": {"sep": "sep", "emptyMode": "emptyMode"}, "example": "tags\nname,tags\nTom,a|b\nAnn,c", "submitLabel": "拆分多行", "hint": "按字面分隔符拆分，不把 |、. 等当正则；每个片段先去首尾空格。保留空项会让连续/首尾分隔符生成空值行，跳过空项则不生成。其他列不 trim。高级 raw 独立使用首行 列名[,分隔符]，固定保留空项。", "empty": "确认拆分列、分隔符与 CSV 后点击「拆分多行」", "result": {"title": "拆分结果", "tag": "CSV", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^name,"}, "workspace": {"model": "W-12+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}, "presets": [{"label": "基本", "values": {"column": "tags", "sep": "|", "emptyMode": "keep", "value": "name,tags\nTom,a|b\nAnn,c"}}, {"label": "分号", "values": {"column": "tags", "sep": ";", "emptyMode": "keep", "value": "name,tags\nTom,a;b"}}, {"label": "跳过空项", "values": {"column": "tags", "sep": "|", "emptyMode": "drop", "value": "name,tags\nTom,|a||\nAnn,\nBob,\"\""}}, {"label": "完整 CSV", "values": {"column": "tags", "sep": "|", "emptyMode": "keep", "value": "name,tags,note\nTom,a|b,\"first\nsecond\"\nAnn,c,\"x,y\""}}, {"label": "缺列", "values": {"column": "zip", "sep": "|", "emptyMode": "keep", "value": "name,tags\nTom,a|b"}}], "key": "splitrows"};</script>
 <script src="../../assets/toolsets/csvx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

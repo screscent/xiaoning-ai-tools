@@ -6968,14 +6968,45 @@ function csvxDateFmt(s,options){
   const csvText=[head,...rows].map(r=>r.map(v=>quote(v,r)).join(',')).join('\n');
   return csvText+'\n\n格式化为 '+fmt+'，无法解析 '+bad+' 行';
 }
-function csvxSplitRows(s){
-  const {cfg,body}=csvzHead(s); const p=cfg.split(',').map(x=>x.trim()); const col=p[0],sep=p[1]||'|';
-  if(!col)return '首行写「列名,分隔符」，其后为 CSV';
-  const t=csvzParse(body); if(!t)return 'CSV 为空';
-  const i=t.header.indexOf(col); if(i<0)return '列不存在：'+col;
+function csvxSplitRows(s,options){
+  const rawMode=options===undefined;
+  const fail=(message,field)=>{const e=new String(message);e.__xnError=1;e.__xnField=field||'value';return e};
+  const text=String(s??'');const firstBreak=text.search(/\r\n|\n|\r/);
+  const configLine=firstBreak<0?text:text.slice(0,firstBreak);
+  const body=firstBreak<0?'':text.slice(firstBreak).replace(/^(?:\r\n|\n|\r)/,'');
+  let col='',sep='|',emptyMode='keep';
+  if(rawMode){
+    const cfg=configLine.split(',').map(x=>x.trim());
+    col=cfg[0]||'';
+    if(!col||firstBreak<0)return fail('首行写「列名,分隔符」，其后为 CSV','value');
+    if(cfg.length>2)return fail('首行配置应为 列名[,分隔符]','value');
+    sep=cfg[1]||'|';
+  }else{
+    if(!options||typeof options!=='object'||Array.isArray(options)||!Object.prototype.hasOwnProperty.call(options,'sep')||typeof options.sep!=='string'||options.sep.length<1)return fail('分隔符无效：请输入至少 1 个字符','sep');
+    if(!Object.prototype.hasOwnProperty.call(options,'emptyMode')||(options.emptyMode!=='keep'&&options.emptyMode!=='drop'))return fail('空片段策略无效：请选择保留空片段或跳过空片段','emptyMode');
+    sep=options.sep;emptyMode=options.emptyMode;col=configLine.trim();
+    if(!col)return fail('请填写拆分列（如 tags）','column');
+  }
+  if(!body.trim())return fail('缺少 CSV 内容','value');
+  const parsed=csvxJoinParse(body,1);
+  if(parsed.error)return fail(parsed.error,'value');
+  const records=parsed.records.filter(r=>!r.blank).map(r=>r.fields.map(v=>String(v.value)));
+  if(!records.length)return fail('缺少 CSV 内容','value');
+  const head=records[0],matchHead=head.map(h=>h.trim());
+  const i=matchHead.indexOf(col);
+  if(i<0)return fail('列不存在：'+col+'（可用：'+matchHead.join(' / ')+'）',rawMode?'value':'column');
   const out=[];
-  for(const r of t.rows){for(const part of String(r[i]??'').split(sep)){const nr=[...r];nr[i]=part.trim();out.push(nr);}}
-  return csvzOut(t.header,out)+'\n\n拆分为 '+out.length+' 行';
+  for(const r of records.slice(1)){
+    const value=i<r.length?r[i]:'';
+    let parts=String(value).split(sep).map(v=>v.trim());
+    if(emptyMode==='drop')parts=parts.filter(v=>v!=='');
+    for(const part of parts){
+      const nr=r.slice();nr[i]=part;out.push(nr);
+    }
+  }
+  const quote=(value,row)=>{const v=String(value??'');if(row.length===1&&v.trim()==='')return '"'+v.replace(/"/g,'""')+'"';return csvxJoinQuote(v)};
+  const csvText=[head,...out].map(r=>r.map(v=>quote(v,r)).join(',')).join('\n');
+  return csvText+'\n\n拆分为 '+out.length+' 行';
 }
 function csvxConcatRows(s){
   const {cfg,body}=csvzHead(s); const p=cfg.split(',').map(x=>x.trim()); const key=p[0],val=p[1],sep=p[2]||'; ';

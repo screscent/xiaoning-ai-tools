@@ -24301,49 +24301,26 @@
   "csvx::splitrows": {
    "toolset": "csvx",
    "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 8,
-     "label": "列名,分隔符 + CSV",
-     "default": "tags,|\nname,tags\nTom,a|b\nAnn,c",
-     "placeholder": "首行写 列名,分隔符，其后粘贴 CSV"
-    }
+    {"id": "column", "type": "text", "label": "拆分列", "default": "tags", "placeholder": "如 tags；大小写敏感"},
+    {"id": "sep", "type": "text", "label": "分隔符（字面文本）", "default": "|", "placeholder": "如 |、;、||；不按正则解释"},
+    {"id": "emptyMode", "type": "segment", "label": "空片段策略", "default": "keep", "options": [{"value": "keep", "label": "保留空项"}, {"value": "drop", "label": "跳过空项"}]},
+    {"id": "value", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV（首行表头）", "default": "name,tags\nTom,a|b\nAnn,c", "placeholder": "首行表头；支持引号内逗号、转义引号与嵌入换行"}
    ],
-   "compose": "{value}",
-   "example": "tags,|\nname,tags\nTom,a|b\nAnn,c",
+   "compose": "{column}\n{value}",
+   "composeMode": "raw",
+   "genOptions": {"sep": "sep", "emptyMode": "emptyMode"},
+   "example": "tags\nname,tags\nTom,a|b\nAnn,c",
    "submitLabel": "拆分多行",
-   "hint": "首行写 列名,分隔符，其后粘贴 CSV；把单元格多值拆行（每值一行）。",
-   "empty": "粘贴列名与 CSV 后点击「拆分多行」",
-   "result": {
-    "primaryMatch": "^name,"
-   },
+   "hint": "按字面分隔符拆分，不把 |、. 等当正则；每个片段先去首尾空格。保留空项会让连续/首尾分隔符生成空值行，跳过空项则不生成。其他列不 trim。高级 raw 独立使用首行 列名[,分隔符]，固定保留空项。",
+   "empty": "确认拆分列、分隔符与 CSV 后点击「拆分多行」",
+   "result": {"title": "拆分结果", "tag": "CSV", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^name,"},
+   "workspace": {"model": "W-12+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true},
    "presets": [
-    {
-     "label": "竖线",
-     "values": {
-      "value": "tags,|\nname,tags\nTom,a|b\nAnn,c"
-     }
-    },
-    {
-     "label": "分号",
-     "values": {
-      "value": "tags,;\nname,tags\nTom,a;b"
-     }
-    },
-    {
-     "label": "缺列",
-     "values": {
-      "value": "zip,|\nname,tags\nTom,a|b"
-     }
-    },
-    {
-     "label": "空串",
-     "values": {
-      "value": " "
-     }
-    }
+    {"label": "基本", "values": {"column": "tags", "sep": "|", "emptyMode": "keep", "value": "name,tags\nTom,a|b\nAnn,c"}},
+    {"label": "分号", "values": {"column": "tags", "sep": ";", "emptyMode": "keep", "value": "name,tags\nTom,a;b"}},
+    {"label": "跳过空项", "values": {"column": "tags", "sep": "|", "emptyMode": "drop", "value": "name,tags\nTom,|a||\nAnn,\nBob,\"\""}},
+    {"label": "完整 CSV", "values": {"column": "tags", "sep": "|", "emptyMode": "keep", "value": "name,tags,note\nTom,a|b,\"first\nsecond\"\nAnn,c,\"x,y\""}},
+    {"label": "缺列", "values": {"column": "zip", "sep": "|", "emptyMode": "keep", "value": "name,tags\nTom,a|b"}}
    ]
   },
   "csvx::concatrows": {
