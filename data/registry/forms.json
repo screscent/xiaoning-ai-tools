@@ -24377,49 +24377,25 @@
   "csvx::regexfilter": {
    "toolset": "csvx",
    "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 8,
-     "label": "列名||正则 + CSV",
-     "default": "city||^S\nname,city\nTom,SH\nAnn,BJ\nBob,SZ",
-     "placeholder": "首行写 列名||正则（* 表示任意列），其后粘贴 CSV"
-    }
+    {"id": "column", "type": "text", "label": "列名（* 为任意列）", "default": "city", "placeholder": "如 city；trim 后匹配表头，大小写敏感"},
+    {"id": "pattern", "type": "text", "label": "正则（不加 flags）", "default": "^S", "placeholder": "如 ^S、Bob；不允许空串和换行，|| 可用于正则"},
+    {"id": "value", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV（首行表头）", "default": "name,city\nTom,SH\nAnn,BJ\nBob,SZ", "placeholder": "首行表头；支持引号内逗号、转义引号与嵌入换行"}
    ],
-   "compose": "{value}",
+   "compose": "{column}||{pattern}\n{value}",
+   "composeMode": "raw",
+   "genOptions": {"column": "column", "pattern": "pattern"},
    "example": "city||^S\nname,city\nTom,SH\nAnn,BJ\nBob,SZ",
    "submitLabel": "正则筛选",
-   "hint": "首行写 列名||正则（* 表示任意列），其后粘贴 CSV；按正则筛选命中行并统计行数。",
-   "empty": "粘贴配置与 CSV 后点击「正则筛选」",
-   "result": {
-    "primaryMatch": "^name,"
-   },
+   "hint": "按 JS 正则筛选并统计保留的数据行；* 测试实际存在的单元格，缺失目标列按空串匹配且不补列，其他列不 trim。高级 raw 与主表单共用首行 列名||正则，正则中的额外 || 不截断。",
+   "empty": "确认列名、正则与 CSV 后点击「正则筛选」",
+   "result": {"title": "筛选结果", "tag": "CSV", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^name,"},
+   "workspace": {"model": "W-12+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true},
    "presets": [
-    {
-     "label": "前缀S",
-     "values": {
-      "value": "city||^S\nname,city\nTom,SH\nAnn,BJ\nBob,SZ"
-     }
-    },
-    {
-     "label": "任意列",
-     "values": {
-      "value": "*||Bob\nname,city\nTom,SH\nAnn,BJ\nBob,SZ"
-     }
-    },
-    {
-     "label": "无命中",
-     "values": {
-      "value": "city||^X\nname,city\nTom,SH"
-     }
-    },
-    {
-     "label": "缺列",
-     "values": {
-      "value": "zip||^S\nname,city\nTom,SH"
-     }
-    }
+    {"label": "前缀S", "values": {"column": "city", "pattern": "^S", "value": "name,city\nTom,SH\nAnn,BJ\nBob,SZ"}},
+    {"label": "任意列", "values": {"column": "*", "pattern": "Bob", "value": "name,city\nTom,SH\nAnn,BJ\nBob,SZ"}},
+    {"label": "无命中", "values": {"column": "city", "pattern": "^X", "value": "name,city\nTom,SH"}},
+    {"label": "完整 CSV", "values": {"column": "city", "pattern": "^S", "value": "name,city,note\nTom,SH,\"first\nsecond\"\nAnn,BJ,\"x,y\"\nBob,SZ,z"}},
+    {"label": "缺列", "values": {"column": "zip", "pattern": "^S", "value": "name,city\nTom,SH"}}
    ]
   },
   "csvx::explode": {
