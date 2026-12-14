@@ -17,21 +17,23 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="csvx::dedup">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行写去重列（可多列，逗号分隔），其后粘贴 CSV；重复行只留第一条，输出末尾附「去重后 N 行（原 M 行）」。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">去重</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
-  </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴去重列与 CSV 后点击「去重」</p></div>
+<section class="tool-workspace ws-separated" data-form="csvx::dedup" data-workspace="W-12+W-01" data-relation="R1">
+  <section class="panel tool-form-panel">
+    <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">指定列模式按所列表头去重；整行模式比较全部字段并忽略去重列。默认保留首条，也可保留末条；保留行按原 CSV 顺序输出。支持引号内逗号、换行与 &quot;&quot; 转义，高级 raw 固定指定列 + 首条。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+    <div id="toolFormFields" class="form-grid"></div>
+    <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+    <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+    <div class="actions form-actions">
+      <button id="formRun" class="primary" type="button">去重</button>
+      <button id="formReset" class="ghost" type="button">重置</button>
+      <button id="formCopy" class="ghost" type="button">复制结果</button>
+      <span id="formMsg" class="msg" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="panel result-panel" data-result-view="rv07">
+    <div class="panel-head"><h2>去重结果</h2><span class="panel-tag">CSV</span></div>
+    <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">确认去重列与 CSV 后点击「去重」</p></div>
+  </section>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/csvx/filter.html">按列筛选</a><a class="chip" href="../../tools/csvx/sort.html">按列排序</a><a class="chip" href="../../tools/csvx/math.html">列运算</a><a class="chip" href="../../tools/csvx/sql.html">转 SQL INSERT</a></div></section>
 <details class="advanced-input">
@@ -46,7 +48,7 @@ Bob,SH。适合批量或脚本化输入。</p>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "dedup"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 8, "label": "去重列 + CSV", "default": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH", "placeholder": "首行写去重列（可多列，逗号分隔），其后粘贴 CSV"}], "compose": "{value}", "example": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH", "submitLabel": "去重", "hint": "首行写去重列（可多列，逗号分隔），其后粘贴 CSV；重复行只留第一条，输出末尾附「去重后 N 行（原 M 行）」。", "empty": "粘贴去重列与 CSV 后点击「去重」", "result": {"primaryMatch": "^name"}, "presets": [{"label": "单列去重", "values": {"value": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH"}}, {"label": "多列去重", "values": {"value": "city,level\nname,city,level\nTom,SH,A\nAnn,SH,B\nBob,SH,A"}}, {"label": "无重复", "values": {"value": "city\nname,city\nTom,SH\nAnn,BJ"}}, {"label": "缺列", "values": {"value": "zip\nname,city\nTom,SH"}}], "key": "dedup"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "columns", "type": "text", "label": "去重列（逗号分隔；整行时忽略）", "default": "city", "placeholder": "如 city 或 city,level"}, {"id": "scope", "type": "segment", "label": "去重范围", "default": "columns", "options": [{"value": "columns", "label": "指定列"}, {"value": "row", "label": "整行"}]}, {"id": "keep", "type": "segment", "label": "重复记录保留", "default": "first", "options": [{"value": "first", "label": "保留首条"}, {"value": "last", "label": "保留末条"}]}, {"id": "csv", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV（首行表头）", "default": "name,city\nTom,SH\nAnn,BJ\nBob,SH", "required": true, "placeholder": "首行表头，其后数据记录；支持引号内逗号与换行"}], "compose": "{columns}\n{csv}", "composeMode": "raw", "genOptions": {"scope": "scope", "keep": "keep"}, "example": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH", "submitLabel": "去重", "hint": "指定列模式按所列表头去重；整行模式比较全部字段并忽略去重列。默认保留首条，也可保留末条；保留行按原 CSV 顺序输出。支持引号内逗号、换行与 \"\" 转义，高级 raw 固定指定列 + 首条。", "empty": "确认去重列与 CSV 后点击「去重」", "result": {"title": "去重结果", "tag": "CSV", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^name,"}, "workspace": {"model": "W-12+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}, "presets": [{"label": "单列基本", "values": {"columns": "city", "scope": "columns", "keep": "first", "csv": "name,city\nTom,SH\nAnn,BJ\nBob,SH"}}, {"label": "组合键", "values": {"columns": "city,level", "scope": "columns", "keep": "first", "csv": "name,city,level\nTom,SH,A\nAnn,SH,B\nBob,SH,A"}}, {"label": "保留末条", "values": {"columns": "city", "scope": "columns", "keep": "last", "csv": "name,city,version\nTom,SH,first\nAnn,BJ,only\nBob,SH,last"}}, {"label": "整行重复", "values": {"columns": "name,city,note", "scope": "row", "keep": "first", "csv": "name,city,note\nTom,SH,same\nTom,SH,same\nTom,SH,different"}}], "key": "dedup"};</script>
 <script src="../../assets/toolsets/csvx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

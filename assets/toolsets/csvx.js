@@ -1,5 +1,5 @@
 
-const TOOLS=[{"key": "filter", "name": "按列筛选", "desc": "按列筛选：选列、填值，保留匹配行", "impl": "csvzFilter"}, {"key": "sort", "name": "按列排序", "desc": "按列排序：选列与升/降序，数字与中文自动识别", "impl": "csvzSort"}, {"key": "dedup", "name": "按列去重", "desc": "按一列或多列去重，保留首次出现", "impl": "csvzDedup"}, {"key": "math", "name": "列运算", "desc": "新建计算列：列 A 与列 B 做 + − × ÷", "impl": "csvzMath"}, {"key": "sql", "name": "转 SQL INSERT", "desc": "导出 SQL INSERT：填表名即可，自动转义引号", "impl": "csvzSql"}, {"key": "pivot", "name": "长表转宽表", "desc": "长表转宽表：选行维度、列维度与值列，重复数字自动求和", "impl": "csvzPivot"}, {"key": "melt", "name": "宽表转长表", "desc": "宽表转长表：选保留的 id 列，其余列折叠为「变量,值」", "impl": "csvzMelt"}, {"key": "group", "name": "按列分组拆分", "desc": "按列分组拆分，输出各组块（含表头）", "impl": "csvzGroup"}, {"key": "tomd", "name": "CSV 转 Markdown", "desc": "CSV 转 Markdown 表格", "impl": "csvzToMd"}, {"key": "stats", "name": "列统计", "desc": "每列非空、唯一值与数值 min/max/avg", "impl": "csvzStats"}, {"key": "cols", "name": "保留指定列", "desc": "只保留勾选的列", "impl": "csvzCols"}, {"key": "tohtml", "name": "CSV 转 HTML 表格", "desc": "输出可粘贴的 HTML 表格，含转义", "impl": "csvzToHtml"}, {"key": "ndjson", "name": "CSV 转 NDJSON", "desc": "每行一个 JSON 对象（JSON Lines）", "impl": "csvToNdjson"}, {"key": "numfilter", "name": "数值过滤", "desc": "按数值条件筛选行（≥ ≤ > < ≠）", "impl": "csvNumFilter"}, {"key": "dropcols", "name": "删除指定列", "desc": "勾选要删除的列，输出剩余列", "impl": "csvxDropCols"}, {"key": "freq", "name": "列取值频次", "desc": "统计某列取值频次与占比", "impl": "csvxFreq"}, {"key": "transpose", "name": "行列转置", "desc": "小表行列互换（≤50 行 × ≤30 列）", "impl": "csvxTranspose"}, {"key": "join", "name": "两表按键连接", "desc": "两表按键左连接：左右各粘贴一张表", "impl": "csvxJoin"}, {"key": "topn", "name": "分组取前 N 行", "desc": "分组后按某列降序取前 N 行", "impl": "csvxTopN"}, {"key": "filldown", "name": "空值向下填充", "desc": "空白单元格沿用上一行同列值（还原合并单元格）", "impl": "csvxFillDown"}, {"key": "headernorm", "name": "表头规范化", "desc": "表头去空格、转小写、空格转下划线、重名加后缀", "impl": "csvHeaderNorm"}, {"key": "chunk", "name": "按行分块", "desc": "按每块行数生成分块计划（起止行与预览）", "impl": "csvChunk"}, {"key": "dropempty", "name": "删除空值行", "desc": "删除勾选列为空的行", "impl": "csvDropEmptyRows"}, {"key": "datefmt", "name": "日期列统一格式", "desc": "列名,iso/slash/us + CSV → 统一日期格式", "impl": "csvxDateFmt"}, {"key": "splitrows", "name": "按分隔符拆行", "desc": "列名,分隔符 + CSV → 一个单元格拆多行", "impl": "csvxSplitRows"}, {"key": "concatrows", "name": "按 key 合并行", "desc": "key列,值列,连接符 + CSV → 同 key 值合并", "impl": "csvxConcatRows"}, {"key": "regexreplace", "name": "正则替换", "desc": "列名||正则||替换 + CSV → 替换匹配内容", "impl": "csvxRegexReplace"}, {"key": "regexfilter", "name": "正则筛选行", "desc": "列名||正则（* 为任意列）+ CSV → 命中行", "impl": "csvxRegexFilter"}, {"key": "explode", "name": "JSON 数组展开", "desc": "列名 + CSV → 数组元素拆成多行", "impl": "csvxExplode"}, {"key": "mask", "name": "列脱敏", "desc": "列名 + CSV → 保留首尾、中间 ***", "impl": "csvxMask"}, {"key": "domain", "name": "域名提取统计", "desc": "列名,email/url + CSV → 域名频次", "impl": "csvxDomain"}, {"key": "cumsum", "name": "累计求和列", "desc": "列名,新列名 + CSV → 追加累计列", "impl": "csvxCumSum"}, {"key": "quantile", "name": "列分位数", "desc": "列名 + CSV → 最小/P25/中位/P75/最大", "impl": "csvxQuantile"}];
+const TOOLS=[{"key": "filter", "name": "按列筛选", "desc": "按列筛选：选列、填值，保留匹配行", "impl": "csvzFilter"}, {"key": "sort", "name": "按列排序", "desc": "按列排序：选列与升/降序，数字与中文自动识别", "impl": "csvzSort"}, {"key": "dedup", "name": "按列去重", "desc": "按一列、多列或整行去重，可保留首条或末条", "impl": "csvxDedup"}, {"key": "math", "name": "列运算", "desc": "新建计算列：列 A 与列 B 做 + − × ÷", "impl": "csvzMath"}, {"key": "sql", "name": "转 SQL INSERT", "desc": "导出 SQL INSERT：填表名即可，自动转义引号", "impl": "csvzSql"}, {"key": "pivot", "name": "长表转宽表", "desc": "长表转宽表：选行维度、列维度与值列，重复数字自动求和", "impl": "csvzPivot"}, {"key": "melt", "name": "宽表转长表", "desc": "宽表转长表：选保留的 id 列，其余列折叠为「变量,值」", "impl": "csvzMelt"}, {"key": "group", "name": "按列分组拆分", "desc": "按列分组拆分，输出各组块（含表头）", "impl": "csvzGroup"}, {"key": "tomd", "name": "CSV 转 Markdown", "desc": "CSV 转 Markdown 表格", "impl": "csvzToMd"}, {"key": "stats", "name": "列统计", "desc": "每列非空、唯一值与数值 min/max/avg", "impl": "csvzStats"}, {"key": "cols", "name": "保留指定列", "desc": "只保留勾选的列", "impl": "csvzCols"}, {"key": "tohtml", "name": "CSV 转 HTML 表格", "desc": "输出可粘贴的 HTML 表格，含转义", "impl": "csvzToHtml"}, {"key": "ndjson", "name": "CSV 转 NDJSON", "desc": "每行一个 JSON 对象（JSON Lines）", "impl": "csvToNdjson"}, {"key": "numfilter", "name": "数值过滤", "desc": "按数值条件筛选行（≥ ≤ > < ≠）", "impl": "csvNumFilter"}, {"key": "dropcols", "name": "删除指定列", "desc": "勾选要删除的列，输出剩余列", "impl": "csvxDropCols"}, {"key": "freq", "name": "列取值频次", "desc": "统计某列取值频次与占比", "impl": "csvxFreq"}, {"key": "transpose", "name": "行列转置", "desc": "小表行列互换（≤50 行 × ≤30 列）", "impl": "csvxTranspose"}, {"key": "join", "name": "两表按键连接", "desc": "两表按键左连接：左右各粘贴一张表", "impl": "csvxJoin"}, {"key": "topn", "name": "分组取前 N 行", "desc": "分组后按某列降序取前 N 行", "impl": "csvxTopN"}, {"key": "filldown", "name": "空值向下填充", "desc": "空白单元格沿用上一行同列值（还原合并单元格）", "impl": "csvxFillDown"}, {"key": "headernorm", "name": "表头规范化", "desc": "表头去空格、转小写、空格转下划线、重名加后缀", "impl": "csvHeaderNorm"}, {"key": "chunk", "name": "按行分块", "desc": "按每块行数生成分块计划（起止行与预览）", "impl": "csvChunk"}, {"key": "dropempty", "name": "删除空值行", "desc": "删除勾选列为空的行", "impl": "csvDropEmptyRows"}, {"key": "datefmt", "name": "日期列统一格式", "desc": "列名,iso/slash/us + CSV → 统一日期格式", "impl": "csvxDateFmt"}, {"key": "splitrows", "name": "按分隔符拆行", "desc": "列名,分隔符 + CSV → 一个单元格拆多行", "impl": "csvxSplitRows"}, {"key": "concatrows", "name": "按 key 合并行", "desc": "key列,值列,连接符 + CSV → 同 key 值合并", "impl": "csvxConcatRows"}, {"key": "regexreplace", "name": "正则替换", "desc": "列名||正则||替换 + CSV → 替换匹配内容", "impl": "csvxRegexReplace"}, {"key": "regexfilter", "name": "正则筛选行", "desc": "列名||正则（* 为任意列）+ CSV → 命中行", "impl": "csvxRegexFilter"}, {"key": "explode", "name": "JSON 数组展开", "desc": "列名 + CSV → 数组元素拆成多行", "impl": "csvxExplode"}, {"key": "mask", "name": "列脱敏", "desc": "列名 + CSV → 保留首尾、中间 ***", "impl": "csvxMask"}, {"key": "domain", "name": "域名提取统计", "desc": "列名,email/url + CSV → 域名频次", "impl": "csvxDomain"}, {"key": "cumsum", "name": "累计求和列", "desc": "列名,新列名 + CSV → 追加累计列", "impl": "csvxCumSum"}, {"key": "quantile", "name": "列分位数", "desc": "列名 + CSV → 最小/P25/中位/P75/最大", "impl": "csvxQuantile"}];
 
 function hexD(s){const a=s.trim().replace(/\s+/g,'').match(/.{1,2}/g)||[];return new TextDecoder().decode(new Uint8Array(a.map(h=>parseInt(h,16))))}
 function binE(s){return [...new TextEncoder().encode(s)].map(b=>b.toString(2).padStart(8,'0')).join(' ')}
@@ -4505,14 +4505,52 @@ function csvzSort(s){
   });
   return csvzOut(t.header,rows)
 }
-function csvzDedup(s){
-  const {cfg,body}=csvzHead(s);const cols=cfg.split(/[,，]/).map(x=>x.trim()).filter(Boolean);
-  if(!cols.length)return '首行写去重列（可多列，逗号分隔），其后为 CSV';
-  const t=csvzParse(body);if(!t)return 'CSV 为空';
-  const idx=cols.map(c=>t.header.indexOf(c));if(idx.some(i=>i<0))return '列不存在：'+cols.join('/');
-  const seen=new Set();const rows=[];
-  for(const r of t.rows){const k=idx.map(i=>r[i]||'').join('\u0001');if(!seen.has(k)){seen.add(k);rows.push(r)}}
-  return csvzOut(t.header,rows)+'\n\n去重后 '+rows.length+' 行（原 '+t.rows.length+' 行）'
+function csvxDedup(s,options){
+  const rawMode=options===undefined;
+  const fail=(message,field)=>{const e=new String(message);e.__xnError=1;e.__xnField=field||(rawMode?'value':'csv');return e};
+  let scope='columns',keep='first';
+  if(!rawMode){
+    if(!options||typeof options!=='object'||Array.isArray(options))return fail('去重范围无效：请选择指定列或整行','scope');
+    if(!Object.prototype.hasOwnProperty.call(options,'scope')||(options.scope!=='columns'&&options.scope!=='row'))return fail('去重范围无效：请选择指定列或整行','scope');
+    scope=options.scope;
+    if(!Object.prototype.hasOwnProperty.call(options,'keep')||(options.keep!=='first'&&options.keep!=='last'))return fail('保留策略无效：请选择首条或末条','keep');
+    keep=options.keep;
+  }
+  const text=String(s??'');const firstBreak=text.search(/\r\n|\n|\r/);
+  const configLine=firstBreak<0?text:text.slice(0,firstBreak);
+  const body=firstBreak<0?'':text.slice(firstBreak).replace(/^(?:\r\n|\n|\r)/,'');
+  const cols=configLine.split(/[,，]/).map(x=>x.trim()).filter(Boolean);
+  if(scope==='columns'&&!cols.length)return fail(rawMode?'首行写去重列（可多列，逗号分隔），其后为 CSV':'请填写去重列（可多列，逗号分隔）',rawMode?'value':'columns');
+  if(!body.trim())return fail('CSV 为空',rawMode?'value':'csv');
+  const parsed=csvxJoinParse(body,2);
+  if(parsed.error)return fail(parsed.error,rawMode?'value':'csv');
+  const records=parsed.records.filter(r=>!r.blank).map(r=>r.fields.map(v=>String(v.value).trim()));
+  if(!records.length)return fail('CSV 为空',rawMode?'value':'csv');
+  const head=records[0],data=records.slice(1);
+  let width=head.length;
+  if(scope==='row')for(const r of data)width=Math.max(width,r.length);
+  const rows=data.map(r=>{
+    const row=r.slice();
+    if(scope==='columns'&&row.length<width)while(row.length<width)row.push('');
+    else if(scope==='row'&&row.length<width)while(row.length<width)row.push('');
+    return row;
+  });
+  const indexes=scope==='row'?Array.from({length:width},(_,i)=>i):cols.map(c=>head.indexOf(c));
+  if(scope==='columns'){
+    const missing=cols.filter((_,i)=>indexes[i]<0);
+    if(missing.length)return fail('列不存在：'+missing.join('/'),rawMode?'value':'columns');
+  }
+  const keys=rows.map(r=>JSON.stringify(indexes.map(i=>r[i]??'')));
+  const lastIndex=new Map();
+  if(keep==='last')keys.forEach((k,i)=>lastIndex.set(k,i));
+  const seen=new Set(),kept=[];
+  keys.forEach((k,i)=>{
+    if(keep==='first'){if(seen.has(k))return;seen.add(k);kept.push(rows[i])}
+    else if(lastIndex.get(k)===i)kept.push(rows[i]);
+  });
+  const quote=(value,row)=>row.length===1&&String(value)===''?'""':csvxJoinQuote(value);
+  const csvText=[head,...kept].map(r=>r.map(v=>quote(v,r)).join(',')).join('\n');
+  return csvText+'\n\n去重后 '+kept.length+' 行（原 '+rows.length+' 行）';
 }
 function csvzMath(s){
   const {cfg,body}=csvzHead(s);const m=cfg.match(/^([^=]+)=(.+)$/);
@@ -6918,6 +6956,6 @@ function csvxQuantile(s){
   const q=p=>{const pos=(nums.length-1)*p,lo=Math.floor(pos),hi=Math.ceil(pos);return nums[lo]+(nums[hi]-nums[lo])*(pos-lo);};
   return '列「'+col+'」数值 '+nums.length+' 个\n最小 '+nums[0]+'｜P25 '+q(.25).toFixed(2)+'｜中位数 '+q(.5).toFixed(2)+'｜P75 '+q(.75).toFixed(2)+'｜最大 '+nums[nums.length-1];
 }
-const GEN={ filter:csvzFilter,sort:csvzSort,dedup:csvzDedup,math:csvzMath,sql:csvzSql,pivot:csvzPivot,melt:csvzMelt,group:csvzGroup,tomd:csvzToMd,stats:csvzStats,cols:csvzCols,tohtml:csvzToHtml,ndjson:csvToNdjson,numfilter:csvNumFilter,dropcols:csvxDropCols,freq:csvxFreq,transpose:csvxTranspose,join:csvxJoin,topn:csvxTopN,filldown:csvxFillDown,headernorm:csvHeaderNorm,chunk:csvChunk,dropempty:csvDropEmptyRows,datefmt:csvxDateFmt,splitrows:csvxSplitRows,concatrows:csvxConcatRows,regexreplace:csvxRegexReplace,regexfilter:csvxRegexFilter,explode:csvxExplode,mask:csvxMask,domain:csvxDomain,cumsum:csvxCumSum,quantile:csvxQuantile };
+const GEN={ filter:csvzFilter,sort:csvzSort,dedup:csvxDedup,math:csvzMath,sql:csvzSql,pivot:csvzPivot,melt:csvzMelt,group:csvzGroup,tomd:csvzToMd,stats:csvzStats,cols:csvzCols,tohtml:csvzToHtml,ndjson:csvToNdjson,numfilter:csvNumFilter,dropcols:csvxDropCols,freq:csvxFreq,transpose:csvxTranspose,join:csvxJoin,topn:csvxTopN,filldown:csvxFillDown,headernorm:csvHeaderNorm,chunk:csvChunk,dropempty:csvDropEmptyRows,datefmt:csvxDateFmt,splitrows:csvxSplitRows,concatrows:csvxConcatRows,regexreplace:csvxRegexReplace,regexfilter:csvxRegexFilter,explode:csvxExplode,mask:csvxMask,domain:csvxDomain,cumsum:csvxCumSum,quantile:csvxQuantile };
 
 window.TOOLSET_GEN=GEN;

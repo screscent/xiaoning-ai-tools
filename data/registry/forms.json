@@ -23413,49 +23413,25 @@
   "csvx::dedup": {
    "toolset": "csvx",
    "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 8,
-     "label": "去重列 + CSV",
-     "default": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
-     "placeholder": "首行写去重列（可多列，逗号分隔），其后粘贴 CSV"
-    }
+    {"id": "columns", "type": "text", "label": "去重列（逗号分隔；整行时忽略）", "default": "city", "placeholder": "如 city 或 city,level"},
+    {"id": "scope", "type": "segment", "label": "去重范围", "default": "columns", "options": [{"value": "columns", "label": "指定列"}, {"value": "row", "label": "整行"}]},
+    {"id": "keep", "type": "segment", "label": "重复记录保留", "default": "first", "options": [{"value": "first", "label": "保留首条"}, {"value": "last", "label": "保留末条"}]},
+    {"id": "csv", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV（首行表头）", "default": "name,city\nTom,SH\nAnn,BJ\nBob,SH", "required": true, "placeholder": "首行表头，其后数据记录；支持引号内逗号与换行"}
    ],
-   "compose": "{value}",
+   "compose": "{columns}\n{csv}",
+   "composeMode": "raw",
+   "genOptions": {"scope": "scope", "keep": "keep"},
    "example": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
    "submitLabel": "去重",
-   "hint": "首行写去重列（可多列，逗号分隔），其后粘贴 CSV；重复行只留第一条，输出末尾附「去重后 N 行（原 M 行）」。",
-   "empty": "粘贴去重列与 CSV 后点击「去重」",
-   "result": {
-    "primaryMatch": "^name"
-   },
+   "hint": "指定列模式按所列表头去重；整行模式比较全部字段并忽略去重列。默认保留首条，也可保留末条；保留行按原 CSV 顺序输出。支持引号内逗号、换行与 \"\" 转义，高级 raw 固定指定列 + 首条。",
+   "empty": "确认去重列与 CSV 后点击「去重」",
+   "result": {"title": "去重结果", "tag": "CSV", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^name,"},
+   "workspace": {"model": "W-12+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true},
    "presets": [
-    {
-     "label": "单列去重",
-     "values": {
-      "value": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH"
-     }
-    },
-    {
-     "label": "多列去重",
-     "values": {
-      "value": "city,level\nname,city,level\nTom,SH,A\nAnn,SH,B\nBob,SH,A"
-     }
-    },
-    {
-     "label": "无重复",
-     "values": {
-      "value": "city\nname,city\nTom,SH\nAnn,BJ"
-     }
-    },
-    {
-     "label": "缺列",
-     "values": {
-      "value": "zip\nname,city\nTom,SH"
-     }
-    }
+    {"label": "单列基本", "values": {"columns": "city", "scope": "columns", "keep": "first", "csv": "name,city\nTom,SH\nAnn,BJ\nBob,SH"}},
+    {"label": "组合键", "values": {"columns": "city,level", "scope": "columns", "keep": "first", "csv": "name,city,level\nTom,SH,A\nAnn,SH,B\nBob,SH,A"}},
+    {"label": "保留末条", "values": {"columns": "city", "scope": "columns", "keep": "last", "csv": "name,city,version\nTom,SH,first\nAnn,BJ,only\nBob,SH,last"}},
+    {"label": "整行重复", "values": {"columns": "name,city,note", "scope": "row", "keep": "first", "csv": "name,city,note\nTom,SH,same\nTom,SH,same\nTom,SH,different"}}
    ]
   },
   "csvx::math": {
