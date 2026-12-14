@@ -17,21 +17,23 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="csvx::domain">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行写 列名,email|url，其后粘贴 CSV；按域名聚合计数并计算占比。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">统计域名</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
-  </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴列名与 CSV 后点击「统计域名」</p></div>
+<section class="tool-workspace ws-separated" data-form="csvx::domain" data-workspace="W-12+W-01" data-relation="R1">
+  <section class="panel tool-form-panel">
+    <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">只统计目标列；样本=成功解析数，无法解析另计，占比按成功样本计算。URL 去 userinfo/端口并保留 www，不做 DNS 或注册域校验。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+    <div id="toolFormFields" class="form-grid"></div>
+    <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+    <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+    <div class="actions form-actions">
+      <button id="formRun" class="primary" type="button">统计域名</button>
+      <button id="formReset" class="ghost" type="button">重置</button>
+      <button id="formCopy" class="ghost" type="button">复制结果</button>
+      <span id="formMsg" class="msg" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="panel result-panel" data-result-view="rv07">
+    <div class="panel-head"><h2>域名统计</h2><span class="panel-tag">文本</span></div>
+    <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">确认列名、类型与 CSV 后点击「统计域名」</p></div>
+  </section>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/csvx/filter.html">按列筛选</a><a class="chip" href="../../tools/csvx/sort.html">按列排序</a><a class="chip" href="../../tools/csvx/dedup.html">按列去重</a><a class="chip" href="../../tools/csvx/math.html">列运算</a></div></section>
 <details class="advanced-input">
@@ -46,7 +48,7 @@ Bob,c@gmail.com。适合批量或脚本化输入。</p>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "domain"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 8, "label": "列名,类型 + CSV", "default": "email,email\nname,email\nTom,a@qq.com\nAnn,b@qq.com\nBob,c@gmail.com", "placeholder": "首行写 列名,email|url，其后粘贴 CSV"}], "compose": "{value}", "example": "email,email\nname,email\nTom,a@qq.com\nAnn,b@qq.com\nBob,c@gmail.com", "submitLabel": "统计域名", "hint": "首行写 列名,email|url，其后粘贴 CSV；按域名聚合计数并计算占比。", "empty": "粘贴列名与 CSV 后点击「统计域名」", "result": {"primaryMatch": "^域名"}, "presets": [{"label": "邮箱", "values": {"value": "email,email\nname,email\nTom,a@qq.com\nAnn,b@qq.com\nBob,c@gmail.com"}}, {"label": "网址", "values": {"value": "u,url\nn,u\nTom,https://www.163.com/x\nAnn,http://qq.com/y"}}, {"label": "缺列", "values": {"value": "zip,email\nn,e\nTom,a@qq.com"}}, {"label": "空串", "values": {"value": " "}}], "key": "domain"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "column", "type": "text", "label": "列名", "default": "email", "placeholder": "如 email 或 url 列；大小写敏感"}, {"id": "kind", "type": "select", "label": "提取类型", "default": "email", "options": [{"value": "email", "label": "邮箱域名"}, {"value": "url", "label": "网址域名"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV（首行表头）", "default": "name,email\nTom,a@qq.com\nAnn,b@qq.com\nBob,c@gmail.com", "placeholder": "支持引号内逗号、转义引号与嵌入换行"}], "compose": "{column},{kind}\n{value}", "composeMode": "raw", "genOptions": {"column": "column", "kind": "kind"}, "example": "email,email\nname,email\nTom,a@qq.com\nAnn,b@qq.com\nBob,c@gmail.com", "submitLabel": "统计域名", "hint": "只统计目标列；样本=成功解析数，无法解析另计，占比按成功样本计算。URL 去 userinfo/端口并保留 www，不做 DNS 或注册域校验。", "empty": "确认列名、类型与 CSV 后点击「统计域名」", "result": {"title": "域名统计", "tag": "文本", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^域名"}, "workspace": {"model": "W-12+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}, "presets": [{"label": "邮箱", "values": {"column": "email", "kind": "email", "value": "name,email\nTom,a@qq.com\nAnn,b@qq.com\nBob,c@gmail.com"}}, {"label": "网址", "values": {"column": "u", "kind": "url", "value": "name,u\nTom,https://www.163.com/x\nAnn,http://qq.com/y"}}, {"label": "无法解析", "values": {"column": "email", "kind": "email", "value": "name,email\nTom,not-an-email\nAnn,b@qq.com\nBob,"}}, {"label": "空串", "values": {"column": "", "kind": "email", "value": "name,email\nTom,a@qq.com"}}, {"label": "缺列", "values": {"column": "zip", "kind": "email", "value": "name,email\nTom,a@qq.com"}}], "key": "domain"};</script>
 <script src="../../assets/toolsets/csvx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

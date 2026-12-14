@@ -7219,21 +7219,48 @@ function csvxMask(s,options){
   const csvText=[head,...rows].map(r=>r.map(v=>quote(v,r)).join(',')).join('\n');
   return csvText+'\n\n已脱敏「'+col+'」';
 }
-function csvxDomain(s){
-  const {cfg,body}=csvzHead(s); const p=cfg.split(',').map(x=>x.trim()); const col=p[0],type=(p[1]||'email').toLowerCase();
-  if(!col)return '首行写「列名,email|url」，其后为 CSV';
-  const t=csvzParse(body); if(!t)return 'CSV 为空';
-  const i=t.header.indexOf(col); if(i<0)return '列不存在：'+col;
-  const cnt=new Map();let bad=0;
-  for(const r of t.rows){
-    const v=String(r[i]??'').trim();let d='';
-    if(type==='email'){const m=v.match(/@([^@\s]+)$/);if(m)d=m[1].toLowerCase();}
-    else{const m=v.match(/^[a-z]+:\/\/([^\/:]+)/i);if(m)d=m[1].toLowerCase();}
-    if(!d){bad++;continue;}cnt.set(d,(cnt.get(d)||0)+1);
+function csvxDomain(s,options){
+  const rawMode=options===undefined;
+  const fail=(message,field)=>{const e=new String(message);e.__xnError=1;e.__xnField=field||'value';return e};
+  const text=String(s??'');const firstBreak=text.search(/\r\n|\n|\r/);
+  const configLine=firstBreak<0?text:text.slice(0,firstBreak);
+  const body=firstBreak<0?'':text.slice(firstBreak).replace(/^(?:\r\n|\n|\r)/,'');
+  const firstComma=configLine.indexOf(',');
+  const rawCol=(firstComma<0?configLine:configLine.slice(0,firstComma)).trim();
+  const rawKind=(firstComma<0?'email':configLine.slice(firstComma+1).trim().toLowerCase())||'email';
+  let col='',kind='email';
+  if(rawMode){
+    col=rawCol;kind=rawKind;
+    if(!col||firstBreak<0)return fail('首行写「列名,email|url」，其后为 CSV','value');
+    if(kind!=='email'&&kind!=='url')return fail('类型无效：请选择 email 或 url','value');
+  }else{
+    if(!options||typeof options!=='object'||Array.isArray(options)||!Object.prototype.hasOwnProperty.call(options,'column')||typeof options.column!=='string')return fail('列名无效：请输入列名','column');
+    if(/[\r\n]/.test(options.column))return fail('列名不能包含换行','column');
+    if(options.column.includes(','))return fail('列名不能包含逗号','column');
+    col=options.column.trim();
+    if(!col)return fail('请填写列名（如 email）','column');
+    if(!Object.prototype.hasOwnProperty.call(options,'kind')||typeof options.kind!=='string'||(options.kind!=='email'&&options.kind!=='url'))return fail('类型无效：请选择 email 或 url','kind');
+    kind=options.kind;
   }
-  const total=[...cnt.values()].reduce((a,b)=>a+b,0)||1;
-  return '域名 '+cnt.size+' 个，样本 '+total+' 条'+(bad?'，无法解析 '+bad+' 条':'')+'\n'+
-    [...cnt.entries()].sort((a,b)=>b[1]-a[1]).map(([d,n])=>d+': '+n+'（'+(n/total*100).toFixed(1)+'%）').join('\n');
+  if(!body.trim())return fail('缺少 CSV 内容','value');
+  const parsed=csvxJoinParse(body,1);
+  if(parsed.error)return fail(parsed.error,'value');
+  const records=parsed.records.filter(r=>!r.blank).map(r=>r.fields.map(v=>String(v.value)));
+  if(!records.length)return fail('缺少 CSV 内容','value');
+  const head=records[0],matchHead=head.map(h=>h.trim()),i=matchHead.indexOf(col);
+  if(i<0)return fail('列不存在：'+col+'（可用：'+matchHead.join(' / ')+'）',rawMode?'value':'column');
+  const cnt=new Map();let bad=0,total=0;
+  for(const r of records.slice(1)){
+    const v=(i<r.length?r[i]:'').trim();let d='';
+    if(kind==='email'){const m=v.match(/@([^@\s]+)$/);if(m)d=m[1].toLowerCase();}
+    else{const m=v.match(/^[a-z][a-z0-9+.-]*:\/\/(?:[^/?#]*@)?([^/:?#]+)/i);if(m)d=m[1].toLowerCase();}
+    if(!d){bad++;continue}
+    cnt.set(d,(cnt.get(d)||0)+1);total++;
+  }
+  const lines=['域名 '+cnt.size+' 个，样本 '+total+' 条'+(bad?'，无法解析 '+bad+' 条':'')];
+  const sorted=[...cnt.entries()].sort((a,b)=>b[1]-a[1]);
+  for(const [d,n] of sorted)lines.push(d+': '+n+'（'+(total?(n/total*100).toFixed(1):'0.0')+'%）');
+  return lines.join('\n');
 }
 function csvxCumSum(s){
   const {cfg,body}=csvzHead(s); const p=cfg.split(',').map(x=>x.trim()); const col=p[0],name=p[1]||'累计';

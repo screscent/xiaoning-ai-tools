@@ -24447,49 +24447,25 @@
   "csvx::domain": {
    "toolset": "csvx",
    "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 8,
-     "label": "列名,类型 + CSV",
-     "default": "email,email\nname,email\nTom,a@qq.com\nAnn,b@qq.com\nBob,c@gmail.com",
-     "placeholder": "首行写 列名,email|url，其后粘贴 CSV"
-    }
+    {"id": "column", "type": "text", "label": "列名", "default": "email", "placeholder": "如 email 或 url 列；大小写敏感"},
+    {"id": "kind", "type": "select", "label": "提取类型", "default": "email", "options": [{"value": "email", "label": "邮箱域名"}, {"value": "url", "label": "网址域名"}]},
+    {"id": "value", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV（首行表头）", "default": "name,email\nTom,a@qq.com\nAnn,b@qq.com\nBob,c@gmail.com", "placeholder": "支持引号内逗号、转义引号与嵌入换行"}
    ],
-   "compose": "{value}",
+   "compose": "{column},{kind}\n{value}",
+   "composeMode": "raw",
+   "genOptions": {"column": "column", "kind": "kind"},
    "example": "email,email\nname,email\nTom,a@qq.com\nAnn,b@qq.com\nBob,c@gmail.com",
    "submitLabel": "统计域名",
-   "hint": "首行写 列名,email|url，其后粘贴 CSV；按域名聚合计数并计算占比。",
-   "empty": "粘贴列名与 CSV 后点击「统计域名」",
-   "result": {
-    "primaryMatch": "^域名"
-   },
+   "hint": "只统计目标列；样本=成功解析数，无法解析另计，占比按成功样本计算。URL 去 userinfo/端口并保留 www，不做 DNS 或注册域校验。",
+   "empty": "确认列名、类型与 CSV 后点击「统计域名」",
+   "result": {"title": "域名统计", "tag": "文本", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^域名"},
+   "workspace": {"model": "W-12+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true},
    "presets": [
-    {
-     "label": "邮箱",
-     "values": {
-      "value": "email,email\nname,email\nTom,a@qq.com\nAnn,b@qq.com\nBob,c@gmail.com"
-     }
-    },
-    {
-     "label": "网址",
-     "values": {
-      "value": "u,url\nn,u\nTom,https://www.163.com/x\nAnn,http://qq.com/y"
-     }
-    },
-    {
-     "label": "缺列",
-     "values": {
-      "value": "zip,email\nn,e\nTom,a@qq.com"
-     }
-    },
-    {
-     "label": "空串",
-     "values": {
-      "value": " "
-     }
-    }
+    {"label": "邮箱", "values": {"column": "email", "kind": "email", "value": "name,email\nTom,a@qq.com\nAnn,b@qq.com\nBob,c@gmail.com"}},
+    {"label": "网址", "values": {"column": "u", "kind": "url", "value": "name,u\nTom,https://www.163.com/x\nAnn,http://qq.com/y"}},
+    {"label": "无法解析", "values": {"column": "email", "kind": "email", "value": "name,email\nTom,not-an-email\nAnn,b@qq.com\nBob,"}},
+    {"label": "空串", "values": {"column": "", "kind": "email", "value": "name,email\nTom,a@qq.com"}},
+    {"label": "缺列", "values": {"column": "zip", "kind": "email", "value": "name,email\nTom,a@qq.com"}}
    ]
   },
   "csvx::cumsum": {
