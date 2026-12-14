@@ -17,21 +17,23 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="csvx::explode">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行写列名，其后粘贴 CSV；数组单元格请用标准 CSV 引号包裹（如 &quot;[&quot;&quot;a&quot;&quot;,&quot;&quot;b&quot;&quot;]&quot;）。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">展开数组</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
-  </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴列名与 CSV 后点击「展开数组」</p></div>
+<section class="tool-workspace ws-separated" data-form="csvx::explode" data-workspace="W-12+W-01" data-relation="R1">
+  <section class="panel tool-form-panel">
+    <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">把 JSON 数组的每个元素展开成一行；非数组/非法 JSON 保留原样，空数组不产生数据行但会单独计数。M 为输出数据行数（含保留行），CSV 其他列不 trim、不截断。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+    <div id="toolFormFields" class="form-grid"></div>
+    <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+    <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+    <div class="actions form-actions">
+      <button id="formRun" class="primary" type="button">展开数组</button>
+      <button id="formReset" class="ghost" type="button">重置</button>
+      <button id="formCopy" class="ghost" type="button">复制结果</button>
+      <span id="formMsg" class="msg" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="panel result-panel" data-result-view="rv07">
+    <div class="panel-head"><h2>展开结果</h2><span class="panel-tag">CSV</span></div>
+    <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">确认数组列与 CSV 后点击「展开数组」</p></div>
+  </section>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/csvx/filter.html">按列筛选</a><a class="chip" href="../../tools/csvx/sort.html">按列排序</a><a class="chip" href="../../tools/csvx/dedup.html">按列去重</a><a class="chip" href="../../tools/csvx/math.html">列运算</a></div></section>
 <details class="advanced-input">
@@ -45,7 +47,7 @@ Ann,&quot;[&quot;&quot;c&quot;&quot;]&quot;。适合批量或脚本化输入。<
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "explode"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 8, "label": "数组列 + CSV", "default": "tags\nname,tags\nTom,\"[\"\"a\"\",\"\"b\"\"]\"\nAnn,\"[\"\"c\"\"]\"", "placeholder": "首行写列名，其后粘贴 CSV（数组用标准 CSV 引号包裹）"}], "compose": "{value}", "example": "tags\nname,tags\nTom,\"[\"\"a\"\",\"\"b\"\"]\"\nAnn,\"[\"\"c\"\"]\"", "submitLabel": "展开数组", "hint": "首行写列名，其后粘贴 CSV；数组单元格请用标准 CSV 引号包裹（如 \"[\"\"a\"\",\"\"b\"\"]\"）。", "empty": "粘贴列名与 CSV 后点击「展开数组」", "result": {"primaryMatch": "^name,"}, "presets": [{"label": "基本", "values": {"value": "tags\nname,tags\nTom,\"[\"\"a\"\",\"\"b\"\"]\"\nAnn,\"[\"\"c\"\"]\""}}, {"label": "单元素", "values": {"value": "tags\nname,tags\nTom,\"[\"\"a\"\"]\""}}, {"label": "含非数组", "values": {"value": "tags\nname,tags\nTom,abc\nAnn,\"[\"\"c\"\",\"\"d\"\"]\""}}, {"label": "缺列", "values": {"value": "zip\nname,tags\nTom,abc"}}], "key": "explode"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "column", "type": "text", "label": "数组列名", "default": "tags", "placeholder": "如 tags；trim 后匹配表头，大小写敏感"}, {"id": "value", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV（首行表头）", "default": "name,tags\nTom,\"[\"\"a\"\",\"\"b\"\"]\"\nAnn,\"[\"\"c\"\"]\"", "placeholder": "数组用标准 CSV 引号包裹；支持嵌入换行与转义引号"}], "compose": "{column}\n{value}", "composeMode": "raw", "genOptions": {"column": "column"}, "example": "tags\nname,tags\nTom,\"[\"\"a\"\",\"\"b\"\"]\"\nAnn,\"[\"\"c\"\"]\"", "submitLabel": "展开数组", "hint": "把 JSON 数组的每个元素展开成一行；非数组/非法 JSON 保留原样，空数组不产生数据行但会单独计数。M 为输出数据行数（含保留行），CSV 其他列不 trim、不截断。", "empty": "确认数组列与 CSV 后点击「展开数组」", "result": {"title": "展开结果", "tag": "CSV", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^name,"}, "workspace": {"model": "W-12+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}, "presets": [{"label": "基本", "values": {"column": "tags", "value": "name,tags\nTom,\"[\"\"a\"\",\"\"b\"\"]\"\nAnn,\"[\"\"c\"\"]\""}}, {"label": "单元素", "values": {"column": "tags", "value": "name,tags\nTom,\"[\"\"a\"\"]\""}}, {"label": "含非数组", "values": {"column": "tags", "value": "name,tags\nTom,abc\nAnn,\"[\"\"c\"\",\"\"d\"\"]\""}}, {"label": "空数组", "values": {"column": "tags", "value": "name,tags\nTom,[]\nAnn,\"[\"\"c\"\"]\""}}, {"label": "缺列", "values": {"column": "zip", "value": "name,tags\nTom,abc"}}], "key": "explode"};</script>
 <script src="../../assets/toolsets/csvx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

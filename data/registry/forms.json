@@ -24401,49 +24401,24 @@
   "csvx::explode": {
    "toolset": "csvx",
    "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 8,
-     "label": "数组列 + CSV",
-     "default": "tags\nname,tags\nTom,\"[\"\"a\"\",\"\"b\"\"]\"\nAnn,\"[\"\"c\"\"]\"",
-     "placeholder": "首行写列名，其后粘贴 CSV（数组用标准 CSV 引号包裹）"
-    }
+    {"id": "column", "type": "text", "label": "数组列名", "default": "tags", "placeholder": "如 tags；trim 后匹配表头，大小写敏感"},
+    {"id": "value", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV（首行表头）", "default": "name,tags\nTom,\"[\"\"a\"\",\"\"b\"\"]\"\nAnn,\"[\"\"c\"\"]\"", "placeholder": "数组用标准 CSV 引号包裹；支持嵌入换行与转义引号"}
    ],
-   "compose": "{value}",
+   "compose": "{column}\n{value}",
+   "composeMode": "raw",
+   "genOptions": {"column": "column"},
    "example": "tags\nname,tags\nTom,\"[\"\"a\"\",\"\"b\"\"]\"\nAnn,\"[\"\"c\"\"]\"",
    "submitLabel": "展开数组",
-   "hint": "首行写列名，其后粘贴 CSV；数组单元格请用标准 CSV 引号包裹（如 \"[\"\"a\"\",\"\"b\"\"]\"）。",
-   "empty": "粘贴列名与 CSV 后点击「展开数组」",
-   "result": {
-    "primaryMatch": "^name,"
-   },
+   "hint": "把 JSON 数组的每个元素展开成一行；非数组/非法 JSON 保留原样，空数组不产生数据行但会单独计数。M 为输出数据行数（含保留行），CSV 其他列不 trim、不截断。",
+   "empty": "确认数组列与 CSV 后点击「展开数组」",
+   "result": {"title": "展开结果", "tag": "CSV", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^name,"},
+   "workspace": {"model": "W-12+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true},
    "presets": [
-    {
-     "label": "基本",
-     "values": {
-      "value": "tags\nname,tags\nTom,\"[\"\"a\"\",\"\"b\"\"]\"\nAnn,\"[\"\"c\"\"]\""
-     }
-    },
-    {
-     "label": "单元素",
-     "values": {
-      "value": "tags\nname,tags\nTom,\"[\"\"a\"\"]\""
-     }
-    },
-    {
-     "label": "含非数组",
-     "values": {
-      "value": "tags\nname,tags\nTom,abc\nAnn,\"[\"\"c\"\",\"\"d\"\"]\""
-     }
-    },
-    {
-     "label": "缺列",
-     "values": {
-      "value": "zip\nname,tags\nTom,abc"
-     }
-    }
+    {"label": "基本", "values": {"column": "tags", "value": "name,tags\nTom,\"[\"\"a\"\",\"\"b\"\"]\"\nAnn,\"[\"\"c\"\"]\""}},
+    {"label": "单元素", "values": {"column": "tags", "value": "name,tags\nTom,\"[\"\"a\"\"]\""}},
+    {"label": "含非数组", "values": {"column": "tags", "value": "name,tags\nTom,abc\nAnn,\"[\"\"c\"\",\"\"d\"\"]\""}},
+    {"label": "空数组", "values": {"column": "tags", "value": "name,tags\nTom,[]\nAnn,\"[\"\"c\"\"]\""}},
+    {"label": "缺列", "values": {"column": "zip", "value": "name,tags\nTom,abc"}}
    ]
   },
   "csvx::mask": {

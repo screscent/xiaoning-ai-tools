@@ -7145,18 +7145,43 @@ function csvxParseQ(text){
   const split=l=>{const out=[];let cur='',q=false;for(let k=0;k<l.length;k++){const ch=l[k];if(q){if(ch==='"'){if(l[k+1]==='"'){cur+='"';k++}else q=false}else cur+=ch}else{if(ch==='"')q=true;else if(ch===','){out.push(cur.trim());cur=''}else cur+=ch}}out.push(cur.trim());return out};
   return {header:split(lines[0]),rows:lines.slice(1).map(split)};
 }
-function csvxExplode(s){
-  const {cfg,body}=csvzHead(s); const col=cfg.trim();
-  if(!col)return '首行写「列名」，其后为 CSV';
-  const t=csvxParseQ(body); if(!t)return 'CSV 为空';
-  const i=t.header.indexOf(col); if(i<0)return '列不存在：'+col;
-  let bad=0;const out=[];
-  for(const r of t.rows){
-    let arr;try{arr=JSON.parse(r[i])}catch(e){arr=null}
-    if(!Array.isArray(arr)){bad++;out.push(r);continue;}
-    for(const x of arr){const nr=[...r];nr[i]=typeof x==='object'?JSON.stringify(x):String(x);out.push(nr);}
+function csvxExplode(s,options){
+  const rawMode=options===undefined;
+  const fail=(message,field)=>{const e=new String(message);e.__xnError=1;e.__xnField=field||'value';return e};
+  const text=String(s??'');const firstBreak=text.search(/\r\n|\n|\r/);
+  const configLine=firstBreak<0?text:text.slice(0,firstBreak);
+  const body=firstBreak<0?'':text.slice(firstBreak).replace(/^(?:\r\n|\n|\r)/,'');
+  let col='';
+  if(rawMode){
+    col=configLine.trim();
+    if(!col||firstBreak<0)return fail('首行写「列名」，其后为 CSV','value');
+  }else{
+    if(!options||typeof options!=='object'||Array.isArray(options)||!Object.prototype.hasOwnProperty.call(options,'column')||typeof options.column!=='string')return fail('列名无效：请输入列名','column');
+    col=options.column.trim();
+    if(!col)return fail('请填写列名（如 tags）','column');
+    if(/[\r\n]/.test(col))return fail('列名不能包含换行','column');
   }
-  return csvxOutQ(t.header,out)+'\n\n展开为 '+out.length+' 行'+(bad?'，非数组 '+bad+' 行保留原样':'');
+  if(!body.trim())return fail('缺少 CSV 内容','value');
+  const parsed=csvxJoinParse(body,1);
+  if(parsed.error)return fail(parsed.error,'value');
+  const records=parsed.records.filter(r=>!r.blank).map(r=>r.fields.map(v=>String(v.value)));
+  if(!records.length)return fail('缺少 CSV 内容','value');
+  const head=records[0],matchHead=head.map(h=>h.trim());
+  const i=matchHead.indexOf(col);
+  if(i<0)return fail('列不存在：'+col+'（可用：'+matchHead.join(' / ')+'）',rawMode?'value':'column');
+  let bad=0,emptyArrays=0;const out=[];
+  for(const r of records.slice(1)){
+    let arr;try{arr=JSON.parse(i<r.length?r[i]:'')}catch(e){arr=null}
+    if(!Array.isArray(arr)){bad++;out.push(r);continue}
+    if(arr.length===0){emptyArrays++;continue}
+    for(const x of arr){const nr=[...r];nr[i]=x===null?'null':(typeof x==='object'?JSON.stringify(x):String(x));out.push(nr)}
+  }
+  const quote=(value,row)=>{const v=String(value??'');if(row.length===1&&v.trim()==='')return '"'+v.replace(/"/g,'""')+'"';return csvxJoinQuote(v)};
+  const csvText=[head,...out].map(r=>r.map(v=>quote(v,r)).join(',')).join('\n');
+  let summary='展开为 '+out.length+' 行';
+  if(bad)summary+='，非数组 '+bad+' 行保留原样';
+  if(emptyArrays)summary+='，空数组 '+emptyArrays+' 行（不产生数据行）';
+  return csvText+'\n\n'+summary;
 }
 function csvxMask(s){
   const {cfg,body}=csvzHead(s); const col=cfg.trim();
