@@ -84,7 +84,18 @@ function base32d(s){const raw=String(s);if(!raw.trim())return '请输入 Base32 
 function uniEscape(s){const str=String(s),m=str.match(/^(js|uplus|html)\r?\n/);let mode='js',t=str;if(m){mode=m[1];t=str.slice(m[0].length)}if(!t)return '请输入要转义的文本';return [...t].map(c=>{const cp=c.codePointAt(0);if(mode==='uplus')return 'U+'+cp.toString(16).toUpperCase().padStart(cp>0xffff?5:4,'0');if(mode==='html')return '&#x'+cp.toString(16).toUpperCase()+';';return cp>0xffff?'\\u{'+cp.toString(16).toUpperCase()+'}':'\\u'+cp.toString(16).toUpperCase().padStart(4,'0')}).join(mode==='uplus'?' ':'')}
 function uniUnescape(s){const raw=String(s);if(!raw.trim())return '请输入转义串';const norm=raw.replace(/(U\+[0-9A-Fa-f]{4,6})\s+(?=U\+)/g,'$1');let hit=0;const out=norm.replace(/\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})|U\+([0-9a-fA-F]{4,6})|&#x([0-9a-fA-F]+);|&#(\d+);/g,function(m,a,b,c,d,e){hit++;const cp=(a!==undefined||b!==undefined||c!==undefined||d!==undefined)?parseInt(a||b||c||d,16):parseInt(e,10);try{return String.fromCodePoint(cp)}catch(err){return m}});if(!hit)return '格式：未识别到转义序列';return out}
 function qpe(s){const str=String(s),m=str.match(/^(wrap76|wrap40|nowrap)\r?\n/);let mode='wrap76',t=str;if(m){mode=m[1];t=str.slice(m[0].length)}if(!t)return '请输入要编码的文本';const b=new TextEncoder().encode(t);const limit=mode==='wrap40'?39:(mode==='nowrap'?0:75);let out='',cur='';for(const x of b){const tok=(x>=33&&x<=60)||(x>=62&&x<=126)?String.fromCharCode(x):'='+x.toString(16).toUpperCase().padStart(2,'0');if(limit&&cur.length+tok.length>limit){out+=cur+'=\r\n';cur=''}cur+=tok}return out+cur}
-function qpd(s){const raw=String(s);if(!raw.trim())return '请输入 QP 字符串';const t=raw.replace(/=\r?\n/g,'');const bytes=[];for(let i=0;i<t.length;i++){if(t[i]==='='){const hx=t.slice(i+1,i+3);if(!/^[0-9A-Fa-f]{2}$/.test(hx))return '格式：第 '+(i+1)+' 位含非法转义';bytes.push(parseInt(hx,16));i+=2}else bytes.push(t.charCodeAt(i)&255)}try{return new TextDecoder().decode(new Uint8Array(bytes))}catch(e){return 'QP 解码失败'}}
+function qpd(s){
+  const fail=(message)=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};
+  const utf8Fail=()=>fail('QP UTF-8 解码失败：字节不是有效 UTF-8 文本（非法字节或多字节字符被截断）');
+  const raw=String(s);
+  if(!raw.trim())return fail('请输入 QP 字符串');
+  const t=raw.replace(/=\r?\n/g,'');const bytes=[];const encoder=new TextEncoder();
+  for(let i=0;i<t.length;i++){
+    if(t[i]==='='){const hx=t.slice(i+1,i+3);if(!/^[0-9A-Fa-f]{2}$/.test(hx))return fail('格式：第 '+(i+1)+' 位含非法转义');bytes.push(parseInt(hx,16));i+=2}
+    else{const cp=t.codePointAt(i);if(cp>=0xD800&&cp<=0xDFFF)return utf8Fail();const ch=String.fromCodePoint(cp);bytes.push(...encoder.encode(ch));i+=ch.length-1}
+  }
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(bytes))}catch(e){return utf8Fail()}
+}
 const B58='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 const B58A={btc:B58,flickr:'123456789abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ',ripple:'rpshnaf39wBUDNEGHJKLM4PQRST7VWXYZ2bcdeCg65jkm8oFqi1tuvAxyz'};
 function base58e(s){const str=String(s),m=str.match(/^(btc|flickr|ripple)\r?\n/);let mode='btc',t=str;if(m){mode=m[1];t=str.slice(m[0].length)}if(!t)return '请输入要编码的文本';const A=B58A[mode],b=[...new TextEncoder().encode(t)];let n=0n;for(const x of b)n=n*256n+BigInt(x);let out='';while(n>0n){out=A[Number(n%58n)]+out;n=n/58n}let z=0;while(z<b.length&&b[z]===0)z++;return A[0].repeat(z)+out}
