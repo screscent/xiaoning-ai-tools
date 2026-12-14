@@ -4950,32 +4950,49 @@ function csvxJoin(s){
   return rows.map(r=>r.map(csvxJoinQuote).join(',')).join('\n')+'\n\n左连接 '+(aRows.length-1)+' 行｜命中 '+hit+' 行';
 }
 function csvxTopN(s){
-  const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(lines.length<3)return '首行「分组列,排序列,N」，其后 CSV，如\ncity,amount,1';
-  const cfg=lines.shift().split(/[,，]/).map(x=>x.trim());
-  if(cfg.length<3)return '首行需写 分组列,排序列,N';
-  const [gk,sk,nRaw]=cfg;
-  const n=Math.max(1,parseInt(nRaw,10)||1);
-  const split=l=>l.split(',').map(x=>x.trim());
-  const head=split(lines[0]);
+  const fail=(message,field)=>{const e=new String(message);e.__xnError=1;e.__xnField=field||'csv';return e};
+  const raw=String(s??'');const firstBreak=raw.search(/\r\n|\n|\r/);
+  const configLine=firstBreak<0?raw:raw.slice(0,firstBreak);
+  const rest=firstBreak<0?'':raw.slice(firstBreak).replace(/^(?:\r\n|\n|\r)/,'');
+  if(!configLine.trim()&&!rest.trim())return fail('首行「分组列,排序列,N」，其后 CSV，如\ncity,amount,1','config');
+  const cfg=configLine.split(/[,，]/).map(x=>x.trim());
+  if(cfg.length<3||cfg.length>4)return fail('首行需写 分组列,排序列,N[,asc|desc]','config');
+  const [gk,sk,nRaw,directionRaw]=cfg;
+  if(!gk)return fail('请填写分组列','group');
+  if(!sk)return fail('请填写排序列','sort');
+  if(!/^\d+$/.test(nRaw)||Number(nRaw)<1||Number(nRaw)>1000)return fail('每组行数必须是 1–1000 的整数','n');
+  const n=Number(nRaw);const direction=cfg.length===3?'desc':directionRaw;
+  if(direction!=='asc'&&direction!=='desc')return fail('排序方向无效：请选择升序或降序','direction');
+  if(!rest.trim())return fail('请输入 CSV 明细：首行写表头，其后每行一条记录','csv');
+  const parsed=csvxJoinParse(rest,2);
+  if(parsed.error)return fail(parsed.error,'csv');
+  const records=parsed.records.filter(r=>!r.blank).map(r=>r.fields.map(v=>String(v.value).trim()));
+  if(!records.length)return fail('请输入 CSV 明细：首行写表头，其后每行一条记录','csv');
+  const head=records[0];
+  if(records.length<2)return fail('需要表头与至少一行数据','csv');
   const gi=head.indexOf(gk),si=head.indexOf(sk);
-  if(gi<0||si<0)return '列不存在：'+(gi<0?gk:sk);
+  if(gi<0)return fail('列不存在：'+gk,'group');
+  if(si<0)return fail('列不存在：'+sk,'sort');
   const groups=new Map();
-  for(const l of lines.slice(1)){
-    const c=split(l),k=c[gi];
+  for(const c of records.slice(1)){
+    const k=c[gi]??'';
     if(!groups.has(k))groups.set(k,[]);
     groups.get(k).push(c);
   }
-  const out=[head.join(',')];
-  for(const [,rows] of groups){
-    rows.sort((x,y)=>{
-      const a=Number(x[si]),b=Number(y[si]);
-      if(!isNaN(a)&&!isNaN(b))return b-a;
-      return String(y[si]).localeCompare(String(x[si]),'zh');
-    });
-    rows.slice(0,n).forEach(r=>out.push(r.join(',')));
+  const numeric=v=>String(v??'').trim()!==''&&Number.isFinite(Number(v));
+  const sign=direction==='desc'?1:-1;
+  const compare=(x,y)=>{
+    const a=x[si]??'',b=y[si]??'',an=numeric(a),bn=numeric(b);
+    if(an&&bn){const av=Number(a),bv=Number(b);if(av===bv)return 0;return av>bv?-sign:sign}
+    if(an!==bn)return an?(-sign):sign;
+    return String(a).localeCompare(String(b),'zh')*-sign;
+  };
+  const out=[head];
+  for(const rows of groups.values()){
+    rows.sort(compare);
+    rows.slice(0,n).forEach(r=>out.push(r));
   }
-  return out.join('\n')+'\n\n分组 '+groups.size+' 个｜每组取前 '+n+' 行';
+  return out.map(r=>r.map(csvxJoinQuote).join(',')).join('\n')+'\n\n分组 '+groups.size+' 个｜每组取前 '+n+' 行';
 }
 function csvxFillDown(s){
   const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);

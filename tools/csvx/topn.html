@@ -17,21 +17,23 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="csvx::topn">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行写 分组列,排序列,N，其后粘贴 CSV；每组取前 N 行并按排序列降序。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">取 TopN</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
-  </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴配置与 CSV 后点击「取 TopN」</p></div>
+<section class="tool-workspace ws-separated" data-form="csvx::topn" data-workspace="W-12+W-01" data-relation="R1">
+  <section class="panel tool-form-panel">
+    <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选择分组列、排序列和每组行数；CSV 首行是表头。支持引号内逗号、换行与 &quot;&quot; 转义，结果可直接复制回表格。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+    <div id="toolFormFields" class="form-grid"></div>
+    <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+    <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+    <div class="actions form-actions">
+      <button id="formRun" class="primary" type="button">取 TopN</button>
+      <button id="formReset" class="ghost" type="button">重置</button>
+      <button id="formCopy" class="ghost" type="button">复制结果</button>
+      <span id="formMsg" class="msg" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="panel result-panel" data-result-view="rv07">
+    <div class="panel-head"><h2>TopN 结果</h2><span class="panel-tag">CSV</span></div>
+    <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">确认列名与 CSV 后点击「取 TopN」</p></div>
+  </section>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/csvx/filter.html">按列筛选</a><a class="chip" href="../../tools/csvx/sort.html">按列排序</a><a class="chip" href="../../tools/csvx/dedup.html">按列去重</a><a class="chip" href="../../tools/csvx/math.html">列运算</a></div></section>
 <details class="advanced-input">
@@ -46,7 +48,7 @@ Bob,BJ,70。适合批量或脚本化输入。</p>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "topn"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 10, "label": "分组列,排序列,N + CSV", "default": "city,amount,1\nname,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70", "placeholder": "首行写 分组列,排序列,N，其后粘贴 CSV"}], "compose": "{value}", "example": "city,amount,1\nname,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70", "submitLabel": "取 TopN", "hint": "首行写 分组列,排序列,N，其后粘贴 CSV；每组取前 N 行并按排序列降序。", "empty": "粘贴配置与 CSV 后点击「取 TopN」", "result": {"primaryMatch": "^name,"}, "presets": [{"label": "前1", "values": {"value": "city,amount,1\nname,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70"}}, {"label": "前2", "values": {"value": "city,amount,2\nname,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70"}}, {"label": "缺列", "values": {"value": "city,zip,1\nname,city,amount\nTom,SH,100"}}, {"label": "空串", "values": {"value": " "}}], "key": "topn"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "group", "type": "text", "label": "分组列（表头名称）", "default": "city", "required": true, "placeholder": "如 city"}, {"id": "sort", "type": "text", "label": "排序列（表头名称）", "default": "amount", "required": true, "placeholder": "如 amount"}, {"id": "n", "type": "stepper", "label": "每组行数", "default": "1", "min": 1, "max": 1000, "step": 1, "required": true}, {"id": "direction", "type": "segment", "label": "排序方向", "default": "desc", "options": [{"value": "desc", "label": "降序"}, {"value": "asc", "label": "升序"}]}, {"id": "csv", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV 明细（首行表头）", "default": "name,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70", "required": true, "placeholder": "首行写表头，其后每行一条记录；支持引号内逗号与换行"}], "compose": "{group},{sort},{n},{direction}\n{csv}", "composeMode": "raw", "example": "city,amount,1\nname,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70", "submitLabel": "取 TopN", "hint": "选择分组列、排序列和每组行数；CSV 首行是表头。支持引号内逗号、换行与 \"\" 转义，结果可直接复制回表格。", "empty": "确认列名与 CSV 后点击「取 TopN」", "result": {"title": "TopN 结果", "tag": "CSV", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^name,"}, "workspace": {"model": "W-12+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}, "presets": [{"label": "前1", "values": {"group": "city", "sort": "amount", "n": "1", "direction": "desc", "csv": "name,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70"}}, {"label": "前2", "values": {"group": "city", "sort": "amount", "n": "2", "direction": "desc", "csv": "name,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70"}}, {"label": "升序", "values": {"group": "city", "sort": "amount", "n": "1", "direction": "asc", "csv": "name,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70"}}, {"label": "缺列", "values": {"group": "city", "sort": "zip", "n": "1", "direction": "desc", "csv": "name,city,amount\nTom,SH,100"}}], "key": "topn"};</script>
 <script src="../../assets/toolsets/csvx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

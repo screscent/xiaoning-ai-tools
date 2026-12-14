@@ -24186,49 +24186,25 @@
   "csvx::topn": {
    "toolset": "csvx",
    "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 10,
-     "label": "分组列,排序列,N + CSV",
-     "default": "city,amount,1\nname,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70",
-     "placeholder": "首行写 分组列,排序列,N，其后粘贴 CSV"
-    }
+    {"id": "group", "type": "text", "label": "分组列（表头名称）", "default": "city", "required": true, "placeholder": "如 city"},
+    {"id": "sort", "type": "text", "label": "排序列（表头名称）", "default": "amount", "required": true, "placeholder": "如 amount"},
+    {"id": "n", "type": "stepper", "label": "每组行数", "default": "1", "min": 1, "max": 1000, "step": 1, "required": true},
+    {"id": "direction", "type": "segment", "label": "排序方向", "default": "desc", "options": [{"value": "desc", "label": "降序"}, {"value": "asc", "label": "升序"}]},
+    {"id": "csv", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV 明细（首行表头）", "default": "name,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70", "required": true, "placeholder": "首行写表头，其后每行一条记录；支持引号内逗号与换行"}
    ],
-   "compose": "{value}",
+   "compose": "{group},{sort},{n},{direction}\n{csv}",
+   "composeMode": "raw",
    "example": "city,amount,1\nname,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70",
    "submitLabel": "取 TopN",
-   "hint": "首行写 分组列,排序列,N，其后粘贴 CSV；每组取前 N 行并按排序列降序。",
-   "empty": "粘贴配置与 CSV 后点击「取 TopN」",
-   "result": {
-    "primaryMatch": "^name,"
-   },
+   "hint": "选择分组列、排序列和每组行数；CSV 首行是表头。支持引号内逗号、换行与 \"\" 转义，结果可直接复制回表格。",
+   "empty": "确认列名与 CSV 后点击「取 TopN」",
+   "result": {"title": "TopN 结果", "tag": "CSV", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^name,"},
+   "workspace": {"model": "W-12+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true},
    "presets": [
-    {
-     "label": "前1",
-     "values": {
-      "value": "city,amount,1\nname,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70"
-     }
-    },
-    {
-     "label": "前2",
-     "values": {
-      "value": "city,amount,2\nname,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70"
-     }
-    },
-    {
-     "label": "缺列",
-     "values": {
-      "value": "city,zip,1\nname,city,amount\nTom,SH,100"
-     }
-    },
-    {
-     "label": "空串",
-     "values": {
-      "value": " "
-     }
-    }
+    {"label": "前1", "values": {"group": "city", "sort": "amount", "n": "1", "direction": "desc", "csv": "name,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70"}},
+    {"label": "前2", "values": {"group": "city", "sort": "amount", "n": "2", "direction": "desc", "csv": "name,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70"}},
+    {"label": "升序", "values": {"group": "city", "sort": "amount", "n": "1", "direction": "asc", "csv": "name,city,amount\nTom,SH,100\nAnn,SH,90\nBob,BJ,70"}},
+    {"label": "缺列", "values": {"group": "city", "sort": "zip", "n": "1", "direction": "desc", "csv": "name,city,amount\nTom,SH,100"}}
    ]
   },
   "csvx::filldown": {
