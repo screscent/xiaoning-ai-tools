@@ -24424,49 +24424,24 @@
   "csvx::mask": {
    "toolset": "csvx",
    "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 8,
-     "label": "脱敏列 + CSV",
-     "default": "phone\nname,phone\nTom,13812345678\nAnn,13900001111",
-     "placeholder": "首行写列名，其后粘贴 CSV"
-    }
+    {"id": "column", "type": "text", "label": "脱敏列名", "default": "phone", "placeholder": "如 phone；trim 后匹配表头，大小写敏感"},
+    {"id": "value", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV（首行表头）", "default": "name,phone\nTom,13812345678\nAnn,13900001111", "placeholder": "支持引号内逗号、转义引号与嵌入换行"}
    ],
-   "compose": "{value}",
+   "compose": "{column}\n{value}",
+   "composeMode": "raw",
+   "genOptions": {"column": "column"},
    "example": "phone\nname,phone\nTom,13812345678\nAnn,13900001111",
    "submitLabel": "脱敏",
-   "hint": "首行写列名，其后粘贴 CSV；保留首尾字符、中间掩码为 ***。",
-   "empty": "粘贴列名与 CSV 后点击「脱敏」",
-   "result": {
-    "primaryMatch": "^name,"
-   },
+   "hint": "按 Unicode 字符保留首尾，中间替换为 ***；核心不超过 2 字符时为 ***。空值与纯空白保持不变，首尾空白保留；短行不补列，其他列不 trim。",
+   "empty": "确认脱敏列与 CSV 后点击「脱敏」",
+   "result": {"title": "脱敏结果", "tag": "CSV", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^name,"},
+   "workspace": {"model": "W-12+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true},
    "presets": [
-    {
-     "label": "基本",
-     "values": {
-      "value": "phone\nname,phone\nTom,13812345678\nAnn,13900001111"
-     }
-    },
-    {
-     "label": "短值",
-     "values": {
-      "value": "phone\nname,phone\nTom,12"
-     }
-    },
-    {
-     "label": "缺列",
-     "values": {
-      "value": "zip\nname,phone\nTom,1"
-     }
-    },
-    {
-     "label": "空串",
-     "values": {
-      "value": " "
-     }
-    }
+    {"label": "基本", "values": {"column": "phone", "value": "name,phone\nTom,13812345678\nAnn,13900001111"}},
+    {"label": "短值", "values": {"column": "phone", "value": "name,phone\nTom,12"}},
+    {"label": "空串", "values": {"column": "", "value": "name,phone\nTom,13812345678"}},
+    {"label": "空单元格", "values": {"column": "phone", "value": "name,phone\nTom,\nAnn,13812345678"}},
+    {"label": "缺列", "values": {"column": "zip", "value": "name,phone\nTom,1"}}
    ]
   },
   "csvx::domain": {

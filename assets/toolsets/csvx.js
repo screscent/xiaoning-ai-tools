@@ -7183,13 +7183,41 @@ function csvxExplode(s,options){
   if(emptyArrays)summary+='，空数组 '+emptyArrays+' 行（不产生数据行）';
   return csvText+'\n\n'+summary;
 }
-function csvxMask(s){
-  const {cfg,body}=csvzHead(s); const col=cfg.trim();
-  if(!col)return '首行写「列名」，其后为 CSV';
-  const t=csvzParse(body); if(!t)return 'CSV 为空';
-  const i=t.header.indexOf(col); if(i<0)return '列不存在：'+col;
-  const f=v=>{const x=String(v);return x.length<=2?'***':x[0]+'***'+x[x.length-1];};
-  return csvzOut(t.header,t.rows.map(r=>r.map((v,j)=>j===i?f(v):v)))+'\n\n已脱敏「'+col+'」';
+function csvxMask(s,options){
+  const rawMode=options===undefined;
+  const fail=(message,field)=>{const e=new String(message);e.__xnError=1;e.__xnField=field||'value';return e};
+  const text=String(s??'');const firstBreak=text.search(/\r\n|\n|\r/);
+  const configLine=firstBreak<0?text:text.slice(0,firstBreak);
+  const body=firstBreak<0?'':text.slice(firstBreak).replace(/^(?:\r\n|\n|\r)/,'');
+  let col='';
+  if(rawMode){
+    col=configLine.trim();
+    if(!col||firstBreak<0)return fail('首行写「列名」，其后为 CSV','value');
+  }else{
+    if(!options||typeof options!=='object'||Array.isArray(options)||!Object.prototype.hasOwnProperty.call(options,'column')||typeof options.column!=='string')return fail('列名无效：请输入列名','column');
+    if(/[\r\n]/.test(options.column))return fail('列名不能包含换行','column');
+    col=options.column.trim();
+    if(!col)return fail('请填写列名（如 phone）','column');
+  }
+  if(!body.trim())return fail('缺少 CSV 内容','value');
+  const parsed=csvxJoinParse(body,1);
+  if(parsed.error)return fail(parsed.error,'value');
+  const records=parsed.records.filter(r=>!r.blank).map(r=>r.fields.map(v=>String(v.value)));
+  if(!records.length)return fail('缺少 CSV 内容','value');
+  const head=records[0],matchHead=head.map(h=>h.trim());
+  const i=matchHead.indexOf(col);
+  if(i<0)return fail('列不存在：'+col+'（可用：'+matchHead.join(' / ')+'）',rawMode?'value':'column');
+  const mask=value=>{
+    const v=String(value??''),core=v.trim();
+    if(!core)return v;
+    const lead=v.slice(0,v.length-v.trimStart().length),trail=v.slice(v.trimEnd().length);
+    const chars=Array.from(core);
+    return lead+(chars.length<=2?'***':chars[0]+'***'+chars[chars.length-1])+trail;
+  };
+  const rows=records.slice(1).map(r=>r.map((v,j)=>j===i?mask(v):v));
+  const quote=(value,row)=>{const v=String(value??'');if(row.length===1&&v.trim()==='')return '"'+v.replace(/"/g,'""')+'"';return csvxJoinQuote(v)};
+  const csvText=[head,...rows].map(r=>r.map(v=>quote(v,r)).join(',')).join('\n');
+  return csvText+'\n\n已脱敏「'+col+'」';
 }
 function csvxDomain(s){
   const {cfg,body}=csvzHead(s); const p=cfg.split(',').map(x=>x.trim()); const col=p[0],type=(p[1]||'email').toLowerCase();
