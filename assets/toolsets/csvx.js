@@ -6905,26 +6905,68 @@ function mdTableSort(s){
 
 
 function csvxOutQ(h,rows){const q=v=>/[",\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':String(v);return [h.map(q).join(',')].concat(rows.map(r=>r.map(q).join(','))).join('\n');}
-function csvxParseDate(v){
+function csvxParseDate(v,order){
   const t=String(v).trim();
-  let m=t.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/); if(m)return [+m[1],+m[2],+m[3]];
-  m=t.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/); if(m)return [+m[3],+m[1],+m[2]];
-  return null;
+  let m=t.match(/^([0-9]{4})[-/.]([0-9]{1,2})[-/.]([0-9]{1,2})$/);
+  let y,mo,d;
+  if(m){y=+m[1];mo=+m[2];d=+m[3]}
+  else{
+    m=t.match(/^([0-9]{1,2})[-/.]([0-9]{1,2})[-/.]([0-9]{4})$/);
+    if(!m)return null;
+    y=+m[3];
+    if(order==='dmy'){d=+m[1];mo=+m[2]}else{mo=+m[1];d=+m[2]}
+  }
+  if(y<1||mo<1||mo>12||d<1||d>31)return null;
+  const dt=new Date(0);dt.setUTCHours(0,0,0,0);dt.setUTCFullYear(y,mo-1,d);
+  if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d)return null;
+  return [y,mo,d];
 }
-function csvxDateFmt(s){
-  const {cfg,body}=csvzHead(s); const p=cfg.split(',').map(x=>x.trim()); const col=p[0],fmt=(p[1]||'iso').toLowerCase();
-  if(!col)return '首行写「列名,iso|slash|us」，其后为 CSV';
-  const t=csvzParse(body); if(!t)return 'CSV 为空';
-  const i=t.header.indexOf(col); if(i<0)return '列不存在：'+col;
-  let bad=0;const z=n=>String(n).padStart(2,'0');
-  const rows=t.rows.map(r=>r.map((v,j)=>{
-    if(j!==i)return v; const d=csvxParseDate(v); if(!d){bad++;return v;}
-    const [y,m,dd]=d;
-    if(fmt==='slash')return y+'/'+z(m)+'/'+z(dd);
-    if(fmt==='us')return z(m)+'/'+z(dd)+'/'+y;
-    return y+'-'+z(m)+'-'+z(dd);
-  }));
-  return csvzOut(t.header,rows)+'\n\n格式化为 '+fmt+'，无法解析 '+bad+' 行';
+function csvxDateFmt(s,options){
+  const rawMode=options===undefined;
+  const fail=(message,field)=>{const e=new String(message);e.__xnError=1;e.__xnField=field||'value';return e};
+  let col='',fmt='iso',order='mdy';
+  const text=String(s??'');const firstBreak=text.search(/\r\n|\n|\r/);
+  const configLine=firstBreak<0?text:text.slice(0,firstBreak);
+  const body=firstBreak<0?'':text.slice(firstBreak).replace(/^(?:\r\n|\n|\r)/,'');
+  if(rawMode){
+    const cfg=configLine.split(',').map(x=>x.trim());
+    if(cfg.length>3)return fail('首行配置应为 列名[,iso|slash|us[,mdy|dmy]]','value');
+    col=cfg[0]||'';
+    if(!col||firstBreak<0)return fail('首行写「列名,iso|slash|us」，其后为 CSV','value');
+    if(cfg.length>=2)fmt=cfg[1];
+    if(cfg.length===3)order=cfg[2];
+  }else{
+    if(!options||typeof options!=='object'||Array.isArray(options)||!Object.prototype.hasOwnProperty.call(options,'fmt')||(options.fmt!=='iso'&&options.fmt!=='slash'&&options.fmt!=='us'))return fail('目标格式无效：请选择 ISO、斜杠或美式','fmt');
+    if(!Object.prototype.hasOwnProperty.call(options,'order')||(options.order!=='mdy'&&options.order!=='dmy'))return fail('日/月/年顺序无效：请选择月/日/年或日/月/年','order');
+    fmt=options.fmt;order=options.order;col=configLine.trim();
+    if(!col)return fail('请填写日期列（如 date）','column');
+  }
+  if(rawMode&&fmt!=='iso'&&fmt!=='slash'&&fmt!=='us')return fail('目标格式无效：请选择 ISO、斜杠或美式','value');
+  if(rawMode&&order!=='mdy'&&order!=='dmy')return fail('日/月/年顺序无效：请选择月/日/年或日/月/年','value');
+  if(!body.trim())return fail('缺少 CSV 内容','value');
+  const parsed=csvxJoinParse(body,1);
+  if(parsed.error)return fail(parsed.error,'value');
+  const records=parsed.records.filter(r=>!r.blank).map(r=>r.fields.map(v=>String(v.value)));
+  if(!records.length)return fail('缺少 CSV 内容','value');
+  const head=records[0],matchHead=head.map(h=>h.trim());
+  const i=matchHead.indexOf(col);
+  if(i<0)return fail('列不存在：'+col+'（可用：'+matchHead.join(' / ')+'）',rawMode?'value':'column');
+  let bad=0;const z=n=>String(n).padStart(2,'0'),zy=n=>String(n).padStart(4,'0');
+  const rows=records.slice(1).map(r=>{
+    if(i>=r.length){bad++;return r}
+    return r.map((v,j)=>{
+      if(j!==i)return v;
+      const d=csvxParseDate(v,order);
+      if(!d){bad++;return v}
+      const [y,m,dd]=d;
+      if(fmt==='slash')return zy(y)+'/'+z(m)+'/'+z(dd);
+      if(fmt==='us')return z(m)+'/'+z(dd)+'/'+zy(y);
+      return zy(y)+'-'+z(m)+'-'+z(dd);
+    });
+  });
+  const quote=(value,row)=>{const v=String(value??'');if(row.length===1&&v.trim()==='')return '"'+v.replace(/"/g,'""')+'"';return csvxJoinQuote(v)};
+  const csvText=[head,...rows].map(r=>r.map(v=>quote(v,r)).join(',')).join('\n');
+  return csvText+'\n\n格式化为 '+fmt+'，无法解析 '+bad+' 行';
 }
 function csvxSplitRows(s){
   const {cfg,body}=csvzHead(s); const p=cfg.split(',').map(x=>x.trim()); const col=p[0],sep=p[1]||'|';
