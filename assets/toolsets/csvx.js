@@ -7060,15 +7060,45 @@ function csvxConcatRows(s,options){
   const csvText=[head,...out].map(r=>r.map(v=>quote(v,r)).join(',')).join('\n');
   return csvText+'\n\n合并为 '+map.size+' 行';
 }
-function csvxRegexReplace(s){
-  const {cfg,body}=csvzHead(s); const p=cfg.split('||'); const col=(p[0]||'').trim(),pat=p[1],rep=p[2]??'';
-  if(!col||pat===undefined)return '首行写「列名||正则||替换」，其后为 CSV';
-  let re;try{re=new RegExp(pat,'g')}catch(e){return '正则无效：'+e.message}
-  const t=csvzParse(body); if(!t)return 'CSV 为空';
-  const i=t.header.indexOf(col); if(i<0)return '列不存在：'+col;
+function csvxRegexReplace(s,options){
+  const rawMode=options===undefined;
+  const fail=(message,field)=>{const e=new String(message);e.__xnError=1;e.__xnField=field||'value';return e};
+  const text=String(s??'');const firstBreak=text.search(/\r\n|\n|\r/);
+  const configLine=firstBreak<0?text:text.slice(0,firstBreak);
+  const body=firstBreak<0?'':text.slice(firstBreak).replace(/^(?:\r\n|\n|\r)/,'');
+  let col='',pat='',rep='';
+  if(rawMode){
+    const d1=configLine.indexOf('||'),d2=d1<0?-1:configLine.indexOf('||',d1+2);
+    col=d1<0?'':configLine.slice(0,d1).trim();
+    if(!col||d1<0||firstBreak<0)return fail('首行写「列名||正则||替换」，其后为 CSV','value');
+    if(d2<0){pat=configLine.slice(d1+2);rep=''}else{pat=configLine.slice(d1+2,d2);rep=configLine.slice(d2+2)}
+  }else{
+    if(!options||typeof options!=='object'||Array.isArray(options)||!Object.prototype.hasOwnProperty.call(options,'pattern')||typeof options.pattern!=='string')return fail('正则表达式无效：请输入正则文本','pattern');
+    if(options.pattern.includes('||'))return fail('正则不能包含 ||','pattern');
+    if(!Object.prototype.hasOwnProperty.call(options,'replacement')||typeof options.replacement!=='string')return fail('替换文本无效：请输入文本（可为空）','replacement');
+    if(/[\r\n]/.test(options.replacement))return fail('替换文本不能包含换行','replacement');
+    pat=options.pattern;rep=options.replacement;
+    col=(Object.prototype.hasOwnProperty.call(options,'column')?options.column:configLine.split('||')[0]).trim();
+    if(!col)return fail('请填写列名（如 phone）','column');
+    if(col.includes('||'))return fail('列名不能包含 ||','column');
+  }
+  let re;try{re=new RegExp(pat,'g')}catch(e){return fail('正则无效：'+e.message,rawMode?'value':'pattern')}
+  if(!body.trim())return fail('缺少 CSV 内容','value');
+  const parsed=csvxJoinParse(body,1);
+  if(parsed.error)return fail(parsed.error,'value');
+  const records=parsed.records.filter(r=>!r.blank).map(r=>r.fields.map(v=>String(v.value)));
+  if(!records.length)return fail('缺少 CSV 内容','value');
+  const head=records[0],matchHead=head.map(h=>h.trim());
+  const i=matchHead.indexOf(col);
+  if(i<0)return fail('列不存在：'+col+'（可用：'+matchHead.join(' / ')+'）',rawMode?'value':'column');
   let n=0;
-  const rows=t.rows.map(r=>r.map((v,j)=>j!==i?v:String(v).replace(re,()=>{n++;return rep})));
-  return csvzOut(t.header,rows)+'\n\n替换 '+n+' 处';
+  const rows=records.slice(1).map(r=>r.map((v,j)=>{
+    if(j!==i)return v;
+    return String(v).replace(re,()=>{n++;return rep});
+  }));
+  const quote=(value,row)=>{const v=String(value??'');if(row.length===1&&v.trim()==='')return '"'+v.replace(/"/g,'""')+'"';return csvxJoinQuote(v)};
+  const csvText=[head,...rows].map(r=>r.map(v=>quote(v,r)).join(',')).join('\n');
+  return csvText+'\n\n替换 '+n+' 处';
 }
 function csvxRegexFilter(s){
   const {cfg,body}=csvzHead(s); const p=cfg.split('||'); const col=(p[0]||'').trim(),pat=p[1];

@@ -24352,49 +24352,26 @@
   "csvx::regexreplace": {
    "toolset": "csvx",
    "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 8,
-     "label": "列名||正则||替换 + CSV",
-     "default": "phone||-||\nname,phone\nTom,123-456\nAnn,987-654",
-     "placeholder": "首行写 列名||正则||替换，其后粘贴 CSV"
-    }
+    {"id": "column", "type": "text", "label": "列名", "default": "phone", "placeholder": "如 phone；大小写敏感，不能含 ||"},
+    {"id": "pattern", "type": "text", "label": "正则（全局）", "default": "-", "placeholder": "如 -、[0-9]+；允许空串，不能含 ||"},
+    {"id": "replacement", "type": "text", "label": "替换文本（纯文本，不能换行）", "default": "", "placeholder": "可留空；$1、|| 均按字面"},
+    {"id": "value", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV（首行表头）", "default": "name,phone\nTom,123-456\nAnn,987-654", "placeholder": "首行表头；支持引号内逗号、转义引号与嵌入换行"}
    ],
-   "compose": "{value}",
+   "compose": "{column}||{pattern}||{replacement}\n{value}",
+   "composeMode": "raw",
+   "genOptions": {"column": "column", "pattern": "pattern", "replacement": "replacement"},
    "example": "phone||-||\nname,phone\nTom,123-456\nAnn,987-654",
    "submitLabel": "正则替换",
-   "hint": "首行写 列名||正则||替换，其后粘贴 CSV；按正则替换匹配内容并统计处数。",
-   "empty": "粘贴配置与 CSV 后点击「正则替换」",
-   "result": {
-    "primaryMatch": "^name,"
-   },
+   "hint": "按 JS 正则全局替换并统计匹配次数；空正则也会匹配位置。替换文本是纯文本，不展开 $1/$&，可含 || 但不能换行；其他列不 trim。高级 raw 与主表单共用首行 列名||正则||替换。",
+   "empty": "确认列名、正则、替换文本与 CSV 后点击「正则替换」",
+   "result": {"title": "替换结果", "tag": "CSV", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^name,"},
+   "workspace": {"model": "W-12+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true},
    "presets": [
-    {
-     "label": "去横线",
-     "values": {
-      "value": "phone||-||\nname,phone\nTom,123-456\nAnn,987-654"
-     }
-    },
-    {
-     "label": "替换为X",
-     "values": {
-      "value": "phone||-||X\nname,phone\nTom,123-456"
-     }
-    },
-    {
-     "label": "正则无效",
-     "values": {
-      "value": "phone||[||\nname,phone\nTom,123"
-     }
-    },
-    {
-     "label": "缺列",
-     "values": {
-      "value": "zip||-||\nname,phone\nTom,123-456"
-     }
-    }
+    {"label": "去横线", "values": {"column": "phone", "pattern": "-", "replacement": "", "value": "name,phone\nTom,123-456\nAnn,987-654"}},
+    {"label": "替换为X", "values": {"column": "phone", "pattern": "-", "replacement": "X", "value": "name,phone\nTom,123-456"}},
+    {"label": "字面文本", "values": {"column": "phone", "pattern": "-", "replacement": "A||B,$&", "value": "name,phone\nTom,123-456"}},
+    {"label": "完整 CSV", "values": {"column": "phone", "pattern": "-", "replacement": "", "value": "name,phone,note\nTom,123-456,\"first\nsecond\"\nAnn,987-654,\"x,y\""}},
+    {"label": "缺列", "values": {"column": "zip", "pattern": "-", "replacement": "", "value": "name,phone\nTom,123-456"}}
    ]
   },
   "csvx::regexfilter": {
