@@ -100,12 +100,13 @@ function urlE(s){
   return mode==='full'?encodeURI(t):encodeURIComponent(t);
 }
 function urlD(s){
+  const fail=(message)=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};
   const str=String(s), m=str.match(/^(std|form)\r?\n/);
   let mode='std', t=str;
   if(m){mode=m[1];t=str.slice(m[0].length)}
-  if(!t.trim())return '请输入要解码的文本';
+  if(!t.trim())return fail('请输入要解码的文本');
   if(mode==='form')t=t.replace(/\+/g,' ');
-  try{return decodeURIComponent(t)}catch(e){return 'URL 解码失败：'+e.message}
+  try{return decodeURIComponent(t)}catch(e){return fail('URL 解码失败：'+e.message)}
 }
 function hexE(s){
   const str=String(s), m=str.match(/^(space|plain)\r?\n/);
