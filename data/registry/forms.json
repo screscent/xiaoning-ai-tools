@@ -24230,49 +24230,24 @@
   "csvx::chunk": {
    "toolset": "csvx",
    "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 10,
-     "label": "每块行数 + CSV",
-     "default": "2\nname,city\nTom,SH\nAnn,BJ\nBob,GZ\nAmy,SZ",
-     "placeholder": "首行写每块行数，其后粘贴 CSV"
-    }
+    {"id": "n", "type": "stepper", "label": "每块数据记录数", "default": "2", "min": 1, "step": 1, "required": true},
+    {"id": "mode", "type": "segment", "label": "输出模式", "default": "plan", "options": [{"value": "plan", "label": "分块计划"}, {"value": "csv", "label": "块号 CSV"}]},
+    {"id": "value", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV（首行表头）", "default": "name,city\nTom,SH\nAnn,BJ\nBob,GZ\nAmy,SZ", "placeholder": "首行表头，其后至少一条数据记录；支持引号内逗号与换行"}
    ],
-   "compose": "{value}",
+   "compose": "{n}\n{value}",
+   "composeMode": "raw",
+   "genOptions": {"mode": "mode"},
    "example": "2\nname,city\nTom,SH\nAnn,BJ\nBob,GZ\nAmy,SZ",
    "submitLabel": "按行分块",
-   "hint": "首行写每块行数，其后粘贴 CSV；按行切成若干块并给出起止行与预览。",
-   "empty": "粘贴每块行数与 CSV 后点击「按行分块」",
-   "result": {
-    "primaryMatch": "^共"
-   },
+   "hint": "按 CSV 数据记录分块，起止行不含表头且不是物理行。分块计划给范围与首行；块号 CSV 在末尾追加 __chunk，短行补空、超宽列保留，方便筛选。高级 raw 固定分块计划。",
+   "empty": "确认每块行数与 CSV 后点击「按行分块」",
+   "result": {"title": "分块结果", "tag": "CSV", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^共|^name,"},
+   "workspace": {"model": "W-12+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true},
    "presets": [
-    {
-     "label": "每2行",
-     "values": {
-      "value": "2\nname,city\nTom,SH\nAnn,BJ\nBob,GZ\nAmy,SZ"
-     }
-    },
-    {
-     "label": "每1行",
-     "values": {
-      "value": "1\nname,city\nTom,SH\nAnn,BJ"
-     }
-    },
-    {
-     "label": "行数无效",
-     "values": {
-      "value": "name,city\nTom,SH"
-     }
-    },
-    {
-     "label": "空串",
-     "values": {
-      "value": " "
-     }
-    }
+    {"label": "每2行", "values": {"n": "2", "mode": "plan", "value": "name,city\nTom,SH\nAnn,BJ\nBob,GZ\nAmy,SZ"}},
+    {"label": "每1行", "values": {"n": "1", "mode": "plan", "value": "name,city\nTom,SH\nAnn,BJ"}},
+    {"label": "嵌入换行", "values": {"n": "2", "mode": "plan", "value": "name,note\nTom,\"first\nsecond\"\nAnn,x\nBob,y\nAmy,z"}},
+    {"label": "块号 CSV", "values": {"n": "2", "mode": "csv", "value": "name,city\nTom,SH\nAnn,BJ\nBob,GZ\nAmy,SZ"}}
    ]
   },
   "csvx::dropempty": {

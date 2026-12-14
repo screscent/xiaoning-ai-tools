@@ -5100,18 +5100,46 @@ function csvHeaderNorm(s,options){
   const body=[head,...data].map(r=>r.map(v=>quote(v,r)).join(',')).join('\n');
   return '表头规范化（'+head.length+' 列）\n'+body;
 }
-function csvChunk(s){
-  const i=String(s).indexOf('\n');
-  if(i<0)return '首行写每块行数，其后为 CSV';
-  const n=Number(String(s).slice(0,i).trim());
-  if(!(n>0))return '每块行数需大于 0';
-  const lines=String(s).slice(i+1).split(/\r?\n/).filter(x=>x.trim()!=='');
-  if(lines.length<2)return '需要表头与数据行';
-  const data=lines.slice(1), chunks=Math.ceil(data.length/n);
-  const out=['共 '+data.length+' 行 → '+chunks+' 块（每块 '+n+' 行）'];
+function csvChunk(s,options){
+  const rawMode=options===undefined;
+  const fail=(message,field)=>{const e=new String(message);e.__xnError=1;e.__xnField=field||'value';return e};
+  let mode='plan';
+  if(!rawMode){
+    if(!options||typeof options!=='object'||Array.isArray(options)||!Object.prototype.hasOwnProperty.call(options,'mode')||(options.mode!=='plan'&&options.mode!=='csv'))return fail('输出模式无效：请选择分块计划或块号 CSV','mode');
+    mode=options.mode;
+  }
+  const text=String(s??'');const firstBreak=text.search(/\r\n|\n|\r/);
+  if(firstBreak<0)return fail('首行写每块行数，其后为 CSV');
+  const nText=text.slice(0,firstBreak).trim();
+  if(!/^[1-9]\d*$/.test(nText))return fail('每块行数需大于 0','n');
+  const body=text.slice(firstBreak).replace(/^(?:\r\n|\n|\r)/,'');
+  if(!body.trim())return fail('需要表头与数据行');
+  const parsed=csvxJoinParse(body,1);
+  if(parsed.error)return fail(parsed.error);
+  const records=parsed.records.filter(r=>!r.blank).map(r=>r.fields.map(v=>String(v.value)));
+  if(records.length<2)return fail('需要表头与数据行');
+  const head=records[0],data=records.slice(1),m=data.length;
+  const huge=BigInt(nText)>BigInt(m);
+  const n=huge?m:Number(nText);
+  const chunks=huge?1:Math.ceil(m/n);
+  const quote=(value,row)=>{const v=String(value??'');if(row.length===1&&v.trim()==='')return '"'+v.replace(/"/g,'""')+'"';return csvxJoinQuote(v)};
+  const csvLine=row=>row.map(v=>quote(v,row)).join(',');
+  if(mode==='csv'){
+    if(head.includes('__chunk'))return fail('原表已包含 __chunk 列，请先改名');
+    let width=head.length;
+    for(const r of data)width=Math.max(width,r.length);
+    const pad=r=>{const row=r.slice();while(row.length<width)row.push('');return row};
+    const rows=[pad(head).concat('__chunk')];
+    for(let start=0,b=1;start<m;start+=n,b++){
+      const end=huge?m:Math.min(start+n,m);
+      for(let i=start;i<end;i++)rows.push(pad(data[i]).concat(String(b)));
+    }
+    return rows.map(csvLine).join('\n');
+  }
+  const out=['共 '+m+' 行 → '+chunks+' 块（每块 '+nText+' 行）'];
   for(let k=0;k<chunks;k++){
-    const part=data.slice(k*n,(k+1)*n);
-    out.push('第 '+(k+1)+' 块：第 '+(k*n+1)+'~'+(k*n+part.length)+' 行，首行 '+part[0].slice(0,20));
+    const start=k*n,part=data.slice(start,start+n);
+    out.push('第 '+(k+1)+' 块：第 '+(start+1)+'~'+(start+part.length)+' 行，首行 '+csvLine(part[0]));
   }
   return out.join('\n');
 }

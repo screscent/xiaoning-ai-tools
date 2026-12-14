@@ -17,21 +17,23 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="csvx::chunk">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行写每块行数，其后粘贴 CSV；按行切成若干块并给出起止行与预览。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">按行分块</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
-  </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴每块行数与 CSV 后点击「按行分块」</p></div>
+<section class="tool-workspace ws-separated" data-form="csvx::chunk" data-workspace="W-12+W-01" data-relation="R1">
+  <section class="panel tool-form-panel">
+    <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">按 CSV 数据记录分块，起止行不含表头且不是物理行。分块计划给范围与首行；块号 CSV 在末尾追加 __chunk，短行补空、超宽列保留，方便筛选。高级 raw 固定分块计划。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+    <div id="toolFormFields" class="form-grid"></div>
+    <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+    <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+    <div class="actions form-actions">
+      <button id="formRun" class="primary" type="button">按行分块</button>
+      <button id="formReset" class="ghost" type="button">重置</button>
+      <button id="formCopy" class="ghost" type="button">复制结果</button>
+      <span id="formMsg" class="msg" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="panel result-panel" data-result-view="rv07">
+    <div class="panel-head"><h2>分块结果</h2><span class="panel-tag">CSV</span></div>
+    <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">确认每块行数与 CSV 后点击「按行分块」</p></div>
+  </section>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/csvx/filter.html">按列筛选</a><a class="chip" href="../../tools/csvx/sort.html">按列排序</a><a class="chip" href="../../tools/csvx/dedup.html">按列去重</a><a class="chip" href="../../tools/csvx/math.html">列运算</a></div></section>
 <details class="advanced-input">
@@ -47,7 +49,7 @@ Amy,SZ。适合批量或脚本化输入。</p>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "chunk"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 10, "label": "每块行数 + CSV", "default": "2\nname,city\nTom,SH\nAnn,BJ\nBob,GZ\nAmy,SZ", "placeholder": "首行写每块行数，其后粘贴 CSV"}], "compose": "{value}", "example": "2\nname,city\nTom,SH\nAnn,BJ\nBob,GZ\nAmy,SZ", "submitLabel": "按行分块", "hint": "首行写每块行数，其后粘贴 CSV；按行切成若干块并给出起止行与预览。", "empty": "粘贴每块行数与 CSV 后点击「按行分块」", "result": {"primaryMatch": "^共"}, "presets": [{"label": "每2行", "values": {"value": "2\nname,city\nTom,SH\nAnn,BJ\nBob,GZ\nAmy,SZ"}}, {"label": "每1行", "values": {"value": "1\nname,city\nTom,SH\nAnn,BJ"}}, {"label": "行数无效", "values": {"value": "name,city\nTom,SH"}}, {"label": "空串", "values": {"value": " "}}], "key": "chunk"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "n", "type": "stepper", "label": "每块数据记录数", "default": "2", "min": 1, "step": 1, "required": true}, {"id": "mode", "type": "segment", "label": "输出模式", "default": "plan", "options": [{"value": "plan", "label": "分块计划"}, {"value": "csv", "label": "块号 CSV"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV（首行表头）", "default": "name,city\nTom,SH\nAnn,BJ\nBob,GZ\nAmy,SZ", "placeholder": "首行表头，其后至少一条数据记录；支持引号内逗号与换行"}], "compose": "{n}\n{value}", "composeMode": "raw", "genOptions": {"mode": "mode"}, "example": "2\nname,city\nTom,SH\nAnn,BJ\nBob,GZ\nAmy,SZ", "submitLabel": "按行分块", "hint": "按 CSV 数据记录分块，起止行不含表头且不是物理行。分块计划给范围与首行；块号 CSV 在末尾追加 __chunk，短行补空、超宽列保留，方便筛选。高级 raw 固定分块计划。", "empty": "确认每块行数与 CSV 后点击「按行分块」", "result": {"title": "分块结果", "tag": "CSV", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^共|^name,"}, "workspace": {"model": "W-12+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}, "presets": [{"label": "每2行", "values": {"n": "2", "mode": "plan", "value": "name,city\nTom,SH\nAnn,BJ\nBob,GZ\nAmy,SZ"}}, {"label": "每1行", "values": {"n": "1", "mode": "plan", "value": "name,city\nTom,SH\nAnn,BJ"}}, {"label": "嵌入换行", "values": {"n": "2", "mode": "plan", "value": "name,note\nTom,\"first\nsecond\"\nAnn,x\nBob,y\nAmy,z"}}, {"label": "块号 CSV", "values": {"n": "2", "mode": "csv", "value": "name,city\nTom,SH\nAnn,BJ\nBob,GZ\nAmy,SZ"}}], "key": "chunk"};</script>
 <script src="../../assets/toolsets/csvx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
