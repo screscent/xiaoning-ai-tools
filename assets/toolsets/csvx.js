@@ -5062,18 +5062,43 @@ function csvxFillDown(s,options){
   return [head,...rows].map(r=>r.map(v=>quoteCell(v,r)).join(',')).join('\n')+'\n\n'+label+'填充 '+filled+' 格';
 }
 // ===== CSV 高级补充（表头规范化 / 按行分块 / 删空值行）=====
-function csvHeaderNorm(s){
-  const lines=String(s).split(/\r?\n/);
-  if(lines.length<2)return '需要表头与至少一行数据';
-  const seen=new Map();
-  const head=lines[0].split(',').map(h=>{
-    let k=h.trim().toLowerCase().replace(/\s+/g,'_').replace(/[^\w\u4e00-\u9fa5]/g,'');
-    if(!k)k='col';
-    const n=(seen.get(k)||0)+1;
-    seen.set(k,n);
-    return n>1?k+'_'+n:k;
-  });
-  return '表头规范化（'+head.length+' 列）\n'+[head.join(',')].concat(lines.slice(1)).join('\n');
+function csvHeaderNorm(s,options){
+  const rawMode=options===undefined;
+  const fail=(message,field)=>{const e=new String(message);e.__xnError=1;e.__xnField=field||'value';return e};
+  let caseMode='lower';
+  if(!rawMode){
+    if(!options||typeof options!=='object'||Array.isArray(options)||!Object.prototype.hasOwnProperty.call(options,'caseMode')||(options.caseMode!=='lower'&&options.caseMode!=='keep'))return fail('表头大小写模式无效：请选择小写或保留大小写','caseMode');
+    caseMode=options.caseMode;
+  }
+  const text=String(s??'');
+  if(!text.trim())return fail('需要表头与至少一行数据');
+  const parsed=csvxJoinParse(text,1);
+  if(parsed.error)return fail(parsed.error);
+  const records=parsed.records.filter(r=>!r.blank).map(r=>r.fields.map(v=>String(v.value)));
+  if(records.length<2)return fail('需要表头与至少一行数据');
+  const rawHead=records[0],data=records.slice(1);
+  const used=new Set(),nextSuffix=new Map(),head=[];
+  for(const raw of rawHead){
+    let base=String(raw).trim();
+    if(caseMode==='lower')base=base.toLowerCase();
+    base=base.replace(/\s+/g,'_').replace(/[^\w\u4e00-\u9fa5]/g,'');
+    if(!base)base='col';
+    let name=base;
+    if(used.has(name)){
+      let n=nextSuffix.get(base)||2;
+      while(used.has(base+'_'+n))n++;
+      name=base+'_'+n;
+      nextSuffix.set(base,n+1);
+    }else if(!nextSuffix.has(base))nextSuffix.set(base,2);
+    used.add(name);head.push(name);
+  }
+  const quote=(value,row)=>{
+    const v=String(value??'');
+    if(row.length===1&&v.trim()==='')return '"'+v.replace(/"/g,'""')+'"';
+    return csvxJoinQuote(v);
+  };
+  const body=[head,...data].map(r=>r.map(v=>quote(v,r)).join(',')).join('\n');
+  return '表头规范化（'+head.length+' 列）\n'+body;
 }
 function csvChunk(s){
   const i=String(s).indexOf('\n');
