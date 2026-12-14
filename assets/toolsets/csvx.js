@@ -5143,23 +5143,41 @@ function csvChunk(s,options){
   }
   return out.join('\n');
 }
-function csvDropEmptyRows(s){
-  const i=String(s).indexOf('\n');
-  if(i<0)return '首行写列名（可多列，逗号分隔），其后为 CSV';
-  const cols=String(s).slice(0,i).split(/[,，]/).map(x=>x.trim()).filter(Boolean);
-  const lines=String(s).slice(i+1).split(/\r?\n/).filter(x=>x.trim()!=='');
-  if(!lines.length)return '缺少 CSV 内容';
-  const head=lines[0].split(',').map(x=>x.trim());
-  const idx=cols.map(c=>head.indexOf(c));
-  if(idx.some(x=>x<0))return '列不存在：'+cols.filter((c,k)=>idx[k]<0).join('、')+'（可用：'+head.join(' / ')+'）';
-  const keep=[lines[0]];
-  let dropped=0;
-  lines.slice(1).forEach(l=>{
-    const cells=l.split(',').map(x=>x.trim());
-    if(idx.some(k=>!cells[k]))dropped++;
-    else keep.push(l);
-  });
-  return '删除空值行 '+dropped+' / '+(lines.length-1)+' 行\n'+keep.join('\n');
+function csvDropEmptyRows(s,options){
+  const rawMode=options===undefined;
+  const fail=(message,field)=>{const e=new String(message);e.__xnError=1;e.__xnField=field||'value';return e};
+  let mode='blank';
+  if(!rawMode){
+    if(!options||typeof options!=='object'||Array.isArray(options)||!Object.prototype.hasOwnProperty.call(options,'mode')||(options.mode!=='blank'&&options.mode!=='empty'))return fail('空值口径无效：请选择空白即删或仅空串删','mode');
+    mode=options.mode;
+  }
+  const text=String(s??'');const firstBreak=text.search(/\r\n|\n|\r/);
+  if(firstBreak<0)return fail('首行写列名（可多列，逗号分隔），其后为 CSV');
+  const config=text.slice(0,firstBreak),body=text.slice(firstBreak).replace(/^(?:\r\n|\n|\r)/,'');
+  const cols=config.split(/[,，]/).map(x=>x.trim()).filter(Boolean);
+  if(!cols.length)return fail(rawMode?'首行写列名（可多列，逗号分隔），其后为 CSV':'请填写检查列（可多列，逗号分隔）',rawMode?'value':'columns');
+  if(!body.trim())return fail('缺少 CSV 内容');
+  const parsed=csvxJoinParse(body,1);
+  if(parsed.error)return fail(parsed.error);
+  const records=parsed.records.filter(r=>!r.blank).map(r=>r.fields.map(v=>String(v.value)));
+  if(!records.length)return fail('缺少 CSV 内容');
+  const rawHead=records[0],matchHead=rawHead.map(h=>String(h).trim());
+  const idx=cols.map(c=>matchHead.indexOf(c));
+  if(idx.some(x=>x<0)){
+    const missing=cols.filter((c,k)=>idx[k]<0);
+    return fail('列不存在：'+missing.join('、')+'（可用：'+matchHead.join(' / ')+'）',rawMode?'value':'columns');
+  }
+  const keep=[rawHead];let dropped=0;
+  for(const row of records.slice(1)){
+    const empty=idx.some(k=>{
+      const value=k<row.length?row[k]:'';
+      return mode==='blank'?String(value).trim()==='':String(value)==='';
+    });
+    if(empty)dropped++;else keep.push(row);
+  }
+  const quote=(value,row)=>{const v=String(value??'');if(row.length===1&&v.trim()==='')return '"'+v.replace(/"/g,'""')+'"';return csvxJoinQuote(v)};
+  const csvText=keep.map(r=>r.map(v=>quote(v,r)).join(',')).join('\n');
+  return '删除空值行 '+dropped+' / '+(records.length-1)+' 行\n'+csvText;
 }
 
 // ===== 路径与文件（解析 / 重命名预览 / 斜杠 / 大小 / 拼接）=====

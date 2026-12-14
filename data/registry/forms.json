@@ -24253,49 +24253,24 @@
   "csvx::dropempty": {
    "toolset": "csvx",
    "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 10,
-     "label": "检查列 + CSV",
-     "default": "city\nname,city\nTom,SH\nAnn,BJ\nBob,",
-     "placeholder": "首行写检查列名（可多列，逗号分隔），其后粘贴 CSV"
-    }
+    {"id": "columns", "type": "text", "label": "检查列（逗号分隔）", "default": "city", "placeholder": "如 city 或 city,age；大小写敏感"},
+    {"id": "mode", "type": "segment", "label": "空值口径", "default": "blank", "options": [{"value": "blank", "label": "空白即删"}, {"value": "empty", "label": "仅空串删"}]},
+    {"id": "value", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV（首行表头）", "default": "name,city\nTom,SH\nAnn,BJ\nBob,", "placeholder": "首行表头；任一检查列为空即删整行，支持引号内逗号与换行"}
    ],
-   "compose": "{value}",
+   "compose": "{columns}\n{value}",
+   "composeMode": "raw",
+   "genOptions": {"mode": "mode"},
    "example": "city\nname,city\nTom,SH\nAnn,BJ\nBob,",
    "submitLabel": "删除空值行",
-   "hint": "首行写检查列名（可多列，逗号分隔），其后粘贴 CSV；任一列为空即删整行。",
-   "empty": "粘贴检查列与 CSV 后点击「删除空值行」",
-   "result": {
-    "primaryMatch": "^删除空值行"
-   },
+   "hint": "任一检查列为空即删整行，多列任一列命中即可。空白即删把空格/Tab、空串和缺失都视为空；仅空串删保留空格，只删零长度与缺失。数据值不 trim，高级 raw 固定空白即删。",
+   "empty": "确认检查列与 CSV 后点击「删除空值行」",
+   "result": {"title": "清洗结果", "tag": "CSV", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^删除空值行"},
+   "workspace": {"model": "W-12+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true},
    "presets": [
-    {
-     "label": "删1行",
-     "values": {
-      "value": "city\nname,city\nTom,SH\nAnn,BJ\nBob,"
-     }
-    },
-    {
-     "label": "多列",
-     "values": {
-      "value": "city,age\nname,city,age\nTom,SH,20\nAnn,,30\nBob,BJ,"
-     }
-    },
-    {
-     "label": "无空值",
-     "values": {
-      "value": "city\nname,city\nTom,SH\nAnn,BJ"
-     }
-    },
-    {
-     "label": "缺列",
-     "values": {
-      "value": "zip\nname,city\nTom,SH"
-     }
-    }
+    {"label": "删1行", "values": {"columns": "city", "mode": "blank", "value": "name,city\nTom,SH\nAnn,BJ\nBob,"}},
+    {"label": "多列", "values": {"columns": "city,age", "mode": "blank", "value": "name,city,age\nTom,SH,20\nAnn,,30\nBob,BJ,"}},
+    {"label": "空白与空串", "values": {"columns": "city", "mode": "blank", "value": "name,city\nTom,\" \"\nAnn,\"\"\nBob,SH"}},
+    {"label": "完整 CSV", "values": {"columns": "note", "mode": "blank", "value": "name,note\nTom,\"first\nsecond\"\nAnn,\nBob,x"}}
    ]
   },
   "csvx::datefmt": {
