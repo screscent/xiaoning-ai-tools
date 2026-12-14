@@ -4877,36 +4877,77 @@ function csvxTranspose(s){
 }
 
 // ===== CSV 再补充（表连接 / 分组 TopN / 向下填充）=====
+function csvxJoinParse(text,startN){
+  const records=[];let row=[],field='',fieldQuoted=false,q=false,afterClose=false,seenNonWs=false,blank=true,n=startN;
+  const endField=()=>{row.push({value:field,quoted:fieldQuoted});field='';fieldQuoted=false;afterClose=false;seenNonWs=false};
+  const endRecord=()=>{endField();records.push({fields:row,blank});row=[];blank=true;n++};
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){
+      if(c==='"'){
+        if(text[i+1]==='"'){field+='"';i++}
+        else{q=false;afterClose=true}
+      }else if(c==='\r'){
+        if(text[i+1]==='\n')i++;
+        field+='\n';
+      }else field+=c;
+      continue;
+    }
+    if(afterClose){
+      if(c===' '||c==='\t'||c==='\r'||c==='\n'){
+        if(c==='\r'&&text[i+1]==='\n')i++;
+        if(c==='\n'||c==='\r')endRecord();
+        continue;
+      }
+      if(c===','){endField();continue}
+      return {error:'CSV 格式错误：第 '+n+' 条记录附近的引号或分隔符无效'};
+    }
+    if(c==='"'){
+      if(!seenNonWs){q=true;fieldQuoted=true;seenNonWs=true;blank=false}
+      else field+=c;
+    }else if(c===','){
+      blank=false;endField();
+    }else if(c==='\n'||c==='\r'){
+      if(c==='\r'&&text[i+1]==='\n')i++;
+      endRecord();
+    }else{
+      if(!/\s/.test(c)){seenNonWs=true;blank=false}
+      field+=c;
+    }
+  }
+  if(q)return {error:'CSV 引号未闭合：请检查双引号是否成对'};
+  if(field.length||row.length||!blank)endRecord();
+  return {records};
+}
+function csvxJoinQuote(v){
+  const s=String(v??'');
+  return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+}
 function csvxJoin(s){
-  const parts=String(s).split(/\r?\n---\r?\n/);
-  if(parts.length<2)return '首行写键列名，其后表 A，单独一行 --- 后接表 B，如\nid\nid,name\n1,A\n---\nid,city\n1,北京';
-  const aLines=parts[0].split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  const bLines=parts[1].split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(aLines.length<2||!bLines.length)return '表 A 需表头 + 数据行，表 B 至少需要表头';
-  const key=aLines.shift().split(/[,，]/)[0].trim();
-  const split=l=>l.split(',').map(x=>x.trim());
-  const aHead=split(aLines[0]),bHead=split(bLines[0]);
-  const ai=aHead.indexOf(key),bi=bHead.indexOf(key);
+  const fail=(message)=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};
+  const raw=String(s);const firstBreak=raw.search(/\r\n|\n|\r/);
+  const keyLine=firstBreak<0?raw:raw.slice(0,firstBreak);const rest=firstBreak<0?'':raw.slice(firstBreak).replace(/^(?:\r\n|\n|\r)/,'');
+  const parsed=csvxJoinParse(rest,2);
+  if(parsed.error)return fail(parsed.error);
+  const all=parsed.records;const sep=all.findIndex(r=>r.fields.length===1&&!r.fields[0].quoted&&String(r.fields[0].value).trim()==='---');
+  if(sep<0)return '首行写键列名，其后表 A，单独一行 --- 后接表 B，如\nid\nid,name\n1,A\n---\nid,city\n1,北京';
+  const clean=records=>records.filter(r=>!r.blank).map(r=>r.fields.map(v=>String(v.value).trim()));
+  const aRows=clean(all.slice(0,sep)),bRows=clean(all.slice(sep+1));
+  if(!aRows.length||!bRows.length)return '表 A 需表头 + 数据行，表 B 至少需要表头';
+  const key=keyLine.split(/[,，]/)[0].trim();
+  const aHead=aRows[0],bHead=bRows[0];const ai=aHead.indexOf(key),bi=bHead.indexOf(key);
   if(ai<0)return '表 A 缺少键列：'+key;
   if(bi<0)return '表 B 缺少键列：'+key;
   const bMap=new Map();
-  for(const l of bLines.slice(1)){
-    const c=split(l),k=c[bi];
-    if(!bMap.has(k))bMap.set(k,[]);
-    bMap.get(k).push(c);
-  }
+  for(const c of bRows.slice(1)){const k=c[bi];if(!bMap.has(k))bMap.set(k,[]);bMap.get(k).push(c)}
   const extraIdx=bHead.map((_,i)=>i).filter(i=>i!==bi);
-  const head=[...aHead,...extraIdx.map(i=>bHead[i])];
-  const rows=[head.join(',')];
-  let hit=0;
-  for(const l of aLines.slice(1)){
-    const c=split(l);
+  const rows=[[...aHead,...extraIdx.map(i=>bHead[i])]];let hit=0;
+  for(const c of aRows.slice(1)){
     const match=bMap.get(c[ai]);
-    if(match&&match.length){
-      for(const m of match){rows.push([...c,...extraIdx.map(i=>m[i]??'')].join(','));hit++}
-    }else rows.push([...c,...extraIdx.map(()=>'')].join(','));
+    if(match&&match.length){for(const m of match){rows.push([...c,...extraIdx.map(i=>m[i]??'')]);hit++}}
+    else rows.push([...c,...extraIdx.map(()=>'')]);
   }
-  return rows.join('\n')+'\n\n左连接 '+(aLines.length-1)+' 行｜命中 '+hit+' 行';
+  return rows.map(r=>r.map(csvxJoinQuote).join(',')).join('\n')+'\n\n左连接 '+(aRows.length-1)+' 行｜命中 '+hit+' 行';
 }
 function csvxTopN(s){
   const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
