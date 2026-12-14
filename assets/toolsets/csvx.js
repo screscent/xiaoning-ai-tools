@@ -7008,15 +7008,57 @@ function csvxSplitRows(s,options){
   const csvText=[head,...out].map(r=>r.map(v=>quote(v,r)).join(',')).join('\n');
   return csvText+'\n\n拆分为 '+out.length+' 行';
 }
-function csvxConcatRows(s){
-  const {cfg,body}=csvzHead(s); const p=cfg.split(',').map(x=>x.trim()); const key=p[0],val=p[1],sep=p[2]||'; ';
-  if(!key||!val)return '首行写「key列,值列,连接符」，其后为 CSV';
-  const t=csvzParse(body); if(!t)return 'CSV 为空';
-  const ki=t.header.indexOf(key),vi=t.header.indexOf(val);
-  if(ki<0||vi<0)return '列不存在';
+function csvxConcatRows(s,options){
+  const rawMode=options===undefined;
+  const fail=(message,field)=>{const e=new String(message);e.__xnError=1;e.__xnField=field||'value';return e};
+  const text=String(s??'');const firstBreak=text.search(/\r\n|\n|\r/);
+  const configLine=firstBreak<0?text:text.slice(0,firstBreak);
+  const body=firstBreak<0?'':text.slice(firstBreak).replace(/^(?:\r\n|\n|\r)/,'');
+  let key='',valueCol='',sep='; ',policy='all';
+  if(rawMode){
+    const cfg=configLine.split(',').map(x=>x.trim());
+    key=cfg[0]||'';valueCol=cfg[1]||'';
+    if(!key||!valueCol||firstBreak<0)return fail('首行写「key列,值列,连接符」，其后为 CSV','value');
+    sep=cfg[2]||'; ';
+  }else{
+    if(!options||typeof options!=='object'||Array.isArray(options)||!Object.prototype.hasOwnProperty.call(options,'valueCol')||typeof options.valueCol!=='string'||!options.valueCol.trim())return fail('请填写值列（如 tag）','valueCol');
+    if(!Object.prototype.hasOwnProperty.call(options,'sep')||typeof options.sep!=='string')return fail('连接符无效：请输入文本','sep');
+    if(!Object.prototype.hasOwnProperty.call(options,'policy')||(options.policy!=='all'&&options.policy!=='nonempty'&&options.policy!=='uniqueNonempty'))return fail('值处理策略无效：请选择全部保留、跳过空值或去重去空','policy');
+    key=configLine.split(',')[0].trim();valueCol=options.valueCol.trim();sep=options.sep;policy=options.policy;
+    if(!key)return fail('请填写 key 列（如 city）','key');
+  }
+  if(!body.trim())return fail('缺少 CSV 内容','value');
+  const parsed=csvxJoinParse(body,1);
+  if(parsed.error)return fail(parsed.error,'value');
+  const records=parsed.records.filter(r=>!r.blank).map(r=>r.fields.map(v=>String(v.value)));
+  if(!records.length)return fail('缺少 CSV 内容','value');
+  const head=records[0],matchHead=head.map(h=>h.trim());
+  const ki=matchHead.indexOf(key),vi=matchHead.indexOf(valueCol);
+  if(ki<0)return fail('列不存在：'+key+'（可用：'+matchHead.join(' / ')+'）',rawMode?'value':'key');
+  if(vi<0)return fail('列不存在：'+valueCol+'（可用：'+matchHead.join(' / ')+'）',rawMode?'value':'valueCol');
   const map=new Map();
-  for(const r of t.rows){const k=r[ki];if(!map.has(k))map.set(k,[...r]);else map.get(k)[vi]=map.get(k)[vi]+sep+r[vi];}
-  return csvzOut(t.header,[...map.values()])+'\n\n合并为 '+map.size+' 行';
+  for(const r of records.slice(1)){
+    const k=String(r[ki]??'').trim();
+    const v=String(r[vi]??'').trim();
+    if(!map.has(k)){
+      const nr=r.slice();
+      if(ki>=nr.length)nr[ki]=k;
+      if(vi>=nr.length)nr[vi]=v;
+      nr[ki]=k;
+      map.set(k,{row:nr,values:[v]});
+    }else map.get(k).values.push(v);
+  }
+  const out=[];
+  for(const group of map.values()){
+    let values=group.values;
+    if(policy==='nonempty'||policy==='uniqueNonempty')values=values.filter(v=>v!=='');
+    if(policy==='uniqueNonempty')values=[...new Set(values)];
+    group.row[vi]=values.join(sep);
+    out.push(group.row);
+  }
+  const quote=(value,row)=>{const v=String(value??'');if(row.length===1&&v.trim()==='')return '"'+v.replace(/"/g,'""')+'"';return csvxJoinQuote(v)};
+  const csvText=[head,...out].map(r=>r.map(v=>quote(v,r)).join(',')).join('\n');
+  return csvText+'\n\n合并为 '+map.size+' 行';
 }
 function csvxRegexReplace(s){
   const {cfg,body}=csvzHead(s); const p=cfg.split('||'); const col=(p[0]||'').trim(),pat=p[1],rep=p[2]??'';

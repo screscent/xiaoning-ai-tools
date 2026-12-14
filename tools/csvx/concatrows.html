@@ -17,21 +17,23 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="csvx::concatrows">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行写 key列,值列,连接符，其后粘贴 CSV；同键合并多行，值列用连接符拼接。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">合并多行</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
-  </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴配置与 CSV 后点击「合并多行」</p></div>
+<section class="tool-workspace ws-separated" data-form="csvx::concatrows" data-workspace="W-12+W-01" data-relation="R1">
+  <section class="panel tool-form-panel">
+    <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">同 key 首次出现的位置与其他列保留，值按原顺序拼接；key 区分大小写，空 key 也分组合并。全部保留包含空值与重复值；跳过空值不影响重复；去重去空按完整值首次出现保留。高级 raw 独立使用首行 key,值[,连接符]，固定全部保留，省略或空连接符为 ; 。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+    <div id="toolFormFields" class="form-grid"></div>
+    <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+    <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+    <div class="actions form-actions">
+      <button id="formRun" class="primary" type="button">合并多行</button>
+      <button id="formReset" class="ghost" type="button">重置</button>
+      <button id="formCopy" class="ghost" type="button">复制结果</button>
+      <span id="formMsg" class="msg" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="panel result-panel" data-result-view="rv07">
+    <div class="panel-head"><h2>合并结果</h2><span class="panel-tag">CSV</span></div>
+    <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">确认 key/值列、连接符与 CSV 后点击「合并多行」</p></div>
+  </section>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/csvx/filter.html">按列筛选</a><a class="chip" href="../../tools/csvx/sort.html">按列排序</a><a class="chip" href="../../tools/csvx/dedup.html">按列去重</a><a class="chip" href="../../tools/csvx/math.html">列运算</a></div></section>
 <details class="advanced-input">
@@ -46,7 +48,7 @@ Ann,BJ,c。适合批量或脚本化输入。</p>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "concatrows"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 8, "label": "key列,值列,连接符 + CSV", "default": "city,tag,;\nname,city,tag\nTom,SH,a\nTom,SH,b\nAnn,BJ,c", "placeholder": "首行写 key列,值列,连接符，其后粘贴 CSV"}], "compose": "{value}", "example": "city,tag,;\nname,city,tag\nTom,SH,a\nTom,SH,b\nAnn,BJ,c", "submitLabel": "合并多行", "hint": "首行写 key列,值列,连接符，其后粘贴 CSV；同键合并多行，值列用连接符拼接。", "empty": "粘贴配置与 CSV 后点击「合并多行」", "result": {"primaryMatch": "^name,"}, "presets": [{"label": "分号", "values": {"value": "city,tag,;\nname,city,tag\nTom,SH,a\nTom,SH,b\nAnn,BJ,c"}}, {"label": "管道", "values": {"value": "city,tag,|\nname,city,tag\nTom,SH,a\nTom,SH,b"}}, {"label": "缺列", "values": {"value": "zip,tag,;\nname,city,tag\nTom,SH,a"}}, {"label": "空串", "values": {"value": " "}}], "key": "concatrows"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "key", "type": "text", "label": "key 列", "default": "city", "placeholder": "如 city；trim 后大小写敏感"}, {"id": "valueCol", "type": "text", "label": "值列", "default": "tag", "placeholder": "如 tag；同键值按出现顺序拼接"}, {"id": "sep", "type": "text", "label": "连接符（文本）", "default": ";", "placeholder": "如 ;、|、||；可留空"}, {"id": "policy", "type": "segment", "label": "值处理", "default": "all", "options": [{"value": "all", "label": "全部保留"}, {"value": "nonempty", "label": "跳过空值"}, {"value": "uniqueNonempty", "label": "去重去空"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV（首行表头）", "default": "name,city,tag\nTom,SH,a\nTom,SH,b\nAnn,BJ,c", "placeholder": "首行表头；同 key 合并，其他列取首行，支持引号内逗号与嵌入换行"}], "compose": "{key},{valueCol},{sep}\n{value}", "composeMode": "raw", "genOptions": {"valueCol": "valueCol", "sep": "sep", "policy": "policy"}, "example": "city,tag,;\nname,city,tag\nTom,SH,a\nTom,SH,b\nAnn,BJ,c", "submitLabel": "合并多行", "hint": "同 key 首次出现的位置与其他列保留，值按原顺序拼接；key 区分大小写，空 key 也分组合并。全部保留包含空值与重复值；跳过空值不影响重复；去重去空按完整值首次出现保留。高级 raw 独立使用首行 key,值[,连接符]，固定全部保留，省略或空连接符为 ; 。", "empty": "确认 key/值列、连接符与 CSV 后点击「合并多行」", "result": {"title": "合并结果", "tag": "CSV", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^name,"}, "workspace": {"model": "W-12+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}, "presets": [{"label": "基本", "values": {"key": "city", "valueCol": "tag", "sep": ";", "policy": "all", "value": "name,city,tag\nTom,SH,a\nTom,SH,b\nAnn,BJ,c"}}, {"label": "管道", "values": {"key": "city", "valueCol": "tag", "sep": "|", "policy": "all", "value": "name,city,tag\nTom,SH,a\nTom,SH,b"}}, {"label": "去重去空", "values": {"key": "city", "valueCol": "tag", "sep": ";", "policy": "uniqueNonempty", "value": "name,city,tag\nTom,SH,a\nTom,SH,a\nTom,SH,\nTom,SH,b\nTom,SH,b"}}, {"label": "完整 CSV", "values": {"key": "city", "valueCol": "tag", "sep": ";", "policy": "all", "value": "name,city,tag,note\nTom,SH,a,\"first\nsecond\"\nTom,SH,b,\"x,y\""}}, {"label": "缺列", "values": {"key": "zip", "valueCol": "tag", "sep": ";", "policy": "all", "value": "name,city,tag\nTom,SH,a"}}], "key": "concatrows"};</script>
 <script src="../../assets/toolsets/csvx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
