@@ -4930,14 +4930,14 @@ function csvxJoin(s){
   const parsed=csvxJoinParse(rest,2);
   if(parsed.error)return fail(parsed.error);
   const all=parsed.records;const sep=all.findIndex(r=>r.fields.length===1&&!r.fields[0].quoted&&String(r.fields[0].value).trim()==='---');
-  if(sep<0)return '首行写键列名，其后表 A，单独一行 --- 后接表 B，如\nid\nid,name\n1,A\n---\nid,city\n1,北京';
+  if(sep<0)return fail('首行写键列名，其后表 A，单独一行 --- 后接表 B，如\nid\nid,name\n1,A\n---\nid,city\n1,北京');
   const clean=records=>records.filter(r=>!r.blank).map(r=>r.fields.map(v=>String(v.value).trim()));
   const aRows=clean(all.slice(0,sep)),bRows=clean(all.slice(sep+1));
-  if(!aRows.length||!bRows.length)return '表 A 需表头 + 数据行，表 B 至少需要表头';
+  if(!aRows.length||!bRows.length)return fail('表 A 需表头 + 数据行，表 B 至少需要表头');
   const key=keyLine.split(/[,，]/)[0].trim();
   const aHead=aRows[0],bHead=bRows[0];const ai=aHead.indexOf(key),bi=bHead.indexOf(key);
-  if(ai<0)return '表 A 缺少键列：'+key;
-  if(bi<0)return '表 B 缺少键列：'+key;
+  if(ai<0)return fail('表 A 缺少键列：'+key);
+  if(bi<0)return fail('表 B 缺少键列：'+key);
   const bMap=new Map();
   for(const c of bRows.slice(1)){const k=c[bi];if(!bMap.has(k))bMap.set(k,[]);bMap.get(k).push(c)}
   const extraIdx=bHead.map((_,i)=>i).filter(i=>i!==bi);
