@@ -24496,49 +24496,25 @@
   "csvx::quantile": {
    "toolset": "csvx",
    "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 8,
-     "label": "数值列 + CSV",
-     "default": "amount\nname,amount\nTom,10\nAnn,20\nBob,30\nAmy,40\nZoe,50",
-     "placeholder": "首行写列名，其后粘贴 CSV"
-    }
+    {"id": "column", "type": "text", "label": "数值列名", "default": "amount", "placeholder": "如 amount；trim 后匹配表头，大小写敏感"},
+    {"id": "value", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV（首行表头）", "default": "name,amount\nTom,10\nAnn,20\nBob,30\nAmy,40\nZoe,50", "placeholder": "支持引号内逗号、转义引号、嵌入换行和 CR-only；千分位请放在引号内"}
    ],
-   "compose": "{value}",
+   "compose": "{column}\n{value}",
+   "composeMode": "raw",
+   "genOptions": {"column": "column"},
    "example": "amount\nname,amount\nTom,10\nAnn,20\nBob,30\nAmy,40\nZoe,50",
    "submitLabel": "计算分位数",
-   "hint": "首行写列名，其后粘贴 CSV；输出四分位摘要（最小/P25/中位/P75/最大）。",
-   "empty": "粘贴列名与 CSV 后点击「计算分位数」",
-   "result": {
-    "primaryMatch": "^列「"
-   },
+   "hint": "采用 linear type 7 与两位小数四舍五入；空值/缺失单独计入 E，非数字整次报错，不再静默剔除；大数与小数使用精确十进制计算。",
+   "empty": "确认数值列并粘贴 CSV 后点击「计算分位数」",
+   "result": {"title": "分位摘要", "tag": "统计", "view": "rv02", "allowPlainOutput": true, "primaryMatch": "^目标列"},
+   "workspace": {"model": "W-01+W-12", "relation": "R1", "layout": "stack-separated", "result": "rv02", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true},
    "presets": [
-    {
-     "label": "基本",
-     "values": {
-      "value": "amount\nname,amount\nTom,10\nAnn,20\nBob,30\nAmy,40\nZoe,50"
-     }
-    },
-    {
-     "label": "无数字",
-     "values": {
-      "value": "amount\nname,amount\nTom,abc"
-     }
-    },
-    {
-     "label": "缺列",
-     "values": {
-      "value": "zip\nname,amount\nTom,10"
-     }
-    },
-    {
-     "label": "空串",
-     "values": {
-      "value": " "
-     }
-    }
+    {"label": "基本", "values": {"column": "amount", "value": "name,amount\nTom,10\nAnn,20\nBob,30\nAmy,40\nZoe,50"}},
+    {"label": "无数字", "values": {"column": "amount", "value": "name,amount\nTom,10\nAnn,abc"}},
+    {"label": "空值", "values": {"column": "amount", "value": "name,amount,note\nTom,10,x\nAnn,,y\nBob,\"\",z\nAmy"}},
+    {"label": "精确小数", "values": {"column": "amount", "value": "name,amount\nA,-2.01\nB,0\nC,2"}},
+    {"label": "缺列", "values": {"column": "zip", "value": "name,amount\nTom,10"}},
+    {"label": "空串", "values": {"column": "", "value": "name,amount\nTom,10"}}
    ]
   },
   "jsonx::min": {

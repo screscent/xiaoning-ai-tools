@@ -7369,15 +7369,126 @@ function csvxCumSum(s,options){
     throw e;
   }
 }
-function csvxQuantile(s){
-  const {cfg,body}=csvzHead(s); const col=cfg.trim();
-  if(!col)return '首行写「列名」，其后为 CSV';
-  const t=csvzParse(body); if(!t)return 'CSV 为空';
-  const i=t.header.indexOf(col); if(i<0)return '列不存在：'+col;
-  const nums=t.rows.map(r=>Number(String(r[i]??'').replace(/,/g,''))).filter(x=>!isNaN(x)).sort((a,b)=>a-b);
-  if(!nums.length)return '该列没有数值';
-  const q=p=>{const pos=(nums.length-1)*p,lo=Math.floor(pos),hi=Math.ceil(pos);return nums[lo]+(nums[hi]-nums[lo])*(pos-lo);};
-  return '列「'+col+'」数值 '+nums.length+' 个\n最小 '+nums[0]+'｜P25 '+q(.25).toFixed(2)+'｜中位数 '+q(.5).toFixed(2)+'｜P75 '+q(.75).toFixed(2)+'｜最大 '+nums[nums.length-1];
+function csvxQuantile(s,options){
+  const rawMode=options===undefined;
+  const fail=(message,field)=>{const e=new String(message);e.__xnError=1;e.__xnField=field||'value';return e};
+  const text=String(s??'');
+  if(text.length>1000000)return fail('CSV 过大：最多 1000000 个字符','value');
+  const firstBreak=text.search(/\r\n|\n|\r/);
+  const configLine=firstBreak<0?text:text.slice(0,firstBreak);
+  const body=firstBreak<0?'':text.slice(firstBreak).replace(/^(?:\r\n|\n|\r)/,'');
+  let col='';
+  if(rawMode){
+    col=configLine.trim();
+    if(firstBreak<0)return fail('首行写「列名」，其后为 CSV','value');
+    if(!col||col===','||col.startsWith(','))return fail('首行写「列名」，其后为 CSV','value');
+    if(col.includes(','))return fail('列名不能包含逗号','value');
+  }else{
+    if(!options||typeof options!=='object'||Array.isArray(options)||!Object.prototype.hasOwnProperty.call(options,'column')||typeof options.column!=='string')return fail('列名无效：请输入列名','column');
+    if(/[\r\n]/.test(options.column))return fail('列名不能包含换行','column');
+    if(options.column.includes(','))return fail('列名不能包含逗号','column');
+    col=options.column.trim();
+    if(!col)return fail('请填写列名（如 amount）','column');
+  }
+  if(Array.from(col).length>80)return fail('列名过长：最多 80 个字符',rawMode?'value':'column');
+  if(!body.trim())return fail('缺少 CSV 内容：请在首行表头后提供数据，例如 name,amount\nTom,10','value');
+  const parsed=csvxJoinParse(body,1);
+  if(parsed.error){
+    if(parsed.error.startsWith('CSV 引号未闭合'))return fail('CSV 引号未闭合：请检查双引号是否成对，字段内引号写成两个双引号，例如 "say ""hi"""','value');
+    return fail('CSV 格式错误：请检查分隔逗号与引号，例如 name,amount\nTom,10；引号内逗号写成 "1,200"','value');
+  }
+  const records=parsed.records.filter(r=>!r.blank).map(r=>r.fields.map(v=>String(v.value)));
+  if(!records.length)return fail('缺少 CSV 内容：请在首行表头后提供数据，例如 name,amount\nTom,10','value');
+  const head=records[0],H=head.length;
+  if(H>200)return fail('CSV 列数过多：最多 200 列','value');
+  if(records.length-1>20000)return fail('CSV 记录过多：最多 20000 条数据记录','value');
+  let cellCount=0;for(const r of records)cellCount+=r.length;
+  if(cellCount>200000)return fail('CSV 单元格过多：最多 200000 个','value');
+  const clipHeader=(v)=>{const a=Array.from(v.trim());return a.slice(0,40).join('')+(a.length>40?'…':'')};
+  const matchHead=head.map(h=>h.trim()),i=matchHead.indexOf(col);
+  if(i<0){
+    const labels=matchHead.slice(0,8).map(clipHeader).join(' / ')+(H>8?' / …（共 '+H+' 列）':'');
+    return fail('列不存在：'+col+'（可用：'+labels+'）',rawMode?'value':'column');
+  }
+  const NUM=/^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE]([+-]?[0-9]+))?$/;
+  const THOUSANDS=/^[+-]?[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]*)?(?:[eE]([+-]?[0-9]+))?$/;
+  let abortMessage='';
+  const abort=(message)=>{abortMessage=message;throw new Error(message)};
+  const numberError=(range,ordinal,raw)=>{
+    const chars=Array.from(raw.trim()),summary=chars.slice(0,40).join('')+(chars.length>40?'…':'');
+    if(range)abort('数值超出支持范围：第 '+ordinal+' 条数据记录，列「'+col+'」，原值摘要「'+summary+'」；尾数/整数/小数位或指数超过上限');
+    abort('数值无效：第 '+ordinal+' 条数据记录，列「'+col+'」，原值摘要「'+summary+'」；仅支持 ASCII 数字，千分位需合法分组并在 CSV 中加引号');
+  };
+  const parseNumber=(raw,ordinal)=>{
+    const t=raw.trim();if(!t)return null;
+    let normalized=t;
+    if(normalized.includes(',')){
+      if(!THOUSANDS.test(normalized))numberError(false,ordinal,raw);
+      normalized=normalized.replace(/,/g,'');
+    }
+    const m=normalized.match(NUM);if(!m)numberError(false,ordinal,raw);
+    const expText=m[1]||'';if(expText.replace(/^[+-]/,'').length>5)numberError(true,ordinal,raw);
+    const exp=Number(expText||0);if(!Number.isSafeInteger(exp)||Math.abs(exp)>10000)numberError(true,ordinal,raw);
+    const bodyNum=normalized.slice(normalized[0]==='-'||normalized[0]==='+'?1:0),mantissa=bodyNum.split(/[eE]/)[0];
+    const dot=mantissa.indexOf('.'),whole=dot<0?mantissa:mantissa.slice(0,dot),frac=dot<0?'':mantissa.slice(dot+1);
+    if(whole.length+frac.length>1000)numberError(true,ordinal,raw);
+    const digits=(whole+frac)||'0',significant=digits.replace(/^0+/,'');
+    if(!significant)return {coeff:0n,scale:0};
+    let coeff=BigInt(digits);if(normalized[0]==='-')coeff=-coeff;
+    let scale=frac.length-exp;
+    if(scale<0){
+      const shift=-scale;
+      if(shift>1000||significant.length+shift>1000)numberError(true,ordinal,raw);
+      coeff*=10n**BigInt(shift);scale=0;
+    }
+    if(scale>1000||significant.length-scale>1000)numberError(true,ordinal,raw);
+    return {coeff,scale};
+  };
+  const formatRounded=(num,den)=>{
+    const negative=num<0n;let scaled=(negative?-num:num)*100n;
+    const whole=scaled/den,rem=scaled%den;
+    const rounded=whole+(2n*rem>=den?1n:0n);
+    if(rounded===0n)return '0.00';
+    const abs=rounded.toString();
+    return (negative?'-':'')+(abs.length>2?abs.slice(0,-2):'0')+'.'+abs.slice(-2).padStart(2,'0');
+  };
+  try{
+    const values=[];let empty=0,maxScale=0;
+    for(let ri=1;ri<records.length;ri++){
+      const row=records[ri],raw=i<row.length?row[i]:'';
+      if(!raw.trim()){empty++;continue}
+      const parsedNumber=parseNumber(raw,ri);
+      values.push(parsedNumber);if(parsedNumber.scale>maxScale)maxScale=parsedNumber.scale;
+    }
+    for(const v of values){
+      if(v.scale<maxScale){v.coeff*=10n**BigInt(maxScale-v.scale);v.scale=maxScale}
+    }
+    values.sort((a,b)=>a.coeff<b.coeff?-1:a.coeff>b.coeff?1:0);
+    const base=10n**BigInt(maxScale);
+    const quantile=(pNum,pDen)=>{
+      const n=values.length,hNum=BigInt(n-1)*BigInt(pNum),den=BigInt(pDen);
+      const j=Number(hNum/den),r=hNum-BigInt(j)*den;
+      if(r===0n)return formatRounded(values[j].coeff,base);
+      const qn=values[j].coeff*den+r*(values[j+1].coeff-values[j].coeff);
+      return formatRounded(qn,den*base);
+    };
+    const lines=['目标列 = '+col,'有效数值 N = '+values.length,'空值/缺失 E = '+empty];
+    if(!values.length){
+      for(const name of ['最小值','P25','中位数','P75','最大值'])lines.push(name+' = —');
+    }else{
+      lines.push('最小值 = '+quantile(0,1));
+      lines.push('P25 = '+quantile(1,4));
+      lines.push('中位数 = '+quantile(1,2));
+      lines.push('P75 = '+quantile(3,4));
+      lines.push('最大值 = '+quantile(1,1));
+    }
+    const out=lines.join('\n');
+    if(out.length>100000)return fail('CSV 输出过大：最多 100000 个字符','value');
+    return out;
+  }catch(e){
+    if(abortMessage)return fail(abortMessage,'value');
+    throw e;
+  }
 }
 const GEN={ filter:csvzFilter,sort:csvzSort,dedup:csvxDedup,math:csvzMath,sql:csvzSql,pivot:csvzPivot,melt:csvzMelt,group:csvzGroup,tomd:csvzToMd,stats:csvzStats,cols:csvzCols,tohtml:csvzToHtml,ndjson:csvToNdjson,numfilter:csvNumFilter,dropcols:csvxDropCols,freq:csvxFreq,transpose:csvxTranspose,join:csvxJoin,topn:csvxTopN,filldown:csvxFillDown,headernorm:csvHeaderNorm,chunk:csvChunk,dropempty:csvDropEmptyRows,datefmt:csvxDateFmt,splitrows:csvxSplitRows,concatrows:csvxConcatRows,regexreplace:csvxRegexReplace,regexfilter:csvxRegexFilter,explode:csvxExplode,mask:csvxMask,domain:csvxDomain,cumsum:csvxCumSum,quantile:csvxQuantile };
 

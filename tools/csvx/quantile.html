@@ -17,21 +17,23 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="csvx::quantile">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行写列名，其后粘贴 CSV；输出四分位摘要（最小/P25/中位/P75/最大）。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">计算分位数</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
-  </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴列名与 CSV 后点击「计算分位数」</p></div>
+<section class="tool-workspace ws-separated" data-form="csvx::quantile" data-workspace="W-01+W-12" data-relation="R1">
+  <section class="panel tool-form-panel">
+    <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">采用 linear type 7 与两位小数四舍五入；空值/缺失单独计入 E，非数字整次报错，不再静默剔除；大数与小数使用精确十进制计算。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+    <div id="toolFormFields" class="form-grid"></div>
+    <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+    <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+    <div class="actions form-actions">
+      <button id="formRun" class="primary" type="button">计算分位数</button>
+      <button id="formReset" class="ghost" type="button">重置</button>
+      <button id="formCopy" class="ghost" type="button">复制结果</button>
+      <span id="formMsg" class="msg" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="panel result-panel" data-result-view="rv02">
+    <div class="panel-head"><h2>分位摘要</h2><span class="panel-tag">统计</span></div>
+    <div id="resultCard" class="result-card is-empty" data-result-view="rv02" aria-live="polite"><p class="result-empty">确认数值列并粘贴 CSV 后点击「计算分位数」</p></div>
+  </section>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/csvx/filter.html">按列筛选</a><a class="chip" href="../../tools/csvx/sort.html">按列排序</a><a class="chip" href="../../tools/csvx/dedup.html">按列去重</a><a class="chip" href="../../tools/csvx/math.html">列运算</a></div></section>
 <details class="advanced-input">
@@ -48,7 +50,7 @@ Zoe,50。适合批量或脚本化输入。</p>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "quantile"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 8, "label": "数值列 + CSV", "default": "amount\nname,amount\nTom,10\nAnn,20\nBob,30\nAmy,40\nZoe,50", "placeholder": "首行写列名，其后粘贴 CSV"}], "compose": "{value}", "example": "amount\nname,amount\nTom,10\nAnn,20\nBob,30\nAmy,40\nZoe,50", "submitLabel": "计算分位数", "hint": "首行写列名，其后粘贴 CSV；输出四分位摘要（最小/P25/中位/P75/最大）。", "empty": "粘贴列名与 CSV 后点击「计算分位数」", "result": {"primaryMatch": "^列「"}, "presets": [{"label": "基本", "values": {"value": "amount\nname,amount\nTom,10\nAnn,20\nBob,30\nAmy,40\nZoe,50"}}, {"label": "无数字", "values": {"value": "amount\nname,amount\nTom,abc"}}, {"label": "缺列", "values": {"value": "zip\nname,amount\nTom,10"}}, {"label": "空串", "values": {"value": " "}}], "key": "quantile"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "column", "type": "text", "label": "数值列名", "default": "amount", "placeholder": "如 amount；trim 后匹配表头，大小写敏感"}, {"id": "value", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV（首行表头）", "default": "name,amount\nTom,10\nAnn,20\nBob,30\nAmy,40\nZoe,50", "placeholder": "支持引号内逗号、转义引号、嵌入换行和 CR-only；千分位请放在引号内"}], "compose": "{column}\n{value}", "composeMode": "raw", "genOptions": {"column": "column"}, "example": "amount\nname,amount\nTom,10\nAnn,20\nBob,30\nAmy,40\nZoe,50", "submitLabel": "计算分位数", "hint": "采用 linear type 7 与两位小数四舍五入；空值/缺失单独计入 E，非数字整次报错，不再静默剔除；大数与小数使用精确十进制计算。", "empty": "确认数值列并粘贴 CSV 后点击「计算分位数」", "result": {"title": "分位摘要", "tag": "统计", "view": "rv02", "allowPlainOutput": true, "primaryMatch": "^目标列"}, "workspace": {"model": "W-01+W-12", "relation": "R1", "layout": "stack-separated", "result": "rv02", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}, "presets": [{"label": "基本", "values": {"column": "amount", "value": "name,amount\nTom,10\nAnn,20\nBob,30\nAmy,40\nZoe,50"}}, {"label": "无数字", "values": {"column": "amount", "value": "name,amount\nTom,10\nAnn,abc"}}, {"label": "空值", "values": {"column": "amount", "value": "name,amount,note\nTom,10,x\nAnn,,y\nBob,\"\",z\nAmy"}}, {"label": "精确小数", "values": {"column": "amount", "value": "name,amount\nA,-2.01\nB,0\nC,2"}}, {"label": "缺列", "values": {"column": "zip", "value": "name,amount\nTom,10"}}, {"label": "空串", "values": {"column": "", "value": "name,amount\nTom,10"}}], "key": "quantile"};</script>
 <script src="../../assets/toolsets/csvx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
