@@ -691,19 +691,109 @@ function jxDiff(s,options){
   if(raw.length>2000000)return fail("差异结果过大：最多支持 2000000 个字符，请缩小比较范围");
   return raw;
 }
-function jxMerge(s){
-  const parts=String(s).split(/\r?\n---\r?\n/);
-  if(parts.length<2)return '两份 JSON 之间用单独一行 --- 分隔';
-  let a,b;try{a=JSON.parse(parts[0])}catch(e){return '左侧 JSON 解析失败：'+e.message}
-  try{b=JSON.parse(parts.slice(1).join('\n---\n'))}catch(e){return '右侧 JSON 解析失败：'+e.message}
-  const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
-  const mix=(x,y)=>{
-    if(!isObj(x)||!isObj(y))return y;
-    const o={...x};
-    Object.keys(y).forEach(k=>{o[k]=isObj(o[k])&&isObj(y[k])?mix(o[k],y[k]):y[k]});
-    return o;
-  };
-  return JSON.stringify(mix(a,b),null,2);
+function jxMerge(s,options){
+  const form=options&&options.mode==="form";
+  const fail=(message,side)=>{const e=new String(message);e.__xnError=1;e.__xnField=form&&side?side:null;return e};
+  const text=String(s==null?"":s);
+  function splitPair(){
+    let start=0;
+    for(let i=0;i<=text.length;i++){
+      if(i===text.length||text[i]==="\n"||text[i]==="\r"){
+        if(text.slice(start,i)==="---"){
+          const next=text[i]==="\r"&&text[i+1]==="\n"?i+2:(i<text.length?i+1:i);
+          return{left:text.slice(0,start),right:text.slice(next)};
+        }
+        if(text[i]==="\r"&&text[i+1]==="\n")i++;
+        start=i+1;
+      }
+    }
+    return null;
+  }
+  const pair=splitPair();
+  if(!pair)return fail("两份 JSON 之间用单独一行 --- 分隔");
+  function parseSide(raw,side){
+    const label=side==="a"?"左侧":"右侧";
+    const invalid=detail=>fail(label+" JSON 格式错误："+detail+"；请检查引号、逗号和括号，修复示例：{\"a\":1}",side);
+    if(!raw.trim())return invalid("请输入 JSON");
+    if(raw.length>2000000)return fail(label+" JSON 过大：最多支持 2000000 个字符",side);
+    if(raw.charCodeAt(0)===0xFEFF)return fail(label+" JSON 不支持开头 BOM：请删除 BOM 后重试",side);
+    let depth=0,inString=false;
+    for(let i=0;i<raw.length;i++){
+      const c=raw[i];
+      if(inString){if(c==="\\")i++;else if(c==='"')inString=false;continue}
+      if(c==='"'){inString=true;continue}
+      if(c==="{"||c==="["){depth++;if(depth>10000)return fail(label+" JSON 嵌套过深：最多支持 10000 层，请减少层级",side)}
+      else if(c==="}"||c==="]")depth--;
+    }
+    let value;
+    try{value=JSON.parse(raw)}catch(e){
+      if(e instanceof RangeError)return fail(label+" JSON 嵌套过深或资源不足：请减少层级后重试",side);
+      const msg=String(e&&e.message||""),m=msg.match(/at position (\d+)(?: \(line (\d+) column (\d+)\))?/);let location="位置未知";
+      if(m){const pos=Number(m[1]);if(Number.isSafeInteger(pos)&&pos>=0&&pos<=raw.length){let line=1,last=-1;for(let i=0;i<pos;i++){if(raw[i]==="\r"){line++;last=i;if(raw[i+1]==="\n")i++}else if(raw[i]==="\n"){line++;last=i}}const col=pos-last;location=`第 ${line} 行第 ${col} 列（偏移 ${pos+1}）`}}
+      let reason="语法不正确";
+      if(/Bad escaped character/i.test(msg))reason="字符串转义无效";
+      else if(/Unexpected end|Unterminated/i.test(msg))reason="内容不完整或未闭合";
+      else if(/after JSON/i.test(msg))reason="JSON 后存在多余内容";
+      else if(/double-quoted property|Expected property/i.test(msg))reason="多余逗号或缺少属性名";
+      return invalid(location+"；"+reason);
+    }
+    let nodes=0;const stack=[value];
+    while(stack.length){
+      const v=stack.pop();
+      if(typeof v==="number"&&!Number.isFinite(v))return fail(label+" JSON 包含非有限数值：请检查过大数值或 1e400 等写法",side);
+      if(!v||typeof v!=="object")continue;
+      for(const k of Object.keys(v)){nodes++;if(nodes>100000)return fail(label+" JSON 节点过多：最多支持 100000 个对象成员或数组元素",side);stack.push(v[k])}
+    }
+    return{value};
+  }
+  const left=parseSide(pair.left,"a");if(left&&left.__xnError)return left;
+  const right=parseSide(pair.right,"b");if(right&&right.__xnError)return right;
+  const isObj=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
+  const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+  const define=(o,k,v)=>Object.defineProperty(o,k,{value:v,enumerable:true,writable:true,configurable:true});
+  let merged=right.value;
+  if(isObj(left.value)&&isObj(right.value)){
+    merged=Object.create(null);
+    const tasks=[{x:left.value,y:right.value,out:merged}];
+    while(tasks.length){
+      const f=tasks.pop(),children=[];
+      for(const k of Object.keys(f.x)){
+        const xv=f.x[k],yv=f.y[k];
+        if(has(f.y,k)&&isObj(xv)&&isObj(yv)){const child=Object.create(null);define(f.out,k,child);children.push({x:xv,y:yv,out:child})}
+        else define(f.out,k,has(f.y,k)?yv:xv);
+      }
+      for(const k of Object.keys(f.y))if(!has(f.x,k))define(f.out,k,f.y[k]);
+      for(let i=children.length-1;i>=0;i--)tasks.push(children[i]);
+    }
+  }
+  const parts=[];let outputLength=0;const OUTPUT_BUDGET=2000000;const budget={};
+  function addOutput(s){outputLength+=s.length;if(outputLength>OUTPUT_BUDGET)throw budget;parts.push(s)}
+  function indent(level){return"  ".repeat(level)}
+  try{
+    if(merged===null||typeof merged!=="object")addOutput(JSON.stringify(merged));
+    else{
+      const stack=[];
+      function start(v,level){
+        if(v===null||typeof v!=="object"){addOutput(JSON.stringify(v));return}
+        const arr=Array.isArray(v),keys=Object.keys(v);
+        if(!keys.length){addOutput(arr?"[]":"{}");return}
+        addOutput(arr?"[":"{");
+        stack.push({v,level,keys,index:0,arr});
+      }
+      start(merged,0);
+      while(stack.length){
+        const frame=stack[stack.length-1];
+        if(frame.index>=frame.keys.length){addOutput("\n"+indent(frame.level)+(frame.arr?"]":"}"));stack.pop();continue}
+        const k=frame.keys[frame.index++];
+        addOutput((frame.index===1?"":",")+"\n"+indent(frame.level+1));
+        if(!frame.arr)addOutput(JSON.stringify(k)+": ");
+        start(frame.v[k],frame.level+1);
+      }
+    }
+  }catch(e){if(e===budget)return fail("合并结果过大：最多支持 2000000 个字符，请减少输入或缩小合并范围");return fail("合并结果嵌套过深或资源不足：请减少层级或节点后重试")}
+  const raw=parts.join("");
+  if(raw.length>OUTPUT_BUDGET)return fail("合并结果过大：最多支持 2000000 个字符，请减少输入或缩小合并范围");
+  return raw;
 }
 function jxSort(s){
   const raw=String(s);

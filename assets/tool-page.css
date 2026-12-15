@@ -2518,6 +2518,10 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .tool-workspace[data-form="diff::diffjson"] #toolFormFields .form-field.is-wide{grid-column:auto}
 .tool-workspace[data-form="jsonx::diff"] #toolFormFields{grid-template-columns:1fr 1fr}
 .tool-workspace[data-form="jsonx::diff"] #toolFormFields .form-field.is-wide{grid-column:auto}
+.tool-workspace[data-form="jsonx::merge"] #toolFormFields{grid-template-columns:1fr 1fr}
+.tool-workspace[data-form="jsonx::merge"] #toolFormFields .form-field.is-wide{grid-column:auto}
+.tool-workspace[data-form="jsonx::merge"] textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55}
+@media (max-width:760px){.tool-workspace[data-form="jsonx::merge"] #toolFormFields{grid-template-columns:1fr}.tool-workspace[data-form="jsonx::merge"] #toolFormFields .form-field.is-wide{grid-column:1 / -1}.tool-workspace[data-form="jsonx::merge"] #presets .preset-chip{min-height:44px}}
 .tool-workspace[data-form="jsonx::diff"] textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55}
 .ws-json-more{justify-self:start;min-height:40px}
 @media (max-width:800px){.tool-workspace[data-form="jsonx::diff"] .ws-controls{order:1}.tool-workspace[data-form="jsonx::diff"] .ws-preview{order:2}}

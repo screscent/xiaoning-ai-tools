@@ -24903,51 +24903,88 @@
    "toolset": "jsonx",
    "composeMode": "raw",
    "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 12,
-     "label": "两份 JSON（--- 分隔）",
-     "default": "{\"a\":1,\"b\":{\"x\":1}}\n---\n{\"a\":1,\"b\":{\"y\":2},\"c\":3}",
-     "placeholder": "左 JSON、单独一行 ---、右 JSON"
-    }
+      {
+         "id": "a",
+         "type": "text",
+         "multiline": true,
+         "rows": 12,
+         "is-wide": true,
+         "label": "左侧 JSON",
+         "default": "{\"a\":1,\"b\":{\"x\":1}}",
+         "placeholder": "粘贴基础/旧版 JSON"
+      },
+      {
+         "id": "b",
+         "type": "text",
+         "multiline": true,
+         "rows": 12,
+         "is-wide": true,
+         "label": "右侧 JSON",
+         "default": "{\"a\":1,\"b\":{\"y\":2},\"c\":3}",
+         "placeholder": "粘贴覆盖/新版 JSON"
+      }
    ],
-   "compose": "{value}",
-   "example": "{\"a\":1,\"b\":{\"x\":1}}\n---\n{\"a\":1,\"b\":{\"y\":2},\"c\":3}",
+   "compose": "{a}\n---\n{b}",
+   "genOptions": {
+      "mode": null
+   },
+   "example": "左侧 JSON + 单独一行 --- + 右侧 JSON（高级 raw）",
    "submitLabel": "合并",
-   "hint": "两份 JSON 之间用单独一行 --- 分隔；对象按同键合并为对象，右侧覆盖同名标量。",
-   "empty": "按「左 JSON / --- / 右 JSON」格式粘贴后点击「合并」",
+   "hint": "仅两侧对象递归合并；数组、null、标量整体替换；__proto__ 等特殊键按普通数据保留；重复键最后值生效。高级 raw 用单独一行 ---。",
+   "empty": "填写左右 JSON 后点击「合并」，也可选择示例",
    "result": {
-    "primaryMatch": "^\\{"
+      "view": "rv07",
+      "primaryMatch": "^[\\[{]",
+      "allowPlainOutput": true,
+      "title": "合并结果",
+      "tag": "JSON",
+      "errorMatch": "^(左侧 JSON|右侧 JSON|两份 JSON 之间|合并结果)",
+      "errorFields": {
+         "左侧 JSON": "a",
+         "右侧 JSON": "b"
+      }
+   },
+   "workspace": {
+      "model": "W-11+W-09",
+      "relation": "R1",
+      "layout": "stack-separated",
+      "result": "rv07",
+      "live": false,
+      "initialRun": true,
+      "copyRaw": false,
+      "presetToggle": true
    },
    "presets": [
-    {
-     "label": "深合并",
-     "values": {
-      "value": "{\"a\":1,\"b\":{\"x\":1}}\n---\n{\"a\":1,\"b\":{\"y\":2},\"c\":3}"
-     }
-    },
-    {
-     "label": "覆盖",
-     "values": {
-      "value": "{\"a\":1}\n---\n{\"a\":2}"
-     }
-    },
-    {
-     "label": "新增键",
-     "values": {
-      "value": "{\"a\":1}\n---\n{\"b\":2}"
-     }
-    },
-    {
-     "label": "缺分隔",
-     "values": {
-      "value": "{\"a\":1}"
-     }
-    }
+      {
+         "label": "深合并",
+         "values": {
+            "a": "{\"a\":1,\"b\":{\"x\":1}}",
+            "b": "{\"a\":1,\"b\":{\"y\":2},\"c\":3}"
+         }
+      },
+      {
+         "label": "覆盖",
+         "values": {
+            "a": "{\"a\":1}",
+            "b": "{\"a\":2}"
+         }
+      },
+      {
+         "label": "新增键",
+         "values": {
+            "a": "{\"a\":1}",
+            "b": "{\"b\":2}"
+         }
+      },
+      {
+         "label": "右侧错误",
+         "values": {
+            "a": "{}",
+            "b": "{bad}"
+         }
+      }
    ]
-  },
+},
   "jsonx::tocsv": {
    "toolset": "jsonx",
    "composeMode": "raw",
