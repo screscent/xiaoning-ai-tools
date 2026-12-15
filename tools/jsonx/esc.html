@@ -17,21 +17,24 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="jsonx::esc">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">把文本转成 JSON 字符串字面量；引号与换行会被转义，结果可直接粘贴。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">转义</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
+<section class="panel tool-workspace" data-form="jsonx::esc" data-workspace="W-02+W-05" data-relation="R4">
+  <div class="ws-grid">
+    <div class="ws-preview">
+      <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">输入文本后生成 JSON 字符串字面量，也可先选一个示例</p></div>
+    </div>
+    <div class="ws-controls">
+      <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">按 JSON 规则转义引号、反斜杠和换行；标准模式保留中文与 emoji，ASCII 安全模式把非 ASCII 写成 \uXXXX。结果带首尾双引号，可直接复制。最多 1000000 个 UTF-16 码元，仅在本机处理。修改文本或模式后请重新生成。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+      <div id="toolFormFields" class="form-grid"></div>
+      <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+      <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+      <div class="actions form-actions">
+        <button id="formRun" class="primary" type="button">生成结果</button>
+        <button id="formReset" class="ghost" type="button">重置</button>
+        <button id="formCopy" class="ghost" type="button">复制结果</button>
+        <span id="formMsg" class="msg" aria-live="polite"></span>
+      </div>
+    </div>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴文本后点击「转义」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/jsonx/fmt.html">格式化</a><a class="chip" href="../../tools/jsonx/min.html">压缩</a><a class="chip" href="../../tools/jsonx/lint.html">校验</a><a class="chip" href="../../tools/jsonx/keys.html">键路径</a></div></section>
 <details class="advanced-input">
@@ -43,7 +46,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "esc"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 10, "label": "文本", "default": "小凝说：\"你好\"\n第二行", "placeholder": "粘贴要转义的文本（可多行）"}], "compose": "{value}", "example": "小凝说：\"你好\"\n第二行", "submitLabel": "转义", "hint": "把文本转成 JSON 字符串字面量；引号与换行会被转义，结果可直接粘贴。", "empty": "粘贴文本后点击「转义」", "result": {"primaryMatch": "^\""}, "presets": [{"label": "含引号", "values": {"value": "他说：\"你好\""}}, {"label": "多行", "values": {"value": "第一行\n第二行"}}, {"label": "含反斜杠", "values": {"value": "C:\\temp\\new"}}, {"label": "空串", "values": {"value": ""}}], "key": "esc"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 12, "is-wide": true, "label": "原始文本", "default": "小凝说：\"你好\"\n第二行", "placeholder": "粘贴任意文本；空串也会得到完整的空 JSON 字符串"}, {"id": "mode", "type": "segment", "label": "转义模式", "default": "standard", "options": [{"value": "standard", "label": "标准 JSON"}, {"value": "ascii", "label": "ASCII 安全"}]}], "compose": "{value}", "genOptions": {"mode": "mode"}, "example": "小凝说：\"你好\"\n第二行", "submitLabel": "生成结果", "hint": "按 JSON 规则转义引号、反斜杠和换行；标准模式保留中文与 emoji，ASCII 安全模式把非 ASCII 写成 \\uXXXX。结果带首尾双引号，可直接复制。最多 1000000 个 UTF-16 码元，仅在本机处理。修改文本或模式后请重新生成。", "empty": "输入文本后生成 JSON 字符串字面量，也可先选一个示例", "result": {"view": "rv07", "allowPlainOutput": true, "primaryMatch": "^\""}, "workspace": {"model": "W-02+W-05", "relation": "R4", "layout": "ws-grid", "result": "rv07", "live": false, "initialRun": true, "copyRaw": false, "presetToggle": true}, "presets": [{"label": "含引号", "values": {"value": "他说：\"你好\"", "mode": "standard"}}, {"label": "多行", "values": {"value": "第一行\n第二行", "mode": "standard"}}, {"label": "反斜杠路径", "values": {"value": "C:\\temp\\new", "mode": "standard"}}, {"label": "空串", "values": {"value": "", "mode": "standard"}}, {"label": "Unicode", "values": {"value": "中文 😀\u2028下一行", "mode": "ascii"}}, {"label": "控制字符", "values": {"value": "a\tb\nc", "mode": "standard"}}], "key": "esc"};</script>
 <script src="../../assets/toolsets/jsonx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

@@ -324,7 +324,27 @@ function jsonLint(s){
   }
   return ['校验结果 = 有效 JSON',`长度 = ${text.length} UTF-16 码元`,`顶层类型 = ${type}`,extra].join('\n');
 }
-function jsonEsc(s){return JSON.stringify(s)}
+function jsonEsc(s,options){
+  if(typeof s!=="string")return JSON.stringify(s);
+  const fail=(message,field)=>{const e=new String(message);e.__xnError=1;e.__xnField=field||"value";return e};
+  const mode=options&&options.mode!=null?String(options.mode):"standard";
+  if(mode!=="standard"&&mode!=="ascii")return fail("转义模式无效：请选择标准 JSON 或 ASCII 安全","mode");
+  if(s.length>1000000)return fail("待转义文本过大：最多支持 1000000 个 UTF-16 码元");
+  let estimated=2;
+  for(let i=0;i<s.length;i++){
+    const u=s.charCodeAt(i);
+    if(u<=0x1f||u===0x22||u===0x5c||(mode==="ascii"&&u>=0x7f)||(u>=0xd800&&u<=0xdfff&&!(u>=0xd800&&u<=0xdbff&&s.charCodeAt(i+1)>=0xdc00&&s.charCodeAt(i+1)<=0xdfff)&&!(u>=0xdc00&&u<=0xdfff&&s.charCodeAt(i-1)>=0xd800&&s.charCodeAt(i-1)<=0xdbff)))estimated+=6;
+    else estimated++;
+  }
+  if(estimated>6000000)return fail("转义结果过大：最多支持 6000000 个 UTF-16 码元，请缩短文本后重试");
+  try{
+    const out=JSON.stringify(s);
+    if(mode==="standard")return out;
+    return out.replace(/[^\x20-\x7e]/g,ch=>"\\u"+ch.charCodeAt(0).toString(16).padStart(4,"0"));
+  }catch(e){
+    return fail("转义失败：文本过大或资源不足，请缩短后重试");
+  }
+}
 function jsonKeys(s){try{const o=JSON.parse(s);const out=[];(function w(v,p){if(v&&typeof v==='object'){for(const k of Object.keys(v)){const q=p?p+'.'+k:k;out.push(q);w(v[k],q)}}})(o,'');return out.length?out.join('\n'):'(无键)'}catch(e){return '解析失败：'+e.message}}
 function jxPath(s){
   const i=String(s).indexOf('\n');
