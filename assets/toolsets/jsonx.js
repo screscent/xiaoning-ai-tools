@@ -1057,14 +1057,111 @@ function jxToCsv(s,options){
   out.__xnCsvTable={dataRows:rowValues.length,columns:header.length,formulaGuarded,truncatedRows:Math.max(0,rowValues.length-50),truncatedColumns:Math.max(0,header.length-20),header:previewHeader,rows:previewRows,special:""};
   return out;
 }
-function csvToJx(s){
-  const lines=String(s).split(/\r?\n/).filter(x=>x.trim()!=='');
-  if(lines.length<2)return '需要表头 + 至少一行数据';
-  const split=l=>{const out=[];let cur='',q=false;for(let i=0;i<l.length;i++){const c=l[i];if(c==='"'){if(q&&l[i+1]==='"'){cur+='"';i++}else q=!q}else if(c===','&&!q){out.push(cur);cur=''}else cur+=c}out.push(cur);return out.map(x=>x.trim())};
-  const header=split(lines[0]);
-  const conv=v=>/^-?\d+(\.\d+)?$/.test(v)?Number(v):(v==='true'?true:v==='false'?false:(v===''?null:v));
-  const rows=lines.slice(1).map(l=>{const c=split(l);const o={};header.forEach((h,i)=>{o[h]=conv(c[i]===undefined?'':c[i])});return o});
-  return JSON.stringify(rows,null,2);
+function csvToJx(s,options){
+  const opts=options&&typeof options==="object"?options:{};
+  const types=opts.types==="text"?"text":"infer",duplicates=opts.duplicates==="error"?"error":"suffix";
+  const INPUT_LIMIT=2000000,ROWS_LIMIT=100000,CELLS_LIMIT=400000,OUTPUT_LIMIT=2000000;
+  const fail=(message,line,column)=>{const e=new String(message+(line?`（约第 ${line} 行${column?`，第 ${column} 列`:""}）`:""));e.__xnError=1;e.__xnField="value";return e};
+  const text=String(s==null?"":s);
+  if(text.length>INPUT_LIMIT)return fail("CSV 输入过大：最多支持 2000000 个字符，请减少数据");
+  const input=text.charCodeAt(0)===0xFEFF?text.slice(1):text;
+  if(!input.replace(/[ \t\r\n]/g,""))return fail("CSV 输入为空：请粘贴首行表头和至少一行数据");
+  const trimAscii=v=>v.replace(/^[ \t]+|[ \t]+$/g,"");
+  const records=[];let row=[],chars="",quoted=false,inQuotes=false,afterQuote=false,dirty=false;
+  let line=1,column=1,quoteLine=1,quoteColumn=1;
+  function finishField(){row.push({value:quoted?chars:trimAscii(chars),quoted});chars="";quoted=false;afterQuote=false}
+  function isBlankRecord(){return row.length===1&&!row[0].quoted&&row[0].value===""}
+  function endRecord(){finishField();if(row.length&&!isBlankRecord())records.push({cells:row,line});row=[];dirty=false}
+  function consumeNewline(i){if(input[i]==="\r"&&input[i+1]==="\n"){line++;column=1;return 2}line++;column=1;return 1}
+  let i=0;
+  try{
+    while(i<input.length){
+      const c=input[i];
+      if(inQuotes){
+        dirty=true;
+        if(c==='"'){
+          if(input[i+1]==='"'){chars+='"';i+=2;column+=2;continue}
+          inQuotes=false;afterQuote=true;i++;column++;continue;
+        }
+        if(c==="\r"&&input[i+1]==="\n")chars+="\r\n";else chars+=c;
+        if(c==="\n"||c==="\r"){const step=consumeNewline(i);i+=step}else{i++;column++}
+        continue;
+      }
+      if(afterQuote){
+        if(c===","){finishField();dirty=true;i++;column++;continue}
+        if(c==="\n"||c==="\r"){endRecord();const step=consumeNewline(i);i+=step;continue}
+        return fail("CSV 格式错误：闭合引号后只能是逗号或记录结束",line,column);
+      }
+      if(c==='"'&&chars===""){
+        inQuotes=true;quoted=true;dirty=true;quoteLine=line;quoteColumn=column;i++;column++;continue;
+      }
+      if(c==='"')return fail("CSV 格式错误：未引用字段中不能出现双引号",line,column);
+      if(c===","){finishField();dirty=true;i++;column++;continue}
+      if(c==="\n"||c==="\r"){endRecord();const step=consumeNewline(i);i+=step;continue}
+      chars+=c;dirty=true;i++;column++;
+    }
+    if(inQuotes)return fail("CSV 格式错误：存在未闭合的双引号",quoteLine,quoteColumn);
+    if(dirty||row.length||chars||afterQuote){endRecord()}
+  }catch(e){return fail("CSV 格式错误：记录无法解析，请检查引号和分隔符",line,column)}
+  if(!records.length)return fail("需要表头和至少一行数据：请保留首行表头，并添加至少一条数据");
+  const bases=records[0].cells.map((cell,index)=>trimAscii(cell.value)||`column_${index+1}`);
+  if(duplicates==="error"){
+    const seen=new Set();
+    for(let i=0;i<bases.length;i++){if(seen.has(bases[i]))return fail(`重复表头：${bases[i]}（第 ${i+1} 列）`,records[0].line,i+1);seen.add(bases[i])}
+  }
+  const reserved=new Set(bases),used=new Set(),headers=[],renamed=[],suffixCursor=new Map();
+  for(let i=0;i<bases.length;i++){
+    const base=bases[i];let name=base;
+    if(used.has(name)){
+      let n=suffixCursor.get(base)||2;
+      while(used.has(`${base}_${n}`)||(reserved.has(`${base}_${n}`)&&!used.has(`${base}_${n}`)))n++;
+      suffixCursor.set(base,n+1);
+      name=`${base}_${n}`;renamed.push({index:i,from:base,to:name});
+    }
+    used.add(name);headers.push(name);
+  }
+  if(records.length<2)return fail("需要表头和至少一行数据：请保留首行表头，并添加至少一条数据",1,1);
+  if(records.length-1>ROWS_LIMIT)return fail("CSV 记录过多：最多支持 100000 条数据记录");
+  let totalCells=headers.length;for(let ri=1;ri<records.length;ri++)totalCells+=Math.max(records[ri].cells.length,headers.length);
+  if(totalCells>CELLS_LIMIT)return fail("CSV 单元格过多：表头与数据行合计最多支持 400000 个单元格");
+  const numberRe=/^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?$/;
+  const stats={numbers:0,booleans:0,nulls:0,strings:0,largeNumbers:0};
+  function cellValue(cell,missing){
+    if(missing)return {value:null,kind:"null"};
+    const value=cell.value;
+    if(!cell.quoted&&value==="")return {value:null,kind:"null"};
+    if(cell.quoted||types==="text")return {value,kind:"string"};
+    if(value==="true")return {value:true,kind:"boolean"};
+    if(value==="false")return {value:false,kind:"boolean"};
+    if(numberRe.test(value)){
+      const number=Number(value);
+      if(Number.isFinite(number)){
+        if(Number.isInteger(number)&&!Number.isSafeInteger(number))return {value,kind:"largeNumber"};
+        return {value:number,kind:"number"};
+      }
+      return {value,kind:"largeNumber"};
+    }
+    return {value,kind:"string"};
+  }
+  const rows=[];
+  for(let ri=1;ri<records.length;ri++){
+    const record=records[ri].cells,physical=records[ri].line;
+    if(record.length>headers.length)return fail(`CSV 行列数不匹配：第 ${ri} 条数据记录有 ${record.length} 列，表头为 ${headers.length} 列`,physical,headers.length+1);
+    const obj={};
+    for(let hi=0;hi<headers.length;hi++){
+      const cell=record[hi]||{value:"",quoted:false},missing=!record[hi];
+      const converted=cellValue(cell,missing),value=converted.value;
+      if(converted.kind==="number")stats.numbers++;else if(converted.kind==="boolean")stats.booleans++;else if(converted.kind==="null")stats.nulls++;else if(converted.kind==="largeNumber")stats.largeNumbers++;else stats.strings++;
+      Object.defineProperty(obj,headers[hi],{value,enumerable:true,writable:true,configurable:true});
+    }
+    rows.push(obj);
+  }
+  let raw;
+  try{raw=JSON.stringify(rows,null,2)}catch(e){return fail("JSON 结果生成失败：资源不足或结果过大，请减少数据后重试")}
+  if(raw.length>OUTPUT_LIMIT)return fail("JSON 结果过大：最多支持 2000000 个字符，请减少记录或字段");
+  const out=new String(raw);
+  out.__xnJsonTable={dataRows:rows.length,columns:headers.length,headers,renamed,stats};
+  return out;
 }
 function jxTree(s){
   let o;try{o=JSON.parse(s)}catch(e){return 'JSON 解析失败：'+e.message}

@@ -4814,6 +4814,27 @@
         }).join("") + '</ol>' +
         '<p class="csvpaths-note"><code>path</code> 保留输入原文（包括反斜杠），其余四列先把 <code>\\</code> 归一为 <code>/</code>；<code>ext</code> 不含点。CSV 字段含逗号或双引号时按标准方式加引号并把双引号 doubling；本页不添加 BOM，也不处理 Excel 公式风险。</p></div>';
     }
+    function renderJsonTableSummary(raw, meta) {
+      if (!meta || !Array.isArray(meta.headers) || !meta.stats) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var st = meta.stats, renamed = meta.renamed || [];
+      var stats = '<dl class="ws-jsonfrom-stats">' +
+        '<div><dt>记录</dt><dd>' + Number(meta.dataRows || 0) + '</dd></div>' +
+        '<div><dt>字段</dt><dd>' + Number(meta.columns || 0) + '</dd></div>' +
+        '<div><dt>数字 / 布尔</dt><dd>' + Number(st.numbers || 0) + ' / ' + Number(st.booleans || 0) + '</dd></div>' +
+        '<div><dt>null / 长数字</dt><dd>' + Number(st.nulls || 0) + ' / ' + Number(st.largeNumbers || 0) + '</dd></div></dl>';
+      var shown = meta.headers.slice(0, 100);
+      var fields = '<div class="ws-jsonfrom-fields" aria-label="JSON 字段列表">' + shown.map(function (h, i) {
+        return '<code data-json-field="' + i + '"></code>';
+      }).join("") + '</div>';
+      var more = meta.headers.length > shown.length ? '<p class="ws-jsonfrom-limit">摘要仅显示前 100 个字段；另有 ' + (meta.headers.length - shown.length) + ' 个字段，JSON 保留全部。</p>' : '';
+      var renames = renamed.length ? '<ul class="ws-jsonfrom-renames">' + renamed.slice(0, 20).map(function (r, ri) {
+        return '<li data-json-rename="' + ri + '"></li>';
+      }).join("") + '</ul>' : '<p class="ws-jsonfrom-note">没有重复表头被改名。</p>';
+      return '<div class="ws-jsonfrom" data-rows="' + Number(meta.dataRows || 0) + '" data-columns="' + Number(meta.columns || 0) + '" data-renamed="' + renamed.length + '">' +
+        stats + '<h3>字段</h3>' + fields + more + '<h3>重复表头处理</h3>' + renames +
+        '<pre class="result-code"><code data-json-raw="1"></code></pre>' +
+        '<p class="ws-jsonfrom-note">未加引号的空值/缺失尾格为 null；带引号的标量始终是字符串；超出安全范围的整数与非有限数字保留原文。字段名不会展开为嵌套对象。</p></div>';
+    }
     function renderCsvTable(raw, meta) {
       if (!meta || !Array.isArray(meta.header) || !Array.isArray(meta.rows)) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var stats = '<dl class="ws-csvtable-stats">' +
@@ -6590,6 +6611,7 @@
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
           : ws.layout === "shadow-preview" ? renderShadow(raw)
           : meta && meta.csvTable ? renderCsvTable(raw, meta.csvTable)
+          : cfg.key === "fromcsv" && meta && meta.jsonTable ? renderJsonTableSummary(raw, meta.jsonTable)
           : '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
       } else if (view === "rv02" || view === "RV-02") {
         var rows = raw.split(/\r?\n/).map(function (line) {
@@ -6607,6 +6629,12 @@
       } else {
         card.innerHTML = '<p class="result-primary">' + esc(head) + "</p>" +
           (rest ? '<p class="result-details">' + esc(rest).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      if (cfg.key === "fromcsv" && meta && meta.jsonTable) {
+        var jsonMeta = meta.jsonTable;
+        card.querySelectorAll("[data-json-field]").forEach(function (el) { el.textContent = jsonMeta.headers[Number(el.dataset.jsonField)]; });
+        card.querySelectorAll("[data-json-rename]").forEach(function (el) { var r = jsonMeta.renamed[Number(el.dataset.jsonRename)]; el.textContent = "第 " + (r.index + 1) + " 列：" + r.from + " → " + r.to; });
+        var jsonRawNode = card.querySelector("[data-json-raw]"); if (jsonRawNode) jsonRawNode.textContent = raw;
       }
       if (ws.layout === "stack-separated" && meta && meta.csvTable) {
         var csvMeta = meta.csvTable;
@@ -6690,7 +6718,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v), v.__xnField); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, csvTable: v.__xnCsvTable, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, csvTable: v.__xnCsvTable, jsonTable: v.__xnJsonTable, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
       }).catch(function (e) {
         if (requestId === latestSubmit) setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

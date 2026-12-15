@@ -2972,3 +2972,20 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .ws-csvtable-raw .result-code{max-height:420px;overflow:auto}
 .ws-csvtable-note{margin:0;font-size:12px;line-height:1.65;color:var(--ink-400)}
 @media (max-width:760px){.tool-workspace[data-form="jsonx::tocsv"] #toolFormFields{grid-template-columns:1fr}.tool-workspace[data-form="jsonx::tocsv"] #toolFormFields .form-field.is-wide{grid-column:1 / -1}.tool-workspace[data-form="jsonx::tocsv"] #presets .preset-chip,.tool-workspace[data-form="jsonx::tocsv"] #formRun,.tool-workspace[data-form="jsonx::tocsv"] #formReset,.tool-workspace[data-form="jsonx::tocsv"] #formCopy{min-height:44px}.ws-csvtable-stats{grid-template-columns:1fr}.ws-csvtable-grid{min-width:420px}.ws-csvtable-raw .result-code{white-space:pre-wrap;overflow-wrap:anywhere}}
+.tool-workspace[data-form="jsonx::fromcsv"] #toolFormFields{grid-template-columns:1fr 1fr}
+.tool-workspace[data-form="jsonx::fromcsv"] #toolFormFields .form-field.is-wide{grid-column:1 / -1}
+.tool-workspace[data-form="jsonx::fromcsv"] textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55}
+.ws-jsonfrom{display:grid;gap:12px;min-width:0}
+.ws-jsonfrom-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+.ws-jsonfrom-stats>div{display:grid;gap:2px;padding:9px 11px;border:1px solid var(--line-200);border-radius:10px;background:var(--bg-050)}
+.ws-jsonfrom-stats dt{font-size:12px;color:var(--ink-500)}
+.ws-jsonfrom-stats dd{margin:0;font:700 20px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--blue-700);font-variant-numeric:tabular-nums}
+.ws-jsonfrom h3{margin:2px 0 0;font-size:13px;line-height:1.4;color:var(--ink-700)}
+.ws-jsonfrom-fields{display:flex;flex-wrap:wrap;gap:6px;max-height:180px;overflow:auto;padding:2px}
+.ws-jsonfrom-fields code{max-width:100%;padding:4px 8px;border:1px solid var(--line-200);border-radius:7px;background:var(--card);color:var(--ink-700);font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.ws-jsonfrom-renames{display:grid;gap:5px;margin:0;padding:0;list-style:none;font-size:12px;line-height:1.55;color:var(--ink-amber)}
+.ws-jsonfrom-limit{margin:0;padding:9px 11px;border:1px solid var(--line-amber-strong);border-radius:8px;background:var(--amber-050);color:var(--ink-amber);font-size:12px;line-height:1.6}
+.ws-jsonfrom-note{margin:0;font-size:12px;line-height:1.65;color:var(--ink-400)}
+.ws-jsonfrom .result-code{max-height:560px;overflow:auto}
+@media (max-width:760px){.tool-workspace[data-form="jsonx::fromcsv"] #toolFormFields{grid-template-columns:1fr}.tool-workspace[data-form="jsonx::fromcsv"] #toolFormFields .form-field.is-wide{grid-column:1 / -1}.tool-workspace[data-form="jsonx::fromcsv"] #presets .preset-chip,.tool-workspace[data-form="jsonx::fromcsv"] #formRun,.tool-workspace[data-form="jsonx::fromcsv"] #formReset,.tool-workspace[data-form="jsonx::fromcsv"] #formCopy{min-height:44px}.ws-jsonfrom-stats{grid-template-columns:1fr 1fr}.ws-jsonfrom .result-code{white-space:pre-wrap;overflow-wrap:anywhere}}
+@media (max-width:390px){.ws-jsonfrom-stats{grid-template-columns:1fr}}

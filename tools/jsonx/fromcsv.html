@@ -17,21 +17,23 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="jsonx::fromcsv">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行当表头，其后每行一个对象；数字与布尔会自动识别。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">转 JSON</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
-  </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴 CSV（首行表头）后点击「转 JSON」</p></div>
+<section class="tool-workspace ws-separated" data-form="jsonx::fromcsv" data-workspace="W-02+W-09" data-relation="R1">
+  <section class="panel tool-form-panel">
+    <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行表头，其后每行一个对象；未加引号的数字与布尔自动识别，超安全范围整数和 1e400 保留原文；带引号的标量始终是文本。重复表头默认唯一改名，空表头生成 column_N；空值/缺失为 null。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+    <div id="toolFormFields" class="form-grid"></div>
+    <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+    <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+    <div class="actions form-actions">
+      <button id="formRun" class="primary" type="button">转 JSON</button>
+      <button id="formReset" class="ghost" type="button">重置</button>
+      <button id="formCopy" class="ghost" type="button">复制结果</button>
+      <span id="formMsg" class="msg" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="panel result-panel" data-result-view="rv07">
+    <div class="panel-head"><h2>JSON 结果</h2><span class="panel-tag">UTF-8 文本</span></div>
+    <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">粘贴 CSV（首行表头与至少一条数据）后点击「转 JSON」</p></div>
+  </section>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/jsonx/fmt.html">格式化</a><a class="chip" href="../../tools/jsonx/min.html">压缩</a><a class="chip" href="../../tools/jsonx/lint.html">校验</a><a class="chip" href="../../tools/jsonx/esc.html">转义</a></div></section>
 <details class="advanced-input">
@@ -44,7 +46,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "fromcsv"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 10, "label": "CSV", "default": "name,age\n小凝,3\n月牙寂,40", "placeholder": "首行表头，其后每行一条数据"}], "compose": "{value}", "example": "name,age\n小凝,3\n月牙寂,40", "submitLabel": "转 JSON", "hint": "首行当表头，其后每行一个对象；数字与布尔会自动识别。", "empty": "粘贴 CSV（首行表头）后点击「转 JSON」", "result": {"primaryMatch": "^\\["}, "presets": [{"label": "表头+数据", "values": {"value": "name,age\n小凝,3\n月牙寂,40"}}, {"label": "含逗号引号", "values": {"value": "name,note\n小凝,\"a,b\""}}, {"label": "类型识别", "values": {"value": "a,b\n1,true"}}, {"label": "缺数据", "values": {"value": "name"}}], "key": "fromcsv"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "types", "type": "segment", "label": "值类型", "default": "infer", "options": [{"value": "infer", "label": "自动识别（推荐）"}, {"value": "text", "label": "全部文本"}]}, {"id": "duplicates", "type": "segment", "label": "重复表头", "default": "suffix", "options": [{"value": "suffix", "label": "自动改名（推荐）"}, {"value": "error", "label": "报错"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "is-wide": true, "label": "CSV（首行表头）", "default": "name,age\n小凝,3\n月牙寂,40", "placeholder": "name,age\n小凝,3；支持引号内逗号、换行与 CRLF"}], "compose": "{value}", "genOptions": {"mode": null, "types": "types", "duplicates": "duplicates"}, "example": "name,age\n小凝,3\n月牙寂,40", "submitLabel": "转 JSON", "hint": "首行表头，其后每行一个对象；未加引号的数字与布尔自动识别，超安全范围整数和 1e400 保留原文；带引号的标量始终是文本。重复表头默认唯一改名，空表头生成 column_N；空值/缺失为 null。", "empty": "粘贴 CSV（首行表头与至少一条数据）后点击「转 JSON」", "result": {"view": "rv07", "allowPlainOutput": true, "primaryMatch": "^\\[", "title": "JSON 结果", "tag": "UTF-8 文本"}, "workspace": {"model": "W-02+W-09", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": false, "presetToggle": true}, "presets": [{"label": "表头+数据", "values": {"types": "infer", "duplicates": "suffix", "value": "name,age\n小凝,3\n月牙寂,40"}}, {"label": "引号与换行", "values": {"types": "infer", "duplicates": "suffix", "value": "name,note\n小凝,\"a,b\"\n月牙寂,\"第一行\n第二行\""}}, {"label": "类型与精度", "values": {"types": "infer", "duplicates": "suffix", "value": "id,amount,active,note\n9007199254740993,12.5,true,00123"}}, {"label": "重复/缺列", "values": {"types": "infer", "duplicates": "suffix", "value": "a,a_2,a,long_number\n1,2,3,9007199254740993"}}], "key": "fromcsv"};</script>
 <script src="../../assets/toolsets/jsonx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
