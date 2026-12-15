@@ -6600,7 +6600,8 @@
         genOptions = {};
         Object.keys(cfg.genOptions).forEach(function (optionName) {
           var fieldId = cfg.genOptions[optionName];
-          if (inputs[fieldId]) genOptions[optionName] = inputs[fieldId].value;
+          if (fieldId === null) genOptions[optionName] = optionName === "mode" ? "form" : true;
+          else if (inputs[fieldId]) genOptions[optionName] = inputs[fieldId].value;
         });
       }
       Promise.resolve().then(function () { return genOptions ? fn(input, genOptions) : fn(input); }).then(function (v) {

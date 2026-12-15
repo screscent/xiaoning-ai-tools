@@ -17,33 +17,34 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="jsonx::path">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行写查询路径（如 $.a.b[0] 或 $.*.name），其后粘贴 JSON；未命中会提示路径。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">查询</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
-  </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">首行写路径、其后粘贴 JSON，再点击「查询」</p></div>
+<section class="tool-workspace ws-separated" data-form="jsonx::path" data-workspace="W-09+W-11" data-relation="R1">
+  <section class="panel tool-form-panel">
+    <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">支持 .字段、[&quot;键&quot;]、[0]、.* / [*]；特殊键请用括号。不支持过滤、递归下降或脚本。修改 query 或 JSON 后请重新查询。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+    <div id="toolFormFields" class="form-grid"></div>
+    <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+    <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+    <div class="actions form-actions">
+      <button id="formRun" class="primary" type="button">查询</button>
+      <button id="formReset" class="ghost" type="button">重置</button>
+      <button id="formCopy" class="ghost" type="button">复制结果</button>
+      <span id="formMsg" class="msg" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="panel result-panel" data-result-view="rv07">
+    <div class="panel-head"><h2>亮度结果</h2><span class="panel-tag">阈值 0.179</span></div>
+    <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">输入查询路径和 JSON 后点击「查询」，也可选择示例</p></div>
+  </section>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/jsonx/fmt.html">格式化</a><a class="chip" href="../../tools/jsonx/min.html">压缩</a><a class="chip" href="../../tools/jsonx/lint.html">校验</a><a class="chip" href="../../tools/jsonx/esc.html">转义</a></div></section>
 <details class="advanced-input">
   <summary>高级：直接输入原始参数</summary>
-  <p class="muted">格式：$.users[0].name
-{&quot;users&quot;:[{&quot;name&quot;:&quot;小凝&quot;}]}。适合批量或脚本化输入。</p>
+  <p class="muted">格式：{&quot;users&quot;:[{&quot;name&quot;:&quot;小凝&quot;}]}。适合批量或脚本化输入。</p>
   <textarea id="in" spellcheck="false"></textarea>
   <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "path"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 10, "label": "路径 + JSON", "default": "$.users[0].name\n{\"users\":[{\"name\":\"小凝\"}]}", "placeholder": "首行写路径（如 $.a.b[0]），其后粘贴 JSON"}], "compose": "{value}", "example": "$.users[0].name\n{\"users\":[{\"name\":\"小凝\"}]}", "submitLabel": "查询", "hint": "首行写查询路径（如 $.a.b[0] 或 $.*.name），其后粘贴 JSON；未命中会提示路径。", "empty": "首行写路径、其后粘贴 JSON，再点击「查询」", "result": {"primaryMatch": "^\""}, "presets": [{"label": "取字段", "values": {"value": "$.a.b\n{\"a\":{\"b\":1}}"}}, {"label": "数组下标", "values": {"value": "$.a[0]\n{\"a\":[1,2,3]}"}}, {"label": "通配", "values": {"value": "$.a.*\n{\"a\":{\"x\":1,\"y\":2}}"}}, {"label": "未命中", "values": {"value": "$.zz\n{\"a\":1}"}}], "key": "path"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "query", "type": "text", "label": "查询路径", "default": "$.users[0].name", "placeholder": "$.users[*].name 或 $[\"a.b\"]"}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "is-wide": true, "label": "JSON 原文", "default": "{\"users\":[{\"name\":\"小凝\"}]}", "placeholder": "粘贴 JSON；首行路径协议仅用于高级 raw"}], "compose": "{query}\n{value}", "genOptions": {"mode": null}, "example": "{\"users\":[{\"name\":\"小凝\"}]}", "submitLabel": "查询", "hint": "支持 .字段、[\"键\"]、[0]、.* / [*]；特殊键请用括号。不支持过滤、递归下降或脚本。修改 query 或 JSON 后请重新查询。", "empty": "输入查询路径和 JSON 后点击「查询」，也可选择示例", "result": {"view": "rv07", "allowPlainOutput": true}, "workspace": {"model": "W-09+W-11", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": false, "presetToggle": true}, "presets": [{"label": "取字段", "values": {"query": "$.users[0].name", "value": "{\"users\":[{\"name\":\"小凝\"}]}"}}, {"label": "数组下标", "values": {"query": "$.users[0].tags[1]", "value": "{\"users\":[{\"name\":\"小凝\",\"tags\":[\"admin\",\"dev\"]}]}"}}, {"label": "通配", "values": {"query": "$.users[*].name", "value": "{\"users\":[{\"name\":\"小凝\"},{\"name\":\"阿凝\"}]}"}}, {"label": "特殊键", "values": {"query": "$[\"a\"][\"a.b\"]", "value": "{\"a\":{\"a.b\":42,\"中文\":7}}"}}, {"label": "未命中", "values": {"query": "$.users[9].name", "value": "{\"users\":[{\"name\":\"小凝\"}]}"}}, {"label": "无效 JSON", "values": {"query": "$.users[0].name", "value": "{\"users\":[,]}"}}], "key": "path"};</script>
 <script src="../../assets/toolsets/jsonx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

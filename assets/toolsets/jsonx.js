@@ -402,28 +402,115 @@ function jsonKeys(s,options){
   if(raw.length>2000000)return fail('键路径结果过大：最多支持 2000000 个字符，请减少成员或缩短键名');
   return raw;
 }
-function jxPath(s){
-  const i=String(s).indexOf('\n');
-  if(i<0)return '首行写路径（如 $.a.b[0] 或 $.*.name），其后为 JSON';
-  const path=s.slice(0,i).trim();
-  let data;try{data=JSON.parse(s.slice(i+1))}catch(e){return 'JSON 解析失败：'+e.message}
-  const segs=(path.replace(/^\$/,'').match(/[^.[\]]+/g)||[]);
-  let cur=[data];
+function jxPath(s,options){
+  const form=options&&options.mode==="form";
+  const fail=(message,field)=>{const e=new String(message);e.__xnError=1;e.__xnField=field||"value";return e};
+  let query,json;
+  if(form){
+    const text=String(s??""),split=text.indexOf("\n");
+    query=(split<0?"":text.slice(0,split)).trim();json=split<0?"":text.slice(split+1);
+    if(!query)return fail("请输入查询路径，例如 $.a.b","query");
+  }else{
+    const text=String(s??""),i=text.search(/\r?\n/);
+    if(i<0)return fail('首行写路径（如 $.a.b[0] 或 $["a.b"]），其后为 JSON');
+    const lineEnd=text[i]==="\r"&&text[i+1]==="\n"?i+1:i;
+    query=text.slice(0,i).trim();json=text.slice(lineEnd+1);
+    if(!query)return fail("请输入查询路径，例如 $.a.b");
+  }
+  const pathError=(detail)=>fail("路径格式错误："+detail+"；支持 .字段、[\"键\"]、[0]、.* / [*]",form?"query":"value");
+  if(/\.\.|\?\(|@/.test(query))return fail("路径格式错误：不支持过滤、递归下降或脚本表达式；仅支持字段、下标与 * 通配",form?"query":"value");
+  const segs=[];let i=0;
+  if(query[0]==="$")i=1;
+  else if(query[0]===".")i=1;
+  const ident=/^[A-Za-z_$][A-Za-z0-9_$]*/;
+  function readQuoted(pos,quote){
+    let out="";
+    for(let j=pos+1;j<query.length;j++){
+      const c=query[j];
+      if(c===quote)return{value:out,end:j+1};
+      if(c!=="\\"){out+=c;continue}
+      const esc=query[j+1];
+      if(esc==="u"){
+        const hex=query.slice(j+2,j+6);if(!/^[0-9a-fA-F]{4}$/.test(hex))return{error:"Unicode 转义无效"};
+        out+=String.fromCharCode(parseInt(hex,16));j+=5;continue;
+      }
+      const allowed=quote==="'"?["'",'"',"\\","/","b","f","n","r","t"]:['"',"\\","/","b","f","n","r","t"];
+      if(!allowed.includes(esc))return{error:"字符串转义无效"};
+      out+=({b:"\b",f:"\f",n:"\n",r:"\r",t:"\t"}[esc]||esc);j++;
+    }
+    return{error:"括号字符串未闭合"};
+  }
+  while(i<query.length){
+    if(query[i]==="."){
+      if(query[i+1]==="*"){segs.push(["wildcard"]);i+=2;continue}
+      const m=query.slice(i+1).match(ident);if(!m)return pathError("第 "+(i+1)+" 列缺少字段名（中文等特殊键请用 [\"中文\"]）");
+      segs.push(["field",m[0]]);i+=1+m[0].length;continue;
+    }
+    if(query[i]==="["){
+      if(query[i+1]==="*"&&query[i+2]==="]"){segs.push(["wildcard"]);i+=3;continue}
+      const quote=query[i+1];
+      if(quote==='"'||quote==="'"){
+        const r=readQuoted(i+1,quote);if(r.error)return pathError(r.error);
+        if(query[r.end]!=="]")return pathError("括号键缺少 ]");
+        segs.push(["field",r.value]);i=r.end+1;continue;
+      }
+      const close=query.indexOf("]",i+1),inside=close>=0?query.slice(i+1,close):"";
+      if(close<0)return pathError("下标括号未闭合");
+      if(!/^\d+$/.test(inside))return pathError("下标必须是非负整数，或使用 [\"键\"] / [*]");
+      segs.push(["index",Number(inside)]);i=close+1;continue;
+    }
+    if(i===0||(query[0]!=="$"&&i===1&&query[0]===".")){
+      const m=query.slice(i).match(ident);if(!m)return pathError("起始字段无效");
+      segs.push(["field",m[0]]);i+=m[0].length;continue;
+    }
+    return pathError("第 "+(i+1)+" 列存在无法识别的字符或空段");
+  }
+  if(!json.trim())return fail('请输入 JSON，例如 {"a":1}');
+  if(json.length>2000000)return fail("JSON 过大：最多支持 2000000 个字符");
+  if(json.charCodeAt(0)===0xFEFF)return fail("JSON 不支持开头 BOM：请删除 BOM 后重试");
+  let depth=0,inString=false;
+  for(let j=0;j<json.length;j++){const c=json[j];if(inString){if(c==="\\")j++;else if(c==='"')inString=false;continue}if(c==='"'){inString=true;continue}if(c==="{"||c==="["){depth++;if(depth>10000)return fail("JSON 嵌套过深：最多支持 10000 层，请减少层级")}else if(c==="}"||c==="]")depth--}
+  let data;try{data=JSON.parse(json)}catch(e){
+    if(e instanceof RangeError)return fail("查询失败：JSON 或结果嵌套过深、资源不足，请缩小范围后重试");
+    const msg=String(e&&e.message||""),m=msg.match(/at position (\d+) \(line (\d+) column (\d+)\)\s*$/);let where="位置未知";
+    if(m){const pos=Number(m[1]),lineV8=Number(m[2]),colV8=Number(m[3]);if(pos>=0&&pos<=json.length){let line=1,last=-1;for(let j=0;j<pos;j++){if(json[j]==="\r"){line++;last=j;if(json[j+1]==="\n")j++}else if(json[j]==="\n"){line++;last=j}}const col=pos-last;if(line===lineV8&&col===colV8)where=`第 ${line} 行第 ${col} 列（偏移 ${pos+1}）`}}
+    let reason="语法不正确",example='{"a":1}';
+    if(/Bad escaped character/i.test(msg)){reason="字符串转义无效";example='{"x":"a\\\\nb"}'}
+    else if(/Unexpected end|Unterminated/i.test(msg)){reason="内容不完整或未闭合";example='{"a":[1,2]}'}
+    else if(/after JSON/i.test(msg)){reason="JSON 后存在多余内容"}
+    else if(/double-quoted property name|Expected property|Unexpected token '}'/i.test(msg)){reason="多余逗号或缺少属性名"}
+    return fail(`JSON 格式错误：${where}；${reason}；修复示例：${example}`);
+  }
+  let nodes=0;const stack=[data];
+  while(stack.length){const v=stack.pop();if(!v||typeof v!=="object")continue;const keys=Object.keys(v);for(const k of keys){nodes++;if(nodes>100000)return fail("JSON 节点过多：最多支持 100000 个对象成员或数组元素");stack.push(v[k])}}
+  let cur=[data],matches=1;
   for(const seg of segs){
     const next=[];
     for(const v of cur){
-      if(v==null)continue;
-      if(seg==='*'){
-        if(Array.isArray(v))v.forEach(x=>next.push(x));
-        else if(typeof v==='object')Object.keys(v).forEach(k=>next.push(v[k]));
-      }else if(Array.isArray(v)){
-        if(/^\d+$/.test(seg)&&+seg<v.length)next.push(v[+seg]);
-      }else if(typeof v==='object'&&seg in v)next.push(v[seg]);
+      if(seg[0]==="wildcard"){
+        if(Array.isArray(v))for(const x of v){next.push(x);matches++}
+        else if(v&&typeof v==="object")for(const k of Object.keys(v)){next.push(v[k]);matches++}
+      }else if(seg[0]==="index"&&Array.isArray(v)){
+        if(seg[1]<v.length){next.push(v[seg[1]]);matches++}
+      }else if(seg[0]==="field"&&v&&typeof v==="object"&&!Array.isArray(v)&&Object.prototype.hasOwnProperty.call(v,seg[1])){next.push(v[seg[1]]);matches++}
+      if(matches>100000)return fail("查询匹配过多：最多支持 100000 个结果，请缩小通配范围");
     }
     cur=next;if(!cur.length)break;
   }
-  if(!cur.length)return '未命中：'+path;
-  return cur.length===1?JSON.stringify(cur[0],null,2):JSON.stringify(cur,null,2);
+  if(!cur.length)return "未命中："+query;
+  const result=cur.length===1?cur[0]:cur;
+  // Budget the pretty result without recursively stringifying deep trees.
+  let outputLength=0;const estimate=(v,level)=>{
+    if(outputLength>2000000)return;
+    if(v===null||typeof v!=="object"){outputLength+=JSON.stringify(v).length;return}
+    const keys=Object.keys(v),indent="  ".repeat(Math.min(level,10001)),child="  ".repeat(Math.min(level+1,10001));
+    outputLength+=2+level*2; // brackets and approximate newline/indent allowance
+    for(let k=0;k<keys.length;k++){const value=v[keys[k]];outputLength+=child.length+(Array.isArray(v)?0:JSON.stringify(keys[k]).length+2)+1+(k<keys.length-1?1:0);estimate(value,level+1);if(outputLength>2000000)return}
+    outputLength+=indent.length;
+  };
+  try{estimate(result,0)}catch(e){return fail("查询失败：JSON 或结果嵌套过深、资源不足，请缩小范围后重试")}
+  if(outputLength>2000000)return fail("查询结果过大：最多支持 2000000 个字符，请缩小查询范围");
+  try{return JSON.stringify(result,null,2)}catch(e){return fail("查询失败：JSON 或结果嵌套过深、资源不足，请缩小范围后重试")}
 }
 function jxDiff(s){
   const parts=String(s).split(/\r?\n---\r?\n/);

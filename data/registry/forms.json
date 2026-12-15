@@ -24724,54 +24724,94 @@
       ]
    },
   "jsonx::path": {
-   "toolset": "jsonx",
-   "composeMode": "raw",
-   "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 10,
-     "label": "路径 + JSON",
-     "default": "$.users[0].name\n{\"users\":[{\"name\":\"小凝\"}]}",
-     "placeholder": "首行写路径（如 $.a.b[0]），其后粘贴 JSON"
-    }
-   ],
-   "compose": "{value}",
-   "example": "$.users[0].name\n{\"users\":[{\"name\":\"小凝\"}]}",
-   "submitLabel": "查询",
-   "hint": "首行写查询路径（如 $.a.b[0] 或 $.*.name），其后粘贴 JSON；未命中会提示路径。",
-   "empty": "首行写路径、其后粘贴 JSON，再点击「查询」",
-   "result": {
-    "primaryMatch": "^\""
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+         {
+            "id": "query",
+            "type": "text",
+            "label": "查询路径",
+            "default": "$.users[0].name",
+            "placeholder": "$.users[*].name 或 $[\"a.b\"]"
+         },
+         {
+            "id": "value",
+            "type": "text",
+            "multiline": true,
+            "rows": 12,
+            "is-wide": true,
+            "label": "JSON 原文",
+            "default": "{\"users\":[{\"name\":\"小凝\"}]}",
+            "placeholder": "粘贴 JSON；首行路径协议仅用于高级 raw"
+         }
+      ],
+      "compose": "{query}\n{value}",
+      "genOptions": {
+         "mode": null
+      },
+      "example": "{\"users\":[{\"name\":\"小凝\"}]}",
+      "submitLabel": "查询",
+      "hint": "支持 .字段、[\"键\"]、[0]、.* / [*]；特殊键请用括号。不支持过滤、递归下降或脚本。修改 query 或 JSON 后请重新查询。",
+      "empty": "输入查询路径和 JSON 后点击「查询」，也可选择示例",
+      "result": {
+         "view": "rv07",
+         "allowPlainOutput": true
+      },
+      "workspace": {
+         "model": "W-09+W-11",
+         "relation": "R1",
+         "layout": "stack-separated",
+         "result": "rv07",
+         "live": false,
+         "initialRun": true,
+         "copyRaw": false,
+         "presetToggle": true
+      },
+      "presets": [
+         {
+            "label": "取字段",
+            "values": {
+               "query": "$.users[0].name",
+               "value": "{\"users\":[{\"name\":\"小凝\"}]}"
+            }
+         },
+         {
+            "label": "数组下标",
+            "values": {
+               "query": "$.users[0].tags[1]",
+               "value": "{\"users\":[{\"name\":\"小凝\",\"tags\":[\"admin\",\"dev\"]}]}"
+            }
+         },
+         {
+            "label": "通配",
+            "values": {
+               "query": "$.users[*].name",
+               "value": "{\"users\":[{\"name\":\"小凝\"},{\"name\":\"阿凝\"}]}"
+            }
+         },
+         {
+            "label": "特殊键",
+            "values": {
+               "query": "$[\"a\"][\"a.b\"]",
+               "value": "{\"a\":{\"a.b\":42,\"中文\":7}}"
+            }
+         },
+         {
+            "label": "未命中",
+            "values": {
+               "query": "$.users[9].name",
+               "value": "{\"users\":[{\"name\":\"小凝\"}]}"
+            }
+         },
+         {
+            "label": "无效 JSON",
+            "values": {
+               "query": "$.users[0].name",
+               "value": "{\"users\":[,]}"
+            }
+         }
+      ]
    },
-   "presets": [
-    {
-     "label": "取字段",
-     "values": {
-      "value": "$.a.b\n{\"a\":{\"b\":1}}"
-     }
-    },
-    {
-     "label": "数组下标",
-     "values": {
-      "value": "$.a[0]\n{\"a\":[1,2,3]}"
-     }
-    },
-    {
-     "label": "通配",
-     "values": {
-      "value": "$.a.*\n{\"a\":{\"x\":1,\"y\":2}}"
-     }
-    },
-    {
-     "label": "未命中",
-     "values": {
-      "value": "$.zz\n{\"a\":1}"
-     }
-    }
-   ]
-  },
   "jsonx::diff": {
    "toolset": "jsonx",
    "composeMode": "raw",
