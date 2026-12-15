@@ -17,21 +17,23 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="jsonx::min">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">粘贴 JSON，输出单行紧凑结果；解析失败会给出原因。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">压缩</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
-  </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴 JSON 后点击「压缩」</p></div>
+<section class="tool-workspace ws-separated" data-form="jsonx::min" data-workspace="W-02+W-01" data-relation="R1">
+  <section class="panel tool-form-panel">
+    <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">只删除字符串外的空白，不改变数字、指数、-0、重复键或转义；错误给出行列、原因与修复示例。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+    <div id="toolFormFields" class="form-grid"></div>
+    <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+    <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+    <div class="actions form-actions">
+      <button id="formRun" class="primary" type="button">压缩</button>
+      <button id="formReset" class="ghost" type="button">重置</button>
+      <button id="formCopy" class="ghost" type="button">复制结果</button>
+      <span id="formMsg" class="msg" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="panel result-panel" data-result-view="rv07">
+    <div class="panel-head"><h2>压缩结果</h2><span class="panel-tag">JSON</span></div>
+    <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">粘贴 JSON 后点击「压缩」，也可先选对象或数组示例</p></div>
+  </section>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/jsonx/fmt.html">格式化</a><a class="chip" href="../../tools/jsonx/lint.html">校验</a><a class="chip" href="../../tools/jsonx/esc.html">转义</a><a class="chip" href="../../tools/jsonx/keys.html">键路径</a></div></section>
 <details class="advanced-input">
@@ -45,7 +47,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "min"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 10, "label": "JSON", "default": "{\n  \"a\": 1,\n  \"b\": [1, 2]\n}", "placeholder": "粘贴 JSON（对象或数组）"}], "compose": "{value}", "example": "{\n  \"a\": 1,\n  \"b\": [1, 2]\n}", "submitLabel": "压缩", "hint": "粘贴 JSON，输出单行紧凑结果；解析失败会给出原因。", "empty": "粘贴 JSON 后点击「压缩」", "result": {"primaryMatch": "^\\{"}, "presets": [{"label": "对象", "values": {"value": "{\n  \"a\": 1,\n  \"b\": [1, 2]\n}"}}, {"label": "数组", "values": {"value": "[1, 2, 3]"}}, {"label": "无效", "values": {"value": "{a:1}"}}, {"label": "空串", "values": {"value": " "}}], "key": "min"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 12, "is-wide": true, "label": "JSON 原文", "default": "{\n  \"a\": 1,\n  \"b\": [1, 2]\n}", "placeholder": "粘贴 JSON，例如 {\"a\":1}；字符串内空格、数字与重复键会原样保留"}], "compose": "{value}", "composeMode": "raw", "example": "{\n  \"a\": 1,\n  \"b\": [1, 2]\n}", "submitLabel": "压缩", "hint": "只删除字符串外的空白，不改变数字、指数、-0、重复键或转义；错误给出行列、原因与修复示例。", "empty": "粘贴 JSON 后点击「压缩」，也可先选对象或数组示例", "result": {"title": "压缩结果", "tag": "JSON", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^[\\[{\"0-9-tfn]"}, "workspace": {"model": "W-02+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}, "presets": [{"label": "对象", "values": {"value": "{\n  \"a\": 1,\n  \"b\": [1, 2]\n}"}}, {"label": "数组", "values": {"value": "[1, 2, 3]"}}, {"label": "精度与重复键", "values": {"value": "{\n  \"id\": 9007199254740993,\n  \"n\": 1.234567890123456789,\n  \"a\": 1,\n  \"a\": 2\n}"}}, {"label": "Unicode", "values": {"value": "{\n  \"cn\": \"中文\",\n  \"emoji\": \"😀\",\n  \"text\": \"a  b\"\n}"}}, {"label": "无效尾逗号", "values": {"value": "{\"a\": 1,}"}}, {"label": "空串", "values": {"value": " "}}], "key": "min"};</script>
 <script src="../../assets/toolsets/jsonx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

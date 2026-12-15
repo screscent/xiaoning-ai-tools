@@ -6164,7 +6164,7 @@
     }
     function setResult(text, warning, meta) {
       clearRawOutError();
-      if (text && typeof text === "object" && text.__xnError) { setError(String(text)); return; }
+      if (text && typeof text === "object" && text.__xnError) { setError(String(text), text.__xnField); return; }
       clearFieldError();
       syncPresetSelection();
       var raw = String(text == null ? "" : text);

@@ -202,7 +202,79 @@ function jsonFmt(s){
   if(sort){const sk=v=>Array.isArray(v)?v.map(sk):(v&&typeof v==='object'?Object.keys(v).sort().reduce((a,k)=>(a[k]=sk(v[k]),a),{}):v);o=sk(o);}
   return JSON.stringify(o,null,indent);
 }
-function jsonMin(s){try{return JSON.stringify(JSON.parse(s))}catch(e){return '解析失败：'+e.message}}
+function jsonMin(s){
+  const fail=(message)=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};
+  const text=String(s??'');
+  if(text.length>2000000)return fail('JSON 过大：最多 2000000 个字符');
+  if(text.charCodeAt(0)===0xFEFF)return fail('JSON 不支持开头 BOM：请删除 BOM 后重试');
+  if(!/[\x20\x09\x0A\x0D]/.test(text)&&text.length===0)return fail('请输入 JSON，例如 {"a":1}');
+  if(!text.trim())return fail('请输入 JSON，例如 {"a":1}');
+  let depth=0,maxDepth=0,inString=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(inString){
+      if(c==='\\')i++;
+      else if(c==='"')inString=false;
+      continue;
+    }
+    if(c==='"'){inString=true;continue}
+    if(c==='{'||c==='['){depth++;if(depth>maxDepth)maxDepth=depth;if(maxDepth>10000)return fail('JSON 嵌套过深：最多支持 10000 层，请减少层级');}
+    else if(c==='}'||c===']')depth--;
+  }
+  const examples={comma:'{"a":1}',escape:'{"x":"a\\\\nb"}',unicode:'{"x":"\\u4e2d"}',unclosed:'{"a":[1,2]}',trailing:'{"a":1}'};
+  const classify=(message)=>{
+    if(/Bad Unicode escape/i.test(message))return ['Unicode 转义无效',examples.unicode];
+    if(/Bad escaped character/i.test(message))return ['字符串转义无效',examples.escape];
+    if(/Unexpected end|Unterminated|end of JSON input|Expected ',' or ']' after array element/i.test(message))return ['意外结束/内容不完整',examples.unclosed];
+    if(/after JSON/i.test(message))return ['JSON 后存在多余内容',examples.trailing];
+    if(/not valid JSON/i.test(message)&&/NaN|Infinity/.test(message))return ['包含不允许的 token',examples.trailing];
+    if(/Expected property name or/i.test(message)){
+      const at=Number((message.match(/at position (\d+)/)||[])[1]);
+      return [text[at]==="'"?'标点或分隔符不正确':'多余逗号或缺少属性名',examples.comma];
+    }
+    if(/double-quoted property name|Expected property/i.test(message))return ['多余逗号或缺少属性名',examples.comma];
+    if(/Unexpected token '}'/i.test(message))return ['多余逗号或缺少属性名',examples.comma];
+    if(/Expected ','|Expected double-quoted|Unexpected token/i.test(message))return ['标点或分隔符不正确',examples.comma];
+    return ['JSON 语法错误',examples.comma];
+  };
+  let parsed;
+  try{parsed=JSON.parse(text)}catch(e){
+    const msg=String(e&&e.message||'');
+    const m=msg.match(/at position (\d+) \(line (\d+) column (\d+)\)\s*$/);
+    let where='位置未知';
+    if(m){
+      const pos=Number(m[1]),reportedLine=Number(m[2]),reportedCol=Number(m[3]);
+      if(Number.isSafeInteger(pos)&&pos>=0&&pos<=text.length){
+        const before=text.slice(0,pos);let line=1,last=-1;
+        for(let i=0;i<before.length;i++){
+          const c=before[i];
+          if(c==='\r'){line++;last=i;if(before[i+1]==='\n')i++;}
+          else if(c==='\n'){line++;last=i;}
+        }
+        const col=pos-last;
+        if(line===reportedLine&&col===reportedCol)where=`第 ${line} 行第 ${col} 列（偏移 ${pos+1}）`;
+      }
+    }
+    const [reason,example]=classify(msg);
+    return fail(`JSON 格式错误：${where}；${reason}；修复示例：${example}`);
+  }
+  let out='',quote=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(quote){
+      out+=c;
+      if(c==='\\'){if(i+1<text.length){out+=text[i+1];i++;}}
+      else if(c==='"')quote=false;
+      continue;
+    }
+    if(c==='"'){quote=true;out+=c;continue}
+    if(c===' '||c==='\t'||c==='\n'||c==='\r')continue;
+    out+=c;
+  }
+  try{JSON.parse(out)}catch(e){return fail('压缩失败：输出校验未通过')}
+  if(out.length>2000000)return fail('JSON 输出过大：最多 2000000 个字符');
+  return out;
+}
 function jsonLint(s){try{JSON.parse(s);return '有效 JSON｜长度 '+s.length}catch(e){return '无效：'+e.message}}
 function jsonEsc(s){return JSON.stringify(s)}
 function jsonKeys(s){try{const o=JSON.parse(s);const out=[];(function w(v,p){if(v&&typeof v==='object'){for(const k of Object.keys(v)){const q=p?p+'.'+k:k;out.push(q);w(v[k],q)}}})(o,'');return out.length?out.join('\n'):'(无键)'}catch(e){return '解析失败：'+e.message}}
