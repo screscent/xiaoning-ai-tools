@@ -4835,6 +4835,173 @@
         '<pre class="result-code"><code data-json-raw="1"></code></pre>' +
         '<p class="ws-jsonfrom-note">未加引号的空值/缺失尾格为 null；带引号的标量始终是字符串；超出安全范围的整数与非有限数字保留原文。字段名不会展开为嵌套对象。</p></div>';
     }
+    function renderJsonTreeShell(raw, meta) {
+      if (!meta || !Array.isArray(meta.rows) || !meta.stats) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var st = meta.stats;
+      return '<div class="ws-jsontree" data-nodes="' + Number(st.nodes || 0) + '" data-duplicates="' + Number(st.duplicateKeys || 0) + '" data-unsafe="' + Number(st.unsafeNumbers || 0) + '" data-shown="0" data-matches="0">' +
+        '<div class="ws-jsontree-head"><div><h3>JSON 结构树</h3><p>源码成员顺序 · 数字保留原文 · 重复成员不覆盖</p></div><div class="ws-jsontree-tags"><span class="ws-jsontree-mode">源码顺序 · 数字原文</span><span class="ws-jsontree-root">根：' + esc(st.rootType || "") + '</span></div></div>' +
+        '<dl class="ws-jsontree-stats">' +
+          '<div><dt>节点</dt><b data-tree-stat="nodes">' + Number(st.nodes || 0) + '</b></div>' +
+          '<div><dt>对象 / 数组</dt><b>' + Number(st.objects || 0) + ' / ' + Number(st.arrays || 0) + '</b></div>' +
+          '<div><dt>最大深度</dt><b>' + Number(st.maxDepth || 0) + '</b></div>' +
+          '<div><dt>重复成员</dt><b data-tree-stat="duplicates">' + Number(st.duplicateKeys || 0) + '</b></div>' +
+        '</dl>' +
+        (Number(st.unsafeNumbers || 0) ? '<p class="ws-jsontree-warning" role="status"><strong>' + Number(st.unsafeNumbers || 0) + ' 个数字有 Number 视图精度/有限性风险</strong><span>其中 ' + Number(st.overflowNumbers || 0) + ' 个转为 Number 后非有限；树中仍显示原始数字，未做精度转换。</span></p>' : '') +
+        '<div class="ws-jsontree-toolbar"><label class="ws-jsontree-search"><span>筛选节点</span><input type="search" data-json-tree-search placeholder="键、值或 $[&quot;路径&quot;]" autocomplete="off"></label>' +
+          '<div class="ws-jsontree-actions"><button type="button" class="ghost" data-json-tree-expand>全部展开</button><button type="button" class="ghost" data-json-tree-collapse>全部收起</button></div></div>' +
+        '<p class="ws-jsontree-summary" data-json-tree-summary aria-live="polite"></p>' +
+        '<div class="ws-jsontree-rows" role="list" aria-label="JSON 结构节点"></div>' +
+        '<p class="ws-jsontree-empty" data-json-tree-empty hidden><strong>没有匹配节点</strong><span>可清空筛选查看完整结构；完整 JSON 树和复制内容仍保留。</span></p>' +
+        '<button type="button" class="ghost ws-jsontree-more" data-json-tree-more hidden>再显示 300 行</button>' +
+        '<details class="ws-jsontree-raw"><summary>查看完整树形文本（与复制结果一致）</summary><pre class="result-code"><code data-json-tree-raw="1"></code></pre></details>' +
+        '<p class="ws-jsontree-note">路径形如 <code>$["a.b"][0]</code>；重复成员共享同一路径，以“重复 #N”区分出现次序。每次最多渲染 300 行，展开、筛选和“显示更多”都不会改变完整复制内容。</p></div>';
+    }
+    function mountJsonTree(raw, meta) {
+      var box = card.querySelector(".ws-jsontree");
+      if (!box) return;
+      var rows = meta.rows, byId = rows, PAGE = 300;
+      var state = { query: "", collapsed: new Set(), limit: PAGE };
+      var list = box.querySelector(".ws-jsontree-rows");
+      var search = box.querySelector("[data-json-tree-search]");
+      var summary = box.querySelector("[data-json-tree-summary]");
+      var empty = box.querySelector("[data-json-tree-empty]");
+      var more = box.querySelector("[data-json-tree-more]");
+      var expand = box.querySelector("[data-json-tree-expand]");
+      var collapse = box.querySelector("[data-json-tree-collapse]");
+      function visibleRows() {
+        var q = state.query.trim().toLowerCase();
+        if (q) {
+          var matched = new Set(), included = new Set();
+          rows.forEach(function (r) {
+            var hay = (r.label + "\n" + r.valueText + "\n" + r.path).toLowerCase();
+            if (hay.indexOf(q) < 0) return;
+            matched.add(r.id);
+            var cur = r;
+            while (cur) {
+              included.add(cur.id);
+              cur = cur.parent === null || cur.parent === undefined ? null : byId[cur.parent];
+            }
+          });
+          return { rows: rows.filter(function (r) { return included.has(r.id); }), matches: matched.size, query: true };
+        }
+        var visible = [], hideDepth = -1;
+        rows.forEach(function (r) {
+          if (hideDepth >= 0 && r.depth > hideDepth) return;
+          hideDepth = -1;
+          visible.push(r);
+          if (r.childCount > 0 && state.collapsed.has(r.id)) hideDepth = r.depth;
+        });
+        return { rows: visible, matches: 0, query: false };
+      }
+      function copyText(text, okMessage) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { if (msg) msg.textContent = okMessage; })
+            .catch(function () { if (msg) msg.textContent = "复制失败"; });
+        } else if (msg) msg.textContent = "复制不可用";
+      }
+      function makeRow(r, expanded) {
+        var el = document.createElement("div");
+        el.className = "ws-jsontree-row is-" + r.kind + (r.duplicate ? " is-duplicate" : "") + (r.numberUnsafe ? " is-number-warning" : "");
+        el.setAttribute("role", "listitem");
+        el.dataset.nodeId = String(r.id);
+        el.dataset.depth = String(r.depth);
+        el.dataset.kind = r.kind;
+        el.style.setProperty("--json-tree-depth", String(r.depth));
+        var toggle;
+        if (r.childCount > 0) {
+          toggle = document.createElement("button");
+          toggle.type = "button";
+          toggle.className = "ws-jsontree-toggle";
+          toggle.dataset.nodeToggle = String(r.id);
+          toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+          toggle.setAttribute("aria-label", (expanded ? "收起 " : "展开 ") + r.path);
+          toggle.textContent = expanded ? "▾" : "▸";
+        } else {
+          toggle = document.createElement("span");
+          toggle.className = "ws-jsontree-branch";
+          toggle.setAttribute("aria-hidden", "true");
+          toggle.textContent = "·";
+        }
+        var label = document.createElement("code");
+        label.className = "ws-jsontree-key";
+        label.textContent = r.label;
+        var type = document.createElement("span");
+        type.className = "ws-jsontree-type";
+        type.textContent = r.kind === "object" ? "object · " + r.childCount : r.kind === "array" ? "array · " + r.childCount : r.kind;
+        var value = document.createElement("code");
+        value.className = "ws-jsontree-value";
+        value.textContent = r.valueText || "";
+        var badges = document.createElement("span");
+        badges.className = "ws-jsontree-badges";
+        if (r.duplicate) {
+          var dup = document.createElement("em");
+          dup.className = "is-duplicate";
+          dup.textContent = "重复 #" + r.memberIndex;
+          badges.appendChild(dup);
+        }
+        if (r.numberUnsafe) {
+          var num = document.createElement("em");
+          num.className = "is-number-warning";
+          num.textContent = r.numberFinite ? "超安全整数" : "Number 非有限";
+          badges.appendChild(num);
+        }
+        var copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "ws-jsontree-copy";
+        copy.dataset.nodeCopy = String(r.id);
+        copy.setAttribute("aria-label", "复制当前节点路径");
+        copy.textContent = "复制路径";
+        el.appendChild(toggle); el.appendChild(label); el.appendChild(type); el.appendChild(value); el.appendChild(badges); el.appendChild(copy);
+        return el;
+      }
+      function render(focusToggleId) {
+        var view = visibleRows(), shown = view.rows.slice(0, state.limit);
+        list.textContent = "";
+        var fragment = document.createDocumentFragment();
+        shown.forEach(function (r) {
+          var expanded = view.query || !state.collapsed.has(r.id);
+          fragment.appendChild(makeRow(r, expanded));
+        });
+        list.appendChild(fragment);
+        box.dataset.shown = String(shown.length);
+        box.dataset.matches = String(view.matches);
+        box.dataset.query = state.query;
+        empty.hidden = view.rows.length !== 0;
+        more.hidden = view.rows.length <= shown.length;
+        more.textContent = "再显示 300 行（剩余 " + (view.rows.length - shown.length) + "）";
+        summary.textContent = view.query
+          ? "匹配 " + view.matches + " 个节点；显示匹配及其祖先共 " + view.rows.length + " 个，当前渲染 " + shown.length + " 个。"
+          : "当前可见 " + view.rows.length + " / " + rows.length + " 个节点；当前渲染 " + shown.length + " 个。";
+        if (focusToggleId != null) {
+          var next = list.querySelector('[data-node-toggle="' + focusToggleId + '"]');
+          if (next) next.focus();
+        }
+      }
+      search.addEventListener("input", function () { state.query = search.value; state.limit = PAGE; render(); });
+      expand.addEventListener("click", function () {
+        state.query = ""; search.value = ""; state.collapsed.clear(); state.limit = PAGE; render();
+      });
+      collapse.addEventListener("click", function () {
+        state.query = ""; search.value = ""; state.collapsed = new Set(rows.filter(function (r) { return r.childCount > 0; }).map(function (r) { return r.id; })); state.limit = PAGE; render();
+      });
+      more.addEventListener("click", function () { state.limit += PAGE; render(); });
+      list.addEventListener("click", function (event) {
+        var t = event.target, toggleButton = t && t.closest ? t.closest("[data-node-toggle]") : null;
+        var copyButton = t && t.closest ? t.closest("[data-node-copy]") : null;
+        if (toggleButton && list.contains(toggleButton)) {
+          var id = Number(toggleButton.dataset.nodeToggle);
+          if (state.query.trim()) { state.query = ""; search.value = ""; state.collapsed.add(id); }
+          else if (state.collapsed.has(id)) state.collapsed.delete(id); else state.collapsed.add(id);
+          render(id);
+          return;
+        }
+        if (copyButton && list.contains(copyButton)) {
+          var node = rows[Number(copyButton.dataset.nodeCopy)];
+          if (node) copyText(node.path, "已复制路径");
+        }
+      });
+      render();
+    }
     function renderCsvTable(raw, meta) {
       if (!meta || !Array.isArray(meta.header) || !Array.isArray(meta.rows)) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var stats = '<dl class="ws-csvtable-stats">' +
@@ -6612,6 +6779,7 @@
           : ws.layout === "shadow-preview" ? renderShadow(raw)
           : meta && meta.csvTable ? renderCsvTable(raw, meta.csvTable)
           : cfg.key === "fromcsv" && meta && meta.jsonTable ? renderJsonTableSummary(raw, meta.jsonTable)
+          : cfg.key === "tree" && meta && meta.jsonTree ? renderJsonTreeShell(raw, meta.jsonTree)
           : '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
       } else if (view === "rv02" || view === "RV-02") {
         var rows = raw.split(/\r?\n/).map(function (line) {
@@ -6629,6 +6797,11 @@
       } else {
         card.innerHTML = '<p class="result-primary">' + esc(head) + "</p>" +
           (rest ? '<p class="result-details">' + esc(rest).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      if (cfg.key === "tree" && meta && meta.jsonTree) {
+        var treeRawNode = card.querySelector("[data-json-tree-raw]");
+        if (treeRawNode) treeRawNode.textContent = raw;
+        mountJsonTree(raw, meta.jsonTree);
       }
       if (cfg.key === "fromcsv" && meta && meta.jsonTable) {
         var jsonMeta = meta.jsonTable;
@@ -6718,7 +6891,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v), v.__xnField); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, csvTable: v.__xnCsvTable, jsonTable: v.__xnJsonTable, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, csvTable: v.__xnCsvTable, jsonTable: v.__xnJsonTable, jsonTree: v.__xnJsonTree, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
       }).catch(function (e) {
         if (requestId === latestSubmit) setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
