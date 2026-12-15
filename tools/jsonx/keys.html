@@ -17,21 +17,24 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="jsonx::keys">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">逐层列出 JSON 的所有键路径，点号连接，数组用数字下标；空对象会提示无键。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">列出</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
+<section class="panel tool-workspace" data-form="jsonx::keys" data-workspace="W-09+W-12" data-relation="R2">
+  <div class="ws-grid">
+    <div class="ws-preview">
+      <div id="resultCard" class="result-card is-empty" data-result-view="rv10" aria-live="polite"><p class="result-empty">粘贴 JSON 后点击「列出路径」，也可选择示例</p></div>
+    </div>
+    <div class="ws-controls">
+      <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">按解析后的对象键顺序逐层列出；数组用下标，特殊键自动用 [&quot;...&quot;] 消除歧义。重复键仅保留最后值，不做原文重复审计。修改后请重新生成。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+      <div id="toolFormFields" class="form-grid"></div>
+      <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+      <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+      <div class="actions form-actions">
+        <button id="formRun" class="primary" type="button">列出路径</button>
+        <button id="formReset" class="ghost" type="button">重置</button>
+        <button id="formCopy" class="ghost" type="button">复制结果</button>
+        <span id="formMsg" class="msg" aria-live="polite"></span>
+      </div>
+    </div>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴 JSON 后点击「列出」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/jsonx/fmt.html">格式化</a><a class="chip" href="../../tools/jsonx/min.html">压缩</a><a class="chip" href="../../tools/jsonx/lint.html">校验</a><a class="chip" href="../../tools/jsonx/esc.html">转义</a></div></section>
 <details class="advanced-input">
@@ -45,7 +48,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "keys"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 10, "label": "JSON", "default": "{\n  \"a\": {\"b\": 1},\n  \"c\": [1, 2]\n}", "placeholder": "粘贴 JSON（对象或数组）"}], "compose": "{value}", "example": "{\n  \"a\": {\"b\": 1},\n  \"c\": [1, 2]\n}", "submitLabel": "列出", "hint": "逐层列出 JSON 的所有键路径，点号连接，数组用数字下标；空对象会提示无键。", "empty": "粘贴 JSON 后点击「列出」", "result": {"primaryMatch": "^a"}, "presets": [{"label": "嵌套对象", "values": {"value": "{\n  \"a\": {\"b\": 1},\n  \"c\": [1, 2]\n}"}}, {"label": "数组", "values": {"value": "{\"a\":[1,2]}"}}, {"label": "空对象", "values": {"value": "{}"}}, {"label": "无效", "values": {"value": "{a:1}"}}], "key": "keys"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 12, "is-wide": true, "label": "JSON 原文", "default": "{\n  \"a\": {\"b\": 1},\n  \"c\": [1, 2]\n}", "placeholder": "粘贴对象或数组；重复键只列解析后保留的键"}, {"id": "style", "type": "segment", "label": "路径风格", "default": "dot", "options": [{"value": "dot", "label": "点号 + 特殊键括号"}, {"value": "bracket", "label": "全部括号"}]}], "compose": "{value}", "genOptions": {"style": "style"}, "example": "{\n  \"a\": {\"b\": 1},\n  \"c\": [1, 2]\n}", "submitLabel": "列出路径", "hint": "按解析后的对象键顺序逐层列出；数组用下标，特殊键自动用 [\"...\"] 消除歧义。重复键仅保留最后值，不做原文重复审计。修改后请重新生成。", "empty": "粘贴 JSON 后点击「列出路径」，也可选择示例", "result": {"view": "rv10", "allowPlainOutput": true}, "workspace": {"model": "W-09+W-12", "relation": "R2", "layout": "key-path-list", "result": "rv10", "live": false, "initialRun": true, "copyRaw": false, "presetToggle": true}, "presets": [{"label": "嵌套对象", "values": {"value": "{\n  \"a\": {\"b\": 1},\n  \"c\": [1, 2]\n}", "style": "dot"}}, {"label": "数组", "values": {"value": "{\"a\":[1,2]}", "style": "dot"}}, {"label": "空对象", "values": {"value": "{}", "style": "dot"}}, {"label": "特殊键", "values": {"value": "{\"a.b\":1,\"a\":1,\"\":\"empty\",\"中文\":2}", "style": "dot"}}, {"label": "重复键", "values": {"value": "{\"a\":1,\"a\":{\"b\":2},\"c\":3}", "style": "dot"}}, {"label": "无效 JSON", "values": {"value": "{\"a\":1,}", "style": "dot"}}], "key": "keys"};</script>
 <script src="../../assets/toolsets/jsonx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

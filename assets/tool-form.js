@@ -3132,6 +3132,26 @@
             '<span class="ws-grade ' + (fail ? "is-fail" : "is-pass") + '">' + esc(o.grade) + "</span></li>";
         }).join("") + "</ul></div>";
     }
+    function renderKeyPathList(raw) {
+      var text=String(raw),splitAt=text.indexOf("\n\n"),head=splitAt>=0?text.slice(0,splitAt):"";
+      var paths=head.match(/^路径 = (\d+) 条/m),containers=head.match(/^容器 = (\d+) 个/m),depth=head.match(/^最大深度 = (\d+)/m);
+      var total=paths?Number(paths[1]):0;
+      card.dataset.paths=String(total);card.dataset.containers=containers?containers[1]:"";card.dataset.depth=depth?depth[1]:"";
+      var summary='<div class="keypath-summary"><span>路径 <b>'+esc(paths?paths[1]:"0")+'</b> 条</span><span>容器 <b>'+esc(containers?containers[1]:"0")+'</b> 个</span><span>最大深度 <b>'+esc(depth?depth[1]:"0")+'</b></span></div>';
+      return summary+'<div class="keypath-list" role="list" data-rendered="0"></div>'+(total>500?'<button type="button" id="keypathMore" class="ghost keypath-more" hidden></button>':'');
+    }
+    function mountKeyPathRows(raw,start,count){
+      var list=card.querySelector(".keypath-list"),more=card.querySelector("#keypathMore");if(!list)return;
+      var lines=String(raw).split("\n").slice(4),end=Math.min(lines.length,start+count),frag=document.createDocumentFragment();
+      for(var i=start;i<end;i++){
+        var row=document.createElement("div");row.className="keypath-row";row.setAttribute("role","listitem");
+        var code=document.createElement("code");code.textContent=lines[i];
+        var button=document.createElement("button");button.type="button";button.className="keypath-copy";button.setAttribute("data-keypath-copy",String(i));button.setAttribute("aria-label","复制路径 "+lines[i]);button.textContent="复制";
+        row.appendChild(code);row.appendChild(button);frag.appendChild(row);
+      }
+      list.appendChild(frag);list.dataset.rendered=String(end);
+      if(more){if(end<lines.length){more.hidden=false;more.textContent="显示其余 "+(lines.length-end)+" 行";}else more.hidden=true;}
+    }
     function renderStrip(raw) {
       var text = String(raw);
       var lines = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
@@ -6219,7 +6239,7 @@
       } else if (view === "rv09" || view === "RV-09") {
         card.innerHTML = renderAlphaStage(raw);
       } else if (view === "rv10" || view === "RV-10") {
-        card.innerHTML = renderDecision(raw);
+        card.innerHTML = ws.layout === "key-path-list" ? renderKeyPathList(raw) : renderDecision(raw);
       } else if (view === "rv05" || view === "RV-05") {
         card.innerHTML = ws.layout === "inline-strip" ? renderStrip(raw)
           : ws.layout === "merge-live" ? renderHero(raw)
@@ -6516,6 +6536,7 @@
       }
       card.dataset.raw = raw;
       card.dataset.hasResult = "1";
+      if(ws.layout==="key-path-list")mountKeyPathRows(raw,0,500);
       renderSwatches(raw);
       renderMeter(raw);
       if (state) state.textContent = "已完成";
@@ -6793,6 +6814,21 @@
     });
     card.addEventListener("click", function (event) {
       var target = event.target;
+      var keyCopy=target&&target.closest?target.closest("[data-keypath-copy]"):null;
+      if(keyCopy&&card.contains(keyCopy)){
+        var idx=Number(keyCopy.getAttribute("data-keypath-copy"));
+        var rawLines=(card.dataset.raw||"").split("\n"),at=-1,seen=0;
+        for(var li=0;li<rawLines.length;li++){if(rawLines[li]===""&&li<4){at=li+1;break}}
+        var path=at>=0?rawLines[at+idx]:"";
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(path).then(function(){if(msg)msg.textContent="已复制该行"}).catch(function(){if(msg)msg.textContent="复制失败"})}else if(msg)msg.textContent="复制不可用";
+        return;
+      }
+      var moreButton=target&&target.closest?target.closest("#keypathMore"):null;
+      if(moreButton&&card.contains(moreButton)){
+        var list=card.querySelector(".keypath-list"),rendered=Number(list?.dataset.rendered||0);
+        mountKeyPathRows(card.dataset.raw||"",rendered,1000);
+        return;
+      }
       var levelButton = target && target.closest ? target.closest("[data-level-copy]") : null;
       if (levelButton && card.contains(levelButton)) {
         var levelText = card.querySelector(".ws-pathlevels")?.dataset.tsv || "";

@@ -24626,54 +24626,103 @@
    ]
   },
   "jsonx::keys": {
-   "toolset": "jsonx",
-   "composeMode": "raw",
-   "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 10,
-     "label": "JSON",
-     "default": "{\n  \"a\": {\"b\": 1},\n  \"c\": [1, 2]\n}",
-     "placeholder": "粘贴 JSON（对象或数组）"
-    }
-   ],
-   "compose": "{value}",
-   "example": "{\n  \"a\": {\"b\": 1},\n  \"c\": [1, 2]\n}",
-   "submitLabel": "列出",
-   "hint": "逐层列出 JSON 的所有键路径，点号连接，数组用数字下标；空对象会提示无键。",
-   "empty": "粘贴 JSON 后点击「列出」",
-   "result": {
-    "primaryMatch": "^a"
+      "toolset": "jsonx",
+      "composeMode": "raw",
+      "fields": [
+         {
+            "id": "value",
+            "type": "text",
+            "multiline": true,
+            "rows": 12,
+            "is-wide": true,
+            "label": "JSON 原文",
+            "default": "{\n  \"a\": {\"b\": 1},\n  \"c\": [1, 2]\n}",
+            "placeholder": "粘贴对象或数组；重复键只列解析后保留的键"
+         },
+         {
+            "id": "style",
+            "type": "segment",
+            "label": "路径风格",
+            "default": "dot",
+            "options": [
+               {
+                  "value": "dot",
+                  "label": "点号 + 特殊键括号"
+               },
+               {
+                  "value": "bracket",
+                  "label": "全部括号"
+               }
+            ]
+         }
+      ],
+      "compose": "{value}",
+      "genOptions": {
+         "style": "style"
+      },
+      "example": "{\n  \"a\": {\"b\": 1},\n  \"c\": [1, 2]\n}",
+      "submitLabel": "列出路径",
+      "hint": "按解析后的对象键顺序逐层列出；数组用下标，特殊键自动用 [\"...\"] 消除歧义。重复键仅保留最后值，不做原文重复审计。修改后请重新生成。",
+      "empty": "粘贴 JSON 后点击「列出路径」，也可选择示例",
+      "result": {
+         "view": "rv10",
+         "allowPlainOutput": true
+      },
+      "workspace": {
+         "model": "W-09+W-12",
+         "relation": "R2",
+         "layout": "key-path-list",
+         "result": "rv10",
+         "live": false,
+         "initialRun": true,
+         "copyRaw": false,
+         "presetToggle": true
+      },
+      "presets": [
+         {
+            "label": "嵌套对象",
+            "values": {
+               "value": "{\n  \"a\": {\"b\": 1},\n  \"c\": [1, 2]\n}",
+               "style": "dot"
+            }
+         },
+         {
+            "label": "数组",
+            "values": {
+               "value": "{\"a\":[1,2]}",
+               "style": "dot"
+            }
+         },
+         {
+            "label": "空对象",
+            "values": {
+               "value": "{}",
+               "style": "dot"
+            }
+         },
+         {
+            "label": "特殊键",
+            "values": {
+               "value": "{\"a.b\":1,\"a\":1,\"\":\"empty\",\"中文\":2}",
+               "style": "dot"
+            }
+         },
+         {
+            "label": "重复键",
+            "values": {
+               "value": "{\"a\":1,\"a\":{\"b\":2},\"c\":3}",
+               "style": "dot"
+            }
+         },
+         {
+            "label": "无效 JSON",
+            "values": {
+               "value": "{\"a\":1,}",
+               "style": "dot"
+            }
+         }
+      ]
    },
-   "presets": [
-    {
-     "label": "嵌套对象",
-     "values": {
-      "value": "{\n  \"a\": {\"b\": 1},\n  \"c\": [1, 2]\n}"
-     }
-    },
-    {
-     "label": "数组",
-     "values": {
-      "value": "{\"a\":[1,2]}"
-     }
-    },
-    {
-     "label": "空对象",
-     "values": {
-      "value": "{}"
-     }
-    },
-    {
-     "label": "无效",
-     "values": {
-      "value": "{a:1}"
-     }
-    }
-   ]
-  },
   "jsonx::path": {
    "toolset": "jsonx",
    "composeMode": "raw",

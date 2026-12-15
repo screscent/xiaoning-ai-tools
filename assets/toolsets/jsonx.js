@@ -345,7 +345,63 @@ function jsonEsc(s,options){
     return fail("转义失败：文本过大或资源不足，请缩短后重试");
   }
 }
-function jsonKeys(s){try{const o=JSON.parse(s);const out=[];(function w(v,p){if(v&&typeof v==='object'){for(const k of Object.keys(v)){const q=p?p+'.'+k:k;out.push(q);w(v[k],q)}}})(o,'');return out.length?out.join('\n'):'(无键)'}catch(e){return '解析失败：'+e.message}}
+function jsonKeys(s,options){
+  const fail=(message,field)=>{const e=new String(message);e.__xnError=1;e.__xnField=field||'value';return e};
+  const text=String(s??'');
+  const style=options&&options.style!=null?String(options.style):'dot';
+  if(style!=='dot'&&style!=='bracket')return fail('路径风格无效：请选择点号路径或括号路径','style');
+  if(text.length>2000000)return fail('JSON 过大：最多 2000000 个字符');
+  if(text.charCodeAt(0)===0xFEFF)return fail('JSON 不支持开头 BOM：请删除 BOM 后重试');
+  if(/^[\x20\x09\x0A\x0D]*$/.test(text))return fail('请输入 JSON，例如 {"a":{"b":1}}');
+  let depth=0,inString=false;
+  for(let i=0;i<text.length;i++){const c=text[i];if(inString){if(c==='\\')i++;else if(c==='"')inString=false;continue}if(c==='"'){inString=true;continue}if(c==='{'||c==='['){depth++;if(depth>10000)return fail('JSON 嵌套过深：最多支持 10000 层，请减少层级')}else if(c==='}'||c===']')depth--}
+  const examples={comma:'{"a":1}',escape:'{"x":"a\\\\nb"}',unclosed:'{"a":[1,2]}',trailing:'{"a":1}'};
+  const classify=(message)=>{
+    if(/Bad escaped character/i.test(message))return ['字符串转义无效',examples.escape];
+    if(/Unexpected end|Unterminated|end of JSON input|Expected ',' or ']' after array element/i.test(message))return ['意外结束/内容不完整',examples.unclosed];
+    if(/after JSON/i.test(message))return ['JSON 后存在多余内容',examples.trailing];
+    if(/double-quoted property name|Expected property|Unexpected token '}'/i.test(message))return ['多余逗号或缺少属性名',examples.comma];
+    if(/Expected property name or|Expected ','|Unexpected token/i.test(message))return ['标点或分隔符不正确',examples.comma];
+    return ['JSON 语法错误',examples.comma];
+  };
+  let root;
+  try{root=JSON.parse(text)}catch(e){
+    if(e instanceof RangeError)return fail('JSON 嵌套过深或资源不足：请减少层级后重试');
+    const msg=String(e&&e.message||''),m=msg.match(/at position (\d+) \(line (\d+) column (\d+)\)\s*$/);let where='位置未知';
+    if(m){const pos=Number(m[1]),lr=Number(m[2]),cr=Number(m[3]);if(Number.isSafeInteger(pos)&&pos>=0&&pos<=text.length){const before=text.slice(0,pos);let line=1,last=-1;for(let i=0;i<before.length;i++){const c=before[i];if(c==='\r'){line++;last=i;if(before[i+1]==='\n')i++}else if(c==='\n'){line++;last=i}}const col=pos-last;if(line===lr&&col===cr)where=`第 ${line} 行第 ${col} 列（偏移 ${pos+1}）`}}
+    const [reason,example]=classify(msg);return fail(`JSON 格式错误：${where}；${reason}；修复示例：${example}`);
+  }
+  const isContainer=v=>v!==null&&typeof v==='object'&&Object.keys(v).length>0;
+  const quoteKey=k=>JSON.stringify(k);
+  const childPath=(prefix,key,rootLevel)=>{
+    if(typeof key==='number')return style==='bracket'?`${prefix}[${key}]`:(rootLevel?String(key):`${prefix}.${key}`);
+    const ascii=/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(key);
+    if(style==='dot'&&ascii)return rootLevel?key:`${prefix}.${key}`;
+    return `${prefix}[${quoteKey(key)}]`;
+  };
+  const lines=[];let pathChars=0,nodeCount=0,containers=0,maxDepth=0;
+  if(isContainer(root)){containers=1;maxDepth=1}
+  const stack=isContainer(root)?[{node:root,prefix:'',depth:1,keys:Object.keys(root),index:0,rootLevel:true}]:[];
+  while(stack.length){
+    const frame=stack[stack.length-1];
+    if(frame.index>=frame.keys.length){stack.pop();continue}
+    const key=Array.isArray(frame.node)?Number(frame.keys[frame.index++]):frame.keys[frame.index++],child=frame.node[key];
+    nodeCount++;
+    if(nodeCount>100000)return fail('键路径过多：最多支持 100000 个成员或元素，请减少 JSON 规模后重试');
+    const p=childPath(frame.prefix,key,frame.rootLevel);
+    lines.push(p);pathChars+=p.length+1;
+    if(pathChars>2000000)return fail('键路径结果过大：最多支持 2000000 个字符，请减少成员或缩短键名');
+    if(isContainer(child)){
+      containers++;const d=frame.depth+1;if(d>maxDepth)maxDepth=d;
+      stack.push({node:child,prefix:p,depth:d,keys:Object.keys(child),index:0,rootLevel:false});
+    }
+  }
+  const body=lines.length?lines.join('\n'):'(无键)';
+  const header=`路径 = ${lines.length} 条\n容器 = ${containers} 个（含非空根）\n最大深度 = ${maxDepth}\n\n`;
+  const raw=header+body;
+  if(raw.length>2000000)return fail('键路径结果过大：最多支持 2000000 个字符，请减少成员或缩短键名');
+  return raw;
+}
 function jxPath(s){
   const i=String(s).indexOf('\n');
   if(i<0)return '首行写路径（如 $.a.b[0] 或 $.*.name），其后为 JSON';
