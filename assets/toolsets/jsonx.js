@@ -962,20 +962,100 @@ function jxJsonl(s){
   }
   return 'JSON Lines → JSON（'+arr.length+' 项）\n'+JSON.stringify(arr,null,2);
 }
-function jxToCsv(s){
-  let o;try{o=JSON.parse(s)}catch(e){return 'JSON 解析失败：'+e.message}
-  const arr=Array.isArray(o)?o:[o];
-  if(!arr.length)return '(空数组)';
-  if(arr.some(x=>!x||typeof x!=='object'||Array.isArray(x)))return '需要对象或对象数组';
-  const flat=arr.map(x=>{
-    const out={};
-    const walk=(v,p)=>{if(v&&typeof v==='object'){for(const k of Object.keys(v))walk(v[k],p?p+'.'+k:k)}else out[p]=v==null?'':String(v)};
-    walk(x,'');return out;
-  });
-  const header=[...new Set(flat.flatMap(x=>Object.keys(x)))];
-  const esc=v=>/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
-  return [header.join(',')].concat(flat.map(r=>header.map(h=>esc(r[h]===undefined?'':r[h])).join(','))).join('\n')
-    +'\n\n共 '+flat.length+' 行 / '+header.length+' 列';
+function jxToCsv(s,options){
+  const opts=options&&typeof options==="object"?options:{};
+  const arrayMode=opts.arrayMode==="index"?"index":"json";
+  const formulaMode=opts.formulaMode==="off"?"off":"quote";
+  const INPUT_LIMIT=2000000,DEPTH_LIMIT=10000,NODE_LIMIT=100000,OUTPUT_LIMIT=2000000;
+  const fail=(message)=>{const e=new String(message);e.__xnError=1;e.__xnField="value";return e};
+  const text=String(s==null?"":s);
+  if(text.length>INPUT_LIMIT)return fail("JSON 输入过大：最多支持 2000000 个字符，请减少数据后重试");
+  if(!text.replace(/^\uFEFF/,"").trim())return fail("JSON 输入为空：请粘贴对象或对象数组");
+  let root;
+  try{root=JSON.parse(text.charCodeAt(0)===0xFEFF?text.slice(1):text)}
+  catch(e){
+    let where="";
+    const match=String(e&&e.message||"").match(/position\s+(\d+)/i);
+    if(match){const at=Math.max(0,Math.min(text.length,Number(match[1])));let line=1,last=0;for(let i=0;i<at;i++){if(text[i]==="\n"){line++;last=i+1}else if(text[i]==="\r"&&text[i+1]!=="\n"){line++;last=i+1}}where="（约第 "+line+" 行，第 "+(at-last+1)+" 列）"}
+    return fail("JSON 格式错误：请检查逗号、引号和括号"+where);
+  }
+  const isObject=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
+  if(root===null||typeof root!=="object")return fail("需要对象或对象数组：根节点应为一个对象，或由对象组成的数组");
+  if(Array.isArray(root)&&root.length===0)return special("(空数组)",0,0,0);
+  if(isObject(root)&&Object.keys(root).length===0)return special("(空对象)",0,0,0);
+  const rows=Array.isArray(root)?root:[root];
+  if(rows.some(row=>!isObject(row)))return fail("需要对象或对象数组：数组中的每一项都必须是普通对象，不能是 null、数组、数字或字符串");
+  let nodes=0;
+  const scanStack=[{v:root,d:1}];
+  while(scanStack.length){
+    const f=scanStack.pop();nodes++;
+    if(nodes>NODE_LIMIT)return fail("JSON 节点过多：最多支持 100000 个节点，请减少数据后重试");
+    if(f.d>DEPTH_LIMIT)return fail("JSON 嵌套过深：最多支持 10000 层，请减少层级后重试");
+    const v=f.v;
+    if(typeof v==="number"&&!Number.isFinite(v))return fail("JSON 包含非有限数值：请移除 1e400 等超出 JS 有限范围的数字");
+    if(v&&typeof v==="object")for(const k of Object.keys(v))scanStack.push({v:v[k],d:f.d+1});
+  }
+  function special(message,dataRows,columns,guarded){
+    const out=new String(message);
+    out.__xnCsvTable={dataRows,columns,formulaGuarded:guarded,truncatedRows:0,truncatedColumns:0,header:[],rows:[],special:message};
+    return out;
+  }
+  const seen=new Set(),header=[],rowValues=[];
+  let formulaGuarded=0,headerPathChars=0;
+  function childPath(parent,key){return {parent,key,index:null}}
+  function childIndex(parent,index){return {parent,key:null,index}}
+  function materializePath(frame){
+    if(!frame)return "";
+    if(frame.materialized!=null)return frame.materialized;
+    const chain=[];let f=frame;
+    while(f&&f.materialized==null){chain.push(f);f=f.parent}
+    let parent=f?f.materialized:"";
+    for(let i=chain.length-1;i>=0;i--){const cur=chain[i];if(cur.index!==null)cur.materialized=parent+"["+cur.index+"]";else{const k=cur.key,simple=/^[^.[\]"\\\r\n]+$/.test(k);cur.materialized=simple?(parent?parent+".":"")+k:parent+"["+JSON.stringify(k)+"]"}parent=cur.materialized}
+    return frame.materialized;
+  }
+  function guardString(v){if(formulaMode==="quote"&&/^[=+\-@\t\r\0]/.test(v)){formulaGuarded++;return "'"+v}return v}
+  for(const row of rows){
+    const values=new Map(),pending=new Set();let pendingChars=0,pathBudgetExceeded=false;
+    const store=(p,v)=>{const path=materializePath(p);if(!seen.has(path)&&!pending.has(path)){pending.add(path);pendingChars+=path.length;if(headerPathChars+pendingChars>4000000){pathBudgetExceeded=true;return}}values.set(path,v)};
+    const stack=[{v:row,p:null,d:0,root:true}];
+    while(stack.length){
+      if(pathBudgetExceeded)break;
+      const f=stack.pop(),v=f.v,p=f.p;
+      if(!f.root&&v===null){store(p,"");continue}
+      if(!f.root&&Array.isArray(v)){
+        if(arrayMode==="json"||v.length===0){try{store(p,JSON.stringify(v))}catch(e){return fail("CSV 生成失败：数组嵌套过深或资源不足，请减少层级后重试")}continue}
+        for(let i=v.length-1;i>=0;i--)stack.push({v:v[i],p:childIndex(p,i),d:f.d+1});
+        continue;
+      }
+      if(v&&typeof v==="object"&&!Array.isArray(v)){
+        const keys=Object.keys(v);
+        if(!f.root&&!keys.length){store(p,"{}");continue}
+        for(let i=keys.length-1;i>=0;i--){const k=keys[i];stack.push({v:v[k],p:childPath(p,k),d:f.d+1})}
+        continue;
+      }
+      if(!f.root)store(p,typeof v==="string"?guardString(v):String(v));
+    }
+    if(pathBudgetExceeded)return fail("CSV 表头路径过长：唯一表头累计超过 4000000 个字符，请缩短键名或减少嵌套");
+    for(const k of pending){seen.add(k);header.push(k);headerPathChars+=k.length}
+    rowValues.push(values);
+    if(header.length>NODE_LIMIT)return fail("CSV 列过多：最多支持 100000 个节点");
+    if(rowValues.length*header.length>NODE_LIMIT*4)return fail("CSV 输出过大：行数 × 列数超过 400000 个单元格，请减少数据或字段");
+  }
+  if(!header.length)return special("(没有可导出的字段)",rows.length,0,0);
+  const rawHeader=header.slice();
+  if(formulaMode==="quote")for(let i=0;i<header.length;i++)if(/^[=+\-@\t\r\0]/.test(header[i])){header[i]="'"+header[i];formulaGuarded++}
+  function csvCell(v){const text=String(v==null?"":v);return /[",\n\r]/.test(text)?'"'+text.replace(/"/g,'""')+'"':text}
+  const lines=[],outputLength={value:0};
+  function appendLine(cells){const encoded=cells.map(csvCell);const line=encoded.length===1&&encoded[0]===""?'""':encoded.join(",");outputLength.value+=line.length+(lines.length?1:0);if(outputLength.value>OUTPUT_LIMIT)throw new Error("CSV_OUTPUT_LIMIT");lines.push(line)}
+  try{
+    appendLine(header);
+    for(const values of rowValues)appendLine(rawHeader.map(h=>values.has(h)?values.get(h):""));
+  }catch(e){if(String(e&&e.message)==="CSV_OUTPUT_LIMIT")return fail("CSV 结果过大：最多支持 2000000 个字符，请减少数据或缩短字段");return fail("CSV 生成失败：JSON 嵌套过深或资源不足，请减少层级后重试")}
+  const raw=lines.join("\n"),out=new String(raw);
+  const previewHeader=header.slice(0,20);
+  const previewRows=rowValues.slice(0,50).map(values=>rawHeader.slice(0,20).map(h=>values.has(h)?values.get(h):""));
+  out.__xnCsvTable={dataRows:rowValues.length,columns:header.length,formulaGuarded,truncatedRows:Math.max(0,rowValues.length-50),truncatedColumns:Math.max(0,header.length-20),header:previewHeader,rows:previewRows,special:""};
+  return out;
 }
 function csvToJx(s){
   const lines=String(s).split(/\r?\n/).filter(x=>x.trim()!=='');

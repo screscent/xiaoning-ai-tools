@@ -4814,6 +4814,28 @@
         }).join("") + '</ol>' +
         '<p class="csvpaths-note"><code>path</code> 保留输入原文（包括反斜杠），其余四列先把 <code>\\</code> 归一为 <code>/</code>；<code>ext</code> 不含点。CSV 字段含逗号或双引号时按标准方式加引号并把双引号 doubling；本页不添加 BOM，也不处理 Excel 公式风险。</p></div>';
     }
+    function renderCsvTable(raw, meta) {
+      if (!meta || !Array.isArray(meta.header) || !Array.isArray(meta.rows)) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var stats = '<dl class="ws-csvtable-stats">' +
+        '<div><dt>数据行</dt><dd>' + Number(meta.dataRows || 0) + '</dd></div>' +
+        '<div><dt>列</dt><dd>' + Number(meta.columns || 0) + '</dd></div>' +
+        '<div><dt>公式前缀已防护</dt><dd>' + Number(meta.formulaGuarded || 0) + '</dd></div></dl>';
+      var special = meta.special ? '<p class="ws-csvtable-special" data-csv-special></p>' : '';
+      var table = '';
+      if (!meta.special && meta.header.length) {
+        table = '<div class="ws-csvtable-scroll" tabindex="0" role="region" aria-label="CSV 表格预览，可横向和纵向滚动"><table class="ws-csvtable-grid"><caption>CSV 表格预览；空单元格在视觉上标记为“空”，复制内容仍为空值</caption><thead><tr>' +
+          meta.header.map(function (h, i) { return '<th scope="col" data-csv-head="' + i + '"></th>'; }).join("") + '</tr></thead><tbody>' +
+          meta.rows.map(function (row, ri) {
+            return '<tr>' + row.map(function (v, ci) { return v === '' ? '<td data-empty="1" aria-label="空"></td>' : '<td data-csv-cell="' + ri + ':' + ci + '"></td>'; }).join("") + '</tr>';
+          }).join("") + '</tbody></table></div>';
+      }
+      var truncated = (meta.truncatedRows > 0 || meta.truncatedColumns > 0)
+        ? '<p class="ws-csvtable-limit">预览仅显示前 50 行 × 20 列；另有 ' + Number(meta.truncatedRows || 0) + ' 行、' + Number(meta.truncatedColumns || 0) + ' 列未在预览中展开。完整 CSV 与复制内容不受影响。</p>' : '';
+      return '<div class="ws-csvtable" role="group" data-rows="' + Number(meta.dataRows || 0) + '" data-columns="' + Number(meta.columns || 0) + '" data-guarded="' + Number(meta.formulaGuarded || 0) + '" data-preview-rows="' + meta.rows.length + '" data-preview-columns="' + meta.header.length + '">' +
+        stats + special + table + truncated +
+        '<details class="ws-csvtable-raw"><summary>查看完整 CSV 文本（与复制内容一致）</summary><pre class="result-code"><code data-csv-raw="1"></code></pre></details>' +
+        '<p class="ws-csvtable-note">默认仅给以 <code>= + - @ Tab CR NUL</code> 开头的字符串和表头加 ASCII 单引号，数字负数不改；这不是所有表格软件的绝对安全保证。CSV 使用标准双引号转义，统计行不会写入复制内容。</p></div>';
+    }
     function renderSizeSumTotal(raw, warning, meta) {
       if (!meta || !meta.sizesum) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var m = meta.sizesum;
@@ -6567,6 +6589,7 @@
       } else if (view === "rv07" || view === "RV-07") {
         card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
           : ws.layout === "shadow-preview" ? renderShadow(raw)
+          : meta && meta.csvTable ? renderCsvTable(raw, meta.csvTable)
           : '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
       } else if (view === "rv02" || view === "RV-02") {
         var rows = raw.split(/\r?\n/).map(function (line) {
@@ -6584,6 +6607,13 @@
       } else {
         card.innerHTML = '<p class="result-primary">' + esc(head) + "</p>" +
           (rest ? '<p class="result-details">' + esc(rest).replace(/\n/g, "<br>") + "</p>" : "");
+      }
+      if (ws.layout === "stack-separated" && meta && meta.csvTable) {
+        var csvMeta = meta.csvTable;
+        card.querySelectorAll("[data-csv-head]").forEach(function (el) { el.textContent = csvMeta.header[Number(el.dataset.csvHead)]; });
+        card.querySelectorAll("[data-csv-cell]").forEach(function (el) { var xy = el.dataset.csvCell.split(":"); el.textContent = csvMeta.rows[Number(xy[0])][Number(xy[1])]; });
+        var csvRawNode = card.querySelector("[data-csv-raw]"); if (csvRawNode) csvRawNode.textContent = raw;
+        var csvSpecialNode = card.querySelector("[data-csv-special]"); if (csvSpecialNode) csvSpecialNode.textContent = csvMeta.special || raw;
       }
       card.dataset.raw = raw;
       card.dataset.hasResult = "1";
@@ -6660,7 +6690,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v), v.__xnField); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, csvTable: v.__xnCsvTable, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
       }).catch(function (e) {
         if (requestId === latestSubmit) setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

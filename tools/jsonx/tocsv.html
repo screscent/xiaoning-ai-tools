@@ -17,21 +17,23 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="jsonx::tocsv">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">对象数组转 CSV；嵌套字段用点号拼接，表头取各对象键的首次出现并集。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">转 CSV</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
-  </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴对象数组后点击「转 CSV」</p></div>
+<section class="tool-workspace ws-separated" data-form="jsonx::tocsv" data-workspace="W-02+W-12" data-relation="R1">
+  <section class="panel tool-form-panel">
+    <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">对象或对象数组转 CSV；嵌套对象用点号/JSON 括号路径；数组可保留 JSON 或按 [0] 展开；空对象为 {}，空值/缺失为空列。默认给公式前缀加 &#x27;，原始 CSV 不含统计行。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+    <div id="toolFormFields" class="form-grid"></div>
+    <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+    <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+    <div class="actions form-actions">
+      <button id="formRun" class="primary" type="button">转 CSV</button>
+      <button id="formReset" class="ghost" type="button">重置</button>
+      <button id="formCopy" class="ghost" type="button">复制结果</button>
+      <span id="formMsg" class="msg" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="panel result-panel" data-result-view="rv07">
+    <div class="panel-head"><h2>CSV 结果</h2><span class="panel-tag">UTF-8 文本</span></div>
+    <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">粘贴对象数组后点击「转 CSV」，也可选择示例</p></div>
+  </section>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/jsonx/fmt.html">格式化</a><a class="chip" href="../../tools/jsonx/min.html">压缩</a><a class="chip" href="../../tools/jsonx/lint.html">校验</a><a class="chip" href="../../tools/jsonx/esc.html">转义</a></div></section>
 <details class="advanced-input">
@@ -42,7 +44,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "tocsv"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 10, "label": "JSON", "default": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"月牙寂\",\"age\":40,\"city\":\"上海\"}]", "placeholder": "粘贴对象数组（或单个对象）"}], "compose": "{value}", "example": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"月牙寂\",\"age\":40,\"city\":\"上海\"}]", "submitLabel": "转 CSV", "hint": "对象数组转 CSV；嵌套字段用点号拼接，表头取各对象键的首次出现并集。", "empty": "粘贴对象数组后点击「转 CSV」", "result": {"primaryMatch": "^name,"}, "presets": [{"label": "对象数组", "values": {"value": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"月牙寂\",\"age\":40,\"city\":\"上海\"}]"}}, {"label": "嵌套", "values": {"value": "[{\"user\":{\"name\":\"小凝\"}}]"}}, {"label": "单对象", "values": {"value": "{\"a\":1,\"b\":2}"}}, {"label": "空数组", "values": {"value": "[]"}}], "key": "tocsv"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "arrayMode", "type": "segment", "label": "嵌套数组", "default": "json", "options": [{"value": "json", "label": "保留 JSON"}, {"value": "index", "label": "按索引展开"}]}, {"id": "formulaMode", "type": "segment", "label": "公式前缀防护", "default": "quote", "options": [{"value": "quote", "label": "加单引号（推荐）"}, {"value": "off", "label": "保留原文"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "is-wide": true, "label": "JSON", "default": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"月牙寂\",\"age\":40,\"city\":\"上海\"}]", "placeholder": "粘贴对象数组（或单个对象）；数组每项必须是普通对象"}], "compose": "{value}", "genOptions": {"mode": null, "arrayMode": "arrayMode", "formulaMode": "formulaMode"}, "example": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"月牙寂\",\"age\":40,\"city\":\"上海\"}]", "submitLabel": "转 CSV", "hint": "对象或对象数组转 CSV；嵌套对象用点号/JSON 括号路径；数组可保留 JSON 或按 [0] 展开；空对象为 {}，空值/缺失为空列。默认给公式前缀加 '，原始 CSV 不含统计行。", "empty": "粘贴对象数组后点击「转 CSV」，也可选择示例", "result": {"view": "rv07", "allowPlainOutput": true, "primaryMatch": "^name,|^\\(空|^\\(没有", "title": "CSV 结果", "tag": "UTF-8 文本"}, "workspace": {"model": "W-02+W-12", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}, "presets": [{"label": "对象数组", "values": {"arrayMode": "json", "formulaMode": "quote", "value": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"月牙寂\",\"age\":40,\"city\":\"上海\"}]"}}, {"label": "嵌套", "values": {"arrayMode": "json", "formulaMode": "quote", "value": "[{\"user\":{\"name\":\"小凝\",\"profile\":{\"level\":2}}},{\"user\":{\"name\":\"月牙寂\"}}]"}}, {"label": "单对象", "values": {"arrayMode": "json", "formulaMode": "quote", "value": "{\"a\":1,\"b\":2}"}}, {"label": "空数组", "values": {"arrayMode": "json", "formulaMode": "quote", "value": "[]"}}], "key": "tocsv"};</script>
 <script src="../../assets/toolsets/jsonx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
