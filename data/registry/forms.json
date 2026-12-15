@@ -24471,49 +24471,26 @@
   "csvx::cumsum": {
    "toolset": "csvx",
    "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 8,
-     "label": "列名,新列名 + CSV",
-     "default": "amount,累计\nname,amount\nTom,100\nAnn,50\nBob,30",
-     "placeholder": "首行写 列名,新列名，其后粘贴 CSV"
-    }
+    {"id": "column", "type": "text", "label": "目标列名", "default": "amount", "placeholder": "如 amount；trim 后匹配表头，大小写敏感"},
+    {"id": "newName", "type": "text", "label": "累计列名", "default": "累计", "placeholder": "留空则使用「累计」；不能含逗号或换行"},
+    {"id": "value", "type": "text", "multiline": true, "rows": 10, "is-wide": true, "label": "CSV（首行表头）", "default": "name,amount\nTom,100\nAnn,50\nBob,30", "placeholder": "支持引号内逗号、转义引号、嵌入换行和 CR-only；千分位请放在引号内"}
    ],
-   "compose": "{value}",
+   "compose": "{column},{newName}\n{value}",
+   "composeMode": "raw",
+   "genOptions": {"column": "column", "newName": "newName"},
    "example": "amount,累计\nname,amount\nTom,100\nAnn,50\nBob,30",
    "submitLabel": "累计求和",
-   "hint": "首行写 列名,新列名，其后粘贴 CSV；逐行累加数值并追加新列。",
-   "empty": "粘贴列名与 CSV 后点击「累计求和」",
-   "result": {
-    "primaryMatch": "^name,"
-   },
+   "hint": "空值/短行缺失按 0 累计，非数字整次失败；精确十进制避免 0.1+0.2 尾差，千分位需合法分组并在 CSV 中加引号；其他列原样保留，累计列插入原表头末尾。",
+   "empty": "确认目标列、新列名与 CSV 后点击「累计求和」",
+   "result": {"title": "累计结果", "tag": "CSV", "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^name,"},
+   "workspace": {"model": "W-12+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true},
    "presets": [
-    {
-     "label": "基本",
-     "values": {
-      "value": "amount,累计\nname,amount\nTom,100\nAnn,50\nBob,30"
-     }
-    },
-    {
-     "label": "负值",
-     "values": {
-      "value": "amount,acc\nname,amount\nTom,100\nAnn,-50\nBob,30"
-     }
-    },
-    {
-     "label": "缺列",
-     "values": {
-      "value": "zip,acc\nname,amount\nTom,100"
-     }
-    },
-    {
-     "label": "空串",
-     "values": {
-      "value": " "
-     }
-    }
+    {"label": "基本", "values": {"column": "amount", "newName": "累计", "value": "name,amount\nTom,100\nAnn,50\nBob,30"}},
+    {"label": "负值", "values": {"column": "amount", "newName": "acc", "value": "name,amount\nTom,100\nAnn,-50\nBob,30"}},
+    {"label": "精确小数", "values": {"column": "amount", "newName": "acc", "value": "name,amount\nTom,0.1\nAnn,0.2\nBob,0.3"}},
+    {"label": "完整 CSV", "values": {"column": "amount", "newName": "acc", "value": "name,amount,note\nTom,100,\"x,y\"\nAnn,50,\"say \"\"hi\"\"\"\nBob,30,\"first\nsecond\""}},
+    {"label": "缺列", "values": {"column": "zip", "newName": "acc", "value": "name,amount\nTom,100"}},
+    {"label": "空串", "values": {"column": "", "newName": "acc", "value": "name,amount\nTom,100"}}
    ]
   },
   "csvx::quantile": {

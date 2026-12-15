@@ -7262,14 +7262,112 @@ function csvxDomain(s,options){
   for(const [d,n] of sorted)lines.push(d+': '+n+'（'+(total?(n/total*100).toFixed(1):'0.0')+'%）');
   return lines.join('\n');
 }
-function csvxCumSum(s){
-  const {cfg,body}=csvzHead(s); const p=cfg.split(',').map(x=>x.trim()); const col=p[0],name=p[1]||'累计';
-  if(!col)return '首行写「列名,新列名」，其后为 CSV';
-  const t=csvzParse(body); if(!t)return 'CSV 为空';
-  const i=t.header.indexOf(col); if(i<0)return '列不存在：'+col;
-  let sum=0;
-  const rows=t.rows.map(r=>{sum+=(Number(String(r[i]??'').replace(/,/g,''))||0);return r.concat([String(sum)]);});
-  return csvzOut(t.header.concat([name]),rows);
+function csvxCumSum(s,options){
+  const rawMode=options===undefined;
+  const fail=(message,field)=>{const e=new String(message);e.__xnError=1;e.__xnField=field||'value';return e};
+  const text=String(s??'');
+  if(text.length>1000000)return fail('CSV 过大：最多 1000000 个字符','value');
+  const firstBreak=text.search(/\r\n|\n|\r/);
+  const configLine=firstBreak<0?text:text.slice(0,firstBreak);
+  const body=firstBreak<0?'':text.slice(firstBreak).replace(/^(?:\r\n|\n|\r)/,'');
+  const firstComma=configLine.indexOf(',');
+  const rawCol=(firstComma<0?configLine:configLine.slice(0,firstComma)).trim();
+  const rawName=(firstComma<0?'':configLine.slice(firstComma+1)).trim();
+  let col='',newName='';
+  if(rawMode){
+    col=rawCol;newName=rawName;
+    if(!col||firstBreak<0)return fail('首行写「列名,新列名」，其后为 CSV','value');
+    if(newName.includes(','))return fail('新列名不能包含逗号','value');
+    if(/[\r\n]/.test(newName))return fail('新列名不能包含换行','value');
+  }else{
+    if(!options||typeof options!=='object'||Array.isArray(options)||!Object.prototype.hasOwnProperty.call(options,'column')||typeof options.column!=='string')return fail('列名无效：请输入列名','column');
+    if(/[\r\n]/.test(options.column))return fail('列名不能包含换行','column');
+    if(options.column.includes(','))return fail('列名不能包含逗号','column');
+    col=options.column.trim();
+    if(!col)return fail('请填写列名（如 amount）','column');
+    if(!Object.prototype.hasOwnProperty.call(options,'newName')||typeof options.newName!=='string')return fail('新列名无效：请输入新列名','newName');
+    if(/[\r\n]/.test(options.newName))return fail('新列名不能包含换行','newName');
+    if(options.newName.includes(','))return fail('新列名不能包含逗号','newName');
+    newName=options.newName.trim();
+  }
+  const outputName=newName||'累计';
+  if(!body.trim())return fail('缺少 CSV 内容','value');
+  const parsed=csvxJoinParse(body,1);
+  if(parsed.error)return fail(parsed.error,'value');
+  const records=parsed.records.filter(r=>!r.blank).map(r=>r.fields.map(v=>String(v.value)));
+  if(!records.length)return fail('缺少 CSV 内容','value');
+  const head=records[0],H=head.length;
+  if(H>200)return fail('CSV 列数过多：最多 200 列','value');
+  if(records.length-1>20000)return fail('CSV 记录过多：最多 20000 条数据记录','value');
+  let cellCount=0;for(const r of records)cellCount+=r.length;
+  if(cellCount>200000)return fail('CSV 单元格过多：最多 200000 个','value');
+  const matchHead=head.map(h=>h.trim()),i=matchHead.indexOf(col);
+  if(i<0)return fail('列不存在：'+col+'（可用：'+matchHead.join(' / ')+'）',rawMode?'value':'column');
+  const NUM=/^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?([0-9]+))?$/;
+  const THOUSANDS=/^[+-]?[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]*)?(?:[eE][+-]?([0-9]+))?$/;
+  let abortMessage='';
+  const abort=(message)=>{abortMessage=message;throw new Error(message)};
+  const numberError=(range,ordinal,raw)=>{
+    const chars=Array.from(raw.trim()),summary=chars.slice(0,40).join('')+(chars.length>40?'…':'');
+    if(range)abort('数值超出支持范围：第 '+ordinal+' 条数据记录，列「'+col+'」，原值摘要「'+summary+'」；尾数/整数/小数位或指数超过上限');
+    abort('数值无效：第 '+ordinal+' 条数据记录，列「'+col+'」，原值摘要「'+summary+'」；仅支持 ASCII 数字，千分位需合法分组并在 CSV 中加引号');
+  };
+  const parseNumber=(raw,ordinal)=>{
+    let t=raw.trim();if(!t)return [0n,0];
+    if(t.includes(',')){
+      if(!THOUSANDS.test(t))numberError(false,ordinal,raw);
+      t=t.replace(/,/g,'');
+    }
+    const m=t.match(NUM);if(!m)numberError(false,ordinal,raw);
+    const expDigits=m[1]||'';if(expDigits.length>5)numberError(true,ordinal,raw);
+    const exp=Number(expDigits||0);if(!Number.isSafeInteger(exp)||Math.abs(exp)>10000)numberError(true,ordinal,raw);
+    const bodyNum=t.slice(t[0]==='-'||t[0]==='+'?1:0),mantissa=bodyNum.split(/[eE]/)[0];
+    const dot=mantissa.indexOf('.'),whole=dot<0?mantissa:mantissa.slice(0,dot),frac=dot<0?'':mantissa.slice(dot+1);
+    if(whole.length+frac.length>1000)numberError(true,ordinal,raw);
+    const digits=(whole+frac)||'0',significant=digits.replace(/^0+/,'');
+    if(!significant)return [0n,0];
+    let coeff=BigInt(digits);if(t[0]==='-')coeff=-coeff;
+    let scale=frac.length-exp;
+    if(scale<0){
+      const shift=-scale;
+      if(shift>1000||significant.length+shift>1000)numberError(true,ordinal,raw);
+      coeff*=10n**BigInt(shift);scale=0;
+    }
+    if(scale>1000||significant.length-scale>1000)numberError(true,ordinal,raw);
+    return [coeff,scale];
+  };
+  const formatTotal=(total,scale)=>{
+    if(total===0n)return '0';
+    const sign=total<0n?'-':'',digits=(total<0n?-total:total).toString();
+    if(!scale)return sign+digits;
+    const padded=digits.padStart(scale+1,'0'),whole=padded.slice(0,-scale),frac=padded.slice(-scale).replace(/0+$/,'');
+    return sign+whole+(frac?'.'+frac:'');
+  };
+  try{
+    let total=0n,scale=0;
+    const output=[head.concat([outputName])];
+    let outputUnits=output[0].reduce((n,v)=>n+csvxJoinQuote(v).length+1,0);
+    for(let ri=1;ri<records.length;ri++){
+      const row=records[ri],ordinal=ri,original=i<row.length?row[i]:'';
+      const [coeff,rowScale]=parseNumber(original,ordinal);
+      if(rowScale>scale){total*=10n**BigInt(rowScale-scale);scale=rowScale;}
+      total+=coeff*10n**BigInt(scale-rowScale);
+      if(total!==0n){
+        const totalDigits=(total<0n?-total:total).toString();
+        if(totalDigits.length-scale>1008)numberError(true,ordinal,'');
+      }
+      const next=row.slice();while(next.length<H)next.push('');
+      next.splice(H,0,formatTotal(total,scale));output.push(next);
+      outputUnits+=next.reduce((n,v)=>n+csvxJoinQuote(v).length+1,0);
+      if(outputUnits>8000000)return fail('CSV 输出过大：最多 8000000 个字符','value');
+    }
+    const textOut=output.map(r=>r.map(csvxJoinQuote).join(',')).join('\n');
+    if(textOut.length>8000000)return fail('CSV 输出过大：最多 8000000 个字符','value');
+    return textOut;
+  }catch(e){
+    if(abortMessage)return fail(abortMessage,'value');
+    throw e;
+  }
 }
 function csvxQuantile(s){
   const {cfg,body}=csvzHead(s); const col=cfg.trim();
