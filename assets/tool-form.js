@@ -3533,35 +3533,86 @@
         '<p class="ws-lev-note">' + esc(rawNote) + '；长度按 trim 后的 Unicode 码点计数，每段最多 400 码点。</p>' +
         '</div>';
     }
+    function splitJsonDiffBody(body) {
+      var quote = false;
+      for (var i = 0; i < body.length - 1; i++) {
+        var c = body[i];
+        if (quote) { if (c === "\\") i++; else if (c === '"') quote = false; continue; }
+        if (c === '"') { quote = true; continue; }
+        if (c === ":" && body[i + 1] === " ") return { path: body.slice(0, i), detail: body.slice(i + 2) };
+      }
+      return { path: body, detail: "" };
+    }
     function renderJsonDiff(raw) {
       var text = String(raw).trim();
-      if (text === "结构完全一致") {
-        return '<div class="ws-json"><p class="same" role="status"><strong>结构完全一致</strong><span>对象键、数组长度、类型和值均未发现差异。</span></p></div>';
+      var summary = !!(cfg.result && cfg.result.summaryLine);
+      if (text === "结构完全一致" || (summary && text === "两份 JSON 完全一致")) {
+        var sameStats = summary ? '<div class="ws-json-stats"><span class="total"><small>总变更</small><b data-total="0">0</b></span><span class="added"><small>新增 +</small><b data-added="0">0</b></span><span class="removed"><small>删除 −</small><b data-removed="0">0</b></span><span class="changed"><small>修改 ~</small><b data-changed="0">0</b></span></div>' : '';
+        return '<div class="ws-json">' + sameStats + '<p class="same" role="status"><strong>' + esc(text) + '</strong><span>对象键、数组长度、类型和值均未发现差异。</span></p></div>';
       }
-      var lines = text.split("\n").filter(function (line) { return /^[+\-~] /.test(line); });
-      if (!lines.length || lines.length !== text.split("\n").length) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var allLines = text.split("\n"), totalCount = null;
+      if (summary) {
+        var sm = allLines.length >= 3 && allLines[allLines.length - 2] === "" ? allLines[allLines.length - 1].match(/^共 (\d+) 处差异$/) : null;
+        if (!sm) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+        totalCount = Number(sm[1]);
+        allLines = allLines.slice(0, -2);
+      }
+      var lines = allLines.filter(function (line) { return /^[+\-~] /.test(line); });
+      if (!lines.length || lines.length !== allLines.length || (summary && totalCount !== lines.length)) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var counts = { added: 0, removed: 0, changed: 0 };
-      var events = lines.map(function (line, index) {
+      function eventHtml(line, index) {
         var sign = line.charAt(0);
         var kind = sign === "+" ? "added" : sign === "-" ? "removed" : "changed";
-        counts[kind]++;
-        var body = line.slice(2);
-        var pm = body.match(/^(\$[\s\S]*?)(?:：| = )([\s\S]*)$/);
-        var path = pm ? pm[1] : body, detail = pm ? pm[2] : "";
+        if (index !== undefined) counts[kind]++;
+        var body = line.slice(2), path = body, detail = "";
+        if (summary) {
+          var parsedBody = splitJsonDiffBody(body);
+          path = parsedBody.path; detail = parsedBody.detail;
+        } else {
+          var pm = body.match(/^(\$[\s\S]*?)(?:：| = )([\s\S]*)$/);
+          if (pm) { path = pm[1]; detail = pm[2]; }
+        }
         var typeLabel = kind === "added" ? "新增" : kind === "removed" ? "删除" : "修改";
-        var aria = "第 " + (index + 1) + " 项，" + typeLabel + "，路径 " + path + (detail ? "，详情 " + detail : "");
+        var aria = "第 " + ((index === undefined ? 0 : index) + 1) + " 项，" + typeLabel + "，路径 " + path + (detail ? "，详情 " + detail : "");
         return '<li class="event ' + kind + '" data-kind="' + kind + '" data-path="' + esc(path).replace(/"/g, "&quot;") + '" aria-label="' + esc(aria).replace(/"/g, "&quot;") + '">' +
           '<span class="sign" aria-hidden="true">' + sign + '</span><div class="event-body"><code class="path">' + esc(path) + '</code>' +
           (detail ? '<code class="detail">' + esc(detail) + '</code>' : '') + '</div></li>';
-      });
+      }
+      var shown = summary ? lines.slice(0, 500) : lines;
+      var events = shown.map(function (line, index) { return eventHtml(line, index); });
+      if (summary) lines.forEach(function (line, index) { if (index >= 500) { var sign = line.charAt(0), kind = sign === "+" ? "added" : sign === "-" ? "removed" : "changed"; counts[kind]++; } });
       var aria = "共 " + lines.length + " 项变更；新增 " + counts.added + "，删除 " + counts.removed + "，修改 " + counts.changed;
-      return '<div class="ws-json" role="group" aria-label="' + esc(aria) + '">' +
+      var pagingAttrs = summary ? ' data-jsondiff-total="' + lines.length + '" data-jsondiff-rendered="' + shown.length + '"' : '';
+      var note = summary ? '路径以 $ 为根：对象使用 .key 或 ["特殊键"]，数组使用 [i]；共同下标逐项比较，尾部新增/删除分别列出。完整结果可直接复制。' : '路径以 $ 为根：对象使用 .key，数组使用 [i]；数组长度变化与共同索引变化分别列出。对象键按排序后递归，不忽略数组顺序。';
+      return '<div class="ws-json" role="group" aria-label="' + esc(aria) + '"' + pagingAttrs + '>' +
         '<div class="ws-json-stats"><span class="total"><small>总变更</small><b data-total="' + lines.length + '">' + lines.length + '</b></span>' +
           '<span class="added"><small>新增 +</small><b data-added="' + counts.added + '">' + counts.added + '</b></span>' +
           '<span class="removed"><small>删除 −</small><b data-removed="' + counts.removed + '">' + counts.removed + '</b></span>' +
           '<span class="changed"><small>修改 ~</small><b data-changed="' + counts.changed + '">' + counts.changed + '</b></span></div>' +
         '<ol class="ws-json-events">' + events.join("") + '</ol>' +
-        '<p class="ws-json-note">路径以 $ 为根：对象使用 .key，数组使用 [i]；数组长度变化与共同索引变化分别列出。对象键按排序后递归，不忽略数组顺序。</p></div>';
+        (summary && lines.length > 500 ? '<button type="button" class="ghost ws-json-more" data-jsondiff-more>展开更多（已显示 500 / ' + lines.length + '）</button>' : '') +
+        '<p class="ws-json-note">' + esc(note) + '</p></div>';
+    }
+    function appendJsonDiffRows() {
+      var root = card.querySelector(".ws-json"), list = card.querySelector(".ws-json-events"), button = card.querySelector("[data-jsondiff-more]");
+      if (!root || !list) return;
+      var lines = String(card.dataset.raw || "").trim().split("\n");
+      if (lines.length >= 2 && lines[lines.length - 2] === "") lines = lines.slice(0, -2);
+      var start = Number(root.getAttribute("data-jsondiff-rendered") || 0), end = Math.min(lines.length, start + 1000);
+      for (var i = start; i < end; i++) {
+        var line = lines[i], sign = line.charAt(0), kind = sign === "+" ? "added" : sign === "-" ? "removed" : "changed";
+        var body = line.slice(2), parsedBody = splitJsonDiffBody(body), path = parsedBody.path, detail = parsedBody.detail;
+        var li = document.createElement("li"); li.className = "event " + kind; li.setAttribute("data-kind", kind); li.setAttribute("data-path", path);
+        li.setAttribute("aria-label", "第 " + (i + 1) + " 项，路径 " + path + (detail ? "，详情 " + detail : ""));
+        var span = document.createElement("span"); span.className = "sign"; span.setAttribute("aria-hidden", "true"); span.textContent = sign;
+        var div = document.createElement("div"); div.className = "event-body";
+        var pc = document.createElement("code"); pc.className = "path"; pc.textContent = path; div.appendChild(pc);
+        if (detail) { var dc = document.createElement("code"); dc.className = "detail"; dc.textContent = detail; div.appendChild(dc); }
+        li.appendChild(span); li.appendChild(div); list.appendChild(li);
+      }
+      root.setAttribute("data-jsondiff-rendered", String(end));
+      if (end >= lines.length) { if (button) button.remove(); }
+      else if (button) button.textContent = "展开更多（已显示 " + end + " / " + lines.length + "）";
     }
     function renderNumberRows(raw) {
       var text = String(raw);
@@ -6824,6 +6875,8 @@
         if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(path).then(function(){if(msg)msg.textContent="已复制该行"}).catch(function(){if(msg)msg.textContent="复制失败"})}else if(msg)msg.textContent="复制不可用";
         return;
       }
+      var jsonDiffMore=target&&target.closest?target.closest("[data-jsondiff-more]"):null;
+      if(jsonDiffMore&&card.contains(jsonDiffMore)){appendJsonDiffRows();return}
       var moreButton=target&&target.closest?target.closest("#keypathMore"):null;
       if(moreButton&&card.contains(moreButton)){
         var list=card.querySelector(".keypath-list"),rendered=Number(list?.dataset.rendered||0);

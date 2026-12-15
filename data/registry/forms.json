@@ -24818,51 +24818,87 @@
    "toolset": "jsonx",
    "composeMode": "raw",
    "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 12,
-     "label": "两份 JSON（--- 分隔）",
-     "default": "{\"a\":1,\"b\":2}\n---\n{\"a\":1,\"b\":3}",
-     "placeholder": "左 JSON、单独一行 ---、右 JSON"
-    }
+      {
+         "id": "a",
+         "type": "text",
+         "multiline": true,
+         "rows": 12,
+         "is-wide": true,
+         "label": "左侧 JSON",
+         "default": "{\"a\":1,\"b\":2}",
+         "placeholder": "粘贴原始/旧版 JSON"
+      },
+      {
+         "id": "b",
+         "type": "text",
+         "multiline": true,
+         "rows": 12,
+         "is-wide": true,
+         "label": "右侧 JSON",
+         "default": "{\"a\":1,\"b\":3}",
+         "placeholder": "粘贴新版 JSON"
+      }
    ],
-   "compose": "{value}",
-   "example": "{\"a\":1,\"b\":2}\n---\n{\"a\":1,\"b\":3}",
+   "compose": "{a}\n---\n{b}",
+   "genOptions": {
+      "mode": null
+   },
+   "example": "左侧 JSON + 单独一行 --- + 右侧 JSON（高级 raw）",
    "submitLabel": "比较",
-   "hint": "两份 JSON 之间用单独一行 --- 分隔；结果按路径列出 新增、删除、修改。",
-   "empty": "按「左 JSON / --- / 右 JSON」格式粘贴后点击「比较」",
+   "hint": "分别粘贴左右 JSON；数组按下标逐位比较，特殊键使用 [\"...\"]；重复键保留最后值。高级 raw 用单独一行 --- 分隔。",
+   "empty": "填写左右 JSON 后点击「比较」，也可选择示例",
    "result": {
-    "primaryMatch": "^~ "
+      "view": "rv05",
+      "primaryMatch": "^~ ",
+      "allowPlainOutput": true,
+      "summaryLine": true,
+      "errorMatch": "^(左侧 JSON|右侧 JSON|两份 JSON 之间)",
+      "errorFields": {
+         "左侧 JSON": "a",
+         "右侧 JSON": "b"
+      }
+   },
+   "workspace": {
+      "model": "W-11+W-09",
+      "relation": "R1",
+      "layout": "json-path-ledger",
+      "result": "rv05",
+      "live": false,
+      "initialRun": true,
+      "copyRaw": false,
+      "presetToggle": true
    },
    "presets": [
-    {
-     "label": "修改",
-     "values": {
-      "value": "{\"a\":1,\"b\":2}\n---\n{\"a\":1,\"b\":3}"
-     }
-    },
-    {
-     "label": "新增",
-     "values": {
-      "value": "{\"a\":1}\n---\n{\"a\":1,\"c\":4}"
-     }
-    },
-    {
-     "label": "相同",
-     "values": {
-      "value": "{\"a\":1}\n---\n{\"a\":1}"
-     }
-    },
-    {
-     "label": "缺分隔",
-     "values": {
-      "value": "{\"a\":1}"
-     }
-    }
+      {
+         "label": "修改",
+         "values": {
+            "a": "{\"a\":1,\"b\":2}",
+            "b": "{\"a\":1,\"b\":3}"
+         }
+      },
+      {
+         "label": "新增",
+         "values": {
+            "a": "{\"a\":1}",
+            "b": "{\"a\":1,\"c\":4}"
+         }
+      },
+      {
+         "label": "相同",
+         "values": {
+            "a": "{\"a\":1}",
+            "b": "{\"a\":1}"
+         }
+      },
+      {
+         "label": "右侧错误",
+         "values": {
+            "a": "{}",
+            "b": "{bad}"
+         }
+      }
    ]
-  },
+},
   "jsonx::merge": {
    "toolset": "jsonx",
    "composeMode": "raw",

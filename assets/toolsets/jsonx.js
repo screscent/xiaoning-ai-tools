@@ -530,34 +530,166 @@ function jxPath(s,options){
   if(outputLength>2000000)return fail("查询结果过大：最多支持 2000000 个字符，请缩小查询范围");
   try{return JSON.stringify(result,null,2)}catch(e){return fail("查询失败：JSON 或结果嵌套过深、资源不足，请缩小范围后重试")}
 }
-function jxDiff(s){
-  const parts=String(s).split(/\r?\n---\r?\n/);
-  if(parts.length<2)return '两份 JSON 之间用单独一行 --- 分隔';
-  let a,b;try{a=JSON.parse(parts[0])}catch(e){return '左侧 JSON 解析失败：'+e.message}
-  try{b=JSON.parse(parts.slice(1).join('\n---\n'))}catch(e){return '右侧 JSON 解析失败：'+e.message}
-  const out=[];
-  const tag=v=>Array.isArray(v)?'[数组×'+v.length+']':v===null?'null':typeof v;
-  const walk=(x,y,p)=>{
-    if(tag(x)!==tag(y)){out.push('~ '+p+': '+JSON.stringify(x)+' → '+JSON.stringify(y));return}
-    if(Array.isArray(x)){
-      const n=Math.max(x.length,y.length);
-      for(let i=0;i<n;i++)walk(x[i],y[i],p+'['+i+']');
-      return;
+function jxDiff(s,options){
+  const form=options&&options.mode==="form";
+  const fail=(message,side)=>{const e=new String(message);e.__xnError=1;e.__xnField=form&&side?side:null;return e};
+  const text=String(s==null?"":s);
+  function splitPair(){
+    let start=0;
+    for(let i=0;i<=text.length;i++){
+      if(i===text.length||text[i]==="\n"||text[i]==="\r"){
+        if(text.slice(start,i)==="---"){
+          const next=text[i]==="\r"&&text[i+1]==="\n"?i+2:(i<text.length?i+1:i);
+          return{left:text.slice(0,start),right:text.slice(next)};
+        }
+        if(text[i]==="\r"&&text[i+1]==="\n")i++;
+        start=i+1;
+      }
     }
-    if(x&&typeof x==='object'){
-      const ks=new Set([...Object.keys(x),...Object.keys(y)]);
-      ks.forEach(k=>{
-        const q=p?p+'.'+k:k;
-        if(!(k in y))out.push('- '+q+': '+JSON.stringify(x[k]));
-        else if(!(k in x))out.push('+ '+q+': '+JSON.stringify(y[k]));
-        else walk(x[k],y[k],q);
-      });
-      return;
+    return null;
+  }
+  const pair=splitPair();
+  if(!pair)return fail("两份 JSON 之间用单独一行 --- 分隔");
+  function parseSide(raw,side){
+    const label=side==="a"?"左侧":"右侧";
+    const invalid=(detail)=>fail(label+" JSON 格式错误："+detail+"；修复示例：{\"a\":1}",side);
+    if(!raw.trim())return invalid("请输入 JSON");
+    if(raw.length>2000000)return fail(label+" JSON 过大：最多支持 2000000 个字符",side);
+    if(raw.charCodeAt(0)===0xFEFF)return fail(label+" JSON 不支持开头 BOM：请删除 BOM 后重试",side);
+    let depth=0,inString=false;
+    for(let i=0;i<raw.length;i++){
+      const c=raw[i];
+      if(inString){if(c==="\\")i++;else if(c==='"')inString=false;continue}
+      if(c==='"'){inString=true;continue}
+      if(c==="{"||c==="["){depth++;if(depth>10000)return fail(label+" JSON 嵌套过深：最多支持 10000 层，请减少层级",side)}
+      else if(c==="}"||c==="]")depth--;
     }
-    if(x!==y)out.push('~ '+p+': '+JSON.stringify(x)+' → '+JSON.stringify(y));
-  };
-  walk(a,b,'$');
-  return out.length?out.join('\n')+'\n\n共 '+out.length+' 处差异':'两份 JSON 完全一致';
+    let value;
+    try{value=JSON.parse(raw)}catch(e){
+      if(e instanceof RangeError)return fail(label+" JSON 嵌套过深或资源不足：请减少层级后重试",side);
+      const msg=String(e&&e.message||""),m=msg.match(/at position (\d+)(?: \(line (\d+) column (\d+)\))?/);let where="位置未知";
+      if(m){const pos=Number(m[1]);if(Number.isSafeInteger(pos)&&pos>=0&&pos<=raw.length){let line=1,last=-1;for(let i=0;i<pos;i++){if(raw[i]==="\r"){line++;last=i;if(raw[i+1]==="\n")i++}else if(raw[i]==="\n"){line++;last=i}}const col=pos-last;if(!m[2]||(line===Number(m[2])&&col===Number(m[3])))where=`第 ${line} 行第 ${col} 列（偏移 ${pos+1}）`}}
+      let reason="语法不正确";
+      if(/Bad escaped character/i.test(msg))reason="字符串转义无效";
+      else if(/Unexpected end|Unterminated/i.test(msg))reason="内容不完整或未闭合";
+      else if(/after JSON/i.test(msg))reason="JSON 后存在多余内容";
+      else if(/double-quoted property|Expected property/i.test(msg))reason="多余逗号或缺少属性名";
+      return invalid(`${where}；${reason}`);
+    }
+    let nodes=0;const stack=[value];
+    while(stack.length){
+      const v=stack.pop();
+      if(typeof v==="number"&&!Number.isFinite(v))return fail(label+" JSON 包含非有限数值：请检查过大数值或 1e400 等写法",side);
+      if(!v||typeof v!=="object")continue;
+      const keys=Object.keys(v);
+      for(const k of keys){
+        nodes++;if(nodes>100000)return fail(label+" JSON 节点过多：最多支持 100000 个对象成员或数组元素",side);
+        stack.push(v[k]);
+      }
+    }
+    return{value};
+  }
+  const left=parseSide(pair.left,"a");if(left&&left.__xnError)return left;
+  const right=parseSide(pair.right,"b");if(right&&right.__xnError)return right;
+  const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+  const ident=/^[A-Za-z_$][A-Za-z0-9_$]*$/;
+  function childSegment(key,isIndex){return isIndex?`[${key}]`:(ident.test(key)?`.${key}`:`[${JSON.stringify(key)}]`)}
+  function typeOf(v){if(v===null)return"null";if(Array.isArray(v))return"array";return typeof v}
+  function sameKind(x,y){
+    if(typeof x==="number"&&typeof y==="number")return true;
+    return typeOf(x)===typeOf(y);
+  }
+  function compactLimited(value,maxChars){
+    const parts=[];let length=0;const add=s=>{length+=s.length;if(length>maxChars)return false;parts.push(s);return true};
+    const stack=[{value}];
+    while(stack.length){
+      const task=stack.pop();
+      if(task.raw!==undefined){if(!add(task.raw))return;continue}
+      const v=task.value;
+      if(v===null||typeof v!=="object"){if(!add(JSON.stringify(v)))return;continue}
+      const arr=Array.isArray(v),keys=Object.keys(v),n=arr?v.length:keys.length;
+      if(!n){if(!add(arr?"[]":"{}"))return;continue}
+      if(!add(arr?"[":"{"))return;
+      stack.push({raw:arr?"]":"}"});
+      for(let i=n-1;i>=0;i--){
+        const key=arr?i:keys[i];
+        stack.push({value:v[key]});
+        if(!arr)stack.push({raw:JSON.stringify(key)+":"});
+        if(i>0)stack.push({raw:","});
+      }
+    }
+    return parts.join("");
+  }
+  const lines=[];let eventCount=0,outputUsed=0,resourceError=null;const MAX_OUTPUT=2000000;
+  function pathBase(frame){
+    if(frame.base!==undefined)return frame.base;
+    const chain=[];let node=frame.pn;
+    while(node&&node.cached===undefined){chain.push(node);node=node.parent}
+    let base=node?node.cached:"$";
+    for(let i=chain.length-1;i>=0;i--){const n=chain[i];n.cached=base+n.segment;base=n.cached}
+    frame.base=base;return base;
+  }
+  function resourceFail(message){resourceError=fail(message);throw DIFF_RESOURCE}
+  function emit(kind,frame,segment,x,y){
+    eventCount++;if(eventCount>100000)resourceFail("差异过多：最多支持 100000 处变更，请缩小比较范围");
+    const path=pathBase(frame)+segment;
+    const stats=`\n\n共 ${eventCount} 处差异`;
+    const separator=eventCount>1?1:0;
+    const syntaxLength=path.length+(kind==="~"?7:4)+stats.length+separator;
+    const remain=Math.max(0,MAX_OUTPUT-outputUsed-syntaxLength);
+    const leftText=kind==="+"?null:compactLimited(x,remain);
+    const rightText=kind==="-"?null:compactLimited(y,remain);
+    if((kind!=="+"&&leftText===undefined)||(kind!=="-"&&rightText===undefined))resourceFail("差异结果过大：最多支持 2000000 个字符，请缩小比较范围");
+    const line=kind==="+"?`+ ${path}: ${rightText}`:kind==="-"?`- ${path}: ${leftText}`:`~ ${path}: ${leftText} → ${rightText}`;
+    if(outputUsed+separator+line.length+stats.length>MAX_OUTPUT)resourceFail("差异结果过大：最多支持 2000000 个字符，请缩小比较范围");
+    outputUsed+=separator+line.length;
+    lines.push(line);
+  }
+  const DIFF_RESOURCE={};
+  const root={root:true,pn:{parent:null,segment:"",cached:"$"},x:left.value,y:right.value,keys:null,index:0,isArray:false};
+  const stack=[root];
+  try{
+    while(stack.length){
+      const f=stack[stack.length-1];
+      if(f.root&&f.keys===null&&!(sameKind(f.x,f.y)&&f.x&&typeof f.x==="object")){
+        if(!sameKind(f.x,f.y)||f.x!==f.y)emit("~",f,"",f.x,f.y);
+        f.keys=[];
+      }
+      if(f.keys===null){
+        if(sameKind(f.x,f.y)&&(Array.isArray(f.x)||(f.x&&typeof f.x==="object"&&!Array.isArray(f.x)))){
+          f.isArray=Array.isArray(f.x);
+          f.keys=f.isArray?Array.from({length:Math.max(f.x.length,f.y.length)},(_,i)=>i):Array.from(new Set([...Object.keys(f.x),...Object.keys(f.y)])).sort();
+        }else f.keys=[];
+      }
+      if(f.index>=f.keys.length){stack.pop();continue}
+      const key=f.keys[f.index++];
+      const segment=childSegment(key,f.isArray);
+      if(f.isArray){
+        const lx=key<f.x.length?f.x[key]:undefined,ry=key<f.y.length?f.y[key]:undefined;
+        const lhas=key<f.x.length,rhas=key<f.y.length;
+        if(!lhas){emit("+",f,segment,null,ry);continue}
+        if(!rhas){emit("-",f,segment,lx,null);continue}
+        if(sameKind(lx,ry)&&(Array.isArray(lx)||(lx&&typeof lx==="object"&&!Array.isArray(lx)))){
+          stack.push({pn:{parent:f.pn,segment},x:lx,y:ry,keys:null,index:0,isArray:false});
+        }else if(typeof lx!=="number"||typeof ry!=="number"||lx!==ry){
+          if(!sameKind(lx,ry)||lx!==ry)emit("~",f,segment,lx,ry);
+        }
+        continue;
+      }
+      const lhas=has(f.x,key),rhas=has(f.y,key),lx=f.x[key],ry=f.y[key];
+      if(!lhas){emit("+",f,segment,null,ry);continue}
+      if(!rhas){emit("-",f,segment,lx,null);continue}
+      if(sameKind(lx,ry)&&(Array.isArray(lx)||(lx&&typeof lx==="object"&&!Array.isArray(lx)))){
+        stack.push({pn:{parent:f.pn,segment},x:lx,y:ry,keys:null,index:0,isArray:false});
+      }else if(!sameKind(lx,ry)||lx!==ry){
+        emit("~",f,segment,lx,ry);
+      }
+    }
+  }catch(e){if(e===DIFF_RESOURCE)return resourceError;throw e}
+  if(!lines.length)return "两份 JSON 完全一致";
+  const raw=lines.join("\n")+`\n\n共 ${lines.length} 处差异`;
+  if(raw.length>2000000)return fail("差异结果过大：最多支持 2000000 个字符，请缩小比较范围");
+  return raw;
 }
 function jxMerge(s){
   const parts=String(s).split(/\r?\n---\r?\n/);
