@@ -31,20 +31,20 @@
     </div>
   </section>
   <section class="panel result-panel" data-result-view="rv07">
-    <div class="panel-head"><h2>亮度结果</h2><span class="panel-tag">阈值 0.179</span></div>
+    <div class="panel-head"><h2>查询结果</h2><span class="panel-tag">本地 JSON</span></div>
     <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">输入查询路径和 JSON 后点击「查询」，也可选择示例</p></div>
   </section>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/jsonx/fmt.html">格式化</a><a class="chip" href="../../tools/jsonx/min.html">压缩</a><a class="chip" href="../../tools/jsonx/lint.html">校验</a><a class="chip" href="../../tools/jsonx/esc.html">转义</a></div></section>
 <details class="advanced-input">
   <summary>高级：直接输入原始参数</summary>
-  <p class="muted">格式：{&quot;users&quot;:[{&quot;name&quot;:&quot;小凝&quot;}]}。适合批量或脚本化输入。</p>
+  <p class="muted">格式：$.users[0].name（首行查询路径），第二行起为 JSON：{&quot;users&quot;:[{&quot;name&quot;:&quot;小凝&quot;}]}。适合批量或脚本化输入。</p>
   <textarea id="in" spellcheck="false"></textarea>
   <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "path"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "query", "type": "text", "label": "查询路径", "default": "$.users[0].name", "placeholder": "$.users[*].name 或 $[\"a.b\"]"}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "is-wide": true, "label": "JSON 原文", "default": "{\"users\":[{\"name\":\"小凝\"}]}", "placeholder": "粘贴 JSON；首行路径协议仅用于高级 raw"}], "compose": "{query}\n{value}", "genOptions": {"mode": null}, "example": "{\"users\":[{\"name\":\"小凝\"}]}", "submitLabel": "查询", "hint": "支持 .字段、[\"键\"]、[0]、.* / [*]；特殊键请用括号。不支持过滤、递归下降或脚本。修改 query 或 JSON 后请重新查询。", "empty": "输入查询路径和 JSON 后点击「查询」，也可选择示例", "result": {"view": "rv07", "allowPlainOutput": true}, "workspace": {"model": "W-09+W-11", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": false, "presetToggle": true}, "presets": [{"label": "取字段", "values": {"query": "$.users[0].name", "value": "{\"users\":[{\"name\":\"小凝\"}]}"}}, {"label": "数组下标", "values": {"query": "$.users[0].tags[1]", "value": "{\"users\":[{\"name\":\"小凝\",\"tags\":[\"admin\",\"dev\"]}]}"}}, {"label": "通配", "values": {"query": "$.users[*].name", "value": "{\"users\":[{\"name\":\"小凝\"},{\"name\":\"阿凝\"}]}"}}, {"label": "特殊键", "values": {"query": "$[\"a\"][\"a.b\"]", "value": "{\"a\":{\"a.b\":42,\"中文\":7}}"}}, {"label": "未命中", "values": {"query": "$.users[9].name", "value": "{\"users\":[{\"name\":\"小凝\"}]}"}}, {"label": "无效 JSON", "values": {"query": "$.users[0].name", "value": "{\"users\":[,]}"}}], "key": "path"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "query", "type": "text", "label": "查询路径", "default": "$.users[0].name", "placeholder": "$.users[*].name 或 $[\"a.b\"]"}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "is-wide": true, "label": "JSON 原文", "default": "{\"users\":[{\"name\":\"小凝\"}]}", "placeholder": "粘贴 JSON；首行路径协议仅用于高级 raw"}], "compose": "{query}\n{value}", "genOptions": {"mode": null}, "example": "$.users[0].name（首行查询路径），第二行起为 JSON：{\"users\":[{\"name\":\"小凝\"}]}", "submitLabel": "查询", "hint": "支持 .字段、[\"键\"]、[0]、.* / [*]；特殊键请用括号。不支持过滤、递归下降或脚本。修改 query 或 JSON 后请重新查询。", "empty": "输入查询路径和 JSON 后点击「查询」，也可选择示例", "result": {"view": "rv07", "title": "查询结果", "tag": "本地 JSON", "allowPlainOutput": true}, "workspace": {"model": "W-09+W-11", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": false, "presetToggle": true}, "presets": [{"label": "取字段", "values": {"query": "$.users[0].name", "value": "{\"users\":[{\"name\":\"小凝\"}]}"}}, {"label": "数组下标", "values": {"query": "$.users[0].tags[1]", "value": "{\"users\":[{\"name\":\"小凝\",\"tags\":[\"admin\",\"dev\"]}]}"}}, {"label": "通配", "values": {"query": "$.users[*].name", "value": "{\"users\":[{\"name\":\"小凝\"},{\"name\":\"阿凝\"}]}"}}, {"label": "特殊键", "values": {"query": "$[\"a\"][\"a.b\"]", "value": "{\"a\":{\"a.b\":42,\"中文\":7}}"}}, {"label": "未命中", "values": {"query": "$.users[9].name", "value": "{\"users\":[{\"name\":\"小凝\"}]}"}}, {"label": "无效 JSON", "values": {"query": "$.users[0].name", "value": "{\"users\":[,]}"}}], "key": "path"};</script>
 <script src="../../assets/toolsets/jsonx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

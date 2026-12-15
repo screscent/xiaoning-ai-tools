@@ -24749,12 +24749,14 @@
       "genOptions": {
          "mode": null
       },
-      "example": "{\"users\":[{\"name\":\"小凝\"}]}",
+      "example": "$.users[0].name（首行查询路径），第二行起为 JSON：{\"users\":[{\"name\":\"小凝\"}]}",
       "submitLabel": "查询",
       "hint": "支持 .字段、[\"键\"]、[0]、.* / [*]；特殊键请用括号。不支持过滤、递归下降或脚本。修改 query 或 JSON 后请重新查询。",
       "empty": "输入查询路径和 JSON 后点击「查询」，也可选择示例",
       "result": {
          "view": "rv07",
+         "title": "查询结果",
+         "tag": "本地 JSON",
          "allowPlainOutput": true
       },
       "workspace": {

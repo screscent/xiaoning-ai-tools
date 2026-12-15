@@ -418,7 +418,13 @@ function jxPath(s,options){
     if(!query)return fail("请输入查询路径，例如 $.a.b");
   }
   const pathError=(detail)=>fail("路径格式错误："+detail+"；支持 .字段、[\"键\"]、[0]、.* / [*]",form?"query":"value");
-  if(/\.\.|\?\(|@/.test(query))return fail("路径格式错误：不支持过滤、递归下降或脚本表达式；仅支持字段、下标与 * 通配",form?"query":"value");
+  let quote=null;
+  for(let j=0;j<query.length;j++){
+    const c=query[j];
+    if(quote){if(c==="\\")j++;else if(c===quote)quote=null;continue}
+    if(c==='"'||c==="'"){quote=c;continue}
+    if(query.startsWith("..",j)||query.startsWith("?(",j)||c==="@")return fail("路径格式错误：不支持过滤、递归下降或脚本表达式；仅支持字段、下标与 * 通配",form?"query":"value");
+  }
   const segs=[];let i=0;
   if(query[0]==="$")i=1;
   else if(query[0]===".")i=1;
@@ -434,7 +440,7 @@ function jxPath(s,options){
         const hex=query.slice(j+2,j+6);if(!/^[0-9a-fA-F]{4}$/.test(hex))return{error:"Unicode 转义无效"};
         out+=String.fromCharCode(parseInt(hex,16));j+=5;continue;
       }
-      const allowed=quote==="'"?["'",'"',"\\","/","b","f","n","r","t"]:['"',"\\","/","b","f","n","r","t"];
+      const allowed=quote==="'"?["'","\\","/","b","f","n","r","t"]:['"',"\\","/","b","f","n","r","t"];
       if(!allowed.includes(esc))return{error:"字符串转义无效"};
       out+=({b:"\b",f:"\f",n:"\n",r:"\r",t:"\t"}[esc]||esc);j++;
     }
@@ -499,16 +505,28 @@ function jxPath(s,options){
   }
   if(!cur.length)return "未命中："+query;
   const result=cur.length===1?cur[0]:cur;
-  // Budget the pretty result without recursively stringifying deep trees.
-  let outputLength=0;const estimate=(v,level)=>{
-    if(outputLength>2000000)return;
-    if(v===null||typeof v!=="object"){outputLength+=JSON.stringify(v).length;return}
-    const keys=Object.keys(v),indent="  ".repeat(Math.min(level,10001)),child="  ".repeat(Math.min(level+1,10001));
-    outputLength+=2+level*2; // brackets and approximate newline/indent allowance
-    for(let k=0;k<keys.length;k++){const value=v[keys[k]];outputLength+=child.length+(Array.isArray(v)?0:JSON.stringify(keys[k]).length+2)+1+(k<keys.length-1?1:0);estimate(value,level+1);if(outputLength>2000000)return}
-    outputLength+=indent.length;
-  };
-  try{estimate(result,0)}catch(e){return fail("查询失败：JSON 或结果嵌套过深、资源不足，请缩小范围后重试")}
+  // Count JSON.stringify(value,null,2) exactly without recursively walking deep trees.
+  let outputLength=0;const budgetExceeded={};
+  const addOutput=n=>{outputLength+=n;if(outputLength>2000000)throw budgetExceeded};
+  try{
+    const stack=[];
+    const start=(v,level)=>{
+      if(v===null||typeof v!=="object"){addOutput(JSON.stringify(v).length);return}
+      const keys=Object.keys(v),arr=Array.isArray(v);
+      if(!keys.length){addOutput(2);return}
+      addOutput(1);stack.push({v,level,keys,index:0,arr});
+    };
+    start(result,0);
+    while(stack.length){
+      const f=stack[stack.length-1];
+      if(f.index>=f.keys.length){addOutput(1+levelIndent(f.level)+1);stack.pop();continue}
+      const k=f.keys[f.index++];
+      addOutput((f.index===1?0:1)+1+levelIndent(f.level+1));
+      if(!f.arr)addOutput(JSON.stringify(k).length+2);
+      start(f.v[k],f.level+1);
+    }
+    function levelIndent(level){return level*2}
+  }catch(e){if(e===budgetExceeded)return fail("查询结果过大：最多支持 2000000 个字符，请缩小查询范围");return fail("查询失败：JSON 或结果嵌套过深、资源不足，请缩小范围后重试")}
   if(outputLength>2000000)return fail("查询结果过大：最多支持 2000000 个字符，请缩小查询范围");
   try{return JSON.stringify(result,null,2)}catch(e){return fail("查询失败：JSON 或结果嵌套过深、资源不足，请缩小范围后重试")}
 }
