@@ -24543,49 +24543,22 @@
    "toolset": "jsonx",
    "composeMode": "raw",
    "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 10,
-     "label": "JSON",
-     "default": "{\n  \"a\": 1,\n  \"b\": [1, 2]\n}",
-     "placeholder": "粘贴 JSON（对象或数组）"
-    }
+    {"id": "value", "type": "text", "multiline": true, "rows": 12, "is-wide": true, "label": "JSON 原文", "default": "{\n  \"a\": 1,\n  \"b\": [1, 2]\n}", "placeholder": "粘贴 JSON；只校验语法，不改写内容"}
    ],
    "compose": "{value}",
    "example": "{\n  \"a\": 1,\n  \"b\": [1, 2]\n}",
    "submitLabel": "校验",
-   "hint": "检查文本是否为合法 JSON，返回长度或错误原因；只做语法校验，不改动内容。",
-   "empty": "粘贴 JSON 后点击「校验」",
-   "result": {
-    "primaryMatch": "^有效 JSON"
-   },
+   "hint": "仅做语法校验，不审查重复键或数值安全（数值安全请用 JSON 数值检查）；长度按原文 UTF-16 码元，顶层成员/元素不递归统计。",
+   "empty": "粘贴 JSON 后点击「校验」，也可先选有效对象或数组",
+   "result": {"title": "校验摘要", "tag": "JSON", "view": "rv02", "allowPlainOutput": true, "primaryMatch": "^校验结果"},
+   "workspace": {"model": "W-02+W-01", "relation": "R1", "layout": "stack-separated", "result": "rv02", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true},
    "presets": [
-    {
-     "label": "有效对象",
-     "values": {
-      "value": "{\"a\":1}"
-     }
-    },
-    {
-     "label": "有效数组",
-     "values": {
-      "value": "[1,2]"
-     }
-    },
-    {
-     "label": "无效",
-     "values": {
-      "value": "{\"a\":1,}"
-     }
-    },
-    {
-     "label": "空串",
-     "values": {
-      "value": ""
-     }
-    }
+    {"label": "有效对象", "values": {"value": "{\"a\":1}"}},
+    {"label": "有效数组", "values": {"value": "[1,2]"}},
+    {"label": "大数字与重复键", "values": {"value": "{\"id\":9007199254740993,\"a\":1,\"a\":2}"}},
+    {"label": "Unicode", "values": {"value": "{\"cn\":\"中文\",\"emoji\":\"😀\"}"}},
+    {"label": "无效尾逗号", "values": {"value": "{\"a\":1,}"}},
+    {"label": "空串", "values": {"value": ""}}
    ]
   },
   "jsonx::esc": {
