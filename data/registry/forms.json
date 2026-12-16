@@ -25735,10 +25735,26 @@
    "compose": "{value}",
    "example": "{\"a\":1,\"b\":\"x\",\"c\":[true,null]}",
    "submitLabel": "统计类型",
-   "hint": "递归统计六类节点的数量与百分比；标量也算一个节点。",
+   "copyLabel": "复制结果",
+   "hint": "递归统计六类节点的数量与百分比；标量也算一个节点。根节点计 1 层，占比独立四舍五入。",
    "empty": "粘贴 JSON 后点击「统计类型」",
+   "shape": "type-distribution",
    "result": {
-    "primaryMatch": "^节点总数 "
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^节点总数 ",
+    "title": "七行类型统计",
+    "tag": "六类节点 · 精确占比"
+   },
+   "workspace": {
+    "model": "W-11+W-12",
+    "relation": "R2",
+    "layout": "type-distribution",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": false,
+    "live": false
    },
    "presets": [
     {

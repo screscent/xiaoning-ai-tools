@@ -4,9 +4,12 @@
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/tools/jsonx/types.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/tool-page.css">
+<link rel="stylesheet" href="../../assets/oss.css">
+<script>window.OSS_PORTAL_CONFIG={"release_state": "preview", "public_nav": false, "public_search": false, "indexing": false, "sitemap": false, "llms": false, "schema": "oss-portal-release@1", "indexnow": false, "preview_query": "oss_preview=1", "updated_at": "2026-12-16", "owner": "小凝（月绡凝）", "reason": "R002 仅做 GitHub 统一门户与搜索 preview 接入；Phase 5 才评估公开导航、索引与 sitemap/llms。"};</script>
+<script src="../../assets/oss-portal-entry.js" defer></script>
 </head><body data-xn-ux data-xn-portal>
 <header class="top"><div class="wrap"><a class="brand" href="../../index.html">小凝 AI 工具集</a>
-<nav><a href="../../index.html">门户</a><a href="../../search.html">搜索</a></nav></div></header>
+<nav><a href="../../index.html#tool-sets">工具</a><a href="../../oss/index.html" data-oss-preview-only="nav" data-oss-preview-link hidden>开源库</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/json/index.html">JSON 与数据</a> / <a href="../../tools/jsonx/index.html">JSON 处理</a> / 节点类型分布</div>
 
@@ -17,21 +20,24 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="jsonx::types">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">递归统计六类节点的数量与百分比；标量也算一个节点。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">统计类型</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
+<section class="panel tool-workspace" data-form="jsonx::types" data-shape="type-distribution" data-workspace="W-11+W-12" data-relation="R2">
+  <div class="ws-grid">
+    <div class="ws-preview">
+      <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">粘贴 JSON 后点击「统计类型」</p></div>
+    </div>
+    <div class="ws-controls">
+      <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">递归统计六类节点的数量与百分比；标量也算一个节点。根节点计 1 层，占比独立四舍五入。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+      <div id="toolFormFields" class="form-grid"></div>
+      <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+      <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+      <div class="actions form-actions">
+        <button id="formRun" class="primary" type="button">统计类型</button>
+        <button id="formReset" class="ghost" type="button">重置</button>
+        <button id="formCopy" class="ghost" type="button">复制结果</button>
+        <span id="formMsg" class="msg" aria-live="polite"></span>
+      </div>
+    </div>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴 JSON 后点击「统计类型」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/jsonx/fmt.html">格式化</a><a class="chip" href="../../tools/jsonx/min.html">压缩</a><a class="chip" href="../../tools/jsonx/lint.html">校验</a><a class="chip" href="../../tools/jsonx/esc.html">转义</a></div></section>
 <details class="advanced-input">
@@ -42,7 +48,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "types"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 10, "label": "JSON", "default": "{\"a\":1,\"b\":\"x\",\"c\":[true,null]}", "placeholder": "粘贴 JSON（对象/数组/标量均可）"}], "compose": "{value}", "example": "{\"a\":1,\"b\":\"x\",\"c\":[true,null]}", "submitLabel": "统计类型", "hint": "递归统计六类节点的数量与百分比；标量也算一个节点。", "empty": "粘贴 JSON 后点击「统计类型」", "result": {"primaryMatch": "^节点总数 "}, "presets": [{"label": "混合", "values": {"value": "{\"a\":1,\"b\":\"x\",\"c\":[true,null]}"}}, {"label": "对象", "values": {"value": "{\"a\":1,\"b\":2}"}}, {"label": "标量", "values": {"value": "\"x\""}}, {"label": "无效", "values": {"value": "{bad}"}}], "key": "types"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 10, "label": "JSON", "default": "{\"a\":1,\"b\":\"x\",\"c\":[true,null]}", "placeholder": "粘贴 JSON（对象/数组/标量均可）"}], "compose": "{value}", "example": "{\"a\":1,\"b\":\"x\",\"c\":[true,null]}", "submitLabel": "统计类型", "copyLabel": "复制结果", "hint": "递归统计六类节点的数量与百分比；标量也算一个节点。根节点计 1 层，占比独立四舍五入。", "empty": "粘贴 JSON 后点击「统计类型」", "shape": "type-distribution", "result": {"view": "rv07", "allowPlainOutput": true, "primaryMatch": "^节点总数 ", "title": "七行类型统计", "tag": "六类节点 · 精确占比"}, "workspace": {"model": "W-11+W-12", "relation": "R2", "layout": "type-distribution", "result": "rv07", "initialRun": true, "presetToggle": true, "copyRaw": false, "live": false}, "presets": [{"label": "混合", "values": {"value": "{\"a\":1,\"b\":\"x\",\"c\":[true,null]}"}}, {"label": "对象", "values": {"value": "{\"a\":1,\"b\":2}"}}, {"label": "标量", "values": {"value": "\"x\""}}, {"label": "无效", "values": {"value": "{bad}"}}], "key": "types"};</script>
 <script src="../../assets/toolsets/jsonx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

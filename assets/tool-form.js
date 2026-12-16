@@ -5313,6 +5313,30 @@
       render();
     }
 
+    function renderJsonTypeStatsShell(raw, meta) {
+      if (!meta || !Array.isArray(meta.rows) || !meta.stats) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var st = meta.stats;
+      return '<div class="ws-xntypes" data-total="' + Number(st.totalNodes || 0) + '" data-depth="' + Number(st.maxDepth || 0) + '" data-root="' + esc(st.rootType || "") + '">' +
+        '<div class="ws-xntypes-head"><div><h3>节点类型分布</h3><p>每个 JSON 值计一个节点；对象键名不计。分项独立四舍五入，合计可能为 99.9% 或 100.1%。</p></div><span class="ws-xntypes-tag">六类节点 · 精确占比</span></div>' +
+        '<dl class="ws-xntypes-stats"><div><dt>节点总数</dt><b data-types-summary="total">' + Number(st.totalNodes || 0) + '</b></div><div><dt>最大深度</dt><b data-types-summary="depth">' + Number(st.maxDepth || 0) + '</b></div><div><dt>容器 / 标量</dt><b data-types-summary="containers">' + Number(st.containerNodes || 0) + ' / ' + Number(st.scalarNodes || 0) + '</b></div><div><dt>根类型</dt><b data-types-summary="root">' + esc(st.rootType || "") + '</b></div></dl>' +
+        '<div class="ws-xntypes-tablewrap"><table class="ws-xntypes-table"><caption>六类节点数量与占比</caption><thead><tr><th scope="col">类型</th><th scope="col">数量</th><th scope="col">占比</th><th scope="col">比例条（辅助）</th></tr></thead><tbody>' +
+        meta.rows.map(function (r) { return '<tr data-type-id="' + esc(r.typeId) + '" data-type="' + esc(r.type) + '" data-count="' + Number(r.count) + '" data-tenths="' + Number(r.percentTenths) + '"><th scope="row">' + esc(r.type) + '</th><td data-types-count>' + Number(r.count) + '</td><td data-types-percent>' + esc(r.percent) + '</td><td><span class="ws-xntypes-track" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, Number(r.percentTenths || 0) / 10)) + '%"></i></span></td></tr>'; }).join('') +
+        '</tbody></table></div>' +
+        '<button type="button" class="ghost ws-xntypes-export" data-typestats-export>复制六类 TSV</button>' +
+        '<details class="ws-xntypes-raw"><summary>查看原始七行统计（与复制结果一致）</summary><pre class="result-code"><code data-typestats-raw="1"></code></pre></details></div>';
+    }
+    function mountJsonTypeStats(raw, meta) {
+      var box = card.querySelector(".ws-xntypes"); if (!box) return;
+      var exportButton = box.querySelector("[data-typestats-export]");
+      function copyText(text, ok) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { if (msg) msg.textContent = ok; }).catch(function () { if (msg) msg.textContent = "复制失败"; }); else if (msg) msg.textContent = "复制不可用"; }
+      exportButton.addEventListener("click", function (event) {
+        event.preventDefault(); event.stopPropagation();
+        var lines = ["type\tcount\tpercentTenths\tpercent"];
+        meta.rows.forEach(function (r) { lines.push([r.type, r.count, r.percentTenths, r.percent].join("\t")); });
+        copyText(lines.join("\n"), "已导出六类 TSV");
+      });
+    }
+
     function renderCsvTable(raw, meta) {
       if (!meta || !Array.isArray(meta.header) || !Array.isArray(meta.rows)) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var stats = '<dl class="ws-csvtable-stats">' +
@@ -6749,7 +6773,7 @@
       card.className = "result-card is-error";
       card.dataset.raw = String(text == null ? "" : text);
       delete card.dataset.hasResult;
-      card.innerHTML = '<p class="result-error" id="formError">' + esc(text) + "</p>";
+      card.innerHTML = '<p class="result-error" id="formError">' + esc(text) + "</p>" + (cfg.key === "types" ? '<button type="button" class="ghost ws-xntypes-export" data-typestats-export disabled aria-disabled="true">复制六类 TSV</button>' : "");
       setFieldError(field);
       if (state) state.textContent = "需要调整";
       var out = $("out"); if (out) out.textContent = String(text || "");
@@ -7097,6 +7121,7 @@
           : cfg.key === "sort" && meta && meta.sort ? renderJsonSortShell(raw, meta.sort)
           : cfg.key === "clean" && meta && meta.clean ? renderJsonCleanShell(raw, meta.clean)
           : cfg.key === "keystats" && meta && meta.keyStats ? renderJsonKeyStatsShell(raw, meta.keyStats)
+          : cfg.key === "types" && meta && meta.typeStats ? renderJsonTypeStatsShell(raw, meta.typeStats)
           : '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
       } else if (view === "rv02" || view === "RV-02") {
         var rows = raw.split(/\r?\n/).map(function (line) {
@@ -7139,6 +7164,11 @@
         var keyStatsRawNode = card.querySelector("[data-keystats-raw]");
         if (keyStatsRawNode) keyStatsRawNode.textContent = raw;
         mountJsonKeyStats(raw, meta.keyStats);
+      }
+      if (cfg.key === "types" && meta && meta.typeStats) {
+        var typeStatsRawNode = card.querySelector("[data-typestats-raw]");
+        if (typeStatsRawNode) typeStatsRawNode.textContent = raw;
+        mountJsonTypeStats(raw, meta.typeStats);
       }
       if (cfg.key === "unflat" && meta && meta.jsonUnflat) {
         var unflatRawNode = card.querySelector("[data-unflat-raw]");
@@ -7247,7 +7277,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v), v.__xnField); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, clean: v.__xnClean, keyStats: v.__xnKeyStats, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, csvTable: v.__xnCsvTable, jsonTable: v.__xnJsonTable, jsonTree: v.__xnJsonTree, jsonFlat: v.__xnFlat, jsonUnflat: v.__xnUnflat, jsonSchema: v.__xnSchema, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, clean: v.__xnClean, keyStats: v.__xnKeyStats, typeStats: v.__xnTypeStats, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, csvTable: v.__xnCsvTable, jsonTable: v.__xnJsonTable, jsonTree: v.__xnJsonTree, jsonFlat: v.__xnFlat, jsonUnflat: v.__xnUnflat, jsonSchema: v.__xnSchema, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
       }).catch(function (e) {
         if (requestId === latestSubmit) setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

@@ -1000,19 +1000,42 @@ function jxKeysStats(s){
 }
 
 function jxTypeStats(s){
-  let o;try{o=JSON.parse(String(s))}catch(e){return 'JSON 解析失败：'+e.message}
-  const c={object:0,array:0,string:0,number:0,boolean:0,null:0};
-  const walk=v=>{
-    if(v===null){c.null++;return}
-    if(Array.isArray(v)){c.array++;v.forEach(walk);return}
-    if(typeof v==='object'){c.object++;Object.values(v).forEach(walk);return}
-    c[typeof v]++;
-  };
-  walk(o);
-  const total=Object.values(c).reduce((a,b)=>a+b,0);
-  return '节点总数 '+total+'\n'+
-    Object.entries(c).map(([k,v])=>k+': '+v+'（'+(total?(v/total*100).toFixed(1):'0.0')+'%）').join('\n');
+  const INPUT_LIMIT=2000000,NODE_LIMIT=40000,DEPTH_LIMIT=256,ARRAY_LIMIT=20000;
+  const EXAMPLE='{"a":1,"b":"x","c":[true,null]}',TYPES=['object','array','string','number','boolean','null'];
+  const fail=message=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};
+  if(typeof s!=='string')s=String(s==null?'':s);
+  if(!s||/^[\t\r\n ]*$/.test(s))return fail('JSON 输入为空：请粘贴 JSON，例如 '+EXAMPLE);
+  if(s.length>INPUT_LIMIT)return fail('JSON 输入过大：最多支持 2000000 个 UTF-16 码元');
+  const n=s.length,nodes=[],numberRe=/-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;let i=0,arrayElements=0;
+  const syntax=()=>{const e=new Error('解析失败：JSON 语法不正确，请检查双引号、逗号和括号；例如 '+EXAMPLE);e.__typeCode='syntax';throw e};
+  const resource=(code,message)=>{const e=new Error(message);e.__typeCode=code;throw e};
+  const ws=()=>{while(i<n&&(s[i]===' '||s[i]==='\t'||s[i]==='\r'||s[i]==='\n'))i++};
+  const norm=v=>{let out='';for(let j=0;j<v.length;j++){const u=v.charCodeAt(j);if(u>=0xD800&&u<=0xDBFF&&j+1<v.length){const l=v.charCodeAt(j+1);if(l>=0xDC00&&l<=0xDFFF){out+=v[j]+v[j+1];j++;continue}}out+=v[j]}return out};
+  function lexicalDepth(){let depth=0,inStr=false,esc=false;for(let j=0;j<n;j++){const c=s[j];if(inStr){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inStr=false;continue}if(c==='"')inStr=true;else if(c==='{'||c==='['){if(++depth>DEPTH_LIMIT)resource('depth','JSON 嵌套过深：最多支持 256 层，根节点计 1 层')}else if(c==='}'||c===']')depth--}}
+  function parseString(){i++;let out='';const simple={'"':'"','\\':'\\','/':'/','b':'\b','f':'\f','n':'\n','r':'\r','t':'\t'};while(i<n){const ch=s[i],code=s.charCodeAt(i);if(ch==='"'){i++;return norm(out)}if(code<0x20)syntax();if(ch!=='\\'){out+=ch;i++;continue}i++;if(i>=n)syntax();const esc=s[i];i++;if(Object.prototype.hasOwnProperty.call(simple,esc)){out+=simple[esc];continue}if(esc!=='u')syntax();if(i+4>n||!/^[0-9a-fA-F]{4}$/.test(s.slice(i,i+4)))syntax();out+=String.fromCharCode(parseInt(s.slice(i,i+4),16));i+=4}syntax()}
+  function parseValue(depth,key){
+    if(nodes.length>=NODE_LIMIT)resource('nodes','JSON 节点过多：最多支持 40000 个');if(depth>DEPTH_LIMIT)resource('depth','JSON 嵌套过深：最多支持 256 层，根节点计 1 层');
+    const node={kind:null,key:key==null?null:key,children:[],numberRaw:null};nodes.push(node);ws();if(i>=n)syntax();const ch=s[i];
+    if(ch==='{'){node.kind='object';i++;ws();if(s[i]==='}'){i++;return node}const seen=new Map();while(true){ws();if(i>=n||s[i]!=='"')syntax();const k=parseString();if(seen.has(k))resource('duplicate','JSON 成员重复：同一对象不能出现重复成员');seen.set(k,1);ws();if(s[i]!==':')syntax();i++;node.children.push(parseValue(depth+1,k));ws();if(s[i]==='}'){i++;return node}if(s[i]!==',')syntax();i++;ws();if(s[i]==='}')syntax()}}
+    if(ch==='['){node.kind='array';i++;ws();if(s[i]===']'){i++;return node}while(true){node.children.push(parseValue(depth+1,null));arrayElements++;if(arrayElements>ARRAY_LIMIT)resource('arrayElements','数组元素过多：合计最多支持 20000 个');ws();if(s[i]===']'){i++;return node}if(s[i]!==',')syntax();i++;ws();if(s[i]===']')syntax()}}
+    if(ch==='"'){node.kind='string';node.value=parseString();return node}
+    if(s.startsWith('true',i)){i+=4;node.kind='boolean';node.value=true;return node}if(s.startsWith('false',i)){i+=5;node.kind='boolean';node.value=false;return node}if(s.startsWith('null',i)){i+=4;node.kind='null';node.value=null;return node}
+    numberRe.lastIndex=i;const m=numberRe.exec(s);if(m){const raw=m[0];i=numberRe.lastIndex;if(i<n&&(/[A-Za-z_]/.test(s[i])||s[i]==='.'))syntax();node.kind='number';node.numberRaw=raw;return node}syntax();
+  }
+  try{
+    if(s.charCodeAt(0)===0xFEFF)i=1;
+    lexicalDepth();ws();const root=parseValue(1,null);ws();if(i!==n)syntax();
+    const counts={object:0,array:0,string:0,number:0,boolean:0,null:0};let maxDepth=0;const stack=[{node:root,depth:1}];
+    while(stack.length){const item=stack.pop(),v=item.node;maxDepth=Math.max(maxDepth,item.depth);counts[v.kind]++;for(const child of v.children||[])stack.push({node:child,depth:item.depth+1})}
+    const totalNodes=TYPES.reduce((a,k)=>a+counts[k],0),percentTenths={};for(const k of TYPES)percentTenths[k]=Math.floor(counts[k]*1000/totalNodes+0.5);
+    const rows=TYPES.map((type,index)=>({typeId:'T'+(index+1),type,count:counts[type],percentTenths:percentTenths[type],percent:(percentTenths[type]/10).toFixed(1)+'%'}));
+    const raw='节点总数 '+totalNodes+'\n'+rows.map(r=>r.type+': '+r.count+'（'+r.percent+'）').join('\n');
+    let unsafeNumbers=0,overflowNumbers=0;for(const v of nodes){if(v.kind==='number'){const num=Number(v.numberRaw),finite=Number.isFinite(num);if(!finite||(Number.isInteger(num)&&Math.abs(num)>Number.MAX_SAFE_INTEGER)){unsafeNumbers++;if(!finite)overflowNumbers++}}}
+    const stats={totalNodes,counts,percentTenths,objectNodes:counts.object,arrayNodes:counts.array,containerNodes:counts.object+counts.array,scalarNodes:counts.string+counts.number+counts.boolean+counts.null,maxDepth,rootType:root.kind,nodes:nodes.length,objects:nodes.filter(v=>v.kind==='object').length,arrayElements,unsafeNumbers,overflowNumbers,duplicateMembers:0,truncated:false,limits:{input:INPUT_LIMIT,nodes:NODE_LIMIT,depth:DEPTH_LIMIT,arrayElements:ARRAY_LIMIT}};
+    const out=new String(raw);out.__xnTypeStats={stats,rows};return out;
+  }catch(e){if(e&&e.__typeCode&&e.message)return fail(e.message);return fail('类型统计失败：当前 JSON 超出浏览器处理能力，请减少嵌套、节点或数组长度后重试')}
 }
+
 function jxPathValues(s){
   let o;try{o=JSON.parse(String(s))}catch(e){return 'JSON 解析失败：'+e.message}
   const out=[];
