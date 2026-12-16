@@ -3038,3 +3038,40 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 @media (max-width:800px){.tool-workspace[data-form="jsonx::tree"] .ws-controls{order:1}.tool-workspace[data-form="jsonx::tree"] .ws-preview{order:2}.ws-jsontree-rows{max-height:none}}
 @media (max-width:760px){.tool-workspace[data-form="jsonx::tree"] #presets .preset-chip,.tool-workspace[data-form="jsonx::tree"] #formRun,.tool-workspace[data-form="jsonx::tree"] #formReset,.tool-workspace[data-form="jsonx::tree"] #formCopy{min-height:44px}.ws-jsontree-search input,.ws-jsontree-actions button,.ws-jsontree-more{min-height:44px}.ws-jsontree-copy{min-height:44px}.ws-jsontree-row{grid-template-columns:24px minmax(0,1fr) auto;padding-left:calc(6px + var(--json-tree-depth) * 8px)}.ws-jsontree-key{grid-column:2}.ws-jsontree-type{grid-column:3}.ws-jsontree-value{grid-column:2 / 4}.ws-jsontree-badges{grid-column:2 / 4}.ws-jsontree-copy{grid-column:2 / 4;justify-self:start}.ws-jsontree-raw .result-code{white-space:pre-wrap;overflow-wrap:anywhere}}
 @media (max-width:390px){.ws-jsontree-stats{grid-template-columns:1fr}}
+/* R1073 jsonx/flat：路径/值表，仅本页 */
+.tool-workspace[data-form="jsonx::flat"] textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55}
+.tool-workspace[data-form="jsonx::flat"] #toolFormFields{grid-template-columns:1fr}
+.ws-jsonflat{display:grid;gap:12px;min-width:0}
+.ws-jsonflat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ws-jsonflat-head h3{margin:0;font-size:18px;line-height:1.3;color:var(--ink-900)}
+.ws-jsonflat-head p{margin:4px 0 0;font-size:12px;line-height:1.55;color:var(--ink-500)}
+.ws-jsonflat-mode{padding:3px 9px;border:1px solid var(--line-200);border-radius:999px;background:var(--bg-050);color:var(--ink-500);font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.ws-jsonflat-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+.ws-jsonflat-stats>div{display:grid;gap:2px;min-width:0;padding:9px 11px;border:1px solid var(--line-200);border-radius:10px;background:var(--bg-050)}
+.ws-jsonflat-stats dt{font-size:12px;color:var(--ink-500)}
+.ws-jsonflat-stats b{font:700 20px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--blue-700)}
+.ws-jsonflat-warning{display:grid;gap:3px;margin:0;padding:9px 11px;border:1px solid var(--line-amber-strong);border-radius:8px;background:var(--amber-050);color:var(--ink-amber);font-size:12px;line-height:1.6}
+.ws-jsonflat-search{display:grid;gap:4px;font-size:12px;color:var(--ink-500)}
+.ws-jsonflat-search input{width:100%;min-width:0;min-height:40px;padding:8px 10px;border:1px solid var(--line-200);border-radius:8px;background:var(--card);color:var(--ink-900);font-size:13px}
+.ws-jsonflat-search input:focus-visible,.ws-jsonflat-copy:focus-visible,.ws-jsonflat-more:focus-visible{outline:2px solid var(--blue-700);outline-offset:2px}
+.ws-jsonflat-summary{margin:0;font-size:12px;color:var(--ink-500)}
+.ws-jsonflat-rows{display:grid;gap:3px;max-height:620px;overflow:auto;padding:4px;border:1px solid var(--line-200);border-radius:10px;background:var(--card)}
+.ws-jsonflat-row{display:grid;grid-template-columns:minmax(100px,1.3fr) auto minmax(70px,1fr) auto;align-items:center;gap:4px 8px;min-width:0;padding:6px 8px;border-radius:8px;line-height:1.5}
+.ws-jsonflat-row:hover{background:var(--bg-050)}
+.ws-jsonflat-row.is-duplicate{border-left:2px solid var(--line-amber-strong)}
+.ws-jsonflat-path{min-width:0;color:var(--ink-900);font:600 12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.ws-jsonflat-kind{padding:1px 6px;border:1px solid var(--line-200);border-radius:999px;color:var(--ink-500);font-size:12px;white-space:nowrap}
+.ws-jsonflat-value{min-width:0;color:var(--blue-700);font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.ws-jsonflat-badges{display:flex;grid-column:1 / 4;gap:4px;flex-wrap:wrap}.ws-jsonflat-badges:empty{display:none}
+.ws-jsonflat-badges em{padding:1px 6px;border-radius:999px;background:var(--amber-050);color:var(--ink-amber);font-size:12px;font-style:normal}
+.ws-jsonflat-copy{min-height:32px;padding:3px 7px;border:1px solid var(--line-200);border-radius:7px;background:var(--card);color:var(--blue-700);font-size:12px;cursor:pointer}
+.ws-jsonflat-empty{display:grid;gap:4px;margin:0;padding:16px;border:1px dashed var(--line-200);border-radius:10px;background:var(--bg-050);font-size:13px;color:var(--ink-500)}
+.ws-jsonflat-empty[hidden],.ws-jsonflat-more[hidden]{display:none}
+.ws-jsonflat-more{min-height:40px}
+.ws-jsonflat-raw summary{min-height:40px;padding:8px 2px;color:var(--blue-700);font-size:13px;font-weight:600;cursor:pointer}
+.ws-jsonflat-raw .result-code{max-height:520px;overflow:auto}
+.ws-jsonflat-note{margin:0;font-size:12px;line-height:1.65;color:var(--ink-400)}
+@media (max-width:1000px){.ws-jsonflat-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:800px){.tool-workspace[data-form="jsonx::flat"] .ws-controls{order:1}.tool-workspace[data-form="jsonx::flat"] .ws-preview{order:2}.ws-jsonflat-rows{max-height:none}}
+@media (max-width:760px){.tool-workspace[data-form="jsonx::flat"] #presets .preset-chip,.tool-workspace[data-form="jsonx::flat"] #formRun,.tool-workspace[data-form="jsonx::flat"] #formReset,.tool-workspace[data-form="jsonx::flat"] #formCopy{min-height:44px}.ws-jsonflat-search input,.ws-jsonflat-more,.ws-jsonflat-copy{min-height:44px}.ws-jsonflat-row{grid-template-columns:minmax(0,1fr) auto}.ws-jsonflat-path,.ws-jsonflat-value,.ws-jsonflat-badges,.ws-jsonflat-copy{grid-column:1 / 3}.ws-jsonflat-raw .result-code{white-space:pre-wrap;overflow-wrap:anywhere}}
+@media (max-width:390px){.ws-jsonflat-stats{grid-template-columns:1fr}}

@@ -1287,24 +1287,107 @@ function jxTree(s){
 }
 // ===== JSON 扩展（扁平化 / 还原 / Schema 生成）=====
 function jxFlatten(s){
-  let o;try{o=JSON.parse(s)}catch(e){return '解析失败：'+e.message}
-  const out={};
-  const walk=(v,p)=>{
-    if(Array.isArray(v)){
-      if(!v.length){out[p||'$']=[];return}
-      v.forEach((x,i)=>walk(x,p?p+'['+i+']':'['+i+']'));
-      return;
+  const INPUT_LIMIT=2000000,NODE_LIMIT=40000,DEPTH_LIMIT=256,LEAF_LIMIT=20000,PATH_LIMIT=1000000,OUTPUT_LIMIT=2000000;
+  const fail=message=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};
+  if(typeof s!=='string')s=String(s==null?'':s);
+  if(!s||/^[\t\r\n ]*$/.test(s))return fail('JSON 输入为空：请粘贴对象、数组或标量');
+  if(s.length>INPUT_LIMIT)return fail('JSON 输入过大：最多支持 2000000 个 UTF-16 码元');
+  const n=s.length,nodes=[],numberRe=/-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;
+  let i=0,pathChars=0,duplicateExtra=0,duplicateGroups=0;
+  const ident=/^[A-Za-z_$][A-Za-z0-9_$]*$/;
+  const syntax=(detail,pos=i)=>{const before=s.slice(0,pos),breaks=before.match(/\r\n|\r|\n/g)||[];const line=breaks.length+1,last=Math.max(before.lastIndexOf('\n'),before.lastIndexOf('\r'));const e=new Error('解析失败：第 '+line+' 行第 '+(pos-last)+' 列，'+detail);e.__flatCode='syntax';throw e};
+  const resource=(code,message)=>{const e=new Error(message);e.__flatCode=code;throw e};
+  const ws=()=>{while(i<n&&(s[i]===' '||s[i]==='\t'||s[i]==='\r'||s[i]==='\n'))i++};
+  function parseString(){
+    const start=i;i++;let out='';
+    const simple={'"':'"','\\':'\\','/':'/','b':'\b','f':'\f','n':'\n','r':'\r','t':'\t'};
+    while(i<n){
+      const ch=s[i],code=s.charCodeAt(i);
+      if(ch==='"'){i++;return out}
+      if(code<0x20)syntax('字符串中存在未转义控制字符');
+      if(ch!=='\\'){out+=ch;i++;continue}
+      i++;if(i>=n)syntax('字符串转义未完成',start);const esc=s[i];i++;
+      if(Object.prototype.hasOwnProperty.call(simple,esc)){out+=simple[esc];continue}
+      if(esc!=='u')syntax('非法字符串转义');
+      if(i+4>n||!/^[0-9a-fA-F]{4}$/.test(s.slice(i,i+4)))syntax('\\u 后需要四位十六进制数字');
+      const unit=parseInt(s.slice(i,i+4),16);i+=4;out+=String.fromCharCode(unit);
     }
-    if(v&&typeof v==='object'){
-      const ks=Object.keys(v);
-      if(!ks.length){out[p||'$']={};return}
-      ks.forEach(k=>walk(v[k],p?p+'.'+k:k));
-      return;
+    syntax('字符串未闭合',start);
+  }
+  function parseValue(depth,key,index,path,parent,pathLength){
+    if(depth>DEPTH_LIMIT)resource('depth','JSON 嵌套过深：节点 depth 最多支持 256（根为 0）');
+    if(nodes.length>=NODE_LIMIT)resource('nodes','JSON 节点过多：最多支持 40000 个节点');
+    pathChars+=pathLength;if(pathChars>PATH_LIMIT)resource('path','扁平化路径总量过大：所有节点路径合计最多 1000000 个 UTF-16 码元');
+    const node={id:nodes.length,parent,depth,kind:null,key,index,path,pathLength,children:[],value:null,numberRaw:null,numberFinite:null,numberUnsafe:null,memberIndex:1,duplicate:false};
+    nodes.push(node);ws();if(i>=n)syntax('此处需要 JSON 值');const ch=s[i];
+    if(ch==='{'){
+      node.kind='object';i++;ws();if(s[i]==='}'){i++;return node}
+      const seen=Object.create(null);
+      while(true){
+        ws();if(i>=n)syntax('对象未闭合');if(s[i]!=='"')syntax('对象成员名必须是双引号字符串');
+        const childKey=parseString(),has=Object.prototype.hasOwnProperty.call(seen,childKey),occurrence=has?seen[childKey]+1:1;
+        seen[childKey]=occurrence;if(occurrence>1){duplicateExtra++;if(occurrence===2)duplicateGroups++}
+        ws();if(i>=n||s[i]!==':')syntax('成员名后需要冒号');i++;
+        const segment=ident.test(childKey)?'.'+childKey:'['+JSON.stringify(childKey)+']';
+        const child=parseValue(depth+1,childKey,null,path+segment,node.id,pathLength+segment.length);
+        child.memberIndex=occurrence;child.duplicate=occurrence>1;node.children.push(child.id);ws();
+        if(i>=n)syntax('对象未闭合');const sep=s[i];if(sep==='}'){i++;return node}
+        if(sep!==',')syntax('对象成员之间需要逗号');i++;ws();if(s[i]==='}')syntax('对象不允许尾逗号');
+      }
     }
-    out[p||'$']=v;
-  };
-  walk(o,'');
-  return JSON.stringify(out,null,2)+'\n\n共 '+Object.keys(out).length+' 个叶子';
+    if(ch==='['){
+      node.kind='array';i++;ws();if(s[i]===']'){i++;return node}let childIndex=0;
+      while(true){
+        const segment='['+childIndex+']';
+        const child=parseValue(depth+1,null,childIndex,path+segment,node.id,pathLength+segment.length);
+        node.children.push(child.id);childIndex++;ws();if(i>=n)syntax('数组未闭合');const sep=s[i];
+        if(sep===']'){i++;return node}if(sep!==',')syntax('数组元素之间需要逗号');i++;ws();if(s[i]===']')syntax('数组不允许尾逗号');
+      }
+    }
+    if(ch==='"'){node.kind='string';node.value=parseString();return node}
+    if(s.startsWith('true',i)){i+=4;node.kind='boolean';node.value=true;return node}
+    if(s.startsWith('false',i)){i+=5;node.kind='boolean';node.value=false;return node}
+    if(s.startsWith('null',i)){i+=4;node.kind='null';node.value=null;return node}
+    numberRe.lastIndex=i;const m=numberRe.exec(s);
+    if(m){const lexeme=m[0];i=numberRe.lastIndex;const num=Number(lexeme),finite=Number.isFinite(num);
+      if(i<n&&( /[A-Za-z_]/.test(s[i])||s[i]==='.'))syntax('数字文法无效');
+      node.kind='number';node.value=lexeme;node.numberRaw=lexeme;node.numberFinite=finite;
+      node.numberUnsafe=!finite||(Number.isInteger(num)&&Math.abs(num)>Number.MAX_SAFE_INTEGER);return node}
+    syntax('无法识别的 JSON 值');
+  }
+  try{
+    if(s.charCodeAt(0)===0xFEFF)i++;ws();const root=parseValue(0,null,null,'$',null,1);ws();if(i!==n)syntax('根值之后存在多余内容');
+    const leaves=[];let unsafeNumbers=0,overflowNumbers=0;
+    function walk(node,inheritedDuplicate=false,inheritedIndex=1){
+      const activeDuplicate=inheritedDuplicate||node.duplicate;
+      const activeIndex=node.duplicate?node.memberIndex:inheritedIndex;
+      if(node.kind==='object'&&node.children.length||node.kind==='array'&&node.children.length){node.children.forEach(id=>walk(nodes[id],activeDuplicate,activeIndex));return}
+      let path=node.path;
+      if(path==='$')path='$';else if(path.startsWith('$.'))path=path.slice(2);else path=path.slice(1);
+      let valueText;
+      if(node.kind==='object')valueText='{}';else if(node.kind==='array')valueText='[]';
+      else if(node.kind==='string')valueText=JSON.stringify(node.value);else if(node.kind==='number')valueText=node.numberRaw;
+      else if(node.kind==='boolean')valueText=node.value?'true':'false';else valueText='null';
+      if(node.numberUnsafe)unsafeNumbers++;if(node.numberFinite===false)overflowNumbers++;
+      if(leaves.length>=LEAF_LIMIT)resource('leaves','扁平叶子过多：最多支持 20000 个');
+      leaves.push({path,valueText,kind:node.kind,sourceNode:node.id,duplicate:activeDuplicate,memberIndex:activeIndex,
+        numberRaw:node.numberRaw,numberFinite:node.numberFinite,numberUnsafe:node.numberUnsafe});
+    }
+    walk(root);
+    const seen=new Map();
+    for(const leaf of leaves){if(seen.has(leaf.path))resource('collision','扁平化路径冲突：'+leaf.path+' 对应多个值；请改用无歧义的唯一键或先重命名');seen.set(leaf.path,leaf.sourceNode)}
+    const isIndex=p=>/^(?:0|[1-9][0-9]*)$/.test(p)&&Number(p)<4294967295;
+    const ordered=leaves.map((leaf,index)=>({leaf,index})).sort((a,b)=>{
+      const ai=isIndex(a.leaf.path),bi=isIndex(b.leaf.path);
+      if(ai&&bi)return Number(a.leaf.path)-Number(b.leaf.path);if(ai)return -1;if(bi)return 1;return a.index-b.index;
+    });
+    const lines=['{'];ordered.forEach((entry,index)=>{const leaf=entry.leaf;lines.push('  '+JSON.stringify(leaf.path)+': '+leaf.valueText+(index+1<ordered.length?',':''))});lines.push('}');
+    const raw=lines.join('\n')+'\n\n共 '+leaves.length+' 个叶子';
+    if(raw.length>OUTPUT_LIMIT)resource('output','扁平化结果过大：最多支持 2000000 个输出字符');
+    const stats={nodes:nodes.length,leaves:leaves.length,pathChars,duplicateKeys:duplicateExtra,duplicateGroups,unsafeNumbers,overflowNumbers,truncated:false,
+      limits:{input:INPUT_LIMIT,nodes:NODE_LIMIT,depth:DEPTH_LIMIT,leaves:LEAF_LIMIT,path:PATH_LIMIT,output:OUTPUT_LIMIT}};
+    const out=new String(raw);out.__xnFlat={stats,leaves};return out;
+  }catch(e){if(e&&e.__flatCode&&e.message)return fail(e.message);return fail('扁平化失败：当前 JSON 超出浏览器处理能力，请减少嵌套、节点或路径长度后重试')}
 }
 function jxUnflatten(s){
   let o;try{o=JSON.parse(s)}catch(e){return '解析失败：'+e.message}

@@ -25270,54 +25270,71 @@
     ]
    },
   "jsonx::flat": {
-   "toolset": "jsonx",
-   "composeMode": "raw",
-   "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 10,
-     "label": "JSON",
-     "default": "{\"a\":{\"b\":1},\"c\":[1,2]}",
-     "placeholder": "粘贴嵌套 JSON"
-    }
-   ],
-   "compose": "{value}",
-   "example": "{\"a\":{\"b\":1},\"c\":[1,2]}",
-   "submitLabel": "扁平化",
-   "hint": "叶子键点号相连、数组带下标；空对象与空数组保留原形态。",
-   "empty": "粘贴嵌套 JSON 后点击「扁平化」",
-   "result": {
-    "primaryMatch": "^\\{"
+    "toolset": "jsonx",
+    "composeMode": "raw",
+    "fields": [
+     {
+      "id": "value",
+      "type": "text",
+      "multiline": true,
+      "rows": 12,
+      "is-wide": true,
+      "label": "JSON",
+      "default": "{\"a\":{\"b\":1},\"c\":[1,2]}",
+      "placeholder": "粘贴嵌套对象、数组或标量；查看完整叶子路径"
+     }
+    ],
+    "compose": "{value}",
+    "example": "{\"a\":{\"b\":1},\"c\":[1,2]}",
+    "submitLabel": "扁平化",
+    "copyLabel": "复制 JSON",
+    "hint": "叶子键点号相连、数组带下标；特殊键用 [\"key\"]，空对象/数组保留，重复同路径会明确报错。",
+    "empty": "粘贴 JSON 后点击「扁平化」，或选择一个示例",
+    "result": {
+     "view": "rv07",
+     "allowPlainOutput": true,
+     "primaryMatch": "^\\{",
+     "title": "扁平 JSON",
+     "tag": "路径表 · 数字原文"
+    },
+    "shape": "flat-path-explorer",
+    "workspace": {
+     "model": "W-12+W-09",
+     "relation": "R2",
+     "layout": "flat-path-explorer",
+     "result": "rv07",
+     "live": false,
+     "initialRun": true,
+     "copyRaw": false,
+     "presetToggle": true
+    },
+    "presets": [
+     {
+      "label": "嵌套对象",
+      "values": {
+       "value": "{\"a\":{\"b\":1},\"c\":[1,2]}"
+      }
+     },
+     {
+      "label": "数组",
+      "values": {
+       "value": "{\"a\":[1,2]}"
+      }
+     },
+     {
+      "label": "空对象",
+      "values": {
+       "value": "{}"
+      }
+     },
+     {
+      "label": "无效",
+      "values": {
+       "value": "{bad}"
+      }
+     }
+    ]
    },
-   "presets": [
-    {
-     "label": "嵌套对象",
-     "values": {
-      "value": "{\"a\":{\"b\":1},\"c\":[1,2]}"
-     }
-    },
-    {
-     "label": "数组",
-     "values": {
-      "value": "{\"a\":[1,2]}"
-     }
-    },
-    {
-     "label": "空对象",
-     "values": {
-      "value": "{}"
-     }
-    },
-    {
-     "label": "无效",
-     "values": {
-      "value": "{bad}"
-     }
-    }
-   ]
-  },
   "jsonx::unflat": {
    "toolset": "jsonx",
    "composeMode": "raw",

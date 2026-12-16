@@ -17,21 +17,24 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="jsonx::flat">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">叶子键点号相连、数组带下标；空对象与空数组保留原形态。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">扁平化</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
+<section class="panel tool-workspace" data-form="jsonx::flat" data-shape="flat-path-explorer" data-workspace="W-12+W-09" data-relation="R2">
+  <div class="ws-grid">
+    <div class="ws-preview">
+      <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">粘贴 JSON 后点击「扁平化」，或选择一个示例</p></div>
+    </div>
+    <div class="ws-controls">
+      <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">叶子键点号相连、数组带下标；特殊键用 [&quot;key&quot;]，空对象/数组保留，重复同路径会明确报错。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+      <div id="toolFormFields" class="form-grid"></div>
+      <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+      <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+      <div class="actions form-actions">
+        <button id="formRun" class="primary" type="button">扁平化</button>
+        <button id="formReset" class="ghost" type="button">重置</button>
+        <button id="formCopy" class="ghost" type="button">复制结果</button>
+        <span id="formMsg" class="msg" aria-live="polite"></span>
+      </div>
+    </div>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴嵌套 JSON 后点击「扁平化」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/jsonx/fmt.html">格式化</a><a class="chip" href="../../tools/jsonx/min.html">压缩</a><a class="chip" href="../../tools/jsonx/lint.html">校验</a><a class="chip" href="../../tools/jsonx/esc.html">转义</a></div></section>
 <details class="advanced-input">
@@ -42,7 +45,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "flat"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 10, "label": "JSON", "default": "{\"a\":{\"b\":1},\"c\":[1,2]}", "placeholder": "粘贴嵌套 JSON"}], "compose": "{value}", "example": "{\"a\":{\"b\":1},\"c\":[1,2]}", "submitLabel": "扁平化", "hint": "叶子键点号相连、数组带下标；空对象与空数组保留原形态。", "empty": "粘贴嵌套 JSON 后点击「扁平化」", "result": {"primaryMatch": "^\\{"}, "presets": [{"label": "嵌套对象", "values": {"value": "{\"a\":{\"b\":1},\"c\":[1,2]}"}}, {"label": "数组", "values": {"value": "{\"a\":[1,2]}"}}, {"label": "空对象", "values": {"value": "{}"}}, {"label": "无效", "values": {"value": "{bad}"}}], "key": "flat"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 12, "is-wide": true, "label": "JSON", "default": "{\"a\":{\"b\":1},\"c\":[1,2]}", "placeholder": "粘贴嵌套对象、数组或标量；查看完整叶子路径"}], "compose": "{value}", "example": "{\"a\":{\"b\":1},\"c\":[1,2]}", "submitLabel": "扁平化", "copyLabel": "复制 JSON", "hint": "叶子键点号相连、数组带下标；特殊键用 [\"key\"]，空对象/数组保留，重复同路径会明确报错。", "empty": "粘贴 JSON 后点击「扁平化」，或选择一个示例", "result": {"view": "rv07", "allowPlainOutput": true, "primaryMatch": "^\\{", "title": "扁平 JSON", "tag": "路径表 · 数字原文"}, "shape": "flat-path-explorer", "workspace": {"model": "W-12+W-09", "relation": "R2", "layout": "flat-path-explorer", "result": "rv07", "live": false, "initialRun": true, "copyRaw": false, "presetToggle": true}, "presets": [{"label": "嵌套对象", "values": {"value": "{\"a\":{\"b\":1},\"c\":[1,2]}"}}, {"label": "数组", "values": {"value": "{\"a\":[1,2]}"}}, {"label": "空对象", "values": {"value": "{}"}}, {"label": "无效", "values": {"value": "{bad}"}}], "key": "flat"};</script>
 <script src="../../assets/toolsets/jsonx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
