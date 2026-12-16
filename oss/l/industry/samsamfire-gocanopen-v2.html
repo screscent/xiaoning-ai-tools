@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>samsamfire/gocanopen/v2 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于 Go 程序开发 CANopen 设备与网关，包含对象字典、EDS 解析及 NMT、SDO 等相关协议包 查看 Go 模块 github.com/samsamfire/gocanopen/v2…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/industry/samsamfire-gocanopen-v2.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="samsamfire/gocanopen/v2 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于 Go 程序开发 CANopen 设备与网关，包含对象字典、EDS 解析及 NMT、SDO 等相关协议包 查看 Go 模块 github.com/samsamfire/gocanopen/v2…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/industry/samsamfire-gocanopen-v2.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="samsamfire/gocanopen/v2 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于 Go 程序开发 CANopen 设备与网关，包含对象字典、EDS 解析及 NMT、SDO 等相关协议包 查看 Go 模块 github.com/samsamfire/gocanopen/v2…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"samsamfire/gocanopen/v2","description":"用于 Go 程序开发 CANopen 设备与网关，包含对象字典、EDS 解析及 NMT、SDO 等相关协议包","codeRepository":"https://github.com/samsamfire/gocanopen","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/industry/samsamfire-gocanopen-v2.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"工业与物联网","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/industry/"},{"@type":"ListItem","position":4,"name":"samsamfire/gocanopen/v2","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/industry/samsamfire-gocanopen-v2.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/samsamfire/gocanopen/v2" data-key="samsamfire-gocanopen-v2">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/industry/index.html">工业与物联网</a></li><li><a href="../../c/industry/industrial/index.html">工业协议与 PLC</a></li><li aria-current="page">samsamfire/gocanopen/v2</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/industry/index.html">工业与物联网</a> / <a href="../../c/industry/industrial/index.html">工业协议与 PLC</a></p>
+  <h1>samsamfire/gocanopen/v2</h1>
+  <p class="oss-lead">用于 Go 程序开发 CANopen 设备与网关，包含对象字典、EDS 解析及 NMT、SDO 等相关协议包</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/samsamfire/gocanopen" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/samsamfire/gocanopen/v2</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>1.7 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>工业与物联网 / 工业协议与 PLC</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于 Go 程序开发 CANopen 设备与网关，包含对象字典、EDS 解析及 NMT、SDO 等相关协议包</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>可解析 EDS 中的对象与设备参数；实测最小 EDS 的 0x1000、0x1017、0x2000、0x2001 均存在，Line speed=300，设备 Label=PUMP-01。</li><li>支持按名称查找对象、处理节点 ID 相关表达式；实测 nodeId=0x21 时 `$NODEID+0x180` 展开为 0x1A1，未知 index 与 VAR 非法 subindex 按预期返回错误。</li><li>可程序化建立对象字典并读写条目；实测写入 0x2100=42 后 `Streamer.Read` 读出 4B，非法数据类型和不支持的 source type 被拒绝。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>在 CANopen 设备配置工具中读取 EDS、检查通信参数和厂商自定义对象，再由业务层校验设备描述是否完整。</li><li>为协议网关或测试夹具建立程序化对象字典，映射过程数据、配置参数与上游业务模型。</li><li>结合 NMT、SDO、PDO 等包开发节点通信与调试工具，但上线前必须在目标硬件和总线上完成协议级测试。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/samsamfire/gocanopen/v2</code><button type="button" data-copy="go get github.com/samsamfire/gocanopen/v2" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>判定证据记录：v2.2.0、go 1.22；`go test ./pkg/od ./pkg/nmt ./pkg/sdo ./internal/crc` 均 ok，vet/govuln 与依赖检查已记录；本站未重新编译，选用时应复跑目标平台测试。</dd></div><div><dt>license_check</dt><dd>已实读 v2.2.0 LICENSE：MIT，Copyright (c) 2025 Samuel Lee；旧 v1 `samsamfire/gocanopen` 的 GPL-3.0 结论保持独立，不应沿用到 v2。</dd></div><div><dt>observed</dt><dd>判定证据记录：外部 OD M5 2/2；最小 EDS 四个索引存在，Line speed=300、Label=PUMP-01、`$NODEID+0x180` 在 nodeId=0x21 时为 0x1A1；0x2100=42 可由 Streamer.Read 读出 4B；非法 datatype/source 被拒绝；无 section 文本被接受为 0 条目 OD。</dd></div><div><dt>note</dt><dd>该结果只证明 EDS/OD 的指定样本行为，不代表真实 CAN 收发、完整 CiA 301/402、所有 EDS 语法、互操作性、race/fuzz 或恶意文件防护已经验证。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>v2.2.0 外部实测只覆盖最小 EDS 与程序化对象字典；真实 SocketCAN/Kvaser、CAN 帧收发、总线错误、硬件时序、多节点网络、远程节点和 HTTP gateway 尚未验证。</li><li>NMT 状态机与心跳、SDO expedited/segmented/block、PDO/SYNC/TIME/EMCY、真实 EDS/DCF 语料仍需专项测试；上游 od/nmt/sdo/crc 包测试通过不能替代端到端总线验收。</li><li>上游 `pkg/can/virtual` 两项测试因依赖的本机 TCP 虚拟总线服务未启动而连接拒绝；这不是完整协议栈编译失败，也不能宣称虚拟总线测试通过。</li><li>重要输入门：`od.Parse([]byte(&quot;not an EDS&quot;), 1)` 可能不返回错误而得到 0 条目对象字典；调用方必须检查 0x1000、0x1017 等必需对象、条目数量和业务必填项。另需限制不可信 EDS 的大小、嵌套与资源消耗。旧 v1 记录为 GPL-3.0，不得与 v2.2.0 的 MIT 许可混写。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/samsamfire/gocanopen" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/industry/industrial/index.html">查看同场景全部 43 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/awcullen/opcua" target="_blank" rel="noopener" data-oss-related-key="awcullen-opcua" data-oss-detail-href="awcullen-opcua.html">awcullen/opcua</a></strong><span>awcullen/opcua 是 工业与物联网 / 工业协议与 PLC 场景下的 Go 开源库，模块路径为 github.com/awcullen/opcua。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/boschrexroth/ctrlx-datalayer-golang" target="_blank" rel="noopener" data-oss-related-key="boschrexroth-ctrlx-datalayer-golang" data-oss-detail-href="boschrexroth-ctrlx-datalayer-golang.html">boschrexroth/ctrlx-datalayer-golang</a></strong><span>boschrexroth/ctrlx-datalayer-golang 是 工业与物联网 / 工业协议与 PLC 场景下的 Go 开源库，模块路径为…</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/cB-Sigma/dlms" target="_blank" rel="noopener" data-oss-related-key="cb-sigma-dlms" data-oss-detail-href="cb-sigma-dlms.html">cB-Sigma/dlms</a></strong><span>cB-Sigma/dlms 是 工业与物联网 / 工业协议与 PLC 场景下的 Go 开源库，模块路径为 github.com/cB-Sigma/dlms。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/cB-Sigma/iec62351" target="_blank" rel="noopener" data-oss-related-key="cb-sigma-iec62351" data-oss-detail-href="cb-sigma-iec62351.html">cB-Sigma/iec62351</a></strong><span>cB-Sigma/iec62351 是 工业与物联网 / 工业协议与 PLC 场景下的 Go 开源库，模块路径为 github.com/cB-Sigma/iec62351。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/cB-Sigma/mbus" target="_blank" rel="noopener" data-oss-related-key="cb-sigma-mbus" data-oss-detail-href="cb-sigma-mbus.html">cB-Sigma/mbus</a></strong><span>cB-Sigma/mbus 是 工业与物联网 / 工业协议与 PLC 场景下的 Go 开源库，模块路径为 github.com/cB-Sigma/mbus。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://pkg.go.dev/gitlab.com/circutor-library/gosem/pkg/dlms" target="_blank" rel="noopener" data-oss-related-key="circutor-library-gosem-pkg-dlms" data-oss-detail-href="circutor-library-gosem-pkg-dlms.html">circutor-library/gosem/pkg/dlms</a></strong><span>circutor-library/gosem/pkg/dlms 是 工业与物联网 / 工业协议与 PLC 场景下的 Go 开源库，模块路径为 gitlab.com/circutor-library/gosem。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/samsamfire/gocanopen" target="_blank" rel="noopener">samsamfire/gocanopen/v2</a><br>模块：<code>github.com/samsamfire/gocanopen/v2</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=90ea8a6b441d" defer></script>
+<script src="../../../assets/oss-search.js?v=90ea8a6b441d" defer></script>
+</body>
+</html>

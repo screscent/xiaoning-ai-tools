@@ -21441,15 +21441,33 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "用于 Go 程序开发 CANopen 设备与网关，包含对象字典、EDS 解析及 NMT、SDO 等相关协议包；本次可核验示例集中在 EDS 与对象字典读写。",
     "source_seq": 747,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "可解析 EDS 中的对象与设备参数；实测最小 EDS 的 0x1000、0x1017、0x2000、0x2001 均存在，Line speed=300，设备 Label=PUMP-01。",
+      "支持按名称查找对象、处理节点 ID 相关表达式；实测 nodeId=0x21 时 `$NODEID+0x180` 展开为 0x1A1，未知 index 与 VAR 非法 subindex 按预期返回错误。",
+      "可程序化建立对象字典并读写条目；实测写入 0x2100=42 后 `Streamer.Read` 读出 4B，非法数据类型和不支持的 source type 被拒绝。"
+    ],
+    "use_cases": [
+      "在 CANopen 设备配置工具中读取 EDS、检查通信参数和厂商自定义对象，再由业务层校验设备描述是否完整。",
+      "为协议网关或测试夹具建立程序化对象字典，映射过程数据、配置参数与上游业务模型。",
+      "结合 NMT、SDO、PDO 等包开发节点通信与调试工具，但上线前必须在目标硬件和总线上完成协议级测试。"
+    ],
+    "boundaries": [
+      "v2.2.0 外部实测只覆盖最小 EDS 与程序化对象字典；真实 SocketCAN/Kvaser、CAN 帧收发、总线错误、硬件时序、多节点网络、远程节点和 HTTP gateway 尚未验证。",
+      "NMT 状态机与心跳、SDO expedited/segmented/block、PDO/SYNC/TIME/EMCY、真实 EDS/DCF 语料仍需专项测试；上游 od/nmt/sdo/crc 包测试通过不能替代端到端总线验收。",
+      "上游 `pkg/can/virtual` 两项测试因依赖的本机 TCP 虚拟总线服务未启动而连接拒绝；这不是完整协议栈编译失败，也不能宣称虚拟总线测试通过。",
+      "重要输入门：`od.Parse([]byte(\"not an EDS\"), 1)` 可能不返回错误而得到 0 条目对象字典；调用方必须检查 0x1000、0x1017 等必需对象、条目数量和业务必填项。另需限制不可信 EDS 的大小、嵌套与资源消耗。旧 v1 记录为 GPL-3.0，不得与 v2.2.0 的 MIT 许可混写。"
+    ],
+    "evidence": {
+      "build": "判定证据记录：v2.2.0、go 1.22；`go test ./pkg/od ./pkg/nmt ./pkg/sdo ./internal/crc` 均 ok，vet/govuln 与依赖检查已记录；本站未重新编译，选用时应复跑目标平台测试。",
+      "license_check": "已实读 v2.2.0 LICENSE：MIT，Copyright (c) 2025 Samuel Lee；旧 v1 `samsamfire/gocanopen` 的 GPL-3.0 结论保持独立，不应沿用到 v2。",
+      "observed": "判定证据记录：外部 OD M5 2/2；最小 EDS 四个索引存在，Line speed=300、Label=PUMP-01、`$NODEID+0x180` 在 nodeId=0x21 时为 0x1A1；0x2100=42 可由 Streamer.Read 读出 4B；非法 datatype/source 被拒绝；无 section 文本被接受为 0 条目 OD。",
+      "note": "该结果只证明 EDS/OD 的指定样本行为，不代表真实 CAN 收发、完整 CiA 301/402、所有 EDS 语法、互操作性、race/fuzz 或恶意文件防护已经验证。"
+    },
     "updated_at": "2026-12-16"
   },
   {
