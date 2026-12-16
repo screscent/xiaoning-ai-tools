@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>shirou/gopsutil 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于 Go 程序采集主机与进程运行指标，包括 CPU、内存、磁盘、网络、主机信息和进程状态，可接入监控 Agent、巡检工具与容量看板 查看 Go 模块 github.com/shirou/gopsutil/v3…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/network/shirou-gopsutil.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="shirou/gopsutil 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于 Go 程序采集主机与进程运行指标，包括 CPU、内存、磁盘、网络、主机信息和进程状态，可接入监控 Agent、巡检工具与容量看板 查看 Go 模块 github.com/shirou/gopsutil/v3…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/network/shirou-gopsutil.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="shirou/gopsutil 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于 Go 程序采集主机与进程运行指标，包括 CPU、内存、磁盘、网络、主机信息和进程状态，可接入监控 Agent、巡检工具与容量看板 查看 Go 模块 github.com/shirou/gopsutil/v3…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"shirou/gopsutil","description":"用于 Go 程序采集主机与进程运行指标，包括 CPU、内存、磁盘、网络、主机信息和进程状态，可接入监控 Agent、巡检工具与容量看板","codeRepository":"https://github.com/shirou/gopsutil","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/network/shirou-gopsutil.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/BSD-3-Clause.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"网络与系统","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/network/"},{"@type":"ListItem","position":4,"name":"shirou/gopsutil","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/network/shirou-gopsutil.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/shirou/gopsutil/v3" data-key="shirou-gopsutil">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/network/index.html">网络与系统</a></li><li><a href="../../c/network/sys/index.html">系统与磁盘</a></li><li aria-current="page">shirou/gopsutil</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/network/index.html">网络与系统</a> / <a href="../../c/network/sys/index.html">系统与磁盘</a></p>
+  <h1>shirou/gopsutil</h1>
+  <p class="oss-lead">用于 Go 程序采集主机与进程运行指标，包括 CPU、内存、磁盘、网络、主机信息和进程状态，可接入监控 Agent、巡检工具与容量看板</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/shirou/gopsutil" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/shirou/gopsutil/v3</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>BSD-3-Clause</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>1.7 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>网络与系统 / 系统与磁盘</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于 Go 程序采集主机与进程运行指标，包括 CPU、内存、磁盘、网络、主机信息和进程状态，可接入监控 Agent、巡检工具与容量看板</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>提供 CPU、内存、磁盘、主机、网络、负载和进程等采集子包，具体可用字段随操作系统和权限变化。</li><li>实测读取 CPU 逻辑核数、虚拟内存总量与使用率、根分区使用情况及主机系统信息。</li><li>可把周期性采样结果交给自己的告警、时序数据库或报表系统；库本身不负责存储、告警和可视化。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>为服务器或边缘节点实现轻量监控 Agent，定期上报 CPU、内存、磁盘和主机信息。</li><li>在发布检查、容量巡检和故障排查中记录资源快照，比较同机不同时间或不同节点的趋势。</li><li>在资产管理或运维平台中补充操作系统、CPU、磁盘和进程清单，但需先处理权限与敏感信息。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/shirou/gopsutil/v3</code><button type="button" data-copy="go get github.com/shirou/gopsutil/v3" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。已回读本机缓存的 v3.24.5 go.mod：`github.com/shirou/gopsutil/v3`、go 1.18；master 已为 `/v4`、go 1.26，不能混用版本要求。</dd></div><div><dt>license_check</dt><dd>已回读 v3.21.11 LICENSE，为 BSD-3-Clause 文本（Copyright 2014, WAKAYAMA Shirou）；仍应核对目标版本及依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：v3.21.11 在 darwin 主机读取 CPU 逻辑核=10；内存总量=24576MB、使用率=72.3%；根磁盘总量=460GB、使用率=62.9%；host=darwin 26.7.4，err=&lt;nil&gt;。</dd></div><div><dt>note</dt><dd>该结果只覆盖一次只读采样，不代表跨平台一致、容器指标准确、长期稳定性、采集开销或告警规则已经验证。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>证据来自单台 darwin 主机的一次采样：10 个逻辑 CPU、24576MB 内存且已用 72.3%、根磁盘 460GB 且使用 62.9%、系统版本 darwin 26.7.4；这些不是性能基准、推荐配置或其它机器的预期值。</li><li>不同操作系统、发行版、权限、虚拟化、容器 cgroup、CPU 热插拔、磁盘挂载和 CGO/纯 Go 构建可能改变指标含义或导致读取失败；Linux 容器、Windows、FreeBSD 等目标平台需分别实测。</li><li>该库不是完整监控平台，不提供告警规则、时序存储、图表、高可用、指标基数治理或跨机器聚合；CPU 使用率等指标还需正确设置采样间隔并区分瞬时值与累计值。</li><li>进程命令行、环境变量、网络连接和用户信息可能包含凭据或个人数据；采集最小必要字段、限制访问权限并保护传输与存储。旧 v3.21.11 为无 go.mod 的 `+incompatible` 形态，v3.24.5 本地核实模块为 `/v3`，上游 master 已为 `/v4` 且 Go 要求不同，升级时必须同时核对导入路径、go.mod 和变更说明。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>BSD-3-Clause</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/shirou/gopsutil" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/network/sys/index.html">查看同场景全部 47 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/9elements/converged-security-suite" target="_blank" rel="noopener" data-oss-related-key="9elements-converged-security-suite-v2-pkg-uefi" data-oss-detail-href="9elements-converged-security-suite-v2-pkg-uefi.html">9elements/converged-security-suite/v2/pkg/uefi</a></strong><span>9elements/converged-security-suite/v2/pkg/uefi 是 网络与系统 / 系统与磁盘 场景下的 Go 开源库，模块路径为…</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/agentregistry-dev/agentregistry" target="_blank" rel="noopener" data-oss-related-key="agentregistry-dev-agentregistry" data-oss-detail-href="agentregistry-dev-agentregistry.html">agentregistry-dev/agentregistry</a></strong><span>agentregistry-dev/agentregistry 是 网络与系统 / 系统与磁盘 场景下的 Go 开源库，模块路径为 github.com/agentregistry-dev/agentregistry。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/blacktop/go-apfs" target="_blank" rel="noopener" data-oss-related-key="blacktop-go-apfs" data-oss-detail-href="blacktop-go-apfs.html">blacktop/go-apfs</a></strong><span>blacktop/go-apfs 是 网络与系统 / 系统与磁盘 场景下的 Go 开源库，模块路径为 github.com/blacktop/go-apfs。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/CalebQ42/squashfs" target="_blank" rel="noopener" data-oss-related-key="calebq42-squashfs" data-oss-detail-href="calebq42-squashfs.html">CalebQ42/squashfs</a></strong><span>CalebQ42/squashfs 是 网络与系统 / 系统与磁盘 场景下的 Go 开源库，模块路径为 github.com/CalebQ42/squashfs。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/coreos/go-systemd" target="_blank" rel="noopener" data-oss-related-key="coreos-go-systemd-sdjournal" data-oss-detail-href="coreos-go-systemd-sdjournal.html">coreos/go-systemd/sdjournal</a></strong><span>coreos/go-systemd/sdjournal 是 网络与系统 / 系统与磁盘 场景下的 Go 开源库，模块路径为 github.com/coreos/go-systemd/v22/sdjournal。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/diskfs/go-diskfs" target="_blank" rel="noopener" data-oss-related-key="diskfs-go-diskfs" data-oss-detail-href="diskfs-go-diskfs.html">diskfs/go-diskfs</a></strong><span>diskfs/go-diskfs 是 网络与系统 / 系统与磁盘 场景下的 Go 开源库，模块路径为 github.com/diskfs/go-diskfs。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/shirou/gopsutil" target="_blank" rel="noopener">shirou/gopsutil</a><br>模块：<code>github.com/shirou/gopsutil/v3</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=f0ed27cc5cd5" defer></script>
+<script src="../../../assets/oss-search.js?v=f0ed27cc5cd5" defer></script>
+</body>
+</html>
