@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>go-jose/go-jose/v4 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="go-jose/go-jose/v4 是 安全与隐私 / 签名与证书 场景下的 Go 开源库，模块路径为 github.com/go-jose/go-jose/v4。 查看 Go 模块…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/security/go-jose-go-jose-v4.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="go-jose/go-jose/v4 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="go-jose/go-jose/v4 是 安全与隐私 / 签名与证书 场景下的 Go 开源库，模块路径为 github.com/go-jose/go-jose/v4。 查看 Go 模块…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/security/go-jose-go-jose-v4.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="go-jose/go-jose/v4 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="go-jose/go-jose/v4 是 安全与隐私 / 签名与证书 场景下的 Go 开源库，模块路径为 github.com/go-jose/go-jose/v4。 查看 Go 模块…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"go-jose/go-jose/v4","description":"go-jose/go-jose/v4 是 安全与隐私 / 签名与证书 场景下的 Go 开源库，模块路径为 github.com/go-jose/go-jose/v4。","codeRepository":"https://github.com/go-jose/go-jose","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/security/go-jose-go-jose-v4.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"安全与隐私","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/security/"},{"@type":"ListItem","position":4,"name":"go-jose/go-jose/v4","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/security/go-jose-go-jose-v4.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/go-jose/go-jose/v4" data-key="go-jose-go-jose-v4">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/security/index.html">安全与隐私</a></li><li><a href="../../c/security/pki/index.html">签名与证书</a></li><li aria-current="page">go-jose/go-jose/v4</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/security/index.html">安全与隐私</a> / <a href="../../c/security/pki/index.html">签名与证书</a></p>
+  <h1>go-jose/go-jose/v4</h1>
+  <p class="oss-lead">go-jose/go-jose/v4 是 安全与隐私 / 签名与证书 场景下的 Go 开源库，模块路径为 github.com/go-jose/go-jose/v4。</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/go-jose/go-jose" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/go-jose/go-jose/v4</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>Apache-2.0</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>3.4 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>安全与隐私 / 签名与证书</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>go-jose/go-jose/v4 是 安全与隐私 / 签名与证书 场景下的 Go 开源库，模块路径为 github.com/go-jose/go-jose/v4。</p>
+  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>支持使用 RSA 等密钥和指定算法签发 compact JWS，并解析、验证签名。</li><li>实测完成 RSA-2048、RS256 的签发与公钥验证，验证后的 payload 与原文一致。</li><li>可作为 OIDC、OAuth、服务间认证和安全消息协议的底层组件；JWE、JWK 等能力需按目标版本另行验证。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>在身份网关或服务间认证中验证 JWS/JWT 签名，并由上层继续校验身份声明和权限。</li><li>使用受信任的私钥对内部消息或断言签名，接收方通过对应公钥确认完整性和来源。</li><li>构建 OIDC/JWKS 集成时处理 JOSE 数据结构，但发现、缓存、轮换和撤销策略需由完整认证流程负责。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/go-jose/go-jose/v4</code><button type="button" data-copy="go get github.com/go-jose/go-jose/v4" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。当前 master go.mod 为 Go 1.24.0，目标版本需单独核对。</dd></div><div><dt>license_check</dt><dd>上游记录为 Apache-2.0；仍应核对目标版本、NOTICE 及直接、间接依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：v4.1.9 生成 RSA-2048 密钥，使用 RS256 对 {sub:employee-001, scope:invoice:approve} 签发得到 428B compact JWS；ParseSigned(compact,[RS256]) 与 Verify(&amp;pub) 后原文一致。</dd></div><div><dt>note</dt><dd>该结果只证明指定密钥和算法的签名/验证路径，不构成完整 OIDC、JWT 声明校验或生产安全审计。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>v4.1.9 证据只覆盖一个 RSA-2048/RS256 JWS 签发与验证样本；未覆盖 JWE、全部算法、JWK 远程获取、密钥轮换和异常 token。</li><li>签名验证通过不等于令牌可接受：仍必须校验 exp/nbf/iat、iss、aud、sub、scope、nonce 等声明，并检查重放、撤销和业务授权。</li><li>必须显式限定允许的算法与密钥用途，避免算法混淆、不受信 JWKS 或错误密钥类型；公钥来源、TLS、缓存和轮换都属于信任链的一部分。</li><li>JWS 不提供内容加密；需要保密性时应评估 JWE、传输安全和密钥管理。私钥不得写入仓库或日志，依赖版本与安全公告需持续跟踪。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>Apache-2.0</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/go-jose/go-jose" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/security/pki/index.html">查看同场景全部 35 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/go-asn1-ber/asn1-ber" target="_blank" rel="noopener" data-oss-related-key="asn1-ber" data-oss-detail-href="asn1-ber.html">asn1-ber</a></strong><span>asn1-ber 是 安全与隐私 / 签名与证书 场景下的 Go 开源库，模块路径为 github.com/go-asn1-ber/asn1-ber。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/asticode/go-astisub" target="_blank" rel="noopener" data-oss-related-key="asticode-go-astisub" data-oss-detail-href="asticode-go-astisub.html">asticode/go-astisub</a></strong><span>asticode/go-astisub 是 安全与隐私 / 签名与证书 场景下的 Go 开源库，模块路径为 github.com/asticode/go-astisub。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/sigstore/sigstore-go" target="_blank" rel="noopener" data-oss-related-key="cosign-sigstore-go" data-oss-detail-href="cosign-sigstore-go.html">cosign/sigstore-go</a></strong><span>cosign/sigstore-go 是 安全与隐私 / 签名与证书 场景下的 Go 开源库，模块路径为 github.com/sigstore/sigstore-go。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/digitorus/pdfsign" target="_blank" rel="noopener" data-oss-related-key="digitorus-pdfsign" data-oss-detail-href="digitorus-pdfsign.html">digitorus/pdfsign</a></strong><span>digitorus/pdfsign 是 安全与隐私 / 签名与证书 场景下的 Go 开源库，模块路径为 github.com/digitorus/pdfsign。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/digitorus/timestamp" target="_blank" rel="noopener" data-oss-related-key="digitorus-timestamp" data-oss-detail-href="digitorus-timestamp.html">digitorus/timestamp</a></strong><span>digitorus/timestamp 是 安全与隐私 / 签名与证书 场景下的 Go 开源库，模块路径为 github.com/digitorus/timestamp。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/git-pkgs/sigstore" target="_blank" rel="noopener" data-oss-related-key="git-pkgs-sigstore" data-oss-detail-href="git-pkgs-sigstore.html">git-pkgs/sigstore</a></strong><span>git-pkgs/sigstore 是 安全与隐私 / 签名与证书 场景下的 Go 开源库，模块路径为 github.com/git-pkgs/sigstore。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/go-jose/go-jose" target="_blank" rel="noopener">go-jose/go-jose/v4</a><br>模块：<code>github.com/go-jose/go-jose/v4</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=945a050a7aba" defer></script>
+<script src="../../../assets/oss-search.js?v=945a050a7aba" defer></script>
+</body>
+</html>

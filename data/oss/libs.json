@@ -15147,15 +15147,33 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的 JOSE/JWS/JWE 工具库，可用于签名、验证和加密 JSON Web 令牌或消息，并处理 JWK 等相关结构。",
     "source_seq": 528,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "支持使用 RSA 等密钥和指定算法签发 compact JWS，并解析、验证签名。",
+      "实测完成 RSA-2048、RS256 的签发与公钥验证，验证后的 payload 与原文一致。",
+      "可作为 OIDC、OAuth、服务间认证和安全消息协议的底层组件；JWE、JWK 等能力需按目标版本另行验证。"
+    ],
+    "use_cases": [
+      "在身份网关或服务间认证中验证 JWS/JWT 签名，并由上层继续校验身份声明和权限。",
+      "使用受信任的私钥对内部消息或断言签名，接收方通过对应公钥确认完整性和来源。",
+      "构建 OIDC/JWKS 集成时处理 JOSE 数据结构，但发现、缓存、轮换和撤销策略需由完整认证流程负责。"
+    ],
+    "boundaries": [
+      "v4.1.9 证据只覆盖一个 RSA-2048/RS256 JWS 签发与验证样本；未覆盖 JWE、全部算法、JWK 远程获取、密钥轮换和异常 token。",
+      "签名验证通过不等于令牌可接受：仍必须校验 exp/nbf/iat、iss、aud、sub、scope、nonce 等声明，并检查重放、撤销和业务授权。",
+      "必须显式限定允许的算法与密钥用途，避免算法混淆、不受信 JWKS 或错误密钥类型；公钥来源、TLS、缓存和轮换都属于信任链的一部分。",
+      "JWS 不提供内容加密；需要保密性时应评估 JWE、传输安全和密钥管理。私钥不得写入仓库或日志，依赖版本与安全公告需持续跟踪。"
+    ],
+    "evidence": {
+      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。当前 master go.mod 为 Go 1.24.0，目标版本需单独核对。",
+      "license_check": "上游记录为 Apache-2.0；仍应核对目标版本、NOTICE 及直接、间接依赖许可。",
+      "observed": "判定证据记录：v4.1.9 生成 RSA-2048 密钥，使用 RS256 对 {sub:employee-001, scope:invoice:approve} 签发得到 428B compact JWS；ParseSigned(compact,[RS256]) 与 Verify(&pub) 后原文一致。",
+      "note": "该结果只证明指定密钥和算法的签名/验证路径，不构成完整 OIDC、JWT 声明校验或生产安全审计。"
+    },
     "updated_at": "2026-12-16"
   },
   {
