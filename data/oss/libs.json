@@ -30488,15 +30488,34 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "用于 Go 程序读写 LoRaWAN 1.0/1.1 的 PHYPayload、MACPayload、FHDR 与 MAC 命令，并提供 MIC 计算校验和 Join 等相关结构；适合旧系统的协议解析、调试与网关侧帧处理。该仓库已归档。",
     "source_seq": 1060,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "实现 MHDR、MACPayload、FHDR、FPort、FRMPayload 与 MIC 等帧结构，支持 UnconfirmedDataUp 等消息类型的二进制封包与解包。",
+      "提供 DataPayload、MACCommand 等载荷类型，以及设备地址、EUI、AES 密钥等基础类型和二进制序列化接口。",
+      "包含上下行数据帧与 Join 相关的 MIC 计算/校验、加密和密钥处理 API；这些安全路径不在本站实测范围内。",
+      "本站在指定伪版本验证了一帧未加密 DataPayload 的编码与解码，相关 PHYPayload、MACPayload、FHDR 测试通过。"
+    ],
+    "use_cases": [
+      "在 LoRaWAN 网络服务、设备网关或协议调试工具中解析上行帧的消息类型、设备地址、FCnt、FPort 和应用载荷。",
+      "在旧版 ChirpStack 或自研接入服务中维护既有帧编解码逻辑，并评估向仍在维护的 ChirpStack lrwn 实现迁移。",
+      "在测试工具中构造已知字节的协议样本，用于回归解析、字段展示和错误处理；测试密钥与设备地址必须使用专用模拟数据。"
+    ],
+    "boundaries": [
+      "仓库已归档，README 说明代码随 ChirpStack v4 迁至 `chirpstack/chirpstack` 的 lrwn；本页只记录旧库指定版本，不代表新功能、安全修复或当前首选方案。",
+      "本站样本的 MIC 为全零且未计算或校验，也未验证 AES 加解密、NwkSIntKey/AppSKey、JoinRequest/JoinAccept、确认帧、MAC 命令和漫游；不能据此声称设备已入网或帧已通过真实性/完整性验证。",
+      "未验证真实网关、射频、区域参数、中继、重放防护、32 位 FCnt 补齐、乱序/丢帧、恶意长度、截断帧、并发和长时间运行；帧解析成功不等于业务数据可信。",
+      "LoRaWAN 的设备身份、会话密钥、DevNonce、计数器和重放窗口需要完整网络服务正确管理；密钥和载荷日志应脱敏，生产接入还需威胁建模与安全测试。"
+    ],
+    "evidence": {
+      "build": "已有伪版本 20260817 的帧编解码记录。本站于 2026-12-17 定位到提交 4bb09b3bdacba097680894e8d35dbcbc0d260c7e，使用 `v0.0.0-20260817091454-4bb09b3bdacb`、go1.26.4、CGO_ENABLED=0 复跑成功；go.mod 为 go 1.15，PHYPayload/MACPayload/FHDR 相关测试通过。",
+      "license_check": "已回读 master LICENSE 为 MIT License（Copyright 2019 Orne Brocaar）；仍需核对间接依赖、测试样本和实际设备数据的许可与保密要求。",
+      "observed": "构造 UnconfirmedDataUp、DevAddr=01020304、FCnt=7、FPort=1、DataPayload=AA BB CC，MarshalBinary 得到 16 字节，hex=`400403020100070001aabbcc00000000`；UnmarshalBinary 还原 MType=UnconfirmedDataUp、FPort=1、FCnt=7，payload=[170 187 204] 且与输入一致。",
+      "note": "hex 末尾四字节为样本中的全零 MIC，未做计算或校验。结果只证明该未加密数据帧的二进制往返与相关单元测试，不证明 MIC、加密、Join、MAC 命令、真实设备/网关、网络服务或生产安全性已验证。"
+    },
     "updated_at": "2026-12-16"
   },
   {
