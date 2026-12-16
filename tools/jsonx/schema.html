@@ -17,21 +17,24 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="jsonx::schema">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">按样例推断类型生成 draft 2020-12 草稿；字段格式需人工补充。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">生成 Schema</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
+<section class="panel tool-workspace" data-form="jsonx::schema" data-shape="schema-coverage" data-workspace="W-11+W-09" data-relation="R2">
+  <div class="ws-grid">
+    <div class="ws-preview">
+      <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">粘贴样例 JSON 后点击「推断 Schema」</p></div>
+    </div>
+    <div class="ws-controls">
+      <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">数组合并全部元素，字段按对象实例计算 required；不禁止未出现的额外字段，格式需人工确认。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+      <div id="toolFormFields" class="form-grid"></div>
+      <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+      <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+      <div class="actions form-actions">
+        <button id="formRun" class="primary" type="button">推断 Schema</button>
+        <button id="formReset" class="ghost" type="button">重置</button>
+        <button id="formCopy" class="ghost" type="button">复制结果</button>
+        <span id="formMsg" class="msg" aria-live="polite"></span>
+      </div>
+    </div>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴样例 JSON 后点击「生成 Schema」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/jsonx/fmt.html">格式化</a><a class="chip" href="../../tools/jsonx/min.html">压缩</a><a class="chip" href="../../tools/jsonx/lint.html">校验</a><a class="chip" href="../../tools/jsonx/esc.html">转义</a></div></section>
 <details class="advanced-input">
@@ -42,7 +45,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "schema"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 10, "label": "JSON", "default": "{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\"]}", "placeholder": "粘贴样例 JSON"}], "compose": "{value}", "example": "{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\"]}", "submitLabel": "生成 Schema", "hint": "按样例推断类型生成 draft 2020-12 草稿；字段格式需人工补充。", "empty": "粘贴样例 JSON 后点击「生成 Schema」", "result": {"primaryMatch": "^\\{"}, "presets": [{"label": "对象", "values": {"value": "{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\"]}"}}, {"label": "数组", "values": {"value": "[1,2]"}}, {"label": "空对象", "values": {"value": "{}"}}, {"label": "无效", "values": {"value": "{bad}"}}], "key": "schema"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 14, "isWide": true, "label": "JSON 样例", "default": "{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\"]}", "placeholder": "粘贴单个 JSON 对象、数组或标量"}], "compose": "{value}", "example": "{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\"]}", "submitLabel": "推断 Schema", "copyLabel": "复制 JSON", "hint": "数组合并全部元素，字段按对象实例计算 required；不禁止未出现的额外字段，格式需人工确认。", "empty": "粘贴样例 JSON 后点击「推断 Schema」", "shape": "schema-coverage", "result": {"view": "rv07", "allowPlainOutput": true, "primaryMatch": "^\\{", "title": "JSON Schema", "tag": "字段覆盖 · 类型合并"}, "workspace": {"model": "W-11+W-09", "relation": "R2", "layout": "schema-coverage", "result": "rv07", "initialRun": true, "presetToggle": true, "copyRaw": false, "live": false}, "presets": [{"label": "对象", "values": {"value": "{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\"]}"}}, {"label": "数组", "values": {"value": "[1,2]"}}, {"label": "空对象", "values": {"value": "{}"}}, {"label": "无效", "values": {"value": "{bad}"}}], "key": "schema"};</script>
 <script src="../../assets/toolsets/jsonx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

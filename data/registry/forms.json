@@ -25409,19 +25409,36 @@
      "id": "value",
      "type": "text",
      "multiline": true,
-     "rows": 10,
-     "label": "JSON",
+     "rows": 14,
+     "isWide": true,
+     "label": "JSON 样例",
      "default": "{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\"]}",
-     "placeholder": "粘贴样例 JSON"
+     "placeholder": "粘贴单个 JSON 对象、数组或标量"
     }
    ],
    "compose": "{value}",
    "example": "{\"name\":\"小凝\",\"age\":3,\"tags\":[\"a\"]}",
-   "submitLabel": "生成 Schema",
-   "hint": "按样例推断类型生成 draft 2020-12 草稿；字段格式需人工补充。",
-   "empty": "粘贴样例 JSON 后点击「生成 Schema」",
+   "submitLabel": "推断 Schema",
+   "copyLabel": "复制 JSON",
+   "hint": "数组合并全部元素，字段按对象实例计算 required；不禁止未出现的额外字段，格式需人工确认。",
+   "empty": "粘贴样例 JSON 后点击「推断 Schema」",
+   "shape": "schema-coverage",
    "result": {
-    "primaryMatch": "^\\{"
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^\\{",
+    "title": "JSON Schema",
+    "tag": "字段覆盖 · 类型合并"
+   },
+   "workspace": {
+    "model": "W-11+W-09",
+    "relation": "R2",
+    "layout": "schema-coverage",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": false,
+    "live": false
    },
    "presets": [
     {
