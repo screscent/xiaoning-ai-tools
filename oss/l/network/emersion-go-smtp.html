@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>emersion/go-smtp 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于在 Go 中实现 SMTP 服务端并处理邮件会话，可把 MAIL、RCPT、DATA 等阶段接入自己的存储、审核或通知流程 查看 Go 模块 github.com/emersion/go-smtp…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/network/emersion-go-smtp.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="emersion/go-smtp 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于在 Go 中实现 SMTP 服务端并处理邮件会话，可把 MAIL、RCPT、DATA 等阶段接入自己的存储、审核或通知流程 查看 Go 模块 github.com/emersion/go-smtp…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/network/emersion-go-smtp.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="emersion/go-smtp 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于在 Go 中实现 SMTP 服务端并处理邮件会话，可把 MAIL、RCPT、DATA 等阶段接入自己的存储、审核或通知流程 查看 Go 模块 github.com/emersion/go-smtp…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"emersion/go-smtp","description":"用于在 Go 中实现 SMTP 服务端并处理邮件会话，可把 MAIL、RCPT、DATA 等阶段接入自己的存储、审核或通知流程","codeRepository":"https://github.com/emersion/go-smtp","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/network/emersion-go-smtp.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"网络与系统","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/network/"},{"@type":"ListItem","position":4,"name":"emersion/go-smtp","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/network/emersion-go-smtp.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/emersion/go-smtp" data-key="emersion-go-smtp">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/network/index.html">网络与系统</a></li><li><a href="../../c/network/protocol/index.html">网络协议</a></li><li aria-current="page">emersion/go-smtp</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/network/index.html">网络与系统</a> / <a href="../../c/network/protocol/index.html">网络协议</a></p>
+  <h1>emersion/go-smtp</h1>
+  <p class="oss-lead">用于在 Go 中实现 SMTP 服务端并处理邮件会话，可把 MAIL、RCPT、DATA 等阶段接入自己的存储、审核或通知流程</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/emersion/go-smtp" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/emersion/go-smtp</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>4 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>网络与系统 / 网络协议</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于在 Go 中实现 SMTP 服务端并处理邮件会话，可把 MAIL、RCPT、DATA 等阶段接入自己的存储、审核或通知流程</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>提供 SMTP Server 与 Backend 接口，可自定义发件人、收件人和邮件数据的处理逻辑。</li><li>实测与标准库 net/smtp 客户端完成 MAIL、RCPT、DATA、QUIT 会话，Backend 能捕获邮件内容。</li><li>可用于内部邮件接收、归档、测试夹具或通知投递链路；邮件解析、附件处理和队列需由其它组件完成。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>在测试环境中接收应用发出的邮件并断言主题、正文和收件人，而不真正连接外部邮箱。</li><li>构建企业内部邮件归档或审核入口，在受控网络内将收到的邮件交给存储与解析流程。</li><li>作为通知系统的 SMTP 接入端，配合身份认证、访问控制、队列和重试机制使用。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/emersion/go-smtp</code><button type="button" data-copy="go get github.com/emersion/go-smtp" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。</dd></div><div><dt>license_check</dt><dd>上游记录为 MIT；仍应核对目标版本及 go-sasl 等直接、间接依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：v0.26.0 使用 smtp.NewServer(backend) 监听 127.0.0.1:0，net/smtp 客户端完成 MAIL/RCPT/DATA/QUIT；Backend 捕获 42B 报文，且包含 Subject: 合同评审。</dd></div><div><dt>note</dt><dd>该结果只证明最小 SMTP 接收链路，不证明公网投递、认证加密、反垃圾、邮件解析或附件安全。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>v0.26.0 证据只覆盖本机回环地址上的一次最小明文会话和 42B 邮件内容；未覆盖公网并发、大附件、异常命令、连接超时和长期运行。</li><li>不要把测试配置直接暴露为公网开放中继；必须限制网络来源、校验收件人与转发权限，并设计认证、授权、速率限制和滥用防护。</li><li>TLS/STARTTLS、AUTH、SPF/DKIM/DMARC、反垃圾、病毒扫描、退信、队列重试和投递信誉不属于本次实测范围，需完整邮件方案另行实现。</li><li>收到的原始邮件还需安全解析头部、编码、MIME 与附件；邮件内容可能含钓鱼链接、恶意附件或伪造发件人，不能直接信任或展示为安全内容。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/emersion/go-smtp" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/network/protocol/index.html">查看同场景全部 78 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/alanh-pyxical/go-oid4vp" target="_blank" rel="noopener" data-oss-related-key="alanh-pyxical-go-oid4vp" data-oss-detail-href="alanh-pyxical-go-oid4vp.html">alanh-pyxical/go-oid4vp</a></strong><span>alanh-pyxical/go-oid4vp 是 网络与系统 / 网络协议 场景下的 Go 开源库，模块路径为 github.com/alanh-pyxical/go-oid4vp。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/aozmekik/go-idempotency" target="_blank" rel="noopener" data-oss-related-key="aozmekik-go-idempotency" data-oss-detail-href="aozmekik-go-idempotency.html">aozmekik/go-idempotency</a></strong><span>aozmekik/go-idempotency 是 网络与系统 / 网络协议 场景下的 Go 开源库，模块路径为 github.com/aozmekik/go-idempotency。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/Azure/go-ntlmssp" target="_blank" rel="noopener" data-oss-related-key="azure-go-ntlmssp" data-oss-detail-href="azure-go-ntlmssp.html">Azure/go-ntlmssp</a></strong><span>Azure/go-ntlmssp 是 网络与系统 / 网络协议 场景下的 Go 开源库，模块路径为 github.com/Azure/go-ntlmssp。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/bndr/gojenkins" target="_blank" rel="noopener" data-oss-related-key="bndr-gojenkins" data-oss-detail-href="bndr-gojenkins.html">bndr/gojenkins</a></strong><span>bndr/gojenkins 是 网络与系统 / 网络协议 场景下的 Go 开源库，模块路径为 github.com/bndr/gojenkins。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/camgunz/go-nntp" target="_blank" rel="noopener" data-oss-related-key="camgunz-go-nntp" data-oss-detail-href="camgunz-go-nntp.html">camgunz/go-nntp</a></strong><span>camgunz/go-nntp 是 网络与系统 / 网络协议 场景下的 Go 开源库，模块路径为 github.com/camgunz/go-nntp。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/ccding/go-stun" target="_blank" rel="noopener" data-oss-related-key="ccding-go-stun" data-oss-detail-href="ccding-go-stun.html">ccding/go-stun</a></strong><span>ccding/go-stun 是 网络与系统 / 网络协议 场景下的 Go 开源库，模块路径为 github.com/ccding/go-stun。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/emersion/go-smtp" target="_blank" rel="noopener">emersion/go-smtp</a><br>模块：<code>github.com/emersion/go-smtp</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=c530fd014ede" defer></script>
+<script src="../../../assets/oss-search.js?v=c530fd014ede" defer></script>
+</body>
+</html>
