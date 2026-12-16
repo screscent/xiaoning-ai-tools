@@ -1,6 +1,43 @@
 {
   "items": [
     {
+      "id": "bytecodealliance-wasm-tools-go-cm",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R056：依据 v0.3.2 字符串/数值 ABI 复测、cm 包测试、根 go.mod 与 Apache-2.0 LICENSE 整理；纠正根模块安装路径，并明确旧 module deprecated、未验证真实 WASM 组件和新版迁移。",
+      "date": "2026-12-17",
+      "fields": {
+        "module": "github.com/bytecodealliance/wasm-tools-go",
+        "summary": "为 Go 与 WebAssembly Component Model 的边界提供 Canonical ABI 类型和基础转换，涵盖字符串、列表、布尔、数值以及 Option、Result、Variant 等布局类型；它不是完整的 WASM 运行时。",
+        "capabilities": [
+          "实际导入路径为 `github.com/bytecodealliance/wasm-tools-go/cm`；包内提供 LowerString/LiftString、LowerList/LiftList 以及 bool、float32、float64 等与 Core WebAssembly 标量之间的转换。",
+          "提供 List、Option、Result、Variant、Tuple、Resource 等用于匹配组件模型内存布局的类型；具体生成代码如何使用这些类型需结合 WIT 绑定与对应版本工具链。",
+          "v0.3.2 实测企业订单字符串按 UTF-8 长度 12 升降级往返一致，bool 与 0/1 转换正确，F32 1.5 和 F64 2.25 的位模式及往返结果符合预期。",
+          "本站在 Go 1.26.4 环境运行该版本 `go test ./cm` 通过；测试通过只覆盖 cm 包自身，不代表端到端组件已经生成、编译或运行。"
+        ],
+        "use_cases": [
+          "在 WASM 组件绑定生成代码中承载字符串、列表、可选值、结果和变体等跨语言数据类型。",
+          "在宿主或 guest 的边界层进行 Canonical ABI 所需的标量位模式转换，并与组件运行时的调用约定配合。",
+          "维护仍使用旧版 wasm-tools-go 的 Go 插件或组件集成；新项目应先评估迁移到 `go.bytecodealliance.org` 及当前工具链。",
+          "本页安装命令指向根模块且未锁定版本；复现上述证据时应显式使用 `go get github.com/bytecodealliance/wasm-tools-go@v0.3.2`，不要把无版本命令理解为已验证新版。"
+        ],
+        "boundaries": [
+          "v0.3.2 的根 go.mod 已标注 `Deprecated: use go.bytecodealliance.org instead.`；本页验证的是 2024-11-06 发布的旧模块，不代表当前首选方案，也未验证新 module v0.7.0 的 API 或迁移步骤。",
+          "cm 是 ABI 基础包，不是 WASM 虚拟机、编译器、WIT 生成器或完整插件系统；不能仅凭这些转换函数声称组件可运行、沙箱安全或跨语言互操作通过。",
+          "未实测 WIT 绑定生成、真实组件编译/加载/调用、资源所有权与释放、列表边界、指针生命周期、UTF-8 校验、32 位与对齐、线程/GC 或恶意输入；unsafe 转换要求调用方满足对应 ABI 不变量。",
+          "本站只复测少量字符串与数值样本，未覆盖全部类型、非法布尔/数值、超长或未对齐数据、内存越界及不同 GOARCH；引入前应在目标 Go 版本、架构和运行时做端到端验证。",
+          "Apache-2.0 的专利授权、NOTICE、第三方依赖及生成代码条款需由分发方结合具体版本和依赖树复核。"
+        ],
+        "evidence": {
+          "build": "判定证据记录：v0.3.2 构建与 M5 通过。该版本发布于 2024-11-06，对应 tag commit 873df0aa521fc32cd493d658c62da97c94590ffb；`cm/go.mod` 不存在，根 module 为 `github.com/bytecodealliance/wasm-tools-go`、go 1.22.0。本站以 go1.26.4 darwin/arm64、CGO_ENABLED=0 复跑探针，并运行 `go test ./cm` 通过。",
+          "license_check": "已回读 v0.3.2 根 LICENSE 为 Apache License 2.0；仍需检查 NOTICE、直接和间接依赖以及生成代码的适用条款。",
+          "observed": "本站输出：`企业订单` lower/lift 后相等且 len=12；true→1、false→0、U32 0→false；F32 1.5→U32 1069547520→1.5；F64 2.25→U64 4612248968380809216→2.25。`go test ./cm` 返回 ok。",
+          "note": "结果只证明这些纯 ABI 转换样本和 cm 包测试在指定版本通过，不证明 WASM 组件端到端行为、内存安全、资源清理、跨语言兼容性或新版迁移已经验证。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "colespringer-waxflow-codec-ape",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R055：依据提交 3c1c506 的 APE 解码实测、上游 fixtures、根 go.mod 与 MIT LICENSE 整理；纠正根模块安装路径，并明确只验证解码、分类沿用 media/video 的疑点。",
