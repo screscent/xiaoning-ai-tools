@@ -3512,7 +3512,7 @@
   {
     "id": "bubbletea",
     "repo": "bubbletea",
-    "module": "github.com/charmbracelet/bubbletea",
+    "module": "charm.land/bubbletea/v2",
     "url": "https://github.com/charmbracelet/bubbletea",
     "name": "bubbletea",
     "l1": "dev",
@@ -3526,15 +3526,34 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "用于 Go 构建交互式终端界面的 TUI 框架，以 Model、Init、Update、View 和 Msg/Cmd 组织状态更新与副作用；v2 的实际模块路径为 charm.land/bubbletea/v2，旧 github.com/charmbracelet/bubbletea 已标记弃用。",
     "source_seq": 120,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "采用 Elm 式单向数据流：Init 返回初始命令，Update 处理按键、窗口尺寸和自定义消息并返回新 Model，View 生成 tea.View 内容。",
+      "提供键盘、窗口尺寸、鼠标等消息类型以及 tea.Quit、命令执行和 Program 运行时；颜色、样式、光标、图片等能力需按 v2 API 与终端支持情况使用。",
+      "支持把定时器、网络响应和其它 I/O 作为 Msg 回流到 Update，适合将耗时任务与界面状态更新分离；本站未实测这些并发与 I/O 路径。",
+      "v2.4.1 的无终端按键状态更新、View.Content、窗口尺寸消息和 Quit 命令已复测，选定的 Key/View 相关包测试通过。"
+    ],
+    "use_cases": [
+      "为命令行工具增加方向键选择、表单填写、多选确认、进度展示和退出确认，减少自行处理终端按键与重绘的工作。",
+      "构建运维控制台、部署向导、日志查看器或后台任务状态面板，把命令执行结果和异步事件映射为可交互的终端视图。",
+      "在 SSH 或本地终端中提供轻量交互界面；正式使用前应在目标操作系统、终端、字符集和窗口尺寸下做人工验收。"
+    ],
+    "boundaries": [
+      "本站只直接调用 Model 的 Update/View 并执行 tea.Quit 返回的命令，没有启动 Program 或连接真实 TTY；不能据此声称实际屏幕绘制、光标定位、颜色、样式、滚动、鼠标、图片、输入法、剪贴板或 alt-screen 已验证。",
+      "未覆盖 macOS、Linux、Windows 的具体终端差异，也未验证 SSH、tmux、终端缩放、窄屏、Unicode/宽字符、无障碍和长时间运行；这些需要目标环境的交互式测试。",
+      "未验证大量日志或超大列表的渲染性能、复杂布局、鼠标命中、取消与超时、Cmd 并发和资源清理；异步任务仍需应用设计上下文、错误处理和退出策略。",
+      "v2 的 KeyPressMsg、tea.View 等接口与 v1 示例不能直接混用；旧 v1 module 已弃用。升级时应按 v2 文档迁移并固定版本，完整直接和间接依赖许可另审。"
+    ],
+    "evidence": {
+      "build": "使用 v2.4.1，tag 对应提交 5fa601554ac54b88b389c6a313866229d1f07bac（2026-12-16），go.mod 为 `charm.land/bubbletea/v2`、go 1.26.0。本站以 go1.26.4 下载模块并运行独立探针，`go test charm.land/bubbletea/v2 -run 'TestKey|TestView' -count=1` 通过；该筛选不等于上游全套测试。",
+      "license_check": "已回读 v2.4.1 LICENSE 为 MIT License（Copyright 2020-2026 Charmbracelet, Inc.），GitHub 仓库未归档；charm.land/cvt、ultraviolet、x/ansi 等直接和间接依赖的许可仍需在分发前逐项复核。",
+      "observed": "构造 `tea.KeyPressMsg{Code: tea.KeyUp}` 与 KeyDown，依次执行 up、up、down 后 `View().Content` 为 `count=1`；发送 Width=100、Height=40 的 WindowSizeMsg 后仍为 count=1。q 键返回 tea.Quit，执行其 Cmd 得到 `tea.QuitMsg`，退出前后视图内容保持 count=1。",
+      "note": "该证据只证明指定 Model 在无终端条件下的消息处理、视图字符串和退出命令，不证明真实终端交互、完整渲染、跨平台、性能、网络/异步命令或生产可用性。"
+    },
     "updated_at": "2026-12-16"
   },
   {
