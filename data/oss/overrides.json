@@ -1,6 +1,41 @@
 {
   "items": [
     {
+      "id": "karalabe-hid",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R061：依据当前 master 伪版本的 macOS CGO 构建、22 设备枚举和并发枚举测试，以及 LICENSE.md/README 整理；纠正单一 BSD 标签为平台相关许可，明确未打开或读写真实设备、未验证其它操作系统。",
+      "date": "2026-12-17",
+      "fields": {
+        "license": "Linux LGPL-2.1-or-later；其它平台 BSD-3-Clause（组件另有许可）",
+        "summary": "用于 Go 程序通过 CGO 与随仓库提供的 hidapi 访问 USB HID 设备，可枚举设备、读取厂商/产品信息，并在取得设备句柄后进行报告读写；具体通信协议由设备固件和业务定义。",
+        "capabilities": [
+          "提供 Enumerate(vendorID, productID) 枚举匹配设备，vendor 或 product 为 0 时使用通配；DeviceInfo 包含路径、VID/PID、版本、序列号、厂商、产品和接口等信息。",
+          "支持按 DeviceInfo 打开设备，以及 Read、Write、ReadTimeout 和 Close 等操作；是否阻塞、报告长度和超时语义需结合操作系统与设备实现。",
+          "随源码集成 hidapi，面向 Linux、macOS 和 Windows；Linux 还涉及 libusb、libudev 及相应系统库和权限配置。",
+          "本站在 macOS 完成 CGO 构建、全量枚举与并发枚举测试；未打开设备，因此不把读写 API 的存在表述为设备通信已验证。"
+        ],
+        "use_cases": [
+          "为硬件钱包、安全令牌、游戏控制器、传感器或定制 USB HID 外设开发桌面端配置与通信工具。",
+          "在设备管理程序中按 VID/PID 发现设备、显示基础信息，并引导用户完成连接、授权或固件配置。",
+          "作为底层 HID 通道与上层协议结合；报文格式、校验、序号、重连和固件升级逻辑仍需应用自行实现并测试。"
+        ],
+        "boundaries": [
+          "本站只验证 macOS 上的构建与枚举，未打开、读取或写入任何真实设备，也未验证硬件钱包认证、固件升级、断连重连、并发占用、超时和不同报告描述符。",
+          "未验证 Windows、Linux、FreeBSD 等平台的编译、驱动、libudev/libusb 依赖、权限提示和签名分发；移动端与 WebUSB 不在支持范围。",
+          "枚举结果可能包含设备路径、序列号等稳定标识，日志、崩溃报告和界面展示应最小化并脱敏；打开设备前还需确认用户意图和访问权限。",
+          "许可并非单一 BSD：上游说明 Linux 为 LGPL-2.1-or-later、其它平台为 BSD-3-Clause；hidapi 可在 GPLv3、BSD-style 或 HIDAPI 原许可中选择，libusb、gowchar 等组件也有各自条款。静态/动态链接、修改和分发方式需由法务或发布负责人结合完整依赖树复核。"
+        ],
+        "evidence": {
+          "build": "历史目录没有可引用的真实设备实测。本站于 2026-12-17 对当前 master 提交 f5d04adeffebd8c81a6f69ec187baebc31856b42（伪版本 v0.0.0-20260315100226-f5d04adeffeb，go 1.19）在 darwin/arm64、go1.26.4、CGO_ENABLED=1 下完成构建与枚举；`TestThreadedEnumerate` 通过（8 线程、每线程 512 次枚举）。该提交晚于 2019 年的 v1.0.0，包含 hidapi/libusb 更新。",
+          "license_check": "注册表仅写 BSD-3-Clause，但上游 LICENSE.md 明确：Linux 上为 GNU LGPL 2.1 or later，其它平台为 3-clause BSD；hidapi 可在 GPLv3、BSD-style 与原始 HIDAPI 许可中选择，另列 libusb、go.hid、gowchar 许可。本页按平台展示，正式分发仍需复核完整文本与链接方式。",
+          "observed": "macOS 上 `Supported()=true`，`Enumerate(0,0)` 返回 err=nil、count=22；探针只打印前 5 项的 VID/PID、厂商和用途字段，未输出设备路径或序列号，未调用 Open/Read/Write。",
+          "note": "结果只证明本机系统可以编译并枚举 HID 设备，不证明任何具体外设可打开、可读写、符合其协议，也不证明其它操作系统、权限模型、硬件兼容性或许可合规已经完成。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "yaml-go-yaml",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R060：依据 v2.1.0 配置解析/回写复测、README、LICENSE 与当前 v3/v4 go.mod 整理；明确旧 v2 的 GitHub +incompatible 与 gopkg.in canonical 导入差异，未验证 v3/v4 迁移和复杂 YAML 安全边界。",
