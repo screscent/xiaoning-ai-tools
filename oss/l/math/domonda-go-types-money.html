@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>domonda/go-types/money 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于 Go 业务系统解析、校验和格式化币种与金额，提供 Currency、Amount、CurrencyAmount、DecimalAmount、CentAmount 和 Rate 等类型；实际导入根模块下的 money 子包 查看…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/math/domonda-go-types-money.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="domonda/go-types/money 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于 Go 业务系统解析、校验和格式化币种与金额，提供 Currency、Amount、CurrencyAmount、DecimalAmount、CentAmount 和 Rate 等类型；实际导入根模块下的 money 子包 查看…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/math/domonda-go-types-money.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="domonda/go-types/money 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于 Go 业务系统解析、校验和格式化币种与金额，提供 Currency、Amount、CurrencyAmount、DecimalAmount、CentAmount 和 Rate 等类型；实际导入根模块下的 money 子包 查看…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"domonda/go-types/money","description":"用于 Go 业务系统解析、校验和格式化币种与金额，提供 Currency、Amount、CurrencyAmount、DecimalAmount、CentAmount 和 Rate 等类型；实际导入根模块下的 money 子包","codeRepository":"https://github.com/domonda/go-types","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/math/domonda-go-types-money.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"数学与工程","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/math/"},{"@type":"ListItem","position":4,"name":"domonda/go-types/money","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/math/domonda-go-types-money.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/domonda/go-types" data-key="domonda-go-types-money">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/math/index.html">数学与工程</a></li><li><a href="../../c/math/units/index.html">单位与计量</a></li><li aria-current="page">domonda/go-types/money</li></ol></nav>
+
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/math/index.html">数学与工程</a> / <a href="../../c/math/units/index.html">单位与计量</a></p>
+  <h1>domonda/go-types/money</h1>
+  <p class="oss-lead">用于 Go 业务系统解析、校验和格式化币种与金额，提供 Currency、Amount、CurrencyAmount、DecimalAmount、CentAmount 和 Rate 等类型；实际导入根模块下的 money 子包</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/domonda/go-types" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/domonda/go-types</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>3.9 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>数学与工程 / 单位与计量</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于 Go 业务系统解析、校验和格式化币种与金额，提供 Currency、Amount、CurrencyAmount、DecimalAmount、CentAmount 和 Rate 等类型；实际导入根模块下的 money 子包</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>实际导入路径为 `github.com/domonda/go-types/money`；提供 ISO 4217 币种代码的有效性、规范化与 JSON/文本/数据库等值转换，具体币种范围和 MinorUnits 以目标版本为准。</li><li>支持从带币种符号或代码、千分位和小数的文本解析 CurrencyAmount，并可用 acceptedDecimals 限制允许的小数位数。</li><li>提供金额格式化、按小数位/分取整、字符串转换以及 DecimalAmount/CentAmount 等相关表示；本站未逐项验证这些算术与取整路径。</li><li>v1.0.0-beta.2 的 EUR 解析、规范化、错误小数位和未知币种拒绝已复测，money 包测试通过。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>在发票、报价、报销或订单入口把用户输入的 EUR 1,234.50 等文本转换为币种和金额结构，再执行字段与业务校验。</li><li>在 API、表单、CSV 或数据库边界统一币种代码和金额格式，减少各模块自行解析千分位、小数符和币种造成的分歧。</li><li>在财务系统中作为值对象的输入层之一；入账、对账、税务和汇率换算仍需独立的 decimal 记账规则与审计流程。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/domonda/go-types</code><button type="button" data-copy="go get github.com/domonda/go-types" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>已有 v1.0.0-beta.2 的 EUR 解析记录。该 tag 内容提交为 7fc5b04f6bf6944406c27dc4795814540a97e191（2026-10-16），根 go.mod 为 `github.com/domonda/go-types`、go 1.26.0，money 目录无独立 go.mod。本站以 go1.26.4、CGO_ENABLED=0 复跑，并执行 money 包测试通过。</dd></div><div><dt>license_check</dt><dd>已回读 v1.0.0-beta.2 根 LICENSE 为 MIT License（Copyright 2026 Domonda GmbH）；仍需核对 go-errs、go-pretty 等直接和间接依赖许可。</dd></div><div><dt>observed</dt><dd>`ParseCurrencyAmount(&quot;EUR 1,234.50&quot;, 2)` 返回 Currency=EUR、Amount=1234.50、err=nil，币种与 Amount.Valid 均为 true；CurrencyAmountParser 规范化为 `EUR 1234.50`。`EUR 1,234.505` 在只接受 2 位小数时返回错误，`XYZ 12.00` 因未知币种返回错误。</dd></div><div><dt>note</dt><dd>结果只证明指定欧元文本的解析、规范化与两类错误输入，不证明所有币种/locale、金额算术、舍入、汇率、会计或支付合规。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>`Amount` 底层是 float64，不是任意精度 decimal；大额、长时间累计、特定舍入和二进制浮点误差必须结合 DecimalAmount/CentAmount 或其它定点方案评估，不能直接宣称满足所有会计精度要求。</li><li>未验证汇率获取与换算、税务、账期、借贷记账、对账、支付、退款和多币种汇兑损益；Rate 类型存在不代表这些业务流程已经实现或通过验证。</li><li>只验证欧元样本和两个错误输入，未覆盖全部币种及 MinorUnits、locale 歧义、货币符号、负数/零/超大值、NaN/Inf、重复符号和其它语言提示。</li><li>未逐项验证 JSON/SQL/XML 往返、数据库 NULL、并发、fuzz、beta 版本 API 稳定性及跨版本兼容；正式使用应固定版本并用自己的账务样本回归。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/domonda/go-types" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/math/units/index.html">查看同场景全部 19 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/alecthomas/units" target="_blank" rel="noopener" data-oss-related-key="alecthomas-units" data-oss-detail-href="alecthomas-units.html">alecthomas/units</a></strong><span>alecthomas/units 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/alecthomas/units。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/amiranmanesh/go-persian-tools" target="_blank" rel="noopener" data-oss-related-key="amiranmanesh-go-persian-tools" data-oss-detail-href="amiranmanesh-go-persian-tools.html">amiranmanesh/go-persian-tools</a></strong><span>amiranmanesh/go-persian-tools 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/amiranmanesh/go-persian-tools。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/bas-dehaan/MT-SICS" target="_blank" rel="noopener" data-oss-related-key="bas-dehaan-mt-sics" data-oss-detail-href="bas-dehaan-mt-sics.html">bas-dehaan/MT-SICS</a></strong><span>bas-dehaan/MT-SICS 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/bas-dehaan/MT-SICS。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/bcicen/go-units" target="_blank" rel="noopener" data-oss-related-key="bcicen-go-units" data-oss-detail-href="bcicen-go-units.html">bcicen/go-units</a></strong><span>bcicen/go-units 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/bcicen/go-units。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/dnoe/sievelint" target="_blank" rel="noopener" data-oss-related-key="dnoe-sievelint" data-oss-detail-href="dnoe-sievelint.html">dnoe/sievelint</a></strong><span>dnoe/sievelint 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/dnoe/sievelint。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/nikolaydubina/fpmoney" target="_blank" rel="noopener" data-oss-related-key="fpmoney" data-oss-detail-href="fpmoney.html">fpmoney</a></strong><span>fpmoney 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/nikolaydubina/fpmoney。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/domonda/go-types" target="_blank" rel="noopener">domonda/go-types/money</a><br>模块：<code>github.com/domonda/go-types</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=720c4beb00a8" defer></script>
+<script src="../../../assets/oss-search.js?v=720c4beb00a8" defer></script>
+</body>
+</html>

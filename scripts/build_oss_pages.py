@@ -887,7 +887,7 @@ def shell_page(
 </header>
 <main class="wrap oss-wrap oss-main">
   <nav class="oss-breadcrumb" aria-label="面包屑"><ol>{''.join(crumb_items)}</ol></nav>
-  {content}
+{content}
 </main>
 <footer class="oss-site-footer">
   <div class="wrap oss-wrap">

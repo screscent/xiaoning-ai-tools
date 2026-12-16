@@ -32331,7 +32331,7 @@
   {
     "id": "domonda-go-types-money",
     "repo": "domonda/go-types/money",
-    "module": "github.com/domonda/go-types/money",
+    "module": "github.com/domonda/go-types",
     "url": "https://github.com/domonda/go-types",
     "name": "domonda/go-types/money",
     "l1": "math",
@@ -32345,15 +32345,34 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "用于 Go 业务系统解析、校验和格式化币种与金额，提供 Currency、Amount、CurrencyAmount、DecimalAmount、CentAmount 和 Rate 等类型；实际导入根模块下的 money 子包。",
     "source_seq": 1125,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "实际导入路径为 `github.com/domonda/go-types/money`；提供 ISO 4217 币种代码的有效性、规范化与 JSON/文本/数据库等值转换，具体币种范围和 MinorUnits 以目标版本为准。",
+      "支持从带币种符号或代码、千分位和小数的文本解析 CurrencyAmount，并可用 acceptedDecimals 限制允许的小数位数。",
+      "提供金额格式化、按小数位/分取整、字符串转换以及 DecimalAmount/CentAmount 等相关表示；本站未逐项验证这些算术与取整路径。",
+      "v1.0.0-beta.2 的 EUR 解析、规范化、错误小数位和未知币种拒绝已复测，money 包测试通过。"
+    ],
+    "use_cases": [
+      "在发票、报价、报销或订单入口把用户输入的 EUR 1,234.50 等文本转换为币种和金额结构，再执行字段与业务校验。",
+      "在 API、表单、CSV 或数据库边界统一币种代码和金额格式，减少各模块自行解析千分位、小数符和币种造成的分歧。",
+      "在财务系统中作为值对象的输入层之一；入账、对账、税务和汇率换算仍需独立的 decimal 记账规则与审计流程。"
+    ],
+    "boundaries": [
+      "`Amount` 底层是 float64，不是任意精度 decimal；大额、长时间累计、特定舍入和二进制浮点误差必须结合 DecimalAmount/CentAmount 或其它定点方案评估，不能直接宣称满足所有会计精度要求。",
+      "未验证汇率获取与换算、税务、账期、借贷记账、对账、支付、退款和多币种汇兑损益；Rate 类型存在不代表这些业务流程已经实现或通过验证。",
+      "只验证欧元样本和两个错误输入，未覆盖全部币种及 MinorUnits、locale 歧义、货币符号、负数/零/超大值、NaN/Inf、重复符号和其它语言提示。",
+      "未逐项验证 JSON/SQL/XML 往返、数据库 NULL、并发、fuzz、beta 版本 API 稳定性及跨版本兼容；正式使用应固定版本并用自己的账务样本回归。"
+    ],
+    "evidence": {
+      "build": "已有 v1.0.0-beta.2 的 EUR 解析记录。该 tag 内容提交为 7fc5b04f6bf6944406c27dc4795814540a97e191（2026-10-16），根 go.mod 为 `github.com/domonda/go-types`、go 1.26.0，money 目录无独立 go.mod。本站以 go1.26.4、CGO_ENABLED=0 复跑，并执行 money 包测试通过。",
+      "license_check": "已回读 v1.0.0-beta.2 根 LICENSE 为 MIT License（Copyright 2026 Domonda GmbH）；仍需核对 go-errs、go-pretty 等直接和间接依赖许可。",
+      "observed": "`ParseCurrencyAmount(\"EUR 1,234.50\", 2)` 返回 Currency=EUR、Amount=1234.50、err=nil，币种与 Amount.Valid 均为 true；CurrencyAmountParser 规范化为 `EUR 1234.50`。`EUR 1,234.505` 在只接受 2 位小数时返回错误，`XYZ 12.00` 因未知币种返回错误。",
+      "note": "结果只证明指定欧元文本的解析、规范化与两类错误输入，不证明所有币种/locale、金额算术、舍入、汇率、会计或支付合规。"
+    },
     "updated_at": "2026-12-16"
   },
   {
