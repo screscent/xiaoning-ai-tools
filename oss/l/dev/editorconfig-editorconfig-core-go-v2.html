@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>editorconfig/editorconfig-core-go/v2 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="在 Go 程序中读取和解析 EditorConfig 配置，按文件匹配规则取得缩进、换行、字符集等项目编辑风格属性 查看 Go 模块 github.com/editorconfig/editorconfig-core-go/v2…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/editorconfig-editorconfig-core-go-v2.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="editorconfig/editorconfig-core-go/v2 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="在 Go 程序中读取和解析 EditorConfig 配置，按文件匹配规则取得缩进、换行、字符集等项目编辑风格属性 查看 Go 模块 github.com/editorconfig/editorconfig-core-go/v2…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/editorconfig-editorconfig-core-go-v2.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="editorconfig/editorconfig-core-go/v2 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="在 Go 程序中读取和解析 EditorConfig 配置，按文件匹配规则取得缩进、换行、字符集等项目编辑风格属性 查看 Go 模块 github.com/editorconfig/editorconfig-core-go/v2…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"editorconfig/editorconfig-core-go/v2","description":"在 Go 程序中读取和解析 EditorConfig 配置，按文件匹配规则取得缩进、换行、字符集等项目编辑风格属性","codeRepository":"https://github.com/editorconfig/editorconfig-core-go","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/editorconfig-editorconfig-core-go-v2.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"开发与代码","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/dev/"},{"@type":"ListItem","position":4,"name":"editorconfig/editorconfig-core-go/v2","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/editorconfig-editorconfig-core-go-v2.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/editorconfig/editorconfig-core-go/v2" data-key="editorconfig-editorconfig-core-go-v2">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/dev/index.html">开发与代码</a></li><li><a href="../../c/dev/tooling/index.html">生成与规则</a></li><li aria-current="page">editorconfig/editorconfig-core-go/v2</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/dev/index.html">开发与代码</a> / <a href="../../c/dev/tooling/index.html">生成与规则</a></p>
+  <h1>editorconfig/editorconfig-core-go/v2</h1>
+  <p class="oss-lead">在 Go 程序中读取和解析 EditorConfig 配置，按文件匹配规则取得缩进、换行、字符集等项目编辑风格属性</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/editorconfig/editorconfig-core-go" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/editorconfig/editorconfig-core-go/v2</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>Apache-2.0</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2.5 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>开发与代码 / 生成与规则</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>在 Go 程序中读取和解析 EditorConfig 配置，按文件匹配规则取得缩进、换行、字符集等项目编辑风格属性</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>解析 `.editorconfig` 文件及其中的 section 规则，为指定文件计算适用的编辑属性。</li><li>实测可读取 indent_style 与 indent_size 等常用字段，便于在代码生成、检查或 CI 中遵循项目风格。</li><li>可与格式化、lint、代码审查工具组合，把编辑器配置作为工程一致性检查的输入。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>在 CI 或本地检查工具中读取项目的缩进和换行约定，再调用对应格式化器。</li><li>让代码生成器根据目标项目的 EditorConfig 选择 tab/空格、缩进宽度和行尾风格。</li><li>在多语言仓库中统一读取基础编辑属性，但具体规则仍需各语言工具实际执行。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/editorconfig/editorconfig-core-go/v2</code><button type="button" data-copy="go get github.com/editorconfig/editorconfig-core-go/v2" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。</dd></div><div><dt>license_check</dt><dd>上游记录为 Apache-2.0；仍应核对目标版本、NOTICE 及直接、间接依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：v2.6.5 读取 `.editorconfig` 返回 err=nil，indent_style=&quot;tab&quot;、indent_size=&quot;4&quot;。</dd></div><div><dt>note</dt><dd>该结果只证明指定配置样本的两个属性可读取，不代表所有匹配规则、属性或编辑器兼容性已经验证。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>v2.6.5 证据只覆盖 `.editorconfig` 中 indent_style=tab、indent_size=4 的读取；未覆盖复杂 glob、嵌套目录、root、字符集和全部属性。</li><li>该库负责解析和匹配配置，不会自动改写源码，也不能保证所有编辑器、IDE 或格式化器对规则的支持完全一致。</li><li>通配符、section 优先级、路径分隔符和向上查找规则应在目标仓库结构中测试；CI 应同时验证实际格式化结果。</li><li>安装路径必须保留 /v2；当前 master 与历史 tag 的 Go 版本要求不同，需按实际使用版本核对工具链和依赖。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>Apache-2.0</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/editorconfig/editorconfig-core-go" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/dev/tooling/index.html">查看同场景全部 27 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/beaglabs/carnyx" target="_blank" rel="noopener" data-oss-related-key="beaglabs-carnyx" data-oss-detail-href="beaglabs-carnyx.html">beaglabs/carnyx</a></strong><span>beaglabs/carnyx 是 开发与代码 / 生成与规则 场景下的 Go 开源库，模块路径为 github.com/beaglabs/carnyx/formats/sigmf。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/brianvoe/gofakeit" target="_blank" rel="noopener" data-oss-related-key="brianvoe-gofakeit" data-oss-detail-href="brianvoe-gofakeit.html">brianvoe/gofakeit</a></strong><span>brianvoe/gofakeit 是 开发与代码 / 生成与规则 场景下的 Go 开源库，模块路径为 github.com/brianvoe/gofakeit/v7。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/dnoe/cargolint" target="_blank" rel="noopener" data-oss-related-key="dnoe-cargolint" data-oss-detail-href="dnoe-cargolint.html">dnoe/cargolint</a></strong><span>dnoe/cargolint 是 开发与代码 / 生成与规则 场景下的 Go 开源库，模块路径为 github.com/dnoe/cargolint。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/lerenn/asyncapi-codegen" target="_blank" rel="noopener" data-oss-related-key="github-com-lerenn-asyncapi-codegen" data-oss-detail-href="github-com-lerenn-asyncapi-codegen.html">github.com/lerenn/asyncapi-codegen</a></strong><span>github.com/lerenn/asyncapi-codegen 是 开发与代码 / 生成与规则 场景下的 Go 开源库，模块路径为 github.com/lerenn/asyncapi-codegen。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/markuskont/go-sigma-rule-engine" target="_blank" rel="noopener" data-oss-related-key="github-com-markuskont-go-sigma-rule-engine" data-oss-detail-href="github-com-markuskont-go-sigma-rule-engine.html">github.com/markuskont/go-sigma-rule-engine</a></strong><span>github.com/markuskont/go-sigma-rule-engine 是 开发与代码 / 生成与规则 场景下的 Go 开源库，模块路径为…</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/golangci/misspell" target="_blank" rel="noopener" data-oss-related-key="golangci-misspell" data-oss-detail-href="golangci-misspell.html">golangci/misspell</a></strong><span>golangci/misspell 是 开发与代码 / 生成与规则 场景下的 Go 开源库，模块路径为 github.com/golangci/misspell。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/editorconfig/editorconfig-core-go" target="_blank" rel="noopener">editorconfig/editorconfig-core-go/v2</a><br>模块：<code>github.com/editorconfig/editorconfig-core-go/v2</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=abecdccb6739" defer></script>
+<script src="../../../assets/oss-search.js?v=abecdccb6739" defer></script>
+</body>
+</html>

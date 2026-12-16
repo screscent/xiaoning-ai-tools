@@ -7901,15 +7901,33 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "在 Go 程序中读取和解析 EditorConfig 配置，按文件匹配规则取得缩进、换行、字符集等项目编辑风格属性。",
     "source_seq": 275,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "解析 `.editorconfig` 文件及其中的 section 规则，为指定文件计算适用的编辑属性。",
+      "实测可读取 indent_style 与 indent_size 等常用字段，便于在代码生成、检查或 CI 中遵循项目风格。",
+      "可与格式化、lint、代码审查工具组合，把编辑器配置作为工程一致性检查的输入。"
+    ],
+    "use_cases": [
+      "在 CI 或本地检查工具中读取项目的缩进和换行约定，再调用对应格式化器。",
+      "让代码生成器根据目标项目的 EditorConfig 选择 tab/空格、缩进宽度和行尾风格。",
+      "在多语言仓库中统一读取基础编辑属性，但具体规则仍需各语言工具实际执行。"
+    ],
+    "boundaries": [
+      "v2.6.5 证据只覆盖 `.editorconfig` 中 indent_style=tab、indent_size=4 的读取；未覆盖复杂 glob、嵌套目录、root、字符集和全部属性。",
+      "该库负责解析和匹配配置，不会自动改写源码，也不能保证所有编辑器、IDE 或格式化器对规则的支持完全一致。",
+      "通配符、section 优先级、路径分隔符和向上查找规则应在目标仓库结构中测试；CI 应同时验证实际格式化结果。",
+      "安装路径必须保留 /v2；当前 master 与历史 tag 的 Go 版本要求不同，需按实际使用版本核对工具链和依赖。"
+    ],
+    "evidence": {
+      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "上游记录为 Apache-2.0；仍应核对目标版本、NOTICE 及直接、间接依赖许可。",
+      "observed": "判定证据记录：v2.6.5 读取 `.editorconfig` 返回 err=nil，indent_style=\"tab\"、indent_size=\"4\"。",
+      "note": "该结果只证明指定配置样本的两个属性可读取，不代表所有匹配规则、属性或编辑器兼容性已经验证。"
+    },
     "updated_at": "2026-12-16"
   },
   {
