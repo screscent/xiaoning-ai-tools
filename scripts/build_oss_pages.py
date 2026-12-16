@@ -210,13 +210,11 @@ def import_catalog(catalog_dir: Path | None = None, source_csv: Path | None = No
             "license": row.get("license", "").strip(),
             "quality_tier": row.get("quality_tier", "").strip(),
             "size_mb": size,
-            "size_mb_raw": size_raw,
             "dependency": row.get("dependency", "").strip(),
             "language": row.get("language", "").strip(),
             "availability": row.get("availability", "").strip(),
             "alternative_of": row.get("alternative_of", "").strip(),
-            "source_summary": row.get("summary", "").strip(),
-            # summary 只存经过审核的公开覆盖；原始过程记录留在 source_summary。
+            # 原始说明只保留在外层只读 CSV；公开注册表不承载过程记录。
             "summary": "",
             "source_seq": source_seq,
             "content_tier": "T-A",
@@ -231,8 +229,8 @@ def import_catalog(catalog_dir: Path | None = None, source_csv: Path | None = No
         old = previous.get(repo)
         if old:
             for field in EDITABLE_FIELDS:
-                # 旧版曾把原始 summary 同时写入 summary；迁移时不得当作公开覆盖。
-                if field == "summary" and old.get("source_summary") is None:
+                # summary 只能来自带 editor/reason/date 的 overrides，绝不继承旧导入原文。
+                if field == "summary":
                     continue
                 if field in old:
                     item[field] = old[field]
@@ -307,8 +305,9 @@ def registry_data():
 
 
 PUBLIC_PROCESS_PHRASES = (
-    "原构建失败", "路径修正", "备选", "去重标记", "去重+1", "联网复测",
-    "构建/许可/依赖/体积", "构建复核通过", "模块缓存只读", "本轮", "批次",
+    "原构建失败", "路径修正", "备选", "去重标记", "去重+1", "联网复测", "联网复核",
+    "无 git tag", "@latest 不可解析", "构建/许可/依赖/体积", "构建复核通过",
+    "模块缓存只读", "本轮", "批次", "source_summary", "size_mb_raw",
 )
 FIXTURE_SECTIONS = (
     "oss-detail-hero", "oss-facts", "oss-overview", "oss-capabilities", "oss-usecases", "oss-quickstart",
@@ -371,16 +370,14 @@ def check_generated_html(include_fixture: bool = False, libs: list | None = None
             if phrase in search_text:
                 phrase_hits.append({"page": "assets/search-index-oss.js", "phrase": phrase})
                 errors.append(f"search-index-oss.js 含过程措辞 {phrase}")
-    if libs is not None:
-        public_text = "\n".join(p.read_text(encoding="utf-8") for p in public_html_paths(include_fixture)) + "\n" + search_text
-        raw_leaks = []
-        for lib in libs:
-            raw = str(lib.get("source_summary") or "").strip()
-            if len(raw) >= 20 and not str(lib.get("summary") or "").strip() and raw in public_text:
-                raw_leaks.append(lib.get("id"))
-                errors.append(f"原始 source_summary 被完整公开: {lib.get('id')}")
-    else:
-        raw_leaks = []
+    public_json_paths = sorted((DATA_DIR / "*.json").parent.glob("*.json"))
+    for path in public_json_paths:
+        text = path.read_text(encoding="utf-8")
+        for phrase in ("source_summary", "size_mb_raw", "原构建失败", "联网复核", "无 git tag"):
+            if phrase in text:
+                phrase_hits.append({"page": path.relative_to(ROOT).as_posix(), "phrase": phrase})
+                errors.append(f"公开注册表含禁止字段/过程措辞 {phrase}: {path.name}")
+    raw_leaks = []
     fixture_path = OSS_DIR / "_template-fixture.html"
     fixture = {"exists": fixture_path.exists(), "checked": include_fixture and fixture_path.exists(), "sections": {}}
     if include_fixture:
@@ -497,8 +494,22 @@ def check_registry(check_generated: bool = True) -> dict:
                 errors.append(f"{field} 必须为 list: {lid}")
         if not isinstance(lib.get("evidence"), dict):
             errors.append(f"evidence 必须为 object: {lid}")
-        if "source_summary" not in lib:
-            errors.append(f"source_summary 缺失（需重新导入）: {lid}")
+        if "source_summary" in lib or "size_mb_raw" in lib:
+            errors.append(f"公开注册表含原始过程/原始体积字段: {lid}")
+        if str(lib.get("summary") or "").strip():
+            approved = any(
+                (x.get("id") or x.get("key")) == lid
+                and isinstance(x.get("fields"), dict)
+                and str(x["fields"].get("summary") or "").strip()
+                and x.get("editor") and x.get("reason") and x.get("date")
+                for x in overrides if isinstance(x, dict)
+            ) or any(
+                (x.get("id") or x.get("key")) == lid
+                and "summary" in x and x.get("editor") and x.get("reason") and x.get("date")
+                for x in overrides if isinstance(x, dict)
+            )
+            if not approved:
+                errors.append(f"公开 summary 缺少已审核 overrides 来源: {lid}")
 
     content_stats = {"fallback": 0, "selected": 0, "process_hits": []}
     cat_name_map = {x.get("id"): x.get("name") for x in categories if isinstance(x, dict)}
@@ -722,19 +733,10 @@ def is_process_segment(segment: str) -> bool:
 def public_summary_info(lib: dict, limit: int = 150, cat_name: str = "", scenario_name: str = "") -> tuple[str, bool]:
     """返回公开摘要及是否使用分类兜底。"""
     override = str(lib.get("summary") or "").strip()
-    raw = override or str(lib.get("source_summary") or "")
     selected = []
-    if override:
-        candidates = summary_segments(override)
-    else:
-        candidates = [x for x in summary_segments(raw) if not is_process_segment(x)]
-    for segment in candidates:
-        if is_process_segment(segment):
-            continue
-        if not override and not CAPABILITY_MARKERS.search(segment):
-            continue
-        # 即使分句未命中过程词，也不保留明显的实测数字/结果串。
-        if not override and PROCESS_RESULT.search(segment):
+    # 只有经 overrides 审核写入的 summary 才公开；未审核源说明一律不自动提炼。
+    for segment in summary_segments(override) if override else []:
+        if is_process_segment(segment) or PROCESS_RESULT.search(segment):
             continue
         if len(segment) < 8 or re.match(r"^(?:无|但|而|非|不是|未|当前无|仅)", segment):
             continue
@@ -1031,7 +1033,7 @@ def render_l2(cat: dict, scenario: dict, siblings, libs) -> str:
 <header class="oss-hero oss-hero-compact">
   <p class="oss-kicker"><a href="{e(cat_href)}">{e(cat['name'])}</a> / 场景页</p>
   <h1>{e(scenario['name'])}</h1>
-  <p class="oss-lead">本场景收录 {len(scenario_libs)} 个库。每个条目展示源清单简介、许可证与质量标签；标为“建设中”的库暂未生成独立说明书。</p>
+  <p class="oss-lead">本场景收录 {len(scenario_libs)} 个库。每个条目展示客观分类、许可证与质量标签；标为“建设中”的库暂未生成独立说明书，可先访问上游仓库。</p>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="{e(cat_href + '#oss-scenario-' + scenario['id'])}">在大类中查看分组</a><a class="oss-button" href="{e(relative_href(rel, 'oss/index.html'))}">全部分类</a></div>
 </header>
 <nav class="oss-chip-list" aria-label="相邻场景">{''.join(sibling_links)}</nav>
@@ -1086,7 +1088,8 @@ def resolve_related(lib: dict, libs, limit: int = 6) -> list[dict]:
         [x for x in libs if x["l1"] == lib["l1"]],
     ]
     for pool in pools:
-        ordered = sorted(pool, key=lambda x: (not x.get("built"), lib_sort_key(x)))
+        # 只能使用稳定顺序；若按 built 排序，新建一页会改写其它旧详情并破坏 H11。
+        ordered = sorted(pool, key=lib_sort_key)
         for candidate in ordered:
             if len(selected) >= limit:
                 break
@@ -1137,7 +1140,7 @@ def render_library(lib: dict, cat: dict, scenario: dict, libs, rel: str | None =
         ("质量标签", lib.get("quality_tier") or "未分级", False),
         ("目录置信度", lib.get("confidence") or "待复核", False),
         ("目录体积", f'{lib["size_mb"]} MB（源目录口径）' if isinstance(lib.get("size_mb"), (int, float)) else "未记录可解析数值", False),
-        ("依赖检查", lib.get("dependency") or "未记录", False),
+        ("依赖记录", f'{lib.get("dependency")}（源目录字段）' if lib.get("dependency") else "未记录", False),
         ("所属场景", f'{cat["name"]} / {scenario["name"]}', False),
     ]
     fact_html = "".join(
