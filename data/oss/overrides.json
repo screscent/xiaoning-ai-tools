@@ -1,6 +1,40 @@
 {
   "items": [
     {
+      "id": "sky-flux-flux",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R057：原目录 M5 待纸面，依据 v1.0.3 本站独立调度探针、全包测试、go.mod 与 MIT LICENSE 补证；明确未验证学习效果、参数优化收益与真实长期日志，分类沿用 network/cloud 并登记疑点。",
+      "date": "2026-12-17",
+      "fields": {
+        "summary": "用于在 Go 学习应用中实现 FSRS v6 间隔重复调度：根据用户评分维护卡片的学习、重学和复习状态，计算下次复习时间、记忆稳定性、难度与可提取率，并支持评分预览和复习日志重放。",
+        "capabilities": [
+          "提供卡片与调度器模型，支持 Again、Hard、Good、Easy 评分，以及 Learning、Review、Relearning 状态和学习步骤。",
+          "可计算下次到期时间、Stability、Difficulty 和指定时刻的 Retrievability；支持提交前预览四种评分结果。",
+          "支持用 ReviewLog 重放重建卡片状态、可选间隔随机化和 JSON 序列化；是否启用 fuzz、学习步骤和最大间隔由调度配置决定。",
+          "独立 optimizer 包可从复习历史优化 FSRS 参数，并提供基于模拟的最优保留率计算；这些优化能力未在本站探针中训练或评估。"
+        ],
+        "use_cases": [
+          "为单词、题库、医学或法律学习应用安排复习提醒，把用户每次回忆评分转换为下一次学习时间。",
+          "在离线卡片服务或学习客户端中保存卡片调度状态与复习日志，并在多设备同步后重建复习进度。",
+          "在产品中提供“忘记、困难、良好、简单”四种结果的时间预览，帮助用户理解不同评分对复习计划的影响。"
+        ],
+        "boundaries": [
+          "它是复习调度算法库，不提供题库、课程内容、账号体系、通知推送、学习统计后台或多端同步服务；当前目录把它归入网络/云场景，但实际用途是教育与间隔重复。",
+          "单个固定卡片序列只能验证调度实现的基本行为，不能证明长期记忆改善、学习效果、算法在所有人群和材料上的校准，也不能替代教学研究。",
+          "未实测参数优化训练、最优保留率模拟的收益和收敛质量，也未覆盖大量真实复习日志、跨时区/夏令时、乱序或重复日志、未来时间、并发更新、JSON 跨版本兼容和 fuzz 分布。",
+          "上线前需按产品配置学习步骤、最大间隔、时区与日志去重，并处理并发评分和设备时钟偏差；复习记录可能包含学习行为等个人信息，应限制访问并制定保留与删除策略。"
+        ],
+        "evidence": {
+          "build": "本站于 2026-12-17 在 v1.0.3（commit 49ba4bcad04b7c30e53fe8ac0d8f431e05a6bf8c）使用 go1.26.4 darwin/arm64、CGO_ENABLED=0 运行独立探针；根 go.mod 为 `github.com/sky-flux/flux`、go 1.26.0，无第三方 require。`go test ./... -count=1` 通过，包含根包与 optimizer。",
+          "license_check": "已回读 v1.0.3 上游 LICENSE 为 MIT License（Copyright 2025 sky-flux）；仍需核对示例、测试数据及用户复习内容的独立许可与隐私要求。",
+          "observed": "固定 UTC 时间、DesiredRetention=0.9、DisableFuzzing=true，三次 Good：第 1 次 Learning、Due=2026-12-17T02:10:00Z；第 2 次 Review、Due=2026-12-19T02:10:00Z；第 3 次 Review、Due=2026-12-30T02:10:00Z。第 3 次到期时 Retrievability=0.899819。四种评分均返回预览；DesiredRetention=1.5 返回配置错误。",
+          "note": "以上是单一新卡片、固定时间和连续 Good 的可复现样本，不是历史 M5 记录，也不代表任意评分序列、优化器、真实用户数据或长期记忆效果已验证。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "bytecodealliance-wasm-tools-go-cm",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R056：依据 v0.3.2 字符串/数值 ABI 复测、cm 包测试、根 go.mod 与 Apache-2.0 LICENSE 整理；纠正根模块安装路径，并明确旧 module deprecated、未验证真实 WASM 组件和新版迁移。",
