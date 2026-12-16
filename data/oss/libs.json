@@ -34847,15 +34847,33 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "用于 Go 程序读取和处理 OpenStreetMap 数据，提供 OSM 对象模型与 XML 扫描等组件，可作为路网分析、地理数据清洗和路线工具的数据接入层。",
     "source_seq": 1220,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "提供 OSM 节点、路径、关系等数据结构及相关处理包，具体覆盖范围以 v0.9.0 API 为准。",
+      "可通过 `osmxml` 扫描 OSM XML；实测一个输入得到 objects=1，扫描错误为 nil。",
+      "可把扫描出的 OSM 对象交给自己的过滤、存储或空间计算流程，用于构建区域路网或资产地理数据集。"
+    ],
+    "use_cases": [
+      "读取城市或区域 OSM XML，提取节点、道路和关系，再导入 PostGIS、图引擎或自定义路网模型。",
+      "在物流路线、门店覆盖和地理分析前做数据清洗、标签筛选和格式转换；路线规划与距离计算需另用路由组件。",
+      "对 OSM 导出文件做离线检查和统计，例如对象数量、标签完整性和指定类型要素筛选。"
+    ],
+    "boundaries": [
+      "v0.9.0 证据只覆盖一个 OSM XML 对象的扫描；完整 node/way/relation、嵌套关系、变更集、异常 XML、PBF、大文件和断点恢复仍需测试。",
+      "该库是 OSM 数据处理组件，不是地图渲染器、地理编码器、空间数据库、路径规划器、VRP 求解器或实时交通服务；不能由 objects=1 推断可规划路线或计算准确距离矩阵。",
+      "XML 可解析不代表几何、拓扑、标签或坐标合法；道路连通性、单行限制、转向关系、坐标系和数据时效性需独立校验。处理不可信导出文件时应限制大小、嵌套、对象数量、内存和解析时间。",
+      "OSM 数据有独立的使用与许可条件，通常涉及 ODbL、署名及衍生作品义务；本页所述软件许可不覆盖地图数据。发布派生数据、地图或服务前应核对 OSM 版权声明和适用条款。"
+    ],
+    "evidence": {
+      "build": "判定证据记录：v0.9.0 在 CGO_ENABLED=0 环境构建运行；本站未重新编译。v0.9.0 go.mod 已回读为 `github.com/paulmach/osm`、go 1.23。",
+      "license_check": "已回读 v0.9.0 LICENSE.md，为 MIT License（Copyright 2013 Paul Mach）；这是软件许可，不代表 OSM 地图数据许可，依赖仍需另核。",
+      "observed": "判定证据记录：`osmxml` 扫描 OSM XML 得到 objects=1、scan_err=<nil>，M5_PASS。",
+      "note": "该结果只证明指定最小 XML 样本可扫描，不代表完整 OSM 规范、PBF、全球数据、拓扑正确、路由能力、性能或 OSM 数据合规已经验证。"
+    },
     "updated_at": "2026-12-16"
   },
   {
