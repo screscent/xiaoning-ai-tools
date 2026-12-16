@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>robfordww/finident 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于校验和计算 LEI、ISIN 等金融标识符的校验位，可在企业开户、证券资料和合同数据入库前发现明显的编码或录入错误 查看 Go 模块 github.com/robfordww/finident…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/general/robfordww-finident.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="robfordww/finident 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于校验和计算 LEI、ISIN 等金融标识符的校验位，可在企业开户、证券资料和合同数据入库前发现明显的编码或录入错误 查看 Go 模块 github.com/robfordww/finident…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/general/robfordww-finident.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="robfordww/finident 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于校验和计算 LEI、ISIN 等金融标识符的校验位，可在企业开户、证券资料和合同数据入库前发现明显的编码或录入错误 查看 Go 模块 github.com/robfordww/finident…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"robfordww/finident","description":"用于校验和计算 LEI、ISIN 等金融标识符的校验位，可在企业开户、证券资料和合同数据入库前发现明显的编码或录入错误","codeRepository":"https://github.com/robfordww/finident","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/general/robfordww-finident.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"通用与基础","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/general/"},{"@type":"ListItem","position":4,"name":"robfordww/finident","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/general/robfordww-finident.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/robfordww/finident" data-key="robfordww-finident">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/general/index.html">通用与基础</a></li><li><a href="../../c/general/misc/index.html">待归类</a></li><li aria-current="page">robfordww/finident</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/general/index.html">通用与基础</a> / <a href="../../c/general/misc/index.html">待归类</a></p>
+  <h1>robfordww/finident</h1>
+  <p class="oss-lead">用于校验和计算 LEI、ISIN 等金融标识符的校验位，可在企业开户、证券资料和合同数据入库前发现明显的编码或录入错误</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：待复核</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/robfordww/finident" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/robfordww/finident</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>推荐</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>待复核</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2.3 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>通用与基础 / 待归类</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于校验和计算 LEI、ISIN 等金融标识符的校验位，可在企业开户、证券资料和合同数据入库前发现明显的编码或录入错误</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>验证 LEI 与 ISIN 字符串是否符合相应的结构和校验规则，并在校验失败时返回错误。</li><li>提供校验位计算能力；实测可由 ISIN 主体部分计算出两位校验码。</li><li>可作为表单和主数据入库的第一道格式检查，与企业注册信息、证券主数据等权威来源组合使用。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>在企业或金融机构资料录入时检查 LEI 的长度、字符和校验位，及时拦截末位录入错误。</li><li>在证券、合同或发票相关数据导入时检查 ISIN，并计算缺失的校验位。</li><li>在数据清洗流程中批量标记可疑标识符，再由权威注册表或人工复核确认。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/robfordww/finident</code><button type="button" data-copy="go get github.com/robfordww/finident" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。</dd></div><div><dt>license_check</dt><dd>上游记录为 MIT；仍应核对目标版本及依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：v0.2.1 的 LEI 5493001KJTIIGC8Y1R12 通过，修改末位报 checksum failed；ISIN US0378331005 通过、末位改为 4 后报错；CalculateChecksum(&quot;US037833100&quot;) 返回 &quot;05&quot;。</dd></div><div><dt>note</dt><dd>证据明确校验失败为 (false, err) 且 err 非 nil；未覆盖注册有效性、全部标识符变体和批量性能。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>v0.2.1 证据只覆盖一个 LEI、一个 ISIN、末位篡改和一次校验位计算；其它国家、特殊编码和边界样本需自行验证。</li><li>通过校验只说明字符串符合相应算法，不代表该主体或证券真实存在、当前有效、未注销，也不代表它与当前交易对手或资产匹配。</li><li>校验位计算不能替代正式编码分配机构、注册库或监管名单；需要实时有效性时应接入权威数据源并保留核验时间。</li><li>失败路径同时返回 false 和非 nil error，调用方必须处理错误，不能忽略返回值或把所有失败都当成同一种业务状态。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/robfordww/finident" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/general/misc/index.html">查看同场景全部 505 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/aalpar/crdt" target="_blank" rel="noopener" data-oss-related-key="aalpar-crdt" data-oss-detail-href="aalpar-crdt.html">aalpar/crdt</a></strong><span>aalpar/crdt 是 通用与基础 / 待归类 场景下的 Go 开源库，模块路径为 github.com/aalpar/crdt。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/aas-core-works/aas-core3.1-golang" target="_blank" rel="noopener" data-oss-related-key="aas-core-works-aas-core3-1-golang" data-oss-detail-href="aas-core-works-aas-core3-1-golang.html">aas-core-works/aas-core3.1-golang</a></strong><span>aas-core-works/aas-core3.1-golang 是 通用与基础 / 待归类 场景下的 Go 开源库，模块路径为 github.com/aas-core-works/aas-core3.1-golan…</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/abcubed3/postcode" target="_blank" rel="noopener" data-oss-related-key="abcubed3-postcode" data-oss-detail-href="abcubed3-postcode.html">abcubed3/postcode</a></strong><span>abcubed3/postcode 是 通用与基础 / 待归类 场景下的 Go 开源库，模块路径为 github.com/abcubed3/postcode。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/abema/go-timecode" target="_blank" rel="noopener" data-oss-related-key="abema-go-timecode" data-oss-detail-href="abema-go-timecode.html">abema/go-timecode</a></strong><span>abema/go-timecode 是 通用与基础 / 待归类 场景下的 Go 开源库，模块路径为 github.com/abema/go-timecode。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/aclindsa/ofxgo" target="_blank" rel="noopener" data-oss-related-key="aclindsa-ofxgo" data-oss-detail-href="aclindsa-ofxgo.html">aclindsa/ofxgo</a></strong><span>aclindsa/ofxgo 是 通用与基础 / 待归类 场景下的 Go 开源库，模块路径为 github.com/aclindsa/ofxgo。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/ahmetb/go-linq" target="_blank" rel="noopener" data-oss-related-key="ahmetb-go-linq-v3" data-oss-detail-href="ahmetb-go-linq-v3.html">ahmetb/go-linq/v3</a></strong><span>ahmetb/go-linq/v3 是 通用与基础 / 待归类 场景下的 Go 开源库，模块路径为 github.com/ahmetb/go-linq/v3。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/robfordww/finident" target="_blank" rel="noopener">robfordww/finident</a><br>模块：<code>github.com/robfordww/finident</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=f33219ceaec6" defer></script>
+<script src="../../../assets/oss-search.js?v=f33219ceaec6" defer></script>
+</body>
+</html>
