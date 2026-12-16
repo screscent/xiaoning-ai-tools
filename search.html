@@ -43,10 +43,10 @@ function render(){
  cnt.textContent=rows.length+' 个结果';
  list.innerHTML=rows.slice(0,120).map(x=>`<a class="result" href="${esc(x.u)}"><strong>${esc(x.n)}</strong><span>${esc(x.d)}</span><em>${esc(x.tn)}</em></a>`).join('');
  empty.hidden=rows.length!==0;
- const emptyIsOss=scope==='oss';
- document.getElementById('empty-title').textContent=emptyIsOss?'没有匹配的开源库':'没有匹配的工具';
- document.getElementById('empty-copy').textContent=emptyIsOss?'试试更短的关键词，或按 16 个技术分类继续浏览全部库；未建详情的条目可定位到分类库卡并前往上游仓库。':'试试更短的名称、工具集或分类关键词，也可以清空分类筛选后重试。';
- document.getElementById('empty-link').textContent=emptyIsOss?'浏览开源库分类 →':'浏览全部工具分类 →';
+ const emptyIsOss=scope==='oss', emptyIsAll=scope==='all';
+ document.getElementById('empty-title').textContent=emptyIsOss?'没有匹配的开源库':emptyIsAll?'没有匹配的结果':'没有匹配的工具';
+ document.getElementById('empty-copy').textContent=emptyIsOss?'试试更短的关键词，或按 16 个技术分类继续浏览全部库；未建详情的条目可定位到分类库卡并前往上游仓库。':emptyIsAll?'试试更短的名称、模块或分类关键词，也可以分别检查在线工具与开源库分类。':'试试更短的名称、工具集或分类关键词，也可以清空分类筛选后重试。';
+ document.getElementById('empty-link').textContent=emptyIsOss?'浏览开源库分类 →':emptyIsAll?'浏览在线工具分类 →':'浏览全部工具分类 →';
  document.getElementById('empty-link').setAttribute('href',emptyIsOss?'oss/index.html':'index.html#tool-sets');
  filters.hidden=scope==='oss';
  document.getElementById('search-title').textContent=scope==='oss'?'搜索开源库':scope==='tool'?'搜索工具':'搜索工具与开源库';
