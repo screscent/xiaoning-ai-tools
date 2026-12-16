@@ -17,21 +17,24 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="jsonx::unflat">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">把点号键还原成层级结构；单层键保持原样，非对象输入会提示。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">还原</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
+<section class="panel tool-workspace" data-form="jsonx::unflat" data-shape="unflat-path-mapper" data-workspace="W-11+W-03" data-relation="R2">
+  <div class="ws-grid">
+    <div class="ws-preview">
+      <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">粘贴扁平对象后点击「还原」</p></div>
+    </div>
+    <div class="ws-controls">
+      <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">点号还原对象，[0] 还原数组；含点号的字面键用 [&quot;a.b&quot;]，冲突不覆盖。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+      <div id="toolFormFields" class="form-grid"></div>
+      <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+      <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+      <div class="actions form-actions">
+        <button id="formRun" class="primary" type="button">还原</button>
+        <button id="formReset" class="ghost" type="button">重置</button>
+        <button id="formCopy" class="ghost" type="button">复制结果</button>
+        <span id="formMsg" class="msg" aria-live="polite"></span>
+      </div>
+    </div>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴扁平对象后点击「还原」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/jsonx/fmt.html">格式化</a><a class="chip" href="../../tools/jsonx/min.html">压缩</a><a class="chip" href="../../tools/jsonx/lint.html">校验</a><a class="chip" href="../../tools/jsonx/esc.html">转义</a></div></section>
 <details class="advanced-input">
@@ -42,7 +45,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "unflat"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 10, "label": "扁平对象", "default": "{\"a.b\":1,\"a.c\":2}", "placeholder": "粘贴点号键扁平对象"}], "compose": "{value}", "example": "{\"a.b\":1,\"a.c\":2}", "submitLabel": "还原", "hint": "把点号键还原成层级结构；单层键保持原样，非对象输入会提示。", "empty": "粘贴扁平对象后点击「还原」", "result": {"primaryMatch": "^\\{"}, "presets": [{"label": "点号键", "values": {"value": "{\"a.b\":1,\"a.c\":2}"}}, {"label": "单层", "values": {"value": "{\"a\":1,\"b\":2}"}}, {"label": "深路径", "values": {"value": "{\"a.b.c\":1}"}}, {"label": "非对象", "values": {"value": "[1]"}}], "key": "unflat"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 12, "isWide": true, "label": "扁平对象", "default": "{\"a.b\":1,\"a.c\":2}", "placeholder": "例如 {\"a.b\":1,\"a[0]\":2,\"[\\\"a.b\\\"]\":3}"}], "compose": "{value}", "example": "{\"a.b\":1,\"a.c\":2}", "submitLabel": "还原", "copyLabel": "复制 JSON", "hint": "点号还原对象，[0] 还原数组；含点号的字面键用 [\"a.b\"]，冲突不覆盖。", "empty": "粘贴扁平对象后点击「还原」", "shape": "unflat-path-mapper", "result": {"view": "rv07", "allowPlainOutput": true, "primaryMatch": "^\\{", "title": "还原 JSON", "tag": "路径映射 · 冲突检查"}, "workspace": {"model": "W-11+W-03", "relation": "R2", "layout": "unflat-path-mapper", "result": "rv07", "initialRun": true, "presetToggle": true, "copyRaw": false, "live": false}, "presets": [{"label": "点号键", "values": {"value": "{\"a.b\":1,\"a.c\":2}"}}, {"label": "单层", "values": {"value": "{\"a\":1,\"b\":2}"}}, {"label": "深路径", "values": {"value": "{\"a.b.c\":1}"}}, {"label": "非对象", "values": {"value": "[1]"}}], "key": "unflat"};</script>
 <script src="../../assets/toolsets/jsonx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

@@ -1390,19 +1390,96 @@ function jxFlatten(s){
   }catch(e){if(e&&e.__flatCode&&e.message)return fail(e.message);return fail('扁平化失败：当前 JSON 超出浏览器处理能力，请减少嵌套、节点或路径长度后重试')}
 }
 function jxUnflatten(s){
-  let o;try{o=JSON.parse(s)}catch(e){return '解析失败：'+e.message}
-  if(!o||typeof o!=='object'||Array.isArray(o))return '需要扁平对象，如 {"a.b":1}';
-  const root={};
-  for(const k of Object.keys(o)){
-    const parts=String(k).split('.');
-    let cur=root;
-    parts.forEach((p,i)=>{
-      if(i===parts.length-1){cur[p]=o[k];return}
-      if(typeof cur[p]!=='object'||cur[p]===null||Array.isArray(cur[p]))cur[p]={};
-      cur=cur[p];
-    });
+  const INPUT_LIMIT=2000000,NODE_LIMIT=40000,DEPTH_LIMIT=256,MEMBER_LIMIT=20000,SEGMENT_LIMIT=40000,PATH_LIMIT=1000000,OUTPUT_LIMIT=2000000;
+  const fail=message=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};
+  if(typeof s!=='string')s=String(s==null?'':s);
+  if(!s||/^[\t\r\n ]*$/.test(s))return fail('JSON 输入为空：请粘贴扁平对象，例如 {"a.b":1}');
+  if(s.length>INPUT_LIMIT)return fail('JSON 输入过大：最多支持 2000000 个 UTF-16 码元');
+  const n=s.length,nodes=[],numberRe=/-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;
+  let i=0,pathChars=0,pathSegments=0,inputArrays=0,unsafeNumbers=0,overflowNumbers=0;
+  const ident=/^[A-Za-z_$][A-Za-z0-9_$]*$/;
+  const syntax=(detail,pos=i)=>{const before=s.slice(0,pos),breaks=before.match(/\r\n|\r|\n/g)||[];const line=breaks.length+1,last=Math.max(before.lastIndexOf('\n'),before.lastIndexOf('\r'));const e=new Error('解析失败：第 '+line+' 行第 '+(pos-last)+' 列，'+detail);e.__unflatCode='syntax';throw e};
+  const resource=(code,message)=>{const e=new Error(message);e.__unflatCode=code;throw e};
+  const ws=()=>{while(i<n&&(s[i]===' '||s[i]==='\t'||s[i]==='\r'||s[i]==='\n'))i++};
+  const normalizeSurrogates=v=>{let out='';for(let j=0;j<v.length;j++){const u=v.charCodeAt(j);if(u>=0xD800&&u<=0xDBFF&&j+1<v.length){const l=v.charCodeAt(j+1);if(l>=0xDC00&&l<=0xDFFF){out+=v[j]+v[j+1];j++;continue}}out+=v[j]}return out};
+  function parseString(){
+    const start=i;i++;let out='';
+    const simple={'"':'"','\\':'\\','/':'/','b':'\b','f':'\f','n':'\n','r':'\r','t':'\t'};
+    while(i<n){const ch=s[i],code=s.charCodeAt(i);if(ch==='"'){i++;return normalizeSurrogates(out)}if(code<0x20)syntax('字符串中存在未转义控制字符');if(ch!=='\\'){out+=ch;i++;continue}
+      i++;if(i>=n)syntax('字符串转义未完成',start);const esc=s[i];i++;if(Object.prototype.hasOwnProperty.call(simple,esc)){out+=simple[esc];continue}if(esc!=='u')syntax('非法字符串转义');
+      if(i+4>n||!/^[0-9a-fA-F]{4}$/.test(s.slice(i,i+4)))syntax('\\u 后需要四位十六进制数字');out+=String.fromCharCode(parseInt(s.slice(i,i+4),16));i+=4;}
+    syntax('字符串未闭合',start);
   }
-  return JSON.stringify(root,null,2);
+  function parseValue(depth,key,index,topLevelObject=false){
+    if(nodes.length>=NODE_LIMIT)resource('nodes','JSON 节点过多：最多支持 40000 个节点');
+    const node={id:nodes.length,kind:null,key,index,children:[],value:null,numberRaw:null};nodes.push(node);
+    ws();if(i>=n)syntax('此处需要 JSON 值');const ch=s[i];
+    if(ch==='{'||ch==='['){if(depth>=DEPTH_LIMIT)resource('depth','JSON 嵌套过深：最多支持 256 层，根容器计 1 层，请减少嵌套');if(ch==='[')inputArrays++}
+    if(ch==='{'){
+      node.kind='object';i++;ws();if(s[i]==='}'){i++;return node}const seen=new Map();
+      while(true){ws();if(i>=n)syntax('对象未闭合');if(s[i]!=='"')syntax('对象成员名必须是双引号字符串');const childKey=parseString(),occurrence=(seen.get(childKey)||0)+1;seen.set(childKey,occurrence);
+        if(occurrence>1&&!topLevelObject)resource('duplicateMember','JSON 成员重复：嵌套值中同一对象不能出现重复成员：'+childKey.slice(0,120));
+        ws();if(i>=n||s[i]!==':')syntax('成员名后需要冒号');i++;const child=parseValue(depth+1,childKey,null,false);child.occurrence=occurrence;node.children.push(child);ws();
+        if(i>=n)syntax('对象未闭合');const sep=s[i];if(sep==='}'){i++;return node}if(sep!==',')syntax('对象成员之间需要逗号');i++;ws();if(s[i]==='}')syntax('对象不允许尾逗号');}
+    }
+    if(ch==='['){
+      node.kind='array';i++;ws();if(s[i]===']'){i++;return node}let childIndex=0;
+      while(true){const child=parseValue(depth+1,null,childIndex,false);node.children.push(child);childIndex++;ws();if(i>=n)syntax('数组未闭合');const sep=s[i];if(sep===']'){i++;return node}if(sep!==',')syntax('数组元素之间需要逗号');i++;ws();if(s[i]===']')syntax('数组不允许尾逗号');}
+    }
+    if(ch==='"'){node.kind='string';node.value=parseString();return node}
+    if(s.startsWith('true',i)){i+=4;node.kind='boolean';node.value=true;return node}if(s.startsWith('false',i)){i+=5;node.kind='boolean';node.value=false;return node}if(s.startsWith('null',i)){i+=4;node.kind='null';node.value=null;return node}
+    numberRe.lastIndex=i;const m=numberRe.exec(s);
+    if(m){const lexeme=m[0];i=numberRe.lastIndex;if(i<n&&(/[A-Za-z_]/.test(s[i])||s[i]==='.'))syntax('数字文法无效');const num=Number(lexeme),finite=Number.isFinite(num),unsafe=!finite||(Number.isInteger(num)&&Math.abs(num)>Number.MAX_SAFE_INTEGER);
+      node.kind='number';node.numberRaw=lexeme;node.numberFinite=finite;node.numberUnsafe=unsafe;if(unsafe)unsafeNumbers++;if(!finite)overflowNumbers++;return node}
+    syntax('无法识别的 JSON 值');
+  }
+  function parsePath(key){
+    if(!key)resource('path','路径格式错误：成员路径不能为空；示例 a.b 或 ["a.b"]');if(key[0]==='.')resource('path','路径格式错误：不能以点号开头；根标记只能是 $. 或 $[');
+    if(key==='$'||key.startsWith('$.')||key.startsWith('$['))resource('ambiguousDollar','根标记有歧义：裸 $、$. 和 $[ 不能作为还原路径；字面美元键请写 ["$"]');
+    const parts=[];let at=0;
+    function readBare(){const start=at;while(at<key.length&&key[at]!=='.'&&key[at]!=='['){if(key[at]===']')resource('path','路径格式错误：对象键中的 ] 必须使用 bracket 引号');at++}if(at===start)resource('path','路径格式错误：点号后缺少对象键；空键请使用 [""]');parts.push({kind:'key',name:key.slice(start,at)})}
+    if(key[0]!=='[')readBare();
+    while(at<key.length){
+      if(key[at]==='.'){at++;readBare();continue}if(key[at]!=='[')resource('path','路径格式错误：路径段后只能使用 .key、["key"] 或 [i]');
+      if(key[at+1]==='"'){const start=at+1;at+=2;let escaped=false;while(at<key.length){const c=key[at];if(escaped)escaped=false;else if(c==='\\')escaped=true;else if(c==='"')break;at++}if(at>=key.length||key[at+1]!==']')resource('path','路径格式错误：对象 bracket 需要 JSON 字符串和 ]；示例 ["a.b"]');let name;try{name=JSON.parse(key.slice(start,at+1))}catch(e){resource('path','路径格式错误：bracket 字符串不是合法 JSON 字符串')}parts.push({kind:'key',name:normalizeSurrogates(name)});at+=2;continue}
+      const m=/^\[([0-9]+)\]/.exec(key.slice(at));if(!m)resource('path','路径格式错误：数组下标应为 [0]，对象键应为 ["key"]');const digits=m[1];if(digits.length>1&&digits[0]==='0')resource('path','路径格式错误：数组下标不允许前导零');if(digits.length>10||(digits.length===10&&digits>'4294967294'))resource('path','路径格式错误：数组下标超出范围；最大 4294967294');parts.push({kind:'index',name:Number(digits)});at+=m[0].length;
+    }
+    if(!parts.length)resource('path','路径格式错误：未识别到有效路径');if(parts.length>DEPTH_LIMIT)resource('depth','JSON 嵌套过深：路径最多 256 段，请减少层级');return parts;
+  }
+  function normalizedPath(parts){return parts.map((p,pos)=>p.kind==='index'?'['+p.name+']':(pos===0&&p.name==='$'||!ident.test(p.name))?'['+JSON.stringify(p.name)+']':(pos===0?p.name:'.'+p.name)).join('')}
+  function makeNode(kind){return{kind,children:new Map(),value:null}}
+  function insert(root,parts,value,sourceKey){
+    let cur=root;
+    for(let pos=0;pos<parts.length;pos++){
+      const p=parts[pos],expected=p.kind==='index'?'array':'object';if(cur.kind!==expected)resource('pathType','还原路径冲突：对象键与数组下标不能用于同一容器；成员 '+sourceKey.slice(0,120));const last=pos===parts.length-1;
+      if(last){if(cur.children.has(p.name))resource('collision','还原路径冲突：同一路径或重复成员对应多个值；成员 '+sourceKey.slice(0,120));const leaf=makeNode('value');leaf.value=value;cur.children.set(p.name,leaf);return}
+      let child=cur.children.get(p.name),nextKind=parts[pos+1].kind==='index'?'array':'object';if(!child){child=makeNode(nextKind);cur.children.set(p.name,child)}else if(child.kind==='value')resource('overlap','还原路径冲突：已有叶子值不能继续展开为对象或数组；成员 '+sourceKey.slice(0,120));else if(child.kind!==nextKind)resource('overlap','还原路径冲突：同一前缀不能同时作为对象和数组；成员 '+sourceKey.slice(0,120));cur=child;
+    }
+  }
+  function validateArrays(node){
+    if(node.kind==='value')return;
+    if(node.kind==='array'){inputArrays++;const indices=[...node.children.keys()].sort((a,b)=>a-b);let missing=null;if(indices.length&&indices[0]!==0)missing=0;else for(let j=1;j<indices.length;j++)if(indices[j]!==indices[j-1]+1){missing=indices[j-1]+1;break}if(missing!==null)resource('gap','数组索引不连续：缺少下标 ['+missing+']；请补齐从 [0] 开始的所有索引')}
+    for(const child of node.children.values())validateArrays(child);
+  }
+  function orderedEntries(children){const indexed=[],other=[];for(const [k,v] of children){if(typeof k==='string'&&k.length<=10&&/^(?:0|[1-9][0-9]*)$/.test(k)){const num=Number(k);if(num<=4294967294){indexed.push([num,k,v]);continue}}other.push([k,v])}indexed.sort((a,b)=>a[0]-b[0]);return indexed.map(x=>[x[1],x[2]]).concat(other)}
+  function quoteKey(k){return JSON.stringify(String(k))}
+  function serializeAst(node,level){
+    const pad='  '.repeat(level),inner='  '.repeat(level+1);if(node.kind==='number')return node.numberRaw;if(node.kind==='string')return JSON.stringify(node.value);if(node.kind==='boolean')return node.value?'true':'false';if(node.kind==='null')return 'null';
+    if(node.kind==='array'){if(!node.children.length)return '[]';return '[\n'+node.children.map(c=>inner+serializeAst(c,level+1)).join(',\n')+'\n'+pad+']'}
+    if(!node.children.length)return '{}';return '{\n'+orderedEntries(new Map(node.children.map(c=>[c.key,c]))).map(([k,c])=>inner+quoteKey(k)+': '+serializeAst(c,level+1)).join(',\n')+'\n'+pad+'}';
+  }
+  function serializeTree(node,level){
+    if(node.kind==='value')return serializeAst(node.value,level);const pad='  '.repeat(level),inner='  '.repeat(level+1);
+    if(node.kind==='object'){if(!node.children.size)return '{}';return '{\n'+orderedEntries(node.children).map(([k,c])=>inner+quoteKey(k)+': '+serializeTree(c,level+1)).join(',\n')+'\n'+pad+'}'}
+    if(!node.children.size)return '[]';return '[\n'+[...node.children.entries()].sort((a,b)=>a[0]-b[0]).map(([,c])=>inner+serializeTree(c,level+1)).join(',\n')+'\n'+pad+']';
+  }
+  try{
+    if(s.charCodeAt(0)===0xFEFF)i++;ws();const rootValue=parseValue(0,null,null,true);ws();if(i!==n)syntax('根值之后存在多余内容');if(rootValue.kind!=='object')return fail('需要扁平对象，如 {"a.b":1}');if(rootValue.children.length>MEMBER_LIMIT)resource('members','还原成员过多：最多支持 20000 个顶层成员');
+    const rows=[];let trie=null;
+    for(const member of rootValue.children){const key=member.key;pathChars+=key.length;if(pathChars>PATH_LIMIT)resource('pathChars','路径总量过大：成员键合计最多 1000000 个 UTF-16 码元');const parts=parsePath(key);pathSegments+=parts.length;if(pathSegments>SEGMENT_LIMIT)resource('segments','还原路径段过多：合计最多 40000 段');if(!trie)trie=makeNode(parts[0].kind==='index'?'array':'object');const rootKind=parts[0].kind==='index'?'array':'object';if(trie.kind!==rootKind)resource('rootMix','还原路径冲突：不能混用根对象键与根数组下标');insert(trie,parts,member,key);rows.push({sourceKey:key,normalizedPath:normalizedPath(parts),segments:parts.map(p=>({kind:p.kind==='index'?'index':'key',name:p.name})),valueKind:member.kind,status:'ok'})}
+    if(!trie)trie=makeNode('object');validateArrays(trie);const raw=serializeTree(trie,0);if(raw.length>OUTPUT_LIMIT)resource('output','还原结果过大：最多支持 2000000 个输出字符');
+    const stats={inputMembers:rootValue.children.length,inputNodes:nodes.length,pathSegments,pathChars,arrayCount:inputArrays,unsafeNumbers,overflowNumbers,outputChars:raw.length,rootType:trie.kind,duplicateNestedMembers:0,truncated:false,limits:{input:INPUT_LIMIT,nodes:NODE_LIMIT,inputDepth:DEPTH_LIMIT,pathDepth:DEPTH_LIMIT,members:MEMBER_LIMIT,segments:SEGMENT_LIMIT,pathChars:PATH_LIMIT,output:OUTPUT_LIMIT}};const out=new String(raw);out.__xnUnflat={stats,rows};return out;
+  }catch(e){if(e&&e.__unflatCode&&e.message)return fail(e.message);return fail('还原失败：当前 JSON 或路径超出浏览器处理能力，请减少嵌套、节点或路径长度后重试')}
 }
 function jxSchema(s){
   let o;try{o=JSON.parse(s)}catch(e){return '解析失败：'+e.message}

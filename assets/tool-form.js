@@ -5068,6 +5068,43 @@
       });
       render();
     }
+    function renderJsonUnflatShell(raw, meta) {
+      if (!meta || !Array.isArray(meta.rows) || !meta.stats) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var st = meta.stats;
+      return '<div class="ws-xnunflat" data-members="' + Number(st.inputMembers || 0) + '" data-segments="' + Number(st.pathSegments || 0) + '" data-arrays="' + Number(st.arrayCount || 0) + '" data-unsafe="' + Number(st.unsafeNumbers || 0) + '" data-output-chars="' + Number(st.outputChars || 0) + '" data-shown="0" data-matches="0">' +
+        '<div class="ws-xnunflat-head"><div><h3>JSON 还原结构</h3><p>源成员 → 目标路径 · 数组连续检查 · 数字保留原文</p></div><span class="ws-xnunflat-mode">路径映射 · 安全冲突检查</span></div>' +
+        '<dl class="ws-xnunflat-stats"><div><dt>源成员</dt><b>' + Number(st.inputMembers || 0) + '</b></div><div><dt>路径段</dt><b>' + Number(st.pathSegments || 0) + '</b></div><div><dt>数组</dt><b>' + Number(st.arrayCount || 0) + '</b></div><div><dt>输出字符</dt><b>' + Number(st.outputChars || 0) + '</b></div></dl>' +
+        (Number(st.unsafeNumbers || 0) ? '<p class="ws-xnunflat-warning" role="status"><strong>' + Number(st.unsafeNumbers || 0) + ' 个数字有 Number 视图风险</strong><span>其中 ' + Number(st.overflowNumbers || 0) + ' 个转为 Number 后非有限；完整 JSON 保留原始数字词法。</span></p>' : '') +
+        '<label class="ws-xnunflat-search"><span>筛选源键或目标路径</span><input type="search" data-unflat-search placeholder="例如 a.b、[0]、a[&quot;特殊键&quot;]" autocomplete="off"></label>' +
+        '<p class="ws-xnunflat-summary" data-unflat-summary aria-live="polite"></p><div class="ws-xnunflat-rows" role="list" aria-label="源成员到目标路径的映射"></div>' +
+        '<p class="ws-xnunflat-empty" data-unflat-empty hidden><strong>没有匹配的成员</strong><span>可清空筛选；完整 JSON 与复制内容不受影响。</span></p>' +
+        '<button type="button" class="ghost ws-xnunflat-more" data-unflat-more hidden>再显示 300 行</button>' +
+        '<details class="ws-xnunflat-raw"><summary>查看完整还原 JSON（与复制结果一致）</summary><pre class="result-code"><code data-unflat-raw="1"></code></pre></details>' +
+        '<p class="ws-xnunflat-note">点号用于普通对象键，<code>[0]</code> 表示数组，含点号或方括号的字面键使用 <code>["key"]</code>；字面 <code>$</code> 首段规范为 <code>["$"]</code>。路径重叠、同路径多值和数组缺口会明确报错，不静默覆盖。</p></div>';
+    }
+    function mountJsonUnflat(raw, meta) {
+      var box = card.querySelector(".ws-xnunflat"); if (!box) return;
+      var rows = meta.rows, PAGE = 300, query = "", limit = PAGE, list = box.querySelector(".ws-xnunflat-rows"), search = box.querySelector("[data-unflat-search]"), summary = box.querySelector("[data-unflat-summary]"), empty = box.querySelector("[data-unflat-empty]"), more = box.querySelector("[data-unflat-more]");
+      function copyText(text, ok) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { if (msg) msg.textContent = ok; }).catch(function () { if (msg) msg.textContent = "复制失败"; }); else if (msg) msg.textContent = "复制不可用"; }
+      function makeRow(row, index) {
+        var el = document.createElement("div"); el.className = "ws-xnunflat-row"; el.setAttribute("role", "listitem"); el.dataset.memberIndex = String(index);
+        var source = document.createElement("code"); source.className = "ws-xnunflat-source"; source.textContent = row.sourceKey;
+        var arrow = document.createElement("span"); arrow.className = "ws-xnunflat-arrow"; arrow.textContent = "→"; arrow.setAttribute("aria-hidden", "true");
+        var target = document.createElement("span"); target.className = "ws-xnunflat-target";
+        row.segments.forEach(function (seg, si) { var chip = document.createElement("code"); chip.className = "ws-xnunflat-seg is-" + seg.kind; chip.textContent = seg.kind === "index" ? "[" + seg.name + "]" : (si ? "." : "") + seg.name; target.appendChild(chip); });
+        var kind = document.createElement("span"); kind.className = "ws-xnunflat-kind"; kind.textContent = row.valueKind;
+        var copy = document.createElement("button"); copy.type = "button"; copy.className = "ws-xnunflat-copy"; copy.dataset.unflatCopy = String(index); copy.setAttribute("aria-label", "复制第 " + (index + 1) + " 个成员的规范化路径"); copy.textContent = "复制路径";
+        el.appendChild(source); el.appendChild(arrow); el.appendChild(target); el.appendChild(kind); el.appendChild(copy); return el;
+      }
+      function render() {
+        var q = query.trim().toLowerCase(), matched = rows.map(function (row, index) { return { row: row, index: index }; }).filter(function (entry) { if (!q) return true; var row = entry.row; return (row.sourceKey + "\n" + row.normalizedPath + "\n" + row.valueKind + "\n" + row.segments.map(function (s) { return s.name; }).join("\n")).toLowerCase().indexOf(q) >= 0; });
+        var shown = matched.slice(0, limit); list.textContent = ""; var frag = document.createDocumentFragment(); shown.forEach(function (entry) { frag.appendChild(makeRow(entry.row, entry.index)); }); list.appendChild(frag);
+        box.dataset.shown = String(shown.length); box.dataset.matches = q ? String(matched.length) : "0"; empty.hidden = matched.length !== 0; more.hidden = matched.length <= shown.length; more.textContent = "再显示 300 行（剩余 " + (matched.length - shown.length) + "）";
+        summary.textContent = q ? "匹配 " + matched.length + " 个源成员；当前显示 " + shown.length + " 个。" : "共 " + rows.length + " 个源成员；当前显示 " + shown.length + " 个。";
+      }
+      search.addEventListener("input", function () { query = search.value; limit = PAGE; render(); }); more.addEventListener("click", function () { limit += PAGE; render(); });
+      list.addEventListener("click", function (event) { var button = event.target && event.target.closest ? event.target.closest("[data-unflat-copy]") : null; if (!button || !list.contains(button)) return; var row = rows[Number(button.dataset.unflatCopy)]; if (row) copyText(row.normalizedPath, "已复制路径"); }); render();
+    }
     function renderCsvTable(raw, meta) {
       if (!meta || !Array.isArray(meta.header) || !Array.isArray(meta.rows)) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var stats = '<dl class="ws-csvtable-stats">' +
@@ -6847,6 +6884,7 @@
           : cfg.key === "fromcsv" && meta && meta.jsonTable ? renderJsonTableSummary(raw, meta.jsonTable)
           : cfg.key === "tree" && meta && meta.jsonTree ? renderJsonTreeShell(raw, meta.jsonTree)
           : cfg.key === "flat" && meta && meta.jsonFlat ? renderJsonFlatShell(raw, meta.jsonFlat)
+          : cfg.key === "unflat" && meta && meta.jsonUnflat ? renderJsonUnflatShell(raw, meta.jsonUnflat)
           : '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
       } else if (view === "rv02" || view === "RV-02") {
         var rows = raw.split(/\r?\n/).map(function (line) {
@@ -6869,6 +6907,11 @@
         var flatRawNode = card.querySelector("[data-flat-raw]");
         if (flatRawNode) flatRawNode.textContent = raw;
         mountJsonFlat(raw, meta.jsonFlat);
+      }
+      if (cfg.key === "unflat" && meta && meta.jsonUnflat) {
+        var unflatRawNode = card.querySelector("[data-unflat-raw]");
+        if (unflatRawNode) unflatRawNode.textContent = raw;
+        mountJsonUnflat(raw, meta.jsonUnflat);
       }
       if (cfg.key === "tree" && meta && meta.jsonTree) {
         var treeRawNode = card.querySelector("[data-json-tree-raw]");
@@ -6963,7 +7006,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v), v.__xnField); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, csvTable: v.__xnCsvTable, jsonTable: v.__xnJsonTable, jsonTree: v.__xnJsonTree, jsonFlat: v.__xnFlat, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, csvTable: v.__xnCsvTable, jsonTable: v.__xnJsonTable, jsonTree: v.__xnJsonTree, jsonFlat: v.__xnFlat, jsonUnflat: v.__xnUnflat, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
       }).catch(function (e) {
         if (requestId === latestSubmit) setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

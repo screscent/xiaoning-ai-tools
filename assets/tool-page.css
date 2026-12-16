@@ -3075,3 +3075,29 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 @media (max-width:800px){.tool-workspace[data-form="jsonx::flat"] .ws-controls{order:1}.tool-workspace[data-form="jsonx::flat"] .ws-preview{order:2}.ws-jsonflat-rows{max-height:none}}
 @media (max-width:760px){.tool-workspace[data-form="jsonx::flat"] #presets .preset-chip,.tool-workspace[data-form="jsonx::flat"] #formRun,.tool-workspace[data-form="jsonx::flat"] #formReset,.tool-workspace[data-form="jsonx::flat"] #formCopy{min-height:44px}.ws-jsonflat-search input,.ws-jsonflat-more,.ws-jsonflat-copy{min-height:44px}.ws-jsonflat-row{grid-template-columns:minmax(0,1fr) auto}.ws-jsonflat-path,.ws-jsonflat-value,.ws-jsonflat-badges,.ws-jsonflat-copy{grid-column:1 / 3}.ws-jsonflat-raw .result-code{white-space:pre-wrap;overflow-wrap:anywhere}}
 @media (max-width:390px){.ws-jsonflat-stats{grid-template-columns:1fr}}
+/* R1074 jsonx/unflat：源成员→目标路径映射，仅本页 */
+.tool-workspace[data-form="jsonx::unflat"] textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55}
+.tool-workspace[data-form="jsonx::unflat"] #toolFormFields{grid-template-columns:1fr}
+.ws-xnunflat{display:grid;gap:12px;min-width:0}
+.ws-xnunflat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ws-xnunflat-head h3{margin:0;font-size:18px;line-height:1.3;color:var(--ink-900)}
+.ws-xnunflat-head p{margin:4px 0 0;font-size:12px;line-height:1.55;color:var(--ink-500)}
+.ws-xnunflat-mode{padding:3px 9px;border:1px solid var(--line-200);border-radius:999px;background:var(--bg-050);color:var(--ink-500);font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.ws-xnunflat-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+.ws-xnunflat-stats>div{display:grid;gap:2px;min-width:0;padding:9px 11px;border:1px solid var(--line-200);border-radius:10px;background:var(--bg-050)}
+.ws-xnunflat-stats dt{font-size:12px;color:var(--ink-500)}.ws-xnunflat-stats b{font:700 20px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--blue-700)}
+.ws-xnunflat-warning{display:grid;gap:3px;margin:0;padding:9px 11px;border:1px solid var(--line-amber-strong);border-radius:8px;background:var(--amber-050);color:var(--ink-amber);font-size:12px;line-height:1.6}
+.ws-xnunflat-search{display:grid;gap:4px;font-size:12px;color:var(--ink-500)}.ws-xnunflat-search input{width:100%;min-width:0;min-height:40px;padding:8px 10px;border:1px solid var(--line-200);border-radius:8px;background:var(--card);color:var(--ink-900);font-size:13px}
+.ws-xnunflat-search input:focus-visible,.ws-xnunflat-copy:focus-visible,.ws-xnunflat-more:focus-visible{outline:2px solid var(--blue-700);outline-offset:2px}
+.ws-xnunflat-summary{margin:0;font-size:12px;color:var(--ink-500)}
+.ws-xnunflat-rows{display:grid;gap:3px;max-height:620px;overflow:auto;padding:4px;border:1px solid var(--line-200);border-radius:10px;background:var(--card)}
+.ws-xnunflat-row{display:grid;grid-template-columns:minmax(90px,1fr) auto minmax(120px,1.25fr) auto auto;align-items:center;gap:5px 8px;min-width:0;padding:7px 8px;border-radius:8px;line-height:1.5}.ws-xnunflat-row:hover{background:var(--bg-050)}
+.ws-xnunflat-source{min-width:0;color:var(--ink-500);font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.ws-xnunflat-arrow{color:var(--ink-400);font-size:13px}
+.ws-xnunflat-target{display:flex;gap:3px;flex-wrap:wrap;min-width:0}.ws-xnunflat-seg{padding:1px 5px;border-radius:6px;background:var(--bg-050);color:var(--ink-900);font:600 12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.ws-xnunflat-seg.is-index{color:var(--blue-700)}
+.ws-xnunflat-kind{padding:1px 6px;border:1px solid var(--line-200);border-radius:999px;color:var(--ink-500);font-size:12px;white-space:nowrap}.ws-xnunflat-copy{min-height:32px;padding:3px 7px;border:1px solid var(--line-200);border-radius:7px;background:var(--card);color:var(--blue-700);font-size:12px;cursor:pointer}
+.ws-xnunflat-empty{display:grid;gap:4px;margin:0;padding:16px;border:1px dashed var(--line-200);border-radius:10px;background:var(--bg-050);font-size:13px;color:var(--ink-500)}.ws-xnunflat-empty[hidden],.ws-xnunflat-more[hidden]{display:none}.ws-xnunflat-more{min-height:40px}
+.ws-xnunflat-raw summary{min-height:40px;padding:8px 2px;color:var(--blue-700);font-size:13px;font-weight:600;cursor:pointer}.ws-xnunflat-raw .result-code{max-height:520px;overflow:auto}.ws-xnunflat-note{margin:0;font-size:12px;line-height:1.65;color:var(--ink-400)}
+@media (max-width:1000px){.ws-xnunflat-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:800px){.tool-workspace[data-form="jsonx::unflat"] .ws-controls{order:1}.tool-workspace[data-form="jsonx::unflat"] .ws-preview{order:2}.ws-xnunflat-rows{max-height:none}}
+@media (max-width:760px){.tool-workspace[data-form="jsonx::unflat"] #presets .preset-chip,.tool-workspace[data-form="jsonx::unflat"] #formRun,.tool-workspace[data-form="jsonx::unflat"] #formReset,.tool-workspace[data-form="jsonx::unflat"] #formCopy{min-height:44px}.ws-xnunflat-search input,.ws-xnunflat-more,.ws-xnunflat-copy{min-height:44px}.ws-xnunflat-row{grid-template-columns:minmax(0,1fr) auto}.ws-xnunflat-source,.ws-xnunflat-target,.ws-xnunflat-kind,.ws-xnunflat-copy{grid-column:1 / 3}.ws-xnunflat-arrow{display:none}.ws-xnunflat-copy{justify-self:start}.ws-xnunflat-raw .result-code{white-space:pre-wrap;overflow-wrap:anywhere}}
+@media (max-width:390px){.ws-xnunflat-stats{grid-template-columns:1fr}}

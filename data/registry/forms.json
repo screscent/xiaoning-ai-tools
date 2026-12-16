@@ -25343,19 +25343,36 @@
      "id": "value",
      "type": "text",
      "multiline": true,
-     "rows": 10,
+     "rows": 12,
+     "isWide": true,
      "label": "扁平对象",
      "default": "{\"a.b\":1,\"a.c\":2}",
-     "placeholder": "粘贴点号键扁平对象"
+     "placeholder": "例如 {\"a.b\":1,\"a[0]\":2,\"[\\\"a.b\\\"]\":3}"
     }
    ],
    "compose": "{value}",
    "example": "{\"a.b\":1,\"a.c\":2}",
    "submitLabel": "还原",
-   "hint": "把点号键还原成层级结构；单层键保持原样，非对象输入会提示。",
+   "copyLabel": "复制 JSON",
+   "hint": "点号还原对象，[0] 还原数组；含点号的字面键用 [\"a.b\"]，冲突不覆盖。",
    "empty": "粘贴扁平对象后点击「还原」",
+   "shape": "unflat-path-mapper",
    "result": {
-    "primaryMatch": "^\\{"
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^\\{",
+    "title": "还原 JSON",
+    "tag": "路径映射 · 冲突检查"
+   },
+   "workspace": {
+    "model": "W-11+W-03",
+    "relation": "R2",
+    "layout": "unflat-path-mapper",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": false,
+    "live": false
    },
    "presets": [
     {
