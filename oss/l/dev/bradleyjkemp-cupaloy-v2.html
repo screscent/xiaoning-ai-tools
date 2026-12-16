@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>bradleyjkemp/cupaloy/v2 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="Go 的快照测试库，可把结构体或输出保存为 golden 快照，并在后续测试中检测意外变化，适合稳定接口和序列化结果回归 查看 Go 模块 github.com/bradleyjkemp/cupaloy/v2…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/bradleyjkemp-cupaloy-v2.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="bradleyjkemp/cupaloy/v2 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="Go 的快照测试库，可把结构体或输出保存为 golden 快照，并在后续测试中检测意外变化，适合稳定接口和序列化结果回归 查看 Go 模块 github.com/bradleyjkemp/cupaloy/v2…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/bradleyjkemp-cupaloy-v2.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="bradleyjkemp/cupaloy/v2 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="Go 的快照测试库，可把结构体或输出保存为 golden 快照，并在后续测试中检测意外变化，适合稳定接口和序列化结果回归 查看 Go 模块 github.com/bradleyjkemp/cupaloy/v2…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"bradleyjkemp/cupaloy/v2","description":"Go 的快照测试库，可把结构体或输出保存为 golden 快照，并在后续测试中检测意外变化，适合稳定接口和序列化结果回归","codeRepository":"https://github.com/bradleyjkemp/cupaloy","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/bradleyjkemp-cupaloy-v2.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"开发与代码","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/dev/"},{"@type":"ListItem","position":4,"name":"bradleyjkemp/cupaloy/v2","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/bradleyjkemp-cupaloy-v2.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/bradleyjkemp/cupaloy/v2" data-key="bradleyjkemp-cupaloy-v2">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/dev/index.html">开发与代码</a></li><li><a href="../../c/dev/test/index.html">测试与调试</a></li><li aria-current="page">bradleyjkemp/cupaloy/v2</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/dev/index.html">开发与代码</a> / <a href="../../c/dev/test/index.html">测试与调试</a></p>
+  <h1>bradleyjkemp/cupaloy/v2</h1>
+  <p class="oss-lead">Go 的快照测试库，可把结构体或输出保存为 golden 快照，并在后续测试中检测意外变化，适合稳定接口和序列化结果回归</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/bradleyjkemp/cupaloy" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/bradleyjkemp/cupaloy/v2</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2.8 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>开发与代码 / 测试与调试</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>Go 的快照测试库，可把结构体或输出保存为 golden 快照，并在后续测试中检测意外变化，适合稳定接口和序列化结果回归</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>在测试中生成并保存 `.snapshots` 基线，后续运行比较实际输出与已提交快照。</li><li>当输出被意外修改时让测试失败并展示差异；还原输出后可恢复通过。</li><li>可覆盖结构体、JSON、文本和其它可格式化结果，用于接口契约、报告生成和重构前后的输出稳定性检查。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>为 API 响应、配置生成、文档或报表输出建立回归基线，发现非预期字段和格式变化。</li><li>在重构、依赖升级或格式化逻辑调整后快速审查输出差异。</li><li>与单元测试和断言组合：快照负责整段输出稳定，具体业务规则仍由显式断言验证。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/bradleyjkemp/cupaloy/v2</code><button type="button" data-copy="go get github.com/bradleyjkemp/cupaloy/v2" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。</dd></div><div><dt>license_check</dt><dd>上游记录为 MIT；仍应核对目标版本及直接、间接依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：v2.8.0 首次运行生成 `.snapshots` 并按设计失败，二次比对 PASS；将 ID 改为 SO-2026-999 后 FAIL、exit=1，还原后 PASS、exit=0；快照含 SO-2026-001、1280、billing、ap。</dd></div><div><dt>note</dt><dd>该结果验证快照机制的最小闭环，不代表所有输出格式、更新策略、并发或大型快照性能已经验证。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>v2.8.0 证据只覆盖指定 Order 数据的新建、比对、篡改与还原；首次生成快照时测试按设计失败，不应当作库故障。</li><li>快照通过只表示输出与基线一致，不证明基线本身正确；更新快照前必须人工审查差异，不能把全部更新命令当作修复。</li><li>时间、随机数、map 顺序、绝对路径、并发执行和环境差异可能造成不稳定；应先规范化输出并明确快照文件的提交、归属和清理流程。</li><li>快照可能包含个人信息、凭证或生产数据；写入仓库前必须脱敏并控制访问，敏感样本不得作为测试基线。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/bradleyjkemp/cupaloy" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/dev/test/index.html">查看同场景全部 16 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/AdaLogics/go-fuzz-headers" target="_blank" rel="noopener" data-oss-related-key="adalogics-go-fuzz-headers" data-oss-detail-href="adalogics-go-fuzz-headers.html">AdaLogics/go-fuzz-headers</a></strong><span>AdaLogics/go-fuzz-headers 是 开发与代码 / 测试与调试 场景下的 Go 开源库，模块路径为 github.com/AdaLogics/go-fuzz-headers。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/cidverse/cid" target="_blank" rel="noopener" data-oss-related-key="cidverse-cid-cobertura" data-oss-detail-href="cidverse-cid-cobertura.html">cidverse/cid/.../cobertura</a></strong><span>cidverse/cid/.../cobertura 是 开发与代码 / 测试与调试 场景下的 Go 开源库，模块路径为 github.com/cidverse/cid。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/mrwan200/promptparse-go" target="_blank" rel="noopener" data-oss-related-key="github-com-mrwan200-promptparse-go" data-oss-detail-href="github-com-mrwan200-promptparse-go.html">github.com/mrwan200/promptparse-go</a></strong><span>github.com/mrwan200/promptparse-go 是 开发与代码 / 测试与调试 场景下的 Go 开源库，模块路径为 github.com/mrwan200/promptparse-go。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/gkampitakis/go-snaps" target="_blank" rel="noopener" data-oss-related-key="gkampitakis-go-snaps" data-oss-detail-href="gkampitakis-go-snaps.html">gkampitakis/go-snaps</a></strong><span>gkampitakis/go-snaps 是 开发与代码 / 测试与调试 场景下的 Go 开源库，模块路径为 github.com/gkampitakis/go-snaps。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/go-delve/delve" target="_blank" rel="noopener" data-oss-related-key="go-delve-delve-pkg-proc-core-minidump" data-oss-detail-href="go-delve-delve-pkg-proc-core-minidump.html">go-delve/delve/pkg/proc/core/minidump</a></strong><span>go-delve/delve/pkg/proc/core/minidump 是 开发与代码 / 测试与调试 场景下的 Go 开源库，模块路径为 github.com/go-delve/delve。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/google/gofuzz" target="_blank" rel="noopener" data-oss-related-key="google-gofuzz" data-oss-detail-href="google-gofuzz.html">google/gofuzz</a></strong><span>google/gofuzz 是 开发与代码 / 测试与调试 场景下的 Go 开源库，模块路径为 github.com/google/gofuzz。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/bradleyjkemp/cupaloy" target="_blank" rel="noopener">bradleyjkemp/cupaloy/v2</a><br>模块：<code>github.com/bradleyjkemp/cupaloy/v2</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=db584d57e52d" defer></script>
+<script src="../../../assets/oss-search.js?v=db584d57e52d" defer></script>
+</body>
+</html>
