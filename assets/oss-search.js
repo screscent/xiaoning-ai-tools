@@ -12,7 +12,7 @@
   function initRelated(index) {
     var built = {};
     index.forEach(function (entry) {
-      if (entry.type === "lib" && entry.id) built[entry.id] = entry;
+      if (entry.type === "lib" && entry.built && entry.id) built[entry.id] = entry;
     });
     document.querySelectorAll("a[data-oss-related-key]").forEach(function (anchor) {
       var entry = built[anchor.getAttribute("data-oss-related-key")];
@@ -139,7 +139,7 @@
         var title = document.createElement("strong");
         title.textContent = "暂未找到已建说明书或分类。";
         var guide = document.createElement("p");
-        guide.textContent = "目前仅索引已建说明书的库；未建库可按分类浏览全部条目并进入上游仓库。试试更短的关键词，或返回分类目录。";
+        guide.textContent = "可尝试更短的库名、模块或分类关键词；也可按分类浏览全部条目，未建说明书的库会定位到具体卡片。";
         var link = document.createElement("a");
         link.href = "#oss-categories";
         link.textContent = "浏览全部分类 ↓";
@@ -154,7 +154,7 @@
         anchor.className = "oss-search-result";
         anchor.href = resultUrl(entry.url);
         var name = document.createElement("strong");
-        var type = entry.type === "lib" ? "已建库说明书" : entry.type === "category" ? "技术分类" : "使用场景";
+        var type = entry.type === "lib" ? (entry.built ? "已建库说明书" : "库目录条目") : entry.type === "category" ? "技术分类" : "使用场景";
         name.textContent = entry.name + " · " + type;
         var desc = document.createElement("span");
         desc.textContent = entry.desc || entry.module || "";

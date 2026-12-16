@@ -170,21 +170,53 @@ def load(name):
     return json.load(open(os.path.join(REG, name), encoding="utf-8"))
 
 
+def oss_portal_config():
+    """OSS 发布状态只读真源；缺失时保持 Phase 5 前的隐藏默认。"""
+    path = os.path.join(HERE, "data", "oss", "portal.json")
+    defaults = {"release_state": "hidden", "public_nav": False, "public_search": False,
+                "indexing": False, "sitemap": False, "llms": False}
+    if not os.path.exists(path):
+        return defaults
+    with open(path, encoding="utf-8") as handle:
+        defaults.update(json.load(handle))
+    return defaults
+
+
+def oss_registry_counts():
+    """从 OSS 注册表取展示计数；绝不把 built 数与主集 2454 混算。"""
+    path = os.path.join(HERE, "data", "oss", "libs.json")
+    if not os.path.exists(path):
+        return {"total": 0, "built": 0, "l1": 0, "l2": 0}
+    with open(path, encoding="utf-8") as handle:
+        libs = json.load(handle)
+    cat_path = os.path.join(HERE, "data", "oss", "categories.json")
+    scenario_path = os.path.join(HERE, "data", "oss", "scenarios.json")
+    cats = json.load(open(cat_path, encoding="utf-8")) if os.path.exists(cat_path) else []
+    scenarios = json.load(open(scenario_path, encoding="utf-8")) if os.path.exists(scenario_path) else []
+    return {"total": len(libs), "built": sum(bool(x.get("built")) for x in libs),
+            "l1": len(cats), "l2": len(scenarios)}
+
+
 def esc(s):
     return html.escape(str(s or ""))
 
 
 def page_shell(title, desc, rel, body, canonical=""):
     css = rel + "assets/tool-page.css"
+    oss_css = rel + "assets/oss.css"
+    oss_config = js_json(oss_portal_config())
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/{canonical}">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="{css}">
+<link rel="stylesheet" href="{oss_css}">
+<script>window.OSS_PORTAL_CONFIG={oss_config};</script>
+<script src="{rel}assets/oss-portal-entry.js" defer></script>
 </head><body data-xn-ux data-xn-portal>
 <header class="top"><div class="wrap"><a class="brand" href="{rel}index.html">小凝 AI 工具集</a>
-<nav><a href="{rel}index.html">门户</a><a href="{rel}search.html">搜索</a></nav></div></header>
+<nav><a href="{rel}index.html#tool-sets">工具</a><a href="{rel}oss/index.html" data-oss-preview-only="nav" data-oss-preview-link hidden>开源库</a><a href="{rel}search.html">搜索</a></nav></div></header>
 <main class="wrap">{body}</main>
 <footer class="wrap site-footer">{AUTHOR_HTML}<p class="muted">纯前端本地运行 · 数据不上传 · 免费使用</p></footer>
 </body></html>"""
@@ -499,9 +531,13 @@ def build_portal_page(cats, toolsets, rel, canonical, title, lead):
         f'<a class="card" href="{rel}c/{c["id"]}/index.html"><h3>{esc(c["name"])}</h3><p>{esc(c["desc"])}</p><span class="more">{counts[c["id"]]} 个工具 →</span></a>'
         for c in cats.values())
     body = f"""
-<div class="hero"><h1>小凝 AI 工具集</h1><p class="lead">{esc(lead)}</p>
-<form class="search" action="{rel}search.html" method="get"><input name="q" placeholder="搜索工具，如 JSON / 编码 / 单位"><button class="primary" type="submit">搜索</button></form></div>
-<section class="group"><h2>工具分类</h2><div class="grid">{cards}</div></section>
+<div class="hero"><h1>小凝 AI 工具集</h1><p class="lead">{esc(lead)}<span data-oss-preview-only="count" hidden> · <strong>{oss_registry_counts()['total']:,}</strong> 个开源库说明书</span></p>
+<form class="search" action="{rel}search.html" method="get"><input type="hidden" name="oss_preview" value="1" data-oss-preview-only="field" disabled hidden><input name="q" placeholder="搜索工具与开源库，如 JSON / 发票 / Modbus"><button class="primary" type="submit">搜索</button></form></div>
+<section class="group" data-oss-preview-only="card" hidden><h2>开源代码工具库</h2><a class="card oss-portal-entry-card" href="{rel}oss/index.html" data-oss-preview-link>
+<h3>开源代码工具库</h3><p>Go 开源库的安装、证据、边界与许可说明；先判断是否适合，再打开仓库。</p>
+<span class="more">{oss_registry_counts()['total']:,} 个库 · {oss_registry_counts()['l1']} 分类 · {oss_registry_counts()['l2']} 场景 · 逐轮建设中 →</span>
+</a></section>
+<section class="group" id="tool-sets"><h2>工具分类</h2><div class="grid">{cards}</div></section>
 <section class="group"><h2>博客</h2><div class="card"><h3>月牙寂的博客</h3><p>工具更新、工程实践与生活记录。</p><a class="more" href="{rel}blog/">进入博客 →</a></div></section>
 """
     return page_shell(title, lead, rel, body, canonical)
@@ -528,30 +564,59 @@ def build_search_index(tools, toolsets):
 
 
 def build_search_page(cats):
-    chips = '<button class="chip active" data-c="all">全部</button>' + "".join(
+    chips = '<button class="chip active" data-c="all">全部工具</button>' + "".join(
         f'<button class="chip" data-c="{c["id"]}">{esc(c["name"])}</button>' for c in cats.values())
+    config = oss_portal_config()
     body = f"""
-<div class="hero"><h1>搜索工具</h1><p class="lead">1087 个工具，按名称、说明、工具集、分类搜索。</p></div>
-<div class="search"><input id="q" placeholder="搜索工具，如 JSON / BMI / 单位"><span id="cnt" class="muted"></span></div>
+<div class="hero"><h1 id="search-title">搜索工具</h1><p class="lead" id="search-lead">1087 个工具，按名称、说明、工具集、分类搜索；开源库结果按灰度状态开放。</p></div>
+<div class="search"><input id="q" placeholder="搜索工具；预览期也可搜索开源分类与场景" aria-label="搜索关键词"><span id="cnt" class="muted" aria-live="polite"></span></div>
+<div class="filters" id="scope-filters" aria-label="搜索范围" hidden>
+ <button class="chip active" data-scope="all">全部</button><button class="chip" data-scope="tool">工具</button><button class="chip" data-scope="oss">开源库</button>
+</div>
 <div class="filters" id="filters">{chips}</div>
 <section class="result-list" id="list"></section>
+<div class="panel" id="oss-empty" hidden><h2 id="empty-title">没有匹配的结果</h2><p id="empty-copy">试试更短的关键词或清空筛选；也可以按分类继续浏览。</p><a class="more" id="empty-link" href="oss/index.html">浏览开源库分类 →</a></div>
+<script>window.OSS_SEARCH_CONFIG={js_json(config)};</script>
 <script src="assets/search-core.js"></script>
 <script src="assets/search-index.js"></script>
+<script src="assets/search-index-oss.js"></script>
 <script>
-const idx=window.SEARCH_INDEX||[];let cat='all';const q=document.getElementById('q'),list=document.getElementById('list'),cnt=document.getElementById('cnt');
+const toolIdx=(window.SEARCH_INDEX||[]).map(x=>({{...x,type:'tool'}}));
+const ossIdx=(window.OSS_SEARCH_INDEX||[]).map(x=>({{...x,type:'oss',n:x.name||'',k:[x.id,x.module].filter(Boolean).join(' '),d:x.desc||'',tn:x.type==='lib'?(x.built?'开源库说明书':'开源库目录条目'):x.type==='category'?'开源库分类':'开源库场景',c:'',u:'oss/'+x.url}}));
+const params=new URLSearchParams(location.search);
+const preview=params.get('oss_preview')==='1';
+const ossEnabled=window.OSS_SEARCH_CONFIG.public_search||preview||params.get('scope')==='oss';
+let scope=['all','tool','oss'].includes(params.get('scope'))?params.get('scope'):'all';
+if(!ossEnabled) scope='tool';
+let cat='all';const q=document.getElementById('q'),list=document.getElementById('list'),cnt=document.getElementById('cnt');
+const filters=document.getElementById('filters'),scopeFilters=document.getElementById('scope-filters'),empty=document.getElementById('oss-empty');
+if(ossEnabled) scopeFilters.hidden=false;
 function esc(s){{return String(s||'').replace(/[&<>]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;'}}[c]))}}
 function render(){{
  const kw=q.value.trim().toLowerCase();
- const rows=window.XN_SEARCH.rank(idx.filter(x=>cat==='all'||x.c===cat), kw);
+ const tools=scope==='oss'?[]:toolIdx.filter(x=>cat==='all'||x.c===cat);
+ const oss=(scope==='tool'||!ossEnabled)?[]:ossIdx;
+ const rows=[...window.XN_SEARCH.rank(tools,kw),...window.XN_SEARCH.rank(oss,kw)];
  cnt.textContent=rows.length+' 个结果';
- list.innerHTML=rows.slice(0,120).map(x=>`<a class="result" href="${{x.u}}"><strong>${{esc(x.n)}}</strong><span>${{esc(x.d)}}</span><em>${{esc(x.tn)}}</em></a>`).join('');
+ list.innerHTML=rows.slice(0,120).map(x=>`<a class="result" href="${{esc(x.u)}}"><strong>${{esc(x.n)}}</strong><span>${{esc(x.d)}}</span><em>${{esc(x.tn)}}</em></a>`).join('');
+ empty.hidden=rows.length!==0;
+ const emptyIsOss=scope==='oss';
+ document.getElementById('empty-title').textContent=emptyIsOss?'没有匹配的开源库':'没有匹配的工具';
+ document.getElementById('empty-copy').textContent=emptyIsOss?'试试更短的关键词，或按 16 个技术分类继续浏览全部库；未建详情的条目可定位到分类库卡并前往上游仓库。':'试试更短的名称、工具集或分类关键词，也可以清空分类筛选后重试。';
+ document.getElementById('empty-link').textContent=emptyIsOss?'浏览开源库分类 →':'浏览全部工具分类 →';
+ document.getElementById('empty-link').setAttribute('href',emptyIsOss?'oss/index.html':'index.html#tool-sets');
+ filters.hidden=scope==='oss';
+ document.getElementById('search-title').textContent=scope==='oss'?'搜索开源库':scope==='tool'?'搜索工具':'搜索工具与开源库';
+ document.getElementById('search-lead').textContent=scope==='oss'?'按库名、模块、分类或场景查找；已建说明书可直接打开，未建库可从分类进入上游仓库。':'1087 个在线工具，纯前端本地运行；开源库内容按灰度状态展示。';
+ [...scopeFilters.querySelectorAll('[data-scope]')].forEach(x=>{{const on=x.dataset.scope===scope;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));}});
 }}
 q.addEventListener('input',render);
-document.getElementById('filters').addEventListener('click',e=>{{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;[...document.querySelectorAll('.chip')].forEach(x=>x.classList.toggle('active',x===b));render();}});
-const init=new URLSearchParams(location.search).get('q');if(init)q.value=init;render();
+filters.addEventListener('click',e=>{{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;[...filters.querySelectorAll('.chip')].forEach(x=>x.classList.toggle('active',x===b));render();}});
+scopeFilters.addEventListener('click',e=>{{const b=e.target.closest('[data-scope]');if(!b)return;scope=b.dataset.scope;render();}});
+const init=params.get('q');if(init)q.value=init;render();
 </script>
 """
-    return page_shell("搜索工具 · 小凝 AI 工具集", "搜索 1087 个免费工具", "", body, "search.html")
+    return page_shell("搜索工具与开源库 · 小凝 AI 工具集", "搜索免费在线工具与 Go 开源库说明书", "", body, "search.html")
 
 
 SITE_BASE = "https://screscent.github.io/xiaoning-ai-tools/"
@@ -679,6 +744,21 @@ def build():
           f"root portal, search {n_index}, sitemap {n_sitemap}, llms {n_llms}, scrub {n_scrub}")
 
 
+def build_portal_only():
+    """R002：只重建根门户与搜索，避免全量构建重写 1087 个工具页。"""
+    global FORM_SCHEMAS
+    FORM_SCHEMAS = load_forms()
+    cats = {c["id"]: c for c in load("categories.json")}
+    toolsets = load("toolsets.json")
+    tools = load("tools.json")
+    portal_title = "小凝 AI 工具集"
+    portal_lead = "免费、纯前端、本地运行：12 个分类 / 42 个工具集 / 1087 个工具。"
+    open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(
+        build_portal_page(cats, toolsets, "", "index.html", portal_title, portal_lead))
+    open(os.path.join(HERE, "search.html"), "w", encoding="utf-8").write(build_search_page(cats))
+    print("portal-only built: index.html + search.html; tool pages untouched")
+
+
 def check():
     cats, toolsets, tools = load("categories.json"), load("toolsets.json"), load("tools.json")
     print("categories", len(cats), "toolsets", len(toolsets), "tools", len(tools))
@@ -691,12 +771,15 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--init", action="store_true")
     ap.add_argument("--build", action="store_true")
+    ap.add_argument("--portal-only", action="store_true")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     if a.init:
         init_registry()
     elif a.build:
         build()
+    elif a.portal_only:
+        build_portal_only()
     elif a.check:
         check()
     else:

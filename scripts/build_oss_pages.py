@@ -879,7 +879,7 @@ def render_lib_card(lib: dict, current_rel: str, cat_name: str = "", scenario_na
         title = f'<span class="oss-lib-name">{e(name)}</span>'
         action = '<span class="oss-building">页面建设中，可先查看仓库</span>'
     search_text = (name + " " + lib.get("module", "") + " " + summary).lower()
-    return f"""<article class="oss-lib-card" data-oss-search-text="{e(search_text)}">
+    return f"""<article class="oss-lib-card" id="oss-lib-{e(lib['id'])}" data-oss-lib-id="{e(lib['id'])}" data-oss-search-text="{e(search_text)}">
   <div class="oss-lib-card-head"><h3>{title}</h3>{lib_meta(lib)}</div>
   <p class="oss-lib-summary">{e(summary)}</p>
   <p class="oss-lib-module"><code>{e(lib.get('module', ''))}</code></p>
@@ -914,11 +914,11 @@ def render_portal(categories, scenarios, libs) -> str:
   <h1>先判断是否适合，再打开仓库</h1>
   <p class="oss-lead">覆盖 {len(libs)} 个 Go 开源库，按 {len(categories)} 个技术大类、{len(scenarios)} 个使用场景组织。许可证、质量分级与仓库入口集中呈现；已完成的说明书会逐步补充能力、安装、证据与边界。</p>
   <form class="oss-search" id="oss-search-form" role="search">
-    <label class="oss-sr-only" for="oss-search-input">搜索已建设的开源库、分类或场景</label>
-    <input id="oss-search-input" name="q" type="search" autocomplete="off" placeholder="搜索已建说明书、分类或场景" aria-controls="oss-search-results">
+    <label class="oss-sr-only" for="oss-search-input">搜索全部开源库、分类或场景</label>
+    <input id="oss-search-input" name="q" type="search" autocomplete="off" placeholder="搜索全部库、分类或场景" aria-controls="oss-search-results">
     <button type="submit">搜索</button>
   </form>
-  <p class="oss-search-hint" id="oss-search-status" aria-live="polite">当前仅索引 {built} 个已建库及全部分类/场景；目录中的全部库可从下方分类浏览。</p>
+  <p class="oss-search-hint" id="oss-search-status" aria-live="polite">已索引 {len(libs)} 个库与全部分类/场景；{built} 个已有独立说明书，其余结果定位到分类中的库卡。</p>
   <div class="oss-search-results" id="oss-search-results" hidden></div>
   <dl class="oss-stats">
     <div><dt>注册表主集</dt><dd>{len(libs)}</dd></div>
@@ -1287,14 +1287,19 @@ def build_search_index(categories, scenarios, libs, changed) -> None:
             "desc": f"{scenario['lib_count']} 个库", "url": url,
         })
     for lib in libs:
-        if not lib.get("built"):
-            continue
+        scenario = next((s for s in scenarios if s["l1"] == lib["l1"] and s["id"] == lib["l2"]), None)
+        if lib.get("built"):
+            url = f"l/{lib['l1']}/{lib['id']}.html"
+        elif scenario and scenario.get("build_page"):
+            url = f"c/{lib['l1']}/{lib['l2']}/index.html#oss-lib-{lib['id']}"
+        else:
+            url = f"c/{lib['l1']}/index.html#oss-lib-{lib['id']}"
         entries.append({
             "type": "lib", "id": lib["id"], "name": lib["repo"],
-            "desc": public_summary(lib, 110, cat_names.get(lib["l1"], ""), scenario_names.get((lib["l1"], lib["l2"]), "")),
-            "url": f"l/{lib['l1']}/{lib['id']}.html", "module": lib["module"],
+            "desc": (public_summary(lib, 110, cat_names.get(lib["l1"], ""), scenario_names.get((lib["l1"], lib["l2"]), "")) if lib.get("built") else ""),
+            "url": url, "module": lib["module"], "built": bool(lib.get("built")),
         })
-    content = "/* 由 build_oss_pages.py 生成；含已建库说明书与全部分类、场景。 */\nwindow.OSS_SEARCH_INDEX = " + compact_json(entries) + ";\n"
+    content = "/* 由 build_oss_pages.py 生成；含全部库目录、分类与场景；built 决定是否有独立说明书。 */\nwindow.OSS_SEARCH_INDEX = " + compact_json(entries) + ";\n"
     write_if_changed(ASSETS_DIR / "search-index-oss.js", content, changed)
 
 

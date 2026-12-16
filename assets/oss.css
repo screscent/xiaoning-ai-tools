@@ -1,4 +1,14 @@
 /* OSS R001：所有选择器均限定在 .oss-* 页面或组件内；颜色与字号复用设计 token。 */
+[data-oss-preview-only][hidden],#scope-filters[hidden],#filters[hidden],#oss-empty[hidden]{display:none!important}
+.oss-portal-entry-card{display:block}
+.oss-portal-entry-card h3{font-size:var(--text-xl);margin:0 0 var(--space-2)}
+.oss-portal-entry-card p{max-width:46rem;margin:0 0 var(--space-3);color:var(--ink-600);font-size:var(--text-md)}
+body[data-xn-portal] .top .brand,body[data-xn-portal] .top nav a{display:inline-flex;align-items:center;min-height:44px}
+body[data-xn-portal] .chip{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+body[data-xn-portal] #oss-empty a,body[data-xn-portal] .group .card .more{display:inline-flex;align-items:center;min-height:44px}
+body[data-xn-portal] .result{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm)}
+body[data-xn-portal] .result:focus-visible{outline:2px solid var(--blue-600);outline-offset:2px}
+body[data-xn-portal]:not(.oss-page){--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--radius-sm:8px;--text-md:14px;--text-xl:20px;--ink-600:#4a4a4f}
 .oss-page{background:var(--grad-page);color:var(--color-text);font-size:var(--text-base);overflow-wrap:anywhere}
 .oss-page a{color:var(--color-link)}
 .oss-page a:hover{text-decoration-thickness:from-font;text-underline-offset:var(--space-1)}
@@ -80,6 +90,7 @@
 .oss-lib-card{display:flex;flex-direction:column;min-width:0;padding:var(--space-4);border:1px solid var(--line-200);border-radius:var(--radius-lg);background:var(--bg-white);box-shadow:var(--shadow-sm)}
 .oss-lib-card:hover{border-color:var(--card-hover-border)}
 .oss-lib-card[hidden],.oss-scenario-group[hidden]{display:none}
+.oss-lib-card:target{border-color:var(--blue-600);box-shadow:0 0 0 2px var(--blue-050),var(--shadow-sm);scroll-margin-top:var(--space-7)}
 .oss-lib-card-head{display:flex;flex-direction:column;gap:var(--space-2)}
 .oss-lib-card h3{font-size:var(--text-md);line-height:1.5;margin:0;overflow-wrap:anywhere}
 .oss-lib-card h3 a,.oss-lib-name{color:var(--blue-700);font-weight:700}

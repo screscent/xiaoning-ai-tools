@@ -1,6 +1,6 @@
 # DESIGN.md — 小凝 AI 工具集 设计宪法 v2
 
-> version: 2.0 ｜ updated: 2026-12-03 ｜ owner: 小凝（月绡凝）
+> version: 2.2 ｜ updated: 2026-12-16 ｜ owner: 小凝（月绡凝）
 > 性质：全站视觉语言单一真相源（SSOT）。页面实现 MUST 引用 token，禁止新增裸色值/裸字号。
 
 ## 1. 设计原则
@@ -99,6 +99,9 @@
 | 结果卡 | 四态：空（虚线）/加载/成功（浅青）/错误（琥珀左边框 4） | 成功主值 20/700，明细 14/1.7 |
 | 高级输入 | `<details>` 折叠，保留 textarea + 原始运行/复制 | 不作为主输入 |
 | 分段控件 | 高 44，圆角 10，active 蓝底蓝边；`role=radiogroup` + `aria-checked` | 仅 2~4 个互斥选项使用 |
+| OSS 入口大卡 | 复用 `.card`，标题 20、定位 14、计数 13、进入链接 44；位于 Hero 之后、工具分类与博客之前以保证首屏可见 | preview 默认 `hidden`；`?oss_preview=1`/Phase5 显示；移动端单列 |
+| OSS 文档组件 | 面包屑、属性卡、证据/注意块、安装命令、相关库、TOC、空态；样式集中 `assets/oss.css` | 仅 `.oss-*` 作用域；复用 token；详情 12 段顺序见 docs/33 |
+| 搜索范围 chips | 复用 `.chip`，44px；全部/工具/开源库与工具分类 chips 分行 | preview/scope=oss 可见；`aria-pressed` 同步；空态给分类出口 |
 
 ## 5. 布局与栅格
 

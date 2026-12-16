@@ -1,31 +1,62 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>搜索工具 · 小凝 AI 工具集</title><meta name="description" content="搜索 1087 个免费工具">
+<title>搜索工具与开源库 · 小凝 AI 工具集</title><meta name="description" content="搜索免费在线工具与 Go 开源库说明书">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/search.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/tool-page.css">
+<link rel="stylesheet" href="assets/oss.css">
+<script>window.OSS_PORTAL_CONFIG={"release_state": "preview", "public_nav": false, "public_search": false, "indexing": false, "sitemap": false, "llms": false, "schema": "oss-portal-release@1", "indexnow": false, "preview_query": "oss_preview=1", "updated_at": "2026-12-16", "owner": "小凝（月绡凝）", "reason": "R002 仅做 GitHub 统一门户与搜索 preview 接入；Phase 5 才评估公开导航、索引与 sitemap/llms。"};</script>
+<script src="assets/oss-portal-entry.js" defer></script>
 </head><body data-xn-ux data-xn-portal>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">小凝 AI 工具集</a>
-<nav><a href="index.html">门户</a><a href="search.html">搜索</a></nav></div></header>
+<nav><a href="index.html#tool-sets">工具</a><a href="oss/index.html" data-oss-preview-only="nav" data-oss-preview-link hidden>开源库</a><a href="search.html">搜索</a></nav></div></header>
 <main class="wrap">
-<div class="hero"><h1>搜索工具</h1><p class="lead">1087 个工具，按名称、说明、工具集、分类搜索。</p></div>
-<div class="search"><input id="q" placeholder="搜索工具，如 JSON / BMI / 单位"><span id="cnt" class="muted"></span></div>
-<div class="filters" id="filters"><button class="chip active" data-c="all">全部</button><button class="chip" data-c="dev">开发与代码</button><button class="chip" data-c="format">格式与编码</button><button class="chip" data-c="json">JSON 与数据</button><button class="chip" data-c="text">文本与内容</button><button class="chip" data-c="matheng">数学与工程</button><button class="chip" data-c="finance">财务与职场</button><button class="chip" data-c="design">图像与设计</button><button class="chip" data-c="life">健康与生活</button><button class="chip" data-c="security">安全与隐私</button><button class="chip" data-c="time">时间与日程</button><button class="chip" data-c="network">网络与系统</button><button class="chip" data-c="agent">Agent 与 AI</button></div>
+<div class="hero"><h1 id="search-title">搜索工具</h1><p class="lead" id="search-lead">1087 个工具，按名称、说明、工具集、分类搜索；开源库结果按灰度状态开放。</p></div>
+<div class="search"><input id="q" placeholder="搜索工具；预览期也可搜索开源分类与场景" aria-label="搜索关键词"><span id="cnt" class="muted" aria-live="polite"></span></div>
+<div class="filters" id="scope-filters" aria-label="搜索范围" hidden>
+ <button class="chip active" data-scope="all">全部</button><button class="chip" data-scope="tool">工具</button><button class="chip" data-scope="oss">开源库</button>
+</div>
+<div class="filters" id="filters"><button class="chip active" data-c="all">全部工具</button><button class="chip" data-c="dev">开发与代码</button><button class="chip" data-c="format">格式与编码</button><button class="chip" data-c="json">JSON 与数据</button><button class="chip" data-c="text">文本与内容</button><button class="chip" data-c="matheng">数学与工程</button><button class="chip" data-c="finance">财务与职场</button><button class="chip" data-c="design">图像与设计</button><button class="chip" data-c="life">健康与生活</button><button class="chip" data-c="security">安全与隐私</button><button class="chip" data-c="time">时间与日程</button><button class="chip" data-c="network">网络与系统</button><button class="chip" data-c="agent">Agent 与 AI</button></div>
 <section class="result-list" id="list"></section>
+<div class="panel" id="oss-empty" hidden><h2 id="empty-title">没有匹配的结果</h2><p id="empty-copy">试试更短的关键词或清空筛选；也可以按分类继续浏览。</p><a class="more" id="empty-link" href="oss/index.html">浏览开源库分类 →</a></div>
+<script>window.OSS_SEARCH_CONFIG={"release_state": "preview", "public_nav": false, "public_search": false, "indexing": false, "sitemap": false, "llms": false, "schema": "oss-portal-release@1", "indexnow": false, "preview_query": "oss_preview=1", "updated_at": "2026-12-16", "owner": "小凝（月绡凝）", "reason": "R002 仅做 GitHub 统一门户与搜索 preview 接入；Phase 5 才评估公开导航、索引与 sitemap/llms。"};</script>
 <script src="assets/search-core.js"></script>
 <script src="assets/search-index.js"></script>
+<script src="assets/search-index-oss.js"></script>
 <script>
-const idx=window.SEARCH_INDEX||[];let cat='all';const q=document.getElementById('q'),list=document.getElementById('list'),cnt=document.getElementById('cnt');
+const toolIdx=(window.SEARCH_INDEX||[]).map(x=>({...x,type:'tool'}));
+const ossIdx=(window.OSS_SEARCH_INDEX||[]).map(x=>({...x,type:'oss',n:x.name||'',k:[x.id,x.module].filter(Boolean).join(' '),d:x.desc||'',tn:x.type==='lib'?(x.built?'开源库说明书':'开源库目录条目'):x.type==='category'?'开源库分类':'开源库场景',c:'',u:'oss/'+x.url}));
+const params=new URLSearchParams(location.search);
+const preview=params.get('oss_preview')==='1';
+const ossEnabled=window.OSS_SEARCH_CONFIG.public_search||preview||params.get('scope')==='oss';
+let scope=['all','tool','oss'].includes(params.get('scope'))?params.get('scope'):'all';
+if(!ossEnabled) scope='tool';
+let cat='all';const q=document.getElementById('q'),list=document.getElementById('list'),cnt=document.getElementById('cnt');
+const filters=document.getElementById('filters'),scopeFilters=document.getElementById('scope-filters'),empty=document.getElementById('oss-empty');
+if(ossEnabled) scopeFilters.hidden=false;
 function esc(s){return String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function render(){
  const kw=q.value.trim().toLowerCase();
- const rows=window.XN_SEARCH.rank(idx.filter(x=>cat==='all'||x.c===cat), kw);
+ const tools=scope==='oss'?[]:toolIdx.filter(x=>cat==='all'||x.c===cat);
+ const oss=(scope==='tool'||!ossEnabled)?[]:ossIdx;
+ const rows=[...window.XN_SEARCH.rank(tools,kw),...window.XN_SEARCH.rank(oss,kw)];
  cnt.textContent=rows.length+' 个结果';
- list.innerHTML=rows.slice(0,120).map(x=>`<a class="result" href="${x.u}"><strong>${esc(x.n)}</strong><span>${esc(x.d)}</span><em>${esc(x.tn)}</em></a>`).join('');
+ list.innerHTML=rows.slice(0,120).map(x=>`<a class="result" href="${esc(x.u)}"><strong>${esc(x.n)}</strong><span>${esc(x.d)}</span><em>${esc(x.tn)}</em></a>`).join('');
+ empty.hidden=rows.length!==0;
+ const emptyIsOss=scope==='oss';
+ document.getElementById('empty-title').textContent=emptyIsOss?'没有匹配的开源库':'没有匹配的工具';
+ document.getElementById('empty-copy').textContent=emptyIsOss?'试试更短的关键词，或按 16 个技术分类继续浏览全部库；未建详情的条目可定位到分类库卡并前往上游仓库。':'试试更短的名称、工具集或分类关键词，也可以清空分类筛选后重试。';
+ document.getElementById('empty-link').textContent=emptyIsOss?'浏览开源库分类 →':'浏览全部工具分类 →';
+ document.getElementById('empty-link').setAttribute('href',emptyIsOss?'oss/index.html':'index.html#tool-sets');
+ filters.hidden=scope==='oss';
+ document.getElementById('search-title').textContent=scope==='oss'?'搜索开源库':scope==='tool'?'搜索工具':'搜索工具与开源库';
+ document.getElementById('search-lead').textContent=scope==='oss'?'按库名、模块、分类或场景查找；已建说明书可直接打开，未建库可从分类进入上游仓库。':'1087 个在线工具，纯前端本地运行；开源库内容按灰度状态展示。';
+ [...scopeFilters.querySelectorAll('[data-scope]')].forEach(x=>{const on=x.dataset.scope===scope;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});
 }
 q.addEventListener('input',render);
-document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;[...document.querySelectorAll('.chip')].forEach(x=>x.classList.toggle('active',x===b));render();});
-const init=new URLSearchParams(location.search).get('q');if(init)q.value=init;render();
+filters.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;[...filters.querySelectorAll('.chip')].forEach(x=>x.classList.toggle('active',x===b));render();});
+scopeFilters.addEventListener('click',e=>{const b=e.target.closest('[data-scope]');if(!b)return;scope=b.dataset.scope;render();});
+const init=params.get('q');if(init)q.value=init;render();
 </script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
