@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>skrashevich/go-webp 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于 Go 程序编码和解码 WebP 图片，纯 Go 实现、不依赖 CGO 或系统 libwebp；覆盖有损 VP8、无损 VP8L，并提供 alpha、动画与 ICC/EXIF/XMP 元数据相关 API 查看 Go 模块…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/media/skrashevich-go-webp.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="skrashevich/go-webp 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于 Go 程序编码和解码 WebP 图片，纯 Go 实现、不依赖 CGO 或系统 libwebp；覆盖有损 VP8、无损 VP8L，并提供 alpha、动画与 ICC/EXIF/XMP 元数据相关 API 查看 Go 模块…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/media/skrashevich-go-webp.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="skrashevich/go-webp 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于 Go 程序编码和解码 WebP 图片，纯 Go 实现、不依赖 CGO 或系统 libwebp；覆盖有损 VP8、无损 VP8L，并提供 alpha、动画与 ICC/EXIF/XMP 元数据相关 API 查看 Go 模块…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"skrashevich/go-webp","description":"用于 Go 程序编码和解码 WebP 图片，纯 Go 实现、不依赖 CGO 或系统 libwebp；覆盖有损 VP8、无损 VP8L，并提供 alpha、动画与 ICC/EXIF/XMP 元数据相关 API","codeRepository":"https://github.com/skrashevich/go-webp","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/media/skrashevich-go-webp.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"图像与媒体","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/media/"},{"@type":"ListItem","position":4,"name":"skrashevich/go-webp","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/media/skrashevich-go-webp.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/skrashevich/go-webp" data-key="skrashevich-go-webp">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/media/index.html">图像与媒体</a></li><li><a href="../../c/media/image/index.html">图像处理</a></li><li aria-current="page">skrashevich/go-webp</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/media/index.html">图像与媒体</a> / <a href="../../c/media/image/index.html">图像处理</a></p>
+  <h1>skrashevich/go-webp</h1>
+  <p class="oss-lead">用于 Go 程序编码和解码 WebP 图片，纯 Go 实现、不依赖 CGO 或系统 libwebp；覆盖有损 VP8、无损 VP8L，并提供 alpha、动画与 ICC/EXIF/XMP 元数据相关 API</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/skrashevich/go-webp" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/skrashevich/go-webp</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>Apache-2.0</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2.6 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>图像与媒体 / 图像处理</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于 Go 程序编码和解码 WebP 图片，纯 Go 实现、不依赖 CGO 或系统 libwebp；覆盖有损 VP8、无损 VP8L，并提供 alpha、动画与 ICC/EXIF/XMP 元数据相关 API</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>提供 `webp.Encode`、`webp.Decode`、`DecodeConfig` 与标准 image 格式注册；有损模式可设置 0–100 Quality，nil 选项默认走无损 VP8L。</li><li>支持 VP8 有损、VP8L 无损以及带 ALPH 的 VP8X 扩展路径；这些格式能力应以具体版本和输入类型为准。</li><li>提供动画解码/编码入口，以及 `DecodeWithMetadata`、`EncodeWithMetadata` 处理 ICC、EXIF、XMP；本站未对这些扩展逐项做端到端验证。</li><li>v0.1.0 的根包公开 API 与 metadata 测试通过；本站另用独立程序完成有损/无损编码、自身解码和外部解码器交叉验证。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>在图片上传、内容管理或电商服务中生成 WebP 缩略图和优化静态资源，减少对系统 libwebp 与 CGO 工具链的依赖。</li><li>在本地批处理工具中读取 WebP 并转为标准 image.Image，再按业务需要缩放、加水印或输出其它格式。</li><li>在容器或跨平台 Go 构建中统一图片编解码实现；正式采用前仍应使用自己的真实图片集比较画质、体积、耗时和兼容性。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/skrashevich/go-webp</code><button type="button" data-copy="go get github.com/skrashevich/go-webp" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>早期功能与许可调研未提供可引用的编解码实测，因此本站于 2026-12-17 针对 v0.1.0（tag 内容提交 df43a8e8d32a3950d98ccbd4a51781a94251ff0b，2026-03-09）使用 go1.26.4 darwin/arm64、CGO_ENABLED=0 运行独立探针；go.mod 为 `github.com/skrashevich/go-webp`、go 1.26.1，依赖 x/image v0.36.0。根包测试与 metadata 相关测试通过。</dd></div><div><dt>license_check</dt><dd>已回读 v0.1.0 上游 LICENSE 为 Apache License 2.0；仍需核对 x/image 等依赖、测试样本和输入图片本身的许可。</dd></div><div><dt>observed</dt><dd>16×12 NRGBA 渐变图：无损编码 674B，解码成功且 bounds=(0,0)-(16,12)，首像素 RGBA=(0,0,90,255)；Quality=75 有损编码 112B，解码为 YCbCr 图像且尺寸正确，首像素出现压缩差异。两文件均为 RIFF....WEBP，并分别由 libwebp `dwebp` 与 Pillow 成功解码为 16×12。</dd></div><div><dt>note</dt><dd>以上只证明该合成样本的编码、自身解码和两种外部解码器兼容，不证明动画、alpha、元数据、全部内部测试、恶意输入安全、性能或全量图片质量。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>本站只验证 16×12 合成小图的有损与无损主路径，未验证照片、大图、透明通道、动画、ICC/EXIF/XMP 往返、EXIF 方向、色彩空间和近无损参数。</li><li>无损样本的首像素一致不代表所有输入 bit-exact；有损模式存在正常压缩差异，不能把可解码或单个像素结果等同于视觉无损、质量评分或体积优势。</li><li>v0.1.0 的 `go test ./...` 未全部通过：VP8 部分交叉测试需要外部对照程序，VP8L 的 TestBitParse 依赖预先放置的固定外部样本；根包测试通过不等于全部内部编码器测试通过。</li><li>未验证损坏/截断/恶意 WebP、超长或超大像素尺寸、解压内存、并发、性能和长时间稳定性；处理不可信上传时必须限制文件大小、像素、帧数、元数据与处理时间，并注意全局 image 格式注册的影响。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>Apache-2.0</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/skrashevich/go-webp" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/media/image/index.html">查看同场景全部 53 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/eclipse-aascw/aas-package3-golang" target="_blank" rel="noopener" data-oss-related-key="aas-core-works-aas-package3-golang" data-oss-detail-href="aas-core-works-aas-package3-golang.html">aas-core-works/aas-package3-golang</a></strong><span>aas-core-works/aas-package3-golang 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/aas-core-works/aas-package3-go…</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/AkmalOt/gomsg" target="_blank" rel="noopener" data-oss-related-key="akmalot-gomsg" data-oss-detail-href="akmalot-gomsg.html">AkmalOt/gomsg</a></strong><span>AkmalOt/gomsg 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/AkmalOt/gomsg。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/asalih/go-ewf" target="_blank" rel="noopener" data-oss-related-key="asalih-go-ewf" data-oss-detail-href="asalih-go-ewf.html">asalih/go-ewf</a></strong><span>asalih/go-ewf 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/asalih/go-ewf。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/bep/imagemeta" target="_blank" rel="noopener" data-oss-related-key="bep-imagemeta" data-oss-detail-href="bep-imagemeta.html">bep/imagemeta</a></strong><span>bep/imagemeta 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/bep/imagemeta。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/carbon-os/compute-image" target="_blank" rel="noopener" data-oss-related-key="carbon-os-compute-image" data-oss-detail-href="carbon-os-compute-image.html">carbon-os/compute-image</a></strong><span>carbon-os/compute-image 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/carbon-os/compute-image。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/chai2010/tiff" target="_blank" rel="noopener" data-oss-related-key="chai2010-tiff" data-oss-detail-href="chai2010-tiff.html">chai2010/tiff</a></strong><span>chai2010/tiff 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/chai2010/tiff。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/skrashevich/go-webp" target="_blank" rel="noopener">skrashevich/go-webp</a><br>模块：<code>github.com/skrashevich/go-webp</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=58b09021916e" defer></script>
+<script src="../../../assets/oss-search.js?v=58b09021916e" defer></script>
+</body>
+</html>

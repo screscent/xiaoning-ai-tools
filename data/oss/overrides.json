@@ -1,6 +1,40 @@
 {
   "items": [
     {
+      "id": "skrashevich-go-webp",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R059：原 M5 待纸面，依据 v0.1.0 本站有损/无损编码与交叉解码探针、根包/metadata 测试及 Apache-2.0 原文整理；明确内部全套测试受外部样本与对照程序依赖而未全绿，未验证动画/元数据/恶意输入。",
+      "date": "2026-12-17",
+      "fields": {
+        "summary": "用于 Go 程序编码和解码 WebP 图片，纯 Go 实现、不依赖 CGO 或系统 libwebp；覆盖有损 VP8、无损 VP8L，并提供 alpha、动画与 ICC/EXIF/XMP 元数据相关 API。",
+        "capabilities": [
+          "提供 `webp.Encode`、`webp.Decode`、`DecodeConfig` 与标准 image 格式注册；有损模式可设置 0–100 Quality，nil 选项默认走无损 VP8L。",
+          "支持 VP8 有损、VP8L 无损以及带 ALPH 的 VP8X 扩展路径；这些格式能力应以具体版本和输入类型为准。",
+          "提供动画解码/编码入口，以及 `DecodeWithMetadata`、`EncodeWithMetadata` 处理 ICC、EXIF、XMP；本站未对这些扩展逐项做端到端验证。",
+          "v0.1.0 的根包公开 API 与 metadata 测试通过；本站另用独立程序完成有损/无损编码、自身解码和外部解码器交叉验证。"
+        ],
+        "use_cases": [
+          "在图片上传、内容管理或电商服务中生成 WebP 缩略图和优化静态资源，减少对系统 libwebp 与 CGO 工具链的依赖。",
+          "在本地批处理工具中读取 WebP 并转为标准 image.Image，再按业务需要缩放、加水印或输出其它格式。",
+          "在容器或跨平台 Go 构建中统一图片编解码实现；正式采用前仍应使用自己的真实图片集比较画质、体积、耗时和兼容性。"
+        ],
+        "boundaries": [
+          "本站只验证 16×12 合成小图的有损与无损主路径，未验证照片、大图、透明通道、动画、ICC/EXIF/XMP 往返、EXIF 方向、色彩空间和近无损参数。",
+          "无损样本的首像素一致不代表所有输入 bit-exact；有损模式存在正常压缩差异，不能把可解码或单个像素结果等同于视觉无损、质量评分或体积优势。",
+          "v0.1.0 的 `go test ./...` 未全部通过：VP8 部分交叉测试需要外部对照程序，VP8L 的 TestBitParse 依赖预先放置的固定外部样本；根包测试通过不等于全部内部编码器测试通过。",
+          "未验证损坏/截断/恶意 WebP、超长或超大像素尺寸、解压内存、并发、性能和长时间稳定性；处理不可信上传时必须限制文件大小、像素、帧数、元数据与处理时间，并注意全局 image 格式注册的影响。"
+        ],
+        "evidence": {
+          "build": "早期功能与许可调研未提供可引用的编解码实测，因此本站于 2026-12-17 针对 v0.1.0（tag 内容提交 df43a8e8d32a3950d98ccbd4a51781a94251ff0b，2026-03-09）使用 go1.26.4 darwin/arm64、CGO_ENABLED=0 运行独立探针；go.mod 为 `github.com/skrashevich/go-webp`、go 1.26.1，依赖 x/image v0.36.0。根包测试与 metadata 相关测试通过。",
+          "license_check": "已回读 v0.1.0 上游 LICENSE 为 Apache License 2.0；仍需核对 x/image 等依赖、测试样本和输入图片本身的许可。",
+          "observed": "16×12 NRGBA 渐变图：无损编码 674B，解码成功且 bounds=(0,0)-(16,12)，首像素 RGBA=(0,0,90,255)；Quality=75 有损编码 112B，解码为 YCbCr 图像且尺寸正确，首像素出现压缩差异。两文件均为 RIFF....WEBP，并分别由 libwebp `dwebp` 与 Pillow 成功解码为 16×12。",
+          "note": "以上只证明该合成样本的编码、自身解码和两种外部解码器兼容，不证明动画、alpha、元数据、全部内部测试、恶意输入安全、性能或全量图片质量。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "codeberg-org-go-pdf-fpdf",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R058：依据 v0.12.0 与 main 的 LICENSE/README 将注册表 Apache-2.0 纠正为 MIT；以历史 PDF 证据、本站生成+pypdf 解析和全部 Go 测试整理，明确未验证中文嵌入、复杂版式、PDF/A、签章与加密强度。",
