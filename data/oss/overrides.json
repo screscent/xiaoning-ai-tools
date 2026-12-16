@@ -1,6 +1,39 @@
 {
   "items": [
     {
+      "id": "jackmordaunt-icns-v4",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R053：依据 v4.2.0 64×64 NRGBA 编码 1701B ICNS 与头部自洽证据整理；明确纯编码、无解码、非方形最近邻拉伸及未做 Finder/多尺寸验证。",
+      "date": "2026-12-17",
+      "fields": {
+        "summary": "用于 Go 程序把图像编码为 macOS 使用的 ICNS 图标数据，可接入桌面客户端构建、图标资产生成和 CI 打包流程。",
+        "capabilities": [
+          "提供 ICNS 编码能力，可从 Go 图像对象生成图标字节；具体支持的尺寸与图像类型以 v4.2.0 API 为准。",
+          "实测将 64×64 NRGBA 源图编码为 1701 字节，编码错误为 nil。",
+          "输出头部 magic 为 `icns`，头部长度字段为 1701，与实际输出字节数一致，完成基本容器结构自洽检查。"
+        ],
+        "use_cases": [
+          "在桌面应用发布流水线中把 PNG 或其它已解码图像转换为 ICNS，供 macOS 应用包使用。",
+          "为多平台安装包生成图标资产，将 ICNS 输出与版本号、构建产物一起归档。",
+          "在内部设计或研发工具中批量生成图标文件；生成后仍需人工检查多尺寸清晰度、透明边缘和实际系统显示。"
+        ],
+        "boundaries": [
+          "v4.2.0 证据只覆盖一张 64×64 NRGBA 图像的编码和头部长度，不代表所有尺寸、Retina 图标、透明度、色彩空间、压缩格式或 macOS Finder 显示均已验证。",
+          "`icns.Encode` 是纯编码器，不提供 ICNS 解码；如需读取、检查或从现有 ICNS 提取图像，应另找解码工具或组件。",
+          "非方形源图会被最近邻拉伸为方形，可能导致变形和锯齿；应先按目标比例裁切并检查缩放质量，不能把编码成功等同于视觉验收通过。",
+          "处理上传图片时仍需限制文件大小、像素、帧数和解码内存，防止解压炸弹与资源耗尽；图标版权、商标和源图使用授权也需独立确认。"
+        ],
+        "evidence": {
+          "build": "判定证据记录：v4.2.0 在 CGO_ENABLED=0 环境完成外部探针，本站未重新编译。v4.2.0 go.mod 已回读为 `github.com/jackmordaunt/icns/v4`、go 1.27.0，依赖 `golang.org/x/image v0.46.0`。",
+          "license_check": "已回读 v4.2.0 LICENSE，为 MIT License（Copyright 2018 Jack Mordaunt）；仍应核对 x/image 等依赖及源图素材许可。",
+          "observed": "判定证据记录：64×64 NRGBA 源图编码 err=<nil>，bytes=1701，magic=\"icns\"，size=1701；头部长度与输出一致。证据另注明非方形图会以最近邻拉伸，且 Encode 不含解码。",
+          "note": "该结果只证明指定样本可编码且容器头自洽，不代表完整 ICNS 规范、全部图标尺寸、解码、macOS 兼容性、视觉效果或恶意图片防护已经验证。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "paulmach-osm",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R052：依据 v0.9.0 osmxml 扫描 OSM XML 的 objects=1 证据整理；明确不是路由/地图平台，并补充 OSM ODbL 署名、拓扑语义和大文件解析边界。",
