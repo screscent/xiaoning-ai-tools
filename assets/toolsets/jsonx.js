@@ -875,28 +875,69 @@ function jxSort(s,options){
     const out=new String(raw);out.__xnSort={stats,rows};return out;
   }catch(e){if(e&&e.__sortCode&&e.message)return fail(e.message);return fail('排序失败：当前 JSON 或排序键超出浏览器处理能力，请减少嵌套、节点或数组长度后重试')}
 }
-function jxClean(s){
-  let o;try{o=JSON.parse(String(s))}catch(e){return 'JSON 解析失败：'+e.message}
-  const isEmpty=v=>v===null||v===undefined||v===''||(Array.isArray(v)&&v.length===0)||
-    (v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===0);
-  let removed=0;
-  const walk=v=>{
-    if(Array.isArray(v))return v.map(walk).filter(x=>{if(isEmpty(x)){removed++;return false}return true});
-    if(v&&typeof v==='object'){
-      const o2={};
-      for(const k of Object.keys(v)){
-        const x=walk(v[k]);
-        if(isEmpty(x)){removed++;continue}
-        o2[k]=x;
+function jxClean(s,options){
+  const INPUT_LIMIT=2000000,NODE_LIMIT=40000,DEPTH_LIMIT=256,ARRAY_LIMIT=20000,PATH_LIMIT=1000000,OUTPUT_LIMIT=2000000;
+  const EXAMPLE='{"a":null,"b":1}';
+  const TIPS={all:'\n\n提示：null / 空字符串 / 空数组 / 空对象均会被移除',nullString:'\n\n提示：仅移除 null 与空字符串；空数组和空对象保留，也不级联删除因此变空的容器',null:'\n\n提示：仅移除 null；空字符串、空数组和空对象保留，也不级联删除因此变空的容器'};
+  const fail=(message,field='value')=>{const e=new String(message);e.__xnError=1;e.__xnField=field;return e};
+  if(typeof s!=='string')s=String(s==null?'':s);
+  const profile=options&&options.profile!=null?String(options.profile):'all';
+  if(!['all','nullString','null'].includes(profile))return fail('清理范围无效：请选择 all（全部空值）、nullString（null 和空字符串）或 null（仅 null）','profile');
+  if(!s||/^[\t\r\n ]*$/.test(s))return fail('JSON 输入为空：请粘贴 JSON，例如 '+EXAMPLE);
+  if(s.length>INPUT_LIMIT)return fail('JSON 输入过大：最多支持 2000000 个 UTF-16 码元');
+  const n=s.length,nodes=[],numberRe=/-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;let i=0,arrayElements=0;
+  const syntax=()=>{const e=new Error('解析失败：JSON 语法不正确，请检查双引号、逗号和括号；例如 '+EXAMPLE);e.__cleanCode='syntax';throw e};
+  const resource=(code,message)=>{const e=new Error(message);e.__cleanCode=code;throw e};
+  const ws=()=>{while(i<n&&(s[i]===' '||s[i]==='\t'||s[i]==='\r'||s[i]==='\n'))i++};
+  const norm=v=>{let out='';for(let j=0;j<v.length;j++){const u=v.charCodeAt(j);if(u>=0xD800&&u<=0xDBFF&&j+1<v.length){const l=v.charCodeAt(j+1);if(l>=0xDC00&&l<=0xDFFF){out+=v[j]+v[j+1];j++;continue}}out+=v[j]}return out};
+  function lexicalDepth(){let depth=0,inStr=false,esc=false;for(let j=0;j<n;j++){const c=s[j];if(inStr){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inStr=false;continue}if(c==='"')inStr=true;else if(c==='{'||c==='['){if(++depth>DEPTH_LIMIT)resource('depth','JSON 嵌套过深：最多支持 256 层，根节点计 1 层')}else if(c==='}'||c===']')depth--}}
+  function parseString(){i++;let out='';const simple={'"':'"','\\':'\\','/':'/','b':'\b','f':'\f','n':'\n','r':'\r','t':'\t'};while(i<n){const ch=s[i],code=s.charCodeAt(i);if(ch==='"'){i++;return norm(out)}if(code<0x20)syntax();if(ch!=='\\'){out+=ch;i++;continue}i++;if(i>=n)syntax();const esc=s[i];i++;if(Object.prototype.hasOwnProperty.call(simple,esc)){out+=simple[esc];continue}if(esc!=='u')syntax();if(i+4>n||!/^[0-9a-fA-F]{4}$/.test(s.slice(i,i+4)))syntax();out+=String.fromCharCode(parseInt(s.slice(i,i+4),16));i+=4}syntax()}
+  function parseValue(depth,key){
+    if(nodes.length>=NODE_LIMIT)resource('nodes','JSON 节点过多：最多支持 40000 个');
+    if(depth>DEPTH_LIMIT)resource('depth','JSON 嵌套过深：最多支持 256 层，根节点计 1 层');
+    const node={kind:null,key:key==null?null:key,children:[],value:null,numberRaw:null};nodes.push(node);ws();if(i>=n)syntax();const ch=s[i];
+    if(ch==='{'){node.kind='object';i++;ws();if(s[i]==='}'){i++;return node}const seen=new Map();while(true){ws();if(i>=n||s[i]!=='"')syntax();const k=parseString();if(seen.has(k))resource('duplicate','JSON 成员重复：同一对象不能出现重复成员：'+k.slice(0,100));seen.set(k,1);ws();if(s[i]!==':')syntax();i++;node.children.push(parseValue(depth+1,k));ws();if(s[i]==='}'){i++;return node}if(s[i]!==',')syntax();i++;ws();if(s[i]==='}')syntax()}}
+    if(ch==='['){node.kind='array';i++;ws();if(s[i]===']'){i++;return node}while(true){node.children.push(parseValue(depth+1,null));arrayElements++;if(arrayElements>ARRAY_LIMIT)resource('arrayElements','数组元素过多：合计最多支持 20000 个');ws();if(s[i]===']'){i++;return node}if(s[i]!==',')syntax();i++;ws();if(s[i]===']')syntax()}}
+    if(ch==='"'){node.kind='string';node.value=parseString();return node}
+    if(s.startsWith('true',i)){i+=4;node.kind='boolean';node.value=true;return node}
+    if(s.startsWith('false',i)){i+=5;node.kind='boolean';node.value=false;return node}
+    if(s.startsWith('null',i)){i+=4;node.kind='null';node.value=null;return node}
+    numberRe.lastIndex=i;const m=numberRe.exec(s);if(m){const raw=m[0];i=numberRe.lastIndex;if(i<n&&(/[A-Za-z_]/.test(s[i])||s[i]==='.'))syntax();node.kind='number';node.numberRaw=raw;return node}syntax();
+  }
+  const ident=/^[A-Za-z_$][A-Za-z0-9_$]*$/;
+  const childPath=(path,key,index)=>{const seg=index!=null?'['+index+']':(ident.test(key)?'.'+key:'['+JSON.stringify(key)+']');return path+seg};
+  const directReason=node=>{if(node.kind==='null')return'null';if(profile!=='null'&&node.kind==='string'&&node.value==='')return'emptyString';if(profile==='all'&&node.kind==='array'&&!node.children.length)return'emptyArray';if(profile==='all'&&node.kind==='object'&&!node.children.length)return'emptyObject';return null};
+  const prunedReason=node=>node.kind==='array'?'prunedArray':node.kind==='object'?'prunedObject':null;
+  const isEmptyContainer=node=>profile==='all'&&(node.kind==='array'||node.kind==='object')&&!node.children.length;
+  function serialize(v,level=0){const pad='  '.repeat(level),inner='  '.repeat(level+1);if(v.kind==='null')return'null';if(v.kind==='boolean')return v.value?'true':'false';if(v.kind==='string')return JSON.stringify(v.value);if(v.kind==='number')return v.numberRaw;if(v.kind==='array'){if(!v.children.length)return'[]';return'[\n'+v.children.map(c=>inner+serialize(c,level+1)).join(',\n')+'\n'+pad+']'}if(!v.children.length)return'{}';const indexed=[],other=[];for(const c of v.children){const k=c.key;if(k.length<=10&&/^(?:0|[1-9][0-9]*)$/.test(k)){const num=Number(k);if(num<=4294967294){indexed.push([num,c]);continue}}other.push(c)}indexed.sort((a,b)=>a[0]-b[0]);const ordered=indexed.map(x=>x[1]).concat(other);return'{\n'+ordered.map(c=>inner+JSON.stringify(c.key)+': '+serialize(c,level+1)).join(',\n')+'\n'+pad+'}'}
+  try{
+    if(s.charCodeAt(0)===0xFEFF)i=1;
+    lexicalDepth();ws();const root=parseValue(1,null);ws();if(i!==n)syntax();
+    const rows=[],reasons={null:0,emptyString:0,emptyArray:0,emptyObject:0,prunedArray:0,prunedObject:0};let pathChars=0,objectMembersRemoved=0,arrayItemsRemoved=0,arraysChanged=0;
+    function record(path,reason,origin,parentKind){pathChars+=path.length;if(pathChars>PATH_LIMIT)resource('pathChars','删除路径过大：全部路径合计最多支持 1000000 个 UTF-16 码元');rows.push({rowId:'D'+String(rows.length+1).padStart(5,'0'),path,reason,origin,parentKind});reasons[reason]++;if(parentKind==='object')objectMembersRemoved++;else arrayItemsRemoved++}
+    const stack=[{node:root,path:'$',next:0,kept:[],removed:0,awaiting:null,awaitingPath:null}];
+    while(stack.length){
+      const f=stack[stack.length-1];
+      if(f.awaiting){const child=f.awaiting,path=f.awaitingPath;f.awaiting=null;f.awaitingPath=null;if(isEmptyContainer(child)){record(path,prunedReason(child),'pruned',f.node.kind);f.removed++}else f.kept.push(child);continue}
+      const children=f.node.children||[];
+      if(f.next<children.length){
+        const child=children[f.next],index=f.next;f.next++;const path=childPath(f.path,child.key, f.node.kind==='array'?index:null);const reason=directReason(child);
+        if(reason){record(path,reason,'direct',f.node.kind);f.removed++;continue}
+        if(child.kind==='object'||child.kind==='array'){f.awaiting=child;f.awaitingPath=path;stack.push({node:child,path,next:0,kept:[],removed:0,awaiting:null,awaitingPath:null})}else f.kept.push(child);
+        continue;
       }
-      return o2;
+      f.node.children=f.kept;if(f.node.kind==='array'&&f.removed)arraysChanged++;stack.pop();
     }
-    return v;
-  };
-  const out=walk(o);
-  return '清理空值 '+removed+' 处\n\n'+JSON.stringify(out,null,2)+
-    '\n\n提示：null / 空字符串 / 空数组 / 空对象均会被移除';
+    let retainedNodes=0;const countStack=[root];while(countStack.length){const v=countStack.pop();retainedNodes++;for(const c of v.children||[])countStack.push(c)}
+    let secondPassRemoved=0;const second=[root];while(second.length){const v=second.pop();for(const c of v.children||[]){const direct=directReason(c);if(direct){secondPassRemoved++;continue}if(isEmptyContainer(c)){secondPassRemoved++;continue}if(c.kind==='object'||c.kind==='array')second.push(c)}}
+    let unsafeNumbers=0,overflowNumbers=0;for(const v of nodes){if(v.kind==='number'){const num=Number(v.numberRaw),finite=Number.isFinite(num);if(!finite||(Number.isInteger(num)&&Math.abs(num)>Number.MAX_SAFE_INTEGER)){unsafeNumbers++;if(!finite)overflowNumbers++}}}
+    const direct=rows.filter(r=>r.origin==='direct').length,pruned=rows.length-direct,jsonText=serialize(root),raw='清理空值 '+rows.length+' 处\n\n'+jsonText+TIPS[profile];
+    if(raw.length>OUTPUT_LIMIT)resource('output','清理结果过大：最多支持 2000000 个输出字符');
+    const stats={profile,nodes:nodes.length,objects:nodes.filter(v=>v.kind==='object').length,arrayElements,removed:rows.length,retainedNodes,direct,pruned,objectMembersRemoved,arrayItemsRemoved,arraysChanged,reasons,pathChars,inputChars:s.length,outputChars:raw.length,unsafeNumbers,overflowNumbers,duplicateMembers:0,truncated:false,secondPassRemoved,idempotent:secondPassRemoved===0,limits:{input:INPUT_LIMIT,nodes:NODE_LIMIT,depth:DEPTH_LIMIT,arrayElements:ARRAY_LIMIT,pathChars:PATH_LIMIT,output:OUTPUT_LIMIT}};
+    const out=new String(raw);out.__xnClean={stats,rows};return out;
+  }catch(e){if(e&&e.__cleanCode&&e.message)return fail(e.message);return fail('清理失败：当前 JSON 超出浏览器处理能力，请减少嵌套、节点或数组长度后重试')}
 }
+
 function jxKeysStats(s){
   let o;try{o=JSON.parse(String(s))}catch(e){return 'JSON 解析失败：'+e.message}
   const arr=Array.isArray(o)?o:[o];

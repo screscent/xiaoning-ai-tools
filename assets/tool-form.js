@@ -39,6 +39,7 @@
     var run = $("formRun"), reset = $("formReset"), copy = $("formCopy");
     var msg = $("formMsg"), card = $("resultCard"), state = $("resultState"), preview = $("composePreview");
     if (!root || !run || !card) return;
+    if (cfg.key === "clean" && cfg.copyLabel && copy) copy.textContent = cfg.copyLabel;
     if (cfg.viz === "swatches" && preview && preview.parentNode) {
       var vizBox = document.createElement("div");
       vizBox.className = "cf-swatches";
@@ -5189,6 +5190,63 @@
       list.addEventListener("click", function (event) { var b = event.target && event.target.closest ? event.target.closest("[data-sort-copy]") : null; if (!b || !list.contains(b)) return; var row = rows.find(function (r) { return r.rowId === b.dataset.sortCopy; }); if (row) copyText("原位置 " + row.from + " → 新位置 " + row.to + "｜" + row.keyType + "｜" + (row.keyPreview || "路径缺失"), "已复制位置"); });
       render();
     }
+    function renderJsonCleanShell(raw, meta) {
+      if (!meta || !Array.isArray(meta.rows) || !meta.stats) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var st = meta.stats;
+      return '<div class="ws-xnclean" data-total="' + Number(st.removed || 0) + '" data-direct="' + Number(st.direct || 0) + '" data-pruned="' + Number(st.pruned || 0) + '" data-shown="0" data-matches="0" data-origin="all">' +
+        '<div class="ws-xnclean-head"><div><h3>删除路径台账</h3><p>路径使用删除前的原数组下标；数组保留项会压缩保序</p></div><span class="ws-xnclean-mode">原路径 · 幂等清理</span></div>' +
+        '<dl class="ws-xnclean-stats"><div><dt>删除总数</dt><b>' + Number(st.removed || 0) + '</b></div><div><dt>直接 / 级联</dt><b>' + Number(st.direct || 0) + ' / ' + Number(st.pruned || 0) + '</b></div><div><dt>保留节点</dt><b>' + Number(st.retainedNodes || 0) + '</b></div><div><dt>二次清理</dt><b>' + Number(st.secondPassRemoved || 0) + ' 处</b></div></dl>' +
+        '<div class="ws-xnclean-tools"><label class="ws-xnclean-search"><span>筛选路径或原因</span><input type="search" data-clean-search placeholder="例如 $.a、null、pruned" autocomplete="off"></label><label class="ws-xnclean-origin"><span>删除来源</span><select data-clean-origin><option value="all">全部记录</option><option value="direct">直接发现</option><option value="pruned">级联剪枝</option></select></label><button type="button" class="ghost ws-xnclean-export" data-clean-export>导出当前筛选 TSV</button></div>' +
+        '<p class="ws-xnclean-summary" data-clean-summary aria-live="polite"></p>' +
+        '<div class="ws-xnclean-rows" role="list" aria-label="被删除项的原路径、原因、来源与父容器类型"></div>' +
+        '<p class="ws-xnclean-empty" data-clean-empty hidden><strong>没有匹配的删除记录</strong><span>清空搜索或切换为全部来源；完整 JSON 与复制内容不受筛选影响。</span></p>' +
+        '<button type="button" class="ghost ws-xnclean-more" data-clean-more hidden>再显示 300 行</button>' +
+        '<details class="ws-xnclean-raw"><summary>查看完整清理 JSON（与复制结果一致）</summary><pre class="result-code"><code data-clean-raw="1"></code></pre></details>' +
+        '<p class="ws-xnclean-note">空白字符串、0、false 会保留；根节点永不删除。nullString/null 不级联删除因此变空的容器。导出包含当前筛选的全部记录，不受分批显示限制。</p></div>';
+    }
+    function mountJsonClean(raw, meta) {
+      var box = card.querySelector(".ws-xnclean"); if (!box) return;
+      var rows = meta.rows, PAGE = 300, query = "", origin = "all", limit = PAGE;
+      var list = box.querySelector(".ws-xnclean-rows"), search = box.querySelector("[data-clean-search]"), originSelect = box.querySelector("[data-clean-origin]"), summary = box.querySelector("[data-clean-summary]"), empty = box.querySelector("[data-clean-empty]"), more = box.querySelector("[data-clean-more]"), exportButton = box.querySelector("[data-clean-export]");
+      var reasonLabels = {null:"null",emptyString:"空字符串",emptyArray:"空数组",emptyObject:"空对象",prunedArray:"子项清空后的数组",prunedObject:"子项清空后的对象"};
+      function copyText(text, ok) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { if (msg) msg.textContent = ok; }).catch(function () { if (msg) msg.textContent = "复制失败"; }); else if (msg) msg.textContent = "复制不可用"; }
+      function filtered() {
+        var q = query.trim().toLowerCase();
+        return rows.filter(function (r) {
+          if (origin !== "all" && r.origin !== origin) return false;
+          if (!q) return true;
+          return [r.rowId, r.path, r.reason, r.origin, r.parentKind, reasonLabels[r.reason] || ""].join(" ").toLowerCase().indexOf(q) >= 0;
+        });
+      }
+      function makeRow(row) {
+        var el = document.createElement("div"); el.className = "ws-xnclean-row"; el.setAttribute("role", "listitem"); el.dataset.rowId = row.rowId;
+        var path = document.createElement("code"); path.className = "ws-xnclean-path"; path.textContent = row.path;
+        var reason = document.createElement("span"); reason.className = "ws-xnclean-reason is-" + row.reason; reason.textContent = reasonLabels[row.reason] || row.reason;
+        var source = document.createElement("span"); source.className = "ws-xnclean-origin-tag"; source.textContent = row.origin === "pruned" ? "级联剪枝" : "直接发现";
+        var parent = document.createElement("span"); parent.className = "ws-xnclean-parent"; parent.textContent = row.parentKind === "array" ? "原数组项" : "对象成员";
+        var copy = document.createElement("button"); copy.type = "button"; copy.className = "ws-xnclean-copy"; copy.dataset.xncleanPath = row.rowId; copy.setAttribute("aria-label", "复制删除路径 " + row.path); copy.textContent = "复制路径";
+        el.appendChild(path); el.appendChild(reason); el.appendChild(source); el.appendChild(parent); el.appendChild(copy); return el;
+      }
+      function render() {
+        var matched = filtered(), shown = matched.slice(0, limit); list.textContent = ""; var frag = document.createDocumentFragment(); shown.forEach(function (r) { frag.appendChild(makeRow(r)); }); list.appendChild(frag);
+        box.dataset.shown = String(shown.length); box.dataset.matches = String(matched.length); box.dataset.origin = origin;
+        empty.hidden = matched.length !== 0; more.hidden = matched.length <= shown.length; more.textContent = "再显示 300 行（剩余 " + (matched.length - shown.length) + "）";
+        summary.textContent = "匹配 " + matched.length + " 条；当前显示 " + shown.length + " 条。";
+      }
+      search.addEventListener("input", function () { query = search.value; limit = PAGE; render(); });
+      originSelect.addEventListener("change", function () { origin = originSelect.value; limit = PAGE; render(); });
+      more.addEventListener("click", function () { limit += PAGE; render(); });
+      list.addEventListener("click", function (event) { var b = event.target && event.target.closest ? event.target.closest("[data-xnclean-path]") : null; if (!b || !list.contains(b)) return; event.preventDefault(); event.stopPropagation(); var row = rows.find(function (r) { return r.rowId === b.dataset.xncleanPath; }); if (row) copyText(row.path, "已复制路径"); });
+      exportButton.addEventListener("click", function () {
+        var matched = filtered();
+        if (!matched.length) { if (msg) msg.textContent = "当前筛选没有可导出的删除记录"; return; }
+        var lines = ["path\treason\torigin\tparentKind"];
+        matched.forEach(function (r) { lines.push([r.path, r.reason, r.origin, r.parentKind].join("\t")); });
+        copyText(lines.join("\n"), "已导出删除清单");
+      });
+      render();
+    }
+
     function renderCsvTable(raw, meta) {
       if (!meta || !Array.isArray(meta.header) || !Array.isArray(meta.rows)) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var stats = '<dl class="ws-csvtable-stats">' +
@@ -6971,6 +7029,7 @@
           : cfg.key === "unflat" && meta && meta.jsonUnflat ? renderJsonUnflatShell(raw, meta.jsonUnflat)
           : cfg.key === "schema" && meta && meta.jsonSchema ? renderJsonSchemaShell(raw, meta.jsonSchema)
           : cfg.key === "sort" && meta && meta.sort ? renderJsonSortShell(raw, meta.sort)
+          : cfg.key === "clean" && meta && meta.clean ? renderJsonCleanShell(raw, meta.clean)
           : '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
       } else if (view === "rv02" || view === "RV-02") {
         var rows = raw.split(/\r?\n/).map(function (line) {
@@ -7003,6 +7062,11 @@
         var sortRawNode = card.querySelector("[data-sort-raw]");
         if (sortRawNode) sortRawNode.textContent = raw;
         mountJsonSort(raw, meta.sort);
+      }
+      if (cfg.key === "clean" && meta && meta.clean) {
+        var cleanRawNode = card.querySelector("[data-clean-raw]");
+        if (cleanRawNode) cleanRawNode.textContent = raw;
+        mountJsonClean(raw, meta.clean);
       }
       if (cfg.key === "unflat" && meta && meta.jsonUnflat) {
         var unflatRawNode = card.querySelector("[data-unflat-raw]");
@@ -7082,7 +7146,12 @@
           input = sortValues.value;
           genOptions = { key: sortValues.key || "", direction: sortValues.direction || "asc" };
         }
-        var raw = $("in"); if (raw && (cfg.composeMode !== "values" || cfg.key === "sort")) { raw.value = cfg.key === "sort" ? (genOptions.key + "," + genOptions.direction + "\n" + input) : (typeof input === "string" ? input : JSON.stringify(input)); raw.dataset.userEdited = ""; }
+        if (cfg.key === "clean" && input && typeof input === "object") {
+          var cleanValues = input;
+          input = cleanValues.value;
+          genOptions = { profile: cleanValues.profile || "all" };
+        }
+        var raw = $("in"); if (raw && (cfg.composeMode !== "values" || cfg.key === "sort" || cfg.key === "clean")) { raw.value = cfg.key === "sort" ? (genOptions.key + "," + genOptions.direction + "\n" + input) : (typeof input === "string" ? input : JSON.stringify(input)); raw.dataset.userEdited = ""; }
         if (msg) msg.textContent = "";
       } catch (e) {
         if (requestId === latestSubmit) {
@@ -7106,7 +7175,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v), v.__xnField); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, csvTable: v.__xnCsvTable, jsonTable: v.__xnJsonTable, jsonTree: v.__xnJsonTree, jsonFlat: v.__xnFlat, jsonUnflat: v.__xnUnflat, jsonSchema: v.__xnSchema, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, clean: v.__xnClean, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, csvTable: v.__xnCsvTable, jsonTable: v.__xnJsonTable, jsonTree: v.__xnJsonTree, jsonFlat: v.__xnFlat, jsonUnflat: v.__xnUnflat, jsonSchema: v.__xnSchema, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
       }).catch(function (e) {
         if (requestId === latestSubmit) setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
@@ -7305,7 +7374,7 @@
         inputs[f.id].value = defaultValue(f);
       });
       syncAll();
-      var raw = $("in"); if (raw) { raw.dataset.userEdited = ""; if (cfg.key === "sort") raw.value = (inputs.key ? inputs.key.value : "") + "," + (inputs.direction ? inputs.direction.value : "asc") + "\n" + (inputs.value ? inputs.value.value : ""); }
+      var raw = $("in"); if (raw) { raw.dataset.userEdited = ""; if (cfg.key === "sort") raw.value = (inputs.key ? inputs.key.value : "") + "," + (inputs.direction ? inputs.direction.value : "asc") + "\n" + (inputs.value ? inputs.value.value : ""); else if (cfg.key === "clean") raw.value = inputs.value ? inputs.value.value : ""; }
       updatePreview();
       if (ws.live || ws.initialRun) submit(true); else setEmpty();
       if (msg) msg.textContent = "已重置";

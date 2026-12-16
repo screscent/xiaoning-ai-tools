@@ -17,21 +17,24 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="jsonx::clean">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">移除 null、空字符串、空数组与空对象并统计；无空值时提示 0 处。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">清理</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
+<section class="panel tool-workspace" data-form="jsonx::clean" data-shape="cleanup-path-ledger" data-workspace="W-12+W-11" data-relation="R2">
+  <div class="ws-grid">
+    <div class="ws-preview">
+      <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">粘贴 JSON 后点击「清理」；也可直接使用默认示例</p></div>
+    </div>
+    <div class="ws-controls">
+      <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选择清理范围；默认移除 null、空字符串、空数组与空对象，并列出原路径。高级 raw 固定使用“全部空值”。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+      <div id="toolFormFields" class="form-grid"></div>
+      <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+      <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+      <div class="actions form-actions">
+        <button id="formRun" class="primary" type="button">清理</button>
+        <button id="formReset" class="ghost" type="button">重置</button>
+        <button id="formCopy" class="ghost" type="button">复制结果</button>
+        <span id="formMsg" class="msg" aria-live="polite"></span>
+      </div>
+    </div>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴 JSON 后点击「清理」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/jsonx/fmt.html">格式化</a><a class="chip" href="../../tools/jsonx/min.html">压缩</a><a class="chip" href="../../tools/jsonx/lint.html">校验</a><a class="chip" href="../../tools/jsonx/esc.html">转义</a></div></section>
 <details class="advanced-input">
@@ -42,7 +45,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "clean"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 10, "label": "JSON", "default": "{\"a\":1,\"b\":\"\",\"c\":[],\"d\":{},\"e\":null}", "placeholder": "粘贴含空值的 JSON"}], "compose": "{value}", "example": "{\"a\":1,\"b\":\"\",\"c\":[],\"d\":{},\"e\":null}", "submitLabel": "清理", "hint": "移除 null、空字符串、空数组与空对象并统计；无空值时提示 0 处。", "empty": "粘贴 JSON 后点击「清理」", "result": {"primaryMatch": "^清理空值 "}, "presets": [{"label": "空值混合", "values": {"value": "{\"a\":1,\"b\":\"\",\"c\":[],\"d\":{},\"e\":null}"}}, {"label": "嵌套", "values": {"value": "{\"a\":{\"b\":null,\"c\":1},\"d\":\"\"}"}}, {"label": "无空值", "values": {"value": "{\"a\":1}"}}, {"label": "无效", "values": {"value": "{bad}"}}], "key": "clean"};</script>
+<script>window.TOOL_FORM={"composeMode": "values", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 12, "isWide": true, "label": "JSON", "default": "{\"a\":1,\"b\":\"\",\"c\":[],\"d\":{},\"e\":null}", "placeholder": "粘贴含 null、空字符串、空数组或空对象的 JSON"}, {"id": "profile", "type": "select", "label": "清理范围", "default": "all", "options": [{"value": "all", "label": "全部空值，并级联移除变空的容器"}, {"value": "nullString", "label": "仅 null 和空字符串（保留空容器）"}, {"value": "null", "label": "仅 null（保留空字符串和空容器）"}]}], "example": "{\"a\":1,\"b\":\"\",\"c\":[],\"d\":{},\"e\":null}", "submitLabel": "清理", "copyLabel": "复制 JSON", "hint": "选择清理范围；默认移除 null、空字符串、空数组与空对象，并列出原路径。高级 raw 固定使用“全部空值”。", "empty": "粘贴 JSON 后点击「清理」；也可直接使用默认示例", "shape": "cleanup-path-ledger", "result": {"view": "rv07", "allowPlainOutput": true, "primaryMatch": "^清理空值 ", "title": "清理后的 JSON", "tag": "原路径删除台账"}, "workspace": {"model": "W-12+W-11", "relation": "R2", "layout": "cleanup-path-ledger", "result": "rv07", "initialRun": true, "presetToggle": true, "copyRaw": false, "live": false}, "presets": [{"label": "空值混合", "values": {"value": "{\"a\":1,\"b\":\"\",\"c\":[],\"d\":{},\"e\":null}", "profile": "all"}}, {"label": "嵌套", "values": {"value": "{\"a\":{\"b\":null,\"c\":1},\"d\":\"\"}", "profile": "all"}}, {"label": "无空值", "values": {"value": "{\"a\":1}", "profile": "all"}}, {"label": "无效", "values": {"value": "{bad}", "profile": "all"}}], "key": "clean"};</script>
 <script src="../../assets/toolsets/jsonx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

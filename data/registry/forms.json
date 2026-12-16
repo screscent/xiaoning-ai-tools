@@ -25565,49 +25565,89 @@
   },
   "jsonx::clean": {
    "toolset": "jsonx",
-   "composeMode": "raw",
+   "composeMode": "values",
    "fields": [
     {
      "id": "value",
      "type": "text",
      "multiline": true,
-     "rows": 10,
+     "rows": 12,
+     "isWide": true,
      "label": "JSON",
      "default": "{\"a\":1,\"b\":\"\",\"c\":[],\"d\":{},\"e\":null}",
-     "placeholder": "粘贴含空值的 JSON"
+     "placeholder": "粘贴含 null、空字符串、空数组或空对象的 JSON"
+    },
+    {
+     "id": "profile",
+     "type": "select",
+     "label": "清理范围",
+     "default": "all",
+     "options": [
+      {
+       "value": "all",
+       "label": "全部空值，并级联移除变空的容器"
+      },
+      {
+       "value": "nullString",
+       "label": "仅 null 和空字符串（保留空容器）"
+      },
+      {
+       "value": "null",
+       "label": "仅 null（保留空字符串和空容器）"
+      }
+     ]
     }
    ],
-   "compose": "{value}",
    "example": "{\"a\":1,\"b\":\"\",\"c\":[],\"d\":{},\"e\":null}",
    "submitLabel": "清理",
-   "hint": "移除 null、空字符串、空数组与空对象并统计；无空值时提示 0 处。",
-   "empty": "粘贴 JSON 后点击「清理」",
+   "copyLabel": "复制 JSON",
+   "hint": "选择清理范围；默认移除 null、空字符串、空数组与空对象，并列出原路径。高级 raw 固定使用“全部空值”。",
+   "empty": "粘贴 JSON 后点击「清理」；也可直接使用默认示例",
+   "shape": "cleanup-path-ledger",
    "result": {
-    "primaryMatch": "^清理空值 "
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^清理空值 ",
+    "title": "清理后的 JSON",
+    "tag": "原路径删除台账"
+   },
+   "workspace": {
+    "model": "W-12+W-11",
+    "relation": "R2",
+    "layout": "cleanup-path-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": false,
+    "live": false
    },
    "presets": [
     {
      "label": "空值混合",
      "values": {
-      "value": "{\"a\":1,\"b\":\"\",\"c\":[],\"d\":{},\"e\":null}"
+      "value": "{\"a\":1,\"b\":\"\",\"c\":[],\"d\":{},\"e\":null}",
+      "profile": "all"
      }
     },
     {
      "label": "嵌套",
      "values": {
-      "value": "{\"a\":{\"b\":null,\"c\":1},\"d\":\"\"}"
+      "value": "{\"a\":{\"b\":null,\"c\":1},\"d\":\"\"}",
+      "profile": "all"
      }
     },
     {
      "label": "无空值",
      "values": {
-      "value": "{\"a\":1}"
+      "value": "{\"a\":1}",
+      "profile": "all"
      }
     },
     {
      "label": "无效",
      "values": {
-      "value": "{bad}"
+      "value": "{bad}",
+      "profile": "all"
      }
     }
    ]
