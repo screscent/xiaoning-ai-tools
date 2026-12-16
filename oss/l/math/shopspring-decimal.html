@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>shopspring/decimal 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于 Go 程序的任意精度十进制数库，可处理金额、费率和账单中的精确加减乘除、比较、舍入及字符串序列化 查看 Go 模块 github.com/shopspring/decimal 的安装命令、许可证、验证证据、限制与相关库。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/math/shopspring-decimal.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="shopspring/decimal 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于 Go 程序的任意精度十进制数库，可处理金额、费率和账单中的精确加减乘除、比较、舍入及字符串序列化 查看 Go 模块 github.com/shopspring/decimal 的安装命令、许可证、验证证据、限制与相关库。">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/math/shopspring-decimal.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="shopspring/decimal 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于 Go 程序的任意精度十进制数库，可处理金额、费率和账单中的精确加减乘除、比较、舍入及字符串序列化 查看 Go 模块 github.com/shopspring/decimal 的安装命令、许可证、验证证据、限制与相关库。">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"shopspring/decimal","description":"用于 Go 程序的任意精度十进制数库，可处理金额、费率和账单中的精确加减乘除、比较、舍入及字符串序列化","codeRepository":"https://github.com/shopspring/decimal","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/math/shopspring-decimal.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"数学与工程","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/math/"},{"@type":"ListItem","position":4,"name":"shopspring/decimal","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/math/shopspring-decimal.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/shopspring/decimal" data-key="shopspring-decimal">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/math/index.html">数学与工程</a></li><li><a href="../../c/math/numeric/index.html">数学与数值</a></li><li aria-current="page">shopspring/decimal</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/math/index.html">数学与工程</a> / <a href="../../c/math/numeric/index.html">数学与数值</a></p>
+  <h1>shopspring/decimal</h1>
+  <p class="oss-lead">用于 Go 程序的任意精度十进制数库，可处理金额、费率和账单中的精确加减乘除、比较、舍入及字符串序列化</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/shopspring/decimal" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/shopspring/decimal</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2.5 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>数学与工程 / 数学与数值</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于 Go 程序的任意精度十进制数库，可处理金额、费率和账单中的精确加减乘除、比较、舍入及字符串序列化</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>提供 Decimal 类型及加减乘除、比较、取整和指定小数位格式化等操作，减少二进制浮点直接表示金额带来的误差。</li><li>支持从字符串等来源构造十进制数，并可将值以字符串形式写入 JSON；具体序列化格式需按版本和业务契约确认。</li><li>可作为订单、计费、发票、对账和财务报表中的数值基础组件，与币种、税率、舍入规则和账务流程组合使用。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>计算订单金额、折扣、税费、单价与合计，并在持久化和接口传输中保留十进制精度。</li><li>实现对账、账龄、费用分摊或报表中的数值比较、舍入和格式化。</li><li>替代直接使用 float64 处理关键金额；但仍需由业务层定义币种、精度、舍入和差错处理规则。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/shopspring/decimal</code><button type="button" data-copy="go get github.com/shopspring/decimal" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>判定记录：v1.6.0 在 CGO=0 环境构建通过，零第三方依赖；本站未重新编译。</dd></div><div><dt>license_check</dt><dd>上游记录为 MIT；仍应核对目标版本及依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：10.99+5.01=16 且 Equal(16)=true；10.99×2=21.98；1/3 StringFixed(4)=0.3333；2.345 Round(2)=2.35；GreaterThan 判定正确；JSON 输出字符串 &quot;16&quot;。</dd></div><div><dt>note</dt><dd>上述结果只验证指定样本；不应把 2.345 的舍入结果外推为所有财务场景的法定或公司规则。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>v1.6.0 证据只覆盖列出的四则运算、一次除法格式化、Round、比较和 JSON 序列化，不代表所有边界值、数据库驱动或高并发性能已经验证。</li><li>十进制库不自动解决币种最小单位、税率、分摊尾差、银行家舍入、红字冲销、会计准则和对账差异；这些规则必须由业务系统明确。</li><li>除法可能需要指定精度与舍入方式；极大指数、超长小数、零值、空输入、非法字符串和错误返回需要在接入层处理。</li><li>JSON 序列化为字符串时，前端、其它服务和数据库映射必须接受同一契约；若改为数字输出，需重新评估解析端的浮点精度。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/shopspring/decimal" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/math/numeric/index.html">查看同场景全部 27 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/casara/numbertext-go" target="_blank" rel="noopener" data-oss-related-key="casara-numbertext-go" data-oss-detail-href="casara-numbertext-go.html">casara/numbertext-go</a></strong><span>casara/numbertext-go 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/casara/numbertext-go。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/cockroachdb/apd" target="_blank" rel="noopener" data-oss-related-key="cockroachdb-apd" data-oss-detail-href="cockroachdb-apd.html">cockroachdb/apd</a></strong><span>cockroachdb/apd 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/cockroachdb/apd/v3。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/cozmo-zh/zearches" target="_blank" rel="noopener" data-oss-related-key="cozmo-zh-zearches" data-oss-detail-href="cozmo-zh-zearches.html">cozmo-zh/zearches</a></strong><span>cozmo-zh/zearches 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/cozmo-zh/zearches。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/creachadair/jtree" target="_blank" rel="noopener" data-oss-related-key="creachadair-jtree" data-oss-detail-href="creachadair-jtree.html">creachadair/jtree</a></strong><span>creachadair/jtree 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/creachadair/jtree。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/dazheng/kuhnMunkres" target="_blank" rel="noopener" data-oss-related-key="dazheng-kuhnmunkres" data-oss-detail-href="dazheng-kuhnmunkres.html">dazheng/kuhnMunkres</a></strong><span>dazheng/kuhnMunkres 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/dazheng/kuhnMunkres。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/die-net/intervals" target="_blank" rel="noopener" data-oss-related-key="die-net-intervals" data-oss-detail-href="die-net-intervals.html">die-net/intervals</a></strong><span>die-net/intervals 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/die-net/intervals。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/shopspring/decimal" target="_blank" rel="noopener">shopspring/decimal</a><br>模块：<code>github.com/shopspring/decimal</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=9b818a808fa6" defer></script>
+<script src="../../../assets/oss-search.js?v=9b818a808fa6" defer></script>
+</body>
+</html>
