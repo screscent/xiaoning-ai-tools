@@ -42445,15 +42445,33 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "用于 Go 程序解析 TOML 配置并在符合 API 用法时编码输出，可通过结构体标签把表、键值、数组和日期等映射到强类型对象，适合服务配置、部署文件与工具链数据交换。",
     "source_seq": 1492,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "提供类似标准库 JSON/XML 的反射式解码接口；README 示例使用 `toml.Decode` 将配置读入结构体，并支持 `toml` 字段标签。",
+      "实测解析 `[server]` 的 host/port 与 `[feature]` 布尔映射，所有取值正确；可用于组织服务地址和功能开关。",
+      "README 声明兼容 TOML v1.1.0，并附带 `tomlv` 校验 CLI；v1.6.0 运行时无第三方依赖，具体功能仍以该版本文档和 API 为准。"
+    ],
+    "use_cases": [
+      "读取服务监听地址、数据库连接参数、超时和功能开关等本地 TOML 配置，再交给独立的环境覆盖和配置校验逻辑。",
+      "解析 CI/CD、命令行工具、部署代理和开发环境中的 TOML 文件，或将结构化配置编码为 TOML 便于人工审阅。",
+      "在配置交付前使用 `tomlv` 做基础语法检查，并结合应用自己的必填项、取值范围和权限检查形成发布门禁。"
+    ],
+    "boundaries": [
+      "v1.6.0 证据只覆盖 `[server]` host/port 与 `[feature]` 布尔映射；数组表、内联表、点键、多行字符串、日期时间、溢出和重复键等边界仍需按实际配置样本测试。",
+      "语法解析成功不代表配置满足业务 schema；必填项、端口范围、URL 安全、密钥引用、环境变量覆盖、多文件合并和热重载需由应用或配置层另行实现。",
+      "只有导出字段参与映射，未导出字段会被忽略；键名匹配、零值、缺失字段与显式零值的区分、未知字段处理应在目标版本上验证，避免把缺省值误当用户配置。",
+      "处理不可信 TOML 时应限制文件大小、解析时间、嵌套深度和资源消耗，并在读取后做路径、网络目标和权限校验。不要把明文密钥写入可提交的配置或日志；TOML 本身不提供秘密管理、加密或访问控制。"
+    ],
+    "evidence": {
+      "build": "判定证据记录：v1.6.0 构建与 M5 通过，运行时零第三方依赖，zip 约 4.4MB（含测试/示例数据）；本站未重新编译。v1.6.0 go.mod 已回读为 `github.com/BurntSushi/toml`、go 1.18。",
+      "license_check": "已回读 v1.6.0 COPYING，为 MIT License（Copyright 2013 TOML authors）；仍应核对测试数据、命令行工具及依赖的许可。",
+      "observed": "判定证据记录：解析 `[server]` host/port 与 `[feature]` 布尔映射，全部取值正确，M5_PASS；重复 `toml` 行仅为同一 module 的登记重复，不代表第二个库。",
+      "note": "该结果只证明指定配置样本可正确解析，不代表 TOML v1.1.0 全规范、所有编码/解码 API、错误定位、性能、安全或配置中心能力已经验证。"
+    },
     "updated_at": "2026-12-16"
   },
   {
