@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>plgd-dev/go-coap/v3 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于 Go 应用实现 CoAP 客户端与服务端，可处理 UDP 等传输上的资源路由、请求和响应，适合物联网与边缘设备通信 查看 Go 模块 github.com/plgd-dev/go-coap/v3…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/network/plgd-dev-go-coap-v3.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="plgd-dev/go-coap/v3 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于 Go 应用实现 CoAP 客户端与服务端，可处理 UDP 等传输上的资源路由、请求和响应，适合物联网与边缘设备通信 查看 Go 模块 github.com/plgd-dev/go-coap/v3…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/network/plgd-dev-go-coap-v3.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="plgd-dev/go-coap/v3 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于 Go 应用实现 CoAP 客户端与服务端，可处理 UDP 等传输上的资源路由、请求和响应，适合物联网与边缘设备通信 查看 Go 模块 github.com/plgd-dev/go-coap/v3…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"plgd-dev/go-coap/v3","description":"用于 Go 应用实现 CoAP 客户端与服务端，可处理 UDP 等传输上的资源路由、请求和响应，适合物联网与边缘设备通信","codeRepository":"https://github.com/plgd-dev/go-coap","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/network/plgd-dev-go-coap-v3.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"网络与系统","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/network/"},{"@type":"ListItem","position":4,"name":"plgd-dev/go-coap/v3","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/network/plgd-dev-go-coap-v3.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/plgd-dev/go-coap/v3" data-key="plgd-dev-go-coap-v3">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/network/index.html">网络与系统</a></li><li><a href="../../c/network/protocol/index.html">网络协议</a></li><li aria-current="page">plgd-dev/go-coap/v3</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/network/index.html">网络与系统</a> / <a href="../../c/network/protocol/index.html">网络协议</a></p>
+  <h1>plgd-dev/go-coap/v3</h1>
+  <p class="oss-lead">用于 Go 应用实现 CoAP 客户端与服务端，可处理 UDP 等传输上的资源路由、请求和响应，适合物联网与边缘设备通信</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/plgd-dev/go-coap" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/plgd-dev/go-coap/v3</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>Apache-2.0</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>4.4 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>网络与系统 / 网络协议</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于 Go 应用实现 CoAP 客户端与服务端，可处理 UDP 等传输上的资源路由、请求和响应，适合物联网与边缘设备通信</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>提供路由与请求处理接口，可为 `/health` 等资源设置响应码、内容类型和载荷。</li><li>支持启动 UDP CoAP 服务并通过客户端发起 GET；实测回环请求返回 Content 与 pong。</li><li>可作为设备管理、传感数据采集和边缘服务的通信组件；DTLS、观察和块传输等能力需按目标版本文档验证。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>在局域网或边缘网关中提供轻量健康检查、配置读取和传感数据上报接口。</li><li>作为 CoAP 客户端访问支持该协议的设备或服务，并在业务层处理响应码与载荷。</li><li>与 MQTT、HTTP 等协议组合，将受限设备接入和内部服务解耦；认证、授权与消息校验由完整系统设计。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/plgd-dev/go-coap/v3</code><button type="button" data-copy="go get github.com/plgd-dev/go-coap/v3" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>判定记录：v3.9.2 在 CGO=0 环境构建通过；本站未重新编译。</dd></div><div><dt>license_check</dt><dd>上游记录为 Apache-2.0；仍应核对目标版本、NOTICE 及直接、间接依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：v3.9.2 使用 mux.NewRouter 注册 `/health`，返回 Content、TextPlain 和 pong；服务监听 127.0.0.1:15685，客户端 UDP GET 得到 code=Content、payload=pong。</dd></div><div><dt>note</dt><dd>该结果只证明最小明文 UDP 回环链路，不构成 DTLS、生产弱网、互操作或安全审计结论。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>v3.9.2 证据只覆盖本机回环 UDP 上的一次 `/health` GET；不代表真实设备、跨网络、丢包、NAT、并发或长时间运行已经验证。</li><li>该样本未启用 DTLS，也未验证证书、预共享密钥、设备身份、访问控制、防重放和固件完整性；公网或不可信网络不能直接复用明文配置。</li><li>Observe、块传输、重传、去重、代理、组播和大载荷等特性需要按实际设备与网络单独测试，并设置超时、上下文取消、消息大小和速率限制。</li><li>安装路径保留 /v3；当前上游 master 的 Go 版本要求可能高于实测版本，升级前需核对目标 tag、工具链与依赖。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>Apache-2.0</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/plgd-dev/go-coap" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/network/protocol/index.html">查看同场景全部 78 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/alanh-pyxical/go-oid4vp" target="_blank" rel="noopener" data-oss-related-key="alanh-pyxical-go-oid4vp" data-oss-detail-href="alanh-pyxical-go-oid4vp.html">alanh-pyxical/go-oid4vp</a></strong><span>alanh-pyxical/go-oid4vp 是 网络与系统 / 网络协议 场景下的 Go 开源库，模块路径为 github.com/alanh-pyxical/go-oid4vp。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/aozmekik/go-idempotency" target="_blank" rel="noopener" data-oss-related-key="aozmekik-go-idempotency" data-oss-detail-href="aozmekik-go-idempotency.html">aozmekik/go-idempotency</a></strong><span>aozmekik/go-idempotency 是 网络与系统 / 网络协议 场景下的 Go 开源库，模块路径为 github.com/aozmekik/go-idempotency。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/Azure/go-ntlmssp" target="_blank" rel="noopener" data-oss-related-key="azure-go-ntlmssp" data-oss-detail-href="azure-go-ntlmssp.html">Azure/go-ntlmssp</a></strong><span>Azure/go-ntlmssp 是 网络与系统 / 网络协议 场景下的 Go 开源库，模块路径为 github.com/Azure/go-ntlmssp。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/bndr/gojenkins" target="_blank" rel="noopener" data-oss-related-key="bndr-gojenkins" data-oss-detail-href="bndr-gojenkins.html">bndr/gojenkins</a></strong><span>bndr/gojenkins 是 网络与系统 / 网络协议 场景下的 Go 开源库，模块路径为 github.com/bndr/gojenkins。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/camgunz/go-nntp" target="_blank" rel="noopener" data-oss-related-key="camgunz-go-nntp" data-oss-detail-href="camgunz-go-nntp.html">camgunz/go-nntp</a></strong><span>camgunz/go-nntp 是 网络与系统 / 网络协议 场景下的 Go 开源库，模块路径为 github.com/camgunz/go-nntp。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/ccding/go-stun" target="_blank" rel="noopener" data-oss-related-key="ccding-go-stun" data-oss-detail-href="ccding-go-stun.html">ccding/go-stun</a></strong><span>ccding/go-stun 是 网络与系统 / 网络协议 场景下的 Go 开源库，模块路径为 github.com/ccding/go-stun。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/plgd-dev/go-coap" target="_blank" rel="noopener">plgd-dev/go-coap/v3</a><br>模块：<code>github.com/plgd-dev/go-coap/v3</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=a10bf4d17586" defer></script>
+<script src="../../../assets/oss-search.js?v=a10bf4d17586" defer></script>
+</body>
+</html>
