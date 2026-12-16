@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>gofrs/uuid 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于 Go 程序生成、解析和格式化 UUID，支持随机 v4 与基于命名空间和名称的确定性 v5，可作为业务记录、API 消息和事件的标识符组件 查看 Go 模块 github.com/gofrs/uuid/v5…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/general/gofrs-uuid.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="gofrs/uuid 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于 Go 程序生成、解析和格式化 UUID，支持随机 v4 与基于命名空间和名称的确定性 v5，可作为业务记录、API 消息和事件的标识符组件 查看 Go 模块 github.com/gofrs/uuid/v5…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/general/gofrs-uuid.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="gofrs/uuid 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于 Go 程序生成、解析和格式化 UUID，支持随机 v4 与基于命名空间和名称的确定性 v5，可作为业务记录、API 消息和事件的标识符组件 查看 Go 模块 github.com/gofrs/uuid/v5…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"gofrs/uuid","description":"用于 Go 程序生成、解析和格式化 UUID，支持随机 v4 与基于命名空间和名称的确定性 v5，可作为业务记录、API 消息和事件的标识符组件","codeRepository":"https://github.com/gofrs/uuid","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/general/gofrs-uuid.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"通用与基础","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/general/"},{"@type":"ListItem","position":4,"name":"gofrs/uuid","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/general/gofrs-uuid.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/gofrs/uuid/v5" data-key="gofrs-uuid">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/general/index.html">通用与基础</a></li><li><a href="../../c/general/id/index.html">标识与 ID</a></li><li aria-current="page">gofrs/uuid</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/general/index.html">通用与基础</a> / <a href="../../c/general/id/index.html">标识与 ID</a></p>
+  <h1>gofrs/uuid</h1>
+  <p class="oss-lead">用于 Go 程序生成、解析和格式化 UUID，支持随机 v4 与基于命名空间和名称的确定性 v5，可作为业务记录、API 消息和事件的标识符组件</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/gofrs/uuid" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/gofrs/uuid/v5</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2.8 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>通用与基础 / 标识与 ID</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于 Go 程序生成、解析和格式化 UUID，支持随机 v4 与基于命名空间和名称的确定性 v5，可作为业务记录、API 消息和事件的标识符组件</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>支持生成随机 UUID v4；v4.4.0 与 v5.5.1 的探针均确认生成结果版本为 4。</li><li>支持通过命名空间和名称生成 v5；实测相同输入的结果确定性一致，生成样本版本为 5，便于在同一命名空间内稳定派生标识。</li><li>支持字符串解析与回读；实测 FromString 后与原值相等，非法输入会报错。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>为订单、工单、客户、资产和事件生成外部标识符，并通过字符串在 API、日志和消息中传递。</li><li>使用 v5 根据固定命名空间与业务键派生稳定 ID，例如同一租户下同一外部资源的映射标识；名称规范化与命名空间管理仍由业务负责。</li><li>解析上游传入的 UUID 并验证格式，再结合资源归属、权限、数据库唯一约束和幂等逻辑处理请求。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/gofrs/uuid/v5</code><button type="button" data-copy="go get github.com/gofrs/uuid/v5" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>判定证据记录：v4.4.0 与 v5.5.1 均完成外部探针，本站未重新编译。v5.5.1 go.mod 已回读为 `github.com/gofrs/uuid/v5`、go 1.25；v4.4.0 标签根目录无 go.mod，旧路径与 v5 不应混用。</dd></div><div><dt>license_check</dt><dd>已回读 v5.5.1 LICENSE，为 MIT License（Copyright 2013-2018 by Maxim Bublis）；v4.4.0 LICENSE 亦已读取，仍应核对目标版本及依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：v4 样本 version=4、v5 样本 version=5；v5 deterministic=true、fromstring equal=true、bad parse err=true；v4.4.0 与 v5.5.1 双版本均 PASS。</dd></div><div><dt>note</dt><dd>该结果只证明指定版本的少量生成与解析样本，不代表 UUID 全版本、RFC 全部格式、分布式唯一性、密码学安全、数据库适配或性能已经验证。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>证据只覆盖少量 v4/v5 生成、一次确定性比较、FromString 回读和非法输入；高并发、碰撞分布、熵源失败、全部文本格式、命名空间边界与性能仍需测试。</li><li>v4 的唯一性是概率性的，不是业务幂等保证；v5 的确定性意味着相同命名空间和名称会得到相同 ID，且输入可预测，不应把它当作匿名化、加密或不可猜测凭证。</li><li>UUID 不提供身份认证或资源授权；知道某个 UUID 不应自动获得访问权。数据库仍需唯一约束，重复请求和重复消息仍需独立去重。</li><li>本页安装命令以 v5.5.1 的 `/v5` 模块为准，go.mod 声明 go 1.25；v4.4.0 使用旧导入路径且标签根目录无 go.mod，升级时必须核对 API、Go 版本和变更说明，不能直接互换导入路径。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/gofrs/uuid" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/general/id/index.html">查看同场景全部 12 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/bwmarrin/snowflake" target="_blank" rel="noopener" data-oss-related-key="bwmarrin-snowflake" data-oss-detail-href="bwmarrin-snowflake.html">bwmarrin/snowflake</a></strong><span>bwmarrin/snowflake 是 通用与基础 / 标识与 ID 场景下的 Go 开源库，模块路径为 github.com/bwmarrin/snowflake。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/fossoreslp/uuid" target="_blank" rel="noopener" data-oss-related-key="fossoreslp-uuid" data-oss-detail-href="fossoreslp-uuid.html">fossoreslp/uuid</a></strong><span>fossoreslp/uuid 是 通用与基础 / 标识与 ID 场景下的 Go 开源库，模块路径为 github.com/fossoreslp/uuid。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/speps/go-hashids" target="_blank" rel="noopener" data-oss-related-key="go-hashids" data-oss-detail-href="go-hashids.html">go-hashids</a></strong><span>go-hashids 是 通用与基础 / 标识与 ID 场景下的 Go 开源库，模块路径为 github.com/speps/go-hashids。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/google/uuid" target="_blank" rel="noopener" data-oss-related-key="google-uuid" data-oss-detail-href="google-uuid.html">google/uuid</a></strong><span>用于 Go 程序生成、解析和格式化 UUID，覆盖随机 v4、时间排序 v7 等版本，可作为业务记录、消息与接口标识的基础组件</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/denisbrodbeck/machineid" target="_blank" rel="noopener" data-oss-related-key="machineid" data-oss-detail-href="machineid.html">machineid</a></strong><span>machineid 是 通用与基础 / 标识与 ID 场景下的 Go 开源库，模块路径为 github.com/denisbrodbeck/machineid。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/oklog/ulid" target="_blank" rel="noopener" data-oss-related-key="oklog-ulid-v2" data-oss-detail-href="oklog-ulid-v2.html">oklog/ulid/v2</a></strong><span>oklog/ulid/v2 是 通用与基础 / 标识与 ID 场景下的 Go 开源库，模块路径为 github.com/oklog/ulid/v2。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/gofrs/uuid" target="_blank" rel="noopener">gofrs/uuid</a><br>模块：<code>github.com/gofrs/uuid/v5</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=dc3f77d18e77" defer></script>
+<script src="../../../assets/oss-search.js?v=dc3f77d18e77" defer></script>
+</body>
+</html>

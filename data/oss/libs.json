@@ -44053,7 +44053,7 @@
   {
     "id": "gofrs-uuid",
     "repo": "gofrs/uuid",
-    "module": "github.com/gofrs/uuid",
+    "module": "github.com/gofrs/uuid/v5",
     "url": "https://github.com/gofrs/uuid",
     "name": "gofrs/uuid",
     "l1": "general",
@@ -44067,15 +44067,33 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "用于 Go 程序生成、解析和格式化 UUID，支持随机 v4 与基于命名空间和名称的确定性 v5，可作为业务记录、API 消息和事件的标识符组件。",
     "source_seq": 1548,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "支持生成随机 UUID v4；v4.4.0 与 v5.5.1 的探针均确认生成结果版本为 4。",
+      "支持通过命名空间和名称生成 v5；实测相同输入的结果确定性一致，生成样本版本为 5，便于在同一命名空间内稳定派生标识。",
+      "支持字符串解析与回读；实测 FromString 后与原值相等，非法输入会报错。"
+    ],
+    "use_cases": [
+      "为订单、工单、客户、资产和事件生成外部标识符，并通过字符串在 API、日志和消息中传递。",
+      "使用 v5 根据固定命名空间与业务键派生稳定 ID，例如同一租户下同一外部资源的映射标识；名称规范化与命名空间管理仍由业务负责。",
+      "解析上游传入的 UUID 并验证格式，再结合资源归属、权限、数据库唯一约束和幂等逻辑处理请求。"
+    ],
+    "boundaries": [
+      "证据只覆盖少量 v4/v5 生成、一次确定性比较、FromString 回读和非法输入；高并发、碰撞分布、熵源失败、全部文本格式、命名空间边界与性能仍需测试。",
+      "v4 的唯一性是概率性的，不是业务幂等保证；v5 的确定性意味着相同命名空间和名称会得到相同 ID，且输入可预测，不应把它当作匿名化、加密或不可猜测凭证。",
+      "UUID 不提供身份认证或资源授权；知道某个 UUID 不应自动获得访问权。数据库仍需唯一约束，重复请求和重复消息仍需独立去重。",
+      "本页安装命令以 v5.5.1 的 `/v5` 模块为准，go.mod 声明 go 1.25；v4.4.0 使用旧导入路径且标签根目录无 go.mod，升级时必须核对 API、Go 版本和变更说明，不能直接互换导入路径。"
+    ],
+    "evidence": {
+      "build": "判定证据记录：v4.4.0 与 v5.5.1 均完成外部探针，本站未重新编译。v5.5.1 go.mod 已回读为 `github.com/gofrs/uuid/v5`、go 1.25；v4.4.0 标签根目录无 go.mod，旧路径与 v5 不应混用。",
+      "license_check": "已回读 v5.5.1 LICENSE，为 MIT License（Copyright 2013-2018 by Maxim Bublis）；v4.4.0 LICENSE 亦已读取，仍应核对目标版本及依赖许可。",
+      "observed": "判定证据记录：v4 样本 version=4、v5 样本 version=5；v5 deterministic=true、fromstring equal=true、bad parse err=true；v4.4.0 与 v5.5.1 双版本均 PASS。",
+      "note": "该结果只证明指定版本的少量生成与解析样本，不代表 UUID 全版本、RFC 全部格式、分布式唯一性、密码学安全、数据库适配或性能已经验证。"
+    },
     "updated_at": "2026-12-16"
   },
   {
