@@ -563,6 +563,13 @@ def build_search_index(tools, toolsets):
     return len(items)
 
 
+def oss_asset_version(filename):
+    path = os.path.join(HERE, "assets", filename)
+    if not os.path.exists(path):
+        return "0"
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()[:12]
+
+
 def build_search_page(cats):
     chips = '<button class="chip active" data-c="all">全部工具</button>' + "".join(
         f'<button class="chip" data-c="{c["id"]}">{esc(c["name"])}</button>' for c in cats.values())
@@ -579,7 +586,7 @@ def build_search_page(cats):
 <script>window.OSS_SEARCH_CONFIG={js_json(config)};</script>
 <script src="assets/search-core.js"></script>
 <script src="assets/search-index.js"></script>
-<script src="assets/search-index-oss.js"></script>
+<script src="assets/search-index-oss.js?v={oss_asset_version('search-index-oss.js')}"></script>
 <script>
 const toolIdx=(window.SEARCH_INDEX||[]).map(x=>({{...x,type:'tool'}}));
 const ossIdx=(window.OSS_SEARCH_INDEX||[]).map(x=>({{...x,type:'oss',n:x.name||'',k:[x.id,x.module].filter(Boolean).join(' '),d:x.desc||'',tn:x.type==='lib'?(x.built?'开源库说明书':'开源库目录条目'):x.type==='category'?'开源库分类':'开源库场景',c:'',u:'oss/'+x.url}}));

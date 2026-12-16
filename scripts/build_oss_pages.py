@@ -789,9 +789,11 @@ def shell_page(
     oss_home = relative_href(rel_path, "oss/index.html")
     search_href = prefix + "search.html"
     scripts = ""
+    index_path = ASSETS_DIR / "search-index-oss.js"
+    index_version = hashlib.sha256(index_path.read_bytes()).hexdigest()[:12] if index_path.exists() else "0"
     if include_search_index:
-        scripts += f'<script src="{e(prefix)}assets/search-index-oss.js" defer></script>\n'
-    scripts += f'<script src="{e(prefix)}assets/oss-search.js" defer></script>'
+        scripts += f'<script src="{e(prefix)}assets/search-index-oss.js?v={index_version}" defer></script>\n'
+    scripts += f'<script src="{e(prefix)}assets/oss-search.js?v={index_version}" defer></script>'
     crumb_items = []
     for name, href in crumbs:
         if href:
