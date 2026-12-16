@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>json 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="该 module 是 encoding/json/v2 的历史实验实现与当前镜像，不是 goccy/go-json 查看 Go 模块 github.com/go-json-experiment/json…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/json.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="json 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="该 module 是 encoding/json/v2 的历史实验实现与当前镜像，不是 goccy/go-json 查看 Go 模块 github.com/go-json-experiment/json…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/json.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="json 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="该 module 是 encoding/json/v2 的历史实验实现与当前镜像，不是 goccy/go-json 查看 Go 模块 github.com/go-json-experiment/json…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"json","description":"该 module 是 encoding/json/v2 的历史实验实现与当前镜像，不是 goccy/go-json","codeRepository":"https://github.com/go-json-experiment/json","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/json.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/BSD-3-Clause.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"数据与格式","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/data/"},{"@type":"ListItem","position":4,"name":"json","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/json.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/go-json-experiment/json" data-key="json">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/data/index.html">数据与格式</a></li><li><a href="../../c/data/format/index.html">序列化与格式</a></li><li aria-current="page">json</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/data/index.html">数据与格式</a> / <a href="../../c/data/format/index.html">序列化与格式</a></p>
+  <h1>json</h1>
+  <p class="oss-lead">该 module 是 encoding/json/v2 的历史实验实现与当前镜像，不是 goccy/go-json</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/go-json-experiment/json" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/go-json-experiment/json</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>BSD-3-Clause</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2.5 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>数据与格式 / 序列化与格式</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>该 module 是 encoding/json/v2 的历史实验实现与当前镜像，不是 goccy/go-json</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>提供 Marshal、Unmarshal 以及面向 Writer/Reader、Encoder/Decoder 的相关接口，可在结构体、map、切片与 JSON 文本之间转换。</li><li>通过语义选项和 jsontext 层配置编码、解码及语法行为；具体可用选项、错误类型和函数签名以 v1.27.2 文档及目标 Go 版本为准。</li><li>v1.27.2 的简单结构体往返与 omitempty 已在本站复测，根包测试通过；未覆盖全部选项、流式和异常输入路径。</li><li>README 说明当前 module 托管 encoding/json/v2 镜像；在 Go1.27 默认启用相关构建标签时会别名到标准库实现。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>在 Go 服务中处理 API 请求、响应、配置和结构化日志等 JSON 数据，并需要更明确的 v2 语义配置。</li><li>在升级到 Go1.27 前评估 encoding/json/v2 的结构体标签、未知字段、数字和错误处理行为，并用真实 DTO 做迁移试验。</li><li>在流式编码器或解码器场景中处理连续 JSON 数据；上线前仍需按消息大小、深度、速率和错误恢复设计资源限制。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/go-json-experiment/json</code><button type="button" data-copy="go get github.com/go-json-experiment/json" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>已有 v1.27.2 结构体往返记录。本站于 2026-12-17 使用 go1.26.4、CGO_ENABLED=0 针对 `github.com/go-json-experiment/json@v1.27.2` 复跑成功，并执行根包 `go test` 通过。该 tag 内容提交为 80f111315733828cb0b56b691d27079ee9adc84b（2026-11-06），go.mod 为 go 1.26。</dd></div><div><dt>license_check</dt><dd>已回读 v1.27.2 LICENSE，为 The Go Authors 的 BSD 3-Clause License；仍需核对 Go 工具链、依赖及业务测试数据的许可。</dd></div><div><dt>observed</dt><dd>Marshal 输出 `{&quot;id&quot;:&quot;INV-2026-12&quot;,&quot;amount&quot;:1234.56,&quot;tags&quot;:[&quot;erp&quot;,&quot;q4&quot;]}`，err=nil；Unmarshal 后 id、amount=1234.56、tags 完整，空 Note 保持空；再次 Marshal 时 omitempty 省略 note，输出 57B。</dd></div><div><dt>note</dt><dd>结果只证明该结构体在指定版本的往返和空字段省略行为，不代表所有 JSON 类型、选项、流式 API、异常输入、标准库别名或 v1 迁移已经验证。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>该项目历史上是实验原型并明确会频繁发生破坏性变更；v1.27.2 的 API 不能假定与更早实验版本、Go1.27 标准库或未来版本完全一致。</li><li>Go1.27 起应优先评估标准库 `encoding/json/v2`；本页没有验证标准库实现、构建标签差异或从 encoding/json v1 的完整迁移，也不是迁移指南。</li><li>只验证一个简单发票结构体，未覆盖 Options、jsontext、流式处理、重复键、未知成员、数字精度、时间、自定义序列化、错误位置和 omitempty 的全部边界。</li><li>未验证恶意或畸形 JSON 的深层嵌套、超大输入、内存分配、fuzz、并发和性能；处理不可信数据时必须限制请求体、深度、消息数和处理时间，并做业务校验。</li><li>它不是 JSON Schema 验证器，也不自动解决字段必填、金额精度、日期格式、权限或数据脱敏；这些约束仍需应用层实现。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>BSD-3-Clause</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/go-json-experiment/json" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/data/format/index.html">查看同场景全部 166 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/a8m/rql" target="_blank" rel="noopener" data-oss-related-key="a8m-rql" data-oss-detail-href="a8m-rql.html">a8m/rql</a></strong><span>a8m/rql 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/a8m/rql。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/abcubed3/okf" target="_blank" rel="noopener" data-oss-related-key="abcubed3-okf" data-oss-detail-href="abcubed3-okf.html">abcubed3/okf</a></strong><span>abcubed3/okf 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/abcubed3/okf。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/airmrcr/go-problem" target="_blank" rel="noopener" data-oss-related-key="airmrcr-go-problem" data-oss-detail-href="airmrcr-go-problem.html">airmrcr/go-problem</a></strong><span>airmrcr/go-problem 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/airmrcr/go-problem。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/akif999/srec" target="_blank" rel="noopener" data-oss-related-key="akif999-srec" data-oss-detail-href="akif999-srec.html">akif999/srec</a></strong><span>akif999/srec 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/akif999/srec。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/alonsoburon/odcs-go" target="_blank" rel="noopener" data-oss-related-key="alonsoburon-odcs-go" data-oss-detail-href="alonsoburon-odcs-go.html">alonsoburon/odcs-go</a></strong><span>alonsoburon/odcs-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/alonsoburon/odcs-go。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/amazon-ion/ion-go" target="_blank" rel="noopener" data-oss-related-key="amzn-ion-go" data-oss-detail-href="amzn-ion-go.html">amzn/ion-go</a></strong><span>amzn/ion-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/amazon-ion/ion-go。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/go-json-experiment/json" target="_blank" rel="noopener">json</a><br>模块：<code>github.com/go-json-experiment/json</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=f3e485bbebb8" defer></script>
+<script src="../../../assets/oss-search.js?v=f3e485bbebb8" defer></script>
+</body>
+</html>
