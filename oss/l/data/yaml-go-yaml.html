@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>yaml/go-yaml 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于 Go 程序编码和解码 YAML，可把服务配置、部署清单等文档映射到结构体或通用数据，并提供严格解析、流式 Decoder/Encoder 和编码输出 查看 Go 模块 github.com/yaml/go-yaml…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/yaml-go-yaml.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="yaml/go-yaml 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于 Go 程序编码和解码 YAML，可把服务配置、部署清单等文档映射到结构体或通用数据，并提供严格解析、流式 Decoder/Encoder 和编码输出 查看 Go 模块 github.com/yaml/go-yaml…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/yaml-go-yaml.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="yaml/go-yaml 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于 Go 程序编码和解码 YAML，可把服务配置、部署清单等文档映射到结构体或通用数据，并提供严格解析、流式 Decoder/Encoder 和编码输出 查看 Go 模块 github.com/yaml/go-yaml…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"yaml/go-yaml","description":"用于 Go 程序编码和解码 YAML，可把服务配置、部署清单等文档映射到结构体或通用数据，并提供严格解析、流式 Decoder/Encoder 和编码输出","codeRepository":"https://github.com/yaml/go-yaml","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/yaml-go-yaml.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"数据与格式","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/data/"},{"@type":"ListItem","position":4,"name":"yaml/go-yaml","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/yaml-go-yaml.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/yaml/go-yaml" data-key="yaml-go-yaml">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/data/index.html">数据与格式</a></li><li><a href="../../c/data/format/index.html">序列化与格式</a></li><li aria-current="page">yaml/go-yaml</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/data/index.html">数据与格式</a> / <a href="../../c/data/format/index.html">序列化与格式</a></p>
+  <h1>yaml/go-yaml</h1>
+  <p class="oss-lead">用于 Go 程序编码和解码 YAML，可把服务配置、部署清单等文档映射到结构体或通用数据，并提供严格解析、流式 Decoder/Encoder 和编码输出</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/yaml/go-yaml" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/yaml/go-yaml</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>Apache-2.0</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2.5 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>数据与格式 / 序列化与格式</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于 Go 程序编码和解码 YAML，可把服务配置、部署清单等文档映射到结构体或通用数据，并提供严格解析、流式 Decoder/Encoder 和编码输出</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>提供 Marshal、Unmarshal、UnmarshalStrict 以及 Decoder/Encoder，支持结构体标签、字段名映射和常见 YAML 配置读写。</li><li>README 说明支持大部分 YAML 1.1/1.2，包括锚点、标签和 map merging；多文档 Unmarshal 与 YAML 1.1 base-60 浮点有明确限制，需按版本核对。</li><li>v2.1.0 可通过 `github.com/yaml/go-yaml@v2.1.0+incompatible` 获取，也可按该版本 README 的 canonical 路径 `gopkg.in/yaml.v2@v2.1.0` 导入。</li><li>本站用服务配置样本验证了解析与回写；当前上游 v3/v4 已使用 `go.yaml.in/yaml/v3`、`go.yaml.in/yaml/v4`，这些新版本不在本次实测范围内。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>读取服务名称、副本数、资源规格、标签和环境变量等 YAML 配置，并在启动时转换为强类型 Go 配置。</li><li>生成或更新部署清单、CI 配置和结构化报告；写回后应检查差异，因为注释、样式和原始顺序不一定保留。</li><li>在配置导入工具中使用严格未知字段检查减少拼写错误，但仍需补充语义校验、默认值、范围检查和密钥管理。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/yaml/go-yaml</code><button type="button" data-copy="go get github.com/yaml/go-yaml" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>已有 v2.1.0+incompatible 配置解析记录。本站于 2026-12-17 使用 go1.26.4、CGO_ENABLED=0 分别验证 `github.com/yaml/go-yaml@v2.1.0+incompatible` 与 `gopkg.in/yaml.v2@v2.1.0`：两者均成功解析同一服务配置并回写；gopkg.in/yaml.v2 v2.1.0 包测试通过。另实测无版本 `go get github.com/yaml/go-yaml` 可添加 v2.1.0+incompatible。</dd></div><div><dt>license_check</dt><dd>已回读 v2.1.0 LICENSE 为 Apache License 2.0；当前 v4.0.0 LICENSE 同样为 Apache-2.0。仍需核对测试依赖及配置样本中可能包含的秘密信息。</dd></div><div><dt>observed</dt><dd>解析得到 name=invoice-api、replicas=3、cpu=500m、memory=512Mi、tags=[erp finance]，err=nil；本站五字段结构体 Marshal 均为 76B、err=nil。既有记录中的 101B 对应另一组样本结构，不能与 76B 直接比较。</dd></div><div><dt>note</dt><dd>这些结果只证明指定简单配置在 v2.1.0 的解析/回写与包测试，不证明 v3/v4、全部 YAML 语法、严格模式、复杂文档、恶意输入安全或注释无损保留。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>本页验证的是 2018 年的 v2.1.0 旧实现，不代表当前 v3/v4 的行为、安全性、新特性或迁移成本；新项目应先评估 `go.yaml.in/yaml/v4`，不要把本页当成 v4 迁移指南。</li><li>只验证单个简单配置，未覆盖多文档、复杂锚点/别名、合并键、自定义 Marshal/Unmarshal、时间、二进制、非字符串键、严格模式和 YAML 1.1/1.2 差异。</li><li>未验证不可信 YAML 的别名膨胀、深层嵌套、超大文档、类型混淆、重复键和资源消耗；面向外部输入时必须限制大小/深度/时间，并在解析后做字段、类型和业务约束校验。</li><li>Marshal/Encoder 输出不保证保留注释、原始格式、锚点和键顺序，不应把配置回写当作无损 GitOps 往返；秘密信息不应因序列化、日志或错误报告而泄露。</li><li>GitHub 无版本安装当前选择 v2.1.0+incompatible，但 v2.1.0 没有 go.mod，且与 gopkg.in 路径是不同 module 身份；依赖升级时需显式核对 go.mod、导入路径和许可证。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>Apache-2.0</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/yaml/go-yaml" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/data/format/index.html">查看同场景全部 166 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/a8m/rql" target="_blank" rel="noopener" data-oss-related-key="a8m-rql" data-oss-detail-href="a8m-rql.html">a8m/rql</a></strong><span>a8m/rql 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/a8m/rql。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/abcubed3/okf" target="_blank" rel="noopener" data-oss-related-key="abcubed3-okf" data-oss-detail-href="abcubed3-okf.html">abcubed3/okf</a></strong><span>abcubed3/okf 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/abcubed3/okf。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/airmrcr/go-problem" target="_blank" rel="noopener" data-oss-related-key="airmrcr-go-problem" data-oss-detail-href="airmrcr-go-problem.html">airmrcr/go-problem</a></strong><span>airmrcr/go-problem 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/airmrcr/go-problem。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/akif999/srec" target="_blank" rel="noopener" data-oss-related-key="akif999-srec" data-oss-detail-href="akif999-srec.html">akif999/srec</a></strong><span>akif999/srec 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/akif999/srec。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/alonsoburon/odcs-go" target="_blank" rel="noopener" data-oss-related-key="alonsoburon-odcs-go" data-oss-detail-href="alonsoburon-odcs-go.html">alonsoburon/odcs-go</a></strong><span>alonsoburon/odcs-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/alonsoburon/odcs-go。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/amazon-ion/ion-go" target="_blank" rel="noopener" data-oss-related-key="amzn-ion-go" data-oss-detail-href="amzn-ion-go.html">amzn/ion-go</a></strong><span>amzn/ion-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/amazon-ion/ion-go。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/yaml/go-yaml" target="_blank" rel="noopener">yaml/go-yaml</a><br>模块：<code>github.com/yaml/go-yaml</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=783ebfdc6508" defer></script>
+<script src="../../../assets/oss-search.js?v=783ebfdc6508" defer></script>
+</body>
+</html>

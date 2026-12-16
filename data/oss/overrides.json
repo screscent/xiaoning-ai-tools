@@ -1,6 +1,41 @@
 {
   "items": [
     {
+      "id": "yaml-go-yaml",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R060：依据 v2.1.0 配置解析/回写复测、README、LICENSE 与当前 v3/v4 go.mod 整理；明确旧 v2 的 GitHub +incompatible 与 gopkg.in canonical 导入差异，未验证 v3/v4 迁移和复杂 YAML 安全边界。",
+      "date": "2026-12-17",
+      "fields": {
+        "summary": "用于 Go 程序编码和解码 YAML，可把服务配置、部署清单等文档映射到结构体或通用数据，并提供严格解析、流式 Decoder/Encoder 和编码输出；本页实测范围是旧 v2.1.0。",
+        "capabilities": [
+          "提供 Marshal、Unmarshal、UnmarshalStrict 以及 Decoder/Encoder，支持结构体标签、字段名映射和常见 YAML 配置读写。",
+          "README 说明支持大部分 YAML 1.1/1.2，包括锚点、标签和 map merging；多文档 Unmarshal 与 YAML 1.1 base-60 浮点有明确限制，需按版本核对。",
+          "v2.1.0 可通过 `github.com/yaml/go-yaml@v2.1.0+incompatible` 获取，也可按该版本 README 的 canonical 路径 `gopkg.in/yaml.v2@v2.1.0` 导入。",
+          "本站用服务配置样本验证了解析与回写；当前上游 v3/v4 已使用 `go.yaml.in/yaml/v3`、`go.yaml.in/yaml/v4`，这些新版本不在本次实测范围内。"
+        ],
+        "use_cases": [
+          "读取服务名称、副本数、资源规格、标签和环境变量等 YAML 配置，并在启动时转换为强类型 Go 配置。",
+          "生成或更新部署清单、CI 配置和结构化报告；写回后应检查差异，因为注释、样式和原始顺序不一定保留。",
+          "在配置导入工具中使用严格未知字段检查减少拼写错误，但仍需补充语义校验、默认值、范围检查和密钥管理。"
+        ],
+        "boundaries": [
+          "本页验证的是 2018 年的 v2.1.0 旧实现，不代表当前 v3/v4 的行为、安全性、新特性或迁移成本；新项目应先评估 `go.yaml.in/yaml/v4`，不要把本页当成 v4 迁移指南。",
+          "只验证单个简单配置，未覆盖多文档、复杂锚点/别名、合并键、自定义 Marshal/Unmarshal、时间、二进制、非字符串键、严格模式和 YAML 1.1/1.2 差异。",
+          "未验证不可信 YAML 的别名膨胀、深层嵌套、超大文档、类型混淆、重复键和资源消耗；面向外部输入时必须限制大小/深度/时间，并在解析后做字段、类型和业务约束校验。",
+          "Marshal/Encoder 输出不保证保留注释、原始格式、锚点和键顺序，不应把配置回写当作无损 GitOps 往返；秘密信息不应因序列化、日志或错误报告而泄露。",
+          "GitHub 无版本安装当前选择 v2.1.0+incompatible，但 v2.1.0 没有 go.mod，且与 gopkg.in 路径是不同 module 身份；依赖升级时需显式核对 go.mod、导入路径和许可证。"
+        ],
+        "evidence": {
+          "build": "已有 v2.1.0+incompatible 配置解析记录。本站于 2026-12-17 使用 go1.26.4、CGO_ENABLED=0 分别验证 `github.com/yaml/go-yaml@v2.1.0+incompatible` 与 `gopkg.in/yaml.v2@v2.1.0`：两者均成功解析同一服务配置并回写；gopkg.in/yaml.v2 v2.1.0 包测试通过。另实测无版本 `go get github.com/yaml/go-yaml` 可添加 v2.1.0+incompatible。",
+          "license_check": "已回读 v2.1.0 LICENSE 为 Apache License 2.0；当前 v4.0.0 LICENSE 同样为 Apache-2.0。仍需核对测试依赖及配置样本中可能包含的秘密信息。",
+          "observed": "解析得到 name=invoice-api、replicas=3、cpu=500m、memory=512Mi、tags=[erp finance]，err=nil；本站五字段结构体 Marshal 均为 76B、err=nil。既有记录中的 101B 对应另一组样本结构，不能与 76B 直接比较。",
+          "note": "这些结果只证明指定简单配置在 v2.1.0 的解析/回写与包测试，不证明 v3/v4、全部 YAML 语法、严格模式、复杂文档、恶意输入安全或注释无损保留。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "skrashevich-go-webp",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R059：原 M5 待纸面，依据 v0.1.0 本站有损/无损编码与交叉解码探针、根包/metadata 测试及 Apache-2.0 原文整理；明确内部全套测试受外部样本与对照程序依赖而未全绿，未验证动画/元数据/恶意输入。",
