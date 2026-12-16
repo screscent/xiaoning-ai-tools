@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>codeberg.org/go-pdf/fpdf 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于 Go 程序生成 PDF 文档，提供文本、字体、自动分页、绘图、图片、链接、书签与页面压缩等高层接口，适合报价单、合同、证书、报告和交付资料的版式生成 查看 Go 模块 codeberg.org/go-pdf/fpdf…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/text/codeberg-org-go-pdf-fpdf.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="codeberg.org/go-pdf/fpdf 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于 Go 程序生成 PDF 文档，提供文本、字体、自动分页、绘图、图片、链接、书签与页面压缩等高层接口，适合报价单、合同、证书、报告和交付资料的版式生成 查看 Go 模块 codeberg.org/go-pdf/fpdf…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/text/codeberg-org-go-pdf-fpdf.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="codeberg.org/go-pdf/fpdf 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于 Go 程序生成 PDF 文档，提供文本、字体、自动分页、绘图、图片、链接、书签与页面压缩等高层接口，适合报价单、合同、证书、报告和交付资料的版式生成 查看 Go 模块 codeberg.org/go-pdf/fpdf…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"codeberg.org/go-pdf/fpdf","description":"用于 Go 程序生成 PDF 文档，提供文本、字体、自动分页、绘图、图片、链接、书签与页面压缩等高层接口，适合报价单、合同、证书、报告和交付资料的版式生成","codeRepository":"https://codeberg.org/go-pdf/fpdf","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/text/codeberg-org-go-pdf-fpdf.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"文本与文档","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/text/"},{"@type":"ListItem","position":4,"name":"codeberg.org/go-pdf/fpdf","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/text/codeberg-org-go-pdf-fpdf.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="codeberg.org/go-pdf/fpdf" data-key="codeberg-org-go-pdf-fpdf">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/text/index.html">文本与文档</a></li><li><a href="../../c/text/doc/index.html">文档与 PDF</a></li><li aria-current="page">codeberg.org/go-pdf/fpdf</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/text/index.html">文本与文档</a> / <a href="../../c/text/doc/index.html">文档与 PDF</a></p>
+  <h1>codeberg.org/go-pdf/fpdf</h1>
+  <p class="oss-lead">用于 Go 程序生成 PDF 文档，提供文本、字体、自动分页、绘图、图片、链接、书签与页面压缩等高层接口，适合报价单、合同、证书、报告和交付资料的版式生成</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://codeberg.org/go-pdf/fpdf" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>codeberg.org/go-pdf/fpdf</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>3.1 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>文本与文档 / 文档与 PDF</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于 Go 程序生成 PDF 文档，提供文本、字体、自动分页、绘图、图片、链接、书签与页面压缩等高层接口，适合报价单、合同、证书、报告和交付资料的版式生成</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>支持页面尺寸、方向、页边距、页眉页脚、自动分页与换行，并可通过字体接口处理 TrueType、Type1 和编码。</li><li>提供文本、单元格、线条、贝塞尔曲线、圆弧、椭圆、图片、颜色、渐变、透明度、旋转、缩放、剪裁、书签和内外链接等绘制能力。</li><li>支持页面压缩、图层、文档保护等功能；具体格式、加密选项和图像/字体支持范围以 v0.12.0 API 与依赖为准。</li><li>可将 PDF 输出到 io.Writer 或文件；本站已用最小文本程序生成 PDF，并由独立解析器读回页数、页面尺寸和文本。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>在订单、报价、财务单据或合同流程中，把结构化业务数据渲染为固定版式的 PDF 文件。</li><li>为证书、成绩单、标签、交付清单和内部报告生成可归档、可打印的文档，并与对象存储或下载接口衔接。</li><li>在本地工具或服务端批量生成资料包；生成后仍应进行版式预览、字体检查、文本抽检和必要的人工复核。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get codeberg.org/go-pdf/fpdf</code><button type="button" data-copy="go get codeberg.org/go-pdf/fpdf" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>判定证据记录：v0.12.0 构建通过并生成文本 PDF。该 tag 为 commit bfbf38220da0646ed3ea53a0871979f72d66f423（2026-05-18），go.mod 为 `codeberg.org/go-pdf/fpdf`、go 1.25.0。本站以 go1.26.4、CGO_ENABLED=0 复跑生成程序，并在正确的源码目录执行 `go test ./... -count=1`，根包及 contrib 全部通过。</dd></div><div><dt>license_check</dt><dd>注册表与历史记录写 Apache-2.0，但 v0.12.0 和 main 的 LICENSE 均为 MIT License（Copyright 2021 The Go-PDF authors；2020 David Barnes；2017 Kurt Jung and contributors），README 许可徽标也是 MIT；本页按实读覆盖为 MIT。仍需核对 x/image、gofpdi、barcode 等依赖以及字体/图片素材许可。</dd></div><div><dt>observed</dt><dd>历史证据记录文本 PDF 为 1094B、header=`%PDF-`。本站最小样本输出 1316B、err=nil、pdf.Error=nil、header=`%PDF-`；pypdf 6.18.0 读回 1 页、未加密、A4 MediaBox 约 595.28×841.89，并提取出 `OSS PDF probe` 与版本行。</dd></div><div><dt>note</dt><dd>1094B 与 1316B 来自不同文本/生成样本，不应比较为性能或版本差异。结果只证明最小文本 PDF 可生成、可解析及测试套件通过，不证明中文、复杂版式、PDF/A、电子签章、安全或所有阅读器兼容。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>它主要是 PDF 生成库，不是完整的 PDF 阅读器、通用编辑器、渲染器或电子签章平台；导入既有页面、表单处理和签名验证需要其它组件或额外验证。</li><li>本站只验证内置 Helvetica 文本的单页输出，未验证中文 TrueType 嵌入、复杂表格、自动分页、图片/矢量、特殊字符、打印色彩、透明度和大量页面的版式稳定性。</li><li>未验证 PDF/A、无障碍标签、数字签名、表单、加密强度、防篡改、RIP/打印机兼容性和不同阅读器表现；“文档保护”不能等同于合规的权限控制或不可抵赖签名。</li><li>把用户输入写入模板时仍需控制文本长度、字体与图片来源、文件大小、内存和输出路径，防止资源耗尽与内容越界；字体、图片、商标及业务数据的分发授权和隐私需独立确认。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://codeberg.org/go-pdf/fpdf" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/text/doc/index.html">查看同场景全部 60 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/AndyGreenwell94/docxt" target="_blank" rel="noopener" data-oss-related-key="andygreenwell94-docxt" data-oss-detail-href="andygreenwell94-docxt.html">AndyGreenwell94/docxt</a></strong><span>AndyGreenwell94/docxt 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/AndyGreenwell94/docxt。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/aspose-pdf-foss/aspose-pdf-foss-for-go" target="_blank" rel="noopener" data-oss-related-key="aspose-pdf-foss-aspose-pdf-foss-for-go" data-oss-detail-href="aspose-pdf-foss-aspose-pdf-foss-for-go.html">aspose-pdf-foss/aspose-pdf-foss-for-go</a></strong><span>aspose-pdf-foss/aspose-pdf-foss-for-go 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为…</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/benedoc-inc/pdfer" target="_blank" rel="noopener" data-oss-related-key="benedoc-inc-pdfer" data-oss-detail-href="benedoc-inc-pdfer.html">benedoc-inc/pdfer</a></strong><span>benedoc-inc/pdfer 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/benedoc-inc/pdfer。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/bmaupin/go-epub" target="_blank" rel="noopener" data-oss-related-key="bmaupin-go-epub" data-oss-detail-href="bmaupin-go-epub.html">bmaupin/go-epub</a></strong><span>bmaupin/go-epub 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/bmaupin/go-epub。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/bobiverse/docxplate" target="_blank" rel="noopener" data-oss-related-key="bobiverse-docxplate" data-oss-detail-href="bobiverse-docxplate.html">bobiverse/docxplate</a></strong><span>bobiverse/docxplate 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/bobiverse/docxplate。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/boxesandglue/baseline-pdf" target="_blank" rel="noopener" data-oss-related-key="boxesandglue-baseline-pdf" data-oss-detail-href="boxesandglue-baseline-pdf.html">boxesandglue/baseline-pdf</a></strong><span>boxesandglue/baseline-pdf 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/boxesandglue/baseline-pdf。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://codeberg.org/go-pdf/fpdf" target="_blank" rel="noopener">codeberg.org/go-pdf/fpdf</a><br>模块：<code>codeberg.org/go-pdf/fpdf</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=b914fb8d890f" defer></script>
+<script src="../../../assets/oss-search.js?v=b914fb8d890f" defer></script>
+</body>
+</html>
