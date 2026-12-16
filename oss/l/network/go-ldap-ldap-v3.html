@@ -76,11 +76,11 @@
   <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
   <div class="oss-command"><code id="oss-install-command">go get github.com/go-ldap/ldap/v3</code><button type="button" data-copy="go get github.com/go-ldap/ldap/v3" aria-describedby="oss-copy-status">复制命令</button></div>
   <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
-  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+  <p class="oss-muted">命令按当前核验的 module 生成；实际安装版本、Go 工具链与依赖以你的 go.mod 和下方证据为准。本页不粘贴完整示例工程，未验证的 API 请查阅上游文档。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <dl class="oss-evidence-list"><div><dt>build</dt><dd>判定证据记录：v3.4.15 在 CGO_ENABLED=0 环境完成构建，M5 通过。本站另用 go1.26.4 darwin/arm64、CGO_ENABLED=0 的独立临时模块复跑 ParseDN/EscapeDN/EscapeFilter 探针成功，未连接 LDAP 服务器。v3.4.15 的 `v3/go.mod` 已回读为 `github.com/go-ldap/ldap/v3`、go 1.26.0。</dd></div><div><dt>license_check</dt><dd>已回读 v3.4.15 tag 根目录 LICENSE，为 MIT License（Copyright 2011-2015 Michael Mitton；Portions 2015-2024 go-ldap Authors）；仍需核对 Kerberos、NTLMSSP、ASN.1 BER 等直接和间接依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据与本站复测均得到：`ldap.ParseDN(&quot;CN=Alice,OU=Sales,DC=corp,DC=example,DC=com&quot;)` 返回 RDNs=5，首段为 `CN:Alice`。本站探针另得到 `EscapeDN(&quot;CN=a,b&quot;)` → `CN=a\,b`，`EscapeFilter(&quot;a(b)*\\c&quot;)` → `a\28b\29\2a\5cc`。</dd></div><div><dt>note</dt><dd>以上结果只证明 DN 解析与转义函数在指定样本上的行为，不证明网络连通、绑定认证、搜索结果、写入操作、TLS 安全或生产可用性。</dd></div></dl>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>已有验证记录：v3.4.15 在 CGO_ENABLED=0 环境完成构建，M5 通过。本站另用 go1.26.4 darwin/arm64、CGO_ENABLED=0 的独立临时模块复跑 ParseDN/EscapeDN/EscapeFilter 探针成功，未连接 LDAP 服务器。v3.4.15 的 `v3/go.mod` 已回读为 `github.com/go-ldap/ldap/v3`、go 1.26.0。</dd></div><div><dt>license_check</dt><dd>已回读 v3.4.15 tag 根目录 LICENSE，为 MIT License（Copyright 2011-2015 Michael Mitton；Portions 2015-2024 go-ldap Authors）；仍需核对 Kerberos、NTLMSSP、ASN.1 BER 等直接和间接依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据与本站复测均得到：`ldap.ParseDN(&quot;CN=Alice,OU=Sales,DC=corp,DC=example,DC=com&quot;)` 返回 RDNs=5，首段为 `CN:Alice`。本站探针另得到 `EscapeDN(&quot;CN=a,b&quot;)` → `CN=a\,b`，`EscapeFilter(&quot;a(b)*\\c&quot;)` → `a\28b\29\2a\5cc`。</dd></div><div><dt>note</dt><dd>以上结果只证明 DN 解析与转义函数在指定样本上的行为，不证明网络连通、绑定认证、搜索结果、写入操作、TLS 安全或生产可用性。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
@@ -88,7 +88,7 @@
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
-  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。请结合本页验证证据与上游 LICENSE 复核具体版本；本页不构成法律意见，也未替代全部直接、间接依赖及商用、分发、修改场景的许可审查。</p>
   <p><a class="oss-text-link" href="https://github.com/go-ldap/ldap" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
 </section>
 <section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">

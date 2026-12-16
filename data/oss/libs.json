@@ -708,8 +708,8 @@
       "旧 major v1 的模块元数据、API 与测试结论不能与 v2 混写；新项目应按当前 v2 文档评估。"
     ],
     "evidence": {
-      "build": "上游记录：构建与依赖检查通过；本站未重新编译。",
-      "license_check": "上游记录：MIT；引入前仍应核对目标版本的 LICENSE 与依赖。",
+      "build": "既有核验记录：构建与依赖检查通过；本站未重新编译。",
+      "license_check": "既有核验记录：MIT；引入前仍应核对目标版本的 LICENSE 与依赖。",
       "observed": "公开实测摘要：v2.12.1、CGO_ENABLED=0，池容量 4，提交 10 个任务，done=10。",
       "note": "仅证明该次小样本任务全部执行，不代表性能、并发竞争或生产可用性结论。"
     },
@@ -808,8 +808,8 @@
       "当前 module 为 github.com/cockroachdb/apd/v3；旧主路径与 v3 的导入/API 不能混用。"
     ],
     "evidence": {
-      "build": "上游记录：构建与依赖检查通过；本站未重新编译。",
-      "license_check": "上游记录：Apache-2.0；引入前应核对目标版本 LICENSE 与依赖。",
+      "build": "既有核验记录：构建与依赖检查通过；本站未重新编译。",
+      "license_check": "既有核验记录：Apache-2.0；引入前应核对目标版本 LICENSE 与依赖。",
       "observed": "公开实测摘要：v3.2.3，1.005+2.00=3.005；1.005×2.00=2.01000（precision=10）。",
       "module": "当前上游 go.mod 声明 module github.com/cockroachdb/apd/v3。",
       "note": "只证明上述小样本结果，不构成性能、全运算符或财务合规结论。"
@@ -884,7 +884,7 @@
       "注册表把该子包归入视频场景，本页按现有分类保留；它实际用于音频。音频内容的版权、许可、隐私及转码分发权限需由使用方另行确认。"
     ],
     "evidence": {
-      "build": "判定证据记录：v0.0.0-20261208090934 在 CGO_ENABLED=0 下构建并完成 M5。该伪版本对应提交 3c1c506eb57efb6bf5fb899a0f70fef835ff976a；本站以 go1.26.4 darwin/arm64、CGO_ENABLED=0 复跑解码成功，并运行上游 TestFixturesBitExact/TestFixturesCoverTheCascades 通过。根 go.mod 为 `github.com/colespringer/waxflow`、go 1.26，`codec/ape` 下无独立 go.mod。",
+      "build": "已有验证记录：v0.0.0-20261208090934 在 CGO_ENABLED=0 下构建并完成 M5。该伪版本对应提交 3c1c506eb57efb6bf5fb899a0f70fef835ff976a；本站以 go1.26.4 darwin/arm64、CGO_ENABLED=0 复跑解码成功，并运行上游 TestFixturesBitExact/TestFixturesCoverTheCascades 通过。根 go.mod 为 `github.com/colespringer/waxflow`、go 1.26，`codec/ape` 下无独立 go.mod。",
       "license_check": "已回读提交 3c1c506 根 LICENSE，为 MIT License（Copyright 2026 Cole Springer）；分发时仍需核对依赖、测试素材、封面图片及音乐文件本身的许可。",
       "observed": "本站 sine-s16.ape 探针：version=3990、level=2000、ch=2、rate=44100、bits=16、frames=1、blocks/frame=73728、final=22050；packets=1、frames/ch=22050，首声道前 6 样本为 [0 2617 1642 4246 3278 5858]。非 APE 垃圾输入 Match=false 且 ParseHeader 返回错误。上游位精确与压缩级覆盖测试均 ok。",
       "note": "原始判定记录中的首样本序列采用另一种遍历口径，本页不把两组前 6 个数字混为同一断言。单个正弦样本与少量 fixtures 不能证明全部 APE 文件、所有版本/声道、编码、seek、标签或恶意输入安全。"
@@ -1152,8 +1152,8 @@
       "rar 等格式涉及的第三方解码器、许可与分发条件需随直接、间接依赖一起复核。"
     ],
     "evidence": {
-      "build": "上游记录：构建与依赖检查通过；本站未重新编译。",
-      "license_check": "上游记录：MIT；仍应核对目标版本及全部直接、间接依赖许可。",
+      "build": "既有核验记录：构建与依赖检查通过；本站未重新编译。",
+      "license_check": "既有核验记录：MIT；仍应核对目标版本及全部直接、间接依赖许可。",
       "observed": "上游实测摘要：v0.1.5 正确识别 zip/tar/rar；Zip.Extract 解出 LICENSE 1,068B，Tar.Extract 处理 4 条目。",
       "note": "证据只覆盖上述样本，不代表所有格式、最新版本或安全对抗测试；恶意归档防护由接入方实现。"
     },
@@ -1479,9 +1479,9 @@
       "卫星传播、交食、掩星、路径地图等扩展模块的输入完整性、性能与精度需按实际版本单独测试。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
-      "license_check": "上游记录为 Apache-2.0；引入前仍应核对目标版本、NOTICE 及直接、间接依赖。",
-      "observed": "判定证据记录：v0.5.0 ModelLegacy 太阳模块在北京 2026-12-08 12:00 CST 得到高度角 27.3689°、方位 178.4160°、赤纬 -22.7086°；中天 12:06:14，日出 07:22:28，日落 16:49:33。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "既有核验记录为 Apache-2.0；引入前仍应核对目标版本、NOTICE 及直接、间接依赖。",
+      "observed": "已有验证记录：v0.5.0 ModelLegacy 太阳模块在北京 2026-12-08 12:00 CST 得到高度角 27.3689°、方位 178.4160°、赤纬 -22.7086°；中天 12:06:14，日出 07:22:28，日落 16:49:33。",
       "note": "高度角与 90-|纬度-赤纬| 简化估算的偏差记录为 0.018°；该检查只是单点合理性校验，不是完整误差评估。"
     },
     "updated_at": "2026-12-16"
@@ -1693,8 +1693,8 @@
       "仓库路径 uber-go/atomic 与当前 module 路径 go.uber.org/atomic 不同，安装与导入应以当前 module 为准。"
     ],
     "evidence": {
-      "build": "上游记录：构建与依赖检查通过；本站未重新编译。",
-      "license_check": "上游记录：MIT；引入前仍应核对目标版本的 LICENSE 与依赖。",
+      "build": "既有核验记录：构建与依赖检查通过；本站未重新编译。",
+      "license_check": "既有核验记录：MIT；引入前仍应核对目标版本的 LICENSE 与依赖。",
       "observed": "公开实测摘要：v1.12.0，Int64 Store(7) + Add(3)，Load=10。",
       "module": "当前上游 go.mod 声明 module go.uber.org/atomic。",
       "note": "小样本只证明该次数值操作，不代表性能、所有原子类型或并发竞争验证。"
@@ -1908,9 +1908,9 @@
       "目标版本为 v4 主版本，安装路径必须保留 /v4；v4.9.6 go.mod 声明 Go 1.24.0，升级前应核对工具链、平台与直接/间接依赖。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
-      "license_check": "上游记录为 Apache-2.0；仍应核对目标版本、NOTICE 及全部直接、间接依赖。",
-      "observed": "判定证据记录：v4.9.6 在临时目录 Open 后 Set 一条 invoice:1 相关数据，随后 Get 返回 amount=113.00；put_err=<nil>、get_err=<nil>。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "既有核验记录为 Apache-2.0；仍应核对目标版本、NOTICE 及全部直接、间接依赖。",
+      "observed": "已有验证记录：v4.9.6 在临时目录 Open 后 Set 一条 invoice:1 相关数据，随后 Get 返回 amount=113.00；put_err=<nil>、get_err=<nil>。",
       "note": "该结果只证明上述最小读写路径在当次环境可用，不覆盖事务、TTL、迭代器、备份、异常退出或性能。"
     },
     "updated_at": "2026-12-16"
@@ -2066,9 +2066,9 @@
       "各码制支持的字符、长度、纠错级别和尺寸限制不同，非法输入与编码错误必须在业务层处理。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
-      "license_check": "上游记录为 Apache-2.0；仍应核对目标版本及直接、间接依赖许可。",
-      "observed": "判定证据记录：v1.1.1 使用 Code128 编码 CAP-2026-001，经 Scale(240,80) 后图像 bounds=240x80。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "既有核验记录为 Apache-2.0；仍应核对目标版本及直接、间接依赖许可。",
+      "observed": "已有验证记录：v1.1.1 使用 Code128 编码 CAP-2026-001，经 Scale(240,80) 后图像 bounds=240x80。",
       "note": "该证据只覆盖指定字符串的 Code128 图像生成和尺寸，不包含解码回读、扫码器测试或印刷质量检测。"
     },
     "updated_at": "2026-12-16"
@@ -2448,9 +2448,9 @@
       "音频输出可能依赖操作系统、声卡和额外驱动；引入前应核对上游维护状态、目标版本、CGO/平台要求及全部音频编解码依赖。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
-      "license_check": "上游记录为 MIT；仍应核对目标版本及音频编解码、输出驱动等直接和间接依赖许可。",
-      "observed": "判定证据记录：v1.1.0 解码 16bit、单声道、8000Hz WAV，n=4；Format 为 rate=8000、ch=1、precision=2、width=2；样本约为 0、0.1250019、-0.1250019、0.2500038。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "既有核验记录为 MIT；仍应核对目标版本及音频编解码、输出驱动等直接和间接依赖许可。",
+      "observed": "已有验证记录：v1.1.0 解码 16bit、单声道、8000Hz WAV，n=4；Format 为 rate=8000、ch=1、precision=2、width=2；样本约为 0、0.1250019、-0.1250019、0.2500038。",
       "note": "证据只证明指定 WAV 输入的解码结果；没有进行声卡播放、听感、全格式或性能测试。"
     },
     "updated_at": "2026-12-16"
@@ -3110,9 +3110,9 @@
       "安装路径必须保留 /v2；当前上游 go.mod 声明 Go 1.25.0，与实测 v2.6.4 不是同一版本事实，升级前须核对目标 tag、工具链和依赖。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
-      "license_check": "上游记录为 Apache-2.0；仍应核对目标版本、NOTICE 及直接、间接依赖许可。",
-      "observed": "判定证据记录：v2.6.4 使用 NewMemOnly 与默认 IndexMapping 索引 2 篇文档；QueryString 查询 invoice AND payment 返回 total_hits=1、top=inv-001、score=0.47。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "既有核验记录为 Apache-2.0；仍应核对目标版本、NOTICE 及直接、间接依赖许可。",
+      "observed": "已有验证记录：v2.6.4 使用 NewMemOnly 与默认 IndexMapping 索引 2 篇文档；QueryString 查询 invoice AND payment 返回 total_hits=1、top=inv-001、score=0.47。",
       "note": "该结果只证明上述最小内存索引与查询路径可用；评分受映射、分词和样本影响，不是通用相关性基准。"
     },
     "updated_at": "2026-12-16"
@@ -3932,8 +3932,8 @@
     ],
     "evidence": {
       "build": "上游复核环境：v0.0.0-20261116172151、Go 1.26.4、darwin/arm64；本站未重新编译。",
-      "license_check": "上游记录为 MIT；仍应核对目标版本及字体、图像和全部直接、间接依赖许可。",
-      "observed": "判定证据记录：100×50mm 画布输出 PNG 378×189px、SVG 507,562B、PDF 4,736B；SubsetFonts=true 时 SVG 降至 3,106B；10,000 矩形渲染与 8 goroutine×10 次只读渲染通过，race 无竞争。",
+      "license_check": "既有核验记录为 MIT；仍应核对目标版本及字体、图像和全部直接、间接依赖许可。",
+      "observed": "已有验证记录：100×50mm 画布输出 PNG 378×189px、SVG 507,562B、PDF 4,736B；SubsetFonts=true 时 SVG 降至 3,106B；10,000 矩形渲染与 8 goroutine×10 次只读渲染通过，race 无竞争。",
       "note": "同一证据记录了零值 Style、非法尺寸/坐标、NaN 字号、CJK 缺字等失败或静默异常；这些边界是接入要求，不是已被本页修复的问题。"
     },
     "updated_at": "2026-12-16"
@@ -4061,9 +4061,9 @@
       "安装路径必须保留 /v2；v2.10.0 与当前上游 go.mod 均声明 Go 1.24，升级前应核对工具链和依赖。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
-      "license_check": "上游记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
-      "observed": "判定证据记录：v2.10.0 将 Invoice{No,Amount,Tax} 编码为 46B，Unmarshal 往返得到 No=INV-2026-001、Amount=113、Tax=13；两次错误均为 nil。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "既有核验记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
+      "observed": "已有验证记录：v2.10.0 将 Invoice{No,Amount,Tax} 编码为 46B，Unmarshal 往返得到 No=INV-2026-001、Amount=113、Tax=13；两次错误均为 nil。",
       "note": "该结果只证明指定结构和默认或当次配置下的最小往返；未覆盖跨语言、恶意输入、模糊测试、性能和全部编码选项。"
     },
     "updated_at": "2026-12-16"
@@ -4584,8 +4584,8 @@
     ],
     "evidence": {
       "build": "判定记录：v1.0.0 在 CGO=0 环境构建通过；本站未重新编译。",
-      "license_check": "上游记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
-      "observed": "判定证据记录：CalculateLunar(\"2026/12/05 09:00\") 返回丙午年十月廿七日，Type=lunar，EightCharacter 长度 8；New(time) 后调用 LunarDate 得到一致结果。",
+      "license_check": "既有核验记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
+      "observed": "已有验证记录：CalculateLunar(\"2026/12/05 09:00\") 返回丙午年十月廿七日，Type=lunar，EightCharacter 长度 8；New(time) 后调用 LunarDate 得到一致结果。",
       "note": "同一证据明确记录：输入缺少时分等异常格式会 parse 失败并在 EightCharacter 触发 panic。该风险未被单次正常样本的 PASS 覆盖。"
     },
     "updated_at": "2026-12-16"
@@ -4856,7 +4856,7 @@
       "Apache-2.0 的专利授权、NOTICE、第三方依赖及生成代码条款需由分发方结合具体版本和依赖树复核。"
     ],
     "evidence": {
-      "build": "判定证据记录：v0.3.2 构建与 M5 通过。该版本发布于 2024-11-06，对应 tag commit 873df0aa521fc32cd493d658c62da97c94590ffb；`cm/go.mod` 不存在，根 module 为 `github.com/bytecodealliance/wasm-tools-go`、go 1.22.0。本站以 go1.26.4 darwin/arm64、CGO_ENABLED=0 复跑探针，并运行 `go test ./cm` 通过。",
+      "build": "已有验证记录：v0.3.2 构建与 M5 通过。该版本发布于 2024-11-06，对应 tag commit 873df0aa521fc32cd493d658c62da97c94590ffb；`cm/go.mod` 不存在，根 module 为 `github.com/bytecodealliance/wasm-tools-go`、go 1.22.0。本站以 go1.26.4 darwin/arm64、CGO_ENABLED=0 复跑探针，并运行 `go test ./cm` 通过。",
       "license_check": "已回读 v0.3.2 根 LICENSE 为 Apache License 2.0；仍需检查 NOTICE、直接和间接依赖以及生成代码的适用条款。",
       "observed": "本站输出：`企业订单` lower/lift 后相等且 len=12；true→1、false→0、U32 0→false；F32 1.5→U32 1069547520→1.5；F64 2.25→U64 4612248968380809216→2.25。`go test ./cm` 返回 ok。",
       "note": "结果只证明这些纯 ABI 转换样本和 cm 包测试在指定版本通过，不证明 WASM 组件端到端行为、内存安全、资源清理、跨语言兼容性或新版迁移已经验证。"
@@ -6218,9 +6218,9 @@
       "快照可能包含个人信息、凭证或生产数据；写入仓库前必须脱敏并控制访问，敏感样本不得作为测试基线。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
-      "license_check": "上游记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
-      "observed": "判定证据记录：v2.8.0 首次运行生成 `.snapshots` 并按设计失败，二次比对 PASS；将 ID 改为 SO-2026-999 后 FAIL、exit=1，还原后 PASS、exit=0；快照含 SO-2026-001、1280、billing、ap。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "既有核验记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
+      "observed": "已有验证记录：v2.8.0 首次运行生成 `.snapshots` 并按设计失败，二次比对 PASS；将 ID 改为 SO-2026-999 后 FAIL、exit=1，还原后 PASS、exit=0；快照含 SO-2026-001、1280、billing、ap。",
       "note": "该结果验证快照机制的最小闭环，不代表所有输出格式、更新策略、并发或大型快照性能已经验证。"
     },
     "updated_at": "2026-12-16"
@@ -6629,8 +6629,8 @@
     ],
     "evidence": {
       "build": "判定记录：v1.6.0 在 CGO=0 环境构建通过，零第三方依赖；本站未重新编译。",
-      "license_check": "上游记录为 MIT；仍应核对目标版本及依赖许可。",
-      "observed": "判定证据记录：10.99+5.01=16 且 Equal(16)=true；10.99×2=21.98；1/3 StringFixed(4)=0.3333；2.345 Round(2)=2.35；GreaterThan 判定正确；JSON 输出字符串 \"16\"。",
+      "license_check": "既有核验记录为 MIT；仍应核对目标版本及依赖许可。",
+      "observed": "已有验证记录：10.99+5.01=16 且 Equal(16)=true；10.99×2=21.98；1/3 StringFixed(4)=0.3333；2.345 Round(2)=2.35；GreaterThan 判定正确；JSON 输出字符串 \"16\"。",
       "note": "上述结果只验证指定样本；不应把 2.345 的舍入结果外推为所有财务场景的法定或公司规则。"
     },
     "updated_at": "2026-12-16"
@@ -6815,8 +6815,8 @@
     ],
     "evidence": {
       "build": "判定记录：v6.0.2 在 CGO=0 环境构建通过；本站未重新编译。",
-      "license_check": "上游记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
-      "observed": "判定证据记录：dhall.Unmarshal 将 {Environment=\"prod\", Replicas=3, RateLimit=12.5} 解入 Go struct，输出 env=prod、replicas=3、rate=12.5，字段一致。",
+      "license_check": "既有核验记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
+      "observed": "已有验证记录：dhall.Unmarshal 将 {Environment=\"prod\", Replicas=3, RateLimit=12.5} 解入 Go struct，输出 env=prod、replicas=3、rate=12.5，字段一致。",
       "note": "该结果只证明简单 record 的解码；未验证 import、远程源、复杂语言特性、性能和错误恢复。"
     },
     "updated_at": "2026-12-16"
@@ -8036,9 +8036,9 @@
       "安装路径必须保留 /v2；当前 master 与历史 tag 的 Go 版本要求不同，需按实际使用版本核对工具链和依赖。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
-      "license_check": "上游记录为 Apache-2.0；仍应核对目标版本、NOTICE 及直接、间接依赖许可。",
-      "observed": "判定证据记录：v2.6.5 读取 `.editorconfig` 返回 err=nil，indent_style=\"tab\"、indent_size=\"4\"。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "既有核验记录为 Apache-2.0；仍应核对目标版本、NOTICE 及直接、间接依赖许可。",
+      "observed": "已有验证记录：v2.6.5 读取 `.editorconfig` 返回 err=nil，indent_style=\"tab\"、indent_size=\"4\"。",
       "note": "该结果只证明指定配置样本的两个属性可读取，不代表所有匹配规则、属性或编辑器兼容性已经验证。"
     },
     "updated_at": "2026-12-16"
@@ -9762,9 +9762,9 @@
       "失败路径同时返回 false 和非 nil error，调用方必须处理错误，不能忽略返回值或把所有失败都当成同一种业务状态。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
-      "license_check": "上游记录为 MIT；仍应核对目标版本及依赖许可。",
-      "observed": "判定证据记录：v0.2.1 的 LEI 5493001KJTIIGC8Y1R12 通过，修改末位报 checksum failed；ISIN US0378331005 通过、末位改为 4 后报错；CalculateChecksum(\"US037833100\") 返回 \"05\"。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "既有核验记录为 MIT；仍应核对目标版本及依赖许可。",
+      "observed": "已有验证记录：v0.2.1 的 LEI 5493001KJTIIGC8Y1R12 通过，修改末位报 checksum failed；ISIN US0378331005 通过、末位改为 4 后报错；CalculateChecksum(\"US037833100\") 返回 \"05\"。",
       "note": "证据明确校验失败为 (false, err) 且 err 非 nil；未覆盖注册有效性、全部标识符变体和批量性能。"
     },
     "updated_at": "2026-12-16"
@@ -10247,9 +10247,9 @@
       "v4 安装路径必须保留 /v4；当前上游 master go.mod 的 Go 版本要求需与实际使用的 v4.5.1 或目标 tag 分开核对。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
-      "license_check": "上游记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
-      "observed": "判定证据记录：v4.5.1 从 url.Values 解码得到 ID=SO-2026-001、Qty=3、Tags=[billing ap]；编码回 map[id:[SO-2026-001] qty:[3] tags:[billing ap]] 且与原 values DeepEqual；qty=abc 报告类型错误。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "既有核验记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
+      "observed": "已有验证记录：v4.5.1 从 url.Values 解码得到 ID=SO-2026-001、Qty=3、Tags=[billing ap]；编码回 map[id:[SO-2026-001] qty:[3] tags:[billing ap]] 且与原 values DeepEqual；qty=abc 报告类型错误。",
       "note": "该结果只证明指定结构的往返和非法整数路径，不代表所有 HTTP 输入、复杂类型或安全场景已经测试。"
     },
     "updated_at": "2026-12-16"
@@ -10290,12 +10290,12 @@
       "v1.9.0 证据只覆盖一个中文订单结构、两个切片元素和 page=abc 错误路径；复杂嵌套、文件上传和其它类型仍需测试。",
       "切片编码存在 API 差异：证据记录指出 EncodeToValues 对切片不展开，而 EncodeToString 可得到 tag.0/tag.1；接入时必须按目标版本验证所用函数，不能混用预期。",
       "表单编解码不提供业务校验、认证、授权、CSRF、文件安全或请求体大小限制；不可信输入仍需额外防护。",
-      "上游当前与 v1.9.0 LICENSE 均为 BSD-3-Clause；早期证据表曾出现 MIT 字样，应以实际许可文本、目标版本和依赖复核为准。"
+      "上游当前与 v1.9.0 LICENSE 均为 BSD-3-Clause；既有许可摘要曾记录 MIT，应以实际许可文本、目标版本和依赖复核为准。"
     ],
     "evidence": {
-      "build": "上游记录：构建、依赖与体积核验通过；本站未重新编译。",
-      "license_check": "已回读 v1.9.0 与当前上游 LICENSE，均为 BSD-3-Clause 文本；早期表格的 MIT 记录存在不一致，需保留复核提示。",
-      "observed": "判定证据记录：v1.9.0 结构体编码得到 name 的 URL 编码值、page=2、tag.0=erp、tag.1=finance；解码得到 企业订单、2、[erp finance]；page=abc 报错。",
+      "build": "既有核验记录：构建、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "已回读 v1.9.0 与当前上游 LICENSE，均为 BSD-3-Clause 文本；既有许可摘要中的 MIT 与许可证原文不一致，需保留复核提示。",
+      "observed": "已有验证记录：v1.9.0 结构体编码得到 name 的 URL 编码值、page=2、tag.0=erp、tag.1=finance；解码得到 企业订单、2、[erp finance]；page=abc 报错。",
       "note": "该结果只覆盖指定结构和编码路径；许可结论不构成法律意见，仍需核对完整 LICENSE、NOTICE 与依赖。"
     },
     "updated_at": "2026-12-16"
@@ -10396,7 +10396,7 @@
       "把用户输入写入模板时仍需控制文本长度、字体与图片来源、文件大小、内存和输出路径，防止资源耗尽与内容越界；字体、图片、商标及业务数据的分发授权和隐私需独立确认。"
     ],
     "evidence": {
-      "build": "判定证据记录：v0.12.0 构建通过并生成文本 PDF。该 tag 为 commit bfbf38220da0646ed3ea53a0871979f72d66f423（2026-05-18），go.mod 为 `codeberg.org/go-pdf/fpdf`、go 1.25.0。本站以 go1.26.4、CGO_ENABLED=0 复跑生成程序，并在正确的源码目录执行 `go test ./... -count=1`，根包及 contrib 全部通过。",
+      "build": "已有验证记录：v0.12.0 构建通过并生成文本 PDF。该 tag 为 commit bfbf38220da0646ed3ea53a0871979f72d66f423（2026-05-18），go.mod 为 `codeberg.org/go-pdf/fpdf`、go 1.25.0。本站以 go1.26.4、CGO_ENABLED=0 复跑生成程序，并在正确的源码目录执行 `go test ./... -count=1`，根包及 contrib 全部通过。",
       "license_check": "注册表与历史记录写 Apache-2.0，但 v0.12.0 和 main 的 LICENSE 均为 MIT License（Copyright 2021 The Go-PDF authors；2020 David Barnes；2017 Kurt Jung and contributors），README 许可徽标也是 MIT；本页按实读覆盖为 MIT。仍需核对 x/image、gofpdi、barcode 等依赖以及字体/图片素材许可。",
       "observed": "历史证据记录文本 PDF 为 1094B、header=`%PDF-`。本站最小样本输出 1316B、err=nil、pdf.Error=nil、header=`%PDF-`；pypdf 6.18.0 读回 1 页、未加密、A4 MediaBox 约 595.28×841.89，并提取出 `OSS PDF probe` 与版本行。",
       "note": "1094B 与 1316B 来自不同文本/生成样本，不应比较为性能或版本差异。结果只证明最小文本 PDF 可生成、可解析及测试套件通过，不证明中文、复杂版式、PDF/A、电子签章、安全或所有阅读器兼容。"
@@ -10470,9 +10470,9 @@
       "元数据解析成功不代表内容可发布；草稿状态、权限、敏感信息和发布审批仍由业务流程控制。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
-      "license_check": "上游记录为 MIT；仍应核对目标版本及 YAML/TOML 等直接、间接依赖许可。",
-      "observed": "判定证据记录：v0.2.0 解析得到 Title=企业数字化、Tags=[ocr 供应链]、Draft=false，正文为指定中文内容；无 frontmatter 的纯正文原样返回，err=nil。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "既有核验记录为 MIT；仍应核对目标版本及 YAML/TOML 等直接、间接依赖许可。",
+      "observed": "已有验证记录：v0.2.0 解析得到 Title=企业数字化、Tags=[ocr 供应链]、Draft=false，正文为指定中文内容；无 frontmatter 的纯正文原样返回，err=nil。",
       "note": "证据同时提示默认按 YAML 解析、结构体使用 yaml 标签；未覆盖其它元数据格式、异常文档和性能。"
     },
     "updated_at": "2026-12-16"
@@ -11189,8 +11189,8 @@
     ],
     "evidence": {
       "build": "判定记录：v0.10.0 在 CGO=0 环境构建通过，零第三方依赖；本站未重新编译。",
-      "license_check": "上游记录为 MIT；仍应核对目标版本及依赖许可。",
-      "observed": "判定证据记录：EncodeWithPrecision(31.2304, 121.4737, 9) 得到 wtw3sjq6q；Decode 回读纬度误差 0、经度误差小于 1e-5；Neighbors 返回 8 个邻块。",
+      "license_check": "既有核验记录为 MIT；仍应核对目标版本及依赖许可。",
+      "observed": "已有验证记录：EncodeWithPrecision(31.2304, 121.4737, 9) 得到 wtw3sjq6q；Decode 回读纬度误差 0、经度误差小于 1e-5；Neighbors 返回 8 个邻块。",
       "note": "误差与这组坐标和精度相关，不是全球最大误差或网格尺寸保证；未验证距离排序、数据库查询和边界场景。"
     },
     "updated_at": "2026-12-16"
@@ -12943,8 +12943,8 @@
     ],
     "evidence": {
       "build": "判定记录：v3.9.2 在 CGO=0 环境构建通过；本站未重新编译。",
-      "license_check": "上游记录为 Apache-2.0；仍应核对目标版本、NOTICE 及直接、间接依赖许可。",
-      "observed": "判定证据记录：v3.9.2 使用 mux.NewRouter 注册 `/health`，返回 Content、TextPlain 和 pong；服务监听 127.0.0.1:15685，客户端 UDP GET 得到 code=Content、payload=pong。",
+      "license_check": "既有核验记录为 Apache-2.0；仍应核对目标版本、NOTICE 及直接、间接依赖许可。",
+      "observed": "已有验证记录：v3.9.2 使用 mux.NewRouter 注册 `/health`，返回 Content、TextPlain 和 pong；服务监听 127.0.0.1:15685，客户端 UDP GET 得到 code=Content、payload=pong。",
       "note": "该结果只证明最小明文 UDP 回环链路，不构成 DTLS、生产弱网、互操作或安全审计结论。"
     },
     "updated_at": "2026-12-16"
@@ -15284,9 +15284,9 @@
       "JWS 不提供内容加密；需要保密性时应评估 JWE、传输安全和密钥管理。私钥不得写入仓库或日志，依赖版本与安全公告需持续跟踪。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。当前 master go.mod 为 Go 1.24.0，目标版本需单独核对。",
-      "license_check": "上游记录为 Apache-2.0；仍应核对目标版本、NOTICE 及直接、间接依赖许可。",
-      "observed": "判定证据记录：v4.1.9 生成 RSA-2048 密钥，使用 RS256 对 {sub:employee-001, scope:invoice:approve} 签发得到 428B compact JWS；ParseSigned(compact,[RS256]) 与 Verify(&pub) 后原文一致。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。当前 master go.mod 为 Go 1.24.0，目标版本需单独核对。",
+      "license_check": "既有核验记录为 Apache-2.0；仍应核对目标版本、NOTICE 及直接、间接依赖许可。",
+      "observed": "已有验证记录：v4.1.9 生成 RSA-2048 密钥，使用 RS256 对 {sub:employee-001, scope:invoice:approve} 签发得到 428B compact JWS；ParseSigned(compact,[RS256]) 与 Verify(&pub) 后原文一致。",
       "note": "该结果只证明指定密钥和算法的签名/验证路径，不构成完整 OIDC、JWT 声明校验或生产安全审计。"
     },
     "updated_at": "2026-12-16"
@@ -15359,8 +15359,8 @@
     ],
     "evidence": {
       "build": "判定记录：CGO=0 构建通过；本站未重新编译，且原始记录未给出可确认的精确版本。",
-      "license_check": "上游记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
-      "observed": "判定证据记录：由 bep/imagemeta 写入 EXIF+XMP 的 5,012B JPEG，经 ParseBytes 返回 *SegmentList；Segments=9，FindExif 命中 92B，FindXmp 命中 712B。",
+      "license_check": "既有核验记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
+      "observed": "已有验证记录：由 bep/imagemeta 写入 EXIF+XMP 的 5,012B JPEG，经 ParseBytes 返回 *SegmentList；Segments=9，FindExif 命中 92B，FindXmp 命中 712B。",
       "note": "该结果证明指定样本的段解析和定位，不证明 EXIF/XMP 内全部字段、图片像素安全或元数据清除效果。"
     },
     "updated_at": "2026-12-16"
@@ -15404,9 +15404,9 @@
       "替换前应运行现有 API 契约、快照、异常输入和回归测试，并核对当前 Go 版本要求、平台支持与依赖。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
-      "license_check": "上游记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
-      "observed": "判定证据记录：v0.12.0 对 {id:SO-2026-001, amount:1280, note:企业订单} 的 Marshal 结果与 encoding/json 字节一致，中文 note 回解正确；1 万条订单输出 570,011B。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "既有核验记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
+      "observed": "已有验证记录：v0.12.0 对 {id:SO-2026-001, amount:1280, note:企业订单} 的 Marshal 结果与 encoding/json 字节一致，中文 note 回解正确；1 万条订单输出 570,011B。",
       "note": "证据未包含全面兼容性、模糊测试或性能基准；不应把该样本写成“完全兼容标准库”或“最快 JSON 库”。"
     },
     "updated_at": "2026-12-16"
@@ -16122,9 +16122,9 @@
       "处理上传的不可信视频时，应限制文件大小、读取超时、box 数量、递归深度和声明长度，并捕获越界或损坏结构；解析前后都要做类型、恶意内容、隐私与版权检查，不要仅凭扩展名或解析成功放行。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。master go.mod 已回读为 `github.com/abema/go-mp4`、go 1.14，实际选用仍应锁定目标版本。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。master go.mod 已回读为 `github.com/abema/go-mp4`、go 1.14，实际选用仍应锁定目标版本。",
       "license_check": "已回读 v1.8.0 LICENSE，为 MIT License（Copyright 2020 AbemaTV）；仍应核对直接、间接依赖许可。",
-      "observed": "判定证据记录：v1.8.0 手工构造 ftyp(24B)+mdat(12B)，ReadBoxStructure 识别 2 个顶层盒；ftyp offset=0/size=24/header=8，mdat offset=24/size=12/header=8；handler 返回 nil 后继续同级遍历。",
+      "observed": "已有验证记录：v1.8.0 手工构造 ftyp(24B)+mdat(12B)，ReadBoxStructure 识别 2 个顶层盒；ftyp offset=0/size=24/header=8，mdat offset=24/size=12/header=8；handler 返回 nil 后继续同级遍历。",
       "note": "该结果只证明最小合成样本的盒头与偏移读取，不代表真实媒体兼容性、写入能力、流式处理、性能或恶意文件防护已经验证。"
     },
     "updated_at": "2026-12-16"
@@ -17204,9 +17204,9 @@
       "为搜索生成拼音字段时应明确存储和索引更新流程；源名称变更后需同步重建，避免旧拼音与中文原文不一致。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
-      "license_check": "上游记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
-      "observed": "判定证据记录：v0.21.0 的 Pinyin(\"中国银行\") 返回 zhong guo yin xing，FirstLetter 返回 [z g y x]；Pinyin(\"张伟\") 返回 [z] [w]；NewArgs 可设置 Normal/Tone/Initials 等风格。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "既有核验记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
+      "observed": "已有验证记录：v0.21.0 的 Pinyin(\"中国银行\") 返回 zhong guo yin xing，FirstLetter 返回 [z g y x]；Pinyin(\"张伟\") 返回 [z] [w]；NewArgs 可设置 Normal/Tone/Initials 等风格。",
       "note": "证据只覆盖上述词语和参数入口，未覆盖全量汉字、多音字准确率、繁体、方言、性能和搜索相关性。"
     },
     "updated_at": "2026-12-16"
@@ -18818,9 +18818,9 @@
       "收到的原始邮件还需安全解析头部、编码、MIME 与附件；邮件内容可能含钓鱼链接、恶意附件或伪造发件人，不能直接信任或展示为安全内容。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
-      "license_check": "上游记录为 MIT；仍应核对目标版本及 go-sasl 等直接、间接依赖许可。",
-      "observed": "判定证据记录：v0.26.0 使用 smtp.NewServer(backend) 监听 127.0.0.1:0，net/smtp 客户端完成 MAIL/RCPT/DATA/QUIT；Backend 捕获 42B 报文，且包含 Subject: 合同评审。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "既有核验记录为 MIT；仍应核对目标版本及 go-sasl 等直接、间接依赖许可。",
+      "observed": "已有验证记录：v0.26.0 使用 smtp.NewServer(backend) 监听 127.0.0.1:0，net/smtp 客户端完成 MAIL/RCPT/DATA/QUIT；Backend 捕获 42B 报文，且包含 Subject: 合同评审。",
       "note": "该结果只证明最小 SMTP 接收链路，不证明公网投递、认证加密、反垃圾、邮件解析或附件安全。"
     },
     "updated_at": "2026-12-16"
@@ -19200,9 +19200,9 @@
       "其字符串格式不应直接宣称为 ISO-8601 等跨系统标准；与其它语言或调度系统交换时需显式约定格式。安装路径保留 /v2。"
     ],
     "evidence": {
-      "build": "上游记录：构建、依赖与体积核验通过；本站未重新编译。",
+      "build": "既有核验记录：构建、依赖与体积核验通过；本站未重新编译。",
       "license_check": "已回读 v2.2.0 LICENSE，为 BSD 风格再分发条款；仍应核对完整文本、版权声明及依赖。",
-      "observed": "判定证据记录：v2.2.0 的 1d2h30m 解析为 26h30m0s，1.5h 解析为 1h30m0s；非法字符串报错，String 对 1d2h30m 回环一致。",
+      "observed": "已有验证记录：v2.2.0 的 1d2h30m 解析为 26h30m0s，1.5h 解析为 1h30m0s；非法字符串报错，String 对 1d2h30m 回环一致。",
       "note": "该结果只覆盖少量单位和样本，不代表所有 ISO-8601 期间表达、日历计算或极端输入均受支持。"
     },
     "updated_at": "2026-12-16"
@@ -20973,9 +20973,9 @@
       "处理不可信 YAML 时需限制文档大小、深度、别名展开和资源消耗；不要根据 YAML 自动执行模板、加载任意类型或赋予权限。Kubernetes 清单仍需单独的 schema、策略与准入校验。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
-      "license_check": "上游记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
-      "observed": "判定证据记录：v1.19.2 解析 Deployment 得到 replicas=3、image=registry.local/billing:1.2.3、MODE=prod、REGION=cn-south；Marshal 为 130B 且含 kind；YAMLPath $.spec.replicas=3；YAML→JSON 159B→YAML 130B 闭环，非法 YAML 报错。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "既有核验记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
+      "observed": "已有验证记录：v1.19.2 解析 Deployment 得到 replicas=3、image=registry.local/billing:1.2.3、MODE=prod、REGION=cn-south；Marshal 为 130B 且含 kind；YAMLPath $.spec.replicas=3；YAML→JSON 159B→YAML 130B 闭环，非法 YAML 报错。",
       "note": "该结果只覆盖指定配置样本，不代表完整 YAML 规范、Kubernetes schema、所有路径语法或性能已经验证。"
     },
     "updated_at": "2026-12-16"
@@ -21599,9 +21599,9 @@
       "重要输入门：`od.Parse([]byte(\"not an EDS\"), 1)` 可能不返回错误而得到 0 条目对象字典；调用方必须检查 0x1000、0x1017 等必需对象、条目数量和业务必填项。另需限制不可信 EDS 的大小、嵌套与资源消耗。旧 v1 记录为 GPL-3.0，不得与 v2.2.0 的 MIT 许可混写。"
     ],
     "evidence": {
-      "build": "判定证据记录：v2.2.0、go 1.22；`go test ./pkg/od ./pkg/nmt ./pkg/sdo ./internal/crc` 均 ok，vet/govuln 与依赖检查已记录；本站未重新编译，选用时应复跑目标平台测试。",
+      "build": "已有验证记录：v2.2.0、go 1.22；`go test ./pkg/od ./pkg/nmt ./pkg/sdo ./internal/crc` 均 ok，vet/govuln 与依赖检查已记录；本站未重新编译，选用时应复跑目标平台测试。",
       "license_check": "已实读 v2.2.0 LICENSE：MIT，Copyright (c) 2025 Samuel Lee；旧 v1 `samsamfire/gocanopen` 的 GPL-3.0 结论保持独立，不应沿用到 v2。",
-      "observed": "判定证据记录：外部 OD M5 2/2；最小 EDS 四个索引存在，Line speed=300、Label=PUMP-01、`$NODEID+0x180` 在 nodeId=0x21 时为 0x1A1；0x2100=42 可由 Streamer.Read 读出 4B；非法 datatype/source 被拒绝；无 section 文本被接受为 0 条目 OD。",
+      "observed": "已有验证记录：外部 OD M5 2/2；最小 EDS 四个索引存在，Line speed=300、Label=PUMP-01、`$NODEID+0x180` 在 nodeId=0x21 时为 0x1A1；0x2100=42 可由 Streamer.Read 读出 4B；非法 datatype/source 被拒绝；无 section 文本被接受为 0 条目 OD。",
       "note": "该结果只证明 EDS/OD 的指定样本行为，不代表真实 CAN 收发、完整 CiA 301/402、所有 EDS 语法、互操作性、race/fuzz 或恶意文件防护已经验证。"
     },
     "updated_at": "2026-12-16"
@@ -23857,9 +23857,9 @@
       "进程命令行、环境变量、网络连接和用户信息可能包含凭据或个人数据；采集最小必要字段、限制访问权限并保护传输与存储。旧 v3.21.11 为无 go.mod 的 `+incompatible` 形态，v3.24.5 本地核实模块为 `/v3`，上游 master 已为 `/v4` 且 Go 要求不同，升级时必须同时核对导入路径、go.mod 和变更说明。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。已回读本机缓存的 v3.24.5 go.mod：`github.com/shirou/gopsutil/v3`、go 1.18；master 已为 `/v4`、go 1.26，不能混用版本要求。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。已回读本机缓存的 v3.24.5 go.mod：`github.com/shirou/gopsutil/v3`、go 1.18；master 已为 `/v4`、go 1.26，不能混用版本要求。",
       "license_check": "已回读 v3.21.11 LICENSE，为 BSD-3-Clause 文本（Copyright 2014, WAKAYAMA Shirou）；仍应核对目标版本及依赖许可。",
-      "observed": "判定证据记录：v3.21.11 在 darwin 主机读取 CPU 逻辑核=10；内存总量=24576MB、使用率=72.3%；根磁盘总量=460GB、使用率=62.9%；host=darwin 26.7.4，err=<nil>。",
+      "observed": "已有验证记录：v3.21.11 在 darwin 主机读取 CPU 逻辑核=10；内存总量=24576MB、使用率=72.3%；根磁盘总量=460GB、使用率=62.9%；host=darwin 26.7.4，err=<nil>。",
       "note": "该结果只覆盖一次只读采样，不代表跨平台一致、容器指标准确、长期稳定性、采集开销或告警规则已经验证。"
     },
     "updated_at": "2026-12-16"
@@ -25107,9 +25107,9 @@
       "远端路径必须规范化和授权，避免路径穿越、误覆盖和删除他人文件；下载内容仍需做类型、大小、恶意文件和隐私检查。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
       "license_check": "已回读 v0.13.0 LICENSE，为 BSD-3-Clause 文本；仍应核对完整版权声明及依赖。",
-      "observed": "判定证据记录：v0.13.0 对 x/net/webdav MemFS 与 MemLocksystem 服务端写入 /report.txt，PUT=201；Read=200 且内容一致；ReadDir(\"/\") 返回 1 个 report.txt，PROPFIND=207。",
+      "observed": "已有验证记录：v0.13.0 对 x/net/webdav MemFS 与 MemLocksystem 服务端写入 /report.txt，PUT=201；Read=200 且内容一致；ReadDir(\"/\") 返回 1 个 report.txt，PROPFIND=207。",
       "note": "该结果只证明最小客户端读写和目录枚举，不代表跨厂商兼容、锁、大文件、失败重试或安全测试。"
     },
     "updated_at": "2026-12-16"
@@ -25405,9 +25405,9 @@
       "不要把解析成功等同于请求安全或成本可控；面向不可信客户端时还需限制请求体大小、查询深度、复杂度、别名数量、批处理规模和执行超时，并在字段层独立鉴权。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。当前上游 master 的 Go 版本要求可能高于 v2.5.64，选用时应核对目标版本 go.mod。",
-      "license_check": "上游记录为 MIT；仍应核对目标版本 LICENSE 及直接、间接依赖许可。",
-      "observed": "判定证据记录：v2.5.64 LoadSchema 解析 SDL 得到 15 个类型；带 `$id` 的合法查询为 1 operation、0 error、1 个根字段；查询不存在的 `nope` 字段返回 1 error；解析错误经 `gqlerror.List` 返回。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。当前上游 master 的 Go 版本要求可能高于 v2.5.64，选用时应核对目标版本 go.mod。",
+      "license_check": "既有核验记录为 MIT；仍应核对目标版本 LICENSE 及直接、间接依赖许可。",
+      "observed": "已有验证记录：v2.5.64 LoadSchema 解析 SDL 得到 15 个类型；带 `$id` 的合法查询为 1 operation、0 error、1 个根字段；查询不存在的 `nope` 字段返回 1 error；解析错误经 `gqlerror.List` 返回。",
       "note": "该结果只证明指定样本的解析与校验行为，不代表 GraphQL 规范全覆盖、执行语义、Federation 兼容或恶意查询防护已经验证。"
     },
     "updated_at": "2026-12-16"
@@ -27038,9 +27038,9 @@
       "处理上传图片时仍需限制文件大小、像素、帧数和解码内存，防止解压炸弹与资源耗尽；图标版权、商标和源图使用授权也需独立确认。"
     ],
     "evidence": {
-      "build": "判定证据记录：v4.2.0 在 CGO_ENABLED=0 环境完成外部探针，本站未重新编译。v4.2.0 go.mod 已回读为 `github.com/jackmordaunt/icns/v4`、go 1.27.0，依赖 `golang.org/x/image v0.46.0`。",
+      "build": "已有验证记录：v4.2.0 在 CGO_ENABLED=0 环境完成外部探针，本站未重新编译。v4.2.0 go.mod 已回读为 `github.com/jackmordaunt/icns/v4`、go 1.27.0，依赖 `golang.org/x/image v0.46.0`。",
       "license_check": "已回读 v4.2.0 LICENSE，为 MIT License（Copyright 2018 Jack Mordaunt）；仍应核对 x/image 等依赖及源图素材许可。",
-      "observed": "判定证据记录：64×64 NRGBA 源图编码 err=<nil>，bytes=1701，magic=\"icns\"，size=1701；头部长度与输出一致。证据另注明非方形图会以最近邻拉伸，且 Encode 不含解码。",
+      "observed": "已有验证记录：64×64 NRGBA 源图编码 err=<nil>，bytes=1701，magic=\"icns\"，size=1701；头部长度与输出一致。证据另注明非方形图会以最近邻拉伸，且 Encode 不含解码。",
       "note": "该结果只证明指定样本可编码且容器头自洽，不代表完整 ICNS 规范、全部图标尺寸、解码、macOS 兼容性、视觉效果或恶意图片防护已经验证。"
     },
     "updated_at": "2026-12-16"
@@ -29680,9 +29680,9 @@
       "生成成功不等于业务幂等；重试、消息重复和数据库唯一约束仍要单独处理。解析外部 ID 时应校验长度、字符集和错误，不把 ID 直接拼入未参数化查询或文件路径。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。v1.0.4 go.mod 已回读为 `github.com/segmentio/ksuid`、go 1.12。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。v1.0.4 go.mod 已回读为 `github.com/segmentio/ksuid`、go 1.12。",
       "license_check": "已回读 v1.0.4 LICENSE.md，为 MIT License（Copyright 2017 Segment.io）；仍应核对目标版本及依赖许可。",
-      "observed": "判定证据记录：v1.0.4 生成 ID 长度 27，Time=2026-12-08T11:39:03Z；Parse equal=true，bad parse err=true；不同时刻 t1/t2 的 Compare=-1、IsSorted=true。",
+      "observed": "已有验证记录：v1.0.4 生成 ID 长度 27，Time=2026-12-08T11:39:03Z；Parse equal=true，bad parse err=true；不同时刻 t1/t2 的 Compare=-1、IsSorted=true。",
       "note": "该结果只证明指定样本的生成、解析与跨时刻比较，不代表分布式唯一性证明、同秒排序、密码学安全性或性能基准。"
     },
     "updated_at": "2026-12-16"
@@ -29895,7 +29895,7 @@
       "拼接外部输入到 DN 或搜索过滤器时必须使用正确的转义与最小权限目录账号，避免过滤器注入和越权查询；绑定密码、会话与目录返回的个人信息需要加密、脱敏和访问审计。"
     ],
     "evidence": {
-      "build": "判定证据记录：v3.4.15 在 CGO_ENABLED=0 环境完成构建，M5 通过。本站另用 go1.26.4 darwin/arm64、CGO_ENABLED=0 的独立临时模块复跑 ParseDN/EscapeDN/EscapeFilter 探针成功，未连接 LDAP 服务器。v3.4.15 的 `v3/go.mod` 已回读为 `github.com/go-ldap/ldap/v3`、go 1.26.0。",
+      "build": "已有验证记录：v3.4.15 在 CGO_ENABLED=0 环境完成构建，M5 通过。本站另用 go1.26.4 darwin/arm64、CGO_ENABLED=0 的独立临时模块复跑 ParseDN/EscapeDN/EscapeFilter 探针成功，未连接 LDAP 服务器。v3.4.15 的 `v3/go.mod` 已回读为 `github.com/go-ldap/ldap/v3`、go 1.26.0。",
       "license_check": "已回读 v3.4.15 tag 根目录 LICENSE，为 MIT License（Copyright 2011-2015 Michael Mitton；Portions 2015-2024 go-ldap Authors）；仍需核对 Kerberos、NTLMSSP、ASN.1 BER 等直接和间接依赖许可。",
       "observed": "判定证据与本站复测均得到：`ldap.ParseDN(\"CN=Alice,OU=Sales,DC=corp,DC=example,DC=com\")` 返回 RDNs=5，首段为 `CN:Alice`。本站探针另得到 `EscapeDN(\"CN=a,b\")` → `CN=a\\,b`，`EscapeFilter(\"a(b)*\\\\c\")` → `a\\28b\\29\\2a\\5cc`。",
       "note": "以上结果只证明 DN 解析与转义函数在指定样本上的行为，不证明网络连通、绑定认证、搜索结果、写入操作、TLS 安全或生产可用性。"
@@ -32340,9 +32340,9 @@
       "该库不是完整总账、税务或合规系统，也不保证 JSON/数据库 schema、事务一致性和审计追踪；不可信金额输入仍需限制长度、格式、精度和业务上下限，并防止重复记账。"
     ],
     "evidence": {
-      "build": "判定证据记录：v0.2.4 在 CGO_ENABLED=0、GOTOOLCHAIN=go1.27.2 环境构建运行；本站未重新编译。v0.2.4 go.mod 已回读：go 1.22、依赖 `github.com/govalues/decimal v0.1.36`。",
+      "build": "已有验证记录：v0.2.4 在 CGO_ENABLED=0、GOTOOLCHAIN=go1.27.2 环境构建运行；本站未重新编译。v0.2.4 go.mod 已回读：go 1.22、依赖 `github.com/govalues/decimal v0.1.36`。",
       "license_check": "已回读 v0.2.4 LICENSE，为 MIT License（Copyright 2023 govalues）；仍应核对 decimal 等直接、间接依赖许可。",
-      "observed": "判定证据记录：`ParseAmount(\"USD\",\"123.45\") + 6.55 = USD 130.00`；`×0.5 = USD 61.725`；USD+EUR 跨币种 Add 报错。",
+      "observed": "已有验证记录：`ParseAmount(\"USD\",\"123.45\") + 6.55 = USD 130.00`；`×0.5 = USD 61.725`；USD+EUR 跨币种 Add 报错。",
       "note": "该结果只证明指定金额与币种的基本运算，不代表所有 ISO 币种、财务舍入、汇率换算、持久化、并发或合规场景已经验证。"
     },
     "updated_at": "2026-12-16"
@@ -32769,9 +32769,9 @@
       "处理不可信输入时必须限制消息字节数、嵌套深度、容器长度、字符串/数组分配和解码时间，并处理尾随字节与错误；不要把解码成功当成字段合法、来源可信或可以安全执行。本页安装路径为 `/v5`，旧 v4 路径不能直接混用。"
     ],
     "evidence": {
-      "build": "判定证据记录：v5.4.1 构建通过，依赖 `vmihailenco/tagparser/v2`（testify 仅测试），zip 约 280KB；本站未重新编译。v5.4.1 go.mod 已回读为 `github.com/vmihailenco/msgpack/v5`、go 1.19。",
+      "build": "已有验证记录：v5.4.1 构建通过，依赖 `vmihailenco/tagparser/v2`（testify 仅测试），zip 约 280KB；本站未重新编译。v5.4.1 go.mod 已回读为 `github.com/vmihailenco/msgpack/v5`、go 1.19。",
       "license_check": "已回读 v5.4.1 LICENSE，为 BSD-2-Clause；历史重复行的 MPL 记录已按实读许可纠偏，仍应核对 tagparser 等依赖许可。",
-      "observed": "判定证据记录：Order{No, Amount, Items[2]} 经 msgpack.Marshal 得到 43B，首字节 0x83；Unmarshal 后 No/Amount/Items 全等，M5_PASS。",
+      "observed": "已有验证记录：Order{No, Amount, Items[2]} 经 msgpack.Marshal 得到 43B，首字节 0x83；Unmarshal 后 No/Amount/Items 全等，M5_PASS。",
       "note": "该结果只证明指定结构的一次往返，不代表完整 MessagePack 规范、所有 Go 类型、跨语言互通、schema 演进、抗恶意输入或性能已经验证。"
     },
     "updated_at": "2026-12-16"
@@ -33767,9 +33767,9 @@
       "打包配置中的脚本和文件来源可能以高权限在安装或构建阶段执行；应审查脚本、固定输入来源、校验二进制与配置、使用最小权限，并避免把密钥或环境中的敏感文件打入包内。"
     ],
     "evidence": {
-      "build": "判定证据记录：v2.49.0 在 CGO_ENABLED=0 环境完成外部探针，本站未重新编译。v2.49.0 go.mod 已回读为 `github.com/goreleaser/nfpm/v2`、go 1.27.4；实际选用应核对工具链要求。",
+      "build": "已有验证记录：v2.49.0 在 CGO_ENABLED=0 环境完成外部探针，本站未重新编译。v2.49.0 go.mod 已回读为 `github.com/goreleaser/nfpm/v2`、go 1.27.4；实际选用应核对工具链要求。",
       "license_check": "已回读 v2.49.0 LICENSE.md，为 MIT License（Copyright 2018 GoReleaser）；仍应核对直接、间接依赖及被打包文件各自的许可。",
-      "observed": "判定证据记录：`Parse` YAML 后 `Get(\"deb\")` 读到 name=enterprise-portal、arch=amd64、platform=linux、version=1.2.3、maintainer、vendor、license=MIT、description；contents=2，`Enumerate()=[deb]`。",
+      "observed": "已有验证记录：`Parse` YAML 后 `Get(\"deb\")` 读到 name=enterprise-portal、arch=amd64、platform=linux、version=1.2.3、maintainer、vendor、license=MIT、description；contents=2，`Enumerate()=[deb]`。",
       "note": "该结果只证明指定 YAML 配置可解析和枚举，不代表任何 deb/rpm 已成功构建、签名、安装、通过 lint 或被发行版仓库接受。"
     },
     "updated_at": "2026-12-16"
@@ -34037,9 +34037,9 @@
       "该库不提供节假日、调休、农历、会计年度、自然语言时间解析、定时调度或多时区转换；这些需由专门组件或业务规则处理。涉及账期和财务截止时间时，应保留时区、口径和审计记录。"
     ],
     "evidence": {
-      "build": "判定证据记录：v1.1.5 在 CGO_ENABLED=0 环境构建运行；本站未重新编译。v1.1.5 go.mod 已回读为 `github.com/jinzhu/now`、go 1.12。",
+      "build": "已有验证记录：v1.1.5 在 CGO_ENABLED=0 环境构建运行；本站未重新编译。v1.1.5 go.mod 已回读为 `github.com/jinzhu/now`、go 1.12。",
       "license_check": "已回读 v1.1.5 License，为 MIT License（Copyright 2013-NOW Jinzhu）；仍应核对目标版本及依赖许可。",
-      "observed": "判定证据记录：`With(2026-12-09 15:04)` 得到 beginMonth=2026-12-01、endMonth=2026-12-31；beginQuarter=2026-10-01、endQuarter=2026-12-31；beginWeek=2026-12-06、endWeek=2026-12-12；beginDay=2026-12-09 00:00。",
+      "observed": "已有验证记录：`With(2026-12-09 15:04)` 得到 beginMonth=2026-12-01、endMonth=2026-12-31；beginQuarter=2026-10-01、endQuarter=2026-12-31；beginWeek=2026-12-06、endWeek=2026-12-12；beginDay=2026-12-09 00:00。",
       "note": "该结果只证明指定日期和默认周边界，不代表所有时区、DST、结束时刻精度、自定义周起始或业务账期规则已经验证。"
     },
     "updated_at": "2026-12-16"
@@ -35119,9 +35119,9 @@
       "OSM 数据有独立的使用与许可条件，通常涉及 ODbL、署名及衍生作品义务；本页所述软件许可不覆盖地图数据。发布派生数据、地图或服务前应核对 OSM 版权声明和适用条款。"
     ],
     "evidence": {
-      "build": "判定证据记录：v0.9.0 在 CGO_ENABLED=0 环境构建运行；本站未重新编译。v0.9.0 go.mod 已回读为 `github.com/paulmach/osm`、go 1.23。",
+      "build": "已有验证记录：v0.9.0 在 CGO_ENABLED=0 环境构建运行；本站未重新编译。v0.9.0 go.mod 已回读为 `github.com/paulmach/osm`、go 1.23。",
       "license_check": "已回读 v0.9.0 LICENSE.md，为 MIT License（Copyright 2013 Paul Mach）；这是软件许可，不代表 OSM 地图数据许可，依赖仍需另核。",
-      "observed": "判定证据记录：`osmxml` 扫描 OSM XML 得到 objects=1、scan_err=<nil>，M5_PASS。",
+      "observed": "已有验证记录：`osmxml` 扫描 OSM XML 得到 objects=1、scan_err=<nil>，M5_PASS。",
       "note": "该结果只证明指定最小 XML 样本可扫描，不代表完整 OSM 规范、PBF、全球数据、拓扑正确、路由能力、性能或 OSM 数据合规已经验证。"
     },
     "updated_at": "2026-12-16"
@@ -35641,9 +35641,9 @@
       "面向不可信输入时，应限制输入大小、token 数、嵌套深度、解析耗时和递归/回溯行为，并测试病态文法与畸形输入；解析成功不代表表达式可安全执行或具备访问权限。"
     ],
     "evidence": {
-      "build": "判定证据记录：v2.1.4 在 CGO_ENABLED=0 环境构建运行；本站未重新编译。v2.1.4 go.mod 已回读为 `github.com/alecthomas/participle/v2`、go 1.18，直接依赖以目标版本 go.mod 为准。",
+      "build": "已有验证记录：v2.1.4 在 CGO_ENABLED=0 环境构建运行；本站未重新编译。v2.1.4 go.mod 已回读为 `github.com/alecthomas/participle/v2`、go 1.18，直接依赖以目标版本 go.mod 为准。",
       "license_check": "已回读 v2.1.4 COPYING，为 MIT License 文本（Copyright 2017-2022 Alec Thomas）；仍应核对直接、间接依赖许可。",
-      "observed": "判定证据记录：结构化文法解析 `timeout:30 retries:3 workers:8`，pairs=3，timeout=30、retries=3、workers=8，parse err=<nil>；默认 lexer 可处理 @Ident、@Int 与字面量标签。",
+      "observed": "已有验证记录：结构化文法解析 `timeout:30 retries:3 workers:8`，pairs=3，timeout=30、retries=3、workers=8，parse err=<nil>；默认 lexer 可处理 @Ident、@Int 与字面量标签。",
       "note": "该结果只证明指定简单文法与输入，不代表任意 DSL、完整词法语法、错误恢复、性能、fuzz、race 或不可信输入防护已经验证。"
     },
     "updated_at": "2026-12-16"
@@ -37787,9 +37787,9 @@
       "它不是完整的防刷、反爬或安全风控方案；面对分布式攻击、多账号和绕过行为，还需身份认证、网关规则、共享计数、封禁、异常检测和审计。限流也不能替代下游自身的配额与重试约束。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。v0.3.1 go.mod 已回读为 `go.uber.org/ratelimit`、go 1.20；注册表旧 GitHub 路径已通过 overrides 修正。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。v0.3.1 go.mod 已回读为 `go.uber.org/ratelimit`、go 1.20；注册表旧 GitHub 路径已通过 overrides 修正。",
       "license_check": "已回读 v0.3.1 LICENSE，为 MIT License（Copyright 2016 Uber Technologies, Inc.）；仍应核对目标版本及依赖许可。",
-      "observed": "判定证据记录：v0.3.1 `New(20)` 后连续 `Take()` 10 次耗时 0.451s，约 9 个 50ms 等待间隔，与 20 次/秒的节奏一致。",
+      "observed": "已有验证记录：v0.3.1 `New(20)` 后连续 `Take()` 10 次耗时 0.451s，约 9 个 50ms 等待间隔，与 20 次/秒的节奏一致。",
       "note": "该结果只证明指定环境与参数下的短时间节奏，不代表分布式限流、突发桶、取消语义、长期精度或生产防刷能力已经验证。"
     },
     "updated_at": "2026-12-16"
@@ -42789,9 +42789,9 @@
       "处理不可信 TOML 时应限制文件大小、解析时间、嵌套深度和资源消耗，并在读取后做路径、网络目标和权限校验。不要把明文密钥写入可提交的配置或日志；TOML 本身不提供秘密管理、加密或访问控制。"
     ],
     "evidence": {
-      "build": "判定证据记录：v1.6.0 构建与 M5 通过，运行时零第三方依赖，zip 约 4.4MB（含测试/示例数据）；本站未重新编译。v1.6.0 go.mod 已回读为 `github.com/BurntSushi/toml`、go 1.18。",
+      "build": "已有验证记录：v1.6.0 构建与 M5 通过，运行时零第三方依赖，zip 约 4.4MB（含测试/示例数据）；本站未重新编译。v1.6.0 go.mod 已回读为 `github.com/BurntSushi/toml`、go 1.18。",
       "license_check": "已回读 v1.6.0 COPYING，为 MIT License（Copyright 2013 TOML authors）；仍应核对测试数据、命令行工具及依赖的许可。",
-      "observed": "判定证据记录：解析 `[server]` host/port 与 `[feature]` 布尔映射，全部取值正确，M5_PASS；重复 `toml` 行仅为同一 module 的登记重复，不代表第二个库。",
+      "observed": "已有验证记录：解析 `[server]` host/port 与 `[feature]` 布尔映射，全部取值正确，M5_PASS；重复 `toml` 行仅为同一 module 的登记重复，不代表第二个库。",
       "note": "该结果只证明指定配置样本可正确解析，不代表 TOML v1.1.0 全规范、所有编码/解码 API、错误定位、性能、安全或配置中心能力已经验证。"
     },
     "updated_at": "2026-12-16"
@@ -44207,9 +44207,9 @@
       "用于 webhook、回调或服务端抓取时，还需防范 SSRF、开放重定向、参数污染和凭据随重定向泄露；不要把 `%xx` 编码或模板校验通过当作安全审批。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。v3.0.2 go.mod 已回读为 `github.com/yosida95/uritemplate/v3`、go 1.14。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。v3.0.2 go.mod 已回读为 `github.com/yosida95/uritemplate/v3`、go 1.14。",
       "license_check": "已回读本机模块缓存中的 v3.0.2 LICENSE，为 BSD-3-Clause 文本（Copyright 2016, Kohei YOSHIDA）；仍应核对直接、间接依赖许可。",
-      "observed": "判定证据记录：模板 `https://api.example.com/v1/orders{/orderId}{?expand,fields}` 展开为 `/orders/SO-001?expand=customer%2Citems&fields=amount`；`{?tags*}` 展开为 `?tags=q4&tags=cn`；非法模板报错。",
+      "observed": "已有验证记录：模板 `https://api.example.com/v1/orders{/orderId}{?expand,fields}` 展开为 `/orders/SO-001?expand=customer%2Citems&fields=amount`；`{?tags*}` 展开为 `?tags=q4&tags=cn`；非法模板报错。",
       "note": "该结果只证明指定模板和变量的展开行为，不代表 RFC 6570 全规范、所有边界编码、URL 安全、HTTP 兼容性或性能已经验证。"
     },
     "updated_at": "2026-12-16"
@@ -44365,9 +44365,9 @@
       "UUID 不是密码、API Key 或授权凭证；知道某个 UUID 不应自动获得访问权。外部输入仍需校验、参数化查询和权限检查，避免把标识符不可猜测误当安全边界。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。v1.6.0 go.mod 已回读为 `github.com/google/uuid`。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。v1.6.0 go.mod 已回读为 `github.com/google/uuid`。",
       "license_check": "已回读 v1.6.0 LICENSE，为 BSD-3-Clause 文本（Copyright 2009,2014 Google Inc.）；仍应核对目标版本及依赖许可。",
-      "observed": "判定证据记录：v1.6.0 NewRandom 的 Version=VERSION_4，NewV7 的 Version=VERSION_7；Parse equal=true、bad parse err=true；NewString 长度 36 且 parsable=true。",
+      "observed": "已有验证记录：v1.6.0 NewRandom 的 Version=VERSION_4，NewV7 的 Version=VERSION_7；Parse equal=true、bad parse err=true；NewString 长度 36 且 parsable=true。",
       "note": "该结果只证明指定样本的生成与解析，不代表 RFC 9562 全部版本和文本格式、分布式唯一性、性能、数据库适配或安全性已经验证。"
     },
     "updated_at": "2026-12-16"
@@ -44411,9 +44411,9 @@
       "本页安装命令以 v5.5.1 的 `/v5` 模块为准，go.mod 声明 go 1.25；v4.4.0 使用旧导入路径且标签根目录无 go.mod，升级时必须核对 API、Go 版本和变更说明，不能直接互换导入路径。"
     ],
     "evidence": {
-      "build": "判定证据记录：v4.4.0 与 v5.5.1 均完成外部探针，本站未重新编译。v5.5.1 go.mod 已回读为 `github.com/gofrs/uuid/v5`、go 1.25；v4.4.0 标签根目录无 go.mod，旧路径与 v5 不应混用。",
+      "build": "已有验证记录：v4.4.0 与 v5.5.1 均完成外部探针，本站未重新编译。v5.5.1 go.mod 已回读为 `github.com/gofrs/uuid/v5`、go 1.25；v4.4.0 标签根目录无 go.mod，旧路径与 v5 不应混用。",
       "license_check": "已回读 v5.5.1 LICENSE，为 MIT License（Copyright 2013-2018 by Maxim Bublis）；v4.4.0 LICENSE 亦已读取，仍应核对目标版本及依赖许可。",
-      "observed": "判定证据记录：v4 样本 version=4、v5 样本 version=5；v5 deterministic=true、fromstring equal=true、bad parse err=true；v4.4.0 与 v5.5.1 双版本均 PASS。",
+      "observed": "已有验证记录：v4 样本 version=4、v5 样本 version=5；v5 deterministic=true、fromstring equal=true、bad parse err=true；v4.4.0 与 v5.5.1 双版本均 PASS。",
       "note": "该结果只证明指定版本的少量生成与解析样本，不代表 UUID 全版本、RFC 全部格式、分布式唯一性、密码学安全、数据库适配或性能已经验证。"
     },
     "updated_at": "2026-12-16"
@@ -46305,9 +46305,9 @@
       "哈希一致不等于文件完整、来源可信或未被恶意篡改；安全下载与审计应使用签名、HMAC 或 SHA-256 等机制并保护密钥与信任链。"
     ],
     "evidence": {
-      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。v1.1.0 go.mod 已回读为 `github.com/cespare/xxhash`；本页固定 v1.1.0，不声称覆盖 `/v2`。",
+      "build": "既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。v1.1.0 go.mod 已回读为 `github.com/cespare/xxhash`；本页固定 v1.1.0，不声称覆盖 `/v2`。",
       "license_check": "已回读 v1.1.0 LICENSE.txt，为 MIT License（Copyright 2016 Caleb Spare）；仍应核对直接、间接依赖许可。",
-      "observed": "判定证据记录：Sum64/Sum64String 一致，样本 hex=df7207002693d65d；空输入=ef46db3751d8e999；流式分片与整体一致、Size=8；不同输入得到不同值。",
+      "observed": "已有验证记录：Sum64/Sum64String 一致，样本 hex=df7207002693d65d；空输入=ef46db3751d8e999；流式分片与整体一致、Size=8；不同输入得到不同值。",
       "note": "该结果只证明指定版本和样本的基本正确性，不代表完整标准向量、碰撞抵抗、安全用途、v2 兼容或生产性能已经验证。"
     },
     "updated_at": "2026-12-16"
@@ -46995,9 +46995,9 @@
       "规则来源、profile、配置和版本会影响结果；警告/错误分级及误报需结合 CA 政策与业务场景裁决。处理上传证书时还应限制文件大小、解析资源与日志中的敏感内容，不要把证书公钥信息误当私钥或身份授权。"
     ],
     "evidence": {
-      "build": "判定证据记录：v3.7.3 构建与外部探针通过，本站未重新编译。v3.7.3 的 module 位于仓库 `v3/` 子目录，其 go.mod 已回读为 `github.com/zmap/zlint/v3`、go 1.25.0；README 顶部旧版 Go 要求不应替代 go.mod。",
+      "build": "已有验证记录：v3.7.3 构建与外部探针通过，本站未重新编译。v3.7.3 的 module 位于仓库 `v3/` 子目录，其 go.mod 已回读为 `github.com/zmap/zlint/v3`、go 1.25.0；README 顶部旧版 Go 要求不应替代 go.mod。",
       "license_check": "已回读 v3.7.3 根 LICENSE，为 Apache License 2.0；分发时仍应核对 NOTICE、专利条款及 zcrypto 等直接、间接依赖许可。",
-      "observed": "判定证据记录：对 1024 位 RSA 自签证书执行 427 项 lint，识别 17 项问题；原始输出包含 e_sub_cert_eku_missing、e_sub_cert_cert_policy_empty、e_rsa_mod_less_than_2048_bits、e_ext_san_missing 等 error。",
+      "observed": "已有验证记录：对 1024 位 RSA 自签证书执行 427 项 lint，识别 17 项问题；原始输出包含 e_sub_cert_eku_missing、e_sub_cert_cert_policy_empty、e_rsa_mod_less_than_2048_bits、e_ext_san_missing 等 error。",
       "note": "该结果只证明指定弱证书样本被相应规则检出，不代表完整 X.509 兼容、所有 CA/Browser Forum 要求、信任链、吊销、性能或最新政策已经验证。"
     },
     "updated_at": "2026-12-16"

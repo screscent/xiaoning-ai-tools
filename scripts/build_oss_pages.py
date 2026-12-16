@@ -338,6 +338,7 @@ PUBLIC_PROCESS_PHRASES = (
     "原构建失败", "路径修正", "备选", "去重标记", "去重+1", "联网复测", "联网复核",
     "无 git tag", "@latest 不可解析", "构建/许可/依赖/体积", "构建复核通过",
     "模块缓存只读", "本轮", "批次", "source_summary", "size_mb_raw",
+    "上游记录", "判定证据记录", "证据编号", "待纸面",
 )
 FIXTURE_SECTIONS = (
     "oss-detail-hero", "oss-facts", "oss-overview", "oss-capabilities", "oss-usecases", "oss-quickstart",

@@ -76,11 +76,11 @@
   <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
   <div class="oss-command"><code id="oss-install-command">go get go.uber.org/ratelimit</code><button type="button" data-copy="go get go.uber.org/ratelimit" aria-describedby="oss-copy-status">复制命令</button></div>
   <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
-  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+  <p class="oss-muted">命令按当前核验的 module 生成；实际安装版本、Go 工具链与依赖以你的 go.mod 和下方证据为准。本页不粘贴完整示例工程，未验证的 API 请查阅上游文档。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <dl class="oss-evidence-list"><div><dt>build</dt><dd>上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。v0.3.1 go.mod 已回读为 `go.uber.org/ratelimit`、go 1.20；注册表旧 GitHub 路径已通过 overrides 修正。</dd></div><div><dt>license_check</dt><dd>已回读 v0.3.1 LICENSE，为 MIT License（Copyright 2016 Uber Technologies, Inc.）；仍应核对目标版本及依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：v0.3.1 `New(20)` 后连续 `Take()` 10 次耗时 0.451s，约 9 个 50ms 等待间隔，与 20 次/秒的节奏一致。</dd></div><div><dt>note</dt><dd>该结果只证明指定环境与参数下的短时间节奏，不代表分布式限流、突发桶、取消语义、长期精度或生产防刷能力已经验证。</dd></div></dl>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>既有核验记录：构建、许可、依赖与体积核验通过；本站未重新编译。v0.3.1 go.mod 已回读为 `go.uber.org/ratelimit`、go 1.20；注册表旧 GitHub 路径已通过 overrides 修正。</dd></div><div><dt>license_check</dt><dd>已回读 v0.3.1 LICENSE，为 MIT License（Copyright 2016 Uber Technologies, Inc.）；仍应核对目标版本及依赖许可。</dd></div><div><dt>observed</dt><dd>已有验证记录：v0.3.1 `New(20)` 后连续 `Take()` 10 次耗时 0.451s，约 9 个 50ms 等待间隔，与 20 次/秒的节奏一致。</dd></div><div><dt>note</dt><dd>该结果只证明指定环境与参数下的短时间节奏，不代表分布式限流、突发桶、取消语义、长期精度或生产防刷能力已经验证。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
@@ -88,7 +88,7 @@
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
-  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。请结合本页验证证据与上游 LICENSE 复核具体版本；本页不构成法律意见，也未替代全部直接、间接依赖及商用、分发、修改场景的许可审查。</p>
   <p><a class="oss-text-link" href="https://github.com/uber-go/ratelimit" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
 </section>
 <section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">

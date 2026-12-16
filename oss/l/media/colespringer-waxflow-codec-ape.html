@@ -76,11 +76,11 @@
   <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
   <div class="oss-command"><code id="oss-install-command">go get github.com/colespringer/waxflow</code><button type="button" data-copy="go get github.com/colespringer/waxflow" aria-describedby="oss-copy-status">复制命令</button></div>
   <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
-  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+  <p class="oss-muted">命令按当前核验的 module 生成；实际安装版本、Go 工具链与依赖以你的 go.mod 和下方证据为准。本页不粘贴完整示例工程，未验证的 API 请查阅上游文档。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <dl class="oss-evidence-list"><div><dt>build</dt><dd>判定证据记录：v0.0.0-20261208090934 在 CGO_ENABLED=0 下构建并完成 M5。该伪版本对应提交 3c1c506eb57efb6bf5fb899a0f70fef835ff976a；本站以 go1.26.4 darwin/arm64、CGO_ENABLED=0 复跑解码成功，并运行上游 TestFixturesBitExact/TestFixturesCoverTheCascades 通过。根 go.mod 为 `github.com/colespringer/waxflow`、go 1.26，`codec/ape` 下无独立 go.mod。</dd></div><div><dt>license_check</dt><dd>已回读提交 3c1c506 根 LICENSE，为 MIT License（Copyright 2026 Cole Springer）；分发时仍需核对依赖、测试素材、封面图片及音乐文件本身的许可。</dd></div><div><dt>observed</dt><dd>本站 sine-s16.ape 探针：version=3990、level=2000、ch=2、rate=44100、bits=16、frames=1、blocks/frame=73728、final=22050；packets=1、frames/ch=22050，首声道前 6 样本为 [0 2617 1642 4246 3278 5858]。非 APE 垃圾输入 Match=false 且 ParseHeader 返回错误。上游位精确与压缩级覆盖测试均 ok。</dd></div><div><dt>note</dt><dd>原始判定记录中的首样本序列采用另一种遍历口径，本页不把两组前 6 个数字混为同一断言。单个正弦样本与少量 fixtures 不能证明全部 APE 文件、所有版本/声道、编码、seek、标签或恶意输入安全。</dd></div></dl>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>已有验证记录：v0.0.0-20261208090934 在 CGO_ENABLED=0 下构建并完成 M5。该伪版本对应提交 3c1c506eb57efb6bf5fb899a0f70fef835ff976a；本站以 go1.26.4 darwin/arm64、CGO_ENABLED=0 复跑解码成功，并运行上游 TestFixturesBitExact/TestFixturesCoverTheCascades 通过。根 go.mod 为 `github.com/colespringer/waxflow`、go 1.26，`codec/ape` 下无独立 go.mod。</dd></div><div><dt>license_check</dt><dd>已回读提交 3c1c506 根 LICENSE，为 MIT License（Copyright 2026 Cole Springer）；分发时仍需核对依赖、测试素材、封面图片及音乐文件本身的许可。</dd></div><div><dt>observed</dt><dd>本站 sine-s16.ape 探针：version=3990、level=2000、ch=2、rate=44100、bits=16、frames=1、blocks/frame=73728、final=22050；packets=1、frames/ch=22050，首声道前 6 样本为 [0 2617 1642 4246 3278 5858]。非 APE 垃圾输入 Match=false 且 ParseHeader 返回错误。上游位精确与压缩级覆盖测试均 ok。</dd></div><div><dt>note</dt><dd>原始判定记录中的首样本序列采用另一种遍历口径，本页不把两组前 6 个数字混为同一断言。单个正弦样本与少量 fixtures 不能证明全部 APE 文件、所有版本/声道、编码、seek、标签或恶意输入安全。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
@@ -88,7 +88,7 @@
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
-  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。请结合本页验证证据与上游 LICENSE 复核具体版本；本页不构成法律意见，也未替代全部直接、间接依赖及商用、分发、修改场景的许可审查。</p>
   <p><a class="oss-text-link" href="https://github.com/colespringer/waxflow" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
 </section>
 <section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">

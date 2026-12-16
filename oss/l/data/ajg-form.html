@@ -76,19 +76,19 @@
   <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
   <div class="oss-command"><code id="oss-install-command">go get github.com/ajg/form</code><button type="button" data-copy="go get github.com/ajg/form" aria-describedby="oss-copy-status">复制命令</button></div>
   <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
-  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+  <p class="oss-muted">命令按当前核验的 module 生成；实际安装版本、Go 工具链与依赖以你的 go.mod 和下方证据为准。本页不粘贴完整示例工程，未验证的 API 请查阅上游文档。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <dl class="oss-evidence-list"><div><dt>build</dt><dd>上游记录：构建、依赖与体积核验通过；本站未重新编译。</dd></div><div><dt>license_check</dt><dd>已回读 v1.9.0 与当前上游 LICENSE，均为 BSD-3-Clause 文本；早期表格的 MIT 记录存在不一致，需保留复核提示。</dd></div><div><dt>observed</dt><dd>判定证据记录：v1.9.0 结构体编码得到 name 的 URL 编码值、page=2、tag.0=erp、tag.1=finance；解码得到 企业订单、2、[erp finance]；page=abc 报错。</dd></div><div><dt>note</dt><dd>该结果只覆盖指定结构和编码路径；许可结论不构成法律意见，仍需核对完整 LICENSE、NOTICE 与依赖。</dd></div></dl>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>既有核验记录：构建、依赖与体积核验通过；本站未重新编译。</dd></div><div><dt>license_check</dt><dd>已回读 v1.9.0 与当前上游 LICENSE，均为 BSD-3-Clause 文本；既有许可摘要中的 MIT 与许可证原文不一致，需保留复核提示。</dd></div><div><dt>observed</dt><dd>已有验证记录：v1.9.0 结构体编码得到 name 的 URL 编码值、page=2、tag.0=erp、tag.1=finance；解码得到 企业订单、2、[erp finance]；page=abc 报错。</dd></div><div><dt>note</dt><dd>该结果只覆盖指定结构和编码路径；许可结论不构成法律意见，仍需核对完整 LICENSE、NOTICE 与依赖。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <ul><li>v1.9.0 证据只覆盖一个中文订单结构、两个切片元素和 page=abc 错误路径；复杂嵌套、文件上传和其它类型仍需测试。</li><li>切片编码存在 API 差异：证据记录指出 EncodeToValues 对切片不展开，而 EncodeToString 可得到 tag.0/tag.1；接入时必须按目标版本验证所用函数，不能混用预期。</li><li>表单编解码不提供业务校验、认证、授权、CSRF、文件安全或请求体大小限制；不可信输入仍需额外防护。</li><li>上游当前与 v1.9.0 LICENSE 均为 BSD-3-Clause；早期证据表曾出现 MIT 字样，应以实际许可文本、目标版本和依赖复核为准。</li></ul>
+  <ul><li>v1.9.0 证据只覆盖一个中文订单结构、两个切片元素和 page=abc 错误路径；复杂嵌套、文件上传和其它类型仍需测试。</li><li>切片编码存在 API 差异：证据记录指出 EncodeToValues 对切片不展开，而 EncodeToString 可得到 tag.0/tag.1；接入时必须按目标版本验证所用函数，不能混用预期。</li><li>表单编解码不提供业务校验、认证、授权、CSRF、文件安全或请求体大小限制；不可信输入仍需额外防护。</li><li>上游当前与 v1.9.0 LICENSE 均为 BSD-3-Clause；既有许可摘要曾记录 MIT，应以实际许可文本、目标版本和依赖复核为准。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
-  <p>源目录记录的许可证为 <strong>BSD-3-Clause</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p>源目录记录的许可证为 <strong>BSD-3-Clause</strong>。请结合本页验证证据与上游 LICENSE 复核具体版本；本页不构成法律意见，也未替代全部直接、间接依赖及商用、分发、修改场景的许可审查。</p>
   <p><a class="oss-text-link" href="https://github.com/ajg/form" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
 </section>
 <section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">

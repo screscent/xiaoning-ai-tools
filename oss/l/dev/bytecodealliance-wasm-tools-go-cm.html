@@ -76,11 +76,11 @@
   <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
   <div class="oss-command"><code id="oss-install-command">go get github.com/bytecodealliance/wasm-tools-go</code><button type="button" data-copy="go get github.com/bytecodealliance/wasm-tools-go" aria-describedby="oss-copy-status">复制命令</button></div>
   <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
-  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+  <p class="oss-muted">命令按当前核验的 module 生成；实际安装版本、Go 工具链与依赖以你的 go.mod 和下方证据为准。本页不粘贴完整示例工程，未验证的 API 请查阅上游文档。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <dl class="oss-evidence-list"><div><dt>build</dt><dd>判定证据记录：v0.3.2 构建与 M5 通过。该版本发布于 2024-11-06，对应 tag commit 873df0aa521fc32cd493d658c62da97c94590ffb；`cm/go.mod` 不存在，根 module 为 `github.com/bytecodealliance/wasm-tools-go`、go 1.22.0。本站以 go1.26.4 darwin/arm64、CGO_ENABLED=0 复跑探针，并运行 `go test ./cm` 通过。</dd></div><div><dt>license_check</dt><dd>已回读 v0.3.2 根 LICENSE 为 Apache License 2.0；仍需检查 NOTICE、直接和间接依赖以及生成代码的适用条款。</dd></div><div><dt>observed</dt><dd>本站输出：`企业订单` lower/lift 后相等且 len=12；true→1、false→0、U32 0→false；F32 1.5→U32 1069547520→1.5；F64 2.25→U64 4612248968380809216→2.25。`go test ./cm` 返回 ok。</dd></div><div><dt>note</dt><dd>结果只证明这些纯 ABI 转换样本和 cm 包测试在指定版本通过，不证明 WASM 组件端到端行为、内存安全、资源清理、跨语言兼容性或新版迁移已经验证。</dd></div></dl>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>已有验证记录：v0.3.2 构建与 M5 通过。该版本发布于 2024-11-06，对应 tag commit 873df0aa521fc32cd493d658c62da97c94590ffb；`cm/go.mod` 不存在，根 module 为 `github.com/bytecodealliance/wasm-tools-go`、go 1.22.0。本站以 go1.26.4 darwin/arm64、CGO_ENABLED=0 复跑探针，并运行 `go test ./cm` 通过。</dd></div><div><dt>license_check</dt><dd>已回读 v0.3.2 根 LICENSE 为 Apache License 2.0；仍需检查 NOTICE、直接和间接依赖以及生成代码的适用条款。</dd></div><div><dt>observed</dt><dd>本站输出：`企业订单` lower/lift 后相等且 len=12；true→1、false→0、U32 0→false；F32 1.5→U32 1069547520→1.5；F64 2.25→U64 4612248968380809216→2.25。`go test ./cm` 返回 ok。</dd></div><div><dt>note</dt><dd>结果只证明这些纯 ABI 转换样本和 cm 包测试在指定版本通过，不证明 WASM 组件端到端行为、内存安全、资源清理、跨语言兼容性或新版迁移已经验证。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
@@ -88,7 +88,7 @@
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
-  <p>源目录记录的许可证为 <strong>Apache-2.0</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p>源目录记录的许可证为 <strong>Apache-2.0</strong>。请结合本页验证证据与上游 LICENSE 复核具体版本；本页不构成法律意见，也未替代全部直接、间接依赖及商用、分发、修改场景的许可审查。</p>
   <p><a class="oss-text-link" href="https://github.com/bytecodealliance/wasm-tools-go" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
 </section>
 <section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">

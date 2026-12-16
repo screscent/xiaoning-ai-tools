@@ -76,11 +76,11 @@
   <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
   <div class="oss-command"><code id="oss-install-command">go get codeberg.org/go-pdf/fpdf</code><button type="button" data-copy="go get codeberg.org/go-pdf/fpdf" aria-describedby="oss-copy-status">复制命令</button></div>
   <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
-  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+  <p class="oss-muted">命令按当前核验的 module 生成；实际安装版本、Go 工具链与依赖以你的 go.mod 和下方证据为准。本页不粘贴完整示例工程，未验证的 API 请查阅上游文档。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <dl class="oss-evidence-list"><div><dt>build</dt><dd>判定证据记录：v0.12.0 构建通过并生成文本 PDF。该 tag 为 commit bfbf38220da0646ed3ea53a0871979f72d66f423（2026-05-18），go.mod 为 `codeberg.org/go-pdf/fpdf`、go 1.25.0。本站以 go1.26.4、CGO_ENABLED=0 复跑生成程序，并在正确的源码目录执行 `go test ./... -count=1`，根包及 contrib 全部通过。</dd></div><div><dt>license_check</dt><dd>注册表与历史记录写 Apache-2.0，但 v0.12.0 和 main 的 LICENSE 均为 MIT License（Copyright 2021 The Go-PDF authors；2020 David Barnes；2017 Kurt Jung and contributors），README 许可徽标也是 MIT；本页按实读覆盖为 MIT。仍需核对 x/image、gofpdi、barcode 等依赖以及字体/图片素材许可。</dd></div><div><dt>observed</dt><dd>历史证据记录文本 PDF 为 1094B、header=`%PDF-`。本站最小样本输出 1316B、err=nil、pdf.Error=nil、header=`%PDF-`；pypdf 6.18.0 读回 1 页、未加密、A4 MediaBox 约 595.28×841.89，并提取出 `OSS PDF probe` 与版本行。</dd></div><div><dt>note</dt><dd>1094B 与 1316B 来自不同文本/生成样本，不应比较为性能或版本差异。结果只证明最小文本 PDF 可生成、可解析及测试套件通过，不证明中文、复杂版式、PDF/A、电子签章、安全或所有阅读器兼容。</dd></div></dl>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>已有验证记录：v0.12.0 构建通过并生成文本 PDF。该 tag 为 commit bfbf38220da0646ed3ea53a0871979f72d66f423（2026-05-18），go.mod 为 `codeberg.org/go-pdf/fpdf`、go 1.25.0。本站以 go1.26.4、CGO_ENABLED=0 复跑生成程序，并在正确的源码目录执行 `go test ./... -count=1`，根包及 contrib 全部通过。</dd></div><div><dt>license_check</dt><dd>注册表与历史记录写 Apache-2.0，但 v0.12.0 和 main 的 LICENSE 均为 MIT License（Copyright 2021 The Go-PDF authors；2020 David Barnes；2017 Kurt Jung and contributors），README 许可徽标也是 MIT；本页按实读覆盖为 MIT。仍需核对 x/image、gofpdi、barcode 等依赖以及字体/图片素材许可。</dd></div><div><dt>observed</dt><dd>历史证据记录文本 PDF 为 1094B、header=`%PDF-`。本站最小样本输出 1316B、err=nil、pdf.Error=nil、header=`%PDF-`；pypdf 6.18.0 读回 1 页、未加密、A4 MediaBox 约 595.28×841.89，并提取出 `OSS PDF probe` 与版本行。</dd></div><div><dt>note</dt><dd>1094B 与 1316B 来自不同文本/生成样本，不应比较为性能或版本差异。结果只证明最小文本 PDF 可生成、可解析及测试套件通过，不证明中文、复杂版式、PDF/A、电子签章、安全或所有阅读器兼容。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
@@ -88,7 +88,7 @@
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
-  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。请结合本页验证证据与上游 LICENSE 复核具体版本；本页不构成法律意见，也未替代全部直接、间接依赖及商用、分发、修改场景的许可审查。</p>
   <p><a class="oss-text-link" href="https://codeberg.org/go-pdf/fpdf" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
 </section>
 <section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">

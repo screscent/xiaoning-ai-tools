@@ -76,11 +76,11 @@
   <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
   <div class="oss-command"><code id="oss-install-command">go get github.com/jinzhu/now</code><button type="button" data-copy="go get github.com/jinzhu/now" aria-describedby="oss-copy-status">复制命令</button></div>
   <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
-  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+  <p class="oss-muted">命令按当前核验的 module 生成；实际安装版本、Go 工具链与依赖以你的 go.mod 和下方证据为准。本页不粘贴完整示例工程，未验证的 API 请查阅上游文档。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <dl class="oss-evidence-list"><div><dt>build</dt><dd>判定证据记录：v1.1.5 在 CGO_ENABLED=0 环境构建运行；本站未重新编译。v1.1.5 go.mod 已回读为 `github.com/jinzhu/now`、go 1.12。</dd></div><div><dt>license_check</dt><dd>已回读 v1.1.5 License，为 MIT License（Copyright 2013-NOW Jinzhu）；仍应核对目标版本及依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：`With(2026-12-09 15:04)` 得到 beginMonth=2026-12-01、endMonth=2026-12-31；beginQuarter=2026-10-01、endQuarter=2026-12-31；beginWeek=2026-12-06、endWeek=2026-12-12；beginDay=2026-12-09 00:00。</dd></div><div><dt>note</dt><dd>该结果只证明指定日期和默认周边界，不代表所有时区、DST、结束时刻精度、自定义周起始或业务账期规则已经验证。</dd></div></dl>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>已有验证记录：v1.1.5 在 CGO_ENABLED=0 环境构建运行；本站未重新编译。v1.1.5 go.mod 已回读为 `github.com/jinzhu/now`、go 1.12。</dd></div><div><dt>license_check</dt><dd>已回读 v1.1.5 License，为 MIT License（Copyright 2013-NOW Jinzhu）；仍应核对目标版本及依赖许可。</dd></div><div><dt>observed</dt><dd>已有验证记录：`With(2026-12-09 15:04)` 得到 beginMonth=2026-12-01、endMonth=2026-12-31；beginQuarter=2026-10-01、endQuarter=2026-12-31；beginWeek=2026-12-06、endWeek=2026-12-12；beginDay=2026-12-09 00:00。</dd></div><div><dt>note</dt><dd>该结果只证明指定日期和默认周边界，不代表所有时区、DST、结束时刻精度、自定义周起始或业务账期规则已经验证。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
@@ -88,7 +88,7 @@
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
-  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。请结合本页验证证据与上游 LICENSE 复核具体版本；本页不构成法律意见，也未替代全部直接、间接依赖及商用、分发、修改场景的许可审查。</p>
   <p><a class="oss-text-link" href="https://github.com/jinzhu/now" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
 </section>
 <section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
