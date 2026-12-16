@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>go-playground/form 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="在 Go 的 url.Values 与结构体之间解码、编码表单和查询参数，适合处理传统表单、筛选条件及简单 API 入参绑定 查看 Go 模块 github.com/go-playground/form/v4…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/go-playground-form.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="go-playground/form 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="在 Go 的 url.Values 与结构体之间解码、编码表单和查询参数，适合处理传统表单、筛选条件及简单 API 入参绑定 查看 Go 模块 github.com/go-playground/form/v4…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/go-playground-form.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="go-playground/form 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="在 Go 的 url.Values 与结构体之间解码、编码表单和查询参数，适合处理传统表单、筛选条件及简单 API 入参绑定 查看 Go 模块 github.com/go-playground/form/v4…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"go-playground/form","description":"在 Go 的 url.Values 与结构体之间解码、编码表单和查询参数，适合处理传统表单、筛选条件及简单 API 入参绑定","codeRepository":"https://github.com/go-playground/form","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/go-playground-form.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"数据与格式","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/data/"},{"@type":"ListItem","position":4,"name":"go-playground/form","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/go-playground-form.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/go-playground/form/v4" data-key="go-playground-form">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/data/index.html">数据与格式</a></li><li><a href="../../c/data/dataquality/index.html">校验与表格</a></li><li aria-current="page">go-playground/form</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/data/index.html">数据与格式</a> / <a href="../../c/data/dataquality/index.html">校验与表格</a></p>
+  <h1>go-playground/form</h1>
+  <p class="oss-lead">在 Go 的 url.Values 与结构体之间解码、编码表单和查询参数，适合处理传统表单、筛选条件及简单 API 入参绑定</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/go-playground/form" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/go-playground/form/v4</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2.3 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>数据与格式 / 校验与表格</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>在 Go 的 url.Values 与结构体之间解码、编码表单和查询参数，适合处理传统表单、筛选条件及简单 API 入参绑定</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>把 URL 查询参数或表单值解码到结构体字段，并将结构体编码回 url.Values，减少手工逐字段解析。</li><li>支持字段映射以及切片等常见数据形态；具体嵌套、指针、自定义类型和标签规则需按目标版本文档核对。</li><li>可在参数进入业务层前完成类型转换，例如把 qty 转为整数；类型不匹配时返回错误，由调用方决定响应方式。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>绑定后台管理页面的查询表单、筛选条件和分页参数。</li><li>处理 application/x-www-form-urlencoded 请求或构造 URL 查询字符串。</li><li>与独立的数据校验库组合：先完成类型转换，再校验必填、范围、枚举和业务规则。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/go-playground/form/v4</code><button type="button" data-copy="go get github.com/go-playground/form/v4" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。</dd></div><div><dt>license_check</dt><dd>上游记录为 MIT；仍应核对目标版本及直接、间接依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：v4.5.1 从 url.Values 解码得到 ID=SO-2026-001、Qty=3、Tags=[billing ap]；编码回 map[id:[SO-2026-001] qty:[3] tags:[billing ap]] 且与原 values DeepEqual；qty=abc 报告类型错误。</dd></div><div><dt>note</dt><dd>该结果只证明指定结构的往返和非法整数路径，不代表所有 HTTP 输入、复杂类型或安全场景已经测试。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>v4.5.1 证据只覆盖一个包含 ID、Qty、Tags 的 Order 结构及 qty=abc 的错误路径；未覆盖复杂嵌套、文件上传、全部标签和极端输入。</li><li>参数绑定不等于业务校验、认证、授权、CSRF 防护或限流；这些仍需由 HTTP 框架、中间件和业务代码实现。</li><li>未知字段、重复参数、缺失值、空字符串、超大切片和深层结构需要明确策略；不要把客户端传入字段直接当作可信任的批量赋值白名单。</li><li>v4 安装路径必须保留 /v4；当前上游 master go.mod 的 Go 版本要求需与实际使用的 v4.5.1 或目标 tag 分开核对。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/go-playground/form" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/data/dataquality/index.html">查看同场景全部 45 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/ABAgile/tokyo3-tabdiff" target="_blank" rel="noopener" data-oss-related-key="abagile-tokyo3-tabdiff" data-oss-detail-href="abagile-tokyo3-tabdiff.html">ABAgile/tokyo3-tabdiff</a></strong><span>ABAgile/tokyo3-tabdiff 是 数据与格式 / 校验与表格 场景下的 Go 开源库，模块路径为 github.com/abagile/tokyo3-tabdiff。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/airtrafik/jscal" target="_blank" rel="noopener" data-oss-related-key="airtrafik-jscal" data-oss-detail-href="airtrafik-jscal.html">airtrafik/jscal</a></strong><span>airtrafik/jscal 是 数据与格式 / 校验与表格 场景下的 Go 开源库，模块路径为 github.com/airtrafik/jscal。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/ajg/form" target="_blank" rel="noopener" data-oss-related-key="ajg-form" data-oss-detail-href="ajg-form.html">ajg/form</a></strong><span>ajg/form 是 数据与格式 / 校验与表格 场景下的 Go 开源库，模块路径为 github.com/ajg/form。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/apache/arrow-go" target="_blank" rel="noopener" data-oss-related-key="apache-arrow-go" data-oss-detail-href="apache-arrow-go.html">apache/arrow-go</a></strong><span>apache/arrow-go 是 数据与格式 / 校验与表格 场景下的 Go 开源库，模块路径为 github.com/apache/arrow-go/v18。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/apache/arrow" target="_blank" rel="noopener" data-oss-related-key="arrow" data-oss-detail-href="arrow.html">arrow</a></strong><span>arrow 是 数据与格式 / 校验与表格 场景下的 Go 开源库，模块路径为 github.com/apache/arrow/go/arrow。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/artefactual-sdps/temporal-activities" target="_blank" rel="noopener" data-oss-related-key="artefactual-sdps-temporal-activities-bagvalidate" data-oss-detail-href="artefactual-sdps-temporal-activities-bagvalidate.html">artefactual-sdps/temporal-activities/bagvalidate</a></strong><span>artefactual-sdps/temporal-activities/bagvalidate 是 数据与格式 / 校验与表格 场景下的 Go 开源库，模块路径为…</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/go-playground/form" target="_blank" rel="noopener">go-playground/form</a><br>模块：<code>github.com/go-playground/form/v4</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=3d46e502b9c7" defer></script>
+<script src="../../../assets/oss-search.js?v=3d46e502b9c7" defer></script>
+</body>
+</html>

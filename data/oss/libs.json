@@ -10025,7 +10025,7 @@
   {
     "id": "go-playground-form",
     "repo": "go-playground/form",
-    "module": "github.com/go-playground/form",
+    "module": "github.com/go-playground/form/v4",
     "url": "https://github.com/go-playground/form",
     "name": "go-playground/form",
     "l1": "data",
@@ -10039,15 +10039,33 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "在 Go 的 url.Values 与结构体之间解码、编码表单和查询参数，适合处理传统表单、筛选条件及简单 API 入参绑定。",
     "source_seq": 352,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "把 URL 查询参数或表单值解码到结构体字段，并将结构体编码回 url.Values，减少手工逐字段解析。",
+      "支持字段映射以及切片等常见数据形态；具体嵌套、指针、自定义类型和标签规则需按目标版本文档核对。",
+      "可在参数进入业务层前完成类型转换，例如把 qty 转为整数；类型不匹配时返回错误，由调用方决定响应方式。"
+    ],
+    "use_cases": [
+      "绑定后台管理页面的查询表单、筛选条件和分页参数。",
+      "处理 application/x-www-form-urlencoded 请求或构造 URL 查询字符串。",
+      "与独立的数据校验库组合：先完成类型转换，再校验必填、范围、枚举和业务规则。"
+    ],
+    "boundaries": [
+      "v4.5.1 证据只覆盖一个包含 ID、Qty、Tags 的 Order 结构及 qty=abc 的错误路径；未覆盖复杂嵌套、文件上传、全部标签和极端输入。",
+      "参数绑定不等于业务校验、认证、授权、CSRF 防护或限流；这些仍需由 HTTP 框架、中间件和业务代码实现。",
+      "未知字段、重复参数、缺失值、空字符串、超大切片和深层结构需要明确策略；不要把客户端传入字段直接当作可信任的批量赋值白名单。",
+      "v4 安装路径必须保留 /v4；当前上游 master go.mod 的 Go 版本要求需与实际使用的 v4.5.1 或目标 tag 分开核对。"
+    ],
+    "evidence": {
+      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "上游记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
+      "observed": "判定证据记录：v4.5.1 从 url.Values 解码得到 ID=SO-2026-001、Qty=3、Tags=[billing ap]；编码回 map[id:[SO-2026-001] qty:[3] tags:[billing ap]] 且与原 values DeepEqual；qty=abc 报告类型错误。",
+      "note": "该结果只证明指定结构的往返和非法整数路径，不代表所有 HTTP 输入、复杂类型或安全场景已经测试。"
+    },
     "updated_at": "2026-12-16"
   },
   {
