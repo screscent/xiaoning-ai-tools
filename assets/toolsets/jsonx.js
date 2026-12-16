@@ -795,32 +795,85 @@ function jxMerge(s,options){
   if(raw.length>OUTPUT_BUDGET)return fail("合并结果过大：最多支持 2000000 个字符，请减少输入或缩小合并范围");
   return raw;
 }
-function jxSort(s){
-  const raw=String(s);
-  const i=raw.indexOf('\n');
-  let key='',dir='asc',body=raw;
-  if(i>0){
-    const head=raw.slice(0,i).trim();
-    if(head&&!/^[\[{]/.test(head)&&/^(?:[^\n]*[,\s])?(asc|desc)?$/i.test(head)){
-      const parts=head.split(/[,\s]+/).filter(Boolean);
-      if(parts.length&&/^(asc|desc)$/i.test(parts[parts.length-1]))dir=parts.pop().toLowerCase();
-      key=parts.join('.');
-      body=raw.slice(i+1);
+function jxSort(s,options){
+  const INPUT_LIMIT=2000000,NODE_LIMIT=40000,DEPTH_LIMIT=256,ARRAY_LIMIT=20000,OUTPUT_LIMIT=2000000,MISSING=Symbol('missing');
+  const fail=(message,field='value')=>{const e=new String(message);e.__xnError=1;e.__xnField=field;return e};
+  if(typeof s!=='string')s=String(s==null?'':s);
+  let key='',direction='asc';
+  if(options===undefined){
+    const at=s.indexOf('\n');
+    if(at>0){const first=s.slice(0,at).replace(/\r$/,'').trim();if(first&&!/^[\[{]/.test(first)){
+      const m=/^(.*?)(?:\s*,\s*|\s+)(asc|desc)?$/i.exec(first);
+      if(m&&m[2]){key=m[1].trim();direction=m[2].toLowerCase();s=s.slice(at+1)}
+      else if(/^(asc|desc)$/i.test(first)){direction=first.toLowerCase();s=s.slice(at+1)}
+    }}
+  }else{key=options&&options.key!=null?String(options.key):'';direction=options&&options.direction?String(options.direction).toLowerCase():'asc'}
+  if(!['asc','desc'].includes(direction))return fail('排序方向无效：请选择 asc 或 desc','direction');
+  const parts=[];
+  if(key.trim()){
+    let i=0;key=key.trim();
+    while(i<key.length){
+      const bracket=key[i]==='[';
+      if(bracket){
+        const isString=key[i+1]==='"',start=i+1;let end=i+1;
+        while(end<key.length&&key[end]!==']'){if(key[end]==='\\'&&end+1<key.length)end+=2;else end++}
+        if(end>=key.length)return fail('排序键路径无效：] 未闭合；含点号的字面键请用 ["a.b"]','key');
+        const token=key.slice(i+1,end).trim();
+        if(isString){try{const v=JSON.parse(token);if(typeof v!=='string')throw new Error();parts.push({kind:'key',name:v})}catch(e){return fail('排序键路径无效：bracket 字符串需要合法 JSON 双引号形式','key')}}
+        else if(/^(?:0|[1-9][0-9]*)$/.test(token)){if(token.length>10||Number(token)>4294967294)return fail('排序键路径无效：数组下标须为 0 到 4294967294','key');parts.push({kind:'index',name:Number(token)})}
+        else return fail('排序键路径无效：数组下标须为非负整数，对象键须用 ["键名"]','key');
+        i=end+1;
+        if(i<key.length&&key[i]==='.'){i++;if(i>=key.length||'.['.includes(key[i]))return fail('排序键路径无效：点号后需要对象键','key')}
+        else if(i<key.length&&isString)return fail('排序键路径无效：对象 bracket 后请使用 . 连接下一段','key');
+        else if(i<key.length&&!isString&&key[i]!=='[')return fail('排序键路径无效：下标 bracket 后只能直接连接 [下标] 或 .对象键','key');
+      }else{
+        const start=i;while(i<key.length&&key[i]!=='.'&&key[i]!=='[')i++;
+        const name=key.slice(start,i);if(!name)return fail('排序键路径无效：点号段不能为空','key');parts.push({kind:'key',name});
+        if(i<key.length&&key[i]==='.'){i++;if(i>=key.length||'.['.includes(key[i]))return fail('排序键路径无效：点号后需要对象键','key')}
+      }
     }
+    if(parts.length>256)return fail('排序键路径过深：最多支持 256 段','key');
   }
-  let o;try{o=JSON.parse(body)}catch(e){return 'JSON 解析失败：'+e.message}
-  if(!Array.isArray(o))return '需要一个 JSON 数组（首行可写 键名,asc|desc）';
-  const get=(v,k)=>k?k.split('.').reduce((a,b)=>a==null?a:a[b],v):v;
-  const cmp=(x,y)=>{
-    const a=get(x,key),b=get(y,key);
-    if(a==null&&b==null)return 0;
-    if(a==null)return 1;
-    if(b==null)return -1;
-    if(typeof a==='number'&&typeof b==='number')return a-b;
-    return String(a).localeCompare(String(b),'zh');
-  };
-  const out=o.slice().sort((x,y)=>(dir==='desc'?-1:1)*cmp(x,y));
-  return '排序 '+out.length+' 条｜'+(key?'键 '+key:'整个元素')+'｜'+dir+'\n\n'+JSON.stringify(out,null,2);
+  if(!s||/^[\t\r\n ]*$/.test(s))return fail('JSON 输入为空：请粘贴 JSON 数组');
+  if(s.length>INPUT_LIMIT)return fail('JSON 输入过大：最多支持 2000000 个 UTF-16 码元');
+  const n=s.length,nodes=[],numberRe=/-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;let i=0,arrayElements=0;
+  const syntax=detail=>{const e=new Error('解析失败：'+detail);e.__sortCode='syntax';throw e};
+  const resource=message=>{const e=new Error(message);e.__sortCode='resource';throw e};
+  const ws=()=>{while(i<n&&(s[i]===' '||s[i]==='\t'||s[i]==='\r'||s[i]==='\n'))i++};
+  const norm=v=>{let out='';for(let j=0;j<v.length;j++){const u=v.charCodeAt(j);if(u>=0xD800&&u<=0xDBFF&&j+1<v.length){const l=v.charCodeAt(j+1);if(l>=0xDC00&&l<=0xDFFF){out+=v[j]+v[j+1];j++;continue}}out+=v[j]}return out};
+  function parseString(){const start=i;i++;let out='';const simple={'"':'"','\\':'\\','/':'/','b':'\b','f':'\f','n':'\n','r':'\r','t':'\t'};while(i<n){const ch=s[i],code=s.charCodeAt(i);if(ch==='"'){i++;return norm(out)}if(code<0x20)syntax('字符串中存在未转义控制字符');if(ch!=='\\'){out+=ch;i++;continue}i++;if(i>=n)syntax('字符串转义未完成');const esc=s[i];i++;if(Object.prototype.hasOwnProperty.call(simple,esc)){out+=simple[esc];continue}if(esc!=='u')syntax('非法字符串转义');if(i+4>n||!/^[0-9a-fA-F]{4}$/.test(s.slice(i,i+4)))syntax('\\u 后需要四位十六进制数字');out+=String.fromCharCode(parseInt(s.slice(i,i+4),16));i+=4}syntax('字符串未闭合')}
+  function lexicalDepth(){let depth=0,inStr=false,esc=false;for(let j=0;j<n;j++){const c=s[j];if(inStr){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inStr=false;continue}if(c==='"')inStr=true;else if(c==='{'||c==='['){if(++depth>DEPTH_LIMIT)resource('JSON 嵌套过深：最多支持 256 层，根节点计 1 层')}else if(c==='}'||c===']')depth--}}
+  function parseValue(depth,keyName){
+    if(nodes.length>=NODE_LIMIT)resource('JSON 节点过多：最多支持 40000 个');if(depth>DEPTH_LIMIT)resource('JSON 嵌套过深：最多支持 256 层，根节点计 1 层');
+    const node={kind:null,key:keyName,children:[],value:null,numberRaw:null};nodes.push(node);ws();if(i>=n)syntax('此处需要 JSON 值');const ch=s[i];
+    if(ch==='{'){node.kind='object';i++;ws();if(s[i]==='}'){i++;return node}const seen=new Map();while(true){ws();if(i>=n)syntax('对象未闭合');if(s[i]!=='"')syntax('对象成员名必须是双引号字符串');const k=parseString();if(seen.has(k))resource('JSON 成员重复：同一对象不能出现重复成员：'+k.slice(0,100));seen.set(k,1);ws();if(s[i]!==':')syntax('成员名后需要冒号');i++;node.children.push(parseValue(depth+1,k));ws();if(s[i]==='}'){i++;return node}if(s[i]!==',')syntax('对象成员之间需要逗号');i++;ws();if(s[i]==='}')syntax('对象不允许尾逗号')}}
+    if(ch==='['){node.kind='array';i++;ws();if(s[i]===']'){i++;return node}while(true){node.children.push(parseValue(depth+1,null));arrayElements++;if(arrayElements>ARRAY_LIMIT)resource('数组元素过多：合计最多支持 20000 个');ws();if(s[i]===']'){i++;return node}if(s[i]!==',')syntax('数组元素之间需要逗号');i++;ws();if(s[i]===']')syntax('数组不允许尾逗号')}}
+    if(ch==='"'){node.kind='string';node.value=parseString();return node}
+    if(s.startsWith('true',i)){i+=4;node.kind='boolean';node.value=true;return node}if(s.startsWith('false',i)){i+=5;node.kind='boolean';node.value=false;return node}if(s.startsWith('null',i)){i+=4;node.kind='null';node.value=null;return node}
+    numberRe.lastIndex=i;const m=numberRe.exec(s);if(m){const raw=m[0];i=numberRe.lastIndex;if(i<n&&(/[A-Za-z_]/.test(s[i])||s[i]==='.'))syntax('数字文法无效');node.kind='number';node.numberRaw=raw;return node}syntax('无法识别的 JSON 值');
+  }
+  function getPath(v){for(const p of parts){if(p.kind==='key'){if(!v||v.kind!=='object')return MISSING;let found=MISSING;for(const c of v.children)if(c.key===p.name){found=c;break}if(found===MISSING)return MISSING;v=found}else{if(!v||v.kind!=='array'||p.name>=v.children.length)return MISSING;v=v.children[p.name]}}return v}
+  function numberParts(raw){let sign=raw[0]==='-'?-1:1,mantissa=sign<0?raw.slice(1):raw,es=1,ed='0';const m=/[eE]([+-]?\d+)$/.exec(mantissa);if(m){es=m[1][0]==='-'?-1:1;ed=m[1].replace(/^[+-]/,'').replace(/^0+/,'')||'0';mantissa=mantissa.slice(0,m.index)}const dot=mantissa.indexOf('.'),whole=dot<0?mantissa:mantissa.slice(0,dot),frac=dot<0?'':mantissa.slice(dot+1),combined=whole+frac,digits=combined.replace(/^0+/,''),leading=combined.length-digits.length;if(!digits)return[0,1,'0','0',0];return[sign,es,ed,digits,whole.length-1-leading]}
+  function addDec(digits,delta){let out=digits.split(''),carry=delta,j=out.length-1;while(carry){const v=(j>=0?out[j].charCodeAt(0)-48:0)+carry;if(j>=0)out[j]=String(v%10);else{out.unshift(String(v%10));j=0}carry=Math.floor(v/10);j--}return out.join('').replace(/^0+/,'')||'0'}
+  function subDec(digits,delta){const out=digits.split('');let borrow=delta,j=out.length-1;while(borrow){let v=out[j].charCodeAt(0)-48-(borrow%10);borrow=Math.floor(borrow/10);if(v<0){v+=10;borrow++}out[j]=String(v);j--}return out.join('').replace(/^0+/,'')||'0'}
+  function adjustExp(es,ed,delta){if(!delta)return[es,ed];const ds=String(Math.abs(delta));if(delta>0){if(es>0)return[1,addDec(ed,delta)];if(ed.length>ds.length||(ed.length===ds.length&&ed>=ds))return[ed===ds?1:-1,subDec(ed,delta)];return[1,String(delta-Number(ed))]}const d=-delta;if(es<0)return[-1,addDec(ed,d)];if(ed.length>ds.length||(ed.length===ds.length&&ed>=ds))return[1,subDec(ed,d)];return[-1,String(d-Number(ed))]}
+  function cmpExp(a,b){if(a[0]!==b[0])return a[0]<b[0]?-1:1;if(a[1]===b[1])return 0;let r;if(a[1].length!==b[1].length)r=a[1].length<b[1].length?-1:1;else r=a[1]<b[1]?-1:a[1]>b[1]?1:0;return r*a[0]}
+  function cmpNumber(a,b){const pa=numberParts(a.numberRaw),pb=numberParts(b.numberRaw);if(!pa[0]&&!pb[0])return 0;if(pa[0]!==pb[0])return pa[0]<pb[0]?-1:1;const ea=adjustExp(pa[1],pa[2],pa[4]),eb=adjustExp(pb[1],pb[2],pb[4]);const mag=cmpExp(ea,eb);if(mag)return mag*pa[0];const da=pa[3],db=pb[3],len=Math.max(da.length,db.length);let result=0;for(let j=0;j<len;j++){const ca=j<da.length?da.charCodeAt(j)-48:0,cb=j<db.length?db.charCodeAt(j)-48:0;if(ca!==cb){result=ca<cb?-1:1;break}}return result*pa[0]}
+  function preview(v){if(v.length<=80)return v;let out='',used=0;for(const ch of v){const units=ch.length;if(used+units>79)break;out+=ch;used+=units}return out+'…'}
+  function orderedEntries(children){const indexed=[],other=[];for(const c of children){const k=c.key;if(k.length<=10&&/^(?:0|[1-9][0-9]*)$/.test(k)){const n=Number(k);if(n<=4294967294){indexed.push([n,c]);continue}}other.push(c)}indexed.sort((a,b)=>a[0]-b[0]);return indexed.map(x=>x[1]).concat(other)}
+  function serialize(v,level=0){const pad='  '.repeat(level),inner='  '.repeat(level+1);if(v.kind==='null')return'null';if(v.kind==='boolean')return v.value?'true':'false';if(v.kind==='string')return JSON.stringify(v.value);if(v.kind==='number')return v.numberRaw;if(v.kind==='array'){if(!v.children.length)return'[]';return'[\n'+v.children.map(c=>inner+serialize(c,level+1)).join(',\n')+'\n'+pad+']'}if(!v.children.length)return'{}';return'{\n'+orderedEntries(v.children).map(c=>inner+JSON.stringify(c.key)+': '+serialize(c,level+1)).join(',\n')+'\n'+pad+'}'}
+  try{
+    if(s.charCodeAt(0)===0xFEFF)i++;lexicalDepth();ws();const root=parseValue(1,null);ws();if(i!==n)syntax('根值之后存在多余内容');if(root.kind!=='array')return fail('需要一个 JSON 数组（首行可写 键名,asc|desc）');
+    const entries=[];let missing=0,nulls=0;const typeCounts={number:0,string:0,boolean:0};
+    root.children.forEach((original,index)=>{const v=getPath(original);let family;if(v===MISSING){family='missing';missing++}else if(v.kind==='null'){family='null';nulls++}else if(v.kind==='number'){family='number';typeCounts.number++}else if(v.kind==='string'){family='string';typeCounts.string++}else if(v.kind==='boolean'){family='boolean';typeCounts.boolean++}else throw Object.assign(new Error('排序键值类型无效：第 '+(index+1)+' 项是对象或数组，请改用标量键'),{__sortCode:'sortValue'});entries.push({original,index,family,value:v})});
+    const rank={number:0,string:1,boolean:2,missing:3,null:4};
+    entries.sort((a,b)=>{if(a.family!==b.family){const d=rank[a.family]-rank[b.family];return d}if(a.family==='missing'||a.family==='null')return a.index-b.index;let result=0;if(a.family==='number')result=cmpNumber(a.value,b.value);else if(a.family==='string'){const av=a.value.value,bv=b.value.value;result=av<bv?-1:av>bv?1:0;}else result=a.value.value===b.value.value?0:a.value.value?1:-1;if(!result)return a.index-b.index;return direction==='desc'&&result? -result:result});
+    const rows=entries.map((e,newIndex)=>{let text='';if(e.family==='null')text='null';else if(e.family==='string')text=preview(e.value.value);else if(e.family==='boolean')text=e.value.value?'true':'false';else if(e.family==='number')text=preview(e.value.numberRaw);return{rowId:'R'+String(newIndex+1).padStart(5,'0'),from:e.index+1,to:newIndex+1,keyType:e.family,keyPreview:text,moved:e.index!==newIndex}});
+    const moved=rows.filter(r=>r.moved).length,keyText=key.trim(),summary='排序 '+entries.length+' 条｜'+(keyText?'键 '+keyText:'整个元素')+'｜'+direction,raw=summary+'\n\n'+serialize(root.kind==='array'?{kind:'array',children:entries.map(e=>e.original)}:root);if(raw.length>OUTPUT_LIMIT)resource('排序结果过大：最多支持 2000000 个输出字符');
+    let objects=0,unsafeNumbers=0,overflowNumbers=0;for(const v of nodes){if(v.kind==='object')objects++;if(v.kind==='number'){const num=Number(v.numberRaw),finite=Number.isFinite(num);if(!finite||(Number.isInteger(num)&&Math.abs(num)>Number.MAX_SAFE_INTEGER)){unsafeNumbers++;if(!finite)overflowNumbers++}}}
+    const stats={nodes:nodes.length,objects,arrayElements,unsafeNumbers,overflowNumbers,total:entries.length,moved,unchanged:entries.length-moved,missing,nulls,typeCounts,key:keyText,direction,outputChars:raw.length,duplicateMembers:0,truncated:false,limits:{input:INPUT_LIMIT,nodes:NODE_LIMIT,depth:DEPTH_LIMIT,arrayElements:ARRAY_LIMIT,output:OUTPUT_LIMIT}};
+    const out=new String(raw);out.__xnSort={stats,rows};return out;
+  }catch(e){if(e&&e.__sortCode&&e.message)return fail(e.message);return fail('排序失败：当前 JSON 或排序键超出浏览器处理能力，请减少嵌套、节点或数组长度后重试')}
 }
 function jxClean(s){
   let o;try{o=JSON.parse(String(s))}catch(e){return 'JSON 解析失败：'+e.message}

@@ -5142,6 +5142,53 @@
       search.addEventListener("input", function () { query = search.value; limit = PAGE; render(); }); more.addEventListener("click", function () { limit += PAGE; render(); });
       list.addEventListener("click", function (event) { var b = event.target && event.target.closest ? event.target.closest("[data-schema-copy]") : null; if (!b || !list.contains(b)) return; var row = rows[Number(b.dataset.schemaCopy)]; if (row) copyText(row.path, "已复制路径"); }); render();
     }
+    function renderJsonSortShell(raw, meta) {
+      if (!meta || !Array.isArray(meta.rows) || !meta.stats) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var st = meta.stats, tc = st.typeCounts || {};
+      return '<div class="ws-xnsort" data-total="' + Number(st.total || 0) + '" data-moved="' + Number(st.moved || 0) + '" data-shown="0" data-matches="0" data-move-only="0">' +
+        '<div class="ws-xnsort-head"><div><h3>排序位置对照</h3><p>原位置 → 新位置；缺失与 null 始终在最后，并列保持原顺序</p></div><span class="ws-xnsort-mode">稳定排序 · 精确数字</span></div>' +
+        '<dl class="ws-xnsort-stats"><div><dt>总数 / 移动</dt><b>' + Number(st.total || 0) + ' / ' + Number(st.moved || 0) + '</b></div><div><dt>缺失 / null</dt><b>' + Number(st.missing || 0) + ' / ' + Number(st.nulls || 0) + '</b></div><div><dt>number / string</dt><b>' + Number(tc.number || 0) + ' / ' + Number(tc.string || 0) + '</b></div><div><dt>boolean</dt><b>' + Number(tc.boolean || 0) + '</b></div></dl>' +
+        '<div class="ws-xnsort-tools"><label class="ws-xnsort-search"><span>筛选位置、类型或排序值</span><input type="search" data-sort-search placeholder="例如 01→03、number、null" autocomplete="off"></label><button type="button" class="ghost ws-xnsort-filter" data-sort-move-only aria-pressed="false">仅看移动</button></div>' +
+        '<p class="ws-xnsort-summary" data-sort-summary aria-live="polite"></p>' +
+        '<div class="ws-xnsort-rows" role="list" aria-label="原位置到新位置、排序值与移动状态"></div>' +
+        '<p class="ws-xnsort-empty" data-sort-empty hidden><strong>没有匹配的行</strong><span>清空筛选或关闭“仅看移动”；完整 JSON 与复制内容不受影响。</span></p>' +
+        '<button type="button" class="ghost ws-xnsort-more" data-sort-more hidden>再显示 300 行</button>' +
+        '<details class="ws-xnsort-raw"><summary>查看完整排序 JSON（与复制结果一致）</summary><pre class="result-code"><code data-sort-raw="1"></code></pre></details>' +
+        '<p class="ws-xnsort-note">number → string → boolean；missing 然后 null，均不受升降序影响。数字按原文做精确十进制比较，不经过浮点或 BigInt。</p></div>';
+    }
+    function mountJsonSort(raw, meta) {
+      var box = card.querySelector(".ws-xnsort"); if (!box) return;
+      var rows = meta.rows, PAGE = 300, query = "", moveOnly = false, limit = PAGE;
+      var list = box.querySelector(".ws-xnsort-rows"), search = box.querySelector("[data-sort-search]"), filter = box.querySelector("[data-sort-move-only]"), summary = box.querySelector("[data-sort-summary]"), empty = box.querySelector("[data-sort-empty]"), more = box.querySelector("[data-sort-more]");
+      function copyText(text, ok) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { if (msg) msg.textContent = ok; }).catch(function () { if (msg) msg.textContent = "复制失败"; }); else if (msg) msg.textContent = "复制不可用"; }
+      function makeRow(row) {
+        var el = document.createElement("div"); el.className = "ws-xnsort-row" + (row.moved ? " is-moved" : " is-stable"); el.setAttribute("role", "listitem"); el.dataset.rowId = row.rowId;
+        var pos = document.createElement("code"); pos.className = "ws-xnsort-pos"; pos.textContent = String(row.to).padStart(2, "0") + " ← " + String(row.from).padStart(2, "0");
+        var type = document.createElement("span"); type.className = "ws-xnsort-type is-" + row.keyType; type.textContent = row.keyType;
+        var value = document.createElement("code"); value.className = "ws-xnsort-value"; value.textContent = row.keyType === "missing" ? "（路径缺失）" : row.keyPreview;
+        var state = document.createElement("span"); state.className = "ws-xnsort-state"; state.textContent = row.moved ? "已移动" : "原位置";
+        var copy = document.createElement("button"); copy.type = "button"; copy.className = "ws-xnsort-copy"; copy.dataset.sortCopy = row.rowId; copy.setAttribute("aria-label", "复制第 " + row.from + " 项到第 " + row.to + " 项的位置结果"); copy.textContent = "复制位置";
+        el.appendChild(pos); el.appendChild(type); el.appendChild(value); el.appendChild(state); el.appendChild(copy); return el;
+      }
+      function render() {
+        var q = query.trim().toLowerCase();
+        var matched = rows.filter(function (r) {
+          if (moveOnly && !r.moved) return false;
+          if (!q) return true;
+          return [r.rowId, r.from, r.to, r.keyType, r.keyPreview, r.moved ? "已移动" : "原位置"].join(" ").toLowerCase().indexOf(q) >= 0;
+        });
+        var shown = matched.slice(0, limit); list.textContent = ""; var frag = document.createDocumentFragment(); shown.forEach(function (r) { frag.appendChild(makeRow(r)); }); list.appendChild(frag);
+        box.dataset.shown = String(shown.length); box.dataset.matches = String(matched.length); box.dataset.moveOnly = moveOnly ? "1" : "0";
+        empty.hidden = matched.length !== 0; more.hidden = matched.length <= shown.length; more.textContent = "再显示 300 行（剩余 " + (matched.length - shown.length) + "）";
+        filter.setAttribute("aria-pressed", moveOnly ? "true" : "false"); filter.classList.toggle("active", moveOnly);
+        summary.textContent = (moveOnly ? "仅移动：" : "") + "匹配 " + matched.length + " 项；当前显示 " + shown.length + " 项。";
+      }
+      search.addEventListener("input", function () { query = search.value; limit = PAGE; render(); });
+      filter.addEventListener("click", function () { moveOnly = !moveOnly; limit = PAGE; render(); });
+      more.addEventListener("click", function () { limit += PAGE; render(); });
+      list.addEventListener("click", function (event) { var b = event.target && event.target.closest ? event.target.closest("[data-sort-copy]") : null; if (!b || !list.contains(b)) return; var row = rows.find(function (r) { return r.rowId === b.dataset.sortCopy; }); if (row) copyText("原位置 " + row.from + " → 新位置 " + row.to + "｜" + row.keyType + "｜" + (row.keyPreview || "路径缺失"), "已复制位置"); });
+      render();
+    }
     function renderCsvTable(raw, meta) {
       if (!meta || !Array.isArray(meta.header) || !Array.isArray(meta.rows)) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var stats = '<dl class="ws-csvtable-stats">' +
@@ -6923,6 +6970,7 @@
           : cfg.key === "flat" && meta && meta.jsonFlat ? renderJsonFlatShell(raw, meta.jsonFlat)
           : cfg.key === "unflat" && meta && meta.jsonUnflat ? renderJsonUnflatShell(raw, meta.jsonUnflat)
           : cfg.key === "schema" && meta && meta.jsonSchema ? renderJsonSchemaShell(raw, meta.jsonSchema)
+          : cfg.key === "sort" && meta && meta.sort ? renderJsonSortShell(raw, meta.sort)
           : '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
       } else if (view === "rv02" || view === "RV-02") {
         var rows = raw.split(/\r?\n/).map(function (line) {
@@ -6950,6 +6998,11 @@
         var schemaRawNode = card.querySelector("[data-schema-raw]");
         if (schemaRawNode) schemaRawNode.textContent = raw;
         mountJsonSchema(raw, meta.jsonSchema);
+      }
+      if (cfg.key === "sort" && meta && meta.sort) {
+        var sortRawNode = card.querySelector("[data-sort-raw]");
+        if (sortRawNode) sortRawNode.textContent = raw;
+        mountJsonSort(raw, meta.sort);
       }
       if (cfg.key === "unflat" && meta && meta.jsonUnflat) {
         var unflatRawNode = card.querySelector("[data-unflat-raw]");
@@ -7013,7 +7066,7 @@
         }
       });
       if (bad) { if (requestId === latestSubmit) run.disabled = false; setError(bad, badField); return; }
-      var input;
+      var input, genOptions = null;
       try {
         var runtimeGlobals = cfg.runtimeGlobals || {};
         Object.keys(runtimeGlobals).forEach(function (name) {
@@ -7024,7 +7077,12 @@
           window[name] = val;
         });
         input = cfg.composeMode === "values" ? values() : compose(cfg.compose, values(), cfg.composeMode === "raw");
-        var raw = $("in"); if (raw && cfg.composeMode !== "values") { raw.value = input; raw.dataset.userEdited = ""; }
+        if (cfg.key === "sort" && input && typeof input === "object") {
+          var sortValues = input;
+          input = sortValues.value;
+          genOptions = { key: sortValues.key || "", direction: sortValues.direction || "asc" };
+        }
+        var raw = $("in"); if (raw && (cfg.composeMode !== "values" || cfg.key === "sort")) { raw.value = cfg.key === "sort" ? (genOptions.key + "," + genOptions.direction + "\n" + input) : (typeof input === "string" ? input : JSON.stringify(input)); raw.dataset.userEdited = ""; }
         if (msg) msg.textContent = "";
       } catch (e) {
         if (requestId === latestSubmit) {
@@ -7035,8 +7093,7 @@
       }
       run.disabled = true;
       if (!silent) setLoading();
-      var genOptions = null;
-      if (cfg.genOptions) {
+      if (cfg.genOptions && !genOptions) {
         genOptions = {};
         Object.keys(cfg.genOptions).forEach(function (optionName) {
           var fieldId = cfg.genOptions[optionName];
@@ -7248,7 +7305,7 @@
         inputs[f.id].value = defaultValue(f);
       });
       syncAll();
-      var raw = $("in"); if (raw) { raw.dataset.userEdited = ""; }
+      var raw = $("in"); if (raw) { raw.dataset.userEdited = ""; if (cfg.key === "sort") raw.value = (inputs.key ? inputs.key.value : "") + "," + (inputs.direction ? inputs.direction.value : "asc") + "\n" + (inputs.value ? inputs.value.value : ""); }
       updatePreview();
       if (ws.live || ws.initialRun) submit(true); else setEmpty();
       if (msg) msg.textContent = "已重置";

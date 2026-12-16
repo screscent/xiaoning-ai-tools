@@ -17,21 +17,24 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="jsonx::sort">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">首行写排序键（键名,asc|desc，可省略按整个元素）；其后粘贴 JSON 数组。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">排序</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
+<section class="panel tool-workspace" data-form="jsonx::sort" data-shape="sort-position-ledger" data-workspace="W-12+W-11" data-relation="R2">
+  <div class="ws-grid">
+    <div class="ws-preview">
+      <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">粘贴 JSON 数组并选择排序键，再点击「排序」</p></div>
+    </div>
+    <div class="ws-controls">
+      <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选择字段与升降序；缺失/null 始终最后，并列保持原序。高级 raw 兼容首行 键,asc|desc。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+      <div id="toolFormFields" class="form-grid"></div>
+      <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+      <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+      <div class="actions form-actions">
+        <button id="formRun" class="primary" type="button">排序</button>
+        <button id="formReset" class="ghost" type="button">重置</button>
+        <button id="formCopy" class="ghost" type="button">复制结果</button>
+        <span id="formMsg" class="msg" aria-live="polite"></span>
+      </div>
+    </div>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">首行写排序键、其后粘贴 JSON 数组，再点击「排序」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/jsonx/fmt.html">格式化</a><a class="chip" href="../../tools/jsonx/min.html">压缩</a><a class="chip" href="../../tools/jsonx/lint.html">校验</a><a class="chip" href="../../tools/jsonx/esc.html">转义</a></div></section>
 <details class="advanced-input">
@@ -43,7 +46,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "sort"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 10, "label": "排序键 + JSON 数组", "default": "age,asc\n[{\"name\":\"小凝\",\"age\":3},{\"name\":\"老王\",\"age\":40}]", "placeholder": "首行 键名,asc|desc（可省略），其后 JSON 数组"}], "compose": "{value}", "example": "age,asc\n[{\"name\":\"小凝\",\"age\":3},{\"name\":\"老王\",\"age\":40}]", "submitLabel": "排序", "hint": "首行写排序键（键名,asc|desc，可省略按整个元素）；其后粘贴 JSON 数组。", "empty": "首行写排序键、其后粘贴 JSON 数组，再点击「排序」", "result": {"primaryMatch": "^排序 "}, "presets": [{"label": "升序", "values": {"value": "age,asc\n[{\"name\":\"小凝\",\"age\":3},{\"name\":\"老王\",\"age\":40}]"}}, {"label": "降序", "values": {"value": "name,desc\n[{\"name\":\"b\"},{\"name\":\"a\"}]"}}, {"label": "整体排序", "values": {"value": "[3,1,2]"}}, {"label": "非数组", "values": {"value": "{\"a\":1}"}}], "key": "sort"};</script>
+<script>window.TOOL_FORM={"composeMode": "values", "fields": [{"id": "value", "type": "text", "multiline": true, "rows": 12, "isWide": true, "label": "JSON 数组", "default": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"老王\",\"age\":40}]", "placeholder": "粘贴对象、数字或字符串组成的 JSON 数组"}, {"id": "key", "type": "text", "label": "排序键（可空）", "default": "age", "placeholder": "例如 age、meta.age、tags[0]；整元素排序留空"}, {"id": "direction", "type": "segment", "label": "方向", "default": "asc", "options": [{"value": "asc", "label": "升序"}, {"value": "desc", "label": "降序"}]}], "example": "age,asc\n[{\"name\":\"小凝\",\"age\":3},{\"name\":\"老王\",\"age\":40}]", "submitLabel": "排序", "copyLabel": "复制 JSON", "hint": "选择字段与升降序；缺失/null 始终最后，并列保持原序。高级 raw 兼容首行 键,asc|desc。", "empty": "粘贴 JSON 数组并选择排序键，再点击「排序」", "shape": "sort-position-ledger", "result": {"view": "rv07", "allowPlainOutput": true, "primaryMatch": "^排序 ", "title": "排序后的 JSON", "tag": "稳定排序 · 位置对照"}, "workspace": {"model": "W-12+W-11", "relation": "R2", "layout": "sort-position-ledger", "result": "rv07", "initialRun": true, "presetToggle": true, "copyRaw": false, "live": false}, "presets": [{"label": "升序", "values": {"value": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"老王\",\"age\":40}]", "key": "age", "direction": "asc"}}, {"label": "降序", "values": {"value": "[{\"name\":\"b\"},{\"name\":\"a\"}]", "key": "name", "direction": "desc"}}, {"label": "整体排序", "values": {"value": "[3,1,2]", "key": "", "direction": "asc"}}, {"label": "非数组", "values": {"value": "{\"a\":1}", "key": "", "direction": "asc"}}], "key": "sort"};</script>
 <script src="../../assets/toolsets/jsonx.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

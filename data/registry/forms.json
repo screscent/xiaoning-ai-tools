@@ -25469,49 +25469,96 @@
   },
   "jsonx::sort": {
    "toolset": "jsonx",
-   "composeMode": "raw",
+   "composeMode": "values",
    "fields": [
     {
      "id": "value",
      "type": "text",
      "multiline": true,
-     "rows": 10,
-     "label": "排序键 + JSON 数组",
-     "default": "age,asc\n[{\"name\":\"小凝\",\"age\":3},{\"name\":\"老王\",\"age\":40}]",
-     "placeholder": "首行 键名,asc|desc（可省略），其后 JSON 数组"
+     "rows": 12,
+     "isWide": true,
+     "label": "JSON 数组",
+     "default": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"老王\",\"age\":40}]",
+     "placeholder": "粘贴对象、数字或字符串组成的 JSON 数组"
+    },
+    {
+     "id": "key",
+     "type": "text",
+     "label": "排序键（可空）",
+     "default": "age",
+     "placeholder": "例如 age、meta.age、tags[0]；整元素排序留空"
+    },
+    {
+     "id": "direction",
+     "type": "segment",
+     "label": "方向",
+     "default": "asc",
+     "options": [
+      {
+       "value": "asc",
+       "label": "升序"
+      },
+      {
+       "value": "desc",
+       "label": "降序"
+      }
+     ]
     }
    ],
-   "compose": "{value}",
    "example": "age,asc\n[{\"name\":\"小凝\",\"age\":3},{\"name\":\"老王\",\"age\":40}]",
    "submitLabel": "排序",
-   "hint": "首行写排序键（键名,asc|desc，可省略按整个元素）；其后粘贴 JSON 数组。",
-   "empty": "首行写排序键、其后粘贴 JSON 数组，再点击「排序」",
+   "copyLabel": "复制 JSON",
+   "hint": "选择字段与升降序；缺失/null 始终最后，并列保持原序。高级 raw 兼容首行 键,asc|desc。",
+   "empty": "粘贴 JSON 数组并选择排序键，再点击「排序」",
+   "shape": "sort-position-ledger",
    "result": {
-    "primaryMatch": "^排序 "
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^排序 ",
+    "title": "排序后的 JSON",
+    "tag": "稳定排序 · 位置对照"
+   },
+   "workspace": {
+    "model": "W-12+W-11",
+    "relation": "R2",
+    "layout": "sort-position-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": false,
+    "live": false
    },
    "presets": [
     {
      "label": "升序",
      "values": {
-      "value": "age,asc\n[{\"name\":\"小凝\",\"age\":3},{\"name\":\"老王\",\"age\":40}]"
+      "value": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"老王\",\"age\":40}]",
+      "key": "age",
+      "direction": "asc"
      }
     },
     {
      "label": "降序",
      "values": {
-      "value": "name,desc\n[{\"name\":\"b\"},{\"name\":\"a\"}]"
+      "value": "[{\"name\":\"b\"},{\"name\":\"a\"}]",
+      "key": "name",
+      "direction": "desc"
      }
     },
     {
      "label": "整体排序",
      "values": {
-      "value": "[3,1,2]"
+      "value": "[3,1,2]",
+      "key": "",
+      "direction": "asc"
      }
     },
     {
      "label": "非数组",
      "values": {
-      "value": "{\"a\":1}"
+      "value": "{\"a\":1}",
+      "key": "",
+      "direction": "asc"
      }
     }
    ]
