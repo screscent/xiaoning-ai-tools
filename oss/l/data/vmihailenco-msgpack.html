@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>vmihailenco/msgpack 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于 Go 程序在服务间消息、缓存和队列中进行 MessagePack 二进制序列化与反序列化，可把结构体编码为较紧凑的字节流并还原字段 查看 Go 模块 github.com/vmihailenco/msgpack/v5…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/vmihailenco-msgpack.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="vmihailenco/msgpack 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于 Go 程序在服务间消息、缓存和队列中进行 MessagePack 二进制序列化与反序列化，可把结构体编码为较紧凑的字节流并还原字段 查看 Go 模块 github.com/vmihailenco/msgpack/v5…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/vmihailenco-msgpack.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="vmihailenco/msgpack 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于 Go 程序在服务间消息、缓存和队列中进行 MessagePack 二进制序列化与反序列化，可把结构体编码为较紧凑的字节流并还原字段 查看 Go 模块 github.com/vmihailenco/msgpack/v5…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"vmihailenco/msgpack","description":"用于 Go 程序在服务间消息、缓存和队列中进行 MessagePack 二进制序列化与反序列化，可把结构体编码为较紧凑的字节流并还原字段","codeRepository":"https://github.com/vmihailenco/msgpack","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/vmihailenco-msgpack.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/BSD-2-Clause.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"数据与格式","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/data/"},{"@type":"ListItem","position":4,"name":"vmihailenco/msgpack","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/vmihailenco-msgpack.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/vmihailenco/msgpack/v5" data-key="vmihailenco-msgpack">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/data/index.html">数据与格式</a></li><li><a href="../../c/data/format/index.html">序列化与格式</a></li><li aria-current="page">vmihailenco/msgpack</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/data/index.html">数据与格式</a> / <a href="../../c/data/format/index.html">序列化与格式</a></p>
+  <h1>vmihailenco/msgpack</h1>
+  <p class="oss-lead">用于 Go 程序在服务间消息、缓存和队列中进行 MessagePack 二进制序列化与反序列化，可把结构体编码为较紧凑的字节流并还原字段</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/vmihailenco/msgpack" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/vmihailenco/msgpack/v5</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>BSD-2-Clause</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>0.3 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>数据与格式 / 序列化与格式</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于 Go 程序在服务间消息、缓存和队列中进行 MessagePack 二进制序列化与反序列化，可把结构体编码为较紧凑的字节流并还原字段</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>提供 Marshal/Unmarshal 等编解码接口，可在 Go 结构体与 MessagePack 数据之间转换。</li><li>实测 `Order{No, Amount, Items[2]}` 编码为 43B，首字节 `0x83` 表示含 3 个键的 fixmap。</li><li>解码后 No、Amount 和 Items 与原结构全部相等，验证了该样本的基本往返一致性。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>在内部 RPC、任务队列或事件流中传输结构化数据，减少相比 JSON 的文本开销；是否更快或更小应以实际消息基准为准。</li><li>把缓存对象、会话数据或中间计算结果编码为二进制字节，再写入 Redis、对象存储或本地文件。</li><li>与支持 MessagePack 的其它服务交换数据；跨语言字段名、整数类型、时间格式和扩展类型需要提前约定。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/vmihailenco/msgpack/v5</code><button type="button" data-copy="go get github.com/vmihailenco/msgpack/v5" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>判定证据记录：v5.4.1 构建通过，依赖 `vmihailenco/tagparser/v2`（testify 仅测试），zip 约 280KB；本站未重新编译。v5.4.1 go.mod 已回读为 `github.com/vmihailenco/msgpack/v5`、go 1.19。</dd></div><div><dt>license_check</dt><dd>已回读 v5.4.1 LICENSE，为 BSD-2-Clause；历史重复行的 MPL 记录已按实读许可纠偏，仍应核对 tagparser 等依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：Order{No, Amount, Items[2]} 经 msgpack.Marshal 得到 43B，首字节 0x83；Unmarshal 后 No/Amount/Items 全等，M5_PASS。</dd></div><div><dt>note</dt><dd>该结果只证明指定结构的一次往返，不代表完整 MessagePack 规范、所有 Go 类型、跨语言互通、schema 演进、抗恶意输入或性能已经验证。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>v5.4.1 证据只覆盖一个含 2 个 Items 的 Order 样本和 43B 输出；字段 tag、零值、未知字段、map 键、扩展类型、时间、流式解码和大消息仍需测试。</li><li>二进制编码不自动提供 schema 兼容性；增删字段、改类型、重命名和不同语言的空值/整数宽度约定可能导致旧新消费者不兼容，需要版本化契约与兼容测试。</li><li>MessagePack 不是加密、签名或完整性认证，也不等于压缩；敏感数据仍需加密与鉴权，大对象可评估独立压缩，但需另外验证压缩格式和资源消耗。</li><li>处理不可信输入时必须限制消息字节数、嵌套深度、容器长度、字符串/数组分配和解码时间，并处理尾随字节与错误；不要把解码成功当成字段合法、来源可信或可以安全执行。本页安装路径为 `/v5`，旧 v4 路径不能直接混用。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>BSD-2-Clause</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/vmihailenco/msgpack" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/data/format/index.html">查看同场景全部 166 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/a8m/rql" target="_blank" rel="noopener" data-oss-related-key="a8m-rql" data-oss-detail-href="a8m-rql.html">a8m/rql</a></strong><span>a8m/rql 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/a8m/rql。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/abcubed3/okf" target="_blank" rel="noopener" data-oss-related-key="abcubed3-okf" data-oss-detail-href="abcubed3-okf.html">abcubed3/okf</a></strong><span>abcubed3/okf 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/abcubed3/okf。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/airmrcr/go-problem" target="_blank" rel="noopener" data-oss-related-key="airmrcr-go-problem" data-oss-detail-href="airmrcr-go-problem.html">airmrcr/go-problem</a></strong><span>airmrcr/go-problem 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/airmrcr/go-problem。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/akif999/srec" target="_blank" rel="noopener" data-oss-related-key="akif999-srec" data-oss-detail-href="akif999-srec.html">akif999/srec</a></strong><span>akif999/srec 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/akif999/srec。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/alonsoburon/odcs-go" target="_blank" rel="noopener" data-oss-related-key="alonsoburon-odcs-go" data-oss-detail-href="alonsoburon-odcs-go.html">alonsoburon/odcs-go</a></strong><span>alonsoburon/odcs-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/alonsoburon/odcs-go。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/amazon-ion/ion-go" target="_blank" rel="noopener" data-oss-related-key="amzn-ion-go" data-oss-detail-href="amzn-ion-go.html">amzn/ion-go</a></strong><span>amzn/ion-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/amazon-ion/ion-go。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/vmihailenco/msgpack" target="_blank" rel="noopener">vmihailenco/msgpack</a><br>模块：<code>github.com/vmihailenco/msgpack/v5</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=f4dfdf2336be" defer></script>
+<script src="../../../assets/oss-search.js?v=f4dfdf2336be" defer></script>
+</body>
+</html>

@@ -32483,7 +32483,7 @@
   {
     "id": "vmihailenco-msgpack",
     "repo": "vmihailenco/msgpack",
-    "module": "github.com/vmihailenco/msgpack",
+    "module": "github.com/vmihailenco/msgpack/v5",
     "url": "https://github.com/vmihailenco/msgpack",
     "name": "vmihailenco/msgpack",
     "l1": "data",
@@ -32497,15 +32497,33 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "用于 Go 程序在服务间消息、缓存和队列中进行 MessagePack 二进制序列化与反序列化，可把结构体编码为较紧凑的字节流并还原字段。",
     "source_seq": 1138,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "提供 Marshal/Unmarshal 等编解码接口，可在 Go 结构体与 MessagePack 数据之间转换。",
+      "实测 `Order{No, Amount, Items[2]}` 编码为 43B，首字节 `0x83` 表示含 3 个键的 fixmap。",
+      "解码后 No、Amount 和 Items 与原结构全部相等，验证了该样本的基本往返一致性。"
+    ],
+    "use_cases": [
+      "在内部 RPC、任务队列或事件流中传输结构化数据，减少相比 JSON 的文本开销；是否更快或更小应以实际消息基准为准。",
+      "把缓存对象、会话数据或中间计算结果编码为二进制字节，再写入 Redis、对象存储或本地文件。",
+      "与支持 MessagePack 的其它服务交换数据；跨语言字段名、整数类型、时间格式和扩展类型需要提前约定。"
+    ],
+    "boundaries": [
+      "v5.4.1 证据只覆盖一个含 2 个 Items 的 Order 样本和 43B 输出；字段 tag、零值、未知字段、map 键、扩展类型、时间、流式解码和大消息仍需测试。",
+      "二进制编码不自动提供 schema 兼容性；增删字段、改类型、重命名和不同语言的空值/整数宽度约定可能导致旧新消费者不兼容，需要版本化契约与兼容测试。",
+      "MessagePack 不是加密、签名或完整性认证，也不等于压缩；敏感数据仍需加密与鉴权，大对象可评估独立压缩，但需另外验证压缩格式和资源消耗。",
+      "处理不可信输入时必须限制消息字节数、嵌套深度、容器长度、字符串/数组分配和解码时间，并处理尾随字节与错误；不要把解码成功当成字段合法、来源可信或可以安全执行。本页安装路径为 `/v5`，旧 v4 路径不能直接混用。"
+    ],
+    "evidence": {
+      "build": "判定证据记录：v5.4.1 构建通过，依赖 `vmihailenco/tagparser/v2`（testify 仅测试），zip 约 280KB；本站未重新编译。v5.4.1 go.mod 已回读为 `github.com/vmihailenco/msgpack/v5`、go 1.19。",
+      "license_check": "已回读 v5.4.1 LICENSE，为 BSD-2-Clause；历史重复行的 MPL 记录已按实读许可纠偏，仍应核对 tagparser 等依赖许可。",
+      "observed": "判定证据记录：Order{No, Amount, Items[2]} 经 msgpack.Marshal 得到 43B，首字节 0x83；Unmarshal 后 No/Amount/Items 全等，M5_PASS。",
+      "note": "该结果只证明指定结构的一次往返，不代表完整 MessagePack 规范、所有 Go 类型、跨语言互通、schema 演进、抗恶意输入或性能已经验证。"
+    },
     "updated_at": "2026-12-16"
   },
   {
