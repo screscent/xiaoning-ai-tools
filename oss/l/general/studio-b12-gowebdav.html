@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>studio-b12/gowebdav 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于 Go 应用作为 WebDAV 客户端访问远程文件服务，可执行上传、下载、列目录等常见文件操作 查看 Go 模块 github.com/studio-b12/gowebdav 的安装命令、许可证、验证证据、限制与相关库。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/general/studio-b12-gowebdav.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="studio-b12/gowebdav 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于 Go 应用作为 WebDAV 客户端访问远程文件服务，可执行上传、下载、列目录等常见文件操作 查看 Go 模块 github.com/studio-b12/gowebdav 的安装命令、许可证、验证证据、限制与相关库。">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/general/studio-b12-gowebdav.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="studio-b12/gowebdav 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于 Go 应用作为 WebDAV 客户端访问远程文件服务，可执行上传、下载、列目录等常见文件操作 查看 Go 模块 github.com/studio-b12/gowebdav 的安装命令、许可证、验证证据、限制与相关库。">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"studio-b12/gowebdav","description":"用于 Go 应用作为 WebDAV 客户端访问远程文件服务，可执行上传、下载、列目录等常见文件操作","codeRepository":"https://github.com/studio-b12/gowebdav","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/general/studio-b12-gowebdav.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/BSD-3-Clause.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"通用与基础","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/general/"},{"@type":"ListItem","position":4,"name":"studio-b12/gowebdav","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/general/studio-b12-gowebdav.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/studio-b12/gowebdav" data-key="studio-b12-gowebdav">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/general/index.html">通用与基础</a></li><li><a href="../../c/general/file/index.html">文件与归档</a></li><li aria-current="page">studio-b12/gowebdav</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/general/index.html">通用与基础</a> / <a href="../../c/general/file/index.html">文件与归档</a></p>
+  <h1>studio-b12/gowebdav</h1>
+  <p class="oss-lead">用于 Go 应用作为 WebDAV 客户端访问远程文件服务，可执行上传、下载、列目录等常见文件操作</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/studio-b12/gowebdav" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/studio-b12/gowebdav</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>BSD-3-Clause</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>4.8 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>通用与基础 / 文件与归档</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于 Go 应用作为 WebDAV 客户端访问远程文件服务，可执行上传、下载、列目录等常见文件操作</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>封装 WebDAV 请求，支持写入、读取和目录列表等操作；具体方法与锁、删除、移动能力以目标版本 API 为准。</li><li>实测 Write 返回 PUT 201，Read 返回 200 且内容一致，ReadDir 经 PROPFIND 207 返回正确文件列表。</li><li>可用于文档同步、报表归档、知识库附件和企业网盘的自动化文件交换。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>把生成的报告、合同或备份文件上传到支持 WebDAV 的文档服务。</li><li>从共享目录读取待处理文件，并在处理后归档或删除；需另外设计幂等和冲突策略。</li><li>定时同步目录内容，结合文件哈希、修改时间和锁机制避免重复或覆盖。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/studio-b12/gowebdav</code><button type="button" data-copy="go get github.com/studio-b12/gowebdav" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。</dd></div><div><dt>license_check</dt><dd>已回读 v0.13.0 LICENSE，为 BSD-3-Clause 文本；仍应核对完整版权声明及依赖。</dd></div><div><dt>observed</dt><dd>判定证据记录：v0.13.0 对 x/net/webdav MemFS 与 MemLocksystem 服务端写入 /report.txt，PUT=201；Read=200 且内容一致；ReadDir(&quot;/&quot;) 返回 1 个 report.txt，PROPFIND=207。</dd></div><div><dt>note</dt><dd>该结果只证明最小客户端读写和目录枚举，不代表跨厂商兼容、锁、大文件、失败重试或安全测试。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>v0.13.0 证据只覆盖客户端访问本机 x/net/webdav 内存服务端的一个文本文件和根目录列表；不代表所有 WebDAV 服务端、云盘或认证方式均兼容。</li><li>该库是客户端，不提供 WebDAV 服务端、用户权限、版本管理、全文检索或完整同步冲突解决；这些需由服务端和业务系统负责。</li><li>生产使用需验证 HTTPS、证书校验、认证、超时、重试、限流、大文件、断点续传、并发写入和锁冲突；不要关闭 TLS 校验或把凭据写入日志。</li><li>远端路径必须规范化和授权，避免路径穿越、误覆盖和删除他人文件；下载内容仍需做类型、大小、恶意文件和隐私检查。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>BSD-3-Clause</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/studio-b12/gowebdav" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/general/file/index.html">查看同场景全部 25 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/bykclk/crx-packager" target="_blank" rel="noopener" data-oss-related-key="bykclk-crx-packager-pkg-crx" data-oss-detail-href="bykclk-crx-packager-pkg-crx.html">bykclk/crx-packager/pkg/crx</a></strong><span>bykclk/crx-packager/pkg/crx 是 通用与基础 / 文件与归档 场景下的 Go 开源库，模块路径为 github.com/bykclk/crx-packager/pkg/crx。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/cavaliergopher/cpio" target="_blank" rel="noopener" data-oss-related-key="cavaliergopher-cpio" data-oss-detail-href="cavaliergopher-cpio.html">cavaliergopher/cpio</a></strong><span>cavaliergopher/cpio 是 通用与基础 / 文件与归档 场景下的 Go 开源库，模块路径为 github.com/cavaliergopher/cpio。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/cavaliergopher/rpm" target="_blank" rel="noopener" data-oss-related-key="cavaliergopher-rpm" data-oss-detail-href="cavaliergopher-rpm.html">cavaliergopher/rpm</a></strong><span>cavaliergopher/rpm 是 通用与基础 / 文件与归档 场景下的 Go 开源库，模块路径为 github.com/cavaliergopher/rpm。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/dotwaffle/ninep" target="_blank" rel="noopener" data-oss-related-key="dotwaffle-ninep" data-oss-detail-href="dotwaffle-ninep.html">dotwaffle/ninep</a></strong><span>dotwaffle/ninep 是 通用与基础 / 文件与归档 场景下的 Go 开源库，模块路径为 github.com/dotwaffle/ninep。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/dwlnetnl/webarchive" target="_blank" rel="noopener" data-oss-related-key="dwlnetnl-webarchive" data-oss-detail-href="dwlnetnl-webarchive.html">dwlnetnl/webarchive</a></strong><span>dwlnetnl/webarchive 是 通用与基础 / 文件与归档 场景下的 Go 开源库，模块路径为 github.com/dwlnetnl/webarchive。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/ehmm/go-msi" target="_blank" rel="noopener" data-oss-related-key="ehmm-go-msi" data-oss-detail-href="ehmm-go-msi.html">ehmm/go-msi</a></strong><span>ehmm/go-msi 是 通用与基础 / 文件与归档 场景下的 Go 开源库，模块路径为 github.com/ehmm/go-msi。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/studio-b12/gowebdav" target="_blank" rel="noopener">studio-b12/gowebdav</a><br>模块：<code>github.com/studio-b12/gowebdav</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=4ef7afecde45" defer></script>
+<script src="../../../assets/oss-search.js?v=4ef7afecde45" defer></script>
+</body>
+</html>
