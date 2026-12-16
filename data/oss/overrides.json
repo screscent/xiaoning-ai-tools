@@ -1,6 +1,39 @@
 {
   "items": [
     {
+      "id": "tdewolff-canvas",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R024：依据指定 pseudo-version 的多格式渲染与异常边界复核证据整理；把 SVG 字体体积、零值样式 panic、数值校验和 CJK 缺字作为接入前置条件。",
+      "date": "2026-12-16",
+      "fields": {
+        "summary": "Go 的 2D 绘图与多格式输出库，可在同一画布上绘制图形、文字和图像，并导出 SVG、PDF、PNG、JPEG 等格式。",
+        "capabilities": [
+          "支持矩形、圆、三角形、路径、文字与图像等基础绘制，并输出到位图或矢量格式。",
+          "实测可生成 PNG、SVG、PDF、JPEG、TIFF；PNG 尺寸和指定像素颜色有对应验证，SVG/PDF 可做结构或头尾检查。",
+          "提供 SVG 字体嵌入与子集化选项；只读 Canvas 在实测并发渲染和 race 检查中未发现竞争。"
+        ],
+        "use_cases": [
+          "生成报表配图、凭证、标签、几何示意图或需要同时导出 SVG/PDF/PNG 的服务端图形。",
+          "把业务数据绘制成简单图表或预览图，并在写出前统一校验尺寸、文本和样式。",
+          "在只读画布上并行导出多种格式；渲染期间不应继续修改同一 Canvas。"
+        ],
+        "boundaries": [
+          "带描边时不能依赖零值 Style：未设置 capper/joiner 可能让 SVG 渲染器 panic；应从 DefaultStyle 派生或显式设置 ButtCap、MiterJoin 等合法值。",
+          "SVG 默认可能完整嵌入字体，实测单份 DejaVuSerif 使文件约 507KB；应按需开启 SubsetFonts 或关闭字体嵌入，并检查实际体积。",
+          "画布宽高和分辨率必须校验为有限正数：0、NaN、Inf 可能 panic，负尺寸或负 DPI 还可能静默产生空文件、异常尺寸或取绝对值；NaN/Inf 路径与字号也必须在入口拒绝。",
+          "拉丁字体渲染中文或 emoji 可能静默生成缺字轮廓而不报警；需要字体回退、字符集检查和人工视觉验收。建议限制超长文本，并在渲染期间避免修改画布。"
+        ],
+        "evidence": {
+          "build": "上游复核环境：v0.0.0-20261116172151、Go 1.26.4、darwin/arm64；本站未重新编译。",
+          "license_check": "上游记录为 MIT；仍应核对目标版本及字体、图像和全部直接、间接依赖许可。",
+          "observed": "判定证据记录：100×50mm 画布输出 PNG 378×189px、SVG 507,562B、PDF 4,736B；SubsetFonts=true 时 SVG 降至 3,106B；10,000 矩形渲染与 8 goroutine×10 次只读渲染通过，race 无竞争。",
+          "note": "同一证据记录了零值 Style、非法尺寸/坐标、NaN 字号、CJK 缺字等失败或静默异常；这些边界是接入要求，不是已被本页修复的问题。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "robfordww-finident",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R023：依据 v0.2.1 LEI/ISIN 正常与篡改样本、错误返回和校验位计算证据整理；明确格式校验不等于权威注册状态核验。",
