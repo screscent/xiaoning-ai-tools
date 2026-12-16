@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>adrg/frontmatter 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于从 Markdown 或文本文件开头读取 frontmatter 元数据并分离正文，可把标题、标签、草稿状态等字段映射到 Go 结构体 查看 Go 模块 github.com/adrg/frontmatter…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/industry/adrg-frontmatter.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="adrg/frontmatter 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于从 Markdown 或文本文件开头读取 frontmatter 元数据并分离正文，可把标题、标签、草稿状态等字段映射到 Go 结构体 查看 Go 模块 github.com/adrg/frontmatter…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/industry/adrg-frontmatter.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="adrg/frontmatter 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于从 Markdown 或文本文件开头读取 frontmatter 元数据并分离正文，可把标题、标签、草稿状态等字段映射到 Go 结构体 查看 Go 模块 github.com/adrg/frontmatter…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"adrg/frontmatter","description":"用于从 Markdown 或文本文件开头读取 frontmatter 元数据并分离正文，可把标题、标签、草稿状态等字段映射到 Go 结构体","codeRepository":"https://github.com/adrg/frontmatter","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/industry/adrg-frontmatter.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"工业与物联网","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/industry/"},{"@type":"ListItem","position":4,"name":"adrg/frontmatter","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/industry/adrg-frontmatter.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/adrg/frontmatter" data-key="adrg-frontmatter">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/industry/index.html">工业与物联网</a></li><li><a href="../../c/industry/iot/index.html">物联网与汽车</a></li><li aria-current="page">adrg/frontmatter</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/industry/index.html">工业与物联网</a> / <a href="../../c/industry/iot/index.html">物联网与汽车</a></p>
+  <h1>adrg/frontmatter</h1>
+  <p class="oss-lead">用于从 Markdown 或文本文件开头读取 frontmatter 元数据并分离正文，可把标题、标签、草稿状态等字段映射到 Go 结构体</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/adrg/frontmatter" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/adrg/frontmatter</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>推荐</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2.5 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>工业与物联网 / 物联网与汽车</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于从 Markdown 或文本文件开头读取 frontmatter 元数据并分离正文，可把标题、标签、草稿状态等字段映射到 Go 结构体</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>识别文档开头的 frontmatter 分隔区域，将元数据解码到结构体，同时返回剥离元数据后的正文。</li><li>实测覆盖 YAML 标题、标签和布尔草稿字段；没有 frontmatter 的文本可按原样返回。</li><li>适用于博客、知识库、规则卡片和内容发布流程，将元数据校验与正文渲染分成独立步骤。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>批量读取 Markdown 文章的标题、标签、分类和发布状态，再生成索引或列表页。</li><li>在内容入库前提取 YAML 元数据并校验必填字段、枚举值和作者信息。</li><li>在静态站点生成或文档同步流程中分离元数据与正文，分别处理搜索索引和页面渲染。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/adrg/frontmatter</code><button type="button" data-copy="go get github.com/adrg/frontmatter" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。</dd></div><div><dt>license_check</dt><dd>上游记录为 MIT；仍应核对目标版本及 YAML/TOML 等直接、间接依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：v0.2.0 解析得到 Title=企业数字化、Tags=[ocr 供应链]、Draft=false，正文为指定中文内容；无 frontmatter 的纯正文原样返回，err=nil。</dd></div><div><dt>note</dt><dd>证据同时提示默认按 YAML 解析、结构体使用 yaml 标签；未覆盖其它元数据格式、异常文档和性能。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>v0.2.0 证据只覆盖一个 YAML 元数据样本和无 frontmatter 的纯文本；TOML、JSON、复杂嵌套、BOM 和异常分隔符需另行测试。</li><li>该库不是 Markdown 渲染器、消毒器或完整内容管理系统；正文 HTML 安全、链接检查和图片处理仍需独立组件。</li><li>YAML 标签应与所用解析格式匹配；未知字段、类型不匹配、重复键、超大文档和深层结构需要明确的校验及资源限制。</li><li>元数据解析成功不代表内容可发布；草稿状态、权限、敏感信息和发布审批仍由业务流程控制。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/adrg/frontmatter" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/industry/iot/index.html">查看同场景全部 17 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/blox-eng/goifc" target="_blank" rel="noopener" data-oss-related-key="blox-eng-goifc" data-oss-detail-href="blox-eng-goifc.html">blox-eng/goifc</a></strong><span>blox-eng/goifc 是 工业与物联网 / 物联网与汽车 场景下的 Go 开源库，模块路径为 github.com/blox-eng/goifc。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/brocaar/lorawan" target="_blank" rel="noopener" data-oss-related-key="brocaar-lorawan" data-oss-detail-href="brocaar-lorawan.html">brocaar/lorawan</a></strong><span>brocaar/lorawan 是 工业与物联网 / 物联网与汽车 场景下的 Go 开源库，模块路径为 github.com/brocaar/lorawan。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/buxtronix/go-daikin" target="_blank" rel="noopener" data-oss-related-key="buxtronix-go-daikin" data-oss-detail-href="buxtronix-go-daikin.html">buxtronix/go-daikin</a></strong><span>buxtronix/go-daikin 是 工业与物联网 / 物联网与汽车 场景下的 Go 开源库，模块路径为 github.com/buxtronix/go-daikin。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/eshenhu/doip" target="_blank" rel="noopener" data-oss-related-key="doip" data-oss-detail-href="doip.html">doip</a></strong><span>doip 是 工业与物联网 / 物联网与汽车 场景下的 Go 开源库，模块路径为 github.com/eshenhu/doip。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/eclipse/paho.mqtt.golang" target="_blank" rel="noopener" data-oss-related-key="eclipse-paho-mqtt-golang" data-oss-detail-href="eclipse-paho-mqtt-golang.html">eclipse/paho.mqtt.golang</a></strong><span>eclipse/paho.mqtt.golang 是 工业与物联网 / 物联网与汽车 场景下的 Go 开源库，模块路径为 github.com/eclipse/paho.mqtt.golang。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/interuss/dss" target="_blank" rel="noopener" data-oss-related-key="esig-dss" data-oss-detail-href="esig-dss.html">esig/dss</a></strong><span>esig/dss 是 工业与物联网 / 物联网与汽车 场景下的 Go 开源库，模块路径为 github.com/interuss/dss。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/adrg/frontmatter" target="_blank" rel="noopener">adrg/frontmatter</a><br>模块：<code>github.com/adrg/frontmatter</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=8af14905d203" defer></script>
+<script src="../../../assets/oss-search.js?v=8af14905d203" defer></script>
+</body>
+</html>

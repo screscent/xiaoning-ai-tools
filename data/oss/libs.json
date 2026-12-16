@@ -10279,15 +10279,33 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "用于从 Markdown 或文本文件开头读取 frontmatter 元数据并分离正文，可把标题、标签、草稿状态等字段映射到 Go 结构体。",
     "source_seq": 358,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "识别文档开头的 frontmatter 分隔区域，将元数据解码到结构体，同时返回剥离元数据后的正文。",
+      "实测覆盖 YAML 标题、标签和布尔草稿字段；没有 frontmatter 的文本可按原样返回。",
+      "适用于博客、知识库、规则卡片和内容发布流程，将元数据校验与正文渲染分成独立步骤。"
+    ],
+    "use_cases": [
+      "批量读取 Markdown 文章的标题、标签、分类和发布状态，再生成索引或列表页。",
+      "在内容入库前提取 YAML 元数据并校验必填字段、枚举值和作者信息。",
+      "在静态站点生成或文档同步流程中分离元数据与正文，分别处理搜索索引和页面渲染。"
+    ],
+    "boundaries": [
+      "v0.2.0 证据只覆盖一个 YAML 元数据样本和无 frontmatter 的纯文本；TOML、JSON、复杂嵌套、BOM 和异常分隔符需另行测试。",
+      "该库不是 Markdown 渲染器、消毒器或完整内容管理系统；正文 HTML 安全、链接检查和图片处理仍需独立组件。",
+      "YAML 标签应与所用解析格式匹配；未知字段、类型不匹配、重复键、超大文档和深层结构需要明确的校验及资源限制。",
+      "元数据解析成功不代表内容可发布；草稿状态、权限、敏感信息和发布审批仍由业务流程控制。"
+    ],
+    "evidence": {
+      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "上游记录为 MIT；仍应核对目标版本及 YAML/TOML 等直接、间接依赖许可。",
+      "observed": "判定证据记录：v0.2.0 解析得到 Title=企业数字化、Tags=[ocr 供应链]、Draft=false，正文为指定中文内容；无 frontmatter 的纯正文原样返回，err=nil。",
+      "note": "证据同时提示默认按 YAML 解析、结构体使用 yaml 标签；未覆盖其它元数据格式、异常文档和性能。"
+    },
     "updated_at": "2026-12-16"
   },
   {
