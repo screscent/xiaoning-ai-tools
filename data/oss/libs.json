@@ -16003,15 +16003,33 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "用于 Go 程序读取和处理 MP4/ISO-BMFF 的盒结构，可遍历 box、查看类型、偏移与大小，并在此基础上开发媒体元数据检查或封装工具。",
     "source_seq": 556,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "提供 MP4 box 结构读取与遍历接口；实测 `ReadBoxStructure` 能依次访问顶层盒。",
+      "BoxInfo 提供 Offset、Size、HeaderSize 等信息；实测 ftyp 位于 offset=0、size=24、header=8，mdat 位于 offset=24、size=12、header=8。",
+      "遍历 handler 返回 nil 时继续处理同级盒，可按 box 类型接入自己的解析、校验或提取逻辑。"
+    ],
+    "use_cases": [
+      "检查视频文件的 brand、movie、track、sample table 等盒结构，辅助定位封装异常。",
+      "在媒体资产管理或培训视频流水线中提取容器级元数据、核对文件结构并生成检测报告。",
+      "开发 MP4 封装、切片、加密或转码工具时，把盒遍历作为读取和定位的一层；具体媒体处理仍需专门组件。"
+    ],
+    "boundaries": [
+      "v1.8.0 证据只覆盖手工构造的 ftyp(24B)+mdat(12B) 和两个顶层盒，不代表真实视频、完整 moov/trak、sample entry、fragment、加密或字幕结构均已验证。",
+      "该库主要处理容器盒结构，不是播放器、编解码器或转码器；能否解码画面和声音、时长与音画同步仍需 FFmpeg 等工具或播放器验证。",
+      "盒结构可解析不等于文件符合 MP4 规范或可正常播放；需要单独校验 box 嵌套、必填字段、sample table、chunk offset、时长与媒体数据一致性。",
+      "处理上传的不可信视频时，应限制文件大小、读取超时、box 数量、递归深度和声明长度，并捕获越界或损坏结构；解析前后都要做类型、恶意内容、隐私与版权检查，不要仅凭扩展名或解析成功放行。"
+    ],
+    "evidence": {
+      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。master go.mod 已回读为 `github.com/abema/go-mp4`、go 1.14，实际选用仍应锁定目标版本。",
+      "license_check": "已回读 v1.8.0 LICENSE，为 MIT License（Copyright 2020 AbemaTV）；仍应核对直接、间接依赖许可。",
+      "observed": "判定证据记录：v1.8.0 手工构造 ftyp(24B)+mdat(12B)，ReadBoxStructure 识别 2 个顶层盒；ftyp offset=0/size=24/header=8，mdat offset=24/size=12/header=8；handler 返回 nil 后继续同级遍历。",
+      "note": "该结果只证明最小合成样本的盒头与偏移读取，不代表真实媒体兼容性、写入能力、流式处理、性能或恶意文件防护已经验证。"
+    },
     "updated_at": "2026-12-16"
   },
   {
