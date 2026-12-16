@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>jinzhu/now 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于 Go 程序根据给定时间计算日、周、月、季度等时间区间边界，适合报表统计、账期切分、定时任务和按周期聚合业务数据 查看 Go 模块 github.com/jinzhu/now 的安装命令、许可证、验证证据、限制与相关库。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/general/jinzhu-now.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="jinzhu/now 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于 Go 程序根据给定时间计算日、周、月、季度等时间区间边界，适合报表统计、账期切分、定时任务和按周期聚合业务数据 查看 Go 模块 github.com/jinzhu/now 的安装命令、许可证、验证证据、限制与相关库。">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/general/jinzhu-now.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="jinzhu/now 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于 Go 程序根据给定时间计算日、周、月、季度等时间区间边界，适合报表统计、账期切分、定时任务和按周期聚合业务数据 查看 Go 模块 github.com/jinzhu/now 的安装命令、许可证、验证证据、限制与相关库。">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"jinzhu/now","description":"用于 Go 程序根据给定时间计算日、周、月、季度等时间区间边界，适合报表统计、账期切分、定时任务和按周期聚合业务数据","codeRepository":"https://github.com/jinzhu/now","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/general/jinzhu-now.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"通用与基础","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/general/"},{"@type":"ListItem","position":4,"name":"jinzhu/now","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/general/jinzhu-now.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/jinzhu/now" data-key="jinzhu-now">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/general/index.html">通用与基础</a></li><li><a href="../../c/general/datetime/index.html">日期与时间</a></li><li aria-current="page">jinzhu/now</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/general/index.html">通用与基础</a> / <a href="../../c/general/datetime/index.html">日期与时间</a></p>
+  <h1>jinzhu/now</h1>
+  <p class="oss-lead">用于 Go 程序根据给定时间计算日、周、月、季度等时间区间边界，适合报表统计、账期切分、定时任务和按周期聚合业务数据</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/jinzhu/now" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/jinzhu/now</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2.2 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>通用与基础 / 日期与时间</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于 Go 程序根据给定时间计算日、周、月、季度等时间区间边界，适合报表统计、账期切分、定时任务和按周期聚合业务数据</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>可计算月初、月末、季度初、季度末、周开始、周结束和当天开始等时间点。</li><li>实测以 2026-12-09 15:04 为输入，得到月初 2026-12-01、月末 2026-12-31，第四季度初 2026-10-01、季末 2026-12-31。</li><li>同一实测得到周区间 2026-12-06 至 2026-12-12，以及当天开始时间 2026-12-09 00:00；周边界可通过 `now.WeekStartDay` 调整。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>生成日报、周报、月报和季报的统计起止日期，用于订单、收入、活跃用户等指标聚合。</li><li>在财务或计费系统中按自然月、季度切分账期；企业自定义账期、节假日和结算日仍需单独建模。</li><li>为后台任务生成周期窗口，例如汇总上一周数据、清理月度报表或检查季度目标进度。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/jinzhu/now</code><button type="button" data-copy="go get github.com/jinzhu/now" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>判定证据记录：v1.1.5 在 CGO_ENABLED=0 环境构建运行；本站未重新编译。v1.1.5 go.mod 已回读为 `github.com/jinzhu/now`、go 1.12。</dd></div><div><dt>license_check</dt><dd>已回读 v1.1.5 License，为 MIT License（Copyright 2013-NOW Jinzhu）；仍应核对目标版本及依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：`With(2026-12-09 15:04)` 得到 beginMonth=2026-12-01、endMonth=2026-12-31；beginQuarter=2026-10-01、endQuarter=2026-12-31；beginWeek=2026-12-06、endWeek=2026-12-12；beginDay=2026-12-09 00:00。</dd></div><div><dt>note</dt><dd>该结果只证明指定日期和默认周边界，不代表所有时区、DST、结束时刻精度、自定义周起始或业务账期规则已经验证。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>v1.1.5 证据只覆盖 2026-12-09 的一次月、季、周、日计算；跨年、闰月、不同时区、夏令时、非公历业务年度和极端时间尚未验证。</li><li>默认一周从周日开始，与中国常见的周一开始不同；使用前应显式设置并测试 `now.WeekStartDay`，避免周报和周聚合错位。</li><li>输出中的结束日期不能直接证明其时分秒、纳秒和区间包含关系已经满足业务查询；构造 `[start,end)` 或闭区间条件时必须检查具体时刻和数据库时区，避免漏掉期末数据或重复统计。</li><li>该库不提供节假日、调休、农历、会计年度、自然语言时间解析、定时调度或多时区转换；这些需由专门组件或业务规则处理。涉及账期和财务截止时间时，应保留时区、口径和审计记录。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/jinzhu/now" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/general/datetime/index.html">查看同场景全部 25 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/6tail/tyme4go" target="_blank" rel="noopener" data-oss-related-key="6tail-tyme4go" data-oss-detail-href="6tail-tyme4go.html">6tail/tyme4go</a></strong><span>6tail/tyme4go 是 通用与基础 / 日期与时间 场景下的 Go 开源库，模块路径为 github.com/6tail/tyme4go。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/bbetov/isoduration" target="_blank" rel="noopener" data-oss-related-key="bbetov-isoduration" data-oss-detail-href="bbetov-isoduration.html">bbetov/isoduration</a></strong><span>bbetov/isoduration 是 通用与基础 / 日期与时间 场景下的 Go 开源库，模块路径为 github.com/bbetov/isoduration。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/bobadilla-tech/business-days-calculator" target="_blank" rel="noopener" data-oss-related-key="bobadilla-tech-business-days-calculator" data-oss-detail-href="bobadilla-tech-business-days-calculator.html">bobadilla-tech/business-days-calculator</a></strong><span>bobadilla-tech/business-days-calculator 是 通用与基础 / 日期与时间 场景下的 Go 开源库，模块路径为…</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/bububa/TimeNLP" target="_blank" rel="noopener" data-oss-related-key="bububa-timenlp" data-oss-detail-href="bububa-timenlp.html">bububa/TimeNLP</a></strong><span>bububa/TimeNLP 是 通用与基础 / 日期与时间 场景下的 Go 开源库，模块路径为 github.com/bububa/TimeNLP。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/araddon/dateparse" target="_blank" rel="noopener" data-oss-related-key="dateparse" data-oss-detail-href="dateparse.html">dateparse</a></strong><span>dateparse 是 通用与基础 / 日期与时间 场景下的 Go 开源库，模块路径为 github.com/araddon/dateparse。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/ericsonweah/rawgo" target="_blank" rel="noopener" data-oss-related-key="ericsonweah-rawgo-primitives-queueing" data-oss-detail-href="ericsonweah-rawgo-primitives-queueing.html">ericsonweah/rawgo/primitives/queueing</a></strong><span>ericsonweah/rawgo/primitives/queueing 是 通用与基础 / 日期与时间 场景下的 Go 开源库，模块路径为…</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/jinzhu/now" target="_blank" rel="noopener">jinzhu/now</a><br>模块：<code>github.com/jinzhu/now</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=606a6f8c155e" defer></script>
+<script src="../../../assets/oss-search.js?v=606a6f8c155e" defer></script>
+</body>
+</html>
