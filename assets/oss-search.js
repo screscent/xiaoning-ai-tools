@@ -2,6 +2,30 @@
 (function () {
   "use strict";
 
+  var scriptNode = document.querySelector('script[src*="assets/oss-search.js"]');
+  var rootPrefix = scriptNode ? scriptNode.getAttribute("src").replace(/assets\/oss-search\.js.*$/, "") : "";
+
+  function resultUrl(path) {
+    return new URL(rootPrefix + "oss/" + path, document.baseURI).href;
+  }
+
+  function initRelated(index) {
+    var built = {};
+    index.forEach(function (entry) {
+      if (entry.type === "lib" && entry.id) built[entry.id] = entry;
+    });
+    document.querySelectorAll("a[data-oss-related-key]").forEach(function (anchor) {
+      var entry = built[anchor.getAttribute("data-oss-related-key")];
+      if (!entry) return;
+      anchor.href = resultUrl(entry.url);
+      anchor.removeAttribute("target");
+      anchor.removeAttribute("rel");
+      anchor.setAttribute("data-oss-enhanced", "internal");
+      var small = anchor.closest("li")?.querySelector("small");
+      if (small) small.textContent = "查看说明书";
+    });
+  }
+
   function setCopyStatus(button, message, isError) {
     var status = document.getElementById("oss-copy-status");
     if (!status) return;
@@ -94,12 +118,6 @@
     var status = document.getElementById("oss-search-status");
     if (!input || !results) return;
     var index = Array.isArray(window.OSS_SEARCH_INDEX) ? window.OSS_SEARCH_INDEX : [];
-    var script = document.querySelector('script[src*="assets/oss-search.js"]');
-    var rootPrefix = script ? script.getAttribute("src").replace(/assets\/oss-search\.js.*$/, "") : "";
-
-    function resultUrl(path) {
-      return new URL(rootPrefix + "oss/" + path, document.baseURI).href;
-    }
 
     function render(query) {
       var tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -121,7 +139,7 @@
         var title = document.createElement("strong");
         title.textContent = "暂未找到已建说明书或分类。";
         var guide = document.createElement("p");
-        guide.textContent = "R001 阶段仅索引已建库；未建库可按分类浏览全部条目并进入上游仓库。试试更短的关键词，或返回分类目录。";
+        guide.textContent = "目前仅索引已建说明书的库；未建库可按分类浏览全部条目并进入上游仓库。试试更短的关键词，或返回分类目录。";
         var link = document.createElement("a");
         link.href = "#oss-categories";
         link.textContent = "浏览全部分类 ↓";
@@ -156,6 +174,8 @@
     });
   }
 
+  var searchIndex = Array.isArray(window.OSS_SEARCH_INDEX) ? window.OSS_SEARCH_INDEX : [];
+  initRelated(searchIndex);
   var searchForm = document.getElementById("oss-search-form");
   if (searchForm) initSearch(searchForm);
 })();

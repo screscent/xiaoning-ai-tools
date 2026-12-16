@@ -364,7 +364,10 @@ def check_generated_html(include_fixture: bool = False, libs: list | None = None
                 phrase_hits.append({"page": rel, "phrase": phrase})
                 errors.append(f"{rel}: 公开内容含过程措辞 {phrase}")
     index_path = ASSETS_DIR / "search-index-oss.js"
-    search_text = index_path.read_text(encoding="utf-8") if index_path.exists() else ""
+    search_path = ASSETS_DIR / "oss-search.js"
+    search_text = (index_path.read_text(encoding="utf-8") if index_path.exists() else "")
+    if search_path.exists():
+        search_text += "\n" + search_path.read_text(encoding="utf-8")
     if search_text:
         for phrase in PUBLIC_PROCESS_PHRASES:
             if phrase in search_text:
@@ -497,19 +500,19 @@ def check_registry(check_generated: bool = True) -> dict:
         if "source_summary" in lib or "size_mb_raw" in lib:
             errors.append(f"公开注册表含原始过程/原始体积字段: {lid}")
         if str(lib.get("summary") or "").strip():
-            approved = any(
-                (x.get("id") or x.get("key")) == lid
-                and isinstance(x.get("fields"), dict)
-                and str(x["fields"].get("summary") or "").strip()
-                and x.get("editor") and x.get("reason") and x.get("date")
-                for x in overrides if isinstance(x, dict)
-            ) or any(
-                (x.get("id") or x.get("key")) == lid
-                and "summary" in x and x.get("editor") and x.get("reason") and x.get("date")
-                for x in overrides if isinstance(x, dict)
-            )
+            actual_summary = str(lib["summary"]).strip()
+            approved = False
+            for override in overrides:
+                if not isinstance(override, dict) or (override.get("id") or override.get("key")) != lid:
+                    continue
+                if not (override.get("editor") and override.get("reason") and override.get("date")):
+                    continue
+                fields = override.get("fields") if isinstance(override.get("fields"), dict) else override
+                if str(fields.get("summary") or "").strip() == actual_summary:
+                    approved = True
+                    break
             if not approved:
-                errors.append(f"公开 summary 缺少已审核 overrides 来源: {lid}")
+                errors.append(f"公开 summary 与已审核 overrides 值不一致: {lid}")
 
     content_stats = {"fallback": 0, "selected": 0, "process_hits": []}
     cat_name_map = {x.get("id"): x.get("name") for x in categories if isinstance(x, dict)}
@@ -1120,13 +1123,14 @@ def render_library(lib: dict, cat: dict, scenario: dict, libs, rel: str | None =
     related = resolve_related(lib, libs)
     related_cards = []
     for item in related:
-        if item.get("built") and not fixture:
-            href = relative_href(rel, library_rel(item))
-            link = f'<a href="{e(href)}">{e(item["repo"])}</a>'
-            state = "查看说明书"
-        else:
-            link = f'<a href="{e(item["url"])}" target="_blank" rel="noopener">{e(item["repo"])}</a>'
-            state = "上游仓库 · 详情建设中" if not item.get("built") else "上游仓库"
+        # HTML 不读取 built：否则其它库建页会改写本页。站内增强由共享 JS 按索引完成。
+        detail_href = relative_href(rel, library_rel(item))
+        link = (
+            f'<a href="{e(item["url"])}" target="_blank" rel="noopener" '
+            f'data-oss-related-key="{e(item["id"])}" data-oss-detail-href="{e(detail_href)}">'
+            f'{e(item["repo"])}</a>'
+        )
+        state = "上游仓库 · 有说明书时自动切换站内链接"
         related_summary = public_summary(
             item, 110, cat_names.get(item["l1"], ""),
             scenario_names.get((item["l1"], item["l2"]), ""),
@@ -1220,7 +1224,7 @@ def render_library(lib: dict, cat: dict, scenario: dict, libs, rel: str | None =
 <section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
   <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="{e(more_href)}">查看同场景全部 {scenario.get('lib_count', 0)} 个库</a></div>
   <ul class="oss-related-grid">{''.join(related_cards)}</ul>
-  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。未建详情的条目提供真实仓库外链，不生成空详情链接。</p>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
   <h2 id="oss-source-title">来源与更新</h2>
@@ -1285,11 +1289,11 @@ def build_search_index(categories, scenarios, libs, changed) -> None:
         if not lib.get("built"):
             continue
         entries.append({
-            "type": "lib", "name": lib["repo"],
+            "type": "lib", "id": lib["id"], "name": lib["repo"],
             "desc": public_summary(lib, 110, cat_names.get(lib["l1"], ""), scenario_names.get((lib["l1"], lib["l2"]), "")),
             "url": f"l/{lib['l1']}/{lib['id']}.html", "module": lib["module"],
         })
-    content = "/* 由 build_oss_pages.py 生成；仅含已建库、分类与场景。 */\nwindow.OSS_SEARCH_INDEX = " + compact_json(entries) + ";\n"
+    content = "/* 由 build_oss_pages.py 生成；含已建库说明书与全部分类、场景。 */\nwindow.OSS_SEARCH_INDEX = " + compact_json(entries) + ";\n"
     write_if_changed(ASSETS_DIR / "search-index-oss.js", content, changed)
 
 
