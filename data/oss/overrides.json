@@ -1,6 +1,39 @@
 {
   "items": [
     {
+      "id": "goccy-go-yaml",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R034：依据 v1.19.2 Deployment 解析、YAMLPath、YAML/JSON 转换与非法输入证据整理；明确 YAML 类型、注释丢失、多文档与不可信输入边界。",
+      "date": "2026-12-16",
+      "fields": {
+        "summary": "用于 Go 程序解析、生成和查询 YAML，可处理 Kubernetes 风格配置、字段路径访问以及 YAML 与 JSON 之间的转换。",
+        "capabilities": [
+          "将 YAML 解析到结构体或通用值，并序列化输出；实测 Deployment 的 kind、metadata、replicas、image 和 env 可正确读取。",
+          "支持 YAMLPath 查询；实测 `$.spec.replicas` 得到 3。",
+          "可进行 YAML 与 JSON 转换；实测 YAML→JSON→YAML 闭环保留指定名称等关键字段，并能对非法 YAML 返回错误。"
+        ],
+        "use_cases": [
+          "读取和生成部署清单、应用配置、CI 配置和其它 YAML 文档。",
+          "通过路径表达式检查配置中的副本数、镜像和环境变量，再执行独立的业务或 schema 校验。",
+          "在 YAML 与 JSON 数据管道中转换配置，但应保留原始文件并审查差异，避免把格式转换当语义无损保证。"
+        ],
+        "boundaries": [
+          "v1.19.2 证据只覆盖一个 Deployment 片段、一个路径和一次往返；多文档、锚点别名、合并键、重复键、复杂标签和极端缩进仍需测试。",
+          "YAML 存在 yes/no、on/off、时间、数字和空值等类型歧义；应显式定义结构体类型与 schema，不能把解析成功等同于配置合法或安全。",
+          "YAML→JSON→YAML 不保证保留注释、原始样式、键顺序和所有标签语义；需要 GitOps 差异审查时应比较结构化结果并保留原文。",
+          "处理不可信 YAML 时需限制文档大小、深度、别名展开和资源消耗；不要根据 YAML 自动执行模板、加载任意类型或赋予权限。Kubernetes 清单仍需单独的 schema、策略与准入校验。"
+        ],
+        "evidence": {
+          "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+          "license_check": "上游记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
+          "observed": "判定证据记录：v1.19.2 解析 Deployment 得到 replicas=3、image=registry.local/billing:1.2.3、MODE=prod、REGION=cn-south；Marshal 为 130B 且含 kind；YAMLPath $.spec.replicas=3；YAML→JSON 159B→YAML 130B 闭环，非法 YAML 报错。",
+          "note": "该结果只覆盖指定配置样本，不代表完整 YAML 规范、Kubernetes schema、所有路径语法或性能已经验证。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "studio-b12-gowebdav",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R033：依据 v0.13.0 对本机 WebDAV 服务端的 PUT/GET/PROPFIND 证据整理；明确客户端定位、兼容与安全边界。",
