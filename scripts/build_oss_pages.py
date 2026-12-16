@@ -39,7 +39,7 @@ AUTHOR_HTML = """<div class="author-block oss-author">
 </div>"""
 CONFIDENCE_NAMES = {"high": "高", "medium": "中", "pending": "待复核", "低": "待复核"}
 EDITABLE_FIELDS = {
-    "built", "summary", "name", "license", "quality_tier", "content_tier",
+    "built", "summary", "name", "module", "license", "quality_tier", "content_tier",
     "related", "capabilities", "use_cases", "boundaries", "evidence", "updated_at",
 }
 
@@ -1364,6 +1364,16 @@ def build_site(page_key: str | None = None, ensure_page: bool = False) -> tuple[
         write_if_changed(ROOT / library_rel(lib), render_library(
             lib, cat, scenario, libs, cat_names=cat_names, scenario_names=scenario_names,
         ), changed)
+        # 索引哈希变化后，只刷新其它已建详情的脚本版本引用；正文/related 不变。
+        for other in libs:
+            if not other.get("built") or other["id"] == lib["id"]:
+                continue
+            other_cat = cat_map[other["l1"]]
+            other_scenario = scenario_map[(other["l1"], other["l2"])]
+            write_if_changed(ROOT / library_rel(other), render_library(
+                other, other_cat, other_scenario, libs,
+                cat_names=cat_names, scenario_names=scenario_names,
+            ), changed)
 
     summary = {
         "built_pages": sum(bool(x.get("built")) for x in libs),

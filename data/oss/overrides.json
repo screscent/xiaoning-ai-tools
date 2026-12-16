@@ -1,6 +1,39 @@
 {
   "items": [
     {
+      "id": "uber-go-atomic",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R004：依据 v1.12.0 小样本实测、上游构建/许可记录与当前 go.mod 路径复核整理；仅修正本页 module，不批量改其它库。",
+      "date": "2026-12-16",
+      "fields": {
+        "module": "go.uber.org/atomic",
+        "summary": "提供类型化原子读写与运算的 Go 库，适合计数器、状态标志和并发共享数值等轻量场景。",
+        "capabilities": [
+          "提供 Int64 等类型的原子存储、读取与加减操作，避免为单个共享数值自行拼接同步原语。",
+          "v1.12.0 小样本中，Int64 执行 Store(7) 与 Add(3) 后 Load 得到 10。"
+        ],
+        "use_cases": [
+          "并发任务中的完成数、错误数等轻量计数。",
+          "限流、开关或运行状态等单个共享标志的原子更新。"
+        ],
+        "boundaries": [
+          "原子操作保证单个变量的读写/运算语义，不替代互斥锁、事务或多个字段之间的一致性协议。",
+          "复合条件更新、业务幂等、持久化计数与分布式计数仍需额外设计；不能把原子计数器直接当作完整限流系统。",
+          "具体类型、内存序、对齐、架构与 Go 版本要求应以所用版本的官方文档为准；现有证据不含 race、基准或所有平台验证。",
+          "仓库路径 uber-go/atomic 与当前 module 路径 go.uber.org/atomic 不同，安装与导入应以当前 module 为准。"
+        ],
+        "evidence": {
+          "build": "上游记录：构建与依赖检查通过；本站未重新编译。",
+          "license_check": "上游记录：MIT；引入前仍应核对目标版本的 LICENSE 与依赖。",
+          "observed": "公开实测摘要：v1.12.0，Int64 Store(7) + Add(3)，Load=10。",
+          "module": "当前上游 go.mod 声明 module go.uber.org/atomic。",
+          "note": "小样本只证明该次数值操作，不代表性能、所有原子类型或并发竞争验证。"
+        },
+        "content_tier": "T-B",
+        "related": ["panjf2000-ants-v2"]
+      }
+    },
+    {
       "id": "panjf2000-ants-v2",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R003：依据上游构建/许可记录与 v2.12.1 并发池小样本实测整理，未把 v1 测试或通用推断写成 v2 实测。",
