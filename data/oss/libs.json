@@ -33148,15 +33148,34 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "用于 Go 的 MurmurHash3 非加密哈希实现，提供 32 位、64 位和 128 位摘要、可选 seed 以及流式 hash.Hash 接口，适合分桶、缓存键和非安全指纹；不应作为密码、签名、鉴权或抗恶意碰撞的安全哈希。",
     "source_seq": 1151,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "提供 Sum32、Sum64、Sum128 及对应 WithSeed 函数，可直接对一段字节计算确定性的非加密哈希值。",
+      "提供 New32、New64、New128 等 hash.Hash 实现，可通过 Write 分段送入数据，并用 Sum 取得字节形式的摘要。",
+      "32 位与 64 位接口分别返回对应宽度的整数值；128 位接口返回两个 uint64，流式 New128 的 Sum 输出 16 字节。",
+      "v1.1.0 无 go.mod 和第三方运行时依赖，Go module 模式可按固定版本获取；本站已复跑上游全包测试和指定样本。"
+    ],
+    "use_cases": [
+      "在分片、分桶或缓存路由中，将已规范化的对象键映射为固定宽度整数，降低直接使用长字符串键的成本。",
+      "为日志、文件内容或普通业务对象生成非安全的内容指纹，配合原始内容或强校验字段处理潜在碰撞。",
+      "在离线数据处理中对字节流做一致性哈希或测试样本摘要；跨服务使用前必须统一算法变体、seed、输入编码、字节序和输出格式。"
+    ],
+    "boundaries": [
+      "MurmurHash3 不是密码学安全哈希，不具备抗预像、抗第二原像或抗恶意碰撞保证，也不是 MAC、签名、加密或真实性证明；不得用于密码存储、会话令牌、鉴权、防篡改或安全身份。",
+      "seed 只是算法初始值，不是密钥，不能提供机密性或身份认证；攻击者可构造碰撞。需要安全完整性时应选择 SHA-256、HMAC 或其它经评审的方案，并设计密钥管理。",
+      "相同哈希不代表对象相同；分桶、去重和幂等系统仍需比较原始键或完整内容，并处理碰撞、编码差异和规范化。不同 MurmurHash3 变体、seed 与输出字节序不能混用。",
+      "只验证 hello 等少量短输入、有限分片和一个不同输入样本，未覆盖全部长度、随机二进制、Unicode、跨语言向量、并发、碰撞率、性能和恶意构造；New64().Size() 返回 16 是底层 128 位 digest 的 Size，不代表 Sum64 或 Sum 输出为 16 字节。"
+    ],
+    "evidence": {
+      "build": "使用 v1.1.0，对应提交 f09979ecbc725b9e6d41a297405f65e7e8804acc（2018-01-18），该 tag 与提交均无 go.mod。本站以 go1.26.4、CGO_ENABLED=0 在独立 module 中获取并运行探针；`go test github.com/spaolacci/murmur3 -count=1` 全包通过。",
+      "license_check": "已回读 v1.1.0 LICENSE 与 GitHub license API，均为 BSD-3-Clause，版权声明为 Copyright 2013 Sébastien Paolacci；无第三方运行时 require，完整测试/分发依赖仍按实际构建环境复核。",
+      "observed": "输入 hello（5 字节）：Sum32=613153351（0x248bfa47），Sum64=14688674573012802306（0xcbd8a7b341bd9b02），Sum32WithSeed(42)=3806057185（0xe2dbd2e1），与上游测试向量一致。32/64 位整体 Write 与分段 Write 的 Sum 相同；New32.Sum 为 4 字节、New64.Sum 为 8 字节，而 New64().Size()=16。Sum128 的 h1=0xcbd8a7b341bd9b02、h2=0x5b1e906a48ae1d19，New128.Sum 长度为 16；hellp 样本的 Sum32 不同。",
+      "note": "结果只证明指定输入、seed、分片方式和版本的确定性输出及上游测试通过，不证明跨语言实现、全部边界、碰撞抗性、性能或安全性。复用摘要数值时应同时记录输入、算法变体与 seed；本页数值只对明确列出的样本负责。"
+    },
     "updated_at": "2026-12-16"
   },
   {
