@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>序列化与格式 · 166 个库 | 数据与格式 | 开源库说明书</title>
+<meta name="description" content="浏览数据与格式中的序列化与格式场景，共 166 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/c/data/format/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="序列化与格式 · 166 个库 | 数据与格式 | 开源库说明书">
+<meta property="og:description" content="浏览数据与格式中的序列化与格式场景，共 166 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/c/data/format/">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="序列化与格式 · 166 个库 | 数据与格式 | 开源库说明书">
+<meta name="twitter:description" content="浏览数据与格式中的序列化与格式场景，共 166 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<link rel="stylesheet" href="../../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"序列化与格式","description":"数据与格式 / 序列化与格式 开源库列表","url":"https://screscent.github.io/xiaoning-ai-tools/oss/c/data/format/","numberOfItems":166,"itemListElement":[{"@type":"ListItem","position":1,"name":"a8m/rql","url":"https://github.com/a8m/rql"},{"@type":"ListItem","position":2,"name":"abcubed3/okf","url":"https://github.com/abcubed3/okf"},{"@type":"ListItem","position":3,"name":"airmrcr/go-problem","url":"https://github.com/airmrcr/go-problem"},{"@type":"ListItem","position":4,"name":"akif999/srec","url":"https://github.com/akif999/srec"},{"@type":"ListItem","position":5,"name":"alonsoburon/odcs-go","url":"https://github.com/alonsoburon/odcs-go"},{"@type":"ListItem","position":6,"name":"amzn/ion-go","url":"https://github.com/amazon-ion/ion-go"},{"@type":"ListItem","position":7,"name":"angelnereira/hka-sdk","url":"https://github.com/angelnereira/hka-sdk"},{"@type":"ListItem","position":8,"name":"antchfx/xquery","url":"https://github.com/antchfx/xquery"},{"@type":"ListItem","position":9,"name":"anycache","url":"https://github.com/ksysoev/anycache"},{"@type":"ListItem","position":10,"name":"apache/iceberg-go","url":"https://github.com/apache/iceberg-go"},{"@type":"ListItem","position":11,"name":"asty-org/asty","url":"https://github.com/asty-org/asty"},{"@type":"ListItem","position":12,"name":"base256","url":"https://github.com/Equim-chan/base256"},{"@type":"ListItem","position":13,"name":"beevik/etree","url":"https://github.com/beevik/etree"},{"@type":"ListItem","position":14,"name":"blissd/cbz/model","url":"https://github.com/blissd/cbz/tree/14626d7965ae/model"},{"@type":"ListItem","position":15,"name":"blitiri.com.ar/go/spf","url":"https://blitiri.com.ar/go/spf"},{"@type":"ListItem","position":16,"name":"BurntSushi/toml","url":"https://github.com/BurntSushi/toml"},{"@type":"ListItem","position":17,"name":"bvdb-nl/ocpi-go","url":"https://github.com/bvdb-nl/ocpi-go"},{"@type":"ListItem","position":18,"name":"cB-Sigma/openadr","url":"https://github.com/cB-Sigma/openadr"},{"@type":"ListItem","position":19,"name":"cedar-policy/cedar-go","url":"https://github.com/cedar-policy/cedar-go"},{"@type":"ListItem","position":20,"name":"changsheng1239/go-myinvois","url":"https://github.com/changsheng1239/go-myinvois"},{"@type":"ListItem","position":21,"name":"charlie-haley/asyncapi-go","url":"https://github.com/charlie-haley/asyncapi-go"},{"@type":"ListItem","position":22,"name":"creachadair/tomledit","url":"https://github.com/creachadair/tomledit"},{"@type":"ListItem","position":23,"name":"csvutil","url":"https://github.com/jszwec/csvutil"},{"@type":"ListItem","position":24,"name":"dgoradia/ncpdp","url":"https://github.com/dgoradia/ncpdp"},{"@type":"ListItem","position":25,"name":"djson","url":"https://github.com/a8m/djson"},{"@type":"ListItem","position":26,"name":"dnoe/cxmllint","url":"https://github.com/dnoe/cxmllint"},{"@type":"ListItem","position":27,"name":"dnoe/maplint","url":"https://github.com/dnoe/maplint"},{"@type":"ListItem","position":28,"name":"dreadl0ck/ja3","url":"https://pkg.go.dev/github.com/dreadl0ck/ja3"},{"@type":"ListItem","position":29,"name":"dtm-labs/dtm","url":"https://github.com/dtm-labs/dtm"},{"@type":"ListItem","position":30,"name":"dunglas/httpsfv","url":"https://github.com/dunglas/httpsfv"},{"@type":"ListItem","position":31,"name":"eclipse-aascw/aas-core3.2-golang","url":"https://github.com/eclipse-aascw/aas-core3.2-golang"},{"@type":"ListItem","position":32,"name":"eclipse-zenoh/zenoh-go","url":"https://github.com/eclipse-zenoh/zenoh-go"},{"@type":"ListItem","position":33,"name":"EdgarOrtegaRamirez/xmlforge","url":"https://github.com/EdgarOrtegaRamirez/xmlforge"},{"@type":"ListItem","position":34,"name":"emiago/sipgo","url":"https://github.com/emiago/sipgo"},{"@type":"ListItem","position":35,"name":"fatih/structtag","url":"https://github.com/fatih/structtag"},{"@type":"ListItem","position":36,"name":"flatfile","url":"https://github.com/ahmedalhulaibi/flatfile"},{"@type":"ListItem","position":37,"name":"freeeve/go-ivfpq","url":"https://github.com/freeeve/go-ivfpq"},{"@type":"ListItem","position":38,"name":"frictionlessdata/datapackage-go","url":"https://github.com/frictionlessdata/datapackage-go"},{"@type":"ListItem","position":39,"name":"fxamacker/cbor/v2","url":"https://github.com/fxamacker/cbor/v2"},{"@type":"ListItem","position":40,"name":"g0rbe/go-sitemap","url":"https://github.com/g0rbe/go-sitemap"},{"@type":"ListItem","position":41,"name":"gemalto/kmip-go","url":"https://github.com/gemalto/kmip-go"},{"@type":"ListItem","position":42,"name":"geoknoesis/rdf-go","url":"https://github.com/geoknoesis/rdf-go"},{"@type":"ListItem","position":43,"name":"GeoNet/kit/seis/ms","url":"https://github.com/GeoNet/kit/tree/main/seis/ms"},{"@type":"ListItem","position":44,"name":"github.com/alovak/bertlv","url":"https://github.com/alovak/bertlv"},{"@type":"ListItem","position":45,"name":"github.com/go-ap/jsonld","url":"https://github.com/go-ap/jsonld"},{"@type":"ListItem","position":46,"name":"github.com/jpmcrespo/goharvest","url":"https://github.com/Jpmcrespo/goharvest"},{"@type":"ListItem","position":47,"name":"github.com/TcM1911/stix2","url":"https://github.com/TcM1911/stix2"},{"@type":"ListItem","position":48,"name":"glimps-re/rdap-lookup","url":"https://pkg.go.dev/github.com/glimps-re/rdap-lookup/pkg/rdaplookup"},{"@type":"ListItem","position":49,"name":"go-fixedwidth","url":"https://github.com/ianlopshire/go-fixedwidth"},{"@type":"ListItem","position":50,"name":"go-gcfg/gcfg","url":"https://github.com/go-gcfg/gcfg"},{"@type":"ListItem","position":51,"name":"go-javaio","url":"https://github.com/lujjjh/go-javaio"},{"@type":"ListItem","position":52,"name":"go-openapi/jsonpointer","url":"https://github.com/go-openapi/jsonpointer"},{"@type":"ListItem","position":53,"name":"go-safe-csv-writer","url":"https://github.com/samber/go-safe-csv-writer"},{"@type":"ListItem","position":54,"name":"go-xmlfmt/xmlfmt","url":"https://github.com/go-xmlfmt/xmlfmt"},{"@type":"ListItem","position":55,"name":"go.hacdias.com/indielib","url":"https://pkg.go.dev/go.hacdias.com/indielib"},{"@type":"ListItem","position":56,"name":"go.ngs.io/jplaw-xml","url":"https://go.ngs.io/jplaw-xml"},{"@type":"ListItem","position":57,"name":"goccy/go-json","url":"https://github.com/goccy/go-json"},{"@type":"ListItem","position":58,"name":"goccy/go-yaml","url":"https://github.com/goccy/go-yaml"},{"@type":"ListItem","position":59,"name":"gocsv","url":"https://github.com/gocarina/gocsv"},{"@type":"ListItem","position":60,"name":"gojay","url":"https://github.com/francoispqt/gojay"},{"@type":"ListItem","position":61,"name":"gojq","url":"https://github.com/itchyny/gojq"},{"@type":"ListItem","position":62,"name":"google/go-jsonnet","url":"https://github.com/google/go-jsonnet"},{"@type":"ListItem","position":63,"name":"google/starlark-go","url":"https://github.com/google/starlark-go"},{"@type":"ListItem","position":64,"name":"goroslib","url":"https://github.com/aler9/goroslib"},{"@type":"ListItem","position":65,"name":"goxml2json","url":"https://github.com/basgys/goxml2json"},{"@type":"ListItem","position":66,"name":"grokify/h5p-go","url":"https://github.com/grokify/h5pkit"},{"@type":"ListItem","position":67,"name":"grokify/taxonomykit","url":"https://github.com/grokify/taxonomykit"},{"@type":"ListItem","position":68,"name":"gurkankaymak/hocon","url":"https://github.com/gurkankaymak/hocon"},{"@type":"ListItem","position":69,"name":"hashicorp/go-hclog","url":"https://github.com/hashicorp/go-hclog"},{"@type":"ListItem","position":70,"name":"hishamkaram/geoserver/v2","url":"https://github.com/hishamkaram/geoserver/v2"},{"@type":"ListItem","position":71,"name":"hstern/go-secevent","url":"https://github.com/hstern/go-secevent"},{"@type":"ListItem","position":72,"name":"hstern/go-ssf","url":"https://github.com/hstern/go-ssf"},{"@type":"ListItem","position":73,"name":"hyphengolang/isbn","url":"https://github.com/hyphengolang/isbn"},{"@type":"ListItem","position":74,"name":"iana","url":"https://github.com/ksinica/iana"},{"@type":"ListItem","position":75,"name":"iand/gordf","url":"https://github.com/iand/gordf"},{"@type":"ListItem","position":76,"name":"inkeliz/karmem","url":"https://github.com/inkeliz/karmem"},{"@type":"ListItem","position":77,"name":"IOTechSystems/onvif","url":"https://github.com/IOTechSystems/onvif"},{"@type":"ListItem","position":78,"name":"jarcoal/httpmock","url":"https://github.com/jarcoal/httpmock"},{"@type":"ListItem","position":79,"name":"jay-tank/cinderscope","url":"https://github.com/jay-tank/cinderscope"},{"@type":"ListItem","position":80,"name":"jens18/lgresu","url":"https://github.com/jens18/lgresu"},{"@type":"ListItem","position":81,"name":"jettison","url":"https://github.com/wI2L/jettison"},{"@type":"ListItem","position":82,"name":"jingo","url":"https://github.com/bet365/jingo"},{"@type":"ListItem","position":83,"name":"jmank88/zillow","url":"https://github.com/jmank88/zillow"},{"@type":"ListItem","position":84,"name":"json","url":"https://github.com/go-json-experiment/json"},{"@type":"ListItem","position":85,"name":"json-patch","url":"https://github.com/evanphx/json-patch"},{"@type":"ListItem","position":86,"name":"jsonpack","url":"https://github.com/arloliu/jsonpack"},{"@type":"ListItem","position":87,"name":"jsonschema","url":"https://github.com/invopop/jsonschema"},{"@type":"ListItem","position":88,"name":"jsony","url":"https://github.com/orsinium-labs/jsony"},{"@type":"ListItem","position":89,"name":"jzon","url":"https://github.com/zerosnake0/jzon"},{"@type":"ListItem","position":90,"name":"k8nstantin/go-leiden","url":"https://github.com/k8nstantin/go-leiden"},{"@type":"ListItem","position":91,"name":"kalifun/vda5050-types-go","url":"https://github.com/kalifun/vda5050-types-go"},{"@type":"ListItem","position":92,"name":"kaptinlin/jsonschema","url":"https://github.com/kaptinlin/jsonschema"},{"@type":"ListItem","position":93,"name":"kcl-lang/kcl-go","url":"https://github.com/kcl-lang/kcl-go"},{"@type":"ListItem","position":94,"name":"kenkyu392/go-tm","url":"https://github.com/kenkyu392/go-tm"},{"@type":"ListItem","position":95,"name":"knroy/go-xmlsec","url":"https://github.com/knroy/go-xmlsec"},{"@type":"ListItem","position":96,"name":"lestrrat-go/helium","url":"https://github.com/lestrrat-go/helium"},{"@type":"ListItem","position":97,"name":"lzambarda/goflat","url":"https://github.com/lzambarda/goflat"},{"@type":"ListItem","position":98,"name":"magiconair/properties","url":"https://github.com/magiconair/properties"},{"@type":"ListItem","position":99,"name":"mailgun/mailgun-go/v4","url":"https://github.com/mailgun/mailgun-go/v4"},{"@type":"ListItem","position":100,"name":"MARC21","url":"https://github.com/miku/marc21"},{"@type":"ListItem","position":101,"name":"mheers/open-masterdata-golang","url":"https://github.com/mheers/open-masterdata-golang"},{"@type":"ListItem","position":102,"name":"mikefarah/yq/v4","url":"https://github.com/mikefarah/yq/v4"},{"@type":"ListItem","position":103,"name":"moov-io/bertlv","url":"https://github.com/moov-io/bertlv"},{"@type":"ListItem","position":104,"name":"moov-io/irs","url":"https://github.com/moov-io/irs"},{"@type":"ListItem","position":105,"name":"moriloop/influxdb-line-protocol-to-json","url":"https://github.com/moriloop/influxdb-line-protocol-to-json"},{"@type":"ListItem","position":106,"name":"N4darae/shrt","url":"https://github.com/N4darae/shrt"},{"@type":"ListItem","position":107,"name":"nagare-media/models.go","url":"https://github.com/nagare-media/models.go"},{"@type":"ListItem","position":108,"name":"nisimpson/jsonapi/v2","url":"https://github.com/nisimpson/jsonapi/v2"},{"@type":"ListItem","position":109,"name":"nlink-jp/mailparse","url":"https://github.com/nlink-jp/mailparse"},{"@type":"ListItem","position":110,"name":"notaryproject/notation-go","url":"https://github.com/notaryproject/notation-go"},{"@type":"ListItem","position":111,"name":"ovh/kmip-go","url":"https://github.com/ovh/kmip-go"},{"@type":"ListItem","position":112,"name":"PaesslerAG/jsonpath","url":"https://github.com/PaesslerAG/jsonpath"},{"@type":"ListItem","position":113,"name":"passkit","url":"https://github.com/alvinbaena/passkit"},{"@type":"ListItem","position":114,"name":"patent-dev/uspto-odp","url":"https://github.com/patent-dev/uspto-odp"},{"@type":"ListItem","position":115,"name":"pbagtoltol/omniwriter","url":"https://github.com/pbagtoltol/omniwriter"},{"@type":"ListItem","position":116,"name":"pelletier/go-toml","url":"https://github.com/pelletier/go-toml"},{"@type":"ListItem","position":117,"name":"peterhellberg/zon","url":"https://github.com/peterhellberg/zon"},{"@type":"ListItem","position":118,"name":"philandstuff/dhall-golang/v6","url":"https://github.com/philandstuff/dhall-golang/v6"},{"@type":"ListItem","position":119,"name":"phith0n/zkar","url":"https://github.com/phith0n/zkar"},{"@type":"ListItem","position":120,"name":"piprate/json-gold","url":"https://github.com/piprate/json-gold"},{"@type":"ListItem","position":121,"name":"planetlabs/go-ogc/filter","url":"https://github.com/planetlabs/go-ogc/filter"},{"@type":"ListItem","position":122,"name":"plivo/plivo-go/v7","url":"https://github.com/plivo/plivo-go/v7"},{"@type":"ListItem","position":123,"name":"praetorian-inc/nerva","url":"https://github.com/praetorian-inc/nerva"},{"@type":"ListItem","position":124,"name":"refmt","url":"https://github.com/polydawn/refmt"},{"@type":"ListItem","position":125,"name":"reiver/go-telnet","url":"https://github.com/reiver/go-telnet"},{"@type":"ListItem","position":126,"name":"rhevorn/shape","url":"https://github.com/rhevorn/shape"},{"@type":"ListItem","position":127,"name":"richardlehane/crock32","url":"https://github.com/richardlehane/crock32"},{"@type":"ListItem","position":128,"name":"rssblue/types","url":"https://github.com/rssblue/types"},{"@type":"ListItem","position":129,"name":"santhosh-tekuri/jsonschema/v6","url":"https://github.com/santhosh-tekuri/jsonschema"},{"@type":"ListItem","position":130,"name":"sclevine/yj","url":"https://github.com/sclevine/yj"},{"@type":"ListItem","position":131,"name":"sdcxtech/nuonuo","url":"https://github.com/sdcxtech/nuonuo"},{"@type":"ListItem","position":132,"name":"securebytes","url":"https://github.com/meehow/securebytes"},{"@type":"ListItem","position":133,"name":"seehuhn.de/go/icc","url":"https://seehuhn.de/go/icc"},{"@type":"ListItem","position":134,"name":"sfomuseum/go-csvdict","url":"https://github.com/sfomuseum/go-csvdict"},{"@type":"ListItem","position":135,"name":"shoobyban/json5","url":"https://github.com/shoobyban/json5"},{"@type":"ListItem","position":136,"name":"skarm/xmlsec","url":"https://github.com/skarm/xmlsec"},{"@type":"ListItem","position":137,"name":"spf13/pathologize","url":"https://github.com/spf13/pathologize"},{"@type":"ListItem","position":138,"name":"stmath/go-qti","url":"https://github.com/stmath/go-qti"},{"@type":"ListItem","position":139,"name":"stoewer/go-week","url":"https://github.com/stoewer/go-week"},{"@type":"ListItem","position":140,"name":"structs","url":"https://github.com/fatih/structs"},{"@type":"ListItem","position":141,"name":"telemachus/gradebook","url":"https://github.com/telemachus/gradebook"},{"@type":"ListItem","position":142,"name":"ThijsKoot/openlineage-go","url":"https://github.com/ThijsKoot/openlineage-go"},{"@type":"ListItem","position":143,"name":"threatcl/go-otm","url":"https://github.com/threatcl/go-otm"},{"@type":"ListItem","position":144,"name":"ThreeDotsLabs/watermill","url":"https://github.com/ThreeDotsLabs/watermill"},{"@type":"ListItem","position":145,"name":"tidwall/gjson","url":"https://github.com/tidwall/gjson"},{"@type":"ListItem","position":146,"name":"tidwall/sjson","url":"https://github.com/tidwall/sjson"},{"@type":"ListItem","position":147,"name":"tierpod/dmarc-report-converter","url":"https://github.com/tierpod/dmarc-report-converter"},{"@type":"ListItem","position":148,"name":"tjst-t/boxloom","url":"https://github.com/tjst-t/boxloom"},{"@type":"ListItem","position":149,"name":"toitware/ubjson","url":"https://github.com/toitware/ubjson"},{"@type":"ListItem","position":150,"name":"tomrford/gocan/cdd","url":"https://github.com/tomrford/gocan"},{"@type":"ListItem","position":151,"name":"tomwright/dasel","url":"https://github.com/tomwright/dasel"},{"@type":"ListItem","position":152,"name":"tsenart/vegeta/v12","url":"https://github.com/tsenart/vegeta/v12"},{"@type":"ListItem","position":153,"name":"tweecore/dsfinvk","url":"https://github.com/tweecore/dsfinvk"},{"@type":"ListItem","position":154,"name":"ubjson","url":"https://github.com/jmank88/ubjson"},{"@type":"ListItem","position":155,"name":"uusense/androidbinary","url":"https://github.com/uusense/androidbinary"},{"@type":"ListItem","position":156,"name":"verily-src/fhirpath-go","url":"https://github.com/verily-src/fhirpath-go"},{"@type":"ListItem","position":157,"name":"vmihailenco/msgpack","url":"https://github.com/vmihailenco/msgpack"},{"@type":"ListItem","position":158,"name":"web-of-things-open-source/thingdescription-go","url":"https://github.com/web-of-things-open-source/thingdescription-go"},{"@type":"ListItem","position":159,"name":"xeipuuv/gojsonschema","url":"https://github.com/xeipuuv/gojsonschema"},{"@type":"ListItem","position":160,"name":"yaml","url":"https://github.com/ghodss/yaml"},{"@type":"ListItem","position":161,"name":"yaml/go-yaml","url":"https://github.com/yaml/go-yaml"},{"@type":"ListItem","position":162,"name":"yukithm/json2csv","url":"https://github.com/yukithm/json2csv"},{"@type":"ListItem","position":163,"name":"ywangd/gobufrkit","url":"https://github.com/ywangd/gobufrkit"},{"@type":"ListItem","position":164,"name":"zeebo/bencode","url":"https://github.com/zeebo/bencode"},{"@type":"ListItem","position":165,"name":"zew/go-questionnaire","url":"https://github.com/zew/go-questionnaire"},{"@type":"ListItem","position":166,"name":"zsiec/ccx","url":"https://github.com/zsiec/ccx"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":2,"name":"数据与格式","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/data/"},{"@type":"ListItem","position":3,"name":"序列化与格式","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/data/format/"}]}</script>
+</head>
+<body class="oss-page oss-l2" >
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../../index.html">主站</a>
+      <a href="../../../../index.html">工具</a>
+      <a href="../../../index.html" aria-current="page">开源库</a>
+      <a href="../../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../../index.html">首页</a></li><li><a href="../../../index.html">开源库</a></li><li><a href="../index.html">数据与格式</a></li><li aria-current="page">序列化与格式</li></ol></nav>
+  
+<header class="oss-hero oss-hero-compact">
+  <p class="oss-kicker"><a href="../index.html">数据与格式</a> / 场景页</p>
+  <h1>序列化与格式</h1>
+  <p class="oss-lead">本场景收录 166 个库。每个条目展示源清单简介、许可证与质量标签；标为“建设中”的库暂未生成独立说明书。</p>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="../index.html#oss-scenario-format">在大类中查看分组</a><a class="oss-button" href="../../../index.html">全部分类</a></div>
+</header>
+<nav class="oss-chip-list" aria-label="相邻场景"><a class="oss-chip" href="../dataquality/index.html">校验与表格</a><a class="oss-chip" href="../db/index.html">数据库与存储</a><a class="oss-chip" href="../encoding/index.html">编码与压缩</a><a class="oss-chip" href="../cache/index.html">缓存消息与流</a><a class="oss-chip" href="../search/index.html">检索索引与结构</a></nav>
+<section class="oss-section" aria-labelledby="oss-libs-title">
+  <div class="oss-section-head"><h2 id="oss-libs-title">全部 166 个库</h2><span class="oss-muted">0 个已有详情</span></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="a8m/rql github.com/a8m/rql a8m/rql 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/a8m/rql。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">a8m/rql</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">a8m/rql 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/a8m/rql。</p>
+  <p class="oss-lib-module"><code>github.com/a8m/rql</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/a8m/rql" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="abcubed3/okf github.com/abcubed3/okf abcubed3/okf 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/abcubed3/okf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">abcubed3/okf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">abcubed3/okf 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/abcubed3/okf。</p>
+  <p class="oss-lib-module"><code>github.com/abcubed3/okf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/abcubed3/okf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="airmrcr/go-problem github.com/airmrcr/go-problem airmrcr/go-problem 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/airmrcr/go-problem。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">airmrcr/go-problem</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">airmrcr/go-problem 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/airmrcr/go-problem。</p>
+  <p class="oss-lib-module"><code>github.com/airmrcr/go-problem</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/airmrcr/go-problem" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="akif999/srec github.com/akif999/srec akif999/srec 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/akif999/srec。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">akif999/srec</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">akif999/srec 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/akif999/srec。</p>
+  <p class="oss-lib-module"><code>github.com/akif999/srec</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/akif999/srec" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="alonsoburon/odcs-go github.com/alonsoburon/odcs-go alonsoburon/odcs-go 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/alonsoburon/odcs-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">alonsoburon/odcs-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">alonsoburon/odcs-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/alonsoburon/odcs-go。</p>
+  <p class="oss-lib-module"><code>github.com/alonsoburon/odcs-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/alonsoburon/odcs-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="amzn/ion-go github.com/amazon-ion/ion-go amzn/ion-go 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/amazon-ion/ion-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">amzn/ion-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">amzn/ion-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/amazon-ion/ion-go。</p>
+  <p class="oss-lib-module"><code>github.com/amazon-ion/ion-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/amazon-ion/ion-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="angelnereira/hka-sdk github.com/angelnereira/hka-sdk angelnereira/hka-sdk 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/angelnereira/hka-sdk。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">angelnereira/hka-sdk</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">angelnereira/hka-sdk 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/angelnereira/hka-sdk。</p>
+  <p class="oss-lib-module"><code>github.com/angelnereira/hka-sdk</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/angelnereira/hka-sdk" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="antchfx/xquery github.com/antchfx/xquery antchfx/xquery 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/antchfx/xquery。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">antchfx/xquery</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">antchfx/xquery 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/antchfx/xquery。</p>
+  <p class="oss-lib-module"><code>github.com/antchfx/xquery</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/antchfx/xquery" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="anycache github.com/ksysoev/anycache anycache 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/ksysoev/anycache。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">anycache</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">anycache 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/ksysoev/anycache。</p>
+  <p class="oss-lib-module"><code>github.com/ksysoev/anycache</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ksysoev/anycache" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="apache/iceberg-go github.com/apache/iceberg-go apache/iceberg-go 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/apache/iceberg-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">apache/iceberg-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">apache/iceberg-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/apache/iceberg-go。</p>
+  <p class="oss-lib-module"><code>github.com/apache/iceberg-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/apache/iceberg-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="asty-org/asty github.com/asty-org/asty asty-org/asty 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/asty-org/asty。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">asty-org/asty</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">asty-org/asty 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/asty-org/asty。</p>
+  <p class="oss-lib-module"><code>github.com/asty-org/asty</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/asty-org/asty" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="base256 github.com/equim-chan/base256 base256（emoji 每字节 4 字节表示）编解码">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">base256</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">base256（emoji 每字节 4 字节表示）编解码</p>
+  <p class="oss-lib-module"><code>github.com/Equim-chan/base256</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/Equim-chan/base256" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="beevik/etree github.com/beevik/etree xml 树解析/操作">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">beevik/etree</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">XML 树解析/操作</p>
+  <p class="oss-lib-module"><code>github.com/beevik/etree</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/beevik/etree" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="blissd/cbz/model github.com/blissd/cbz/model blissd/cbz/model 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/blissd/cbz/model。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">blissd/cbz/model</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">blissd/cbz/model 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/blissd/cbz/model。</p>
+  <p class="oss-lib-module"><code>github.com/blissd/cbz/model</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/blissd/cbz/tree/14626d7965ae/model" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="blitiri.com.ar/go/spf blitiri.com.ar/go/spf blitiri.com.ar/go/spf 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 blitiri.com.ar/go/spf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">blitiri.com.ar/go/spf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">blitiri.com.ar/go/spf 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 blitiri.com.ar/go/spf。</p>
+  <p class="oss-lib-module"><code>blitiri.com.ar/go/spf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://blitiri.com.ar/go/spf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="burntsushi/toml github.com/burntsushi/toml burntsushi/toml 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/burntsushi/toml。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">BurntSushi/toml</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">BurntSushi/toml 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/BurntSushi/toml。</p>
+  <p class="oss-lib-module"><code>github.com/BurntSushi/toml</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/BurntSushi/toml" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="bvdb-nl/ocpi-go github.com/bvdb-nl/ocpi-go bvdb-nl/ocpi-go 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/bvdb-nl/ocpi-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">bvdb-nl/ocpi-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">bvdb-nl/ocpi-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/bvdb-nl/ocpi-go。</p>
+  <p class="oss-lib-module"><code>github.com/bvdb-nl/ocpi-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bvdb-nl/ocpi-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="cb-sigma/openadr github.com/cb-sigma/openadr cb-sigma/openadr 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/cb-sigma/openadr。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">cB-Sigma/openadr</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">cB-Sigma/openadr 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/cB-Sigma/openadr。</p>
+  <p class="oss-lib-module"><code>github.com/cB-Sigma/openadr</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/cB-Sigma/openadr" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="cedar-policy/cedar-go github.com/cedar-policy/cedar-go cedar-policy/cedar-go 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/cedar-policy/cedar-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">cedar-policy/cedar-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">cedar-policy/cedar-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/cedar-policy/cedar-go。</p>
+  <p class="oss-lib-module"><code>github.com/cedar-policy/cedar-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/cedar-policy/cedar-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="changsheng1239/go-myinvois github.com/changsheng1239/go-myinvois changsheng1239/go-myinvois 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/changsheng1239/go-myinvois。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">changsheng1239/go-myinvois</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">changsheng1239/go-myinvois 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/changsheng1239/go-myinvois。</p>
+  <p class="oss-lib-module"><code>github.com/changsheng1239/go-myinvois</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/changsheng1239/go-myinvois" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="charlie-haley/asyncapi-go github.com/charlie-haley/asyncapi-go charlie-haley/asyncapi-go 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/charlie-haley/asyncapi-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">charlie-haley/asyncapi-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">charlie-haley/asyncapi-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/charlie-haley/asyncapi-go。</p>
+  <p class="oss-lib-module"><code>github.com/charlie-haley/asyncapi-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/charlie-haley/asyncapi-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="creachadair/tomledit github.com/creachadair/tomledit creachadair/tomledit 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/creachadair/tomledit。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">creachadair/tomledit</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">creachadair/tomledit 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/creachadair/tomledit。</p>
+  <p class="oss-lib-module"><code>github.com/creachadair/tomledit</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/creachadair/tomledit" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="csvutil github.com/jszwec/csvutil csv↔struct 映射（tag 列名/omitempty/流式 decoder">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">csvutil</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MPL-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">CSV↔struct 映射（tag 列名/omitempty/流式 Decoder</p>
+  <p class="oss-lib-module"><code>github.com/jszwec/csvutil</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jszwec/csvutil" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dgoradia/ncpdp github.com/dgoradia/ncpdp dgoradia/ncpdp 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/dgoradia/ncpdp。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dgoradia/ncpdp</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">dgoradia/ncpdp 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/dgoradia/ncpdp。</p>
+  <p class="oss-lib-module"><code>github.com/dgoradia/ncpdp</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dgoradia/ncpdp" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="djson github.com/a8m/djson djson 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/a8m/djson。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">djson</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">djson 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/a8m/djson。</p>
+  <p class="oss-lib-module"><code>github.com/a8m/djson</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/a8m/djson" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dnoe/cxmllint github.com/dnoe/cxmllint dnoe/cxmllint 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/dnoe/cxmllint。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dnoe/cxmllint</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">dnoe/cxmllint 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/dnoe/cxmllint。</p>
+  <p class="oss-lib-module"><code>github.com/dnoe/cxmllint</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dnoe/cxmllint" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dnoe/maplint github.com/dnoe/maplint dnoe/maplint 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/dnoe/maplint。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dnoe/maplint</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">dnoe/maplint 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/dnoe/maplint。</p>
+  <p class="oss-lib-module"><code>github.com/dnoe/maplint</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dnoe/maplint" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dreadl0ck/ja3 github.com/dreadl0ck/ja3 dreadl0ck/ja3 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/dreadl0ck/ja3。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dreadl0ck/ja3</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">dreadl0ck/ja3 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/dreadl0ck/ja3。</p>
+  <p class="oss-lib-module"><code>github.com/dreadl0ck/ja3</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://pkg.go.dev/github.com/dreadl0ck/ja3" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dtm-labs/dtm github.com/dtm-labs/dtm dtm-labs/dtm 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/dtm-labs/dtm。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dtm-labs/dtm</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">dtm-labs/dtm 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/dtm-labs/dtm。</p>
+  <p class="oss-lib-module"><code>github.com/dtm-labs/dtm</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dtm-labs/dtm" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dunglas/httpsfv github.com/dunglas/httpsfv dunglas/httpsfv 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/dunglas/httpsfv。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dunglas/httpsfv</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">dunglas/httpsfv 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/dunglas/httpsfv。</p>
+  <p class="oss-lib-module"><code>github.com/dunglas/httpsfv</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dunglas/httpsfv" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="eclipse-aascw/aas-core3.2-golang github.com/eclipse-aascw/aas-core3.2-golang eclipse-aascw/aas-core3.2-golang 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/eclipse-aascw/aas-core3.2-golang。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">eclipse-aascw/aas-core3.2-golang</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">eclipse-aascw/aas-core3.2-golang 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/eclipse-aascw/aas-core3.2-golang。</p>
+  <p class="oss-lib-module"><code>github.com/eclipse-aascw/aas-core3.2-golang</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/eclipse-aascw/aas-core3.2-golang" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="eclipse-zenoh/zenoh-go github.com/eclipse-zenoh/zenoh-go eclipse-zenoh/zenoh-go 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/eclipse-zenoh/zenoh-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">eclipse-zenoh/zenoh-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">eclipse-zenoh/zenoh-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/eclipse-zenoh/zenoh-go。</p>
+  <p class="oss-lib-module"><code>github.com/eclipse-zenoh/zenoh-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/eclipse-zenoh/zenoh-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="edgarortegaramirez/xmlforge github.com/edgarortegaramirez/xmlforge edgarortegaramirez/xmlforge 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/edgarortegaramirez/xmlforge。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">EdgarOrtegaRamirez/xmlforge</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">EdgarOrtegaRamirez/xmlforge 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/EdgarOrtegaRamirez/xmlforge。</p>
+  <p class="oss-lib-module"><code>github.com/EdgarOrtegaRamirez/xmlforge</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/EdgarOrtegaRamirez/xmlforge" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="emiago/sipgo github.com/emiago/sipgo emiago/sipgo 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/emiago/sipgo。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">emiago/sipgo</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">emiago/sipgo 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/emiago/sipgo。</p>
+  <p class="oss-lib-module"><code>github.com/emiago/sipgo</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/emiago/sipgo" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="fatih/structtag github.com/fatih/structtag fatih/structtag 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/fatih/structtag。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">fatih/structtag</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">fatih/structtag 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/fatih/structtag。</p>
+  <p class="oss-lib-module"><code>github.com/fatih/structtag</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/fatih/structtag" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="flatfile github.com/ahmedalhulaibi/flatfile 定长文件按 struct tag 映射">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">flatfile</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MPL-2.0</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">定长文件按 struct tag 映射</p>
+  <p class="oss-lib-module"><code>github.com/ahmedalhulaibi/flatfile</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ahmedalhulaibi/flatfile" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="freeeve/go-ivfpq github.com/freeeve/go-ivfpq freeeve/go-ivfpq 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/freeeve/go-ivfpq。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">freeeve/go-ivfpq</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">freeeve/go-ivfpq 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/freeeve/go-ivfpq。</p>
+  <p class="oss-lib-module"><code>github.com/freeeve/go-ivfpq</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/freeeve/go-ivfpq" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="frictionlessdata/datapackage-go github.com/frictionlessdata/datapackage-go frictionlessdata/datapackage-go 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/frictionlessdata/datapackage-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">frictionlessdata/datapackage-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">frictionlessdata/datapackage-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/frictionlessdata/datapackage-go。</p>
+  <p class="oss-lib-module"><code>github.com/frictionlessdata/datapackage-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/frictionlessdata/datapackage-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="fxamacker/cbor/v2 github.com/fxamacker/cbor/v2 fxamacker/cbor/v2 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/fxamacker/cbor/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">fxamacker/cbor/v2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">fxamacker/cbor/v2 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/fxamacker/cbor/v2。</p>
+  <p class="oss-lib-module"><code>github.com/fxamacker/cbor/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/fxamacker/cbor/v2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="g0rbe/go-sitemap github.com/g0rbe/go-sitemap g0rbe/go-sitemap 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/g0rbe/go-sitemap。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">g0rbe/go-sitemap</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">g0rbe/go-sitemap 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/g0rbe/go-sitemap。</p>
+  <p class="oss-lib-module"><code>github.com/g0rbe/go-sitemap</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/g0rbe/go-sitemap" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gemalto/kmip-go github.com/gemalto/kmip-go kmip 密钥管理协议（ttlv 子包 ttlv/json/xml 编解码 + kmip 消息结构 + 部分服务端/客户端示例">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gemalto/kmip-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">KMIP 密钥管理协议（ttlv 子包 TTLV/JSON/XML 编解码 + kmip 消息结构 + 部分服务端/客户端示例</p>
+  <p class="oss-lib-module"><code>github.com/gemalto/kmip-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gemalto/kmip-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="geoknoesis/rdf-go github.com/geoknoesis/rdf-go geoknoesis/rdf-go 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/geoknoesis/rdf-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">geoknoesis/rdf-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">geoknoesis/rdf-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/geoknoesis/rdf-go。</p>
+  <p class="oss-lib-module"><code>github.com/geoknoesis/rdf-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/geoknoesis/rdf-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="geonet/kit/seis/ms github.com/geonet/kit geonet/kit/seis/ms 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/geonet/kit。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">GeoNet/kit/seis/ms</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">GeoNet/kit/seis/ms 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/GeoNet/kit。</p>
+  <p class="oss-lib-module"><code>github.com/GeoNet/kit</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/GeoNet/kit/tree/main/seis/ms" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/alovak/bertlv github.com/alovak/bertlv github.com/alovak/bertlv 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/alovak/bertlv。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/alovak/bertlv</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/alovak/bertlv 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/alovak/bertlv。</p>
+  <p class="oss-lib-module"><code>github.com/alovak/bertlv</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/alovak/bertlv" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/go-ap/jsonld github.com/go-ap/jsonld github.com/go-ap/jsonld 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/go-ap/jsonld。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/go-ap/jsonld</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">github.com/go-ap/jsonld 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/go-ap/jsonld。</p>
+  <p class="oss-lib-module"><code>github.com/go-ap/jsonld</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-ap/jsonld" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/jpmcrespo/goharvest github.com/jpmcrespo/goharvest github.com/jpmcrespo/goharvest 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/jpmcrespo/goharvest。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/jpmcrespo/goharvest</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">github.com/jpmcrespo/goharvest 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/Jpmcrespo/goharvest。</p>
+  <p class="oss-lib-module"><code>github.com/Jpmcrespo/goharvest</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/Jpmcrespo/goharvest" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/tcm1911/stix2 github.com/tcm1911/stix2 github.com/tcm1911/stix2 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/tcm1911/stix2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/TcM1911/stix2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">github.com/TcM1911/stix2 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/TcM1911/stix2。</p>
+  <p class="oss-lib-module"><code>github.com/TcM1911/stix2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/TcM1911/stix2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="glimps-re/rdap-lookup github.com/glimps-re/rdap-lookup glimps-re/rdap-lookup 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/glimps-re/rdap-lookup。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">glimps-re/rdap-lookup</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">glimps-re/rdap-lookup 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/glimps-re/rdap-lookup。</p>
+  <p class="oss-lib-module"><code>github.com/glimps-re/rdap-lookup</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://pkg.go.dev/github.com/glimps-re/rdap-lookup/pkg/rdaplookup" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-fixedwidth github.com/ianlopshire/go-fixedwidth 定宽文本编解码库（erp/银行/税务文件场景">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-fixedwidth</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">定宽文本编解码库（ERP/银行/税务文件场景</p>
+  <p class="oss-lib-module"><code>github.com/ianlopshire/go-fixedwidth</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ianlopshire/go-fixedwidth" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-gcfg/gcfg github.com/go-gcfg/gcfg go-gcfg/gcfg 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/go-gcfg/gcfg。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-gcfg/gcfg</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go-gcfg/gcfg 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/go-gcfg/gcfg。</p>
+  <p class="oss-lib-module"><code>github.com/go-gcfg/gcfg</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-gcfg/gcfg" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-javaio github.com/lujjjh/go-javaio java 对象序列化编解码（stream magic ac ed 00 05…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-javaio</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">Java 对象序列化编解码（Stream MAGIC ac ed 00 05…</p>
+  <p class="oss-lib-module"><code>github.com/lujjjh/go-javaio</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/lujjjh/go-javaio" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-openapi/jsonpointer github.com/go-openapi/jsonpointer go-openapi/jsonpointer 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/go-openapi/jsonpointer。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-openapi/jsonpointer</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go-openapi/jsonpointer 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/go-openapi/jsonpointer。</p>
+  <p class="oss-lib-module"><code>github.com/go-openapi/jsonpointer</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-openapi/jsonpointer" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-safe-csv-writer github.com/samber/go-safe-csv-writer go-safe-csv-writer 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/samber/go-safe-csv-writer。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-safe-csv-writer</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go-safe-csv-writer 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/samber/go-safe-csv-writer。</p>
+  <p class="oss-lib-module"><code>github.com/samber/go-safe-csv-writer</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/samber/go-safe-csv-writer" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-xmlfmt/xmlfmt github.com/go-xmlfmt/xmlfmt go-xmlfmt/xmlfmt 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/go-xmlfmt/xmlfmt。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-xmlfmt/xmlfmt</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">go-xmlfmt/xmlfmt 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/go-xmlfmt/xmlfmt。</p>
+  <p class="oss-lib-module"><code>github.com/go-xmlfmt/xmlfmt</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-xmlfmt/xmlfmt" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go.hacdias.com/indielib go.hacdias.com/indielib go.hacdias.com/indielib 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 go.hacdias.com/indielib。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go.hacdias.com/indielib</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">go.hacdias.com/indielib 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 go.hacdias.com/indielib。</p>
+  <p class="oss-lib-module"><code>go.hacdias.com/indielib</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://pkg.go.dev/go.hacdias.com/indielib" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go.ngs.io/jplaw-xml go.ngs.io/jplaw-xml go.ngs.io/jplaw-xml 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 go.ngs.io/jplaw-xml。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go.ngs.io/jplaw-xml</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go.ngs.io/jplaw-xml 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 go.ngs.io/jplaw-xml。</p>
+  <p class="oss-lib-module"><code>go.ngs.io/jplaw-xml</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://go.ngs.io/jplaw-xml" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="goccy/go-json github.com/goccy/go-json goccy/go-json 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/goccy/go-json。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">goccy/go-json</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">goccy/go-json 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/goccy/go-json。</p>
+  <p class="oss-lib-module"><code>github.com/goccy/go-json</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/goccy/go-json" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="goccy/go-yaml github.com/goccy/go-yaml goccy/go-yaml 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/goccy/go-yaml。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">goccy/go-yaml</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">goccy/go-yaml 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/goccy/go-yaml。</p>
+  <p class="oss-lib-module"><code>github.com/goccy/go-yaml</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/goccy/go-yaml" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gocsv github.com/gocarina/gocsv gocsv 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/gocarina/gocsv。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gocsv</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gocsv 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/gocarina/gocsv。</p>
+  <p class="oss-lib-module"><code>github.com/gocarina/gocsv</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gocarina/gocsv" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gojay github.com/francoispqt/gojay gojay 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/francoispqt/gojay。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gojay</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">gojay 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/francoispqt/gojay。</p>
+  <p class="oss-lib-module"><code>github.com/francoispqt/gojay</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/francoispqt/gojay" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gojq github.com/itchyny/gojq jq 查询语言纯 go 实现（parse→compile→run 迭代器">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gojq</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">jq 查询语言纯 Go 实现（Parse→Compile→Run 迭代器</p>
+  <p class="oss-lib-module"><code>github.com/itchyny/gojq</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/itchyny/gojq" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="google/go-jsonnet github.com/google/go-jsonnet google/go-jsonnet 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/google/go-jsonnet。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">google/go-jsonnet</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">google/go-jsonnet 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/google/go-jsonnet。</p>
+  <p class="oss-lib-module"><code>github.com/google/go-jsonnet</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/google/go-jsonnet" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="google/starlark-go go.starlark.net google/starlark-go 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 go.starlark.net。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">google/starlark-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">google/starlark-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 go.starlark.net。</p>
+  <p class="oss-lib-module"><code>go.starlark.net</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/google/starlark-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="goroslib github.com/aler9/goroslib goroslib 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/aler9/goroslib。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">goroslib</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">goroslib 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/aler9/goroslib。</p>
+  <p class="oss-lib-module"><code>github.com/aler9/goroslib</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/aler9/goroslib" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="goxml2json github.com/basgys/goxml2json goxml2json 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/basgys/goxml2json。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">goxml2json</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">goxml2json 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/basgys/goxml2json。</p>
+  <p class="oss-lib-module"><code>github.com/basgys/goxml2json</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/basgys/goxml2json" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="grokify/h5p-go github.com/grokify/h5pkit grokify/h5p-go 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/grokify/h5pkit。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">grokify/h5p-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">grokify/h5p-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/grokify/h5pkit。</p>
+  <p class="oss-lib-module"><code>github.com/grokify/h5pkit</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/grokify/h5pkit" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="grokify/taxonomykit github.com/grokify/taxonomykit grokify/taxonomykit 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/grokify/taxonomykit。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">grokify/taxonomykit</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">grokify/taxonomykit 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/grokify/taxonomykit。</p>
+  <p class="oss-lib-module"><code>github.com/grokify/taxonomykit</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/grokify/taxonomykit" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gurkankaymak/hocon github.com/gurkankaymak/hocon gurkankaymak/hocon 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/gurkankaymak/hocon。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gurkankaymak/hocon</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gurkankaymak/hocon 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/gurkankaymak/hocon。</p>
+  <p class="oss-lib-module"><code>github.com/gurkankaymak/hocon</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gurkankaymak/hocon" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hashicorp/go-hclog github.com/hashicorp/go-hclog hashicorp/go-hclog 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/hashicorp/go-hclog。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hashicorp/go-hclog</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">hashicorp/go-hclog 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/hashicorp/go-hclog。</p>
+  <p class="oss-lib-module"><code>github.com/hashicorp/go-hclog</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hashicorp/go-hclog" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hishamkaram/geoserver/v2 github.com/hishamkaram/geoserver/v2 geoserver rest 客户端（ows/wfs/wcs/workspaces">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hishamkaram/geoserver/v2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">GeoServer REST 客户端（ows/wfs/wcs/workspaces</p>
+  <p class="oss-lib-module"><code>github.com/hishamkaram/geoserver/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hishamkaram/geoserver/v2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hstern/go-secevent github.com/hstern/go-secevent hstern/go-secevent 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/hstern/go-secevent。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hstern/go-secevent</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">hstern/go-secevent 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/hstern/go-secevent。</p>
+  <p class="oss-lib-module"><code>github.com/hstern/go-secevent</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hstern/go-secevent" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hstern/go-ssf github.com/hstern/go-ssf hstern/go-ssf 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/hstern/go-ssf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hstern/go-ssf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">hstern/go-ssf 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/hstern/go-ssf。</p>
+  <p class="oss-lib-module"><code>github.com/hstern/go-ssf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hstern/go-ssf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hyphengolang/isbn github.com/hyphengolang/isbn hyphengolang/isbn 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/hyphengolang/isbn。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hyphengolang/isbn</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">hyphengolang/isbn 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/hyphengolang/isbn。</p>
+  <p class="oss-lib-module"><code>github.com/hyphengolang/isbn</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hyphengolang/isbn" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="iana github.com/ksinica/iana iana 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/ksinica/iana。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">iana</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">iana 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/ksinica/iana。</p>
+  <p class="oss-lib-module"><code>github.com/ksinica/iana</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ksinica/iana" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="iand/gordf github.com/iand/gordf iand/gordf 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/iand/gordf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">iand/gordf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Unlicense</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">iand/gordf 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/iand/gordf。</p>
+  <p class="oss-lib-module"><code>github.com/iand/gordf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/iand/gordf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="inkeliz/karmem karmem.org 二进制序列化代码生成（karmem.org/golang writer/reader、alloc/…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">inkeliz/karmem</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">二进制序列化代码生成（karmem.org/golang Writer/Reader、Alloc/…</p>
+  <p class="oss-lib-module"><code>karmem.org</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/inkeliz/karmem" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="iotechsystems/onvif github.com/iotechsystems/onvif iotechsystems/onvif 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/iotechsystems/onvif。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">IOTechSystems/onvif</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">IOTechSystems/onvif 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/IOTechSystems/onvif。</p>
+  <p class="oss-lib-module"><code>github.com/IOTechSystems/onvif</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/IOTechSystems/onvif" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jarcoal/httpmock github.com/jarcoal/httpmock jarcoal/httpmock 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/jarcoal/httpmock。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jarcoal/httpmock</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">jarcoal/httpmock 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/jarcoal/httpmock。</p>
+  <p class="oss-lib-module"><code>github.com/jarcoal/httpmock</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jarcoal/httpmock" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jay-tank/cinderscope github.com/jay-tank/cinderscope 云用量碳足迹估算（carbon：csv/json 解析、defaultfactors、pue、按服务/区域汇总、同洲低炭区域推荐">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jay-tank/cinderscope</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">云用量碳足迹估算（carbon：CSV/JSON 解析、DefaultFactors、PUE、按服务/区域汇总、同洲低炭区域推荐</p>
+  <p class="oss-lib-module"><code>github.com/jay-tank/cinderscope</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jay-tank/cinderscope" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jens18/lgresu github.com/jens18/lgresu jens18/lgresu 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/jens18/lgresu。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jens18/lgresu</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">jens18/lgresu 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/jens18/lgresu。</p>
+  <p class="oss-lib-module"><code>github.com/jens18/lgresu</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jens18/lgresu" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jettison github.com/wi2l/jettison jettison 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/wi2l/jettison。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jettison</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">jettison 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/wI2L/jettison。</p>
+  <p class="oss-lib-module"><code>github.com/wI2L/jettison</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/wI2L/jettison" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jingo github.com/bet365/jingo jingo 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/bet365/jingo。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jingo</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">jingo 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/bet365/jingo。</p>
+  <p class="oss-lib-module"><code>github.com/bet365/jingo</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bet365/jingo" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jmank88/zillow github.com/jmank88/zillow jmank88/zillow 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/jmank88/zillow。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jmank88/zillow</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">jmank88/zillow 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/jmank88/zillow。</p>
+  <p class="oss-lib-module"><code>github.com/jmank88/zillow</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jmank88/zillow" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="json github.com/go-json-experiment/json json 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/go-json-experiment/json。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">json</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">json 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/go-json-experiment/json。</p>
+  <p class="oss-lib-module"><code>github.com/go-json-experiment/json</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-json-experiment/json" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="json-patch github.com/evanphx/json-patch/v5 json-patch 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/evanphx/json-patch/v5。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">json-patch</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">json-patch 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/evanphx/json-patch/v5。</p>
+  <p class="oss-lib-module"><code>github.com/evanphx/json-patch/v5</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/evanphx/json-patch" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jsonpack github.com/arloliu/jsonpack schema 驱动紧凑 json 二进制编解码">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jsonpack</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">schema 驱动紧凑 JSON 二进制编解码</p>
+  <p class="oss-lib-module"><code>github.com/arloliu/jsonpack</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/arloliu/jsonpack" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jsonschema github.com/invopop/jsonschema 由 go 结构体反射生成 json schema（draft 2020-12">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jsonschema</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">由 Go 结构体反射生成 JSON Schema（draft 2020-12</p>
+  <p class="oss-lib-module"><code>github.com/invopop/jsonschema</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/invopop/jsonschema" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jsony github.com/orsinium-labs/jsony jsony 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/orsinium-labs/jsony。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jsony</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">jsony 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/orsinium-labs/jsony。</p>
+  <p class="oss-lib-module"><code>github.com/orsinium-labs/jsony</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/orsinium-labs/jsony" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jzon github.com/zerosnake0/jzon json 编解码（自定义 encoder/decoder 选项">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jzon</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">JSON 编解码（自定义 Encoder/Decoder 选项</p>
+  <p class="oss-lib-module"><code>github.com/zerosnake0/jzon</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/zerosnake0/jzon" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="k8nstantin/go-leiden github.com/k8nstantin/go-leiden k8nstantin/go-leiden 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/k8nstantin/go-leiden。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">k8nstantin/go-leiden</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">k8nstantin/go-leiden 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/k8nstantin/go-leiden。</p>
+  <p class="oss-lib-module"><code>github.com/k8nstantin/go-leiden</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/k8nstantin/go-leiden" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="kalifun/vda5050-types-go github.com/kalifun/vda5050-types-go kalifun/vda5050-types-go 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/kalifun/vda5050-types-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">kalifun/vda5050-types-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">kalifun/vda5050-types-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/kalifun/vda5050-types-go。</p>
+  <p class="oss-lib-module"><code>github.com/kalifun/vda5050-types-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/kalifun/vda5050-types-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="kaptinlin/jsonschema github.com/kaptinlin/jsonschema kaptinlin/jsonschema 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/kaptinlin/jsonschema。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">kaptinlin/jsonschema</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">kaptinlin/jsonschema 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/kaptinlin/jsonschema。</p>
+  <p class="oss-lib-module"><code>github.com/kaptinlin/jsonschema</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/kaptinlin/jsonschema" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="kcl-lang/kcl-go kcl-lang.io/kcl-go kcl 配置/策略语言 go sdk（run/runfiles、schema/约束、yaml/…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">kcl-lang/kcl-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">KCL 配置/策略语言 Go SDK（Run/RunFiles、schema/约束、YAML/…</p>
+  <p class="oss-lib-module"><code>kcl-lang.io/kcl-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/kcl-lang/kcl-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="kenkyu392/go-tm github.com/kenkyu392/go-tm tmx1.4最小编解码">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">kenkyu392/go-tm</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">TMX1.4最小编解码</p>
+  <p class="oss-lib-module"><code>github.com/kenkyu392/go-tm</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/kenkyu392/go-tm" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="knroy/go-xmlsec github.com/knroy/go-xmlsec knroy/go-xmlsec 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/knroy/go-xmlsec。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">knroy/go-xmlsec</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">knroy/go-xmlsec 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/knroy/go-xmlsec。</p>
+  <p class="oss-lib-module"><code>github.com/knroy/go-xmlsec</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/knroy/go-xmlsec" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="lestrrat-go/helium github.com/lestrrat-go/helium xml/xpath/xslt 处理（c14n/catalog/html/enum 等">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">lestrrat-go/helium</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">XML/XPath/XSLT 处理（c14n/catalog/html/enum 等</p>
+  <p class="oss-lib-module"><code>github.com/lestrrat-go/helium</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/lestrrat-go/helium" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="lzambarda/goflat github.com/lzambarda/goflat lzambarda/goflat 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/lzambarda/goflat。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">lzambarda/goflat</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">lzambarda/goflat 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/lzambarda/goflat。</p>
+  <p class="oss-lib-module"><code>github.com/lzambarda/goflat</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/lzambarda/goflat" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="magiconair/properties github.com/magiconair/properties app.name=invoice-api、replicas…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">magiconair/properties</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">app.name=invoice-api、replicas…</p>
+  <p class="oss-lib-module"><code>github.com/magiconair/properties</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/magiconair/properties" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mailgun/mailgun-go/v4 github.com/mailgun/mailgun-go/v4 mailgun/mailgun-go/v4 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/mailgun/mailgun-go/v4。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mailgun/mailgun-go/v4</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">mailgun/mailgun-go/v4 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/mailgun/mailgun-go/v4。</p>
+  <p class="oss-lib-module"><code>github.com/mailgun/mailgun-go/v4</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mailgun/mailgun-go/v4" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="marc21 github.com/miku/marc21 marc21 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/miku/marc21。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">MARC21</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">LGPL-3.0</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">MARC21 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/miku/marc21。</p>
+  <p class="oss-lib-module"><code>github.com/miku/marc21</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/miku/marc21" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mheers/open-masterdata-golang github.com/mheers/open-masterdata-golang open masterdata(omd) rest/json 产品主数据 sdk（德国建筑服务商贸，oa…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mheers/open-masterdata-golang</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">Open Masterdata(OMD) REST/JSON 产品主数据 SDK（德国建筑服务商贸，OA…</p>
+  <p class="oss-lib-module"><code>github.com/mheers/open-masterdata-golang</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mheers/open-masterdata-golang" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mikefarah/yq/v4 github.com/mikefarah/yq/v4 mikefarah/yq/v4 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/mikefarah/yq/v4。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mikefarah/yq/v4</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">mikefarah/yq/v4 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/mikefarah/yq/v4。</p>
+  <p class="oss-lib-module"><code>github.com/mikefarah/yq/v4</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mikefarah/yq/v4" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="moov-io/bertlv github.com/moov-io/bertlv moov-io/bertlv 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/moov-io/bertlv。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">moov-io/bertlv</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">moov-io/bertlv 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/moov-io/bertlv。</p>
+  <p class="oss-lib-module"><code>github.com/moov-io/bertlv</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/moov-io/bertlv" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="moov-io/irs github.com/moov-io/irs moov-io/irs 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/moov-io/irs。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">moov-io/irs</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">moov-io/irs 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/moov-io/irs。</p>
+  <p class="oss-lib-module"><code>github.com/moov-io/irs</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/moov-io/irs" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="moriloop/influxdb-line-protocol-to-json github.com/moriloop/influxdb-line-protocol-to-json moriloop/influxdb-line-protocol-to-json 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/moriloop/influxdb-line-protocol-to-json。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">moriloop/influxdb-line-protocol-to-json</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">基础</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">moriloop/influxdb-line-protocol-to-json 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/moriloop/influxdb-line-protocol-to-json。</p>
+  <p class="oss-lib-module"><code>github.com/moriloop/influxdb-line-protocol-to-json</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/moriloop/influxdb-line-protocol-to-json" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="n4darae/shrt github.com/n4darae/shrt n4darae/shrt 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/n4darae/shrt。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">N4darae/shrt</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">N4darae/shrt 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/N4darae/shrt。</p>
+  <p class="oss-lib-module"><code>github.com/N4darae/shrt</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/N4darae/shrt" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="nagare-media/models.go github.com/nagare-media/models.go nagare-media/models.go 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/nagare-media/models.go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">nagare-media/models.go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">nagare-media/models.go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/nagare-media/models.go。</p>
+  <p class="oss-lib-module"><code>github.com/nagare-media/models.go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/nagare-media/models.go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="nisimpson/jsonapi/v2 github.com/nisimpson/jsonapi/v2 nisimpson/jsonapi/v2 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/nisimpson/jsonapi/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">nisimpson/jsonapi/v2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">nisimpson/jsonapi/v2 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/nisimpson/jsonapi/v2。</p>
+  <p class="oss-lib-module"><code>github.com/nisimpson/jsonapi/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/nisimpson/jsonapi/v2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="nlink-jp/mailparse github.com/nlink-jp/mailparse 邮件取证解析（eml/outlook msg(ole2/cfb)/tnef winmail.dat）：头部保序且重复保留、mi…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">nlink-jp/mailparse</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">邮件取证解析（EML/Outlook MSG(OLE2/CFB)/TNEF winmail.dat）：头部保序且重复保留、MI…</p>
+  <p class="oss-lib-module"><code>github.com/nlink-jp/mailparse</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/nlink-jp/mailparse" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="notaryproject/notation-go github.com/notaryproject/notation-go notaryproject/notation-go 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/notaryproject/notation-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">notaryproject/notation-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">notaryproject/notation-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/notaryproject/notation-go。</p>
+  <p class="oss-lib-module"><code>github.com/notaryproject/notation-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/notaryproject/notation-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="ovh/kmip-go github.com/ovh/kmip-go kmip 1.0–1.4 客户端+服务端（ttlv/xml/json/text 编…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ovh/kmip-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">KMIP 1.0–1.4 客户端+服务端（TTLV/XML/JSON/text 编…</p>
+  <p class="oss-lib-module"><code>github.com/ovh/kmip-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ovh/kmip-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="paesslerag/jsonpath github.com/paesslerag/jsonpath paesslerag/jsonpath 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/paesslerag/jsonpath。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">PaesslerAG/jsonpath</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">PaesslerAG/jsonpath 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/PaesslerAG/jsonpath。</p>
+  <p class="oss-lib-module"><code>github.com/PaesslerAG/jsonpath</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/PaesslerAG/jsonpath" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="passkit github.com/alvinbaena/passkit passkit 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/alvinbaena/passkit。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">passkit</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">passkit 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/alvinbaena/passkit。</p>
+  <p class="oss-lib-module"><code>github.com/alvinbaena/passkit</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/alvinbaena/passkit" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="patent-dev/uspto-odp github.com/patent-dev/uspto-odp uspto 开放数据 api 客户端（generated/oa, oasearch, tmd, tsdr">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">patent-dev/uspto-odp</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">USPTO 开放数据 API 客户端（generated/oa, oasearch, tmd, tsdr</p>
+  <p class="oss-lib-module"><code>github.com/patent-dev/uspto-odp</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/patent-dev/uspto-odp" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="pbagtoltol/omniwriter github.com/pbagtoltol/omniwriter 多格式转换（json/csv/edi(x12/edifact)/xml/文本，schema 驱动 transfor…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">pbagtoltol/omniwriter</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">多格式转换（JSON/CSV/EDI(X12/EDIFACT)/XML/文本，schema 驱动 Transfor…</p>
+  <p class="oss-lib-module"><code>github.com/pbagtoltol/omniwriter</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/pbagtoltol/omniwriter" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="pelletier/go-toml github.com/pelletier/go-toml pelletier/go-toml 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/pelletier/go-toml。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">pelletier/go-toml</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">pelletier/go-toml 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/pelletier/go-toml。</p>
+  <p class="oss-lib-module"><code>github.com/pelletier/go-toml</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/pelletier/go-toml" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="peterhellberg/zon github.com/peterhellberg/zon zon 数据格式编解码">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">peterhellberg/zon</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">基础</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">ZON 数据格式编解码</p>
+  <p class="oss-lib-module"><code>github.com/peterhellberg/zon</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/peterhellberg/zon" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="philandstuff/dhall-golang/v6 github.com/philandstuff/dhall-golang/v6 philandstuff/dhall-golang/v6 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/philandstuff/dhall-golang/v6。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">philandstuff/dhall-golang/v6</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">philandstuff/dhall-golang/v6 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/philandstuff/dhall-golang/v6。</p>
+  <p class="oss-lib-module"><code>github.com/philandstuff/dhall-golang/v6</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/philandstuff/dhall-golang/v6" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="phith0n/zkar github.com/phith0n/zkar phith0n/zkar 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/phith0n/zkar。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">phith0n/zkar</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">phith0n/zkar 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/phith0n/zkar。</p>
+  <p class="oss-lib-module"><code>github.com/phith0n/zkar</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/phith0n/zkar" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="piprate/json-gold github.com/piprate/json-gold piprate/json-gold 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/piprate/json-gold。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">piprate/json-gold</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">piprate/json-gold 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/piprate/json-gold。</p>
+  <p class="oss-lib-module"><code>github.com/piprate/json-gold</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/piprate/json-gold" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="planetlabs/go-ogc/filter github.com/planetlabs/go-ogc/filter planetlabs/go-ogc/filter 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/planetlabs/go-ogc/filter。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">planetlabs/go-ogc/filter</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">planetlabs/go-ogc/filter 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/planetlabs/go-ogc/filter。</p>
+  <p class="oss-lib-module"><code>github.com/planetlabs/go-ogc/filter</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/planetlabs/go-ogc/filter" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="plivo/plivo-go/v7 github.com/plivo/plivo-go/v7 plivo sms/语音 api 客户端（含 jwt/xml 子包">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">plivo/plivo-go/v7</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">Plivo SMS/语音 API 客户端（含 jwt/xml 子包</p>
+  <p class="oss-lib-module"><code>github.com/plivo/plivo-go/v7</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/plivo/plivo-go/v7" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="praetorian-inc/nerva github.com/praetorian-inc/nerva praetorian-inc/nerva 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/praetorian-inc/nerva。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">praetorian-inc/nerva</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">praetorian-inc/nerva 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/praetorian-inc/nerva。</p>
+  <p class="oss-lib-module"><code>github.com/praetorian-inc/nerva</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/praetorian-inc/nerva" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="refmt github.com/polydawn/refmt 多格式序列化框架（json/cbor + atlas 映射">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">refmt</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">多格式序列化框架（JSON/CBOR + atlas 映射</p>
+  <p class="oss-lib-module"><code>github.com/polydawn/refmt</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/polydawn/refmt" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="reiver/go-telnet github.com/reiver/go-telnet reiver/go-telnet 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/reiver/go-telnet。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">reiver/go-telnet</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">reiver/go-telnet 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/reiver/go-telnet。</p>
+  <p class="oss-lib-module"><code>github.com/reiver/go-telnet</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/reiver/go-telnet" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="rhevorn/shape github.com/rhevorn/shape rhevorn/shape 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/rhevorn/shape。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">rhevorn/shape</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">rhevorn/shape 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/rhevorn/shape。</p>
+  <p class="oss-lib-module"><code>github.com/rhevorn/shape</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/rhevorn/shape" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="richardlehane/crock32 github.com/richardlehane/crock32 richardlehane/crock32 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/richardlehane/crock32。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">richardlehane/crock32</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">richardlehane/crock32 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/richardlehane/crock32。</p>
+  <p class="oss-lib-module"><code>github.com/richardlehane/crock32</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/richardlehane/crock32" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="rssblue/types github.com/rssblue/types rssblue/types 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/rssblue/types。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">rssblue/types</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">rssblue/types 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/rssblue/types。</p>
+  <p class="oss-lib-module"><code>github.com/rssblue/types</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/rssblue/types" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="santhosh-tekuri/jsonschema/v6 github.com/santhosh-tekuri/jsonschema/v6 santhosh-tekuri/jsonschema/v6 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/santhosh-tekuri/jsonschema/v6。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">santhosh-tekuri/jsonschema/v6</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">santhosh-tekuri/jsonschema/v6 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/santhosh-tekuri/jsonschema/v6。</p>
+  <p class="oss-lib-module"><code>github.com/santhosh-tekuri/jsonschema/v6</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/santhosh-tekuri/jsonschema" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="sclevine/yj github.com/sclevine/yj sclevine/yj 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/sclevine/yj。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">sclevine/yj</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">sclevine/yj 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/sclevine/yj。</p>
+  <p class="oss-lib-module"><code>github.com/sclevine/yj</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/sclevine/yj" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="sdcxtech/nuonuo github.com/sdcxtech/nuonuo sdcxtech/nuonuo 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/sdcxtech/nuonuo。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">sdcxtech/nuonuo</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">sdcxtech/nuonuo 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/sdcxtech/nuonuo。</p>
+  <p class="oss-lib-module"><code>github.com/sdcxtech/nuonuo</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/sdcxtech/nuonuo" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="securebytes github.com/meehow/securebytes securebytes 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/meehow/securebytes。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">securebytes</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">LGPL-3.0</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">securebytes 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/meehow/securebytes。</p>
+  <p class="oss-lib-module"><code>github.com/meehow/securebytes</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/meehow/securebytes" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="seehuhn.de/go/icc seehuhn.de/go/icc icc 色彩配置文件解析">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">seehuhn.de/go/icc</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3</span><span class="oss-badge oss-badge-quality">基础</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">ICC 色彩配置文件解析</p>
+  <p class="oss-lib-module"><code>seehuhn.de/go/icc</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://seehuhn.de/go/icc" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="sfomuseum/go-csvdict github.com/sfomuseum/go-csvdict sfomuseum/go-csvdict 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/sfomuseum/go-csvdict。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">sfomuseum/go-csvdict</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">sfomuseum/go-csvdict 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/sfomuseum/go-csvdict。</p>
+  <p class="oss-lib-module"><code>github.com/sfomuseum/go-csvdict</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/sfomuseum/go-csvdict" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="shoobyban/json5 github.com/shoobyban/json5 shoobyban/json5 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/shoobyban/json5。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">shoobyban/json5</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">shoobyban/json5 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/shoobyban/json5。</p>
+  <p class="oss-lib-module"><code>github.com/shoobyban/json5</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/shoobyban/json5" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="skarm/xmlsec github.com/skarm/xmlsec xml-dsig 纯 go（c14n 1.0/1.1、exclusive c14n、cms、签名/加密/证据链">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">skarm/xmlsec</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">XML-DSig 纯 Go（C14N 1.0/1.1、Exclusive C14N、CMS、签名/加密/证据链</p>
+  <p class="oss-lib-module"><code>github.com/skarm/xmlsec</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/skarm/xmlsec" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="spf13/pathologize github.com/spf13/pathologize spf13/pathologize 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/spf13/pathologize。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">spf13/pathologize</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">spf13/pathologize 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/spf13/pathologize。</p>
+  <p class="oss-lib-module"><code>github.com/spf13/pathologize</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/spf13/pathologize" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="stmath/go-qti github.com/stmath/go-qti stmath/go-qti 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/stmath/go-qti。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">stmath/go-qti</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">stmath/go-qti 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/stmath/go-qti。</p>
+  <p class="oss-lib-module"><code>github.com/stmath/go-qti</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/stmath/go-qti" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="stoewer/go-week github.com/stoewer/go-week stoewer/go-week 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/stoewer/go-week。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">stoewer/go-week</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">stoewer/go-week 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/stoewer/go-week。</p>
+  <p class="oss-lib-module"><code>github.com/stoewer/go-week</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/stoewer/go-week" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="structs github.com/fatih/structs structs 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/fatih/structs。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">structs</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">structs 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/fatih/structs。</p>
+  <p class="oss-lib-module"><code>github.com/fatih/structs</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/fatih/structs" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="telemachus/gradebook github.com/telemachus/gradebook telemachus/gradebook 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/telemachus/gradebook。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">telemachus/gradebook</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">telemachus/gradebook 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/telemachus/gradebook。</p>
+  <p class="oss-lib-module"><code>github.com/telemachus/gradebook</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/telemachus/gradebook" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="thijskoot/openlineage-go github.com/thijskoot/openlineage-go thijskoot/openlineage-go 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/thijskoot/openlineage-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ThijsKoot/openlineage-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">ThijsKoot/openlineage-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/ThijsKoot/openlineage-go。</p>
+  <p class="oss-lib-module"><code>github.com/ThijsKoot/openlineage-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ThijsKoot/openlineage-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="threatcl/go-otm github.com/threatcl/go-otm/pkg/otm threatcl/go-otm 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/threatcl/go-otm/pkg/otm。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">threatcl/go-otm</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">threatcl/go-otm 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/threatcl/go-otm/pkg/otm。</p>
+  <p class="oss-lib-module"><code>github.com/threatcl/go-otm/pkg/otm</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/threatcl/go-otm" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="threedotslabs/watermill github.com/threedotslabs/watermill threedotslabs/watermill 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/threedotslabs/watermill。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ThreeDotsLabs/watermill</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">ThreeDotsLabs/watermill 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/ThreeDotsLabs/watermill。</p>
+  <p class="oss-lib-module"><code>github.com/ThreeDotsLabs/watermill</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ThreeDotsLabs/watermill" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="tidwall/gjson github.com/tidwall/gjson tidwall/gjson 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/tidwall/gjson。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">tidwall/gjson</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">tidwall/gjson 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/tidwall/gjson。</p>
+  <p class="oss-lib-module"><code>github.com/tidwall/gjson</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/tidwall/gjson" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="tidwall/sjson github.com/tidwall/sjson tidwall/sjson 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/tidwall/sjson。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">tidwall/sjson</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">tidwall/sjson 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/tidwall/sjson。</p>
+  <p class="oss-lib-module"><code>github.com/tidwall/sjson</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/tidwall/sjson" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="tierpod/dmarc-report-converter github.com/tierpod/dmarc-report-converter tierpod/dmarc-report-converter 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/tierpod/dmarc-report-converter。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">tierpod/dmarc-report-converter</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">tierpod/dmarc-report-converter 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/tierpod/dmarc-report-converter。</p>
+  <p class="oss-lib-module"><code>github.com/tierpod/dmarc-report-converter</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/tierpod/dmarc-report-converter" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="tjst-t/boxloom boxloom 模块路径 boxloom（仓库 /boxloom 子目录，非 github.com/tjst-t/boxloom/boxloo…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">tjst-t/boxloom</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">模块路径 boxloom（仓库 /boxloom 子目录，非 github.com/tjst-t/boxloom/boxloo…</p>
+  <p class="oss-lib-module"><code>boxloom</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/tjst-t/boxloom" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="toitware/ubjson github.com/toitware/ubjson toitware/ubjson 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/toitware/ubjson。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">toitware/ubjson</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">toitware/ubjson 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/toitware/ubjson。</p>
+  <p class="oss-lib-module"><code>github.com/toitware/ubjson</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/toitware/ubjson" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="tomrford/gocan/cdd github.com/tomrford/gocan/cdd tomrford/gocan/cdd 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/tomrford/gocan/cdd。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">tomrford/gocan/cdd</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">tomrford/gocan/cdd 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/tomrford/gocan/cdd。</p>
+  <p class="oss-lib-module"><code>github.com/tomrford/gocan/cdd</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/tomrford/gocan" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="tomwright/dasel github.com/tomwright/dasel tomwright/dasel 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/tomwright/dasel。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">tomwright/dasel</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">tomwright/dasel 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/tomwright/dasel。</p>
+  <p class="oss-lib-module"><code>github.com/tomwright/dasel</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/tomwright/dasel" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="tsenart/vegeta/v12 github.com/tsenart/vegeta/v12 tsenart/vegeta/v12 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/tsenart/vegeta/v12。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">tsenart/vegeta/v12</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">tsenart/vegeta/v12 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/tsenart/vegeta/v12。</p>
+  <p class="oss-lib-module"><code>github.com/tsenart/vegeta/v12</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/tsenart/vegeta/v12" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="tweecore/dsfinvk github.com/tweecore/dsfinvk tweecore/dsfinvk 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/tweecore/dsfinvk。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">tweecore/dsfinvk</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">tweecore/dsfinvk 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/tweecore/dsfinvk。</p>
+  <p class="oss-lib-module"><code>github.com/tweecore/dsfinvk</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/tweecore/dsfinvk" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="ubjson github.com/jmank88/ubjson ubjson 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/jmank88/ubjson。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ubjson</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">ubjson 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/jmank88/ubjson。</p>
+  <p class="oss-lib-module"><code>github.com/jmank88/ubjson</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jmank88/ubjson" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="uusense/androidbinary github.com/uusense/androidbinary uusense/androidbinary 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/uusense/androidbinary。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">uusense/androidbinary</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">uusense/androidbinary 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/uusense/androidbinary。</p>
+  <p class="oss-lib-module"><code>github.com/uusense/androidbinary</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/uusense/androidbinary" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="verily-src/fhirpath-go github.com/verily-src/fhirpath-go verily-src/fhirpath-go 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/verily-src/fhirpath-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">verily-src/fhirpath-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">verily-src/fhirpath-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/verily-src/fhirpath-go。</p>
+  <p class="oss-lib-module"><code>github.com/verily-src/fhirpath-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/verily-src/fhirpath-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="vmihailenco/msgpack github.com/vmihailenco/msgpack messagepack 编解码（结构体/切片/扩展">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">vmihailenco/msgpack</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">MessagePack 编解码（结构体/切片/扩展</p>
+  <p class="oss-lib-module"><code>github.com/vmihailenco/msgpack</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/vmihailenco/msgpack" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="web-of-things-open-source/thingdescription-go github.com/web-of-things-open-source/thingdescription-go web-of-things-open-source/thingdescription-go 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/web-of-things-open-source/thingdescription-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">web-of-things-open-source/thingdescription-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">web-of-things-open-source/thingdescription-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/web-of-things-open-source/thingdescription-go。</p>
+  <p class="oss-lib-module"><code>github.com/web-of-things-open-source/thingdescription-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/web-of-things-open-source/thingdescription-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="xeipuuv/gojsonschema github.com/xeipuuv/gojsonschema xeipuuv/gojsonschema 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/xeipuuv/gojsonschema。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">xeipuuv/gojsonschema</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">xeipuuv/gojsonschema 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/xeipuuv/gojsonschema。</p>
+  <p class="oss-lib-module"><code>github.com/xeipuuv/gojsonschema</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/xeipuuv/gojsonschema" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="yaml github.com/ghodss/yaml yaml 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/ghodss/yaml。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">yaml</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">yaml 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/ghodss/yaml。</p>
+  <p class="oss-lib-module"><code>github.com/ghodss/yaml</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ghodss/yaml" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="yaml/go-yaml github.com/yaml/go-yaml yaml/go-yaml 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/yaml/go-yaml。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">yaml/go-yaml</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">yaml/go-yaml 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/yaml/go-yaml。</p>
+  <p class="oss-lib-module"><code>github.com/yaml/go-yaml</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/yaml/go-yaml" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="yukithm/json2csv github.com/yukithm/json2csv yukithm/json2csv 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/yukithm/json2csv。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">yukithm/json2csv</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">yukithm/json2csv 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/yukithm/json2csv。</p>
+  <p class="oss-lib-module"><code>github.com/yukithm/json2csv</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/yukithm/json2csv" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="ywangd/gobufrkit github.com/ywangd/gobufrkit ywangd/gobufrkit 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/ywangd/gobufrkit。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ywangd/gobufrkit</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">ywangd/gobufrkit 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/ywangd/gobufrkit。</p>
+  <p class="oss-lib-module"><code>github.com/ywangd/gobufrkit</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ywangd/gobufrkit" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="zeebo/bencode github.com/zeebo/bencode zeebo/bencode 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/zeebo/bencode。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">zeebo/bencode</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">zeebo/bencode 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/zeebo/bencode。</p>
+  <p class="oss-lib-module"><code>github.com/zeebo/bencode</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/zeebo/bencode" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="zew/go-questionnaire github.com/zew/go-questionnaire zew/go-questionnaire 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/zew/go-questionnaire。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">zew/go-questionnaire</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">zew/go-questionnaire 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/zew/go-questionnaire。</p>
+  <p class="oss-lib-module"><code>github.com/zew/go-questionnaire</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/zew/go-questionnaire" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="zsiec/ccx github.com/zsiec/ccx zsiec/ccx 是 数据与格式 / 序列化与格式 场景下的 go 开源库，模块路径为 github.com/zsiec/ccx。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">zsiec/ccx</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">zsiec/ccx 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/zsiec/ccx。</p>
+  <p class="oss-lib-module"><code>github.com/zsiec/ccx</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/zsiec/ccx" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section>
+<section class="oss-empty-state"><h2>没有找到合适的库？</h2><p>返回大类可比较相邻场景，或回到 OSS 首页查看本类全部 323 个条目。</p><a class="oss-text-link" href="../index.html">浏览数据与格式全部场景与库 →</a></section>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../../index.html">返回主站</a><a href="../../../index.html">开源库首页</a><a href="../../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../../assets/oss-search.js" defer></script>
+</body>
+</html>

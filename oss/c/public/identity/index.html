@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>身份证件与 KYC · 23 个库 | 法规与标准 | 开源库说明书</title>
+<meta name="description" content="浏览法规与标准中的身份证件与 KYC场景，共 23 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/c/public/identity/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="身份证件与 KYC · 23 个库 | 法规与标准 | 开源库说明书">
+<meta property="og:description" content="浏览法规与标准中的身份证件与 KYC场景，共 23 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/c/public/identity/">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="身份证件与 KYC · 23 个库 | 法规与标准 | 开源库说明书">
+<meta name="twitter:description" content="浏览法规与标准中的身份证件与 KYC场景，共 23 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<link rel="stylesheet" href="../../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"身份证件与 KYC","description":"法规与标准 / 身份证件与 KYC 开源库列表","url":"https://screscent.github.io/xiaoning-ai-tools/oss/c/public/identity/","numberOfItems":23,"itemListElement":[{"@type":"ListItem","position":1,"name":"adrg/postcode","url":"https://github.com/adrg/postcode"},{"@type":"ListItem","position":2,"name":"biter777/countries","url":"https://github.com/biter777/countries"},{"@type":"ListItem","position":3,"name":"bluesky335/IDCheck","url":"https://github.com/bluesky335/IDCheck"},{"@type":"ListItem","position":4,"name":"bobadilla-tech/holidays-per-country","url":"https://github.com/bobadilla-tech/holidays-per-country"},{"@type":"ListItem","position":5,"name":"bojanz/address","url":"https://github.com/bojanz/address"},{"@type":"ListItem","position":6,"name":"bojanz/currency","url":"https://github.com/bojanz/currency"},{"@type":"ListItem","position":7,"name":"BurntSushi/cif","url":"https://github.com/BurntSushi/cif"},{"@type":"ListItem","position":8,"name":"ChrisMuir/address-parse-china","url":"https://github.com/ChrisMuir/address-parse-china"},{"@type":"ListItem","position":9,"name":"didit-protocol/sdk-go","url":"https://github.com/didit-protocol/sdk-go"},{"@type":"ListItem","position":10,"name":"entid-org/entid-go","url":"https://github.com/entid-org/entid-go"},{"@type":"ListItem","position":11,"name":"flaticols/countrycodes","url":"https://github.com/flaticols/countrycodes"},{"@type":"ListItem","position":12,"name":"github.com/georgepadayatti/mdoc","url":"https://github.com/georgepadayatti/mdoc"},{"@type":"ListItem","position":13,"name":"github.com/luikyv/go-sdjwt","url":"https://github.com/luikyv/go-sdjwt"},{"@type":"ListItem","position":14,"name":"gmb-eudi/go-mdoc","url":"https://github.com/gmb-eudi/go-mdoc"},{"@type":"ListItem","position":15,"name":"hyperscale-stack/businessid","url":"https://github.com/hyperscale-stack/businessid"},{"@type":"ListItem","position":16,"name":"issue9/cnregion","url":"https://github.com/issue9/cnregion"},{"@type":"ListItem","position":17,"name":"issue9/webfilter/gb32100","url":"https://github.com/issue9/webfilter/gb32100"},{"@type":"ListItem","position":18,"name":"itmisx/go_regions","url":"https://github.com/itmisx/go_regions"},{"@type":"ListItem","position":19,"name":"jimsmart/chapi","url":"https://github.com/jimsmart/chapi"},{"@type":"ListItem","position":20,"name":"kennankole/drop-kyc-sdk/verification","url":"https://github.com/kennankole/drop-kyc-sdk"},{"@type":"ListItem","position":21,"name":"moov-io/iso3166","url":"https://github.com/moov-io/iso3166"},{"@type":"ListItem","position":22,"name":"vobiz-ai/Vobiz-Go-SDK","url":"https://github.com/vobiz-ai/Vobiz-Go-SDK"},{"@type":"ListItem","position":23,"name":"wsqun/chinaid","url":"https://github.com/wsqun/chinaid"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":2,"name":"法规与标准","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/public/"},{"@type":"ListItem","position":3,"name":"身份证件与 KYC","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/public/identity/"}]}</script>
+</head>
+<body class="oss-page oss-l2" >
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../../index.html">主站</a>
+      <a href="../../../../index.html">工具</a>
+      <a href="../../../index.html" aria-current="page">开源库</a>
+      <a href="../../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../../index.html">首页</a></li><li><a href="../../../index.html">开源库</a></li><li><a href="../index.html">法规与标准</a></li><li aria-current="page">身份证件与 KYC</li></ol></nav>
+  
+<header class="oss-hero oss-hero-compact">
+  <p class="oss-kicker"><a href="../index.html">法规与标准</a> / 场景页</p>
+  <h1>身份证件与 KYC</h1>
+  <p class="oss-lead">本场景收录 23 个库。每个条目展示源清单简介、许可证与质量标签；标为“建设中”的库暂未生成独立说明书。</p>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="../index.html#oss-scenario-identity">在大类中查看分组</a><a class="oss-button" href="../../../index.html">全部分类</a></div>
+</header>
+<nav class="oss-chip-list" aria-label="相邻场景"><a class="oss-chip" href="../standard/index.html">标准与规范</a><a class="oss-chip" href="../gov/index.html">政务档案与公共</a><a class="oss-chip" href="../legal/index.html">法律与合同</a><a class="oss-chip" href="../index.html#oss-scenario-accessibility">无障碍</a></nav>
+<section class="oss-section" aria-labelledby="oss-libs-title">
+  <div class="oss-section-head"><h2 id="oss-libs-title">全部 23 个库</h2><span class="oss-muted">0 个已有详情</span></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="adrg/postcode github.com/adrg/postcode 邮政编码格式校验（va…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">adrg/postcode</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">邮政编码格式校验（Va…</p>
+  <p class="oss-lib-module"><code>github.com/adrg/postcode</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/adrg/postcode" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="biter777/countries github.com/biter777/countries biter777/countries 是 法规与标准 / 身份证件与 kyc 场景下的 go 开源库，模块路径为 github.com/biter777/countries。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">biter777/countries</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">biter777/countries 是 法规与标准 / 身份证件与 KYC 场景下的 Go 开源库，模块路径为 github.com/biter777/countries。</p>
+  <p class="oss-lib-module"><code>github.com/biter777/countries</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/biter777/countries" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="bluesky335/idcheck github.com/bluesky335/idcheck bluesky335/idcheck 是 法规与标准 / 身份证件与 kyc 场景下的 go 开源库，模块路径为 github.com/bluesky335/idcheck。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">bluesky335/IDCheck</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">bluesky335/IDCheck 是 法规与标准 / 身份证件与 KYC 场景下的 Go 开源库，模块路径为 github.com/bluesky335/IDCheck。</p>
+  <p class="oss-lib-module"><code>github.com/bluesky335/IDCheck</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bluesky335/IDCheck" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="bobadilla-tech/holidays-per-country github.com/bobadilla-tech/holidays-per-country bobadilla-tech/holidays-per-country 是 法规与标准 / 身份证件与 kyc 场景下的 go 开源库，模块路径为 github.com/bobadilla-tech/holidays-per-country。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">bobadilla-tech/holidays-per-country</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">bobadilla-tech/holidays-per-country 是 法规与标准 / 身份证件与 KYC 场景下的 Go 开源库，模块路径为 github.com/bobadilla-tech/holidays-per-country。</p>
+  <p class="oss-lib-module"><code>github.com/bobadilla-tech/holidays-per-country</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bobadilla-tech/holidays-per-country" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="bojanz/address github.com/bojanz/address 地址表示 / 校验 / 格式化（198 国家格式 · cldr v48">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">bojanz/address</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">地址表示 / 校验 / 格式化（198 国家格式 · CLDR v48</p>
+  <p class="oss-lib-module"><code>github.com/bojanz/address</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bojanz/address" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="bojanz/currency github.com/bojanz/currency bojanz/currency 是 法规与标准 / 身份证件与 kyc 场景下的 go 开源库，模块路径为 github.com/bojanz/currency。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">bojanz/currency</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">bojanz/currency 是 法规与标准 / 身份证件与 KYC 场景下的 Go 开源库，模块路径为 github.com/bojanz/currency。</p>
+  <p class="oss-lib-module"><code>github.com/bojanz/currency</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bojanz/currency" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="burntsushi/cif github.com/burntsushi/cif cif 晶体信息文件解析">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">BurntSushi/cif</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Unlicense</span><span class="oss-badge oss-badge-quality">基础</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">CIF 晶体信息文件解析</p>
+  <p class="oss-lib-module"><code>github.com/BurntSushi/cif</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/BurntSushi/cif" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="chrismuir/address-parse-china github.com/chrismuir/address-parse-china 中文地址文本解析为省/市/县 + 行政区划码（无外部 api">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ChrisMuir/address-parse-china</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">中文地址文本解析为省/市/县 + 行政区划码（无外部 API</p>
+  <p class="oss-lib-module"><code>github.com/ChrisMuir/address-parse-china</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ChrisMuir/address-parse-china" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="didit-protocol/sdk-go github.com/didit-protocol/sdk-go didit-protocol/sdk-go 是 法规与标准 / 身份证件与 kyc 场景下的 go 开源库，模块路径为 github.com/didit-protocol/sdk-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">didit-protocol/sdk-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">didit-protocol/sdk-go 是 法规与标准 / 身份证件与 KYC 场景下的 Go 开源库，模块路径为 github.com/didit-protocol/sdk-go。</p>
+  <p class="oss-lib-module"><code>github.com/didit-protocol/sdk-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/didit-protocol/sdk-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="entid-org/entid-go github.com/entid-org/entid-go 离线企业标识规范化与校验（vat/euid/siren/siret/lei/uscc/cn…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">entid-org/entid-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">离线企业标识规范化与校验（VAT/EUID/SIREN/SIRET/LEI/USCC/CN…</p>
+  <p class="oss-lib-module"><code>github.com/entid-org/entid-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/entid-org/entid-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="flaticols/countrycodes github.com/flaticols/countrycodes iso 3166 国家码转换">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">flaticols/countrycodes</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">ISO 3166 国家码转换</p>
+  <p class="oss-lib-module"><code>github.com/flaticols/countrycodes</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/flaticols/countrycodes" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/georgepadayatti/mdoc github.com/georgepadayatti/mdoc github.com/georgepadayatti/mdoc 是 法规与标准 / 身份证件与 kyc 场景下的 go 开源库，模块路径为 github.com/georgepadayatti/mdoc。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/georgepadayatti/mdoc</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/georgepadayatti/mdoc 是 法规与标准 / 身份证件与 KYC 场景下的 Go 开源库，模块路径为 github.com/georgepadayatti/mdoc。</p>
+  <p class="oss-lib-module"><code>github.com/georgepadayatti/mdoc</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/georgepadayatti/mdoc" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/luikyv/go-sdjwt github.com/luikyv/go-sdjwt github.com/luikyv/go-sdjwt 是 法规与标准 / 身份证件与 kyc 场景下的 go 开源库，模块路径为 github.com/luikyv/go-sdjwt。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/luikyv/go-sdjwt</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/luikyv/go-sdjwt 是 法规与标准 / 身份证件与 KYC 场景下的 Go 开源库，模块路径为 github.com/luikyv/go-sdjwt。</p>
+  <p class="oss-lib-module"><code>github.com/luikyv/go-sdjwt</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/luikyv/go-sdjwt" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gmb-eudi/go-mdoc github.com/gmb-eudi/go-mdoc gmb-eudi/go-mdoc 是 法规与标准 / 身份证件与 kyc 场景下的 go 开源库，模块路径为 github.com/gmb-eudi/go-mdoc。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gmb-eudi/go-mdoc</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gmb-eudi/go-mdoc 是 法规与标准 / 身份证件与 KYC 场景下的 Go 开源库，模块路径为 github.com/gmb-eudi/go-mdoc。</p>
+  <p class="oss-lib-module"><code>github.com/gmb-eudi/go-mdoc</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gmb-eudi/go-mdoc" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hyperscale-stack/businessid github.com/hyperscale-stack/businessid hyperscale-stack/businessid 是 法规与标准 / 身份证件与 kyc 场景下的 go 开源库，模块路径为 github.com/hyperscale-stack/businessid。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hyperscale-stack/businessid</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">hyperscale-stack/businessid 是 法规与标准 / 身份证件与 KYC 场景下的 Go 开源库，模块路径为 github.com/hyperscale-stack/businessid。</p>
+  <p class="oss-lib-module"><code>github.com/hyperscale-stack/businessid</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hyperscale-stack/businessid" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="issue9/cnregion github.com/issue9/cnregion issue9/cnregion 是 法规与标准 / 身份证件与 kyc 场景下的 go 开源库，模块路径为 github.com/issue9/cnregion。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">issue9/cnregion</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">issue9/cnregion 是 法规与标准 / 身份证件与 KYC 场景下的 Go 开源库，模块路径为 github.com/issue9/cnregion。</p>
+  <p class="oss-lib-module"><code>github.com/issue9/cnregion</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/issue9/cnregion" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="issue9/webfilter/gb32100 github.com/issue9/webfilter/gb32100 末位改 7 校验 f…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">issue9/webfilter/gb32100</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">末位改 7 校验 f…</p>
+  <p class="oss-lib-module"><code>github.com/issue9/webfilter/gb32100</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/issue9/webfilter/gb32100" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="itmisx/go_regions github.com/itmisx/go_regions 中国行政区划数据/查询">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">itmisx/go_regions</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">中国行政区划数据/查询</p>
+  <p class="oss-lib-module"><code>github.com/itmisx/go_regions</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/itmisx/go_regions" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jimsmart/chapi github.com/jimsmart/chapi jimsmart/chapi 是 法规与标准 / 身份证件与 kyc 场景下的 go 开源库，模块路径为 github.com/jimsmart/chapi。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jimsmart/chapi</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">jimsmart/chapi 是 法规与标准 / 身份证件与 KYC 场景下的 Go 开源库，模块路径为 github.com/jimsmart/chapi。</p>
+  <p class="oss-lib-module"><code>github.com/jimsmart/chapi</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jimsmart/chapi" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="kennankole/drop-kyc-sdk/verification github.com/kennankole/drop-kyc-sdk/verification kennankole/drop-kyc-sdk/verification 是 法规与标准 / 身份证件与 kyc 场景下的 go 开源库，模块路径为 github.com/kennankole/drop-kyc-sdk/verification。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">kennankole/drop-kyc-sdk/verification</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">kennankole/drop-kyc-sdk/verification 是 法规与标准 / 身份证件与 KYC 场景下的 Go 开源库，模块路径为 github.com/kennankole/drop-kyc-sdk/verification。</p>
+  <p class="oss-lib-module"><code>github.com/kennankole/drop-kyc-sdk/verification</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/kennankole/drop-kyc-sdk" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="moov-io/iso3166 github.com/moov-io/iso3166 iso 3166 国家码查询">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">moov-io/iso3166</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">ISO 3166 国家码查询</p>
+  <p class="oss-lib-module"><code>github.com/moov-io/iso3166</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/moov-io/iso3166" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="vobiz-ai/vobiz-go-sdk github.com/vobiz-ai/vobiz-go-sdk vobiz sdk 的 subaccountkyc 子包（子账户 …">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">vobiz-ai/Vobiz-Go-SDK</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">Vobiz SDK 的 subaccountkyc 子包（子账户 …</p>
+  <p class="oss-lib-module"><code>github.com/vobiz-ai/Vobiz-Go-SDK</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/vobiz-ai/Vobiz-Go-SDK" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="wsqun/chinaid github.com/wsqun/chinaid wsqun/chinaid 是 法规与标准 / 身份证件与 kyc 场景下的 go 开源库，模块路径为 github.com/wsqun/chinaid。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">wsqun/chinaid</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">wsqun/chinaid 是 法规与标准 / 身份证件与 KYC 场景下的 Go 开源库，模块路径为 github.com/wsqun/chinaid。</p>
+  <p class="oss-lib-module"><code>github.com/wsqun/chinaid</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/wsqun/chinaid" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section>
+<section class="oss-empty-state"><h2>没有找到合适的库？</h2><p>返回大类可比较相邻场景，或回到 OSS 首页查看本类全部 47 个条目。</p><a class="oss-text-link" href="../index.html">浏览法规与标准全部场景与库 →</a></section>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../../index.html">返回主站</a><a href="../../../index.html">开源库首页</a><a href="../../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../../assets/oss-search.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>并发与运行时 · 22 个库 | 开发与代码 | 开源库说明书</title>
+<meta name="description" content="浏览开发与代码中的并发与运行时场景，共 22 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/c/dev/runtime/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="并发与运行时 · 22 个库 | 开发与代码 | 开源库说明书">
+<meta property="og:description" content="浏览开发与代码中的并发与运行时场景，共 22 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/c/dev/runtime/">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="并发与运行时 · 22 个库 | 开发与代码 | 开源库说明书">
+<meta name="twitter:description" content="浏览开发与代码中的并发与运行时场景，共 22 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<link rel="stylesheet" href="../../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"并发与运行时","description":"开发与代码 / 并发与运行时 开源库列表","url":"https://screscent.github.io/xiaoning-ai-tools/oss/c/dev/runtime/","numberOfItems":22,"itemListElement":[{"@type":"ListItem","position":1,"name":"alitto/pond","url":"https://github.com/alitto/pond"},{"@type":"ListItem","position":2,"name":"anaseto/goal","url":"https://github.com/anaseto/goal"},{"@type":"ListItem","position":3,"name":"babyname/fate","url":"https://github.com/babyname/fate"},{"@type":"ListItem","position":4,"name":"cenkalti/backoff/v5","url":"https://github.com/cenkalti/backoff"},{"@type":"ListItem","position":5,"name":"failsafe-go/failsafe-go","url":"https://github.com/failsafe-go/failsafe-go"},{"@type":"ListItem","position":6,"name":"generics","url":"https://github.com/StabbyCutyou/generics"},{"@type":"ListItem","position":7,"name":"getfleet.dev/go","url":"https://getfleet.dev/go"},{"@type":"ListItem","position":8,"name":"go-saas/uow","url":"https://github.com/go-saas/uow"},{"@type":"ListItem","position":9,"name":"go.uber.org/automaxprocs","url":"https://go.uber.org/automaxprocs"},{"@type":"ListItem","position":10,"name":"goforj/scheduler","url":"https://github.com/goforj/scheduler"},{"@type":"ListItem","position":11,"name":"golang.org/x/sync","url":"https://golang.org/x/sync"},{"@type":"ListItem","position":12,"name":"kaidn-io/kaidn-go","url":"https://github.com/kaidn-io/kaidn-go"},{"@type":"ListItem","position":13,"name":"mdwhatcott/mortgauge","url":"https://github.com/mdwhatcott/mortgauge"},{"@type":"ListItem","position":14,"name":"mitghi/lfring","url":"https://github.com/mitghi/lfring"},{"@type":"ListItem","position":15,"name":"mozilla-services/pkcs7","url":"https://github.com/mozilla-services/pkcs7"},{"@type":"ListItem","position":16,"name":"openprinting/goipp","url":"https://github.com/openprinting/goipp"},{"@type":"ListItem","position":17,"name":"panjf2000/ants/v2","url":"https://github.com/panjf2000/ants/v2"},{"@type":"ListItem","position":18,"name":"resile","url":"https://github.com/cinar/resile"},{"@type":"ListItem","position":19,"name":"sourcegraph/conc","url":"https://github.com/sourcegraph/conc"},{"@type":"ListItem","position":20,"name":"theluckystrike/marginal-bracket-rate","url":"https://github.com/theluckystrike/marginal-bracket-rate"},{"@type":"ListItem","position":21,"name":"timbray/quamina","url":"https://github.com/timbray/quamina"},{"@type":"ListItem","position":22,"name":"uber-go/atomic","url":"https://github.com/uber-go/atomic"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":2,"name":"开发与代码","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/dev/"},{"@type":"ListItem","position":3,"name":"并发与运行时","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/dev/runtime/"}]}</script>
+</head>
+<body class="oss-page oss-l2" >
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../../index.html">主站</a>
+      <a href="../../../../index.html">工具</a>
+      <a href="../../../index.html" aria-current="page">开源库</a>
+      <a href="../../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../../index.html">首页</a></li><li><a href="../../../index.html">开源库</a></li><li><a href="../index.html">开发与代码</a></li><li aria-current="page">并发与运行时</li></ol></nav>
+  
+<header class="oss-hero oss-hero-compact">
+  <p class="oss-kicker"><a href="../index.html">开发与代码</a> / 场景页</p>
+  <h1>并发与运行时</h1>
+  <p class="oss-lead">本场景收录 22 个库。每个条目展示源清单简介、许可证与质量标签；标为“建设中”的库暂未生成独立说明书。</p>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="../index.html#oss-scenario-runtime">在大类中查看分组</a><a class="oss-button" href="../../../index.html">全部分类</a></div>
+</header>
+<nav class="oss-chip-list" aria-label="相邻场景"><a class="oss-chip" href="../lang/index.html">语言与解析</a><a class="oss-chip" href="../tooling/index.html">生成与规则</a><a class="oss-chip" href="../test/index.html">测试与调试</a><a class="oss-chip" href="../devtool/index.html">差异与命令行</a><a class="oss-chip" href="../vcs/index.html">版本与构建</a><a class="oss-chip" href="../config/index.html">配置加载</a></nav>
+<section class="oss-section" aria-labelledby="oss-libs-title">
+  <div class="oss-section-head"><h2 id="oss-libs-title">全部 22 个库</h2><span class="oss-muted">0 个已有详情</span></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="alitto/pond github.com/alitto/pond alitto/pond 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 github.com/alitto/pond。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">alitto/pond</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">alitto/pond 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/alitto/pond。</p>
+  <p class="oss-lib-module"><code>github.com/alitto/pond</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/alitto/pond" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="anaseto/goal codeberg.org/anaseto/goal anaseto/goal 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 codeberg.org/anaseto/goal。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">anaseto/goal</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">ISC</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">anaseto/goal 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 codeberg.org/anaseto/goal。</p>
+  <p class="oss-lib-module"><code>codeberg.org/anaseto/goal</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/anaseto/goal" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="babyname/fate github.com/babyname/fate babyname/fate 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 github.com/babyname/fate。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">babyname/fate</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">babyname/fate 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/babyname/fate。</p>
+  <p class="oss-lib-module"><code>github.com/babyname/fate</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/babyname/fate" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="cenkalti/backoff/v5 github.com/cenkalti/backoff/v5 cenkalti/backoff/v5 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 github.com/cenkalti/backoff/v5。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">cenkalti/backoff/v5</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">cenkalti/backoff/v5 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/cenkalti/backoff/v5。</p>
+  <p class="oss-lib-module"><code>github.com/cenkalti/backoff/v5</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/cenkalti/backoff" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="failsafe-go/failsafe-go github.com/failsafe-go/failsafe-go failsafe-go/failsafe-go 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 github.com/failsafe-go/failsafe-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">failsafe-go/failsafe-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">failsafe-go/failsafe-go 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/failsafe-go/failsafe-go。</p>
+  <p class="oss-lib-module"><code>github.com/failsafe-go/failsafe-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/failsafe-go/failsafe-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="generics github.com/stabbycutyou/generics generics 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 github.com/stabbycutyou/generics。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">generics</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">不纳入</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">generics 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/StabbyCutyou/generics。</p>
+  <p class="oss-lib-module"><code>github.com/StabbyCutyou/generics</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/StabbyCutyou/generics" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="getfleet.dev/go getfleet.dev/go fleet 到岸成本 api 客户端（client.classify/classifybatch 商品归…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">getfleet.dev/go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">Fleet 到岸成本 API 客户端（Client.Classify/ClassifyBatch 商品归…</p>
+  <p class="oss-lib-module"><code>getfleet.dev/go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://getfleet.dev/go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-saas/uow github.com/go-saas/uow go-saas/uow 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 github.com/go-saas/uow。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-saas/uow</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">基础库</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">go-saas/uow 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/go-saas/uow。</p>
+  <p class="oss-lib-module"><code>github.com/go-saas/uow</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-saas/uow" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go.uber.org/automaxprocs go.uber.org/automaxprocs go.uber.org/automaxprocs 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 go.uber.org/automaxprocs。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go.uber.org/automaxprocs</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go.uber.org/automaxprocs 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 go.uber.org/automaxprocs。</p>
+  <p class="oss-lib-module"><code>go.uber.org/automaxprocs</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://go.uber.org/automaxprocs" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="goforj/scheduler github.com/goforj/scheduler goforj/scheduler 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 github.com/goforj/scheduler。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">goforj/scheduler</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">goforj/scheduler 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/goforj/scheduler。</p>
+  <p class="oss-lib-module"><code>github.com/goforj/scheduler</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/goforj/scheduler" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="golang.org/x/sync golang.org/x/sync golang.org/x/sync 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 golang.org/x/sync。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">golang.org/x/sync</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">golang.org/x/sync 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 golang.org/x/sync。</p>
+  <p class="oss-lib-module"><code>golang.org/x/sync</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://golang.org/x/sync" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="kaidn-io/kaidn-go github.com/kaidn-io/kaidn-go kaidn 反欺诈评分服务端 sdk（评分/事件历史/删除、apikey、短超时与可重试错误分类、cli…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">kaidn-io/kaidn-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">Kaidn 反欺诈评分服务端 SDK（评分/事件历史/删除、APIKey、短超时与可重试错误分类、Cli…</p>
+  <p class="oss-lib-module"><code>github.com/kaidn-io/kaidn-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/kaidn-io/kaidn-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mdwhatcott/mortgauge github.com/mdw-go/mortgauge mdwhatcott/mortgauge 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 github.com/mdw-go/mortgauge。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mdwhatcott/mortgauge</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">mdwhatcott/mortgauge 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/mdw-go/mortgauge。</p>
+  <p class="oss-lib-module"><code>github.com/mdw-go/mortgauge</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mdwhatcott/mortgauge" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mitghi/lfring lfring mitghi/lfring 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 lfring。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mitghi/lfring</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">mitghi/lfring 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 lfring。</p>
+  <p class="oss-lib-module"><code>lfring</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mitghi/lfring" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mozilla-services/pkcs7 go.mozilla.org/pkcs7 mozilla-services/pkcs7 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 go.mozilla.org/pkcs7。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mozilla-services/pkcs7</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">mozilla-services/pkcs7 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 go.mozilla.org/pkcs7。</p>
+  <p class="oss-lib-module"><code>go.mozilla.org/pkcs7</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mozilla-services/pkcs7" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="openprinting/goipp github.com/openprinting/goipp openprinting/goipp 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 github.com/openprinting/goipp。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">openprinting/goipp</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">openprinting/goipp 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/OpenPrinting/goipp。</p>
+  <p class="oss-lib-module"><code>github.com/OpenPrinting/goipp</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/openprinting/goipp" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="panjf2000/ants/v2 github.com/panjf2000/ants/v2 panjf2000/ants/v2 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 github.com/panjf2000/ants/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">panjf2000/ants/v2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">panjf2000/ants/v2 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/panjf2000/ants/v2。</p>
+  <p class="oss-lib-module"><code>github.com/panjf2000/ants/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/panjf2000/ants/v2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="resile github.com/cinar/resile resile 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 github.com/cinar/resile。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">resile</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">resile 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/cinar/resile。</p>
+  <p class="oss-lib-module"><code>github.com/cinar/resile</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/cinar/resile" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="sourcegraph/conc github.com/sourcegraph/conc sourcegraph/conc 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 github.com/sourcegraph/conc。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">sourcegraph/conc</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">sourcegraph/conc 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/sourcegraph/conc。</p>
+  <p class="oss-lib-module"><code>github.com/sourcegraph/conc</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/sourcegraph/conc" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="theluckystrike/marginal-bracket-rate github.com/theluckystrike/marginal-bracket-rate theluckystrike/marginal-bracket-rate 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 github.com/theluckystrike/marginal-bracket-rate。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">theluckystrike/marginal-bracket-rate</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">theluckystrike/marginal-bracket-rate 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/theluckystrike/marginal-bracket-rate。</p>
+  <p class="oss-lib-module"><code>github.com/theluckystrike/marginal-bracket-rate</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/theluckystrike/marginal-bracket-rate" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="timbray/quamina quamina.net/go/quamina timbray/quamina 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 quamina.net/go/quamina。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">timbray/quamina</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">timbray/quamina 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 quamina.net/go/quamina。</p>
+  <p class="oss-lib-module"><code>quamina.net/go/quamina</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/timbray/quamina" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="uber-go/atomic github.com/uber-go/atomic uber-go/atomic 是 开发与代码 / 并发与运行时 场景下的 go 开源库，模块路径为 github.com/uber-go/atomic。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">uber-go/atomic</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">uber-go/atomic 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/uber-go/atomic。</p>
+  <p class="oss-lib-module"><code>github.com/uber-go/atomic</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/uber-go/atomic" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section>
+<section class="oss-empty-state"><h2>没有找到合适的库？</h2><p>返回大类可比较相邻场景，或回到 OSS 首页查看本类全部 141 个条目。</p><a class="oss-text-link" href="../index.html">浏览开发与代码全部场景与库 →</a></section>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../../index.html">返回主站</a><a href="../../../index.html">开源库首页</a><a href="../../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../../assets/oss-search.js" defer></script>
+</body>
+</html>

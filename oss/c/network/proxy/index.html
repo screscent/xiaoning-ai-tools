@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>代理隧道与 RPC · 21 个库 | 网络与系统 | 开源库说明书</title>
+<meta name="description" content="浏览网络与系统中的代理隧道与 RPC场景，共 21 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/c/network/proxy/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="代理隧道与 RPC · 21 个库 | 网络与系统 | 开源库说明书">
+<meta property="og:description" content="浏览网络与系统中的代理隧道与 RPC场景，共 21 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/c/network/proxy/">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="代理隧道与 RPC · 21 个库 | 网络与系统 | 开源库说明书">
+<meta name="twitter:description" content="浏览网络与系统中的代理隧道与 RPC场景，共 21 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<link rel="stylesheet" href="../../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"代理隧道与 RPC","description":"网络与系统 / 代理隧道与 RPC 开源库列表","url":"https://screscent.github.io/xiaoning-ai-tools/oss/c/network/proxy/","numberOfItems":21,"itemListElement":[{"@type":"ListItem","position":1,"name":"bert1020/mbserver","url":"https://github.com/bert1020/mbserver"},{"@type":"ListItem","position":2,"name":"divan/gorilla-xmlrpc","url":"https://github.com/divan/gorilla-xmlrpc"},{"@type":"ListItem","position":3,"name":"fatedier/frp","url":"https://pkg.go.dev/github.com/fatedier/frp/pkg/sdk/client"},{"@type":"ListItem","position":4,"name":"getkin/kin-openapi","url":"https://github.com/getkin/kin-openapi"},{"@type":"ListItem","position":5,"name":"github.com/graphql-go/graphql","url":"https://github.com/graphql-go/graphql"},{"@type":"ListItem","position":6,"name":"github.com/kolo/xmlrpc","url":"https://github.com/kolo/xmlrpc"},{"@type":"ListItem","position":7,"name":"go-gost/gosocks5","url":"https://github.com/go-gost/gosocks5"},{"@type":"ListItem","position":8,"name":"go-openapi","url":"https://github.com/nasa9084/go-openapi"},{"@type":"ListItem","position":9,"name":"go.lsp.dev/jsonrpc2","url":"https://pkg.go.dev/go.lsp.dev/jsonrpc2"},{"@type":"ListItem","position":10,"name":"gocmpp","url":"https://github.com/morya/gocmpp"},{"@type":"ListItem","position":11,"name":"inference-gateway/adk","url":"https://pkg.go.dev/github.com/inference-gateway/adk"},{"@type":"ListItem","position":12,"name":"jsonrpc2","url":"https://github.com/sourcegraph/jsonrpc2"},{"@type":"ListItem","position":13,"name":"larksuite/oapi-sdk-go/v3","url":"https://github.com/larksuite/oapi-sdk-go/v3"},{"@type":"ListItem","position":14,"name":"manenim/gateway-rate-limiter","url":"https://github.com/manenim/gateway-rate-limiter"},{"@type":"ListItem","position":15,"name":"oapi-codegen/oapi-codegen","url":"https://github.com/oapi-codegen/oapi-codegen"},{"@type":"ListItem","position":16,"name":"pb33f/libopenapi","url":"https://github.com/pb33f/libopenapi"},{"@type":"ListItem","position":17,"name":"sigs.k8s.io/gateway-api/apis/v1","url":"https://sigs.k8s.io/gateway-api/apis/v1"},{"@type":"ListItem","position":18,"name":"things-go/go-socks5","url":"https://github.com/things-go/go-socks5"},{"@type":"ListItem","position":19,"name":"traefik/yaegi","url":"https://github.com/traefik/yaegi"},{"@type":"ListItem","position":20,"name":"Twirp","url":"https://github.com/twitchtv/twirp"},{"@type":"ListItem","position":21,"name":"txthinking/socks5","url":"https://github.com/txthinking/socks5"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":2,"name":"网络与系统","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/network/"},{"@type":"ListItem","position":3,"name":"代理隧道与 RPC","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/network/proxy/"}]}</script>
+</head>
+<body class="oss-page oss-l2" >
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../../index.html">主站</a>
+      <a href="../../../../index.html">工具</a>
+      <a href="../../../index.html" aria-current="page">开源库</a>
+      <a href="../../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../../index.html">首页</a></li><li><a href="../../../index.html">开源库</a></li><li><a href="../index.html">网络与系统</a></li><li aria-current="page">代理隧道与 RPC</li></ol></nav>
+  
+<header class="oss-hero oss-hero-compact">
+  <p class="oss-kicker"><a href="../index.html">网络与系统</a> / 场景页</p>
+  <h1>代理隧道与 RPC</h1>
+  <p class="oss-lead">本场景收录 21 个库。每个条目展示源清单简介、许可证与质量标签；标为“建设中”的库暂未生成独立说明书。</p>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="../index.html#oss-scenario-proxy">在大类中查看分组</a><a class="oss-button" href="../../../index.html">全部分类</a></div>
+</header>
+<nav class="oss-chip-list" aria-label="相邻场景"><a class="oss-chip" href="../protocol/index.html">网络协议</a><a class="oss-chip" href="../sys/index.html">系统与磁盘</a><a class="oss-chip" href="../obs/index.html">可观测与监控</a><a class="oss-chip" href="../cloud/index.html">云原生与容器</a><a class="oss-chip" href="../nettool/index.html">网络工具</a></nav>
+<section class="oss-section" aria-labelledby="oss-libs-title">
+  <div class="oss-section-head"><h2 id="oss-libs-title">全部 21 个库</h2><span class="oss-muted">0 个已有详情</span></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="bert1020/mbserver github.com/bert1020/mbserver bert1020/mbserver 是 网络与系统 / 代理隧道与 rpc 场景下的 go 开源库，模块路径为 github.com/bert1020/mbserver。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">bert1020/mbserver</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">bert1020/mbserver 是 网络与系统 / 代理隧道与 RPC 场景下的 Go 开源库，模块路径为 github.com/bert1020/mbserver。</p>
+  <p class="oss-lib-module"><code>github.com/bert1020/mbserver</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bert1020/mbserver" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="divan/gorilla-xmlrpc github.com/divan/gorilla-xmlrpc divan/gorilla-xmlrpc 是 网络与系统 / 代理隧道与 rpc 场景下的 go 开源库，模块路径为 github.com/divan/gorilla-xmlrpc。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">divan/gorilla-xmlrpc</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">divan/gorilla-xmlrpc 是 网络与系统 / 代理隧道与 RPC 场景下的 Go 开源库，模块路径为 github.com/divan/gorilla-xmlrpc。</p>
+  <p class="oss-lib-module"><code>github.com/divan/gorilla-xmlrpc</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/divan/gorilla-xmlrpc" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="fatedier/frp github.com/fatedier/frp fatedier/frp 是 网络与系统 / 代理隧道与 rpc 场景下的 go 开源库，模块路径为 github.com/fatedier/frp。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">fatedier/frp</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">fatedier/frp 是 网络与系统 / 代理隧道与 RPC 场景下的 Go 开源库，模块路径为 github.com/fatedier/frp。</p>
+  <p class="oss-lib-module"><code>github.com/fatedier/frp</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://pkg.go.dev/github.com/fatedier/frp/pkg/sdk/client" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="getkin/kin-openapi github.com/getkin/kin-openapi 最小 openapi 3.0.3（/contracts get）→ loader.loadfromdata、d…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">getkin/kin-openapi</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">最小 OpenAPI 3.0.3（/contracts GET）→ Loader.LoadFromData、d…</p>
+  <p class="oss-lib-module"><code>github.com/getkin/kin-openapi</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/getkin/kin-openapi" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/graphql-go/graphql github.com/graphql-go/graphql github.com/graphql-go/graphql 是 网络与系统 / 代理隧道与 rpc 场景下的 go 开源库，模块路径为 github.com/graphql-go/graphql。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/graphql-go/graphql</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/graphql-go/graphql 是 网络与系统 / 代理隧道与 RPC 场景下的 Go 开源库，模块路径为 github.com/graphql-go/graphql。</p>
+  <p class="oss-lib-module"><code>github.com/graphql-go/graphql</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/graphql-go/graphql" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/kolo/xmlrpc github.com/kolo/xmlrpc github.com/kolo/xmlrpc 是 网络与系统 / 代理隧道与 rpc 场景下的 go 开源库，模块路径为 github.com/kolo/xmlrpc。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/kolo/xmlrpc</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/kolo/xmlrpc 是 网络与系统 / 代理隧道与 RPC 场景下的 Go 开源库，模块路径为 github.com/kolo/xmlrpc。</p>
+  <p class="oss-lib-module"><code>github.com/kolo/xmlrpc</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/kolo/xmlrpc" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-gost/gosocks5 github.com/go-gost/gosocks5 go-gost/gosocks5 是 网络与系统 / 代理隧道与 rpc 场景下的 go 开源库，模块路径为 github.com/go-gost/gosocks5。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-gost/gosocks5</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go-gost/gosocks5 是 网络与系统 / 代理隧道与 RPC 场景下的 Go 开源库，模块路径为 github.com/go-gost/gosocks5。</p>
+  <p class="oss-lib-module"><code>github.com/go-gost/gosocks5</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-gost/gosocks5" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-openapi github.com/nasa9084/go-openapi openapi 3 文档解析（load/loadfile + document.validate">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-openapi</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">OpenAPI 3 文档解析（Load/LoadFile + Document.Validate</p>
+  <p class="oss-lib-module"><code>github.com/nasa9084/go-openapi</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/nasa9084/go-openapi" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go.lsp.dev/jsonrpc2 go.lsp.dev/jsonrpc2 go.lsp.dev/jsonrpc2 是 网络与系统 / 代理隧道与 rpc 场景下的 go 开源库，模块路径为 go.lsp.dev/jsonrpc2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go.lsp.dev/jsonrpc2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go.lsp.dev/jsonrpc2 是 网络与系统 / 代理隧道与 RPC 场景下的 Go 开源库，模块路径为 go.lsp.dev/jsonrpc2。</p>
+  <p class="oss-lib-module"><code>go.lsp.dev/jsonrpc2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://pkg.go.dev/go.lsp.dev/jsonrpc2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gocmpp github.com/morya/gocmpp cmpp 2.0/3.0 中国移动短信网关协议（连接/提交/下发/回执 · 客户端+服务端 · 低层包编解码">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gocmpp</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">CMPP 2.0/3.0 中国移动短信网关协议（连接/提交/下发/回执 · 客户端+服务端 · 低层包编解码</p>
+  <p class="oss-lib-module"><code>github.com/morya/gocmpp</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/morya/gocmpp" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="inference-gateway/adk github.com/inference-gateway/adk inference-gateway/adk 是 网络与系统 / 代理隧道与 rpc 场景下的 go 开源库，模块路径为 github.com/inference-gateway/adk。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">inference-gateway/adk</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">inference-gateway/adk 是 网络与系统 / 代理隧道与 RPC 场景下的 Go 开源库，模块路径为 github.com/inference-gateway/adk。</p>
+  <p class="oss-lib-module"><code>github.com/inference-gateway/adk</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://pkg.go.dev/github.com/inference-gateway/adk" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jsonrpc2 github.com/sourcegraph/jsonrpc2 jsonrpc2 是 网络与系统 / 代理隧道与 rpc 场景下的 go 开源库，模块路径为 github.com/sourcegraph/jsonrpc2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jsonrpc2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">jsonrpc2 是 网络与系统 / 代理隧道与 RPC 场景下的 Go 开源库，模块路径为 github.com/sourcegraph/jsonrpc2。</p>
+  <p class="oss-lib-module"><code>github.com/sourcegraph/jsonrpc2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/sourcegraph/jsonrpc2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="larksuite/oapi-sdk-go/v3 github.com/larksuite/oapi-sdk-go/v3 飞书开放平台 sdk（core/card/channel 等">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">larksuite/oapi-sdk-go/v3</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">飞书开放平台 SDK（core/card/channel 等</p>
+  <p class="oss-lib-module"><code>github.com/larksuite/oapi-sdk-go/v3</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/larksuite/oapi-sdk-go/v3" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="manenim/gateway-rate-limiter github.com/manenim/gateway-rate-limiter manenim/gateway-rate-limiter 是 网络与系统 / 代理隧道与 rpc 场景下的 go 开源库，模块路径为 github.com/manenim/gateway-rate-limiter。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">manenim/gateway-rate-limiter</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">manenim/gateway-rate-limiter 是 网络与系统 / 代理隧道与 RPC 场景下的 Go 开源库，模块路径为 github.com/manenim/gateway-rate-limiter。</p>
+  <p class="oss-lib-module"><code>github.com/manenim/gateway-rate-limiter</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/manenim/gateway-rate-limiter" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="oapi-codegen/oapi-codegen github.com/oapi-codegen/oapi-codegen/v2 openapi 3 → go 代码生成（types/client/server、chi/gin…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">oapi-codegen/oapi-codegen</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">OpenAPI 3 → Go 代码生成（types/client/server、chi/gin…</p>
+  <p class="oss-lib-module"><code>github.com/oapi-codegen/oapi-codegen/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/oapi-codegen/oapi-codegen" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="pb33f/libopenapi github.com/pb33f/libopenapi libopenapi.newdocument + buildv3model → title=企业合同服务 api、p…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">pb33f/libopenapi</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">libopenapi.NewDocument + BuildV3Model → Title=企业合同服务 API、P…</p>
+  <p class="oss-lib-module"><code>github.com/pb33f/libopenapi</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/pb33f/libopenapi" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="sigs.k8s.io/gateway-api/apis/v1 sigs.k8s.io/gateway-api sigs.k8s.io/gateway-api/apis/v1 是 网络与系统 / 代理隧道与 rpc 场景下的 go 开源库，模块路径为 sigs.k8s.io/gateway-api。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">sigs.k8s.io/gateway-api/apis/v1</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">sigs.k8s.io/gateway-api/apis/v1 是 网络与系统 / 代理隧道与 RPC 场景下的 Go 开源库，模块路径为 sigs.k8s.io/gateway-api。</p>
+  <p class="oss-lib-module"><code>sigs.k8s.io/gateway-api</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://sigs.k8s.io/gateway-api/apis/v1" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="things-go/go-socks5 github.com/things-go/go-socks5 things-go/go-socks5 是 网络与系统 / 代理隧道与 rpc 场景下的 go 开源库，模块路径为 github.com/things-go/go-socks5。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">things-go/go-socks5</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">things-go/go-socks5 是 网络与系统 / 代理隧道与 RPC 场景下的 Go 开源库，模块路径为 github.com/things-go/go-socks5。</p>
+  <p class="oss-lib-module"><code>github.com/things-go/go-socks5</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/things-go/go-socks5" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="traefik/yaegi github.com/traefik/yaegi traefik/yaegi 是 网络与系统 / 代理隧道与 rpc 场景下的 go 开源库，模块路径为 github.com/traefik/yaegi。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">traefik/yaegi</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">traefik/yaegi 是 网络与系统 / 代理隧道与 RPC 场景下的 Go 开源库，模块路径为 github.com/traefik/yaegi。</p>
+  <p class="oss-lib-module"><code>github.com/traefik/yaegi</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/traefik/yaegi" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="twirp github.com/twitchtv/twirp twirp 是 网络与系统 / 代理隧道与 rpc 场景下的 go 开源库，模块路径为 github.com/twitchtv/twirp。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">Twirp</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">Twirp 是 网络与系统 / 代理隧道与 RPC 场景下的 Go 开源库，模块路径为 github.com/twitchtv/twirp。</p>
+  <p class="oss-lib-module"><code>github.com/twitchtv/twirp</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/twitchtv/twirp" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="txthinking/socks5 github.com/txthinking/socks5 txthinking/socks5 是 网络与系统 / 代理隧道与 rpc 场景下的 go 开源库，模块路径为 github.com/txthinking/socks5。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">txthinking/socks5</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">txthinking/socks5 是 网络与系统 / 代理隧道与 RPC 场景下的 Go 开源库，模块路径为 github.com/txthinking/socks5。</p>
+  <p class="oss-lib-module"><code>github.com/txthinking/socks5</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/txthinking/socks5" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section>
+<section class="oss-empty-state"><h2>没有找到合适的库？</h2><p>返回大类可比较相邻场景，或回到 OSS 首页查看本类全部 218 个条目。</p><a class="oss-text-link" href="../index.html">浏览网络与系统全部场景与库 →</a></section>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../../index.html">返回主站</a><a href="../../../index.html">开源库首页</a><a href="../../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../../assets/oss-search.js" defer></script>
+</body>
+</html>

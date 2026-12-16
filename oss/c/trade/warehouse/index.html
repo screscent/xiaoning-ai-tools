@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仓储与库存 · 17 个库 | 物流与关务 | 开源库说明书</title>
+<meta name="description" content="浏览物流与关务中的仓储与库存场景，共 17 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/c/trade/warehouse/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="仓储与库存 · 17 个库 | 物流与关务 | 开源库说明书">
+<meta property="og:description" content="浏览物流与关务中的仓储与库存场景，共 17 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/c/trade/warehouse/">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="仓储与库存 · 17 个库 | 物流与关务 | 开源库说明书">
+<meta name="twitter:description" content="浏览物流与关务中的仓储与库存场景，共 17 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<link rel="stylesheet" href="../../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"仓储与库存","description":"物流与关务 / 仓储与库存 开源库列表","url":"https://screscent.github.io/xiaoning-ai-tools/oss/c/trade/warehouse/","numberOfItems":17,"itemListElement":[{"@type":"ListItem","position":1,"name":"beyang/hgo","url":"https://github.com/beyang/hgo"},{"@type":"ListItem","position":2,"name":"binpacker","url":"https://github.com/zhuangsirui/binpacker"},{"@type":"ListItem","position":3,"name":"flosch/pongo2","url":"https://github.com/flosch/pongo2"},{"@type":"ListItem","position":4,"name":"fogleman/pack3d","url":"https://github.com/fogleman/pack3d"},{"@type":"ListItem","position":5,"name":"github.com/akihirosuda/go9p","url":"https://github.com/akihirosuda/go9p"},{"@type":"ListItem","position":6,"name":"google/open-location-code","url":"https://github.com/google/open-location-code/tree/main/go"},{"@type":"ListItem","position":7,"name":"haxii/tspl","url":"https://github.com/haxii/tspl"},{"@type":"ListItem","position":8,"name":"juanfont/headscale","url":"https://github.com/juanfont/headscale"},{"@type":"ListItem","position":9,"name":"KarpelesLab/authenticode","url":"https://github.com/KarpelesLab/authenticode"},{"@type":"ListItem","position":10,"name":"MatusOllah/resona","url":"https://github.com/MatusOllah/resona"},{"@type":"ListItem","position":11,"name":"morrildl/playground-android","url":"https://github.com/morrildl/playground-android"},{"@type":"ListItem","position":12,"name":"nao1215/mobilepkg","url":"https://github.com/nao1215/mobilepkg"},{"@type":"ListItem","position":13,"name":"polyglot","url":"https://github.com/loopholelabs/polyglot"},{"@type":"ListItem","position":14,"name":"rdfgo","url":"https://github.com/maartyman/rdfgo"},{"@type":"ListItem","position":15,"name":"SamCederwall/extensiv-wms-go","url":"https://github.com/SamCederwall/extensiv-wms-go"},{"@type":"ListItem","position":16,"name":"thevfxcoop/go-deadline-api","url":"https://github.com/thevfxcoop/go-deadline-api"},{"@type":"ListItem","position":17,"name":"wizenheimer/comet","url":"https://github.com/wizenheimer/comet"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":2,"name":"物流与关务","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/trade/"},{"@type":"ListItem","position":3,"name":"仓储与库存","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/trade/warehouse/"}]}</script>
+</head>
+<body class="oss-page oss-l2" >
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../../index.html">主站</a>
+      <a href="../../../../index.html">工具</a>
+      <a href="../../../index.html" aria-current="page">开源库</a>
+      <a href="../../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../../index.html">首页</a></li><li><a href="../../../index.html">开源库</a></li><li><a href="../index.html">物流与关务</a></li><li aria-current="page">仓储与库存</li></ol></nav>
+  
+<header class="oss-hero oss-hero-compact">
+  <p class="oss-kicker"><a href="../index.html">物流与关务</a> / 场景页</p>
+  <h1>仓储与库存</h1>
+  <p class="oss-lead">本场景收录 17 个库。每个条目展示源清单简介、许可证与质量标签；标为“建设中”的库暂未生成独立说明书。</p>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="../index.html#oss-scenario-warehouse">在大类中查看分组</a><a class="oss-button" href="../../../index.html">全部分类</a></div>
+</header>
+<nav class="oss-chip-list" aria-label="相邻场景"><a class="oss-chip" href="../edi/index.html">EDI 与贸易报文</a><a class="oss-chip" href="../logistics/index.html">物流与运输</a><a class="oss-chip" href="../customs/index.html">关务与贸易</a></nav>
+<section class="oss-section" aria-labelledby="oss-libs-title">
+  <div class="oss-section-head"><h2 id="oss-libs-title">全部 17 个库</h2><span class="oss-muted">0 个已有详情</span></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="beyang/hgo github.com/beyang/hgo mercurial 仓库读写库">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">beyang/hgo</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">基础</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">Mercurial 仓库读写库</p>
+  <p class="oss-lib-module"><code>github.com/beyang/hgo</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/beyang/hgo" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="binpacker github.com/zhuangsirui/binpacker binpacker 是 物流与关务 / 仓储与库存 场景下的 go 开源库，模块路径为 github.com/zhuangsirui/binpacker。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">binpacker</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">binpacker 是 物流与关务 / 仓储与库存 场景下的 Go 开源库，模块路径为 github.com/zhuangsirui/binpacker。</p>
+  <p class="oss-lib-module"><code>github.com/zhuangsirui/binpacker</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/zhuangsirui/binpacker" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="flosch/pongo2 github.com/flosch/pongo2/v4 flosch/pongo2 是 物流与关务 / 仓储与库存 场景下的 go 开源库，模块路径为 github.com/flosch/pongo2/v4。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">flosch/pongo2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">flosch/pongo2 是 物流与关务 / 仓储与库存 场景下的 Go 开源库，模块路径为 github.com/flosch/pongo2/v4。</p>
+  <p class="oss-lib-module"><code>github.com/flosch/pongo2/v4</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/flosch/pongo2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="fogleman/pack3d github.com/fogleman/pack3d fogleman/pack3d 是 物流与关务 / 仓储与库存 场景下的 go 开源库，模块路径为 github.com/fogleman/pack3d。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">fogleman/pack3d</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">fogleman/pack3d 是 物流与关务 / 仓储与库存 场景下的 Go 开源库，模块路径为 github.com/fogleman/pack3d。</p>
+  <p class="oss-lib-module"><code>github.com/fogleman/pack3d</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/fogleman/pack3d" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/akihirosuda/go9p github.com/knusbaum/go9p github.com/akihirosuda/go9p 是 物流与关务 / 仓储与库存 场景下的 go 开源库，模块路径为 github.com/knusbaum/go9p。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/akihirosuda/go9p</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">github.com/akihirosuda/go9p 是 物流与关务 / 仓储与库存 场景下的 Go 开源库，模块路径为 github.com/knusbaum/go9p。</p>
+  <p class="oss-lib-module"><code>github.com/knusbaum/go9p</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/akihirosuda/go9p" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="google/open-location-code github.com/google/open-location-code/go google/open-location-code 是 物流与关务 / 仓储与库存 场景下的 go 开源库，模块路径为 github.com/google/open-location-code/go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">google/open-location-code</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">google/open-location-code 是 物流与关务 / 仓储与库存 场景下的 Go 开源库，模块路径为 github.com/google/open-location-code/go。</p>
+  <p class="oss-lib-module"><code>github.com/google/open-location-code/go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/google/open-location-code/tree/main/go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="haxii/tspl github.com/haxii/tspl 待核→金并纠正身份：实际仓库/模块 haxii/tspl（原 layla/tspl 为旧名/误记">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">haxii/tspl</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">待核→金并纠正身份：实际仓库/模块 haxii/tspl（原 layla/tspl 为旧名/误记</p>
+  <p class="oss-lib-module"><code>github.com/haxii/tspl</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/haxii/tspl" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="juanfont/headscale github.com/juanfont/headscale juanfont/headscale 是 物流与关务 / 仓储与库存 场景下的 go 开源库，模块路径为 github.com/juanfont/headscale。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">juanfont/headscale</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">juanfont/headscale 是 物流与关务 / 仓储与库存 场景下的 Go 开源库，模块路径为 github.com/juanfont/headscale。</p>
+  <p class="oss-lib-module"><code>github.com/juanfont/headscale</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/juanfont/headscale" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="karpeleslab/authenticode github.com/karpeleslab/authenticode karpeleslab/authenticode 是 物流与关务 / 仓储与库存 场景下的 go 开源库，模块路径为 github.com/karpeleslab/authenticode。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">KarpelesLab/authenticode</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">KarpelesLab/authenticode 是 物流与关务 / 仓储与库存 场景下的 Go 开源库，模块路径为 github.com/KarpelesLab/authenticode。</p>
+  <p class="oss-lib-module"><code>github.com/KarpelesLab/authenticode</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/KarpelesLab/authenticode" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="matusollah/resona github.com/sladkycitron/resona matusollah/resona 是 物流与关务 / 仓储与库存 场景下的 go 开源库，模块路径为 github.com/sladkycitron/resona。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">MatusOllah/resona</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">MatusOllah/resona 是 物流与关务 / 仓储与库存 场景下的 Go 开源库，模块路径为 github.com/SladkyCitron/resona。</p>
+  <p class="oss-lib-module"><code>github.com/SladkyCitron/resona</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/MatusOllah/resona" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="morrildl/playground-android playground/android/apksign morrildl/playground-android 是 物流与关务 / 仓储与库存 场景下的 go 开源库，模块路径为 playground/android/apksign。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">morrildl/playground-android</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">morrildl/playground-android 是 物流与关务 / 仓储与库存 场景下的 Go 开源库，模块路径为 playground/android/apksign。</p>
+  <p class="oss-lib-module"><code>playground/android/apksign</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/morrildl/playground-android" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="nao1215/mobilepkg github.com/nao1215/mobilepkg nao1215/mobilepkg 是 物流与关务 / 仓储与库存 场景下的 go 开源库，模块路径为 github.com/nao1215/mobilepkg。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">nao1215/mobilepkg</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">nao1215/mobilepkg 是 物流与关务 / 仓储与库存 场景下的 Go 开源库，模块路径为 github.com/nao1215/mobilepkg。</p>
+  <p class="oss-lib-module"><code>github.com/nao1215/mobilepkg</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/nao1215/mobilepkg" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="polyglot github.com/loopholelabs/polyglot polyglot 是 物流与关务 / 仓储与库存 场景下的 go 开源库，模块路径为 github.com/loopholelabs/polyglot。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">polyglot</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">polyglot 是 物流与关务 / 仓储与库存 场景下的 Go 开源库，模块路径为 github.com/loopholelabs/polyglot。</p>
+  <p class="oss-lib-module"><code>github.com/loopholelabs/polyglot</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/loopholelabs/polyglot" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="rdfgo github.com/maartyman/rdfgo rdfgo 是 物流与关务 / 仓储与库存 场景下的 go 开源库，模块路径为 github.com/maartyman/rdfgo。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">rdfgo</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">rdfgo 是 物流与关务 / 仓储与库存 场景下的 Go 开源库，模块路径为 github.com/maartyman/rdfgo。</p>
+  <p class="oss-lib-module"><code>github.com/maartyman/rdfgo</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/maartyman/rdfgo" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="samcederwall/extensiv-wms-go github.com/samcederwall/extensiv-wms-go samcederwall/extensiv-wms-go 是 物流与关务 / 仓储与库存 场景下的 go 开源库，模块路径为 github.com/samcederwall/extensiv-wms-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">SamCederwall/extensiv-wms-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">SamCederwall/extensiv-wms-go 是 物流与关务 / 仓储与库存 场景下的 Go 开源库，模块路径为 github.com/SamCederwall/extensiv-wms-go。</p>
+  <p class="oss-lib-module"><code>github.com/SamCederwall/extensiv-wms-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/SamCederwall/extensiv-wms-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="thevfxcoop/go-deadline-api github.com/thevfxcoop/go-deadline-api thevfxcoop/go-deadline-api 是 物流与关务 / 仓储与库存 场景下的 go 开源库，模块路径为 github.com/thevfxcoop/go-deadline-api。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">thevfxcoop/go-deadline-api</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">thevfxcoop/go-deadline-api 是 物流与关务 / 仓储与库存 场景下的 Go 开源库，模块路径为 github.com/thevfxcoop/go-deadline-api。</p>
+  <p class="oss-lib-module"><code>github.com/thevfxcoop/go-deadline-api</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/thevfxcoop/go-deadline-api" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="wizenheimer/comet github.com/wizenheimer/comet wizenheimer/comet 是 物流与关务 / 仓储与库存 场景下的 go 开源库，模块路径为 github.com/wizenheimer/comet。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">wizenheimer/comet</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">wizenheimer/comet 是 物流与关务 / 仓储与库存 场景下的 Go 开源库，模块路径为 github.com/wizenheimer/comet。</p>
+  <p class="oss-lib-module"><code>github.com/wizenheimer/comet</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/wizenheimer/comet" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section>
+<section class="oss-empty-state"><h2>没有找到合适的库？</h2><p>返回大类可比较相邻场景，或回到 OSS 首页查看本类全部 54 个条目。</p><a class="oss-text-link" href="../index.html">浏览物流与关务全部场景与库 →</a></section>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../../index.html">返回主站</a><a href="../../../index.html">开源库首页</a><a href="../../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../../assets/oss-search.js" defer></script>
+</body>
+</html>

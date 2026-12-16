@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学与工程 · 149 个 Go 库 | 开源库说明书</title>
+<meta name="description" content="数学统计、科学计算、单位与地理信息。按场景浏览 149 个库的许可证、质量分级、模块路径与仓库入口。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/c/math/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="数学与工程 · 149 个 Go 库 | 开源库说明书">
+<meta property="og:description" content="数学统计、科学计算、单位与地理信息。按场景浏览 149 个库的许可证、质量分级、模块路径与仓库入口。">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/c/math/">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="数学与工程 · 149 个 Go 库 | 开源库说明书">
+<meta name="twitter:description" content="数学统计、科学计算、单位与地理信息。按场景浏览 149 个库的许可证、质量分级、模块路径与仓库入口。">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"数学与工程","description":"数学统计、科学计算、单位与地理信息","url":"https://screscent.github.io/xiaoning-ai-tools/oss/c/math/","inLanguage":"zh-CN","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"数学与工程","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/math/"}]},"mainEntity":{"@type":"ItemList","numberOfItems":149,"itemListElement":[{"@type":"ListItem","position":1,"name":"adrianmo/go-nmea"},{"@type":"ListItem","position":2,"name":"albertyw/goarima"},{"@type":"ListItem","position":3,"name":"alecthomas/units"},{"@type":"ListItem","position":4,"name":"amiranmanesh/go-persian-tools"},{"@type":"ListItem","position":5,"name":"asmarques/geodist"},{"@type":"ListItem","position":6,"name":"atlasdatatech/go-gpkg"},{"@type":"ListItem","position":7,"name":"baker-james/rgeo"},{"@type":"ListItem","position":8,"name":"bas-dehaan/MT-SICS"},{"@type":"ListItem","position":9,"name":"batchatco/go-native-netcdf"},{"@type":"ListItem","position":10,"name":"bcicen/go-units"},{"@type":"ListItem","position":11,"name":"bmc-toolbox/bmclib/v2"},{"@type":"ListItem","position":12,"name":"bn4t/go-iforest"},{"@type":"ListItem","position":13,"name":"casara/numbertext-go"},{"@type":"ListItem","position":14,"name":"cconcannon/gpx"},{"@type":"ListItem","position":15,"name":"chibiegg/engocean"},{"@type":"ListItem","position":16,"name":"cockroachdb/apd"},{"@type":"ListItem","position":17,"name":"codingsince1985/geo-golang"},{"@type":"ListItem","position":18,"name":"consbio/mbtileserver"},{"@type":"ListItem","position":19,"name":"cozmo-zh/zearches"},{"@type":"ListItem","position":20,"name":"creachadair/jtree"},{"@type":"ListItem","position":21,"name":"cwbudde/go-citygml"},{"@type":"ListItem","position":22,"name":"danmichaeli1/zipcodes"},{"@type":"ListItem","position":23,"name":"dazheng/kuhnMunkres"},{"@type":"ListItem","position":24,"name":"deadsy/sdfx"},{"@type":"ListItem","position":25,"name":"dfsp-spirit/neuro"},{"@type":"ListItem","position":26,"name":"die-net/intervals"},{"@type":"ListItem","position":27,"name":"dimchansky/h3-go"},{"@type":"ListItem","position":28,"name":"dingo"},{"@type":"ListItem","position":29,"name":"dnoe/sievelint"},{"@type":"ListItem","position":30,"name":"domonda/go-types/money"},{"@type":"ListItem","position":31,"name":"e-XpertSolutions/go-cluster"},{"@type":"ListItem","position":32,"name":"e-XpertSolutions/go-iforest"},{"@type":"ListItem","position":33,"name":"einride/unit-go"},{"@type":"ListItem","position":34,"name":"fikin/wkt-crs-go"},{"@type":"ListItem","position":35,"name":"fpdecimal"},{"@type":"ListItem","position":36,"name":"fpmoney"},{"@type":"ListItem","position":37,"name":"gden173/geotiff"},{"@type":"ListItem","position":38,"name":"geoarrow/geoarrow-go"},{"@type":"ListItem","position":39,"name":"geojson"},{"@type":"ListItem","position":40,"name":"gitee.com/fotomxq/weeekj_core/core/math/rfm"},{"@type":"ListItem","position":41,"name":"github.com/akmonengine/feather/gjk"},{"@type":"ListItem","position":42,"name":"github.com/derekmu/voronoi"},{"@type":"ListItem","position":43,"name":"github.com/go-air/gini"},{"@type":"ListItem","position":44,"name":"github.com/mikenye/geom2d"},{"@type":"ListItem","position":45,"name":"github.com/opds-community/libopds2-go"},{"@type":"ListItem","position":46,"name":"github.com/ravisuhag/astro"},{"@type":"ListItem","position":47,"name":"github.com/stevegt/gopid"},{"@type":"ListItem","position":48,"name":"github.com/takatoh/seismicwave"},{"@type":"ListItem","position":49,"name":"github.com/tracktum/go-ahrs"},{"@type":"ListItem","position":50,"name":"github.com/wowsignal-io/go-forex"},{"@type":"ListItem","position":51,"name":"Gleipnir-Technology/go-shp"},{"@type":"ListItem","position":52,"name":"go-ahrs"},{"@type":"ListItem","position":53,"name":"go-gnss/rinex"},{"@type":"ListItem","position":54,"name":"go-gnss/rtcm"},{"@type":"ListItem","position":55,"name":"go-gnss/rtcm/rtcm3"},{"@type":"ListItem","position":56,"name":"go-hep.org/x/hep"},{"@type":"ListItem","position":57,"name":"go-muse/musicxml"},{"@type":"ListItem","position":58,"name":"godal"},{"@type":"ListItem","position":59,"name":"gogama/flatgeobuf"},{"@type":"ListItem","position":60,"name":"golang/geo/s2"},{"@type":"ListItem","position":61,"name":"gonexus"},{"@type":"ListItem","position":62,"name":"gonum/stat/distuv"},{"@type":"ListItem","position":63,"name":"google/go-units"},{"@type":"ListItem","position":64,"name":"goschtalt/approx"},{"@type":"ListItem","position":65,"name":"govalues/money"},{"@type":"ListItem","position":66,"name":"h3-go"},{"@type":"ListItem","position":67,"name":"haimkastner/unitsnet-go"},{"@type":"ListItem","position":68,"name":"hongping1224/lidario"},{"@type":"ListItem","position":69,"name":"hunter-io/geonames"},{"@type":"ListItem","position":70,"name":"iimos/ucum"},{"@type":"ListItem","position":71,"name":"infostellarinc/go-satellite"},{"@type":"ListItem","position":72,"name":"ink8bit/pert/pkg/pert"},{"@type":"ListItem","position":73,"name":"innermond/pak"},{"@type":"ListItem","position":74,"name":"jasonmerecki/gopriceoptions"},{"@type":"ListItem","position":75,"name":"jlouis/glicko2"},{"@type":"ListItem","position":76,"name":"jmespath/go-jmespath"},{"@type":"ListItem","position":77,"name":"JohannesJHN/iso4217"},{"@type":"ListItem","position":78,"name":"johnmuirjr/go-knapsack"},{"@type":"ListItem","position":79,"name":"jokruger/dec128"},{"@type":"ListItem","position":80,"name":"jonas-p/go-shp"},{"@type":"ListItem","position":81,"name":"jpierer/astar"},{"@type":"ListItem","position":82,"name":"k2-fsa/sherpa-onnx-go"},{"@type":"ListItem","position":83,"name":"keleeeep/rupiah-math"},{"@type":"ListItem","position":84,"name":"kelledge/uom"},{"@type":"ListItem","position":85,"name":"konimarti/kalman"},{"@type":"ListItem","position":86,"name":"Konstantin8105/msh"},{"@type":"ListItem","position":87,"name":"l-d-t/fiskalhrgo"},{"@type":"ListItem","position":88,"name":"lanl/highs"},{"@type":"ListItem","position":89,"name":"lggomez/go-geodesy/distance"},{"@type":"ListItem","position":90,"name":"lintang-b-s/navigatorx"},{"@type":"ListItem","position":91,"name":"lionralfs/simplex"},{"@type":"ListItem","position":92,"name":"MaxvdKolk/govtk"},{"@type":"ListItem","position":93,"name":"meko-christian/go-hdf5"},{"@type":"ListItem","position":94,"name":"MeViksry/qdecimal"},{"@type":"ListItem","position":95,"name":"minh2804/topojson"},{"@type":"ListItem","position":96,"name":"mmcloughlin/geohash"},{"@type":"ListItem","position":97,"name":"mohamed-adly/go-matrixprofile"},{"@type":"ListItem","position":98,"name":"moov-io/iso4217"},{"@type":"ListItem","position":99,"name":"muesli/kmeans"},{"@type":"ListItem","position":100,"name":"murphy214/geobuf"},{"@type":"ListItem","position":101,"name":"nathanielc/morgoth"},{"@type":"ListItem","position":102,"name":"Necoro/go-units"},{"@type":"ListItem","position":103,"name":"nmea"},{"@type":"ListItem","position":104,"name":"nstance-dev/nstance/v2/pkg/topsis"},{"@type":"ListItem","position":105,"name":"nyaruka/phonenumbers"},{"@type":"ListItem","position":106,"name":"oliverbestmann/box2d-go"},{"@type":"ListItem","position":107,"name":"olivere/bmecat"},{"@type":"ListItem","position":108,"name":"opd-ai/venture"},{"@type":"ListItem","position":109,"name":"opensatelliteproject/SatHelperApp"},{"@type":"ListItem","position":110,"name":"paulmach/orb"},{"@type":"ListItem","position":111,"name":"paulmach/osm"},{"@type":"ListItem","position":112,"name":"pgregory.net/changepoint"},{"@type":"ListItem","position":113,"name":"planetlabs/go-ogc/mercator"},{"@type":"ListItem","position":114,"name":"protomaps/go-pmtiles"},{"@type":"ListItem","position":115,"name":"protomaps/go-pmtiles/pmtiles"},{"@type":"ListItem","position":116,"name":"ringsaturn/tzf"},{"@type":"ListItem","position":117,"name":"safchain/ethtool"},{"@type":"ListItem","position":118,"name":"sandhillgeo/go-gpkg"},{"@type":"ListItem","position":119,"name":"scigolib/hdf5"},{"@type":"ListItem","position":120,"name":"shapefile"},{"@type":"ListItem","position":121,"name":"shopspring/decimal"},{"@type":"ListItem","position":122,"name":"simplefeatures"},{"@type":"ListItem","position":123,"name":"skysparq/grib2-go"},{"@type":"ListItem","position":124,"name":"soypat/go-fem"},{"@type":"ListItem","position":125,"name":"starainrt/astro"},{"@type":"ListItem","position":126,"name":"stephenvelasquez/supply-chain-optimizer"},{"@type":"ListItem","position":127,"name":"stevenferrer/packme"},{"@type":"ListItem","position":128,"name":"stevenweathers/peregrine-lti"},{"@type":"ListItem","position":129,"name":"taysirco/fabricunits"},{"@type":"ListItem","position":130,"name":"teamwork/tnef"},{"@type":"ListItem","position":131,"name":"tgulacsi/coord"},{"@type":"ListItem","position":132,"name":"thanhkaiba/go-tnef"},{"@type":"ListItem","position":133,"name":"Tibz-Dankan/glicko2"},{"@type":"ListItem","position":134,"name":"tidwall/rtree"},{"@type":"ListItem","position":135,"name":"timzifer/metrology/gum"},{"@type":"ListItem","position":136,"name":"TIVerse/GopherData"},{"@type":"ListItem","position":137,"name":"tobyvee/cohenskappa"},{"@type":"ListItem","position":138,"name":"twpayne/go-geom"},{"@type":"ListItem","position":139,"name":"twpayne/go-geom/igc"},{"@type":"ListItem","position":140,"name":"twpayne/go-gpx"},{"@type":"ListItem","position":141,"name":"twpayne/go-kml"},{"@type":"ListItem","position":142,"name":"twpayne/go-mbtiles"},{"@type":"ListItem","position":143,"name":"twpayne/go-proj"},{"@type":"ListItem","position":144,"name":"twpayne/go-shapefile"},{"@type":"ListItem","position":145,"name":"tylertreat/BoomFilters"},{"@type":"ListItem","position":146,"name":"velosypedno/jobshop"},{"@type":"ListItem","position":147,"name":"westphae/geomag/pkg/egm96"},{"@type":"ListItem","position":148,"name":"xos/geoip"},{"@type":"ListItem","position":149,"name":"ZingYao/chinese_number"}]}}</script>
+</head>
+<body class="oss-page oss-l1" >
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li aria-current="page">数学与工程</li></ol></nav>
+  
+<header class="oss-hero oss-hero-compact">
+  <p class="oss-kicker"><a href="../../index.html">开源库目录</a> / 149 个库</p>
+  <h1>数学与工程</h1>
+  <p class="oss-lead">数学统计、科学计算、单位与地理信息。本页按场景列出全部 149 个库；未建详情的条目可直接前往上游仓库。</p>
+  <div class="oss-filter-row"><label for="oss-lib-filter">筛选本页库</label><input id="oss-lib-filter" type="search" placeholder="输入仓库名、模块或关键词" data-oss-filter aria-controls="oss-lib-list-math"><span class="oss-muted" id="oss-filter-status" aria-live="polite"></span></div>
+</header>
+<nav class="oss-chip-list" aria-label="本类场景"><a class="oss-chip" href="geo/index.html">地理信息 <span>42</span></a><a class="oss-chip" href="sci/index.html">科学计算与仿真 <span>37</span></a><a class="oss-chip" href="numeric/index.html">数学与数值 <span>27</span></a><a class="oss-chip" href="stats/index.html">统计与概率 <span>19</span></a><a class="oss-chip" href="units/index.html">单位与计量 <span>19</span></a><a class="oss-chip" href="graph/index.html">图算法 <span>5</span></a></nav>
+<div id="oss-lib-list-math" data-oss-filter-container><section class="oss-section oss-scenario-group" id="oss-scenario-geo" aria-labelledby="oss-title-geo">
+  <div class="oss-section-head"><div><p class="oss-kicker">42 个库</p><h2 id="oss-title-geo">地理信息</h2></div><a class="oss-text-link" href="geo/index.html">打开独立场景页</a></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="asmarques/geodist github.com/asmarques/geodist asmarques/geodist 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/asmarques/geodist。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">asmarques/geodist</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">asmarques/geodist 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/asmarques/geodist。</p>
+  <p class="oss-lib-module"><code>github.com/asmarques/geodist</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/asmarques/geodist" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="atlasdatatech/go-gpkg github.com/atlasdatatech/go-gpkg atlasdatatech/go-gpkg 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/atlasdatatech/go-gpkg。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">atlasdatatech/go-gpkg</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">atlasdatatech/go-gpkg 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/atlasdatatech/go-gpkg。</p>
+  <p class="oss-lib-module"><code>github.com/atlasdatatech/go-gpkg</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/atlasdatatech/go-gpkg" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="baker-james/rgeo github.com/baker-james/rgeo 栅格/几何 gis 库">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">baker-james/rgeo</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">栅格/几何 GIS 库</p>
+  <p class="oss-lib-module"><code>github.com/baker-james/rgeo</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/baker-james/rgeo" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="codingsince1985/geo-golang github.com/codingsince1985/geo-golang codingsince1985/geo-golang 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/codingsince1985/geo-golang。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">codingsince1985/geo-golang</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">codingsince1985/geo-golang 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/codingsince1985/geo-golang。</p>
+  <p class="oss-lib-module"><code>github.com/codingsince1985/geo-golang</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/codingsince1985/geo-golang" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="consbio/mbtileserver github.com/consbio/mbtileserver consbio/mbtileserver 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/consbio/mbtileserver。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">consbio/mbtileserver</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">ISC</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">consbio/mbtileserver 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/consbio/mbtileserver。</p>
+  <p class="oss-lib-module"><code>github.com/consbio/mbtileserver</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/consbio/mbtileserver" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="cwbudde/go-citygml github.com/cwbudde/go-citygml cwbudde/go-citygml 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/cwbudde/go-citygml。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">cwbudde/go-citygml</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">cwbudde/go-citygml 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/cwbudde/go-citygml。</p>
+  <p class="oss-lib-module"><code>github.com/cwbudde/go-citygml</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/cwbudde/go-citygml" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="danmichaeli1/zipcodes github.com/danmichaeli1/zipcodes danmichaeli1/zipcodes 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/danmichaeli1/zipcodes。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">danmichaeli1/zipcodes</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">danmichaeli1/zipcodes 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/danmichaeli1/zipcodes。</p>
+  <p class="oss-lib-module"><code>github.com/danmichaeli1/zipcodes</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/danmichaeli1/zipcodes" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dimchansky/h3-go github.com/dimchansky/h3-go dimchansky/h3-go 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/dimchansky/h3-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dimchansky/h3-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">dimchansky/h3-go 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/dimchansky/h3-go。</p>
+  <p class="oss-lib-module"><code>github.com/dimchansky/h3-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dimchansky/h3-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="fikin/wkt-crs-go github.com/fikin/wkt-crs-go fikin/wkt-crs-go 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/fikin/wkt-crs-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">fikin/wkt-crs-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">fikin/wkt-crs-go 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/fikin/wkt-crs-go。</p>
+  <p class="oss-lib-module"><code>github.com/fikin/wkt-crs-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/fikin/wkt-crs-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="geoarrow/geoarrow-go github.com/geoarrow/geoarrow-go geoarrow/geoarrow-go 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/geoarrow/geoarrow-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">geoarrow/geoarrow-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0 OR MIT（双许可；LICENSE_APACHE 与 LICENSE_MIT 均在）</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">geoarrow/geoarrow-go 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/geoarrow/geoarrow-go。</p>
+  <p class="oss-lib-module"><code>github.com/geoarrow/geoarrow-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/geoarrow/geoarrow-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="geojson github.com/fogfish/geojson geojson 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/fogfish/geojson。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">geojson</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">geojson 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/fogfish/geojson。</p>
+  <p class="oss-lib-module"><code>github.com/fogfish/geojson</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/fogfish/geojson" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gleipnir-technology/go-shp github.com/gleipnir-technology/go-shp gleipnir-technology/go-shp 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/gleipnir-technology/go-shp。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">Gleipnir-Technology/go-shp</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">Gleipnir-Technology/go-shp 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/Gleipnir-Technology/go-shp。</p>
+  <p class="oss-lib-module"><code>github.com/Gleipnir-Technology/go-shp</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/Gleipnir-Technology/go-shp" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="godal github.com/airbusgeo/godal godal 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/airbusgeo/godal。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">godal</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">godal 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/airbusgeo/godal。</p>
+  <p class="oss-lib-module"><code>github.com/airbusgeo/godal</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/airbusgeo/godal" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gogama/flatgeobuf github.com/gogama/flatgeobuf gogama/flatgeobuf 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/gogama/flatgeobuf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gogama/flatgeobuf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gogama/flatgeobuf 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/gogama/flatgeobuf。</p>
+  <p class="oss-lib-module"><code>github.com/gogama/flatgeobuf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gogama/flatgeobuf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="golang/geo/s2 github.com/golang/geo/s2 golang/geo/s2 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/golang/geo/s2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">golang/geo/s2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">golang/geo/s2 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/golang/geo/s2。</p>
+  <p class="oss-lib-module"><code>github.com/golang/geo/s2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/golang/geo/s2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="h3-go github.com/uber/h3-go/v4 h3-go 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/uber/h3-go/v4。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">h3-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">h3-go 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/uber/h3-go/v4。</p>
+  <p class="oss-lib-module"><code>github.com/uber/h3-go/v4</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/uber/h3-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hunter-io/geonames github.com/hunter-io/geonames hunter-io/geonames 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/hunter-io/geonames。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hunter-io/geonames</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">hunter-io/geonames 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/hunter-io/geonames。</p>
+  <p class="oss-lib-module"><code>github.com/hunter-io/geonames</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hunter-io/geonames" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="innermond/pak github.com/innermond/pak innermond/pak 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/innermond/pak。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">innermond/pak</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">innermond/pak 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/innermond/pak。</p>
+  <p class="oss-lib-module"><code>github.com/innermond/pak</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/innermond/pak" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jmespath/go-jmespath github.com/jmespath/go-jmespath jmespath/go-jmespath 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/jmespath/go-jmespath。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jmespath/go-jmespath</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">jmespath/go-jmespath 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/jmespath/go-jmespath。</p>
+  <p class="oss-lib-module"><code>github.com/jmespath/go-jmespath</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jmespath/go-jmespath" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jonas-p/go-shp github.com/jonas-p/go-shp jonas-p/go-shp 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/jonas-p/go-shp。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jonas-p/go-shp</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">jonas-p/go-shp 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/jonas-p/go-shp。</p>
+  <p class="oss-lib-module"><code>github.com/jonas-p/go-shp</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jonas-p/go-shp" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="lintang-b-s/navigatorx github.com/lintang-b-s/navigatorx lintang-b-s/navigatorx 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/lintang-b-s/navigatorx。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">lintang-b-s/navigatorx</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">lintang-b-s/navigatorx 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/lintang-b-s/Navigatorx。</p>
+  <p class="oss-lib-module"><code>github.com/lintang-b-s/Navigatorx</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/lintang-b-s/Navigatorx" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="minh2804/topojson github.com/minh2804/topojson minh2804/topojson 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/minh2804/topojson。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">minh2804/topojson</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">minh2804/topojson 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/minh2804/topojson。</p>
+  <p class="oss-lib-module"><code>github.com/minh2804/topojson</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/minh2804/topojson" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mmcloughlin/geohash github.com/mmcloughlin/geohash mmcloughlin/geohash 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/mmcloughlin/geohash。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mmcloughlin/geohash</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">mmcloughlin/geohash 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/mmcloughlin/geohash。</p>
+  <p class="oss-lib-module"><code>github.com/mmcloughlin/geohash</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mmcloughlin/geohash" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="murphy214/geobuf github.com/murphy214/geobuf murphy214/geobuf 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/murphy214/geobuf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">murphy214/geobuf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">murphy214/geobuf 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/murphy214/geobuf。</p>
+  <p class="oss-lib-module"><code>github.com/murphy214/geobuf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/murphy214/geobuf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="paulmach/orb github.com/paulmach/orb 地理几何/geojson/wkb 处理">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">paulmach/orb</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">基础</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">地理几何/GeoJSON/WKB 处理</p>
+  <p class="oss-lib-module"><code>github.com/paulmach/orb</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/paulmach/orb" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="paulmach/osm github.com/paulmach/osm paulmach/osm 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/paulmach/osm。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">paulmach/osm</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">paulmach/osm 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/paulmach/osm。</p>
+  <p class="oss-lib-module"><code>github.com/paulmach/osm</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/paulmach/osm" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="planetlabs/go-ogc/mercator github.com/planetlabs/go-ogc/util/mercator planetlabs/go-ogc/mercator 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/planetlabs/go-ogc/util/mercator。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">planetlabs/go-ogc/mercator</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">planetlabs/go-ogc/mercator 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/planetlabs/go-ogc/util/mercator。</p>
+  <p class="oss-lib-module"><code>github.com/planetlabs/go-ogc/util/mercator</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/planetlabs/go-ogc/tree/main/util/mercator" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="protomaps/go-pmtiles github.com/protomaps/go-pmtiles protomaps/go-pmtiles 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/protomaps/go-pmtiles。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">protomaps/go-pmtiles</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">protomaps/go-pmtiles 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/protomaps/go-pmtiles。</p>
+  <p class="oss-lib-module"><code>github.com/protomaps/go-pmtiles</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/protomaps/go-pmtiles" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="protomaps/go-pmtiles/pmtiles github.com/protomaps/go-pmtiles/pmtiles protomaps/go-pmtiles/pmtiles 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/protomaps/go-pmtiles/pmtiles。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">protomaps/go-pmtiles/pmtiles</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">protomaps/go-pmtiles/pmtiles 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/protomaps/go-pmtiles/pmtiles。</p>
+  <p class="oss-lib-module"><code>github.com/protomaps/go-pmtiles/pmtiles</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/protomaps/go-pmtiles/pmtiles" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="ringsaturn/tzf github.com/ringsaturn/tzf ringsaturn/tzf 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/ringsaturn/tzf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ringsaturn/tzf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">ringsaturn/tzf 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/ringsaturn/tzf。</p>
+  <p class="oss-lib-module"><code>github.com/ringsaturn/tzf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ringsaturn/tzf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="sandhillgeo/go-gpkg github.com/sandhillgeo/go-gpkg/gpkg sandhillgeo/go-gpkg 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/sandhillgeo/go-gpkg/gpkg。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">sandhillgeo/go-gpkg</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">sandhillgeo/go-gpkg 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/sandhillgeo/go-gpkg/gpkg。</p>
+  <p class="oss-lib-module"><code>github.com/sandhillgeo/go-gpkg/gpkg</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/sandhillgeo/go-gpkg" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="shapefile github.com/a2800276/shapefile shapefile 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/a2800276/shapefile。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">shapefile</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">shapefile 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/a2800276/shapefile。</p>
+  <p class="oss-lib-module"><code>github.com/a2800276/shapefile</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/a2800276/shapefile" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="simplefeatures github.com/peterstace/simplefeatures simplefeatures 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/peterstace/simplefeatures。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">simplefeatures</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">simplefeatures 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/peterstace/simplefeatures。</p>
+  <p class="oss-lib-module"><code>github.com/peterstace/simplefeatures</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/peterstace/simplefeatures" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="stevenferrer/packme github.com/stevenferrer/packme stevenferrer/packme 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/stevenferrer/packme。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">stevenferrer/packme</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">stevenferrer/packme 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/stevenferrer/packme。</p>
+  <p class="oss-lib-module"><code>github.com/stevenferrer/packme</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/stevenferrer/packme" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="tgulacsi/coord github.com/lemon-mint/coord tgulacsi/coord 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/lemon-mint/coord。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">tgulacsi/coord</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">tgulacsi/coord 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/lemon-mint/coord。</p>
+  <p class="oss-lib-module"><code>github.com/lemon-mint/coord</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/lemon-mint/coord" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="tidwall/rtree github.com/tidwall/rtree tidwall/rtree 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/tidwall/rtree。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">tidwall/rtree</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">tidwall/rtree 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/tidwall/rtree。</p>
+  <p class="oss-lib-module"><code>github.com/tidwall/rtree</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/tidwall/rtree" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="twpayne/go-geom github.com/twpayne/go-geom twpayne/go-geom 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/twpayne/go-geom。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">twpayne/go-geom</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">twpayne/go-geom 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/twpayne/go-geom。</p>
+  <p class="oss-lib-module"><code>github.com/twpayne/go-geom</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/twpayne/go-geom" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="twpayne/go-geom/igc github.com/twpayne/go-geom twpayne/go-geom/igc 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/twpayne/go-geom。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">twpayne/go-geom/igc</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">twpayne/go-geom/igc 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/twpayne/go-geom。</p>
+  <p class="oss-lib-module"><code>github.com/twpayne/go-geom</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/twpayne/go-geom/igc" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="twpayne/go-kml github.com/twpayne/go-kml twpayne/go-kml 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/twpayne/go-kml。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">twpayne/go-kml</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">twpayne/go-kml 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/twpayne/go-kml。</p>
+  <p class="oss-lib-module"><code>github.com/twpayne/go-kml</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/twpayne/go-kml" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="twpayne/go-mbtiles github.com/twpayne/go-mbtiles twpayne/go-mbtiles 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/twpayne/go-mbtiles。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">twpayne/go-mbtiles</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">twpayne/go-mbtiles 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/twpayne/go-mbtiles。</p>
+  <p class="oss-lib-module"><code>github.com/twpayne/go-mbtiles</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/twpayne/go-mbtiles" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="twpayne/go-shapefile github.com/twpayne/go-shapefile twpayne/go-shapefile 是 数学与工程 / 地理信息 场景下的 go 开源库，模块路径为 github.com/twpayne/go-shapefile。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">twpayne/go-shapefile</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">twpayne/go-shapefile 是 数学与工程 / 地理信息 场景下的 Go 开源库，模块路径为 github.com/twpayne/go-shapefile。</p>
+  <p class="oss-lib-module"><code>github.com/twpayne/go-shapefile</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/twpayne/go-shapefile" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="xos/geoip github.com/xos/geoip geoip 查询（多数据源">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">xos/geoip</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">GeoIP 查询（多数据源</p>
+  <p class="oss-lib-module"><code>github.com/xos/geoip</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/xos/geoip" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section><section class="oss-section oss-scenario-group" id="oss-scenario-sci" aria-labelledby="oss-title-sci">
+  <div class="oss-section-head"><div><p class="oss-kicker">37 个库</p><h2 id="oss-title-sci">科学计算与仿真</h2></div><a class="oss-text-link" href="sci/index.html">打开独立场景页</a></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="adrianmo/go-nmea github.com/adrianmo/go-nmea adrianmo/go-nmea 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/adrianmo/go-nmea。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">adrianmo/go-nmea</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">adrianmo/go-nmea 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/adrianmo/go-nmea。</p>
+  <p class="oss-lib-module"><code>github.com/adrianmo/go-nmea</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/adrianmo/go-nmea" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="albertyw/goarima github.com/albertyw/goarima albertyw/goarima 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/albertyw/goarima。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">albertyw/goarima</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">albertyw/goarima 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/albertyw/goarima。</p>
+  <p class="oss-lib-module"><code>github.com/albertyw/goarima</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/albertyw/goarima" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="batchatco/go-native-netcdf github.com/batchatco/go-native-netcdf batchatco/go-native-netcdf 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/batchatco/go-native-netcdf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">batchatco/go-native-netcdf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">batchatco/go-native-netcdf 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/batchatco/go-native-netcdf。</p>
+  <p class="oss-lib-module"><code>github.com/batchatco/go-native-netcdf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/batchatco/go-native-netcdf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="cconcannon/gpx github.com/cconcannon/gpx cconcannon/gpx 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/cconcannon/gpx。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">cconcannon/gpx</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">cconcannon/gpx 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/cconcannon/gpx。</p>
+  <p class="oss-lib-module"><code>github.com/cconcannon/gpx</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/cconcannon/gpx" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="chibiegg/engocean github.com/chibiegg/engocean chibiegg/engocean 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/chibiegg/engocean。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">chibiegg/engocean</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">chibiegg/engocean 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/chibiegg/engocean。</p>
+  <p class="oss-lib-module"><code>github.com/chibiegg/engocean</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/chibiegg/engocean" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="deadsy/sdfx github.com/deadsy/sdfx deadsy/sdfx 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/deadsy/sdfx。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">deadsy/sdfx</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">deadsy/sdfx 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/deadsy/sdfx。</p>
+  <p class="oss-lib-module"><code>github.com/deadsy/sdfx</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/deadsy/sdfx" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dfsp-spirit/neuro github.com/dfsp-spirit/neuro dfsp-spirit/neuro 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/dfsp-spirit/neuro。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dfsp-spirit/neuro</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">dfsp-spirit/neuro 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/dfsp-spirit/neuro。</p>
+  <p class="oss-lib-module"><code>github.com/dfsp-spirit/neuro</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dfsp-spirit/neuro" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="einride/unit-go go.einride.tech/unit einride/unit-go 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 go.einride.tech/unit。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">einride/unit-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">einride/unit-go 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 go.einride.tech/unit。</p>
+  <p class="oss-lib-module"><code>go.einride.tech/unit</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/einride/unit-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gden173/geotiff github.com/gden173/geotiff gden173/geotiff 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/gden173/geotiff。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gden173/geotiff</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gden173/geotiff 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/gden173/geotiff。</p>
+  <p class="oss-lib-module"><code>github.com/gden173/geotiff</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gden173/geotiff" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/derekmu/voronoi github.com/derekmu/voronoi github.com/derekmu/voronoi 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/derekmu/voronoi。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/derekmu/voronoi</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/derekmu/voronoi 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/derekmu/voronoi。</p>
+  <p class="oss-lib-module"><code>github.com/derekmu/voronoi</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/derekmu/voronoi" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/ravisuhag/astro github.com/ravisuhag/astro github.com/ravisuhag/astro 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/ravisuhag/astro。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/ravisuhag/astro</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/ravisuhag/astro 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/ravisuhag/astro。</p>
+  <p class="oss-lib-module"><code>github.com/ravisuhag/astro</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ravisuhag/astro" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/stevegt/gopid github.com/stevegt/gopid github.com/stevegt/gopid 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/stevegt/gopid。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/stevegt/gopid</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">github.com/stevegt/gopid 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/stevegt/gopid。</p>
+  <p class="oss-lib-module"><code>github.com/stevegt/gopid</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/stevegt/gopid" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/takatoh/seismicwave github.com/takatoh/seismicwave github.com/takatoh/seismicwave 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/takatoh/seismicwave。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/takatoh/seismicwave</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/takatoh/seismicwave 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/takatoh/seismicwave。</p>
+  <p class="oss-lib-module"><code>github.com/takatoh/seismicwave</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/takatoh/seismicwave" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/tracktum/go-ahrs github.com/tracktum/go-ahrs github.com/tracktum/go-ahrs 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/tracktum/go-ahrs。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/tracktum/go-ahrs</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/tracktum/go-ahrs 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/tracktum/go-ahrs。</p>
+  <p class="oss-lib-module"><code>github.com/tracktum/go-ahrs</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/tracktum/go-ahrs" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/wowsignal-io/go-forex github.com/wowsignal-io/go-forex github.com/wowsignal-io/go-forex 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/wowsignal-io/go-forex。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/wowsignal-io/go-forex</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/wowsignal-io/go-forex 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/wowsignal-io/go-forex。</p>
+  <p class="oss-lib-module"><code>github.com/wowsignal-io/go-forex</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/wowsignal-io/go-forex" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-ahrs github.com/tracktum/go-ahrs go-ahrs 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/tracktum/go-ahrs。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-ahrs</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go-ahrs 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/tracktum/go-ahrs。</p>
+  <p class="oss-lib-module"><code>github.com/tracktum/go-ahrs</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/tracktum/go-ahrs" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-gnss/rinex github.com/go-gnss/rinex gnss rinex 3.03 观测文件解析（parserinexfile → 头部 formatversion/file…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-gnss/rinex</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">GNSS RINEX 3.03 观测文件解析（ParseRinexFile → 头部 FormatVersion/File…</p>
+  <p class="oss-lib-module"><code>github.com/go-gnss/rinex</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-gnss/rinex" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-gnss/rtcm github.com/go-gnss/rtcm go-gnss/rtcm 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/go-gnss/rtcm。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-gnss/rtcm</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go-gnss/rtcm 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/go-gnss/rtcm。</p>
+  <p class="oss-lib-module"><code>github.com/go-gnss/rtcm</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-gnss/rtcm" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-gnss/rtcm/rtcm3 github.com/go-gnss/rtcm/rtcm3 go-gnss/rtcm/rtcm3 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/go-gnss/rtcm/rtcm3。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-gnss/rtcm/rtcm3</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go-gnss/rtcm/rtcm3 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/go-gnss/rtcm/rtcm3。</p>
+  <p class="oss-lib-module"><code>github.com/go-gnss/rtcm/rtcm3</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-gnss/rtcm/rtcm3" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hongping1224/lidario github.com/hongping1224/lidario hongping1224/lidario 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/hongping1224/lidario。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hongping1224/lidario</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">hongping1224/lidario 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/hongping1224/lidario。</p>
+  <p class="oss-lib-module"><code>github.com/hongping1224/lidario</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hongping1224/lidario" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="infostellarinc/go-satellite github.com/infostellarinc/go-satellite infostellarinc/go-satellite 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/infostellarinc/go-satellite。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">infostellarinc/go-satellite</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">infostellarinc/go-satellite 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/infostellarinc/go-satellite。</p>
+  <p class="oss-lib-module"><code>github.com/infostellarinc/go-satellite</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/infostellarinc/go-satellite" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="konstantin8105/msh github.com/konstantin8105/msh konstantin8105/msh 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/konstantin8105/msh。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">Konstantin8105/msh</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">Konstantin8105/msh 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/Konstantin8105/msh。</p>
+  <p class="oss-lib-module"><code>github.com/Konstantin8105/msh</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/Konstantin8105/msh" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="lggomez/go-geodesy/distance github.com/lggomez/go-geodesy/distance lggomez/go-geodesy/distance 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/lggomez/go-geodesy/distance。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">lggomez/go-geodesy/distance</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">lggomez/go-geodesy/distance 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/lggomez/go-geodesy/distance。</p>
+  <p class="oss-lib-module"><code>github.com/lggomez/go-geodesy/distance</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/lggomez/go-geodesy/distance" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="meko-christian/go-hdf5 github.com/cwbudde/go-hdf5 meko-christian/go-hdf5 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/cwbudde/go-hdf5。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">meko-christian/go-hdf5</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">meko-christian/go-hdf5 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/cwbudde/go-hdf5。</p>
+  <p class="oss-lib-module"><code>github.com/cwbudde/go-hdf5</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/meko-christian/go-hdf5" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="nmea github.com/kortschak/nmea nmea 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/kortschak/nmea。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">nmea</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">nmea 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/kortschak/nmea。</p>
+  <p class="oss-lib-module"><code>github.com/kortschak/nmea</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/kortschak/nmea" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="opd-ai/venture github.com/opd-ai/venture opd-ai/venture 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/opd-ai/venture。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">opd-ai/venture</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">opd-ai/venture 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/opd-ai/venture。</p>
+  <p class="oss-lib-module"><code>github.com/opd-ai/venture</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/opd-ai/venture" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="opensatelliteproject/sathelperapp github.com/opensatelliteproject/sathelperapp opensatelliteproject/sathelperapp 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/opensatelliteproject/sathelperapp。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">opensatelliteproject/SatHelperApp</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">opensatelliteproject/SatHelperApp 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/opensatelliteproject/SatHelperApp。</p>
+  <p class="oss-lib-module"><code>github.com/opensatelliteproject/SatHelperApp</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/opensatelliteproject/SatHelperApp" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="scigolib/hdf5 github.com/scigolib/hdf5 scigolib/hdf5 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/scigolib/hdf5。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">scigolib/hdf5</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">scigolib/hdf5 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/scigolib/hdf5。</p>
+  <p class="oss-lib-module"><code>github.com/scigolib/hdf5</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/scigolib/hdf5" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="skysparq/grib2-go github.com/skysparq/grib2-go skysparq/grib2-go 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/skysparq/grib2-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">skysparq/grib2-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">skysparq/grib2-go 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/skysparq/grib2-go。</p>
+  <p class="oss-lib-module"><code>github.com/skysparq/grib2-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/skysparq/grib2-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="soypat/go-fem github.com/soypat/go-fem soypat/go-fem 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/soypat/go-fem。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">soypat/go-fem</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">soypat/go-fem 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/soypat/go-fem。</p>
+  <p class="oss-lib-module"><code>github.com/soypat/go-fem</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/soypat/go-fem" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="starainrt/astro github.com/starainrt/astro starainrt/astro 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/starainrt/astro。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">starainrt/astro</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">starainrt/astro 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/starainrt/astro。</p>
+  <p class="oss-lib-module"><code>github.com/starainrt/astro</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/starainrt/astro" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="stephenvelasquez/supply-chain-optimizer github.com/stephenvelasquez/supply-chain-optimizer stephenvelasquez/supply-chain-optimizer 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/stephenvelasquez/supply-chain-optimizer。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">stephenvelasquez/supply-chain-optimizer</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">stephenvelasquez/supply-chain-optimizer 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/stephenvelasquez/supply-chain-optimizer。</p>
+  <p class="oss-lib-module"><code>github.com/stephenvelasquez/supply-chain-optimizer</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/stephenvelasquez/supply-chain-optimizer" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="stevenweathers/peregrine-lti github.com/stevenweathers/peregrine-lti stevenweathers/peregrine-lti 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/stevenweathers/peregrine-lti。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">stevenweathers/peregrine-lti</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">stevenweathers/peregrine-lti 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/stevenweathers/peregrine-lti。</p>
+  <p class="oss-lib-module"><code>github.com/stevenweathers/peregrine-lti</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/stevenweathers/peregrine-lti" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="timzifer/metrology/gum github.com/timzifer/metrology timzifer/metrology/gum 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/timzifer/metrology。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">timzifer/metrology/gum</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">timzifer/metrology/gum 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/timzifer/metrology。</p>
+  <p class="oss-lib-module"><code>github.com/timzifer/metrology</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/timzifer/metrology" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="twpayne/go-gpx github.com/twpayne/go-gpx twpayne/go-gpx 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/twpayne/go-gpx。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">twpayne/go-gpx</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">twpayne/go-gpx 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/twpayne/go-gpx。</p>
+  <p class="oss-lib-module"><code>github.com/twpayne/go-gpx</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/twpayne/go-gpx" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="twpayne/go-proj github.com/twpayne/go-proj twpayne/go-proj 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/twpayne/go-proj。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">twpayne/go-proj</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">twpayne/go-proj 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/twpayne/go-proj。</p>
+  <p class="oss-lib-module"><code>github.com/twpayne/go-proj</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/twpayne/go-proj" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="westphae/geomag/pkg/egm96 github.com/westphae/geomag/pkg/egm96 westphae/geomag/pkg/egm96 是 数学与工程 / 科学计算与仿真 场景下的 go 开源库，模块路径为 github.com/westphae/geomag/pkg/egm96。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">westphae/geomag/pkg/egm96</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">westphae/geomag/pkg/egm96 是 数学与工程 / 科学计算与仿真 场景下的 Go 开源库，模块路径为 github.com/westphae/geomag/pkg/egm96。</p>
+  <p class="oss-lib-module"><code>github.com/westphae/geomag/pkg/egm96</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/westphae/geomag/pkg/egm96" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section><section class="oss-section oss-scenario-group" id="oss-scenario-numeric" aria-labelledby="oss-title-numeric">
+  <div class="oss-section-head"><div><p class="oss-kicker">27 个库</p><h2 id="oss-title-numeric">数学与数值</h2></div><a class="oss-text-link" href="numeric/index.html">打开独立场景页</a></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="casara/numbertext-go github.com/casara/numbertext-go casara/numbertext-go 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/casara/numbertext-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">casara/numbertext-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">casara/numbertext-go 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/casara/numbertext-go。</p>
+  <p class="oss-lib-module"><code>github.com/casara/numbertext-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/casara/numbertext-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="cockroachdb/apd github.com/cockroachdb/apd cockroachdb/apd 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/cockroachdb/apd。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">cockroachdb/apd</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">cockroachdb/apd 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/cockroachdb/apd。</p>
+  <p class="oss-lib-module"><code>github.com/cockroachdb/apd</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/cockroachdb/apd" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="cozmo-zh/zearches github.com/cozmo-zh/zearches cozmo-zh/zearches 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/cozmo-zh/zearches。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">cozmo-zh/zearches</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">cozmo-zh/zearches 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/cozmo-zh/zearches。</p>
+  <p class="oss-lib-module"><code>github.com/cozmo-zh/zearches</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/cozmo-zh/zearches" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="creachadair/jtree github.com/creachadair/jtree creachadair/jtree 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/creachadair/jtree。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">creachadair/jtree</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">creachadair/jtree 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/creachadair/jtree。</p>
+  <p class="oss-lib-module"><code>github.com/creachadair/jtree</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/creachadair/jtree" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dazheng/kuhnmunkres github.com/dazheng/kuhnmunkres dazheng/kuhnmunkres 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/dazheng/kuhnmunkres。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dazheng/kuhnMunkres</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">dazheng/kuhnMunkres 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/dazheng/kuhnMunkres。</p>
+  <p class="oss-lib-module"><code>github.com/dazheng/kuhnMunkres</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dazheng/kuhnMunkres" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="die-net/intervals github.com/die-net/intervals die-net/intervals 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/die-net/intervals。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">die-net/intervals</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">die-net/intervals 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/die-net/intervals。</p>
+  <p class="oss-lib-module"><code>github.com/die-net/intervals</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/die-net/intervals" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="fpdecimal github.com/nikolaydubina/fpdecimal fpdecimal 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/nikolaydubina/fpdecimal。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">fpdecimal</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">fpdecimal 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/nikolaydubina/fpdecimal。</p>
+  <p class="oss-lib-module"><code>github.com/nikolaydubina/fpdecimal</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/nikolaydubina/fpdecimal" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gitee.com/fotomxq/weeekj_core/core/math/rfm gitee.com/fotomxq/weeekj_core/v5/core/math/rfm gitee.com/fotomxq/weeekj_core/core/math/rfm 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 gitee.com/fotomxq/weeekj_core/v5/core/math/rfm。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gitee.com/fotomxq/weeekj_core/core/math/rfm</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gitee.com/fotomxq/weeekj_core/core/math/rfm 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 gitee.com/fotomxq/weeekj_core/v5/core/math/rfm。</p>
+  <p class="oss-lib-module"><code>gitee.com/fotomxq/weeekj_core/v5/core/math/rfm</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://gitee.com/fotomxq/weeekj_core" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/akmonengine/feather/gjk github.com/akmonengine/feather/gjk github.com/akmonengine/feather/gjk 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/akmonengine/feather/gjk。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/akmonengine/feather/gjk</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/akmonengine/feather/gjk 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/akmonengine/feather/gjk。</p>
+  <p class="oss-lib-module"><code>github.com/akmonengine/feather/gjk</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/akmonengine/feather/gjk" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/mikenye/geom2d github.com/mikenye/geom2d github.com/mikenye/geom2d 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/mikenye/geom2d。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/mikenye/geom2d</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/mikenye/geom2d 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/mikenye/geom2d。</p>
+  <p class="oss-lib-module"><code>github.com/mikenye/geom2d</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mikenye/geom2d" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="goschtalt/approx github.com/goschtalt/approx goschtalt/approx 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/goschtalt/approx。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">goschtalt/approx</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">goschtalt/approx 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/goschtalt/approx。</p>
+  <p class="oss-lib-module"><code>github.com/goschtalt/approx</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/goschtalt/approx" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jasonmerecki/gopriceoptions github.com/jasonmerecki/gopriceoptions jasonmerecki/gopriceoptions 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/jasonmerecki/gopriceoptions。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jasonmerecki/gopriceoptions</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">jasonmerecki/gopriceoptions 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/jasonmerecki/gopriceoptions。</p>
+  <p class="oss-lib-module"><code>github.com/jasonmerecki/gopriceoptions</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jasonmerecki/gopriceoptions" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="johnmuirjr/go-knapsack github.com/johnmuirjr/go-knapsack johnmuirjr/go-knapsack 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/johnmuirjr/go-knapsack。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">johnmuirjr/go-knapsack</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">CC0-1.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">johnmuirjr/go-knapsack 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/johnmuirjr/go-knapsack。</p>
+  <p class="oss-lib-module"><code>github.com/johnmuirjr/go-knapsack</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/johnmuirjr/go-knapsack" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="k2-fsa/sherpa-onnx-go github.com/k2-fsa/sherpa-onnx-go/v2 k2-fsa/sherpa-onnx-go 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/k2-fsa/sherpa-onnx-go/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">k2-fsa/sherpa-onnx-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">k2-fsa/sherpa-onnx-go 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/k2-fsa/sherpa-onnx-go/v2。</p>
+  <p class="oss-lib-module"><code>github.com/k2-fsa/sherpa-onnx-go/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/k2-fsa/sherpa-onnx-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="keleeeep/rupiah-math github.com/keleeeep/rupiah-math keleeeep/rupiah-math 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/keleeeep/rupiah-math。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">keleeeep/rupiah-math</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">keleeeep/rupiah-math 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/keleeeep/rupiah-math。</p>
+  <p class="oss-lib-module"><code>github.com/keleeeep/rupiah-math</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/keleeeep/rupiah-math" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="lanl/highs github.com/lanl/highs lanl/highs 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/lanl/highs。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">lanl/highs</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">lanl/highs 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/lanl/highs。</p>
+  <p class="oss-lib-module"><code>github.com/lanl/highs</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/lanl/highs" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="lionralfs/simplex github.com/lionralfs/simplex lionralfs/simplex 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/lionralfs/simplex。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">lionralfs/simplex</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">lionralfs/simplex 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/lionralfs/simplex。</p>
+  <p class="oss-lib-module"><code>github.com/lionralfs/simplex</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/lionralfs/simplex" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="maxvdkolk/govtk github.com/maxvdkolk/govtk maxvdkolk/govtk 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/maxvdkolk/govtk。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">MaxvdKolk/govtk</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">MaxvdKolk/govtk 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/maxvdkolk/govtk。</p>
+  <p class="oss-lib-module"><code>github.com/maxvdkolk/govtk</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/MaxvdKolk/govtk" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="meviksry/qdecimal github.com/meviksry/qdecimal meviksry/qdecimal 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/meviksry/qdecimal。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">MeViksry/qdecimal</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">MeViksry/qdecimal 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/MeViksry/qdecimal。</p>
+  <p class="oss-lib-module"><code>github.com/MeViksry/qdecimal</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/MeViksry/qdecimal" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mohamed-adly/go-matrixprofile github.com/mohamed-adly/go-matrixprofile mohamed-adly/go-matrixprofile 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/mohamed-adly/go-matrixprofile。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mohamed-adly/go-matrixprofile</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">mohamed-adly/go-matrixprofile 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/mohamed-adly/go-matrixprofile。</p>
+  <p class="oss-lib-module"><code>github.com/mohamed-adly/go-matrixprofile</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mohamed-adly/go-matrixprofile" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="nstance-dev/nstance/v2/pkg/topsis github.com/nstance-dev/nstance/v2 nstance-dev/nstance/v2/pkg/topsis 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/nstance-dev/nstance/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">nstance-dev/nstance/v2/pkg/topsis</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">nstance-dev/nstance/v2/pkg/topsis 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/nstance-dev/nstance/v2。</p>
+  <p class="oss-lib-module"><code>github.com/nstance-dev/nstance/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/nstance-dev/nstance" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="nyaruka/phonenumbers github.com/nyaruka/phonenumbers nyaruka/phonenumbers 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/nyaruka/phonenumbers。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">nyaruka/phonenumbers</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">nyaruka/phonenumbers 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/nyaruka/phonenumbers。</p>
+  <p class="oss-lib-module"><code>github.com/nyaruka/phonenumbers</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/nyaruka/phonenumbers" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="oliverbestmann/box2d-go github.com/oliverbestmann/box2d-go oliverbestmann/box2d-go 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/oliverbestmann/box2d-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">oliverbestmann/box2d-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">oliverbestmann/box2d-go 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/oliverbestmann/box2d-go。</p>
+  <p class="oss-lib-module"><code>github.com/oliverbestmann/box2d-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/oliverbestmann/box2d-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="shopspring/decimal github.com/shopspring/decimal shopspring/decimal 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/shopspring/decimal。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">shopspring/decimal</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">shopspring/decimal 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/shopspring/decimal。</p>
+  <p class="oss-lib-module"><code>github.com/shopspring/decimal</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/shopspring/decimal" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="thanhkaiba/go-tnef github.com/thanhkaiba/go-tnef thanhkaiba/go-tnef 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/thanhkaiba/go-tnef。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">thanhkaiba/go-tnef</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">thanhkaiba/go-tnef 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/thanhkaiba/go-tnef。</p>
+  <p class="oss-lib-module"><code>github.com/thanhkaiba/go-tnef</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/thanhkaiba/go-tnef" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="tobyvee/cohenskappa github.com/tobyvee/cohenskappa tobyvee/cohenskappa 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/tobyvee/cohenskappa。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">tobyvee/cohenskappa</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">tobyvee/cohenskappa 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/tobyvee/cohenskappa。</p>
+  <p class="oss-lib-module"><code>github.com/tobyvee/cohenskappa</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/tobyvee/cohenskappa" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="zingyao/chinese_number github.com/zingyao/chinese_number zingyao/chinese_number 是 数学与工程 / 数学与数值 场景下的 go 开源库，模块路径为 github.com/zingyao/chinese_number。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ZingYao/chinese_number</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">ZingYao/chinese_number 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/ZingYao/chinese_number。</p>
+  <p class="oss-lib-module"><code>github.com/ZingYao/chinese_number</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ZingYao/chinese_number" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section><section class="oss-section oss-scenario-group" id="oss-scenario-stats" aria-labelledby="oss-title-stats">
+  <div class="oss-section-head"><div><p class="oss-kicker">19 个库</p><h2 id="oss-title-stats">统计与概率</h2></div><a class="oss-text-link" href="stats/index.html">打开独立场景页</a></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="bmc-toolbox/bmclib/v2 github.com/bmc-toolbox/bmclib/v2/providers/redfish bmc-toolbox/bmclib/v2 是 数学与工程 / 统计与概率 场景下的 go 开源库，模块路径为 github.com/bmc-toolbox/bmclib/v2/providers/redfish。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">bmc-toolbox/bmclib/v2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">bmc-toolbox/bmclib/v2 是 数学与工程 / 统计与概率 场景下的 Go 开源库，模块路径为 github.com/bmc-toolbox/bmclib/v2/providers/redfish。</p>
+  <p class="oss-lib-module"><code>github.com/bmc-toolbox/bmclib/v2/providers/redfish</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bmc-toolbox/bmclib" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="bn4t/go-iforest github.com/codegaudi/go-iforest bn4t/go-iforest 是 数学与工程 / 统计与概率 场景下的 go 开源库，模块路径为 github.com/codegaudi/go-iforest。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">bn4t/go-iforest</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">bn4t/go-iforest 是 数学与工程 / 统计与概率 场景下的 Go 开源库，模块路径为 github.com/codegaudi/go-iforest。</p>
+  <p class="oss-lib-module"><code>github.com/codegaudi/go-iforest</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bn4t/go-iforest" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="e-xpertsolutions/go-cluster github.com/e-xpertsolutions/go-cluster e-xpertsolutions/go-cluster 是 数学与工程 / 统计与概率 场景下的 go 开源库，模块路径为 github.com/e-xpertsolutions/go-cluster。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">e-XpertSolutions/go-cluster</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">基础</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">e-XpertSolutions/go-cluster 是 数学与工程 / 统计与概率 场景下的 Go 开源库，模块路径为 github.com/e-XpertSolutions/go-cluster。</p>
+  <p class="oss-lib-module"><code>github.com/e-XpertSolutions/go-cluster</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/e-XpertSolutions/go-cluster" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="e-xpertsolutions/go-iforest github.com/e-xpertsolutions/go-iforest e-xpertsolutions/go-iforest 是 数学与工程 / 统计与概率 场景下的 go 开源库，模块路径为 github.com/e-xpertsolutions/go-iforest。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">e-XpertSolutions/go-iforest</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">e-XpertSolutions/go-iforest 是 数学与工程 / 统计与概率 场景下的 Go 开源库，模块路径为 github.com/e-XpertSolutions/go-iforest。</p>
+  <p class="oss-lib-module"><code>github.com/e-XpertSolutions/go-iforest</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/e-XpertSolutions/go-iforest" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/go-air/gini github.com/go-air/gini github.com/go-air/gini 是 数学与工程 / 统计与概率 场景下的 go 开源库，模块路径为 github.com/go-air/gini。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/go-air/gini</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/go-air/gini 是 数学与工程 / 统计与概率 场景下的 Go 开源库，模块路径为 github.com/go-air/gini。</p>
+  <p class="oss-lib-module"><code>github.com/go-air/gini</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-air/gini" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-hep.org/x/hep go-hep.org/x/hep go-hep.org/x/hep 是 数学与工程 / 统计与概率 场景下的 go 开源库，模块路径为 go-hep.org/x/hep。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-hep.org/x/hep</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">go-hep.org/x/hep 是 数学与工程 / 统计与概率 场景下的 Go 开源库，模块路径为 go-hep.org/x/hep。</p>
+  <p class="oss-lib-module"><code>go-hep.org/x/hep</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://go-hep.org/x/hep" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-muse/musicxml github.com/go-muse/musicxml go-muse/musicxml 是 数学与工程 / 统计与概率 场景下的 go 开源库，模块路径为 github.com/go-muse/musicxml。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-muse/musicxml</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">go-muse/musicxml 是 数学与工程 / 统计与概率 场景下的 Go 开源库，模块路径为 github.com/go-muse/musicxml。</p>
+  <p class="oss-lib-module"><code>github.com/go-muse/musicxml</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-muse/musicxml" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gonum/stat/distuv gonum.org/v1/gonum gonum/stat/distuv 是 数学与工程 / 统计与概率 场景下的 go 开源库，模块路径为 gonum.org/v1/gonum。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gonum/stat/distuv</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gonum/stat/distuv 是 数学与工程 / 统计与概率 场景下的 Go 开源库，模块路径为 gonum.org/v1/gonum。</p>
+  <p class="oss-lib-module"><code>gonum.org/v1/gonum</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://gonum.org/v1/gonum" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="ink8bit/pert/pkg/pert github.com/ink8bit/pert/pkg/pert ink8bit/pert/pkg/pert 是 数学与工程 / 统计与概率 场景下的 go 开源库，模块路径为 github.com/ink8bit/pert/pkg/pert。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ink8bit/pert/pkg/pert</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">ink8bit/pert/pkg/pert 是 数学与工程 / 统计与概率 场景下的 Go 开源库，模块路径为 github.com/ink8bit/pert/pkg/pert。</p>
+  <p class="oss-lib-module"><code>github.com/ink8bit/pert/pkg/pert</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ink8bit/pert" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jlouis/glicko2 github.com/jlouis/glicko2 jlouis/glicko2 是 数学与工程 / 统计与概率 场景下的 go 开源库，模块路径为 github.com/jlouis/glicko2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jlouis/glicko2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">jlouis/glicko2 是 数学与工程 / 统计与概率 场景下的 Go 开源库，模块路径为 github.com/jlouis/glicko2。</p>
+  <p class="oss-lib-module"><code>github.com/jlouis/glicko2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jlouis/glicko2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="konimarti/kalman github.com/konimarti/kalman konimarti/kalman 是 数学与工程 / 统计与概率 场景下的 go 开源库，模块路径为 github.com/konimarti/kalman。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">konimarti/kalman</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">konimarti/kalman 是 数学与工程 / 统计与概率 场景下的 Go 开源库，模块路径为 github.com/konimarti/kalman。</p>
+  <p class="oss-lib-module"><code>github.com/konimarti/kalman</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/konimarti/kalman" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="muesli/kmeans github.com/muesli/kmeans muesli/kmeans 是 数学与工程 / 统计与概率 场景下的 go 开源库，模块路径为 github.com/muesli/kmeans。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">muesli/kmeans</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">muesli/kmeans 是 数学与工程 / 统计与概率 场景下的 Go 开源库，模块路径为 github.com/muesli/kmeans。</p>
+  <p class="oss-lib-module"><code>github.com/muesli/kmeans</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/muesli/kmeans" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="nathanielc/morgoth github.com/nathanielc/morgoth nathanielc/morgoth 是 数学与工程 / 统计与概率 场景下的 go 开源库，模块路径为 github.com/nathanielc/morgoth。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">nathanielc/morgoth</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">nathanielc/morgoth 是 数学与工程 / 统计与概率 场景下的 Go 开源库，模块路径为 github.com/nathanielc/morgoth。</p>
+  <p class="oss-lib-module"><code>github.com/nathanielc/morgoth</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/nathanielc/morgoth" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="pgregory.net/changepoint pgregory.net/changepoint pgregory.net/changepoint 是 数学与工程 / 统计与概率 场景下的 go 开源库，模块路径为 pgregory.net/changepoint。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">pgregory.net/changepoint</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">pgregory.net/changepoint 是 数学与工程 / 统计与概率 场景下的 Go 开源库，模块路径为 pgregory.net/changepoint。</p>
+  <p class="oss-lib-module"><code>pgregory.net/changepoint</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://pgregory.net/changepoint" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="safchain/ethtool github.com/safchain/ethtool safchain/ethtool 是 数学与工程 / 统计与概率 场景下的 go 开源库，模块路径为 github.com/safchain/ethtool。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">safchain/ethtool</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">safchain/ethtool 是 数学与工程 / 统计与概率 场景下的 Go 开源库，模块路径为 github.com/safchain/ethtool。</p>
+  <p class="oss-lib-module"><code>github.com/safchain/ethtool</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/safchain/ethtool" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="teamwork/tnef github.com/teamwork/tnef teamwork/tnef 是 数学与工程 / 统计与概率 场景下的 go 开源库，模块路径为 github.com/teamwork/tnef。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">teamwork/tnef</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">teamwork/tnef 是 数学与工程 / 统计与概率 场景下的 Go 开源库，模块路径为 github.com/teamwork/tnef。</p>
+  <p class="oss-lib-module"><code>github.com/teamwork/tnef</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/teamwork/tnef" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="tibz-dankan/glicko2 github.com/tibz-dankan/glicko2 tibz-dankan/glicko2 是 数学与工程 / 统计与概率 场景下的 go 开源库，模块路径为 github.com/tibz-dankan/glicko2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">Tibz-Dankan/glicko2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">Tibz-Dankan/glicko2 是 数学与工程 / 统计与概率 场景下的 Go 开源库，模块路径为 github.com/Tibz-Dankan/glicko2。</p>
+  <p class="oss-lib-module"><code>github.com/Tibz-Dankan/glicko2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/Tibz-Dankan/glicko2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="tiverse/gopherdata github.com/tiverse/gopherdata/stats/hypothesis tiverse/gopherdata 是 数学与工程 / 统计与概率 场景下的 go 开源库，模块路径为 github.com/tiverse/gopherdata/stats/hypothesis。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">TIVerse/GopherData</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">TIVerse/GopherData 是 数学与工程 / 统计与概率 场景下的 Go 开源库，模块路径为 github.com/TIVerse/GopherData/stats/hypothesis。</p>
+  <p class="oss-lib-module"><code>github.com/TIVerse/GopherData/stats/hypothesis</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/TIVerse/GopherData" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="tylertreat/boomfilters github.com/tylertreat/boomfilters tylertreat/boomfilters 是 数学与工程 / 统计与概率 场景下的 go 开源库，模块路径为 github.com/tylertreat/boomfilters。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">tylertreat/BoomFilters</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">tylertreat/BoomFilters 是 数学与工程 / 统计与概率 场景下的 Go 开源库，模块路径为 github.com/tylertreat/BoomFilters。</p>
+  <p class="oss-lib-module"><code>github.com/tylertreat/BoomFilters</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/tylertreat/BoomFilters" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section><section class="oss-section oss-scenario-group" id="oss-scenario-units" aria-labelledby="oss-title-units">
+  <div class="oss-section-head"><div><p class="oss-kicker">19 个库</p><h2 id="oss-title-units">单位与计量</h2></div><a class="oss-text-link" href="units/index.html">打开独立场景页</a></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="alecthomas/units github.com/alecthomas/units alecthomas/units 是 数学与工程 / 单位与计量 场景下的 go 开源库，模块路径为 github.com/alecthomas/units。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">alecthomas/units</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">alecthomas/units 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/alecthomas/units。</p>
+  <p class="oss-lib-module"><code>github.com/alecthomas/units</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/alecthomas/units" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="amiranmanesh/go-persian-tools github.com/amiranmanesh/go-persian-tools 伊朗公用事业账单解析/校验（bill 子包：账单类型/账单号校验位/条码/金额">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">amiranmanesh/go-persian-tools</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">伊朗公用事业账单解析/校验（bill 子包：账单类型/账单号校验位/条码/金额</p>
+  <p class="oss-lib-module"><code>github.com/amiranmanesh/go-persian-tools</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/amiranmanesh/go-persian-tools" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="bas-dehaan/mt-sics github.com/bas-dehaan/mt-sics bas-dehaan/mt-sics 是 数学与工程 / 单位与计量 场景下的 go 开源库，模块路径为 github.com/bas-dehaan/mt-sics。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">bas-dehaan/MT-SICS</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">bas-dehaan/MT-SICS 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/bas-dehaan/MT-SICS。</p>
+  <p class="oss-lib-module"><code>github.com/bas-dehaan/MT-SICS</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bas-dehaan/MT-SICS" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="bcicen/go-units github.com/bcicen/go-units bcicen/go-units 是 数学与工程 / 单位与计量 场景下的 go 开源库，模块路径为 github.com/bcicen/go-units。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">bcicen/go-units</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">bcicen/go-units 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/bcicen/go-units。</p>
+  <p class="oss-lib-module"><code>github.com/bcicen/go-units</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bcicen/go-units" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dnoe/sievelint github.com/dnoe/sievelint dnoe/sievelint 是 数学与工程 / 单位与计量 场景下的 go 开源库，模块路径为 github.com/dnoe/sievelint。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dnoe/sievelint</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">dnoe/sievelint 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/dnoe/sievelint。</p>
+  <p class="oss-lib-module"><code>github.com/dnoe/sievelint</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dnoe/sievelint" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="domonda/go-types/money github.com/domonda/go-types/money domonda/go-types/money 是 数学与工程 / 单位与计量 场景下的 go 开源库，模块路径为 github.com/domonda/go-types/money。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">domonda/go-types/money</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">domonda/go-types/money 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/domonda/go-types/money。</p>
+  <p class="oss-lib-module"><code>github.com/domonda/go-types/money</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/domonda/go-types/money" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="fpmoney github.com/nikolaydubina/fpmoney fpmoney 是 数学与工程 / 单位与计量 场景下的 go 开源库，模块路径为 github.com/nikolaydubina/fpmoney。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">fpmoney</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">fpmoney 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/nikolaydubina/fpmoney。</p>
+  <p class="oss-lib-module"><code>github.com/nikolaydubina/fpmoney</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/nikolaydubina/fpmoney" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="google/go-units github.com/google/go-units google/go-units 是 数学与工程 / 单位与计量 场景下的 go 开源库，模块路径为 github.com/google/go-units。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">google/go-units</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">google/go-units 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/google/go-units。</p>
+  <p class="oss-lib-module"><code>github.com/google/go-units</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/google/go-units" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="govalues/money github.com/govalues/money govalues/money 是 数学与工程 / 单位与计量 场景下的 go 开源库，模块路径为 github.com/govalues/money。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">govalues/money</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">govalues/money 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/govalues/money。</p>
+  <p class="oss-lib-module"><code>github.com/govalues/money</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/govalues/money" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="haimkastner/unitsnet-go github.com/haimkastner/unitsnet-go haimkastner/unitsnet-go 是 数学与工程 / 单位与计量 场景下的 go 开源库，模块路径为 github.com/haimkastner/unitsnet-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">haimkastner/unitsnet-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">haimkastner/unitsnet-go 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/haimkastner/unitsnet-go。</p>
+  <p class="oss-lib-module"><code>github.com/haimkastner/unitsnet-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/haimkastner/unitsnet-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="iimos/ucum github.com/iimos/ucum iimos/ucum 是 数学与工程 / 单位与计量 场景下的 go 开源库，模块路径为 github.com/iimos/ucum。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">iimos/ucum</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">iimos/ucum 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/iimos/ucum。</p>
+  <p class="oss-lib-module"><code>github.com/iimos/ucum</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/iimos/ucum" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="johannesjhn/iso4217 github.com/johannesjhn/iso4217 johannesjhn/iso4217 是 数学与工程 / 单位与计量 场景下的 go 开源库，模块路径为 github.com/johannesjhn/iso4217。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">JohannesJHN/iso4217</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">JohannesJHN/iso4217 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/JohannesJHN/iso4217。</p>
+  <p class="oss-lib-module"><code>github.com/JohannesJHN/iso4217</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/JohannesJHN/iso4217" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jokruger/dec128 github.com/jokruger/dec128 128 位定点十进制（sql numeric 语义、金额/记录/银行计算">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jokruger/dec128</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">128 位定点十进制（SQL NUMERIC 语义、金额/记录/银行计算</p>
+  <p class="oss-lib-module"><code>github.com/jokruger/dec128</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jokruger/dec128" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="kelledge/uom github.com/kelledge/uom kelledge/uom 是 数学与工程 / 单位与计量 场景下的 go 开源库，模块路径为 github.com/kelledge/uom。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">kelledge/uom</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">kelledge/uom 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/kelledge/uom。</p>
+  <p class="oss-lib-module"><code>github.com/kelledge/uom</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/kelledge/uom" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="l-d-t/fiskalhrgo github.com/l-d-t/fiskalhrgo l-d-t/fiskalhrgo 是 数学与工程 / 单位与计量 场景下的 go 开源库，模块路径为 github.com/l-d-t/fiskalhrgo。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">l-d-t/fiskalhrgo</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">l-d-t/fiskalhrgo 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/l-d-t/fiskalhrgo。</p>
+  <p class="oss-lib-module"><code>github.com/l-d-t/fiskalhrgo</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/l-d-t/fiskalhrgo" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="moov-io/iso4217 github.com/moov-io/iso4217 iso 4217 货币数据/校验/最小单位">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">moov-io/iso4217</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">ISO 4217 货币数据/校验/最小单位</p>
+  <p class="oss-lib-module"><code>github.com/moov-io/iso4217</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/moov-io/iso4217" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="necoro/go-units github.com/necoro/go-units necoro/go-units 是 数学与工程 / 单位与计量 场景下的 go 开源库，模块路径为 github.com/necoro/go-units。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">Necoro/go-units</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">Necoro/go-units 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/Necoro/go-units。</p>
+  <p class="oss-lib-module"><code>github.com/Necoro/go-units</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/Necoro/go-units" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="olivere/bmecat github.com/olivere/bmecat olivere/bmecat 是 数学与工程 / 单位与计量 场景下的 go 开源库，模块路径为 github.com/olivere/bmecat。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">olivere/bmecat</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">olivere/bmecat 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/olivere/bmecat。</p>
+  <p class="oss-lib-module"><code>github.com/olivere/bmecat</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/olivere/bmecat" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="taysirco/fabricunits github.com/taysirco/fabricunits taysirco/fabricunits 是 数学与工程 / 单位与计量 场景下的 go 开源库，模块路径为 github.com/taysirco/fabricunits。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">taysirco/fabricunits</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">taysirco/fabricunits 是 数学与工程 / 单位与计量 场景下的 Go 开源库，模块路径为 github.com/taysirco/fabricunits。</p>
+  <p class="oss-lib-module"><code>github.com/taysirco/fabricunits</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/taysirco/fabricunits" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section><section class="oss-section oss-scenario-group" id="oss-scenario-graph" aria-labelledby="oss-title-graph">
+  <div class="oss-section-head"><div><p class="oss-kicker">5 个库</p><h2 id="oss-title-graph">图算法</h2></div><a class="oss-text-link" href="graph/index.html">打开独立场景页</a></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="dingo flamingo.me/dingo dingo 是 数学与工程 / 图算法 场景下的 go 开源库，模块路径为 flamingo.me/dingo。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dingo</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">dingo 是 数学与工程 / 图算法 场景下的 Go 开源库，模块路径为 flamingo.me/dingo。</p>
+  <p class="oss-lib-module"><code>flamingo.me/dingo</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://flamingo.me/dingo" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/opds-community/libopds2-go github.com/opds-community/libopds2-go github.com/opds-community/libopds2-go 是 数学与工程 / 图算法 场景下的 go 开源库，模块路径为 github.com/opds-community/libopds2-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/opds-community/libopds2-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/opds-community/libopds2-go 是 数学与工程 / 图算法 场景下的 Go 开源库，模块路径为 github.com/opds-community/libopds2-go。</p>
+  <p class="oss-lib-module"><code>github.com/opds-community/libopds2-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/opds-community/libopds2-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gonexus github.com/sonatype-nexus-community/gonexus gonexus 是 数学与工程 / 图算法 场景下的 go 开源库，模块路径为 github.com/sonatype-nexus-community/gonexus。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gonexus</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gonexus 是 数学与工程 / 图算法 场景下的 Go 开源库，模块路径为 github.com/sonatype-nexus-community/gonexus。</p>
+  <p class="oss-lib-module"><code>github.com/sonatype-nexus-community/gonexus</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/sonatype-nexus-community/gonexus" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jpierer/astar github.com/jpierer/astar jpierer/astar 是 数学与工程 / 图算法 场景下的 go 开源库，模块路径为 github.com/jpierer/astar。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jpierer/astar</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">jpierer/astar 是 数学与工程 / 图算法 场景下的 Go 开源库，模块路径为 github.com/jpierer/astar。</p>
+  <p class="oss-lib-module"><code>github.com/jpierer/astar</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jpierer/astar" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="velosypedno/jobshop github.com/velosypedno/jobshop/pkg/dag/core velosypedno/jobshop 是 数学与工程 / 图算法 场景下的 go 开源库，模块路径为 github.com/velosypedno/jobshop/pkg/dag/core。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">velosypedno/jobshop</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">velosypedno/jobshop 是 数学与工程 / 图算法 场景下的 Go 开源库，模块路径为 github.com/velosypedno/jobshop/pkg/dag/core。</p>
+  <p class="oss-lib-module"><code>github.com/velosypedno/jobshop/pkg/dag/core</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/velosypedno/jobshop" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section></div>
+<div class="oss-empty-state" id="oss-filter-empty" hidden><h2>没有匹配的库</h2><p>试试更短的仓库名或模块关键词，也可以清除筛选后浏览全部场景。</p><button type="button" data-oss-filter-reset>清除筛选</button><a href="../../index.html#oss-categories">返回全部分类</a></div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/oss-search.js" defer></script>
+</body>
+</html>

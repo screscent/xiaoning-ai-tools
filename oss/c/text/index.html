@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文本与文档 · 181 个 Go 库 | 开源库说明书</title>
+<meta name="description" content="文本处理、国际化、文档、排版与字体。按场景浏览 181 个库的许可证、质量分级、模块路径与仓库入口。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/c/text/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="文本与文档 · 181 个 Go 库 | 开源库说明书">
+<meta property="og:description" content="文本处理、国际化、文档、排版与字体。按场景浏览 181 个库的许可证、质量分级、模块路径与仓库入口。">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/c/text/">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="文本与文档 · 181 个 Go 库 | 开源库说明书">
+<meta name="twitter:description" content="文本处理、国际化、文档、排版与字体。按场景浏览 181 个库的许可证、质量分级、模块路径与仓库入口。">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"文本与文档","description":"文本处理、国际化、文档、排版与字体","url":"https://screscent.github.io/xiaoning-ai-tools/oss/c/text/","inLanguage":"zh-CN","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"文本与文档","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/text/"}]},"mainEntity":{"@type":"ItemList","numberOfItems":181,"itemListElement":[{"@type":"ListItem","position":1,"name":"abadojack/whatlanggo"},{"@type":"ListItem","position":2,"name":"aethiopicuschan/rfc5322-go"},{"@type":"ListItem","position":3,"name":"akazwz/vtcore"},{"@type":"ListItem","position":4,"name":"amikos-tech/chroma-go"},{"@type":"ListItem","position":5,"name":"andybalholm/cascadia"},{"@type":"ListItem","position":6,"name":"AndyGreenwell94/docxt"},{"@type":"ListItem","position":7,"name":"andygrunwald/vdf"},{"@type":"ListItem","position":8,"name":"arixbit/zhkit"},{"@type":"ListItem","position":9,"name":"aspose-pdf-foss/aspose-pdf-foss-for-go"},{"@type":"ListItem","position":10,"name":"behaviorengineering/taxonomy"},{"@type":"ListItem","position":11,"name":"benedoc-inc/pdfer"},{"@type":"ListItem","position":12,"name":"benoitkugler/textlayout"},{"@type":"ListItem","position":13,"name":"benoitkugler/textlayout/fonts/bitmap"},{"@type":"ListItem","position":14,"name":"benoitkugler/textlayout/fonts/type1"},{"@type":"ListItem","position":15,"name":"blackrabbitt/mspm"},{"@type":"ListItem","position":16,"name":"bmaupin/go-epub"},{"@type":"ListItem","position":17,"name":"bobiverse/docxplate"},{"@type":"ListItem","position":18,"name":"boxesandglue/baseline-pdf"},{"@type":"ListItem","position":19,"name":"bureaucratic-labs/conllu"},{"@type":"ListItem","position":20,"name":"caelyreth/untie"},{"@type":"ListItem","position":21,"name":"calebq42/bbConvert"},{"@type":"ListItem","position":22,"name":"carbon"},{"@type":"ListItem","position":23,"name":"carlos7ags/folio"},{"@type":"ListItem","position":24,"name":"cbroglie/mustache"},{"@type":"ListItem","position":25,"name":"chai2010/gettext-go"},{"@type":"ListItem","position":26,"name":"chain-zhang/pinyin"},{"@type":"ListItem","position":27,"name":"chinmay-sawant/gowkhtmltopdf"},{"@type":"ListItem","position":28,"name":"chromedp/chromedp"},{"@type":"ListItem","position":29,"name":"clipperhouse/uax29"},{"@type":"ListItem","position":30,"name":"codeberg.org/go-latex/latex"},{"@type":"ListItem","position":31,"name":"codeberg.org/go-pdf/fpdf"},{"@type":"ListItem","position":32,"name":"codeberg.org/readeck/go-readability/v2"},{"@type":"ListItem","position":33,"name":"coregx/gxpdf"},{"@type":"ListItem","position":34,"name":"dave/dst"},{"@type":"ListItem","position":35,"name":"dimelords/idmllib/v3"},{"@type":"ListItem","position":36,"name":"dimuska139/go-email-normalizer/v2"},{"@type":"ListItem","position":37,"name":"drgolem/go-cuesheet"},{"@type":"ListItem","position":38,"name":"dustin/go-humanize"},{"@type":"ListItem","position":39,"name":"eliben/go-sentencepiece"},{"@type":"ListItem","position":40,"name":"emvi/iso-639-1"},{"@type":"ListItem","position":41,"name":"enescakir/emoji"},{"@type":"ListItem","position":42,"name":"excelize"},{"@type":"ListItem","position":43,"name":"F31/go-pdf"},{"@type":"ListItem","position":44,"name":"filippo.io/age"},{"@type":"ListItem","position":45,"name":"floatpane/go-term-latex"},{"@type":"ListItem","position":46,"name":"floatpane/jwz-go"},{"@type":"ListItem","position":47,"name":"gabriel-vasile/mimetype"},{"@type":"ListItem","position":48,"name":"garsue/sparql"},{"@type":"ListItem","position":49,"name":"gen2brain/folio"},{"@type":"ListItem","position":50,"name":"github.com/go-andiamo/iccarus"},{"@type":"ListItem","position":51,"name":"github.com/lrstanley/girc"},{"@type":"ListItem","position":52,"name":"gleicon/tldt"},{"@type":"ListItem","position":53,"name":"gmb-lib/go-docgate"},{"@type":"ListItem","position":54,"name":"go-corelibs/x-text"},{"@type":"ListItem","position":55,"name":"go-i2p/go-rst"},{"@type":"ListItem","position":56,"name":"go-latex/latex"},{"@type":"ListItem","position":57,"name":"go-ooxml/ooxml"},{"@type":"ListItem","position":58,"name":"go-pdfkit/pdfkit"},{"@type":"ListItem","position":59,"name":"go-playground/universal-translator"},{"@type":"ListItem","position":60,"name":"go-rtf/rtf"},{"@type":"ListItem","position":61,"name":"go-text/typesetting"},{"@type":"ListItem","position":62,"name":"go-wordwrap"},{"@type":"ListItem","position":63,"name":"gofpdf-labels"},{"@type":"ListItem","position":64,"name":"gogs/chardet"},{"@type":"ListItem","position":65,"name":"gohugoio/go-radix"},{"@type":"ListItem","position":66,"name":"golang.org/x/text"},{"@type":"ListItem","position":67,"name":"golang/freetype"},{"@type":"ListItem","position":68,"name":"goldmark-katex"},{"@type":"ListItem","position":69,"name":"gomutex/godocx"},{"@type":"ListItem","position":70,"name":"gonejack/html-to-epub"},{"@type":"ListItem","position":71,"name":"Guitarbum722/align"},{"@type":"ListItem","position":72,"name":"hallelx2/pdftable"},{"@type":"ListItem","position":73,"name":"hanpama/hwp"},{"@type":"ListItem","position":74,"name":"hexops/autogold/v2"},{"@type":"ListItem","position":75,"name":"hexops/gotextdiff"},{"@type":"ListItem","position":76,"name":"huandu/xstrings"},{"@type":"ListItem","position":77,"name":"hujm2023/go-sms-protocol"},{"@type":"ListItem","position":78,"name":"humanize"},{"@type":"ListItem","position":79,"name":"huzpsb/hspdf"},{"@type":"ListItem","position":80,"name":"hyacinthus/addresscn"},{"@type":"ListItem","position":81,"name":"iancoleman/strcase"},{"@type":"ListItem","position":82,"name":"idmllib"},{"@type":"ListItem","position":83,"name":"ikawaha/kagome/v2"},{"@type":"ListItem","position":84,"name":"indece-official/go-ebcdic"},{"@type":"ListItem","position":85,"name":"itlabers/ofd-go"},{"@type":"ListItem","position":86,"name":"ivahaev/go-xlsx-templater"},{"@type":"ListItem","position":87,"name":"ivanvanderbyl/docmill"},{"@type":"ListItem","position":88,"name":"jargon"},{"@type":"ListItem","position":89,"name":"jdkato/prose"},{"@type":"ListItem","position":90,"name":"jfcote87/esign"},{"@type":"ListItem","position":91,"name":"jo-hoe/chromaprint"},{"@type":"ListItem","position":92,"name":"JohannesKaufmann/html-to-markdown/v2"},{"@type":"ListItem","position":93,"name":"joho/sqltocsv"},{"@type":"ListItem","position":94,"name":"jstemmer/go-junit-report"},{"@type":"ListItem","position":95,"name":"kaptinlin/messageformat-go"},{"@type":"ListItem","position":96,"name":"KarpelesLab/gofreetype/pcf"},{"@type":"ListItem","position":97,"name":"khanshahan/sarek_pdf"},{"@type":"ListItem","position":98,"name":"klippa-app/go-pdfium"},{"@type":"ListItem","position":99,"name":"kljensen/snowball"},{"@type":"ListItem","position":100,"name":"knadh/smtppool"},{"@type":"ListItem","position":101,"name":"kyokomi/emoji"},{"@type":"ListItem","position":102,"name":"laktak/zfind"},{"@type":"ListItem","position":103,"name":"laurenkt/gohtmldiff"},{"@type":"ListItem","position":104,"name":"ledongthuc/pdf"},{"@type":"ListItem","position":105,"name":"leonelquinteros/gotext"},{"@type":"ListItem","position":106,"name":"lithammer/fuzzysearch"},{"@type":"ListItem","position":107,"name":"longbridgeapp/autocorrect"},{"@type":"ListItem","position":108,"name":"longbridgeapp/opencc"},{"@type":"ListItem","position":109,"name":"lukasjarosch/go-docx"},{"@type":"ListItem","position":110,"name":"malcolmston/opencv/text"},{"@type":"ListItem","position":111,"name":"markdown"},{"@type":"ListItem","position":112,"name":"maroto/v2"},{"@type":"ListItem","position":113,"name":"mattn/go-runewidth"},{"@type":"ListItem","position":114,"name":"mattn/go-shellwords"},{"@type":"ListItem","position":115,"name":"mgilbir/spine"},{"@type":"ListItem","position":116,"name":"microcosm-cc/bluemonday"},{"@type":"ListItem","position":117,"name":"micromdm/plist"},{"@type":"ListItem","position":118,"name":"mmonterroca/docxgo"},{"@type":"ListItem","position":119,"name":"modernc.org/knuth/font/pkf"},{"@type":"ListItem","position":120,"name":"modernc.org/knuth/font/tfm"},{"@type":"ListItem","position":121,"name":"modood/table"},{"@type":"ListItem","position":122,"name":"moov-io/fedach"},{"@type":"ListItem","position":123,"name":"moov-io/imagecashletter"},{"@type":"ListItem","position":124,"name":"mozillazg/go-pinyin"},{"@type":"ListItem","position":125,"name":"mozillazg/go-unidecode"},{"@type":"ListItem","position":126,"name":"Mukbeast4/go-ods"},{"@type":"ListItem","position":127,"name":"Muprprpr/Go-pptx"},{"@type":"ListItem","position":128,"name":"NICEXAI/flesch-go"},{"@type":"ListItem","position":129,"name":"nicksnyder/go-i18n/v2"},{"@type":"ListItem","position":130,"name":"o1egl/fwencoder"},{"@type":"ListItem","position":131,"name":"one-file-pdf"},{"@type":"ListItem","position":132,"name":"osteele/liquid"},{"@type":"ListItem","position":133,"name":"oxhq/binas"},{"@type":"ListItem","position":134,"name":"pagser"},{"@type":"ListItem","position":135,"name":"pdfcpu/pdfcpu"},{"@type":"ListItem","position":136,"name":"pgaskin/go-hbsubset"},{"@type":"ListItem","position":137,"name":"philipjkim/goreadability"},{"@type":"ListItem","position":138,"name":"phpdave11/gofpdi"},{"@type":"ListItem","position":139,"name":"pirmd/epub"},{"@type":"ListItem","position":140,"name":"polestorm/gomathgo"},{"@type":"ListItem","position":141,"name":"reiver/go-porterstemmer"},{"@type":"ListItem","position":142,"name":"rivo/uniseg"},{"@type":"ListItem","position":143,"name":"robbynshaw/textile-go"},{"@type":"ListItem","position":144,"name":"rsc/pdf"},{"@type":"ListItem","position":145,"name":"rusq/fontpic"},{"@type":"ListItem","position":146,"name":"sea-turt1e/go-kanjiconv"},{"@type":"ListItem","position":147,"name":"segmentio/analytics-go/v3"},{"@type":"ListItem","position":148,"name":"segmentio/encoding"},{"@type":"ListItem","position":149,"name":"segmentio/kafka-go"},{"@type":"ListItem","position":150,"name":"segmentio/ksuid"},{"@type":"ListItem","position":151,"name":"ser1.net/godjot/v2/djot_parser"},{"@type":"ListItem","position":152,"name":"shibukawa/bdf/converter/idml"},{"@type":"ListItem","position":153,"name":"shizai-inc/go-purchase-order-pdf-generator"},{"@type":"ListItem","position":154,"name":"shuLhan/share/lib/hunspell"},{"@type":"ListItem","position":155,"name":"signintech/gopdf"},{"@type":"ListItem","position":156,"name":"simpleapps-eu/translate"},{"@type":"ListItem","position":157,"name":"SmilyOrg/tinygpkg"},{"@type":"ListItem","position":158,"name":"speedata/gootf"},{"@type":"ListItem","position":159,"name":"star-tex.org/x/tex/font/afm"},{"@type":"ListItem","position":160,"name":"sugarme/tokenizer"},{"@type":"ListItem","position":161,"name":"t9t/gomft"},{"@type":"ListItem","position":162,"name":"tdewolff/parse"},{"@type":"ListItem","position":163,"name":"theAstiv/docx-go"},{"@type":"ListItem","position":164,"name":"thedatashed/xlsxreader"},{"@type":"ListItem","position":165,"name":"tokenizer"},{"@type":"ListItem","position":166,"name":"typesafe-docs/msgparity"},{"@type":"ListItem","position":167,"name":"unidoc/emf"},{"@type":"ListItem","position":168,"name":"unitedrhino/docling"},{"@type":"ListItem","position":169,"name":"vanng822/go-premailer"},{"@type":"ListItem","position":170,"name":"vinsonzou/go-opencc"},{"@type":"ListItem","position":171,"name":"warthog618/sms"},{"@type":"ListItem","position":172,"name":"wmentor/joveleaf"},{"@type":"ListItem","position":173,"name":"writeas/go-strip-markdown"},{"@type":"ListItem","position":174,"name":"writingtoole/epub"},{"@type":"ListItem","position":175,"name":"xiaoqidun/jbig2"},{"@type":"ListItem","position":176,"name":"xmltokenizer"},{"@type":"ListItem","position":177,"name":"yartu/tnef"},{"@type":"ListItem","position":178,"name":"yosida95/uritemplate/v3"},{"@type":"ListItem","position":179,"name":"yuin/goldmark"},{"@type":"ListItem","position":180,"name":"zachomedia/go-bdf"},{"@type":"ListItem","position":181,"name":"ZeroHawkeye/wordZero"}]}}</script>
+</head>
+<body class="oss-page oss-l1" >
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li aria-current="page">文本与文档</li></ol></nav>
+  
+<header class="oss-hero oss-hero-compact">
+  <p class="oss-kicker"><a href="../../index.html">开源库目录</a> / 181 个库</p>
+  <h1>文本与文档</h1>
+  <p class="oss-lead">文本处理、国际化、文档、排版与字体。本页按场景列出全部 181 个库；未建详情的条目可直接前往上游仓库。</p>
+  <div class="oss-filter-row"><label for="oss-lib-filter">筛选本页库</label><input id="oss-lib-filter" type="search" placeholder="输入仓库名、模块或关键词" data-oss-filter aria-controls="oss-lib-list-text"><span class="oss-muted" id="oss-filter-status" aria-live="polite"></span></div>
+</header>
+<nav class="oss-chip-list" aria-label="本类场景"><a class="oss-chip" href="textproc/index.html">文本处理与国际化 <span>72</span></a><a class="oss-chip" href="doc/index.html">文档与 PDF <span>60</span></a><a class="oss-chip" href="markup/index.html">标记与模板 <span>23</span></a><a class="oss-chip" href="typography/index.html">排版与字体 <span>14</span></a><a class="oss-chip" href="spell/index.html">拼写语法与语言 <span>12</span></a></nav>
+<div id="oss-lib-list-text" data-oss-filter-container><section class="oss-section oss-scenario-group" id="oss-scenario-textproc" aria-labelledby="oss-title-textproc">
+  <div class="oss-section-head"><div><p class="oss-kicker">72 个库</p><h2 id="oss-title-textproc">文本处理与国际化</h2></div><a class="oss-text-link" href="textproc/index.html">打开独立场景页</a></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="abadojack/whatlanggo github.com/abadojack/whatlanggo abadojack/whatlanggo 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/abadojack/whatlanggo。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">abadojack/whatlanggo</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">abadojack/whatlanggo 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/abadojack/whatlanggo。</p>
+  <p class="oss-lib-module"><code>github.com/abadojack/whatlanggo</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/abadojack/whatlanggo" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="aethiopicuschan/rfc5322-go github.com/aethiopicuschan/rfc5322-go aethiopicuschan/rfc5322-go 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/aethiopicuschan/rfc5322-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">aethiopicuschan/rfc5322-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">aethiopicuschan/rfc5322-go 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/aethiopicuschan/rfc5322-go。</p>
+  <p class="oss-lib-module"><code>github.com/aethiopicuschan/rfc5322-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/aethiopicuschan/rfc5322-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="akazwz/vtcore github.com/akazwz/vtcore akazwz/vtcore 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/akazwz/vtcore。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">akazwz/vtcore</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT（含Ghostty/Wuffs/uucode MIT、X11/Unicode宽松第三方许可）</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">akazwz/vtcore 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/akazwz/vtcore。</p>
+  <p class="oss-lib-module"><code>github.com/akazwz/vtcore</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/akazwz/vtcore" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="andygrunwald/vdf github.com/andygrunwald/vdf andygrunwald/vdf 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/andygrunwald/vdf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">andygrunwald/vdf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">andygrunwald/vdf 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/andygrunwald/vdf。</p>
+  <p class="oss-lib-module"><code>github.com/andygrunwald/vdf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/andygrunwald/vdf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="arixbit/zhkit github.com/arixbit/zhkit arixbit/zhkit 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/arixbit/zhkit。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">arixbit/zhkit</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">arixbit/zhkit 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/arixbit/zhkit。</p>
+  <p class="oss-lib-module"><code>github.com/arixbit/zhkit</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/arixbit/zhkit" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="bureaucratic-labs/conllu github.com/bureaucratic-labs/conllu bureaucratic-labs/conllu 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/bureaucratic-labs/conllu。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">bureaucratic-labs/conllu</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">bureaucratic-labs/conllu 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/bureaucratic-labs/conllu。</p>
+  <p class="oss-lib-module"><code>github.com/bureaucratic-labs/conllu</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bureaucratic-labs/conllu" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="calebq42/bbconvert github.com/calebq42/bbconvert calebq42/bbconvert 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/calebq42/bbconvert。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">calebq42/bbConvert</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">calebq42/bbConvert 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/CalebQ42/bbConvert。</p>
+  <p class="oss-lib-module"><code>github.com/CalebQ42/bbConvert</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/CalebQ42/bbConvert" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="carbon github.com/golang-module/carbon 中文日期字面量不支持">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">carbon</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">中文日期字面量不支持</p>
+  <p class="oss-lib-module"><code>github.com/golang-module/carbon</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/golang-module/carbon" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="chai2010/gettext-go github.com/chai2010/gettext-go chai2010/gettext-go 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/chai2010/gettext-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">chai2010/gettext-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">chai2010/gettext-go 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/chai2010/gettext-go。</p>
+  <p class="oss-lib-module"><code>github.com/chai2010/gettext-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/chai2010/gettext-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="chain-zhang/pinyin github.com/chain-zhang/pinyin chain-zhang/pinyin 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/chain-zhang/pinyin。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">chain-zhang/pinyin</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">chain-zhang/pinyin 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/Chain-Zhang/pinyin。</p>
+  <p class="oss-lib-module"><code>github.com/Chain-Zhang/pinyin</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/Chain-Zhang/pinyin" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="chinmay-sawant/gowkhtmltopdf github.com/chinmay-sawant/gowkhtmltopdf chinmay-sawant/gowkhtmltopdf 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/chinmay-sawant/gowkhtmltopdf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">chinmay-sawant/gowkhtmltopdf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">chinmay-sawant/gowkhtmltopdf 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/chinmay-sawant/gowkhtmltopdf。</p>
+  <p class="oss-lib-module"><code>github.com/chinmay-sawant/gowkhtmltopdf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/chinmay-sawant/gowkhtmltopdf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="clipperhouse/uax29 github.com/clipperhouse/uax29/v2 clipperhouse/uax29 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/clipperhouse/uax29/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">clipperhouse/uax29</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">clipperhouse/uax29 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/clipperhouse/uax29/v2。</p>
+  <p class="oss-lib-module"><code>github.com/clipperhouse/uax29/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/clipperhouse/uax29" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dave/dst github.com/dave/dst dave/dst 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/dave/dst。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dave/dst</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">dave/dst 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/dave/dst。</p>
+  <p class="oss-lib-module"><code>github.com/dave/dst</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dave/dst" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dimuska139/go-email-normalizer/v2 github.com/dimuska139/go-email-normalizer/v2 dimuska139/go-email-normalizer/v2 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/dimuska139/go-email-normalizer/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dimuska139/go-email-normalizer/v2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">dimuska139/go-email-normalizer/v2 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/dimuska139/go-email-normalizer/v2。</p>
+  <p class="oss-lib-module"><code>github.com/dimuska139/go-email-normalizer/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dimuska139/go-email-normalizer/v2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dustin/go-humanize github.com/dustin/go-humanize dustin/go-humanize 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/dustin/go-humanize。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dustin/go-humanize</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">dustin/go-humanize 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/dustin/go-humanize。</p>
+  <p class="oss-lib-module"><code>github.com/dustin/go-humanize</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dustin/go-humanize" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="emvi/iso-639-1 github.com/emvi/iso-639-1 emvi/iso-639-1 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/emvi/iso-639-1。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">emvi/iso-639-1</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">emvi/iso-639-1 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/emvi/iso-639-1。</p>
+  <p class="oss-lib-module"><code>github.com/emvi/iso-639-1</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/emvi/iso-639-1" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="enescakir/emoji github.com/enescakir/emoji enescakir/emoji 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/enescakir/emoji。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">enescakir/emoji</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">enescakir/emoji 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/enescakir/emoji。</p>
+  <p class="oss-lib-module"><code>github.com/enescakir/emoji</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/enescakir/emoji" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="filippo.io/age filippo.io/age age 文件加密（x25519/ssh 密钥">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">filippo.io/age</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">age 文件加密（X25519/SSH 密钥</p>
+  <p class="oss-lib-module"><code>filippo.io/age</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://filippo.io/age" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="floatpane/jwz-go github.com/floatpane/jwz-go floatpane/jwz-go 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/floatpane/jwz-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">floatpane/jwz-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">floatpane/jwz-go 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/floatpane/jwz-go。</p>
+  <p class="oss-lib-module"><code>github.com/floatpane/jwz-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/floatpane/jwz-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="garsue/sparql github.com/garsue/sparql garsue/sparql 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/garsue/sparql。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">garsue/sparql</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">garsue/sparql 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/garsue/sparql。</p>
+  <p class="oss-lib-module"><code>github.com/garsue/sparql</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/garsue/sparql" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/lrstanley/girc github.com/lrstanley/girc github.com/lrstanley/girc 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/lrstanley/girc。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/lrstanley/girc</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">github.com/lrstanley/girc 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/lrstanley/girc。</p>
+  <p class="oss-lib-module"><code>github.com/lrstanley/girc</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/lrstanley/girc" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gleicon/tldt github.com/gleicon/tldt/pkg/tldt gleicon/tldt 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/gleicon/tldt/pkg/tldt。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gleicon/tldt</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">gleicon/tldt 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/gleicon/tldt/pkg/tldt。</p>
+  <p class="oss-lib-module"><code>github.com/gleicon/tldt/pkg/tldt</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gleicon/tldt" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-corelibs/x-text github.com/go-corelibs/x-text go-corelibs/x-text 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/go-corelibs/x-text。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-corelibs/x-text</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause（Go Authors）</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go-corelibs/x-text 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/go-corelibs/x-text。</p>
+  <p class="oss-lib-module"><code>github.com/go-corelibs/x-text</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-corelibs/x-text" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-playground/universal-translator github.com/go-playground/universal-translator go-playground/universal-translator 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/go-playground/universal-translator。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-playground/universal-translator</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go-playground/universal-translator 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/go-playground/universal-translator。</p>
+  <p class="oss-lib-module"><code>github.com/go-playground/universal-translator</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-playground/universal-translator" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-text/typesetting github.com/go-text/typesetting go-text/typesetting 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/go-text/typesetting。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-text/typesetting</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Unlicense OR BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go-text/typesetting 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/go-text/typesetting。</p>
+  <p class="oss-lib-module"><code>github.com/go-text/typesetting</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-text/typesetting" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-wordwrap github.com/mitchellh/go-wordwrap go-wordwrap 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/mitchellh/go-wordwrap。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-wordwrap</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go-wordwrap 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/mitchellh/go-wordwrap。</p>
+  <p class="oss-lib-module"><code>github.com/mitchellh/go-wordwrap</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mitchellh/go-wordwrap" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gogs/chardet github.com/gogs/chardet gogs/chardet 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/gogs/chardet。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gogs/chardet</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gogs/chardet 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/gogs/chardet。</p>
+  <p class="oss-lib-module"><code>github.com/gogs/chardet</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gogs/chardet" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="golang.org/x/text golang.org/x/text golang.org/x/text 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 golang.org/x/text。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">golang.org/x/text</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">golang.org/x/text 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 golang.org/x/text。</p>
+  <p class="oss-lib-module"><code>golang.org/x/text</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://golang.org/x/text" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="guitarbum722/align github.com/guitarbum722/align guitarbum722/align 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/guitarbum722/align。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">Guitarbum722/align</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">Guitarbum722/align 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/Guitarbum722/align。</p>
+  <p class="oss-lib-module"><code>github.com/Guitarbum722/align</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/Guitarbum722/align" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hexops/autogold/v2 github.com/hexops/autogold/v2 hexops/autogold/v2 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/hexops/autogold/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hexops/autogold/v2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">hexops/autogold/v2 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/hexops/autogold/v2。</p>
+  <p class="oss-lib-module"><code>github.com/hexops/autogold/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hexops/autogold/v2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hexops/gotextdiff github.com/hexops/gotextdiff hexops/gotextdiff 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/hexops/gotextdiff。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hexops/gotextdiff</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">hexops/gotextdiff 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/hexops/gotextdiff。</p>
+  <p class="oss-lib-module"><code>github.com/hexops/gotextdiff</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hexops/gotextdiff" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="huandu/xstrings github.com/huandu/xstrings huandu/xstrings 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/huandu/xstrings。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">huandu/xstrings</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">huandu/xstrings 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/huandu/xstrings。</p>
+  <p class="oss-lib-module"><code>github.com/huandu/xstrings</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/huandu/xstrings" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hujm2023/go-sms-protocol github.com/hujm2023/go-sms-protocol hujm2023/go-sms-protocol 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/hujm2023/go-sms-protocol。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hujm2023/go-sms-protocol</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">hujm2023/go-sms-protocol 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/hujm2023/go-sms-protocol。</p>
+  <p class="oss-lib-module"><code>github.com/hujm2023/go-sms-protocol</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hujm2023/go-sms-protocol" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="humanize github.com/imbue11235/humanize humanize 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/imbue11235/humanize。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">humanize</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">humanize 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/imbue11235/humanize。</p>
+  <p class="oss-lib-module"><code>github.com/imbue11235/humanize</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/imbue11235/humanize" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hyacinthus/addresscn github.com/hyacinthus/addresscn 中文地址解析/省市区识别">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hyacinthus/addresscn</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">中文地址解析/省市区识别</p>
+  <p class="oss-lib-module"><code>github.com/hyacinthus/addresscn</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hyacinthus/addresscn" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="iancoleman/strcase github.com/iancoleman/strcase iancoleman/strcase 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/iancoleman/strcase。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">iancoleman/strcase</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">iancoleman/strcase 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/iancoleman/strcase。</p>
+  <p class="oss-lib-module"><code>github.com/iancoleman/strcase</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/iancoleman/strcase" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="ikawaha/kagome/v2 github.com/ikawaha/kagome/v2 ikawaha/kagome/v2 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/ikawaha/kagome/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ikawaha/kagome/v2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">ikawaha/kagome/v2 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/ikawaha/kagome/v2。</p>
+  <p class="oss-lib-module"><code>github.com/ikawaha/kagome/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ikawaha/kagome/v2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="indece-official/go-ebcdic github.com/indece-official/go-ebcdic indece-official/go-ebcdic 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/indece-official/go-ebcdic。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">indece-official/go-ebcdic</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">indece-official/go-ebcdic 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/indece-official/go-ebcdic。</p>
+  <p class="oss-lib-module"><code>github.com/indece-official/go-ebcdic</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/indece-official/go-ebcdic" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jargon github.com/clipperhouse/jargon jargon 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/clipperhouse/jargon。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jargon</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">jargon 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/clipperhouse/jargon。</p>
+  <p class="oss-lib-module"><code>github.com/clipperhouse/jargon</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/clipperhouse/jargon" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="joho/sqltocsv github.com/joho/sqltocsv joho/sqltocsv 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/joho/sqltocsv。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">joho/sqltocsv</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">joho/sqltocsv 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/joho/sqltocsv。</p>
+  <p class="oss-lib-module"><code>github.com/joho/sqltocsv</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/joho/sqltocsv" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="kaptinlin/messageformat-go github.com/kaptinlin/messageformat-go kaptinlin/messageformat-go 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/kaptinlin/messageformat-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">kaptinlin/messageformat-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">kaptinlin/messageformat-go 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/kaptinlin/messageformat-go。</p>
+  <p class="oss-lib-module"><code>github.com/kaptinlin/messageformat-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/kaptinlin/messageformat-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="knadh/smtppool github.com/knadh/smtppool knadh/smtppool 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/knadh/smtppool。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">knadh/smtppool</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">knadh/smtppool 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/knadh/smtppool。</p>
+  <p class="oss-lib-module"><code>github.com/knadh/smtppool</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/knadh/smtppool" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="kyokomi/emoji github.com/kyokomi/emoji kyokomi/emoji 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/kyokomi/emoji。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">kyokomi/emoji</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">kyokomi/emoji 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/kyokomi/emoji。</p>
+  <p class="oss-lib-module"><code>github.com/kyokomi/emoji</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/kyokomi/emoji" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="leonelquinteros/gotext github.com/leonelquinteros/gotext leonelquinteros/gotext 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/leonelquinteros/gotext。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">leonelquinteros/gotext</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">leonelquinteros/gotext 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/leonelquinteros/gotext。</p>
+  <p class="oss-lib-module"><code>github.com/leonelquinteros/gotext</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/leonelquinteros/gotext" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="lithammer/fuzzysearch github.com/lithammer/fuzzysearch lithammer/fuzzysearch 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/lithammer/fuzzysearch。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">lithammer/fuzzysearch</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">lithammer/fuzzysearch 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/lithammer/fuzzysearch。</p>
+  <p class="oss-lib-module"><code>github.com/lithammer/fuzzysearch</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/lithammer/fuzzysearch" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="longbridgeapp/autocorrect github.com/longbridge/autocorrect longbridgeapp/autocorrect 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/longbridge/autocorrect。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">longbridgeapp/autocorrect</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">longbridgeapp/autocorrect 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/longbridge/autocorrect。</p>
+  <p class="oss-lib-module"><code>github.com/longbridge/autocorrect</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/longbridgeapp/autocorrect" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="longbridgeapp/opencc github.com/longbridgeapp/opencc longbridgeapp/opencc 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/longbridgeapp/opencc。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">longbridgeapp/opencc</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">longbridgeapp/opencc 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/longbridgeapp/opencc。</p>
+  <p class="oss-lib-module"><code>github.com/longbridgeapp/opencc</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/longbridgeapp/opencc" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="malcolmston/opencv/text github.com/malcolmston/opencv/text malcolmston/opencv/text 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/malcolmston/opencv/text。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">malcolmston/opencv/text</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">malcolmston/opencv/text 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/malcolmston/opencv/text。</p>
+  <p class="oss-lib-module"><code>github.com/malcolmston/opencv/text</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/malcolmston/opencv/tree/v0.8.0/text" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mattn/go-runewidth github.com/mattn/go-runewidth mattn/go-runewidth 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/mattn/go-runewidth。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mattn/go-runewidth</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">mattn/go-runewidth 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/mattn/go-runewidth。</p>
+  <p class="oss-lib-module"><code>github.com/mattn/go-runewidth</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mattn/go-runewidth" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mattn/go-shellwords github.com/mattn/go-shellwords mattn/go-shellwords 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/mattn/go-shellwords。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mattn/go-shellwords</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">mattn/go-shellwords 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/mattn/go-shellwords。</p>
+  <p class="oss-lib-module"><code>github.com/mattn/go-shellwords</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mattn/go-shellwords" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="micromdm/plist github.com/micromdm/plist micromdm/plist 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/micromdm/plist。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">micromdm/plist</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">micromdm/plist 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/micromdm/plist。</p>
+  <p class="oss-lib-module"><code>github.com/micromdm/plist</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/micromdm/plist" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="modood/table github.com/modood/table modood/table 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/modood/table。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">modood/table</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">modood/table 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/modood/table。</p>
+  <p class="oss-lib-module"><code>github.com/modood/table</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/modood/table" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mozillazg/go-pinyin github.com/mozillazg/go-pinyin mozillazg/go-pinyin 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/mozillazg/go-pinyin。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mozillazg/go-pinyin</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">mozillazg/go-pinyin 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/mozillazg/go-pinyin。</p>
+  <p class="oss-lib-module"><code>github.com/mozillazg/go-pinyin</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mozillazg/go-pinyin" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mozillazg/go-unidecode github.com/mozillazg/go-unidecode mozillazg/go-unidecode 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/mozillazg/go-unidecode。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mozillazg/go-unidecode</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">mozillazg/go-unidecode 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/mozillazg/go-unidecode。</p>
+  <p class="oss-lib-module"><code>github.com/mozillazg/go-unidecode</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mozillazg/go-unidecode" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="nicksnyder/go-i18n/v2 github.com/nicksnyder/go-i18n/v2 nicksnyder/go-i18n/v2 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/nicksnyder/go-i18n/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">nicksnyder/go-i18n/v2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">nicksnyder/go-i18n/v2 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/nicksnyder/go-i18n/v2。</p>
+  <p class="oss-lib-module"><code>github.com/nicksnyder/go-i18n/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/nicksnyder/go-i18n/v2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="o1egl/fwencoder github.com/o1egl/fwencoder o1egl/fwencoder 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/o1egl/fwencoder。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">o1egl/fwencoder</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">o1egl/fwencoder 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/o1egl/fwencoder。</p>
+  <p class="oss-lib-module"><code>github.com/o1egl/fwencoder</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/o1egl/fwencoder" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="pagser github.com/foolin/pagser pagser 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/foolin/pagser。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">pagser</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">pagser 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/foolin/pagser。</p>
+  <p class="oss-lib-module"><code>github.com/foolin/pagser</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/foolin/pagser" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="rivo/uniseg github.com/rivo/uniseg rivo/uniseg 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/rivo/uniseg。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">rivo/uniseg</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">rivo/uniseg 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/rivo/uniseg。</p>
+  <p class="oss-lib-module"><code>github.com/rivo/uniseg</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/rivo/uniseg" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="robbynshaw/textile-go github.com/textileio/go-textile robbynshaw/textile-go 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/textileio/go-textile。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">robbynshaw/textile-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">robbynshaw/textile-go 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/textileio/go-textile。</p>
+  <p class="oss-lib-module"><code>github.com/textileio/go-textile</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/textileio/go-textile" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="sea-turt1e/go-kanjiconv github.com/sea-turt1e/go-kanjiconv sea-turt1e/go-kanjiconv 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/sea-turt1e/go-kanjiconv。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">sea-turt1e/go-kanjiconv</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">sea-turt1e/go-kanjiconv 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/sea-turt1e/go-kanjiconv。</p>
+  <p class="oss-lib-module"><code>github.com/sea-turt1e/go-kanjiconv</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/sea-turt1e/go-kanjiconv" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="segmentio/analytics-go/v3 github.com/segmentio/analytics-go/v3 segment 分析 sdk">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">segmentio/analytics-go/v3</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">基础</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">Segment 分析 SDK</p>
+  <p class="oss-lib-module"><code>github.com/segmentio/analytics-go/v3</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/segmentio/analytics-go/v3" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="segmentio/encoding github.com/segmentio/encoding 高性能 json/文本编解码">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">segmentio/encoding</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">高性能 JSON/文本编解码</p>
+  <p class="oss-lib-module"><code>github.com/segmentio/encoding</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/segmentio/encoding" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="segmentio/kafka-go github.com/segmentio/kafka-go segmentio/kafka-go 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/segmentio/kafka-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">segmentio/kafka-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">segmentio/kafka-go 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/segmentio/kafka-go。</p>
+  <p class="oss-lib-module"><code>github.com/segmentio/kafka-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/segmentio/kafka-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="segmentio/ksuid github.com/segmentio/ksuid segmentio/ksuid 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/segmentio/ksuid。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">segmentio/ksuid</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">segmentio/ksuid 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/segmentio/ksuid。</p>
+  <p class="oss-lib-module"><code>github.com/segmentio/ksuid</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/segmentio/ksuid" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="simpleapps-eu/translate github.com/simpleapps-eu/translate simpleapps-eu/translate 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/simpleapps-eu/translate。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">simpleapps-eu/translate</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Unlicense</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">simpleapps-eu/translate 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/simpleapps-eu/translate。</p>
+  <p class="oss-lib-module"><code>github.com/simpleapps-eu/translate</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/simpleapps-eu/translate" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="sugarme/tokenizer github.com/sugarme/tokenizer sugarme/tokenizer 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/sugarme/tokenizer。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">sugarme/tokenizer</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">sugarme/tokenizer 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/sugarme/tokenizer。</p>
+  <p class="oss-lib-module"><code>github.com/sugarme/tokenizer</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/sugarme/tokenizer" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="tdewolff/parse github.com/tdewolff/parse/v2 html/css/js/json/svg 词法解析器集；运行时零第三方（tdewolff/test 仅测试">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">tdewolff/parse</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">HTML/CSS/JS/JSON/SVG 词法解析器集；运行时零第三方（tdewolff/test 仅测试</p>
+  <p class="oss-lib-module"><code>github.com/tdewolff/parse/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/tdewolff/parse" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="tokenizer github.com/superfly/tokenizer tokenizer 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/superfly/tokenizer。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">tokenizer</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">tokenizer 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/superfly/tokenizer。</p>
+  <p class="oss-lib-module"><code>github.com/superfly/tokenizer</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/superfly/tokenizer" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="vinsonzou/go-opencc github.com/vinsonzou/go-opencc vinsonzou/go-opencc 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/vinsonzou/go-opencc。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">vinsonzou/go-opencc</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">vinsonzou/go-opencc 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/vinsonzou/go-opencc。</p>
+  <p class="oss-lib-module"><code>github.com/vinsonzou/go-opencc</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/vinsonzou/go-opencc" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="warthog618/sms github.com/warthog618/sms warthog618/sms 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/warthog618/sms。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">warthog618/sms</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">warthog618/sms 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/warthog618/sms。</p>
+  <p class="oss-lib-module"><code>github.com/warthog618/sms</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/warthog618/sms" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="wmentor/joveleaf github.com/wmentor/joveleaf wmentor/joveleaf 是 文本与文档 / 文本处理与国际化 场景下的 go 开源库，模块路径为 github.com/wmentor/joveleaf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">wmentor/joveleaf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">wmentor/joveleaf 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/wmentor/joveleaf。</p>
+  <p class="oss-lib-module"><code>github.com/wmentor/joveleaf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/wmentor/joveleaf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="xmltokenizer github.com/muktihari/xmltokenizer 流式 xml 词法解析（零拷贝 token，适合大报文">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">xmltokenizer</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">流式 XML 词法解析（零拷贝 Token，适合大报文</p>
+  <p class="oss-lib-module"><code>github.com/muktihari/xmltokenizer</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/muktihari/xmltokenizer" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section><section class="oss-section oss-scenario-group" id="oss-scenario-doc" aria-labelledby="oss-title-doc">
+  <div class="oss-section-head"><div><p class="oss-kicker">60 个库</p><h2 id="oss-title-doc">文档与 PDF</h2></div><a class="oss-text-link" href="doc/index.html">打开独立场景页</a></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="andygreenwell94/docxt github.com/andygreenwell94/docxt docx 模板渲染（opentemplate/rendertemplate/renderheaderte…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">AndyGreenwell94/docxt</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">DOCX 模板渲染（OpenTemplate/RenderTemplate/RenderHeaderTe…</p>
+  <p class="oss-lib-module"><code>github.com/AndyGreenwell94/docxt</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/AndyGreenwell94/docxt" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="aspose-pdf-foss/aspose-pdf-foss-for-go github.com/aspose-pdf-foss/aspose-pdf-foss-for-go aspose-pdf-foss/aspose-pdf-foss-for-go 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/aspose-pdf-foss/aspose-pdf-foss-for-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">aspose-pdf-foss/aspose-pdf-foss-for-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">aspose-pdf-foss/aspose-pdf-foss-for-go 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/aspose-pdf-foss/aspose-pdf-foss-for-go。</p>
+  <p class="oss-lib-module"><code>github.com/aspose-pdf-foss/aspose-pdf-foss-for-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/aspose-pdf-foss/aspose-pdf-foss-for-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="benedoc-inc/pdfer github.com/benedoc-inc/pdfer 纯 go pdf 处理（内容抽取 json、xfa/acroform、页操作/合并拆分、加密解密、pdf/a 转换、注释、对比、附件…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">benedoc-inc/pdfer</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">纯 Go PDF 处理（内容抽取 JSON、XFA/AcroForm、页操作/合并拆分、加密解密、PDF/A 转换、注释、对比、附件…</p>
+  <p class="oss-lib-module"><code>github.com/benedoc-inc/pdfer</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/benedoc-inc/pdfer" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="bmaupin/go-epub github.com/bmaupin/go-epub bmaupin/go-epub 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/bmaupin/go-epub。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">bmaupin/go-epub</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">bmaupin/go-epub 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/bmaupin/go-epub。</p>
+  <p class="oss-lib-module"><code>github.com/bmaupin/go-epub</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bmaupin/go-epub" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="bobiverse/docxplate github.com/bobiverse/docxplate bobiverse/docxplate 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/bobiverse/docxplate。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">bobiverse/docxplate</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">bobiverse/docxplate 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/bobiverse/docxplate。</p>
+  <p class="oss-lib-module"><code>github.com/bobiverse/docxplate</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bobiverse/docxplate" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="boxesandglue/baseline-pdf github.com/boxesandglue/baseline-pdf boxesandglue/baseline-pdf 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/boxesandglue/baseline-pdf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">boxesandglue/baseline-pdf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">boxesandglue/baseline-pdf 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/boxesandglue/baseline-pdf。</p>
+  <p class="oss-lib-module"><code>github.com/boxesandglue/baseline-pdf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/boxesandglue/baseline-pdf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="carlos7ags/folio github.com/carlos7ags/folio carlos7ags/folio 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/carlos7ags/folio。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">carlos7ags/folio</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">carlos7ags/folio 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/carlos7ags/folio。</p>
+  <p class="oss-lib-module"><code>github.com/carlos7ags/folio</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/carlos7ags/folio" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="chromedp/chromedp github.com/chromedp/chromedp chromedp/chromedp 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/chromedp/chromedp。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">chromedp/chromedp</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">chromedp/chromedp 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/chromedp/chromedp。</p>
+  <p class="oss-lib-module"><code>github.com/chromedp/chromedp</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/chromedp/chromedp" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="codeberg.org/go-pdf/fpdf codeberg.org/go-pdf/fpdf codeberg.org/go-pdf/fpdf 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 codeberg.org/go-pdf/fpdf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">codeberg.org/go-pdf/fpdf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">codeberg.org/go-pdf/fpdf 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 codeberg.org/go-pdf/fpdf。</p>
+  <p class="oss-lib-module"><code>codeberg.org/go-pdf/fpdf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://codeberg.org/go-pdf/fpdf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="coregx/gxpdf github.com/coregx/gxpdf pdf 生成/表单（builder/creator/forms">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">coregx/gxpdf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">PDF 生成/表单（builder/creator/forms</p>
+  <p class="oss-lib-module"><code>github.com/coregx/gxpdf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/coregx/gxpdf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dimelords/idmllib/v3 github.com/dimelords/idmllib/v3 dimelords/idmllib/v3 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/dimelords/idmllib/v3。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dimelords/idmllib/v3</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">dimelords/idmllib/v3 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/dimelords/idmllib/v3。</p>
+  <p class="oss-lib-module"><code>github.com/dimelords/idmllib/v3</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dimelords/idmllib/v3" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="excelize github.com/xuri/excelize/v2 excelize 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/xuri/excelize/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">excelize</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">excelize 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/xuri/excelize/v2。</p>
+  <p class="oss-lib-module"><code>github.com/xuri/excelize/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/xuri/excelize" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="f31/go-pdf github.com/f31/go-pdf f31/go-pdf 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/f31/go-pdf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">F31/go-pdf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">F31/go-pdf 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/F31/go-pdf。</p>
+  <p class="oss-lib-module"><code>github.com/F31/go-pdf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/F31/go-pdf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gabriel-vasile/mimetype github.com/gabriel-vasile/mimetype gabriel-vasile/mimetype 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/gabriel-vasile/mimetype。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gabriel-vasile/mimetype</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">gabriel-vasile/mimetype 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/gabriel-vasile/mimetype。</p>
+  <p class="oss-lib-module"><code>github.com/gabriel-vasile/mimetype</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gabriel-vasile/mimetype" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gen2brain/folio github.com/gen2brain/folio gen2brain/folio 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/gen2brain/folio。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gen2brain/folio</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gen2brain/folio 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/gen2brain/folio。</p>
+  <p class="oss-lib-module"><code>github.com/gen2brain/folio</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gen2brain/folio" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/go-andiamo/iccarus github.com/go-andiamo/iccarus github.com/go-andiamo/iccarus 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/go-andiamo/iccarus。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/go-andiamo/iccarus</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">github.com/go-andiamo/iccarus 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/go-andiamo/iccarus。</p>
+  <p class="oss-lib-module"><code>github.com/go-andiamo/iccarus</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-andiamo/iccarus" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gmb-lib/go-docgate github.com/gmb-lib/go-docgate gmb-lib/go-docgate 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/gmb-lib/go-docgate。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gmb-lib/go-docgate</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gmb-lib/go-docgate 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/gmb-lib/go-docgate。</p>
+  <p class="oss-lib-module"><code>github.com/gmb-lib/go-docgate</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gmb-lib/go-docgate" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-ooxml/ooxml github.com/go-ooxml/ooxml go-ooxml/ooxml 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/go-ooxml/ooxml。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-ooxml/ooxml</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">go-ooxml/ooxml 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/go-ooxml/ooxml。</p>
+  <p class="oss-lib-module"><code>github.com/go-ooxml/ooxml</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-ooxml/ooxml" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-pdfkit/pdfkit github.com/go-pdfkit/pdfkit go-pdfkit/pdfkit 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/go-pdfkit/pdfkit。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-pdfkit/pdfkit</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">go-pdfkit/pdfkit 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/go-pdfkit/pdfkit。</p>
+  <p class="oss-lib-module"><code>github.com/go-pdfkit/pdfkit</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-pdfkit/pdfkit" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-rtf/rtf github.com/go-rtf/rtf go-rtf/rtf 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/go-rtf/rtf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-rtf/rtf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go-rtf/rtf 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/go-rtf/rtf。</p>
+  <p class="oss-lib-module"><code>github.com/go-rtf/rtf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-rtf/rtf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gofpdf-labels github.com/potibm/gofpdf-labels gofpdf-labels 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/potibm/gofpdf-labels。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gofpdf-labels</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gofpdf-labels 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/potibm/gofpdf-labels。</p>
+  <p class="oss-lib-module"><code>github.com/potibm/gofpdf-labels</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/potibm/gofpdf-labels" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gomutex/godocx github.com/gomutex/godocx gomutex/godocx 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/gomutex/godocx。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gomutex/godocx</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">gomutex/godocx 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/gomutex/godocx。</p>
+  <p class="oss-lib-module"><code>github.com/gomutex/godocx</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gomutex/godocx" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gonejack/html-to-epub github.com/gonejack/html-to-epub gonejack/html-to-epub 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/gonejack/html-to-epub。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gonejack/html-to-epub</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gonejack/html-to-epub 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/gonejack/html-to-epub。</p>
+  <p class="oss-lib-module"><code>github.com/gonejack/html-to-epub</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gonejack/html-to-epub" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hallelx2/pdftable github.com/hallelx2/pdftable hallelx2/pdftable 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/hallelx2/pdftable。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hallelx2/pdftable</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">hallelx2/pdftable 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/hallelx2/pdftable。</p>
+  <p class="oss-lib-module"><code>github.com/hallelx2/pdftable</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hallelx2/pdftable" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hanpama/hwp github.com/hanpama/hwp 韩文 hwp 文档解析">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hanpama/hwp</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">韩文 HWP 文档解析</p>
+  <p class="oss-lib-module"><code>github.com/hanpama/hwp</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hanpama/hwp" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="huzpsb/hspdf github.com/huzpsb/hspdf huzpsb/hspdf 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/huzpsb/hspdf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">huzpsb/hspdf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">huzpsb/hspdf 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/huzpsb/hspdf。</p>
+  <p class="oss-lib-module"><code>github.com/huzpsb/hspdf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/huzpsb/hspdf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="idmllib github.com/dimelords/idmllib idmllib 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/dimelords/idmllib。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">idmllib</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">idmllib 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/dimelords/idmllib。</p>
+  <p class="oss-lib-module"><code>github.com/dimelords/idmllib</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dimelords/idmllib" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="itlabers/ofd-go github.com/itlabers/ofd-go itlabers/ofd-go 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/itlabers/ofd-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">itlabers/ofd-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">itlabers/ofd-go 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/itlabers/ofd-go。</p>
+  <p class="oss-lib-module"><code>github.com/itlabers/ofd-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/itlabers/ofd-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="ivahaev/go-xlsx-templater github.com/ivahaev/go-xlsx-templater ivahaev/go-xlsx-templater 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/ivahaev/go-xlsx-templater。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ivahaev/go-xlsx-templater</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">ivahaev/go-xlsx-templater 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/ivahaev/go-xlsx-templater。</p>
+  <p class="oss-lib-module"><code>github.com/ivahaev/go-xlsx-templater</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ivahaev/go-xlsx-templater" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="ivanvanderbyl/docmill github.com/ivanvanderbyl/docmill ivanvanderbyl/docmill 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/ivanvanderbyl/docmill。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ivanvanderbyl/docmill</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">ivanvanderbyl/docmill 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/ivanvanderbyl/docmill。</p>
+  <p class="oss-lib-module"><code>github.com/ivanvanderbyl/docmill</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ivanvanderbyl/docmill" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jfcote87/esign github.com/jfcote87/esign jfcote87/esign 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/jfcote87/esign。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jfcote87/esign</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">jfcote87/esign 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/jfcote87/esign。</p>
+  <p class="oss-lib-module"><code>github.com/jfcote87/esign</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jfcote87/esign" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="khanshahan/sarek_pdf github.com/khanshahan/sarek_pdf khanshahan/sarek_pdf 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/khanshahan/sarek_pdf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">khanshahan/sarek_pdf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">khanshahan/sarek_pdf 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/khanshahan/sarek_pdf。</p>
+  <p class="oss-lib-module"><code>github.com/khanshahan/sarek_pdf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/khanshahan/sarek_pdf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="klippa-app/go-pdfium github.com/klippa-app/go-pdfium klippa-app/go-pdfium 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/klippa-app/go-pdfium。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">klippa-app/go-pdfium</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT（go-pdfium代码）+ PDFium Apache-2.0/BSD及第三方notice待归集</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">klippa-app/go-pdfium 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/klippa-app/go-pdfium。</p>
+  <p class="oss-lib-module"><code>github.com/klippa-app/go-pdfium</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/klippa-app/go-pdfium" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="laktak/zfind github.com/laktak/zfind laktak/zfind 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/laktak/zfind。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">laktak/zfind</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">laktak/zfind 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/laktak/zfind。</p>
+  <p class="oss-lib-module"><code>github.com/laktak/zfind</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/laktak/zfind" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="ledongthuc/pdf github.com/ledongthuc/pdf ledongthuc/pdf 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/ledongthuc/pdf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ledongthuc/pdf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">ledongthuc/pdf 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/ledongthuc/pdf。</p>
+  <p class="oss-lib-module"><code>github.com/ledongthuc/pdf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ledongthuc/pdf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="lukasjarosch/go-docx github.com/lukasjarosch/go-docx lukasjarosch/go-docx 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/lukasjarosch/go-docx。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">lukasjarosch/go-docx</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">lukasjarosch/go-docx 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/lukasjarosch/go-docx。</p>
+  <p class="oss-lib-module"><code>github.com/lukasjarosch/go-docx</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/lukasjarosch/go-docx" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="maroto/v2 github.com/johnfercher/maroto/v2 pdf 文档生成（表格/图片/页眉页脚，gofpdf 后继">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">maroto/v2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">PDF 文档生成（表格/图片/页眉页脚，gofpdf 后继</p>
+  <p class="oss-lib-module"><code>github.com/johnfercher/maroto/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/johnfercher/maroto/v2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mgilbir/spine github.com/mgilbir/spine ooxml（docx/pptx）读写库">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mgilbir/spine</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">OOXML（docx/pptx）读写库</p>
+  <p class="oss-lib-module"><code>github.com/mgilbir/spine</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mgilbir/spine" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mmonterroca/docxgo github.com/mmonterroca/docxgo/v2 mmonterroca/docxgo 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/mmonterroca/docxgo/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mmonterroca/docxgo</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">mmonterroca/docxgo 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/mmonterroca/docxgo/v2。</p>
+  <p class="oss-lib-module"><code>github.com/mmonterroca/docxgo/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mmonterroca/docxgo" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="moov-io/fedach github.com/moov-io/fedach moov-io/fedach 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/moov-io/fedach。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">moov-io/fedach</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">moov-io/fedach 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/moov-io/fedach。</p>
+  <p class="oss-lib-module"><code>github.com/moov-io/fedach</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/moov-io/fedach" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="moov-io/imagecashletter github.com/moov-io/imagecashletter 美国支票影像现金信函（icl）读写与校验（filefromjson/create/validate · reader 多编码选项）…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">moov-io/imagecashletter</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">美国支票影像现金信函（ICL）读写与校验（FileFromJSON/Create/Validate · Reader 多编码选项）…</p>
+  <p class="oss-lib-module"><code>github.com/moov-io/imagecashletter</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/moov-io/imagecashletter" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mukbeast4/go-ods github.com/mukbeast4/go-ods mukbeast4/go-ods 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/mukbeast4/go-ods。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">Mukbeast4/go-ods</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">Mukbeast4/go-ods 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/mukbeast4/go-ods。</p>
+  <p class="oss-lib-module"><code>github.com/mukbeast4/go-ods</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/Mukbeast4/go-ods" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="muprprpr/go-pptx github.com/muprprpr/go-pptx muprprpr/go-pptx 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/muprprpr/go-pptx。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">Muprprpr/Go-pptx</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">Muprprpr/Go-pptx 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/Muprprpr/Go-pptx。</p>
+  <p class="oss-lib-module"><code>github.com/Muprprpr/Go-pptx</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/Muprprpr/Go-pptx" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="one-file-pdf github.com/balacode/one-file-pdf mit·零外部依赖（仅标准库">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">one-file-pdf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">MIT·零外部依赖（仅标准库</p>
+  <p class="oss-lib-module"><code>github.com/balacode/one-file-pdf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/balacode/one-file-pdf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="oxhq/binas github.com/oxhq/binas oxhq/binas 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/oxhq/binas。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">oxhq/binas</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">oxhq/binas 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/oxhq/binas。</p>
+  <p class="oss-lib-module"><code>github.com/oxhq/binas</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/oxhq/binas" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="pdfcpu/pdfcpu github.com/pdfcpu/pdfcpu pdf 处理（校验/合并/拆分/水印/加密/优化，pkg/api+pkg/pdfcpu">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">pdfcpu/pdfcpu</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">PDF 处理（校验/合并/拆分/水印/加密/优化，pkg/api+pkg/pdfcpu</p>
+  <p class="oss-lib-module"><code>github.com/pdfcpu/pdfcpu</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/pdfcpu/pdfcpu" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="phpdave11/gofpdi github.com/phpdave11/gofpdi phpdave11/gofpdi 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/phpdave11/gofpdi。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">phpdave11/gofpdi</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">phpdave11/gofpdi 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/phpdave11/gofpdi。</p>
+  <p class="oss-lib-module"><code>github.com/phpdave11/gofpdi</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/phpdave11/gofpdi" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="pirmd/epub github.com/pirmd/epub pirmd/epub 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/pirmd/epub。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">pirmd/epub</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">pirmd/epub 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/pirmd/epub。</p>
+  <p class="oss-lib-module"><code>github.com/pirmd/epub</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/pirmd/epub" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="rsc/pdf github.com/rsc/pdf rsc/pdf 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/rsc/pdf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">rsc/pdf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">rsc/pdf 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/rsc/pdf。</p>
+  <p class="oss-lib-module"><code>github.com/rsc/pdf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/rsc/pdf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="shizai-inc/go-purchase-order-pdf-generator github.com/shizai-inc/go-purchase-order-pdf-generator 采购单/发票/报价单/送货单 pdf 生成（gofpdf+validator，文档类型常量…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">shizai-inc/go-purchase-order-pdf-generator</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">采购单/发票/报价单/送货单 PDF 生成（gofpdf+validator，文档类型常量…</p>
+  <p class="oss-lib-module"><code>github.com/shizai-inc/go-purchase-order-pdf-generator</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/shizai-inc/go-purchase-order-pdf-generator" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="signintech/gopdf github.com/signintech/gopdf 纯 go pdf 生成（文本/图形/图片/ttf">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">signintech/gopdf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">纯 Go PDF 生成（文本/图形/图片/TTF</p>
+  <p class="oss-lib-module"><code>github.com/signintech/gopdf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/signintech/gopdf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="t9t/gomft github.com/t9t/gomft t9t/gomft 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/t9t/gomft。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">t9t/gomft</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">t9t/gomft 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/t9t/gomft。</p>
+  <p class="oss-lib-module"><code>github.com/t9t/gomft</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/t9t/gomft" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="theastiv/docx-go github.com/theastiv/docx-go theastiv/docx-go 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/theastiv/docx-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">theAstiv/docx-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">theAstiv/docx-go 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/theAstiv/docx-go。</p>
+  <p class="oss-lib-module"><code>github.com/theAstiv/docx-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/theAstiv/docx-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="thedatashed/xlsxreader github.com/thedatashed/xlsxreader thedatashed/xlsxreader 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/thedatashed/xlsxreader。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">thedatashed/xlsxreader</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">thedatashed/xlsxreader 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/thedatashed/xlsxreader。</p>
+  <p class="oss-lib-module"><code>github.com/thedatashed/xlsxreader</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/thedatashed/xlsxreader" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="typesafe-docs/msgparity github.com/quietpelican42/msgparity typesafe-docs/msgparity 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/quietpelican42/msgparity。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">typesafe-docs/msgparity</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">typesafe-docs/msgparity 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/quietpelican42/msgparity。</p>
+  <p class="oss-lib-module"><code>github.com/quietpelican42/msgparity</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/typesafe-docs/msgparity" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="unidoc/emf github.com/unidoc/emf unidoc/emf 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/unidoc/emf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">unidoc/emf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">unidoc/emf 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/unidoc/emf。</p>
+  <p class="oss-lib-module"><code>github.com/unidoc/emf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/unidoc/emf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="unitedrhino/docling github.com/unitedrhino/docling 纯 go 文档转换/抽取（pdf/docx/pptx/xlsx/chm → markdown/html、表格解析、docling 服…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">unitedrhino/docling</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">纯 Go 文档转换/抽取（PDF/DOCX/PPTX/XLSX/CHM → Markdown/HTML、表格解析、Docling 服…</p>
+  <p class="oss-lib-module"><code>github.com/unitedrhino/docling</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/unitedrhino/docling" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="writingtoole/epub github.com/writingtoole/epub writingtoole/epub 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/writingtoole/epub。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">writingtoole/epub</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">writingtoole/epub 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/writingtoole/epub。</p>
+  <p class="oss-lib-module"><code>github.com/writingtoole/epub</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/writingtoole/epub" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="xiaoqidun/jbig2 github.com/xiaoqidun/jbig2 xiaoqidun/jbig2 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/xiaoqidun/jbig2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">xiaoqidun/jbig2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">xiaoqidun/jbig2 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/xiaoqidun/jbig2。</p>
+  <p class="oss-lib-module"><code>github.com/xiaoqidun/jbig2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/xiaoqidun/jbig2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="zerohawkeye/wordzero github.com/zerohawkeye/wordzero zerohawkeye/wordzero 是 文本与文档 / 文档与 pdf 场景下的 go 开源库，模块路径为 github.com/zerohawkeye/wordzero。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ZeroHawkeye/wordZero</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">ZeroHawkeye/wordZero 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/ZeroHawkeye/wordZero。</p>
+  <p class="oss-lib-module"><code>github.com/ZeroHawkeye/wordZero</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ZeroHawkeye/wordZero" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section><section class="oss-section oss-scenario-group" id="oss-scenario-markup" aria-labelledby="oss-title-markup">
+  <div class="oss-section-head"><div><p class="oss-kicker">23 个库</p><h2 id="oss-title-markup">标记与模板</h2></div><a class="oss-text-link" href="markup/index.html">打开独立场景页</a></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="amikos-tech/chroma-go github.com/amikos-tech/chroma-go amikos-tech/chroma-go 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 github.com/amikos-tech/chroma-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">amikos-tech/chroma-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">amikos-tech/chroma-go 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 github.com/amikos-tech/chroma-go。</p>
+  <p class="oss-lib-module"><code>github.com/amikos-tech/chroma-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/amikos-tech/chroma-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="andybalholm/cascadia github.com/andybalholm/cascadia css 选择器（html 解析配套">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">andybalholm/cascadia</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">CSS 选择器（HTML 解析配套</p>
+  <p class="oss-lib-module"><code>github.com/andybalholm/cascadia</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/andybalholm/cascadia" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="cbroglie/mustache github.com/cbroglie/mustache cbroglie/mustache 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 github.com/cbroglie/mustache。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">cbroglie/mustache</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">cbroglie/mustache 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 github.com/cbroglie/mustache。</p>
+  <p class="oss-lib-module"><code>github.com/cbroglie/mustache</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/cbroglie/mustache" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="codeberg.org/go-latex/latex codeberg.org/go-latex/latex codeberg.org/go-latex/latex 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 codeberg.org/go-latex/latex。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">codeberg.org/go-latex/latex</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">codeberg.org/go-latex/latex 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 codeberg.org/go-latex/latex。</p>
+  <p class="oss-lib-module"><code>codeberg.org/go-latex/latex</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://codeberg.org/go-latex/latex" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="floatpane/go-term-latex github.com/floatpane/go-term-latex floatpane/go-term-latex 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 github.com/floatpane/go-term-latex。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">floatpane/go-term-latex</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">floatpane/go-term-latex 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 github.com/floatpane/go-term-latex。</p>
+  <p class="oss-lib-module"><code>github.com/floatpane/go-term-latex</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/floatpane/go-term-latex" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-i2p/go-rst github.com/go-i2p/go-rst go-i2p/go-rst 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 github.com/go-i2p/go-rst。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-i2p/go-rst</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go-i2p/go-rst 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 github.com/go-i2p/go-rst。</p>
+  <p class="oss-lib-module"><code>github.com/go-i2p/go-rst</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-i2p/go-rst" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-latex/latex github.com/go-latex/latex go-latex/latex 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 github.com/go-latex/latex。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-latex/latex</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go-latex/latex 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 github.com/go-latex/latex。</p>
+  <p class="oss-lib-module"><code>github.com/go-latex/latex</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-latex/latex" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gohugoio/go-radix github.com/gohugoio/go-radix gohugoio/go-radix 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 github.com/gohugoio/go-radix。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gohugoio/go-radix</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gohugoio/go-radix 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 github.com/gohugoio/go-radix。</p>
+  <p class="oss-lib-module"><code>github.com/gohugoio/go-radix</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gohugoio/go-radix" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="goldmark-katex github.com/kingreatwill/goldmark-katex goldmark-katex 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 github.com/kingreatwill/goldmark-katex。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">goldmark-katex</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">goldmark-katex 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 github.com/kingreatwill/goldmark-katex。</p>
+  <p class="oss-lib-module"><code>github.com/kingreatwill/goldmark-katex</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/kingreatwill/goldmark-katex" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jo-hoe/chromaprint github.com/jo-hoe/chromaprint jo-hoe/chromaprint 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 github.com/jo-hoe/chromaprint。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jo-hoe/chromaprint</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">jo-hoe/chromaprint 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 github.com/jo-hoe/chromaprint。</p>
+  <p class="oss-lib-module"><code>github.com/jo-hoe/chromaprint</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jo-hoe/chromaprint" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="johanneskaufmann/html-to-markdown/v2 github.com/johanneskaufmann/html-to-markdown/v2 johanneskaufmann/html-to-markdown/v2 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 github.com/johanneskaufmann/html-to-markdown/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">JohannesKaufmann/html-to-markdown/v2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">JohannesKaufmann/html-to-markdown/v2 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 github.com/JohannesKaufmann/html-to-markdown/v2。</p>
+  <p class="oss-lib-module"><code>github.com/JohannesKaufmann/html-to-markdown/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/JohannesKaufmann/html-to-markdown/v2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="laurenkt/gohtmldiff github.com/laurenkt/gohtmldiff laurenkt/gohtmldiff 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 github.com/laurenkt/gohtmldiff。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">laurenkt/gohtmldiff</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">laurenkt/gohtmldiff 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 github.com/laurenkt/gohtmldiff。</p>
+  <p class="oss-lib-module"><code>github.com/laurenkt/gohtmldiff</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/laurenkt/gohtmldiff" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="markdown github.com/gomarkdown/markdown markdown 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 github.com/gomarkdown/markdown。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">markdown</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">markdown 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 github.com/gomarkdown/markdown。</p>
+  <p class="oss-lib-module"><code>github.com/gomarkdown/markdown</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gomarkdown/markdown" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="microcosm-cc/bluemonday github.com/microcosm-cc/bluemonday microcosm-cc/bluemonday 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 github.com/microcosm-cc/bluemonday。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">microcosm-cc/bluemonday</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">microcosm-cc/bluemonday 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 github.com/microcosm-cc/bluemonday。</p>
+  <p class="oss-lib-module"><code>github.com/microcosm-cc/bluemonday</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/microcosm-cc/bluemonday" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="osteele/liquid github.com/osteele/liquid liquid 模板渲染">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">osteele/liquid</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">Liquid 模板渲染</p>
+  <p class="oss-lib-module"><code>github.com/osteele/liquid</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/osteele/liquid" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="polestorm/gomathgo github.com/polestorm/gomathgo/formula polestorm/gomathgo 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 github.com/polestorm/gomathgo/formula。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">polestorm/gomathgo</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0（库）+ SIL-OFL-1.1（fonts/stixtwo）</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">polestorm/gomathgo 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 github.com/polestorm/gomathgo/formula。</p>
+  <p class="oss-lib-module"><code>github.com/polestorm/gomathgo/formula</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/polestorm/gomathgo" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="ser1.net/godjot/v2/djot_parser ser1.net/godjot/v2 ser1.net/godjot/v2/djot_parser 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 ser1.net/godjot/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ser1.net/godjot/v2/djot_parser</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">ser1.net/godjot/v2/djot_parser 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 ser1.net/godjot/v2。</p>
+  <p class="oss-lib-module"><code>ser1.net/godjot/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://ser1.net/godjot/v2/djot_parser" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="smilyorg/tinygpkg github.com/smilyorg/tinygpkg smilyorg/tinygpkg 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 github.com/smilyorg/tinygpkg。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">SmilyOrg/tinygpkg</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">SmilyOrg/tinygpkg 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 github.com/smilyorg/tinygpkg。</p>
+  <p class="oss-lib-module"><code>github.com/smilyorg/tinygpkg</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/SmilyOrg/tinygpkg" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="vanng822/go-premailer github.com/vanng822/go-premailer vanng822/go-premailer 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 github.com/vanng822/go-premailer。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">vanng822/go-premailer</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">vanng822/go-premailer 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 github.com/vanng822/go-premailer。</p>
+  <p class="oss-lib-module"><code>github.com/vanng822/go-premailer</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/vanng822/go-premailer" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="writeas/go-strip-markdown github.com/writeas/go-strip-markdown writeas/go-strip-markdown 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 github.com/writeas/go-strip-markdown。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">writeas/go-strip-markdown</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">writeas/go-strip-markdown 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 github.com/writeas/go-strip-markdown。</p>
+  <p class="oss-lib-module"><code>github.com/writeas/go-strip-markdown</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/writeas/go-strip-markdown" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="yartu/tnef github.com/yartu/tnef yartu/tnef 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 github.com/yartu/tnef。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">yartu/tnef</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">yartu/tnef 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 github.com/yartu/tnef。</p>
+  <p class="oss-lib-module"><code>github.com/yartu/tnef</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/yartu/tnef" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="yosida95/uritemplate/v3 github.com/yosida95/uritemplate/v3 yosida95/uritemplate/v3 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 github.com/yosida95/uritemplate/v3。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">yosida95/uritemplate/v3</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">yosida95/uritemplate/v3 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 github.com/yosida95/uritemplate/v3。</p>
+  <p class="oss-lib-module"><code>github.com/yosida95/uritemplate/v3</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/yosida95/uritemplate/v3" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="yuin/goldmark github.com/yuin/goldmark yuin/goldmark 是 文本与文档 / 标记与模板 场景下的 go 开源库，模块路径为 github.com/yuin/goldmark。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">yuin/goldmark</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">yuin/goldmark 是 文本与文档 / 标记与模板 场景下的 Go 开源库，模块路径为 github.com/yuin/goldmark。</p>
+  <p class="oss-lib-module"><code>github.com/yuin/goldmark</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/yuin/goldmark" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section><section class="oss-section oss-scenario-group" id="oss-scenario-typography" aria-labelledby="oss-title-typography">
+  <div class="oss-section-head"><div><p class="oss-kicker">14 个库</p><h2 id="oss-title-typography">排版与字体</h2></div><a class="oss-text-link" href="typography/index.html">打开独立场景页</a></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="benoitkugler/textlayout github.com/benoitkugler/textlayout benoitkugler/textlayout 是 文本与文档 / 排版与字体 场景下的 go 开源库，模块路径为 github.com/benoitkugler/textlayout。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">benoitkugler/textlayout</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">benoitkugler/textlayout 是 文本与文档 / 排版与字体 场景下的 Go 开源库，模块路径为 github.com/benoitkugler/textlayout。</p>
+  <p class="oss-lib-module"><code>github.com/benoitkugler/textlayout</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/benoitkugler/textlayout" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="benoitkugler/textlayout/fonts/bitmap github.com/benoitkugler/textlayout/fonts/bitmap benoitkugler/textlayout/fonts/bitmap 是 文本与文档 / 排版与字体 场景下的 go 开源库，模块路径为 github.com/benoitkugler/textlayout/fonts/bitmap。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">benoitkugler/textlayout/fonts/bitmap</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">benoitkugler/textlayout/fonts/bitmap 是 文本与文档 / 排版与字体 场景下的 Go 开源库，模块路径为 github.com/benoitkugler/textlayout/fonts/bitmap。</p>
+  <p class="oss-lib-module"><code>github.com/benoitkugler/textlayout/fonts/bitmap</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/benoitkugler/textlayout/fonts/bitmap" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="benoitkugler/textlayout/fonts/type1 github.com/benoitkugler/textlayout/fonts/type1 benoitkugler/textlayout/fonts/type1 是 文本与文档 / 排版与字体 场景下的 go 开源库，模块路径为 github.com/benoitkugler/textlayout/fonts/type1。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">benoitkugler/textlayout/fonts/type1</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">benoitkugler/textlayout/fonts/type1 是 文本与文档 / 排版与字体 场景下的 Go 开源库，模块路径为 github.com/benoitkugler/textlayout/fonts/type1。</p>
+  <p class="oss-lib-module"><code>github.com/benoitkugler/textlayout/fonts/type1</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/benoitkugler/textlayout/fonts/type1" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="caelyreth/untie github.com/caelyreth/untie caelyreth/untie 是 文本与文档 / 排版与字体 场景下的 go 开源库，模块路径为 github.com/caelyreth/untie。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">caelyreth/untie</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT OR Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">caelyreth/untie 是 文本与文档 / 排版与字体 场景下的 Go 开源库，模块路径为 github.com/caelyreth/untie。</p>
+  <p class="oss-lib-module"><code>github.com/caelyreth/untie</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/caelyreth/untie" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="golang/freetype github.com/golang/freetype golang/freetype 是 文本与文档 / 排版与字体 场景下的 go 开源库，模块路径为 github.com/golang/freetype。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">golang/freetype</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">FTL（FreeType License，双许可二选一）</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">golang/freetype 是 文本与文档 / 排版与字体 场景下的 Go 开源库，模块路径为 github.com/golang/freetype。</p>
+  <p class="oss-lib-module"><code>github.com/golang/freetype</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/golang/freetype" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="karpeleslab/gofreetype/pcf github.com/karpeleslab/gofreetype/pcf karpeleslab/gofreetype/pcf 是 文本与文档 / 排版与字体 场景下的 go 开源库，模块路径为 github.com/karpeleslab/gofreetype/pcf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">KarpelesLab/gofreetype/pcf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">KarpelesLab/gofreetype/pcf 是 文本与文档 / 排版与字体 场景下的 Go 开源库，模块路径为 github.com/KarpelesLab/gofreetype/pcf。</p>
+  <p class="oss-lib-module"><code>github.com/KarpelesLab/gofreetype/pcf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/KarpelesLab/gofreetype/pcf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="modernc.org/knuth/font/pkf modernc.org/knuth modernc.org/knuth/font/pkf 是 文本与文档 / 排版与字体 场景下的 go 开源库，模块路径为 modernc.org/knuth。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">modernc.org/knuth/font/pkf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">modernc.org/knuth/font/pkf 是 文本与文档 / 排版与字体 场景下的 Go 开源库，模块路径为 modernc.org/knuth。</p>
+  <p class="oss-lib-module"><code>modernc.org/knuth</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://pkg.go.dev/modernc.org/knuth/font/pkf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="modernc.org/knuth/font/tfm modernc.org/knuth/font/tfm modernc.org/knuth/font/tfm 是 文本与文档 / 排版与字体 场景下的 go 开源库，模块路径为 modernc.org/knuth/font/tfm。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">modernc.org/knuth/font/tfm</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">modernc.org/knuth/font/tfm 是 文本与文档 / 排版与字体 场景下的 Go 开源库，模块路径为 modernc.org/knuth/font/tfm。</p>
+  <p class="oss-lib-module"><code>modernc.org/knuth/font/tfm</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://modernc.org/knuth/font/tfm" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="pgaskin/go-hbsubset github.com/pgaskin/go-hbsubset pgaskin/go-hbsubset 是 文本与文档 / 排版与字体 场景下的 go 开源库，模块路径为 github.com/pgaskin/go-hbsubset。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">pgaskin/go-hbsubset</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT（绑定）+ HarfBuzz Old MIT（内嵌）</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">pgaskin/go-hbsubset 是 文本与文档 / 排版与字体 场景下的 Go 开源库，模块路径为 github.com/pgaskin/go-hbsubset。</p>
+  <p class="oss-lib-module"><code>github.com/pgaskin/go-hbsubset</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/pgaskin/go-hbsubset" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="rusq/fontpic github.com/rusq/fontpic rusq/fontpic 是 文本与文档 / 排版与字体 场景下的 go 开源库，模块路径为 github.com/rusq/fontpic。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">rusq/fontpic</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">rusq/fontpic 是 文本与文档 / 排版与字体 场景下的 Go 开源库，模块路径为 github.com/rusq/fontpic。</p>
+  <p class="oss-lib-module"><code>github.com/rusq/fontpic</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/rusq/fontpic" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="shibukawa/bdf/converter/idml github.com/shibukawa/bdf adobe idml 文档转换子包（conve…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">shibukawa/bdf/converter/idml</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">Adobe IDML 文档转换子包（conve…</p>
+  <p class="oss-lib-module"><code>github.com/shibukawa/bdf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/shibukawa/bdf/converter/idml" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="speedata/gootf github.com/speedata/gootf otf/ttf 字体解析与写出（opentype 表读取/写回、cff、子集化">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">speedata/gootf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">OTF/TTF 字体解析与写出（opentype 表读取/写回、CFF、子集化</p>
+  <p class="oss-lib-module"><code>github.com/speedata/gootf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/speedata/gootf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="star-tex.org/x/tex/font/afm star-tex.org/x/tex star-tex.org/x/tex/font/afm 是 文本与文档 / 排版与字体 场景下的 go 开源库，模块路径为 star-tex.org/x/tex。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">star-tex.org/x/tex/font/afm</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">star-tex.org/x/tex/font/afm 是 文本与文档 / 排版与字体 场景下的 Go 开源库，模块路径为 star-tex.org/x/tex。</p>
+  <p class="oss-lib-module"><code>star-tex.org/x/tex</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://star-tex.org/x/tex/font/afm" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="zachomedia/go-bdf github.com/zachomedia/go-bdf zachomedia/go-bdf 是 文本与文档 / 排版与字体 场景下的 go 开源库，模块路径为 github.com/zachomedia/go-bdf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">zachomedia/go-bdf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">zachomedia/go-bdf 是 文本与文档 / 排版与字体 场景下的 Go 开源库，模块路径为 github.com/zachomedia/go-bdf。</p>
+  <p class="oss-lib-module"><code>github.com/zachomedia/go-bdf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/zachomedia/go-bdf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section><section class="oss-section oss-scenario-group" id="oss-scenario-spell" aria-labelledby="oss-title-spell">
+  <div class="oss-section-head"><div><p class="oss-kicker">12 个库</p><h2 id="oss-title-spell">拼写语法与语言</h2></div><a class="oss-text-link" href="spell/index.html">打开独立场景页</a></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="behaviorengineering/taxonomy github.com/behaviorengineering/taxonomy/pkg/catalog behaviorengineering/taxonomy 是 文本与文档 / 拼写语法与语言 场景下的 go 开源库，模块路径为 github.com/behaviorengineering/taxonomy/pkg/catalog。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">behaviorengineering/taxonomy</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">behaviorengineering/taxonomy 是 文本与文档 / 拼写语法与语言 场景下的 Go 开源库，模块路径为 github.com/behaviorengineering/taxonomy/pkg/catalog。</p>
+  <p class="oss-lib-module"><code>github.com/behaviorengineering/taxonomy/pkg/catalog</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/behaviorengineering/taxonomy" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="blackrabbitt/mspm github.com/blackrabbitt/mspm blackrabbitt/mspm 是 文本与文档 / 拼写语法与语言 场景下的 go 开源库，模块路径为 github.com/blackrabbitt/mspm。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">blackrabbitt/mspm</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">blackrabbitt/mspm 是 文本与文档 / 拼写语法与语言 场景下的 Go 开源库，模块路径为 github.com/BlackRabbitt/mspm。</p>
+  <p class="oss-lib-module"><code>github.com/BlackRabbitt/mspm</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/blackrabbitt/mspm" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="codeberg.org/readeck/go-readability/v2 codeberg.org/readeck/go-readability/v2 codeberg.org/readeck/go-readability/v2 是 文本与文档 / 拼写语法与语言 场景下的 go 开源库，模块路径为 codeberg.org/readeck/go-readability/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">codeberg.org/readeck/go-readability/v2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">codeberg.org/readeck/go-readability/v2 是 文本与文档 / 拼写语法与语言 场景下的 Go 开源库，模块路径为 codeberg.org/readeck/go-readability/v2。</p>
+  <p class="oss-lib-module"><code>codeberg.org/readeck/go-readability/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://codeberg.org/readeck/go-readability" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="drgolem/go-cuesheet github.com/drgolem/go-cuesheet drgolem/go-cuesheet 是 文本与文档 / 拼写语法与语言 场景下的 go 开源库，模块路径为 github.com/drgolem/go-cuesheet。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">drgolem/go-cuesheet</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">drgolem/go-cuesheet 是 文本与文档 / 拼写语法与语言 场景下的 Go 开源库，模块路径为 github.com/drgolem/go-cuesheet。</p>
+  <p class="oss-lib-module"><code>github.com/drgolem/go-cuesheet</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/drgolem/go-cuesheet" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="eliben/go-sentencepiece github.com/eliben/go-sentencepiece eliben/go-sentencepiece 是 文本与文档 / 拼写语法与语言 场景下的 go 开源库，模块路径为 github.com/eliben/go-sentencepiece。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">eliben/go-sentencepiece</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">eliben/go-sentencepiece 是 文本与文档 / 拼写语法与语言 场景下的 Go 开源库，模块路径为 github.com/eliben/go-sentencepiece。</p>
+  <p class="oss-lib-module"><code>github.com/eliben/go-sentencepiece</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/eliben/go-sentencepiece" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jdkato/prose github.com/jdkato/prose jdkato/prose 是 文本与文档 / 拼写语法与语言 场景下的 go 开源库，模块路径为 github.com/jdkato/prose。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jdkato/prose</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">jdkato/prose 是 文本与文档 / 拼写语法与语言 场景下的 Go 开源库，模块路径为 github.com/jdkato/prose。</p>
+  <p class="oss-lib-module"><code>github.com/jdkato/prose</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jdkato/prose" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jstemmer/go-junit-report github.com/jstemmer/go-junit-report/v2 jstemmer/go-junit-report 是 文本与文档 / 拼写语法与语言 场景下的 go 开源库，模块路径为 github.com/jstemmer/go-junit-report/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jstemmer/go-junit-report</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">jstemmer/go-junit-report 是 文本与文档 / 拼写语法与语言 场景下的 Go 开源库，模块路径为 github.com/jstemmer/go-junit-report/v2。</p>
+  <p class="oss-lib-module"><code>github.com/jstemmer/go-junit-report/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jstemmer/go-junit-report" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="kljensen/snowball github.com/kljensen/snowball kljensen/snowball 是 文本与文档 / 拼写语法与语言 场景下的 go 开源库，模块路径为 github.com/kljensen/snowball。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">kljensen/snowball</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">kljensen/snowball 是 文本与文档 / 拼写语法与语言 场景下的 Go 开源库，模块路径为 github.com/kljensen/snowball。</p>
+  <p class="oss-lib-module"><code>github.com/kljensen/snowball</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/kljensen/snowball" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="nicexai/flesch-go github.com/nicexai/flesch-go nicexai/flesch-go 是 文本与文档 / 拼写语法与语言 场景下的 go 开源库，模块路径为 github.com/nicexai/flesch-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">NICEXAI/flesch-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">NICEXAI/flesch-go 是 文本与文档 / 拼写语法与语言 场景下的 Go 开源库，模块路径为 github.com/NICEXAI/flesch-go。</p>
+  <p class="oss-lib-module"><code>github.com/NICEXAI/flesch-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/NICEXAI/flesch-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="philipjkim/goreadability github.com/philipjkim/goreadability philipjkim/goreadability 是 文本与文档 / 拼写语法与语言 场景下的 go 开源库，模块路径为 github.com/philipjkim/goreadability。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">philipjkim/goreadability</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">philipjkim/goreadability 是 文本与文档 / 拼写语法与语言 场景下的 Go 开源库，模块路径为 github.com/philipjkim/goreadability。</p>
+  <p class="oss-lib-module"><code>github.com/philipjkim/goreadability</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/philipjkim/goreadability" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="reiver/go-porterstemmer github.com/reiver/go-porterstemmer reiver/go-porterstemmer 是 文本与文档 / 拼写语法与语言 场景下的 go 开源库，模块路径为 github.com/reiver/go-porterstemmer。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">reiver/go-porterstemmer</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">reiver/go-porterstemmer 是 文本与文档 / 拼写语法与语言 场景下的 Go 开源库，模块路径为 github.com/reiver/go-porterstemmer。</p>
+  <p class="oss-lib-module"><code>github.com/reiver/go-porterstemmer</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/reiver/go-porterstemmer" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="shulhan/share/lib/hunspell github.com/shulhan/share/lib/hunspell shulhan/share/lib/hunspell 是 文本与文档 / 拼写语法与语言 场景下的 go 开源库，模块路径为 github.com/shulhan/share/lib/hunspell。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">shuLhan/share/lib/hunspell</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">shuLhan/share/lib/hunspell 是 文本与文档 / 拼写语法与语言 场景下的 Go 开源库，模块路径为 github.com/shuLhan/share/lib/hunspell。</p>
+  <p class="oss-lib-module"><code>github.com/shuLhan/share/lib/hunspell</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/shuLhan/share/lib/hunspell" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section></div>
+<div class="oss-empty-state" id="oss-filter-empty" hidden><h2>没有匹配的库</h2><p>试试更短的仓库名或模块关键词，也可以清除筛选后浏览全部场景。</p><button type="button" data-oss-filter-reset>清除筛选</button><a href="../../index.html#oss-categories">返回全部分类</a></div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/oss-search.js" defer></script>
+</body>
+</html>

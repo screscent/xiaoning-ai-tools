@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>密码学与哈希 · 19 个库 | 安全与隐私 | 开源库说明书</title>
+<meta name="description" content="浏览安全与隐私中的密码学与哈希场景，共 19 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/c/security/crypto/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="密码学与哈希 · 19 个库 | 安全与隐私 | 开源库说明书">
+<meta property="og:description" content="浏览安全与隐私中的密码学与哈希场景，共 19 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/c/security/crypto/">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="密码学与哈希 · 19 个库 | 安全与隐私 | 开源库说明书">
+<meta name="twitter:description" content="浏览安全与隐私中的密码学与哈希场景，共 19 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<link rel="stylesheet" href="../../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"密码学与哈希","description":"安全与隐私 / 密码学与哈希 开源库列表","url":"https://screscent.github.io/xiaoning-ai-tools/oss/c/security/crypto/","numberOfItems":19,"itemListElement":[{"@type":"ListItem","position":1,"name":"alexedwards/argon2id","url":"https://github.com/alexedwards/argon2id"},{"@type":"ListItem","position":2,"name":"cespare/xxhash","url":"https://github.com/cespare/xxhash"},{"@type":"ListItem","position":3,"name":"codahale/sss","url":"https://github.com/codahale/sss"},{"@type":"ListItem","position":4,"name":"consensys/gnark","url":"https://github.com/consensys/gnark"},{"@type":"ListItem","position":5,"name":"consensys/gnark-crypto","url":"https://github.com/consensys/gnark-crypto"},{"@type":"ListItem","position":6,"name":"eclipse-keypont/crypto11","url":"https://github.com/eclipse-keypont/crypto11"},{"@type":"ListItem","position":7,"name":"emersion/go-smb2","url":"https://github.com/hirochachacha/go-smb2"},{"@type":"ListItem","position":8,"name":"eu-oidc4vp-verifier/go-openid4vp-crypto","url":"https://github.com/eu-oidc4vp-verifier/go-openid4vp-crypto"},{"@type":"ListItem","position":9,"name":"github.com/hexdigest/bertlv","url":"https://github.com/hexdigest/bertlv"},{"@type":"ListItem","position":10,"name":"go-eudi-crypto","url":"https://github.com/gmb-eudi/go-eudi-crypto"},{"@type":"ListItem","position":11,"name":"golang.org/x/crypto/openpgp","url":"https://golang.org/x/crypto/openpgp"},{"@type":"ListItem","position":12,"name":"hirochachacha/go-smb2","url":"https://github.com/hirochachacha/go-smb2"},{"@type":"ListItem","position":13,"name":"influxdata/tdigest","url":"https://github.com/influxdata/tdigest"},{"@type":"ListItem","position":14,"name":"murmur3","url":"https://github.com/spaolacci/murmur3"},{"@type":"ListItem","position":15,"name":"ProtonMail/go-crypto","url":"https://github.com/ProtonMail/go-crypto"},{"@type":"ListItem","position":16,"name":"rizalpahlevii/ciphersweet-go","url":"https://github.com/rizalpahlevii/ciphersweet-go"},{"@type":"ListItem","position":17,"name":"trisacrypto/leidex","url":"https://github.com/trisacrypto/leidex"},{"@type":"ListItem","position":18,"name":"trisacrypto/trisa","url":"https://github.com/trisacrypto/trisa"},{"@type":"ListItem","position":19,"name":"zkrebbekx/digestr","url":"https://github.com/zkrebbekx/digestr"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":2,"name":"安全与隐私","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/security/"},{"@type":"ListItem","position":3,"name":"密码学与哈希","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/security/crypto/"}]}</script>
+</head>
+<body class="oss-page oss-l2" >
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../../index.html">主站</a>
+      <a href="../../../../index.html">工具</a>
+      <a href="../../../index.html" aria-current="page">开源库</a>
+      <a href="../../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../../index.html">首页</a></li><li><a href="../../../index.html">开源库</a></li><li><a href="../index.html">安全与隐私</a></li><li aria-current="page">密码学与哈希</li></ol></nav>
+  
+<header class="oss-hero oss-hero-compact">
+  <p class="oss-kicker"><a href="../index.html">安全与隐私</a> / 场景页</p>
+  <h1>密码学与哈希</h1>
+  <p class="oss-lead">本场景收录 19 个库。每个条目展示源清单简介、许可证与质量标签；标为“建设中”的库暂未生成独立说明书。</p>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="../index.html#oss-scenario-crypto">在大类中查看分组</a><a class="oss-button" href="../../../index.html">全部分类</a></div>
+</header>
+<nav class="oss-chip-list" aria-label="相邻场景"><a class="oss-chip" href="../vuln/index.html">漏洞与供应链</a><a class="oss-chip" href="../pki/index.html">签名与证书</a><a class="oss-chip" href="../auth/index.html">认证与授权</a><a class="oss-chip" href="../privacy/index.html">隐私脱敏与密钥</a></nav>
+<section class="oss-section" aria-labelledby="oss-libs-title">
+  <div class="oss-section-head"><h2 id="oss-libs-title">全部 19 个库</h2><span class="oss-muted">0 个已有详情</span></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="alexedwards/argon2id github.com/alexedwards/argon2id alexedwards/argon2id 是 安全与隐私 / 密码学与哈希 场景下的 go 开源库，模块路径为 github.com/alexedwards/argon2id。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">alexedwards/argon2id</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">alexedwards/argon2id 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/alexedwards/argon2id。</p>
+  <p class="oss-lib-module"><code>github.com/alexedwards/argon2id</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/alexedwards/argon2id" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="cespare/xxhash github.com/cespare/xxhash 空输入=ef46db3751d8e999（标准向量">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">cespare/xxhash</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">空输入=ef46db3751d8e999（标准向量</p>
+  <p class="oss-lib-module"><code>github.com/cespare/xxhash</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/cespare/xxhash" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="codahale/sss github.com/codahale/sss codahale/sss 是 安全与隐私 / 密码学与哈希 场景下的 go 开源库，模块路径为 github.com/codahale/sss。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">codahale/sss</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">codahale/sss 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/codahale/sss。</p>
+  <p class="oss-lib-module"><code>github.com/codahale/sss</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/codahale/sss" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="consensys/gnark github.com/consensys/gnark consensys/gnark 是 安全与隐私 / 密码学与哈希 场景下的 go 开源库，模块路径为 github.com/consensys/gnark。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">consensys/gnark</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">consensys/gnark 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/consensys/gnark。</p>
+  <p class="oss-lib-module"><code>github.com/consensys/gnark</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/consensys/gnark" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="consensys/gnark-crypto github.com/consensys/gnark-crypto consensys/gnark-crypto 是 安全与隐私 / 密码学与哈希 场景下的 go 开源库，模块路径为 github.com/consensys/gnark-crypto。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">consensys/gnark-crypto</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">consensys/gnark-crypto 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/consensys/gnark-crypto。</p>
+  <p class="oss-lib-module"><code>github.com/consensys/gnark-crypto</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/consensys/gnark-crypto" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="eclipse-keypont/crypto11 github.com/eclipse-keypont/crypto11 eclipse-keypont/crypto11 是 安全与隐私 / 密码学与哈希 场景下的 go 开源库，模块路径为 github.com/eclipse-keypont/crypto11。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">eclipse-keypont/crypto11</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">eclipse-keypont/crypto11 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/eclipse-keypont/crypto11。</p>
+  <p class="oss-lib-module"><code>github.com/eclipse-keypont/crypto11</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/eclipse-keypont/crypto11" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="emersion/go-smb2 github.com/hirochachacha/go-smb2 smb2/3 客户端（文件共享">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">emersion/go-smb2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">SMB2/3 客户端（文件共享</p>
+  <p class="oss-lib-module"><code>github.com/hirochachacha/go-smb2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hirochachacha/go-smb2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="eu-oidc4vp-verifier/go-openid4vp-crypto github.com/eu-oidc4vp-verifier/go-openid4vp-crypto eu-oidc4vp-verifier/go-openid4vp-crypto 是 安全与隐私 / 密码学与哈希 场景下的 go 开源库，模块路径为 github.com/eu-oidc4vp-verifier/go-openid4vp-crypto。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">eu-oidc4vp-verifier/go-openid4vp-crypto</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">eu-oidc4vp-verifier/go-openid4vp-crypto 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/eu-oidc4vp-verifier/go-openid4vp-crypto。</p>
+  <p class="oss-lib-module"><code>github.com/eu-oidc4vp-verifier/go-openid4vp-crypto</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/eu-oidc4vp-verifier/go-openid4vp-crypto" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/hexdigest/bertlv github.com/hexdigest/bertlv github.com/hexdigest/bertlv 是 安全与隐私 / 密码学与哈希 场景下的 go 开源库，模块路径为 github.com/hexdigest/bertlv。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/hexdigest/bertlv</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/hexdigest/bertlv 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/hexdigest/bertlv。</p>
+  <p class="oss-lib-module"><code>github.com/hexdigest/bertlv</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hexdigest/bertlv" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-eudi-crypto github.com/gmb-eudi/go-eudi-crypto go-eudi-crypto 是 安全与隐私 / 密码学与哈希 场景下的 go 开源库，模块路径为 github.com/gmb-eudi/go-eudi-crypto。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-eudi-crypto</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go-eudi-crypto 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/gmb-eudi/go-eudi-crypto。</p>
+  <p class="oss-lib-module"><code>github.com/gmb-eudi/go-eudi-crypto</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gmb-eudi/go-eudi-crypto" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="golang.org/x/crypto/openpgp golang.org/x/crypto/openpgp golang.org/x/crypto/openpgp 是 安全与隐私 / 密码学与哈希 场景下的 go 开源库，模块路径为 golang.org/x/crypto/openpgp。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">golang.org/x/crypto/openpgp</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">golang.org/x/crypto/openpgp 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 golang.org/x/crypto/openpgp。</p>
+  <p class="oss-lib-module"><code>golang.org/x/crypto/openpgp</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://golang.org/x/crypto/openpgp" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hirochachacha/go-smb2 github.com/hirochachacha/go-smb2 hirochachacha/go-smb2 是 安全与隐私 / 密码学与哈希 场景下的 go 开源库，模块路径为 github.com/hirochachacha/go-smb2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hirochachacha/go-smb2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">hirochachacha/go-smb2 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/hirochachacha/go-smb2。</p>
+  <p class="oss-lib-module"><code>github.com/hirochachacha/go-smb2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hirochachacha/go-smb2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="influxdata/tdigest github.com/influxdata/tdigest influxdata/tdigest 是 安全与隐私 / 密码学与哈希 场景下的 go 开源库，模块路径为 github.com/influxdata/tdigest。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">influxdata/tdigest</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">influxdata/tdigest 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/influxdata/tdigest。</p>
+  <p class="oss-lib-module"><code>github.com/influxdata/tdigest</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/influxdata/tdigest" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="murmur3 github.com/spaolacci/murmur3 murmur3 是 安全与隐私 / 密码学与哈希 场景下的 go 开源库，模块路径为 github.com/spaolacci/murmur3。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">murmur3</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">murmur3 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/spaolacci/murmur3。</p>
+  <p class="oss-lib-module"><code>github.com/spaolacci/murmur3</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/spaolacci/murmur3" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="protonmail/go-crypto github.com/protonmail/go-crypto protonmail/go-crypto 是 安全与隐私 / 密码学与哈希 场景下的 go 开源库，模块路径为 github.com/protonmail/go-crypto。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ProtonMail/go-crypto</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">ProtonMail/go-crypto 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/ProtonMail/go-crypto。</p>
+  <p class="oss-lib-module"><code>github.com/ProtonMail/go-crypto</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ProtonMail/go-crypto" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="rizalpahlevii/ciphersweet-go github.com/rizalpahlevii/ciphersweet-go ciphersweet 字段级加密与盲索引（field.encryptedfield · backend.boringcrypto …">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">rizalpahlevii/ciphersweet-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">CipherSweet 字段级加密与盲索引（field.EncryptedField · backend.BoringCrypto …</p>
+  <p class="oss-lib-module"><code>github.com/rizalpahlevii/ciphersweet-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/rizalpahlevii/ciphersweet-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="trisacrypto/leidex github.com/trisacrypto/leidex trisacrypto/leidex 是 安全与隐私 / 密码学与哈希 场景下的 go 开源库，模块路径为 github.com/trisacrypto/leidex。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">trisacrypto/leidex</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">trisacrypto/leidex 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/trisacrypto/leidex。</p>
+  <p class="oss-lib-module"><code>github.com/trisacrypto/leidex</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/trisacrypto/leidex" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="trisacrypto/trisa github.com/trisacrypto/trisa trisacrypto/trisa 是 安全与隐私 / 密码学与哈希 场景下的 go 开源库，模块路径为 github.com/trisacrypto/trisa。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">trisacrypto/trisa</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">trisacrypto/trisa 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/trisacrypto/trisa。</p>
+  <p class="oss-lib-module"><code>github.com/trisacrypto/trisa</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/trisacrypto/trisa" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="zkrebbekx/digestr github.com/zkrebbekx/digestr zkrebbekx/digestr 是 安全与隐私 / 密码学与哈希 场景下的 go 开源库，模块路径为 github.com/zkrebbekx/digestr。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">zkrebbekx/digestr</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">zkrebbekx/digestr 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/zkrebbekx/digestr。</p>
+  <p class="oss-lib-module"><code>github.com/zkrebbekx/digestr</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/zkrebbekx/digestr" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section>
+<section class="oss-empty-state"><h2>没有找到合适的库？</h2><p>返回大类可比较相邻场景，或回到 OSS 首页查看本类全部 141 个条目。</p><a class="oss-text-link" href="../index.html">浏览安全与隐私全部场景与库 →</a></section>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../../index.html">返回主站</a><a href="../../../index.html">开源库首页</a><a href="../../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../../assets/oss-search.js" defer></script>
+</body>
+</html>

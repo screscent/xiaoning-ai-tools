@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图像与媒体 · 144 个 Go 库 | 开源库说明书</title>
+<meta name="description" content="图像、音视频、图形 3D 与条码。按场景浏览 144 个库的许可证、质量分级、模块路径与仓库入口。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/c/media/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="图像与媒体 · 144 个 Go 库 | 开源库说明书">
+<meta property="og:description" content="图像、音视频、图形 3D 与条码。按场景浏览 144 个库的许可证、质量分级、模块路径与仓库入口。">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/c/media/">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="图像与媒体 · 144 个 Go 库 | 开源库说明书">
+<meta name="twitter:description" content="图像、音视频、图形 3D 与条码。按场景浏览 144 个库的许可证、质量分级、模块路径与仓库入口。">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"图像与媒体","description":"图像、音视频、图形 3D 与条码","url":"https://screscent.github.io/xiaoning-ai-tools/oss/c/media/","inLanguage":"zh-CN","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"图像与媒体","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/media/"}]},"mainEntity":{"@type":"ItemList","numberOfItems":144,"itemListElement":[{"@type":"ListItem","position":1,"name":"aas-core-works/aas-package3-golang"},{"@type":"ListItem","position":2,"name":"ahadiihsan/price-cutter"},{"@type":"ListItem","position":3,"name":"airenas/tts-line"},{"@type":"ListItem","position":4,"name":"ajstarks/svgo"},{"@type":"ListItem","position":5,"name":"AkmalOt/gomsg"},{"@type":"ListItem","position":6,"name":"alfg/mp4"},{"@type":"ListItem","position":7,"name":"almerlucke/exbana/v3/examples/melody/abc"},{"@type":"ListItem","position":8,"name":"asalih/go-ewf"},{"@type":"ListItem","position":9,"name":"bennof/ean13"},{"@type":"ListItem","position":10,"name":"bep/imagemeta"},{"@type":"ListItem","position":11,"name":"bernardoforcillo/featurelayer"},{"@type":"ListItem","position":12,"name":"bluenviron/gortsplib/v5"},{"@type":"ListItem","position":13,"name":"bogem/id3v2"},{"@type":"ListItem","position":14,"name":"boombuler/barcode"},{"@type":"ListItem","position":15,"name":"boxesandglue/boxesandglue"},{"@type":"ListItem","position":16,"name":"carbon-os/compute-image"},{"@type":"ListItem","position":17,"name":"chai2010/tiff"},{"@type":"ListItem","position":18,"name":"cloudius-systems/capstan/image/vdi"},{"@type":"ListItem","position":19,"name":"codeberg.org/astrogo/fitsio"},{"@type":"ListItem","position":20,"name":"codeninja55/go-radx"},{"@type":"ListItem","position":21,"name":"coding-socks/matroska"},{"@type":"ListItem","position":22,"name":"colespringer/waxflow/codec/ape"},{"@type":"ListItem","position":23,"name":"colespringer/waxflow/codec/musepack"},{"@type":"ListItem","position":24,"name":"colespringer/waxflow/codec/wavpack"},{"@type":"ListItem","position":25,"name":"complytime-labs/crosscodex"},{"@type":"ListItem","position":26,"name":"CWBudde/go-pocket-tts"},{"@type":"ListItem","position":27,"name":"dasa.cc/snd"},{"@type":"ListItem","position":28,"name":"datarhei/gosrt"},{"@type":"ListItem","position":29,"name":"datarhei/joy4"},{"@type":"ListItem","position":30,"name":"daveshanley/vacuum"},{"@type":"ListItem","position":31,"name":"dhowden/tag"},{"@type":"ListItem","position":32,"name":"disintegration/gift"},{"@type":"ListItem","position":33,"name":"disintegration/imaging"},{"@type":"ListItem","position":34,"name":"dnoe/xerlint"},{"@type":"ListItem","position":35,"name":"doxuta/hwprec"},{"@type":"ListItem","position":36,"name":"dp88/go-qoi"},{"@type":"ListItem","position":37,"name":"drgolem/musiclab"},{"@type":"ListItem","position":38,"name":"dsoprea/go-jpeg-image-structure/v2"},{"@type":"ListItem","position":39,"name":"dsoprea/go-xmp"},{"@type":"ListItem","position":40,"name":"DTrader-store/formula-go"},{"@type":"ListItem","position":41,"name":"ebitengine/oto"},{"@type":"ListItem","position":42,"name":"EngoEngine/engo"},{"@type":"ListItem","position":43,"name":"enot-style/go-colorsim"},{"@type":"ListItem","position":44,"name":"esimov/caire"},{"@type":"ListItem","position":45,"name":"evanoberholster/imagemeta"},{"@type":"ListItem","position":46,"name":"exaring/ebur128"},{"@type":"ListItem","position":47,"name":"faiface/beep"},{"@type":"ListItem","position":48,"name":"FlavioCFOliveira/GoMetadata"},{"@type":"ListItem","position":49,"name":"foundatn-io/go-pic"},{"@type":"ListItem","position":50,"name":"gallowaysoftware/dxf"},{"@type":"ListItem","position":51,"name":"gen2brain/avif"},{"@type":"ListItem","position":52,"name":"gen2brain/heic"},{"@type":"ListItem","position":53,"name":"gen2brain/jpegxl"},{"@type":"ListItem","position":54,"name":"gen2brain/jxl"},{"@type":"ListItem","position":55,"name":"gen2brain/webp"},{"@type":"ListItem","position":56,"name":"github.com/fallais/webrtc-apm"},{"@type":"ListItem","position":57,"name":"github.com/hschendel/stl"},{"@type":"ListItem","position":58,"name":"github.com/iljarotar/synth"},{"@type":"ListItem","position":59,"name":"github.com/kovidgoyal/imaging/colorconv"},{"@type":"ListItem","position":60,"name":"github.com/moutend/go-equalizer"},{"@type":"ListItem","position":61,"name":"github.com/neilpa/go-stl"},{"@type":"ListItem","position":62,"name":"github.com/o5h/stl"},{"@type":"ListItem","position":63,"name":"globocom/go-m3u8"},{"@type":"ListItem","position":64,"name":"glyph"},{"@type":"ListItem","position":65,"name":"go-aresample"},{"@type":"ListItem","position":66,"name":"go-audio/aiff"},{"@type":"ListItem","position":67,"name":"go-bmp"},{"@type":"ListItem","position":68,"name":"go-mp4"},{"@type":"ListItem","position":69,"name":"go.mukunda.com/modlib"},{"@type":"ListItem","position":70,"name":"gogpu/gg"},{"@type":"ListItem","position":71,"name":"goimagehash"},{"@type":"ListItem","position":72,"name":"gojargo/go-resample"},{"@type":"ListItem","position":73,"name":"golang.org/x/image"},{"@type":"ListItem","position":74,"name":"hajimehoshi/ebiten"},{"@type":"ListItem","position":75,"name":"hajimehoshi/go-mp3"},{"@type":"ListItem","position":76,"name":"hanifalkauni/planogrid-go"},{"@type":"ListItem","position":77,"name":"hchargois/qoi"},{"@type":"ListItem","position":78,"name":"hennedo/gcode"},{"@type":"ListItem","position":79,"name":"honnef.co/go/color"},{"@type":"ListItem","position":80,"name":"hstern/go-token-exchange"},{"@type":"ListItem","position":81,"name":"jackmordaunt/icns/v4"},{"@type":"ListItem","position":82,"name":"jbeda/dxf-go"},{"@type":"ListItem","position":83,"name":"joyautomation/nautilus"},{"@type":"ListItem","position":84,"name":"kendallgoto/simplemgr"},{"@type":"ListItem","position":85,"name":"kkpoon/aqicalc"},{"@type":"ListItem","position":86,"name":"kriticalflare/qoi"},{"@type":"ListItem","position":87,"name":"lelux.net/x/image/qoi"},{"@type":"ListItem","position":88,"name":"lestrrat-3d/step"},{"@type":"ListItem","position":89,"name":"lubasinkal/v-star"},{"@type":"ListItem","position":90,"name":"lucasb-eyer/go-colorful"},{"@type":"ListItem","position":91,"name":"martinlindhe/subtitles"},{"@type":"ListItem","position":92,"name":"MeteorsLiu/goSRT"},{"@type":"ListItem","position":93,"name":"mewkiz/flac"},{"@type":"ListItem","position":94,"name":"mfbonfigli/golibe57"},{"@type":"ListItem","position":95,"name":"mgilbir/gowemf"},{"@type":"ListItem","position":96,"name":"miihael/tga"},{"@type":"ListItem","position":97,"name":"mmp/earcut-go"},{"@type":"ListItem","position":98,"name":"mrjoshuak/go-jpeg2000"},{"@type":"ListItem","position":99,"name":"mrjoshuak/go-openexr"},{"@type":"ListItem","position":100,"name":"murphysean/xacml"},{"@type":"ListItem","position":101,"name":"musictags"},{"@type":"ListItem","position":102,"name":"nativewebp"},{"@type":"ListItem","position":103,"name":"nigeltao/etc2"},{"@type":"ListItem","position":104,"name":"niklasfasching/go-org/org"},{"@type":"ListItem","position":105,"name":"oov/psd"},{"@type":"ListItem","position":106,"name":"open2b/scriggo"},{"@type":"ListItem","position":107,"name":"pborman/colors"},{"@type":"ListItem","position":108,"name":"pflow-xyz/go-pflow"},{"@type":"ListItem","position":109,"name":"piglig/go-qr"},{"@type":"ListItem","position":110,"name":"pion/opus"},{"@type":"ListItem","position":111,"name":"pion/stun"},{"@type":"ListItem","position":112,"name":"pion/turn"},{"@type":"ListItem","position":113,"name":"pion/webrtc/v4"},{"@type":"ListItem","position":114,"name":"polestorm/gobarcodego"},{"@type":"ListItem","position":115,"name":"radozd/gocr/leptonica"},{"@type":"ListItem","position":116,"name":"rasterm"},{"@type":"ListItem","position":117,"name":"rasterx"},{"@type":"ListItem","position":118,"name":"reearth/go3dtiles"},{"@type":"ListItem","position":119,"name":"richardwooding/c2pa"},{"@type":"ListItem","position":120,"name":"richardwooding/fingerprint"},{"@type":"ListItem","position":121,"name":"rubenfonseca/fastimage"},{"@type":"ListItem","position":122,"name":"ruudk/golang-pdf417"},{"@type":"ListItem","position":123,"name":"rwcarlsen/goexif"},{"@type":"ListItem","position":124,"name":"sfomuseum/go-exif-update"},{"@type":"ListItem","position":125,"name":"skip2/go-qrcode"},{"@type":"ListItem","position":126,"name":"skrashevich/go-webp"},{"@type":"ListItem","position":127,"name":"Songmu/slidown"},{"@type":"ListItem","position":128,"name":"soypat/biquad"},{"@type":"ListItem","position":129,"name":"srwiley/oksvg"},{"@type":"ListItem","position":130,"name":"suapapa/go_braille"},{"@type":"ListItem","position":131,"name":"swordkee/fauxgl-gltf"},{"@type":"ListItem","position":132,"name":"tdewolff/canvas"},{"@type":"ListItem","position":133,"name":"timzifer/figure"},{"@type":"ListItem","position":134,"name":"trimmer-io/go-xmp"},{"@type":"ListItem","position":135,"name":"ugorji/go/codec"},{"@type":"ListItem","position":136,"name":"unitedrhino/go-cad"},{"@type":"ListItem","position":137,"name":"unrolled/render"},{"@type":"ListItem","position":138,"name":"usetania/tania-core"},{"@type":"ListItem","position":139,"name":"vartemv/vrptw"},{"@type":"ListItem","position":140,"name":"waveform"},{"@type":"ListItem","position":141,"name":"wcharczuk/go-chart/v2"},{"@type":"ListItem","position":142,"name":"wkoszek/imgstat"},{"@type":"ListItem","position":143,"name":"yofu/dxf"},{"@type":"ListItem","position":144,"name":"youpy/go-wav"}]}}</script>
+</head>
+<body class="oss-page oss-l1" >
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li aria-current="page">图像与媒体</li></ol></nav>
+  
+<header class="oss-hero oss-hero-compact">
+  <p class="oss-kicker"><a href="../../index.html">开源库目录</a> / 144 个库</p>
+  <h1>图像与媒体</h1>
+  <p class="oss-lead">图像、音视频、图形 3D 与条码。本页按场景列出全部 144 个库；未建详情的条目可直接前往上游仓库。</p>
+  <div class="oss-filter-row"><label for="oss-lib-filter">筛选本页库</label><input id="oss-lib-filter" type="search" placeholder="输入仓库名、模块或关键词" data-oss-filter aria-controls="oss-lib-list-media"><span class="oss-muted" id="oss-filter-status" aria-live="polite"></span></div>
+</header>
+<nav class="oss-chip-list" aria-label="本类场景"><a class="oss-chip" href="image/index.html">图像处理 <span>53</span></a><a class="oss-chip" href="graphics/index.html">图形与 3D <span>41</span></a><a class="oss-chip" href="audio/index.html">音频 <span>23</span></a><a class="oss-chip" href="video/index.html">视频与流媒体 <span>18</span></a><a class="oss-chip" href="barcode/index.html">条码二维码与颜色 <span>9</span></a></nav>
+<div id="oss-lib-list-media" data-oss-filter-container><section class="oss-section oss-scenario-group" id="oss-scenario-image" aria-labelledby="oss-title-image">
+  <div class="oss-section-head"><div><p class="oss-kicker">53 个库</p><h2 id="oss-title-image">图像处理</h2></div><a class="oss-text-link" href="image/index.html">打开独立场景页</a></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="aas-core-works/aas-package3-golang github.com/aas-core-works/aas-package3-golang aas-core-works/aas-package3-golang 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/aas-core-works/aas-package3-golang。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">aas-core-works/aas-package3-golang</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">aas-core-works/aas-package3-golang 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/aas-core-works/aas-package3-golang。</p>
+  <p class="oss-lib-module"><code>github.com/aas-core-works/aas-package3-golang</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/eclipse-aascw/aas-package3-golang" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="akmalot/gomsg github.com/akmalot/gomsg akmalot/gomsg 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/akmalot/gomsg。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">AkmalOt/gomsg</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">AkmalOt/gomsg 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/AkmalOt/gomsg。</p>
+  <p class="oss-lib-module"><code>github.com/AkmalOt/gomsg</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/AkmalOt/gomsg" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="asalih/go-ewf github.com/asalih/go-ewf asalih/go-ewf 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/asalih/go-ewf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">asalih/go-ewf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">asalih/go-ewf 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/asalih/go-ewf。</p>
+  <p class="oss-lib-module"><code>github.com/asalih/go-ewf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/asalih/go-ewf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="bep/imagemeta github.com/bep/imagemeta bep/imagemeta 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/bep/imagemeta。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">bep/imagemeta</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">bep/imagemeta 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/bep/imagemeta。</p>
+  <p class="oss-lib-module"><code>github.com/bep/imagemeta</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bep/imagemeta" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="carbon-os/compute-image github.com/carbon-os/compute-image carbon-os/compute-image 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/carbon-os/compute-image。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">carbon-os/compute-image</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">carbon-os/compute-image 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/carbon-os/compute-image。</p>
+  <p class="oss-lib-module"><code>github.com/carbon-os/compute-image</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/carbon-os/compute-image" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="chai2010/tiff github.com/chai2010/tiff 纯 go tiff/bigtiff/geotiff 编解码（多页 decodeall、通道/位深辅助、fax 解…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">chai2010/tiff</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">纯 Go TIFF/BigTIFF/GeoTIFF 编解码（多页 DecodeAll、通道/位深辅助、Fax 解…</p>
+  <p class="oss-lib-module"><code>github.com/chai2010/tiff</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/chai2010/tiff" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="cloudius-systems/capstan/image/vdi github.com/cloudius-systems/capstan/image/vdi cloudius-systems/capstan/image/vdi 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/cloudius-systems/capstan/image/vdi。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">cloudius-systems/capstan/image/vdi</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">cloudius-systems/capstan/image/vdi 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/cloudius-systems/capstan/image/vdi。</p>
+  <p class="oss-lib-module"><code>github.com/cloudius-systems/capstan/image/vdi</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/cloudius-systems/capstan/image/vdi" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="codeberg.org/astrogo/fitsio codeberg.org/astrogo/fitsio codeberg.org/astrogo/fitsio 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 codeberg.org/astrogo/fitsio。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">codeberg.org/astrogo/fitsio</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">codeberg.org/astrogo/fitsio 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 codeberg.org/astrogo/fitsio。</p>
+  <p class="oss-lib-module"><code>codeberg.org/astrogo/fitsio</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://codeberg.org/astrogo/fitsio" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="codeninja55/go-radx github.com/codeninja55/go-radx codeninja55/go-radx 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/codeninja55/go-radx。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">codeninja55/go-radx</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">codeninja55/go-radx 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/codeninja55/go-radx。</p>
+  <p class="oss-lib-module"><code>github.com/codeninja55/go-radx</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/codeninja55/go-radx" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="disintegration/gift github.com/disintegration/gift disintegration/gift 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/disintegration/gift。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">disintegration/gift</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">disintegration/gift 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/disintegration/gift。</p>
+  <p class="oss-lib-module"><code>github.com/disintegration/gift</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/disintegration/gift" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="disintegration/imaging github.com/disintegration/imaging disintegration/imaging 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/disintegration/imaging。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">disintegration/imaging</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">disintegration/imaging 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/disintegration/imaging。</p>
+  <p class="oss-lib-module"><code>github.com/disintegration/imaging</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/disintegration/imaging" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dp88/go-qoi github.com/dp88/go-qoi dp88/go-qoi 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/dp88/go-qoi。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dp88/go-qoi</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">dp88/go-qoi 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/dp88/go-qoi。</p>
+  <p class="oss-lib-module"><code>github.com/dp88/go-qoi</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dp88/go-qoi" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dsoprea/go-jpeg-image-structure/v2 github.com/dsoprea/go-jpeg-image-structure/v2 dsoprea/go-jpeg-image-structure/v2 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/dsoprea/go-jpeg-image-structure/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dsoprea/go-jpeg-image-structure/v2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">dsoprea/go-jpeg-image-structure/v2 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/dsoprea/go-jpeg-image-structure/v2。</p>
+  <p class="oss-lib-module"><code>github.com/dsoprea/go-jpeg-image-structure/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dsoprea/go-jpeg-image-structure/v2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dsoprea/go-xmp github.com/dsoprea/go-xmp dsoprea/go-xmp 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/dsoprea/go-xmp。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dsoprea/go-xmp</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">dsoprea/go-xmp 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/dsoprea/go-xmp。</p>
+  <p class="oss-lib-module"><code>github.com/dsoprea/go-xmp</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dsoprea/go-xmp" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="esimov/caire github.com/esimov/caire esimov/caire 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/esimov/caire。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">esimov/caire</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">esimov/caire 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/esimov/caire。</p>
+  <p class="oss-lib-module"><code>github.com/esimov/caire</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/esimov/caire" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="evanoberholster/imagemeta github.com/evanoberholster/imagemeta evanoberholster/imagemeta 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/evanoberholster/imagemeta。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">evanoberholster/imagemeta</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">evanoberholster/imagemeta 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/evanoberholster/imagemeta。</p>
+  <p class="oss-lib-module"><code>github.com/evanoberholster/imagemeta</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/evanoberholster/imagemeta" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="flaviocfoliveira/gometadata github.com/flaviocfoliveira/gometadata flaviocfoliveira/gometadata 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/flaviocfoliveira/gometadata。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">FlavioCFOliveira/GoMetadata</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">基础</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">FlavioCFOliveira/GoMetadata 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/FlavioCFOliveira/GoMetadata。</p>
+  <p class="oss-lib-module"><code>github.com/FlavioCFOliveira/GoMetadata</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/FlavioCFOliveira/GoMetadata" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gen2brain/avif github.com/gen2brain/avif gen2brain/avif 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/gen2brain/avif。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gen2brain/avif</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gen2brain/avif 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/gen2brain/avif。</p>
+  <p class="oss-lib-module"><code>github.com/gen2brain/avif</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gen2brain/avif" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gen2brain/heic github.com/gen2brain/heic gen2brain/heic 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/gen2brain/heic。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gen2brain/heic</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gen2brain/heic 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/gen2brain/heic。</p>
+  <p class="oss-lib-module"><code>github.com/gen2brain/heic</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gen2brain/heic" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gen2brain/jpegxl github.com/gen2brain/jpegxl gen2brain/jpegxl 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/gen2brain/jpegxl。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gen2brain/jpegxl</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gen2brain/jpegxl 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/gen2brain/jpegxl。</p>
+  <p class="oss-lib-module"><code>github.com/gen2brain/jpegxl</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gen2brain/jpegxl" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gen2brain/jxl github.com/gen2brain/jxl gen2brain/jxl 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/gen2brain/jxl。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gen2brain/jxl</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause + PATENTS（JPEG XL Project Authors）</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gen2brain/jxl 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/gen2brain/jxl。</p>
+  <p class="oss-lib-module"><code>github.com/gen2brain/jxl</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gen2brain/jxl" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gen2brain/webp github.com/gen2brain/webp gen2brain/webp 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/gen2brain/webp。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gen2brain/webp</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gen2brain/webp 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/gen2brain/webp。</p>
+  <p class="oss-lib-module"><code>github.com/gen2brain/webp</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gen2brain/webp" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/kovidgoyal/imaging/colorconv github.com/kovidgoyal/imaging/colorconv github.com/kovidgoyal/imaging/colorconv 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/kovidgoyal/imaging/colorconv。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/kovidgoyal/imaging/colorconv</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/kovidgoyal/imaging/colorconv 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/kovidgoyal/imaging/colorconv。</p>
+  <p class="oss-lib-module"><code>github.com/kovidgoyal/imaging/colorconv</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/kovidgoyal/imaging/colorconv" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-bmp github.com/sergeymakinen/go-bmp go-bmp 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/sergeymakinen/go-bmp。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-bmp</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go-bmp 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/sergeymakinen/go-bmp。</p>
+  <p class="oss-lib-module"><code>github.com/sergeymakinen/go-bmp</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/sergeymakinen/go-bmp" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="goimagehash github.com/corona10/goimagehash goimagehash 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/corona10/goimagehash。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">goimagehash</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">goimagehash 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/corona10/goimagehash。</p>
+  <p class="oss-lib-module"><code>github.com/corona10/goimagehash</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/corona10/goimagehash" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="golang.org/x/image golang.org/x/image golang.org/x/image 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 golang.org/x/image。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">golang.org/x/image</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">golang.org/x/image 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 golang.org/x/image。</p>
+  <p class="oss-lib-module"><code>golang.org/x/image</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://golang.org/x/image" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hanifalkauni/planogrid-go github.com/hanifalkauni/planogrid-go hanifalkauni/planogrid-go 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/hanifalkauni/planogrid-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hanifalkauni/planogrid-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">hanifalkauni/planogrid-go 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/hanifalkauni/planogrid-go。</p>
+  <p class="oss-lib-module"><code>github.com/hanifalkauni/planogrid-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hanifalkauni/planogrid-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hchargois/qoi github.com/hchargois/qoi hchargois/qoi 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/hchargois/qoi。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hchargois/qoi</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">hchargois/qoi 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/hchargois/qoi。</p>
+  <p class="oss-lib-module"><code>github.com/hchargois/qoi</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hchargois/qoi" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jackmordaunt/icns/v4 github.com/jackmordaunt/icns/v4 jackmordaunt/icns/v4 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/jackmordaunt/icns/v4。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jackmordaunt/icns/v4</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">jackmordaunt/icns/v4 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/jackmordaunt/icns/v4。</p>
+  <p class="oss-lib-module"><code>github.com/jackmordaunt/icns/v4</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jackmordaunt/icns/v4" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="joyautomation/nautilus github.com/joyautomation/nautilus/lang/st joyautomation/nautilus 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/joyautomation/nautilus/lang/st。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">joyautomation/nautilus</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">joyautomation/nautilus 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/joyautomation/nautilus/lang/st。</p>
+  <p class="oss-lib-module"><code>github.com/joyautomation/nautilus/lang/st</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/joyautomation/nautilus" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="kendallgoto/simplemgr github.com/kendallgoto/simplemgr kendallgoto/simplemgr 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/kendallgoto/simplemgr。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">kendallgoto/simplemgr</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">kendallgoto/simplemgr 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/kendallgoto/simplemgr。</p>
+  <p class="oss-lib-module"><code>github.com/kendallgoto/simplemgr</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/kendallgoto/simplemgr" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="kkpoon/aqicalc github.com/kkpoon/aqicalc kkpoon/aqicalc 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/kkpoon/aqicalc。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">kkpoon/aqicalc</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">kkpoon/aqicalc 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/kkpoon/aqicalc。</p>
+  <p class="oss-lib-module"><code>github.com/kkpoon/aqicalc</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/kkpoon/aqicalc" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="kriticalflare/qoi github.com/kriticalflare/qoi kriticalflare/qoi 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/kriticalflare/qoi。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">kriticalflare/qoi</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">kriticalflare/qoi 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/kriticalflare/qoi。</p>
+  <p class="oss-lib-module"><code>github.com/kriticalflare/qoi</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/kriticalflare/qoi" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="lelux.net/x/image/qoi lelux.net/x lelux.net/x/image/qoi 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 lelux.net/x。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">lelux.net/x/image/qoi</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">lelux.net/x/image/qoi 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 lelux.net/x。</p>
+  <p class="oss-lib-module"><code>lelux.net/x</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://pkg.go.dev/lelux.net/x/image/qoi" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mfbonfigli/golibe57 github.com/mfbonfigli/golibe57 mfbonfigli/golibe57 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/mfbonfigli/golibe57。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mfbonfigli/golibe57</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">mfbonfigli/golibe57 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/mfbonfigli/golibe57。</p>
+  <p class="oss-lib-module"><code>github.com/mfbonfigli/golibe57</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mfbonfigli/golibe57" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="miihael/tga github.com/miihael/tga miihael/tga 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/miihael/tga。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">miihael/tga</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">miihael/tga 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/miihael/tga。</p>
+  <p class="oss-lib-module"><code>github.com/miihael/tga</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/miihael/tga" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mrjoshuak/go-jpeg2000 github.com/mrjoshuak/go-jpeg2000 jpeg2000 编解码（纯 go">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mrjoshuak/go-jpeg2000</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">JPEG2000 编解码（纯 Go</p>
+  <p class="oss-lib-module"><code>github.com/mrjoshuak/go-jpeg2000</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mrjoshuak/go-jpeg2000" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mrjoshuak/go-openexr github.com/mrjoshuak/go-openexr mrjoshuak/go-openexr 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/mrjoshuak/go-openexr。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mrjoshuak/go-openexr</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">mrjoshuak/go-openexr 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/mrjoshuak/go-openexr。</p>
+  <p class="oss-lib-module"><code>github.com/mrjoshuak/go-openexr</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mrjoshuak/go-openexr" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="nativewebp github.com/hugosmits86/nativewebp 纯 go webp 无损编码（vp8l · 解码走 x/image/webp">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">nativewebp</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">纯 Go WebP 无损编码（VP8L · 解码走 x/image/webp</p>
+  <p class="oss-lib-module"><code>github.com/hugosmits86/nativewebp</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/HugoSmits86/nativewebp" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="nigeltao/etc2 github.com/nigeltao/etc2 nigeltao/etc2 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/nigeltao/etc2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">nigeltao/etc2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">nigeltao/etc2 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/nigeltao/etc2。</p>
+  <p class="oss-lib-module"><code>github.com/nigeltao/etc2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/nigeltao/etc2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="oov/psd github.com/oov/psd oov/psd 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/oov/psd。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">oov/psd</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">oov/psd 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/oov/psd。</p>
+  <p class="oss-lib-module"><code>github.com/oov/psd</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/oov/psd" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="radozd/gocr/leptonica github.com/radozd/gocr radozd/gocr/leptonica 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/radozd/gocr。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">radozd/gocr/leptonica</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">radozd/gocr/leptonica 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/radozd/gocr。</p>
+  <p class="oss-lib-module"><code>github.com/radozd/gocr</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/radozd/gocr" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="richardwooding/c2pa github.com/richardwooding/c2pa richardwooding/c2pa 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/richardwooding/c2pa。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">richardwooding/c2pa</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">richardwooding/c2pa 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/richardwooding/c2pa。</p>
+  <p class="oss-lib-module"><code>github.com/richardwooding/c2pa</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/richardwooding/c2pa" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="richardwooding/fingerprint github.com/richardwooding/fingerprint richardwooding/fingerprint 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/richardwooding/fingerprint。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">richardwooding/fingerprint</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">richardwooding/fingerprint 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/richardwooding/fingerprint。</p>
+  <p class="oss-lib-module"><code>github.com/richardwooding/fingerprint</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/richardwooding/fingerprint" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="rubenfonseca/fastimage github.com/rubenfonseca/fastimage rubenfonseca/fastimage 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/rubenfonseca/fastimage。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">rubenfonseca/fastimage</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">rubenfonseca/fastimage 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/rubenfonseca/fastimage。</p>
+  <p class="oss-lib-module"><code>github.com/rubenfonseca/fastimage</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/rubenfonseca/fastimage" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="rwcarlsen/goexif github.com/rwcarlsen/goexif rwcarlsen/goexif 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/rwcarlsen/goexif。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">rwcarlsen/goexif</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">rwcarlsen/goexif 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/rwcarlsen/goexif。</p>
+  <p class="oss-lib-module"><code>github.com/rwcarlsen/goexif</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/rwcarlsen/goexif" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="sfomuseum/go-exif-update github.com/sfomuseum/go-exif-update sfomuseum/go-exif-update 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/sfomuseum/go-exif-update。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">sfomuseum/go-exif-update</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">sfomuseum/go-exif-update 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/sfomuseum/go-exif-update。</p>
+  <p class="oss-lib-module"><code>github.com/sfomuseum/go-exif-update</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/sfomuseum/go-exif-update" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="skrashevich/go-webp github.com/skrashevich/go-webp skrashevich/go-webp 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/skrashevich/go-webp。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">skrashevich/go-webp</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">skrashevich/go-webp 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/skrashevich/go-webp。</p>
+  <p class="oss-lib-module"><code>github.com/skrashevich/go-webp</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/skrashevich/go-webp" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="songmu/slidown github.com/songmu/slidown songmu/slidown 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/songmu/slidown。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">Songmu/slidown</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">Songmu/slidown 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/Songmu/slidown。</p>
+  <p class="oss-lib-module"><code>github.com/Songmu/slidown</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/Songmu/slidown" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="trimmer-io/go-xmp github.com/trimmer-io/go-xmp trimmer-io/go-xmp 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/trimmer-io/go-xmp。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">trimmer-io/go-xmp</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">trimmer-io/go-xmp 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/trimmer-io/go-xmp。</p>
+  <p class="oss-lib-module"><code>github.com/trimmer-io/go-xmp</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/trimmer-io/go-xmp" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="usetania/tania-core github.com/tanibox/tania-core/src/tasks/domain usetania/tania-core 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/tanibox/tania-core/src/tasks/domain。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">usetania/tania-core</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">usetania/tania-core 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/Tanibox/tania-core/src/tasks/domain。</p>
+  <p class="oss-lib-module"><code>github.com/Tanibox/tania-core/src/tasks/domain</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/usetania/tania-core" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="wcharczuk/go-chart/v2 github.com/wcharczuk/go-chart/v2 服务端图表渲染（barchart/chart/donutchart + render(chart.png…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">wcharczuk/go-chart/v2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">服务端图表渲染（BarChart/Chart/DonutChart + Render(chart.PNG…</p>
+  <p class="oss-lib-module"><code>github.com/wcharczuk/go-chart/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/wcharczuk/go-chart" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="wkoszek/imgstat github.com/wkoszek/imgstat wkoszek/imgstat 是 图像与媒体 / 图像处理 场景下的 go 开源库，模块路径为 github.com/wkoszek/imgstat。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">wkoszek/imgstat</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">wkoszek/imgstat 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/wkoszek/imgstat。</p>
+  <p class="oss-lib-module"><code>github.com/wkoszek/imgstat</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/wkoszek/imgstat" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section><section class="oss-section oss-scenario-group" id="oss-scenario-graphics" aria-labelledby="oss-title-graphics">
+  <div class="oss-section-head"><div><p class="oss-kicker">41 个库</p><h2 id="oss-title-graphics">图形与 3D</h2></div><a class="oss-text-link" href="graphics/index.html">打开独立场景页</a></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="ahadiihsan/price-cutter github.com/ahadiihsan/price-cutter ahadiihsan/price-cutter 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/ahadiihsan/price-cutter。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ahadiihsan/price-cutter</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">ahadiihsan/price-cutter 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/ahadiihsan/price-cutter。</p>
+  <p class="oss-lib-module"><code>github.com/ahadiihsan/price-cutter</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ahadiihsan/price-cutter" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="ajstarks/svgo github.com/ajstarks/svgo ajstarks/svgo 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/ajstarks/svgo。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ajstarks/svgo</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">ajstarks/svgo 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/ajstarks/svgo。</p>
+  <p class="oss-lib-module"><code>github.com/ajstarks/svgo</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ajstarks/svgo" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="bernardoforcillo/featurelayer github.com/bernardoforcillo/featurelayer bernardoforcillo/featurelayer 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/bernardoforcillo/featurelayer。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">bernardoforcillo/featurelayer</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">bernardoforcillo/featurelayer 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/bernardoforcillo/featurelayer。</p>
+  <p class="oss-lib-module"><code>github.com/bernardoforcillo/featurelayer</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bernardoforcillo/featurelayer" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="boxesandglue/boxesandglue github.com/boxesandglue/boxesandglue boxesandglue/boxesandglue 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/boxesandglue/boxesandglue。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">boxesandglue/boxesandglue</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">boxesandglue/boxesandglue 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/boxesandglue/boxesandglue。</p>
+  <p class="oss-lib-module"><code>github.com/boxesandglue/boxesandglue</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/boxesandglue/boxesandglue" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="complytime-labs/crosscodex github.com/complytime-labs/crosscodex 企业数据生命周期/留存引擎（策略解析、收录收集、到期…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">complytime-labs/crosscodex</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">企业数据生命周期/留存引擎（策略解析、收录收集、到期…</p>
+  <p class="oss-lib-module"><code>github.com/complytime-labs/crosscodex</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/complytime-labs/crosscodex" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="daveshanley/vacuum github.com/daveshanley/vacuum openapi/asyncapi/arazzo 规则集与 lint 引擎（rulesets/model/pa…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">daveshanley/vacuum</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">OpenAPI/AsyncAPI/Arazzo 规则集与 lint 引擎（rulesets/model/pa…</p>
+  <p class="oss-lib-module"><code>github.com/daveshanley/vacuum</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/daveshanley/vacuum" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dnoe/xerlint github.com/dnoe/xerlint dnoe/xerlint 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/dnoe/xerlint。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dnoe/xerlint</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">dnoe/xerlint 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/dnoe/xerlint。</p>
+  <p class="oss-lib-module"><code>github.com/dnoe/xerlint</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dnoe/xerlint" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="doxuta/hwprec github.com/doxuta/hwprec 韩文 hwp 预览/渲染">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">doxuta/hwprec</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">韩文 HWP 预览/渲染</p>
+  <p class="oss-lib-module"><code>github.com/doxuta/hwprec</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/doxuta/hwprec" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dtrader-store/formula-go github.com/dtrader-store/formula-go dtrader-store/formula-go 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/dtrader-store/formula-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">DTrader-store/formula-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">ISC</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">DTrader-store/formula-go 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/DTrader-store/formula-go。</p>
+  <p class="oss-lib-module"><code>github.com/DTrader-store/formula-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/DTrader-store/formula-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="engoengine/engo github.com/engoengine/engo engoengine/engo 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/engoengine/engo。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">EngoEngine/engo</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">EngoEngine/engo 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/EngoEngine/engo。</p>
+  <p class="oss-lib-module"><code>github.com/EngoEngine/engo</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/EngoEngine/engo" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gallowaysoftware/dxf github.com/gallowaysoftware/dxf gallowaysoftware/dxf 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/gallowaysoftware/dxf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gallowaysoftware/dxf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gallowaysoftware/dxf 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/gallowaysoftware/dxf。</p>
+  <p class="oss-lib-module"><code>github.com/gallowaysoftware/dxf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gallowaysoftware/dxf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/hschendel/stl github.com/hschendel/stl github.com/hschendel/stl 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/hschendel/stl。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/hschendel/stl</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/hschendel/stl 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/hschendel/stl。</p>
+  <p class="oss-lib-module"><code>github.com/hschendel/stl</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hschendel/stl" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/neilpa/go-stl neilpa.me/go-stl github.com/neilpa/go-stl 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 neilpa.me/go-stl。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/neilpa/go-stl</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/neilpa/go-stl 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 neilpa.me/go-stl。</p>
+  <p class="oss-lib-module"><code>neilpa.me/go-stl</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/neilpa/go-stl" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/o5h/stl github.com/o5h/stl github.com/o5h/stl 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/o5h/stl。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/o5h/stl</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/o5h/stl 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/o5h/stl。</p>
+  <p class="oss-lib-module"><code>github.com/o5h/stl</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/o5h/stl" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="glyph github.com/kungfusheep/glyph glyph 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/kungfusheep/glyph。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">glyph</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">glyph 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/kungfusheep/glyph。</p>
+  <p class="oss-lib-module"><code>github.com/kungfusheep/glyph</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/kungfusheep/glyph" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gogpu/gg github.com/gogpu/gg gogpu/gg 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/gogpu/gg。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gogpu/gg</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gogpu/gg 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/gogpu/gg。</p>
+  <p class="oss-lib-module"><code>github.com/gogpu/gg</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gogpu/gg" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hajimehoshi/ebiten github.com/hajimehoshi/ebiten hajimehoshi/ebiten 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/hajimehoshi/ebiten。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hajimehoshi/ebiten</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">hajimehoshi/ebiten 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/hajimehoshi/ebiten。</p>
+  <p class="oss-lib-module"><code>github.com/hajimehoshi/ebiten</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hajimehoshi/ebiten" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hennedo/gcode github.com/hennedo/gcode hennedo/gcode 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/hennedo/gcode。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hennedo/gcode</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">hennedo/gcode 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/hennedo/gcode。</p>
+  <p class="oss-lib-module"><code>github.com/hennedo/gcode</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hennedo/gcode" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hstern/go-token-exchange github.com/hstern/go-token-exchange hstern/go-token-exchange 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/hstern/go-token-exchange。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hstern/go-token-exchange</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">hstern/go-token-exchange 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/hstern/go-token-exchange。</p>
+  <p class="oss-lib-module"><code>github.com/hstern/go-token-exchange</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hstern/go-token-exchange" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jbeda/dxf-go github.com/jbeda/dxf-go jbeda/dxf-go 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/jbeda/dxf-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jbeda/dxf-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">jbeda/dxf-go 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/jbeda/dxf-go。</p>
+  <p class="oss-lib-module"><code>github.com/jbeda/dxf-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jbeda/dxf-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="lestrrat-3d/step github.com/lestrrat-3d/step step（iso 10303）解析">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">lestrrat-3d/step</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">STEP（ISO 10303）解析</p>
+  <p class="oss-lib-module"><code>github.com/lestrrat-3d/step</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/lestrrat-3d/step" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="lubasinkal/v-star github.com/lubasinkal/v-star lubasinkal/v-star 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/lubasinkal/v-star。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">lubasinkal/v-star</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">lubasinkal/v-star 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/lubasinkal/v-star。</p>
+  <p class="oss-lib-module"><code>github.com/lubasinkal/v-star</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/lubasinkal/v-star" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mgilbir/gowemf github.com/mgilbir/gowemf mgilbir/gowemf 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/mgilbir/gowemf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mgilbir/gowemf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">mgilbir/gowemf 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/mgilbir/gowemf。</p>
+  <p class="oss-lib-module"><code>github.com/mgilbir/gowemf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mgilbir/gowemf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mmp/earcut-go github.com/mmp/earcut mmp/earcut-go 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/mmp/earcut。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mmp/earcut-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">ISC</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">mmp/earcut-go 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/mmp/earcut。</p>
+  <p class="oss-lib-module"><code>github.com/mmp/earcut</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://pkg.go.dev/github.com/mmp/earcut" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="murphysean/xacml github.com/murphysean/xacml murphysean/xacml 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/murphysean/xacml。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">murphysean/xacml</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">murphysean/xacml 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/murphysean/xacml。</p>
+  <p class="oss-lib-module"><code>github.com/murphysean/xacml</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/murphysean/xacml" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="niklasfasching/go-org/org github.com/niklasfasching/go-org/org niklasfasching/go-org/org 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/niklasfasching/go-org/org。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">niklasfasching/go-org/org</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">niklasfasching/go-org/org 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/niklasfasching/go-org/org。</p>
+  <p class="oss-lib-module"><code>github.com/niklasfasching/go-org/org</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/niklasfasching/go-org/org" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="open2b/scriggo github.com/open2b/scriggo go 语言子集解释器/模板引擎（build(fs.fs) → program.run · 支持自定义 print 与 contex…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">open2b/scriggo</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">Go 语言子集解释器/模板引擎（Build(fs.FS) → Program.Run · 支持自定义 Print 与 contex…</p>
+  <p class="oss-lib-module"><code>github.com/open2b/scriggo</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/open2b/scriggo" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="pflow-xyz/go-pflow github.com/pflow-xyz/go-pflow pflow-xyz/go-pflow 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/pflow-xyz/go-pflow。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">pflow-xyz/go-pflow</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">pflow-xyz/go-pflow 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/pflow-xyz/go-pflow。</p>
+  <p class="oss-lib-module"><code>github.com/pflow-xyz/go-pflow</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/pflow-xyz/go-pflow" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="piglig/go-qr github.com/piglig/go-qr/v2 piglig/go-qr 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/piglig/go-qr/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">piglig/go-qr</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">piglig/go-qr 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/piglig/go-qr/v2。</p>
+  <p class="oss-lib-module"><code>github.com/piglig/go-qr/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/piglig/go-qr" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="rasterm github.com/kenshaw/rasterm rasterm 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/kenshaw/rasterm。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">rasterm</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">rasterm 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/kenshaw/rasterm。</p>
+  <p class="oss-lib-module"><code>github.com/kenshaw/rasterm</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/kenshaw/rasterm" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="rasterx github.com/srwiley/rasterx rasterx 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/srwiley/rasterx。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">rasterx</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">rasterx 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/srwiley/rasterx。</p>
+  <p class="oss-lib-module"><code>github.com/srwiley/rasterx</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/srwiley/rasterx" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="reearth/go3dtiles github.com/reearth/go3dtiles reearth/go3dtiles 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/reearth/go3dtiles。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">reearth/go3dtiles</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">reearth/go3dtiles 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/reearth/go3dtiles。</p>
+  <p class="oss-lib-module"><code>github.com/reearth/go3dtiles</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/reearth/go3dtiles" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="srwiley/oksvg github.com/srwiley/oksvg srwiley/oksvg 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/srwiley/oksvg。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">srwiley/oksvg</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">srwiley/oksvg 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/srwiley/oksvg。</p>
+  <p class="oss-lib-module"><code>github.com/srwiley/oksvg</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/srwiley/oksvg" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="suapapa/go_braille github.com/suapapa/go_braille 盲文编码/解码（含韩文/ svg">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">suapapa/go_braille</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">基础</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">盲文编码/解码（含韩文/ SVG</p>
+  <p class="oss-lib-module"><code>github.com/suapapa/go_braille</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/suapapa/go_braille" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="swordkee/fauxgl-gltf github.com/swordkee/fauxgl-gltf swordkee/fauxgl-gltf 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/swordkee/fauxgl-gltf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">swordkee/fauxgl-gltf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">swordkee/fauxgl-gltf 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/swordkee/fauxgl-gltf。</p>
+  <p class="oss-lib-module"><code>github.com/swordkee/fauxgl-gltf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/swordkee/fauxgl-gltf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="tdewolff/canvas github.com/tdewolff/canvas tdewolff/canvas 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/tdewolff/canvas。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">tdewolff/canvas</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">tdewolff/canvas 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/tdewolff/canvas。</p>
+  <p class="oss-lib-module"><code>github.com/tdewolff/canvas</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/tdewolff/canvas" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="timzifer/figure github.com/timzifer/figure timzifer/figure 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/timzifer/figure。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">timzifer/figure</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">timzifer/figure 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/timzifer/figure。</p>
+  <p class="oss-lib-module"><code>github.com/timzifer/figure</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/timzifer/figure" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="unitedrhino/go-cad github.com/unitedrhino/go-cad unitedrhino/go-cad 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/unitedrhino/go-cad。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">unitedrhino/go-cad</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">unitedrhino/go-cad 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/unitedrhino/go-cad。</p>
+  <p class="oss-lib-module"><code>github.com/unitedrhino/go-cad</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/unitedrhino/go-cad" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="unrolled/render github.com/unrolled/render unrolled/render 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/unrolled/render。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">unrolled/render</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">unrolled/render 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/unrolled/render。</p>
+  <p class="oss-lib-module"><code>github.com/unrolled/render</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/unrolled/render" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="vartemv/vrptw github.com/vartemv/vrptw vartemv/vrptw 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/vartemv/vrptw。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">vartemv/vrptw</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">vartemv/vrptw 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/vartemv/vrptw。</p>
+  <p class="oss-lib-module"><code>github.com/vartemv/vrptw</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/vartemv/vrptw" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="yofu/dxf github.com/yofu/dxf yofu/dxf 是 图像与媒体 / 图形与 3d 场景下的 go 开源库，模块路径为 github.com/yofu/dxf。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">yofu/dxf</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">yofu/dxf 是 图像与媒体 / 图形与 3D 场景下的 Go 开源库，模块路径为 github.com/yofu/dxf。</p>
+  <p class="oss-lib-module"><code>github.com/yofu/dxf</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/yofu/dxf" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section><section class="oss-section oss-scenario-group" id="oss-scenario-audio" aria-labelledby="oss-title-audio">
+  <div class="oss-section-head"><div><p class="oss-kicker">23 个库</p><h2 id="oss-title-audio">音频</h2></div><a class="oss-text-link" href="audio/index.html">打开独立场景页</a></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="airenas/tts-line github.com/airenas/tts-line airenas/tts-line 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 github.com/airenas/tts-line。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">airenas/tts-line</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">airenas/tts-line 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 github.com/airenas/tts-line。</p>
+  <p class="oss-lib-module"><code>github.com/airenas/tts-line</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/airenas/tts-line" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="almerlucke/exbana/v3/examples/melody/abc github.com/almerlucke/exbana/v3 almerlucke/exbana/v3/examples/melody/abc 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 github.com/almerlucke/exbana/v3。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">almerlucke/exbana/v3/examples/melody/abc</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">almerlucke/exbana/v3/examples/melody/abc 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 github.com/almerlucke/exbana/v3。</p>
+  <p class="oss-lib-module"><code>github.com/almerlucke/exbana/v3</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/almerlucke/exbana/tree/v3.0.0/examples/melody/abc" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="bogem/id3v2 github.com/bogem/id3v2 bogem/id3v2 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 github.com/bogem/id3v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">bogem/id3v2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">基础</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">bogem/id3v2 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 github.com/bogem/id3v2。</p>
+  <p class="oss-lib-module"><code>github.com/bogem/id3v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bogem/id3v2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="cwbudde/go-pocket-tts github.com/cwbudde/go-pocket-tts cwbudde/go-pocket-tts 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 github.com/cwbudde/go-pocket-tts。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">CWBudde/go-pocket-tts</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">CWBudde/go-pocket-tts 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 github.com/CWBudde/go-pocket-tts。</p>
+  <p class="oss-lib-module"><code>github.com/CWBudde/go-pocket-tts</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/cwbudde/go-pocket-tts" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dasa.cc/snd dasa.cc/snd dasa.cc/snd 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 dasa.cc/snd。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dasa.cc/snd</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">dasa.cc/snd 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 dasa.cc/snd。</p>
+  <p class="oss-lib-module"><code>dasa.cc/snd</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://pkg.go.dev/dasa.cc/snd" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dhowden/tag github.com/dhowden/tag dhowden/tag 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 github.com/dhowden/tag。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dhowden/tag</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">dhowden/tag 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 github.com/dhowden/tag。</p>
+  <p class="oss-lib-module"><code>github.com/dhowden/tag</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dhowden/tag" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="drgolem/musiclab github.com/drgolem/musiclab drgolem/musiclab 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 github.com/drgolem/musiclab。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">drgolem/musiclab</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">drgolem/musiclab 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 github.com/drgolem/musiclab。</p>
+  <p class="oss-lib-module"><code>github.com/drgolem/musiclab</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/drgolem/musiclab" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="ebitengine/oto github.com/ebitengine/oto ebitengine/oto 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 github.com/ebitengine/oto。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ebitengine/oto</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">ebitengine/oto 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 github.com/ebitengine/oto。</p>
+  <p class="oss-lib-module"><code>github.com/ebitengine/oto</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ebitengine/oto" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="exaring/ebur128 github.com/exaring/ebur128 exaring/ebur128 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 github.com/exaring/ebur128。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">exaring/ebur128</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">基础</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">exaring/ebur128 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 github.com/exaring/ebur128。</p>
+  <p class="oss-lib-module"><code>github.com/exaring/ebur128</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/exaring/ebur128" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="faiface/beep github.com/faiface/beep faiface/beep 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 github.com/faiface/beep。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">faiface/beep</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">faiface/beep 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 github.com/faiface/beep。</p>
+  <p class="oss-lib-module"><code>github.com/faiface/beep</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/faiface/beep" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/iljarotar/synth github.com/iljarotar/synth github.com/iljarotar/synth 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 github.com/iljarotar/synth。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/iljarotar/synth</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Unlicense</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/iljarotar/synth 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 github.com/iljarotar/synth。</p>
+  <p class="oss-lib-module"><code>github.com/iljarotar/synth</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/iljarotar/synth" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/moutend/go-equalizer github.com/moutend/go-equalizer github.com/moutend/go-equalizer 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 github.com/moutend/go-equalizer。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/moutend/go-equalizer</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/moutend/go-equalizer 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 github.com/moutend/go-equalizer。</p>
+  <p class="oss-lib-module"><code>github.com/moutend/go-equalizer</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/moutend/go-equalizer" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-aresample github.com/winlinvip/go-aresample go-aresample 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 github.com/winlinvip/go-aresample。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-aresample</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">基础</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go-aresample 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 github.com/winlinvip/go-aresample。</p>
+  <p class="oss-lib-module"><code>github.com/winlinvip/go-aresample</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/winlinvip/go-aresample" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-audio/aiff github.com/go-audio/aiff go-audio/aiff 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 github.com/go-audio/aiff。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-audio/aiff</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go-audio/aiff 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 github.com/go-audio/aiff。</p>
+  <p class="oss-lib-module"><code>github.com/go-audio/aiff</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-audio/aiff" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go.mukunda.com/modlib go.mukunda.com/modlib go.mukunda.com/modlib 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 go.mukunda.com/modlib。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go.mukunda.com/modlib</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">go.mukunda.com/modlib 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 go.mukunda.com/modlib。</p>
+  <p class="oss-lib-module"><code>go.mukunda.com/modlib</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://pkg.go.dev/go.mukunda.com/modlib" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="gojargo/go-resample github.com/gojargo/go-resample gojargo/go-resample 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 github.com/gojargo/go-resample。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">gojargo/go-resample</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">gojargo/go-resample 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 github.com/gojargo/go-resample。</p>
+  <p class="oss-lib-module"><code>github.com/gojargo/go-resample</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/gojargo/go-resample" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hajimehoshi/go-mp3 github.com/hajimehoshi/go-mp3 hajimehoshi/go-mp3 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 github.com/hajimehoshi/go-mp3。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hajimehoshi/go-mp3</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">hajimehoshi/go-mp3 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 github.com/hajimehoshi/go-mp3。</p>
+  <p class="oss-lib-module"><code>github.com/hajimehoshi/go-mp3</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hajimehoshi/go-mp3" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="mewkiz/flac github.com/mewkiz/flac flac 音频编解码">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">mewkiz/flac</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Unlicense</span><span class="oss-badge oss-badge-quality">基础</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">FLAC 音频编解码</p>
+  <p class="oss-lib-module"><code>github.com/mewkiz/flac</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mewkiz/flac" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="musictags github.com/drgolem/musictags musictags 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 github.com/drgolem/musictags。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">musictags</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">musictags 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 github.com/drgolem/musictags。</p>
+  <p class="oss-lib-module"><code>github.com/drgolem/musictags</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/drgolem/musictags" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="pion/opus github.com/pion/opus pion/opus 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 github.com/pion/opus。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">pion/opus</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">pion/opus 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 github.com/pion/opus。</p>
+  <p class="oss-lib-module"><code>github.com/pion/opus</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/pion/opus" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="soypat/biquad github.com/soypat/biquad soypat/biquad 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 github.com/soypat/biquad。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">soypat/biquad</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">soypat/biquad 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 github.com/soypat/biquad。</p>
+  <p class="oss-lib-module"><code>github.com/soypat/biquad</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/soypat/biquad" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="waveform github.com/mdlayher/waveform waveform 是 图像与媒体 / 音频 场景下的 go 开源库，模块路径为 github.com/mdlayher/waveform。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">waveform</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">waveform 是 图像与媒体 / 音频 场景下的 Go 开源库，模块路径为 github.com/mdlayher/waveform。</p>
+  <p class="oss-lib-module"><code>github.com/mdlayher/waveform</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/mdlayher/waveform" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="youpy/go-wav github.com/youpy/go-wav wav 读写（pcm/ieee float/a-law/μ-law、多通道、格式解析">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">youpy/go-wav</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">ISC</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">WAV 读写（PCM/IEEE float/A-law/μ-law、多通道、格式解析</p>
+  <p class="oss-lib-module"><code>github.com/youpy/go-wav</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/youpy/go-wav" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section><section class="oss-section oss-scenario-group" id="oss-scenario-video" aria-labelledby="oss-title-video">
+  <div class="oss-section-head"><div><p class="oss-kicker">18 个库</p><h2 id="oss-title-video">视频与流媒体</h2></div><a class="oss-text-link" href="video/index.html">打开独立场景页</a></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="alfg/mp4 github.com/alfg/mp4 alfg/mp4 是 图像与媒体 / 视频与流媒体 场景下的 go 开源库，模块路径为 github.com/alfg/mp4。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">alfg/mp4</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">alfg/mp4 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/alfg/mp4。</p>
+  <p class="oss-lib-module"><code>github.com/alfg/mp4</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/alfg/mp4" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="bluenviron/gortsplib/v5 github.com/bluenviron/gortsplib/v5 bluenviron/gortsplib/v5 是 图像与媒体 / 视频与流媒体 场景下的 go 开源库，模块路径为 github.com/bluenviron/gortsplib/v5。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">bluenviron/gortsplib/v5</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">bluenviron/gortsplib/v5 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/bluenviron/gortsplib/v5。</p>
+  <p class="oss-lib-module"><code>github.com/bluenviron/gortsplib/v5</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bluenviron/gortsplib/v5" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="coding-socks/matroska github.com/coding-socks/matroska matroska/webm 容器解析（ebml 元素、frames 拆帧、readblock/readsimpleb…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">coding-socks/matroska</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">Matroska/WebM 容器解析（EBML 元素、Frames 拆帧、ReadBlock/ReadSimpleB…</p>
+  <p class="oss-lib-module"><code>github.com/coding-socks/matroska</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/coding-socks/matroska" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="colespringer/waxflow/codec/ape github.com/colespringer/waxflow/codec/ape colespringer/waxflow/codec/ape 是 图像与媒体 / 视频与流媒体 场景下的 go 开源库，模块路径为 github.com/colespringer/waxflow/codec/ape。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">colespringer/waxflow/codec/ape</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">colespringer/waxflow/codec/ape 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/colespringer/waxflow/codec/ape。</p>
+  <p class="oss-lib-module"><code>github.com/colespringer/waxflow/codec/ape</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/colespringer/waxflow/codec/ape" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="colespringer/waxflow/codec/musepack github.com/colespringer/waxflow/codec/musepack colespringer/waxflow/codec/musepack 是 图像与媒体 / 视频与流媒体 场景下的 go 开源库，模块路径为 github.com/colespringer/waxflow/codec/musepack。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">colespringer/waxflow/codec/musepack</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">colespringer/waxflow/codec/musepack 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/colespringer/waxflow/codec/musepack。</p>
+  <p class="oss-lib-module"><code>github.com/colespringer/waxflow/codec/musepack</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/colespringer/waxflow/codec/musepack" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="colespringer/waxflow/codec/wavpack github.com/colespringer/waxflow/codec/wavpack colespringer/waxflow/codec/wavpack 是 图像与媒体 / 视频与流媒体 场景下的 go 开源库，模块路径为 github.com/colespringer/waxflow/codec/wavpack。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">colespringer/waxflow/codec/wavpack</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">colespringer/waxflow/codec/wavpack 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/colespringer/waxflow/codec/wavpack。</p>
+  <p class="oss-lib-module"><code>github.com/colespringer/waxflow/codec/wavpack</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/colespringer/waxflow/codec/wavpack" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="datarhei/gosrt github.com/datarhei/gosrt datarhei/gosrt 是 图像与媒体 / 视频与流媒体 场景下的 go 开源库，模块路径为 github.com/datarhei/gosrt。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">datarhei/gosrt</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">datarhei/gosrt 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/datarhei/gosrt。</p>
+  <p class="oss-lib-module"><code>github.com/datarhei/gosrt</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/datarhei/gosrt" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="datarhei/joy4 github.com/datarhei/joy4 datarhei/joy4 是 图像与媒体 / 视频与流媒体 场景下的 go 开源库，模块路径为 github.com/datarhei/joy4。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">datarhei/joy4</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">datarhei/joy4 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/datarhei/joy4。</p>
+  <p class="oss-lib-module"><code>github.com/datarhei/joy4</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/datarhei/joy4" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="foundatn-io/go-pic github.com/foundatn-io/go-pic foundatn-io/go-pic 是 图像与媒体 / 视频与流媒体 场景下的 go 开源库，模块路径为 github.com/foundatn-io/go-pic。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">foundatn-io/go-pic</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">foundatn-io/go-pic 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/foundatn-io/go-pic。</p>
+  <p class="oss-lib-module"><code>github.com/foundatn-io/go-pic</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/foundatn-io/go-pic" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/fallais/webrtc-apm github.com/fallais/webrtc-apm github.com/fallais/webrtc-apm 是 图像与媒体 / 视频与流媒体 场景下的 go 开源库，模块路径为 github.com/fallais/webrtc-apm。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/fallais/webrtc-apm</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/fallais/webrtc-apm 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/fallais/webrtc-apm。</p>
+  <p class="oss-lib-module"><code>github.com/fallais/webrtc-apm</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/fallais/webrtc-apm" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="globocom/go-m3u8 github.com/globocom/go-m3u8 hls m3u8 播放列表解码/编码/校验（parseplaylist/encodeplaylist、ad brea…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">globocom/go-m3u8</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">HLS m3u8 播放列表解码/编码/校验（ParsePlaylist/EncodePlaylist、ad brea…</p>
+  <p class="oss-lib-module"><code>github.com/globocom/go-m3u8</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/globocom/go-m3u8" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-mp4 github.com/abema/go-mp4 go-mp4 是 图像与媒体 / 视频与流媒体 场景下的 go 开源库，模块路径为 github.com/abema/go-mp4。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-mp4</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">go-mp4 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/abema/go-mp4。</p>
+  <p class="oss-lib-module"><code>github.com/abema/go-mp4</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/abema/go-mp4" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="martinlindhe/subtitles github.com/martinlindhe/subtitles martinlindhe/subtitles 是 图像与媒体 / 视频与流媒体 场景下的 go 开源库，模块路径为 github.com/martinlindhe/subtitles。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">martinlindhe/subtitles</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">martinlindhe/subtitles 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/martinlindhe/subtitles。</p>
+  <p class="oss-lib-module"><code>github.com/martinlindhe/subtitles</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/martinlindhe/subtitles" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="meteorsliu/gosrt github.com/meteorsliu/gosrt meteorsliu/gosrt 是 图像与媒体 / 视频与流媒体 场景下的 go 开源库，模块路径为 github.com/meteorsliu/gosrt。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">MeteorsLiu/goSRT</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">MeteorsLiu/goSRT 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/MeteorsLiu/goSRT。</p>
+  <p class="oss-lib-module"><code>github.com/MeteorsLiu/goSRT</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/MeteorsLiu/goSRT" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="pion/stun github.com/pion/stun pion/stun 是 图像与媒体 / 视频与流媒体 场景下的 go 开源库，模块路径为 github.com/pion/stun。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">pion/stun</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">pion/stun 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/pion/stun。</p>
+  <p class="oss-lib-module"><code>github.com/pion/stun</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/pion/stun" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="pion/turn github.com/pion/turn pion/turn 是 图像与媒体 / 视频与流媒体 场景下的 go 开源库，模块路径为 github.com/pion/turn。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">pion/turn</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">pion/turn 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/pion/turn。</p>
+  <p class="oss-lib-module"><code>github.com/pion/turn</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/pion/turn" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="pion/webrtc/v4 github.com/pion/webrtc/v4 webrtc 纯 go 实现（p…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">pion/webrtc/v4</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">WebRTC 纯 Go 实现（P…</p>
+  <p class="oss-lib-module"><code>github.com/pion/webrtc/v4</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/pion/webrtc/v4" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="ugorji/go/codec github.com/ugorji/go/codec ugorji/go/codec 是 图像与媒体 / 视频与流媒体 场景下的 go 开源库，模块路径为 github.com/ugorji/go/codec。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ugorji/go/codec</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">ugorji/go/codec 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/ugorji/go/codec。</p>
+  <p class="oss-lib-module"><code>github.com/ugorji/go/codec</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ugorji/go/codec" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section><section class="oss-section oss-scenario-group" id="oss-scenario-barcode" aria-labelledby="oss-title-barcode">
+  <div class="oss-section-head"><div><p class="oss-kicker">9 个库</p><h2 id="oss-title-barcode">条码二维码与颜色</h2></div><a class="oss-text-link" href="barcode/index.html">打开独立场景页</a></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="bennof/ean13 github.com/bennof/ean13 bennof/ean13 是 图像与媒体 / 条码二维码与颜色 场景下的 go 开源库，模块路径为 github.com/bennof/ean13。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">bennof/ean13</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">bennof/ean13 是 图像与媒体 / 条码二维码与颜色 场景下的 Go 开源库，模块路径为 github.com/bennof/ean13。</p>
+  <p class="oss-lib-module"><code>github.com/bennof/ean13</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bennof/ean13" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="boombuler/barcode github.com/boombuler/barcode boombuler/barcode 是 图像与媒体 / 条码二维码与颜色 场景下的 go 开源库，模块路径为 github.com/boombuler/barcode。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">boombuler/barcode</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">boombuler/barcode 是 图像与媒体 / 条码二维码与颜色 场景下的 Go 开源库，模块路径为 github.com/boombuler/barcode。</p>
+  <p class="oss-lib-module"><code>github.com/boombuler/barcode</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/boombuler/barcode" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="enot-style/go-colorsim github.com/enot-style/go-colorsim enot-style/go-colorsim 是 图像与媒体 / 条码二维码与颜色 场景下的 go 开源库，模块路径为 github.com/enot-style/go-colorsim。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">enot-style/go-colorsim</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">enot-style/go-colorsim 是 图像与媒体 / 条码二维码与颜色 场景下的 Go 开源库，模块路径为 github.com/enot-style/go-colorsim。</p>
+  <p class="oss-lib-module"><code>github.com/enot-style/go-colorsim</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/enot-style/go-colorsim" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="honnef.co/go/color honnef.co/go/color honnef.co/go/color 是 图像与媒体 / 条码二维码与颜色 场景下的 go 开源库，模块路径为 honnef.co/go/color。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">honnef.co/go/color</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">honnef.co/go/color 是 图像与媒体 / 条码二维码与颜色 场景下的 Go 开源库，模块路径为 honnef.co/go/color。</p>
+  <p class="oss-lib-module"><code>honnef.co/go/color</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://honnef.co/go/color" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="lucasb-eyer/go-colorful github.com/lucasb-eyer/go-colorful lucasb-eyer/go-colorful 是 图像与媒体 / 条码二维码与颜色 场景下的 go 开源库，模块路径为 github.com/lucasb-eyer/go-colorful。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">lucasb-eyer/go-colorful</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">lucasb-eyer/go-colorful 是 图像与媒体 / 条码二维码与颜色 场景下的 Go 开源库，模块路径为 github.com/lucasb-eyer/go-colorful。</p>
+  <p class="oss-lib-module"><code>github.com/lucasb-eyer/go-colorful</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/lucasb-eyer/go-colorful" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="pborman/colors github.com/pborman/colors pborman/colors 是 图像与媒体 / 条码二维码与颜色 场景下的 go 开源库，模块路径为 github.com/pborman/colors。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">pborman/colors</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">pborman/colors 是 图像与媒体 / 条码二维码与颜色 场景下的 Go 开源库，模块路径为 github.com/pborman/colors。</p>
+  <p class="oss-lib-module"><code>github.com/pborman/colors</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/pborman/colors" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="polestorm/gobarcodego github.com/polestorm/gobarcodego 纯 go 条码生成（qr/datamatrix/pdf417/code128/gs1-128/ean/upc/it…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">polestorm/gobarcodego</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">纯 Go 条码生成（QR/DataMatrix/PDF417/Code128/GS1-128/EAN/UPC/IT…</p>
+  <p class="oss-lib-module"><code>github.com/polestorm/gobarcodego</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/polestorm/gobarcodego" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="ruudk/golang-pdf417 github.com/ruudk/golang-pdf417 ruudk/golang-pdf417 是 图像与媒体 / 条码二维码与颜色 场景下的 go 开源库，模块路径为 github.com/ruudk/golang-pdf417。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ruudk/golang-pdf417</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">ruudk/golang-pdf417 是 图像与媒体 / 条码二维码与颜色 场景下的 Go 开源库，模块路径为 github.com/ruudk/golang-pdf417。</p>
+  <p class="oss-lib-module"><code>github.com/ruudk/golang-pdf417</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ruudk/golang-pdf417" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="skip2/go-qrcode github.com/skip2/go-qrcode skip2/go-qrcode 是 图像与媒体 / 条码二维码与颜色 场景下的 go 开源库，模块路径为 github.com/skip2/go-qrcode。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">skip2/go-qrcode</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">skip2/go-qrcode 是 图像与媒体 / 条码二维码与颜色 场景下的 Go 开源库，模块路径为 github.com/skip2/go-qrcode。</p>
+  <p class="oss-lib-module"><code>github.com/skip2/go-qrcode</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/skip2/go-qrcode" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section></div>
+<div class="oss-empty-state" id="oss-filter-empty" hidden><h2>没有匹配的库</h2><p>试试更短的仓库名或模块关键词，也可以清除筛选后浏览全部场景。</p><button type="button" data-oss-filter-reset>清除筛选</button><a href="../../index.html#oss-categories">返回全部分类</a></div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/oss-search.js" defer></script>
+</body>
+</html>

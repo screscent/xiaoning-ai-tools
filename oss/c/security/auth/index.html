@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>认证与授权 · 30 个库 | 安全与隐私 | 开源库说明书</title>
+<meta name="description" content="浏览安全与隐私中的认证与授权场景，共 30 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/c/security/auth/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="认证与授权 · 30 个库 | 安全与隐私 | 开源库说明书">
+<meta property="og:description" content="浏览安全与隐私中的认证与授权场景，共 30 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/c/security/auth/">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="认证与授权 · 30 个库 | 安全与隐私 | 开源库说明书">
+<meta name="twitter:description" content="浏览安全与隐私中的认证与授权场景，共 30 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<link rel="stylesheet" href="../../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"认证与授权","description":"安全与隐私 / 认证与授权 开源库列表","url":"https://screscent.github.io/xiaoning-ai-tools/oss/c/security/auth/","numberOfItems":30,"itemListElement":[{"@type":"ListItem","position":1,"name":"alexedwards/scs/v2","url":"https://github.com/alexedwards/scs/v2"},{"@type":"ListItem","position":2,"name":"benbenbenbenbenben/goentitlement","url":"https://github.com/benbenbenbenbenben/goentitlement"},{"@type":"ListItem","position":3,"name":"casbin/casbin","url":"https://github.com/casbin/casbin"},{"@type":"ListItem","position":4,"name":"ccojocar/zxcvbn-go","url":"https://github.com/ccojocar/zxcvbn-go"},{"@type":"ListItem","position":5,"name":"coreos/go-oidc","url":"https://github.com/coreos/go-oidc"},{"@type":"ListItem","position":6,"name":"dgrijalva/jwt-go","url":"https://github.com/dgrijalva/jwt-go"},{"@type":"ListItem","position":7,"name":"el-mike/restrict","url":"https://github.com/el-mike/restrict"},{"@type":"ListItem","position":8,"name":"envoyproxy/go-control-plane","url":"https://github.com/envoyproxy/go-control-plane"},{"@type":"ListItem","position":9,"name":"github.com/crewjam/saml","url":"https://github.com/crewjam/saml"},{"@type":"ListItem","position":10,"name":"github.com/luikyv/go-oidc","url":"https://github.com/luikyv/go-oidc"},{"@type":"ListItem","position":11,"name":"github.com/russellhaering/gosaml2","url":"https://github.com/russellhaering/gosaml2"},{"@type":"ListItem","position":12,"name":"go-fde/fde","url":"https://pkg.go.dev/github.com/go-fde/fde"},{"@type":"ListItem","position":13,"name":"go-fde/luks","url":"https://github.com/go-fde/luks"},{"@type":"ListItem","position":14,"name":"go-password-encoder","url":"https://github.com/anaskhan96/go-password-encoder"},{"@type":"ListItem","position":15,"name":"go-webauthn/webauthn","url":"https://github.com/go-webauthn/webauthn"},{"@type":"ListItem","position":16,"name":"golang-jwt/jwt","url":"https://github.com/golang-jwt/jwt"},{"@type":"ListItem","position":17,"name":"golang.org/x/oauth2","url":"https://golang.org/x/oauth2"},{"@type":"ListItem","position":18,"name":"hyperscale-stack/security","url":"https://github.com/hyperscale-stack/security"},{"@type":"ListItem","position":19,"name":"ipfs/go-cid","url":"https://github.com/ipfs/go-cid"},{"@type":"ListItem","position":20,"name":"lestrrat-go/jwx/v2","url":"https://github.com/lestrrat-go/jwx/v2"},{"@type":"ListItem","position":21,"name":"Nerzal/gocloak/v15","url":"https://github.com/Nerzal/gocloak/v15"},{"@type":"ListItem","position":22,"name":"pquerna/otp","url":"https://github.com/pquerna/otp"},{"@type":"ListItem","position":23,"name":"racingmars/go3270","url":"https://github.com/racingmars/go3270"},{"@type":"ListItem","position":24,"name":"reiver/go-webfinger","url":"https://github.com/reiver/go-webfinger"},{"@type":"ListItem","position":25,"name":"SSLMate/go-pkcs12","url":"https://github.com/SSLMate/go-pkcs12"},{"@type":"ListItem","position":26,"name":"tg123/go-htpasswd","url":"https://github.com/tg123/go-htpasswd"},{"@type":"ListItem","position":27,"name":"transparency-dev/tessera","url":"https://github.com/transparency-dev/tessera"},{"@type":"ListItem","position":28,"name":"tyler-smith/go-bip39","url":"https://github.com/tyler-smith/go-bip39"},{"@type":"ListItem","position":29,"name":"yvasiyarov/php_session_decoder","url":"https://github.com/yvasiyarov/php_session_decoder"},{"@type":"ListItem","position":30,"name":"zitadel/oidc","url":"https://github.com/zitadel/oidc"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":2,"name":"安全与隐私","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/security/"},{"@type":"ListItem","position":3,"name":"认证与授权","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/security/auth/"}]}</script>
+</head>
+<body class="oss-page oss-l2" >
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../../index.html">主站</a>
+      <a href="../../../../index.html">工具</a>
+      <a href="../../../index.html" aria-current="page">开源库</a>
+      <a href="../../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../../index.html">首页</a></li><li><a href="../../../index.html">开源库</a></li><li><a href="../index.html">安全与隐私</a></li><li aria-current="page">认证与授权</li></ol></nav>
+  
+<header class="oss-hero oss-hero-compact">
+  <p class="oss-kicker"><a href="../index.html">安全与隐私</a> / 场景页</p>
+  <h1>认证与授权</h1>
+  <p class="oss-lead">本场景收录 30 个库。每个条目展示源清单简介、许可证与质量标签；标为“建设中”的库暂未生成独立说明书。</p>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="../index.html#oss-scenario-auth">在大类中查看分组</a><a class="oss-button" href="../../../index.html">全部分类</a></div>
+</header>
+<nav class="oss-chip-list" aria-label="相邻场景"><a class="oss-chip" href="../vuln/index.html">漏洞与供应链</a><a class="oss-chip" href="../pki/index.html">签名与证书</a><a class="oss-chip" href="../crypto/index.html">密码学与哈希</a><a class="oss-chip" href="../privacy/index.html">隐私脱敏与密钥</a></nav>
+<section class="oss-section" aria-labelledby="oss-libs-title">
+  <div class="oss-section-head"><h2 id="oss-libs-title">全部 30 个库</h2><span class="oss-muted">0 个已有详情</span></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="alexedwards/scs/v2 github.com/alexedwards/scs/v2 alexedwards/scs/v2 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/alexedwards/scs/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">alexedwards/scs/v2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">alexedwards/scs/v2 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/alexedwards/scs/v2。</p>
+  <p class="oss-lib-module"><code>github.com/alexedwards/scs/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/alexedwards/scs/v2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="benbenbenbenbenben/goentitlement github.com/benbenbenbenbenben/goentitlement 综合权益/授权库（principal/resource/entit…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">benbenbenbenbenben/goentitlement</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">综合权益/授权库（Principal/Resource/Entit…</p>
+  <p class="oss-lib-module"><code>github.com/benbenbenbenbenben/goentitlement</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/benbenbenbenbenben/goentitlement" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="casbin/casbin github.com/casbin/casbin/v2 casbin/casbin 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/casbin/casbin/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">casbin/casbin</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">casbin/casbin 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/casbin/casbin/v2。</p>
+  <p class="oss-lib-module"><code>github.com/casbin/casbin/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/casbin/casbin" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="ccojocar/zxcvbn-go github.com/ccojocar/zxcvbn-go ccojocar/zxcvbn-go 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/ccojocar/zxcvbn-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ccojocar/zxcvbn-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">ccojocar/zxcvbn-go 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/ccojocar/zxcvbn-go。</p>
+  <p class="oss-lib-module"><code>github.com/ccojocar/zxcvbn-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ccojocar/zxcvbn-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="coreos/go-oidc github.com/coreos/go-oidc coreos/go-oidc 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/coreos/go-oidc。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">coreos/go-oidc</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">coreos/go-oidc 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/coreos/go-oidc。</p>
+  <p class="oss-lib-module"><code>github.com/coreos/go-oidc</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/coreos/go-oidc" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dgrijalva/jwt-go github.com/dgrijalva/jwt-go dgrijalva/jwt-go 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/dgrijalva/jwt-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dgrijalva/jwt-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">dgrijalva/jwt-go 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/dgrijalva/jwt-go。</p>
+  <p class="oss-lib-module"><code>github.com/dgrijalva/jwt-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dgrijalva/jwt-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="el-mike/restrict github.com/el-mike/restrict rbac/abac 混合授权引擎（accessmanager.authorize、policydefin…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">el-mike/restrict</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">RBAC/ABAC 混合授权引擎（AccessManager.Authorize、PolicyDefin…</p>
+  <p class="oss-lib-module"><code>github.com/el-mike/restrict</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/el-mike/restrict" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="envoyproxy/go-control-plane github.com/envoyproxy/go-control-plane envoyproxy/go-control-plane 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/envoyproxy/go-control-plane。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">envoyproxy/go-control-plane</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">envoyproxy/go-control-plane 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/envoyproxy/go-control-plane。</p>
+  <p class="oss-lib-module"><code>github.com/envoyproxy/go-control-plane</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/envoyproxy/go-control-plane" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/crewjam/saml github.com/crewjam/saml github.com/crewjam/saml 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/crewjam/saml。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/crewjam/saml</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/crewjam/saml 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/crewjam/saml。</p>
+  <p class="oss-lib-module"><code>github.com/crewjam/saml</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/crewjam/saml" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/luikyv/go-oidc github.com/luikyv/go-oidc github.com/luikyv/go-oidc 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/luikyv/go-oidc。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/luikyv/go-oidc</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/luikyv/go-oidc 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/luikyv/go-oidc。</p>
+  <p class="oss-lib-module"><code>github.com/luikyv/go-oidc</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/luikyv/go-oidc" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/russellhaering/gosaml2 github.com/russellhaering/gosaml2 github.com/russellhaering/gosaml2 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/russellhaering/gosaml2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/russellhaering/gosaml2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">github.com/russellhaering/gosaml2 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/russellhaering/gosaml2。</p>
+  <p class="oss-lib-module"><code>github.com/russellhaering/gosaml2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/russellhaering/gosaml2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-fde/fde github.com/go-fde/fde go-fde/fde 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/go-fde/fde。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-fde/fde</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">go-fde/fde 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/go-fde/fde。</p>
+  <p class="oss-lib-module"><code>github.com/go-fde/fde</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://pkg.go.dev/github.com/go-fde/fde" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-fde/luks github.com/go-fde/luks go-fde/luks 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/go-fde/luks。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-fde/luks</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">go-fde/luks 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/go-fde/luks。</p>
+  <p class="oss-lib-module"><code>github.com/go-fde/luks</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-fde/luks" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-password-encoder github.com/anaskhan96/go-password-encoder go-password-encoder 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/anaskhan96/go-password-encoder。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-password-encoder</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">go-password-encoder 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/anaskhan96/go-password-encoder。</p>
+  <p class="oss-lib-module"><code>github.com/anaskhan96/go-password-encoder</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/anaskhan96/go-password-encoder" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="go-webauthn/webauthn github.com/go-webauthn/webauthn webauthn/fido2 服务端（new/config…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">go-webauthn/webauthn</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">WebAuthn/FIDO2 服务端（New/Config…</p>
+  <p class="oss-lib-module"><code>github.com/go-webauthn/webauthn</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/go-webauthn/webauthn" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="golang-jwt/jwt github.com/golang-jwt/jwt golang-jwt/jwt 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/golang-jwt/jwt。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">golang-jwt/jwt</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">golang-jwt/jwt 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/golang-jwt/jwt。</p>
+  <p class="oss-lib-module"><code>github.com/golang-jwt/jwt</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/golang-jwt/jwt" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="golang.org/x/oauth2 golang.org/x/oauth2 oauth2 客户端（…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">golang.org/x/oauth2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">OAuth2 客户端（…</p>
+  <p class="oss-lib-module"><code>golang.org/x/oauth2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://golang.org/x/oauth2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hyperscale-stack/security github.com/hyperscale-stack/security 企业访问控制/授权（accessdecisionmanager 肯…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hyperscale-stack/security</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">企业访问控制/授权（AccessDecisionManager 肯…</p>
+  <p class="oss-lib-module"><code>github.com/hyperscale-stack/security</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hyperscale-stack/security" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="ipfs/go-cid github.com/ipfs/go-cid ipfs/go-cid 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/ipfs/go-cid。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ipfs/go-cid</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">ipfs/go-cid 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/ipfs/go-cid。</p>
+  <p class="oss-lib-module"><code>github.com/ipfs/go-cid</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ipfs/go-cid" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="lestrrat-go/jwx/v2 github.com/lestrrat-go/jwx/v2 lestrrat-go/jwx/v2 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/lestrrat-go/jwx/v2。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">lestrrat-go/jwx/v2</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">lestrrat-go/jwx/v2 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/lestrrat-go/jwx/v2。</p>
+  <p class="oss-lib-module"><code>github.com/lestrrat-go/jwx/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/lestrrat-go/jwx/v2" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="nerzal/gocloak/v15 github.com/nerzal/gocloak/v15 keycloak admin rest 客户端（login/loginclient/loginadmin · realm/clie…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">Nerzal/gocloak/v15</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">Keycloak Admin REST 客户端（Login/LoginClient/LoginAdmin · realm/clie…</p>
+  <p class="oss-lib-module"><code>github.com/Nerzal/gocloak/v15</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/Nerzal/gocloak/v15" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="pquerna/otp github.com/pquerna/otp pquerna/otp 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/pquerna/otp。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">pquerna/otp</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">pquerna/otp 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/pquerna/otp。</p>
+  <p class="oss-lib-module"><code>github.com/pquerna/otp</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/pquerna/otp" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="racingmars/go3270 github.com/racingmars/go3270 racingmars/go3270 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/racingmars/go3270。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">racingmars/go3270</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">racingmars/go3270 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/racingmars/go3270。</p>
+  <p class="oss-lib-module"><code>github.com/racingmars/go3270</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/racingmars/go3270" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="reiver/go-webfinger github.com/reiver/go-webfinger reiver/go-webfinger 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/reiver/go-webfinger。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">reiver/go-webfinger</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">reiver/go-webfinger 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/reiver/go-webfinger。</p>
+  <p class="oss-lib-module"><code>github.com/reiver/go-webfinger</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/reiver/go-webfinger" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="sslmate/go-pkcs12 software.sslmate.com/src/go-pkcs12 sslmate/go-pkcs12 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 software.sslmate.com/src/go-pkcs12。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">SSLMate/go-pkcs12</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">SSLMate/go-pkcs12 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 software.sslmate.com/src/go-pkcs12。</p>
+  <p class="oss-lib-module"><code>software.sslmate.com/src/go-pkcs12</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/SSLMate/go-pkcs12" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="tg123/go-htpasswd github.com/tg123/go-htpasswd tg123/go-htpasswd 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/tg123/go-htpasswd。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">tg123/go-htpasswd</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">tg123/go-htpasswd 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/tg123/go-htpasswd。</p>
+  <p class="oss-lib-module"><code>github.com/tg123/go-htpasswd</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/tg123/go-htpasswd" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="transparency-dev/tessera github.com/transparency-dev/tessera transparency-dev/tessera 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/transparency-dev/tessera。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">transparency-dev/tessera</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">transparency-dev/tessera 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/transparency-dev/tessera。</p>
+  <p class="oss-lib-module"><code>github.com/transparency-dev/tessera</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/transparency-dev/tessera" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="tyler-smith/go-bip39 github.com/tyler-smith/go-bip39 tyler-smith/go-bip39 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/tyler-smith/go-bip39。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">tyler-smith/go-bip39</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">tyler-smith/go-bip39 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/tyler-smith/go-bip39。</p>
+  <p class="oss-lib-module"><code>github.com/tyler-smith/go-bip39</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/tyler-smith/go-bip39" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="yvasiyarov/php_session_decoder github.com/yvasiyarov/php_session_decoder yvasiyarov/php_session_decoder 是 安全与隐私 / 认证与授权 场景下的 go 开源库，模块路径为 github.com/yvasiyarov/php_session_decoder。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">yvasiyarov/php_session_decoder</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-2-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">yvasiyarov/php_session_decoder 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/yvasiyarov/php_session_decoder。</p>
+  <p class="oss-lib-module"><code>github.com/yvasiyarov/php_session_decoder</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/yvasiyarov/php_session_decoder" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="zitadel/oidc github.com/zitadel/oidc/v3 openid connect/oauth2 服务端与客户端库（pkg/op 服务端、pk…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">zitadel/oidc</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">OpenID Connect/OAuth2 服务端与客户端库（pkg/op 服务端、pk…</p>
+  <p class="oss-lib-module"><code>github.com/zitadel/oidc/v3</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/zitadel/oidc" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section>
+<section class="oss-empty-state"><h2>没有找到合适的库？</h2><p>返回大类可比较相邻场景，或回到 OSS 首页查看本类全部 141 个条目。</p><a class="oss-text-link" href="../index.html">浏览安全与隐私全部场景与库 →</a></section>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../../index.html">返回主站</a><a href="../../../index.html">开源库首页</a><a href="../../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../../assets/oss-search.js" defer></script>
+</body>
+</html>

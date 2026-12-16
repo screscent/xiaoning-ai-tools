@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私脱敏与密钥 · 16 个库 | 安全与隐私 | 开源库说明书</title>
+<meta name="description" content="浏览安全与隐私中的隐私脱敏与密钥场景，共 16 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/c/security/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="隐私脱敏与密钥 · 16 个库 | 安全与隐私 | 开源库说明书">
+<meta property="og:description" content="浏览安全与隐私中的隐私脱敏与密钥场景，共 16 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/c/security/privacy/">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="隐私脱敏与密钥 · 16 个库 | 安全与隐私 | 开源库说明书">
+<meta name="twitter:description" content="浏览安全与隐私中的隐私脱敏与密钥场景，共 16 个 Go 开源库，查看模块、许可、质量与仓库入口。">
+<link rel="stylesheet" href="../../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"隐私脱敏与密钥","description":"安全与隐私 / 隐私脱敏与密钥 开源库列表","url":"https://screscent.github.io/xiaoning-ai-tools/oss/c/security/privacy/","numberOfItems":16,"itemListElement":[{"@type":"ListItem","position":1,"name":"adminveez/Veez-pii-guard","url":"https://github.com/adminveez/Veez-pii-guard"},{"@type":"ListItem","position":2,"name":"aliengiraffe/deidentify","url":"https://github.com/aliengiraffe/deidentify"},{"@type":"ListItem","position":3,"name":"bytemare/secret-sharing","url":"https://github.com/bytemare/secret-sharing"},{"@type":"ListItem","position":4,"name":"ccuetoh/sriracha","url":"https://github.com/ccuetoh/sriracha"},{"@type":"ListItem","position":5,"name":"dnoe/r88lint","url":"https://github.com/dnoe/r88lint"},{"@type":"ListItem","position":6,"name":"ggwhite/go-masker","url":"https://github.com/ggwhite/go-masker"},{"@type":"ListItem","position":7,"name":"github.com/google/differential-privacy/go/v4","url":"https://github.com/google/differential-privacy/go/v4"},{"@type":"ListItem","position":8,"name":"github.com/privacybydesign/irmago","url":"https://github.com/privacybydesign/irmago"},{"@type":"ListItem","position":9,"name":"hoophq/alcatraz/anonymizer","url":"https://github.com/hoophq/alcatraz/tree/main/anonymizer"},{"@type":"ListItem","position":10,"name":"jfrog/build-info-go","url":"https://github.com/jfrog/build-info-go"},{"@type":"ListItem","position":11,"name":"keystore-go","url":"https://github.com/pavlo-v-chernykh/keystore-go"},{"@type":"ListItem","position":12,"name":"ln80/pii","url":"https://github.com/ln80/pii"},{"@type":"ListItem","position":13,"name":"moov-io/cryptfs","url":"https://github.com/moov-io/cryptfs"},{"@type":"ListItem","position":14,"name":"penny-vault/pvlib","url":"https://github.com/penny-vault/pvlib"},{"@type":"ListItem","position":15,"name":"Prosus-Cyber-Xchange/anonymizer","url":"https://github.com/Prosus-Cyber-Xchange/anonymizer"},{"@type":"ListItem","position":16,"name":"soulteary/secure-kit","url":"https://github.com/soulteary/secure-kit"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":2,"name":"安全与隐私","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/security/"},{"@type":"ListItem","position":3,"name":"隐私脱敏与密钥","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/security/privacy/"}]}</script>
+</head>
+<body class="oss-page oss-l2" >
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../../index.html">主站</a>
+      <a href="../../../../index.html">工具</a>
+      <a href="../../../index.html" aria-current="page">开源库</a>
+      <a href="../../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../../index.html">首页</a></li><li><a href="../../../index.html">开源库</a></li><li><a href="../index.html">安全与隐私</a></li><li aria-current="page">隐私脱敏与密钥</li></ol></nav>
+  
+<header class="oss-hero oss-hero-compact">
+  <p class="oss-kicker"><a href="../index.html">安全与隐私</a> / 场景页</p>
+  <h1>隐私脱敏与密钥</h1>
+  <p class="oss-lead">本场景收录 16 个库。每个条目展示源清单简介、许可证与质量标签；标为“建设中”的库暂未生成独立说明书。</p>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="../index.html#oss-scenario-privacy">在大类中查看分组</a><a class="oss-button" href="../../../index.html">全部分类</a></div>
+</header>
+<nav class="oss-chip-list" aria-label="相邻场景"><a class="oss-chip" href="../vuln/index.html">漏洞与供应链</a><a class="oss-chip" href="../pki/index.html">签名与证书</a><a class="oss-chip" href="../auth/index.html">认证与授权</a><a class="oss-chip" href="../crypto/index.html">密码学与哈希</a></nav>
+<section class="oss-section" aria-labelledby="oss-libs-title">
+  <div class="oss-section-head"><h2 id="oss-libs-title">全部 16 个库</h2><span class="oss-muted">0 个已有详情</span></div>
+  <div class="oss-lib-grid"><article class="oss-lib-card" data-oss-search-text="adminveez/veez-pii-guard github.com/adminveez/veez-pii-guard adminveez/veez-pii-guard 是 安全与隐私 / 隐私脱敏与密钥 场景下的 go 开源库，模块路径为 github.com/adminveez/veez-pii-guard。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">adminveez/Veez-pii-guard</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">adminveez/Veez-pii-guard 是 安全与隐私 / 隐私脱敏与密钥 场景下的 Go 开源库，模块路径为 github.com/adminveez/Veez-pii-guard。</p>
+  <p class="oss-lib-module"><code>github.com/adminveez/Veez-pii-guard</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/adminveez/Veez-pii-guard" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="aliengiraffe/deidentify github.com/aliengiraffe/deidentify aliengiraffe/deidentify 是 安全与隐私 / 隐私脱敏与密钥 场景下的 go 开源库，模块路径为 github.com/aliengiraffe/deidentify。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">aliengiraffe/deidentify</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">aliengiraffe/deidentify 是 安全与隐私 / 隐私脱敏与密钥 场景下的 Go 开源库，模块路径为 github.com/aliengiraffe/deidentify。</p>
+  <p class="oss-lib-module"><code>github.com/aliengiraffe/deidentify</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/aliengiraffe/deidentify" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="bytemare/secret-sharing github.com/bytemare/secret-sharing bytemare/secret-sharing 是 安全与隐私 / 隐私脱敏与密钥 场景下的 go 开源库，模块路径为 github.com/bytemare/secret-sharing。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">bytemare/secret-sharing</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">bytemare/secret-sharing 是 安全与隐私 / 隐私脱敏与密钥 场景下的 Go 开源库，模块路径为 github.com/bytemare/secret-sharing。</p>
+  <p class="oss-lib-module"><code>github.com/bytemare/secret-sharing</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/bytemare/secret-sharing" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="ccuetoh/sriracha github.com/ccuetoh/sriracha ccuetoh/sriracha 是 安全与隐私 / 隐私脱敏与密钥 场景下的 go 开源库，模块路径为 github.com/ccuetoh/sriracha。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ccuetoh/sriracha</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">ccuetoh/sriracha 是 安全与隐私 / 隐私脱敏与密钥 场景下的 Go 开源库，模块路径为 github.com/ccuetoh/sriracha。</p>
+  <p class="oss-lib-module"><code>github.com/ccuetoh/sriracha</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ccuetoh/sriracha" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="dnoe/r88lint github.com/dnoe/r88lint dnoe/r88lint 是 安全与隐私 / 隐私脱敏与密钥 场景下的 go 开源库，模块路径为 github.com/dnoe/r88lint。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">dnoe/r88lint</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">dnoe/r88lint 是 安全与隐私 / 隐私脱敏与密钥 场景下的 Go 开源库，模块路径为 github.com/dnoe/r88lint。</p>
+  <p class="oss-lib-module"><code>github.com/dnoe/r88lint</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/dnoe/r88lint" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="ggwhite/go-masker github.com/ggwhite/go-masker/v2 数据脱敏库（姓名/邮箱/地址/身份证/手机/座机/信用卡/url/密码/滥用词，支持 struct ta…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ggwhite/go-masker</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">数据脱敏库（姓名/邮箱/地址/身份证/手机/座机/信用卡/URL/密码/滥用词，支持 struct ta…</p>
+  <p class="oss-lib-module"><code>github.com/ggwhite/go-masker/v2</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ggwhite/go-masker" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/google/differential-privacy/go/v4 github.com/google/differential-privacy/go/v4 差分隐私机制库（laplace/gaussian/count/sum">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/google/differential-privacy/go/v4</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">差分隐私机制库（Laplace/Gaussian/Count/Sum</p>
+  <p class="oss-lib-module"><code>github.com/google/differential-privacy/go/v4</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/google/differential-privacy/go/v4" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="github.com/privacybydesign/irmago github.com/privacybydesign/irmago github.com/privacybydesign/irmago 是 安全与隐私 / 隐私脱敏与密钥 场景下的 go 开源库，模块路径为 github.com/privacybydesign/irmago。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">github.com/privacybydesign/irmago</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">github.com/privacybydesign/irmago 是 安全与隐私 / 隐私脱敏与密钥 场景下的 Go 开源库，模块路径为 github.com/privacybydesign/irmago。</p>
+  <p class="oss-lib-module"><code>github.com/privacybydesign/irmago</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/privacybydesign/irmago" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="hoophq/alcatraz/anonymizer github.com/hoophq/alcatraz 数据库记录字段级匿名化（anonymizer 子包，pg/mysql 字段级替换">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">hoophq/alcatraz/anonymizer</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">数据库记录字段级匿名化（anonymizer 子包，PG/MySQL 字段级替换</p>
+  <p class="oss-lib-module"><code>github.com/hoophq/alcatraz</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/hoophq/alcatraz/tree/main/anonymizer" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="jfrog/build-info-go github.com/jfrog/build-info-go jfrog/build-info-go 是 安全与隐私 / 隐私脱敏与密钥 场景下的 go 开源库，模块路径为 github.com/jfrog/build-info-go。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">jfrog/build-info-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">jfrog/build-info-go 是 安全与隐私 / 隐私脱敏与密钥 场景下的 Go 开源库，模块路径为 github.com/jfrog/build-info-go。</p>
+  <p class="oss-lib-module"><code>github.com/jfrog/build-info-go</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/jfrog/build-info-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="keystore-go github.com/pavlo-v-chernykh/keystore-go/v4 keystore-go 是 安全与隐私 / 隐私脱敏与密钥 场景下的 go 开源库，模块路径为 github.com/pavlo-v-chernykh/keystore-go/v4。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">keystore-go</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">keystore-go 是 安全与隐私 / 隐私脱敏与密钥 场景下的 Go 开源库，模块路径为 github.com/pavlo-v-chernykh/keystore-go/v4。</p>
+  <p class="oss-lib-module"><code>github.com/pavlo-v-chernykh/keystore-go/v4</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/pavlo-v-chernykh/keystore-go" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="ln80/pii github.com/ln80/pii ln80/pii 是 安全与隐私 / 隐私脱敏与密钥 场景下的 go 开源库，模块路径为 github.com/ln80/pii。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">ln80/pii</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">ln80/pii 是 安全与隐私 / 隐私脱敏与密钥 场景下的 Go 开源库，模块路径为 github.com/ln80/pii。</p>
+  <p class="oss-lib-module"><code>github.com/ln80/pii</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/ln80/pii" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="moov-io/cryptfs github.com/moov-io/cryptfs moov-io/cryptfs 是 安全与隐私 / 隐私脱敏与密钥 场景下的 go 开源库，模块路径为 github.com/moov-io/cryptfs。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">moov-io/cryptfs</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">moov-io/cryptfs 是 安全与隐私 / 隐私脱敏与密钥 场景下的 Go 开源库，模块路径为 github.com/moov-io/cryptfs。</p>
+  <p class="oss-lib-module"><code>github.com/moov-io/cryptfs</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/moov-io/cryptfs" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="penny-vault/pvlib github.com/penny-vault/pvlib penny-vault/pvlib 是 安全与隐私 / 隐私脱敏与密钥 场景下的 go 开源库，模块路径为 github.com/penny-vault/pvlib。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">penny-vault/pvlib</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">penny-vault/pvlib 是 安全与隐私 / 隐私脱敏与密钥 场景下的 Go 开源库，模块路径为 github.com/penny-vault/pvlib。</p>
+  <p class="oss-lib-module"><code>github.com/penny-vault/pvlib</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/penny-vault/pvlib" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="prosus-cyber-xchange/anonymizer github.com/prosus-cyber-xchange/anonymizer prosus-cyber-xchange/anonymizer 是 安全与隐私 / 隐私脱敏与密钥 场景下的 go 开源库，模块路径为 github.com/prosus-cyber-xchange/anonymizer。">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">Prosus-Cyber-Xchange/anonymizer</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span></div></div>
+  <p class="oss-lib-summary">Prosus-Cyber-Xchange/anonymizer 是 安全与隐私 / 隐私脱敏与密钥 场景下的 Go 开源库，模块路径为 github.com/Prosus-Cyber-Xchange/anonymizer。</p>
+  <p class="oss-lib-module"><code>github.com/Prosus-Cyber-Xchange/anonymizer</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/Prosus-Cyber-Xchange/anonymizer" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article><article class="oss-lib-card" data-oss-search-text="soulteary/secure-kit github.com/soulteary/secure-kit 安全工具集（邮箱/手机/信用卡/ip/apikey/姓名脱敏，argon2/bcrypt/…">
+  <div class="oss-lib-card-head"><h3><span class="oss-lib-name">soulteary/secure-kit</span></h3><div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span></div></div>
+  <p class="oss-lib-summary">安全工具集（邮箱/手机/信用卡/IP/APIKey/姓名脱敏，Argon2/bcrypt/…</p>
+  <p class="oss-lib-module"><code>github.com/soulteary/secure-kit</code></p>
+  <div class="oss-lib-actions"><span class="oss-building">页面建设中，可先查看仓库</span><a href="https://github.com/soulteary/secure-kit" target="_blank" rel="noopener">查看仓库<span class="oss-sr-only">（新窗口）</span></a></div>
+</article></div>
+</section>
+<section class="oss-empty-state"><h2>没有找到合适的库？</h2><p>返回大类可比较相邻场景，或回到 OSS 首页查看本类全部 141 个条目。</p><a class="oss-text-link" href="../index.html">浏览安全与隐私全部场景与库 →</a></section>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../../index.html">返回主站</a><a href="../../../index.html">开源库首页</a><a href="../../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../../assets/oss-search.js" defer></script>
+</body>
+</html>
