@@ -46615,15 +46615,33 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "用于 Go 程序或命令行对 X.509 证书执行自动化 lint，发现缺少 SAN、密钥长度不足、扩展或策略缺失等问题，适合纳入证书签发前检查和 PKI 巡检。",
     "source_seq": 1639,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "按一组可筛选的 lint 规则检查证书；实测对一张 1024 位 RSA 自签证书执行了 427 项检查。",
+      "可输出多项具体问题；实测共识别 17 项，包括缺少 SAN、RSA 模长小于 2048、缺少 EKU 和证书策略等。",
+      "提供命令行与 Go API 两种使用形态；README 示例通过 `zlint.LintCertificate` 传入解析后的证书，并可用 `LintCertificateEx` 按来源或名称筛选规则。"
+    ],
+    "use_cases": [
+      "在证书签发后、部署前检查证书的公开字段、扩展和常见基线问题，把结果接入 CI 或发布检查。",
+      "定期扫描企业证书资产，定位弱密钥、缺失 SAN、关键扩展或策略异常，再由 PKI 负责人复核和整改。",
+      "作为网关、证书管理平台或资产系统的一个检测组件，与信任链验证、到期监控、私钥管理和吊销检查共同使用。"
+    ],
+    "boundaries": [
+      "v3.7.3 的 427/17 只对应一张 1024 位 RSA 自签证书和当时规则集，不代表所有证书的问题数量、所有规则均已触发或不同版本结果一致。",
+      "zlint 是 lint 工具，不是 CA、完整证书解析器、信任链/主机名验证器、OCSP/CRL 吊销检查器或合规认证机构；通过 lint 不能证明证书可信、未过期、域名匹配或符合全部监管要求。",
+      "Go API 使用 `github.com/zmap/zcrypto/x509` 的证书类型：需用 zcrypto 的 `x509.ParseCertificate` 解析 DER，不能直接把标准库 `crypto/x509` 证书传给 `LintCertificate`；严重破损到无法解析的证书可能无法进入 lint。",
+      "规则来源、profile、配置和版本会影响结果；警告/错误分级及误报需结合 CA 政策与业务场景裁决。处理上传证书时还应限制文件大小、解析资源与日志中的敏感内容，不要把证书公钥信息误当私钥或身份授权。"
+    ],
+    "evidence": {
+      "build": "判定证据记录：v3.7.3 构建与外部探针通过，本站未重新编译。v3.7.3 的 module 位于仓库 `v3/` 子目录，其 go.mod 已回读为 `github.com/zmap/zlint/v3`、go 1.25.0；README 顶部旧版 Go 要求不应替代 go.mod。",
+      "license_check": "已回读 v3.7.3 根 LICENSE，为 Apache License 2.0；分发时仍应核对 NOTICE、专利条款及 zcrypto 等直接、间接依赖许可。",
+      "observed": "判定证据记录：对 1024 位 RSA 自签证书执行 427 项 lint，识别 17 项问题；原始输出包含 e_sub_cert_eku_missing、e_sub_cert_cert_policy_empty、e_rsa_mod_less_than_2048_bits、e_ext_san_missing 等 error。",
+      "note": "该结果只证明指定弱证书样本被相应规则检出，不代表完整 X.509 兼容、所有 CA/Browser Forum 要求、信任链、吊销、性能或最新政策已经验证。"
+    },
     "updated_at": "2026-12-16"
   },
   {
