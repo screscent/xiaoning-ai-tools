@@ -865,6 +865,8 @@ def lib_meta(lib: dict, include_confidence: bool = True) -> str:
         bits.append(badge(lib["quality_tier"], "quality"))
     if include_confidence and lib.get("confidence"):
         bits.append(badge("置信度：" + lib["confidence"], "muted"))
+    if lib.get("built") and lib.get("content_tier"):
+        bits.append(badge("内容级别：" + lib["content_tier"], "muted"))
     return '<div class="oss-badges">' + "".join(bits) + "</div>"
 
 
