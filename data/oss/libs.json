@@ -1113,15 +1113,31 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "用于识别和解包常见归档的 Go 库，可把 zip、tar、rar 等文件处理能力接入上传、备份与资料处理流程。",
     "source_seq": 39,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "提供归档格式识别能力；v0.1.5 实测可区分 zip、tar、rar 并给出对应 MIME 类型。",
+      "提供归档解包流程；同次记录中 Zip.Extract 解出 LICENSE（1,068 字节），Tar.Extract 处理 4 个条目。"
+    ],
+    "use_cases": [
+      "在文件上传或附件处理流程中识别归档类型，再决定后续解析步骤。",
+      "解包备份、资料包或导出文件，并在业务层校验条目、路径和目标目录。"
+    ],
+    "boundaries": [
+      "不同归档格式、压缩算法、加密、分卷与符号链接的支持程度随版本变化，引入前需按目标版本核对。",
+      "解包不可信归档时必须自行限制目标目录、条目路径、链接行为、总解压大小和文件数量，防范路径穿越、Zip Slip 与压缩炸弹。",
+      "v0.1.5 的识别/解压记录不等于最新版本测试；当前上游 go.mod 声明 Go 1.25，实际项目需先核对 Go 版本与依赖兼容性。",
+      "rar 等格式涉及的第三方解码器、许可与分发条件需随直接、间接依赖一起复核。"
+    ],
+    "evidence": {
+      "build": "上游记录：构建与依赖检查通过；本站未重新编译。",
+      "license_check": "上游记录：MIT；仍应核对目标版本及全部直接、间接依赖许可。",
+      "observed": "上游实测摘要：v0.1.5 正确识别 zip/tar/rar；Zip.Extract 解出 LICENSE 1,068B，Tar.Extract 处理 4 条目。",
+      "note": "证据只覆盖上述样本，不代表所有格式、最新版本或安全对抗测试；恶意归档防护由接入方实现。"
+    },
     "updated_at": "2026-12-16"
   },
   {
