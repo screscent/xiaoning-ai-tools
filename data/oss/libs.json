@@ -10085,15 +10085,33 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "在 Go 结构体与 URL 编码表单之间进行编解码，支持中文文本、数字和带下标字段的切片等表单数据。",
     "source_seq": 353,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "将结构体编码为 application/x-www-form-urlencoded 形式的字符串或相关值，并把表单数据解码回结构体。",
+      "实测覆盖 Name、Page、Tags 字段：切片以 tag.0、tag.1 形式编码，中文内容经 URL 编码后可往返。",
+      "可用于传统 Web 表单、查询参数和简单 API 入参；类型转换失败时返回错误，由业务层处理。"
+    ],
+    "use_cases": [
+      "绑定订单、企业资料或筛选表单到 Go 结构体，并生成 URL 编码的请求内容。",
+      "处理包含多个同名或下标字段的表单，例如标签列表、明细行和批量选择项。",
+      "与独立校验和权限组件组合，在类型转换后继续检查必填、范围、枚举和字段级授权。"
+    ],
+    "boundaries": [
+      "v1.9.0 证据只覆盖一个中文订单结构、两个切片元素和 page=abc 错误路径；复杂嵌套、文件上传和其它类型仍需测试。",
+      "切片编码存在 API 差异：证据记录指出 EncodeToValues 对切片不展开，而 EncodeToString 可得到 tag.0/tag.1；接入时必须按目标版本验证所用函数，不能混用预期。",
+      "表单编解码不提供业务校验、认证、授权、CSRF、文件安全或请求体大小限制；不可信输入仍需额外防护。",
+      "上游当前与 v1.9.0 LICENSE 均为 BSD-3-Clause；早期证据表曾出现 MIT 字样，应以实际许可文本、目标版本和依赖复核为准。"
+    ],
+    "evidence": {
+      "build": "上游记录：构建、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "已回读 v1.9.0 与当前上游 LICENSE，均为 BSD-3-Clause 文本；早期表格的 MIT 记录存在不一致，需保留复核提示。",
+      "observed": "判定证据记录：v1.9.0 结构体编码得到 name 的 URL 编码值、page=2、tag.0=erp、tag.1=finance；解码得到 企业订单、2、[erp finance]；page=abc 报错。",
+      "note": "该结果只覆盖指定结构和编码路径；许可结论不构成法律意见，仍需核对完整 LICENSE、NOTICE 与依赖。"
+    },
     "updated_at": "2026-12-16"
   },
   {
