@@ -939,24 +939,66 @@ function jxClean(s,options){
 }
 
 function jxKeysStats(s){
-  let o;try{o=JSON.parse(String(s))}catch(e){return 'JSON 解析失败：'+e.message}
-  const arr=Array.isArray(o)?o:[o];
-  if(!arr.length)return '(空数组)';
-  if(arr.some(x=>!x||typeof x!=='object'||Array.isArray(x)))return '需要对象或对象数组';
-  const cnt=new Map(),types=new Map();
-  for(const row of arr){
-    for(const k of Object.keys(row)){
-      cnt.set(k,(cnt.get(k)||0)+1);
-      const t=row[k]===null?'null':Array.isArray(row[k])?'array':typeof row[k];
-      if(!types.has(k))types.set(k,new Set());
-      types.get(k).add(t);
-    }
+  const INPUT_LIMIT=2000000,NODE_LIMIT=40000,DEPTH_LIMIT=256,ARRAY_LIMIT=20000,KEY_LIMIT=20000,KEY_CHARS_LIMIT=1000000,OUTPUT_LIMIT=2000000;
+  const EXAMPLE='[{"name":"小凝","age":3},{"name":"老王","city":"上海"}]';
+  const fail=message=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};
+  if(typeof s!=='string')s=String(s==null?'':s);
+  if(!s||/^[\t\r\n ]*$/.test(s))return fail('JSON 输入为空：请粘贴对象或对象数组，例如 '+EXAMPLE);
+  if(s.length>INPUT_LIMIT)return fail('JSON 输入过大：最多支持 2000000 个 UTF-16 码元');
+  const n=s.length,nodes=[],numberRe=/-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;let i=0,arrayElements=0;
+  const syntax=()=>{const e=new Error('解析失败：JSON 语法不正确，请检查双引号、逗号和括号；例如 '+EXAMPLE);e.__keyCode='syntax';throw e};
+  const resource=(code,message)=>{const e=new Error(message);e.__keyCode=code;throw e};
+  const ws=()=>{while(i<n&&(s[i]===' '||s[i]==='\t'||s[i]==='\r'||s[i]==='\n'))i++};
+  const norm=v=>{let out='';for(let j=0;j<v.length;j++){const u=v.charCodeAt(j);if(u>=0xD800&&u<=0xDBFF&&j+1<v.length){const l=v.charCodeAt(j+1);if(l>=0xDC00&&l<=0xDFFF){out+=v[j]+v[j+1];j++;continue}}out+=v[j]}return out};
+  function lexicalDepth(){let depth=0,inStr=false,esc=false;for(let j=0;j<n;j++){const c=s[j];if(inStr){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inStr=false;continue}if(c==='"')inStr=true;else if(c==='{'||c==='['){if(++depth>DEPTH_LIMIT)resource('depth','JSON 嵌套过深：最多支持 256 层，根节点计 1 层')}else if(c==='}'||c===']')depth--}}
+  function parseString(){i++;let out='';const simple={'"':'"','\\':'\\','/':'/','b':'\b','f':'\f','n':'\n','r':'\r','t':'\t'};while(i<n){const ch=s[i],code=s.charCodeAt(i);if(ch==='"'){i++;return norm(out)}if(code<0x20)syntax();if(ch!=='\\'){out+=ch;i++;continue}i++;if(i>=n)syntax();const esc=s[i];i++;if(Object.prototype.hasOwnProperty.call(simple,esc)){out+=simple[esc];continue}if(esc!=='u')syntax();if(i+4>n||!/^[0-9a-fA-F]{4}$/.test(s.slice(i,i+4)))syntax();out+=String.fromCharCode(parseInt(s.slice(i,i+4),16));i+=4}syntax()}
+  function parseValue(depth,key){
+    if(nodes.length>=NODE_LIMIT)resource('nodes','JSON 节点过多：最多支持 40000 个');if(depth>DEPTH_LIMIT)resource('depth','JSON 嵌套过深：最多支持 256 层，根节点计 1 层');
+    const node={kind:null,key:key==null?null:key,children:[],value:null,numberRaw:null};nodes.push(node);ws();if(i>=n)syntax();const ch=s[i];
+    if(ch==='{'){node.kind='object';i++;ws();if(s[i]==='}'){i++;return node}const seen=new Map();while(true){ws();if(i>=n||s[i]!=='"')syntax();const k=parseString();if(seen.has(k))resource('duplicate','JSON 成员重复：同一对象不能出现重复成员：'+k.slice(0,100));seen.set(k,1);ws();if(s[i]!==':')syntax();i++;node.children.push(parseValue(depth+1,k));ws();if(s[i]==='}'){i++;return node}if(s[i]!==',')syntax();i++;ws();if(s[i]==='}')syntax()}}
+    if(ch==='['){node.kind='array';i++;ws();if(s[i]===']'){i++;return node}while(true){node.children.push(parseValue(depth+1,null));arrayElements++;if(arrayElements>ARRAY_LIMIT)resource('arrayElements','数组元素过多：合计最多支持 20000 个');ws();if(s[i]===']'){i++;return node}if(s[i]!==',')syntax();i++;ws();if(s[i]==='}')syntax();if(s[i]===']')syntax()}}
+    if(ch==='"'){node.kind='string';node.value=parseString();return node}
+    if(s.startsWith('true',i)){i+=4;node.kind='boolean';node.value=true;return node}if(s.startsWith('false',i)){i+=5;node.kind='boolean';node.value=false;return node}if(s.startsWith('null',i)){i+=4;node.kind='null';node.value=null;return node}
+    numberRe.lastIndex=i;const m=numberRe.exec(s);if(m){const raw=m[0];i=numberRe.lastIndex;if(i<n&&(/[A-Za-z_]/.test(s[i])||s[i]==='.'))syntax();node.kind='number';node.numberRaw=raw;return node}syntax();
   }
-  const rows=[...cnt.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
-  return '共 '+arr.length+' 条对象｜键 '+rows.length+' 个\n'+
-    rows.map(([k,v])=>k+': 出现 '+v+'/'+arr.length+'｜缺失 '+(arr.length-v)+'｜类型 '+[...(types.get(k)||[])].join('/')).join('\n');
+  const TYPES=['number','string','boolean','array','object','null'];
+  const typeName=v=>v.kind==='null'?'null':v.kind==='array'?'array':v.kind==='object'?'object':v.kind;
+  const ident=/^[A-Za-z_$][A-Za-z0-9_$]*$/;
+  const rawKey=k=>ident.test(k)?k:JSON.stringify(k);
+  const u16=k=>k.length;
+  function analyze(root){
+    if(root.kind==='array'&&!root.children.length)return{empty:true,total:0,agg:new Map(),order:[]};
+    let rows;
+    if(root.kind==='object')rows=[root];
+    else if(root.kind==='array'&&root.children.every(v=>v.kind==='object'))rows=root.children;
+    else return{error:'需要对象或对象数组：数组每一项都必须是 JSON 对象，或直接输入一个对象；例如 '+EXAMPLE};
+    const agg=new Map(),order=[];
+    rows.forEach((obj,rowIndex)=>{for(const child of obj.children){const key=child.key;if(!agg.has(key)){if(agg.size>=KEY_LIMIT)resource('uniqueKeys','唯一键过多：最多支持 20000 个不同的对象键');agg.set(key,{key,present:0,nulls:0,firstRow:rowIndex+1,types:{number:0,string:0,boolean:0,array:0,object:0,null:0}});order.push(key)}const item=agg.get(key);item.present++;item.types[typeName(child)]++;if(child.kind==='null')item.nulls++}});
+    let keyChars=0;for(const k of agg.keys()){keyChars+=u16(k);if(keyChars>KEY_CHARS_LIMIT)resource('keyChars','键名总量过大：唯一键名合计最多支持 1000000 个 UTF-16 码元')}
+    return{empty:false,total:rows.length,agg,order,keyChars};
+  }
+  try{
+    if(s.charCodeAt(0)===0xFEFF)i=1;
+    lexicalDepth();ws();const root=parseValue(1,null);ws();if(i!==n)syntax();
+    const analyzed=analyze(root);if(analyzed.error)return fail(analyzed.error);
+    let unsafeNumbers=0,overflowNumbers=0;for(const v of nodes){if(v.kind==='number'){const num=Number(v.numberRaw),finite=Number.isFinite(num);if(!finite||(Number.isInteger(num)&&Math.abs(num)>Number.MAX_SAFE_INTEGER)){unsafeNumbers++;if(!finite)overflowNumbers++}}}
+    const limits={input:INPUT_LIMIT,nodes:NODE_LIMIT,depth:DEPTH_LIMIT,arrayElements:ARRAY_LIMIT,uniqueKeys:KEY_LIMIT,keyChars:KEY_CHARS_LIMIT,output:OUTPUT_LIMIT};
+    if(analyzed.empty){
+      const stats={totalRows:0,totalKeys:0,presentCells:0,missingCells:0,nullCells:0,nonNullCells:0,mixedKeys:0,fullCoverageKeys:0,partialKeys:0,keyChars:0,outputChars:5,nodes:nodes.length,objects:0,arrayElements,unsafeNumbers,overflowNumbers,duplicateMembers:0,truncated:false,emptyArray:true,limits};
+      const out=new String('(空数组)');out.__xnKeyStats={stats,rows:[]};return out;
+    }
+    const total=analyzed.total,list=[];
+    for(const key of analyzed.order){const a=analyzed.agg.get(key),missing=total-a.present,counts=a.types,typeSummary=TYPES.filter(t=>counts[t]).join('/'),mixed=TYPES.filter(t=>counts[t]).length>1;list.push({key,present:a.present,missing,nulls:a.nulls,nonNull:a.present-a.nulls,coverageTenths:Math.floor(a.present*1000/total+0.5),typeCounts:counts,typeSummary,mixed,firstRow:a.firstRow})}
+    list.sort((a,b)=>b.present-a.present||(a.key<b.key?-1:a.key>b.key?1:0));
+    const rows=list.map((r,index)=>({keyId:'K'+String(index+1).padStart(5,'0'),key:r.key,rawKey:rawKey(r.key),present:r.present,missing:r.missing,nulls:r.nulls,nonNull:r.nonNull,coverageTenths:r.coverageTenths,typeCounts:r.typeCounts,typeSummary:r.typeSummary,mixed:r.mixed,firstRow:r.firstRow}));
+    const lines=['共 '+total+' 条对象｜键 '+rows.length+' 个'];for(const r of rows)lines.push(r.rawKey+': 出现 '+r.present+'/'+total+'｜缺失 '+r.missing+'｜类型 '+r.typeSummary);
+    const raw=lines.join('\n');if(raw.length>OUTPUT_LIMIT)resource('output','键统计结果过大：最多支持 2000000 个输出字符，请减少唯一键或缩短键名');
+    const presentCells=rows.reduce((a,r)=>a+r.present,0),nullCells=rows.reduce((a,r)=>a+r.nulls,0);
+    const stats={totalRows:total,totalKeys:rows.length,presentCells,missingCells:total*rows.length-presentCells,nullCells,nonNullCells:presentCells-nullCells,mixedKeys:rows.filter(r=>r.mixed).length,fullCoverageKeys:rows.filter(r=>r.missing===0).length,partialKeys:rows.filter(r=>r.present>0&&r.present<total).length,keyChars:analyzed.keyChars,outputChars:raw.length,nodes:nodes.length,objects:nodes.filter(v=>v.kind==='object').length,arrayElements,unsafeNumbers,overflowNumbers,duplicateMembers:0,truncated:false,emptyArray:false,limits};
+    const out=new String(raw);out.__xnKeyStats={stats,rows};return out;
+  }catch(e){if(e&&e.__keyCode&&e.message)return fail(e.message);return fail('键统计失败：当前 JSON 超出浏览器处理能力，请减少嵌套、节点或数组长度后重试')}
 }
-// ===== JSON 三补充（类型分布 / 路径取值 / 键批量改名）=====
+
 function jxTypeStats(s){
   let o;try{o=JSON.parse(String(s))}catch(e){return 'JSON 解析失败：'+e.message}
   const c={object:0,array:0,string:0,number:0,boolean:0,null:0};

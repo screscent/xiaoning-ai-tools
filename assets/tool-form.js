@@ -5247,6 +5247,72 @@
       render();
     }
 
+    function renderJsonKeyStatsShell(raw, meta) {
+      if (!meta || !Array.isArray(meta.rows) || !meta.stats) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var st = meta.stats;
+      return '<div class="ws-xnkeys" data-total-rows="' + Number(st.totalRows || 0) + '" data-total-keys="' + Number(st.totalKeys || 0) + '" data-shown="0" data-matches="0" data-mode="all">' +
+        '<div class="ws-xnkeys-head"><div><h3>键覆盖矩阵</h3><p>出现包含 null；缺失只表示键不存在。覆盖率按对象行数计算</p></div><span class="ws-xnkeys-mode">UTF-16 排序 · 固定类型序</span></div>' +
+        '<dl class="ws-xnkeys-stats"><div><dt>对象 / 键</dt><b>' + Number(st.totalRows || 0) + ' / ' + Number(st.totalKeys || 0) + '</b></div><div><dt>完整 / 部分覆盖</dt><b>' + Number(st.fullCoverageKeys || 0) + ' / ' + Number(st.partialKeys || 0) + '</b></div><div><dt>缺失 / null 单元格</dt><b>' + Number(st.missingCells || 0) + ' / ' + Number(st.nullCells || 0) + '</b></div><div><dt>混合类型键</dt><b>' + Number(st.mixedKeys || 0) + '</b></div></dl>' +
+        '<div class="ws-xnkeys-tools"><label class="ws-xnkeys-search"><span>搜索键名或类型</span><input type="search" data-keystats-search placeholder="例如 name、a.b、number" autocomplete="off"></label><label class="ws-xnkeys-mode-select"><span>覆盖 / 类型筛选</span><select data-keystats-mode><option value="all">全部键</option><option value="full">完整覆盖</option><option value="partial">部分缺失</option><option value="mixed">混合类型</option></select></label><button type="button" class="ghost ws-xnkeys-export" data-keystats-export>导出当前筛选 TSV</button></div>' +
+        '<p class="ws-xnkeys-summary" data-keystats-summary aria-live="polite"></p>' +
+        '<div class="ws-xnkeys-rows" role="list" aria-label="键覆盖率、缺失、null 与类型"></div>' +
+        '<p class="ws-xnkeys-empty" data-keystats-empty hidden><strong>没有匹配的键</strong><span>清空搜索或切换筛选；完整统计文本与复制内容不受影响。</span></p>' +
+        '<button type="button" class="ghost ws-xnkeys-more" data-keystats-more hidden>再显示 300 个键</button>' +
+        '<details class="ws-xnkeys-raw"><summary>查看完整键统计文本（与复制结果一致）</summary><pre class="result-code"><code data-keystats-raw="1"></code></pre></details>' +
+        '<p class="ws-xnkeys-note">类型顺序固定为 number / string / boolean / array / object / null；同出现数按 UTF-16 键名排序。嵌套值只统计为 array/object，不展开路径。</p></div>';
+    }
+    function mountJsonKeyStats(raw, meta) {
+      var box = card.querySelector(".ws-xnkeys"); if (!box) return;
+      var rows = meta.rows, totalRows = Number(meta.stats.totalRows || 0), PAGE = 300, query = "", mode = "all", limit = PAGE;
+      var list = box.querySelector(".ws-xnkeys-rows"), search = box.querySelector("[data-keystats-search]"), modeSelect = box.querySelector("[data-keystats-mode]"), summary = box.querySelector("[data-keystats-summary]"), empty = box.querySelector("[data-keystats-empty]"), more = box.querySelector("[data-keystats-more]"), exportButton = box.querySelector("[data-keystats-export]");
+      function copyText(text, ok) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { if (msg) msg.textContent = ok; }).catch(function () { if (msg) msg.textContent = "复制失败"; }); else if (msg) msg.textContent = "复制不可用"; }
+      function filtered() {
+        var q = query.trim().toLowerCase();
+        return rows.filter(function (r) {
+          if (mode === "full" && r.missing !== 0) return false;
+          if (mode === "partial" && !(r.present > 0 && r.present < totalRows)) return false;
+          if (mode === "mixed" && !r.mixed) return false;
+          if (q && [r.key, r.rawKey, r.typeSummary].join(" ").toLowerCase().indexOf(q) < 0) return false;
+          return true;
+        });
+      }
+      function pct(r) { return (Number(r.coverageTenths || 0) / 10).toFixed(1) + "%"; }
+      function makeRow(r) {
+        var el = document.createElement("div"); el.className = "ws-xnkeys-row"; el.setAttribute("role", "listitem"); el.dataset.keyId = r.keyId;
+        var main = document.createElement("div"); main.className = "ws-xnkeys-keywrap";
+        var key = document.createElement("code"); key.className = "ws-xnkeys-key"; key.textContent = r.rawKey;
+        var sub = document.createElement("span"); sub.className = "ws-xnkeys-first"; sub.textContent = "首次出现于第 " + r.firstRow + " 行";
+        main.appendChild(key); main.appendChild(sub);
+        var coverage = document.createElement("div"); coverage.className = "ws-xnkeys-coverage";
+        var track = document.createElement("span"); track.className = "ws-xnkeys-track"; track.setAttribute("aria-hidden", "true");
+        var fill = document.createElement("i"); fill.style.width = Math.max(0, Math.min(100, Number(r.coverageTenths || 0) / 10)) + "%"; track.appendChild(fill);
+        var pctText = document.createElement("b"); pctText.textContent = pct(r); coverage.appendChild(track); coverage.appendChild(pctText);
+        var present = document.createElement("span"); present.className = "ws-xnkeys-present"; present.textContent = r.present + "/" + totalRows + " 出现";
+        var missing = document.createElement("span"); missing.className = "ws-xnkeys-missing" + (r.missing ? " has-missing" : ""); missing.textContent = "缺失 " + r.missing;
+        var nulls = document.createElement("span"); nulls.className = "ws-xnkeys-nulls"; nulls.textContent = "null " + r.nulls;
+        var types = document.createElement("span"); types.className = "ws-xnkeys-types" + (r.mixed ? " is-mixed" : ""); types.textContent = r.typeSummary;
+        var copy = document.createElement("button"); copy.type = "button"; copy.className = "ws-xnkeys-copy"; copy.dataset.xnkeysKey = r.keyId; copy.setAttribute("aria-label", "复制键名 " + r.rawKey); copy.textContent = "复制键";
+        el.appendChild(main); el.appendChild(coverage); el.appendChild(present); el.appendChild(missing); el.appendChild(nulls); el.appendChild(types); el.appendChild(copy); return el;
+      }
+      function render() {
+        var matched = filtered(), shown = matched.slice(0, limit); list.textContent = ""; var frag = document.createDocumentFragment(); shown.forEach(function (r) { frag.appendChild(makeRow(r)); }); list.appendChild(frag);
+        box.dataset.shown = String(shown.length); box.dataset.matches = String(matched.length); box.dataset.mode = mode;
+        empty.hidden = matched.length !== 0; more.hidden = matched.length <= shown.length; more.textContent = "再显示 300 个键（剩余 " + (matched.length - shown.length) + "）";
+        summary.textContent = "匹配 " + matched.length + " 个键；当前显示 " + shown.length + " 个。";
+      }
+      search.addEventListener("input", function () { query = search.value; limit = PAGE; render(); });
+      modeSelect.addEventListener("change", function () { mode = modeSelect.value; limit = PAGE; render(); });
+      more.addEventListener("click", function () { limit += PAGE; render(); });
+      list.addEventListener("click", function (event) { var b = event.target && event.target.closest ? event.target.closest("[data-xnkeys-key]") : null; if (!b || !list.contains(b)) return; event.preventDefault(); event.stopPropagation(); var row = rows.find(function (r) { return r.keyId === b.dataset.xnkeysKey; }); if (row) copyText(row.key, "已复制键名"); });
+      exportButton.addEventListener("click", function () {
+        var matched = filtered(); if (!matched.length) { if (msg) msg.textContent = "当前筛选没有可导出的键"; return; }
+        var lines = ["key\tpresent\ttotal\tmissing\tnulls\tcoverageTenths\ttypes"];
+        matched.forEach(function (r) { lines.push([JSON.stringify(r.key), r.present, totalRows, r.missing, r.nulls, r.coverageTenths, r.typeSummary].join("\t")); });
+        copyText(lines.join("\n"), "已导出键统计 TSV");
+      });
+      render();
+    }
+
     function renderCsvTable(raw, meta) {
       if (!meta || !Array.isArray(meta.header) || !Array.isArray(meta.rows)) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var stats = '<dl class="ws-csvtable-stats">' +
@@ -7030,6 +7096,7 @@
           : cfg.key === "schema" && meta && meta.jsonSchema ? renderJsonSchemaShell(raw, meta.jsonSchema)
           : cfg.key === "sort" && meta && meta.sort ? renderJsonSortShell(raw, meta.sort)
           : cfg.key === "clean" && meta && meta.clean ? renderJsonCleanShell(raw, meta.clean)
+          : cfg.key === "keystats" && meta && meta.keyStats ? renderJsonKeyStatsShell(raw, meta.keyStats)
           : '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
       } else if (view === "rv02" || view === "RV-02") {
         var rows = raw.split(/\r?\n/).map(function (line) {
@@ -7067,6 +7134,11 @@
         var cleanRawNode = card.querySelector("[data-clean-raw]");
         if (cleanRawNode) cleanRawNode.textContent = raw;
         mountJsonClean(raw, meta.clean);
+      }
+      if (cfg.key === "keystats" && meta && meta.keyStats) {
+        var keyStatsRawNode = card.querySelector("[data-keystats-raw]");
+        if (keyStatsRawNode) keyStatsRawNode.textContent = raw;
+        mountJsonKeyStats(raw, meta.keyStats);
       }
       if (cfg.key === "unflat" && meta && meta.jsonUnflat) {
         var unflatRawNode = card.querySelector("[data-unflat-raw]");
@@ -7175,7 +7247,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v), v.__xnField); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, clean: v.__xnClean, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, csvTable: v.__xnCsvTable, jsonTable: v.__xnJsonTable, jsonTree: v.__xnJsonTree, jsonFlat: v.__xnFlat, jsonUnflat: v.__xnUnflat, jsonSchema: v.__xnSchema, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, clean: v.__xnClean, keyStats: v.__xnKeyStats, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, csvTable: v.__xnCsvTable, jsonTable: v.__xnJsonTable, jsonTree: v.__xnJsonTree, jsonFlat: v.__xnFlat, jsonUnflat: v.__xnUnflat, jsonSchema: v.__xnSchema, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
       }).catch(function (e) {
         if (requestId === latestSubmit) setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

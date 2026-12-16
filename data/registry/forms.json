@@ -25660,19 +25660,36 @@
      "id": "value",
      "type": "text",
      "multiline": true,
-     "rows": 10,
-     "label": "对象数组",
+     "rows": 12,
+     "isWide": true,
+     "label": "对象或对象数组",
      "default": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"老王\",\"city\":\"上海\"}]",
-     "placeholder": "粘贴对象数组"
+     "placeholder": "粘贴对象数组；每一项都必须是 JSON 对象"
     }
    ],
    "compose": "{value}",
    "example": "[{\"name\":\"小凝\",\"age\":3},{\"name\":\"老王\",\"city\":\"上海\"}]",
    "submitLabel": "统计",
-   "hint": "按对象数组统计每个键出现与缺失几次，并列出类型；空数组会提示。",
-   "empty": "粘贴对象数组后点击「统计」",
+   "copyLabel": "复制结果",
+   "hint": "按对象行统计键出现、缺失、null 与类型；null 算出现，缺失只表示键不存在。空数组会显示正常空态。",
+   "empty": "粘贴对象或对象数组后点击「统计」；也可直接使用默认示例",
+   "shape": "key-coverage-matrix",
    "result": {
-    "primaryMatch": "^共 "
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^共 |^\\(空数组\\)$",
+    "title": "完整键统计",
+    "tag": "覆盖率 · 缺失 · 类型"
+   },
+   "workspace": {
+    "model": "W-12+W-11",
+    "relation": "R2",
+    "layout": "key-coverage-matrix",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": false,
+    "live": false
    },
    "presets": [
     {
