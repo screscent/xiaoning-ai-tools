@@ -35297,15 +35297,33 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "用于 Go 程序通过结构体标签声明文本文法并解析自定义格式，可把配置、业务 DSL 和查询表达式直接映射为带类型的 Go 结构。",
     "source_seq": 1238,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "用结构体字段和标签描述 token、字面量、重复与可选等文法规则，减少手写递归下降解析代码。",
+      "实测解析 `timeout:30 retries:3 workers:8` 得到 3 组键值，timeout=30、retries=3、workers=8，解析错误为 nil。",
+      "默认 Build 使用内置 lexer，`@Ident`、`@Int` 和字面量标签可直接工作；复杂词法可按上游能力另接自定义 lexer。"
+    ],
+    "use_cases": [
+      "为内部工具编写简洁的领域特定语言，例如规则表达式、查询条件、任务参数和文本协议。",
+      "解析具有固定文法的配置或参数模板，再把得到的结构体交给独立的业务校验、权限检查和执行层。",
+      "在低代码、报表或网关产品中解析用户输入的规则文本；上线前仍需限制语法、长度和执行资源。"
+    ],
+    "boundaries": [
+      "v2.1.4 证据只覆盖一条包含 3 个键值的简单输入；嵌套、分支、可选、重复、错误恢复和歧义文法仍需按目标语法逐项测试。",
+      "该库是解析器构建工具，不是现成的配置校验器、表达式执行器、编译器或安全沙箱；字段必填、取值范围、类型转换后的业务约束和权限必须另行实现。",
+      "复杂词法、注释、字符串转义、Unicode、位置信息和错误格式可能需要自定义 lexer 或额外配置，不能由简单样本推断所有格式均可直接解析。",
+      "面向不可信输入时，应限制输入大小、token 数、嵌套深度、解析耗时和递归/回溯行为，并测试病态文法与畸形输入；解析成功不代表表达式可安全执行或具备访问权限。"
+    ],
+    "evidence": {
+      "build": "判定证据记录：v2.1.4 在 CGO_ENABLED=0 环境构建运行；本站未重新编译。v2.1.4 go.mod 已回读为 `github.com/alecthomas/participle/v2`、go 1.18，直接依赖以目标版本 go.mod 为准。",
+      "license_check": "已回读 v2.1.4 COPYING，为 MIT License 文本（Copyright 2017-2022 Alec Thomas）；仍应核对直接、间接依赖许可。",
+      "observed": "判定证据记录：结构化文法解析 `timeout:30 retries:3 workers:8`，pairs=3，timeout=30、retries=3、workers=8，parse err=<nil>；默认 lexer 可处理 @Ident、@Int 与字面量标签。",
+      "note": "该结果只证明指定简单文法与输入，不代表任意 DSL、完整词法语法、错误恢复、性能、fuzz、race 或不可信输入防护已经验证。"
+    },
     "updated_at": "2026-12-16"
   },
   {
