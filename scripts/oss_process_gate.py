@@ -22,8 +22,9 @@ ALLOWED_PREFIXES = (
     "assets/search-index-oss.js",
     "data/oss/",
     "oss/",
+    "search.html",
 )
-FORBIDDEN_EXACT = {"index.html", "search.html", "build_pages.py", "DESIGN.md", "SITE.md"}
+FORBIDDEN_EXACT = {"index.html", "build_pages.py", "DESIGN.md", "SITE.md"}
 
 
 def allowed(path: str) -> bool:

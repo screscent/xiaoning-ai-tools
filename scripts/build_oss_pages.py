@@ -1307,6 +1307,22 @@ def build_search_index(categories, scenarios, libs, changed) -> None:
     write_if_changed(ASSETS_DIR / "search-index-oss.js", content, changed)
 
 
+def refresh_root_search_version(changed: list[str]) -> None:
+    """索引变化时只刷新根搜索页/门户，禁止调用主生成器全量 build。"""
+    main_script = ROOT / "scripts" / "build_pages.py"
+    if not main_script.exists():
+        return
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("xn_main_pages", main_script)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    before = (ROOT / "search.html").read_bytes() if (ROOT / "search.html").exists() else b""
+    module.build_portal_only()
+    after = (ROOT / "search.html").read_bytes() if (ROOT / "search.html").exists() else b""
+    if before != after:
+        changed.append("search.html")
+
+
 def build_site(page_key: str | None = None, ensure_page: bool = False) -> tuple[list[str], dict]:
     categories, scenarios, libs, _overrides, _exemptions = registry_data()
     cat_map = {x["id"]: x for x in categories}
@@ -1374,6 +1390,8 @@ def build_site(page_key: str | None = None, ensure_page: bool = False) -> tuple[
                 other, other_cat, other_scenario, libs,
                 cat_names=cat_names, scenario_names=scenario_names,
             ), changed)
+
+    refresh_root_search_version(changed)
 
     summary = {
         "built_pages": sum(bool(x.get("built")) for x in libs),
