@@ -2025,15 +2025,33 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "用于在 Go 程序中生成多种一维条码与二维码图像，包括 Code128、EAN、QR、DataMatrix 和 PDF417 等常见格式。",
     "source_seq": 69,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "通过不同子包的 Encode 接口生成条码，并用 barcode.Scale 调整输出图像尺寸，再交给 PNG 等图像编码器保存。",
+      "上游 README 列出 Code 128、Code 39、Code 93、Codabar、EAN 13/8、2 of 5 等一维码，以及 QR Code、Aztec、DataMatrix、PDF 417 等格式。",
+      "可用于标签、单据、追溯码和票据等图像生成流程；不同码制的字符集、容量和纠错参数由对应子包约束。"
+    ],
+    "use_cases": [
+      "在仓储、生产或资产标签中生成 Code128 等编码，并接入现有 PDF、图片或打印流程。",
+      "为票据、物料或单据生成 QR、DataMatrix 等二维码，再由业务系统写入实际承载内容。",
+      "在服务端或本地工具中批量生成条码图像；上线前应使用真实打印机、标签纸和扫码设备做端到端验证。"
+    ],
+    "boundaries": [
+      "v1.1.1 的实测只覆盖 Code128 内容 CAP-2026-001 经 Scale 后得到 240x80 图像；没有验证扫码识别率、打印质量、条码等级或其它码制。",
+      "能生成图像不代表内容符合行业编码规则；GS1、追溯、发票或医疗等场景仍需自行校验应用标识符、校验位、字段长度和数据格式。",
+      "实际可扫性还受模块宽度、静区、分辨率、颜色对比、打印缩放、材质和扫码器影响；不能只按像素尺寸判断标签可用。",
+      "各码制支持的字符、长度、纠错级别和尺寸限制不同，非法输入与编码错误必须在业务层处理。"
+    ],
+    "evidence": {
+      "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。",
+      "license_check": "上游记录为 Apache-2.0；仍应核对目标版本及直接、间接依赖许可。",
+      "observed": "判定证据记录：v1.1.1 使用 Code128 编码 CAP-2026-001，经 Scale(240,80) 后图像 bounds=240x80。",
+      "note": "该证据只覆盖指定字符串的 Code128 图像生成和尺寸，不包含解码回读、扫码器测试或印刷质量检测。"
+    },
     "updated_at": "2026-12-16"
   },
   {

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>boombuler/barcode 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于在 Go 程序中生成多种一维条码与二维码图像，包括 Code128、EAN、QR、DataMatrix 和 PDF417 等常见格式 查看 Go 模块 github.com/boombuler/barcode…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/media/boombuler-barcode.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="boombuler/barcode 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于在 Go 程序中生成多种一维条码与二维码图像，包括 Code128、EAN、QR、DataMatrix 和 PDF417 等常见格式 查看 Go 模块 github.com/boombuler/barcode…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/media/boombuler-barcode.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="boombuler/barcode 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于在 Go 程序中生成多种一维条码与二维码图像，包括 Code128、EAN、QR、DataMatrix 和 PDF417 等常见格式 查看 Go 模块 github.com/boombuler/barcode…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"boombuler/barcode","description":"用于在 Go 程序中生成多种一维条码与二维码图像，包括 Code128、EAN、QR、DataMatrix 和 PDF417 等常见格式","codeRepository":"https://github.com/boombuler/barcode","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/media/boombuler-barcode.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"图像与媒体","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/media/"},{"@type":"ListItem","position":4,"name":"boombuler/barcode","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/media/boombuler-barcode.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/boombuler/barcode" data-key="boombuler-barcode">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/media/index.html">图像与媒体</a></li><li><a href="../../c/media/barcode/index.html">条码二维码与颜色</a></li><li aria-current="page">boombuler/barcode</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/media/index.html">图像与媒体</a> / <a href="../../c/media/barcode/index.html">条码二维码与颜色</a></p>
+  <h1>boombuler/barcode</h1>
+  <p class="oss-lead">用于在 Go 程序中生成多种一维条码与二维码图像，包括 Code128、EAN、QR、DataMatrix 和 PDF417 等常见格式</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/boombuler/barcode" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/boombuler/barcode</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>Apache-2.0</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2.1 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>图像与媒体 / 条码二维码与颜色</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于在 Go 程序中生成多种一维条码与二维码图像，包括 Code128、EAN、QR、DataMatrix 和 PDF417 等常见格式</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>通过不同子包的 Encode 接口生成条码，并用 barcode.Scale 调整输出图像尺寸，再交给 PNG 等图像编码器保存。</li><li>上游 README 列出 Code 128、Code 39、Code 93、Codabar、EAN 13/8、2 of 5 等一维码，以及 QR Code、Aztec、DataMatrix、PDF 417 等格式。</li><li>可用于标签、单据、追溯码和票据等图像生成流程；不同码制的字符集、容量和纠错参数由对应子包约束。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>在仓储、生产或资产标签中生成 Code128 等编码，并接入现有 PDF、图片或打印流程。</li><li>为票据、物料或单据生成 QR、DataMatrix 等二维码，再由业务系统写入实际承载内容。</li><li>在服务端或本地工具中批量生成条码图像；上线前应使用真实打印机、标签纸和扫码设备做端到端验证。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/boombuler/barcode</code><button type="button" data-copy="go get github.com/boombuler/barcode" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。</dd></div><div><dt>license_check</dt><dd>上游记录为 Apache-2.0；仍应核对目标版本及直接、间接依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：v1.1.1 使用 Code128 编码 CAP-2026-001，经 Scale(240,80) 后图像 bounds=240x80。</dd></div><div><dt>note</dt><dd>该证据只覆盖指定字符串的 Code128 图像生成和尺寸，不包含解码回读、扫码器测试或印刷质量检测。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>v1.1.1 的实测只覆盖 Code128 内容 CAP-2026-001 经 Scale 后得到 240x80 图像；没有验证扫码识别率、打印质量、条码等级或其它码制。</li><li>能生成图像不代表内容符合行业编码规则；GS1、追溯、发票或医疗等场景仍需自行校验应用标识符、校验位、字段长度和数据格式。</li><li>实际可扫性还受模块宽度、静区、分辨率、颜色对比、打印缩放、材质和扫码器影响；不能只按像素尺寸判断标签可用。</li><li>各码制支持的字符、长度、纠错级别和尺寸限制不同，非法输入与编码错误必须在业务层处理。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>Apache-2.0</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/boombuler/barcode" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/media/barcode/index.html">查看同场景全部 9 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/bennof/ean13" target="_blank" rel="noopener" data-oss-related-key="bennof-ean13" data-oss-detail-href="bennof-ean13.html">bennof/ean13</a></strong><span>bennof/ean13 是 图像与媒体 / 条码二维码与颜色 场景下的 Go 开源库，模块路径为 github.com/bennof/ean13。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/enot-style/go-colorsim" target="_blank" rel="noopener" data-oss-related-key="enot-style-go-colorsim" data-oss-detail-href="enot-style-go-colorsim.html">enot-style/go-colorsim</a></strong><span>enot-style/go-colorsim 是 图像与媒体 / 条码二维码与颜色 场景下的 Go 开源库，模块路径为 github.com/enot-style/go-colorsim。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://honnef.co/go/color" target="_blank" rel="noopener" data-oss-related-key="honnef-co-go-color" data-oss-detail-href="honnef-co-go-color.html">honnef.co/go/color</a></strong><span>honnef.co/go/color 是 图像与媒体 / 条码二维码与颜色 场景下的 Go 开源库，模块路径为 honnef.co/go/color。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/lucasb-eyer/go-colorful" target="_blank" rel="noopener" data-oss-related-key="lucasb-eyer-go-colorful" data-oss-detail-href="lucasb-eyer-go-colorful.html">lucasb-eyer/go-colorful</a></strong><span>lucasb-eyer/go-colorful 是 图像与媒体 / 条码二维码与颜色 场景下的 Go 开源库，模块路径为 github.com/lucasb-eyer/go-colorful。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/pborman/colors" target="_blank" rel="noopener" data-oss-related-key="pborman-colors" data-oss-detail-href="pborman-colors.html">pborman/colors</a></strong><span>pborman/colors 是 图像与媒体 / 条码二维码与颜色 场景下的 Go 开源库，模块路径为 github.com/pborman/colors。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/polestorm/gobarcodego" target="_blank" rel="noopener" data-oss-related-key="polestorm-gobarcodego" data-oss-detail-href="polestorm-gobarcodego.html">polestorm/gobarcodego</a></strong><span>polestorm/gobarcodego 是 图像与媒体 / 条码二维码与颜色 场景下的 Go 开源库，模块路径为 github.com/polestorm/gobarcodego。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/boombuler/barcode" target="_blank" rel="noopener">boombuler/barcode</a><br>模块：<code>github.com/boombuler/barcode</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=b360789c38d7" defer></script>
+<script src="../../../assets/oss-search.js?v=b360789c38d7" defer></script>
+</body>
+</html>
