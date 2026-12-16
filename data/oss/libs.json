@@ -33495,15 +33495,33 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "用于 Go 项目和 CI 流程生成 Linux 软件包，可统一描述包名、版本、维护者、许可、内容文件和打包目标，适合内部交付与离线部署。",
     "source_seq": 1173,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "通过配置描述包元数据和待打包内容；实测解析 YAML 后可读取 name、arch、platform、version、maintainer、vendor、license 和 description。",
+      "可按打包器读取配置；实测 `Get(\"deb\")` 获得 deb 配置，contents=2，`Enumerate()` 返回 `[deb]`。",
+      "面向 deb、rpm 等 Linux 包格式的构建场景，可把二进制、配置、目录和安装脚本纳入统一交付流程；具体格式支持以目标版本为准。"
+    ],
+    "use_cases": [
+      "在 CI 中把 Go 服务二进制、默认配置和 systemd 单元等文件打成内部 deb 或 rpm 包。",
+      "为企业离线环境生成可归档的安装包，统一维护者、版本、许可和文件清单，减少手工打包差异。",
+      "与 GoReleaser 或自定义发布流水线衔接，将构建产物进入制品库、镜像源或人工安装流程；签名和仓库元数据需另行配置。"
+    ],
+    "boundaries": [
+      "v2.49.0 证据只覆盖 YAML `Parse`、`Get(\"deb\")`、元数据读取、contents 计数和 `Enumerate`，没有实际生成、安装或检查 deb 文件，不能把配置解析成功等同于打包成功。",
+      "rpm、apk、archlinux 等其它目标，以及依赖声明、维护脚本、配置文件处理、文件权限、目录、符号链接、压缩和多架构矩阵仍需在目标环境实测。",
+      "nfpm 不替代软件仓库托管、签名密钥管理、仓库元数据更新、漏洞扫描或发行版准入审核；包能安装也不代表系统服务、升级、回滚和卸载行为正确。",
+      "打包配置中的脚本和文件来源可能以高权限在安装或构建阶段执行；应审查脚本、固定输入来源、校验二进制与配置、使用最小权限，并避免把密钥或环境中的敏感文件打入包内。"
+    ],
+    "evidence": {
+      "build": "判定证据记录：v2.49.0 在 CGO_ENABLED=0 环境完成外部探针，本站未重新编译。v2.49.0 go.mod 已回读为 `github.com/goreleaser/nfpm/v2`、go 1.27.4；实际选用应核对工具链要求。",
+      "license_check": "已回读 v2.49.0 LICENSE.md，为 MIT License（Copyright 2018 GoReleaser）；仍应核对直接、间接依赖及被打包文件各自的许可。",
+      "observed": "判定证据记录：`Parse` YAML 后 `Get(\"deb\")` 读到 name=enterprise-portal、arch=amd64、platform=linux、version=1.2.3、maintainer、vendor、license=MIT、description；contents=2，`Enumerate()=[deb]`。",
+      "note": "该结果只证明指定 YAML 配置可解析和枚举，不代表任何 deb/rpm 已成功构建、签名、安装、通过 lint 或被发行版仓库接受。"
+    },
     "updated_at": "2026-12-16"
   },
   {
