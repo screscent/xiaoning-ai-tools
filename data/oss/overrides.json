@@ -1,6 +1,41 @@
 {
   "items": [
     {
+      "id": "colespringer-waxflow-codec-ape",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R055：依据提交 3c1c506 的 APE 解码实测、上游 fixtures、根 go.mod 与 MIT LICENSE 整理；纠正根模块安装路径，并明确只验证解码、分类沿用 media/video 的疑点。",
+      "date": "2026-12-17",
+      "fields": {
+        "module": "github.com/colespringer/waxflow",
+        "summary": "用于在 Go 音频流水线中解析和解码 Monkey's Audio（APE）无损音频；实际导入的是 waxflow 根模块下的 codec/ape 子包，并可配合 container/apen 读取文件帧。",
+        "capabilities": [
+          "实际导入路径为 `github.com/colespringer/waxflow/codec/ape`；该包提供 APE 头部与配置解析、帧解码及解码器资源释放，文件级解复用需配合 `container/apen`，由 seek table 定位音频帧。",
+          "在提交 3c1c506 的 sine-s16.ape 样本上识别 version 3990、compression level 2000、双声道、44100Hz、16bit、1 帧、73728 blocks/frame 与 final=22050。",
+          "本站独立探针解出 1 个 packet、22050 帧/声道；上游 TestFixturesBitExact 与 TestFixturesCoverTheCascades 在同一提交通过。",
+          "源码树还包含编码器、muxer、seek 与损坏样本测试；这些能力只做了 API/测试存在性核对，未作为本站实测通过项。"
+        ],
+        "use_cases": [
+          "在音乐库或内部资产管理工具中读取 APE 文件头、声道、采样率、位深与帧数，用于格式盘点和转码前检查。",
+          "把 APE 解码为 PCM 样本后接入后续音频处理、分析或编码流程；调用方仍需处理标签、封面、输出格式和错误恢复。",
+          "在音频归档或质检工具中抽样验证文件是否可解析、可解码；不能把单个样本成功扩大为整批音乐库均完整。"
+        ],
+        "boundaries": [
+          "本页只验证解码路径，未实测 APE 编码、封装、转码输出、实际听感或与 ffmpeg/参考编码器的全量兼容性。",
+          "该版本 Validate 明确覆盖 FileVersion 3950–3990、8/16/24bit、单/双声道和 1000–5000 的整数压缩级；更旧 3.9x 流、多声道和超出范围的参数可能被拒绝。",
+          "未覆盖全部真实音乐库、损坏/截断文件、恶意样本、超大文件、APEv2 标签边界、seek、性能、内存占用和长时间稳定性；不可信输入仍需大小/时长/资源上限与隔离。",
+          "注册表把该子包归入视频场景，本页按现有分类保留；它实际用于音频。音频内容的版权、许可、隐私及转码分发权限需由使用方另行确认。"
+        ],
+        "evidence": {
+          "build": "判定证据记录：v0.0.0-20261208090934 在 CGO_ENABLED=0 下构建并完成 M5。该伪版本对应提交 3c1c506eb57efb6bf5fb899a0f70fef835ff976a；本站以 go1.26.4 darwin/arm64、CGO_ENABLED=0 复跑解码成功，并运行上游 TestFixturesBitExact/TestFixturesCoverTheCascades 通过。根 go.mod 为 `github.com/colespringer/waxflow`、go 1.26，`codec/ape` 下无独立 go.mod。",
+          "license_check": "已回读提交 3c1c506 根 LICENSE，为 MIT License（Copyright 2026 Cole Springer）；分发时仍需核对依赖、测试素材、封面图片及音乐文件本身的许可。",
+          "observed": "本站 sine-s16.ape 探针：version=3990、level=2000、ch=2、rate=44100、bits=16、frames=1、blocks/frame=73728、final=22050；packets=1、frames/ch=22050，首声道前 6 样本为 [0 2617 1642 4246 3278 5858]。非 APE 垃圾输入 Match=false 且 ParseHeader 返回错误。上游位精确与压缩级覆盖测试均 ok。",
+          "note": "原始判定记录中的首样本序列采用另一种遍历口径，本页不把两组前 6 个数字混为同一断言。单个正弦样本与少量 fixtures 不能证明全部 APE 文件、所有版本/声道、编码、seek、标签或恶意输入安全。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "go-ldap-ldap-v3",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R054：依据 v3.4.15 ParseDN 实测、回源 go.mod/LICENSE 与本站 DN/Filter 转义探针整理；明确未连接目录服务器、未做认证与 TLS/SASL 全矩阵验证。",

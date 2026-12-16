@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>colespringer/waxflow/codec/ape 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于在 Go 音频流水线中解析和解码 Monkey&#x27;s Audio（APE）无损音频；实际导入的是 waxflow 根模块下的 codec/ape 子包，并可配合 container/apen 读取文件帧 查看 Go 模块…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/media/colespringer-waxflow-codec-ape.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="colespringer/waxflow/codec/ape 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于在 Go 音频流水线中解析和解码 Monkey&#x27;s Audio（APE）无损音频；实际导入的是 waxflow 根模块下的 codec/ape 子包，并可配合 container/apen 读取文件帧 查看 Go 模块…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/media/colespringer-waxflow-codec-ape.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="colespringer/waxflow/codec/ape 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于在 Go 音频流水线中解析和解码 Monkey&#x27;s Audio（APE）无损音频；实际导入的是 waxflow 根模块下的 codec/ape 子包，并可配合 container/apen 读取文件帧 查看 Go 模块…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"colespringer/waxflow/codec/ape","description":"用于在 Go 音频流水线中解析和解码 Monkey's Audio（APE）无损音频；实际导入的是 waxflow 根模块下的 codec/ape 子包，并可配合 container/apen 读取文件帧","codeRepository":"https://github.com/colespringer/waxflow","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/media/colespringer-waxflow-codec-ape.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"图像与媒体","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/media/"},{"@type":"ListItem","position":4,"name":"colespringer/waxflow/codec/ape","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/media/colespringer-waxflow-codec-ape.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/colespringer/waxflow" data-key="colespringer-waxflow-codec-ape">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/media/index.html">图像与媒体</a></li><li><a href="../../c/media/video/index.html">视频与流媒体</a></li><li aria-current="page">colespringer/waxflow/codec/ape</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/media/index.html">图像与媒体</a> / <a href="../../c/media/video/index.html">视频与流媒体</a></p>
+  <h1>colespringer/waxflow/codec/ape</h1>
+  <p class="oss-lead">用于在 Go 音频流水线中解析和解码 Monkey&#x27;s Audio（APE）无损音频；实际导入的是 waxflow 根模块下的 codec/ape 子包，并可配合 container/apen 读取文件帧</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/colespringer/waxflow" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/colespringer/waxflow</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2.4 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>图像与媒体 / 视频与流媒体</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于在 Go 音频流水线中解析和解码 Monkey&#x27;s Audio（APE）无损音频；实际导入的是 waxflow 根模块下的 codec/ape 子包，并可配合 container/apen 读取文件帧</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>实际导入路径为 `github.com/colespringer/waxflow/codec/ape`；该包提供 APE 头部与配置解析、帧解码及解码器资源释放，文件级解复用需配合 `container/apen`，由 seek table 定位音频帧。</li><li>在提交 3c1c506 的 sine-s16.ape 样本上识别 version 3990、compression level 2000、双声道、44100Hz、16bit、1 帧、73728 blocks/frame 与 final=22050。</li><li>本站独立探针解出 1 个 packet、22050 帧/声道；上游 TestFixturesBitExact 与 TestFixturesCoverTheCascades 在同一提交通过。</li><li>源码树还包含编码器、muxer、seek 与损坏样本测试；这些能力只做了 API/测试存在性核对，未作为本站实测通过项。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>在音乐库或内部资产管理工具中读取 APE 文件头、声道、采样率、位深与帧数，用于格式盘点和转码前检查。</li><li>把 APE 解码为 PCM 样本后接入后续音频处理、分析或编码流程；调用方仍需处理标签、封面、输出格式和错误恢复。</li><li>在音频归档或质检工具中抽样验证文件是否可解析、可解码；不能把单个样本成功扩大为整批音乐库均完整。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/colespringer/waxflow</code><button type="button" data-copy="go get github.com/colespringer/waxflow" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>判定证据记录：v0.0.0-20261208090934 在 CGO_ENABLED=0 下构建并完成 M5。该伪版本对应提交 3c1c506eb57efb6bf5fb899a0f70fef835ff976a；本站以 go1.26.4 darwin/arm64、CGO_ENABLED=0 复跑解码成功，并运行上游 TestFixturesBitExact/TestFixturesCoverTheCascades 通过。根 go.mod 为 `github.com/colespringer/waxflow`、go 1.26，`codec/ape` 下无独立 go.mod。</dd></div><div><dt>license_check</dt><dd>已回读提交 3c1c506 根 LICENSE，为 MIT License（Copyright 2026 Cole Springer）；分发时仍需核对依赖、测试素材、封面图片及音乐文件本身的许可。</dd></div><div><dt>observed</dt><dd>本站 sine-s16.ape 探针：version=3990、level=2000、ch=2、rate=44100、bits=16、frames=1、blocks/frame=73728、final=22050；packets=1、frames/ch=22050，首声道前 6 样本为 [0 2617 1642 4246 3278 5858]。非 APE 垃圾输入 Match=false 且 ParseHeader 返回错误。上游位精确与压缩级覆盖测试均 ok。</dd></div><div><dt>note</dt><dd>原始判定记录中的首样本序列采用另一种遍历口径，本页不把两组前 6 个数字混为同一断言。单个正弦样本与少量 fixtures 不能证明全部 APE 文件、所有版本/声道、编码、seek、标签或恶意输入安全。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>本页只验证解码路径，未实测 APE 编码、封装、转码输出、实际听感或与 ffmpeg/参考编码器的全量兼容性。</li><li>该版本 Validate 明确覆盖 FileVersion 3950–3990、8/16/24bit、单/双声道和 1000–5000 的整数压缩级；更旧 3.9x 流、多声道和超出范围的参数可能被拒绝。</li><li>未覆盖全部真实音乐库、损坏/截断文件、恶意样本、超大文件、APEv2 标签边界、seek、性能、内存占用和长时间稳定性；不可信输入仍需大小/时长/资源上限与隔离。</li><li>注册表把该子包归入视频场景，本页按现有分类保留；它实际用于音频。音频内容的版权、许可、隐私及转码分发权限需由使用方另行确认。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/colespringer/waxflow" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/media/video/index.html">查看同场景全部 18 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/alfg/mp4" target="_blank" rel="noopener" data-oss-related-key="alfg-mp4" data-oss-detail-href="alfg-mp4.html">alfg/mp4</a></strong><span>alfg/mp4 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/alfg/mp4。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/bluenviron/gortsplib" target="_blank" rel="noopener" data-oss-related-key="bluenviron-gortsplib-v5" data-oss-detail-href="bluenviron-gortsplib-v5.html">bluenviron/gortsplib/v5</a></strong><span>bluenviron/gortsplib/v5 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/bluenviron/gortsplib/v5。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/coding-socks/matroska" target="_blank" rel="noopener" data-oss-related-key="coding-socks-matroska" data-oss-detail-href="coding-socks-matroska.html">coding-socks/matroska</a></strong><span>coding-socks/matroska 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/coding-socks/matroska。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/datarhei/gosrt" target="_blank" rel="noopener" data-oss-related-key="datarhei-gosrt" data-oss-detail-href="datarhei-gosrt.html">datarhei/gosrt</a></strong><span>datarhei/gosrt 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/datarhei/gosrt。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/datarhei/joy4" target="_blank" rel="noopener" data-oss-related-key="datarhei-joy4" data-oss-detail-href="datarhei-joy4.html">datarhei/joy4</a></strong><span>datarhei/joy4 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/datarhei/joy4。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/foundatn-io/go-pic" target="_blank" rel="noopener" data-oss-related-key="foundatn-io-go-pic" data-oss-detail-href="foundatn-io-go-pic.html">foundatn-io/go-pic</a></strong><span>foundatn-io/go-pic 是 图像与媒体 / 视频与流媒体 场景下的 Go 开源库，模块路径为 github.com/foundatn-io/go-pic。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/colespringer/waxflow" target="_blank" rel="noopener">colespringer/waxflow/codec/ape</a><br>模块：<code>github.com/colespringer/waxflow</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=154ffecdd52f" defer></script>
+<script src="../../../assets/oss-search.js?v=154ffecdd52f" defer></script>
+</body>
+</html>
