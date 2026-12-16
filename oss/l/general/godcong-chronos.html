@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>godcong/chronos 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于 Go 程序中的农历、干支与相关传统历法计算，可把指定日期转换为农历文本，并提供八字等扩展信息 查看 Go 模块 github.com/godcong/chronos 的安装命令、许可证、验证证据、限制与相关库。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/general/godcong-chronos.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="godcong/chronos 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于 Go 程序中的农历、干支与相关传统历法计算，可把指定日期转换为农历文本，并提供八字等扩展信息 查看 Go 模块 github.com/godcong/chronos 的安装命令、许可证、验证证据、限制与相关库。">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/general/godcong-chronos.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="godcong/chronos 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于 Go 程序中的农历、干支与相关传统历法计算，可把指定日期转换为农历文本，并提供八字等扩展信息 查看 Go 模块 github.com/godcong/chronos 的安装命令、许可证、验证证据、限制与相关库。">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"godcong/chronos","description":"用于 Go 程序中的农历、干支与相关传统历法计算，可把指定日期转换为农历文本，并提供八字等扩展信息","codeRepository":"https://github.com/godcong/chronos","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/general/godcong-chronos.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"通用与基础","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/general/"},{"@type":"ListItem","position":4,"name":"godcong/chronos","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/general/godcong-chronos.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/godcong/chronos" data-key="godcong-chronos">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/general/index.html">通用与基础</a></li><li><a href="../../c/general/datetime/index.html">日期与时间</a></li><li aria-current="page">godcong/chronos</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/general/index.html">通用与基础</a> / <a href="../../c/general/datetime/index.html">日期与时间</a></p>
+  <h1>godcong/chronos</h1>
+  <p class="oss-lead">用于 Go 程序中的农历、干支与相关传统历法计算，可把指定日期转换为农历文本，并提供八字等扩展信息</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/godcong/chronos" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/godcong/chronos</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2.1 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>通用与基础 / 日期与时间</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于 Go 程序中的农历、干支与相关传统历法计算，可把指定日期转换为农历文本，并提供八字等扩展信息</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>根据完整日期时间计算农历日期；实测可返回丙午年十月廿七日，并标识 Type=lunar。</li><li>提供 EightCharacter 等扩展结果；实测指定样本的八字结果长度为 8。</li><li>可用于日历展示、传统节日提示、民俗类内容或需要农历日期辅助的业务场景。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>在日历或合同日期展示中增加农历、干支等辅助信息。</li><li>为排班、节庆或民俗内容提供日期转换输入，但法定节假日和调休仍需独立数据源。</li><li>在受控的内部工具中处理已验证格式的日期时间，并对结果做业务规则复核。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/godcong/chronos</code><button type="button" data-copy="go get github.com/godcong/chronos" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>判定记录：v1.0.0 在 CGO=0 环境构建通过；本站未重新编译。</dd></div><div><dt>license_check</dt><dd>上游记录为 MIT；仍应核对目标版本及直接、间接依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：CalculateLunar(&quot;2026/12/05 09:00&quot;) 返回丙午年十月廿七日，Type=lunar，EightCharacter 长度 8；New(time) 后调用 LunarDate 得到一致结果。</dd></div><div><dt>note</dt><dd>同一证据明确记录：输入缺少时分等异常格式会 parse 失败并在 EightCharacter 触发 panic。该风险未被单次正常样本的 PASS 覆盖。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>已记录健壮性问题：缺少时分等不符合预期格式的输入可能解析失败，并在 EightCharacter 路径因负索引触发 panic。对外服务必须先严格校验完整格式，并在调用边界做 panic 隔离，不能直接透传用户输入。</li><li>v1.0.0 证据只覆盖 2026-12-05 09:00 一个样本；其它年份、时区、节气、闰月和极端日期需要建立自己的对照样本。</li><li>农历、干支、八字和节气可能存在不同历法或民俗口径；适用年份、准确性和输出规则需由业务或专业数据源复核。</li><li>农历日期不等于法定节假日、调休、工作日或公司排班规则；不要用该库单独决定考勤、合同期限或薪酬计算。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/godcong/chronos" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/general/datetime/index.html">查看同场景全部 25 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/6tail/tyme4go" target="_blank" rel="noopener" data-oss-related-key="6tail-tyme4go" data-oss-detail-href="6tail-tyme4go.html">6tail/tyme4go</a></strong><span>6tail/tyme4go 是 通用与基础 / 日期与时间 场景下的 Go 开源库，模块路径为 github.com/6tail/tyme4go。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/bbetov/isoduration" target="_blank" rel="noopener" data-oss-related-key="bbetov-isoduration" data-oss-detail-href="bbetov-isoduration.html">bbetov/isoduration</a></strong><span>bbetov/isoduration 是 通用与基础 / 日期与时间 场景下的 Go 开源库，模块路径为 github.com/bbetov/isoduration。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/bobadilla-tech/business-days-calculator" target="_blank" rel="noopener" data-oss-related-key="bobadilla-tech-business-days-calculator" data-oss-detail-href="bobadilla-tech-business-days-calculator.html">bobadilla-tech/business-days-calculator</a></strong><span>bobadilla-tech/business-days-calculator 是 通用与基础 / 日期与时间 场景下的 Go 开源库，模块路径为…</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/bububa/TimeNLP" target="_blank" rel="noopener" data-oss-related-key="bububa-timenlp" data-oss-detail-href="bububa-timenlp.html">bububa/TimeNLP</a></strong><span>bububa/TimeNLP 是 通用与基础 / 日期与时间 场景下的 Go 开源库，模块路径为 github.com/bububa/TimeNLP。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/araddon/dateparse" target="_blank" rel="noopener" data-oss-related-key="dateparse" data-oss-detail-href="dateparse.html">dateparse</a></strong><span>dateparse 是 通用与基础 / 日期与时间 场景下的 Go 开源库，模块路径为 github.com/araddon/dateparse。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/ericsonweah/rawgo" target="_blank" rel="noopener" data-oss-related-key="ericsonweah-rawgo-primitives-queueing" data-oss-detail-href="ericsonweah-rawgo-primitives-queueing.html">ericsonweah/rawgo/primitives/queueing</a></strong><span>ericsonweah/rawgo/primitives/queueing 是 通用与基础 / 日期与时间 场景下的 Go 开源库，模块路径为…</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/godcong/chronos" target="_blank" rel="noopener">godcong/chronos</a><br>模块：<code>github.com/godcong/chronos</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=ae80706d6987" defer></script>
+<script src="../../../assets/oss-search.js?v=ae80706d6987" defer></script>
+</body>
+</html>
