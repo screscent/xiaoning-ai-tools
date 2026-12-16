@@ -1,6 +1,39 @@
 {
   "items": [
     {
+      "id": "yosida95-uritemplate-v3",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R042：依据 v3.0.2 RFC6570 路径、查询与列表展开及非法模板证据整理；明确 URI 展开不等于 URL 安全校验，并补充回调注入与 SSRF 边界。",
+      "date": "2026-12-16",
+      "fields": {
+        "summary": "用于 Go 程序按 RFC 6570 URI 模板把变量展开为路径和查询字符串，适合 REST 客户端、回调地址、报表链接和 API 网关的 URL 构造。",
+        "capabilities": [
+          "解析模板中的变量表达式；实测可识别 orderId、expand、fields 三个变量。",
+          "支持路径段与查询参数展开；实测订单号和查询字段被正确填入，逗号等字符按规则编码为 `%2C`。",
+          "支持列表变量的爆炸式查询展开；实测 `{?tags*}` 可生成重复的 `tags=q4&tags=cn` 参数，非法模板会返回错误。"
+        ],
+        "use_cases": [
+          "根据订单号、客户 ID 和展开字段构造 REST API 请求地址，减少手工字符串拼接和遗漏编码。",
+          "生成报表下载、筛选查询和通知回调链接，并对列表参数使用重复键或约定的展开形式。",
+          "在 API 网关或 SDK 中集中管理 URL 模板；实际发起请求前仍需校验目标主机、认证、超时和重定向策略。"
+        ],
+        "boundaries": [
+          "v3.0.2 证据只覆盖一个路径/查询组合模板、一个列表展开和一个非法模板；RFC 6570 的全部操作符、前缀、爆炸、保留字符、空值和异常变量类型仍需测试。",
+          "模板展开主要解决语法和编码，不验证 URL 是否可访问、是否属于允许的主机、是否使用安全 scheme，也不提供 HTTP 请求、重试或鉴权。",
+          "把用户可控变量写入模板，或允许用户控制模板本身，可能改变路径、查询参数甚至目标地址；必须限制模板来源，并对展开结果执行 URL 解析、主机 allowlist、参数约束和权限检查。",
+          "用于 webhook、回调或服务端抓取时，还需防范 SSRF、开放重定向、参数污染和凭据随重定向泄露；不要把 `%xx` 编码或模板校验通过当作安全审批。"
+        ],
+        "evidence": {
+          "build": "上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。v3.0.2 go.mod 已回读为 `github.com/yosida95/uritemplate/v3`、go 1.14。",
+          "license_check": "已回读本机模块缓存中的 v3.0.2 LICENSE，为 BSD-3-Clause 文本（Copyright 2016, Kohei YOSHIDA）；仍应核对直接、间接依赖许可。",
+          "observed": "判定证据记录：模板 `https://api.example.com/v1/orders{/orderId}{?expand,fields}` 展开为 `/orders/SO-001?expand=customer%2Citems&fields=amount`；`{?tags*}` 展开为 `?tags=q4&tags=cn`；非法模板报错。",
+          "note": "该结果只证明指定模板和变量的展开行为，不代表 RFC 6570 全规范、所有边界编码、URL 安全、HTTP 兼容性或性能已经验证。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "govalues-money",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R041：依据 v0.2.4 多币种金额解析、加法、乘法与跨币种拒绝证据整理；明确小数精度、舍入分摊、汇率和财务合规边界。",
