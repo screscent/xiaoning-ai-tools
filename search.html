@@ -22,7 +22,7 @@
 <script>window.OSS_SEARCH_CONFIG={"release_state": "preview", "public_nav": false, "public_search": false, "indexing": false, "sitemap": false, "llms": false, "schema": "oss-portal-release@1", "indexnow": false, "preview_query": "oss_preview=1", "updated_at": "2026-12-16", "owner": "小凝（月绡凝）", "reason": "R002 仅做 GitHub 统一门户与搜索 preview 接入；Phase 5 才评估公开导航、索引与 sitemap/llms。"};</script>
 <script src="assets/search-core.js"></script>
 <script src="assets/search-index.js"></script>
-<script src="assets/search-index-oss.js?v=cb6e56356323"></script>
+<script src="assets/search-index-oss.js?v=52b8b56f8380"></script>
 <script>
 const toolIdx=(window.SEARCH_INDEX||[]).map(x=>({...x,type:'tool'}));
 const ossIdx=(window.OSS_SEARCH_INDEX||[]).map(x=>({...x,type:'oss',n:x.name||'',k:[x.id,x.module].filter(Boolean).join(' '),d:x.desc||'',tn:x.type==='lib'?(x.built?'开源库说明书':'开源库目录条目'):x.type==='category'?'开源库分类':'开源库场景',c:'',u:'oss/'+x.url}));

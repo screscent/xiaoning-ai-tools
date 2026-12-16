@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>philandstuff/dhall-golang/v6 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于在 Go 程序中解析 Dhall 配置语言并转换为结构体，适合需要类型、复用和环境参数管理的配置即代码场景 查看 Go 模块 github.com/philandstuff/dhall-golang/v6…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/philandstuff-dhall-golang-v6.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="philandstuff/dhall-golang/v6 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于在 Go 程序中解析 Dhall 配置语言并转换为结构体，适合需要类型、复用和环境参数管理的配置即代码场景 查看 Go 模块 github.com/philandstuff/dhall-golang/v6…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/philandstuff-dhall-golang-v6.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="philandstuff/dhall-golang/v6 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于在 Go 程序中解析 Dhall 配置语言并转换为结构体，适合需要类型、复用和环境参数管理的配置即代码场景 查看 Go 模块 github.com/philandstuff/dhall-golang/v6…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"philandstuff/dhall-golang/v6","description":"用于在 Go 程序中解析 Dhall 配置语言并转换为结构体，适合需要类型、复用和环境参数管理的配置即代码场景","codeRepository":"https://github.com/philandstuff/dhall-golang","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/philandstuff-dhall-golang-v6.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"数据与格式","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/data/"},{"@type":"ListItem","position":4,"name":"philandstuff/dhall-golang/v6","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/philandstuff-dhall-golang-v6.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/philandstuff/dhall-golang/v6" data-key="philandstuff-dhall-golang-v6">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/data/index.html">数据与格式</a></li><li><a href="../../c/data/format/index.html">序列化与格式</a></li><li aria-current="page">philandstuff/dhall-golang/v6</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/data/index.html">数据与格式</a> / <a href="../../c/data/format/index.html">序列化与格式</a></p>
+  <h1>philandstuff/dhall-golang/v6</h1>
+  <p class="oss-lead">用于在 Go 程序中解析 Dhall 配置语言并转换为结构体，适合需要类型、复用和环境参数管理的配置即代码场景</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/philandstuff/dhall-golang" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/philandstuff/dhall-golang/v6</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>5 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>数据与格式 / 序列化与格式</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于在 Go 程序中解析 Dhall 配置语言并转换为结构体，适合需要类型、复用和环境参数管理的配置即代码场景</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>通过 Unmarshal 将 Dhall record 解码到 Go 结构体字段；实测覆盖字符串、整数和浮点值。</li><li>利用 Dhall 的类型与归一化语义组织配置；具体语言特性和版本支持需对照目标版本文档。</li><li>可用于多环境参数、部署配置和应用设置，并与现有配置加载、校验流程组合。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>把环境、副本数、限流阈值等部署参数写成 Dhall，并在服务启动时加载到强类型配置结构。</li><li>通过 Dhall 的复用和类型能力管理多环境配置，减少复制粘贴和字段类型错误。</li><li>在 CI 中解析和校验配置，再生成应用所需的其它格式；导入来源和哈希应纳入审查。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/philandstuff/dhall-golang/v6</code><button type="button" data-copy="go get github.com/philandstuff/dhall-golang/v6" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>判定记录：v6.0.2 在 CGO=0 环境构建通过；本站未重新编译。</dd></div><div><dt>license_check</dt><dd>上游记录为 MIT；仍应核对目标版本及直接、间接依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：dhall.Unmarshal 将 {Environment=&quot;prod&quot;, Replicas=3, RateLimit=12.5} 解入 Go struct，输出 env=prod、replicas=3、rate=12.5，字段一致。</dd></div><div><dt>note</dt><dd>该结果只证明简单 record 的解码；未验证 import、远程源、复杂语言特性、性能和错误恢复。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>v6.0.2 证据只覆盖一个不含 import 的简单 record；函数、联合类型、复杂嵌套、归一化和错误诊断未在本页实测。</li><li>含 import 的配置需要额外的解析器、本地文件或网络访问策略；远程 import 还涉及可用性、内容固定、哈希校验和供应链信任。</li><li>Dhall 不是 JSON/YAML 的直接替代，团队需要学习其类型和语法；与其它系统交互时仍需明确导出格式和版本兼容。</li><li>不要把数据库密码、Token 或私钥直接写入配置仓库；密钥应由专用秘密管理系统注入，并限制配置文件与导入缓存的权限。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/philandstuff/dhall-golang" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/data/format/index.html">查看同场景全部 166 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/a8m/rql" target="_blank" rel="noopener" data-oss-related-key="a8m-rql" data-oss-detail-href="a8m-rql.html">a8m/rql</a></strong><span>a8m/rql 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/a8m/rql。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/abcubed3/okf" target="_blank" rel="noopener" data-oss-related-key="abcubed3-okf" data-oss-detail-href="abcubed3-okf.html">abcubed3/okf</a></strong><span>abcubed3/okf 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/abcubed3/okf。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/airmrcr/go-problem" target="_blank" rel="noopener" data-oss-related-key="airmrcr-go-problem" data-oss-detail-href="airmrcr-go-problem.html">airmrcr/go-problem</a></strong><span>airmrcr/go-problem 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/airmrcr/go-problem。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/akif999/srec" target="_blank" rel="noopener" data-oss-related-key="akif999-srec" data-oss-detail-href="akif999-srec.html">akif999/srec</a></strong><span>akif999/srec 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/akif999/srec。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/alonsoburon/odcs-go" target="_blank" rel="noopener" data-oss-related-key="alonsoburon-odcs-go" data-oss-detail-href="alonsoburon-odcs-go.html">alonsoburon/odcs-go</a></strong><span>alonsoburon/odcs-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/alonsoburon/odcs-go。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/amazon-ion/ion-go" target="_blank" rel="noopener" data-oss-related-key="amzn-ion-go" data-oss-detail-href="amzn-ion-go.html">amzn/ion-go</a></strong><span>amzn/ion-go 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/amazon-ion/ion-go。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/philandstuff/dhall-golang" target="_blank" rel="noopener">philandstuff/dhall-golang/v6</a><br>模块：<code>github.com/philandstuff/dhall-golang/v6</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=52b8b56f8380" defer></script>
+<script src="../../../assets/oss-search.js?v=52b8b56f8380" defer></script>
+</body>
+</html>

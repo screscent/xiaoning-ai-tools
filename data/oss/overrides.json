@@ -1,6 +1,39 @@
 {
   "items": [
     {
+      "id": "philandstuff-dhall-golang-v6",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R027：依据 v6.0.2 Dhall record 解码到 Go 结构体的证据整理；明确 import、配置供应链和密钥管理边界，不把 Dhall 等同普通 JSON/YAML。",
+      "date": "2026-12-16",
+      "fields": {
+        "summary": "用于在 Go 程序中解析 Dhall 配置语言并转换为结构体，适合需要类型、复用和环境参数管理的配置即代码场景。",
+        "capabilities": [
+          "通过 Unmarshal 将 Dhall record 解码到 Go 结构体字段；实测覆盖字符串、整数和浮点值。",
+          "利用 Dhall 的类型与归一化语义组织配置；具体语言特性和版本支持需对照目标版本文档。",
+          "可用于多环境参数、部署配置和应用设置，并与现有配置加载、校验流程组合。"
+        ],
+        "use_cases": [
+          "把环境、副本数、限流阈值等部署参数写成 Dhall，并在服务启动时加载到强类型配置结构。",
+          "通过 Dhall 的复用和类型能力管理多环境配置，减少复制粘贴和字段类型错误。",
+          "在 CI 中解析和校验配置，再生成应用所需的其它格式；导入来源和哈希应纳入审查。"
+        ],
+        "boundaries": [
+          "v6.0.2 证据只覆盖一个不含 import 的简单 record；函数、联合类型、复杂嵌套、归一化和错误诊断未在本页实测。",
+          "含 import 的配置需要额外的解析器、本地文件或网络访问策略；远程 import 还涉及可用性、内容固定、哈希校验和供应链信任。",
+          "Dhall 不是 JSON/YAML 的直接替代，团队需要学习其类型和语法；与其它系统交互时仍需明确导出格式和版本兼容。",
+          "不要把数据库密码、Token 或私钥直接写入配置仓库；密钥应由专用秘密管理系统注入，并限制配置文件与导入缓存的权限。"
+        ],
+        "evidence": {
+          "build": "判定记录：v6.0.2 在 CGO=0 环境构建通过；本站未重新编译。",
+          "license_check": "上游记录为 MIT；仍应核对目标版本及直接、间接依赖许可。",
+          "observed": "判定证据记录：dhall.Unmarshal 将 {Environment=\"prod\", Replicas=3, RateLimit=12.5} 解入 Go struct，输出 env=prod、replicas=3、rate=12.5，字段一致。",
+          "note": "该结果只证明简单 record 的解码；未验证 import、远程源、复杂语言特性、性能和错误恢复。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "goccy-go-json",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R026：依据 v0.12.0 与 encoding/json 指定样本字节一致、中文回解和万条数据输出证据整理；不把样本结果表述为全量兼容或性能基准。",
