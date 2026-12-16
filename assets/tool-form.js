@@ -5337,6 +5337,73 @@
       });
     }
 
+    function renderJsonPathValuesShell(raw, meta) {
+      if (!meta || !Array.isArray(meta.rows) || !meta.stats) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var st = meta.stats;
+      return '<div class="ws-xnpaths" data-total="' + Number(st.totalLeaves || 0) + '" data-matches="0" data-shown="0">' +
+        '<div class="ws-xnpaths-head"><div><h3>叶子路径与值</h3><p>每个标量叶子一行；特殊键使用 ["键名"]。路径是定位文本，不支持 JSONPath 查询。</p></div><span class="ws-xnpaths-tag">完整清单 · 数字保留源文</span></div>' +
+        '<dl class="ws-xnpaths-stats"><div><dt>叶子总数</dt><b data-pathvals-stat="total">' + Number(st.totalLeaves || 0) + '</b></div><div><dt>最大深度</dt><b data-pathvals-stat="depth">' + Number(st.maxDepth || 0) + '</b></div><div><dt>路径字符</dt><b data-pathvals-stat="pathchars">' + Number(st.pathChars || 0) + '</b></div><div><dt> unsafe / 溢出数字</dt><b data-pathvals-stat="numbers">' + Number(st.unsafeNumbers || 0) + ' / ' + Number(st.overflowNumbers || 0) + '</b></div></dl>' +
+        '<div class="ws-xnpaths-tools"><label class="ws-xnpaths-search"><span>搜索路径、值或类型</span><input type="search" data-pathvals-search placeholder="例如 b.c、10、string" autocomplete="off"></label><button type="button" class="ghost" data-pathvals-clear>清空搜索</button><button type="button" class="ghost ws-xnpaths-export" data-pathvals-export>复制筛选 TSV</button></div>' +
+        '<p class="ws-xnpaths-status" data-pathvals-status aria-live="polite"></p>' +
+        '<div class="ws-xnpaths-tablewrap"><table class="ws-xnpaths-table"><caption>叶子路径、JSON 值与单行复制操作</caption><thead><tr><th scope="col">#</th><th scope="col">路径</th><th scope="col">值</th><th scope="col">操作</th></tr></thead><tbody data-pathvals-rows></tbody></table></div>' +
+        '<p class="ws-xnpaths-empty" data-pathvals-empty hidden><strong>没有匹配的叶子</strong><span>清空搜索可恢复全部路径；完整原始文本与复制结果不受筛选影响。</span></p>' +
+        '<button type="button" class="ghost ws-xnpaths-more" data-pathvals-more hidden>再显示 300 条</button>' +
+        '<details class="ws-xnpaths-raw"><summary>查看完整叶子文本（与复制结果一致）</summary><pre class="result-code"><code data-pathvals-raw="1"></code></pre></details>' +
+        '<p class="ws-xnpaths-note">数字按输入原文显示；对象保持源文顺序。TSV 会转义反斜杠、Tab 和换行，导出当前筛选的全部行，不受分批显示限制。</p></div>';
+    }
+    function mountJsonPathValues(raw, meta) {
+      var box = card.querySelector(".ws-xnpaths"); if (!box) return;
+      var allRows = meta.rows, PAGE = 300, query = "", limit = PAGE, matched = [];
+      var tbody = box.querySelector("[data-pathvals-rows]"), search = box.querySelector("[data-pathvals-search]"), clear = box.querySelector("[data-pathvals-clear]"), exportButton = box.querySelector("[data-pathvals-export]"), more = box.querySelector("[data-pathvals-more]"), status = box.querySelector("[data-pathvals-status]"), empty = box.querySelector("[data-pathvals-empty]");
+      function copyText(text, ok) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { if (msg) msg.textContent = ok; }).catch(function () { if (msg) msg.textContent = "复制失败"; }); else if (msg) msg.textContent = "复制不可用"; }
+      function filtered() {
+        var q = query.trim().toLowerCase();
+        return q ? allRows.filter(function (r) { return [r.path, r.value, r.kind].join(" ").toLowerCase().indexOf(q) >= 0; }) : allRows;
+      }
+      function makeRow(r) {
+        var tr = document.createElement("tr"); tr.className = "ws-xnpaths-row"; tr.dataset.leafId = r.leafId; tr.dataset.index = String(r.index); tr.dataset.kind = r.kind;
+        var no = document.createElement("td"); no.className = "ws-xnpaths-no"; no.textContent = String(r.index); tr.appendChild(no);
+        var pathCell = document.createElement("td"); pathCell.className = "ws-xnpaths-path"; var pathCode = document.createElement("code"); pathCode.textContent = r.path; pathCell.appendChild(pathCode); tr.appendChild(pathCell);
+        var valueCell = document.createElement("td"); valueCell.className = "ws-xnpaths-value"; var valueCode = document.createElement("code"); valueCode.textContent = r.value; valueCell.appendChild(valueCode); tr.appendChild(valueCell);
+        var actions = document.createElement("td"); actions.className = "ws-xnpaths-actions";
+        var pathButton = document.createElement("button"); pathButton.type = "button"; pathButton.dataset.xnpathsPath = r.leafId; pathButton.textContent = "复制路径"; pathButton.setAttribute("aria-label", "复制第 " + r.index + " 条路径");
+        var valueButton = document.createElement("button"); valueButton.type = "button"; valueButton.dataset.xnpathsValue = r.leafId; valueButton.textContent = "复制值"; valueButton.setAttribute("aria-label", "复制第 " + r.index + " 条值");
+        actions.appendChild(pathButton); actions.appendChild(valueButton); tr.appendChild(actions); return tr;
+      }
+      function render() {
+        matched = filtered(); var shown = Math.min(limit, matched.length);
+        var fragment = document.createDocumentFragment(); for (var i = 0; i < shown; i++) fragment.appendChild(makeRow(matched[i]));
+        tbody.replaceChildren(fragment);
+        box.dataset.matches = String(matched.length); box.dataset.shown = String(shown);
+        status.textContent = allRows.length ? "显示 " + shown + " / " + matched.length + " 条匹配（全部共 " + allRows.length + " 叶）" : "无叶子节点：空对象和空数组不生成路径";
+        empty.hidden = !(matched.length === 0 && allRows.length > 0);
+        more.hidden = shown >= matched.length; more.textContent = "再显示 300 条（剩余 " + Math.max(0, matched.length - shown) + "）";
+        exportButton.disabled = allRows.length === 0; exportButton.setAttribute("aria-disabled", allRows.length === 0 ? "true" : "false");
+        search.disabled = allRows.length === 0; clear.disabled = allRows.length === 0;
+      }
+      search.addEventListener("input", function () { query = search.value; limit = PAGE; render(); });
+      clear.addEventListener("click", function () { query = ""; search.value = ""; limit = PAGE; render(); search.focus(); });
+      more.addEventListener("click", function () { limit += PAGE; render(); });
+      tbody.addEventListener("click", function (event) {
+        var pathButton = event.target && event.target.closest ? event.target.closest("[data-xnpaths-path]") : null;
+        var valueButton = event.target && event.target.closest ? event.target.closest("[data-xnpaths-value]") : null;
+        var button = pathButton || valueButton; if (!button || !tbody.contains(button)) return;
+        event.preventDefault(); event.stopPropagation();
+        var id = pathButton ? pathButton.dataset.xnpathsPath : valueButton.dataset.xnpathsValue;
+        var row = allRows.find(function (r) { return r.leafId === id; }); if (!row) return;
+        if (pathButton) copyText(row.path, "已复制路径"); else copyText(row.value, "已复制值");
+      });
+      function tsvCell(v) { return String(v).replace(/\\/g, "\\\\").replace(/\t/g, "\\t").replace(/\r/g, "\\r").replace(/\n/g, "\\n"); }
+      exportButton.addEventListener("click", function (event) {
+        event.preventDefault(); event.stopPropagation();
+        if (!matched.length) { if (msg) msg.textContent = "没有可导出的叶子"; return; }
+        var lines = ["index\tpath\tvalue\tkind"];
+        matched.forEach(function (r) { lines.push([r.index, r.path, r.value, r.kind].map(tsvCell).join("\t")); });
+        copyText(lines.join("\n"), "已导出筛选 TSV");
+      });
+      render();
+    }
+
     function renderCsvTable(raw, meta) {
       if (!meta || !Array.isArray(meta.header) || !Array.isArray(meta.rows)) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var stats = '<dl class="ws-csvtable-stats">' +
@@ -6773,7 +6840,7 @@
       card.className = "result-card is-error";
       card.dataset.raw = String(text == null ? "" : text);
       delete card.dataset.hasResult;
-      card.innerHTML = '<p class="result-error" id="formError">' + esc(text) + "</p>" + (cfg.key === "types" ? '<button type="button" class="ghost ws-xntypes-export" data-typestats-export disabled aria-disabled="true">复制六类 TSV</button>' : "");
+      card.innerHTML = '<p class="result-error" id="formError">' + esc(text) + "</p>" + (cfg.key === "types" ? '<button type="button" class="ghost ws-xntypes-export" data-typestats-export disabled aria-disabled="true">复制六类 TSV</button>' : "") + (cfg.key === "pathvals" ? '<button type="button" class="ghost ws-xnpaths-export" data-pathvals-export disabled aria-disabled="true">复制筛选 TSV</button>' : "");
       setFieldError(field);
       if (state) state.textContent = "需要调整";
       var out = $("out"); if (out) out.textContent = String(text || "");
@@ -7122,6 +7189,7 @@
           : cfg.key === "clean" && meta && meta.clean ? renderJsonCleanShell(raw, meta.clean)
           : cfg.key === "keystats" && meta && meta.keyStats ? renderJsonKeyStatsShell(raw, meta.keyStats)
           : cfg.key === "types" && meta && meta.typeStats ? renderJsonTypeStatsShell(raw, meta.typeStats)
+          : cfg.key === "pathvals" && meta && meta.pathValues ? renderJsonPathValuesShell(raw, meta.pathValues)
           : '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
       } else if (view === "rv02" || view === "RV-02") {
         var rows = raw.split(/\r?\n/).map(function (line) {
@@ -7169,6 +7237,11 @@
         var typeStatsRawNode = card.querySelector("[data-typestats-raw]");
         if (typeStatsRawNode) typeStatsRawNode.textContent = raw;
         mountJsonTypeStats(raw, meta.typeStats);
+      }
+      if (cfg.key === "pathvals" && meta && meta.pathValues) {
+        var pathValuesRawNode = card.querySelector("[data-pathvals-raw]");
+        if (pathValuesRawNode) pathValuesRawNode.textContent = raw;
+        mountJsonPathValues(raw, meta.pathValues);
       }
       if (cfg.key === "unflat" && meta && meta.jsonUnflat) {
         var unflatRawNode = card.querySelector("[data-unflat-raw]");
@@ -7277,7 +7350,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v), v.__xnField); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, clean: v.__xnClean, keyStats: v.__xnKeyStats, typeStats: v.__xnTypeStats, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, csvTable: v.__xnCsvTable, jsonTable: v.__xnJsonTable, jsonTree: v.__xnJsonTree, jsonFlat: v.__xnFlat, jsonUnflat: v.__xnUnflat, jsonSchema: v.__xnSchema, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, clean: v.__xnClean, keyStats: v.__xnKeyStats, typeStats: v.__xnTypeStats, pathValues: v.__xnPathValues, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, csvTable: v.__xnCsvTable, jsonTable: v.__xnJsonTable, jsonTree: v.__xnJsonTree, jsonFlat: v.__xnFlat, jsonUnflat: v.__xnUnflat, jsonSchema: v.__xnSchema, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
       }).catch(function (e) {
         if (requestId === latestSubmit) setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

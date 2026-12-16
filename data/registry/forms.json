@@ -25800,10 +25800,14 @@
    "compose": "{value}",
    "example": "{\"a\":1,\"b\":{\"c\":[10,20]}}",
    "submitLabel": "列出叶子",
-   "hint": "每个叶子占一行，路径与值用等号连接；超过 60 行会截断。",
+   "hint": "逐叶显示路径与 JSON 值；特殊键用 [\"键名\"]。支持搜索、复制路径/值和当前筛选 TSV，不再静默截断。",
    "empty": "粘贴 JSON 后点击「列出叶子」",
    "result": {
-    "primaryMatch": "^a = "
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^a = ",
+    "title": "完整叶子清单",
+    "tag": "路径定位 · 源文数字"
    },
    "presets": [
     {
@@ -25830,7 +25834,19 @@
       "value": "{bad}"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "path-leaf-ledger",
+   "workspace": {
+    "model": "W-11+W-12",
+    "relation": "R2",
+    "layout": "path-leaf-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": false,
+    "live": false
+   }
   },
   "jsonx::renamekey": {
    "toolset": "jsonx",
