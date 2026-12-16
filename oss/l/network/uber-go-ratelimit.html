@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>uber-go/ratelimit 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="uber-go/ratelimit 是 网络与系统 / 可观测与监控 场景下的 Go 开源库，模块路径为 go.uber.org/ratelimit。 查看 Go 模块 go.uber.org/ratelimit…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/network/uber-go-ratelimit.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="uber-go/ratelimit 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="uber-go/ratelimit 是 网络与系统 / 可观测与监控 场景下的 Go 开源库，模块路径为 go.uber.org/ratelimit。 查看 Go 模块 go.uber.org/ratelimit…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/network/uber-go-ratelimit.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="uber-go/ratelimit 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="uber-go/ratelimit 是 网络与系统 / 可观测与监控 场景下的 Go 开源库，模块路径为 go.uber.org/ratelimit。 查看 Go 模块 go.uber.org/ratelimit…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"uber-go/ratelimit","description":"uber-go/ratelimit 是 网络与系统 / 可观测与监控 场景下的 Go 开源库，模块路径为 go.uber.org/ratelimit。","codeRepository":"https://github.com/uber-go/ratelimit","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/network/uber-go-ratelimit.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"网络与系统","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/network/"},{"@type":"ListItem","position":4,"name":"uber-go/ratelimit","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/network/uber-go-ratelimit.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="go.uber.org/ratelimit" data-key="uber-go-ratelimit">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/network/index.html">网络与系统</a></li><li><a href="../../c/network/obs/index.html">可观测与监控</a></li><li aria-current="page">uber-go/ratelimit</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/network/index.html">网络与系统</a> / <a href="../../c/network/obs/index.html">可观测与监控</a></p>
+  <h1>uber-go/ratelimit</h1>
+  <p class="oss-lead">uber-go/ratelimit 是 网络与系统 / 可观测与监控 场景下的 Go 开源库，模块路径为 go.uber.org/ratelimit。</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/uber-go/ratelimit" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>go.uber.org/ratelimit</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>0 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>网络与系统 / 可观测与监控</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>uber-go/ratelimit 是 网络与系统 / 可观测与监控 场景下的 Go 开源库，模块路径为 go.uber.org/ratelimit。</p>
+  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>按每秒允许的操作数创建限流器；实测 `New(20)` 对应约每 50ms 一个执行间隔。</li><li>通过 `Take()` 获取下一次执行许可，必要时阻塞等待；连续 10 次 Take 的总耗时为 0.451s，与首次不等待、后续约 9 个间隔相符。</li><li>可包装任务循环或外部客户端调用，降低瞬时突发对下游的压力；限流维度、拒绝策略和重试由调用方实现。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>批量调用第三方 API 时控制单进程请求速率，避免超过下游公开配额或触发瞬时保护。</li><li>限制后台任务、消息消费或数据库写入的执行节奏，让批处理更平稳。</li><li>为本地 worker 增加简单的主动节流；多实例部署时仍需在网关、共享存储或下游侧协调全局限额。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get go.uber.org/ratelimit</code><button type="button" data-copy="go get go.uber.org/ratelimit" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。v0.3.1 go.mod 已回读为 `go.uber.org/ratelimit`、go 1.20；注册表旧 GitHub 路径已通过 overrides 修正。</dd></div><div><dt>license_check</dt><dd>已回读 v0.3.1 LICENSE，为 MIT License（Copyright 2016 Uber Technologies, Inc.）；仍应核对目标版本及依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：v0.3.1 `New(20)` 后连续 `Take()` 10 次耗时 0.451s，约 9 个 50ms 等待间隔，与 20 次/秒的节奏一致。</dd></div><div><dt>note</dt><dd>该结果只证明指定环境与参数下的短时间节奏，不代表分布式限流、突发桶、取消语义、长期精度或生产防刷能力已经验证。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>v0.3.1 证据只覆盖 `New(20)` 的一次 10 次 Take 计时；不同速率、长时间运行、并发调用、系统调度、睡眠和时钟变化下的精度与开销仍需测试，0.451s 不是性能 SLA。</li><li>这是单进程本地限流，不提供 Redis 等共享计数、多实例全局限额、按用户/租户/IP 分组、动态配额或持久化；扩进程后总速率会随实例数增加。</li><li>`Take()` 的主要行为是等待而不是返回“拒绝”；调用方需要设计关闭、超时、请求取消、队列长度和下游故障策略，不能让 goroutine 无限堆积。目标版本是否支持 context 取消应查 API，不应假定。</li><li>它不是完整的防刷、反爬或安全风控方案；面对分布式攻击、多账号和绕过行为，还需身份认证、网关规则、共享计数、封禁、异常检测和审计。限流也不能替代下游自身的配额与重试约束。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/uber-go/ratelimit" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/network/obs/index.html">查看同场景全部 31 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/AppsFlyer/go-sundheit" target="_blank" rel="noopener" data-oss-related-key="appsflyer-go-sundheit" data-oss-detail-href="appsflyer-go-sundheit.html">AppsFlyer/go-sundheit</a></strong><span>AppsFlyer/go-sundheit 是 网络与系统 / 可观测与监控 场景下的 Go 开源库，模块路径为 github.com/AppsFlyer/go-sundheit。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/bsm/mlmetrics" target="_blank" rel="noopener" data-oss-related-key="bsm-mlmetrics" data-oss-detail-href="bsm-mlmetrics.html">bsm/mlmetrics</a></strong><span>bsm/mlmetrics 是 网络与系统 / 可观测与监控 场景下的 Go 开源库，模块路径为 github.com/bsm/mlmetrics。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/cactus/go-statsd-client" target="_blank" rel="noopener" data-oss-related-key="cactus-go-statsd-client-v5" data-oss-detail-href="cactus-go-statsd-client-v5.html">cactus/go-statsd-client/v5</a></strong><span>cactus/go-statsd-client/v5 是 网络与系统 / 可观测与监控 场景下的 Go 开源库，模块路径为 github.com/cactus/go-statsd-client/v5/statsd。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/CampusTech/go-snipeit" target="_blank" rel="noopener" data-oss-related-key="campustech-go-snipeit" data-oss-detail-href="campustech-go-snipeit.html">CampusTech/go-snipeit</a></strong><span>CampusTech/go-snipeit 是 网络与系统 / 可观测与监控 场景下的 Go 开源库，模块路径为 github.com/CampusTech/go-snipeit。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/prometheus/client_golang" target="_blank" rel="noopener" data-oss-related-key="client-golang" data-oss-detail-href="client-golang.html">client_golang</a></strong><span>client_golang 是 网络与系统 / 可观测与监控 场景下的 Go 开源库，模块路径为 github.com/prometheus/client_golang。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/collectd/go-collectd" target="_blank" rel="noopener" data-oss-related-key="collectd-go-collectd" data-oss-detail-href="collectd-go-collectd.html">collectd/go-collectd</a></strong><span>collectd/go-collectd 是 网络与系统 / 可观测与监控 场景下的 Go 开源库，模块路径为 collectd.org/network。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/uber-go/ratelimit" target="_blank" rel="noopener">uber-go/ratelimit</a><br>模块：<code>go.uber.org/ratelimit</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=c27f9507d8e1" defer></script>
+<script src="../../../assets/oss-search.js?v=c27f9507d8e1" defer></script>
+</body>
+</html>
