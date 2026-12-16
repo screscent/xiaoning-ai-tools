@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>mozillazg/go-pinyin 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于把中文汉字转换为拼音或首字母，可生成姓名、机构和内容的检索辅助字段、拼音索引与排序键 查看 Go 模块 github.com/mozillazg/go-pinyin 的安装命令、许可证、验证证据、限制与相关库。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/text/mozillazg-go-pinyin.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="mozillazg/go-pinyin 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于把中文汉字转换为拼音或首字母，可生成姓名、机构和内容的检索辅助字段、拼音索引与排序键 查看 Go 模块 github.com/mozillazg/go-pinyin 的安装命令、许可证、验证证据、限制与相关库。">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/text/mozillazg-go-pinyin.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="mozillazg/go-pinyin 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于把中文汉字转换为拼音或首字母，可生成姓名、机构和内容的检索辅助字段、拼音索引与排序键 查看 Go 模块 github.com/mozillazg/go-pinyin 的安装命令、许可证、验证证据、限制与相关库。">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"mozillazg/go-pinyin","description":"用于把中文汉字转换为拼音或首字母，可生成姓名、机构和内容的检索辅助字段、拼音索引与排序键","codeRepository":"https://github.com/mozillazg/go-pinyin","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/text/mozillazg-go-pinyin.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"文本与文档","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/text/"},{"@type":"ListItem","position":4,"name":"mozillazg/go-pinyin","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/text/mozillazg-go-pinyin.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/mozillazg/go-pinyin" data-key="mozillazg-go-pinyin">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html">主站</a>
+      <a href="../../../index.html">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/text/index.html">文本与文档</a></li><li><a href="../../c/text/textproc/index.html">文本处理与国际化</a></li><li aria-current="page">mozillazg/go-pinyin</li></ol></nav>
+  
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/text/index.html">文本与文档</a> / <a href="../../c/text/textproc/index.html">文本处理与国际化</a></p>
+  <h1>mozillazg/go-pinyin</h1>
+  <p class="oss-lead">用于把中文汉字转换为拼音或首字母，可生成姓名、机构和内容的检索辅助字段、拼音索引与排序键</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/mozillazg/go-pinyin" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/mozillazg/go-pinyin</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>文本与文档 / 文本处理与国际化</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于把中文汉字转换为拼音或首字母，可生成姓名、机构和内容的检索辅助字段、拼音索引与排序键</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>将中文文本转换为拼音序列；实测“中国银行”得到 zhong guo yin xing，“张伟”返回逐字结果。</li><li>支持获取首字母序列，实测“中国银行”得到 z、g、y、x。</li><li>可通过 Args 选择普通、声调、声母等风格；具体选项和对非汉字字符的处理需按目标版本文档验证。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>为企业、客户、商品和联系人名称生成拼音或首字母检索字段。</li><li>构建通讯录、后台列表和主数据的首字母分组、提示与排序辅助。</li><li>在搜索前增加拼音归一化或同义词扩展，但仍需保留原始中文并处理匹配歧义。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/mozillazg/go-pinyin</code><button type="button" data-copy="go get github.com/mozillazg/go-pinyin" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按注册表 module_path 生成，本页未执行安装，也未提供未经运行验证的示例代码。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>上游记录：构建、许可、依赖与体积核验通过；本站未重新编译。</dd></div><div><dt>license_check</dt><dd>上游记录为 MIT；仍应核对目标版本及直接、间接依赖许可。</dd></div><div><dt>observed</dt><dd>判定证据记录：v0.21.0 的 Pinyin(&quot;中国银行&quot;) 返回 zhong guo yin xing，FirstLetter 返回 [z g y x]；Pinyin(&quot;张伟&quot;) 返回 [z] [w]；NewArgs 可设置 Normal/Tone/Initials 等风格。</dd></div><div><dt>note</dt><dd>证据只覆盖上述词语和参数入口，未覆盖全量汉字、多音字准确率、繁体、方言、性能和搜索相关性。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>多音字、姓氏、词组和语境可能影响读音；少量样本通过不代表所有姓名、地名、繁体或生僻字都能正确转换。</li><li>拼音顺序不等于符合业务习惯的中文排序，也不替代中文分词、全文检索、同义词和模糊匹配；排序规则应由产品与语料验证。</li><li>首字母会产生大量重名和冲突，不能作为唯一标识；还需定义大小写、分隔符、空格、标点、英文和未识别字符的保留策略。</li><li>为搜索生成拼音字段时应明确存储和索引更新流程；源名称变更后需同步重建，避免旧拼音与中文原文不一致。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。本页未扫描上游许可证全文，也未判断商用、分发、修改或依赖传染性要求。</p>
+  <p><a class="oss-text-link" href="https://github.com/mozillazg/go-pinyin" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/text/textproc/index.html">查看同场景全部 72 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/abadojack/whatlanggo" target="_blank" rel="noopener" data-oss-related-key="abadojack-whatlanggo" data-oss-detail-href="abadojack-whatlanggo.html">abadojack/whatlanggo</a></strong><span>abadojack/whatlanggo 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/abadojack/whatlanggo。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/aethiopicuschan/rfc5322-go" target="_blank" rel="noopener" data-oss-related-key="aethiopicuschan-rfc5322-go" data-oss-detail-href="aethiopicuschan-rfc5322-go.html">aethiopicuschan/rfc5322-go</a></strong><span>aethiopicuschan/rfc5322-go 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/aethiopicuschan/rfc5322-go。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/akazwz/vtcore" target="_blank" rel="noopener" data-oss-related-key="akazwz-vtcore" data-oss-detail-href="akazwz-vtcore.html">akazwz/vtcore</a></strong><span>akazwz/vtcore 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/akazwz/vtcore。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/andygrunwald/vdf" target="_blank" rel="noopener" data-oss-related-key="andygrunwald-vdf" data-oss-detail-href="andygrunwald-vdf.html">andygrunwald/vdf</a></strong><span>andygrunwald/vdf 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/andygrunwald/vdf。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/arixbit/zhkit" target="_blank" rel="noopener" data-oss-related-key="arixbit-zhkit" data-oss-detail-href="arixbit-zhkit.html">arixbit/zhkit</a></strong><span>arixbit/zhkit 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/arixbit/zhkit。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/bureaucratic-labs/conllu" target="_blank" rel="noopener" data-oss-related-key="bureaucratic-labs-conllu" data-oss-detail-href="bureaucratic-labs-conllu.html">bureaucratic-labs/conllu</a></strong><span>bureaucratic-labs/conllu 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/bureaucratic-labs/conllu。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/mozillazg/go-pinyin" target="_blank" rel="noopener">mozillazg/go-pinyin</a><br>模块：<code>github.com/mozillazg/go-pinyin</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=008109c334a3" defer></script>
+<script src="../../../assets/oss-search.js?v=008109c334a3" defer></script>
+</body>
+</html>
