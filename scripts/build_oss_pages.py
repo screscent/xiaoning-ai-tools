@@ -89,12 +89,42 @@ def write_if_changed(path: Path, content: str, changed: list[str] | None = None)
 
 
 def normalize_url(value: str) -> str:
+    """Normalize the upstream repository entry, not the Go module subpath.
+
+    Source rows often store module paths such as owner/repo/v2 or
+    owner/repo/pkg/sub. GitHub only serves the repository root at
+    github.com/<owner>/<repo>; the full module remains in ``module``.
+    Other forges may use different subdirectory/tree conventions and are
+    intentionally left unchanged until their URL rules are verified.
+    """
     value = (value or "").strip()
     if not value:
         return ""
     if not re.match(r"^https?://", value, re.I):
         value = "https://" + value.lstrip("/")
+    parsed = urlparse(value)
+    if (parsed.hostname or "").lower() in {"github.com", "www.github.com"}:
+        parts = [part for part in parsed.path.split("/") if part]
+        if len(parts) >= 2 and parts[0] not in {"", ".", ".."} and parts[1] not in {"", ".", "..", "..."}:
+            return f"https://github.com/{parts[0]}/{parts[1]}"
     return value
+
+
+REPOSITORY_URL_FIXTURES = (
+    ("github.com/panjf2000/ants/v2", "https://github.com/panjf2000/ants"),
+    ("https://github.com/bykclk/crx-packager/pkg/crx", "https://github.com/bykclk/crx-packager"),
+    ("github.com/colespringer/waxflow/codec/ape", "https://github.com/colespringer/waxflow"),
+    ("https://github.com/mholt/archives", "https://github.com/mholt/archives"),
+    ("https://gitlab.com/example/group/project/-/tree/main/pkg", "https://gitlab.com/example/group/project/-/tree/main/pkg"),
+)
+
+
+def repository_url_fixture_errors() -> list[str]:
+    return [
+        f"repository URL fixture 失败: {source} -> {normalize_url(source)} != {expected}"
+        for source, expected in REPOSITORY_URL_FIXTURES
+        if normalize_url(source) != expected
+    ]
 
 
 def stable_slug(repo: str, seq: object = "") -> str:
@@ -411,7 +441,7 @@ def check_generated_html(include_fixture: bool = False, libs: list | None = None
 
 def check_registry(check_generated: bool = True) -> dict:
     categories, scenarios, libs, overrides, exemptions = registry_data()
-    errors = []
+    errors = repository_url_fixture_errors()
     warnings = []
     counts = {
         "categories": len(categories), "scenarios": len(scenarios), "libs": len(libs),
@@ -483,6 +513,17 @@ def check_registry(check_generated: bool = True) -> dict:
         parsed = urlparse(str(lib.get("url", "")))
         if parsed.scheme not in {"https", "http"} or not parsed.netloc:
             errors.append(f"url 无效: {lid} -> {lib.get('url')}")
+        elif (parsed.hostname or "").lower() in {"github.com", "www.github.com"}:
+            parts = [part for part in parsed.path.split("/") if part]
+            if len(parts) != 2:
+                errors.append(f"GitHub 上游仓库必须为 owner/repo 根地址: {lid} -> {lib.get('url')}")
+        if str(lib.get("module", "")).startswith("github.com/") and str(lib.get("url", "")).startswith("https://github.com/"):
+            module_parts = [p for p in str(lib["module"]).split("/") if p]
+            url_parts = [p for p in urlparse(str(lib["url"])).path.split("/") if p]
+            if len(module_parts) >= 3 and len(url_parts) == 2 and [p.lower() for p in module_parts[1:3]] != [p.lower() for p in url_parts[:2]]:
+                # Renames, forks and custom module paths are common; they need
+                # upstream adjudication and must not block URL-shape fixes.
+                warnings.append(f"module 与 GitHub 仓库 owner/repo 不一致（待回源）: {lid}")
         if (lib.get("l1"), lib.get("l2")) not in scenario_map:
             errors.append(f"l1/l2 外键无效: {lid} -> {lib.get('l1')}/{lib.get('l2')}")
         if lib.get("confidence") not in {"高", "中", "待复核"}:
