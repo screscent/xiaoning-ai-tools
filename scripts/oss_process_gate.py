@@ -19,6 +19,7 @@ ALLOWED_PREFIXES = (
     "scripts/oss_process_gate.py",
     "assets/oss.css",
     "assets/oss-search.js",
+    "assets/search-core.js",
     "assets/search-index-oss.js",
     "data/oss/",
     "oss/",

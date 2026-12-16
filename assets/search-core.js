@@ -14,9 +14,17 @@
   }
   function rank(list, q) {
     if (!q) return list.slice();
-    return list.map(function (x) { return { x: x, s: score(x, q) }; })
+    return list.map(function (x, i) { return { x: x, s: score(x, q), i: i }; })
       .filter(function (o) { return o.s > 0; })
-      .sort(function (a, b) { return b.s - a.s || (a.x.n || "").length - (b.x.n || "").length; })
+      .sort(function (a, b) {
+        if (b.s !== a.s) return b.s - a.s;
+        // OSS entries expose `built`; tools do not. Only break exact ties
+        // within the OSS result set, without promoting relevance scores.
+        if (typeof a.x.built === "boolean" && typeof b.x.built === "boolean" && a.x.built !== b.x.built) {
+          return a.x.built ? -1 : 1;
+        }
+        return (a.x.n || "").length - (b.x.n || "").length || a.i - b.i;
+      })
       .map(function (o) { return o.x; });
   }
   g.XN_SEARCH = { score: score, rank: rank };
