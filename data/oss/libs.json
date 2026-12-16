@@ -29697,15 +29697,34 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "用于 Go 程序连接 LDAP 目录并执行绑定、查询、分页搜索及条目增删改，也可解析和转义 DN、编译 LDAP 过滤器，适合企业账号与组织信息集成。",
     "source_seq": 1038,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "提供 LDAPv3 客户端操作，包括 Bind、Search、Add、Modify、Delete、ModifyDN、WhoAmI 与密码修改等；具体控制项和扩展操作以 v3.4.15 API 为准。",
+      "支持普通连接、TLS、STARTTLS 和自定义 Dialer，并提供简单绑定、SASL/GSSAPI 等认证路径；本站未连接真实目录验证这些路径。",
+      "提供 RFC4514 DN 解析、DN 转义和 RFC4515 过滤器转义；实测五段 DN 解析及特殊字符转义符合探针预期。",
+      "支持普通、分页和异步搜索，以及服务端排序、内容同步等控制；大结果集、超时与取消仍需使用方按目录服务能力设计。"
+    ],
+    "use_cases": [
+      "在企业内部系统中查询 AD 或 OpenLDAP 的用户、部门与组信息，用于登录后的身份资料补全和组织架构同步。",
+      "在账号开通、权限申请或离职流程中，通过 LDAP 客户端执行目录查询与受控的条目变更；认证和授权应由业务系统与目录服务共同校验。",
+      "在通讯录、单点登录或 SCIM 之外的集成中，按唯一 DN 或过滤条件读取目录数据，并对来自用户输入的 DN 片段和过滤条件进行转义。"
+    ],
+    "boundaries": [
+      "它是 LDAP 协议客户端库，不是 LDAP 服务器、域控制器、身份提供商，也不单独提供完整 IAM、SCIM、权限审批或账号生命周期治理。",
+      "ParseDN 成功只说明字符串可解析，不代表 DN 在目录中存在、绑定凭证有效、认证通过或调用者有权限执行后续操作；本站未做真实 AD/OpenLDAP 联调。",
+      "未验证 TLS 证书校验策略、StartTLS 降级、SASL/GSSAPI/Kerberos/NTLM 全矩阵、连接池、超时取消、分页大结果集、二进制属性及不同服务器的 schema 差异。",
+      "拼接外部输入到 DN 或搜索过滤器时必须使用正确的转义与最小权限目录账号，避免过滤器注入和越权查询；绑定密码、会话与目录返回的个人信息需要加密、脱敏和访问审计。"
+    ],
+    "evidence": {
+      "build": "判定证据记录：v3.4.15 在 CGO_ENABLED=0 环境完成构建，M5 通过。本站另用 go1.26.4 darwin/arm64、CGO_ENABLED=0 的独立临时模块复跑 ParseDN/EscapeDN/EscapeFilter 探针成功，未连接 LDAP 服务器。v3.4.15 的 `v3/go.mod` 已回读为 `github.com/go-ldap/ldap/v3`、go 1.26.0。",
+      "license_check": "已回读 v3.4.15 tag 根目录 LICENSE，为 MIT License（Copyright 2011-2015 Michael Mitton；Portions 2015-2024 go-ldap Authors）；仍需核对 Kerberos、NTLMSSP、ASN.1 BER 等直接和间接依赖许可。",
+      "observed": "判定证据与本站复测均得到：`ldap.ParseDN(\"CN=Alice,OU=Sales,DC=corp,DC=example,DC=com\")` 返回 RDNs=5，首段为 `CN:Alice`。本站探针另得到 `EscapeDN(\"CN=a,b\")` → `CN=a\\,b`，`EscapeFilter(\"a(b)*\\\\c\")` → `a\\28b\\29\\2a\\5cc`。",
+      "note": "以上结果只证明 DN 解析与转义函数在指定样本上的行为，不证明网络连通、绑定认证、搜索结果、写入操作、TLS 安全或生产可用性。"
+    },
     "updated_at": "2026-12-16"
   },
   {
