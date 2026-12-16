@@ -779,7 +779,7 @@ def badge(text: str, kind: str = "") -> str:
 def shell_page(
     *, rel_path: str, title: str, description: str, body_class: str,
     h1: str, crumbs: list[tuple[str, str | None]], content: str,
-    json_ld: list[dict] | None = None, include_search_index: bool = False,
+    json_ld: list[dict] | None = None, include_search_index: bool = True,
     body_attrs: str = "",
 ) -> str:
     title = seo_title(title)
