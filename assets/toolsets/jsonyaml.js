@@ -5492,25 +5492,32 @@ function yamlDocs(s){
   return ok(raw,st,rows);
 }
 function jsonSchemaCheck(s){
-  if(!String(s).trim())return '请输入 JSON Schema（支持 type/required/enum/items 子集）';
-  const parts=String(s).split(/^[ \t]*---[ \t]*\r?$/m);
-  if(parts.length<2)return '格式：需要两段 JSON，Schema 与数据之间用单独一行 --- 分隔';
-  if(!parts[0].trim())return '请输入 JSON Schema（支持 type/required/enum/items 子集）';
+  const LIMITS={input:1000000,issues:1000,output:100000};
+  const fail=msg=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,stats,rows)=>{const out=new String(raw);out.__xnYSchema={stats,rows};return out};
+  const tsvCell=v=>String(v).replace(/\\/g,'\\\\').replace(/\t/g,'\\t').replace(/\r/g,'\\r').replace(/\n/g,'\\n');
+  const src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(!src.trim())return fail('请输入 JSON Schema（支持 type/required/enum/items 子集）');
+  const parts=src.split(/^[ \t]*---[ \t]*\r?$/m);
+  if(parts.length<2)return fail('格式：需要两段 JSON，Schema 与数据之间用单独一行 --- 分隔');
+  const schemaText=parts[0];
+  if(!schemaText.trim())return fail('请输入 JSON Schema（支持 type/required/enum/items 子集）');
   const dataText=parts.slice(1).join('\n---\n');
-  if(!dataText.trim())return '请输入待校验的 JSON';
-  const rs=jsonTryParse(parts[0]);
-  if(!rs.ok)return rs.err.replace(/^请输入有效 JSON：/,'请输入有效 JSON（Schema 部分）：');
+  if(!dataText.trim())return fail('请输入待校验的 JSON');
+  const rs=jsonTryParse(schemaText);
+  if(!rs.ok)return fail('Schema 解析失败：JSON 语法不正确，请检查括号、引号和逗号');
   const rd=jsonTryParse(dataText);
-  if(!rd.ok)return rd.err.replace(/^请输入有效 JSON：/,'请输入有效 JSON（数据部分）：');
-  const sch=rs.val,data=rd.val;
-  const ALLOWED=['object','array','string','number','integer','boolean','null'];
+  if(!rd.ok)return fail('数据解析失败：JSON 语法不正确，请检查括号、引号和逗号');
+  const sch=rs.val,data=rd.val,ALLOWED=['object','array','string','number','integer','boolean','null'];
   const badSchema=node=>{
     if(!node||typeof node!=='object'||Array.isArray(node))return '格式：Schema 节点需为对象（不支持布尔 Schema）';
     if(node.type!=null){
       if(Array.isArray(node.type))return '格式：Schema 的 type 仅支持单个字符串';
-      if(ALLOWED.indexOf(node.type)<0)return '格式：Schema 的 type 不支持「'+node.type+'」（支持 '+ALLOWED.join('/')+'）';
+      if(typeof node.type!=='string'||ALLOWED.indexOf(node.type)<0)return '格式：Schema 的 type 不支持「'+String(node.type)+'」（支持 '+ALLOWED.join('/')+'）';
     }
-    if(node.required!=null&&!Array.isArray(node.required))return '格式：Schema 的 required 需为字符串数组';
+    if(node.required!=null&&(!Array.isArray(node.required)||!node.required.every(x=>typeof x==='string')))return '格式：Schema 的 required 需为字符串数组';
     if(node.enum!=null&&!Array.isArray(node.enum))return '格式：Schema 的 enum 需为数组';
     if(node.properties!=null&&(typeof node.properties!=='object'||Array.isArray(node.properties)))return '格式：Schema 的 properties 需为对象';
     if(node.properties)for(const k of Object.keys(node.properties)){const r=badSchema(node.properties[k]);if(r)return r}
@@ -5518,7 +5525,7 @@ function jsonSchemaCheck(s){
     return null;
   };
   const bad=badSchema(sch);
-  if(bad)return bad;
+  if(bad)return fail(bad);
   const eq=(a,b)=>{
     if(a===b)return true;
     if(typeof a!==typeof b)return false;
@@ -5530,26 +5537,44 @@ function jsonSchemaCheck(s){
     }
     return false;
   };
-  const errs=[];
+  const errs=[];let tooMany=false;
+  const add=(path,rule,message)=>{errs.push({path,rule,message});if(errs.length>LIMITS.issues)tooMany=true};
   const tv=v=>v===null?'null':Array.isArray(v)?'array':Number.isInteger(v)?'integer':typeof v;
   const walk=(node,v,p)=>{
-    if(!node||typeof node!=='object')return;
+    if(tooMany||!node||typeof node!=='object')return;
     if(node.type){
-      const t=tv(v);
-      const ok=node.type==='number'?['number','integer'].includes(t):node.type===t;
-      if(!ok)errs.push(p+' 类型应为 '+node.type+'，实际 '+t);
+      const t=tv(v),okType=node.type==='number'?['number','integer'].includes(t):node.type===t;
+      if(!okType)add(p,'type',p+' 类型应为 '+node.type+'，实际 '+t);
     }
-    if(node.enum&&!node.enum.some(x=>eq(x,v)))errs.push(p+' 不在 enum 内');
+    if(tooMany)return;
+    if(node.enum&&!node.enum.some(x=>eq(x,v)))add(p,'enum',p+' 不在 enum 内');
+    if(tooMany)return;
     if(node.required&&v&&typeof v==='object'&&!Array.isArray(v)){
-      node.required.forEach(k=>{if(!(k in v))errs.push(p+' 缺少必填字段 '+k)});
+      for(const k of node.required){if(tooMany)return;if(!Object.prototype.hasOwnProperty.call(v,k))add(p,'required',p+' 缺少必填字段 '+k)}
     }
+    if(tooMany)return;
     if(node.properties&&v&&typeof v==='object'&&!Array.isArray(v)){
-      Object.keys(node.properties).forEach(k=>{if(k in v)walk(node.properties[k],v[k],p?p+'.'+k:k)});
+      for(const k of Object.keys(node.properties)){if(tooMany)return;if(Object.prototype.hasOwnProperty.call(v,k))walk(node.properties[k],v[k],p?p+'.'+k:k)}
     }
-    if(node.items&&Array.isArray(v)&&v.length)v.forEach((x,i)=>walk(node.items,x,p+'['+i+']'));
+    if(tooMany)return;
+    if(node.items&&Array.isArray(v)&&v.length)v.forEach((x,i)=>{if(tooMany)return;walk(node.items,x,p+'['+i+']')});
   };
   walk(sch,data,'$');
-  return errs.length?'校验未通过 '+errs.length+' 项：\n- '+errs.slice(0,20).join('\n- '):'✓ 校验通过（type/required/enum 子集）';
+  if(tooMany)return fail('问题过多：最多支持 1000 项');
+  const issues=errs.length,rows=[],out=[];
+  if(issues===0){
+    const msg='✓ 校验通过（type/required/enum 子集）';out.push(msg);
+    rows.push({rowId:'S00001',index:0,path:'$',rule:'pass',message:msg});
+  }else{
+    out.push('校验未通过 '+issues+' 项：');
+    const shown=Math.min(issues,20);
+    for(let i=0;i<shown;i++){const e=errs[i];out.push('- '+e.message);rows.push({rowId:'S'+String(rows.length+1).padStart(5,'0'),index:i+1,path:e.path,rule:e.rule,message:e.message})}
+    if(issues>20){const suffix='其余 '+(issues-20)+' 项省略';out.push('… '+suffix);rows.push({rowId:'S'+String(rows.length+1).padStart(5,'0'),index:21,path:'…',rule:'overflow',message:suffix})}
+  }
+  const raw=out.join('\n');
+  if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const st={status:'ok',pass:issues===0,issues,items:rows.length,schemaChars:schemaText.length,dataChars:dataText.length,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,issues:LIMITS.issues,output:LIMITS.output}};
+  return ok(raw,st,rows);
 }
 function propsJx(s){
   const INPUT_LIMIT=1000000,LINE_LIMIT=100000,LINES_LIMIT=25000,VARS_LIMIT=20000,OUTPUT_LIMIT=800000;

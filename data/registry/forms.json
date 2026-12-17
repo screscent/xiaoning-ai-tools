@@ -28327,7 +28327,7 @@
    "compose": "{schema}\n---\n{value}",
    "example": "{\"type\":\"object\",\"required\":[\"name\"],\"properties\":{\"name\":{\"type\":\"string\"},\"age\":{\"type\":\"integer\"}}}\n---\n{\"name\":\"小凝\",\"age\":3}",
    "submitLabel": "校验",
-   "hint": "Schema 与数据分区校验；分隔行自动补上，支持 type/required/enum/items。",
+   "hint": "Schema 与数据分区校验；分隔行自动补上。含严格解析、子集校验与校验账本，可复制问题与导出 TSV。",
    "empty": "填 Schema 和 JSON，再点击「校验」",
    "presets": [
     {
@@ -28357,8 +28357,34 @@
       "schema": "{\"type\":\"object\",\"properties\":{\"tag\":{\"enum\":[\"a\",\"b\"]}}}",
       "value": "{\"tag\":\"c\"}"
      }
+    },
+    {
+     "label": "数组 items",
+     "values": {
+      "schema": "{\"type\":\"array\",\"items\":{\"type\":\"integer\"}}",
+      "value": "[1,\"x\",3]"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^(✓|校验未通过)",
+    "title": "校验结果",
+    "tag": "JSON Schema · 校验账本"
+   },
+   "shape": "yaml-schema-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "yaml-schema-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonyaml::stats": {
    "toolset": "jsonyaml",
