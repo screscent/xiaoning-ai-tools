@@ -1,6 +1,47 @@
 {
   "items": [
     {
+      "id": "yusufdrymz-go-trvalidate",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R144：按轮次将候选 github.com/YusufDrymz/go-trvalidate 从 T-A 升级为 T-B；依据 v0.1.0 的 go.mod/LICENSE/README/源码、go1.27.5 TCKN/VKN/IBAN/银行/电话/车牌探针与上游测试整理，并记录仅结构校验、电话宽松、curated 16 银行等边界。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的土耳其标识校验库：提供 IsTCKN/IsVKN 校验国民身份证与税号校验位、IsIBAN 做 ISO 7064 mod97 与 TR 26 位检查、IBANBankCode/IBANBank 提取银行代码与名称、NormalizePhone/IsMobile/MaskPhone 规范化与掩码电话、IsPlate 校验 01-81 省码车牌格式；适合土耳其用户资料清洗与表单校验，但只覆盖土耳其标识且不查真实注册库。",
+        "capabilities": [
+          "包名 trvalidate，模块路径 github.com/YusufDrymz/go-trvalidate（大小写敏感）；导出 IsTCKN(s) bool、IsVKN(s) bool、IsIBAN(s) bool、IBANBankCode(iban) (string,bool)、IBANBank(iban) (string,bool)、NormalizePhone(s) (string,error) 与 ErrInvalidPhone、IsMobile(s) bool、MaskPhone(s) string、IsPlate(s) bool；go.mod 声明 go 1.24，无第三方依赖。",
+          "TCKN/VKN 探针：IsTCKN 对 10000000146、12345678950 为 true；对 00000000000、01234567890、篡改校验位 10000000156/10000000147、长度不足/过长、非数字、空串、前导空格、全角数字均 false；IsVKN 对 1234567890、9876543217 为 true；对 0000000000、1234567891、长度错、含空格、空串均 false；校验公式覆盖第 10 位奇偶加权与第 11 位总和 mod10。",
+          "IBAN/银行探针：IsIBAN 对 TR330006100519786457841326、带空格、小写、GB82WEST12345698765432 为 true；对 TR 25/27 位、校验位篡改、下划线、连字符、制表符、过短、空串为 false；IBANBankCode(\"TR74 0006 2005 1978 6457 8413 26\") 得 00062 ok=true 且 IBANBank 得 Garanti BBVA；TR33000610... 得 code 00061 ok=true 但 bank name ok=false；非 TR/无效 IBAN code 与 name 均 false；内置 trBanks 为 16 家土耳其银行 curated map。",
+          "电话/车牌探针：NormalizePhone 将 5321112233、05321112233、905321112233、+90 (532) 111 22 33、00905321112233、02125551234、夹杂字母 abc+90 (532) 111-22-33xyz 均规范为 10 位（5321112233/2125551234）；0005321112233、53211122330、0000000000、0123456789、12345、not-a-phone、空串返回 ErrInvalidPhone；1123456789 与 5000000000 合法且后者 IsMobile=true；IsMobile 对 532/0532/+90 为 true、212 与无效为 false；MaskPhone 手机输出 532 *** ** 33、座机输出 212 *** ** 34、无效输出空串；IsPlate 对 34 A 1234、81 A 12345、06 BC 123/1234、35 ABC 12/123、小写 34abc12、多空格前后空格为 true，对 00/82 省码、Q/W/X、Ç、连字符、制表符、位数不符、无字母、空串为 false。上游测试 `go test github.com/YusufDrymz/go-trvalidate -count=1` 通过（0.178s；另次 0.629s）。"
+        ],
+        "use_cases": [
+          "土耳其用户注册/实名表单校验：用 IsTCKN 校验国民身份证号、IsVKN 校验税号、IsPlate 校验车牌格式，作为提交前快速结构校验。",
+          "土耳其 IBAN 收款信息校验：IsIBAN 做 ISO 7064 mod97 检查（忽略空格、大小写不敏感），IBANBankCode/IBANBank 提取银行代码与 Garanti BBVA 等 16 家 curated 银行名称。",
+          "用户资料清洗与展示：NormalizePhone 把 +90/0/90/0090 多种写法归一到 10 位国内号，IsMobile 判断手机号，MaskPhone 输出 532 *** ** 33 用于日志/工单脱敏展示。",
+          "数据质量管道/ETL 中的格式筛查或测试夹具生成：纯函数无状态、可并发调用，适合作为轻量校验步骤嵌入业务服务。"
+        ],
+        "boundaries": [
+          "仅覆盖土耳其标识：TCKN/VKN/车牌/手机号规则是土耳其专用；IBAN 虽是通用 mod97 但只对 TR 前缀强制 26 位长度与银行代码映射，非土耳其国家的长度/BBAN 规则不检查；不适合其他国家证件或通用手机号校验。",
+          "只做结构与校验位检查，不查真实注册库：IsTCKN/IsVKN/IsPlate/IsIBAN 通过仅表示格式/校验位符合算法，不能证明号码真实存在、属于本人或未失效；也不能替代 KYC/官方 BKM 或银行验证。",
+          "TCKN/VKN 输入限制：仅接受 ASCII 字节数字与固定长度（11/10），前导空格、全角数字、Unicode 数字、连字符、内部空格都返回 false；TCKN 首位 0 与全零（00000000000）拒绝；VKN 全零 0000000000 也 false；校验位算法固定为土耳其官方公式。",
+          "IBAN 处理边界：只忽略 ASCII 空格且转大写，不忽略连字符/制表符/换行（探针 `TR33-0006...` 与含 tab 均 false）；长度允许 15–34 但只有 TR 强制 26 位；字母表仅 A-Z0-9；不校验国家代码是否存在/BBAN 结构；不返回规范化后的 IBAN 字符串（只有 bool）。",
+          "银行名称映射为硬编码 curated subset：trBanks 是未导出 map，共 16 个代码（00010 Ziraat、00012 Halkbank、00015 VakıfBank、00032 TEB、00046 Akbank、00059 Şekerbank、00062 Garanti BBVA、00064 İş Bankası、00067 Yapı Kredi、00099 ING、00111 QNB Finansbank、00123 HSBC、00134 DenizBank、00203 Albaraka Türk、00205 Kuveyt Türk、00206 Türkiye Finans）；新/其他银行代码 IBANBank 返回 ok=false，且无 AddBank API 需改源码；IBANBankCode 对合法 TR IBAN 直接切片 s[4:9]，不验证银行是否存在。",
+          "电话规范化过于宽松：NormalizePhone 遍历字节剥离所有非 ASCII 数字，字母/符号任意夹杂都会被清理后接受（探针 abc+90 (532) 111-22-33xyz → 5321112233）；只接受 10 位、11 位 0 开头、12 位 90 开头、14 位 0090 开头四种，再去掉前导 0 后要求首位非 0；不校验土耳其号段/地区码，1123456789 被当合法 10 位号，5000000000 也被接受。",
+          "IsMobile 仅检查规范化结果首位是否为 '5'：不检查第二位/号段规划，因此 5000000000 判为手机；座机 2125551234 判 false；NormalizePhone 对座机与手机返回同一 10 位形式。",
+          "MaskPhone 非仅手机：对任何 NormalizePhone 成功的 10 位号（包括座机）都按固定格式 d[:3] + \" *** ** \" + d[8:] 输出，隐藏第 4–8 位；无效输入返回空串（无法区分错误原因）；不会保留 +90/原格式，也不做可逆或加密脱敏。",
+          "IsPlate 正则边界：仅忽略 ASCII 空格并转大写；省码限 01–81；组合限 1 字母+4/5 数字、2 字母+3/4 数字、3 字母+2/3 数字；字母集 A-PR-VYZ（排除 Q/W/X）且仅 ASCII，土耳其字符 Ç/Ğ/İ/Ö/Ş/Ü 不允许；连字符/制表符/换行不忽略；不检查车牌是否真实登记或字母地区规则。",
+          "版本/许可/测试：v0.1.0（tag 2026-05-18；仓库默认分支 main、最近推送 2026-06-21、archived=false）；go.mod 声明 go 1.24（相对新，需要较新 Go 工具链）；MIT License（Copyright (c) 2026 Yusuf Erkan Darıyemez），GitHub API license=mit；上游 9 个 Test 函数在 go1.27.5 darwin/arm64 通过（0.178s；另次 0.629s），本次探针为单线程样例，未做 fuzz/基准/并发压力；README 称所有函数纯且并发安全（未发现全局可变写路径，trBanks 仅读）。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/YusufDrymz/go-trvalidate v0.1.0（仓库 YusufDrymz/go-trvalidate，最新 tag v0.1.0，时间 2026-05-18）；go.mod 声明 go 1.24，无第三方依赖；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取（代理路径转义 !yusuf!drymz），`go test github.com/YusufDrymz/go-trvalidate -count=1` 通过（0.178s；另次 0.629s）；探针源码/输出见 .trae/reports/oss/probes/R144-yusufdrymz-go-trvalidate/。",
+          "license_check": "回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2026 Yusuf Erkan Darıyemez；GitHub API license=mit；仓库 archived=false，默认分支 main，最近推送 2026-06-21。",
+          "observed": "TCKN: 10000000146/12345678950 true; 00000000000/01234567890/10000000156/10000000147/short/long/non-digit/empty/leading-space/fullwidth false. VKN: 1234567890/9876543217 true; 0000000000/1234567891/wrong len/space/empty false. IBAN: TR sample/spaced/lower + GB sample true; wrong TR length/tampered/underscore/hyphen/tab/short/empty false. Bank: TR74 0006 2005... -> 00062/Garanti BBVA; TR33000610... code 00061 ok but name false; non-TR & invalid false; 16 curated banks. Phone: prefixes 0/90/+90/0090/abc-punctuation normalized to 5321112233 or 2125551234; invalid 0005321112233/53211122330/0000000000/0123456789/12345/not-a-phone/empty ErrInvalidPhone; 1123456789 and 5000000000 accepted, 5000000000 IsMobile true; MaskPhone mobile 532 *** ** 33, landline 212 *** ** 34, invalid empty. Plate: valid layouts + lowercase + spaces true; 00/82/Q/W/X/C-cedilla/hyphen/tab/wrong digits/no letters/empty false. Tests 0.178s (also 0.629s).",
+          "note": "结果仅证明 v0.1.0 在 go1.27.5 darwin/arm64 下上述校验探针与上游测试；不代表号码真实存在、土耳其官方最新号段/车牌规则、性能或生产合规。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "gosqlparser",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R143：按轮次将候选 github.com/krasun/gosqlparser 从 T-A 升级为 T-B；依据 v1.0.5 的 go.mod/LICENSE/README/源码、go1.27.5 六类语句解析/JSON/错误/常量探针与上游测试整理，并记录语法子集/无执行/LIMIT 尾随分号忽略等边界。",
