@@ -5741,37 +5741,75 @@ function jsonStats(s){
     '\n最大深度: '+maxD+'\n原文字节: '+bytes+'（'+(bytes/1024).toFixed(2)+' KB）';
 }
 function jsonPtr(s){
-  const str=String(s);
-  if(!str.trim())return '请输入路径或 JSON（首行写 JSON Pointer，如 /a/0/b）';
-  const i=str.indexOf('\n');
-  if(i<0)return '格式：第 1 行写 JSON Pointer（如 /a/0/b），其后粘贴 JSON';
-  const ptr=str.slice(0,i).trim();
-  const body=str.slice(i+1);
-  if(!body.trim())return '请输入 JSON 文本';
-  const r=jsonTryParse(body);
-  if(!r.ok)return r.err;
-  const doc=r.val;
-  if(!ptr||ptr==='/')return doc!==null&&typeof doc==='object'?JSON.stringify(doc,null,2):JSON.stringify(doc);
-  if(ptr.charAt(0)!=='/')return '格式：路径需以 / 开头（如 /a/b）';
-  if(/~(?![01])/.test(ptr))return '格式：路径「'+ptr+'」含非法转义（仅支持 ~0 / ~1）';
-  const segs=ptr.slice(1).split('/').map(x=>x.replace(/~1/g,'/').replace(/~0/g,'~'));
-  if(segs.some(x=>x===''))return '格式：路径「'+ptr+'」含空段（如 /a//b）';
-  let cur=doc;
-  for(let k=0;k<segs.length;k++){
-    const seg=segs[k];
-    if(cur===null||cur===undefined)return k===0?'失败：根文档为 null，无法继续':'失败：路径「'+ptr+'」在「'+segs[k-1]+'」处为 null，无法继续';
-    if(Array.isArray(cur)){
-      if(!/^\d+$/.test(seg))return '失败：路径「'+ptr+'」第 '+(k+1)+' 段需为数组下标';
-      if(+seg>=cur.length)return '失败：数组下标越界：'+ptr+'（第 '+(k+1)+' 段「'+seg+'」≥ 长度 '+cur.length+'）';
-      cur=cur[+seg];
-    }else if(typeof cur==='object'){
-      if(!(seg in cur))return '失败：未命中：'+ptr+'（缺少「'+seg+'」）';
-      cur=cur[seg];
-    }else{
-      return '失败：路径「'+ptr+'」在「'+seg+'」处无法继续（父级不是对象或数组）';
+  const LIMITS={input:1000000,pointer:10000,json:500000,steps:64,output:100000};
+  const KIND_OF=v=>v===null?'null':Array.isArray(v)?'array':typeof v==='object'?'object':typeof v;
+  const fail=msg=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,stats,rows)=>{const out=new String(raw);out.__xnYPtr={stats,rows};return out};
+  const tsvCell=v=>String(v).replace(/\\/g,'\\\\').replace(/\t/g,'\\t').replace(/\r/g,'\\r').replace(/\n/g,'\\n');
+  let src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  src=src.replace(/^\uFEFF/,'');
+  if(!src.trim())return fail('请输入路径或 JSON（首行写 JSON Pointer，如 /a/0/b）');
+  const nl=src.indexOf('\n');
+  if(nl<0)return fail('格式：第 1 行写 JSON Pointer（如 /a/0/b），其后粘贴 JSON');
+  const ptr=src.slice(0,nl).trim();
+  const body=src.slice(nl+1);
+  if(!body.trim())return fail('请输入 JSON 文本');
+  if(ptr.length>LIMITS.pointer)return fail('路径过长：最多支持 10000 个路径字符');
+  if(body.length>LIMITS.json)return fail('JSON 过长：最多支持 500000 个 JSON 字符');
+  const parsed=jsonTryParse(body);
+  if(!parsed.ok)return fail('JSON 解析失败：JSON 语法不正确，请检查括号、引号和逗号');
+  const doc=parsed.val;
+  const rawOf=v=>JSON.stringify(v,null,2);
+  const emit=(raw,stats,rows)=>{
+    if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+    const st={status:'ok',pointer:stats.pointer,resultKind:stats.resultKind,steps:stats.steps,items:rows.length,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,pointer:LIMITS.pointer,json:LIMITS.json,steps:LIMITS.steps,output:LIMITS.output}};
+    return ok(raw,st,rows);
+  };
+  if(!ptr||ptr==='/'){
+    const raw=rawOf(doc);
+    const rows=[{rowId:'P00001',step:0,raw:'(根)',decoded:'(根)',path:'/',kind:KIND_OF(doc)}];
+    return emit(raw,{pointer:'/',resultKind:KIND_OF(doc),steps:0},rows);
+  }
+  if(ptr.charAt(0)!=='/')return fail('格式：路径需以 / 开头（如 /a/b）');
+  for(let j=0;j<ptr.length;j++){
+    if(ptr.charAt(j)==='~'){
+      const nx=ptr.charAt(j+1);
+      if(nx!=='0'&&nx!=='1')return fail('格式：路径「'+ptr+'」含非法转义（仅支持 ~0 / ~1）');
+      j++;
     }
   }
-  return cur!==null&&typeof cur==='object'?JSON.stringify(cur,null,2):JSON.stringify(cur);
+  const rawSegs=ptr.slice(1).split('/');
+  const segs=[];
+  for(let j=0;j<rawSegs.length;j++){
+    const dec=rawSegs[j].replace(/~1/g,'/').replace(/~0/g,'~');
+    if(dec==='')return fail('格式：路径「'+ptr+'」含空段（如 /a//b）');
+    segs.push(dec);
+  }
+  if(segs.length>LIMITS.steps)return fail('路径过深：最多支持 64 层路径');
+  let cur=doc,cum='';
+  const rows=[];
+  for(let k=0;k<segs.length;k++){
+    const seg=segs[k],rawSeg=rawSegs[k],prev=segs[k-1];
+    if(cur===null||cur===undefined)return fail(k===0?'失败：根文档为 null，无法继续':'失败：路径「'+ptr+'」在「'+prev+'」处为 null，无法继续');
+    if(Array.isArray(cur)){
+      if(!/^\d+$/.test(seg))return fail('失败：路径「'+ptr+'」第 '+(k+1)+' 段需为数组下标');
+      if(seg.length>1&&seg.charAt(0)==='0')return fail('失败：数组下标格式错误：路径「'+ptr+'」第 '+(k+1)+' 段「'+seg+'」不能有前导零');
+      const idx=+seg;
+      if(idx>=cur.length)return fail('失败：数组下标越界：'+ptr+'（第 '+(k+1)+' 段「'+seg+'」≥ 长度 '+cur.length+'）');
+      cur=cur[idx];
+    }else if(typeof cur==='object'){
+      if(!Object.prototype.hasOwnProperty.call(cur,seg))return fail('失败：未命中：'+ptr+'（缺少「'+seg+'」）');
+      cur=cur[seg];
+    }else{
+      return fail('失败：路径「'+ptr+'」在「'+seg+'」处无法继续（父级不是对象或数组）');
+    }
+    cum+='/'+seg.replace(/~/g,'~0').replace(/\//g,'~1');
+    rows.push({rowId:'P'+String(rows.length+1).padStart(5,'0'),step:k+1,raw:rawSeg,decoded:seg,path:cum,kind:KIND_OF(cur)});
+  }
+  const raw=rawOf(cur);
+  return emit(raw,{pointer:ptr,resultKind:KIND_OF(cur),steps:segs.length},rows);
 }
 function jsonKeysort(s){
   let t=String(s), dir=1;
