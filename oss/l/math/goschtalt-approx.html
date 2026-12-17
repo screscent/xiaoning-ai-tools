@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>goschtalt/approx 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="goschtalt/approx 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/goschtalt/approx。 查看 Go 模块 github.com/goschtalt/approx…">
+<meta name="description" content="Go 的近似时长扩展库：在标准库 time.Duration 解析基础上增加天（d）、周（w）、年（y）三个近似单位（1d=24h、1w=7d、1y=365d），提供 ParseDuration 与 String 格式化… 查看 Go…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/math/goschtalt-approx.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="goschtalt/approx 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="goschtalt/approx 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/goschtalt/approx。 查看 Go 模块 github.com/goschtalt/approx…">
+<meta property="og:description" content="Go 的近似时长扩展库：在标准库 time.Duration 解析基础上增加天（d）、周（w）、年（y）三个近似单位（1d=24h、1w=7d、1y=365d），提供 ParseDuration 与 String 格式化… 查看 Go…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/math/goschtalt-approx.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="goschtalt/approx 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="goschtalt/approx 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/goschtalt/approx。 查看 Go 模块 github.com/goschtalt/approx…">
+<meta name="twitter:description" content="Go 的近似时长扩展库：在标准库 time.Duration 解析基础上增加天（d）、周（w）、年（y）三个近似单位（1d=24h、1w=7d、1y=365d），提供 ParseDuration 与 String 格式化… 查看 Go…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"goschtalt/approx","description":"goschtalt/approx 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/goschtalt/approx。","codeRepository":"https://github.com/goschtalt/approx","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/math/goschtalt-approx.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/BSD-3-Clause.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"goschtalt/approx","description":"Go 的近似时长扩展库：在标准库 time.Duration 解析基础上增加天（d）、周（w）、年（y）三个近似单位（1d=24h、1w=7d、1y=365d），提供 ParseDuration 与 String 格式化…","codeRepository":"https://github.com/goschtalt/approx","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/math/goschtalt-approx.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/BSD-3-Clause.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"数学与工程","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/math/"},{"@type":"ListItem","position":4,"name":"goschtalt/approx","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/math/goschtalt-approx.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/goschtalt/approx" data-key="goschtalt-approx">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/math/index.html">数学与工程</a> / <a href="../../c/math/numeric/index.html">数学与数值</a></p>
   <h1>goschtalt/approx</h1>
-  <p class="oss-lead">goschtalt/approx 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/goschtalt/approx。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的近似时长扩展库：在标准库 time.Duration 解析基础上增加天（d）、周（w）、年（y）三个近似单位（1d=24h、1w=7d、1y=365d），提供 ParseDuration 与 String 格式化…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/goschtalt/approx" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>goschtalt/approx 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/goschtalt/approx。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的近似时长扩展库：在标准库 time.Duration 解析基础上增加天（d）、周（w）、年（y）三个近似单位（1d=24h、1w=7d、1y=365d），提供 ParseDuration 与 String 格式化；适合配置文件里的时长表达，但导出的 ErrInvalidDuration 哨兵并未被解析错误包装</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/goschtalt/approx" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/math/numeric/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>导出 ParseDuration、String，以及 Day=24h、Week=7d、Year=365d 常量变量与 ErrInvalidDuration；ParseDuration 基于标准库 time.ParseDuration 扩展 d/w/y 三个单位，String(d, format...) 把时长格式化为年/周/天等较大单位。</li><li>本站 go1.27.5 探针：ParseDuration(&quot;1w4d&quot;)=264h0m0s、String 默认 &quot;11d0h0m0s&quot;；&quot;1y2w3d&quot;=9168h0m0s、String &quot;382d0h0m0s&quot;；&quot;1.5d&quot;=36h0m0s、String &quot;1d12h0m0s&quot;；&quot;300ms&quot;、&quot;-1.5h&quot;、&quot;2h45m&quot;、&quot;0&quot; 均解析并格式化；Day=24h0m0s、Week=168h0m0s、Year=8760h0m0s。</li><li>格式化选项：同一时长 String(d,&quot;dw&quot;)=&quot;54w4d0h0m0s&quot;、String(d,&quot;yw&quot;)=&quot;1y2w72h0m0s&quot;、String(d,&quot;ywd&quot;)=&quot;1y2w3d0h0m0s&quot;、String(d,&quot;yd&quot;)=&quot;1y17d0h0m0s&quot;；String(0)=&quot;0s&quot;、String(-90m)=&quot;-1h30m0s&quot;。</li><li>错误路径：&quot;&quot;、&quot;1x&quot;、&quot;1&quot;、&quot;.&quot;、&quot;1d2&quot;、&quot;abc&quot;、&quot;1000000y&quot;、&quot;-&quot; 均返回非 nil 错误（示例文本 `time: unknown unit &quot;x&quot; in duration &quot;1x&quot;`）；根包 `go test github.com/goschtalt/approx -count=1` 通过（0.379s）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/goschtalt/approx" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/math/numeric/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>配置文件/命令行参数中解析 &quot;1w4d&quot;、&quot;1y&quot; 等易读时长，再转换为 time.Duration 参与定时器与超时计算。</li><li>把 time.Duration 格式化回天/周/年可读文本用于日志、帮助信息或配置回显。</li><li>模板/配置系统需要表达较长周期时作为 time.ParseDuration 的直接替代（额外支持 d/w/y）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/goschtalt/approx v1.0.1（仓库 goschtalt/approx，main 最新 tag）；go.mod 声明 module 与 go 1.22，无外部依赖；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/goschtalt/approx -count=1` 通过（0.379s）。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 BSD 3-Clause 文本（Copyright (c) 2023 Weston Schmidt）；parse.go 文件头保留 Go Authors BSD-3-Clause 声明；GitHub API license=bsd-3-clause；仓库 archived=false，最近推送 2026-11-09，默认分支 main。</dd></div><div><dt>observed</dt><dd>ParseDuration 1w4d=264h（String 11d0h0m0s）、1y2w3d=9168h（382d0h0m0s）、1.5d=36h（1d12h0m0s）、300ms、-1.5h、2h45m、0 均正常；String 选项 dw=54w4d0h0m0s、yw=1y2w72h0m0s、ywd=1y2w3d0h0m0s、yd=1y17d0h0m0s；String(0)=0s、String(-90m)=-1h30m0s；8 个非法输入 all err!=nil 且 errors.Is(ErrInvalidDuration)=false。</dd></div><div><dt>note</dt><dd>结果仅证明 v1.0.1 在 go1.27.5 下上述解析、格式化、错误样本与根包测试；不代表日历语义、溢出边界或全部组合格式保证。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/goschtalt/approx" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/math/numeric/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>声明了导出变量 ErrInvalidDuration，但 ParseDuration 的错误由 errors.New 直接构造、并未包装该哨兵：探针 8 个非法输入的 errors.Is(err, approx.ErrInvalidDuration) 均为 false；调用方用 errors.Is 判断会漏判，应改用 err != nil 或文本匹配。</li><li>String 只读取 format[0] 这一个字符串里的 y/w/d 标记，后续参数被忽略；需要同时启用多年/周/天必须传组合串如 String(d,&quot;ywd&quot;)，不要拆成多个参数。</li><li>若启用年/周但未启用天，剩余不足周/年的部分按 time.Duration.String() 输出为小时：探针 String(d,&quot;yw&quot;) 在 1y2w 后输出 72h 而非 3d；默认（不传 format）总是启用天。</li><li>单位是近似值：Year 固定 365d、Week 固定 7d、Day 固定 24h，不处理闰年、时区或夏令时；跨年/跨 DST 的日历语义需上层另行计算。</li><li>String(0) 输出 &quot;0s&quot; 而非 &quot;0d&quot;；负数先输出 &quot;-&quot; 再格式化绝对值；解析支持小数天/周/年（按近似常量折算）与 µs/μs，溢出输入返回 invalid duration。</li><li>本站只验证上述合法样例、4 组格式化选项、2 个零/负样本与 8 个非法输入及根包测试；未对溢出边界（1&lt;&lt;63 附近）、全部 Unicode 单位与大量组合做穷举。</li><li>版本 v1.0.1，go.mod 声明 go 1.22 且无外部依赖；LICENSE 为 BSD 3-Clause（Copyright (c) 2023 Weston Schmidt；parse.go 标注部分源自 Go 标准库）；GitHub API license=bsd-3-clause，archived=false，最近推送 2026-11-09，默认分支 main。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=a8c19a2efe90" defer></script>
+<script src="../../../assets/search-index-oss.js?v=577960e92d33" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
