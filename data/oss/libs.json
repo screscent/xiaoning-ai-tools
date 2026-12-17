@@ -70688,7 +70688,7 @@
   {
     "id": "velosypedno-jobshop",
     "repo": "velosypedno/jobshop",
-    "module": "github.com/velosypedno/jobshop/pkg/dag/core",
+    "module": "github.com/velosypedno/jobshop",
     "url": "https://github.com/velosypedno/jobshop",
     "name": "velosypedno/jobshop",
     "l1": "math",
@@ -70702,15 +70702,37 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "基于 DAG 的作业车间调度应用：为多工序工件按机器类型与前置依赖建模，校验模板环/重边/未知边并生成不可变问题，内置随机、模拟退火、禁忌搜索与遗传算法求解器，计算工期与利用率并输出表格/甘特图 HTML；Go 后端 + PostgreSQL + React 前端；MIT。不足：仓库偏应用非通用库，树形调度示例配置含解析器不支持策略，求解器与前端无单测，覆盖率不均衡。",
     "source_seq": 2378,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "模块 github.com/velosypedno/jobshop 伪版本 v0.0.0-20261217203753-4499b0c142d8（goproxy.cn @latest，Time 2026-12-17T20:37:53Z，无 tag；libs module 字段原记包路径 github.com/velosypedno/jobshop/pkg/dag/core，并非独立模块，此处已修正为根模块；`go get github.com/velosypedno/jobshop` 后导入核心包 `github.com/velosypedno/jobshop/pkg/dag/core`）；zip 317,616 字节（约 0.303 MiB；libs size_mb 0.131 口径不同）；MIT © 2026 Kliuchka Artur；go.mod `go 1.26.0`，直接依赖 gin v1.12.0、gin-contrib/cors v1.7.9、go-echarts v2.6.7、google/uuid v1.6.0、envconfig v1.4.0、lib/pq v1.12.3、testify v1.12.1、zap v1.27.1 + 30 余间接模块与 go.sum；Go 86 非测试文件 8,722 行 + 17 测试文件 2,752 行、36 个包（cmd 3、internal/backend 17、internal/dag 3、internal/tree 7、pkg/dag 7、pkg/tree 12、tests/dag）；React 19 + Vite 8 + MUI + xyflow/dagre 前端 67 个源文件；10 个 SQL 迁移文件（`db/migrations` 5 组 up/down）；`gofmt -l .` 仅 `pkg/dag/core/manufactory_test.go` 未格式化，`go vet ./...` 与 `go build ./...` exit0。",
+      "DAG 作业模型与校验（pkg/dag/core）：模板侧 `JobGraphTemplate`（ID/Name/Ops map/Edges，`InitJobTemplate`、`AddOpTemplate`、`AddEdge`）与 `MachineConfigEntry`；`NewManufactory(FactoryConfig)` 汇总校验空机器/空模板、机器空名/非正数量、模板空名/空工序、op map 键与 ID 不一致/空名/非正加工时长/未声明机器类型、未知边/重复边/自环与多节点环（Tarjan SCC 按节点字典序稳定输出）、重复模板 ID；`NewProblem(Order)` 校验空订单、未知模板、非正数量、重复模板项并汇总为 `*FactoryConfigError`/`*OrderError`（可 errors.As 查明细），通过后生成只读 `Problem{Jobs, Machines}`（JobID 从 1 递增，OpID 全局从 0 递增，工序含 Predecessors/Successors 与 ProcessingTime）；`Sequence/Order` 与 `Problem` 提供 ToJSON/FromJSON 往返；另有 JSON `FromJSON` 解析工厂配置 DTO。",
+      "DAG 求解器、引擎与报告（pkg/dag/solver/*、internal/dag/*）：四类求解器均实现 `core.Solver`（Solve/Meta/Type/Name/Description）：`random.DefaultSolver`（随机优先级）、`annealing.DefaultSolver`（初始温/最低温/冷却率/迭代/交换次数，非法参数直接返回初始解）、`ga.DefaultSolver`（种群/代数/变异率/交叉率/精英率，锦标赛选择与单点交叉）、`tabu.DefaultSolver`（禁忌表/迭代/邻域数）；共享内部 `sim.FactorySimulator` 按 ready-list 与权重模拟并返回增量 `Solution`（OperationMap、GetPeriod 工期、GetAllOperationsDuration、GerUtilizationLevel），空问题返回空解、单工序直接模拟；`SolverMeta{Family, Subtype, Version}` 约定发布后不可变（默认 2026.12.17.1），`AllSolverFamilies` 5 类（含 greedy 但 DAG 无默认 greedy 求解器）；`internal/dag/parser` 解析配置/订单 JSON（坏 JSON/非法 duration 报错）；`internal/dag/engine` 调求解器输出 SolverMetrics（类型/名称/描述/耗时）与 SolutionMetrics（MakeSpan/Utilization，空 solver 报 ErrNoSolverSet）；`internal/dag/report` 输出 SimpleTable 文本与基于 go-echarts 的 Gantt HTML。",
+      "树形调度、后端、数据库与前端（pkg/tree/*、internal/tree/*、internal/backend/*、frontend）：树形作业 `OperationTemplate/Operation` 以 ChildOperations 表达父子依赖，`CreateJob`/`digitaltwin.Manufactory.NewProblem` 展开订单（未知模板返回空 Problem）；树策略实现 `Strategy`（Plan/Type/Name/Description/SetLogger）：naive Greedy（最早完成时间找最早空档）、annealing/ga/tabu（优先级向量模拟）、tree simulator；`internal/tree/parser` 解析模板（机器类型按名称映射、嵌套 children、duration/未知机器/未知策略报错）与订单（按名称+数量），`internal/tree/engine` 输出每策略 Report、`internal/tree/app` 生成 `local/results-tree` 日志与 HTML；后端 gin HTTP 服务（`/ping` 与 `/api/v1` 下 factory-configs CRUD/upload/validate、problems、search、solvers、solver builders，CORS 与 envconfig 配置，lib/pq 连接 PostgreSQL，zap 日志，优雅关闭），仓库层 SQL 操作与 10 个迁移文件；`internal/backend/registry` 注册 4 个 builder（random/annealing/tabu/ga，JSON Schema 参数校验、重复/非法/弃用错误）；React 前端提供工厂配置、问题、求解器、DAG 图编辑与搜索等页面；`cmd/backend`、`cmd/scheduler`、`cmd/scheduler-dag` 三个入口（scheduler-dag 默认读 examples/dag 配置与订单并运行随机求解器）。"
+    ],
+    "use_cases": [
+      "离线作业车间排程与实验对比：用 `examples/dag/config.json`/`order.json` 或自建工厂模板（机器类型×数量、工序加工时长、DAG 边）通过 `NewManufactory`/`NewProblem` 生成问题，再用随机、模拟退火、遗传、禁忌四种求解器计算调度，比较 MakeSpan/利用率并以 SimpleTable 或 Gantt HTML 查看结果；适合算法教学、排程策略原型与生产计划实验。",
+      "Web 平台化排程管理：启动 cmd/backend（gin + PostgreSQL 迁移 + CORS）作为 REST 后端，配合 React 前端管理工厂配置、订单问题、求解器参数与搜索结果，求解器 builder 通过 JSON Schema 校验参数；可由 cmd/scheduler-dag / cmd/scheduler 命令行批量运行示例或自定义配置。",
+      "DAG 校验与建模示例：利用 FactoryConfig/Order 校验收集环、重复边、未知边、空名、非法时长、缺失机器类型与重复模板/订单项等全部错误，展示如何用 Tarjan SCC 检测作业模板环并生成稳定错误明细，适合作为 Go 工程中的模型校验与拓扑分析参考实现。"
+    ],
+    "boundaries": [
+      "**定位与分类边界**：libs 记 math/graph，实际是全栈作业车间调度应用（Go REST 后端 + PostgreSQL + React 前端 + 调度实验 CLI），并非可嵌入通用库；调度算法主要在 `pkg/dag` 与 `pkg/tree`，其余多为 `internal/` 不可被外部模块导入；`frontend` 与 `db/migrations`、`docker-compose.yml` 属应用资产；无 semver tag，仅伪版本；libs size_mb 0.131 与 zip 317,616 字节（约 0.303 MiB）不同口径；MIT © 2026 Kliuchka Artur 与 LICENSE 一致；libs module 原记包路径 `github.com/velosypedno/jobshop/pkg/dag/core`，现修正为根模块 `github.com/velosypedno/jobshop`（`go get` 根模块后导入 `pkg/dag/core` 等子包）。",
+      "**DAG 模型与校验边界**：JobGraphTemplate 由调用方手工填充并直接持有 map/slice，AddOpTemplate 同 ID 覆盖、无深拷贝/并发保护；`NewManufactory` 只汇总结构校验，不做机器容量/工艺可行性/时间窗/日历/换型/批量拆分；OpID 与 JobID 均为 int 且全局共享计数器（OpID 从 0、JobID 从 1），模板 OpID 是 map 键而非运行时 ID；环检测按 SCC 输出（自环计 `[[1]]`），仅报发现不提供修复；`NewProblem` 允许同模板多份 OrderEntry 报重复错误、不允许空订单；Problem/Order JSON 为自定义 DTO（时长字符串如 `10m0s`），无版本字段/模式校验/大输入大小限制。",
+      "**求解器与调度语义边界**：随机、退火、GA、禁忌均基于优先级权重+贪心模拟，不是精确/最优算法，无最优性保证或求解时限/取消（context）机制；使用全局 `math/rand/v2`，结果不可复现（无种子注入）；退火参数非法时静默返回初始解而非报错；GA/禁忌在空问题或单工序提前返回，无规模/内存上限；内部 simulator 要求 weights 长度等于总工序数否则 panic（契约但无保护）；`SolverFamilyGreedy` 在枚举中但无 DAG 默认 greedy solver；SolverMeta 注释要求发布后不可变但无强制；树形策略两套算法并存（naive 早完工/优先级模拟）且接口有 SetLogger 副作用；示例树配置含 `random` 与 `annealing_sequence_based` 但树解析器不支持，直接解析会失败。",
+      "**报告/前端/后端集成边界**：DAG `report` 的 Gantt 依赖 go-echarts 生成 HTML，无服务端图片渲染；SimpleTable 持续时间与耗时列宽不定；树 app 硬编码 `local/results-tree` 输出目录与时间戳文件名，依赖本地文件系统；后端从环境变量加载必填 DB/CORS 配置（缺失即 panic），无认证/鉴权/限流/审计，CORS 可配置；SQL 直接 `database/sql` + lib/pq，无 ORM/连接池调优/重试；迁移目录命名拼写 `000001_intial_migration`；handler/repo 测试使用 mock（无真实 PostgreSQL 集成）；前端无单元/端到端测试与类型检查脚本（build 需 tsc -b && vite build，本环境未安装 node_modules 未执行前端构建）。",
+      "**并发、错误与资源边界**：core 实体标注 readonly 但字段导出、无深拷贝或只读封装，调用方误改共享 map/slice 会破坏问题；Solver/Strategy 非并发安全约定未明，内部使用全局随机源；`NewManufactory`/`NewProblem` 错误聚合可一次看全问题但错误类型以字段标记为主、无错误码/多语言；parser 读取全文件入内存（io.ReadAll/os.ReadFile）无大小限制；引擎只测单线程顺序执行，无超时/取消/并行策略池；日志使用 zap，库层（树策略）默认创建 Production logger 并输出到 stderr。",
+      "**测试与工程边界**：27 Test 分布在 12 个包（factory_config 4、problem 4、search 1、solver 1、solver_builder 1、registry 5、四个 builders 各 1、pkg/dag/core 6、tests/dag 1），24 个包无测试；dag 求解器、tree core/digitaltwin/simulator/strategies、internal 解析/引擎/报告/词法均无单测；覆盖率 49.0%–91.7%（测试包）与 pkg/dag/core 67.5%，其余 0%；无 Benchmark/Fuzz；`gofmt -l .` 有 1 个测试文件未格式化；go 1.26.0 + 35+ 依赖（gin/sonic/quic-go 等较重）；前端 67 文件无测试；README 仅有环境/启动说明，无 API/算法/参数文档；docker-compose 与 Taskfile 未在本环境运行。",
+      "**分类/许可与跨轮边界**：math/graph 仅部分对应 DAG 作业图调度，缺少“应用/全栈”标签，后续分类治理可考虑 industry/enterprise 或 dev 工具类；MIT 许可清晰无衍生限制但仓库同时含前端第三方依赖与 PostgreSQL schema；无二进制发布说明；v0.x 无 tag 伪版本 API 可变；libs size_mb 0.131 与 zip 实际 0.303 MiB 差异按口径记录；跨轮遗留：R075 公网浏览器复验不完整；T-A 2,252 页待升级；`/oss/**` noindex；general/misc 504 待复核；分类误配/混入（R173/R182/R196/R198/R199/R202/R204/R207/R216）。"
+    ],
+    "evidence": {
+      "build": "回源模块 github.com/velosypedno/jobshop 伪版本 v0.0.0-20261217203753-4499b0c142d8（goproxy.cn @latest，Time 2026-12-17T20:37:53Z，无 tag）；zip 317,616 字节；LICENSE MIT © 2026 Kliuchka Artur；go.mod go 1.26.0，直接依赖 gin v1.12.0、gin-contrib/cors v1.7.9、go-echarts v2.6.7、uuid v1.6.0、envconfig v1.4.0、lib/pq v1.12.3、testify v1.12.1、zap v1.27.1 + 30 余间接依赖 + go.sum；Go 86 非测试文件 8,722 行 + 17 测试文件 2,752 行、36 包；前端 67 源文件；迁移 10 文件。复制 /tmp/r220src 后 gofmt -l . 仅 pkg/dag/core/manufactory_test.go；go vet ./... 与 go build ./... exit0；go test ./... -count=1 12 个有测试包全 ok（27 Test）；go test -race ./... 全 ok；覆盖率 factory_config 49.0%、problem 59.1%、search 63.8%、solver 52.7%、solver_builder 91.7%、registry 85.5%、builders 76.9–84.4%、pkg/dag/core 67.5%，其余 24 包无测试 / 0.0%。探针源码与输出见 .trae/reports/oss/probes/R220-velosypedno-jobshop/。",
+      "license_check": "LICENSE 为 MIT License, Copyright (c) 2026 Kliuchka Artur；libs 记录 MIT 与上游一致；依赖 gin/cors/go-echarts/pq/zap/testify 等为 MIT/BSD/Apache 兼容许可，go.sum 锁定；前端 npm 依赖未在本地安装审计。",
+      "observed": "small DAG factory (3 machines, Widget 3 ops 1->3,2->3): NewManufactory ok, NewProblem 2 jobs 3 machines 6 ops; Job1 ops IDs 0,1,2; op0 Cut 10m succ [2]; op1 Polish 20m succ [2]; op2 Assemble 30m preds [0 1]; Order JSON roundtrip same; Problem JSON 823 bytes jobs2 machines3 ops3. factory errors: empty both flags; machine blank name/0 count; combined bad template: opErrors1 idMismatch/emptyName/invalidTime/missingType, unknownEdges2 dupEdges1 cycles [[1]]; duplicate template IDs indices [0 1]; 2-node cycle [[1 2]]; order empty true; order errors unknown/invalidAmount/duplicate indices [1 2]. examples/dag: 4 machine entries 6 templates 6 orders; problem 6 jobs 5 machines 30 ops; bad json/duration/orders errors; families 5; Random/SA/GA/Tabu valid schedules (ops30, makespan 11h5m/7h5m/7h15m/7h5m, meta default 2026.12.17.1); empty problem 0 ops, single 1 op 7m valid; invalid annealing params returns initial; engine nil ErrNoSolverSet; engine report descLen69 makespan 8h25m util 0.515; SimpleTable len187 has header/name; Gantt len13441 has echarts; registry 4 builders, empty validate err, unknown key ErrBuilderNotFound. tree: examples/tree/config.json error strategy 'Random Search': unknown strategy type: random; orders 17; minimal config parses machines2 templates1 strategies4; tree problem 2 jobs 3 machines 6 ops; 4 strategies via engine and manual valid makespan 55m util 0.545; empty strategies ErrNoStrategiesSet; unknown order returns 0 jobs 0 machines.",
+      "note": "R220 T-B：真实回源伪版本（MIT © 2026 Kliuchka Artur，go 1.26，gin/pq/zap/echarts）+ go1.27.5 27 Test/12 包（24 包无测试）、race 与 vet/build 全通过（1 测试文件 gofmt 未格式化）+ 探针覆盖 DAG 工厂/订单校验与环检测、JSON 往返、四求解器合法调度验证、空/单工序、引擎/表格/甘特、registry、树形四种策略与示例配置解析不一致；登记全栈应用定位、测试覆盖不均衡与分类口径。"
+    },
     "updated_at": "2026-12-16"
   },
   {
