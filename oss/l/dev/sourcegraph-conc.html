@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>sourcegraph/conc 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="sourcegraph/conc 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/sourcegraph/conc。 查看 Go 模块 github.com/sourcegraph/conc…">
+<meta name="description" content="Go 结构化并发工具集：提供 conc.WaitGroup、带并发上限/错误聚合/结果收集/上下文取消的 pool、并行 iter.Map/ForEach、stream 与 panics.Catcher；目标是减少 goroutine……">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/sourcegraph-conc.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="sourcegraph/conc 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="sourcegraph/conc 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/sourcegraph/conc。 查看 Go 模块 github.com/sourcegraph/conc…">
+<meta property="og:description" content="Go 结构化并发工具集：提供 conc.WaitGroup、带并发上限/错误聚合/结果收集/上下文取消的 pool、并行 iter.Map/ForEach、stream 与 panics.Catcher；目标是减少 goroutine……">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/sourcegraph-conc.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="sourcegraph/conc 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="sourcegraph/conc 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/sourcegraph/conc。 查看 Go 模块 github.com/sourcegraph/conc…">
+<meta name="twitter:description" content="Go 结构化并发工具集：提供 conc.WaitGroup、带并发上限/错误聚合/结果收集/上下文取消的 pool、并行 iter.Map/ForEach、stream 与 panics.Catcher；目标是减少 goroutine……">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"sourcegraph/conc","description":"sourcegraph/conc 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/sourcegraph/conc。","codeRepository":"https://github.com/sourcegraph/conc","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/sourcegraph-conc.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"sourcegraph/conc","description":"Go 结构化并发工具集：提供 conc.WaitGroup、带并发上限/错误聚合/结果收集/上下文取消的 pool、并行 iter.Map/ForEach、stream 与 panics.Catcher；目标是减少 goroutine…","codeRepository":"https://github.com/sourcegraph/conc","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/sourcegraph-conc.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"开发与代码","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/dev/"},{"@type":"ListItem","position":4,"name":"sourcegraph/conc","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/sourcegraph-conc.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/sourcegraph/conc" data-key="sourcegraph-conc">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/dev/index.html">开发与代码</a> / <a href="../../c/dev/runtime/index.html">并发与运行时</a></p>
   <h1>sourcegraph/conc</h1>
-  <p class="oss-lead">sourcegraph/conc 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/sourcegraph/conc。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 结构化并发工具集：提供 conc.WaitGroup、带并发上限/错误聚合/结果收集/上下文取消的 pool、并行 iter.Map/ForEach、stream 与 panics.Catcher；目标是减少 goroutine…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/sourcegraph/conc" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>sourcegraph/conc 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 github.com/sourcegraph/conc。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 结构化并发工具集：提供 conc.WaitGroup、带并发上限/错误聚合/结果收集/上下文取消的 pool、并行 iter.Map/ForEach、stream 与 panics.Catcher；目标是减少 goroutine 泄漏并把子 goroutine panic 传播给 Wait 调用方，但调用方仍需 recover，且默认不限制并发数需显式配置</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/sourcegraph/conc" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/dev/runtime/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>提供 conc.WaitGroup（Go/Wait，子 goroutine panic 会在 Wait 处重新抛出）、pool.New/NewWithResults 与 WithMaxGoroutines/WithErrors/WithFirstError/WithContext/WithCancelOnError、stream.Stream、iter.Map/ForEach、panics.Catcher 等组件。</li><li>本站 go1.27.5 探针：5 个 WaitGroup goroutine 计数=5；子 goroutine panic(&quot;boom&quot;) 在 Wait 处被 recover 且含 boom；ErrorPool+WithFirstError 返回 `task-3 failed`；ResultPool 5 个任务结果 sum=55；iter.Map 得 [10 20 30]；ContextPool+WithCancelOnError 返回非 nil 错误。</li><li>README 列出目标：更难泄漏 goroutine、优雅处理 panic、让并发代码更易读；并区分 WaitGroup、Pool、ResultPool、ErrorPool、ContextPool、stream、iter 与 panics.Catcher。</li><li>版本 v0.3.0（go.mod 声明 go 1.19，require testify v1.8.1 与 go.uber.org/multierr v1.9.0），`go test github.com/sourcegraph/conc/... -count=1` 全部包通过（根包 0.630s、iter 1.026s、panics 1.429s、pool 1.969s、stream 2.493s）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/sourcegraph/conc" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/dev/runtime/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>并行执行一组独立任务并带上限：用 pool.Pool/ResultPool 控制 goroutine 数量并收集结果。</li><li>需要错误聚合或首个错误即取消的批处理：用 ErrorPool/ContextPool 并配合 WithFirstError/WithCancelOnError。</li><li>对切片做并行 map/forEach，或将 WaitGroup 作为 goroutine 拥有者以统一等待与 panic 传播。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/sourcegraph/conc v0.3.0（仓库 sourcegraph/conc，main 最新标签）；go.mod 声明 go 1.19，require testify v1.8.1 与 go.uber.org/multierr v1.9.0；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/sourcegraph/conc/... -count=1` 全包通过（0.630s/1.026s/1.429s/1.969s/2.493s）。</dd></div><div><dt>license_check</dt><dd>回读 v0.3.0 LICENSE 原文为 MIT License（Copyright (c) 2023 Sourcegraph）；GitHub API license=mit；仓库 archived=false，最近推送 2026-11-12。</dd></div><div><dt>observed</dt><dd>waitgroup_count=5；panic_recovered=true 且 panic 值含 boom；errorpool_err=`task-3 failed`（非 nil）；resultpool_count=5 sum=55；iter_map=[10 20 30]；contextpool_err_non_nil=true。</dd></div><div><dt>note</dt><dd>结果仅证明 v0.3.0 在 go1.27.5 下上述并发组件小样本与全包测试；不代表高并发正确性、竞态检测或性能。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/sourcegraph/conc" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/dev/runtime/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>子 goroutine panic 会由 Wait 重新抛出，调用方如未 recover 会终止当前 goroutine/进程；README 也强调 panic 不应忽略，应由拥有者显式处理。</li><li>池默认不限制 goroutine 数，必须显式 WithMaxGoroutines 控制资源；本站探针设置了 2/3 上限，未验证未限制时的大量任务行为与取消传播细节。</li><li>API 链式约束需注意：WithFirstError 需先 WithErrors；ContextPool.Wait 返回 (results, error)；本站只验证这些路径各一个小样本，未覆盖错误聚合内容、结果顺序、超时/取消时机与并发竞态（建议 -race 压测）。</li><li>本站未验证 stream.Stream、iter.ForEach、panics.Catcher、WithCollectErrored 等组件，也未做性能对比；仅证明示例与全包测试在 go1.27.5 下通过。</li><li>版本 v0.3.0，MIT License（Copyright (c) 2023 Sourcegraph），默认分支 main，archived=false、最近推送 2026-11-12；依赖 multierr 等，分发前仍需核对依赖许可与维护状态。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=a7e707c744f2" defer></script>
+<script src="../../../assets/search-index-oss.js?v=d01f786a75bc" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>

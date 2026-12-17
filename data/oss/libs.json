@@ -5396,15 +5396,35 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 结构化并发工具集：提供 conc.WaitGroup、带并发上限/错误聚合/结果收集/上下文取消的 pool、并行 iter.Map/ForEach、stream 与 panics.Catcher；目标是减少 goroutine 泄漏并把子 goroutine panic 传播给 Wait 调用方，但调用方仍需 recover，且默认不限制并发数需显式配置。",
     "source_seq": 182,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "提供 conc.WaitGroup（Go/Wait，子 goroutine panic 会在 Wait 处重新抛出）、pool.New/NewWithResults 与 WithMaxGoroutines/WithErrors/WithFirstError/WithContext/WithCancelOnError、stream.Stream、iter.Map/ForEach、panics.Catcher 等组件。",
+      "本站 go1.27.5 探针：5 个 WaitGroup goroutine 计数=5；子 goroutine panic(\"boom\") 在 Wait 处被 recover 且含 boom；ErrorPool+WithFirstError 返回 `task-3 failed`；ResultPool 5 个任务结果 sum=55；iter.Map 得 [10 20 30]；ContextPool+WithCancelOnError 返回非 nil 错误。",
+      "README 列出目标：更难泄漏 goroutine、优雅处理 panic、让并发代码更易读；并区分 WaitGroup、Pool、ResultPool、ErrorPool、ContextPool、stream、iter 与 panics.Catcher。",
+      "版本 v0.3.0（go.mod 声明 go 1.19，require testify v1.8.1 与 go.uber.org/multierr v1.9.0），`go test github.com/sourcegraph/conc/... -count=1` 全部包通过（根包 0.630s、iter 1.026s、panics 1.429s、pool 1.969s、stream 2.493s）。"
+    ],
+    "use_cases": [
+      "并行执行一组独立任务并带上限：用 pool.Pool/ResultPool 控制 goroutine 数量并收集结果。",
+      "需要错误聚合或首个错误即取消的批处理：用 ErrorPool/ContextPool 并配合 WithFirstError/WithCancelOnError。",
+      "对切片做并行 map/forEach，或将 WaitGroup 作为 goroutine 拥有者以统一等待与 panic 传播。"
+    ],
+    "boundaries": [
+      "子 goroutine panic 会由 Wait 重新抛出，调用方如未 recover 会终止当前 goroutine/进程；README 也强调 panic 不应忽略，应由拥有者显式处理。",
+      "池默认不限制 goroutine 数，必须显式 WithMaxGoroutines 控制资源；本站探针设置了 2/3 上限，未验证未限制时的大量任务行为与取消传播细节。",
+      "API 链式约束需注意：WithFirstError 需先 WithErrors；ContextPool.Wait 返回 (results, error)；本站只验证这些路径各一个小样本，未覆盖错误聚合内容、结果顺序、超时/取消时机与并发竞态（建议 -race 压测）。",
+      "本站未验证 stream.Stream、iter.ForEach、panics.Catcher、WithCollectErrored 等组件，也未做性能对比；仅证明示例与全包测试在 go1.27.5 下通过。",
+      "版本 v0.3.0，MIT License（Copyright (c) 2023 Sourcegraph），默认分支 main，archived=false、最近推送 2026-11-12；依赖 multierr 等，分发前仍需核对依赖许可与维护状态。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/sourcegraph/conc v0.3.0（仓库 sourcegraph/conc，main 最新标签）；go.mod 声明 go 1.19，require testify v1.8.1 与 go.uber.org/multierr v1.9.0；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/sourcegraph/conc/... -count=1` 全包通过（0.630s/1.026s/1.429s/1.969s/2.493s）。",
+      "license_check": "回读 v0.3.0 LICENSE 原文为 MIT License（Copyright (c) 2023 Sourcegraph）；GitHub API license=mit；仓库 archived=false，最近推送 2026-11-12。",
+      "observed": "waitgroup_count=5；panic_recovered=true 且 panic 值含 boom；errorpool_err=`task-3 failed`（非 nil）；resultpool_count=5 sum=55；iter_map=[10 20 30]；contextpool_err_non_nil=true。",
+      "note": "结果仅证明 v0.3.0 在 go1.27.5 下上述并发组件小样本与全包测试；不代表高并发正确性、竞态检测或性能。"
+    },
     "updated_at": "2026-12-16"
   },
   {
