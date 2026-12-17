@@ -710,15 +710,37 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的 RabbitMQ AMQP 0-9-1 客户端：提供 Dial/DialConfig/DialTLS 连接、Channel 队列/交换机/发布/消费与确认、连接恢复 Recovery、URI 解析、SASL 认证与 Table 字段表校验；适合 RabbitMQ 消息队列收发，但需要可用的 broker，脱离 broker 仅能做 URI/认证/字段表等本地检查。",
     "source_seq": 22,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "提供 Dial/DialConfig/DialTLS 连接与 Config，Connection/Channel 覆盖 QueueDeclare、QueueBind、ExchangeDeclare、Publish/PublishWithContext/PublishWithDeferredConfirm、Consume/ConsumeWithContext、Ack/Nack/Qos/Confirm；另有 Delivery/Publishing/Queue/Decimal、Recovery 连接恢复与 Logging 接口。",
+      "URI 与认证：ParseURI 支持 amqp/amqps、默认 guest@localhost:5672 vhost=/、TLS/超时/心跳/通道上限查询参数；PlainAuth/AMQPlainAuth/ExternalAuth 提供 Mechanism/Response 与脱敏 String。",
+      "本站 go1.27.5 探针：ParseURI(\"amqp://user:pass@host:10000/vhost\") 得 host/user/pass/vhost 与规范串 `amqp://user:pass@host:10000/vhost`；\"amqp://\" 得 localhost:5672 guest/guest vhost=/；\"amqps://localhost?heartbeat=30&connection_timeout=5000&channel_max=2048\" 得 port=5671、ConnectionTimeout=5000、ChannelMax=2048、Heartbeat 内部值 30000000000；PlainAuth Response=`\\x00user\\x00pass`、AMQPlainAuth Response 33 字节、ExternalAuth Response=`\\x00*\\x00*`。",
+      "Table 与错误：合法嵌套 Table/[]any 的 Validate() err=nil，含 chan int 时返回 `table field \"bad\" value chan int not supported`；SetClientConnectionName(\"conn-1\") 写入 connection_name；7 个非法 URI（错 scheme、含空格、心跳/超时/通道上限非法、错误 % 转义）均返回明确错误；URI/auth/Table 目标单元测试通过（0.437s）。"
+    ],
+    "use_cases": [
+      "连接 RabbitMQ 发布/消费消息，使用 Channel 声明队列与交换机、绑定路由键并启用发布确认。",
+      "解析 AMQP URI（含 amqps 与 TLS/超时/心跳查询参数），把解析结果交给 Config/DialConfig 建立连接。",
+      "在配置解析或测试中校验 Table 字段类型合法性与生成 SASL PLAIN/AMQPLAIN/EXTERNAL 认证响应。"
+    ],
+    "boundaries": [
+      "本库核心是 AMQP 0-9-1 网络客户端，连接/发布/消费/确认/恢复都需要真实 RabbitMQ broker；本站未启动 broker，只做 URI/认证/Table 本地探针与目标单元测试，未验证真实收发、重连、TLS 与消费者行为。",
+      "URI.String() 不会把全部查询参数往返写回：探针显示 heartbeat、connection_timeout、channel_max、auth_mechanism 在规范串中缺失（TLS 的 certfile/keyfile/cacertfile/server_name_indication 会保留）；需要这些参数时应直接使用 ParseURI 返回的结构体而不是重新解析 String()。",
+      "ParseURI 仅拒绝字面空格且要求 amqp/amqps scheme；用户名/密码中的保留字符（?:@/# 等）必须按 RFC 3986 百分号编码，否则会报错或错误切分（探针 `%ZZ` 返回 invalid URL escape 并附带提示），建议用 net/url.UserPassword 构造 URI。",
+      "Table.Validate 只允许 nil/bool/byte/int8/int16/int32/int64/uint16/uint32/float32/float64/string/[]byte/Decimal/time.Time/[]any/Table；其他类型（探针 chan int）直接报错；RabbitMQ 期望整数为 int32，调用方需按协议指定精度。",
+      "许可证文件为 BSD 2-Clause 风格文本（Copyright (c) 2021 VMware, Inc. 与 2012-2021 Sean Treadway, SoundCloud Ltd.），但 GitHub API license 字段为 other/NOASSERTION；若合规流程依赖 GitHub 自动识别，需以 LICENSE 原文人工复核。",
+      "版本 v1.17.0，go.mod 声明 go 1.20，测试依赖 go.uber.org/goleak v1.3.0；仓库 archived=false、最近推送 2026-12-17、默认分支 main，更新活跃。",
+      "本站只验证 6 组合法 URI、7 组非法 URI、3 种认证响应、Table 合法/非法值、SetClientConnectionName 与目标单元测试；未覆盖 AMQP 帧编码、Confirm 模式、Qos、恢复策略与全部 spec 类型。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/rabbitmq/amqp091-go v1.17.0（仓库 rabbitmq/amqp091-go，main 最新 tag）；go.mod 声明 go 1.20，require go.uber.org/goleak v1.3.0（测试）；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/rabbitmq/amqp091-go -run '^(TestURI|TestPlainAuth|TestAMQPlainAuth|TestExternalAuth|TestValidateField)' -count=1` 通过（0.437s）。",
+      "license_check": "回读模块缓存 LICENSE 为 BSD 2-Clause 风格文本（Copyright (c) 2021 VMware, Inc.；Copyright (c) 2012-2021 Sean Treadway, SoundCloud Ltd.）；GitHub API license=other/NOASSERTION（与目录 BSD-2-Clause 记录不一致，以 LICENSE 原文为准）；仓库 archived=false，最近推送 2026-12-17，默认分支 main。",
+      "observed": "ParseURI 6 组样例：默认 guest/guest/localhost:5672、amqps 默认 5671、vhost %2F%2F→//、heartbeat=30→Heartbeat{30000000000 true}、connection_timeout=5000、channel_max=2048、TLS 参数与 auth=[plain external]；PlainAuth PLAIN `\\x00user\\x00pass`、AMQPlainAuth AMQPLAIN 33 字节、ExternalAuth EXTERNAL `\\x00*\\x00*`；Table.Validate 合法 err=nil、chan int 报 not supported；7 组非法 URI 均返回错误；目标单元测试 0.437s。",
+      "note": "结果仅证明 v1.17.0 在 go1.27.5 下上述 URI/认证/Table 探针与目标单元测试；不代表 broker 连接、发布消费、确认、恢复或 TLS 实测。"
+    },
     "updated_at": "2026-12-16"
   },
   {
