@@ -27535,15 +27535,41 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的 HTML 转 EPUB 命令行工具与 go-epub 库：把本地 HTML 文件转为 EPUB 3 与 NCX 目录，支持标题/作者/封面与本地或远程图片、批量 glob、Evernote 附件目录回退及重复图片复用；适合离线文章归档，但根模块是 CLI 不可直接导入、未附测试且默认封面使产物偏大。",
     "source_seq": 924,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "仓库 github.com/gonejack/html-to-epub 分三层：根 package main 为 CLI（//go:embed cover.png 默认封面）；cmd 包 HtmlToEpub{DefaultCover []byte; ImagesDir string; options} 与 Run()（kong 解析 `-o/--output` 默认 output.epub、`-c/--cover`、`--title` 默认 HTML、`--author` 默认 HTML to Epub、`-v/--verbose`、位置 HTML 参数）；go-epub 子包为可导入的 EPUB 生成库：NewEpub(title)、SetAuthor/SetLang/SetPpd/SetIdentifier/SetDescription/SetTitle/SetCover、AddCSS/AddFont/AddImage/AddSection、Write(dest) 及 FilenameAlreadyUsedError/FileRetrievalError/UnableToCreateEpubError。",
+      "CLI 实测探针（go1.27.5 darwin/arm64）：`go build github.com/gonejack/html-to-epub` 成功；在临时目录用 a.html（title=First Page、h1 与中文段落、img local.png）与 b.html（无 title、复用同图）执行 `html-to-epub --title \"My Book\" --author \"Tester\" -o success.epub a.html b.html` exit=0，产出 373,591 字节 EPUB（默认内嵌封面 374,738 字节）；zip 11 条目，mimetype 为首项不压缩 `application/epub+zip`，META-INF/container.xml、EPUB/package.opf(version 3.0, title My Book, language en, creator Tester, description 含生成日期与仓库名, 随机 urn:uuid, cover-image)、cover.xhtml、section0001.xhtml（title 1. First Page，保留 h1/中文，img 重写 ../images/image_000.png）、section0002.xhtml（title 2. b 回退文件名）、toc.ncx navPoints 1/2、nav.xhtml；相同 src 图片复用同一 image_000.png；cwd 创建空 `images/` 目录。",
+      "CLI 错误探针（log.Fatal 后 exit=1）：输出已存在 → `output file success.epub already exist` 且不覆盖；目录无 html 且未传参 → `no html given`；--cover 不存在 → `cannot detect cover mime type open nope.png: no such file or directory`；无参数或首参为 `*.html` 时用 filepath.Glob(\"*.html\")；Windows 下特判 `*.html`。",
+      "go-epub 库探针：默认 NewEpub 得 title、author 空、lang=en、identifier 非空 UUID、ppd 空；SetAuthor/SetLang(zh-CN)/SetPpd(rtl)/SetIdentifier(固定)/SetDescription 可回读；AddCSS(cssPath,\"main.css\") 返回 `../css/main.css`；AddImage(pngPath,\"pic.png\") 返回 `../images/pic.png`；AddSection 显式 internalFilename 返回 `chap1.xhtml`，重复同名返回 FilenameAlreadyUsedError（errors.As 命中）；空 internalFilename 自动返回 `section0001.xhtml`；缺失图片/CSS 返回 FileRetrievalError；AddImage(\"cover.png\")+SetCover 后 Write 成功（临时文件 3,558 字节）；同一路径重复 Write 成功覆盖；Write 到不存在目录返回 UnableToCreateEpubError。上游模块根/cmd/go-epub 均 [no test files]，`go test github.com/gonejack/html-to-epub/... -count=1` exit=0 无测试可跑。"
+    ],
+    "use_cases": [
+      "把保存下来的网页/文章 HTML（含本地或远程图片）批量打成带目录的 EPUB，用于离线阅读、Kindle/Kobo 归档或资料库整理。",
+      "作为 CLI 使用：`html-to-epub -o book.epub --title ... --author ... --cover cover.jpg a.html b.html`，或用无参数 glob 当前目录 *.html。",
+      "在 Go 项目里导入 `github.com/gonejack/html-to-epub/go-epub` 子包，自行组织章节/样式/图片/封面生成 EPUB（AddSection/AddCSS/AddImage/SetCover/Write）。",
+      "转换 Evernote 导出的 HTML（自动回退 `<html名>_files/` 与 `.resources/` 附件目录），并利用重复图片按 src 缓存复用降低体积。"
+    ],
+    "boundaries": [
+      "根模块是 CLI 不是库：根目录与 cmd 都在 package main/cmd，不能作为普通库 import；要在代码里生成 EPUB 必须导入子包 `github.com/gonejack/html-to-epub/go-epub`（该子包是 fork 的 epub 库，API 与根 CLI 的封面/标题/N 前缀逻辑独立），或维护自己的复制逻辑。",
+      "模块无任何测试文件：`go test github.com/gonejack/html-to-epub/... -count=1` 显示根、cmd、go-epub 三包均 [no test files]，没有回归/格式验证；本页证据来自自建 CLI 与 go-epub 探针及 zip 解包检查（探针详见 .trae/reports/oss/probes/R149-gonejack-html-to-epub/）。",
+      "默认封面让产物膨胀：main.go 内嵌 cover.png 达 374,738 字节，即使只转 2 个极小 HTML 也生成 373,591 字节 EPUB（其中封面占 374KB）；可用 -c 自备小封面，但仍是强制封面；未提供 `--no-cover` 开关，且缺少 --cover 文件会直接 exit=1。",
+      "元数据受限：CLI 只有 title/author/cover 开关，`dc:language` 固定默认 en（探针生成中文内容仍为 en），description 自动写成 `Epub generated at <当前日期> with github.com/gonejack/html-to-epub`（写入生成日期导致每次构建不稳定），identifier 随机 UUID（不可复现）；章节标题固定加前缀 `1. `，无自定义 TOC/lang/identifier 参数。",
+      "输出与副作用：CLI 若目标文件已存在直接报错 `output file ... already exist` 不覆盖，也不创建目标父目录；无论是否需要下载图片都会在当前目录 `os.MkdirAll(\"images\",0777)` 创建 images 目录（探针成功转换后留下空 images/）；图片命名为 md5(src) 存到 ImagesDir、内部名 image_%03d；与 go-epub Write 覆盖已有文件行为不一致。",
+      "HTML/资源处理边界：用 goquery 解析 HTML 并把 body HTML 原样嵌入 xhtml（不净化 script/外链，不补 DOCTYPE/命名空间清洗）；只清理 inoreader 与 solidot 两条广告启发式；无参数默认 glob 仅当前目录 *.html（非递归、按 filepath.Glob 字典序）；相对图片先按 cwd 打开再回退 `<html前缀>_files` 与 `.resources`（Evernote 兼容），data: 图片跳过不重写。",
+      "远程图片与安全：http(s) 图片通过 gonejack/get 批量下载（并发 3、单请求超时约 2 分钟），下载失败仅 log 继续（XHTML 可能保留原远程地址）；没有图片大小/数量/域名白名单；本地图片引用直接 os.Open(ref) 可读取任意进程可读的文件（只要 MIME 以 image 开头即嵌入），对不可信 HTML 存在本地文件读取/远程 SSRF 风险，需沙箱或预清洗输入。",
+      "EPUB 规范与兼容性未验证：生成 EPUB 3.0 package.opf + EPUB2 toc.ncx + nav.xhtml，但无 epubcheck 运行证据、不校验 XML 合法性（HTML 非法嵌套/特殊字符可能产生无效 XHTML）；go-epub Write 在临时目录创建或清理失败时直接 panic（源码 panic）而非返回错误；不设置权限/不保证原子写。",
+      "go-epub 子包 API 细节：AddSection 传显式 internalFilename 时返回裸文件名（如 chap1.xhtml），自动命名时返回 section0001.xhtml，调用方需兼容两种返回；AddCSS/AddImage 返回 `../css/...`/`../images/...` 相对路径；重复内部文件名报 FilenameAlreadyUsedError；缺失源文件报 FileRetrievalError；Write 到不存在目录报 UnableToCreateEpubError；重复 Write 同一路径会静默覆盖；无 context/进度回调。",
+      "版本/许可/依赖：v1.0.26（tag 2021-09-16；仓库 archived=false、main、最近推送 2024-09-03）；go.mod 声明 go 1.16，直接依赖 goquery 1.7.1、kong 0.2.17、mimetype 1.3.1、gofrs/uuid v3.1.0+incompatible、gonejack/get 1.0.9，间接含 resty v2.6.0 与 2021 年 x/net/x/sync；MIT License（Copyright (c) 2021 会有猫的），GitHub API license=mit；旧依赖栈多年未升级，长期维护与新 Go/依赖安全需自行评估。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/gonejack/html-to-epub v1.0.26（仓库 gonejack/html-to-epub，最新 tag v1.0.26，时间 2021-09-16；main 最近推送 2024-09-03）；go.mod 声明 go 1.16，直接依赖 goquery v1.7.1、kong v0.2.17、mimetype v1.3.1、gofrs/uuid v3.1.0+incompatible、gonejack/get v1.0.9；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取依赖并 `go build github.com/gonejack/html-to-epub` 成功；`go test github.com/gonejack/html-to-epub/... -count=1` 三包均 [no test files]（exit 0）；CLI 与 go-epub 库探针输出/EPUB zip 解包记录见 .trae/reports/oss/probes/R149-gonejack-html-to-epub/。",
+      "license_check": "回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2021 会有猫的；go-epub 子目录另有其 fork 的 LICENSE；GitHub API license=mit；仓库 archived=false，默认分支 main，最近推送 2024-09-03。",
+      "observed": "CLI build + convert a.html/b.html -> success.epub 373591 bytes; zip 11 entries; mimetype first stored compress0 application/epub+zip; package.opf version3 title My Book language en creator Tester description generated date identifier urn:uuid random; cover.xhtml + section0001 title \"1. First Page\" with h1/Chinese/img ../images/image_000.png + section0002 \"2. b\"; toc.ncx 2 navPoints; duplicate image src reused image_000.png; empty images dir created in cwd; repeat existing output exit1; nohtml exit1; missing cover exit1. go-epub lib: defaults author empty lang en id UUID; Set* readable; AddCSS ../css/main.css; AddImage ../images/pic.png; AddSection explicit returns chap1.xhtml, duplicate FilenameAlreadyUsedError, auto section0001.xhtml; missing files FileRetrievalError; Write success size 3558; overwrite success; baddir UnableToCreateEpubError. All 3 packages no test files.",
+      "note": "结果仅证明 v1.0.26 在 go1.27.5 darwin/arm64 下自建 CLI/go-epub 探针与 EPUB zip 解包；模块无测试，也未做 epubcheck 规范验证、远程图片下载与真实阅读器兼容性测试。"
+    },
     "updated_at": "2026-12-16"
   },
   {
