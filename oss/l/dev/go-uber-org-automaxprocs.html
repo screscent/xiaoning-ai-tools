@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>go.uber.org/automaxprocs 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="go.uber.org/automaxprocs 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 go.uber.org/automaxprocs。 查看 Go 模块…">
+<meta name="description" content="自动把 Go 的 GOMAXPROCS 调整为 Linux 容器 CPU quota 的工具库：提供空导入自动初始化，或 maxprocs.Set 搭配 Min/RoundQuotaFunc/Logger 选项与 undo 函数… 查看…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/go-uber-org-automaxprocs.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="go.uber.org/automaxprocs 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="go.uber.org/automaxprocs 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 go.uber.org/automaxprocs。 查看 Go 模块…">
+<meta property="og:description" content="自动把 Go 的 GOMAXPROCS 调整为 Linux 容器 CPU quota 的工具库：提供空导入自动初始化，或 maxprocs.Set 搭配 Min/RoundQuotaFunc/Logger 选项与 undo 函数… 查看…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/go-uber-org-automaxprocs.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="go.uber.org/automaxprocs 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="go.uber.org/automaxprocs 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 go.uber.org/automaxprocs。 查看 Go 模块…">
+<meta name="twitter:description" content="自动把 Go 的 GOMAXPROCS 调整为 Linux 容器 CPU quota 的工具库：提供空导入自动初始化，或 maxprocs.Set 搭配 Min/RoundQuotaFunc/Logger 选项与 undo 函数… 查看…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"go.uber.org/automaxprocs","description":"go.uber.org/automaxprocs 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 go.uber.org/automaxprocs。","codeRepository":"https://go.uber.org/automaxprocs","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/go-uber-org-automaxprocs.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"go.uber.org/automaxprocs","description":"自动把 Go 的 GOMAXPROCS 调整为 Linux 容器 CPU quota 的工具库：提供空导入自动初始化，或 maxprocs.Set 搭配 Min/RoundQuotaFunc/Logger 选项与 undo 函数…","codeRepository":"https://go.uber.org/automaxprocs","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/go-uber-org-automaxprocs.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"开发与代码","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/dev/"},{"@type":"ListItem","position":4,"name":"go.uber.org/automaxprocs","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/go-uber-org-automaxprocs.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="go.uber.org/automaxprocs" data-key="go-uber-org-automaxprocs">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/dev/index.html">开发与代码</a> / <a href="../../c/dev/runtime/index.html">并发与运行时</a></p>
   <h1>go.uber.org/automaxprocs</h1>
-  <p class="oss-lead">go.uber.org/automaxprocs 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 go.uber.org/automaxprocs。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">自动把 Go 的 GOMAXPROCS 调整为 Linux 容器 CPU quota 的工具库：提供空导入自动初始化，或 maxprocs.Set 搭配 Min/RoundQuotaFunc/Logger 选项与 undo 函数…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://go.uber.org/automaxprocs" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>go.uber.org/automaxprocs 是 开发与代码 / 并发与运行时 场景下的 Go 开源库，模块路径为 go.uber.org/automaxprocs。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>自动把 Go 的 GOMAXPROCS 调整为 Linux 容器 CPU quota 的工具库：提供空导入自动初始化，或 maxprocs.Set 搭配 Min/RoundQuotaFunc/Logger 选项与 undo 函数；适合容器内避免 GOMAXPROCS 远高于配额导致节流，但仅在 Linux/cgroup 有 quota 时生效，其他环境保持原值，需按目标平台核对</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://go.uber.org/automaxprocs" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/dev/runtime/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>提供空白导入 `_ &quot;go.uber.org/automaxprocs&quot;` 的自动初始化路径，以及子包 `maxprocs` 的 Set(opts...)（返回 undo func, error）与 Logger、Min、RoundQuotaFunc 选项；该库读取 Linux cgroup CPU quota 调整 runtime.GOMAXPROCS。</li><li>本站 go1.27.5 探针（macOS，无 cgroup）：调用 maxprocs.Set(Logger(...), Min(2)) 前 GOMAXPROCS=10；日志输出 `maxprocs: Leaving GOMAXPROCS=10: CPU quota undefined`；返回 err=nil、undo 非 nil；调用 undo 后日志 `No GOMAXPROCS change to reset`，GOMAXPROCS 仍为 10。</li><li>README 说明目标是与 Linux 容器 CPU quota 对齐，避免 GOMAXPROCS 高于配额导致 CPU 节流；含 Uber 负载均衡 2 核配额下的 RPS/P50/P99.9 对比表（如 GOMAXPROCS=2 时 RPS 44,715 vs 默认 24 时 22,191），并声明 1.x API 稳定。</li><li>版本 v1.6.0（go.mod 声明 go 1.20；测试依赖 gostub v1.1.0、testify v1.7.1），`go test go.uber.org/automaxprocs/... -count=1` 通过（maxprocs 子包 0.798s，根包 0.603s）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://go.uber.org/automaxprocs" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/dev/runtime/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>在 Linux 容器（Kubernetes/Docker 设置 CPU limit/quota）中作为副作用导入，让 GOMAXPROCS 与容器配额匹配，减少 CPU 节流。</li><li>需要显式控制初始化时，用 maxprocs.Set 搭配 Min 下限、自定义 Logger 或 RoundQuotaFunc 取整策略。</li><li>排查容器 CPU 节流时，用 maxprocs 日志确认当前生效的 quota 与 GOMAXPROCS 结果。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 go.uber.org/automaxprocs v1.6.0（仓库 uber-go/automaxprocs，默认分支 master，最新标签）；go.mod 声明 go 1.20；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test go.uber.org/automaxprocs/... -count=1` 通过（maxprocs 0.798s、根包 0.603s）。</dd></div><div><dt>license_check</dt><dd>回读 v1.6.0 LICENSE 原文为 MIT License（Copyright (c) 2017 Uber Technologies, Inc.）；GitHub API license=mit；仓库 archived=false，最近推送 2025-11-02。</dd></div><div><dt>observed</dt><dd>macOS 探针：before=10；日志 `maxprocs: Leaving GOMAXPROCS=10: CPU quota undefined`；after=10、err=nil、undo 非 nil；undo 后日志 `No GOMAXPROCS change to reset`、GOMAXPROCS=10。</dd></div><div><dt>note</dt><dd>结果仅证明 v1.6.0 在 go1.27.5 macOS 下无 quota 分支与全包测试；不代表 Linux cgroup 调低 GOMAXPROCS 的实际效果或性能收益。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://go.uber.org/automaxprocs" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/dev/runtime/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>本站运行在 macOS（无 cgroup CPU quota），探针走 `CPU quota undefined` 分支：before/after 均为 10；真正 Linux 容器 CPU quota 下调 GOMAXPROCS 的效果未实测，需在 Linux cgroup v1/v2 环境复验。</li><li>仅在存在 CPU quota 时调整；非 Linux 或未设置 quota 时保持原值（可能为宿主机核数），不保证降低并发；quota 动态变化需重新调用 Set 或重启。</li><li>Set 返回的 undo 在无变更时调用仅打印提示；库不持续监控 cgroup 变化，也不能替代手动 runtime.GOMAXPROCS 调优与压测。</li><li>本站只测试 Set+Logger+Min(2) 与空变更路径、以及全包测试；未测试 RoundQuotaFunc、Min 截断生效、cgroup 文件异常/权限与与其他 GOMAXPROCS 修改库冲突。</li><li>版本 v1.6.0（go.mod go 1.20；测试依赖 gostub/testify），LICENSE 原文 MIT（Copyright (c) 2017 Uber Technologies）；默认分支 master，archived=false，最近推送 2025-11-02；生产需核对 Linux/cgroup 版本与依赖许可。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=d01f786a75bc" defer></script>
+<script src="../../../assets/search-index-oss.js?v=2b53f5363d82" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>

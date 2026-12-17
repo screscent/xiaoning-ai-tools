@@ -1794,15 +1794,35 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "自动把 Go 的 GOMAXPROCS 调整为 Linux 容器 CPU quota 的工具库：提供空导入自动初始化，或 maxprocs.Set 搭配 Min/RoundQuotaFunc/Logger 选项与 undo 函数；适合容器内避免 GOMAXPROCS 远高于配额导致节流，但仅在 Linux/cgroup 有 quota 时生效，其他环境保持原值，需按目标平台核对。",
     "source_seq": 60,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "提供空白导入 `_ \"go.uber.org/automaxprocs\"` 的自动初始化路径，以及子包 `maxprocs` 的 Set(opts...)（返回 undo func, error）与 Logger、Min、RoundQuotaFunc 选项；该库读取 Linux cgroup CPU quota 调整 runtime.GOMAXPROCS。",
+      "本站 go1.27.5 探针（macOS，无 cgroup）：调用 maxprocs.Set(Logger(...), Min(2)) 前 GOMAXPROCS=10；日志输出 `maxprocs: Leaving GOMAXPROCS=10: CPU quota undefined`；返回 err=nil、undo 非 nil；调用 undo 后日志 `No GOMAXPROCS change to reset`，GOMAXPROCS 仍为 10。",
+      "README 说明目标是与 Linux 容器 CPU quota 对齐，避免 GOMAXPROCS 高于配额导致 CPU 节流；含 Uber 负载均衡 2 核配额下的 RPS/P50/P99.9 对比表（如 GOMAXPROCS=2 时 RPS 44,715 vs 默认 24 时 22,191），并声明 1.x API 稳定。",
+      "版本 v1.6.0（go.mod 声明 go 1.20；测试依赖 gostub v1.1.0、testify v1.7.1），`go test go.uber.org/automaxprocs/... -count=1` 通过（maxprocs 子包 0.798s，根包 0.603s）。"
+    ],
+    "use_cases": [
+      "在 Linux 容器（Kubernetes/Docker 设置 CPU limit/quota）中作为副作用导入，让 GOMAXPROCS 与容器配额匹配，减少 CPU 节流。",
+      "需要显式控制初始化时，用 maxprocs.Set 搭配 Min 下限、自定义 Logger 或 RoundQuotaFunc 取整策略。",
+      "排查容器 CPU 节流时，用 maxprocs 日志确认当前生效的 quota 与 GOMAXPROCS 结果。"
+    ],
+    "boundaries": [
+      "本站运行在 macOS（无 cgroup CPU quota），探针走 `CPU quota undefined` 分支：before/after 均为 10；真正 Linux 容器 CPU quota 下调 GOMAXPROCS 的效果未实测，需在 Linux cgroup v1/v2 环境复验。",
+      "仅在存在 CPU quota 时调整；非 Linux 或未设置 quota 时保持原值（可能为宿主机核数），不保证降低并发；quota 动态变化需重新调用 Set 或重启。",
+      "Set 返回的 undo 在无变更时调用仅打印提示；库不持续监控 cgroup 变化，也不能替代手动 runtime.GOMAXPROCS 调优与压测。",
+      "本站只测试 Set+Logger+Min(2) 与空变更路径、以及全包测试；未测试 RoundQuotaFunc、Min 截断生效、cgroup 文件异常/权限与与其他 GOMAXPROCS 修改库冲突。",
+      "版本 v1.6.0（go.mod go 1.20；测试依赖 gostub/testify），LICENSE 原文 MIT（Copyright (c) 2017 Uber Technologies）；默认分支 master，archived=false，最近推送 2025-11-02；生产需核对 Linux/cgroup 版本与依赖许可。"
+    ],
+    "evidence": {
+      "build": "使用 go.uber.org/automaxprocs v1.6.0（仓库 uber-go/automaxprocs，默认分支 master，最新标签）；go.mod 声明 go 1.20；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test go.uber.org/automaxprocs/... -count=1` 通过（maxprocs 0.798s、根包 0.603s）。",
+      "license_check": "回读 v1.6.0 LICENSE 原文为 MIT License（Copyright (c) 2017 Uber Technologies, Inc.）；GitHub API license=mit；仓库 archived=false，最近推送 2025-11-02。",
+      "observed": "macOS 探针：before=10；日志 `maxprocs: Leaving GOMAXPROCS=10: CPU quota undefined`；after=10、err=nil、undo 非 nil；undo 后日志 `No GOMAXPROCS change to reset`、GOMAXPROCS=10。",
+      "note": "结果仅证明 v1.6.0 在 go1.27.5 macOS 下无 quota 分支与全包测试；不代表 Linux cgroup 调低 GOMAXPROCS 的实际效果或性能收益。"
+    },
     "updated_at": "2026-12-16"
   },
   {
