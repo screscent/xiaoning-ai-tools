@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>fonini/go-boleto-utils 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="fonini/go-boleto-utils 是 财务与财税 / 支付与银行 场景下的 Go 开源库，模块路径为 github.com/fonini/go-boleto-utils。 查看 Go 模块…">
+<meta name="description" content="Go 的巴西 boleto 票据解析与校验库：提供 parser.Parse 解析可读行/44 位条码、GetCodeType/GetBoletoType 识别类型与内置银行代码表，validator.Validate 以 Mod10……">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/fonini-go-boleto-utils.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="fonini/go-boleto-utils 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="fonini/go-boleto-utils 是 财务与财税 / 支付与银行 场景下的 Go 开源库，模块路径为 github.com/fonini/go-boleto-utils。 查看 Go 模块…">
+<meta property="og:description" content="Go 的巴西 boleto 票据解析与校验库：提供 parser.Parse 解析可读行/44 位条码、GetCodeType/GetBoletoType 识别类型与内置银行代码表，validator.Validate 以 Mod10……">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/fonini-go-boleto-utils.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="fonini/go-boleto-utils 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="fonini/go-boleto-utils 是 财务与财税 / 支付与银行 场景下的 Go 开源库，模块路径为 github.com/fonini/go-boleto-utils。 查看 Go 模块…">
+<meta name="twitter:description" content="Go 的巴西 boleto 票据解析与校验库：提供 parser.Parse 解析可读行/44 位条码、GetCodeType/GetBoletoType 识别类型与内置银行代码表，validator.Validate 以 Mod10……">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"fonini/go-boleto-utils","description":"fonini/go-boleto-utils 是 财务与财税 / 支付与银行 场景下的 Go 开源库，模块路径为 github.com/fonini/go-boleto-utils。","codeRepository":"https://github.com/fonini/go-boleto-utils","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/fonini-go-boleto-utils.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"fonini/go-boleto-utils","description":"Go 的巴西 boleto 票据解析与校验库：提供 parser.Parse 解析可读行/44 位条码、GetCodeType/GetBoletoType 识别类型与内置银行代码表，validator.Validate 以 Mod10…","codeRepository":"https://github.com/fonini/go-boleto-utils","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/fonini-go-boleto-utils.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"财务与财税","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/finance/"},{"@type":"ListItem","position":4,"name":"fonini/go-boleto-utils","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/fonini-go-boleto-utils.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/fonini/go-boleto-utils" data-key="fonini-go-boleto-utils">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/finance/index.html">财务与财税</a> / <a href="../../c/finance/payment/index.html">支付与银行</a></p>
   <h1>fonini/go-boleto-utils</h1>
-  <p class="oss-lead">fonini/go-boleto-utils 是 财务与财税 / 支付与银行 场景下的 Go 开源库，模块路径为 github.com/fonini/go-boleto-utils。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的巴西 boleto 票据解析与校验库：提供 parser.Parse 解析可读行/44 位条码、GetCodeType/GetBoletoType 识别类型与内置银行代码表，validator.Validate 以 Mod10…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/fonini/go-boleto-utils" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>fonini/go-boleto-utils 是 财务与财税 / 支付与银行 场景下的 Go 开源库，模块路径为 github.com/fonini/go-boleto-utils。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的巴西 boleto 票据解析与校验库：提供 parser.Parse 解析可读行/44 位条码、GetCodeType/GetBoletoType 识别类型与内置银行代码表，validator.Validate 以 Mod10 规则校验分块，并含 Substr/OnlyNumbers 等工具；适合巴西支付单读取与校验，但不生成票据、不做支付</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/fonini/go-boleto-utils" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/payment/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>导出 parser.Parse(code) 返回 *utils.Boleto（字段 IssuerBankCode/IssuerBankName/Currency/IssuerReserved1/CheckDigit1/IssuerReserved2/CheckDigit2/IssuerReserved3/CheckDigit3/GeneralCheckDigit/DueDate/Amount/CodeType）、parser.GetCodeType/GetBoletoType/ConvertBarcodeToDigitableLine 及 DigitableLine/Barcode/Unknown 常量；validator.Validate(code) bool；utils.Substr/OnlyNumbers/Mod10CheckDigit/CalculateVerificationDigit、Banks（265 个巴西银行代码到名称映射）、BoletoType 九种常量（CREDIT_CARD/CITY_HALLS/SANITATION/ELECTRICITY_AND_GAS/TELECOMMUNICATIONS/GOVERNMENT_AGENCIES/PAYMENT_BOOKLETS/TRAFFIC_FINES/BANK）；根模块无 Go 文件，需导入 parser/validator/utils 子包。</li><li>Parse 探针：对可读行 `34191.75124 34567.871230 41234.560005 8 92850000026035` 得 DIGITABLE_LINE、bank=341、name=Itaú Unibanco S.A.、cur=9、r1=17512、cd1=4、r2=3456787123、cd2=0、r3=4123456000、cd3=5、gen=8、due=2023-03-10、amount=260.35；前后夹带字母 `abc...xyz` 仍解析成功（OnlyNumbers 去除非数字）；条码 `74898992100000845361121577703702280000282105` 得 BARCODE、bank=748、Sicredi、due=2024-12-05、amount=845.36；ConvertBarcodeToDigitableLine 输出 47 位 `74891121567770370228000002821056899210000084536`；47 位压缩串 `34191990600000005001092664672997197273480000` 得 BARCODE、bank 341、due=2024-11-20、amount=5.00。</li><li>类型与校验探针：GetCodeType 对 44/46/47/48 位数字分别得 BARCODE/DIGITABLE_LINE/DIGITABLE_LINE/DIGITABLE_LINE，43 位、5 位、空串、纯字母（OnlyNumbers 后 0 位）返回 UNKNOWN 与 unknown code；GetBoletoType 对普通银行码得 BANK，末 14 位全零得 CREDIT_CARD，`81` 开头 CITY_HALLS、`82` SANITATION、`83` ELECTRICITY_AND_GAS、`84` TELECOMMUNICATIONS、`85` GOVERNMENT_AGENCIES、`86`/`89` PAYMENT_BOOKLETS、`87` TRAFFIC_FINES、`88`/`80` BANK；长度小于 14（&quot;123&quot;/空串）触发 slice bounds out of range panic。validator.Validate 对示例行、条码、压缩 47 位、零金额样本、`7569130...610` 均为 true，对篡改样本 `74891.11611...`、`7569131...610`、短串为 false。</li><li>工具与日期金额探针：utils.Substr(&quot;abcdef&quot;,0,3)=abc、Substr(...,4,10)=ef、越界返回空串、负数起点触发 panic 被 recover；OnlyNumbers(&quot;a1-b2.3 4&quot;)=1234；Mod10CheckDigit(&quot;3419175124&quot;)=true、改末位 false、对 &quot;abc&quot; false；CalculateVerificationDigit(&quot;341917512434567871234123&quot;)=2，空串与 &quot;abc&quot; 均得 0；Banks 共 265 项，341/237/748 可查，未知码返回空串；47 位合成串 factor=0000/amount=0000000000 得 due=1997-10-07/amount=0.00，factor=0001/amount=0000000199 得 due=1997-10-08/amount=1.99。上游测试：parser ok 0.374s、validator ok 0.513s、utils [no test files]（首次拉测试依赖需 go get -t github.com/fonini/go-boleto-utils/parser@v1.1.0 获取 go-cmp）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/fonini/go-boleto-utils" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/payment/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>巴西支付系统集成中解析 boleto 可读行（linha digitável）或 44 位条码，提取银行、到期日与金额用于对账、记账或展示。</li><li>在收款/财务校验环节用 validator.Validate 对用户输入的可读行做 Mod10 分块校验，快速判定票据是否可能有效。</li><li>根据票据号识别 boleto 类型（银行、市政、水电燃气、电信、政府机构、罚单等）或通过 Banks 映射展示 265 家银行名称。</li><li>把 44 位条码转换为 47 位可读行（ConvertBarcodeToDigitableLine），或复用 OnlyNumbers/Substr/Mod10CheckDigit/CalculateVerificationDigit 等工具函数做辅助处理。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/fonini/go-boleto-utils v1.1.0（仓库 fonini/go-boleto-utils，最新 tag v1.1.0）；go.mod 声明 go 1.23，require github.com/google/go-cmp v0.6.0（仅测试）；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，先 go get -t github.com/fonini/go-boleto-utils/parser@v1.1.0 拉取测试依赖，`go test github.com/fonini/go-boleto-utils/... -count=1` 得 parser ok 0.374s、validator ok 0.513s、utils 无测试文件（exit 0）；探针源码/输出见 .trae/reports/oss/probes/R140-fonini-go-boleto-utils/。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2024 Jonnas Fonini；GitHub API license=mit；仓库 archived=false，默认分支 main，最近推送 2025-02-24。</dd></div><div><dt>observed</dt><dd>Parse line 341... =&gt; DIGITABLE_LINE bank341 Itau cur9 r1 17512 cd1 4 r2 3456787123 cd2 0 r3 4123456000 cd3 5 gen8 due2023-03-10 amount260.35; abc...xyz still parsed; barcode 748... =&gt; BARCODE bank748 Sicredi due2024-12-05 amount845.36; ConvertBarcodeToDigitableLine -&gt; 47-digit 74891121567770370228000002821056899210000084536; compact47 -&gt; BARCODE bank341 due2024-11-20 amount5.00; short/empty unknown code; len46/48 all ones accepted as DIGITABLE_LINE with shifted fields due2000-10-22 amount1111111.11/11111111.11; GetCodeType lengths 44/46/47/48 mapping; GetBoletoType bank/credit_card/81..89 mapping; short/empty panic slice bounds; Validate samples true/false; Substr edge; OnlyNumbers a1-b2.3 4 -&gt; 1234; Mod10 ok/bad/alpha; CalculateVerificationDigit -&gt; 2/0; Banks 265; synthetic factor0 amount0 -&gt; 1997-10-07/0.00, factor1 amount199 -&gt; 1997-10-08/1.99; tests parser 0.374s validator 0.513s utils no test files.</dd></div><div><dt>note</dt><dd>结果仅证明 v1.1.0 在 go1.27.5 darwin/arm64 下上述解析/校验/工具探针与上游测试；不代表真实巴西票据全量兼容、新银行代码、并发安全或生产支付合规。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/fonini/go-boleto-utils" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/payment/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>根模块没有 Go 文件：只有 utils/parser/validator 三个子包，导入路径应为 github.com/fonini/go-boleto-utils/parser 与 /validator（README 也这样示例），直接 import 根模块会失败；registry 的 `go get github.com/fonini/go-boleto-utils` 仅拉取模块，实际代码需导入子包。</li><li>GetBoletoType 对长度不足 14 位的输入会 panic（code[len(code)-14:] 切片越界，探针 `123` 与空串均触发 slice bounds out of range），调用前需先校验 OnlyNumbers 后长度或自己的输入；该函数不返回 error。</li><li>长度校验宽松：GetCodeType 接受 46/47/48 位均可读行、44 位条码，但 parseDigitableLine 按 47 位固定偏移解析（3+1+5+1+10+1+10+1+1+4+10），46/48 位输入会产生错位字段（探针全 1 的 46/48 位仍解析出 due=2000-10-22、amount=1111111.11/11111111.11，不报错）；Parse 不校验 Mod10/校验位，仅 validator.Validate 做分块 Mod10。</li><li>Parse 不验证银行代码是否存在（Banks 查不到时 IssuerBankName 为空串）、不限制金额范围或日期因子；DueDate 以 1997-10-07 为基准按天数加偏移（factor 0000=1997-10-07、0001=1997-10-08、9285=2023-03-10），Amount 为 10 位分除以 100（1.99 由 0000000199 得到），浮点金额存在二进制精度与超范围风险。</li><li>OnlyNumbers 使用正则 [^0-9]+ 去掉所有非 ASCII 数字，任何夹杂字母/符号/空格的可读行都会被清洗后尝试解析（探针 abc...xyz 成功），无法据此拒绝夹带垃圾字符的输入；OnlyNumbers 也不支持全角或其他 Unicode 数字。</li><li>utils.Substr 按 rune 切片且 bounds 处理不完整：start&gt;=len 返回空串、start+length 超长截断，但负数起点未防护会触发切片 panic（探针 recover 捕获返回空串）；长度计算按 rune 而非字节，在 ASCII 票据号上一致但混入多字节字符时语义不同。</li><li>Mod10CheckDigit 与 CalculateVerificationDigit 假设输入全为 ASCII 数字：Mod10CheckDigit 用字节减 &#x27;0&#x27; 累加，非数字输入可能得到错误结果（探针 &quot;abc&quot; 返回 false）；CalculateVerificationDigit 用 strconv.Atoi 并忽略错误，非数字按 0 参与（&quot;abc&quot; 返回 &quot;0&quot;）；调用前应只传 OnlyNumbers 结果或自行校验字符集。</li><li>Banks 是导出可变全局 map（265 项硬编码巴西银行代码），更新需改源码发版；未知/新银行代码返回空名称；validator/parser 依赖其名称字段但不影响校验逻辑；并发写该 map 不安全，读取方应避免修改。</li><li>版本与依赖：v1.1.0（tag 2024-11-28；仓库默认分支 main、最近推送 2025-02-24、archived=false、6 stars）；go.mod 声明 go 1.23 且 require github.com/google/go-cmp v0.6.0（仅 parser 测试使用，运行代码只用标准库与内部包）；README 写 Go 1.16+ 与实际 go.mod 要求不一致，接入应以 go.mod 为准；测试复现首次需 go get -t 拉取 go-cmp。</li><li>许可与范围：LICENSE 为 MIT License（Copyright (c) 2024 Jonnas Fonini），GitHub API license=mit；库仅做巴西 boleto 解析与校验，不生成票据、不处理付款/结算、不覆盖 Pix/国际支付；上游测试 parser 0.374s、validator 0.513s 通过，utils 无测试文件；本次仅单线程探针，无 fuzz、并发或真实票据批量校验验证。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=b03dbc731f53" defer></script>
+<script src="../../../assets/search-index-oss.js?v=fe42d045e7ca" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>

@@ -49881,15 +49881,41 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的巴西 boleto 票据解析与校验库：提供 parser.Parse 解析可读行/44 位条码、GetCodeType/GetBoletoType 识别类型与内置银行代码表，validator.Validate 以 Mod10 规则校验分块，并含 Substr/OnlyNumbers 等工具；适合巴西支付单读取与校验，但不生成票据、不做支付。",
     "source_seq": 1700,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "导出 parser.Parse(code) 返回 *utils.Boleto（字段 IssuerBankCode/IssuerBankName/Currency/IssuerReserved1/CheckDigit1/IssuerReserved2/CheckDigit2/IssuerReserved3/CheckDigit3/GeneralCheckDigit/DueDate/Amount/CodeType）、parser.GetCodeType/GetBoletoType/ConvertBarcodeToDigitableLine 及 DigitableLine/Barcode/Unknown 常量；validator.Validate(code) bool；utils.Substr/OnlyNumbers/Mod10CheckDigit/CalculateVerificationDigit、Banks（265 个巴西银行代码到名称映射）、BoletoType 九种常量（CREDIT_CARD/CITY_HALLS/SANITATION/ELECTRICITY_AND_GAS/TELECOMMUNICATIONS/GOVERNMENT_AGENCIES/PAYMENT_BOOKLETS/TRAFFIC_FINES/BANK）；根模块无 Go 文件，需导入 parser/validator/utils 子包。",
+      "Parse 探针：对可读行 `34191.75124 34567.871230 41234.560005 8 92850000026035` 得 DIGITABLE_LINE、bank=341、name=Itaú Unibanco S.A.、cur=9、r1=17512、cd1=4、r2=3456787123、cd2=0、r3=4123456000、cd3=5、gen=8、due=2023-03-10、amount=260.35；前后夹带字母 `abc...xyz` 仍解析成功（OnlyNumbers 去除非数字）；条码 `74898992100000845361121577703702280000282105` 得 BARCODE、bank=748、Sicredi、due=2024-12-05、amount=845.36；ConvertBarcodeToDigitableLine 输出 47 位 `74891121567770370228000002821056899210000084536`；47 位压缩串 `34191990600000005001092664672997197273480000` 得 BARCODE、bank 341、due=2024-11-20、amount=5.00。",
+      "类型与校验探针：GetCodeType 对 44/46/47/48 位数字分别得 BARCODE/DIGITABLE_LINE/DIGITABLE_LINE/DIGITABLE_LINE，43 位、5 位、空串、纯字母（OnlyNumbers 后 0 位）返回 UNKNOWN 与 unknown code；GetBoletoType 对普通银行码得 BANK，末 14 位全零得 CREDIT_CARD，`81` 开头 CITY_HALLS、`82` SANITATION、`83` ELECTRICITY_AND_GAS、`84` TELECOMMUNICATIONS、`85` GOVERNMENT_AGENCIES、`86`/`89` PAYMENT_BOOKLETS、`87` TRAFFIC_FINES、`88`/`80` BANK；长度小于 14（\"123\"/空串）触发 slice bounds out of range panic。validator.Validate 对示例行、条码、压缩 47 位、零金额样本、`7569130...610` 均为 true，对篡改样本 `74891.11611...`、`7569131...610`、短串为 false。",
+      "工具与日期金额探针：utils.Substr(\"abcdef\",0,3)=abc、Substr(...,4,10)=ef、越界返回空串、负数起点触发 panic 被 recover；OnlyNumbers(\"a1-b2.3 4\")=1234；Mod10CheckDigit(\"3419175124\")=true、改末位 false、对 \"abc\" false；CalculateVerificationDigit(\"341917512434567871234123\")=2，空串与 \"abc\" 均得 0；Banks 共 265 项，341/237/748 可查，未知码返回空串；47 位合成串 factor=0000/amount=0000000000 得 due=1997-10-07/amount=0.00，factor=0001/amount=0000000199 得 due=1997-10-08/amount=1.99。上游测试：parser ok 0.374s、validator ok 0.513s、utils [no test files]（首次拉测试依赖需 go get -t github.com/fonini/go-boleto-utils/parser@v1.1.0 获取 go-cmp）。"
+    ],
+    "use_cases": [
+      "巴西支付系统集成中解析 boleto 可读行（linha digitável）或 44 位条码，提取银行、到期日与金额用于对账、记账或展示。",
+      "在收款/财务校验环节用 validator.Validate 对用户输入的可读行做 Mod10 分块校验，快速判定票据是否可能有效。",
+      "根据票据号识别 boleto 类型（银行、市政、水电燃气、电信、政府机构、罚单等）或通过 Banks 映射展示 265 家银行名称。",
+      "把 44 位条码转换为 47 位可读行（ConvertBarcodeToDigitableLine），或复用 OnlyNumbers/Substr/Mod10CheckDigit/CalculateVerificationDigit 等工具函数做辅助处理。"
+    ],
+    "boundaries": [
+      "根模块没有 Go 文件：只有 utils/parser/validator 三个子包，导入路径应为 github.com/fonini/go-boleto-utils/parser 与 /validator（README 也这样示例），直接 import 根模块会失败；registry 的 `go get github.com/fonini/go-boleto-utils` 仅拉取模块，实际代码需导入子包。",
+      "GetBoletoType 对长度不足 14 位的输入会 panic（code[len(code)-14:] 切片越界，探针 `123` 与空串均触发 slice bounds out of range），调用前需先校验 OnlyNumbers 后长度或自己的输入；该函数不返回 error。",
+      "长度校验宽松：GetCodeType 接受 46/47/48 位均可读行、44 位条码，但 parseDigitableLine 按 47 位固定偏移解析（3+1+5+1+10+1+10+1+1+4+10），46/48 位输入会产生错位字段（探针全 1 的 46/48 位仍解析出 due=2000-10-22、amount=1111111.11/11111111.11，不报错）；Parse 不校验 Mod10/校验位，仅 validator.Validate 做分块 Mod10。",
+      "Parse 不验证银行代码是否存在（Banks 查不到时 IssuerBankName 为空串）、不限制金额范围或日期因子；DueDate 以 1997-10-07 为基准按天数加偏移（factor 0000=1997-10-07、0001=1997-10-08、9285=2023-03-10），Amount 为 10 位分除以 100（1.99 由 0000000199 得到），浮点金额存在二进制精度与超范围风险。",
+      "OnlyNumbers 使用正则 [^0-9]+ 去掉所有非 ASCII 数字，任何夹杂字母/符号/空格的可读行都会被清洗后尝试解析（探针 abc...xyz 成功），无法据此拒绝夹带垃圾字符的输入；OnlyNumbers 也不支持全角或其他 Unicode 数字。",
+      "utils.Substr 按 rune 切片且 bounds 处理不完整：start>=len 返回空串、start+length 超长截断，但负数起点未防护会触发切片 panic（探针 recover 捕获返回空串）；长度计算按 rune 而非字节，在 ASCII 票据号上一致但混入多字节字符时语义不同。",
+      "Mod10CheckDigit 与 CalculateVerificationDigit 假设输入全为 ASCII 数字：Mod10CheckDigit 用字节减 '0' 累加，非数字输入可能得到错误结果（探针 \"abc\" 返回 false）；CalculateVerificationDigit 用 strconv.Atoi 并忽略错误，非数字按 0 参与（\"abc\" 返回 \"0\"）；调用前应只传 OnlyNumbers 结果或自行校验字符集。",
+      "Banks 是导出可变全局 map（265 项硬编码巴西银行代码），更新需改源码发版；未知/新银行代码返回空名称；validator/parser 依赖其名称字段但不影响校验逻辑；并发写该 map 不安全，读取方应避免修改。",
+      "版本与依赖：v1.1.0（tag 2024-11-28；仓库默认分支 main、最近推送 2025-02-24、archived=false、6 stars）；go.mod 声明 go 1.23 且 require github.com/google/go-cmp v0.6.0（仅 parser 测试使用，运行代码只用标准库与内部包）；README 写 Go 1.16+ 与实际 go.mod 要求不一致，接入应以 go.mod 为准；测试复现首次需 go get -t 拉取 go-cmp。",
+      "许可与范围：LICENSE 为 MIT License（Copyright (c) 2024 Jonnas Fonini），GitHub API license=mit；库仅做巴西 boleto 解析与校验，不生成票据、不处理付款/结算、不覆盖 Pix/国际支付；上游测试 parser 0.374s、validator 0.513s 通过，utils 无测试文件；本次仅单线程探针，无 fuzz、并发或真实票据批量校验验证。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/fonini/go-boleto-utils v1.1.0（仓库 fonini/go-boleto-utils，最新 tag v1.1.0）；go.mod 声明 go 1.23，require github.com/google/go-cmp v0.6.0（仅测试）；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，先 go get -t github.com/fonini/go-boleto-utils/parser@v1.1.0 拉取测试依赖，`go test github.com/fonini/go-boleto-utils/... -count=1` 得 parser ok 0.374s、validator ok 0.513s、utils 无测试文件（exit 0）；探针源码/输出见 .trae/reports/oss/probes/R140-fonini-go-boleto-utils/。",
+      "license_check": "回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2024 Jonnas Fonini；GitHub API license=mit；仓库 archived=false，默认分支 main，最近推送 2025-02-24。",
+      "observed": "Parse line 341... => DIGITABLE_LINE bank341 Itau cur9 r1 17512 cd1 4 r2 3456787123 cd2 0 r3 4123456000 cd3 5 gen8 due2023-03-10 amount260.35; abc...xyz still parsed; barcode 748... => BARCODE bank748 Sicredi due2024-12-05 amount845.36; ConvertBarcodeToDigitableLine -> 47-digit 74891121567770370228000002821056899210000084536; compact47 -> BARCODE bank341 due2024-11-20 amount5.00; short/empty unknown code; len46/48 all ones accepted as DIGITABLE_LINE with shifted fields due2000-10-22 amount1111111.11/11111111.11; GetCodeType lengths 44/46/47/48 mapping; GetBoletoType bank/credit_card/81..89 mapping; short/empty panic slice bounds; Validate samples true/false; Substr edge; OnlyNumbers a1-b2.3 4 -> 1234; Mod10 ok/bad/alpha; CalculateVerificationDigit -> 2/0; Banks 265; synthetic factor0 amount0 -> 1997-10-07/0.00, factor1 amount199 -> 1997-10-08/1.99; tests parser 0.374s validator 0.513s utils no test files.",
+      "note": "结果仅证明 v1.1.0 在 go1.27.5 darwin/arm64 下上述解析/校验/工具探针与上游测试；不代表真实巴西票据全量兼容、新银行代码、并发安全或生产支付合规。"
+    },
     "updated_at": "2026-12-16"
   },
   {
