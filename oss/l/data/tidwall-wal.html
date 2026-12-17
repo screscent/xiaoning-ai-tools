@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>tidwall/wal 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="tidwall/wal 是 数据与格式 / 数据库与存储 场景下的 Go 开源库，模块路径为 github.com/tidwall/wal。 查看 Go 模块 github.com/tidwall/wal…">
+<meta name="description" content="Go 的写前日志（WAL）库：以追加式日志文件按严格递增索引读写字节条目，支持单条 Write 与批量 WriteBatch、Binary/JSON 两种落盘格式、分段文件与缓存、FirstIndex/LastIndex… 查看 Go…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/tidwall-wal.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="tidwall/wal 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="tidwall/wal 是 数据与格式 / 数据库与存储 场景下的 Go 开源库，模块路径为 github.com/tidwall/wal。 查看 Go 模块 github.com/tidwall/wal…">
+<meta property="og:description" content="Go 的写前日志（WAL）库：以追加式日志文件按严格递增索引读写字节条目，支持单条 Write 与批量 WriteBatch、Binary/JSON 两种落盘格式、分段文件与缓存、FirstIndex/LastIndex… 查看 Go…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/tidwall-wal.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="tidwall/wal 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="tidwall/wal 是 数据与格式 / 数据库与存储 场景下的 Go 开源库，模块路径为 github.com/tidwall/wal。 查看 Go 模块 github.com/tidwall/wal…">
+<meta name="twitter:description" content="Go 的写前日志（WAL）库：以追加式日志文件按严格递增索引读写字节条目，支持单条 Write 与批量 WriteBatch、Binary/JSON 两种落盘格式、分段文件与缓存、FirstIndex/LastIndex… 查看 Go…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"tidwall/wal","description":"tidwall/wal 是 数据与格式 / 数据库与存储 场景下的 Go 开源库，模块路径为 github.com/tidwall/wal。","codeRepository":"https://github.com/tidwall/wal","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/tidwall-wal.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"tidwall/wal","description":"Go 的写前日志（WAL）库：以追加式日志文件按严格递增索引读写字节条目，支持单条 Write 与批量 WriteBatch、Binary/JSON 两种落盘格式、分段文件与缓存、FirstIndex/LastIndex…","codeRepository":"https://github.com/tidwall/wal","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/tidwall-wal.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"数据与格式","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/data/"},{"@type":"ListItem","position":4,"name":"tidwall/wal","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/tidwall-wal.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/tidwall/wal" data-key="tidwall-wal">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/data/index.html">数据与格式</a> / <a href="../../c/data/db/index.html">数据库与存储</a></p>
   <h1>tidwall/wal</h1>
-  <p class="oss-lead">tidwall/wal 是 数据与格式 / 数据库与存储 场景下的 Go 开源库，模块路径为 github.com/tidwall/wal。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的写前日志（WAL）库：以追加式日志文件按严格递增索引读写字节条目，支持单条 Write 与批量 WriteBatch、Binary/JSON 两种落盘格式、分段文件与缓存、FirstIndex/LastIndex…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/tidwall/wal" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>tidwall/wal 是 数据与格式 / 数据库与存储 场景下的 Go 开源库，模块路径为 github.com/tidwall/wal。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的写前日志（WAL）库：以追加式日志文件按严格递增索引读写字节条目，支持单条 Write 与批量 WriteBatch、Binary/JSON 两种落盘格式、分段文件与缓存、FirstIndex/LastIndex 查询、TruncateFront/TruncateBack 两端截断及 AllowEmpty/NoCopy/NoSync 等选项；适合本地持久化队列、事件日志与状态回放，但不适合分布式复制或自动压缩</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/tidwall/wal" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/db/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>导出 Open(path,*Options)、(*Log).Close/Write/WriteBatch/Read/FirstIndex/LastIndex/TruncateFront/TruncateBack/ClearCache、Batch.Write/Clear；错误哨兵 ErrCorrupt/ErrClosed/ErrNotFound/ErrOutOfOrder/ErrOutOfRange/ErrEmptyLog；LogFormat（Binary=0 默认、JSON=1）；Options{NoSync,SegmentSize,LogFormat,SegmentCacheSize,NoCopy,AllowEmpty,DirPerms,FilePerms}；DefaultOptions 默认 NoSync=false、SegmentSize=20971520、LogFormat=Binary、SegmentCacheSize=2、NoCopy=false、AllowEmpty=false、DirPerms=0750、FilePerms=0640。</li><li>基础探针：Open 空日志 FirstIndex=0、LastIndex=0；Write 1/2/3 写 alpha/beta/gamma 后 FirstIndex=1、LastIndex=3、Read1=alpha、Read3=gamma；Read0/Read4 返回 not found（errors.Is ErrNotFound=true）；last=3 时 Write(0)/Write(3)/Write(5) 均返回 out of order 且 LastIndex 仍为 3；WriteBatch 写 4/5/6 成功（Read4=delta、Read6=zeta），Batch 写不连续 index 8 返回 out of order。</li><li>截断与恢复：TruncateFront(2) 后 FirstIndex=2、Read1 not found、Read2=beta，再次 TruncateFront(2) 返回 nil，TruncateFront(7)/TruncateFront(0) 返回 out of range；TruncateBack(3) 后 LastIndex=3、Read4 not found、Read3=gamma，TruncateBack(1) 返回 out of range，再次 TruncateBack(3) 返回 nil；Close 返回 nil，重复 Close 与关闭后 Read/FirstIndex/Write 均返回 ErrClosed；重新 Open 同目录 FirstIndex=2、LastIndex=3、Read2=beta、Read3=gamma，Write(4,reopened) 成功且 LastIndex=4。</li><li>分段/JSON/AllowEmpty/损坏：SegmentSize=64、NoSync=true 写 1..20 得 3 个分段文件（首 00000000000000000001、末 00000000000000000017），FirstIndex=1 LastIndex=20、Read10=value-10；TruncateFront(11)+TruncateBack(15) 后 FirstIndex=11 LastIndex=15、Read10/Read16 not found、Read11=value-11、Read15=value-15，重开保持；JSON 落盘行含 +hello 世界、$_wD-、+{&quot;x&quot;:1}，重开 Read1=hello 世界、Read2 3 字节 ff00fe、Read3={&quot;x&quot;:1}；AllowEmpty 空日志 FirstIndex=1 LastIndex=0，写 1/2 后 TruncateFront(3) 得 FirstIndex=3 LastIndex=2，再 Write(3,three) 成功且 Read3=three；非法 JSON 数据段 Open 返回 log corrupt（ErrCorrupt=true）。上游测试在可写副本通过 7.726s；只读模块缓存直接运行会因测试写相对 testlog 目录失败并在 wal_test.go:626 panic（环境边界）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/tidwall/wal" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/db/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>本地持久化队列或任务日志：按单调递增序号追加写入任务/事件字节，重启后从 FirstIndex/LastIndex 恢复进度并顺序回放。</li><li>状态变更日志（event sourcing/状态机）与轻量消息缓冲：用 WriteBatch 批量落盘，再按需 TruncateFront 清理已消费条目或 TruncateBack 回滚尾部。</li><li>需要 JSON 行便于排查的场景：以 LogFormat=JSON 落盘 UTF-8 文本（非 UTF-8 自动 base64url），或需要高性能时使用默认 Binary 格式与 SegmentSize/SegmentCacheSize 调参。</li><li>测试或工具中驱动多个隔离日志目录：利用 AllowEmpty 清空全部条目、NoSync 加速非关键数据写入，或在关闭重开后恢复读取。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/tidwall/wal v1.2.1（仓库 tidwall/wal，最新 tag v1.2.1，时间 2025-08-31）；go.mod 声明 go 1.13，依赖 github.com/tidwall/gjson v1.10.2、github.com/tidwall/tinylru v1.1.0（间接 tidwall/match v1.1.1、tidwall/pretty v1.2.0）；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取；上游测试在复制到 /tmp/r136-mod 的可写副本运行 `go test -count=1 ./...` 通过（7.726s；另次 7.847s）；探针源码/输出见 .trae/reports/oss/probes/R136-tidwall-wal/。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 The MIT License (MIT)，Copyright (c) 2019 Joshua J Baker；GitHub API license=mit；仓库 archived=false，默认分支 master，最近推送 2025-08-31。</dd></div><div><dt>observed</dt><dd>空日志 first0 last0；Write1/2/3 alpha/beta/gamma -&gt; first1 last3 read1=alpha read3=gamma；Read0/4 ErrNotFound；bad index 0/3/5 ErrOutOfOrder；Batch4/5/6 ok first1 last6 read4=delta read6=zeta；batch gap8 ErrOutOfOrder；TruncateFront2 first2 read1 notfound read2=beta again nil front7/0 ErrOutOfRange；TruncateBack3 last3 read4 notfound read3=gamma back1 ErrOutOfRange again nil；Close nil close2 ErrClosed afterclose Read/FirstIndex/Write ErrClosed；reopen first2 last3 read2=beta read3=gamma write4=reopened last4；SegmentSize64 write1..20 segfiles3 names 1..17 first1 last20 read10=value-10 truncFront11 truncBack15 first11 last15 read10/16 notfound read11=value-11 read15=value-15 reopen ok；JSON lines +hello 世界 / $_wD- / +{&quot;x&quot;:1} reopen read1=hello 世界 read2 hex ff00fe read3={&quot;x&quot;:1}；AllowEmpty empty first1 last0 truncFront3 first3 last2 write3 ok first3 last3 read3=three；corrupt open ErrCorrupt log corrupt；default options NoSync false SegmentSize 20971520 LogFormat 0 SegmentCacheSize 2 NoCopy false AllowEmpty false DirPerms 750 FilePerms 640；writable-copy tests 7.726s。</dd></div><div><dt>note</dt><dd>结果仅证明 v1.2.1 在 go1.27.5 darwin/arm64 下上述探针与上游测试；不代表断电/崩溃注入、多进程并发、跨平台权限/重命名语义或超大数据量性能。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/tidwall/wal" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/db/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>索引必须严格连续递增：Write/WriteBatch 要求 index == LastIndex+1（空日志默认从 1 开始），出现缺口、倒序或重复都会返回 ErrOutOfOrder；不支持自定义任意 key 覆盖写；默认不允许通过 TruncateFront/TruncateBack 删除全部条目（返回 ErrOutOfRange），需开启 AllowEmpty。</li><li>AllowEmpty 改变空日志边界：开启后新建空日志 FirstIndex=1、LastIndex=0（FirstIndex=LastIndex+1）；探针写 1/2 后 TruncateFront(3) 得 FirstIndex=3 LastIndex=2，随后 Write(3,three) 成功并恢复为 FirstIndex=3 LastIndex=3；未开启时上述截断路径被拒绝。</li><li>无跨进程文件锁：源码仅在进程内用 sync.RWMutex 保护并发访问（源码检查），没有 flock/lockfile 机制；多个进程或独立 Log 实例同时打开同一目录可能互相覆盖/损坏，需要由调用方保证单写者或外部锁。</li><li>NoCopy 返回底层缓存切片：开启 NoCopy 后 Read 返回内部缓冲区共享内存，调用方修改返回值可能影响后续 Read 或缓存内容；默认 NoCopy=false 每次 Read 复制一份。SegmentCacheSize 默认 2，ClearCache 只释放内存缓存不改磁盘文件。</li><li>持久化选项权衡：默认 NoSync=false 每次写入后 fsync；NoSync=true 跳过 fsync，进程崩溃时可能丢数据；SegmentSize（默认 20MB）只是目标阈值，实际分段可略超；截断通过临时 START/END 文件 + 原子重命名并清理旧分段，源码在异常时返回 ErrCorrupt 并标记日志损坏。</li><li>Close/错误语义：Close 成功后所有操作返回 ErrClosed，重复 Close 也返回 ErrClosed，损坏日志 Close 可能返回 ErrCorrupt（源码检查）；关闭后必须重新 Open 才能继续；Open 失败（如数据段损坏）返回错误且不会自动修复或跳过坏记录，探针非法 JSON 段返回 ErrCorrupt。</li><li>JSON 格式不是普通 JSON 数组：每个条目一行 {&quot;index&quot;:&quot;N&quot;,&quot;data&quot;:&quot;...&quot;}，UTF-8 数据带 + 前缀，非 UTF-8 数据用 $ 前缀加 base64url（探针字节 ff00fe 写为 $_wD-）；Binary 默认格式为 uvarint 长度前缀 + 原始字节；手工编辑此类文件容易触发 ErrCorrupt，不建议直接改写。</li><li>Options 可被 Open 改写：Open 会把传入 Options 中 SegmentCacheSize/SegmentSize/DirPerms/FilePerms 的零值回填为默认值（源码检查），且 DefaultOptions 是全局指针；多个 goroutine 并发修改同一个 *Options 或 DefaultOptions 会产生竞态，建议每个日志使用独立拷贝后的 Options。</li><li>截断范围限制：TruncateFront(index) 要求 index 在 [FirstIndex, LastIndex+1]；TruncateBack(index) 要求 index 在 [FirstIndex-1, LastIndex]，且未开 AllowEmpty 时都不允许把日志清空；截断会删除旧分段文件，操作后应重新检查 FirstIndex/LastIndex，不依赖旧索引。</li><li>版本与测试边界：v1.2.1（2025-08-31，默认分支 master，archived=false）；go.mod 声明 go 1.13，依赖 github.com/tidwall/gjson v1.10.2、github.com/tidwall/tinylru v1.1.0（间接 tidwall/match v1.1.1、tidwall/pretty v1.2.0）；MIT License（Copyright (c) 2019 Joshua J Baker）；上游测试在可写副本通过（7.726s；另次 7.847s），但直接对只读模块缓存运行会在 wal_test.go:626 panic（测试写相对 testlog 目录），复现测试需复制到可写目录；本次仅做单线程探针与上游测试，未做断电/崩溃注入、多进程锁、跨平台或高并发基准。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=79379e91c424" defer></script>
+<script src="../../../assets/search-index-oss.js?v=b3305e05489f" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
