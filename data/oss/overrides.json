@@ -1,6 +1,43 @@
 {
   "items": [
     {
+      "id": "enthus-golang-sap-oci-5",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R156：按轮次将候选 github.com/enthus-golang/sap-oci-5 从 T-A 升级为 T-B；依据 v0.1.0 的 go.mod/LICENSE/README/源码、go1.27.5 探针（Time 编解码/时区与零值/年份越界/非法格式、Catalog/Item JSON 形状、omitempty、validate 标签不生效、NotCompliant 常量重复）与无测试文件事实整理。",
+      "date": "2026-12-19",
+      "fields": {
+        "summary": "Go 的 SAP OCI 5（Open Catalog Interface）JSON 数据模型：Catalog、Item/NEWITEM、NewItem 等结构体按 SAP 字段名序列化商品目录（价格、币种、语言描述等），并以 DDMMYYYYHHMMSS 格式的 Time JSON 编解码；仅有结构体与 validate 标签，不执行校验、未附测试，且 NotCompliant 与 PartiallyCompliant 常量重复。",
+        "capabilities": [
+          "模块 github.com/enthus-golang/sap-oci-5，包名 sapoci（go 1.22，零第三方依赖，仅 4 个源文件共 165 行）；导出 Catalog{CurrentPage,TotalPages,TotalItems,TransactionID,CompleteTransmissionIndicator,Items []Item}（JSON 字段 CURRENTPAGE/TOTALPAGES/TOTALITEMS/TRANSACTIONID/CTI/Items）、Item{NewItem *NewItem}（NEWITEM）、NewItem（约 45 个字段：EXT_PRODUCT_ID、CATALOG_NAME、VENDOR_NAME、PRICE、TAX、CURRENCY、PRICE_QUANTITY、LANGUAGES/DESCRIPTION/PRICE_SCALES/LONGTEXT/SEARCH_TERM/CUSTOMER_FIELDS 等）以及 Language/Description/PriceScale/Longtext/SearchTerm/CustomerField/SustainableIndicator 子结构。",
+          "自定义 Time 类型内嵌 time.Time 并实现 MarshalJSON/UnmarshalJSON：TimeFormat = `02012006150405`（Go 参考时间布局，实际表示 DDMMYYYYHHMMSS、不含时区）；Marshal 输出带引号的 14 位数字串，年份不在 0..9999 时返回 `Time.MarshalJSON: year outside of range [0,9999]`；Unmarshal 用 `\"` + TimeFormat + `\"` 解析，JSON null 直接忽略（值类型保持原值、指针类型置 nil）。",
+          "常量：CompleteTransmissionIndicator DeltaCatalog=\"\" / FullCatalog=\"X\"；SustainableCompliance FullyCompliant=\"01\" / PartiallyCompliant=\"02\" / NotCompliant=\"02\"（与 PartiallyCompliant 重复）；SustainableIndicatorTypeCode 01–07（Direct/Indirect/Temporary/Recycle/Water/Energy/Waste）；DeletionIndicator ItemIsDeleted=\"X\"。",
+          "探针（go1.27.5，JSON 编解码）：2024-03-05 07:08:09 UTC 编码为 `\"05032024070809\"` 且往返一致；+05 时区 2024-03-05 00:00 编码为 `\"05032024000000\"`（按本地墙钟、无时区转换）；零值 Time 编码为 `\"01010001000000\"`；Catalog 样例 672 字节，CTI 与 PRICE_VALID_FROM 正常输出，AVERAGE_RATING=0 因 omitempty 省略；NEWITEM 包装结构往返解出 price=12.5、ChangedAt；`{\"EXT_PRODUCT_ID\":\"x\"}` 反序列化为空 Item（NewItem=nil）不报错；nil NewItem 序列化为 `{\"NEWITEM\":null}`。",
+          "validate 标签仅声明未执行：所有字段带 `validate:\"required,max=40\"` 等 go-playground 风格标签，其中 Languages 为 `max=required,min=1`、SustainableCompliance 为 `max=2`；模块内无 Validate 函数也无 validator 依赖，探针把 EXT_PRODUCT_ID 置空、Languages 置 nil、CatalogName 拼 300 字符后 json.Marshal 与 Unmarshal 均 err=nil。上游无任何测试文件，`go test github.com/enthus-golang/sap-oci-5/... -count=1` 输出 [no test files]。"
+        ],
+        "use_cases": [
+          "在 Go 的 SAP SRM/采购目录集成中构造与解析 OCI 5（Open Catalog Interface）商品目录 JSON：用 Catalog 包装分页信息与 Items，每个 Item.NewItem 填 EXT_PRODUCT_ID、价格、币种、语言、描述、价格阶梯、长文本与搜索词，直接 json.Marshal/Unmarshal 与上游对接。",
+          "仅复用 OCI 字段 JSON tag 与结构定义来生成/校对样例报文（PRICE_VALID_FROM、CHANGED_AT 等字段用 sapoci.Time 的 DDMMYYYYHHMMSS 字符串格式）。",
+          "需要引用常量定义时使用 FullCatalog/DeltaCatalog、ItemIsDeleted、FullyCompliant 与 SustainableIndicatorTypeCode 01–07 表示传输/合规/删除/可持续指标语义。",
+          "把 JSON 解到 Catalog 后按 Items[].NewItem 读取商品字段（例如价格、有效期、供应商料号、材质/制造商信息）再做库存或报价处理。"
+        ],
+        "boundaries": [
+          "只是数据模型与自定义时间类型：没有客户端、HTTP/XML 请求、校验执行或业务方法；validate 标签不会生效（空 EXT_PRODUCT_ID、空 Languages、超长字段均正常编解码），调用方需自行接入 go-playground/validator 或手写校验。",
+          "常量疑似错误：NotCompliant 与 PartiallyCompliant 都定义为 \"02\"（探针确认相等），无法区分“部分合规”和“不合规”；SustainableIndicatorTypeCode 只有 7 个值，FullyCompliant=\"01\"，使用前需按 SAP OCI 规范核对。",
+          "Time 只支持 DDMMYYYYHHMMSS（无时区/无小数秒）：编码取 time.Time 自身位置的墙钟时间，不做 UTC 转换（+05 的 00:00 仍输出 05032024000000），亚秒被丢弃；零值输出 `01010001000000`；Unmarshal 要求字符串严格 14 位且日期合法（错误如 day/hour out of range），但不带时区后缀；月份/小时位置写反或非 OCI 格式（RFC3339 等）会报解析错误。",
+          "JSON 形状固定为 {\"NEWITEM\": {\"EXT_PRODUCT_ID\": ...}}：缺 NEWITEM 的 Item 反序列化后 NewItem=nil 不报错，nil NewItem 序列化为 `{\"NEWITEM\":null}`；AVERAGE_RATING/PRICE/TAX 等 float64 使用 omitempty，0 值在 JSON 中省略；Catalog.Items 无 omitempty，nil 时输出 null。",
+          "README 只有标题没有文档与示例；未附任何测试（`go test` 输出 [no test files]）；Attributes 与 Attachments 字段被注释未实现；字段总数多但全部平铺在 NewItem，无嵌套校验或未知字段严格模式（encoding/json 默认忽略未知字段）；依赖为零、Apache-2.0 许可。"
+        ],
+        "evidence": {
+          "build": "使用 tag v0.1.0（仓库 enthus-golang/sap-oci-5）；go.mod 声明 module github.com/enthus-golang/sap-oci-5 与 go 1.22，零第三方依赖；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/enthus-golang/sap-oci-5/... -count=1` 输出 [no test files]（exit 0）；探针源码/输出见 .trae/reports/oss/probes/R156-enthus-golang-sap-oci-5/。",
+          "license_check": "回读模块缓存 LICENSE 为 Apache License Version 2.0（January 2004，http://www.apache.org/licenses/）；README 仅有标题 `# SAP Open Catalog Interface Release 5`。",
+          "observed": "NotCompliant==PartiallyCompliant=='02'. TimeFormat 02012006150405. Marshal 2024-03-05 07:08:09 UTC -> \"05032024070809\"; tz+5 00:00 -> \"05032024000000\"; zero -> \"01010001000000\"; year 10000 -> MarshalJSON error. Unmarshal valid ok; null keeps value / pointer nil; short/32012024000000/709999/with Z/empty/RFC3339 all parse errors; roundtrip loses subsecond/tz. Catalog sample 672 bytes; CTI and PRICE_VALID_FROM present, AVERAGE_RATING omitted (omitempty); items=1 price=12.5; item without NEWITEM -> NewItem nil err=nil; nil NewItem -> {\"NEWITEM\":null}; validate tags inert (empty EXT_PRODUCT_ID, nil Languages, 300-char name all err=nil); zero item json omits PRICE/TAX.",
+          "note": "R156 T-B：真实回源 v0.1.0 缓存 + 探针覆盖 Time 编解码边界/常量重复/JSON 形状/validate 标签不生效 + 无测试文件事实，Apache-2.0 已核对。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "eleata-peppol-go",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R155：按轮次将候选 github.com/eleata/peppol-go 从 T-A 升级为 T-B；依据 v0.1.0 的 go.mod/LICENSE/README/源码、go1.27.5 httptest 探针（同步校验协议、5xx 重试与退避、context 不感知、批量接口缺鉴权/负载/重试、204 与坏 JSON、错误体拼接）与上游 5 个测试结果整理。",
