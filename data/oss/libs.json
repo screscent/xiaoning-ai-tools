@@ -1384,15 +1384,37 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的 BER 编解码库：用 Packet/Identifier 模型表示类、标签与嵌套子包，提供 Encode 与 NewSequence/NewInteger/NewString/NewBoolean/NewOID/NewGeneralizedTime 等构造器，支持长形式长度与 ASN.1 基本编码规则报文解析；面向 LDAP 等协议场景，但 WritePacket 输出描述文本而非线缆字节且部分非法输入处理宽松。",
     "source_seq": 46,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "Packet/Identifier 模型包含 ClassType、TagType、Tag、Value/ByteValue/Data/Children；提供 NewSequence、NewInteger、NewBoolean、NewLDAPBoolean、NewString、NewOID、NewRelativeOID、NewGeneralizedTime、NewReal 构造器与 AppendChild，Packet.Bytes() 输出线缆字节。",
+      "本站 go1.27.5 探针：构造含 Integer/OctetString/Boolean/OID/Application 时间戳的嵌套 Sequence，Bytes() 得 56 字节 `303602012A041164633D6578616D706C652C64633D636F6D010101060A2A864886F7140104823F580F32303236313231373039303030305A`（err 无）；DecodePacketErr 还原 5 个子包，int=42、str=dc=example,dc=com、bool=true、oid=1.2.840.113556.1.4.319。",
+      "长度与整数：200 字节值编码总长 203、头部 `0481C878`，解码往返长度 200；负整数 -12345 编码 `0202CFC7` 解码一致；ParseInt64 解析上述整数得 42/-12345。",
+      "错误与辅助：截断包、空输入、截断长形式长度均报错；非法 OID 使 NewOID 输出提示并返回 nil；DescribePacket/PrintPacket/PrintBytes 提供可读描述；根包 `go test github.com/go-asn1-ber/asn1-ber -count=1` 通过（0.200s）。"
+    ],
+    "use_cases": [
+      "实现或调试 LDAP 协议报文（SearchRequest、BindRequest 等）的 BER 编解码与字段读取。",
+      "把业务结构编码为 ASN.1 BER 字节流，或解析上游返回的 TLV 数据并按 Identifier/Children 遍历。",
+      "在测试工具中调用 DescribePacket/PrintPacket 输出可读的报文结构摘要。"
+    ],
+    "boundaries": [
+      "WritePacket(out, p) 实际使用 PrintPacket 写出人类可读描述文本而不是 BER 线缆字节（探针首字节为 'SearchRequest: ...' 文本）；发送报文应使用 Packet.Bytes()。",
+      "DecodePacketErr 对尾随多余字节不报错：`02 01 05 04 01 41` 解析返回 nil 错误且只取第一个 Packet（tag=2），调用方需自行确认输入被完整消费。",
+      "ParseInt64 对空切片返回 0 且 err=nil，对超过 8 字节才报 integer too large；NewOID 遇非法 OID 字符串仅向 stdout 打印并返回 nil（无 error 返回），需调用方判空。",
+      "非 Universal 已知标签（如 Application tag 24）解码后 Value 为 nil、原始内容在 Data/ByteValue 中，时间等语义需调用方用 ParseGeneralizedTime 等自行解析。",
+      "库有全局 MaxPacketLengthBytes（默认 math.MaxInt32）与 MaxNestingDepth（默认 1000，设 0 取消限制）；不可信输入应下调限制，且避免并发修改这些全局变量。",
+      "本站只验证嵌套 Sequence、200 字节长形式、负整数与 4 个错误/宽松样本；未验证 Set、高标签号（>30）、Real、RelativeOID、fuzz 用例、并发与超深嵌套。",
+      "版本 v1.5.8，LICENSE 为 MIT（Copyright (c) 2011-2015 Michael Mitton；Portions 2015-2016 go-asn1-ber Authors）；GitHub API license=mit，archived=false，最近推送 2026-11-18；go.mod 声明 go 1.13 且无外部依赖。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/go-asn1-ber/asn1-ber v1.5.8（仓库 go-asn1-ber/asn1-ber，master 最新 tag）；go.mod 仅声明 module 与 go 1.13，无外部依赖；本站 go1.27.5 darwin/arm64 经模块代理获取，根包 `go test github.com/go-asn1-ber/asn1-ber -count=1` 通过（0.200s）。",
+      "license_check": "回读模块缓存 LICENSE 为 MIT 全文（Copyright (c) 2011-2015 Michael Mitton；Portions copyright (c) 2015-2016 go-asn1-ber Authors）；GitHub API license=mit；仓库 archived=false，最近推送 2026-11-18，默认分支 master。",
+      "observed": "嵌套 Sequence 编码 56 字节 `303602012A041164633D6578616D706C652C64633D636F6D010101060A2A864886F7140104823F580F32303236313231373039303030305A`；DecodePacketErr err=nil，5 子包值为 42/dc=example,dc=com/true/1.2.840.113556.1.4.319，Application tag 24 的 Value=nil、Data 为原始时间串；200 字节值长形式总长 203 头部 `0481C878` 往返=true；-12345 编码 `0202CFC7` 解码一致；尾随字节样本 err=nil 只取首包；空输入 ParseInt64 err=nil。",
+      "note": "结果仅证明 v1.5.8 在 go1.27.5 下上述构造/解析样例与根包测试；不代表高标签号、Set、Real、深嵌套、并发或恶意输入防护保证。"
+    },
     "updated_at": "2026-12-16"
   },
   {

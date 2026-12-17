@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>asn1-ber 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="asn1-ber 是 安全与隐私 / 签名与证书 场景下的 Go 开源库，模块路径为 github.com/go-asn1-ber/asn1-ber。 查看 Go 模块 github.com/go-asn1-ber/asn1-ber…">
+<meta name="description" content="Go 的 BER 编解码库：用 Packet/Identifier 模型表示类、标签与嵌套子包，提供 Encode 与 NewSequence/NewInteger/NewString/NewBoolean/NewOID/NewGener…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/security/asn1-ber.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="asn1-ber 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="asn1-ber 是 安全与隐私 / 签名与证书 场景下的 Go 开源库，模块路径为 github.com/go-asn1-ber/asn1-ber。 查看 Go 模块 github.com/go-asn1-ber/asn1-ber…">
+<meta property="og:description" content="Go 的 BER 编解码库：用 Packet/Identifier 模型表示类、标签与嵌套子包，提供 Encode 与 NewSequence/NewInteger/NewString/NewBoolean/NewOID/NewGener…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/security/asn1-ber.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="asn1-ber 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="asn1-ber 是 安全与隐私 / 签名与证书 场景下的 Go 开源库，模块路径为 github.com/go-asn1-ber/asn1-ber。 查看 Go 模块 github.com/go-asn1-ber/asn1-ber…">
+<meta name="twitter:description" content="Go 的 BER 编解码库：用 Packet/Identifier 模型表示类、标签与嵌套子包，提供 Encode 与 NewSequence/NewInteger/NewString/NewBoolean/NewOID/NewGener…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"asn1-ber","description":"asn1-ber 是 安全与隐私 / 签名与证书 场景下的 Go 开源库，模块路径为 github.com/go-asn1-ber/asn1-ber。","codeRepository":"https://github.com/go-asn1-ber/asn1-ber","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/security/asn1-ber.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"asn1-ber","description":"Go 的 BER 编解码库：用 Packet/Identifier 模型表示类、标签与嵌套子包，提供 Encode 与 NewSequence/NewInteger/NewString/NewBoolean/NewOID/NewGener…","codeRepository":"https://github.com/go-asn1-ber/asn1-ber","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/security/asn1-ber.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"安全与隐私","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/security/"},{"@type":"ListItem","position":4,"name":"asn1-ber","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/security/asn1-ber.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/go-asn1-ber/asn1-ber" data-key="asn1-ber">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/security/index.html">安全与隐私</a> / <a href="../../c/security/pki/index.html">签名与证书</a></p>
   <h1>asn1-ber</h1>
-  <p class="oss-lead">asn1-ber 是 安全与隐私 / 签名与证书 场景下的 Go 开源库，模块路径为 github.com/go-asn1-ber/asn1-ber。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的 BER 编解码库：用 Packet/Identifier 模型表示类、标签与嵌套子包，提供 Encode 与 NewSequence/NewInteger/NewString/NewBoolean/NewOID/NewGener…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/go-asn1-ber/asn1-ber" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>asn1-ber 是 安全与隐私 / 签名与证书 场景下的 Go 开源库，模块路径为 github.com/go-asn1-ber/asn1-ber。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的 BER 编解码库：用 Packet/Identifier 模型表示类、标签与嵌套子包，提供 Encode 与 NewSequence/NewInteger/NewString/NewBoolean/NewOID/NewGeneralizedTime 等构造器，支持长形式长度与 ASN.1 基本编码规则报文解析；面向 LDAP 等协议场景，但 WritePacket 输出描述文本而非线缆字节且部分非法输入处理宽松</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/go-asn1-ber/asn1-ber" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/security/pki/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>Packet/Identifier 模型包含 ClassType、TagType、Tag、Value/ByteValue/Data/Children；提供 NewSequence、NewInteger、NewBoolean、NewLDAPBoolean、NewString、NewOID、NewRelativeOID、NewGeneralizedTime、NewReal 构造器与 AppendChild，Packet.Bytes() 输出线缆字节。</li><li>本站 go1.27.5 探针：构造含 Integer/OctetString/Boolean/OID/Application 时间戳的嵌套 Sequence，Bytes() 得 56 字节 `303602012A041164633D6578616D706C652C64633D636F6D010101060A2A864886F7140104823F580F32303236313231373039303030305A`（err 无）；DecodePacketErr 还原 5 个子包，int=42、str=dc=example,dc=com、bool=true、oid=1.2.840.113556.1.4.319。</li><li>长度与整数：200 字节值编码总长 203、头部 `0481C878`，解码往返长度 200；负整数 -12345 编码 `0202CFC7` 解码一致；ParseInt64 解析上述整数得 42/-12345。</li><li>错误与辅助：截断包、空输入、截断长形式长度均报错；非法 OID 使 NewOID 输出提示并返回 nil；DescribePacket/PrintPacket/PrintBytes 提供可读描述；根包 `go test github.com/go-asn1-ber/asn1-ber -count=1` 通过（0.200s）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/go-asn1-ber/asn1-ber" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/security/pki/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>实现或调试 LDAP 协议报文（SearchRequest、BindRequest 等）的 BER 编解码与字段读取。</li><li>把业务结构编码为 ASN.1 BER 字节流，或解析上游返回的 TLV 数据并按 Identifier/Children 遍历。</li><li>在测试工具中调用 DescribePacket/PrintPacket 输出可读的报文结构摘要。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/go-asn1-ber/asn1-ber v1.5.8（仓库 go-asn1-ber/asn1-ber，master 最新 tag）；go.mod 仅声明 module 与 go 1.13，无外部依赖；本站 go1.27.5 darwin/arm64 经模块代理获取，根包 `go test github.com/go-asn1-ber/asn1-ber -count=1` 通过（0.200s）。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 MIT 全文（Copyright (c) 2011-2015 Michael Mitton；Portions copyright (c) 2015-2016 go-asn1-ber Authors）；GitHub API license=mit；仓库 archived=false，最近推送 2026-11-18，默认分支 master。</dd></div><div><dt>observed</dt><dd>嵌套 Sequence 编码 56 字节 `303602012A041164633D6578616D706C652C64633D636F6D010101060A2A864886F7140104823F580F32303236313231373039303030305A`；DecodePacketErr err=nil，5 子包值为 42/dc=example,dc=com/true/1.2.840.113556.1.4.319，Application tag 24 的 Value=nil、Data 为原始时间串；200 字节值长形式总长 203 头部 `0481C878` 往返=true；-12345 编码 `0202CFC7` 解码一致；尾随字节样本 err=nil 只取首包；空输入 ParseInt64 err=nil。</dd></div><div><dt>note</dt><dd>结果仅证明 v1.5.8 在 go1.27.5 下上述构造/解析样例与根包测试；不代表高标签号、Set、Real、深嵌套、并发或恶意输入防护保证。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/go-asn1-ber/asn1-ber" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/security/pki/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>WritePacket(out, p) 实际使用 PrintPacket 写出人类可读描述文本而不是 BER 线缆字节（探针首字节为 &#x27;SearchRequest: ...&#x27; 文本）；发送报文应使用 Packet.Bytes()。</li><li>DecodePacketErr 对尾随多余字节不报错：`02 01 05 04 01 41` 解析返回 nil 错误且只取第一个 Packet（tag=2），调用方需自行确认输入被完整消费。</li><li>ParseInt64 对空切片返回 0 且 err=nil，对超过 8 字节才报 integer too large；NewOID 遇非法 OID 字符串仅向 stdout 打印并返回 nil（无 error 返回），需调用方判空。</li><li>非 Universal 已知标签（如 Application tag 24）解码后 Value 为 nil、原始内容在 Data/ByteValue 中，时间等语义需调用方用 ParseGeneralizedTime 等自行解析。</li><li>库有全局 MaxPacketLengthBytes（默认 math.MaxInt32）与 MaxNestingDepth（默认 1000，设 0 取消限制）；不可信输入应下调限制，且避免并发修改这些全局变量。</li><li>本站只验证嵌套 Sequence、200 字节长形式、负整数与 4 个错误/宽松样本；未验证 Set、高标签号（&gt;30）、Real、RelativeOID、fuzz 用例、并发与超深嵌套。</li><li>版本 v1.5.8，LICENSE 为 MIT（Copyright (c) 2011-2015 Michael Mitton；Portions 2015-2016 go-asn1-ber Authors）；GitHub API license=mit，archived=false，最近推送 2026-11-18；go.mod 声明 go 1.13 且无外部依赖。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=67a2eb39ba56" defer></script>
+<script src="../../../assets/search-index-oss.js?v=94f9a8808197" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
