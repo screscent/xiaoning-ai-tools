@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>sky-flux/flux 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="用于在 Go 学习应用中实现 FSRS v6 间隔重复调度：根据用户评分维护卡片的学习、重学和复习状态，计算下次复习时间、记忆稳定性、难度与可提取率，并支持评分预览和复习日志重放 查看 Go 模块…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/general/sky-flux-flux.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="sky-flux/flux 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="用于在 Go 学习应用中实现 FSRS v6 间隔重复调度：根据用户评分维护卡片的学习、重学和复习状态，计算下次复习时间、记忆稳定性、难度与可提取率，并支持评分预览和复习日志重放 查看 Go 模块…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/general/sky-flux-flux.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="sky-flux/flux 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="用于在 Go 学习应用中实现 FSRS v6 间隔重复调度：根据用户评分维护卡片的学习、重学和复习状态，计算下次复习时间、记忆稳定性、难度与可提取率，并支持评分预览和复习日志重放 查看 Go 模块…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"sky-flux/flux","description":"用于在 Go 学习应用中实现 FSRS v6 间隔重复调度：根据用户评分维护卡片的学习、重学和复习状态，计算下次复习时间、记忆稳定性、难度与可提取率，并支持评分预览和复习日志重放","codeRepository":"https://github.com/sky-flux/flux","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/general/sky-flux-flux.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"通用与基础","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/general/"},{"@type":"ListItem","position":4,"name":"sky-flux/flux","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/general/sky-flux-flux.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/sky-flux/flux" data-key="sky-flux-flux">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html?oss_preview=1">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html?oss_preview=1#tool-sets">工具</a>
+      <a href="../../index.html?oss_preview=1" aria-current="page">开源库</a>
+      <a href="../../../search.html?oss_preview=1">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html?oss_preview=1">首页</a></li><li><a href="../../index.html?oss_preview=1">开源库</a></li><li><a href="../../c/general/index.html?oss_preview=1">通用与基础</a></li><li><a href="../../c/general/misc/index.html?oss_preview=1">待归类</a></li><li aria-current="page">sky-flux/flux</li></ol></nav>
+
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/general/index.html?oss_preview=1">通用与基础</a> / <a href="../../c/general/misc/index.html?oss_preview=1">待归类</a></p>
+  <h1>sky-flux/flux</h1>
+  <p class="oss-lead">用于在 Go 学习应用中实现 FSRS v6 间隔重复调度：根据用户评分维护卡片的学习、重学和复习状态，计算下次复习时间、记忆稳定性、难度与可提取率，并支持评分预览和复习日志重放</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/sky-flux/flux" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/sky-flux/flux</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>优选</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2.2 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>通用与基础 / 待归类</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>用于在 Go 学习应用中实现 FSRS v6 间隔重复调度：根据用户评分维护卡片的学习、重学和复习状态，计算下次复习时间、记忆稳定性、难度与可提取率，并支持评分预览和复习日志重放</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <ul><li>提供卡片与调度器模型，支持 Again、Hard、Good、Easy 评分，以及 Learning、Review、Relearning 状态和学习步骤。</li><li>可计算下次到期时间、Stability、Difficulty 和指定时刻的 Retrievability；支持提交前预览四种评分结果。</li><li>支持用 ReviewLog 重放重建卡片状态、可选间隔随机化和 JSON 序列化；是否启用 fuzz、学习步骤和最大间隔由调度配置决定。</li><li>独立 optimizer 包可从复习历史优化 FSRS 参数，并提供基于模拟的最优保留率计算；这些优化能力未在本站探针中训练或评估。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <ul><li>为单词、题库、医学或法律学习应用安排复习提醒，把用户每次回忆评分转换为下一次学习时间。</li><li>在离线卡片服务或学习客户端中保存卡片调度状态与复习日志，并在多设备同步后重建复习进度。</li><li>在产品中提供“忘记、困难、良好、简单”四种结果的时间预览，帮助用户理解不同评分对复习计划的影响。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/sky-flux/flux</code><button type="button" data-copy="go get github.com/sky-flux/flux" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按当前核验的 module 生成；实际安装版本、Go 工具链与依赖以你的 go.mod 和下方证据为准。本页不粘贴完整示例工程，未验证的 API 请查阅上游文档。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>本站于 2026-12-17 在 v1.0.3（commit 49ba4bcad04b7c30e53fe8ac0d8f431e05a6bf8c）使用 go1.26.4 darwin/arm64、CGO_ENABLED=0 运行独立探针；根 go.mod 为 `github.com/sky-flux/flux`、go 1.26.0，无第三方 require。`go test ./... -count=1` 通过，包含根包与 optimizer。</dd></div><div><dt>license_check</dt><dd>已回读 v1.0.3 上游 LICENSE 为 MIT License（Copyright 2025 sky-flux）；仍需核对示例、测试数据及用户复习内容的独立许可与隐私要求。</dd></div><div><dt>observed</dt><dd>固定 UTC 时间、DesiredRetention=0.9、DisableFuzzing=true，三次 Good：第 1 次 Learning、Due=2026-12-17T02:10:00Z；第 2 次 Review、Due=2026-12-19T02:10:00Z；第 3 次 Review、Due=2026-12-30T02:10:00Z。第 3 次到期时 Retrievability=0.899819。四种评分均返回预览；DesiredRetention=1.5 返回配置错误。</dd></div><div><dt>note</dt><dd>以上是单一新卡片、固定时间和连续 Good 的可复现样本，不是历史 M5 记录，也不代表任意评分序列、优化器、真实用户数据或长期记忆效果已验证。</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <ul><li>它是复习调度算法库，不提供题库、课程内容、账号体系、通知推送、学习统计后台或多端同步服务；原网络/云分类已在 R074 修正为通用/其他，实际用途是教育与间隔重复。</li><li>单个固定卡片序列只能验证调度实现的基本行为，不能证明长期记忆改善、学习效果、算法在所有人群和材料上的校准，也不能替代教学研究。</li><li>未实测参数优化训练、最优保留率模拟的收益和收敛质量，也未覆盖大量真实复习日志、跨时区/夏令时、乱序或重复日志、未来时间、并发更新、JSON 跨版本兼容和 fuzz 分布。</li><li>上线前需按产品配置学习步骤、最大间隔、时区与日志去重，并处理并发评分和设备时钟偏差；复习记录可能包含学习行为等个人信息，应限制访问并制定保留与删除策略。</li></ul>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。请结合本页验证证据与上游 LICENSE 复核具体版本；本页不构成法律意见，也未替代全部直接、间接依赖及商用、分发、修改场景的许可审查。</p>
+  <p><a class="oss-text-link" href="https://github.com/sky-flux/flux" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/general/misc/index.html?oss_preview=1">查看同场景全部 506 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/aalpar/crdt" target="_blank" rel="noopener" data-oss-related-key="aalpar-crdt" data-oss-detail-href="aalpar-crdt.html?oss_preview=1">aalpar/crdt</a></strong><span>aalpar/crdt 是 通用与基础 / 待归类 场景下的 Go 开源库，模块路径为 github.com/aalpar/crdt。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/aas-core-works/aas-core3.1-golang" target="_blank" rel="noopener" data-oss-related-key="aas-core-works-aas-core3-1-golang" data-oss-detail-href="aas-core-works-aas-core3-1-golang.html?oss_preview=1">aas-core-works/aas-core3.1-golang</a></strong><span>aas-core-works/aas-core3.1-golang 是 通用与基础 / 待归类 场景下的 Go 开源库，模块路径为 github.com/aas-core-works/aas-core3.1-golan…</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/abcubed3/postcode" target="_blank" rel="noopener" data-oss-related-key="abcubed3-postcode" data-oss-detail-href="abcubed3-postcode.html?oss_preview=1">abcubed3/postcode</a></strong><span>abcubed3/postcode 是 通用与基础 / 待归类 场景下的 Go 开源库，模块路径为 github.com/abcubed3/postcode。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/abema/go-timecode" target="_blank" rel="noopener" data-oss-related-key="abema-go-timecode" data-oss-detail-href="abema-go-timecode.html?oss_preview=1">abema/go-timecode</a></strong><span>abema/go-timecode 是 通用与基础 / 待归类 场景下的 Go 开源库，模块路径为 github.com/abema/go-timecode。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/aclindsa/ofxgo" target="_blank" rel="noopener" data-oss-related-key="aclindsa-ofxgo" data-oss-detail-href="aclindsa-ofxgo.html?oss_preview=1">aclindsa/ofxgo</a></strong><span>aclindsa/ofxgo 是 通用与基础 / 待归类 场景下的 Go 开源库，模块路径为 github.com/aclindsa/ofxgo。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/ahmetb/go-linq" target="_blank" rel="noopener" data-oss-related-key="ahmetb-go-linq-v3" data-oss-detail-href="ahmetb-go-linq-v3.html?oss_preview=1">ahmetb/go-linq/v3</a></strong><span>ahmetb/go-linq/v3 是 通用与基础 / 待归类 场景下的 Go 开源库，模块路径为 github.com/ahmetb/go-linq/v3。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/sky-flux/flux" target="_blank" rel="noopener">sky-flux/flux</a><br>模块：<code>github.com/sky-flux/flux</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html?oss_preview=1">返回主站</a><a href="../../index.html?oss_preview=1">开源库首页</a><a href="../../../search.html?oss_preview=1">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=b06f03cbf078" defer></script>
+<script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
+<script src="../../../assets/oss-portal-entry.js?v=5eb1f300110d" defer></script>
+</body>
+</html>

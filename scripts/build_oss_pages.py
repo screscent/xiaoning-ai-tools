@@ -42,6 +42,8 @@ EDITABLE_FIELDS = {
     "built", "summary", "name", "module", "license", "quality_tier", "content_tier",
     "related", "capabilities", "use_cases", "boundaries", "evidence", "updated_at",
 }
+# 分类/排除关系只允许带 editor/reason/date 的人工覆盖，不继承旧导入值。
+CATALOG_OVERRIDE_FIELDS = {"l1", "l2", "alternative_of", "moved_from", "discovery_hidden"}
 
 
 def e(value: object) -> str:
@@ -291,8 +293,18 @@ def import_catalog(catalog_dir: Path | None = None, source_csv: Path | None = No
             fields = {k: v for k, v in override.items()
                       if k not in {"id", "key", "editor", "reason", "date", "active", "fields"}}
         for field, value in fields.items():
-            if field in EDITABLE_FIELDS:
+            if field in EDITABLE_FIELDS or field in CATALOG_OVERRIDE_FIELDS:
                 lib[field] = value
+
+    # 人工分类覆盖后必须按最终归属重算聚合计数与独立 L2 门槛。
+    scenario_counts = Counter((x["l1"], x["l2"]) for x in libs)
+    for scenario in scenarios:
+        number = scenario_counts[(scenario["l1"], scenario["id"])]
+        scenario["lib_count"] = number
+        scenario["build_page"] = number >= 5
+    cat_counts = Counter(x["l1"] for x in libs)
+    for cat in categories:
+        cat["lib_count"] = cat_counts[cat["id"]]
 
     changed = []
     write_if_changed(DATA_DIR / "categories.json", json_text(categories), changed)
@@ -357,6 +369,13 @@ def public_html_paths(include_fixture: bool = False) -> list[Path]:
 
 def check_generated_html(include_fixture: bool = False, libs: list | None = None) -> dict:
     errors = []
+    _cats, _scenarios, _libs, overrides, _exemptions = registry_data()
+    alias_paths = {
+        str(fields.get("moved_from"))
+        for item in overrides if isinstance(item, dict)
+        for fields in [item.get("fields") if isinstance(item.get("fields"), dict) else item]
+        if fields.get("moved_from")
+    }
     pages = 0
     title_max = 0
     description_max = 0
@@ -365,6 +384,10 @@ def check_generated_html(include_fixture: bool = False, libs: list | None = None
         rel = path.relative_to(ROOT).as_posix()
         text = path.read_text(encoding="utf-8")
         pages += 1
+        if rel in alias_paths:
+            if text.count('name="robots" content="noindex,nofollow"') != 1 or len(re.findall(r'<link rel="canonical" href="[^"]+">', text)) != 1 or 'http-equiv="refresh"' not in text:
+                errors.append(f"{rel}: moved alias 必须有 noindex/canonical/refresh")
+            continue
         titles = re.findall(r"<title>(.*?)</title>", text, re.S)
         descriptions = re.findall(r'<meta name="description" content="(.*?)">', text, re.S)
         h1_count = len(re.findall(r"<h1\b", text))
@@ -440,7 +463,7 @@ def check_generated_html(include_fixture: bool = False, libs: list | None = None
     }
 
 
-def check_registry(check_generated: bool = True) -> dict:
+def check_registry(check_generated: bool = True, check_built_pages: bool = True) -> dict:
     categories, scenarios, libs, overrides, exemptions = registry_data()
     errors = repository_url_fixture_errors()
     warnings = []
@@ -594,6 +617,22 @@ def check_registry(check_generated: bool = True) -> dict:
         target = item.get("id") or item.get("key")
         if target not in lib_map:
             errors.append(f"override[{index}] 目标不存在: {target}")
+        fields = item.get("fields") if isinstance(item.get("fields"), dict) else item
+        for field in ("l1", "l2"):
+            if field in fields:
+                errors.append(f"override {target} 不得单独修改 {field}；必须同时提供 l1/l2") if not all(k in fields for k in ("l1", "l2")) else None
+        if "l1" in fields and "l2" in fields:
+            scenario = next((s for s in scenarios if s.get("l1") == fields["l1"] and s.get("id") == fields["l2"]), None)
+            if not scenario:
+                errors.append(f"override {target} 分类外键无效: {fields['l1']}/{fields['l2']}")
+        if "alternative_of" in fields and fields["alternative_of"] and fields["alternative_of"] not in lib_map:
+            errors.append(f"override {target} alternative_of 目标不存在: {fields['alternative_of']}")
+        if "moved_from" in fields and fields["moved_from"]:
+            old_rel = str(fields["moved_from"])
+            if not old_rel.startswith("oss/l/") or not old_rel.endswith(".html") or ".." in Path(old_rel).parts:
+                errors.append(f"override {target} moved_from 必须是安全的 oss/l/**/*.html 路径")
+            elif old_rel == library_rel(lib_map[target]):
+                errors.append(f"override {target} moved_from 不能等于当前路径")
         for field in ("editor", "reason", "date"):
             if not str(item.get(field, "")).strip():
                 errors.append(f"override {target} 缺少 {field} 留痕")
@@ -616,12 +655,20 @@ def check_registry(check_generated: bool = True) -> dict:
             waived_missing += 1
             warnings.append(f"built 页缺失已豁免: {lib.get('id')}")
         else:
-            errors.append(f"built=true 但页面不存在: {rel}")
+            if check_built_pages:
+                errors.append(f"built=true 但页面不存在: {rel}")
 
+    alias_paths = {
+        str(fields.get("moved_from"))
+        for item in overrides if isinstance(item, dict)
+        for fields in [item.get("fields") if isinstance(item.get("fields"), dict) else item]
+        if fields.get("moved_from")
+    }
     for detail_path in (OSS_DIR / "l").glob("*/*.html") if (OSS_DIR / "l").exists() else []:
+        rel_detail = detail_path.relative_to(ROOT).as_posix()
         matching = next((x for x in libs if ROOT / library_rel(x) == detail_path), None)
-        if matching is None:
-            errors.append(f"发现未注册的库详情产物: {detail_path.relative_to(ROOT).as_posix()}")
+        if matching is None and rel_detail not in alias_paths:
+            errors.append(f"发现未注册的库详情产物: {rel_detail}")
 
     for check_name, target in active_exemptions:
         if check_name == "built_page_exists" and target not in lib_map:
@@ -640,7 +687,7 @@ def check_registry(check_generated: bool = True) -> dict:
             and missing_built == missing_errors + waived_missing
         ),
     }
-    if not identity["holds"]:
+    if not identity["holds"] and check_built_pages:
         errors.append("exemptions/built 页面数量恒等式不成立")
 
     html_report = check_generated_html(include_fixture=False, libs=libs) if check_generated else {
@@ -1185,6 +1232,8 @@ def resolve_related(lib: dict, libs, limit: int = 6) -> list[dict]:
     seen_urls = {str(lib.get("url", "")).rstrip("/").lower()}
     for rid in lib.get("related", []):
         candidate = by_id.get(rid)
+        if candidate and candidate.get("discovery_hidden") is True:
+            continue
         candidate_url = str(candidate.get("url", "")).rstrip("/").lower() if candidate else ""
         if candidate and rid not in seen and candidate_url not in seen_urls:
             selected.append(candidate)
@@ -1200,6 +1249,8 @@ def resolve_related(lib: dict, libs, limit: int = 6) -> list[dict]:
         for candidate in ordered:
             if len(selected) >= limit:
                 break
+            if candidate.get("discovery_hidden") is True:
+                continue
             candidate_url = str(candidate.get("url", "")).rstrip("/").lower()
             if candidate["id"] not in seen and candidate_url not in seen_urls:
                 selected.append(candidate)
@@ -1390,6 +1441,8 @@ def build_search_index(categories, scenarios, libs, changed) -> None:
             "desc": f"{scenario['lib_count']} 个库", "url": url,
         })
     for lib in libs:
+        if lib.get("alternative_of") or lib.get("discovery_hidden") is True:
+            continue
         scenario = next((s for s in scenarios if s["l1"] == lib["l1"] and s["id"] == lib["l2"]), None)
         if lib.get("built"):
             url = f"l/{lib['l1']}/{lib['id']}.html"
@@ -1404,6 +1457,34 @@ def build_search_index(categories, scenarios, libs, changed) -> None:
         })
     content = "/* 由 build_oss_pages.py 生成；含全部库目录、分类与场景；built 决定是否有独立说明书。 */\nwindow.OSS_SEARCH_INDEX = " + compact_json(entries) + ";\n"
     write_if_changed(ASSETS_DIR / "search-index-oss.js", content, changed)
+
+
+def build_moved_aliases(libs, overrides, changed: list[str]) -> None:
+    """分类迁移保留旧详情 URL；只生成 noindex 跳转，不复制正文。"""
+    by_id = {x["id"]: x for x in libs}
+    for item in overrides:
+        if not isinstance(item, dict):
+            continue
+        fields = item.get("fields") if isinstance(item.get("fields"), dict) else item
+        old_rel = fields.get("moved_from")
+        lib = by_id.get(item.get("id") or item.get("key"))
+        if not old_rel or not lib or not lib.get("built"):
+            continue
+        new_rel = library_rel(lib)
+        if old_rel == new_rel:
+            continue
+        old_path = ROOT / old_rel
+        target = relative_href(old_rel, new_rel)
+        canonical = canonical_for(new_rel)
+        html_text = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="{e(canonical)}">
+<meta http-equiv="refresh" content="0; url={e(target)}">
+<title>页面已迁移 · {e(lib.get('name') or lib['repo'])}</title>
+</head><body><main><h1>页面已迁移</h1><p>该说明书已移动到新的分类地址。</p><p><a href="{e(target)}">继续阅读{e(lib.get('name') or lib['repo'])} →</a></p></main></body></html>
+"""
+        write_if_changed(old_path, html_text, changed)
 
 
 def refresh_root_search_version(changed: list[str]) -> None:
@@ -1423,7 +1504,7 @@ def refresh_root_search_version(changed: list[str]) -> None:
 
 
 def build_site(page_key: str | None = None, ensure_page: bool = False) -> tuple[list[str], dict]:
-    categories, scenarios, libs, _overrides, _exemptions = registry_data()
+    categories, scenarios, libs, overrides, _exemptions = registry_data()
     cat_map = {x["id"]: x for x in categories}
     scenario_map = {(x["l1"], x["id"]): x for x in scenarios}
     cat_names = {x["id"]: x["name"] for x in categories}
@@ -1490,6 +1571,7 @@ def build_site(page_key: str | None = None, ensure_page: bool = False) -> tuple[
                 cat_names=cat_names, scenario_names=scenario_names,
             ), changed)
 
+    build_moved_aliases(libs, overrides, changed)
     refresh_root_search_version(changed)
 
     summary = {
@@ -1557,7 +1639,7 @@ def main(argv=None) -> int:
                 exit_code = 1
         if args.page or args.build:
             if not args.check:
-                checked = check_registry(check_generated=False)
+                checked = check_registry(check_generated=False, check_built_pages=False)
                 if not checked["ok"]:
                     print(json.dumps(checked, ensure_ascii=False, indent=2))
                     return 1

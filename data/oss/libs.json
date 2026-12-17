@@ -851,7 +851,7 @@
     "url": "https://github.com/colespringer/waxflow",
     "name": "colespringer/waxflow/codec/ape",
     "l1": "media",
-    "l2": "video",
+    "l2": "audio",
     "confidence": "高",
     "confidence_key": "high",
     "license": "MIT",
@@ -881,7 +881,7 @@
       "本页只验证解码路径，未实测 APE 编码、封装、转码输出、实际听感或与 ffmpeg/参考编码器的全量兼容性。",
       "该版本 Validate 明确覆盖 FileVersion 3950–3990、8/16/24bit、单/双声道和 1000–5000 的整数压缩级；更旧 3.9x 流、多声道和超出范围的参数可能被拒绝。",
       "未覆盖全部真实音乐库、损坏/截断文件、恶意样本、超大文件、APEv2 标签边界、seek、性能、内存占用和长时间稳定性；不可信输入仍需大小/时长/资源上限与隔离。",
-      "注册表把该子包归入视频场景，本页按现有分类保留；它实际用于音频。音频内容的版权、许可、隐私及转码分发权限需由使用方另行确认。"
+      "该子包原被误分到视频场景，R074 已修正到音频场景；它处理的是 APE 无损音频。音频内容的版权、许可、隐私及转码分发权限需由使用方另行确认。"
     ],
     "evidence": {
       "build": "已有验证记录：v0.0.0-20261208090934 在 CGO_ENABLED=0 下构建并完成 M5。该伪版本对应提交 3c1c506eb57efb6bf5fb899a0f70fef835ff976a；本站以 go1.26.4 darwin/arm64、CGO_ENABLED=0 复跑解码成功，并运行上游 TestFixturesBitExact/TestFixturesCoverTheCascades 通过。根 go.mod 为 `github.com/colespringer/waxflow`、go 1.26，`codec/ape` 下无独立 go.mod。",
@@ -10102,8 +10102,8 @@
     "module": "github.com/sky-flux/flux",
     "url": "https://github.com/sky-flux/flux",
     "name": "sky-flux/flux",
-    "l1": "network",
-    "l2": "cloud",
+    "l1": "general",
+    "l2": "misc",
     "confidence": "高",
     "confidence_key": "high",
     "license": "MIT",
@@ -10130,7 +10130,7 @@
       "在产品中提供“忘记、困难、良好、简单”四种结果的时间预览，帮助用户理解不同评分对复习计划的影响。"
     ],
     "boundaries": [
-      "它是复习调度算法库，不提供题库、课程内容、账号体系、通知推送、学习统计后台或多端同步服务；当前目录把它归入网络/云场景，但实际用途是教育与间隔重复。",
+      "它是复习调度算法库，不提供题库、课程内容、账号体系、通知推送、学习统计后台或多端同步服务；原网络/云分类已在 R074 修正为通用/其他，实际用途是教育与间隔重复。",
       "单个固定卡片序列只能验证调度实现的基本行为，不能证明长期记忆改善、学习效果、算法在所有人群和材料上的校准，也不能替代教学研究。",
       "未实测参数优化训练、最优保留率模拟的收益和收敛质量，也未覆盖大量真实复习日志、跨时区/夏令时、乱序或重复日志、未来时间、并发更新、JSON 跨版本兼容和 fuzz 分布。",
       "上线前需按产品配置学习步骤、最大间隔、时区与日志去重，并处理并发评分和设备时钟偏差；复习记录可能包含学习行为等个人信息，应限制访问并制定保留与删除策略。"
@@ -10141,7 +10141,8 @@
       "observed": "固定 UTC 时间、DesiredRetention=0.9、DisableFuzzing=true，三次 Good：第 1 次 Learning、Due=2026-12-17T02:10:00Z；第 2 次 Review、Due=2026-12-19T02:10:00Z；第 3 次 Review、Due=2026-12-30T02:10:00Z。第 3 次到期时 Retrievability=0.899819。四种评分均返回预览；DesiredRetention=1.5 返回配置错误。",
       "note": "以上是单一新卡片、固定时间和连续 Good 的可复现样本，不是历史 M5 记录，也不代表任意评分序列、优化器、真实用户数据或长期记忆效果已验证。"
     },
-    "updated_at": "2026-12-16"
+    "updated_at": "2026-12-16",
+    "moved_from": "oss/l/network/sky-flux-flux.html"
   },
   {
     "id": "typesafe-docs-fmtparse",
@@ -10456,8 +10457,8 @@
     "module": "github.com/adrg/frontmatter",
     "url": "https://github.com/adrg/frontmatter",
     "name": "adrg/frontmatter",
-    "l1": "industry",
-    "l2": "iot",
+    "l1": "text",
+    "l2": "markup",
     "confidence": "高",
     "confidence_key": "high",
     "license": "MIT",
@@ -10494,7 +10495,8 @@
       "observed": "已有验证记录：v0.2.0 解析得到 Title=企业数字化、Tags=[ocr 供应链]、Draft=false，正文为指定中文内容；无 frontmatter 的纯正文原样返回，err=nil。",
       "note": "证据同时提示默认按 YAML 解析、结构体使用 yaml 标签；未覆盖其它元数据格式、异常文档和性能。"
     },
-    "updated_at": "2026-12-16"
+    "updated_at": "2026-12-16",
+    "moved_from": "oss/l/industry/adrg-frontmatter.html"
   },
   {
     "id": "arr-ai-frozen",
@@ -32513,7 +32515,7 @@
     "dependency": "通过",
     "language": "Go",
     "availability": "可建页",
-    "alternative_of": "",
+    "alternative_of": "go-mp4",
     "summary": "",
     "source_seq": 1129,
     "content_tier": "T-A",
@@ -41583,7 +41585,8 @@
     "use_cases": [],
     "boundaries": [],
     "evidence": {},
-    "updated_at": "2026-12-16"
+    "updated_at": "2026-12-16",
+    "discovery_hidden": true
   },
   {
     "id": "swag",

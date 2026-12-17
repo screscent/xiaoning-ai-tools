@@ -456,7 +456,7 @@
     {
       "id": "sky-flux-flux",
       "editor": "小凝（月绡凝）",
-      "reason": "OSS-R057：原目录 M5 待纸面，依据 v1.0.3 本站独立调度探针、全包测试、go.mod 与 MIT LICENSE 补证；明确未验证学习效果、参数优化收益与真实长期日志，分类沿用 network/cloud 并登记疑点。",
+      "reason": "OSS-R057：原目录 M5 待纸面，依据 v1.0.3 本站独立调度探针、全包测试、go.mod 与 MIT LICENSE 补证；明确未验证学习效果、参数优化收益与真实长期日志，分类沿用 network/cloud 并登记疑点。 OSS-R074：该库为 FSRS 间隔重复/学习调度，不是云原生；当前没有满足≥5库门槛的教育场景，按分类治理暂挂 general/misc，不新建 L1/L2。",
       "date": "2026-12-17",
       "fields": {
         "summary": "用于在 Go 学习应用中实现 FSRS v6 间隔重复调度：根据用户评分维护卡片的学习、重学和复习状态，计算下次复习时间、记忆稳定性、难度与可提取率，并支持评分预览和复习日志重放。",
@@ -472,7 +472,7 @@
           "在产品中提供“忘记、困难、良好、简单”四种结果的时间预览，帮助用户理解不同评分对复习计划的影响。"
         ],
         "boundaries": [
-          "它是复习调度算法库，不提供题库、课程内容、账号体系、通知推送、学习统计后台或多端同步服务；当前目录把它归入网络/云场景，但实际用途是教育与间隔重复。",
+          "它是复习调度算法库，不提供题库、课程内容、账号体系、通知推送、学习统计后台或多端同步服务；原网络/云分类已在 R074 修正为通用/其他，实际用途是教育与间隔重复。",
           "单个固定卡片序列只能验证调度实现的基本行为，不能证明长期记忆改善、学习效果、算法在所有人群和材料上的校准，也不能替代教学研究。",
           "未实测参数优化训练、最优保留率模拟的收益和收敛质量，也未覆盖大量真实复习日志、跨时区/夏令时、乱序或重复日志、未来时间、并发更新、JSON 跨版本兼容和 fuzz 分布。",
           "上线前需按产品配置学习步骤、最大间隔、时区与日志去重，并处理并发评分和设备时钟偏差；复习记录可能包含学习行为等个人信息，应限制访问并制定保留与删除策略。"
@@ -484,7 +484,10 @@
           "note": "以上是单一新卡片、固定时间和连续 Good 的可复现样本，不是历史 M5 记录，也不代表任意评分序列、优化器、真实用户数据或长期记忆效果已验证。"
         },
         "content_tier": "T-B",
-        "related": []
+        "related": [],
+        "l1": "general",
+        "l2": "misc",
+        "moved_from": "oss/l/network/sky-flux-flux.html"
       }
     },
     {
@@ -527,7 +530,7 @@
     {
       "id": "colespringer-waxflow-codec-ape",
       "editor": "小凝（月绡凝）",
-      "reason": "OSS-R055：依据提交 3c1c506 的 APE 解码实测、上游 fixtures、根 go.mod 与 MIT LICENSE 整理；纠正根模块安装路径，并明确只验证解码、分类沿用 media/video 的疑点。",
+      "reason": "OSS-R055：依据提交 3c1c506 的 APE 解码实测、上游 fixtures、根 go.mod 与 MIT LICENSE 整理；纠正根模块安装路径，并明确只验证解码、分类沿用 media/video 的疑点。 OSS-R074：该页实测为 Monkey’s Audio/APE 无损音频解码，原 video 分类错误；修正到 media/audio，不改 module 与证据边界。",
       "date": "2026-12-17",
       "fields": {
         "module": "github.com/colespringer/waxflow",
@@ -547,7 +550,7 @@
           "本页只验证解码路径，未实测 APE 编码、封装、转码输出、实际听感或与 ffmpeg/参考编码器的全量兼容性。",
           "该版本 Validate 明确覆盖 FileVersion 3950–3990、8/16/24bit、单/双声道和 1000–5000 的整数压缩级；更旧 3.9x 流、多声道和超出范围的参数可能被拒绝。",
           "未覆盖全部真实音乐库、损坏/截断文件、恶意样本、超大文件、APEv2 标签边界、seek、性能、内存占用和长时间稳定性；不可信输入仍需大小/时长/资源上限与隔离。",
-          "注册表把该子包归入视频场景，本页按现有分类保留；它实际用于音频。音频内容的版权、许可、隐私及转码分发权限需由使用方另行确认。"
+          "该子包原被误分到视频场景，R074 已修正到音频场景；它处理的是 APE 无损音频。音频内容的版权、许可、隐私及转码分发权限需由使用方另行确认。"
         ],
         "evidence": {
           "build": "已有验证记录：v0.0.0-20261208090934 在 CGO_ENABLED=0 下构建并完成 M5。该伪版本对应提交 3c1c506eb57efb6bf5fb899a0f70fef835ff976a；本站以 go1.26.4 darwin/arm64、CGO_ENABLED=0 复跑解码成功，并运行上游 TestFixturesBitExact/TestFixturesCoverTheCascades 通过。根 go.mod 为 `github.com/colespringer/waxflow`、go 1.26，`codec/ape` 下无独立 go.mod。",
@@ -556,7 +559,9 @@
           "note": "原始判定记录中的首样本序列采用另一种遍历口径，本页不把两组前 6 个数字混为同一断言。单个正弦样本与少量 fixtures 不能证明全部 APE 文件、所有版本/声道、编码、seek、标签或恶意输入安全。"
         },
         "content_tier": "T-B",
-        "related": []
+        "related": [],
+        "l1": "media",
+        "l2": "audio"
       }
     },
     {
@@ -1657,8 +1662,8 @@
     {
       "id": "adrg-frontmatter",
       "editor": "小凝（月绡凝）",
-      "reason": "OSS-R021：依据 v0.2.0 YAML frontmatter 解析、正文剥离与无元数据样本证据整理；未把解析能力扩展为 Markdown 渲染或任意文档格式验证。",
-      "date": "2026-12-16",
+      "reason": "OSS-R021：依据 v0.2.0 YAML frontmatter 解析、正文剥离与无元数据样本证据整理；未把解析能力扩展为 Markdown 渲染或任意文档格式验证。 OSS-R074：依据该库已建说明书与上游 YAML/Markdown frontmatter 解析证据，将规则误分的工业/IoT 修正到文本标记；不改变质量、许可与正文证据。",
+      "date": "2026-12-17",
       "fields": {
         "summary": "用于从 Markdown 或文本文件开头读取 frontmatter 元数据并分离正文，可把标题、标签、草稿状态等字段映射到 Go 结构体。",
         "capabilities": [
@@ -1684,7 +1689,10 @@
           "note": "证据同时提示默认按 YAML 解析、结构体使用 yaml 标签；未覆盖其它元数据格式、异常文档和性能。"
         },
         "content_tier": "T-B",
-        "related": []
+        "related": [],
+        "l1": "text",
+        "l2": "markup",
+        "moved_from": "oss/l/industry/adrg-frontmatter.html"
       }
     },
     {
@@ -2213,6 +2221,24 @@
         },
         "content_tier": "T-B",
         "related": []
+      }
+    },
+    {
+      "id": "alfg-mp4",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R074：R068 回查历史判定确认 alfg/mp4 已因与 abema/go-mp4、Eyevinn/mp4ff 同能力而排除；同步 alternative_of，防止继续进入优选建页队列。主条目使用已建 abema/go-mp4 的 id=go-mp4。",
+      "date": "2026-12-17",
+      "fields": {
+        "alternative_of": "go-mp4"
+      }
+    },
+    {
+      "id": "ajstarks-svgo",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R074：注册表/历史M5写MIT，但R052与R074两次回读默认分支LICENSE为CC BY 4.0；许可冲突解除前从公开搜索/优选发现面隐藏，不新建详情，不修改上游记录。",
+      "date": "2026-12-17",
+      "fields": {
+        "discovery_hidden": true
       }
     }
   ]
