@@ -1,6 +1,43 @@
 {
   "items": [
     {
+      "id": "github-com-skythen-apdu",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R116：按轮次将候选 github.com/skythen/apdu 从 T-A 升级为 T-B；依据 v0.3.0 的 go.mod/LICENSE/API 源码、go1.27.5 APDU 标准/扩展长度/错误边界探针与根包测试整理。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的 ISO 7816-4 APDU 编解码库：提供 Capdu/Rapdu 的字节与十六进制解析和序列化，支持标准与扩展长度、自动判定 CASE 1-4 及 SW1SW2 状态分类（IsSuccess/IsWarning/IsError）；适合智能卡/EMV 指令构造与响应解析，但不负责卡通道传输。",
+        "capabilities": [
+          "导出 Capdu{Cla,Ins,P1,P2,Data,Ne} 与 Rapdu{Data,SW1,SW2}，提供 ParseCapdu/ParseCapduHexString、Capdu.Bytes/String/IsExtendedLength、ParseRapdu/ParseRapduHexString、Rapdu.Bytes/String 与 IsSuccess/IsWarning/IsError，以及 ErrInvalidLength/ErrInvalidLC/ErrInvalidHex/ErrDataTooLong/ErrNeTooLarge。",
+          "本站 go1.27.5 探针：ParseCapduHexString(\"80F2E002024F0000\") 得 CLA=80/INS=F2/P1=E0/P2=02/Data=4F00/Ne=256；Capdu{00,A4,04,00,Data:A000000003,Ne:256} 序列化为 `00A4040005A00000000300`，去掉 Ne 的 CASE 3 为 `00A4040005A000000003`。",
+          "扩展长度：Ne=65536 的 CASE 2 编码为 7 字节 `00A40400000000`（IsExtendedLength=true）；256 字节数据的 CASE 3 编码总长 263，头部 `00A40400000100`。",
+          "响应分类：`0102039000` 解析得 Data=010203/SW1SW2=9000 且 IsSuccess=true；610A 为 success，6284/63C0 为 warning，6A82/6400 为 error；9 个非法输入样本均命中对应错误哨兵；根包 `go test github.com/skythen/apdu -count=1` 通过（0.146s）。"
+        ],
+        "use_cases": [
+          "智能卡/EMV 读卡流程中构造 SELECT、READ RECORD 等 Command APDU 并解析卡片返回的 Response APDU。",
+          "把十六进制报文日志解析为结构化 Capdu/Rapdu，按 SW1SW2 状态自动区分成功、警告、错误。",
+          "实现支持扩展长度（>255 字节命令数据或 >256 字节期望响应）卡片指令的测试夹具与协议库。"
+        ],
+        "boundaries": [
+          "ParseCapdu/ParseRapdu 返回的 Data 与输入字节切片共享底层数组：探针中修改输入第 6 字节 0xAA→0x11 后，已解析 Capdu.Data 变为 11BB；复用读缓冲时需先复制 Data。",
+          "Ne 表示期望响应数据总字节数而非编码后的 LE 值：探针 Ne=256 采用标准长度末字节 0x00、Ne=65536 采用扩展长度 0000；IsExtendedLength 在 Ne=256 时为 false、Ne=65536 时为 true（源码阈值为 Ne>256 或 len(Data)>255，与函数注释文字不完全一致）。",
+          "长度上限固定：命令数据最大 65535 字节、Ne 最大 65536、响应数据最大 65536；超限时 Bytes 返回 ErrDataTooLong/ErrNeTooLarge，调用方需先分片或改用支持分链的协议层。",
+          "解析器不校验 CLA/INS/P1/P2 语义、不做安全报文（Secure Messaging）或卡片通道传输、不复位/分帧/超时管理；它只负责 ISO 7816-4 APDU 编解码。",
+          "错误通过 errors.Is 哨兵区分（ErrInvalidLength/ErrInvalidLC/ErrInvalidHex/ErrDataTooLong/ErrNeTooLarge），十六进制解析要求偶数位且严格合法字符；奇数位或非十六进制返回 ErrInvalidHex。",
+          "本站只验证标准 CASE 1-4 代表例、扩展 Ne/256 字节数据、SW 分类与 9 个错误样本及根包测试；未覆盖全部长度边界（0、1、255、256、65535、65536 逐一往返）、分链与真实读卡器。",
+          "版本 v0.3.0，go.mod 声明 go 1.18 且无外部依赖；LICENSE 为 MIT License（Copyright (c) 2020 skythen）；GitHub API license=mit，archived=false，最近推送 2026-04-12，默认分支 master。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/skythen/apdu v0.3.0（仓库 skythen/apdu，master 最新 tag）；go.mod 声明 module 与 go 1.18，无外部依赖；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/skythen/apdu -count=1` 通过（0.146s）。",
+          "license_check": "回读模块缓存 LICENSE 为 MIT License（Copyright (c) 2020 skythen）；GitHub API license=mit；仓库 archived=false，最近推送 2026-04-12，默认分支 master。",
+          "observed": "ParseCapduHexString(\"80F2E002024F0000\") 得 80/F2/E0/02/4F00/Ne=256；Capdu4=`00A4040005A00000000300`、CASE3=`00A4040005A000000003`；Ne=65536=`00A40400000000`（7 字节，IsExtendedLength=true）；256 字节数据 CASE3 总长 263 头 `00A40400000100`；Rapdu 0102039000 成功、610A success、6284/63C0 warning、6A82/6400 error；9 个错误样本 errors.Is 均 true；修改输入后 Capdu.Data 变为 11BB（共享底层数组）。",
+          "note": "结果仅证明 v0.3.0 在 go1.27.5 下上述 APDU 编解码、状态分类、错误样本与根包测试；不代表 Secure Messaging、分链、真实卡片通道或全长度边界保证。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "cristalhq-base64",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R115：按轮次将候选 github.com/cristalhq/base64 从 T-A 升级为 T-B；依据 v0.1.2 的 go.mod/LICENSE/README/源码、go1.27.5 编解码/错误/换行边界探针与根包测试整理。",
