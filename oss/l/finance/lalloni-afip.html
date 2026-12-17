@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>lalloni/afip 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="lalloni/afip 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/lalloni/afip。 查看 Go 模块 github.com/lalloni/afip…">
+<meta name="description" content="Go 的阿根廷 AFIP 工具库：只有 cuit 包（CUIT/CUIL 生成、校验位、解析/格式化、Pred/Succ、类型判断与随机生成）和 periodo 包（日/月/年财政期间解析与闰年校验）两个小工具，零网络依赖；实现简单……">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/lalloni-afip.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="lalloni/afip 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="lalloni/afip 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/lalloni/afip。 查看 Go 模块 github.com/lalloni/afip…">
+<meta property="og:description" content="Go 的阿根廷 AFIP 工具库：只有 cuit 包（CUIT/CUIL 生成、校验位、解析/格式化、Pred/Succ、类型判断与随机生成）和 periodo 包（日/月/年财政期间解析与闰年校验）两个小工具，零网络依赖；实现简单……">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/lalloni-afip.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="lalloni/afip 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="lalloni/afip 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/lalloni/afip。 查看 Go 模块 github.com/lalloni/afip…">
+<meta name="twitter:description" content="Go 的阿根廷 AFIP 工具库：只有 cuit 包（CUIT/CUIL 生成、校验位、解析/格式化、Pred/Succ、类型判断与随机生成）和 periodo 包（日/月/年财政期间解析与闰年校验）两个小工具，零网络依赖；实现简单……">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"lalloni/afip","description":"lalloni/afip 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/lalloni/afip。","codeRepository":"https://github.com/lalloni/afip","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/lalloni-afip.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"lalloni/afip","description":"Go 的阿根廷 AFIP 工具库：只有 cuit 包（CUIT/CUIL 生成、校验位、解析/格式化、Pred/Succ、类型判断与随机生成）和 periodo 包（日/月/年财政期间解析与闰年校验）两个小工具，零网络依赖；实现简单…","codeRepository":"https://github.com/lalloni/afip","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/lalloni-afip.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"财务与财税","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/finance/"},{"@type":"ListItem","position":4,"name":"lalloni/afip","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/lalloni-afip.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/lalloni/afip" data-key="lalloni-afip">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/finance/index.html">财务与财税</a> / <a href="../../c/finance/tax/index.html">税务</a></p>
   <h1>lalloni/afip</h1>
-  <p class="oss-lead">lalloni/afip 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/lalloni/afip。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的阿根廷 AFIP 工具库：只有 cuit 包（CUIT/CUIL 生成、校验位、解析/格式化、Pred/Succ、类型判断与随机生成）和 periodo 包（日/月/年财政期间解析与闰年校验）两个小工具，零网络依赖；实现简单…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/lalloni/afip" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>lalloni/afip 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/lalloni/afip。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的阿根廷 AFIP 工具库：只有 cuit 包（CUIT/CUIL 生成、校验位、解析/格式化、Pred/Succ、类型判断与随机生成）和 periodo 包（日/月/年财政期间解析与闰年校验）两个小工具，零网络依赖；实现简单，Parse 不校验类型与校验位、Pred 可跨到非法类型、1900-02-29 被当闰日、允许 0 月/0 日，README 中的 WSAA/token 等路线图尚未实现</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/lalloni/afip" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>模块 github.com/lalloni/afip（MIT © 2019 Pablo Lalloni，go 1.11；依赖 pkg/errors v0.8.0，测试 testify v1.2.2）；仅两个子包共 5 个 Go 文件：cuit（常量 Min=20000000001/Max=34999999990、IsValid、Verifier、Parse、Parts、Format、Random、Compose、Pred、Succ、TipoPersona 枚举与 TipoPersonaCUIT、TiposPersona 校验辅助）与 periodo（MinYear=1000/MaxYear=9999、Diario/Mensual/Anual、Parse、Compose/Decompose/Check 的日/月/年版本与 Compound）；README 路线图列 token/signature/clavefiscal/sua/wsaa 均未实现，也无 AFIP SOAP/WSAA 网络客户端。</li><li>CUIT 校验与类型：Verifier 用权重 2..7 循环并对 11 取模，返回 10 表示不存在该号；Compose(kind,id,ver)+Verifier 对 kind 20/23/24/27/30/33/34 均构造出合法号（20-12345678-6、23-12345678-5、24-12345678-1、27-12345678-0、30-12345678-1、33-12345678-0、34-12345678-7），IsValid 全部 true；Format 输出 DD-DDDDDDDD-D；TipoPersonaCUIT 以 &lt;3e10 判Persona Física、否则 Persona Jurídica（30/33/34 为 jurídica）；Min 与 Max 自身 IsValid=true，kind 25/35/99 与 0、20000000000、100000000000 无效，Verifier=10 的 20000000010 无效。</li><li>Parse/Format 边界：Parse 接受无横线、全横线与混合横线（20-123456789、2012345678-9 都得 20123456789），但**不校验 kind 与 checksum**（20-12345678-9 无效号与 99-99999999-9 均 err=nil 返回数值，需再调 IsValid）；空格、段长不对、12 位、abc、空串报 `formato incorrecto de cuit/cuil`；Parse(&quot;00-00000000-0&quot;) 得 0 且 err=nil；Format/Parts 对超 11 位输入按 %1e11 截断（309999999999→09-99999999-9），100000000000 格式化成 00-00000000-0；Compose 截断 kind%100/id%1e8/ver%10（12345,123456789012,99→45567890129 非法）。</li><li>Pred/Succ/Random：合法中段 20123456786 的 Pred=20123456778、Succ=20123456794 均合法，Pred(Min)=Min，Succ(非法 123)=0；但 **Pred 不做类型约束**：kind 30 的首号 30000000007 → Pred=29999999997（kind 29，IsValid=false）；Succ(34-99999999-0)=本身（Max）正确；Random 2000 次全部 IsValid=true，分布含 20/23/24/27/30/33/34（20:353、23:115、24:398、27:346、30:349、33:59、34:380），使用 math/rand 由调用方提供种子。</li><li>财政期间 periodo：Diario 2024-02-29 与 2000-02-29 有效、2023-02-29 与 2024-04-31 无效；**1900-02-29 因仅判 y%4==0 而有效（未处理世纪非闰年）**；CheckPeriodoDiario 允许 d=0（2024-01-00 与 2024-00-00 均有效，2024-00-01 无效）；年份限 1000–9999。Mensual 202401/100001/999912/带前导零 0202401 有效，202413/20241/99912/abc/空/−1 无效，**月份 0（202400）有效**；Anual 1000/2024 有效，999/10000/0000/20240101 无效；Decompose/Compose/Compound 辅助函数齐全。</li><li>上游测试：`go test github.com/lalloni/afip/... -count=1` → cuit ok 1.050s、periodo ok 0.383s（coverage 测试含 cuit/tipopersona/periodo）；仓库另含 .travis.yml、.golangci.yml，无 go1.11 之后的更新痕迹；模块仅 2 个包，无 CLI、无 HTTP 客户端、无 WSAA 签名/令牌，与 AFIP 真实电子发票流程无直接连接。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/lalloni/afip" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>在阿根廷发票/结算系统里校验用户输入的 CUIT/CUIL：先用 cuit.Parse 解析 11 位数字（支持带/不带横线），再调 cuit.IsValid 做范围+类型+校验位检查，并用 Format 输出标准格式。</li><li>生成测试 CUIT/CUIL 数据：cuit.Compose(kind, id, ver) 构造指定类型与编号，cuit.Random(rand) 随机生成合法号（测试夹具/演示数据）；cuit.Succ/Pred 在合法范围内取相邻号。</li><li>判断纳税人类型：cuit.TipoPersonaCUIT 按号段返回 Persona Física / Persona Jurídica；用 cuit.Verifier 计算校验位或核对输入。</li><li>处理 AFIP 财政期间：periodo.Parse(periodo.Diario/Mensual/Anual, &quot;YYYYMMDD&quot;/&quot;YYYYMM&quot;/&quot;YYYY&quot;) 解析并校验年份范围、月份与日（含闰年），或 Compose/Decompose/Check 系列做期间字段转换。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 tag v1.6.1（仓库 lalloni/afip，版本列表到 v1.6.1）；go.mod 声明 go 1.11，require pkg/errors v0.8.0、测试 testify v1.2.2；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取；`go test github.com/lalloni/afip/... -count=1` → cuit ok 1.050s、periodo ok 0.383s；探针源码/输出见 .trae/reports/oss/probes/R172-lalloni-afip/。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2019 Pablo Lalloni；各源文件头部含 MIT 版权头；README 标注 MIT 徽章。</dd></div><div><dt>observed</dt><dd>Verifier/Compose kind 20..34 valid matrix; Min=20000000001 Max=34999999990 both valid; verifier10 base 20000000010 invalid; IsValid 0/20000000000/35000000000/99999999999/100000000000/20123456789/25123456784 false. Parse accepts mixed dashes 20-123456789/2012345678-9 -&gt;20123456789 invalid yet nil err; rejects space/short/long/abc/empty; 00-00000000-0 -&gt;0 nil err; 99-99999999-9 accepted invalid; Format(309999999999)=09-99999999-9; Compose excess truncates. Pred(20123456786)=20123456778 Succ=20123456794 valid; Pred(Min)=Min; Succ(123)=0; Pred(30000000007)=29999999997 invalid kind 29; Succ(34999999990)=Max. Random 2000 invalid=0 kinds map incl 20:353 23:115 24:398 27:346 30:349 33:59 34:380. periodo: 2024-02-29 true, 2023-02-29 false, 1900-02-29 true (!), 2000-02-29 true, 2024-04-31 false, 2024-01-00 true, 2024-00-00 true, 2024-00-01 false, 999 false, 10000 false; mensual 202400 true, 0202401 -&gt; 2024-1 true; anual 1000/2024 true, 999/10000/0000 false; diario leading zero 00020240101 true 2024-1-1.</dd></div><div><dt>note</dt><dd>R172 T-B：真实回源 v1.6.1 缓存 + cuit 1.050s/periodo 0.383s 测试通过 + 探针覆盖 CUIT 生成/校验/解析/格式、Pred 跨 kind 非法、随机 2000、periodo 闰年与 0 月 0 日边界；MIT 已核对。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/lalloni/afip" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>功能范围极小且是半成品：README 的 Roadmap（token、signature、clavefiscal、sua、wsaa）均未实现，库中没有 AFIP WSAA/WSFE/SOAP/电子发票/CAE 或 Clave Fiscal 能力；仅 cuit 与 periodo 两个纯工具包，不能单独完成 AFIP 对接；项目 go 1.11、.travis.yml 旧、长期低维护。</li><li>cuit.Parse 不校验：只做正则（两位+八位+一位，横线各自可选）并返回数值，不检查 kind 是否属于 20/23/24/27/30/33/34、不验证校验位，也不拒绝 00/99 开头；无效号（20-12345678-9、99-99999999-9）均 err=nil，调用方必须再调用 IsValid；混合横线格式（20-123456789、2012345678-9）也被接受。</li><li>边界缺陷：Pred 可跨 kind 边界产生非法号（30000000007→29999999997，kind 29）；Pred/Succ 只对传入号 IsValid 后按 id±1 循环找 Verifier&lt;10，不检查结果仍满足类型/范围，接近边界时可能落到非法 kind；Random 使用 math/rand（非密码学随机），且 legacy kinds 不含 23/33 但 fallback 会生成 23/33；Format/Parts 对超 11 位输入静默取模截断（100000000000→00-00000000-0），隐藏错误。</li><li>periodo 校验规则宽松/有误：闰年只判断 y%4==0，1900-02-29 被判有效；CheckPeriodoDiario 允许 day=0（所有月份）以及 month=0/day=0；CheckPeriodoMensual 允许 month=0；Parse 接受带前导零的月份/日期字符串（0202401→2024-1，00020240101→2024-1-1）；Parse 只接受纯数字字符串（含前导零），对空格/负号/横线无效；Mensual 的 Decompose/Compose 不做防溢出保护。</li><li>工程细节：仅 Min/Max 常量文档提及范围但 IsValid 用 validSize(&lt;1e11)+kind+verifier 等价实现，未直接引用常量；错误消息为西班牙语；无 CLI/示例目录；测试依赖 testify/pkg-errors 旧版本，模块路径 github.com/lalloni/afip 与包名 cuit/periodo 不直观；没有 context 或 I/O，纯函数无状态，可安全并发。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=7b61c14c6f17" defer></script>
+<script src="../../../assets/search-index-oss.js?v=d65549f3d712" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
