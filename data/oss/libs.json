@@ -14583,15 +14583,38 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的土耳其 GİB e-Fatura/e-Arşiv 库：builder 算 VAT 与总额、确定性带前缀 XML 生成与解析、GİB 规则与 xmllint XSD 校验、XAdES 签名、SBDH 信封/ZIP/状态码；7 份官方样例可解析、XML 往返同字节、验签与篡改检测正常；模块路径大写与 README 的 go get 小写路径冲突、Envelope.Open 丢 XML 声明、部分规则漏检或仅警告，传输适配器未实现。",
     "source_seq": 472,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "模块 github.com/YusufDrymz/go-efatura（MIT © 2026 Yusuf Erkan Darıyemez，go 1.24.4；依赖 go-trvalidate v0.1.0、beevik/etree v1.6.0、russellhaering/goxmldsig v1.6.0、shopspring/decimal v1.4.0、go-pkcs12 v0.7.3、testify；子包：ubltr（NewInvoice 选项式 builder：WithProfile/WithType/WithID/WithUUID/WithCurrency/WithIssueDate/WithIssueTime/WithNote/WithSupplier/WithCustomer/WithExchangeRate、AddLine、Build、Invoice 模型 50+ 字段含 UBLExtensions 占位、TaxTotals/TaxSubtotals、LegalMonetaryTotal、InvoiceLines；XML() 确定性带 cbc/cac 前缀输出、ParseInvoice）、validate（Invoice(*ubltr.Invoice) []Issue{Severity,Rule,Path,Message}、Errors()、XSD([]byte) 嵌入式 GİB UBL-TR 1.2.1 XSD + xmllint）、sign（New/NewFromPEM/NewFromPKCS12、XAdESSigner.Sign(ctx, doc) 占位替换、Verify）、envelope（Build SBDH、Open、Zip/OpenZip、ParseResponse、StatusText/Succeeded/Failed/Pending、1000–1300 状态码表）、examples、.github CI。",
+      "Builder 与计算实测：README 样例（ProfileTemelFatura、TypeSatis、ID ABC2026000000001、VKN 9990000005、TCKN 99900000074、2×1500 + VAT 20%）Build err=nil，UUID 36 位、currency TRY，LineExtension/TaxExclusive 3000、TaxTotal 600、TaxInclusive/Payable 3600，TaxSubtotals taxable 3000/tax 600/pct 20；XML 5529 字节、重复生成逐字节相同、含 TEMELFATURA/cbc:/cac:/UBLExtensions 占位；ParseInvoice 回解得 profile/type/ID/payable 3600/1 行，再 XML 与原字节完全相同；7 份 GİB 官方 testdata（iade/istisna-usd/istisna2/ozelmatrah/satis-temel/satis/tevkifat）全部解析成功。",
+      "Builder 聚合错误：空 builder 报 7 条（profil/tip/no/tarih/satici VKN/customer/en az satır）；ID \"BAD\" 报格式错（3 位单位码+13 位号）；卖方 VKN 1234567891 报 `gecersiz VKN`；USD 无汇率报 `kur zorunlu`；第二行空 Name/Qty 0/负单价/VAT 0 无豁免/折扣金额与百分比并存/折扣超额 共 6 条 errors.Join；3×0.335 + VAT 20% 得行 ext 1.01（half-up）、总额 3601.21、税 600.2；探针另测解析空/非 XML 报 EOF、`<Invoice></Invoice>` 得空对象 err=nil、`<x/>` 报 expected element type。",
+      "规则校验：以 2026-12-17 发票为基线 validate.Invoice 0 issue；变异：ProfileID BADPROFILE 报 ProfileIDCheck、Type 999 报 InvoiceTypeCodeCheck、币种 ZZZ 报 CurrencyCodeCheck 两条（非法币种+非 TRY 缺汇率）、UUID not-a-uuid 报 UUIDCheck、unitCode ZZZ 报 GeneralUnitCodeCheck、PayableAmount 改 1 报 GOEF-TOTALS-4；**行 ID 清空与 TaxTotal 改 1 均 0 issue 漏检；负单价仅 GOEF-LINE-1 警告（uyari）；日期 2026-13-40 报 TimeCheck；默认 TimeCheck 禁止发票日期晚于本地今天**；validate.XSD 对生成 XML err=nil，对 `<x/>` 返回 xmllint Schemas validity error。",
+      "签名/信封：自签 RSA2048 证书 sign.New + Sign 生成 8531 字节、含 ds:Signature 且 placeholder 已替换；Verify 得 certCN=Test Signer 与 signingTime；篡改发票号后 Verify 报 `referans 1: digest uyusmuyor`，未签名 XML 报 `belgede ds:Signature yok`；PKCS12/PEM 垃圾输入报错。envelope.Build 2 份文档得 15560 字节含 StandardBusinessDocument；Open 取回 2 份文档并保留签名可 Verify err=nil，但**字节数 8531→8492、5529→5490，Open 丢弃了 XML 声明（40/39 字节），与 README“belgeler bayt bayt korunur”不完全相符**；Zip 3584 字节、OpenZip 校验 zarf ID=文件名且单 xml、非 zip/文件名不符/多文件分别报错。",
+      "信封错误与状态码：缺 sender/短 VKN/无文档/坏 UUID ID/坏 Type 分别报对应错误；101 份 INVOICE 报 `en fazla 100 fatura`；ParseResponse 解析系统响应得 code 1200/ZARF BASARIYLA ISLENDI/succeeded；StatusText(9999)=BILINMEYEN DURUM KODU (9999)，1300/1150/1100/1210 分类与文档一致（1210 pending 且 failed=false）；无 DocumentResponse 与坏 XML 报错。上游测试 `go test github.com/YusufDrymz/go-efatura/... -count=1` → envelope ok 0.500s、sign ok 1.619s、ubltr ok 0.833s、validate ok 1.719s，examples 无测试；**README 的 `go get github.com/yusufdrymz/go-efatura` 在 v0.4.0 失败（go.mod 声明大写 YusufDrymz，小写路径被 proxy/Go 拒绝 module path mismatch）**，需用大写路径。"
+    ],
+    "use_cases": [
+      "在 Go 后端生成土耳其 GİB e-Fatura/e-Arşiv UBL-TR 发票：ubltr.NewInvoice 选项式设置档案（TEMELFATURA/TICARIFATURA/ISTISNA...）、类型（SATIS/IADE...）、VKN/TCKN 与地址，AddLine 添加行后 Build 自动算 VAT 分布与总额并聚合全部字段错误，再 inv.XML() 得确定性带前缀 XML。",
+      "解析并校验官方 GİB 发票：ubltr.ParseInvoice 读取官方/合作方 XML，再调 validate.Invoice 获取带 GİB schematron 规则 ID 与 GOEF 补充规则的问题列表；可选 validate.XSD 用内嵌 XSD + xmllint 做严格模式检查。",
+      "电子签名与验签：sign.NewFromPKCS12（或 PEM/HSM crypto.Signer）获取 XAdESSigner 对发票 XML 签名（替换 UBLExtensions 占位），sign.Verify 校验摘要、签名与内嵌证书；适合自建签名服务或验证入站发票。",
+      "打包 SBDH 信封与处理系统响应：envelope.Build 生成 StandardBusinessDocument（发送方/接收方 alias+VKN），Zip 生成 GİB 单 XML 压缩包，OpenZip/Open 取出原始文档，ParseResponse 解析 ApplicationResponse 状态码并用 StatusSucceeded/Failed/Pending 驱动重试或告警。"
+    ],
+    "boundaries": [
+      "**模块路径大小写缺陷**：go.mod 声明 module github.com/YusufDrymz/go-efatura（大写），README 与目录元数据写的却是小写 `go get github.com/yusufdrymz/go-efatura`；v0.4.0 用小写拉取报 `module declares its path as ... but was required as ...`，必须精确使用大写路径导入（proxy 转义为 !yusuf!drymz），跨生态工具易踩坑。",
+      "Envelope.Open 与“字节保持”宣传有偏差：文档/注释称文档按原始字节切片、不重新序列化，实际 Open 丢弃了每份文档开头的 XML 声明（探针 8531→8492、5529→5490）；虽然本探针中 enveloped 签名仍能 Verify 成功（摘要覆盖文档元素），但按字节比对/哈希校验或依赖 XML 声明的下游会不一致，Round-trip 不等于原字节。",
+      "校验覆盖缺口与时钟敏感：清空行 ID 与篡改 TaxTotal 金额（600→1）validate.Invoice 均 0 issue；负单价仅产生 GOEF-LINE-1 警告不阻断；TimeCheck 以本地当天为上限，夜间/时区差或测试数据日期为明天会误报；规则自述为 GİB schematron 的“关键子集”，Zarf/e-İrsaliye 规则尚未实现；XSD 依赖外部 xmllint（缺失时返回 ErrXmllintNotFound）。",
+      "签名/安全边界：XAdES-BES 未经 GİB 官方验证器实测（README 自述 canlıya çıkmadan kendi mührünüzle uçtan uca deneyin）；Verify 只做摘要与 RSA 数学校验并返回证书，证书链/吊销/时间戳有效性交给调用方；无 HSM 内置（仅 crypto.Signer 接口）；PKCS12 密码与私钥保护由调用方负责；SBDH 结构校验是发送方责任。",
+      "功能范围与成熟度：v0.4.0 只到信封与状态码，Roadmap v0.5+ 的 entegratör 传输适配器、GİB 直连、e-Arşiv 报表尚未实现；无 CLI、无 HTTP 客户端、无重试/限流；无 e-İrsaliye 规则；部分字段 TODO（OrderLineReference/DespatchLineReference 等）；文档以土耳其语为主（英文段落后置）；测试 pkg 0.5–1.7s 覆盖 builder/validate/sign/envelope，examples 无测试；金额用 shopspring decimal 且保留输入 scale，舍入 half-up 为作者自选策略。"
+    ],
+    "evidence": {
+      "build": "使用 tag v0.4.0（仓库 YusufDrymz/go-efatura；proxy 以大写路径 github.com/YusufDrymz/go-efatura 成功，小写路径 v0.4.0 报 module path mismatch）；go.mod 声明 go 1.24.4，require go-trvalidate v0.1.0、etree v1.6.0、goxmldsig v1.6.0、decimal v1.4.0、go-pkcs12 v0.7.3、testify v1.11.1；本站 go1.27.5 darwin/arm64；`go test github.com/YusufDrymz/go-efatura/... -count=1` → envelope ok 0.500s、sign ok 1.619s、ubltr ok 0.833s、validate ok 1.719s，examples no test files；探针源码/输出见 .trae/reports/oss/probes/R175-yusufdrymz-go-efatura/。",
+      "license_check": "回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2026 Yusuf Erkan Darıyemez；README 徽章 License: MIT；无额外 NOTICE。",
+      "observed": "Build sample err nil UUID len 36 TRY; totals lineExt 3000 taxExcl 3000 tax 600 taxIncl 3600 payable 3600; tax subtotal taxable 3000 tax 600 pct 20; XML 5529 deterministic contains TEMELFATURA/cbc:/cac:/UBLExtensions; ParseInvoice roundtrip bytes equal payable 3600 profile TEMELFATURA; 7/7 GIB official samples parsed; parse empty/nonxml EOF, Invoice empty err nil, x expected Invoice. Builder errors: empty 7 msgs, bad_id format, bad_vkn 1234567891 invalid, usd_no_rate kur zorunlu, line_errors 6 msgs, rounding 3*0.335+20% ext 1.01 payable 3601.21 tax 600.2. Validate baseline (2026-12-17) 0 issues; bad profile ProfileIDCheck, bad type InvoiceTypeCodeCheck, bad currency CurrencyCodeCheck x2, bad uuid UUIDCheck, bad unit GeneralUnitCodeCheck, bad payable GOEF-TOTALS-4; no_line_id 0 issues; bad_tax_total 0 issues; neg price GOEF-LINE-1 warning; bad date TimeCheck; XSD valid nil invalid xmllint error. Sign: 8531 bytes ds:Signature placeholder replaced, Verify cert Test Signer signingTime set; tampered digest mismatch; unsigned no signature; PKCS12/PEM garbage errors. Envelope Build 15560 bytes; Open docs 2 verify opened doc0 err nil but bytes differ 8531->8492 5529->5490 (XML declaration dropped); Zip 3584 OpenZip ok ID matches; non-zip/filename mismatch/two files errors; Build error cases and 101 invoices limit; ParseResponse 1200 succeeded; statuses text/classifications.",
+      "note": "R175 T-B：真实回源 v0.4.0（需大写模块路径）缓存 + 4 包测试通过 + 探针覆盖 builder/计算/XML 往返/7 官方样例/validate/XSD/签名/信封/状态码，暴露模块路径大小写、Open 丢 XML 声明、规则缺口与时钟敏感；MIT 已核对。"
+    },
     "updated_at": "2026-12-16"
   },
   {
