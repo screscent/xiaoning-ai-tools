@@ -27112,7 +27112,7 @@
       },
       {
        "value": "pascal",
-       "label": "大驼峰 userName → UserName"
+       "label": "大驼峰 user_name → UserName"
       }
      ]
     },
@@ -27129,10 +27129,14 @@
    "compose": "{style}\n{value}",
    "example": "camel\n{\"userName\":\"小凝\",\"user_age\":3,\"profile\":{\"cityName\":\"上海\"}}",
    "submitLabel": "转换",
-   "hint": "四种风格互转；深层/数组递归；冲突与坏 JSON 会提示。",
-   "empty": "粘贴 JSON，选目标风格，再点击「转换」",
+   "hint": "键名风格一把切；四种风格任选。严格解析保留数字原文并生成改名账本，可核对原键/新键与变化，复制路径或导出 TSV。",
+   "empty": "粘贴 JSON，选目标风格，再点击「转换」；默认示例可直接运行",
    "result": {
-    "primaryMatch": "^\\{"
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^[\\s\\S]",
+    "title": "转换结果",
+    "tag": "键名风格 · 改名账本"
    },
    "presets": [
     {
@@ -27162,9 +27166,29 @@
       "style": "pascal",
       "value": "{\"userName\":\"小凝\",\"user_age\":3,\"profile\":{\"cityName\":\"上海\"}}"
      }
+    },
+    {
+     "label": "数组嵌套",
+     "values": {
+      "style": "camel",
+      "value": "{\"user_list\":[{\"first_name\":\"A\",\"lastName\":\"B\"},{\"item_id\":1}],\"meta_info\":{\"created_at\":\"2026-12-17\"}}"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "keycase-rename-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "keycase-rename-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
+
   "jsonyaml::fromenv": {
    "toolset": "jsonyaml",
    "composeMode": "raw",
