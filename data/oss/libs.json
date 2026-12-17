@@ -50097,15 +50097,38 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的波兰 KSeF 2.0 GOBL 插件与 FA(3) XML 转换器：注册 pl-favat-v3 税费/场景/校验规则，BuildFavat 把 GOBL 发票转为 FA_VAT XML，ParseKSeF 反向还原，AdjustRounding 对齐 KSeF 舍入差额，另有 resty API 客户端、QR 链接与服务错误类型；发票往返多为幂等，但免税样例往返长度会变化，NIP 校验位也未拦截。",
     "source_seq": 1704,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "模块 github.com/invopop/gobl.pl.ksef（Apache-2.0，go 1.25.0；依赖 beevik/etree v1.6.0、go-resty/resty v2 v2.16.5、invopop/gobl v0.507.0、invopop/xmldsig v0.13.0、go-xsd-validate、godotenv、cobra 等）；根包 ksef 提供 SetTimeNow、BuildFavat(*gobl.Envelope) (*Invoice,error)、(*Invoice).Bytes()、ParseKSeF([]byte) (*gobl.Envelope,error)、(*Invoice).ToGOBL()、AdjustRounding(*bill.Invoice,string) error、MaxRoundingError(*bill.Invoice) num.Amount、RoundingError；addon 子包注册 pl-favat-v3（税费/场景/规范化规则）；api 子包含 resty KSeF 客户端（NewClient/Authenticate/CreateSession/UploadInvoice/GetInvoice/ListUploadedInvoices/GetFailedUploadData 等）、GenerateQrCodeURL、ErrorResponse/ServiceError/IsTransient；tools 有 cmd/gobl.ksef、test 数据与 examples 13 份发票 JSON。",
+      "GOBL→KSeF 转换：SetTimeNow 固定 2026-01-21T10:00:00Z 后，6 份 examples（standard/exempt/simplified/credit-note/reverse-charge/jst-customer）BuildFavat+Bytes 全成功：XML 2460/2079/1791/2230/2013/2150 字节，均含 `<Faktura>`、XML 命名空间 crd.gov.pl/wzor/2025/06/25/13775、`<KodFormularza kodSystemowy=\"FA (3)\" wersjaSchemy=\"1-0E\">FA`、WariantFormularza=3、DataWytworzeniaFa=2026-01-21T10:00:00Z；标准样例 RodzajFaktury=VAT、P_1=2026-01-20、P_2=INVOICE-001、P_13_1=1000.00、P_14_1=230.00、P_15=2040.00；简化 UPR、贷项 KOR（金额 -123.00）、免税 P_13_7、反向征收 P_13_9、JST 正常映射；无 addon 时 BuildFavat 报 `invoice does not have the FA_VAT v3 addon`。",
+      "KSeF→GOBL 与往返：ParseKSeF 对 6 份 XML 均可还原 bill.Invoice（type/series/code/供应商/应付金额/行数正确，例如 standard 得 INVOICE-001 2040.00 两行）；重建 BuildFavat 后 5 份字节级一致（2460/1791/2230/2013/2150），免税样例 invoice-exempt 不一致（2079→2254 字节，额外补注/描述导致再编码变长）；坏 XML `<not-favat/>` 报 `converting to GOBL: missing invoice data`，非 XML 报 `unmarshaling XML: EOF`。",
+      "舍入对齐：MaxRoundingError 按每行 1 分计算（标准 2 行→0.02，其余 1 行→0.01）；AdjustRounding 同额无调整；+0.01/-0.01 在容差内自动写 Totals.Rounding；+0.02 对 1 行样例返回 RoundingError 且仍写入差值；+3 分越过容差返回 `RoundingError`（含 Calculated/Expected/Diff/MaxAllowed）；非法金额 `abc` 报 `parsing KSEF total amount: invalid major number 'abc'`；注意 Invoices 的 Totals 为指针，浅拷贝修改会共享。",
+      "校验与 API：Gobl addon 校验不检查波兰 NIP 校验位——把供应商税号改为 1234567890 仍构建成功且 XML 输出 `<NIP>1234567890</NIP>`；api.GenerateQrCodeURL 对 test/demo/prod 输出 `https://qr-test|qr-demo|qr.ksef.mf.gov.pl/invoice/5260250995/31-12-2024/XWAwbj918SGCaDlMnqGTNpRl32IykC0imJOL6KKYyFs`，非法环境报 `invalid environment: bogus`、空 NIP 报 `nip is empty`，但 nil/short hash 仍产出尾部空段或 AQID；ErrorResponse.Error 拼接 `Code 450: bad, Code 451: worse`，空列表返回空串；ServiceError 对 429/500 标 transient、400 不标，IsTransient 也识别 context deadline/canceled 与包装错误；无证书 Authenticate 报 `client certificate is not configured; pass it to api.NewClient`。",
+      "上游测试：`go test github.com/invopop/gobl.pl.ksef/... -count=1` 中根包 1.478s、addon 0.974s、api 25.056s、test 0.661s 全 ok（api 测试含公证/证书与网络模拟耗时较长），cmd/gobl.ksef 因本探针模块未引入 cobra/godotenv 的 go.sum 条目而 setup failed（非库缺陷，仅需额外依赖）。"
+    ],
+    "use_cases": [
+      "在 GOBL 生态中生成波兰 KSeF FA(3) 发票：构造声明 pl-favat-v3 的 bill.Invoice，走 env.Calculate 后用 ksef.BuildFavat 得到 Invoice 并 Bytes() 出 XML；反向用 ParseKSeF 把 KSeF XML 还原为 GOBL 发票做迁移/对账。",
+      "处理 KSeF 与 GOBL 总额不一致：用 AdjustRounding(inv, ksefTotalDue) 把差额写入 Totals.Rounding，超过每行 1 分的容差时以 *RoundingError 提示但已应用调整；用 MaxRoundingError 预估最大合理误差。",
+      "用 api 子包对接 KSeF 2.0：NewClient(ContextIdentifier, xmldsig.Certificate, WithProductionURL/WithDemoURL/WithClient) 注入证书，Authenticate 后用 CreateSession/UploadInvoice/FinishUpload 提交或 GetInvoice 下载；依据 ServiceError.IsTransient/IsTransient 决定 429/5xx 重试。",
+      "生成 KSeF 发票验证 QR 链接（GenerateQrCodeURL）并按 ServiceError/ErrorResponse 解析 KSeF 异常码与描述；用 SetTimeNow 固定 DataWytworzeniaFa 方便金样对比。"
+    ],
+    "boundaries": [
+      "往返并非完全幂等：invoice-exempt 由 XML 2079 字节经 ParseKSeF→BuildFavat 变为 2254 字节（注释/额外描述被补充导致结构变化），需要字节级稳定的场景应固定金样并注意免税备注；ParseKSeF 对根元素不匹配只报缺失 invoice data、非 XML 报 EOF。",
+      "校验边界：GOBL 插件/转换不校验波兰 NIP 校验位（1234567890 仍进 XML）；GenerateQrCodeURL 不校验 NIP 格式与 hash 长度（空/短 hash 可生成尾部斜杠或 AQID 链接）；AdjustRounding 把给定 KSeF 总额当事实，超过容差仍修改发票并仅返回错误对象；Totals 为指针，对发票浅拷贝后调整会共享状态。",
+      "转换覆盖面受 GOBL 与 FA(3) 双重限制：只支持 GOBL bill.Invoice 且必须带 pl-favat-v3 addon；货币小数位超过 2 位直接报错（FA(3) 固定两位）；不支持字段见 unsupported-fields.md；XML 由 xml.MarshalIndent 生成，不内嵌 XSD 校验（test 目录的 xsd 校验靠 build tag/外部 go-xsd-validate），不能保证所有输出通过官方 XSD；SetTimeNow 是全局可变状态，并发转换不同时间会竞争。",
+      "API 客户端行为：默认测试环境 URL；Authenticate 必须有 xmldsig 证书（无证书报 ErrCertificateNotConfigured），实际请求需 KSeF 网络与证书，本页未联网提交；ServiceError 对 5xx 不解析 ErrorResponse 体，429 Retry-After 仅解析正整数值；api 测试耗时 25s 且含证书/网络模拟；cmd/gobl.ksef 需 cobra/godotenv 才能构建；模块依赖树大（gobl 生态 + cobra + resty）。",
+      "version v0.51.0 为 2026-12 发布，API 与 FA(3) 规范随波兰财政部 NT 频繁演进；gobl v0.507.0 版本需配套；examples/test 在只读模块缓存下依赖相对路径 test/data（上游测试通过）但下游引用示例文件需自行拷贝；文档以 README/PDF 规范为主（docs/Interface_Specification_1_5 (EN).pdf 约大文件在模块内）。"
+    ],
+    "evidence": {
+      "build": "使用 tag v0.51.0（仓库 invopop/gobl.pl.ksef）；go.mod 声明 go 1.25.0，require beevik/etree v1.6.0、go-resty/resty/v2 v2.16.5、invopop/gobl v0.507.0、invopop/xmldsig v0.13.0、go-xsd-validate v0.1.5、godotenv v1.5.1、cobra v1.9.1 等；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取（GOSUMDB=off 后下载成功）；`go test github.com/invopop/gobl.pl.ksef/... -count=1` 根包 1.478s、addon 0.974s、api 25.056s、test 0.661s 均 ok，cmd/gobl.ksef 因探针模块未引入 cobra/godotenv 的 go.sum 条目 setup failed；探针源码/输出见 .trae/reports/oss/probes/R163-invopop-gobl-pl-ksef/。",
+      "license_check": "回读模块缓存 LICENSE 为 Apache License Version 2.0（January 2004，http://www.apache.org/licenses/）；README 标注 Copyright Invopop Ltd. 2023，公开 Apache-2.0。",
+      "observed": "SetTimeNow 2026-01-21T10:00Z; 6 examples built XML lengths 2460/2079/1791/2230/2013/2150 all with <Faktura>, NS crd.gov.pl/wzor/2025/06/25/13775, KodFormularza FA(3) 1-0E, WariantFormularza 3, date 2026-01-21T10:00:00Z; standard P_2 INVOICE-001 P_15 2040.00; KOR -123.00; UPR; P_13_7 exempt; P_13_9 reverse charge; JST 61500.00. ParseKSeF roundtrip rebuild stable true for 5/6, exempt false 2079->2254. No addon -> invoice does not have the FA_VAT v3 addon. Bad XML errors missing invoice data / EOF. MaxRoundingError 0.02 for 2 lines else 0.01; AdjustRounding same nil, cents ±1 nil rounding set, ±2/±3 RoundingError beyond tolerance with calc/exp/diff/max fields, bad amount parse error. Invalid NIP 1234567890 emitted in XML. QR URLs test/demo/prod with hash XWAwbj918SGCaDlMnqGTNpRl32IykC0imJOL6KKYyFs; bogus env error; empty nip error; nil hash trailing slash; short hash AQID. ErrorResponse join 2 details; ServiceError 429/500 transient, 400 false; IsTransient ctx deadline/canceled/wrapped true; client unauth false auth err certificate not configured.",
+      "note": "R163 T-B：真实回源 v0.51.0 缓存 + 根/addon/api/test 包测试通过 + 6 份 examples 转换/往返/舍入对齐与 QR/错误类型探针，Apache-2.0 已核对。"
+    },
     "updated_at": "2026-12-16"
   },
   {
