@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>moriloop/influxdb-line-protocol-to-json 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="moriloop/influxdb-line-protocol-to-json 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/moriloop/influxdb-line-protocol-t…">
+<meta name="description" content="Go 的 InfluxDB 行协议转换库：把 InfluxDB line protocol 文本解析为 map 或 JSON，输出 measurement、可选 tags、fields 键值列表与 timestamp 字符串，提供单行……">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/moriloop-influxdb-line-protocol-to-json.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="moriloop/influxdb-line-protocol-to-json 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="moriloop/influxdb-line-protocol-to-json 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/moriloop/influxdb-line-protocol-t…">
+<meta property="og:description" content="Go 的 InfluxDB 行协议转换库：把 InfluxDB line protocol 文本解析为 map 或 JSON，输出 measurement、可选 tags、fields 键值列表与 timestamp 字符串，提供单行……">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/moriloop-influxdb-line-protocol-to-json.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="moriloop/influxdb-line-protocol-to-json 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="moriloop/influxdb-line-protocol-to-json 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/moriloop/influxdb-line-protocol-t…">
+<meta name="twitter:description" content="Go 的 InfluxDB 行协议转换库：把 InfluxDB line protocol 文本解析为 map 或 JSON，输出 measurement、可选 tags、fields 键值列表与 timestamp 字符串，提供单行……">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"moriloop/influxdb-line-protocol-to-json","description":"moriloop/influxdb-line-protocol-to-json 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/moriloop/influxdb-line-protocol-t…","codeRepository":"https://github.com/moriloop/influxdb-line-protocol-to-json","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/moriloop-influxdb-line-protocol-to-json.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"moriloop/influxdb-line-protocol-to-json","description":"Go 的 InfluxDB 行协议转换库：把 InfluxDB line protocol 文本解析为 map 或 JSON，输出 measurement、可选 tags、fields 键值列表与 timestamp 字符串，提供单行…","codeRepository":"https://github.com/moriloop/influxdb-line-protocol-to-json","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/moriloop-influxdb-line-protocol-to-json.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"数据与格式","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/data/"},{"@type":"ListItem","position":4,"name":"moriloop/influxdb-line-protocol-to-json","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/moriloop-influxdb-line-protocol-to-json.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/moriloop/influxdb-line-protocol-to-json" data-key="moriloop-influxdb-line-protocol-to-json">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/data/index.html">数据与格式</a> / <a href="../../c/data/format/index.html">序列化与格式</a></p>
   <h1>moriloop/influxdb-line-protocol-to-json</h1>
-  <p class="oss-lead">moriloop/influxdb-line-protocol-to-json 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/moriloop/influxdb-line-protocol-t…</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">基础</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的 InfluxDB 行协议转换库：把 InfluxDB line protocol 文本解析为 map 或 JSON，输出 measurement、可选 tags、fields 键值列表与 timestamp 字符串，提供单行…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">基础</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/moriloop/influxdb-line-protocol-to-json" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>moriloop/influxdb-line-protocol-to-json 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/moriloop/influxdb-line-protocol-to-json。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的 InfluxDB 行协议转换库：把 InfluxDB line protocol 文本解析为 map 或 JSON，输出 measurement、可选 tags、fields 键值列表与 timestamp 字符串，提供单行 LineToMap/LineToJson 与多行 LinesToMapList/LinesToJson 及字节版变体；适合日志/指标文本快速转 JSON，但不做类型解析且对畸形输入易 panic</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/moriloop/influxdb-line-protocol-to-json" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/format/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>包名为 influxdb_line_protocol_to_json；导出 LineToMap(line) map[string]interface{}、LineToJson/LineToJsonBytes、LinesToMapList(lines) []map[string]interface{}、LinesToJson/LinesToJsonBytes；输出结构为 {measurement, tags?: [{key,value}], fields: [{key,value}], timestamp}；仅依赖标准库 encoding/json 与 strings，无 go.mod/go.sum 与第三方依赖。</li><li>基础解析探针：`cpu,host=a,region=us value=1,count=2 123456789` 得 measurement=cpu、tags=[host=a,region=us]、fields=[value=1,count=2]、timestamp=&quot;123456789&quot;；LineToJson、LineToJsonBytes、LinesToJson、LinesToJsonBytes 输出一致 JSON，键按字母序 fields/measurement/tags/timestamp；所有 field value、tag value、timestamp 类型均为 string。</li><li>无 tags/引号/转义探针：`cpu value=1,ok=true,msg=&quot;hi&quot; 123` 输出无 tags 键、ok 值 &quot;true&quot;、msg 值带双引号 `&quot;hi&quot;`；README 含转义空格的标签 `instance=D-Link\ DWA...` 可解析且值保留反斜杠未反转义；`cpu msg=&quot;hello world&quot; 123` 能解析出完整字段值；`v=a=b` 得 value &quot;a=b&quot;。</li><li>多行与边界探针：LinesToMapList 对 `\ncpu v=1 1\nwin_disk v=2 2\n` 得 2 条并跳过空行；空输入 LinesToMapList 为 nil、LinesToJson 输出 `null`；CRLF 行 timestamp 末尾保留 `\r`；畸形输入 `cpu value=1`（无 timestamp）、`cpu`、` cpu value=1 123`（前导空格）、`cpu,region value=1 123`/`cpu value 123`（缺等号）、`cpu,host=a\,b value=1 123` 与 `cpu value=&quot;a,b&quot; 123`（转义/引号内逗号）全部触发 panic（slice bounds out of range [:-1] 或 index out of range [-1]）；双空格得 key=&quot; value&quot;。上游测试 `go test github.com/moriloop/influxdb-line-protocol-to-json -count=1` 通过（0.164s；另次 0.462s），但 4 个测试基本只做 fmt.Println 打印、断言很少。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/moriloop/influxdb-line-protocol-to-json" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/format/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>把 InfluxDB 行协议（telegraf/监控导出）文本快速转换成 map 或 JSON 字符串，供日志采集、调试、Elasticsearch/文件落盘或前端展示。</li><li>轻量 ETL/脚本中把多行 line protocol 文本转成 JSON 数组（LinesToJson），便于传给 jq、HTTP API 或临时分析。</li><li>需要保留原始字段字符串（不转数值/布尔、保留引号与转义）的快速文本转换场景，或作为学习 line protocol 分段的极简实现。</li><li>测试夹具/日志样本转换：用 LineToJsonBytes 直接拿 []byte JSON 写入响应或文件。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/moriloop/influxdb-line-protocol-to-json 伪版本 v0.0.0-20180808074204-18618fc69320（仓库 moriloop/influxdb-line-protocol-to-json，无 go.mod、无 tag，最新提交 2018-08-08）；仅导入标准库 encoding/json 与 strings；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/moriloop/influxdb-line-protocol-to-json -count=1` 通过（0.164s；另次 0.462s，测试多为打印）；探针源码/输出见 .trae/reports/oss/probes/R141-moriloop-influxdb-line-protocol-to-json/。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 Apache License 2.0 全文（未填具体版权人行，Apache 模板文本）；GitHub API license=apache-2.0；仓库 archived=false，默认分支 master，最近推送 2018-08-08（无 tag，使用伪版本）。</dd></div><div><dt>observed</dt><dd>basic cpu/host=a/region=us/value=1,count=2/123456789 -&gt; fields[{value,1},{count,2}], measurement cpu, tags[{host,a},{region,us}], timestamp 123456789; all values string; no-tags omits tags key; ok=true -&gt; &quot;true&quot;, msg=&quot;hi&quot; -&gt; &quot;\&quot;hi\&quot;&quot;; escaped spaces tag kept backslashes; escaped comma tag/field and quoted comma panic [:-1]; quoted space value ok with timestamp; no timestamp/single measurement/leading space/tag no equal/field no equal panic; double space key=&quot; value&quot;; v=a=b value &quot;a=b&quot;; CRLF timestamp keeps \r; empty LinesToJson null; multi lines 2; tests 0.164s print-only.</dd></div><div><dt>note</dt><dd>结果仅证明该伪版本在 go1.27.5 darwin/arm64 下上述探针与上游测试；不代表 InfluxDB line protocol 完整规范兼容、畸形输入安全、并发或大数据量性能。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/moriloop/influxdb-line-protocol-to-json" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/format/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>所有值都是字符串：LineToMap 把 measurement、tag value、field value、timestamp 原样放进 string，不解析数值、布尔、整数时间戳或浮点；需要类型运算的消费方必须自行转换，且 field `ok=true` 得到字符串 &quot;true&quot;、字符串值保留双引号。</li><li>畸形输入会 panic 而非返回 error：无 timestamp 的行（`cpu value=1`）、只有 measurement 的行（`cpu`）、前导空格（`cpu` 前有空格）会因切片越界 panic；tag/field 缺少 `=` 或逗号切分出的空片段会使 Index 为 -1 触发 slice bounds [:-1]；调用前必须自行校验行格式或 recover。</li><li>转义与引号支持很有限：extractMainSections 只把反斜杠前一个字节的空格视为转义，标签/字段仍用 strings.Split 按逗号/等号简单切分；`cpu,host=a\,b`、`cpu value=&quot;a,b&quot;` 会 panic；标签值保留反斜杠不反转义；带空格的引号值只有恰好存在 timestamp 分隔空格时才能得到正确字段（最后空格被当作分隔），无 timestamp 或尾部空格会错切。</li><li>时间戳/行尾：timestamp 以字符串保存，不校验位数或合法性；CRLF 输入（行尾 \r\n）拆分后最后一条 timestamp 尾部残留 &quot;\r&quot;（探针得到 &quot;1\r&quot;/&quot;2\r&quot;）；多行文本只按 &quot;\n&quot; 切分，空字符串行被跳过，但全空白/纯空格行可能触发 panic。</li><li>空输入与 JSON null：LinesToMapList(&quot;&quot;) 返回 nil 切片，LinesToJson(&quot;&quot;) 因 json.Marshal(nil) 输出 `null` 而非 `[]`；LineToJson 对单行 map 无其他错误返回路径；LinesToJsonBytes/LineToJsonBytes 忽略 json.Marshal 错误（实际字段均为字符串，通常不会出错）。</li><li>重复 key/顺序：tags/fields 用 []map 保留输入顺序但不去重，重复 key 会保留多条；JSON 顶层 map 键由 encoding/json 按字母序编码（fields/measurement/tags/timestamp）；无 tags 时省略 tags 键而非空数组；缺少 timestamp 时 API 不可用（panic），不会省略字段。</li><li>空格处理依赖字符串扫描：解析器循环中每次遇到未转义空格就覆盖 fieldSection/timestamp，最终取最后一个空格；这使简单带空格引号值偶然可用，但双空格会把前导空格并入 field key（探针 `cpu  value=1 123` 得 key=&quot; value&quot;），等号两侧空格也不支持；无法处理完整 InfluxDB 转义/注释语法。</li><li>包名与 API 命名：包名是完整 snake_case 的 influxdb_line_protocol_to_json，import 较长；函数只有 JSON 输出与 map 输出两种，没有结构化错误类型或流式 Reader/Writer；输出 map 用 []map[string]interface{} 表示 tags/fields 而非 map，消费方需自行按 key/value 查找。</li><li>版本与维护：仓库无 go.mod（GOPATH 风格，仅能通过代理以伪版本 v0.0.0-20180808074204-18618fc69320 获取），无版本 tag；最近推送 2018-08-08、archived=false、7 stars；LICENSE 为 Apache License 2.0 全文，GitHub API license=apache-2.0；旧库可能不再维护，接入需自行 fork/修补 panic 与转义。</li><li>测试与范围：上游 4 个测试主要通过 fmt.Println 输出结果，几乎没有断言（仅验证不 panic），go test 通过 0.164s/0.462s 不代表正确性覆盖；本次探针也仅单线程小样本，未做完整 line protocol 语法兼容性、Unicode/HTTPS 大文本、并发或性能测试。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=fe42d045e7ca" defer></script>
+<script src="../../../assets/search-index-oss.js?v=9fd5ac82a3d8" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>

@@ -1,6 +1,47 @@
 {
   "items": [
     {
+      "id": "moriloop-influxdb-line-protocol-to-json",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R141：按轮次将候选 github.com/moriloop/influxdb-line-protocol-to-json 从 T-A 升级为 T-B；依据伪版本 v0.0.0-20180808074204-18618fc69320 的 LICENSE/README/源码、go1.27.5 LineToMap/LinesToJson/转义/畸形输入/CRLF 探针与上游测试整理，并记录无 go.mod、字符串值、畸形输入 panic 等边界。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的 InfluxDB 行协议转换库：把 InfluxDB line protocol 文本解析为 map 或 JSON，输出 measurement、可选 tags、fields 键值列表与 timestamp 字符串，提供单行 LineToMap/LineToJson 与多行 LinesToMapList/LinesToJson 及字节版变体；适合日志/指标文本快速转 JSON，但不做类型解析且对畸形输入易 panic。",
+        "capabilities": [
+          "包名为 influxdb_line_protocol_to_json；导出 LineToMap(line) map[string]interface{}、LineToJson/LineToJsonBytes、LinesToMapList(lines) []map[string]interface{}、LinesToJson/LinesToJsonBytes；输出结构为 {measurement, tags?: [{key,value}], fields: [{key,value}], timestamp}；仅依赖标准库 encoding/json 与 strings，无 go.mod/go.sum 与第三方依赖。",
+          "基础解析探针：`cpu,host=a,region=us value=1,count=2 123456789` 得 measurement=cpu、tags=[host=a,region=us]、fields=[value=1,count=2]、timestamp=\"123456789\"；LineToJson、LineToJsonBytes、LinesToJson、LinesToJsonBytes 输出一致 JSON，键按字母序 fields/measurement/tags/timestamp；所有 field value、tag value、timestamp 类型均为 string。",
+          "无 tags/引号/转义探针：`cpu value=1,ok=true,msg=\"hi\" 123` 输出无 tags 键、ok 值 \"true\"、msg 值带双引号 `\"hi\"`；README 含转义空格的标签 `instance=D-Link\\ DWA...` 可解析且值保留反斜杠未反转义；`cpu msg=\"hello world\" 123` 能解析出完整字段值；`v=a=b` 得 value \"a=b\"。",
+          "多行与边界探针：LinesToMapList 对 `\\ncpu v=1 1\\nwin_disk v=2 2\\n` 得 2 条并跳过空行；空输入 LinesToMapList 为 nil、LinesToJson 输出 `null`；CRLF 行 timestamp 末尾保留 `\\r`；畸形输入 `cpu value=1`（无 timestamp）、`cpu`、` cpu value=1 123`（前导空格）、`cpu,region value=1 123`/`cpu value 123`（缺等号）、`cpu,host=a\\,b value=1 123` 与 `cpu value=\"a,b\" 123`（转义/引号内逗号）全部触发 panic（slice bounds out of range [:-1] 或 index out of range [-1]）；双空格得 key=\" value\"。上游测试 `go test github.com/moriloop/influxdb-line-protocol-to-json -count=1` 通过（0.164s；另次 0.462s），但 4 个测试基本只做 fmt.Println 打印、断言很少。"
+        ],
+        "use_cases": [
+          "把 InfluxDB 行协议（telegraf/监控导出）文本快速转换成 map 或 JSON 字符串，供日志采集、调试、Elasticsearch/文件落盘或前端展示。",
+          "轻量 ETL/脚本中把多行 line protocol 文本转成 JSON 数组（LinesToJson），便于传给 jq、HTTP API 或临时分析。",
+          "需要保留原始字段字符串（不转数值/布尔、保留引号与转义）的快速文本转换场景，或作为学习 line protocol 分段的极简实现。",
+          "测试夹具/日志样本转换：用 LineToJsonBytes 直接拿 []byte JSON 写入响应或文件。"
+        ],
+        "boundaries": [
+          "所有值都是字符串：LineToMap 把 measurement、tag value、field value、timestamp 原样放进 string，不解析数值、布尔、整数时间戳或浮点；需要类型运算的消费方必须自行转换，且 field `ok=true` 得到字符串 \"true\"、字符串值保留双引号。",
+          "畸形输入会 panic 而非返回 error：无 timestamp 的行（`cpu value=1`）、只有 measurement 的行（`cpu`）、前导空格（`cpu` 前有空格）会因切片越界 panic；tag/field 缺少 `=` 或逗号切分出的空片段会使 Index 为 -1 触发 slice bounds [:-1]；调用前必须自行校验行格式或 recover。",
+          "转义与引号支持很有限：extractMainSections 只把反斜杠前一个字节的空格视为转义，标签/字段仍用 strings.Split 按逗号/等号简单切分；`cpu,host=a\\,b`、`cpu value=\"a,b\"` 会 panic；标签值保留反斜杠不反转义；带空格的引号值只有恰好存在 timestamp 分隔空格时才能得到正确字段（最后空格被当作分隔），无 timestamp 或尾部空格会错切。",
+          "时间戳/行尾：timestamp 以字符串保存，不校验位数或合法性；CRLF 输入（行尾 \\r\\n）拆分后最后一条 timestamp 尾部残留 \"\\r\"（探针得到 \"1\\r\"/\"2\\r\"）；多行文本只按 \"\\n\" 切分，空字符串行被跳过，但全空白/纯空格行可能触发 panic。",
+          "空输入与 JSON null：LinesToMapList(\"\") 返回 nil 切片，LinesToJson(\"\") 因 json.Marshal(nil) 输出 `null` 而非 `[]`；LineToJson 对单行 map 无其他错误返回路径；LinesToJsonBytes/LineToJsonBytes 忽略 json.Marshal 错误（实际字段均为字符串，通常不会出错）。",
+          "重复 key/顺序：tags/fields 用 []map 保留输入顺序但不去重，重复 key 会保留多条；JSON 顶层 map 键由 encoding/json 按字母序编码（fields/measurement/tags/timestamp）；无 tags 时省略 tags 键而非空数组；缺少 timestamp 时 API 不可用（panic），不会省略字段。",
+          "空格处理依赖字符串扫描：解析器循环中每次遇到未转义空格就覆盖 fieldSection/timestamp，最终取最后一个空格；这使简单带空格引号值偶然可用，但双空格会把前导空格并入 field key（探针 `cpu  value=1 123` 得 key=\" value\"），等号两侧空格也不支持；无法处理完整 InfluxDB 转义/注释语法。",
+          "包名与 API 命名：包名是完整 snake_case 的 influxdb_line_protocol_to_json，import 较长；函数只有 JSON 输出与 map 输出两种，没有结构化错误类型或流式 Reader/Writer；输出 map 用 []map[string]interface{} 表示 tags/fields 而非 map，消费方需自行按 key/value 查找。",
+          "版本与维护：仓库无 go.mod（GOPATH 风格，仅能通过代理以伪版本 v0.0.0-20180808074204-18618fc69320 获取），无版本 tag；最近推送 2018-08-08、archived=false、7 stars；LICENSE 为 Apache License 2.0 全文，GitHub API license=apache-2.0；旧库可能不再维护，接入需自行 fork/修补 panic 与转义。",
+          "测试与范围：上游 4 个测试主要通过 fmt.Println 输出结果，几乎没有断言（仅验证不 panic），go test 通过 0.164s/0.462s 不代表正确性覆盖；本次探针也仅单线程小样本，未做完整 line protocol 语法兼容性、Unicode/HTTPS 大文本、并发或性能测试。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/moriloop/influxdb-line-protocol-to-json 伪版本 v0.0.0-20180808074204-18618fc69320（仓库 moriloop/influxdb-line-protocol-to-json，无 go.mod、无 tag，最新提交 2018-08-08）；仅导入标准库 encoding/json 与 strings；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/moriloop/influxdb-line-protocol-to-json -count=1` 通过（0.164s；另次 0.462s，测试多为打印）；探针源码/输出见 .trae/reports/oss/probes/R141-moriloop-influxdb-line-protocol-to-json/。",
+          "license_check": "回读模块缓存 LICENSE 为 Apache License 2.0 全文（未填具体版权人行，Apache 模板文本）；GitHub API license=apache-2.0；仓库 archived=false，默认分支 master，最近推送 2018-08-08（无 tag，使用伪版本）。",
+          "observed": "basic cpu/host=a/region=us/value=1,count=2/123456789 -> fields[{value,1},{count,2}], measurement cpu, tags[{host,a},{region,us}], timestamp 123456789; all values string; no-tags omits tags key; ok=true -> \"true\", msg=\"hi\" -> \"\\\"hi\\\"\"; escaped spaces tag kept backslashes; escaped comma tag/field and quoted comma panic [:-1]; quoted space value ok with timestamp; no timestamp/single measurement/leading space/tag no equal/field no equal panic; double space key=\" value\"; v=a=b value \"a=b\"; CRLF timestamp keeps \\r; empty LinesToJson null; multi lines 2; tests 0.164s print-only.",
+          "note": "结果仅证明该伪版本在 go1.27.5 darwin/arm64 下上述探针与上游测试；不代表 InfluxDB line protocol 完整规范兼容、畸形输入安全、并发或大数据量性能。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "fonini-go-boleto-utils",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R140：按轮次将候选 github.com/fonini/go-boleto-utils 从 T-A 升级为 T-B；依据 v1.1.0 的 go.mod/LICENSE/README/源码、go1.27.5 Parse/Validate/GetBoletoType/工具/日期金额探针与上游测试整理，并记录根模块无 Go 文件、短串 panic、46/48 位宽松解析等边界。",
