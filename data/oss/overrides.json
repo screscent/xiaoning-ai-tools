@@ -1,6 +1,41 @@
 {
   "items": [
     {
+      "id": "elliotchance-pie-v2",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R097：依据 v2.10.0 go.mod/LICENSE/sort.go 注释、go1.27.5 集合处理探针与根包测试整理；补全泛型 API、Sort 非稳定/新建切片、Filter nil 与链式 API 未测边界并升级 T-B。",
+      "date": "2026-12-17",
+      "fields": {
+        "summary": "Go 泛型切片/映射工具库：提供 Filter、Map、Sort、Unique、Diff、Chunk、Sum、Average、Median、Top/Bottom 等一批类型安全函数，并含 Of/OfOrdered/OfNumeric 链式封装；适合清理集合处理样板代码，但空结果 nil 语义、非稳定排序及性能取舍需按场景确认。",
+        "capabilities": [
+          "泛型函数覆盖过滤/映射/排序/去重/集合差分/分块/聚集（Sum/Average/Median/Mode/Top/Bottom/Abs/All/Any/Contains/AreSorted/AreUnique）等；另有 Of/OfOrdered/OfNumeric 返回链式对象。",
+          "本站 go1.27.5 探针（nums=[5,1,4,2,3]）：Filter 奇数→[5 1 3]；Sum→15；Average→3.00；Contains(4)→true；AreUnique([1,2,2])→false；AreSorted([1,2,3])→true；Diff 对 [1,2,3] 与 [2,4] 得 added=[4]、removed=[1 3]；Chunk(2) 得 3 块 [[5 1] [4 2] [3]]；Abs(-7)→7；All/Any 均为 true。",
+          "sort.go 注释声明 Sort 返回新分配切片、不修改输入；Filter 注释说明结果可含零元素（nil）。",
+          "版本 v2.10.0（go.mod 声明 go 1.18，require stretchr/testify 与 golang.org/x/exp），根包 `go test github.com/elliotchance/pie/v2 -count=1` 通过（0.542s）。"
+        ],
+        "use_cases": [
+          "清理 Go 业务代码里的 slice 过滤、映射、去重、排序、差分与分块等样板逻辑。",
+          "对数值切片做 Sum/Average/Median/Abs 等基础统计（需接受 float64 结果或自行处理精度）。",
+          "用 Of/OfOrdered/OfNumeric 链式调用组织集合处理流水，或直接用泛型函数按需组合。"
+        ],
+        "boundaries": [
+          "本站仅验证函数式 API 的约 11 个调用；Of/OfOrdered/OfNumeric 链式 API、map 辅助、泛型自定义类型与错误边界未验证。",
+          "语义细节需按场景确认：Filter 空结果可能为 nil（注释声明）、Sort 新建切片、Diff 返回 added/removed 两片；空输入、重复元素、自定义比较、浮点精度与 NaN 未覆盖。",
+          "库只提供集合操作，不含业务校验、并发安全保证、持久化或大数据集流式处理；超大数据量的内存分配与性能取舍需压测确认。",
+          "Sort 使用 sort.Slice（非稳定排序），需稳定排序时应改用 sort.SliceStable 或自行实现；不要依赖相等元素的原始相对顺序。",
+          "版本 v2.10.0，MIT License（Copyright (c) 2019 Elliot Chance），依赖 testify 与 golang.org/x/exp；仓库 archived=false（最近推送 2026-12-15），分发前仍需复核依赖许可与维护状态。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/elliotchance/pie/v2 v2.10.0（仓库 elliotchance/pie，main 最新标签）；go.mod 声明 go 1.18；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/elliotchance/pie/v2 -count=1` 通过（0.542s）。",
+          "license_check": "回读 v2.10.0 LICENSE 原文为 MIT License（Copyright (c) 2019 Elliot Chance）；GitHub API license=mit；仓库 archived=false，最近推送 2026-12-15。",
+          "observed": "nums=[5,1,4,2,3]：Filter 奇数=[5 1 3]；Sum=15；Average=3.00；Contains(4)=true；AreUnique([1,2,2])=false；AreSorted([1,2,3])=true；Diff added=[4] removed=[1 3]；Chunk(2) 3 块；Abs(-7)=7；All/Any=true。",
+          "note": "结果仅证明 v2.10.0 在 go1.27.5 下上述函数式样本与根包测试；不代表链式 API、map 辅助、稳定性或大数据集性能。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "guiferpa-gody-v2",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R096：依据 v2.2.0 go.mod/README/LICENSE、go1.27.5 顶层字段校验探针与根包测试整理；明确失败时 (true, err) 语义、首错即停与嵌套/业务校验边界并升级 T-B。",
