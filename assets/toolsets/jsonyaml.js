@@ -5778,25 +5778,46 @@ function propsJx(s){
   }
 }
 function jsonStats(s){
-  const raw=String(s);
-  if(!raw.trim())return '请输入 JSON（对象/数组/标量）';
-  const r=jsonTryParse(raw);
-  if(!r.ok)return r.err;
+  const LIMITS={input:1000000,depth:64};
+  const fail=msg=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,stats,rows)=>{const out=new String(raw);out.__xnYStats={stats,rows};return out};
+  const src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(!src.trim())return fail('请输入 JSON（对象/数组/标量）');
+  const r=jsonTryParse(src);
+  if(!r.ok)return fail('JSON 解析失败：JSON 语法不正确，请检查括号、引号和逗号');
   const o=r.val;
-  let keys=0,arrs=0,leaves=0,maxD=0;
+  let keys=0,arrs=0,leaves=0,maxD=0,tooDeep=false;
   const walk=(v,d)=>{
-    maxD=Math.max(maxD,d);
-    if(Array.isArray(v)){arrs++;v.forEach(x=>walk(x,d+1));return}
-    if(v&&typeof v==='object'){const ks=Object.keys(v);keys+=ks.length;ks.forEach(k=>walk(v[k],d+1));return}
+    if(tooDeep)return;
+    if(d>maxD)maxD=d;
+    if(maxD>LIMITS.depth){tooDeep=true;return}
+    if(Array.isArray(v)){arrs++;for(const x of v){walk(x,d+1);if(tooDeep)return}return}
+    if(v&&typeof v==='object'){const ks=Object.keys(v);keys+=ks.length;for(const k of ks){walk(v[k],d+1);if(tooDeep)return}return}
     leaves++;
   };
   walk(o,1);
-  const topKeys=Array.isArray(o)?o.length:(o&&typeof o==='object'?Object.keys(o).length:0);
-  const bytes=new TextEncoder().encode(raw).length;
-  return '顶层类型: '+(o===null?'null':Array.isArray(o)?'array':typeof o)+
-    '\n顶层'+(Array.isArray(o)?'元素':'键')+': '+topKeys+
-    '\n键总数: '+keys+'\n数组个数: '+arrs+'\n叶子值: '+leaves+
-    '\n最大深度: '+maxD+'\n原文字节: '+bytes+'（'+(bytes/1024).toFixed(2)+' KB）';
+  if(tooDeep)return fail('JSON 嵌套过深：最多支持 64 层');
+  const topType=o===null?'null':Array.isArray(o)?'array':typeof o;
+  const topCount=Array.isArray(o)?o.length:(o&&typeof o==='object'?Object.keys(o).length:0);
+  const bytes=new TextEncoder().encode(src).length;
+  const kb=(bytes/1024).toFixed(2);
+  const m2=Array.isArray(o)?'顶层元素':'顶层键';
+  const note2=Array.isArray(o)?'数组元素数':(o&&typeof o==='object'?'对象顶层键数':'标量计 0');
+  const specs=[
+    ['顶层类型',topType,'—','顶层类型'],
+    [m2,String(topCount),'个',note2],
+    ['键总数',String(keys),'个','所有对象键合计（递归）'],
+    ['数组个数',String(arrs),'个','数组节点个数'],
+    ['叶子值',String(leaves),'个','非对象/数组的值'],
+    ['最大深度',String(maxD),'层','根节点计 1 层'],
+    ['原文字节',bytes+'（'+kb+' KB）','字节','UTF-8 原文字节与 KB']
+  ];
+  const rows=specs.map((x,i)=>({rowId:'T'+String(i+1).padStart(5,'0'),metric:x[0],value:x[1],unit:x[2],note:x[3]}));
+  const raw=rows.map(x=>x.metric+': '+x.value).join('\n');
+  const stats={status:'ok',topType,topCount,keys,arrays:arrs,leaves,maxDepth:maxD,bytes,kb,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,depth:LIMITS.depth}};
+  return ok(raw,stats,rows);
 }
 function jsonPtr(s){
   const LIMITS={input:1000000,pointer:10000,json:500000,steps:64,output:100000};

@@ -28403,7 +28403,7 @@
    "compose": "{value}",
    "example": "{\"a\":{\"b\":[1,2]},\"c\":\"x\"}",
    "submitLabel": "统计",
-   "hint": "键数、数组、深度与字节一次看清；含顶层键数，解析失败给出行列。",
+   "hint": "键数、数组、深度一次看清；含原文字节。含严格解析、指标账本与 TSV 导出，可复制指标。",
    "empty": "粘贴 JSON，再点击「统计」",
    "presets": [
     {
@@ -28429,8 +28429,33 @@
      "values": {
       "value": "{bad}"
      }
+    },
+    {
+     "label": "标量",
+     "values": {
+      "value": "\"纯文本\""
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^顶层类型",
+    "title": "统计结果",
+    "tag": "JSON 结构 · 指标账本"
+   },
+   "shape": "yaml-stats-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "yaml-stats-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonyaml::merge": {
    "toolset": "jsonyaml",
