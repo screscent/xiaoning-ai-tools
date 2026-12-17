@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>cristianemek/go-verifactu 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="cristianemek/go-verifactu 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/cristianemek/go-verifactu。 查看 Go 模块…">
+<meta name="description" content="Go 的西班牙 Verifactu 电子开票库：record 包建模 RegistroAlta/RegistroAnulacion 并实现 Validate、哈希指纹链与 AEAT 校验 QR URL，根包 Engine 以… 查看…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/cristianemek-go-verifactu.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="cristianemek/go-verifactu 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="cristianemek/go-verifactu 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/cristianemek/go-verifactu。 查看 Go 模块…">
+<meta property="og:description" content="Go 的西班牙 Verifactu 电子开票库：record 包建模 RegistroAlta/RegistroAnulacion 并实现 Validate、哈希指纹链与 AEAT 校验 QR URL，根包 Engine 以… 查看…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/cristianemek-go-verifactu.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="cristianemek/go-verifactu 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="cristianemek/go-verifactu 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/cristianemek/go-verifactu。 查看 Go 模块…">
+<meta name="twitter:description" content="Go 的西班牙 Verifactu 电子开票库：record 包建模 RegistroAlta/RegistroAnulacion 并实现 Validate、哈希指纹链与 AEAT 校验 QR URL，根包 Engine 以… 查看…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"cristianemek/go-verifactu","description":"cristianemek/go-verifactu 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/cristianemek/go-verifactu。","codeRepository":"https://github.com/cristianemek/go-verifactu","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/cristianemek-go-verifactu.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"cristianemek/go-verifactu","description":"Go 的西班牙 Verifactu 电子开票库：record 包建模 RegistroAlta/RegistroAnulacion 并实现 Validate、哈希指纹链与 AEAT 校验 QR URL，根包 Engine 以…","codeRepository":"https://github.com/cristianemek/go-verifactu","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/cristianemek-go-verifactu.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"财务与财税","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/finance/"},{"@type":"ListItem","position":4,"name":"cristianemek/go-verifactu","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/cristianemek-go-verifactu.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/cristianemek/go-verifactu" data-key="cristianemek-go-verifactu">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/finance/index.html">财务与财税</a> / <a href="../../c/finance/tax/index.html">税务</a></p>
   <h1>cristianemek/go-verifactu</h1>
-  <p class="oss-lead">cristianemek/go-verifactu 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/cristianemek/go-verifactu。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的西班牙 Verifactu 电子开票库：record 包建模 RegistroAlta/RegistroAnulacion 并实现 Validate、哈希指纹链与 AEAT 校验 QR URL，根包 Engine 以…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/cristianemek/go-verifactu" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>cristianemek/go-verifactu 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/cristianemek/go-verifactu。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的西班牙 Verifactu 电子开票库：record 包建模 RegistroAlta/RegistroAnulacion 并实现 Validate、哈希指纹链与 AEAT 校验 QR URL，根包 Engine 以 memory/ledger Store 串行登记、按租户链接发票并支持纠错，aeat 子包封装 mTLS SOAP 提交；模块包不完整、NIF 校验仅看长度，金额解析溢出会回绕</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/cristianemek/go-verifactu" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>模块 github.com/cristianemek/go-verifactu（go 1.27.0，零第三方依赖）：根包 Engine/Tenant/IDFactura/Entry/Envio/Config/Store/Transport 与操作选项 ComoSubsanacion/TrasRechazo；record 子包 RegistroAlta/RegistroAnulacion/Desglose/DetalleDesglose/SistemaInformatico/Encadenamiento/IDFacturaExpedida 等结构、Amount/Porcentaje/Fecha/FechaHora 自定义类型、Validate/NewRegistroAlta/NewRegistroAnulacion/Fingerprint/FingerprintInput/ComparisonURL/ParseAmount/ParsePorcentaje/ParseFecha；store/memory 与 store/ledger 两个 Store；aeat 子包 CargarPEM/NewClient/Remitir/ProbarConexion；docs 附 api.md/openapi.yaml/servicio.md 与 examples 七篇。</li><li>金额与比例：Amount 以 int64 分为单位，ParseAmount 接受 `100`、`100.5`、`100.50`、`+5.00`、`.5`、`1.`、`100.`、`00.5` 与首尾空白，拒绝空串/`-`/`+`/`1.234`/`1,23`/`1-2`/`abc`；Format 补两位小数（-1→-0.01、12345→123.45）。关键缺陷：ParseAmount(&quot;92233720368547758.08&quot;) 整数乘 100 溢出 int64 静默回绕为 MinInt64，Format 输出 `--92233720368547758.-8`；Porcentaje 上限 999.99（99999），拒绝 `+21.00`/`-1`/`1000.00`，接受 `21.5`→21.50。</li><li>日期与指纹：Fecha 固定 DD-MM-YYYY（`02-01-2006`），ParseFecha 去空白且严格校验闰日（29-02-2025 报错），JSON 输出同格式字符串；FechaHora 为 RFC3339（Format 截断到秒并保留时区偏移，探针 JSON 往返 +01:00 一致）。Fingerprint 以 8 个字段拼 `k=v&amp;...`（IDEmisorFactura/NumSerieFactura/FechaExpedicionFactura/TipoFactura/CuotaTotal/ImporteTotal/前一条 Huella/FechaHoraHusoGenRegistro），再取大写 hex 哈希；探针复现官方向量 `IDEmisorFactura=89890001K&amp;...` 及指纹 `3C464DAF61ACB827C65FDA19F352A4E3BDC2C640E9E9FC4CC058073F38F12F60`。</li><li>QR 与校验：ComparisonURL(entorno) 生成 `.../ValidarQR?fecha=..&amp;importe=..&amp;nif=..&amp;numserie=..`（参数按字母序、特殊字符 URL 编码），仅拦截非 ASCII/控制字符且报错文本统一写 non-ASCII；不校验 NIF 长度或金额正负（短 NIF `X` 与负数 importe 都正常出 URL）。NewRegistroAlta 覆盖 IDVersion=1.0、TipoHuella=01 并重算 Huella；Validate 用 errors.Join 聚合（空记录 8 行错误），检查 Encadenamiento 二选一、Desglose 1–12 行、DetalleDesglose 二选一、Descripcion≤500、IdSistemaInformatico 两位大写字母/数字、NumSerie≤60、F1 必须有 Destinatarios/1189 与 F2 必须为 nil/1190；但 validNif 仅检查 `len(nif)==9`，`ABCDEFGHI` 与 `123456789` 均被接受。</li><li>Engine 与存储：New 缺 Store 报 `verifactu: store is required`；Alta 要求发票 IDEmisor 与 Tenant.NIF 一致，否则 `verifactu: the invoice issuer is not the tenant`；首次 Alta 得 sec=1、PrimerRegistro、Huella 64 字符、时间戳截断到秒；重复 Alta 幂等返回同一指针 sec=1；ComoSubsanacion 追加 sec=2 Correccion=true Subsanacion=S 并链接前一条 Huella；TrasRechazo 追加 sec=3 RechazoPrevio=X；Anular 传 ComoSubsanacion 报 `option not applicable for this operation`，正常 Anular sec=4，重复幂等同指针；VerificarCadena 对正常链与空链返回 nil，篡改 Huella 报 `chain forked: corrupt entry: mismatched fingerprint for secuencia 2`，缺 Alta 报 missing Alta；Cadena 返回切片副本（改副本不影响存储）；Estado 按 IDFactura+Operacion 倒序查找（F-001 Alta 返回最新的纠错记录 sec=2）；memory Store 序列号不连续报 `sequence conflict`。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/cristianemek/go-verifactu" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>在 Go 后端登记西班牙 Verifactu 发票：构造 record.RegistroAlta（发票号、日期、税额、总额、IVA 明细、接收方）交给 Engine.Alta 生成合规指纹链与序号，再用 ComparisonURL 生成 AEAT 验证 QR 链接打印到发票。</li><li>需要撤销发票时用 Engine.Anular 写入 RegistroAnulacion；被 AEAT 拒绝或需修正时用 Alta(TrasRechazo()/ComoSubsanacion()) 追加纠错记录并保留原记录。</li><li>高可靠场景用 store/ledger 持久化链、store/memory 做测试替身；用 VerificarCadena 定期校验链完整性，用 aeat.Client（CargarPEM 加载 mTLS 证书）把待发送记录批量提交 AEAT。</li><li>复用 record 子包的 ParseAmount/ParsePorcentaje/ParseFecha/FingerprintInput 做金额、税率、日期解析与指纹计算，或对照 testdata 的官方向量校验自研实现。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 tag v1.0.0（仓库 cristianemek/go-verifactu）；go.mod 声明 module github.com/cristianemek/go-verifactu 与 go 1.27.0，零第三方依赖；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/cristianemek/go-verifactu/... -count=1` 输出 ok（根包 0.761s、aeat 1.919s、record 0.804s、store/ledger 1.403s、store/memory 2.314s，storetest [no test files]）；探针源码/输出见 .trae/reports/oss/probes/R158-cristianemek-go-verifactu/。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2026 cristianemek；README 标注 MIT 且注明可商用需署名、无保证。</dd></div><div><dt>observed</dt><dd>Amount: 100-&gt;10000/100.00; 100.5-&gt;10050; -12.34-&gt;-1234; +5.00 accepted; .5/1./100. accepted; 1.234/empty/&#x27;-&#x27;/&#x27;+&#x27;/1,23/1-2/abc errors; overflow 92233720368547758.08 -&gt; MinInt64 format &#x27;--92233720368547758.-8&#x27;; 92233720368547758.07 -&gt; MaxInt64 ok. Porcentaje 999.99 ok, 1000/+21/-1 errors, 21.5-&gt;2150. Fecha DD-MM-YYYY strict leap day; FechaHora RFC3339 offset preserved and seconds truncated. Fingerprint official vector match true. ComparisonURL prod/test sorted params encoded; negative importe and short nif accepted; non-ASCII NIF/non-ASCII(or control) numserie errors. Validate empty=8 lines; valid New err=nil idv=1.0 tipoHuella=01 huella_len=64; digits-only NIF accepted; ABCDEFGHI 9 letters accepted for emisor but SIF NIF XX rejected; lowercase sif rejected; desc 501 rejected; F1 without Destinatarios 1189; F2 with Destinatarios 1190; F2 without nil; 13 desglose rejected. Engine: no store error; wrong nif error; sec1 primer ts truncated; dup same pointer; subsanacion sec2 S chained; trasrechazo sec3 RechazoPrevio X; Anular+Subsanacion error; Anular sec4 chained dup same pointer; verify nil; tamper mismatch sec2; missing Alta error; clone isolation true; anexar wrong seq conflict; Estado F-001 returns sec2 latest correction; EnvioDe pending ErrNoEncontrado.</dd></div><div><dt>note</dt><dd>R158 T-B：真实回源 v1.0.0 缓存 + 5 个包测试通过 + 探针覆盖金额溢出/宽松数值/指纹官方向量/QR URL/Validate 规则/Engine 链与纠错/存储克隆，MIT 已核对。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/cristianemek/go-verifactu" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>模块打包不完整：v1.0.0 zip 里含 go.work 引用 ./cmd/verifactud 与 ./store/sqlite，但这两个嵌套模块目录不在模块缓存中（无 cmd 主程序、无 sqlite Store）；README 与 docs/servicio.md 描述的 verifactud HTTP 服务无法仅凭该模块构建，sqlite 存储同样需另取仓库源码。</li><li>校验强度有限：validNif 只判断长度 9，纯数字或任意 9 字符都通过；ComparisonURL 不校验 NIF/金额，非 ASCII 报错文本对控制字符也说 non-ASCII；Validate 不检查金额正负或 Cuota/Importe 是否与 Desglose 合计数一致，也不检查 NIF 字母校验位。</li><li>金额解析溢出缺陷：parseStringParts 用 integerValue*100+decimalValue 不做溢出检查，`92233720368547758.08` 静默回绕为 MinInt64，Format 输出 `--92233720368547758.-8`；ParseAmount 接受 `.5`/`1.`/`+5.00`/多位前导零等宽松写法；Porcentaje 仅允许 0–999.99 且不能带加号。</li><li>只覆盖 Verifactu 模式与西班牙本土（común）范围：README 明确不做 XAdES 签名、TicketBAI、B2B 电子发票；不是完整 SIF，不包含声明责任/合规声明；Engine 仅保证单进程按租户互斥，跨进程需依赖 Store 序列冲突重试（最多 3 次）后报错；Estado 对同一发票返回链上最后一条匹配（会命中最新的纠错记录）。</li><li>Fingerprint 固定 8 字段格式，字段值会 TrimSpace，TipoFactura 无枚举校验；ComparisonURL 返回纯 URL 不生成二维码图片；aeat 子包依赖证书文件与真实 AEAT 端点，本页未联网提交；仓库测试较多（5 个包 0.7–2.3s 全过）但 main 模块未含示例可运行程序；版本号 v1.0.0，README 宣称 v1 API 稳定但未标注支持矩阵。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=3d5b6e7d6c55" defer></script>
+<script src="../../../assets/search-index-oss.js?v=3b19cdec6a4c" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
