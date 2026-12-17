@@ -215,8 +215,14 @@ def esc(s):
 def page_shell(title, desc, rel, body, canonical=""):
     css = rel + "assets/tool-page.css"
     oss_css = rel + "assets/oss.css"
+    oss_entry = rel + "assets/oss-portal-entry.js"
     oss_config = js_json(oss_portal_config())
-    tool_current = ' aria-current="page"' if canonical in ("", "index.html", "v3/index.html") else ""
+    def asset_version(name):
+        path = os.path.join(HERE, name)
+        return hashlib.sha256(open(path, "rb").read()).hexdigest()[:12] if os.path.exists(path) else "0"
+    oss_css += "?v=" + asset_version("assets/oss.css")
+    oss_entry += "?v=" + asset_version("assets/oss-portal-entry.js")
+    tool_current = ' aria-current="page"' if canonical in ("", "index.html", "v3/index.html") or canonical.startswith(("c/", "tools/")) else ""
     search_current = ' aria-current="page"' if canonical == "search.html" else ""
     body_class = " search-page" if canonical == "search.html" else ""
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
@@ -228,7 +234,7 @@ def page_shell(title, desc, rel, body, canonical=""):
 <link rel="stylesheet" href="{css}">
 <link rel="stylesheet" href="{oss_css}">
 <script>window.OSS_PORTAL_CONFIG={oss_config};</script>
-<script src="{rel}assets/oss-portal-entry.js" defer></script>
+<script src="{oss_entry}" defer></script>
 </head><body data-xn-ux data-xn-portal{body_class}>
 <header class="top"><div class="wrap"><a class="brand" href="{rel}index.html">小凝 AI 工具集</a>
 <nav aria-label="主导航"><a href="{rel}index.html#tool-sets"{tool_current}>工具</a><a href="{rel}oss/index.html" data-oss-preview-only="nav" data-oss-preview-link hidden>开源库</a><a href="{rel}search.html"{search_current}>搜索</a></nav></div></header>

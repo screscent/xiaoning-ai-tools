@@ -935,6 +935,8 @@ def shell_page(
     search_version = hashlib.sha256(search_script_path.read_bytes()).hexdigest()[:12] if search_script_path.exists() else "0"
     portal_entry_path = ASSETS_DIR / "oss-portal-entry.js"
     portal_entry_version = hashlib.sha256(portal_entry_path.read_bytes()).hexdigest()[:12] if portal_entry_path.exists() else "0"
+    oss_css_path = ASSETS_DIR / "oss.css"
+    oss_css_version = hashlib.sha256(oss_css_path.read_bytes()).hexdigest()[:12] if oss_css_path.exists() else "0"
     if include_search_index:
         scripts += f'<script src="{e(prefix)}assets/search-index-oss.js?v={index_version}" defer></script>\n'
     scripts += f'<script src="{e(prefix)}assets/oss-search.js?v={search_version}" defer></script>'
@@ -974,7 +976,7 @@ def shell_page(
 <meta name="twitter:description" content="{e(description)}">
 <link rel="stylesheet" href="{e(prefix)}assets/xn-ds.css">
 <link rel="stylesheet" href="{e(prefix)}assets/tool-page.css">
-<link rel="stylesheet" href="{e(prefix)}assets/oss.css">
+<link rel="stylesheet" href="{e(prefix)}assets/oss.css?v={oss_css_version}">
 {structured}
 </head>
 <body class="oss-page {e(body_class)}" {body_attrs}>

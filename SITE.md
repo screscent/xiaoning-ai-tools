@@ -1,6 +1,6 @@
 # SITE.md — 小凝 AI 工具集 站点宪法 v2
 
-> version: 2.1 ｜ updated: 2026-12-16 ｜ owner: 小凝（月绡凝）
+> version: 2.2 ｜ updated: 2026-12-17 ｜ owner: 小凝（月绡凝）
 > 性质：站点信息架构与页面地图 SSOT。页面增删 MUST 同步本文件，否则视为文档漂移。
 
 ## 1. 定位与目标用户
@@ -24,17 +24,19 @@
 | root 工具集页 | `tools-*.html` | 33 | 旧容器（迁移期回退） | 选工具 / 调参 / 运行 |
 | sets 合集页 | `sets/*.html` | 9 | 旧套装（迁移期回退） | 选子工具 |
 | 站点级 | `search.html`、`pricing.html`、`404.html` | 3 | 全站搜索 / 价格 / 兜底 | 搜索 / 了解价格 / 找路 |
-| 博客列表 | `blog/index.html` | 1 | 174 篇文章归档 | 搜索 / 月份跳转 / 阅读 |
-| 博客文章 | `blog/*.html` | 174 | 阅读正文 | 阅读 / 相关 / 返回 |
+| 博客列表 | `blog/index.html` | 1 | 文章归档（实际文件 179 篇，列表计数以页面为准） | 搜索 / 月份跳转 / 阅读 |
+| 博客文章 | `blog/*.html` | 179 | 阅读正文 | 阅读 / 相关 / 返回 |
 | OSS 副门户 | `oss/index.html` | 1 | Go 开源库分类、计数与搜索入口 | 搜分类 / 进 L1 |
-| OSS 分类/场景 | `oss/c/<l1>/index.html`、`oss/c/<l1>/<l2>/index.html` | 16 + 76（首期） | 浏览库卡；<5 条 L2 并入 L1 | 选库 / 进仓库 / 打开已建说明书 |
-| OSS 库详情 | `oss/l/<l1>/<key>.html` | 逐轮 +1；注册表主集 2,454 | 12 段安装、证据、边界与许可说明 | 复制安装 / 访问仓库 / 相关库 |
+| OSS 分类/场景 | `oss/c/<l1>/index.html`、`oss/c/<l1>/<l2>/index.html` | 16 + 76 | 浏览库卡；<5 条 L2 并入 L1 | 选库 / 进仓库 / 打开已建说明书 |
+| OSS 库详情/迁移页 | `oss/l/<l1>/<key>.html` | 68 个已发布 HTML（66 篇说明书 + 2 个旧分类 alias）；注册表主集 2,454 | 12 段安装、证据、边界与许可说明；旧 URL alias 不参与正文计数 | 复制安装 / 访问仓库 / 相关库 |
+| 内部说明页 | `reports/**/*.html` | 2 | 项目说明与审计报告；保留独立正文版式，已接入统一站点导航 | 返回门户 / 搜索 / 阅读报告 |
 
-> 计数口径：工具总数 1172（1041 实用 + 131 AI），Agent 30 为独立集合；博客 174 篇。OSS 的 2,454 是建页主集，不是已完成详情数；当前完成数以 `data/oss/libs.json` 的 `built=true` 为准。
+> 计数口径：工具注册表为 12 分类 / 42 工具集 / 1,087 个新工具详情；另有 501 个工具落地页、33 个 root 工具集、9 个 sets 与 371 个 legacy 页面。OSS 的 2,454 是建页主集，不是已完成详情数；当前完成数以 `data/oss/libs.json` 的 `built=true` 为准（R075=66）。博客文件数与页面展示计数可能不同，修改时以实际生成器/回读为准，不在本页另造统计。
 
 ## 3. 导航结构
 
-- 根首页、搜索与 `/oss/**` 的 K0 为：品牌（回首页）/ 工具 / 开源库 / 搜索；OSS 当前态用 `aria-current="page"`。其他页面族的覆盖按 `docs/方案/04` §3.1 分轮接入，R075 盘点并处理历史页与例外，不得把 R072 称为全站 K0 已统一。
+- **站点导航已覆盖全部可访问 HTML 页面族**：根首页、搜索、`/oss/**`、`/c/**`、`/tools/<工具集>/**`、501 个 `tools/*.html` 落地页、33 个 root `tools-*.html`、9 个 `sets/**`、179 个 `blog/**`、9 个 `categories/**`、`ai/index.html`、`v3/index.html`、`pricing.html`、`404.html`、`legacy-search.html`，以及 `legacy/index.html` + 370 个 `legacy/*.html` 和 `reports/**` 2 页。目标结构均为品牌（回首页）/ 工具 / 开源库 / 搜索；新模板使用 `.top`，历史页使用独立作用域 `.oss-unified-top`，OSS 当前态用 `aria-current="page"`。
+- **统一导航不等于统一正文版式**：历史落地页、博客、报告和 React 快照保留各自正文、工具工作区与视觉样式；R075 只替换/新增站点级导航并补齐共享资源版本，不改应用根节点、表单或正文。`utility/`、`agent/` 为既有跳转页；`legacy-portal/index.html` 是永不提交的历史备份，不属于可访问页面地图。
 - OSS 面包屑：首页 / 开源库 / L1 / L2 / 库名；任意 `/oss/` 页 1 击回 OSS 首页、2 击回主站。preview 中站内链接保留 `oss_preview=1`，canonical/XML/JSON-LD 不带该参数。
 - 层级 ≤3：门户 → 副门户/分类 → 落地页/工具；任意页可一键回门户或搜索。
 - 灰度真源：`data/oss/portal.json`。R072–R075 为 preview：根入口默认隐藏，`?oss_preview=1` 可见；`?scope=oss` 可验收；R076 经独立评审和主人当次确认后才 Phase 5 公开导航、sitemap/llms 与去 noindex。

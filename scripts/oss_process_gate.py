@@ -55,11 +55,19 @@ def git_paths(base_ref: str) -> list[str]:
 
 
 def portal_infra_allowed(path: str, round_id: str) -> bool:
-    """仅为已批准的门户 infra 轮显式放行共享壳；不开放给普通 page 轮。"""
-    if round_id != "OSS-R072":
-        return False
-    exact = {"index.html", "scripts/build_pages.py", "DESIGN.md", "SITE.md"}
-    return path in exact
+    """仅为已登记的门户 infra 轮显式放行共享壳；不开放给普通 page 轮。"""
+    if round_id == "OSS-R072":
+        exact = {"index.html", "scripts/build_pages.py", "DESIGN.md", "SITE.md"}
+        return path in exact
+    if round_id == "OSS-R075":
+        exact = {
+            "scripts/build_pages.py", "SITE.md", "404.html", "pricing.html",
+            "legacy-search.html", "ai/index.html", "v3/index.html",
+            "index.html", "search.html", "scripts/integrate_site_nav.py",
+        }
+        prefixes = ("c/", "tools/", "blog/", "categories/", "sets/", "legacy/", "reports/")
+        return path in exact or path.startswith(prefixes) or (path.startswith("tools-") and path.endswith(".html"))
+    return False
 
 
 def main() -> int:

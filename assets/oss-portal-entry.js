@@ -1,6 +1,8 @@
 /* GitHub 统一门户 OSS preview 入口；无外部请求、不写存储。 */
 (function () {
   "use strict";
+  if (window.__XN_OSS_PORTAL_ENTRY__) return;
+  window.__XN_OSS_PORTAL_ENTRY__ = true;
   var params = new URLSearchParams(window.location.search);
   var config = window.OSS_PORTAL_CONFIG || {};
   var preview = params.get("oss_preview") === "1";
