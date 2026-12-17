@@ -1,6 +1,44 @@
 {
   "items": [
     {
+      "id": "tax-automate-go-datev",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R160：按轮次将候选 github.com/tax-automate/go-datev 从 T-A 升级为 T-B；依据伪版本 v0.0.0-20230618115043-94622f9fe220 的 go.mod/LICENCE/源码/XSD、go1.27.5 探针（CSV 头/行/BOM/列数、校验错误静默、日期与 Leistungsdatum 缺陷、多期间文件名覆盖、XMLFactory 未接入 Exporter、VAT ID 正则 XI 失效、BuKey 映射）与上游测试结果整理。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的德国 DATEV 记账导出库：BookingBuilder 用链式调用组装 EXTF 记账行（金额/科目/日期/文本/税码/欧盟税率等），Exporter 按期间写带 BOM、分号分隔的 CSV 头与明细，XMLFactory 可打包含 document.xml 的 Belege.zip；校验错误只记内部日志不对外暴露，日期未补零、多期间文件名会累加或覆盖，服务端结构也不完整。",
+        "capabilities": [
+          "模块 github.com/tax-automate/go-datev，包名 datev（go 1.19，依赖 github.com/google/uuid v1.3.0）；导出 BookingBuilder（NewBookingBuilder、SetMinValues/SetAmount/SetCurrency/SetAccount/SetCAccount/SetBuKey/SetDate/SetDocField/SetText/SetKOST/SetVatID/SetDestinationEuInformation/SetOriginEuInformation/SetPerformanceDate/SetAdditionalInformation1/SetDocumentLink、Build）、Booking（String/IsEqual/IsEmpty、Period）、Exporter（NewExporter、ExporterConfig{ConsultantNumber,ClientNumber,SKL,SKR,Fixation,MainPeriod}、SetDeviatingFinanceYear、AddXmlDocument、CreateExport）、XMLFactory（NewXMLFactory、AddDocument、Execute）、IsValidVatID、BuKeyByVatRate 与 BuKey 常量（191/270/280/102/101/40）；另附 6 份 DATEV v060 XSD。",
+          "BookingBuilder 组装与导出：探针 2024-01-05 金额 10.5、科目 8400/1200、单号 B1、文本 Test 得到金额 10,50、S、日期 `501`（未补零）、csv 行 124 列（头 31 列、列名 124 列、带 UTF-8 BOM、分号分隔、EXTF;700;21;Buchungsstapel;12;时间戳;...;20240101;5;20240101;20240131;文件名;TA;1;;1;EUR;;;;;3）；负数 -12.345 自动 H 并四舍五入 12,35；Builder 每次 Build 后重置，b2/b3 两次独立；IsEmpty/IsEqual 基于 reflect.DeepEqual 与 String+Period 比较。",
+          "列与校验缺陷：金额 0 被标错但仍导出 0,00 且方向 H；currency 长度非 3、汇率<=0 也照样导出（EUR 无效值 `EU` 汇率输出 `0,` 带尾逗号）；EU 国家 XX 与税率 0 照样导出，希腊 GR 在 Bestimmung 转 EL；SetPerformanceDate 用错误布局 `2012006` 把 2024-05-07 输出为 `7052024`；validate 错误写入私有 errorMap/BookingLogger 后 Build 仅记日志但没有任何导出读取接口，调用方无法得知校验失败；IsValidVatID 对 DE/ATU/EL 返回 true，GB/XX/小写/短号 false，但 `XI[0-9]{9, 12}` 模式含空格导致北爱尔兰 XI123456789 返回 false。",
+          "Exporter 多期间行为：按 Booking.Period 分组（map 遍历顺序不定）；同一次 CreateExport 里 fileName 被就地改写，非主期间依次拼接 ` - Zeitraum MM-YYYY`，且主期间分支不重置文件名——探针一次运行生成 EXTF_dummy.csv/EXTF_dummy - Zeitraum 02-2024.csv/EXTF_dummy - Zeitraum 02-2024 - Zeitraum 03-2024.csv，另一次运行因遍历顺序不同把 01 期间覆盖成 `EXTF_dummy - Zeitraum 02-2024.csv` 并丢失主文件；空 bookings 不产生文件返回 nil；filePath 为已存在文件时 MkdirAll 报 not a directory；csv Flush/Close 错误被忽略。",
+          "XMLFactory：手动 AddDocument(uuid, path) 后 Execute(dir) 可打包含 [invoice1.pdf invoice2.pdf document.xml] 的 Belege.zip，document.xml 含两 UUID、processID=1、type=2、generatingSystem=tax-automate；重复 UUID 忽略后注册路径；saveDir 不存在或源文件缺失返回 open 错误（中途失败留下部分 zip）；entries 为 map，zip 条目与 XML 文档顺序不定；类型/processID 硬编码不可配；Exporter.AddXmlDocument 把文档交给内部 xmlFactory 但 CreateExport 从不调用 Execute（探针 CreateExport 后目录无 Belege.zip）。BuKeyByVatRate 0.07/7→2、0.19/19→3、0.05/5→4、0.16/16→5，其余含 0.2/20→0。",
+          "上游测试：`go test github.com/tax-automate/go-datev/... -count=1` 输出 ok 0.393s（含 booking_test/columns_test/exporter_test，未覆盖上述缺陷路径）。"
+        ],
+        "use_cases": [
+          "在 Go 财务系统里生成可导入 DATEV 的 EXTF 记账 CSV：用 BookingBuilder 链式填入日期、金额（自动 S/H 方向）、科目、单号、文本、BU 码、EU 税率与文档链接，Exporter 按会计期间写出带 BOM 的分号 CSV。",
+          "把多张 invoices 打包为 DATEV 在线接口 Belege.zip：显式使用 XMLFactory.AddDocument + Execute 生成 document.xml 与附件文件，再配合 CreateExport 输出 CSV（注意包内顺序不确定与错误清理）。",
+          "用 BuKeyByVatRate 把 7/19/5/16% 映射为 DATEV 自动税码，用 IsValidVatID 做欧盟 VAT ID 的前置粗筛（含 DE/ATU/EL 等多数格式，XI 当前失效）。",
+          "参考内置 6 份 DATEV v060 XSD 与 124 列 columnNames/index 编号对照表，用于校对导出的列布局或扩展自定义列。"
+        ],
+        "boundaries": [
+          "缺少 README/使用文档，仅 LICENCE 与 XSD；校验错误不对外暴露：BookingBuilder.Build 把错误写进内部 BookingLogger 但无读取方法，Booking.errs 私有，非法金额/币种/汇率/EU 国家/税率仍会被导出，调用方无法感知（探针 bZero/bCurBad/bEUBad 均导出畸形值）。",
+          "日期格式缺陷：Belegdatum 用 `%d%02d` 生成，日小于 10 时输出 3 位（1 月 5 日 → `501` 而非常见 DDMM `0501`）；Leistungsdatum 用 `2012006` 布局把 2024-05-07 输出为 `7052024`；SetDeviatingFinanceYear 保存的 financeYear 在 CreateExport 开头被每个期间覆盖，实际上无法按注释偏差财年导出。",
+          "多期间导出存在数据损坏风险：fileName 在 for 循环内累加 ` - Zeitraum MM-YYYY` 且 map 遍历顺序随机，主期间与非主期间命名/覆盖结果不确定（探针两次运行一次生成 3 文件、一次主文件被覆盖丢失）；csv writer.Flush/Close 错误被忽略，文件句柄 defer 顺序可能掩盖写入失败。",
+          "XMLFactory 未接入 Exporter.CreateExport：AddXmlDocument 注册的文档不会自动生成 Belege.zip，需要调用方自行 Execute；Execute 使用 map 迭代导致 zip 条目与 document.xml 顺序不定；processID=1、type=2 硬编码；saveDir 不存在/源文件缺失直接报错且不清理半成品；值拷贝共享 entries map；XSD 仅作为文件附带，库内不做 XSD 校验。",
+          "IsValidVatID 仅正则粗筛：XI[0-9]{9, 12} 带空格使北爱尔兰 XI 前缀永不通过，GB 无规则；EU 国家表为 2021 快照（GB 已退出）；BuKeyByVatRate 仅支持 4 个税率且 1 边界（1.0 当作 100% 不除 100）；依赖 uuid v1.3.0 偏旧，最近提交 2023-06 且无 tag，公开 API v0 无稳定性承诺。"
+        ],
+        "evidence": {
+          "build": "使用伪版本 v0.0.0-20230618115043-94622f9fe220（仓库 tax-automate/go-datev，无 tag，提交 2023-06-18）；go.mod 声明 go 1.19，require github.com/google/uuid v1.3.0；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/tax-automate/go-datev/... -count=1` 输出 ok 0.393s；目录含 6 份 XSD（Document_v060 等）、LICENCE MIT 与 .idea 残留、无 README；探针源码/输出见 .trae/reports/oss/probes/R160-tax-automate-go-datev/。",
+          "license_check": "回读模块缓存 LICENCE 为 MIT License，Copyright (c) 2022 Nico Doehrn（文件名为英式拼写 LICENCE，无 LICENSE/README）。",
+          "observed": "IsValidVatID DE/ATU/EL true; XI/GB/XX/short/lower false (XI regex has space). Booking Builder: 10,50 S date 501; zero amount exported 0,00 H; -12.345 -> 12,35 H; 2024-12-31 -> 3112; 2024-05-09 -> 905. Builder reset reuse ok; IsEmpty true for zero; IsEqual false. Cur USD 1,085 ok; bad EU/0 -> 'EU' and course '0,'. EU GR 19 -> EL 19,00; origin DE 0.07 -> 7,00; invalid XX/0 and DE123456789/20 exported. Extra BU 101, KOST 42, Beleglink BEDI uuid, Zusatz typ/val, Leistungsdatum 2024-05-07 -> 7052024. CreateExport multi-period map-order: run1 only 2 files, main EXTF_dummy.csv missing (overwritten); run2 3 files with accumulated Zeitraum names; single period EXTF_single.csv len 3038 BOM true header 31 cols names 124 cols row1 124 cols header ...20240101... row1 10,00;S;;;;;2;1;;501;M1... Empty export no files nil; bad path mkdir not a directory. XMLFactory Execute ok zip entries [invoice1.pdf invoice2.pdf document.xml] contains both UUIDs processID=1 type=2 generatingSystem tax-automate; CreateExport with AddXmlDocument did NOT create Belege.zip; missing dir/file errors; copy shares map. BuKeyByVatRate 0.07/7->2 0.19/19->3 0.05/5->4 0.16/16->5 0.2/20->0.",
+          "note": "R160 T-B：真实回源伪版本缓存 + 上游测试通过 + 探针覆盖 DATEV CSV 头/行/BOM、校验错误静默、日期未补零与 Leistungsdatum 错误布局、多期间覆盖、XMLFactory 未接线与 zip、VAT ID 正则边界，MIT 已核对。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "gaabsdev-fiscal-tributario-brasil",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R159：按轮次将候选 github.com/GaabsDev/fiscal-tributario-brasil 从 T-A 升级为 T-B；依据 v0.4.0 的 go.mod/LICENSE/README/源码、go1.27.5+xmllint 探针（结构样例 Parse/Marshal/ValidateXML、DTD 与注释误伤、PATH 缺失 xmllint、上下文取消、ChaveAcesso/NewNFe/Validate、Decimal/DateTime 宽松边界、cclasstrib 173 条、protocolos）与定向测试结果整理。",
