@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>alapierre/go-ksef-client 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="alapierre/go-ksef-client 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/alapierre/go-ksef-client。 查看 Go 模块…">
+<meta name="description" content="Go 的波兰 KSeF 2.0 API 客户端：由 ogen 生成类型，提供令牌/XAdES 认证与多 NIP 令牌缓存、AES-256-CBC 加密与批量 ZIP 分包、会话发票提交/查询/导出、集体与内部标识符及 QR 校验链接…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/alapierre-go-ksef-client.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="alapierre/go-ksef-client 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="alapierre/go-ksef-client 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/alapierre/go-ksef-client。 查看 Go 模块…">
+<meta property="og:description" content="Go 的波兰 KSeF 2.0 API 客户端：由 ogen 生成类型，提供令牌/XAdES 认证与多 NIP 令牌缓存、AES-256-CBC 加密与批量 ZIP 分包、会话发票提交/查询/导出、集体与内部标识符及 QR 校验链接…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/alapierre-go-ksef-client.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="alapierre/go-ksef-client 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="alapierre/go-ksef-client 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/alapierre/go-ksef-client。 查看 Go 模块…">
+<meta name="twitter:description" content="Go 的波兰 KSeF 2.0 API 客户端：由 ogen 生成类型，提供令牌/XAdES 认证与多 NIP 令牌缓存、AES-256-CBC 加密与批量 ZIP 分包、会话发票提交/查询/导出、集体与内部标识符及 QR 校验链接…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"alapierre/go-ksef-client","description":"alapierre/go-ksef-client 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/alapierre/go-ksef-client。","codeRepository":"https://github.com/alapierre/go-ksef-client","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/alapierre-go-ksef-client.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"alapierre/go-ksef-client","description":"Go 的波兰 KSeF 2.0 API 客户端：由 ogen 生成类型，提供令牌/XAdES 认证与多 NIP 令牌缓存、AES-256-CBC 加密与批量 ZIP 分包、会话发票提交/查询/导出、集体与内部标识符及 QR 校验链接","codeRepository":"https://github.com/alapierre/go-ksef-client","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/alapierre-go-ksef-client.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"财务与财税","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/finance/"},{"@type":"ListItem","position":4,"name":"alapierre/go-ksef-client","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/alapierre-go-ksef-client.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/alapierre/go-ksef-client" data-key="alapierre-go-ksef-client">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/finance/index.html">财务与财税</a> / <a href="../../c/finance/tax/index.html">税务</a></p>
   <h1>alapierre/go-ksef-client</h1>
-  <p class="oss-lead">alapierre/go-ksef-client 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/alapierre/go-ksef-client。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的波兰 KSeF 2.0 API 客户端：由 ogen 生成类型，提供令牌/XAdES 认证与多 NIP 令牌缓存、AES-256-CBC 加密与批量 ZIP 分包、会话发票提交/查询/导出、集体与内部标识符及 QR 校验链接</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/alapierre/go-ksef-client" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>alapierre/go-ksef-client 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/alapierre/go-ksef-client。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的波兰 KSeF 2.0 API 客户端：由 ogen 生成类型，提供令牌/XAdES 认证与多 NIP 令牌缓存、AES-256-CBC 加密与批量 ZIP 分包、会话发票提交/查询/导出、集体与内部标识符及 QR 校验链接</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/alapierre/go-ksef-client" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>模块 github.com/alapierre/go-ksef-client（Apache-2.0，go 1.27 / toolchain 1.27.4，依赖 ogen v1.25.0、go-faster/jx、godss、etree、pkcs8、logrus、skip2/go-qrcode、testify 等）；主要包：ksef（Client/AuthFacade/EncryptionService/TokenProvider/ResponseMetadata/ApiError/Environment/内部与集体标识符/令牌/导出）、ksef/aes（GenerateRandom256BitsKey/GenerateRandom16BytesIv/EncryptBytesWithAES256CBCPKCS7/DecryptBytesAESCBCPKCS5/EncryptFileAESCBCPKCS5/DecryptFileAESCBCPKCS5/GetMetadata）、ksef/batch（BuildBatchFromSource/BatchConfig/BatchResult/NewFileInvoiceSource/NewInvoiceItem）、ksef/qr（GenerateVerificationLink/GenerateCertificateVerificationLink/QRBaseURL/LoadCertificate/ExtractCertSerial）、ksef/api（ogen 生成的完整 KSeF API 类型与客户端）、ksef/tpl、ksef/keys、ksef/rsa、ksef/sig、ksef/util、png；内置 data/mfkeys/{demo,prod,test}/publicKey.pem 与 data/testing XML 样例。</li><li>QR 验证链接（KOD I/KOD II）：QRBaseURL 把 base URL 中 host 的 `api-`/`api.` 替换为 `qr-`/`qr.` 并去掉 path/query（api.ksef→qr.ksef、api-test→qr-test、api-demo→qr-demo；非 api host 仅去路径；空串或缺少 scheme/host 报错）。GenerateVerificationLink 输出 `https://qr-test.ksef.mf.gov.pl/invoice/&lt;10位NIP&gt;/&lt;DD-MM-YYYY&gt;/&lt;Base64URL(传入hash)无填充&gt;`；探针 5260250995 与日期 2024-12-31、SHA256(&lt;Invoice/&gt;) 得 `.../invoice/5260250995/31-12-2024/uNu_smIOk0ZIA2So2TWg_yA4zpusdzj17FjyLmOdJgc`，带 `-` 的 NIP 去非数字后同样通过；KOD II 支持 RSA-PSS/ECDSA 签名并可从证书取大写 HEX 序列号。</li><li>AES-256-CBC + PKCS#7：字节 API 对 0/1/15/16/17/32/100 字节数据往返一致（0→16 字节，16→32，100→112）；密钥非 32 字节/IV 非 16 字节/密文非块倍数/空密文/篡改填充均返回波兰语错误；随机 32 字节密钥与 16 字节 IV；GetMetadata 返回 size 与 32 字节原始 SHA-256（注释写 Base64 但实际为 raw）。关键缺陷：DecryptFileAESCBCPKCS5 对所有探针文件大小（0/1/16/100/65536/70000/131072）都返回 `niepoprawny padding` 且即时报错时输出文件仍被写入错误长度（100→96、65536→65552、131072→131104），仅 n=16 输出内容碰巧一致；只有加密字节 API 与 batch 内解密路径可正常工作。</li><li>批量 ZIP：BuildBatchFromSource 从 InvoiceSource（NewFileInvoiceSource 读文件）生成临时 ZIP，按 MaxPartSize（默认 100MiB）切分并用同一 AESKey/IV 逐段加密输出 `*.part-000.enc`；探针 2 份 XML 默认清理关闭时 zip 292 字节、MaxPartSize=200 得 2 段（200+92 字节，密文 208+96）且解密片段与 zip 对应切片完全一致、InvoiceHashes 的 SHA-256 与原文一致、ZipSHA256 32 字节；CleanupPlainZip=true 时删除明文 zip；空源报 `no invoices produced by source`，缺文件报 invoice source error，nil source 空指针 panic；NewInvoiceItem 预计算 SHA-256 且文档提醒不得改 XML。</li><li>令牌与工具：ParseKsefTokenExpiryDate 仅接受 4 段且第 3 段 `exp-YYYYMMDD` 的令牌（20251231→2025-12-31T00:00:00Z，闰日 20240229 ok、20250229/20251301/缺 exp/5 段/空字段/short 均 false）；Environment 取值 test/demo/prod，BaseURL 分别为 api-test/api-demo/api.ksef.mf.gov.pl/v2，非法值调用 BaseURL/Name 直接 panic `Invalid environment`；util.GetEnvOrFailed 在缺失环境变量时调用 logrus.Fatal 直接退出进程。上游定向测试除 png 包外全部 ok（ksef 0.553s、api 0.435s、batch 1.477s、keys 0.586s、qr 1.042s、sig 1.704s、tpl 1.852s、util 2.023s），png 用例因向只读模块缓存写 test-output.png 报 permission denied。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/alapierre/go-ksef-client" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>在 Go 后端对接波兰 KSeF 2.0：用 ksef.Client 的 AuthFacade 做 KSeF Token 或 XAdES 认证、TokenProvider 管理多 NIP 令牌缓存与刷新，然后开交互会话加密提交发票、查询处理状态与 UPO。</li><li>批量提交大量发票：用 batch.BuildBatchFromSource 配合自定义 InvoiceSource 生成 ZIP，按 MaxPartSize 切分并 AES-256-CBC 加密成多个 part，结合 BatchResult 的偏移/密文哈希上报 KSeF。</li><li>生成发票/证书二维码验证链接：用 qr.GenerateVerificationLink 生成 KOD I 链接，或用 GenerateCertificateVerificationLink 对 host+path 做 RSA-PSS/ECDSA 签名生成 KOD II 链接，配合 png 包输出 PNG。</li><li>检索与导出：使用 Client.QueryInvoicesMetadata、Export 异步导出并解密合并 ZIP、CollectiveIdentifier 生成/查询集体标识符、InternalID 管理子单位；用 ksef/aes 字节 API 做会话密钥加解密。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 tag v1.2.0（仓库 alapierre/go-ksef-client）；go.mod 声明 module github.com/alapierre/go-ksef-client、go 1.27、toolchain go1.27.4，require ogen v1.25.0、go-faster/errors v0.8.0、go-faster/jx v1.2.0、godss v0.0.6、etree v1.8.1、logrus v1.10.2、skip2/go-qrcode、testify v1.12.1、pkcs8 等；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，先 go get sig/png 包补齐 go.sum；`go test github.com/alapierre/go-ksef-client/... -count=1` 除 png（写只读目录 test-output.png permission denied）外全部 ok（ksef 0.553s、api 0.435s、batch 1.477s、keys 0.586s、qr 1.042s、sig 1.704s、tpl 1.852s、util 2.023s）；探针源码/输出见 .trae/reports/oss/probes/R161-alapierre-go-ksef-client/。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENCE 为 Apache License Version 2.0（January 2004）；README 标注 badges 与 Apache 风格；文件名为英式 LICENCE。</dd></div><div><dt>observed</dt><dd>QRBaseURL api→qr host mapping test/demo/prod; empty and scheme-less errors; non-api host path stripped. GenerateVerificationLink 5260250995 2024-12-31 hash -&gt; https://qr-test.ksef.mf.gov.pl/invoice/5260250995/31-12-2024/uNu_smIOk0ZIA2So2TWg_yA4zpusdzj17FjyLmOdJgc; dashed NIP same; invalid checksum 1234567890 and 0000000000 accepted; 9/11/non-digit errors; nil hash trailing slash; 3-byte hash AQID. ParseKsefTokenExpiryDate valid/invalid matrix. AES bytes roundtrip 0/1/15/16/17/32/100; bad key/iv/non-block/tampered/empty errors; file API all sizes dec_err niepoprawny padding and wrong output lengths (100-&gt;96, 65536-&gt;65552, 131072-&gt;131104); metadata raw sha len 32. Batch 2 XML zip 292 bytes, MaxPartSize 200 -&gt; parts 200/92 cipher 208/96, decrypt matches zip slices, hashes match, cleanup removes zip, empty/missing errors, nil source panic. Invalid env BaseURL/Name panic Invalid environment. png test permission denied writing test-output.png.</dd></div><div><dt>note</dt><dd>R161 T-B：真实回源 v1.2.0 缓存 + 8 个可运行测试包通过（png 环境权限失败已记录）+ 探针覆盖 QR 链接/NIP 只验长度/令牌过期解析/AES 字节与文件 API 缺陷/批量分包与清理，Apache-2.0 已核对。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/alapierre/go-ksef-client" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>README 明确“不是全功能 SDK”：只覆盖认证、证书、令牌、加解密、交互/批量提交、结果/UPO、查询下载、导出、集体/内部标识符、QR 等核心操作，其余 KSeF API 逐步补充；关闭认证会话、部分 WithMetadata 变体等返回结构需按文档区分。</li><li>文件解密函数 DecryptFileAESCBCPKCS5 有严重缺陷：探针所有大小（0/1/16/100/65536/70000/131072）均返回 `niepoprawny padding` 并在错误前写入错误长度数据（100→96、131072→131104）；批量/内存场景应改用 DecryptBytesAESCBCPKCS5 或自行按块处理，不要直接信任该文件 API。</li><li>NIP 只做去非数字与长度 10 校验：5260250995、带连字符写法、甚至 1234567890 与 0000000000 都生成合法 URL，不校验波兰 NIP 加权校验位；GenerateVerificationLink 不校验 invoiceHash 长度或是否为 SHA-256（nil 得到尾部空段 `/`，3 字节得到 `AQID`）。</li><li>Environment 非法值在 BaseURL()/Name() 中直接 panic（非 error）；util.GetEnvOrFailed 用 logrus.Fatal 退出进程（库函数不适合嵌入服务）；batch 对 nil InvoiceSource 直接空指针 panic；缺文件/空 XML 报错前会留下临时 ZIP（CleanupPlainZip 默认 false），且所有 part 共用同一 AESKey 与 IV（代码注释承认是 KSeF 规范已知安全问题）。</li><li>GetMetadata 的 HashSHA 实际是 32 字节原始 SHA-256 而注释写 Base64；qr 测试用例默认缺少 KSEF_CERT_* 环境变量与 test/test-sign.crt 时跳过；png 包测试会向当前目录写 test-output.png，在只读模块缓存下报 permission denied；依赖树较大（ogen/godss/etree 等），API 由 ogen 生成为主，根模块 go 1.27 + toolchain 1.27.4 要求较新。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=66cb8c83275f" defer></script>
+<script src="../../../assets/search-index-oss.js?v=6a9321efb2cb" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>

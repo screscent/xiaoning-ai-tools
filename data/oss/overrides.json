@@ -1,6 +1,43 @@
 {
   "items": [
     {
+      "id": "alapierre-go-ksef-client",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R161：按轮次将候选 github.com/alapierre/go-ksef-client 从 T-A 升级为 T-B；依据 v1.2.0 的 go.mod/LICENCE/README/源码、go1.27.5 探针（QR 链接与 NIP 仅长度校验、令牌过期解析、AES 字节往返与文件解密填充缺陷、批量 ZIP 分包/哈希/解密对齐/清理、Environment panic、png 用例权限）与上游测试结果整理。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的波兰 KSeF 2.0 API 客户端：由 ogen 生成类型，提供令牌/XAdES 认证与多 NIP 令牌缓存、AES-256-CBC 加密与批量 ZIP 分包、会话发票提交/查询/导出、集体与内部标识符及 QR 校验链接；仅覆盖核心流程，NIP 只查十位数字不验校验位，文件解密函数存在填充缺陷，部分用例依赖证书或写只读目录。",
+        "capabilities": [
+          "模块 github.com/alapierre/go-ksef-client（Apache-2.0，go 1.27 / toolchain 1.27.4，依赖 ogen v1.25.0、go-faster/jx、godss、etree、pkcs8、logrus、skip2/go-qrcode、testify 等）；主要包：ksef（Client/AuthFacade/EncryptionService/TokenProvider/ResponseMetadata/ApiError/Environment/内部与集体标识符/令牌/导出）、ksef/aes（GenerateRandom256BitsKey/GenerateRandom16BytesIv/EncryptBytesWithAES256CBCPKCS7/DecryptBytesAESCBCPKCS5/EncryptFileAESCBCPKCS5/DecryptFileAESCBCPKCS5/GetMetadata）、ksef/batch（BuildBatchFromSource/BatchConfig/BatchResult/NewFileInvoiceSource/NewInvoiceItem）、ksef/qr（GenerateVerificationLink/GenerateCertificateVerificationLink/QRBaseURL/LoadCertificate/ExtractCertSerial）、ksef/api（ogen 生成的完整 KSeF API 类型与客户端）、ksef/tpl、ksef/keys、ksef/rsa、ksef/sig、ksef/util、png；内置 data/mfkeys/{demo,prod,test}/publicKey.pem 与 data/testing XML 样例。",
+          "QR 验证链接（KOD I/KOD II）：QRBaseURL 把 base URL 中 host 的 `api-`/`api.` 替换为 `qr-`/`qr.` 并去掉 path/query（api.ksef→qr.ksef、api-test→qr-test、api-demo→qr-demo；非 api host 仅去路径；空串或缺少 scheme/host 报错）。GenerateVerificationLink 输出 `https://qr-test.ksef.mf.gov.pl/invoice/<10位NIP>/<DD-MM-YYYY>/<Base64URL(传入hash)无填充>`；探针 5260250995 与日期 2024-12-31、SHA256(<Invoice/>) 得 `.../invoice/5260250995/31-12-2024/uNu_smIOk0ZIA2So2TWg_yA4zpusdzj17FjyLmOdJgc`，带 `-` 的 NIP 去非数字后同样通过；KOD II 支持 RSA-PSS/ECDSA 签名并可从证书取大写 HEX 序列号。",
+          "AES-256-CBC + PKCS#7：字节 API 对 0/1/15/16/17/32/100 字节数据往返一致（0→16 字节，16→32，100→112）；密钥非 32 字节/IV 非 16 字节/密文非块倍数/空密文/篡改填充均返回波兰语错误；随机 32 字节密钥与 16 字节 IV；GetMetadata 返回 size 与 32 字节原始 SHA-256（注释写 Base64 但实际为 raw）。关键缺陷：DecryptFileAESCBCPKCS5 对所有探针文件大小（0/1/16/100/65536/70000/131072）都返回 `niepoprawny padding` 且即时报错时输出文件仍被写入错误长度（100→96、65536→65552、131072→131104），仅 n=16 输出内容碰巧一致；只有加密字节 API 与 batch 内解密路径可正常工作。",
+          "批量 ZIP：BuildBatchFromSource 从 InvoiceSource（NewFileInvoiceSource 读文件）生成临时 ZIP，按 MaxPartSize（默认 100MiB）切分并用同一 AESKey/IV 逐段加密输出 `*.part-000.enc`；探针 2 份 XML 默认清理关闭时 zip 292 字节、MaxPartSize=200 得 2 段（200+92 字节，密文 208+96）且解密片段与 zip 对应切片完全一致、InvoiceHashes 的 SHA-256 与原文一致、ZipSHA256 32 字节；CleanupPlainZip=true 时删除明文 zip；空源报 `no invoices produced by source`，缺文件报 invoice source error，nil source 空指针 panic；NewInvoiceItem 预计算 SHA-256 且文档提醒不得改 XML。",
+          "令牌与工具：ParseKsefTokenExpiryDate 仅接受 4 段且第 3 段 `exp-YYYYMMDD` 的令牌（20251231→2025-12-31T00:00:00Z，闰日 20240229 ok、20250229/20251301/缺 exp/5 段/空字段/short 均 false）；Environment 取值 test/demo/prod，BaseURL 分别为 api-test/api-demo/api.ksef.mf.gov.pl/v2，非法值调用 BaseURL/Name 直接 panic `Invalid environment`；util.GetEnvOrFailed 在缺失环境变量时调用 logrus.Fatal 直接退出进程。上游定向测试除 png 包外全部 ok（ksef 0.553s、api 0.435s、batch 1.477s、keys 0.586s、qr 1.042s、sig 1.704s、tpl 1.852s、util 2.023s），png 用例因向只读模块缓存写 test-output.png 报 permission denied。"
+        ],
+        "use_cases": [
+          "在 Go 后端对接波兰 KSeF 2.0：用 ksef.Client 的 AuthFacade 做 KSeF Token 或 XAdES 认证、TokenProvider 管理多 NIP 令牌缓存与刷新，然后开交互会话加密提交发票、查询处理状态与 UPO。",
+          "批量提交大量发票：用 batch.BuildBatchFromSource 配合自定义 InvoiceSource 生成 ZIP，按 MaxPartSize 切分并 AES-256-CBC 加密成多个 part，结合 BatchResult 的偏移/密文哈希上报 KSeF。",
+          "生成发票/证书二维码验证链接：用 qr.GenerateVerificationLink 生成 KOD I 链接，或用 GenerateCertificateVerificationLink 对 host+path 做 RSA-PSS/ECDSA 签名生成 KOD II 链接，配合 png 包输出 PNG。",
+          "检索与导出：使用 Client.QueryInvoicesMetadata、Export 异步导出并解密合并 ZIP、CollectiveIdentifier 生成/查询集体标识符、InternalID 管理子单位；用 ksef/aes 字节 API 做会话密钥加解密。"
+        ],
+        "boundaries": [
+          "README 明确“不是全功能 SDK”：只覆盖认证、证书、令牌、加解密、交互/批量提交、结果/UPO、查询下载、导出、集体/内部标识符、QR 等核心操作，其余 KSeF API 逐步补充；关闭认证会话、部分 WithMetadata 变体等返回结构需按文档区分。",
+          "文件解密函数 DecryptFileAESCBCPKCS5 有严重缺陷：探针所有大小（0/1/16/100/65536/70000/131072）均返回 `niepoprawny padding` 并在错误前写入错误长度数据（100→96、131072→131104）；批量/内存场景应改用 DecryptBytesAESCBCPKCS5 或自行按块处理，不要直接信任该文件 API。",
+          "NIP 只做去非数字与长度 10 校验：5260250995、带连字符写法、甚至 1234567890 与 0000000000 都生成合法 URL，不校验波兰 NIP 加权校验位；GenerateVerificationLink 不校验 invoiceHash 长度或是否为 SHA-256（nil 得到尾部空段 `/`，3 字节得到 `AQID`）。",
+          "Environment 非法值在 BaseURL()/Name() 中直接 panic（非 error）；util.GetEnvOrFailed 用 logrus.Fatal 退出进程（库函数不适合嵌入服务）；batch 对 nil InvoiceSource 直接空指针 panic；缺文件/空 XML 报错前会留下临时 ZIP（CleanupPlainZip 默认 false），且所有 part 共用同一 AESKey 与 IV（代码注释承认是 KSeF 规范已知安全问题）。",
+          "GetMetadata 的 HashSHA 实际是 32 字节原始 SHA-256 而注释写 Base64；qr 测试用例默认缺少 KSEF_CERT_* 环境变量与 test/test-sign.crt 时跳过；png 包测试会向当前目录写 test-output.png，在只读模块缓存下报 permission denied；依赖树较大（ogen/godss/etree 等），API 由 ogen 生成为主，根模块 go 1.27 + toolchain 1.27.4 要求较新。"
+        ],
+        "evidence": {
+          "build": "使用 tag v1.2.0（仓库 alapierre/go-ksef-client）；go.mod 声明 module github.com/alapierre/go-ksef-client、go 1.27、toolchain go1.27.4，require ogen v1.25.0、go-faster/errors v0.8.0、go-faster/jx v1.2.0、godss v0.0.6、etree v1.8.1、logrus v1.10.2、skip2/go-qrcode、testify v1.12.1、pkcs8 等；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，先 go get sig/png 包补齐 go.sum；`go test github.com/alapierre/go-ksef-client/... -count=1` 除 png（写只读目录 test-output.png permission denied）外全部 ok（ksef 0.553s、api 0.435s、batch 1.477s、keys 0.586s、qr 1.042s、sig 1.704s、tpl 1.852s、util 2.023s）；探针源码/输出见 .trae/reports/oss/probes/R161-alapierre-go-ksef-client/。",
+          "license_check": "回读模块缓存 LICENCE 为 Apache License Version 2.0（January 2004）；README 标注 badges 与 Apache 风格；文件名为英式 LICENCE。",
+          "observed": "QRBaseURL api→qr host mapping test/demo/prod; empty and scheme-less errors; non-api host path stripped. GenerateVerificationLink 5260250995 2024-12-31 hash -> https://qr-test.ksef.mf.gov.pl/invoice/5260250995/31-12-2024/uNu_smIOk0ZIA2So2TWg_yA4zpusdzj17FjyLmOdJgc; dashed NIP same; invalid checksum 1234567890 and 0000000000 accepted; 9/11/non-digit errors; nil hash trailing slash; 3-byte hash AQID. ParseKsefTokenExpiryDate valid/invalid matrix. AES bytes roundtrip 0/1/15/16/17/32/100; bad key/iv/non-block/tampered/empty errors; file API all sizes dec_err niepoprawny padding and wrong output lengths (100->96, 65536->65552, 131072->131104); metadata raw sha len 32. Batch 2 XML zip 292 bytes, MaxPartSize 200 -> parts 200/92 cipher 208/96, decrypt matches zip slices, hashes match, cleanup removes zip, empty/missing errors, nil source panic. Invalid env BaseURL/Name panic Invalid environment. png test permission denied writing test-output.png.",
+          "note": "R161 T-B：真实回源 v1.2.0 缓存 + 8 个可运行测试包通过（png 环境权限失败已记录）+ 探针覆盖 QR 链接/NIP 只验长度/令牌过期解析/AES 字节与文件 API 缺陷/批量分包与清理，Apache-2.0 已核对。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "tax-automate-go-datev",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R160：按轮次将候选 github.com/tax-automate/go-datev 从 T-A 升级为 T-B；依据伪版本 v0.0.0-20230618115043-94622f9fe220 的 go.mod/LICENCE/源码/XSD、go1.27.5 探针（CSV 头/行/BOM/列数、校验错误静默、日期与 Leistungsdatum 缺陷、多期间文件名覆盖、XMLFactory 未接入 Exporter、VAT ID 正则 XI 失效、BuKey 映射）与上游测试结果整理。",
