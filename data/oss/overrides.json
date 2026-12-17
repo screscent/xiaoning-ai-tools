@@ -1,6 +1,44 @@
 {
   "items": [
     {
+      "id": "github-com-steffenfritz-bagit",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R127：按轮次将候选 github.com/steffenfritz/bagit 从 T-A 升级为 T-B；依据 v0.4.0 的 LICENSE/README/源码、go1.27.5 创建/校验/篡改/缺失/夹具/fetch 探针与可写副本测试整理。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的 BagIt（RFC 8493）打包与校验库：Bagit 结构体经 Create/Tarit 生成含 bagit.txt、payload 清单、bag-info.txt（Payload-Oxum）与可选 tagmanifest 的目录或 tar 包，Validate 检查清单哈希、Oxum、标签清单并处理 fetch.txt；适合归档与数字保存流水线，但错误处理内部使用 panic。",
+        "capabilities": [
+          "导出 Bagit 结构体（Timestamp/Hashfunc/Bagname/Oxum/SrcDir/OutDir/HashAlg/FetchFile/FetchManifest/AddHeader/TagManifest）、常量 BagitVer=1.0 与 TagFileCharEnc=UTF-8、New()、Create(verbose)、Tarit(srcDir,outFile)、Validate(srcDir,verbose)、ValidateFetchFile、ValidateTagmanifests，并提供 cmd/gobagit 命令行。",
+          "本站 go1.27.5 探针（相对目录 srcdir 含 a.txt=\"hello bagit\" 与 sub/b.txt=\"world\"，sha256 清单 + sha512 tagmanifest）：Create err=nil、Oxum={Bytes:16,Filecount:2}；生成 bagit.txt=`BagIt-Version: 1.0`/`Tag-File-Character-Encoding: UTF-8`、bag-info.txt=`Bag-Software-Agent: bagit ...`/Bagging-Date/Payload-Oxum: 16.2、manifest-sha256.txt 两行（hash + `data/srcdir/a.txt` 与 `data/srcdir/sub/b.txt`）、tagmanifest-sha512.txt 覆盖 bag-info/bagit/manifest 且不含自身。",
+          "校验：新建 Bagit.Validate(\"outbag\",false) 得 true；把 outbag/data/srcdir/a.txt 改为 tampered 后 Validate 得 false（err=nil）；还原并删除 sub/b.txt 后 Validate 同样 false；仓库夹具 LoC_Bag_01=true、LoC_Bag_02=false；ValidateFetchFile 对 fetch.txt/fetch_dash.txt/fetch_fail.txt/fetch_nan.txt 输出 (true,true,2783,2)、(true,false,2783,3)、(false,false,0,0)、(false,false,0,0)。",
+          "在 /tmp 可写副本补 module go.mod 后 `go test . -count=1` 通过（0.435s）；仓库 v0.4.0 未随包提供 go.mod（GOPATH 风格），依赖 lz4/xz 由主模块间接引入；归档、校验与篡改检测探针均按预期返回。"
+        ],
+        "use_cases": [
+          "数字保存/归档流水线按 RFC 8493 生成 BagIt 目录（payload + manifest + bag-info + 可选 tagmanifest），供长期保存与移交校验。",
+          "对已有 bag 做完整性与篡改检查：核对 payload 哈希、Payload-Oxum、tagmanifest 与 fetch.txt 语法。",
+          "通过 cmd/gobagit 命令行快速 create/validate，或自定义 header.json 添加 Source-Organization、Contact-Email 等 bag-info 字段。"
+        ],
+        "boundaries": [
+          "错误处理偏激进：内部 e(err) 使用 log.Panicln，Create 中目录已存在、源文件缺失、header JSON 读取失败、写文件失败等都会 panic 而非返回 error（Validate 也调用 e）；生产集成需预校验输入、defer recover 或在独立进程调用。",
+          "New() 只初始化 Timestamp，其余字段均为 nil 指针；Create 会直接解引用 *SrcDir/*OutDir/*HashAlg/*FetchFile/*FetchManifest/*AddHeader/*TagManifest，调用前必须全部赋值（可选项传指向空字符串的指针），否则 nil panic。",
+          "Create 用 os.Mkdir(OutDir) 要求输出目录不存在且父目录存在（不是 MkdirAll，也不覆盖已有目录）；生成目录权限 0700。Tarit 源码忽略内部 tarbag 错误并恒返回 nil，tar 失败不会在返回值体现。",
+          "SrcDir 原样嵌入 manifest 与 data 路径：相对路径 srcdir 会生成 `data/srcdir/a.txt` 并把 srcdir 前缀保留在 data 下；传入绝对路径时清单会带机器相关绝对路径，跨机器/Validate 匹配与可移植性变差。",
+          "Validate 只取遍历到的第一个 manifest-* 文件，忽略其他 payload 清单；Oxum 仅当 bag-info.txt 存在时才比对；篡改/缺文件返回 (false,nil) 而非错误；ValidateFetchFile 只做语法与长度/Oxum 汇总，不校验 fetch 条目哈希与 manifest 算法一致。",
+          "HashAlg=md5 时 Create 会打印碰撞警告并 sleep 5 秒；README 声明 0.4.0 仅支持单个 payload manifest、不支持额外 tag 目录。",
+          "v0.4.0 无上游 go.mod（GOPATH 风格，使用 ioutil），仓库最近推送 2022-02-22、archived=false、默认分支 master；未做 fuzz/恶意路径/符号链接/大文件测试，仅验证上述相对目录、夹具与 fetch 语法探针。",
+          "MIT License（Copyright (c) 2019 Steffen Fritz (fritz.wtf)）；GitHub API license=mit。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/steffenfritz/bagit v0.4.0（仓库 steffenfritz/bagit，master 最新 tag）；v0.4.0 无 go.mod，go get 经代理解析并引入 pierrec/lz4 与 ulikunitz/xz、xi2/xz 间接依赖；本站 go1.27.5 darwin/arm64 在可写副本补充 go.mod 后 `go test . -count=1` 通过（0.435s）。",
+          "license_check": "回读模块缓存 LICENSE 为 MIT License（Copyright (c) 2019 Steffen Fritz (fritz.wtf)）；GitHub API license=mit；仓库 archived=false，最近推送 2022-02-22，默认分支 master。",
+          "observed": "Create(srcdir→outbag, sha256, tag sha512) err=nil Oxum=16.2；bagit.txt/ bag-info.txt/ manifest-sha256.txt/ tagmanifest-sha512.txt 内容符合预期且 tagmanifest 不含自身；data 下保留 srcdir 前缀且 a.txt=hello bagit；Validate 合法=true；篡改 a.txt=false；删除 sub/b.txt=false；LoC_Bag_01=true/LoC_Bag_02=false；ValidateFetchFile 四个夹具分别 (true,true,2783,2)、(true,false,2783,3)、(false,false,0,0)、(false,false,0,0)。",
+          "note": "结果仅证明 v0.4.0 在 go1.27.5 下上述创建/校验/篡改/缺失/夹具/fetch 探针与可写副本测试；不代表 tar/大文件/fuzz/绝对路径/并发或全部 CLI 选项保证。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "bigcache",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R126：按轮次将候选 github.com/allegro/bigcache 从 T-A 升级为 T-B；依据 v3.2.0 的 go.mod/LICENSE/README/源码、go1.27.5 Set/Get/Delete/Iterator/容量/过期探针与目标测试整理；同时纠正模块路径为当前主版本 github.com/allegro/bigcache/v3。",
