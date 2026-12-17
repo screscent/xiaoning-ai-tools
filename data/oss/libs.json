@@ -28755,15 +28755,35 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "JSON:API 规范的 Go 客户端与服务端库：提供结构化资源的编解码、关系/链接/元数据与 includes 处理、HTTP 服务端 mux、类型化客户端与中间件；适合实现符合 JSON:API 的 REST API，但默认配置下的类型检查、错误处理与性能边界需按业务核对。",
     "source_seq": 998,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "结构化资源接口：实现 ResourceID/ResourceType 与 ResourceUnmarshaler.SetResourceID 后，可用 jsonapi.Marshal/Unmarshal 处理单资源与集合。",
+      "本站 go1.27.5 探针：Article{ID:art-1, Title:Hello, Content:World} 经 Marshal 得 90 字节 JSON `{\"data\":{\"id\":\"art-1\",\"type\":\"articles\",\"attributes\":{\"title\":\"Hello\",\"content\":\"World\"}}}`；Unmarshal 读回 id/title/content 一致且 err=nil；两个资源切片 Marshal 得 152 字节 data 数组。",
+      "README 列出：资源/关系/链接/meta/errors/includes、类型安全 Marshaling、创建/更新/关系操作的 Unmarshaling、HTTP Server mux 与上下文注入、类型化 HTTP 客户端（CRUD/关系/分页/中间件）、可插拔链接解析、可选类型校验与 include 深度限制。",
+      "版本 v2.5.0（go.mod 声明 go 1.24.4）；从可写源码副本运行根包 `go test . -count=1` 通过（1.009s）。"
+    ],
+    "use_cases": [
+      "实现符合 JSON:API 规范的 REST 资源端点：用 Marshal/Unmarshal 统一处理 data/attributes/relationships 文档结构。",
+      "作为 HTTP 服务端 mux + 类型化客户端的共用库，构建/消费支持 include、分页、关系操作与中间件的 JSON:API 服务。",
+      "在内部服务间约定 JSON:API 文档格式，集中处理资源标识、链接生成、错误与 meta 字段。"
+    ],
+    "boundaries": [
+      "本站只验证单资源/切片 Marshal、单资源 Unmarshal、错误 JSON 与 type 不匹配样本；未验证关系 include、分页、HTTP 服务端/客户端、中间件、链接解析、并发与性能。",
+      "探针中目标类型 articles 收到 type=other 的文档时默认 Unmarshal 返回 nil（未报类型不匹配）；README 称类型校验为 optional，业务需确认相应选项或自行校验 type。",
+      "非法 JSON 返回非 nil 错误；但错误结构/状态码映射、未知字段、部分更新与关系操作需按目标业务与 JSON:API 规范逐项核对。",
+      "该库是 JSON:API 规范实现，不提供认证、授权、数据库/存储、缓存或限流；这些需由上层 HTTP 框架与业务服务实现。",
+      "版本 v2.5.0，go.mod 要求 go 1.24.4（较新），依赖 testify 与间接 yaml.v3 等；LICENSE 原文 MIT（Copyright (c) 2025 Nathan Simpson），部署前核对构建镜像 Go 版本与依赖许可。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/nisimpson/jsonapi/v2 v2.5.0（仓库 nisimpson/jsonapi，main 最新标签）；go.mod 声明 go 1.24.4；本站 go1.27.5 darwin/arm64 从模块代理获取，并在可写源码副本运行根包 `go test . -count=1` 通过（1.009s）。",
+      "license_check": "回读 v2.5.0 LICENSE 原文为 MIT License（Copyright (c) 2025 Nathan Simpson）；GitHub API license=mit；仓库 archived=false，最近推送 2026-08-24。",
+      "observed": "Marshal 单资源得 90 字节 `{\"data\":{\"id\":\"art-1\",\"type\":\"articles\",\"attributes\":{\"title\":\"Hello\",\"content\":\"World\"}}}` 且 err=nil；Unmarshal 回读 id=art-1、title=Hello、content=World 且 err=nil；切片 Marshal 得 152 字节 data 数组；type=other 文档默认 Unmarshal err=nil；非法 JSON 返回非 nil 错误。",
+      "note": "结果仅证明 v2.5.0 在 go1.27.5 下上述单资源/切片编解码与根包测试；不代表 HTTP 集成、关系 include、分页、类型校验配置或生产性能。"
+    },
     "updated_at": "2026-12-16"
   },
   {
