@@ -1,6 +1,48 @@
 {
   "items": [
     {
+      "id": "sony-gobreaker",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R135：按轮次将候选 github.com/sony/gobreaker 从 T-A 升级为 T-B；依据 v2.4.0 的 go.mod/LICENSE/README/源码、go1.27.5 断路器/半开/分类/排除/panic/窗口/TwoStep/Distributed 探针与上游测试整理；同时纠正模块路径为当前主版本 github.com/sony/gobreaker/v2。",
+      "date": "2026-12-18",
+      "fields": {
+        "module": "github.com/sony/gobreaker/v2",
+        "summary": "Go 的熔断器库：以泛型 CircuitBreaker[T] 封装请求函数，按 closed/half-open/open 状态机统计结果，支持 ReadyToTrip 触发熔断、超时后半开探测、MaxRequests、滑动窗口、IsSuccessful/IsExcluded 分类与 OnStateChange 回调，并提供 TwoStepCircuitBreaker 与基于外部存储的分布式断路器；适合 RPC/HTTP 下游保护。",
+        "capabilities": [
+          "导出 State（StateClosed=0/StateHalfOpen=1/StateOpen=2 及 String：closed/half-open/open）、ErrOpenState、ErrTooManyRequests、Settings{Name,MaxRequests,Interval,BucketPeriod,Timeout,ReadyToTrip,OnStateChange,IsSuccessful,IsExcluded}、NewCircuitBreaker[T]、CircuitBreaker[T] 的 Execute/Name/State/Counts、Counts{Requests,TotalSuccesses,TotalFailures,TotalExclusions,ConsecutiveSuccesses,ConsecutiveFailures}；另有 TwoStepCircuitBreaker[T]（Allow 返回 done(err) 回调）、DistributedCircuitBreaker[T]/NewDistributedCircuitBreaker/SharedDataStore（Lock/Unlock/GetData/SetData）/SharedState，以及 ErrNoSharedStore/ErrNoSharedState。",
+          "默认断路器探针：Name=default；一次成功 Execute 得 val=42、err=nil，Counts{Requests:1,TotalSuccesses:1,ConsecutiveSuccesses:1}；连续 5 次失败后仍 closed（Requests:6,TotalSuccesses:1,TotalFailures:5,ConsecutiveFailures:5）；第 6 次失败触发 open 并回调 OnStateChange default:closed->open；状态切换后 Counts 清零；open 期间 Execute 立即返回 circuit breaker is open（errors.Is(err,ErrOpenState)=true）且请求函数调用次数不增加。",
+          "半开/分类/异常/窗口：Timeout=60ms 后 State=half-open；MaxRequests=2 时连续两次成功（11、22）后闭合，事件 closed->open、open->half-open、half-open->closed；半开任一次失败立即重新 open；IsSuccessful 将 soft 错误计成功，IsExcluded 将 context.Canceled 计入 TotalExclusions=1 且不触发熔断（Requests:2,TotalSuccesses:1,TotalFailures:0）；Execute 内 panic 被计为失败并按原值 kaboom 重新 panic，两次失败后 open；Interval=60ms 到期清零计数，再失败 1 次仍 closed；Interval=90ms+BucketPeriod=30ms 滚动窗口等待 100ms 后旧失败滚出，再失败 1 次 Counts{Requests:1,TotalFailures:1} 且 closed。",
+          "TwoStep 与 Distributed：Allow→done(errf) 触发 open（Counts 清零）；open 时 Allow 返回 ErrOpenState（errors.Is=true）；Timeout 后第一次 Allow 成功、第二次 Allow 返回 ErrTooManyRequests（MaxRequests=1）且 State 仍 half-open；done(nil) 后闭合；nil SharedDataStore 构造 DistributedCircuitBreaker 返回 ErrNoSharedStore；内存 SharedDataStore 下 d1 两次失败后 open 并写入共享状态，新建 d2 读到 open，Execute 直接返回 circuit breaker is open 且请求函数调用 0 次；等待 Timeout 后 d2.State=half-open，Execute 成功返回 33 且调用 1 次。上游 `go test github.com/sony/gobreaker/v2 -count=1` 通过（4.182s；另次 4.665s）。"
+        ],
+        "use_cases": [
+          "RPC、HTTP API 或数据库调用等远程依赖保护：将请求包进 Execute，当失败达到阈值时快速返回 ErrOpenState，避免雪崩与无效等待。",
+          "需要在半开阶段限制探测流量、按超时自动恢复，或对特定错误分类（如把业务软错误算成功、把 context 取消排除）的场景。",
+          "多进程/多实例需要共享熔断状态时，实现 SharedDataStore 适配外部存储（仓库另有独立子模块 github.com/sony/gobreaker/v2/redis）以协调 open/half-open。",
+          "不便在 Execute 闭包内完成的框架集成可使用 TwoStepCircuitBreaker：先 Allow 决定是否放行，再在请求结束时调用 done(err) 上报结果。"
+        ],
+        "boundaries": [
+          "模块路径已纠正为 /v2：当前主版本是 github.com/sony/gobreaker/v2 v2.4.0（v2/go.mod：go 1.22.0、toolchain go1.22.10，测试依赖 testify v1.8.4）；仓库根目录仍保留旧模块 github.com/sony/gobreaker（tag v1.0.0，go 1.12），直接 go get 根路径会拿到旧版；安装应使用 `go get github.com/sony/gobreaker/v2`。",
+          "状态切换会清空计数：探针中 open 后 Counts 全为 0、半开成功后闭合 Counts 也为 0；依赖触发时刻的失败计数做告警/指标时，应通过 OnStateChange 或外部指标记录，而不是切换后读取 Counts。",
+          "默认值较保守：ReadyToTrip 默认在 ConsecutiveFailures > 5（第 6 次连续失败）时才触发 open；Timeout<=0 默认 60 秒；MaxRequests=0 归一为 1；Interval<=0 表示 closed 状态不清计数；生产应按下游 SLA 显式配置。",
+          "错误语义：open 时 Execute 立即返回 ErrOpenState 且不执行请求函数；half-open 下超过 MaxRequests 的并发/在途请求返回 ErrTooManyRequests；应使用 errors.Is 判断哨兵错误；请求本身返回的值与错误会原样返回（被熔断拒绝时返回 T 的零值）。",
+          "Execute 中 panic 会被计为一次失败并保留原 panic 值重新抛出；若业务需要自行 recover，应在请求函数内部处理；IsExcluded 返回 true 的错误既不计成功也不计失败但仍返回给调用方；IsSuccessful/IsExcluded/ReadyToTrip/OnStateChange 在断路器互斥锁内被调用（源码检查），回调必须短小且不得回调同一断路器（如再调 State/Execute 可能死锁）。",
+          "滑动窗口边界：BucketPeriod<=0 时使用固定窗口（Interval<=0 则不清零）；Interval 与 BucketPeriod 同时设置时 Interval 会向上取整为 BucketPeriod 的整数倍；探针验证 90ms/30ms 窗口等待 100ms 后旧失败滚出；窗口按时间桶逐步淘汰，未做时钟回拨或高并发下桶竞争的专项验证。",
+          "TwoStep CircuitBreaker 必须配对 done(err)：Allow 后不调用 done 会留下已完成 Request 计数而未上报结果（源码中 Requests 在 Allow 时递增），可能影响半开阶段的 validRequests 判断；本次探针覆盖正常配对、open 拒绝与半开超限拒绝。",
+          "DistributedCircuitBreaker 依赖外部 SharedDataStore 的 Lock/Unlock/GetData/SetData，nil store 直接返回 ErrNoSharedStore；共享状态以 JSON 存入 store，状态键为 gobreaker:state:<Name>、锁键为 gobreaker:mutex:<Name>；该类型只做状态同步与锁，不自带存储或重试退避之外的容错。",
+          "Redis 适配不在核心模块内：仓库 v2/redis 是独立子模块 github.com/sony/gobreaker/v2/redis（自有 go.mod，依赖 go-redsync/redsync/v4 v4.13.0、redis/go-redis/v9 v9.7.3，测试用 miniredis/v2 v2.33.0），核心模块 zip 不包含它；本次只探测内存 SharedDataStore，未验证 Redis 子模块或真实 Redis 故障场景。",
+          "版本与许可：v2.4.0（2026-01-01，仓库默认分支 master、最近推送 2026-02-07、archived=false）；LICENSE 为 MIT License（Copyright 2015 Sony Corporation），GitHub API license=mit；本次仅验证单线程探针与上游包测试（4.182s），未覆盖高并发基准、时钟异常、存储故障或跨进程真实部署。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/sony/gobreaker/v2 v2.4.0（仓库 sony/gobreaker，v2 为当前主版本，README 指向 v2）；v2/go.mod 声明 go 1.22.0、toolchain go1.22.10，测试依赖 github.com/stretchr/testify v1.8.4；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/sony/gobreaker/v2 -count=1` 通过（4.182s；另次 4.665s）；探针源码/输出见 .trae/reports/oss/probes/R135-sony-gobreaker/。",
+          "license_check": "回读模块缓存 LICENSE 为 The MIT License (MIT)，Copyright 2015 Sony Corporation；GitHub API license=mit；仓库 archived=false，默认分支 master，最近推送 2026-02-07。",
+          "observed": "State closed/half-open/open/unknown state: 9；default 成功 val42 counts R1 S1 CS1；5 次失败 closed R6 S1 F5 CF5；第6次 open 回调 closed->open；open 再 Execute ErrOpenState 且 req 不调用；timeout60ms half-open，MaxRequests2 两次成功 11/22 后 closed；半开失败即重新 open；IsSuccessful(soft)=成功；IsExcluded(context.Canceled) 使 Requests2 Success1 Fail0 Excl1；panic(kaboom) 失败并重新 panic，2 次 open；Interval 到期清零，再败 1 次仍 closed；90/30ms 滚动窗口 100ms 后旧失败滚出，再败 1 次 R1 F1 closed；TwoStep open ErrOpenState、half-open 第二次 Allow ErrTooManyRequests、done(nil) 闭合；Distributed nil store ErrNoSharedStore，内存 store 下跨实例 open 拒绝且 req 调用 0，timeout 后 half-open 成功返回 33；测试 4.182s。",
+          "note": "结果仅证明 v2.4.0 在 go1.27.5 darwin/arm64 下上述探针与上游测试；不代表 Redis 子模块、真实多实例部署、高并发基准或时钟/存储故障场景。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "zingyao-chinese-number",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R134：按轮次将候选 github.com/ZingYao/chinese_number 从 T-A 升级为 T-B；依据 v1.0.0 的 go.mod/LICENSE/README/源码、go1.27.5 中英数字双向转换探针与确定性包测试整理，并记录前导十/亿级多余万/未知单字符静默等实测边界。",

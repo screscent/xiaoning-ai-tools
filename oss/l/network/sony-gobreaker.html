@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>sony/gobreaker 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="sony/gobreaker 是 网络与系统 / 可观测与监控 场景下的 Go 开源库，模块路径为 github.com/sony/gobreaker。 查看 Go 模块 github.com/sony/gobreaker…">
+<meta name="description" content="Go 的熔断器库：以泛型 CircuitBreaker[T] 封装请求函数，按 closed/half-open/open 状态机统计结果，支持 ReadyToTrip… 查看 Go 模块…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/network/sony-gobreaker.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="sony/gobreaker 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="sony/gobreaker 是 网络与系统 / 可观测与监控 场景下的 Go 开源库，模块路径为 github.com/sony/gobreaker。 查看 Go 模块 github.com/sony/gobreaker…">
+<meta property="og:description" content="Go 的熔断器库：以泛型 CircuitBreaker[T] 封装请求函数，按 closed/half-open/open 状态机统计结果，支持 ReadyToTrip… 查看 Go 模块…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/network/sony-gobreaker.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,14 +20,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="sony/gobreaker 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="sony/gobreaker 是 网络与系统 / 可观测与监控 场景下的 Go 开源库，模块路径为 github.com/sony/gobreaker。 查看 Go 模块 github.com/sony/gobreaker…">
+<meta name="twitter:description" content="Go 的熔断器库：以泛型 CircuitBreaker[T] 封装请求函数，按 closed/half-open/open 状态机统计结果，支持 ReadyToTrip… 查看 Go 模块…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"sony/gobreaker","description":"sony/gobreaker 是 网络与系统 / 可观测与监控 场景下的 Go 开源库，模块路径为 github.com/sony/gobreaker。","codeRepository":"https://github.com/sony/gobreaker","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/network/sony-gobreaker.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"sony/gobreaker","description":"Go 的熔断器库：以泛型 CircuitBreaker[T] 封装请求函数，按 closed/half-open/open 状态机统计结果，支持 ReadyToTrip…","codeRepository":"https://github.com/sony/gobreaker","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/network/sony-gobreaker.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"网络与系统","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/network/"},{"@type":"ListItem","position":4,"name":"sony/gobreaker","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/network/sony-gobreaker.html"}]}</script>
 </head>
-<body class="oss-page oss-detail" data-module="github.com/sony/gobreaker" data-key="sony-gobreaker">
+<body class="oss-page oss-detail" data-module="github.com/sony/gobreaker/v2" data-key="sony-gobreaker">
 <header class="top oss-site-header">
   <div class="wrap oss-wrap oss-header-inner">
     <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/network/index.html">网络与系统</a> / <a href="../../c/network/obs/index.html">可观测与监控</a></p>
   <h1>sony/gobreaker</h1>
-  <p class="oss-lead">sony/gobreaker 是 网络与系统 / 可观测与监控 场景下的 Go 开源库，模块路径为 github.com/sony/gobreaker。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的熔断器库：以泛型 CircuitBreaker[T] 封装请求函数，按 closed/half-open/open 状态机统计结果，支持 ReadyToTrip…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/sony/gobreaker" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -55,35 +55,35 @@
 <div class="oss-detail-content">
 <section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
   <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
-  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/sony/gobreaker</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>推荐</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>0.01 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>网络与系统 / 可观测与监控</dd></div></dl>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/sony/gobreaker/v2</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>推荐</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>0.01 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>网络与系统 / 可观测与监控</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>sony/gobreaker 是 网络与系统 / 可观测与监控 场景下的 Go 开源库，模块路径为 github.com/sony/gobreaker。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的熔断器库：以泛型 CircuitBreaker[T] 封装请求函数，按 closed/half-open/open 状态机统计结果，支持 ReadyToTrip 触发熔断、超时后半开探测、MaxRequests、滑动窗口、IsSuccessful/IsExcluded 分类与 OnStateChange 回调，并提供 TwoStepCircuitBreaker 与基于外部存储的分布式断路器；适合 RPC/HTTP 下游保护</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/sony/gobreaker" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/network/obs/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>导出 State（StateClosed=0/StateHalfOpen=1/StateOpen=2 及 String：closed/half-open/open）、ErrOpenState、ErrTooManyRequests、Settings{Name,MaxRequests,Interval,BucketPeriod,Timeout,ReadyToTrip,OnStateChange,IsSuccessful,IsExcluded}、NewCircuitBreaker[T]、CircuitBreaker[T] 的 Execute/Name/State/Counts、Counts{Requests,TotalSuccesses,TotalFailures,TotalExclusions,ConsecutiveSuccesses,ConsecutiveFailures}；另有 TwoStepCircuitBreaker[T]（Allow 返回 done(err) 回调）、DistributedCircuitBreaker[T]/NewDistributedCircuitBreaker/SharedDataStore（Lock/Unlock/GetData/SetData）/SharedState，以及 ErrNoSharedStore/ErrNoSharedState。</li><li>默认断路器探针：Name=default；一次成功 Execute 得 val=42、err=nil，Counts{Requests:1,TotalSuccesses:1,ConsecutiveSuccesses:1}；连续 5 次失败后仍 closed（Requests:6,TotalSuccesses:1,TotalFailures:5,ConsecutiveFailures:5）；第 6 次失败触发 open 并回调 OnStateChange default:closed-&gt;open；状态切换后 Counts 清零；open 期间 Execute 立即返回 circuit breaker is open（errors.Is(err,ErrOpenState)=true）且请求函数调用次数不增加。</li><li>半开/分类/异常/窗口：Timeout=60ms 后 State=half-open；MaxRequests=2 时连续两次成功（11、22）后闭合，事件 closed-&gt;open、open-&gt;half-open、half-open-&gt;closed；半开任一次失败立即重新 open；IsSuccessful 将 soft 错误计成功，IsExcluded 将 context.Canceled 计入 TotalExclusions=1 且不触发熔断（Requests:2,TotalSuccesses:1,TotalFailures:0）；Execute 内 panic 被计为失败并按原值 kaboom 重新 panic，两次失败后 open；Interval=60ms 到期清零计数，再失败 1 次仍 closed；Interval=90ms+BucketPeriod=30ms 滚动窗口等待 100ms 后旧失败滚出，再失败 1 次 Counts{Requests:1,TotalFailures:1} 且 closed。</li><li>TwoStep 与 Distributed：Allow→done(errf) 触发 open（Counts 清零）；open 时 Allow 返回 ErrOpenState（errors.Is=true）；Timeout 后第一次 Allow 成功、第二次 Allow 返回 ErrTooManyRequests（MaxRequests=1）且 State 仍 half-open；done(nil) 后闭合；nil SharedDataStore 构造 DistributedCircuitBreaker 返回 ErrNoSharedStore；内存 SharedDataStore 下 d1 两次失败后 open 并写入共享状态，新建 d2 读到 open，Execute 直接返回 circuit breaker is open 且请求函数调用 0 次；等待 Timeout 后 d2.State=half-open，Execute 成功返回 33 且调用 1 次。上游 `go test github.com/sony/gobreaker/v2 -count=1` 通过（4.182s；另次 4.665s）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/sony/gobreaker" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/network/obs/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>RPC、HTTP API 或数据库调用等远程依赖保护：将请求包进 Execute，当失败达到阈值时快速返回 ErrOpenState，避免雪崩与无效等待。</li><li>需要在半开阶段限制探测流量、按超时自动恢复，或对特定错误分类（如把业务软错误算成功、把 context 取消排除）的场景。</li><li>多进程/多实例需要共享熔断状态时，实现 SharedDataStore 适配外部存储（仓库另有独立子模块 github.com/sony/gobreaker/v2/redis）以协调 open/half-open。</li><li>不便在 Execute 闭包内完成的框架集成可使用 TwoStepCircuitBreaker：先 Allow 决定是否放行，再在请求结束时调用 done(err) 上报结果。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
   <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
-  <div class="oss-command"><code id="oss-install-command">go get github.com/sony/gobreaker</code><button type="button" data-copy="go get github.com/sony/gobreaker" aria-describedby="oss-copy-status">复制命令</button></div>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/sony/gobreaker/v2</code><button type="button" data-copy="go get github.com/sony/gobreaker/v2" aria-describedby="oss-copy-status">复制命令</button></div>
   <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
   <p class="oss-muted">命令按当前核验的 module 生成；实际安装版本、Go 工具链与依赖以你的 go.mod 和下方证据为准。本页不粘贴完整示例工程，未验证的 API 请查阅上游文档。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/sony/gobreaker/v2 v2.4.0（仓库 sony/gobreaker，v2 为当前主版本，README 指向 v2）；v2/go.mod 声明 go 1.22.0、toolchain go1.22.10，测试依赖 github.com/stretchr/testify v1.8.4；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/sony/gobreaker/v2 -count=1` 通过（4.182s；另次 4.665s）；探针源码/输出见 .trae/reports/oss/probes/R135-sony-gobreaker/。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 The MIT License (MIT)，Copyright 2015 Sony Corporation；GitHub API license=mit；仓库 archived=false，默认分支 master，最近推送 2026-02-07。</dd></div><div><dt>observed</dt><dd>State closed/half-open/open/unknown state: 9；default 成功 val42 counts R1 S1 CS1；5 次失败 closed R6 S1 F5 CF5；第6次 open 回调 closed-&gt;open；open 再 Execute ErrOpenState 且 req 不调用；timeout60ms half-open，MaxRequests2 两次成功 11/22 后 closed；半开失败即重新 open；IsSuccessful(soft)=成功；IsExcluded(context.Canceled) 使 Requests2 Success1 Fail0 Excl1；panic(kaboom) 失败并重新 panic，2 次 open；Interval 到期清零，再败 1 次仍 closed；90/30ms 滚动窗口 100ms 后旧失败滚出，再败 1 次 R1 F1 closed；TwoStep open ErrOpenState、half-open 第二次 Allow ErrTooManyRequests、done(nil) 闭合；Distributed nil store ErrNoSharedStore，内存 store 下跨实例 open 拒绝且 req 调用 0，timeout 后 half-open 成功返回 33；测试 4.182s。</dd></div><div><dt>note</dt><dd>结果仅证明 v2.4.0 在 go1.27.5 darwin/arm64 下上述探针与上游测试；不代表 Redis 子模块、真实多实例部署、高并发基准或时钟/存储故障场景。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/sony/gobreaker" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/network/obs/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>模块路径已纠正为 /v2：当前主版本是 github.com/sony/gobreaker/v2 v2.4.0（v2/go.mod：go 1.22.0、toolchain go1.22.10，测试依赖 testify v1.8.4）；仓库根目录仍保留旧模块 github.com/sony/gobreaker（tag v1.0.0，go 1.12），直接 go get 根路径会拿到旧版；安装应使用 `go get github.com/sony/gobreaker/v2`。</li><li>状态切换会清空计数：探针中 open 后 Counts 全为 0、半开成功后闭合 Counts 也为 0；依赖触发时刻的失败计数做告警/指标时，应通过 OnStateChange 或外部指标记录，而不是切换后读取 Counts。</li><li>默认值较保守：ReadyToTrip 默认在 ConsecutiveFailures &gt; 5（第 6 次连续失败）时才触发 open；Timeout&lt;=0 默认 60 秒；MaxRequests=0 归一为 1；Interval&lt;=0 表示 closed 状态不清计数；生产应按下游 SLA 显式配置。</li><li>错误语义：open 时 Execute 立即返回 ErrOpenState 且不执行请求函数；half-open 下超过 MaxRequests 的并发/在途请求返回 ErrTooManyRequests；应使用 errors.Is 判断哨兵错误；请求本身返回的值与错误会原样返回（被熔断拒绝时返回 T 的零值）。</li><li>Execute 中 panic 会被计为一次失败并保留原 panic 值重新抛出；若业务需要自行 recover，应在请求函数内部处理；IsExcluded 返回 true 的错误既不计成功也不计失败但仍返回给调用方；IsSuccessful/IsExcluded/ReadyToTrip/OnStateChange 在断路器互斥锁内被调用（源码检查），回调必须短小且不得回调同一断路器（如再调 State/Execute 可能死锁）。</li><li>滑动窗口边界：BucketPeriod&lt;=0 时使用固定窗口（Interval&lt;=0 则不清零）；Interval 与 BucketPeriod 同时设置时 Interval 会向上取整为 BucketPeriod 的整数倍；探针验证 90ms/30ms 窗口等待 100ms 后旧失败滚出；窗口按时间桶逐步淘汰，未做时钟回拨或高并发下桶竞争的专项验证。</li><li>TwoStep CircuitBreaker 必须配对 done(err)：Allow 后不调用 done 会留下已完成 Request 计数而未上报结果（源码中 Requests 在 Allow 时递增），可能影响半开阶段的 validRequests 判断；本次探针覆盖正常配对、open 拒绝与半开超限拒绝。</li><li>DistributedCircuitBreaker 依赖外部 SharedDataStore 的 Lock/Unlock/GetData/SetData，nil store 直接返回 ErrNoSharedStore；共享状态以 JSON 存入 store，状态键为 gobreaker:state:&lt;Name&gt;、锁键为 gobreaker:mutex:&lt;Name&gt;；该类型只做状态同步与锁，不自带存储或重试退避之外的容错。</li><li>Redis 适配不在核心模块内：仓库 v2/redis 是独立子模块 github.com/sony/gobreaker/v2/redis（自有 go.mod，依赖 go-redsync/redsync/v4 v4.13.0、redis/go-redis/v9 v9.7.3，测试用 miniredis/v2 v2.33.0），核心模块 zip 不包含它；本次只探测内存 SharedDataStore，未验证 Redis 子模块或真实 Redis 故障场景。</li><li>版本与许可：v2.4.0（2026-01-01，仓库默认分支 master、最近推送 2026-02-07、archived=false）；LICENSE 为 MIT License（Copyright 2015 Sony Corporation），GitHub API license=mit；本次仅验证单线程探针与上游包测试（4.182s），未覆盖高并发基准、时钟异常、存储故障或跨进程真实部署。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -97,7 +97,7 @@
 </section>
 <section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
   <h2 id="oss-source-title">来源与更新</h2>
-  <p>仓库：<a href="https://github.com/sony/gobreaker" target="_blank" rel="noopener">sony/gobreaker</a><br>模块：<code>github.com/sony/gobreaker</code></p>
+  <p>仓库：<a href="https://github.com/sony/gobreaker" target="_blank" rel="noopener">sony/gobreaker</a><br>模块：<code>github.com/sony/gobreaker/v2</code></p>
   <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
 </section>
 </div>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=244898f89400" defer></script>
+<script src="../../../assets/search-index-oss.js?v=79379e91c424" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
