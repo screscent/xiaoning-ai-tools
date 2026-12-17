@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>pgvector/pgvector-go 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="pgvector/pgvector-go 是 数据与格式 / 检索索引与结构 场景下的 Go 开源库，模块路径为 github.com/pgvector/pgvector-go。 查看 Go 模块…">
+<meta name="description" content="Go 的 pgvector 向量类型绑定库：提供 Vector、HalfVector 与 SparseVector 三种类型，实现 PostgreSQL pgvector 的文本字面量、JSON、二进制与 database/sql……">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/pgvector-pgvector-go.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="pgvector/pgvector-go 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="pgvector/pgvector-go 是 数据与格式 / 检索索引与结构 场景下的 Go 开源库，模块路径为 github.com/pgvector/pgvector-go。 查看 Go 模块…">
+<meta property="og:description" content="Go 的 pgvector 向量类型绑定库：提供 Vector、HalfVector 与 SparseVector 三种类型，实现 PostgreSQL pgvector 的文本字面量、JSON、二进制与 database/sql……">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/pgvector-pgvector-go.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="pgvector/pgvector-go 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="pgvector/pgvector-go 是 数据与格式 / 检索索引与结构 场景下的 Go 开源库，模块路径为 github.com/pgvector/pgvector-go。 查看 Go 模块…">
+<meta name="twitter:description" content="Go 的 pgvector 向量类型绑定库：提供 Vector、HalfVector 与 SparseVector 三种类型，实现 PostgreSQL pgvector 的文本字面量、JSON、二进制与 database/sql……">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"pgvector/pgvector-go","description":"pgvector/pgvector-go 是 数据与格式 / 检索索引与结构 场景下的 Go 开源库，模块路径为 github.com/pgvector/pgvector-go。","codeRepository":"https://github.com/pgvector/pgvector-go","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/pgvector-pgvector-go.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"pgvector/pgvector-go","description":"Go 的 pgvector 向量类型绑定库：提供 Vector、HalfVector 与 SparseVector 三种类型，实现 PostgreSQL pgvector 的文本字面量、JSON、二进制与 database/sql…","codeRepository":"https://github.com/pgvector/pgvector-go","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/pgvector-pgvector-go.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"数据与格式","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/data/"},{"@type":"ListItem","position":4,"name":"pgvector/pgvector-go","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/pgvector-pgvector-go.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/pgvector/pgvector-go" data-key="pgvector-pgvector-go">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/data/index.html">数据与格式</a> / <a href="../../c/data/search/index.html">检索索引与结构</a></p>
   <h1>pgvector/pgvector-go</h1>
-  <p class="oss-lead">pgvector/pgvector-go 是 数据与格式 / 检索索引与结构 场景下的 Go 开源库，模块路径为 github.com/pgvector/pgvector-go。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的 pgvector 向量类型绑定库：提供 Vector、HalfVector 与 SparseVector 三种类型，实现 PostgreSQL pgvector 的文本字面量、JSON、二进制与 database/sql…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/pgvector/pgvector-go" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>pgvector/pgvector-go 是 数据与格式 / 检索索引与结构 场景下的 Go 开源库，模块路径为 github.com/pgvector/pgvector-go。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的 pgvector 向量类型绑定库：提供 Vector、HalfVector 与 SparseVector 三种类型，实现 PostgreSQL pgvector 的文本字面量、JSON、二进制与 database/sql Scanner/Valuer 互转，支持稀疏索引压缩与元素排序；适合 pgx/GORM/sqlx 等接入向量检索，但不包含数据库驱动或距离计算</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/pgvector/pgvector-go" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/search/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>导出三种向量类型：Vector（NewVector/Slice/String/Parse/EncodeBinary/DecodeBinary）、HalfVector（NewHalfVector/Slice/String/Parse/EncodeText/SetSlice）、SparseVector（NewSparseVector/NewSparseVectorFromMap/Dimensions/Indices/Values/Slice/String/Parse/EncodeBinary/DecodeBinary）；全部实现 sql.Scanner（接受 string/[]byte）与 driver.Valuer（输出文本字面量）；Vector/HalfVector 实现 json.Marshaler/Unmarshaler，SparseVector 未提供 JSON 方法。</li><li>Vector 文本与 SQL/JSON 探针：NewVector([1,2.5,-3]).String=[1,2.5,-3]；Parse([1.5,-2,0.25]) 得 [1.5 -2 0.25]；Parse([]) 与 Parse({}) 均得空 vec；Parse([1,2) 报 strconv.ParseFloat parsing &quot;&quot; invalid syntax；Parse([1, 2]) 报 parsing &quot; 2&quot; invalid syntax；Parse([abc]) 报 invalid syntax；Parse(x) 报 malformed vector literal；Value=[1,2.5,-3]；Scan([]byte([7,8])) 得 [7 8]；Scan(&quot;0.5,1.5&quot;) 得 [0.5 1]（去首尾字符）；Scan(123) 报 unsupported data type: int；JSON=[1,2.5,-3]，nil Vector JSON=null，Unmarshal [4,5.5] 得 [4 5.5]，对象输入报 cannot unmarshal object。</li><li>二进制探针：Vector [1,2.5,-3] EncodeBinary 得 hex 000300003f80000040200000c0400000（16 字节）且 DecodeBinary 还原；带前缀 []byte{0xaa} 追加得 aa000100003f800000；空 Vector 编码 00000000 且解码零长度；错误：3 字节 invalid length、unused=1 expected unused to be 0、dim=2 但仅 1 个 float invalid length、多 1 字节 invalid length；65537 维编码首 4 字节 00010000（uint16 截断）且解码 invalid length。SparseVector([0,1.5,0,-2]) dim=4 idx=[1 3] vals=[1.5 -2]、String={2:1.5,4:-2}/4、EncodeBinary hex 00000004000000020000000000000001000000033fc00000c0000000（28 字节）并可解码；错误：11 字节 invalid length、unused=1 expected unused to be 0、nnz=1 无数据 invalid length、index=9 sparsevec index out of bounds、dim=0xffffffff sparsevec cannot have negative dimensions。</li><li>HalfVector 与 SparseVector 文本/SQL 探针：HalfVector String=[1,2.5]、Parse([1.25,3])=[1.25 3]、Parse({}) 空、Parse([1,2) 与 Parse([a]) 报 strconv 错误；Value=[1,2.5]，Scan([]byte([9,8]))=[9 8]，Scan(1) unsupported，JSON=[1,2.5]，Unmarshal [6,7]=[6 7]；根模块无 HalfVector 二进制编解码。SparseVector FromMap({3:-2,1:1.5,2:0},4) 跳过零值并排序得 idx=[1 3]；越界 map index=9 panic sparsevec index out of bounds；Parse({2:1.5,4:-2}/4) 往返成功；Parse({0:1}/4) 报 out of bounds；Parse(bad)/Parse(&quot;{}&quot;) 报 malformed sparsevec literal；Parse({2:1}/4/extra) 与 {2:x}/4 报 strconv 错误；Scan([]byte/string) 成功、Scan(42) unsupported；Value={2:1.5,4:-2}/4。上游根模块无 *_test.go，`go test github.com/pgvector/pgvector-go -count=1` 输出 ? github.com/pgvector/pgvector-go [no test files]（exit 0）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/pgvector/pgvector-go" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/search/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>使用 pgx、pg/GORM/sqlx 等 Go 数据库驱动向 PostgreSQL pgvector 写入或读取 embedding 向量（Vector/HalfVector/SparseVector 提供 Scanner/Valuer 与文本字面量）。</li><li>在应用层做向量文本格式与 JSON/二进制协议转换：把切片序列化为 [1,2.5,-3]、{2:1.5,4:-2}/4 或 pgvector 二进制格式，用于日志、缓存或批量 COPY 数据准备。</li><li>稀疏检索/混合检索场景用 SparseVector 保存非零索引与值（自动丢弃零值、按索引排序），并用 HalfVector 表示低内存半精度向量字段。</li><li>单元测试中用 Vector.Parse/EncodeBinary/DecodeBinary 构造固定夹具并验证与数据库返回值格式一致。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/pgvector/pgvector-go v0.4.1（仓库 pgvector/pgvector-go，最新 tag v0.4.1，CHANGELOG 2026-07-29）；go.mod 声明 go 1.25.0 且根模块无第三方依赖；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/pgvector/pgvector-go -count=1` 输出 [no test files]（exit 0，根模块无测试）；探针源码/输出见 .trae/reports/oss/probes/R138-pgvector-pgvector-go/。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE.txt 为 MIT License，Copyright (c) 2021-2026 Andrew Kane；GitHub API license=mit；仓库 archived=false，默认分支 master，最近推送 2026-12-16。</dd></div><div><dt>observed</dt><dd>V String[1,2.5,-3] Parse[1.5,-2,0.25] ok; [] and {} empty; [1,2 err; [1, 2] err; [abc] err; x malformed; Value ok; Scan []byte [7 8] ok Scan &quot;0.5,1.5&quot;-&gt;[0.5 1] int unsupported; JSON [1,2.5,-3] nil-&gt;null unmarshal [4,5.5] object err; Vector bin 000300003f80000040200000c0400000 len16 roundtrip prefix aa append; empty 00000000; short/unused/len errors; 65537 first4 00010000 decode invalid length; HalfVector String[1,2.5] parse/scan/value/json ok; SparseVector dim4 idx[1 3] vals[1.5 -2] String{2:1.5,4:-2}/4 Slice ok; FromMap sorted skip zero; oob map panic; parse oob/malformed/strconv errors; bin 28B hex 00000004000000020000000000000001000000033fc00000c0000000 roundtrip; decode short/unused/len/oob/negdim errors; Scan string/bytes ok int unsupported; Value ok; go test [no test files] exit0。</dd></div><div><dt>note</dt><dd>结果仅证明 v0.4.1 根模块在 go1.27.5 darwin/arm64 下上述纯内存探针；不代表 PostgreSQL/pgvector 数据库往返、pgx/ent/GORM 等子模块集成、并发安全或大数据量性能。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/pgvector/pgvector-go" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/search/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>Parse 不校验方括号（源码 TODO 计划 0.5.0 修）：len==2 时任意两字符（探针 &quot;{}&quot;）都当空向量；缺右括号、非法数字和含空格（&quot;[1, 2]&quot;）会报 strconv 错误；首尾字符被直接裁掉，Scan(&quot;0.5,1.5&quot;) 这类裸逗号文本会变成 [0.5 1]；解析外部输入前应自行校验格式。</li><li>Vector 二进制维数是 uint16：EncodeBinary 用 uint16(dim) 写入且不校验上限，探针 65537 维编码首 4 字节为 00010000（截断为 1），随后 DecodeBinary 报 invalid length；pgvector 自身也有维度上限（取决于列定义/索引），调用方需在写入前校验维度。</li><li>Vector.DecodeBinary 校验：len&lt;4 返回 invalid length；unused 字段非 0 报 expected unused to be 0；数据长度必须等于 4+4*dim 且总长按 4 对齐，否则 invalid length；dim 由 uint16 读出不会为负（源码 dim&lt;0 分支不可达）；EncodeBinary 为追加写入（保留 buf 前缀），不是覆盖。</li><li>JSON 差异：Vector/HalfVector MarshalJSON 直接编码 []float32，nil 向量得到 null 而非 []；Parse(&quot;[]&quot;) 得到非 nil 空切片，JSON 为 []；UnmarshalJSON 对非数组（如对象）报 cannot unmarshal；SparseVector 没有 MarshalJSON/UnmarshalJSON，需通过文本/二进制自定义序列化。</li><li>SparseVector 边界：NewSparseVector 丢弃值为 0 的元素；NewSparseVectorFromMap 按索引排序但遇到越界索引/负维会直接 panic（源码 TODO 改为返回 error），探针 index=9 触发 sparsevec index out of bounds；Parse/DecodeBinary 的同类问题返回 error；validate 只检查 dim&lt;0 与索引范围，不检查重复或有序索引。</li><li>SparseVector 二进制格式：12 字节头（uint32 dim、uint32 nnz、uint32 unused=0）+ nnz 个 int32 index + nnz 个 float32 值，探针 4 维 2 非零得 28 字节；DecodeBinary 强制 unused=0、长度与 nnz 匹配、索引在 [0,dim)，dim 最高位为 1 时按 int32 判定负维报错。</li><li>HalfVector 仅提供文本编解码（String/EncodeText/Parse/SetSlice/Scan/Value/JSON），根模块没有 EncodeBinary/DecodeBinary；与 Vector 不同它没有直接 Or 关联的二进制方法，0.3.0 提及的二进制支持位于 pgx 子模块/其他路径，本次未探测。</li><li>SQL 接口仅覆盖文本语义：Scanner 只接受 string 与 []byte，其他类型（探针 int）返回 unsupported data type；Valuer 返回文本字符串而非数据库二进制协议；数据库驱动如何协商格式、pgx/ent 等独立模块与示例未包含在根模块 zip 中，需另行 go get 子模块并跑数据库集成测试。</li><li>版本/依赖：v0.4.1（CHANGELOG 2026-07-29；仓库最近推送 2026-12-16）；go.mod 声明 go 1.25.0 且根模块无第三方依赖（仅标准库 slices/encoding/binary/encoding/json/database/sql 等）；0.4.0 将 ent 与 pgx 拆为独立模块并弃用 Go&lt;1.25；使用前需确认项目 Go 版本。</li><li>许可与测试：LICENSE.txt 为 MIT License（Copyright (c) 2021-2026 Andrew Kane）；GitHub API license=mit；archived=false、默认分支 master；根模块无 *_test.go（go test 输出 [no test files]），仓库 test/ 依赖 pgx/PostgreSQL 环境且未在本次运行；本次仅做单线程探针，不做距离运算、索引查询或数据库往返验证。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=d930679e94f1" defer></script>
+<script src="../../../assets/search-index-oss.js?v=c665d2838110" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>

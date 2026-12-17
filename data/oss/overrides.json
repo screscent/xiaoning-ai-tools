@@ -1,6 +1,47 @@
 {
   "items": [
     {
+      "id": "pgvector-pgvector-go",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R138：按轮次将候选 github.com/pgvector/pgvector-go 从 T-A 升级为 T-B；依据 v0.4.1 的 go.mod/LICENSE.txt/README/CHANGELOG/源码、go1.27.5 Vector/HalfVector/SparseVector 文本/JSON/SQL/二进制/维数截断探针与根模块无测试记录整理。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的 pgvector 向量类型绑定库：提供 Vector、HalfVector 与 SparseVector 三种类型，实现 PostgreSQL pgvector 的文本字面量、JSON、二进制与 database/sql Scanner/Valuer 互转，支持稀疏索引压缩与元素排序；适合 pgx/GORM/sqlx 等接入向量检索，但不包含数据库驱动或距离计算。",
+        "capabilities": [
+          "导出三种向量类型：Vector（NewVector/Slice/String/Parse/EncodeBinary/DecodeBinary）、HalfVector（NewHalfVector/Slice/String/Parse/EncodeText/SetSlice）、SparseVector（NewSparseVector/NewSparseVectorFromMap/Dimensions/Indices/Values/Slice/String/Parse/EncodeBinary/DecodeBinary）；全部实现 sql.Scanner（接受 string/[]byte）与 driver.Valuer（输出文本字面量）；Vector/HalfVector 实现 json.Marshaler/Unmarshaler，SparseVector 未提供 JSON 方法。",
+          "Vector 文本与 SQL/JSON 探针：NewVector([1,2.5,-3]).String=[1,2.5,-3]；Parse([1.5,-2,0.25]) 得 [1.5 -2 0.25]；Parse([]) 与 Parse({}) 均得空 vec；Parse([1,2) 报 strconv.ParseFloat parsing \"\" invalid syntax；Parse([1, 2]) 报 parsing \" 2\" invalid syntax；Parse([abc]) 报 invalid syntax；Parse(x) 报 malformed vector literal；Value=[1,2.5,-3]；Scan([]byte([7,8])) 得 [7 8]；Scan(\"0.5,1.5\") 得 [0.5 1]（去首尾字符）；Scan(123) 报 unsupported data type: int；JSON=[1,2.5,-3]，nil Vector JSON=null，Unmarshal [4,5.5] 得 [4 5.5]，对象输入报 cannot unmarshal object。",
+          "二进制探针：Vector [1,2.5,-3] EncodeBinary 得 hex 000300003f80000040200000c0400000（16 字节）且 DecodeBinary 还原；带前缀 []byte{0xaa} 追加得 aa000100003f800000；空 Vector 编码 00000000 且解码零长度；错误：3 字节 invalid length、unused=1 expected unused to be 0、dim=2 但仅 1 个 float invalid length、多 1 字节 invalid length；65537 维编码首 4 字节 00010000（uint16 截断）且解码 invalid length。SparseVector([0,1.5,0,-2]) dim=4 idx=[1 3] vals=[1.5 -2]、String={2:1.5,4:-2}/4、EncodeBinary hex 00000004000000020000000000000001000000033fc00000c0000000（28 字节）并可解码；错误：11 字节 invalid length、unused=1 expected unused to be 0、nnz=1 无数据 invalid length、index=9 sparsevec index out of bounds、dim=0xffffffff sparsevec cannot have negative dimensions。",
+          "HalfVector 与 SparseVector 文本/SQL 探针：HalfVector String=[1,2.5]、Parse([1.25,3])=[1.25 3]、Parse({}) 空、Parse([1,2) 与 Parse([a]) 报 strconv 错误；Value=[1,2.5]，Scan([]byte([9,8]))=[9 8]，Scan(1) unsupported，JSON=[1,2.5]，Unmarshal [6,7]=[6 7]；根模块无 HalfVector 二进制编解码。SparseVector FromMap({3:-2,1:1.5,2:0},4) 跳过零值并排序得 idx=[1 3]；越界 map index=9 panic sparsevec index out of bounds；Parse({2:1.5,4:-2}/4) 往返成功；Parse({0:1}/4) 报 out of bounds；Parse(bad)/Parse(\"{}\") 报 malformed sparsevec literal；Parse({2:1}/4/extra) 与 {2:x}/4 报 strconv 错误；Scan([]byte/string) 成功、Scan(42) unsupported；Value={2:1.5,4:-2}/4。上游根模块无 *_test.go，`go test github.com/pgvector/pgvector-go -count=1` 输出 ? github.com/pgvector/pgvector-go [no test files]（exit 0）。"
+        ],
+        "use_cases": [
+          "使用 pgx、pg/GORM/sqlx 等 Go 数据库驱动向 PostgreSQL pgvector 写入或读取 embedding 向量（Vector/HalfVector/SparseVector 提供 Scanner/Valuer 与文本字面量）。",
+          "在应用层做向量文本格式与 JSON/二进制协议转换：把切片序列化为 [1,2.5,-3]、{2:1.5,4:-2}/4 或 pgvector 二进制格式，用于日志、缓存或批量 COPY 数据准备。",
+          "稀疏检索/混合检索场景用 SparseVector 保存非零索引与值（自动丢弃零值、按索引排序），并用 HalfVector 表示低内存半精度向量字段。",
+          "单元测试中用 Vector.Parse/EncodeBinary/DecodeBinary 构造固定夹具并验证与数据库返回值格式一致。"
+        ],
+        "boundaries": [
+          "Parse 不校验方括号（源码 TODO 计划 0.5.0 修）：len==2 时任意两字符（探针 \"{}\"）都当空向量；缺右括号、非法数字和含空格（\"[1, 2]\"）会报 strconv 错误；首尾字符被直接裁掉，Scan(\"0.5,1.5\") 这类裸逗号文本会变成 [0.5 1]；解析外部输入前应自行校验格式。",
+          "Vector 二进制维数是 uint16：EncodeBinary 用 uint16(dim) 写入且不校验上限，探针 65537 维编码首 4 字节为 00010000（截断为 1），随后 DecodeBinary 报 invalid length；pgvector 自身也有维度上限（取决于列定义/索引），调用方需在写入前校验维度。",
+          "Vector.DecodeBinary 校验：len<4 返回 invalid length；unused 字段非 0 报 expected unused to be 0；数据长度必须等于 4+4*dim 且总长按 4 对齐，否则 invalid length；dim 由 uint16 读出不会为负（源码 dim<0 分支不可达）；EncodeBinary 为追加写入（保留 buf 前缀），不是覆盖。",
+          "JSON 差异：Vector/HalfVector MarshalJSON 直接编码 []float32，nil 向量得到 null 而非 []；Parse(\"[]\") 得到非 nil 空切片，JSON 为 []；UnmarshalJSON 对非数组（如对象）报 cannot unmarshal；SparseVector 没有 MarshalJSON/UnmarshalJSON，需通过文本/二进制自定义序列化。",
+          "SparseVector 边界：NewSparseVector 丢弃值为 0 的元素；NewSparseVectorFromMap 按索引排序但遇到越界索引/负维会直接 panic（源码 TODO 改为返回 error），探针 index=9 触发 sparsevec index out of bounds；Parse/DecodeBinary 的同类问题返回 error；validate 只检查 dim<0 与索引范围，不检查重复或有序索引。",
+          "SparseVector 二进制格式：12 字节头（uint32 dim、uint32 nnz、uint32 unused=0）+ nnz 个 int32 index + nnz 个 float32 值，探针 4 维 2 非零得 28 字节；DecodeBinary 强制 unused=0、长度与 nnz 匹配、索引在 [0,dim)，dim 最高位为 1 时按 int32 判定负维报错。",
+          "HalfVector 仅提供文本编解码（String/EncodeText/Parse/SetSlice/Scan/Value/JSON），根模块没有 EncodeBinary/DecodeBinary；与 Vector 不同它没有直接 Or 关联的二进制方法，0.3.0 提及的二进制支持位于 pgx 子模块/其他路径，本次未探测。",
+          "SQL 接口仅覆盖文本语义：Scanner 只接受 string 与 []byte，其他类型（探针 int）返回 unsupported data type；Valuer 返回文本字符串而非数据库二进制协议；数据库驱动如何协商格式、pgx/ent 等独立模块与示例未包含在根模块 zip 中，需另行 go get 子模块并跑数据库集成测试。",
+          "版本/依赖：v0.4.1（CHANGELOG 2026-07-29；仓库最近推送 2026-12-16）；go.mod 声明 go 1.25.0 且根模块无第三方依赖（仅标准库 slices/encoding/binary/encoding/json/database/sql 等）；0.4.0 将 ent 与 pgx 拆为独立模块并弃用 Go<1.25；使用前需确认项目 Go 版本。",
+          "许可与测试：LICENSE.txt 为 MIT License（Copyright (c) 2021-2026 Andrew Kane）；GitHub API license=mit；archived=false、默认分支 master；根模块无 *_test.go（go test 输出 [no test files]），仓库 test/ 依赖 pgx/PostgreSQL 环境且未在本次运行；本次仅做单线程探针，不做距离运算、索引查询或数据库往返验证。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/pgvector/pgvector-go v0.4.1（仓库 pgvector/pgvector-go，最新 tag v0.4.1，CHANGELOG 2026-07-29）；go.mod 声明 go 1.25.0 且根模块无第三方依赖；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/pgvector/pgvector-go -count=1` 输出 [no test files]（exit 0，根模块无测试）；探针源码/输出见 .trae/reports/oss/probes/R138-pgvector-pgvector-go/。",
+          "license_check": "回读模块缓存 LICENSE.txt 为 MIT License，Copyright (c) 2021-2026 Andrew Kane；GitHub API license=mit；仓库 archived=false，默认分支 master，最近推送 2026-12-16。",
+          "observed": "V String[1,2.5,-3] Parse[1.5,-2,0.25] ok; [] and {} empty; [1,2 err; [1, 2] err; [abc] err; x malformed; Value ok; Scan []byte [7 8] ok Scan \"0.5,1.5\"->[0.5 1] int unsupported; JSON [1,2.5,-3] nil->null unmarshal [4,5.5] object err; Vector bin 000300003f80000040200000c0400000 len16 roundtrip prefix aa append; empty 00000000; short/unused/len errors; 65537 first4 00010000 decode invalid length; HalfVector String[1,2.5] parse/scan/value/json ok; SparseVector dim4 idx[1 3] vals[1.5 -2] String{2:1.5,4:-2}/4 Slice ok; FromMap sorted skip zero; oob map panic; parse oob/malformed/strconv errors; bin 28B hex 00000004000000020000000000000001000000033fc00000c0000000 roundtrip; decode short/unused/len/oob/negdim errors; Scan string/bytes ok int unsupported; Value ok; go test [no test files] exit0。",
+          "note": "结果仅证明 v0.4.1 根模块在 go1.27.5 darwin/arm64 下上述纯内存探针；不代表 PostgreSQL/pgvector 数据库往返、pgx/ent/GORM 等子模块集成、并发安全或大数据量性能。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "mdlayher-ethernet",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R137：按轮次将候选 github.com/mdlayher/ethernet 从 T-A 升级为 T-B；依据伪版本 v0.0.0-20220221185849-529eae5b6118 的 go.mod/LICENSE.md/README/源码、go1.27.5 帧与 VLAN/Q-in-Q/FCS/错误探针与上游测试整理，并记录无 tag、LICENSE.md、最小 46 字节自动填充与宽松解包等边界。",
