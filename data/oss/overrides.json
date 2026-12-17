@@ -1,6 +1,41 @@
 {
   "items": [
     {
+      "id": "github-com-cloudevents-sdk-go-v2",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R086：依据 v2.16.2 v2/go.mod、LICENSE、README、仓库 API 与 go1.27.5 事件 JSON 往返/校验探针及 event 包测试整理；补全官方 CloudEvents Go SDK 能力、证据、协议绑定与业务幂等边界，升级为 T-B。",
+      "date": "2026-12-17",
+      "fields": {
+        "summary": "CloudEvents 官方 Go SDK：在内存中表示 CloudEvents 事件，按 CloudEvents 事件格式（如 JSON）序列化与反序列化，并提供协议绑定接口；支持 CloudEvents 规范 0.3 与 1.0，适合事件驱动与跨服务业务事件信封，但消息中间件语义与业务幂等仍需接入方自行保证。",
+        "capabilities": [
+          "event.New/NewEvent 构造事件并设置 id、type、source、subject、time 与 JSON data；Validate 会校验必填属性，本站实测 specversion 1.0 与 0.3 事件均可通过校验。",
+          "encoding/json 序列化/反序列化结构化 JSON 事件：实测 JSON 为 300 字节，id/type/source/subject/time/specversion=1.0/datacontenttype=application/json 保留，DataAs 可读回 amount=1280.5、currency=CNY。",
+          "README 说明 SDK 涵盖内存事件表示、CloudEvents 事件格式（Event Formats）与协议绑定（Protocol Bindings）发送/接收；支持 CloudEvents 规范 0.3 和 1.0，要求 Go 1.23 及以上。",
+          "纯 Go 模块（module github.com/cloudevents/sdk-go/v2，v2.16.2）；本站以 go1.27.5 运行 `go test github.com/cloudevents/sdk-go/v2/event -count=1` 通过（0.425s）。"
+        ],
+        "use_cases": [
+          "在事件驱动或异步集成中统一事件信封，让发票开具、订单状态等业务事件携带标准元数据（id/type/source/subject/time）。",
+          "对事件做 JSON 结构化格式的序列化、存储、桥接或测试断言，并在消费端读回业务 data。",
+          "在接入 HTTP、Kafka、NATS 等协议绑定或适配层时作为 CloudEvents 数据模型与校验入口；具体绑定需按目标协议单独验证。"
+        ],
+        "boundaries": [
+          "本站只实测事件构造、必填校验、JSON 序列化往返与 event 包测试；未实测 HTTP/Kafka/NATS 等协议绑定、二进制格式、重试、认证、TLS、吞吐与延迟。",
+          "CloudEvents 是事件元数据与格式规范，不提供业务幂等、事务、持久化、顺序保证或消息中间件语义；这些需由接入的消息系统与业务代码保证。",
+          "支持 CloudEvents 0.3/1.0 不代表与所有厂商实现、扩展属性或跨语言 SDK 自动互通；跨系统仍需核对 content-type、扩展属性与字段约束。",
+          "模块位于仓库 cloudevents/sdk-go 的 v2 子目录（module 路径带 /v2）；README 要求 Go 1.23+，本站用 go1.27.5 验证，不代表旧工具链或其他操作系统。",
+          "主 LICENSE 为 Apache-2.0（v2.16.2 原文）；go.mod 含 go-cmp、uuid、json-iterator、testify、zap、x/sync、x/time 等依赖，分发前需复核全部直接与间接依赖许可。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/cloudevents/sdk-go/v2 v2.16.2（仓库 cloudevents/sdk-go，v2 子模块）；v2/go.mod 声明 go 1.23.0、toolchain go1.23.8。本站以 go1.27.5（darwin/arm64）获取并运行，`go test github.com/cloudevents/sdk-go/v2/event -count=1` 通过（0.425s）。",
+          "license_check": "回读 v2.16.2 LICENSE 原文为 Apache License Version 2.0；GitHub API license 为 apache-2.0；仓库 archived=false，最近推送 2026-12-14。",
+          "observed": "构造事件 id=evt-2026-0001、type=com.example.invoice.issued.v1、source=https://billing.example.test/systems/erp、subject=invoice/2026-0001、time=2026-12-17T08:00:00Z，SetData 为 application/json {invoiceId:INV-2026-0001, amount:1280.5, currency:CNY}；Validate 返回 nil；json.Marshal 为 300 字节，字段 id/type/source/subject/time/specversion=1.0/datacontenttype=application/json 保留；反序列化后 DataAs 读回 amount=1280.5、currency=CNY；specversion 0.3 事件 Validate 返回 nil；缺少 type 的事件 Validate 返回错误 `type: MUST be a non-empty string`。",
+          "note": "结果仅证明 v2.16.2 在 go1.27.5 下的事件构造、校验、JSON 往返与 event 包测试；不代表协议绑定可用性、跨语言互操作、性能或生产可靠性。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "jdkato-prose",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R071：依据 v3.4.1 go.mod/LICENSE/README、英文分词/词性/NER/byte-offset 探针与上游全包测试整理；module 修正为 github.com/jdkato/prose/v3，说明 LICENSE 原文 MIT 而 GitHub 识别为 Other，并明确 NER 仅英文、实体误标与未验证多语言/事实核查边界。",
