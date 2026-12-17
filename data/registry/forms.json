@@ -28242,7 +28242,7 @@
    "compose": "{mode}\n{value}",
    "example": "summary\nname: 一号\nkind: a\n---\nname: 二号\nkind: b",
    "submitLabel": "拆分",
-   "hint": "多文档一次拆清；每份给起始行与类型，明细看顶层键，空段与注释跳过。",
+   "hint": "多文档一次拆清；明细模式看每份顶层键。含严格校验、文档账本与 TSV 导出，可复制文档摘要。",
    "empty": "粘贴 YAML，再点击「拆分」",
    "presets": [
     {
@@ -28272,8 +28272,34 @@
       "mode": "summary",
       "value": ""
      }
+    },
+    {
+     "label": "混合类型",
+     "values": {
+      "mode": "detail",
+      "value": "name: 清单\nk1: 1\nk2: 2\nk3: 3\nk4: 4\nk5: 5\nk6: 6\n---\n- a\n- b\n---\nhello"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^(共 |未发现)",
+    "title": "拆分结果",
+    "tag": "YAML 多文档 · 文档账本"
+   },
+   "shape": "yaml-docs-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "yaml-docs-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonyaml::schema": {
    "toolset": "jsonyaml",

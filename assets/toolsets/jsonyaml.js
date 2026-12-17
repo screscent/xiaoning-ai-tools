@@ -5418,15 +5418,29 @@ function envJx(s){
   }
 }
 function yamlDocs(s){
-  const raw=String(s);let mode='summary',body=raw;
-  const nl=raw.indexOf('\n');
-  if(nl>0){const m=raw.slice(0,nl).trim().match(/^(summary|detail)$/i);if(m){mode=m[1].toLowerCase();body=raw.slice(nl+1);}}
-  else if(/^(summary|detail)$/i.test(raw.trim()))return '请输入 YAML 内容（多文档用单独一行 --- 分隔）';
-  if(!body.trim())return '请输入 YAML 内容（多文档用单独一行 --- 分隔）';
+  const LIMITS={input:1000000,docs:64,lines:25000,output:100000};
+  const fail=msg=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,stats,rows)=>{const out=new String(raw);out.__xnYDocs={stats,rows};return out};
+  const kindOf=v=>v===null?'null':Array.isArray(v)?'list':typeof v==='object'?'object':typeof v;
+  const keysSummary=keys=>!keys.length?'':keys.slice(0,6).join('、')+(keys.length>6?' 等 '+keys.length+' 个':'');
+  let src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  src=src.replace(/^\uFEFF/,'');
+  if(!src.trim())return fail('粘贴 YAML，按 --- 拆分多文档');
+  let mode='summary',body=src;
+  const nl=src.indexOf('\n');
+  if(nl>0){const m=src.slice(0,nl).trim().toLowerCase().match(/^(summary|detail)$/);if(m){mode=m[1];body=src.slice(nl+1)}}
+  else if(/^(summary|detail)$/i.test(src.trim()))return fail('粘贴 YAML，按 --- 拆分多文档');
+  if(body.charAt(0)==='\uFEFF')body=body.slice(1);
+  if(!body.trim())return fail('粘贴 YAML，按 --- 拆分多文档');
+  const bodyLines=body.split(/\r?\n/);
+  if(bodyLines.length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
   const blank=t=>t.split(/\r?\n/).every(x=>!x.trim()||x.trim().charAt(0)==='#');
-  const lines=body.split(/\r?\n/),docs=[];let cur=[],start=1;
-  lines.forEach((line,i)=>{
+  const docs=[];let cur=[],start=1,hadSep=false;
+  bodyLines.forEach((line,i)=>{
     if(/^[ \t]*---[ \t]*$/.test(line)){
+      hadSep=true;
       const txt=cur.join('\n').trim();
       if(txt&&!blank(txt))docs.push({txt,start});
       cur=[];start=i+2;
@@ -5434,30 +5448,49 @@ function yamlDocs(s){
   });
   const last=cur.join('\n').trim();
   if(last&&!blank(last))docs.push({txt:last,start});
-  if(!docs.length)return '请输入至少一个 YAML 文档（# 注释与空段会被忽略）';
-  const out=[];
-  for(let k=0;k<docs.length;k++){
-    const d=docs[k],label='第 '+(k+1)+' 个文档',bad=yamlPreflight(d.txt);
-    if(bad){
-      if(bad.indexOf('请输入有效 YAML：')===0)return '请输入有效 YAML（'+label+'）：'+bad.slice('请输入有效 YAML：'.length);
-      if(bad.indexOf('格式：')===0)return '格式：'+label+' '+bad.slice(3);
-      if(bad.indexOf('请输入 YAML（')===0)return '请输入 YAML（'+label+'没有有效内容）';
-      return bad;
+  if(!docs.length)return fail('请输入至少一个 YAML 文档（# 注释与空段会被忽略）');
+  if(docs.length>LIMITS.docs)return fail('文档过多：最多支持 64 个文档');
+  const badIndent=txt=>{
+    const data=[];
+    txt.split(/\r?\n/).forEach((l,idx)=>{
+      const no=l.replace(/(^|\s)#.*$/,'');
+      if(!no.trim())return;
+      const ind=no.match(/^\s*/)[0].replace(/\t/g,'  ').length;
+      data.push({ind,text:no.trim(),ln:idx+1});
+    });
+    for(let k=1;k<data.length;k++){
+      if(data[k].ind>data[k-1].ind){
+        const p=data[k-1].text;
+        if(!/:\s*$/.test(p)&&!/^- /.test(p)&&p!=='-')return data[k].ln;
+      }
     }
-    let name='null',keys=[];
-    try{
-      const o=yamlParse(d.txt);
-      if(Array.isArray(o))name='list '+o.length+' 项';
-      else if(o&&typeof o==='object'){keys=Object.keys(o);name=o.name?String(o.name):'object '+keys.length+' 键';}
-      else name=o===null?'null':typeof o;
-    }catch(e){return '请输入有效 YAML（'+label+'）：'+e.message}
-    const ln='#'+(k+1)+' 第 '+d.start+' 行起：'+name+'｜'+d.txt.split(/\r?\n/).length+' 行';
-    out.push(mode==='detail'&&keys.length?ln+'\n    键：'+keys.slice(0,6).join('、')+(keys.length>6?' 等 '+keys.length+' 个':''):ln);
+    return 0;
+  };
+  const rows=[],out=[];let totalKeys=0,maxLines=0;
+  out.push((docs.length===1&&!hadSep)?('未发现多文档分隔（---），识别到 '+docs.length+' 个文档'):('共 '+docs.length+' 个文档'));
+  for(let k=0;k<docs.length;k++){
+    const d=docs[k],bad=badIndent(d.txt);
+    if(bad)return fail('YAML 解析失败：第 '+(k+1)+' 个文档第 '+bad+' 行缩进异常，请检查缩进');
+    let val;
+    try{val=yamlParse(d.txt)}catch(e){return fail('YAML 解析失败：第 '+(k+1)+' 个文档无法解析')}
+    const kind=kindOf(val),keys=(val&&typeof val==='object'&&!Array.isArray(val))?Object.keys(val):[];
+    let name;
+    if(Array.isArray(val))name='list '+val.length+' 项';
+    else if(val&&typeof val==='object')name=val.name?String(val.name):'object '+keys.length+' 键';
+    else if(val===null)name='null';
+    else name=kind;
+    const ks=keysSummary(keys);
+    const lineCount=d.txt.split(/\r?\n/).length;
+    totalKeys+=keys.length;maxLines=Math.max(maxLines,lineCount);
+    rows.push({rowId:'D'+String(rows.length+1).padStart(5,'0'),index:k+1,start:d.start,lines:lineCount,kind,name,keys:ks});
+    out.push('#'+(k+1)+' 第 '+d.start+' 行起：'+name+'｜'+lineCount+' 行');
+    if(mode==='detail'&&keys.length)out.push('    键：'+ks);
   }
-  return '共 '+docs.length+' 个文档\n'+out.join('\n');
+  const raw=out.join('\n');
+  if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const st={status:'ok',mode,docs:docs.length,keys:totalKeys,maxLines,items:rows.length,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,docs:LIMITS.docs,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(raw,st,rows);
 }
-
-// ===== JSON/YAML 补充（Schema 校验 / properties / 结构统计）=====
 function jsonSchemaCheck(s){
   if(!String(s).trim())return '请输入 JSON Schema（支持 type/required/enum/items 子集）';
   const parts=String(s).split(/^[ \t]*---[ \t]*\r?$/m);
