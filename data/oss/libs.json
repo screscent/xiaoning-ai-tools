@@ -15935,22 +15935,49 @@
     "l2": "invoice",
     "confidence": "高",
     "confidence_key": "high",
-    "license": "MIT",
+    "license": "Apache-2.0",
     "quality_tier": "推荐",
     "size_mb": 1.4,
     "dependency": "通过",
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 商业单据库：发票/报价/送货单/贷项单模型，EN 16931 舍入与分类税额，fpdf PDF 渲染，Factur-X 五档 CII XML 与 PDF/A-3 嵌入，法国 BR-FR 规则及接收验算。探针覆盖舍入、五档往返、法国规则与收件验算，Apache-2.0 与目录 MIT 不符。需先 Validate，否则静默零额；未知 profile 宽松接受并混搭 MINIMUM；Items 缺 dive 空行名放行。",
     "source_seq": 519,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "模块 github.com/angelodlfrtr/go-invoice-generator v0.8.0（Apache-2.0，go.mod go 1.26.2；依赖 codeberg.org/go-pdf/fpdf v0.11.1、pdfcpu v0.12.0、go-playground/validator v10.30.2、creasty/defaults v1.8.0、leekchan/accounting v0.3.1、shopspring/decimal v1.4.0；三包 invoice / generator / facturx + examples/support；LICENSE 为 Apache License 2.0，目录元数据误标 MIT）。",
+      "invoice 数据模型（v0.8.0 从 generator 拆出）：Document 含 Type（INVOICE/QUOTATION/DELIVERY_NOTE/CREDIT_NOTE）、Ref/Version/ClientRef/PurchaseOrderRef、Company/Customer（Contact：VATID、LegalID+Scheme、ElectronicAddress+Scheme、联系人、Address）、Items[]*Item（名称/描述/UnitCost/Quantity/Unit/税/折扣）、Date/DueDate/PaymentTerm/ValidityDate、Payment（IBAN/BIC/MeansCode/Reference）、Delivery（日期/期间/ShipTo）、PrecedingInvoice、DefaultTax、Discount、Charges、Prepaid、Currency{Code,Precision 0..8}、Notes{Content,SubjectCode}；链式 Set*/Add*/AppendItem，Validate 解析 decimal 并用 go-playground/validator 校验，ErrInvalidDocumentType/ErrInvalidCurrency/ErrInvalidPrepaid/ErrMissingParty/ErrInvalidDiscount/ErrInvalidTax/ErrInvalidCharge 哨兵。",
+      "EN 16931 舍入模型：Breakdown 先按币种精度舍入每行净额、每笔 charge、每组折扣分摊与每组税额，再求和（Lines、Groups、LineTotal、Allowance、ChargeTotal、TaxBasis、Tax、GrandTotal、Prepaid、DuePayable）；TaxGroup 按 category+税率分组并暴露 Basis()，固定税额组 Fixed、未税组 Untaxed；TaxLines() 按 Tax.Name 输出命名税行（无名税行最后，合计等于 Tax()）；totals.go 的 TotalWithoutTaxAndWithoutDocumentDiscount/DocumentDiscount/TotalWithoutTax/TotalWithTax/Tax/ChargeTotal/PrepaidAmount/AmountDue 均为 Breakdown 视图。",
+      "generator PDF 渲染：NewGenerator(options) 或 fluent New(docType, options)（内嵌 *invoice.Document，Build() 调 Validate 并渲染）；Options 默认值由 creasty/defaults 注入（€、空格千分位、Roboto 内嵌字体、可改标签/颜色/UnicodeTranslateFunc）；SetHeader/SetFooter 可选页眉页脚；内嵌 Roboto 支持 UTF-8 直出；Build 每个 Generator 只能调用一次，否则 ErrAlreadyBuilt；支持多页、图标/徽标、备注基础 HTML、折扣/税额/预付/应收合计区。",
+      "facturx 导出：BuildXML(doc, Options) 生成确定性 CII CrossIndustryInvoice XML；五档 Profile 常量 MINIMUM/BASIC-WL/BASIC/EN 16931/EXTENDED 按档位裁剪内容（MINIMUM/BASIC-WL 不含行项，BASIC 起含行项，EN 16931 起含联系人）；Options 提供 BusinessProcessID、TypeCode、TaxCategoryCode/NoTaxCategoryCode+豁免原因、DocumentDiscountReason、VATPointDateCode(5/29/72)、TaxCurrencyCode+Rate、ItemDefaultUnitCode、ShowIcon、FrenchRules/FrenchFlow；validate.go 含 16 个哨兵错误（固定税额、缺卖方 ID/国家、非法国家/币种/日期/税类、缺豁免原因、缺付款条款、不支持单据类型、单边期间、精度>2、坏 VAT 点日期、坏税币种）。",
+      "PDF/A-3 嵌入与提取：Attach(pdfBytes, doc, Options) 经 pdfcpu 读取优化后写入 factur-x.xml 附件（/AFRelationship /Alternative）、sRGB ICC OutputIntent 与 XMP 声明，输出 PDF/A-3B；ShowIcon 打上档位图标；Extract(pdfBytes) 识别 factur-x.xml/zugferd-invoice.xml/xrechnung.xml/ZUGFeRD-invoice.xml 或首个 XML 附件，缺失返回 ErrNoXML；Read(pdfBytes) 提取并解析。",
+      "接收解析：Parse(xmlBytes) 将 CII 回解为 *Parsed{Document, GuidelineID, Profile, BusinessProcessID, TypeCode, VATPointDateCode, TaxCurrencyCode, FrenchFlow, Totals(StatedTotals 9 金额), Taxes[]StatedTax}，支持 381 贷项单、折扣/charge/预付/期间/付款条款/发货方；Parsed.Verify() 校验 grand=taxBasis+tax、due=grand-prepaid，有行项时用重算 Breakdown 对比 lineTotal/charge/allowance/taxBasis 与容差内 tax/grand，差异包装 ErrTotalsMismatch。",
+      "法国电子发票规则：Options.FrenchRules 叠加 AFNOR XP Z12-012 Flux 2 与 BR-FR schematron 子集：要求 EN 16931/EXTENDED、卖方国家 FR 且 9 位 SIREN(LegalIDScheme 0002)、cadre de facturation(B1/S1/M1/B2/S2/M2/B4/S4/M4/S5/S6/B7/S7)、PMT/PMD/AAB 三条各一次、B2B 买方 SIREN、0225 电子地址前缀、法国税率白名单、日期 2000–2099 且到期不早于开票、贷项单需前置发票、数量正且≤4 位小数、税率≤2 位小数、EUR 或带 EUR 税币种、结转 B2 预付须等于含税总额；自动追加 BAR 流程注解并把电子地址默认到 SIREN/0225；违规包装 ErrFrenchRules。"
+    ],
+    "use_cases": [
+      "在 Go 服务里创建并渲染商业单据：invoice.New 或 generator.New 取得文档，用链式 Set*/AppendItem 填入买卖方、行项、税/折扣/附加费/预付/付款/交付信息，调 generator.Build 或 doc.Build 得到 fpdf 实例，输出 PDF 字节或文件。",
+      "生成 EN 16931 合规的 Factur-X/ZUGFeRD 发票：先 Validate 或经 generator.Build 准备金额，再 facturx.BuildXML 导出 CII XML（按 MINIMUM→EXTENDED 选档），或 facturx.Attach 把 XML、sRGB OutputIntent 与 XMP 嵌入 PDF/A-3B，供 Peppol/法国电子发票平台投递。",
+      "法国 Flux 2 改造适配：开启 Options.FrenchRules 并设置 BusinessProcessID cadre、SIREN、三条法定备注与法国税率，导出 BR-FR 规则检查过的 CII/PDF；失败时按 BR-FR 规则编号逐项修正。",
+      "收件侧验票：用 facturx.Extract 或 Read 从对方 PDF 取出 CII XML 并回解为 Document/Totals/Taxes，调 Parsed.Verify 复核对方声明的总计与明细重算是否一致，再用于记账或对账。"
+    ],
+    "boundaries": [
+      "**必须先 Validate 且 BuildXML/Attach 不代做**：文档与代码注释都声明须先调用 doc.Validate() 或经 generator.Build，但 BuildXML/Attach 内部只调 Breakdown，没有校验是否已 Prepare；探针直接 BuildXML 未 Validate 的发票返回 err=nil，但金额静默为 0.00（10.00/12.00 均缺失），Attach 后 Read 得 grand=0 tax=0 且 Verify 仍 nil，PDF 与 XML 金额可能脱节。",
+      "**未知 profile 静默接受**：Options.Profile 传入 \"BOGUS\" 不报错，guidelineID 回落为 urn:factur-x.eu:1p0:minimum，但 basicWL 判定按非 MINIMUM 处理，XML 同时带 MINIMUM 指南 URN 与 4 个行项；Parse 后 Profile 变 MINIMUM 却 items=2，档位与内容自相矛盾。",
+      "**行名校验缺失与负数量放行**：Item.Name 虽标注 validate:\"required\"，但 Document.Items 未加 dive，Validate 对空行名返回 nil，BuildXML 仍产出；负数量 -2 也通过 Validate 并算负行额/负税额/负总额（仅法国规则额外禁止负数量），调用方需自行做业务校验。",
+      "单据类型与档位限制：QUOTATION/DELIVERY_NOTE 无电子发票表示，BuildXML/Attach 返回 ErrUnsupportedDocumentType（除非显式设置 TypeCode 覆盖）；精度>2 在 Factur-X 侧报 ErrUnsupportedPrecision；固定金额税仅 MINIMUM 允许，BASIC 及以上报 ErrFixedAmountTax；MINIMUM/BASIC-WL 无行项，仅能承载单组/汇总信息；税额计算采用 EN 16931 分组舍入，v0.8.0 相比 v0.7.0 部分多税率/折扣发票金额可能差 1 分。",
+      "文档漂移与外部校验边界：facturx 包注释仍示例 doc.Build() 与已不存在的 Options.SellerTaxID，ErrMissingSellerID 文案也提到 SellerTaxID/SellerLegalID（实际改为 Contact.VATID/LegalID）；PDF 原始字节中未出现明文 \"PDF/A-3\" 字样（元数据经压缩流），XMP 档位字符串可见；上游 TestMustangValidation 需外部 mustangproject 而本地 SKIP；法国规则是 BR-FR schematron 的精选子集，未覆盖全部法条，最终合规仍应过 veraPDF/mustangproject 或官方平台。",
+      "法国模式额外约束：B2B/B2C 缺少买方 SIREN 时需手工提供合法 ElectronicAddress（否则报买方电子地址必需）；贷项单/更正单必须带前置发票号与日期；S2/M2/B2 已付档位要求 Prepaid 精确等于含税总额且填写 DueDate；数量须正且≤4 位小数、税率≤2 位小数、币种 EUR 或配 EUR 税币种；FrenchFlow 只接受 B2B/B2BINT/B2C/OUTOFSCOPE/ARCHIVEONLY；自动追加 BAR 备注，重复手写 BAR 会报 BR-FR-30。",
+      "成熟度与许可：v0.8.0 为破坏性重构版本（invoice 包拆分、模型迁移、舍入变化），generator 保留别名过渡一版；test 包 91 项通过、1 项 SKIP（mustangproject 缺失），examples 未纳入测试；Apache-2.0 允许商用但需保留 LICENSE/NOTICE 与声明；目录元数据把许可标成 MIT，选型与合规登记需按 Apache-2.0 处理。"
+    ],
+    "evidence": {
+      "build": "回源 tag v0.8.0：go.mod 声明 module github.com/angelodlfrtr/go-invoice-generator、go 1.26.2，require codeberg.org/go-pdf/fpdf v0.11.1、pdfcpu v0.12.0、validator/v10 v10.30.2、creasty/defaults v1.8.0、leekchan/accounting v0.3.1、shopspring/decimal v1.4.0 等；本站 go1.27.5 darwin/arm64；将模块复制到可写目录运行 `go test ./invoice ./generator ./facturx -count=1` → invoice ok 0.423s、generator ok 0.901s、facturx ok 1.431s；-v 统计 91 项 PASS、1 项 SKIP（TestMustangValidation，缺外部 mustangproject）；探针源码/输出见 .trae/reports/oss/probes/R176-angelodlfrtr-go-invoice-generator/。",
+      "license_check": "回读模块缓存 LICENSE 为 Apache License Version 2.0, January 2004（另含 NOTICE 文件）；README 徽章与 Boost 声明为 Apache-2.0；目录 libs 原标 MIT 与上游 LICENSE 不符，页面与覆盖记录同步修正为 Apache-2.0。",
+      "observed": "invoice.New four types ok bad err invalid document type; Validate empty fails Ref/Company/Customer, blank company ErrMissingParty, lowercase currency/precision9 ErrInvalidCurrency, precision8 ok, SetCurrency uppercase; item bad unit cost/折扣 0或2项/税 0或2项/charge 坏额或固定税/prepaid 负或非数 均报错；DefaultTax 自动填充；blank item name Validate nil。ParseDate 3 种格式 ok 2026-02-30/25-13/abc/空 err；PaymentTerm 日期回退 DueDate true 且文本空、free text 无日期 false 文本保留。Arithmetic: 3×0.335@20% line 1.01 tax 0.20 grand 1.21；mixed 150×8+75×4×90%+39.9×2@5.5% lines [1200 270 79.8] lineTotal 1549.8 tax 298.39 grand 1848.19；TaxLines [{TVA 244.39} { 54}]；doc discount5%+charge15@20%+prepaid100 line150 allow7.5 charge15 basis157.5 tax26.75 grand184.25 due84.25；fixed+untaxed line120 tax17.5 grand137.5；precision3 line0.333 tax0.067 grand0.400；precision0 line2 tax0 grand2；item discount amount line170 tax34 grand204；neg qty -2 line-20 tax-4 grand-24 Validate nil；two 0.005@20 lines[0.01 0.01] line0.02 tax0 grand0.02。Generator: PDF 28380 bytes %PDF- 1 page deterministic sha equal; second Build ErrAlreadyBuilt; wrapper generator.New ok, BAD type err; 70 lines PDF 31255 bytes pageObjs 5; Options defaults € / space / Roboto。Factur-X: BuildXML profiles MINIMUM 2033 / BASIC-WL 2856 / BASIC 5379 / EN16931 5391 / EXTENDED 5431 bytes, lines 0/0/4/4/4, deterministic equal, contains URN/ID/TypeCode 380/seller/VAT/country; bogus profile err nil bytes 5347 guidelineMin true lines 4, Parse -> profile MINIMUM items 2 verify nil; quotation/delivery note ErrUnsupportedDocumentType, TypeCode override ok 2013 bytes; precision3 ErrUnsupportedPrecision; fixed tax MINIMUM 2020 bytes / BASIC ErrFixedAmountTax; no seller ErrMissingSellerID; no country ErrMissingCountry; bad country ErrInvalidCountryCode; bad date ErrInvalidDate; due no terms BASIC ErrMissingPaymentTerms / MINIMUM ok; PaymentTerm date emits 20261231; one-sided period ErrInvalidPeriod; bad VAT point ErrInvalidVATPointDateCode; tax currency USD ok / same EUR and rate 0 ErrInvalidTaxCurrency; aggregate errors join 4 messages; mutation grand 1764.00->1764.01 Verify ErrTotalsMismatch; Parse not-xml EOF, wrong root ErrNotCII, empty EOF; MINIMUM Parse items 0 verify nil; Attach outputs 33823 (MINIMUM 33817/BASIC-WL 34013/BASIC 34347/EN16931 34347/EXTENDED 34375) bytes, contains factur-x.xml, Extract equals BuildXML, Read profile/ref/grand 1764 verify nil, plain PDF ErrNoXML, garbage attach error, ShowIcon 43220 bytes (+14840); bogus profile. Unvalidated BuildXML err nil has0.00 true has10/12 false; Attach unvalidated Read grand 0 tax 0 verify nil。French: valid 5232 bytes has BAR/PMT/PMD/AAB endpoint 0225/SIREN/due 20261231 Parse flow B2B verify nil Attach 34074 Read grand 1200; 15 violation cases all ErrFrenchRules (MINIMUM, seller DE, bad SIREN, buyer no SIREN, missing PMT, duplicate PMD, bad flow, VAT 15, missing cadre, bad cadre, date 1999, due before issue, neg qty, 5-decimal qty, 3-decimal rate); B2BINT/B2C without buyer SIREN err buyer electronic address required; credit note no preceding ErrFrenchRules, with preceding 5500 bytes type 381; S2 prepaid 500/0 ErrFrenchRules, equal 1200 5290 bytes ok。",
+      "note": "R176 T-B：真实回源 v0.8.0（Apache-2.0，修正目录 MIT 误标）+ 3 包测试 91 PASS/1 SKIP + 探针覆盖 invoice 校验/舍入/PDF/五档 XML/Attach/Extract/Parse/Verify/法国 BR-FR；暴露未 Validate 静默零额、未知 profile 混搭、行名/负数量漏校验、文档漂移等问题。"
+    },
     "updated_at": "2026-12-16"
   },
   {
