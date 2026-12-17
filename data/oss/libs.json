@@ -49949,15 +49949,38 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的巴西 SPED Fiscal（EFD ICMS/IPI）审计工具：pkg/efd 提供流式行读取、少量记录最小目录与字段类型检查、9900/9999 块 9 核对、序列化与块 9 重建，另有 MySQL/Excel/XML CLI；目录偏小且无块 9 完整性强制，CNPJ/CPF 只查位数不验校验位，非法字母被静默吞掉，MaxLineBytes 小于 64KiB 不生效，仓库还提交了 .env 与代理文件。",
     "source_seq": 1698,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "模块 github.com/chapzin/parse-efd-fiscal（MIT © 2016 Ricardo Gomes，go 1.21/toolchain go1.23.1；依赖 fatih/color、mysql driver、gorm v1.9.16、godotenv、logrus、tealeg/xlsx v1.0.5）；新公共库 pkg/efd API：DefaultCatalog、Parse(io.Reader, ParseOptions{Encoding, MaxLineBytes, Strict})、Validate(*Document, ValidateOptions{Catalog, AllowUnknown, ValidateBlock9})、Serialize(io.Writer, *Document, SerializeOptions{LineEnding, RebuildBlock9})、ParseAndValidate(ctx,...)，类型别名 Document/Record/Report/Diagnostic/Catalog；子包 parser、serializer、validator、layout、types、diagnostic、database/env/worker；根目录还有 main.go、exec/{sped,xml_nfe,xml_cfe}.go、Models/Bloco*/NotaFiscal/CupomFiscal、Controllers、config 与 xlsx/PDF 资料。",
+      "默认目录与基线解析：DefaultCatalog ID `legacy-minimum`、GuideVersion `2.0.20+roadmap`、13 条记录（0000 15 字段、0150 13、0190、0200 13、0220、C100 29、C170 38/15、H005、H010、9001/9900/9990/9999 控制记录）；测试样例 0000+9001+5×9900+9990+9999 解析得 9 条 Record、0 诊断、HasErrors=false；首行 Line=1/Code=0000/Fields=15/Raw 保留原文；取消 context 时先返回 context canceled；空输入 0 记录 0 诊断。",
+      "解析边界：无尾换行/CRLF/空行均正常（跳过空行）；缺首尾竖线报 error:EFD_LINE_DELIMITERS 且 Strict=true 返回 `documento EFD contém diagnósticos de erro`；空 code `||` 报 EFD_EMPTY_RECORD_CODE；单行字段超长（22 字符 > MaxLen 3）在 Validate 报 EFD_FIELD_MAX_LENGTH；但 MaxLineBytes=20 的 too_long 用例（58 字节行）未触发 scan error（非 Strict 与 Strict 均 err=nil 且解析出 1 条），因 scanner 初始缓冲 64KiB 使小于 64KiB 的上限实际失效；EncodingAuto 对 UTF-8 正常、utf-8 正常、强制 latin1 会把 UTF-8 字节双重编码为 `MÃ£o`。",
+      "校验器：Block9 Validate 对 9900 计数不匹配报 EFD_9900_COUNT_MISMATCH、9999 总数不符报 EFD_9999_TOTAL_MISMATCH，ValidateBlock9=false 时关闭；仅含 0000 无任何块 9 记录时仍 errors=false（不强制要求 9001/9990/9999 存在）；0000 少字段报 EFD_FIELD_COUNT + EFD_REQUIRED_FIELD_MISSING；DT_INI=20241301 报 EFD_FIELD_TYPE（month out of range）、UF=ZZ 报 UF inválida；未知记录 X001 默认 warn:EFD_UNKNOWN_RECORD（HasErrors=false），AllowUnknown=true 时静默跳过；手工构造记录 Fields[0]=9999 报 EFD_FIXED_FIELD。",
+      "序列化/重建与类型：Serialize 对基线样例逐字节还原（182 字节，exact=true）；LineEndingCRLF 输出 \\r\\n；空 Record FormatRecord 得 `||`；RebuildBlock9 去除全部 9 开头的记录（isBlock9 仅看首字符 9）后按 counts 重新生成 9001/9900/9990/9999，探针两份 0000 得 9900|0000|2、9900|9900|5、9990|8、9999|10，重建后 Validate(ValidateBlock9) 无错。types：CNPJ 12345678000195/00000000000000/12345678000100 均 Valid=true（只查 14 位数字，不验校验位），ABC 得空串且 err=nil；CPF 52998224725/11111111111 均通过（只查 11 位）；UF 大小写规范、XX 报错；CFOP 5102 仅 out、1102 仅 in、9999 均 false、2 位报错；NCM 必须 8 位；ChaveNFe 必须 44 位；DataSped 01012024→2024-01-01、31/02/2024 与 20240101 报错；Decimal 支持点/逗号小数、负数，1.234,56 报 `decimal inválido: \"1.234.56\"`，0.10 保留 scale 2。",
+      "上游测试：`go test github.com/chapzin/parse-efd-fiscal/pkg/... -count=1`（补齐 database/env 的 go.sum 后）pkg/efd 0.332s、diagnostic 0.182s、layout 0.614s、parser 0.477s、serializer 1.047s、types 0.758s、validator 0.906s 全 ok；database/env/worker 无测试文件（首次缺 gorm/godotenv 的 go.sum 报 setup failed，go get 两子包后恢复）；根模块含 .env（本地 DB_PASSWORD=12345 等）、.env_example、.cursorrules、AGENTS.md、.jcode/、memory-bank/ 等开发/AI 代理文件与 Terravis 旧 CI 徽章。"
+    ],
+    "use_cases": [
+      "在 Go 后端解析与校验巴西 SPED Fiscal EFD ICMS/IPI 文件：用 efd.ParseAndValidate(ctx, reader, ParseOptions{Encoding:\"auto\"}, ValidateOptions{ValidateBlock9:true}) 一次得到内存 Document 与结构化诊断，按 field/code 输出问题清单。",
+      "修正或重排块 9：读取原文件后删除/修改业务记录，调用 efd.Serialize(w, doc, SerializeOptions{RebuildBlock9:true, LineEnding:CRLF}) 自动重建 9001/9900/9990/9999 行数计数，再回写文件。",
+      "按最小目录做字段级体检：利用 pkg/efd/layout 默认目录校验 0000/0150/0190/0200/0220/C100/C170/H005/H010 的必填、字段数、固定值、最大长度与日期/UF/CFOP/NCM/ChaveNFe 类型；未知记录可按 AllowUnknown 控制告警。",
+      "复用 types 包做 EFD 字段规范化：CNPJ/CPF 去掩码补位、UF 大小写归一（GO/SP）、CFOP 判断进出项、NCM/44 位访问键长度检查、SPED 日期 DDMMYYYY↔ISO、Decimal 定点系数与 scale（123,45 或 123.45 均可）。"
+    ],
+    "boundaries": [
+      "目录与覆盖有限：DefaultCatalog 自称 legacy-minimum，仅 13 条记录（0000/0150/0190/0200/0220/C100/C170/H005/H010 + 9 控制行），EFD 其余大量记录（如 C190/C500/D/E 块、Bloco 9 其他）全部落入未知警告（AllowUnknown=false 时仅 warning 不阻断）；ValidateBlock9 只校验已存在的 9900/9999，不强制 9001/9990/9999 必须出现，也不检查 9990 行数是否正确（探针无块 9 仍 HasErrors=false）。",
+      "字段校验宽松：pkg/efd/types 的 ParseCNPJ/ParseCPF 只查位数（CNPJ 12345678000100 与全零 00000000000000 均 Valid、CPF 11111111111 通过），不验证校验位也不拒绝全同数字；ParseCNPJ/ParseCPF 对无数字输入返回空值且 err=nil，导致 validator 对 `ABCDEFGHIJKLMN` 的 CNPJ 不产生 EFD_FIELD_TYPE（探针 bad_types 仅报 DT_INI 与 UF）；Decimal 不接受巴西千分位 `1.234,56` 并给出规范化后的报错文本；CNPJ Valid 仅 len+digits。",
+      "解析器/流式细节：MaxLineBytes 默认 1MiB，但 scanner.Buffer 初始容量 64KiB，探针设 20 字节仍成功解析 58 字节行（低于 64KiB 的上限设置失效）；EncodingAuto 只做 UTF-8 校验，强制 latin1 对 UTF-8 输入会双重编码；Strict=true 仅在解析后统一报 `documento EFD contém diagnósticos de erro`，不指示首个出错行；无尾换行/空行被宽容处理；isBlock9 以首字符 '9' 判定，会误删任何未来以 9 开头的业务记录。",
+      "工程/供应链问题：仓库根目录直接提交了 .env（含 DB_USERNAME=root、DB_PASSWORD=12345、DB_NAME=auditoria2 等本地默认凭据）与 .env_example/.env.example，并混入 .cursorrules、AGENTS.md、.jcode/、memory-bank/、.trae 等 AI 代理协作痕迹、xlsx 样例、旧 .travis.yml 徽章；核心 CLI 仍绑定 MySQL/gorm 与 xlsx（go.mod 含 go-sql-driver/mysql、gorm v1.9.16、tealeg/xlsx），新 pkg/efd 才无 DB 依赖；版本为无 tag 伪版本（2026-05-07），中文/葡语混合文档，README 主要描述旧 CLI 工作流。",
+      "安全与数据合规：.env 提交本地密码；文档示例与测试夹具含真实格式 CNPJ/CPF（00000000000000、52998224725 等）与公司样例；解析器处理不可信文件时对超大字段（untrusted）无压缩/总量限制（虽 MaxLineBytes 可配置但小于 64KiB 失效且无总记录数限制）；XML CFe/NF-e 遗留解析在 Models 与 exec 中，与新 pkg/efd 脱节。"
+    ],
+    "evidence": {
+      "build": "使用伪版本 v0.0.0-20260507004402-8baa73927418（仓库 chapzin/parse-efd-fiscal，无 tag，2026-05-07 提交）；go.mod 声明 go 1.21、toolchain go1.23.1，require fatih/color v1.18.0、go-sql-driver/mysql v1.9.0、jinzhu/gorm v1.9.16、joho/godotenv v1.5.1、sirupsen/logrus v1.9.3、tealeg/xlsx v1.0.5；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，先补 database/env 的 go.sum 后 `go test github.com/chapzin/parse-efd-fiscal/pkg/... -count=1` 中 pkg/efd 0.332s、diagnostic 0.182s、layout 0.614s、parser 0.477s、serializer 1.047s、types 0.758s、validator 0.906s 全 ok；探针源码/输出见 .trae/reports/oss/probes/R170-chapzin-parse-efd-fiscal/。",
+      "license_check": "回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2016 Ricardo Gomes；README 徽章标注 MIT；模块内另有 .env 包含 DB_PASSWORD=12345 等本地开发默认值。",
+      "observed": "Catalog id legacy-minimum guide 2.0.20+roadmap 13 records; baseline sample 9 records 0 diagnostics HasErrors false; first line raw preserved; canceled ctx context canceled. Parse edges: no trailing NL ok; CRLF ok; blank lines skipped; no_pipes/leading_only EFD_LINE_DELIMITERS; empty_code EFD_EMPTY_RECORD_CODE; bad_delims_strict error documento EFD contém diagnósticos de erro; too_long max 20 did NOT error and parsed 1 record; too_long_strict nil error; empty input 0 records. Latin1 double-encodes UTF-8 Mão to MÃ£o. Validator: 9900 mismatch EFD_9900_COUNT_MISMATCH; 9999 mismatch EFD_9999_TOTAL_MISMATCH; block9 disabled no error; no_block9 errors false; field_count errors; bad_types DT_INI 20241301 and UF ZZ errors but CNPJ letters no error; unknown record warning only; AllowUnknown skips; fixed mismatch EFD_FIXED_FIELD. Serializer exact 182 bytes; CRLF true; FormatRecord empty ||; RebuildBlock9 regenerated 9900 0000=2 9001=1 9900=5 9990=1 9999=1 9990=8 9999=10 validate no errors. Types: CNPJ 12345678000195/00000000000000/12345678000100 Valid true; ABC empty nil err; CPF 52998224725/11111111111 ok; UF go->GO; CFOP; NCM; ChaveNFe 44 ok 43 err; DataSped ok and errors; Decimal 123.45/123,45/-12.50/0.10 ok, 1.234,56 error decimal inválido 1.234.56.",
+      "note": "R170 T-B：真实回源伪版本缓存 + pkg/efd 7 子包测试通过 + 探针覆盖目录/解析器边界/校验器/块 9 重建/类型与 .env 事实，MIT 已核对。"
+    },
     "updated_at": "2026-12-16"
   },
   {
