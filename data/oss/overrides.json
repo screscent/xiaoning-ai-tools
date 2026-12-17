@@ -1,6 +1,41 @@
 {
   "items": [
     {
+      "id": "cel-go",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R101：依据 v0.31.0 go.mod/LICENSE、go1.27.5 CEL 表达式探针与 cel 子包测试整理；明确 v0.32.0 改模块路径 cel.dev/cel-go、成本/超时限制与未测扩展边界并升级 T-B。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Google 的通用表达式语言 CEL 的 Go 实现：提供类型化环境、表达式编译/检查、Program 求值与变量绑定，支持标准 CEL 语法、宏与扩展库；适合策略规则、过滤条件与配置表达式求值，但运行不可信表达式需配置成本与超时限制，且最新 v0.32.0 已改用 cel.dev/cel-go 模块路径。",
+        "capabilities": [
+          "核心 API：cel.NewEnv 配置变量与扩展，env.Compile 做语法/类型检查并给出 Ast 与 issues，env.Program 生成可执行程序，prg.Eval 绑定 map 变量求值；模块还含 checker、interpreter、ext（字符串/数学等扩展）、common 类型等子包。",
+          "本站 go1.27.5 探针（v0.31.0）：NewEnv(Variable(\"name\", StringType)) err=nil；`\"Hello \" + name` 得 `Hello world`；`1 + 2 * 3 == 7` 得 true；语法错误 `1 +`、类型错误 `name + 1`、运行时 `1 / 0` 均返回非 nil 错误。",
+          "README/文档描述 CEL 为无副作用、可终止的表达式语言，支持类型检查、宏（map/filter/all 等）、自定义函数与扩展库，并提供成本追踪/限制与请求取消能力（需自行配置）。",
+          "版本 v0.31.0（go.mod 声明 go 1.23.0，依赖 cel.dev/expr v0.25.1、antlr4-go/antlr/v4、protobuf、genproto 等），`go test github.com/google/cel-go/cel -count=1` 通过（7.272s）。"
+        ],
+        "use_cases": [
+          "策略/权限规则引擎：把过滤条件、访问策略写成 CEL 表达式，在 Go 服务中绑定变量求值。",
+          "配置化条件判断：用表达式替代硬编码 if 分支，支持类型检查与受限执行。",
+          "在需要扩展函数/宏的表达式场景复用 CEL 标准语法与类型系统（需引入对应 ext 包或自定义函数）。"
+        ],
+        "boundaries": [
+          "模块路径迁移：最新 tag v0.32.0 的 go.mod 已声明 `module cel.dev/cel-go`，`go get github.com/google/cel-go@v0.32.0` 直接报模块路径不匹配；本页实测的是仍使用 github.com/google/cel-go 路径的 v0.31.0，升级前需按新模块路径迁移 import。",
+          "本站只验证 5 个简单表达式（变量拼接、算术比较、语法/类型/除零错误）与 cel 子包测试；未验证宏、自定义函数、ext 扩展、protobuf 对象、可选类型与并发性能。",
+          "运行不受信任的表达式需配置成本上限、超时/中断与输入规模限制，避免表达式或列表/正则导致资源耗尽；本站未做相关安全与压力测试。",
+          "表达式语法/类型由 CEL 规范约束，不能替代 SQL/DDL 校验或任意 Go 代码执行；业务权限、字段白名单与结果类型断言仍需调用方实现。",
+          "版本 v0.31.0，Apache License 2.0（LICENSE 原文），仓库 archived=false、最近推送 2026-09-10；依赖较多，分发前需核对依赖许可与安全公告。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/google/cel-go v0.31.0（仓库 google/cel-go，main）；最新 v0.32.0 已改为 module cel.dev/cel-go 无法以旧路径获取，故锁定 v0.31.0；go.mod 声明 go 1.23.0；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/google/cel-go/cel -count=1` 通过（7.272s）。",
+          "license_check": "回读 v0.31.0 LICENSE 原文为 Apache License 2.0；GitHub API license=apache-2.0；仓库 archived=false，最近推送 2026-09-10。",
+          "observed": "env_err=nil；greeting=\"Hello world\" err=nil；arith_bool=\"true\" err=nil；语法错误 `1 +`、类型错误 `name + 1`、除零 `1 / 0` 均返回非 nil 错误。",
+          "note": "结果仅证明 v0.31.0 在 go1.27.5 下上述表达式样本与 cel 子包测试；不代表宏/扩展/成本限制/并发性能或生产安全配置。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "ghettovoice-abnf",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R100：依据 v0.7.4 go.mod/README/LICENSE、go1.27.5 核心算子探针与根包测试整理；明确 Go 1.26 要求、代码生成/CLI/生成规则集未测及输入健壮性边界并升级 T-B。",

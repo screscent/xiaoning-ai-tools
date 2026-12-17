@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>cel-go 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="cel-go 是 开发与代码 / 语言与解析 场景下的 Go 开源库，模块路径为 cel.dev/cel-go。 查看 Go 模块 cel.dev/cel-go 的安装命令、许可证、验证证据、限制与相关库。">
+<meta name="description" content="Google 的通用表达式语言 CEL 的 Go 实现：提供类型化环境、表达式编译/检查、Program 求值与变量绑定，支持标准 CEL 语法、宏与扩展库；适合策略规则、过滤条件与配置表达式求值…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/cel-go.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="cel-go 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="cel-go 是 开发与代码 / 语言与解析 场景下的 Go 开源库，模块路径为 cel.dev/cel-go。 查看 Go 模块 cel.dev/cel-go 的安装命令、许可证、验证证据、限制与相关库。">
+<meta property="og:description" content="Google 的通用表达式语言 CEL 的 Go 实现：提供类型化环境、表达式编译/检查、Program 求值与变量绑定，支持标准 CEL 语法、宏与扩展库；适合策略规则、过滤条件与配置表达式求值…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/cel-go.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="cel-go 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="cel-go 是 开发与代码 / 语言与解析 场景下的 Go 开源库，模块路径为 cel.dev/cel-go。 查看 Go 模块 cel.dev/cel-go 的安装命令、许可证、验证证据、限制与相关库。">
+<meta name="twitter:description" content="Google 的通用表达式语言 CEL 的 Go 实现：提供类型化环境、表达式编译/检查、Program 求值与变量绑定，支持标准 CEL 语法、宏与扩展库；适合策略规则、过滤条件与配置表达式求值…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"cel-go","description":"cel-go 是 开发与代码 / 语言与解析 场景下的 Go 开源库，模块路径为 cel.dev/cel-go。","codeRepository":"https://cel.dev/cel-go","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/cel-go.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"cel-go","description":"Google 的通用表达式语言 CEL 的 Go 实现：提供类型化环境、表达式编译/检查、Program 求值与变量绑定，支持标准 CEL 语法、宏与扩展库；适合策略规则、过滤条件与配置表达式求值，但运行不可信表达式需配置成本与超时限制…","codeRepository":"https://cel.dev/cel-go","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/cel-go.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"开发与代码","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/dev/"},{"@type":"ListItem","position":4,"name":"cel-go","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/cel-go.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="cel.dev/cel-go" data-key="cel-go">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/dev/index.html">开发与代码</a> / <a href="../../c/dev/lang/index.html">语言与解析</a></p>
   <h1>cel-go</h1>
-  <p class="oss-lead">cel-go 是 开发与代码 / 语言与解析 场景下的 Go 开源库，模块路径为 cel.dev/cel-go。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Google 的通用表达式语言 CEL 的 Go 实现：提供类型化环境、表达式编译/检查、Program 求值与变量绑定，支持标准 CEL 语法、宏与扩展库；适合策略规则、过滤条件与配置表达式求值，但运行不可信表达式需配置成本与超时限制…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://cel.dev/cel-go" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>cel-go 是 开发与代码 / 语言与解析 场景下的 Go 开源库，模块路径为 cel.dev/cel-go。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Google 的通用表达式语言 CEL 的 Go 实现：提供类型化环境、表达式编译/检查、Program 求值与变量绑定，支持标准 CEL 语法、宏与扩展库；适合策略规则、过滤条件与配置表达式求值，但运行不可信表达式需配置成本与超时限制，且最新 v0.32.0 已改用 cel.dev/cel-go 模块路径</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://cel.dev/cel-go" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/dev/lang/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>核心 API：cel.NewEnv 配置变量与扩展，env.Compile 做语法/类型检查并给出 Ast 与 issues，env.Program 生成可执行程序，prg.Eval 绑定 map 变量求值；模块还含 checker、interpreter、ext（字符串/数学等扩展）、common 类型等子包。</li><li>本站 go1.27.5 探针（v0.31.0）：NewEnv(Variable(&quot;name&quot;, StringType)) err=nil；`&quot;Hello &quot; + name` 得 `Hello world`；`1 + 2 * 3 == 7` 得 true；语法错误 `1 +`、类型错误 `name + 1`、运行时 `1 / 0` 均返回非 nil 错误。</li><li>README/文档描述 CEL 为无副作用、可终止的表达式语言，支持类型检查、宏（map/filter/all 等）、自定义函数与扩展库，并提供成本追踪/限制与请求取消能力（需自行配置）。</li><li>版本 v0.31.0（go.mod 声明 go 1.23.0，依赖 cel.dev/expr v0.25.1、antlr4-go/antlr/v4、protobuf、genproto 等），`go test github.com/google/cel-go/cel -count=1` 通过（7.272s）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://cel.dev/cel-go" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/dev/lang/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>策略/权限规则引擎：把过滤条件、访问策略写成 CEL 表达式，在 Go 服务中绑定变量求值。</li><li>配置化条件判断：用表达式替代硬编码 if 分支，支持类型检查与受限执行。</li><li>在需要扩展函数/宏的表达式场景复用 CEL 标准语法与类型系统（需引入对应 ext 包或自定义函数）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/google/cel-go v0.31.0（仓库 google/cel-go，main）；最新 v0.32.0 已改为 module cel.dev/cel-go 无法以旧路径获取，故锁定 v0.31.0；go.mod 声明 go 1.23.0；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/google/cel-go/cel -count=1` 通过（7.272s）。</dd></div><div><dt>license_check</dt><dd>回读 v0.31.0 LICENSE 原文为 Apache License 2.0；GitHub API license=apache-2.0；仓库 archived=false，最近推送 2026-09-10。</dd></div><div><dt>observed</dt><dd>env_err=nil；greeting=&quot;Hello world&quot; err=nil；arith_bool=&quot;true&quot; err=nil；语法错误 `1 +`、类型错误 `name + 1`、除零 `1 / 0` 均返回非 nil 错误。</dd></div><div><dt>note</dt><dd>结果仅证明 v0.31.0 在 go1.27.5 下上述表达式样本与 cel 子包测试；不代表宏/扩展/成本限制/并发性能或生产安全配置。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://cel.dev/cel-go" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/dev/lang/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>模块路径迁移：最新 tag v0.32.0 的 go.mod 已声明 `module cel.dev/cel-go`，`go get github.com/google/cel-go@v0.32.0` 直接报模块路径不匹配；本页实测的是仍使用 github.com/google/cel-go 路径的 v0.31.0，升级前需按新模块路径迁移 import。</li><li>本站只验证 5 个简单表达式（变量拼接、算术比较、语法/类型/除零错误）与 cel 子包测试；未验证宏、自定义函数、ext 扩展、protobuf 对象、可选类型与并发性能。</li><li>运行不受信任的表达式需配置成本上限、超时/中断与输入规模限制，避免表达式或列表/正则导致资源耗尽；本站未做相关安全与压力测试。</li><li>表达式语法/类型由 CEL 规范约束，不能替代 SQL/DDL 校验或任意 Go 代码执行；业务权限、字段白名单与结果类型断言仍需调用方实现。</li><li>版本 v0.31.0，Apache License 2.0（LICENSE 原文），仓库 archived=false、最近推送 2026-09-10；依赖较多，分发前需核对依赖许可与安全公告。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=7c3e13d4a8ee" defer></script>
+<script src="../../../assets/search-index-oss.js?v=a7e707c744f2" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
