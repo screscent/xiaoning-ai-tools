@@ -56,6 +56,21 @@ def only_version_lines_changed(rel: str) -> tuple[bool, list[str]]:
     return not bad, bad
 
 
+def portal_count_only_changed(rel: str) -> tuple[bool, list[str]]:
+    """门户页只允许「已完成说明书」计数随注册表 built 增长而变化。"""
+    before = git("show", f"HEAD:{rel}")
+    after = (ROOT / rel).read_text(encoding="utf-8")
+    a, b = before.splitlines(), after.splitlines()
+    if len(a) != len(b):
+        return False, [f"line-count {len(a)}->{len(b)}"]
+    markers = ("篇已完成说明书", "篇说明书已完成")
+    bad = []
+    for i, (x, y) in enumerate(zip(a, b), 1):
+        if x != y and not any(m in y for m in markers):
+            bad.append(f"line {i}")
+    return not bad, bad
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--round", required=True)
@@ -151,6 +166,10 @@ def main() -> int:
         if path == "search.html":
             ok, bad = only_version_lines_changed(path)
             ck("search_html_version_only", ok, bad[:5])
+            continue
+        if path == "index.html":
+            ok, bad = portal_count_only_changed(path)
+            ck("index_html_built_count_only", ok, bad[:5])
             continue
         out_of_scope.append(path)
     ck("no_out_of_scope_files", not out_of_scope, out_of_scope[:10])
