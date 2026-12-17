@@ -607,8 +607,8 @@ def build_search_page(cats):
 <section class="result-list" id="list"></section>
 <div class="panel" id="oss-empty" hidden><h2 id="empty-title">没有匹配的结果</h2><p id="empty-copy">试试更短的关键词或清空筛选；也可以按分类继续浏览。</p><a class="more" id="empty-link" href="oss/index.html">浏览开源库分类 →</a></div>
 <script>window.OSS_SEARCH_CONFIG={js_json(config)};</script>
-<script src="assets/search-core.js"></script>
-<script src="assets/search-index.js"></script>
+<script src="assets/search-core.js?v={oss_asset_version('search-core.js')}"></script>
+<script src="assets/search-index.js?v={oss_asset_version('search-index.js')}"></script>
 <script src="assets/search-index-oss.js?v={oss_asset_version('search-index-oss.js')}"></script>
 <script>
 const toolIdx=(window.SEARCH_INDEX||[]).map(x=>({{...x,type:'tool'}}));
