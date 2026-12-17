@@ -26255,10 +26255,14 @@
    "compose": "{value}",
    "example": "city\n{\"name\":\"小凝\",\"age\":3,\"city\":\"上海\"}",
    "submitLabel": "删除键",
-   "hint": "按名单删除键，递归生效；结果末尾给出删除个数。",
-   "empty": "首行写键列表、其后粘贴 JSON，再点击「删除键」",
+   "hint": "首行写要删除的键（逗号或中文逗号分隔，自动去首尾空白并去重）；其后粘贴 JSON，递归删除黑名单键并裁剪其余键，严格解析保留数字原文与成员顺序。可核对成员账本并导出筛选 TSV。",
+   "empty": "首行写键列表、其后粘贴 JSON，再点击「删除键」；默认示例可直接运行",
    "result": {
-    "primaryMatch": "^\\{"
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^[\\s\\S]",
+    "title": "删除结果",
+    "tag": "黑名单 · 成员账本"
    },
    "presets": [
     {
@@ -26285,7 +26289,19 @@
       "value": "{\"a\":1}"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "dropkeys-member-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "dropkeys-member-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonx::jsonbase64": {
    "toolset": "jsonx",
