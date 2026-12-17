@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>go-safe-csv-writer 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="go-safe-csv-writer 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/samber/go-safe-csv-writer。 查看 Go 模块…">
+<meta name="description" content="Go 的防 CSV 注入写出库：基于标准库 encoding/csv 写出器并扩展 SafetyOpts 预设（OWASPSafe/FullSafety/EscapeAll）… 查看 Go 模块…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/go-safe-csv-writer.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="go-safe-csv-writer 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="go-safe-csv-writer 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/samber/go-safe-csv-writer。 查看 Go 模块…">
+<meta property="og:description" content="Go 的防 CSV 注入写出库：基于标准库 encoding/csv 写出器并扩展 SafetyOpts 预设（OWASPSafe/FullSafety/EscapeAll）… 查看 Go 模块…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/go-safe-csv-writer.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="go-safe-csv-writer 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="go-safe-csv-writer 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/samber/go-safe-csv-writer。 查看 Go 模块…">
+<meta name="twitter:description" content="Go 的防 CSV 注入写出库：基于标准库 encoding/csv 写出器并扩展 SafetyOpts 预设（OWASPSafe/FullSafety/EscapeAll）… 查看 Go 模块…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"go-safe-csv-writer","description":"go-safe-csv-writer 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/samber/go-safe-csv-writer。","codeRepository":"https://github.com/samber/go-safe-csv-writer","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/go-safe-csv-writer.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"go-safe-csv-writer","description":"Go 的防 CSV 注入写出库：基于标准库 encoding/csv 写出器并扩展 SafetyOpts 预设（OWASPSafe/FullSafety/EscapeAll）…","codeRepository":"https://github.com/samber/go-safe-csv-writer","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/go-safe-csv-writer.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"数据与格式","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/data/"},{"@type":"ListItem","position":4,"name":"go-safe-csv-writer","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/go-safe-csv-writer.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/samber/go-safe-csv-writer" data-key="go-safe-csv-writer">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/data/index.html">数据与格式</a> / <a href="../../c/data/format/index.html">序列化与格式</a></p>
   <h1>go-safe-csv-writer</h1>
-  <p class="oss-lead">go-safe-csv-writer 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/samber/go-safe-csv-writer。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的防 CSV 注入写出库：基于标准库 encoding/csv 写出器并扩展 SafetyOpts 预设（OWASPSafe/FullSafety/EscapeAll）…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/samber/go-safe-csv-writer" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>go-safe-csv-writer 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/samber/go-safe-csv-writer。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的防 CSV 注入写出库：基于标准库 encoding/csv 写出器并扩展 SafetyOpts 预设（OWASPSafe/FullSafety/EscapeAll），可对危险首字符（等号/加号/减号/at/制表符/换行）加单引号或空格前缀、强制双引号并处理绕过模式；适合导出用户可控字段的报表，但不做读取解析或字段白名单</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/samber/go-safe-csv-writer" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/format/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>包名为 csv；导出 SafetyOpts{ForceDoubleQuotes,EscapeCharEqual,EscapeCharPlus,EscapeCharMinus,EscapeCharAt,EscapeCharTab,EscapeCharCR,EscapeCharLF,PrependSingleQuote}、预设 OWASPSafe/FullSafety/EscapeAll、SafeWriter{Comma,UseCRLF}、NewSafeWriter(w,opts) 及 Write/WriteAll/Flush/Error；非法分隔符返回 csv: invalid field or comment delimiter；基于 Go 标准库 encoding/csv v1.23.4 fork，仅提供写出器（无 Reader）。</li><li>预设行为探针：OWASPSafe 输出 &quot;userId&quot;,&quot;secret&quot;,&quot;comment&quot;、&quot;&#x27; -21+63&quot; 类前置单引号字段（-21+63、=A1、@foobar、制表符和换行开头字段均加单引号并加双引号），空字段保持空，\. 与前导空格字段加引号，内部引号转义为 &quot;&quot;；FullSafety 对危险首字符前加空格并加引号（&quot; -21+63&quot;、&quot; =A1&quot;、&quot; +42&quot;、&quot; @foobar&quot;、&quot; \tsecret&quot;、&quot; \nplop&quot;），普通非空字段也加双引号；EscapeAll 普通字段不加引号（userId,secret,comment），危险字段因空格前缀加引号。</li><li>选项/换行/分隔符探针：仅 EscapeCharEqual 时 =1 变成 &quot; =1&quot;、+1 保持 +1、@ 前导空格字段加引号；仅 PrependSingleQuote 时 =1 输出 &#x27;=1（未加引号）、x,y 输出 &quot;x,y&quot;；仅 ForceDoubleQuotes 时 =1 输出 &quot;=1&quot;、a 输出 &quot;a&quot;、空字段不括、\. 输出 &quot;\.&quot;；UseCRLF=true 行尾为 \r\n，字段 a\rb 输出 &quot;ab&quot;（单独 \r 被丢弃），a\nb 与 a\r\nb 均输出 &quot;a\r\nb&quot;；Comma 设为分号时 foo;bar、a,b、=1 分别输出 &quot;foo;bar&quot;;&quot;a,b&quot;;&quot;&#x27;=1&quot;；空记录输出单换行。</li><li>绕过模式与错误探针：OWASPSafe 对含 &quot;,&quot;=1 或 &quot;&quot;=1 的字段检测绕过模式并前置单引号；FullSafety/EscapeAll 不检测嵌入式绕过，只按普通引号规则转义；全角 ＝1 与前导空格 -1 不被判为危险；非法分隔符 0、双引号、\r、\n、utf8.RuneError 均返回 invalid field or comment delimiter；WriteAll 成功输出两行 err=nil 且 Error()=nil，错误 writer 下 WriteAll 与 Error() 均返回 write failed。上游模块 zip 无测试文件，go test github.com/samber/go-safe-csv-writer -count=1 输出 ? [no test files]（exit 0）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/samber/go-safe-csv-writer" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/format/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>导出用户可控字段（用户名、评论、地址、表单值）为 CSV 报表时，用 OWASPSafe 预设防止 =、+、-、@ 等开头字段在 Excel/表格软件中被当作公式执行或外带数据。</li><li>需要对历史系统保留标准 encoding/csv 行为、只在危险字段前加空格（FullSafety/EscapeAll）的迁移或兼容场景。</li><li>自定义安全策略（如只转义等号、只前置单引号、指定分号分隔符或 CRLF 行尾）时，通过 SafetyOpts 组合生成导出文件。</li><li>在批量导出/数据管道中替代标准库 csv.Writer，用 WriteAll 一次写入多行并保留与 encoding/csv 相同的引号与转义规则。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/samber/go-safe-csv-writer v0.2.0（仓库 samber/go-safe-csv-writer，最新 tag v0.2.0，时间 2025-12-17）；go.mod 声明 go 1.17、无第三方依赖（仅标准库 bufio/errors/io/strings/unicode/utf8）；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取；模块 zip 无测试文件，go test github.com/samber/go-safe-csv-writer -count=1 输出 [no test files]（exit 0）；探针源码/输出见 .trae/reports/oss/probes/R139-go-safe-csv-writer/。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2024 Samuel Berthe；GitHub API license=mit；仓库 archived=false，默认分支 main，最近推送 2026-09-01。</dd></div><div><dt>observed</dt><dd>OWASP quotes all non-empty fields and prefixes dangerous with single quote (-21+63, =A1, +42, tab-start, LF-start, @foobar), empty unquoted, \\. and leading-space quoted; FULL prepends space to dangerous first chars then quotes; ESCAPEALL plain unquoted, dangerous space-prefixed quoted; CRLF a\rb -&gt; ab, a\nb -&gt; &quot;a\r\nb&quot;, a\r\nb -&gt; &quot;a\r\nb&quot;; SEMICOLON foo;bar/a,b/=1 quoted; ESCAPEEQ =1 -&gt; &quot; =1&quot;, +1 raw; PREPEND_ONLY =1 -&gt; &#x27;=1 unquoted; FORCE_ONLY =1/a quoted, empty raw, \\. quoted; EMPTY_RECORD single newline; BP_OWASP embeds &quot;,&quot;=1 and &quot;&quot;=1 prefixed; BP_FULL/ESCAPEALL not prefixed; fullwidth = and leading space not dangerous; invalid delimiters 0/quote/CR/LF/RuneError err invalid; WriteAll ok errfn nil; errWriter -&gt; write failed errfn write failed; go test [no test files] exit0.</dd></div><div><dt>note</dt><dd>结果仅证明 v0.2.0 在 go1.27.5 darwin/arm64 下上述写出探针与模块元数据；不代表真实表格软件公式解析结果、全量 CSV 注入场景、并发安全或大数据量性能。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/samber/go-safe-csv-writer" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/format/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>预设差异需按威胁模型选择：OWASPSafe=ForceDoubleQuotes+PrependSingleQuote（对危险字段前置单引号并禁用空格转义）；FullSafety=ForceDoubleQuotes+全部 EscapeChar*（前置空格）；EscapeAll=全部 EscapeChar* 但不强制双引号；FullSafety/EscapeAll 不检测嵌入式绕过模式（探针 x&quot;,&quot;=1 仅加引号转义，只有 OWASP 模式会前置单引号），不要把 FullSafety 当成全量防注入。</li><li>危险字符识别仅限 ASCII 首字节 =、+、-、@、\t、\r、\n（isDangerousChar）；全角符号（如 ＝）、前导空格后的 =、Unicode 减号等不识别；OWASP 绕过模式只检查 引号+Comma+引号 后接危险字符与 连续两个引号 后接危险字符两种固定模式；不要把该库当作所有表格软件/公式语法的完备防护，导出后仍应按业务做字段白名单或人工复核。</li><li>OWASP 的去污染与转义顺序：PrependSingleQuote 先执行，再检查 EscapeChar* 首字符；开启两者时危险字段已以单引号开头，不会再补空格；仅 PrependSingleQuote（不加 ForceDoubleQuotes）时探针输出 &#x27;=1 未加引号；仅 EscapeCharEqual 只转义等号开头的字段，加号/减号等不转义；ForceDoubleQuotes 对空字符串不生效（源码空字段提前返回 false）。</li><li>UseCRLF 会丢弃单独的 \r：探针字段 a\rb 在 UseCRLF=true 下输出 ab（\r 被丢弃），含 \r\n 的字段与 \n 均写为 \r\n；UseCRLF=false 时保留 \r\n 原样；如字段内容含裸 \r 且需要无损传输，应避免同时开启 UseCRLF 或在导出前规范化换行。</li><li>分隔符校验：SafeWriter.Comma 默认逗号，设为 0、双引号、\r、\n 或 utf8.RuneError 时 Write/WriteAll 返回 csv: invalid field or comment delimiter；自定义分隔符应在首次 Write 前设置（缓冲写入后的行不会回溯重排）；分隔符同时参与 OWASP 的绕过模式检测（代码用 string(w.Comma) 构造模式）。</li><li>错误语义：Write 返回底层写入或分隔符错误；Flush() 无返回值，错误通过 Error() 读取；Error() 通过向 bufio.Writer 写 nil 触发并返回粘性错误；WriteAll 逐条 Write 后 Flush 并返回 flush 错误；探针 errWriter 下 WriteAll 与 Error() 均得 write failed；空记录 []string{} 输出单个换行。</li><li>字段引号规则继承 encoding/csv：字段含逗号、双引号、\r、\n、等于 \. 或以空白开头时加引号；双引号转义为两个双引号；空字段不加引号（Postgres 兼容语义）；ForceDoubleQuotes 开启后除空字段外所有字段加引号；不会自动去空白、校验列数或限制字段长度。</li><li>只写不读：包名虽为 csv，但不提供 Reader/解析能力，也没有 SafeReader；输出兼容标准 CSV/RFC 4180 语法；与标准库 encoding/csv 同时导入时需起别名；SafeWriter 内部使用 bufio.Writer，未声明并发写安全，调用方应在单 goroutine 写入并最终 Flush/检查 Error。</li><li>版本与许可：v0.2.0（仓库默认分支 main、最近推送 2026-09-01、archived=false、5 stars）；go.mod 声明 go 1.17 且无第三方依赖；MIT License（Copyright (c) 2024 Samuel Berthe），GitHub API license=mit；README 标注本库为 v0 且 SemVer 破坏性变更可能发生，生产接入需固定版本。</li><li>测试与范围：模块 zip 不含 *_test.go（go test github.com/samber/go-safe-csv-writer -count=1 输出 ? [no test files]，exit 0）；仓库根有 helper_test.go/main_test.go/writer_*_test.go 但未随模块分发，本次未运行；本次仅做单线程写出探针，未在真实 Excel/Google Sheets/WPS 验证公式行为，也未做 fuzz、并发或大数据量性能测试。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=c665d2838110" defer></script>
+<script src="../../../assets/search-index-oss.js?v=b03dbc731f53" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>

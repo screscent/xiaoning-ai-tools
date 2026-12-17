@@ -18991,15 +18991,41 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的防 CSV 注入写出库：基于标准库 encoding/csv 写出器并扩展 SafetyOpts 预设（OWASPSafe/FullSafety/EscapeAll），可对危险首字符（等号/加号/减号/at/制表符/换行）加单引号或空格前缀、强制双引号并处理绕过模式；适合导出用户可控字段的报表，但不做读取解析或字段白名单。",
     "source_seq": 628,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "包名为 csv；导出 SafetyOpts{ForceDoubleQuotes,EscapeCharEqual,EscapeCharPlus,EscapeCharMinus,EscapeCharAt,EscapeCharTab,EscapeCharCR,EscapeCharLF,PrependSingleQuote}、预设 OWASPSafe/FullSafety/EscapeAll、SafeWriter{Comma,UseCRLF}、NewSafeWriter(w,opts) 及 Write/WriteAll/Flush/Error；非法分隔符返回 csv: invalid field or comment delimiter；基于 Go 标准库 encoding/csv v1.23.4 fork，仅提供写出器（无 Reader）。",
+      "预设行为探针：OWASPSafe 输出 \"userId\",\"secret\",\"comment\"、\"' -21+63\" 类前置单引号字段（-21+63、=A1、@foobar、制表符和换行开头字段均加单引号并加双引号），空字段保持空，\\. 与前导空格字段加引号，内部引号转义为 \"\"；FullSafety 对危险首字符前加空格并加引号（\" -21+63\"、\" =A1\"、\" +42\"、\" @foobar\"、\" \\tsecret\"、\" \\nplop\"），普通非空字段也加双引号；EscapeAll 普通字段不加引号（userId,secret,comment），危险字段因空格前缀加引号。",
+      "选项/换行/分隔符探针：仅 EscapeCharEqual 时 =1 变成 \" =1\"、+1 保持 +1、@ 前导空格字段加引号；仅 PrependSingleQuote 时 =1 输出 '=1（未加引号）、x,y 输出 \"x,y\"；仅 ForceDoubleQuotes 时 =1 输出 \"=1\"、a 输出 \"a\"、空字段不括、\\. 输出 \"\\.\"；UseCRLF=true 行尾为 \\r\\n，字段 a\\rb 输出 \"ab\"（单独 \\r 被丢弃），a\\nb 与 a\\r\\nb 均输出 \"a\\r\\nb\"；Comma 设为分号时 foo;bar、a,b、=1 分别输出 \"foo;bar\";\"a,b\";\"'=1\"；空记录输出单换行。",
+      "绕过模式与错误探针：OWASPSafe 对含 \",\"=1 或 \"\"=1 的字段检测绕过模式并前置单引号；FullSafety/EscapeAll 不检测嵌入式绕过，只按普通引号规则转义；全角 ＝1 与前导空格 -1 不被判为危险；非法分隔符 0、双引号、\\r、\\n、utf8.RuneError 均返回 invalid field or comment delimiter；WriteAll 成功输出两行 err=nil 且 Error()=nil，错误 writer 下 WriteAll 与 Error() 均返回 write failed。上游模块 zip 无测试文件，go test github.com/samber/go-safe-csv-writer -count=1 输出 ? [no test files]（exit 0）。"
+    ],
+    "use_cases": [
+      "导出用户可控字段（用户名、评论、地址、表单值）为 CSV 报表时，用 OWASPSafe 预设防止 =、+、-、@ 等开头字段在 Excel/表格软件中被当作公式执行或外带数据。",
+      "需要对历史系统保留标准 encoding/csv 行为、只在危险字段前加空格（FullSafety/EscapeAll）的迁移或兼容场景。",
+      "自定义安全策略（如只转义等号、只前置单引号、指定分号分隔符或 CRLF 行尾）时，通过 SafetyOpts 组合生成导出文件。",
+      "在批量导出/数据管道中替代标准库 csv.Writer，用 WriteAll 一次写入多行并保留与 encoding/csv 相同的引号与转义规则。"
+    ],
+    "boundaries": [
+      "预设差异需按威胁模型选择：OWASPSafe=ForceDoubleQuotes+PrependSingleQuote（对危险字段前置单引号并禁用空格转义）；FullSafety=ForceDoubleQuotes+全部 EscapeChar*（前置空格）；EscapeAll=全部 EscapeChar* 但不强制双引号；FullSafety/EscapeAll 不检测嵌入式绕过模式（探针 x\",\"=1 仅加引号转义，只有 OWASP 模式会前置单引号），不要把 FullSafety 当成全量防注入。",
+      "危险字符识别仅限 ASCII 首字节 =、+、-、@、\\t、\\r、\\n（isDangerousChar）；全角符号（如 ＝）、前导空格后的 =、Unicode 减号等不识别；OWASP 绕过模式只检查 引号+Comma+引号 后接危险字符与 连续两个引号 后接危险字符两种固定模式；不要把该库当作所有表格软件/公式语法的完备防护，导出后仍应按业务做字段白名单或人工复核。",
+      "OWASP 的去污染与转义顺序：PrependSingleQuote 先执行，再检查 EscapeChar* 首字符；开启两者时危险字段已以单引号开头，不会再补空格；仅 PrependSingleQuote（不加 ForceDoubleQuotes）时探针输出 '=1 未加引号；仅 EscapeCharEqual 只转义等号开头的字段，加号/减号等不转义；ForceDoubleQuotes 对空字符串不生效（源码空字段提前返回 false）。",
+      "UseCRLF 会丢弃单独的 \\r：探针字段 a\\rb 在 UseCRLF=true 下输出 ab（\\r 被丢弃），含 \\r\\n 的字段与 \\n 均写为 \\r\\n；UseCRLF=false 时保留 \\r\\n 原样；如字段内容含裸 \\r 且需要无损传输，应避免同时开启 UseCRLF 或在导出前规范化换行。",
+      "分隔符校验：SafeWriter.Comma 默认逗号，设为 0、双引号、\\r、\\n 或 utf8.RuneError 时 Write/WriteAll 返回 csv: invalid field or comment delimiter；自定义分隔符应在首次 Write 前设置（缓冲写入后的行不会回溯重排）；分隔符同时参与 OWASP 的绕过模式检测（代码用 string(w.Comma) 构造模式）。",
+      "错误语义：Write 返回底层写入或分隔符错误；Flush() 无返回值，错误通过 Error() 读取；Error() 通过向 bufio.Writer 写 nil 触发并返回粘性错误；WriteAll 逐条 Write 后 Flush 并返回 flush 错误；探针 errWriter 下 WriteAll 与 Error() 均得 write failed；空记录 []string{} 输出单个换行。",
+      "字段引号规则继承 encoding/csv：字段含逗号、双引号、\\r、\\n、等于 \\. 或以空白开头时加引号；双引号转义为两个双引号；空字段不加引号（Postgres 兼容语义）；ForceDoubleQuotes 开启后除空字段外所有字段加引号；不会自动去空白、校验列数或限制字段长度。",
+      "只写不读：包名虽为 csv，但不提供 Reader/解析能力，也没有 SafeReader；输出兼容标准 CSV/RFC 4180 语法；与标准库 encoding/csv 同时导入时需起别名；SafeWriter 内部使用 bufio.Writer，未声明并发写安全，调用方应在单 goroutine 写入并最终 Flush/检查 Error。",
+      "版本与许可：v0.2.0（仓库默认分支 main、最近推送 2026-09-01、archived=false、5 stars）；go.mod 声明 go 1.17 且无第三方依赖；MIT License（Copyright (c) 2024 Samuel Berthe），GitHub API license=mit；README 标注本库为 v0 且 SemVer 破坏性变更可能发生，生产接入需固定版本。",
+      "测试与范围：模块 zip 不含 *_test.go（go test github.com/samber/go-safe-csv-writer -count=1 输出 ? [no test files]，exit 0）；仓库根有 helper_test.go/main_test.go/writer_*_test.go 但未随模块分发，本次未运行；本次仅做单线程写出探针，未在真实 Excel/Google Sheets/WPS 验证公式行为，也未做 fuzz、并发或大数据量性能测试。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/samber/go-safe-csv-writer v0.2.0（仓库 samber/go-safe-csv-writer，最新 tag v0.2.0，时间 2025-12-17）；go.mod 声明 go 1.17、无第三方依赖（仅标准库 bufio/errors/io/strings/unicode/utf8）；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取；模块 zip 无测试文件，go test github.com/samber/go-safe-csv-writer -count=1 输出 [no test files]（exit 0）；探针源码/输出见 .trae/reports/oss/probes/R139-go-safe-csv-writer/。",
+      "license_check": "回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2024 Samuel Berthe；GitHub API license=mit；仓库 archived=false，默认分支 main，最近推送 2026-09-01。",
+      "observed": "OWASP quotes all non-empty fields and prefixes dangerous with single quote (-21+63, =A1, +42, tab-start, LF-start, @foobar), empty unquoted, \\\\. and leading-space quoted; FULL prepends space to dangerous first chars then quotes; ESCAPEALL plain unquoted, dangerous space-prefixed quoted; CRLF a\\rb -> ab, a\\nb -> \"a\\r\\nb\", a\\r\\nb -> \"a\\r\\nb\"; SEMICOLON foo;bar/a,b/=1 quoted; ESCAPEEQ =1 -> \" =1\", +1 raw; PREPEND_ONLY =1 -> '=1 unquoted; FORCE_ONLY =1/a quoted, empty raw, \\\\. quoted; EMPTY_RECORD single newline; BP_OWASP embeds \",\"=1 and \"\"=1 prefixed; BP_FULL/ESCAPEALL not prefixed; fullwidth = and leading space not dangerous; invalid delimiters 0/quote/CR/LF/RuneError err invalid; WriteAll ok errfn nil; errWriter -> write failed errfn write failed; go test [no test files] exit0.",
+      "note": "结果仅证明 v0.2.0 在 go1.27.5 darwin/arm64 下上述写出探针与模块元数据；不代表真实表格软件公式解析结果、全量 CSV 注入场景、并发安全或大数据量性能。"
+    },
     "updated_at": "2026-12-16"
   },
   {
