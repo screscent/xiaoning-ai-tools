@@ -1,6 +1,45 @@
 {
   "items": [
     {
+      "id": "binpacker",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R128：按轮次将候选 github.com/zhuangsirui/binpacker 从 T-A 升级为 T-B；依据 v2.0.0+incompatible 的 LICENSE/README/源码、go1.27.5 大小端打包解包/前缀/错误探针与包测试整理。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的二进制流打包/解包库：NewPacker 以链式 PushByte/PushBytes/PushUint16/PushInt32/PushFloat64/PushString 等写入 io.Writer，NewUnpacker 提供 Shift*/Fetch* 与带 uint16/32/64 长度前缀的 String/Bytes 读取；适合协议报文与文件格式的快速编解码，但错误状态为粘性且前缀辅助函数固定小端。",
+        "capabilities": [
+          "Packer 提供 PushByte/PushBytes/PushUint8/PushUint16/PushInt16/PushUint32/PushInt32/PushUint64/PushInt64/PushFloat32/PushFloat64/PushString 与 Error()；Unpacker 提供对应 Shift*、Fetch*、ShiftBytes/ShiftString(n)、StringWithUint16/32/64Prefix、BytesWithUint16/32/64Prefix 及已废弃的 *Perfix 别名；另有 AddUint16Perfix/AddUint32Perfix/AddUint64Perfix 长度前缀工具，字节序通过 binary.BigEndian/LittleEndian 显式传入。",
+          "本站 go1.27.5 探针（BigEndian）：链式 PushByte(1).PushBytes(02 03).PushUint16(65535).PushInt32(-2).PushFloat32(1.5).PushString(\"go\") Error=nil，输出 15 字节 hex `010203fffffffffffe3fc00000676f`；同一缓冲 ShiftByte/ShiftBytes(2)/ShiftUint16/ShiftInt32/ShiftFloat32/ShiftString(2) 依次得 1、0203、65535、-2、1.5、\"go\" 且各 err=nil。",
+          "LittleEndian：PushUint16(0x1234).PushUint32(0x01020304).PushInt64(-1) 输出 `341204030201ffffffffffffffff`；Shift* 还原 0x1234、0x01020304、-1 且 Error=nil；BigEndian 下 PushUint16(3)+PushString(\"abc\")+PushUint32(2)+PushBytes(AA BB) 经 StringWithUint16Prefix/BytesWithUint32Prefix 读取得 \"abc\" 与 aabb；PushUint64(3)+PushString(\"xyz\") 经 StringWithUint64Prefix 得 xyz。",
+          "前缀工具与错误：AddUint16Perfix(\"abc\")=`03 00 61 62 63`（长度字段恒为小端，即使 Packer 用 BigEndian）；写入错误 writer 时 Error=`write failed` 且为粘性；1 字节输入 FetchUint16 得 unexpected EOF、x16=0 且后续 FetchString 被跳过；空输入 ShiftByte 返回 EOF；`go test github.com/zhuangsirui/binpacker -count=1` 通过（0.396s）。"
+        ],
+        "use_cases": [
+          "自定义二进制协议/报文编解码：按约定字节序连续 Push/Pull 整型、浮点、长度前缀字符串与字节块。",
+          "解析文件头或记录格式时使用 Shift*/Fetch* 图省事读取字段，并通过 Error() 做统一错误检查。",
+          "与 AddUint16/32/64Perfix 配套处理带小端长度前缀的字节数组（需显式确认字节序与对端一致）。"
+        ],
+        "boundaries": [
+          "Packer 忽略 io.Writer 返回的写入字节数，只记录 err：探针用返回 (0,nil) 的 shortWriter 调用 PushUint32 后 Error() 仍为 nil，数据实际未写入；必须使用保证完整写入的 Writer（如 bytes.Buffer/bufio 或自定义校验 n）并额外确认输出长度。",
+          "Packer/Unpacker 错误为粘性：一旦某次操作记录 err，后续链式 Push/Fetch 都变成空操作；Unpacker 出错后目标变量可能保持原值（探针 FetchUint16 失败后 x16=0、xstr 为空），必须每次检查 Error() 或 Shift 返回值。",
+          "ShiftByte/ShiftUint8 在读取失败时仍返回 buffer[0]=0 并附带 err；调用方若只取值不判 err，会把 EOF 误当作合法零值。",
+          "长度前缀辅助函数 AddUint16/32/64Perfix 始终以小端编码长度，并且转换 api 未暴露 endian 参数；与 BigEndian 的 Packer 混用会得到错误长度，需自行改字节序。",
+          "ShiftBytes/ShiftString 与带 Prefix 的读取会以传入长度直接 make([]byte, n)：前缀长度来自不可信输入时可能一次申请巨大内存导致 OOM/CPU 消耗，调用前应限制最大长度或改用分块读取。",
+          "FetchInt16/FetchInt32/FetchInt64 用 unsafe.Pointer 将 *uintN 强转写入；对对齐/类型兼容性有隐含假设，需完全避免 unsafe 时改用 Shift* 并手动转换。",
+          "NewPacker/NewUnpacker 不校验 endian 参数，传入 nil 时调用多字节方法会 panic；模块 v2.0.0+incompatible 无 go.mod（tag 未带 /v2 路径），依赖 import 路径 github.com/zhuangsirui/binpacker 解析，包本身仅用标准库（测试依赖 testify）。",
+          "MIT License（Copyright (c) 2016 Zhuang Sirui），GitHub API mit；仓库最近推送 2021-10-08、archived=false、默认分支 master。",
+          "本次只做内存缓冲的大小端、前缀、错误探针与包测试；未验证网络流、并发、超大缓冲、持久化文件、废弃 *Perfix 函数输出的提示或 fuzz 恶意输入。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/zhuangsirui/binpacker v2.0.0+incompatible（仓库 zhuangsirui/binpacker，master 最新 tag）；无 go.mod，包代码只依赖标准库；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/zhuangsirui/binpacker -count=1` 通过（0.396s）。",
+          "license_check": "回读模块缓存 LICENSE 为 MIT License（Copyright (c) 2016 Zhuang Sirui）；GitHub API license=mit；仓库 archived=false，最近推送 2021-10-08，默认分支 master。",
+          "observed": "BigEndian chain hex=010203fffffffffffe3fc00000676f len=15 err=nil；Shift 还原 1/0203/65535/-2/1.5/go 无错；LittleEndian hex=341204030201ffffffffffffffff 还原 0x1234/0x01020304/-1；AddUint16Perfix abc=0300616263，32 位前缀 03000000，64 位 0300000000000000；BigEndian StringWithUint16Prefix+BytesWithUint32Prefix 得 abc/aabb；failWriter Error=write failed；shortWriter Error=nil；1 字节 FetchUint16 unexpected EOF x16=0，后续 FetchString 跳过；空 ShiftByte=EOF。",
+          "note": "结果仅证明 v2.0.0+incompatible 在 go1.27.5 下上述内存缓冲探针与包测试；不代表网络流、并发、超大输入或 fuzz 安全性保证。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "github-com-steffenfritz-bagit",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R127：按轮次将候选 github.com/steffenfritz/bagit 从 T-A 升级为 T-B；依据 v0.4.0 的 LICENSE/README/源码、go1.27.5 创建/校验/篡改/缺失/夹具/fetch 探针与可写副本测试整理。",
