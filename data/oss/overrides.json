@@ -1,6 +1,44 @@
 {
   "items": [
     {
+      "id": "agentregistry-dev-agentregistry",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R125：按轮次将候选 github.com/agentregistry-dev/agentregistry 从 T-A 升级为 T-B；依据 v0.5.0 的 go.mod/LICENSE/源码、go1.27.5 mcpregistry 名称/版本/转换探针与 pkg/mcpregistry 测试整理。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的 AI 资源注册中心：提供 Agent/Model/MCPServer/Plugin/Skill 等 v1alpha1 资源、Deployment 应用指纹与 MCP Registry 兼容转换（server.json 形状）、注册表存储/鉴权/运行时管理与 CLI 服务；适合自建 AI 资产目录，但主程序依赖 PostgreSQL/Kubernetes 等基础设施。",
+        "capabilities": [
+          "仓库包含 v1alpha1 资源模型（Agent/Model/MCPServer/Plugin/Skill/Prompt/Deployment/Runtime 等）、types 包的 Apply 指纹（DefaultApplyFingerprint/DefaultApplyFingerprintResult）、mcpregistry 兼容转换、registry 数据库/存储/鉴权、runtimes/kagent、CLI、OpenAPI 规范与配套 UI/charts。",
+          "mcpregistry 包提供 ServerName/ParseServerName 与 FromMCPServer，将 v1alpha1.MCPServer 转换为官方 MCP Registry server.json v0.1 形状；探针 ServerName(\"\",\"github\")=default/github、ServerName(\"prod\",\"svc\")=prod/svc；ParseServerName 支持 default/github 与 prod/svc，拒绝 bad、a/b/c、/x、x/ 并报 `expected <namespace>/<name>`。",
+          "NPM 样例转换（namespace=default、name=demo、tag=v1.2.3、CreatedAt/UpdatedAt 已设）：输出 `$schema` 固定为 `https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json`，server.name=default/demo、version=1.2.3、packages[0] 含 registryType=npm、registryBaseUrl=https://registry.npmjs.org、identifier=@acme/demo、runtimeHint=npx、transport=stdio、packageArguments 与 environmentVariables；_meta official.status=active、publishedAt/updatedAt/statusChangedAt 为 RFC3339、isLatest=false。",
+          "OCI/远程/回退：OCI `ghcr.io:443/acme/demo:2.0.0` 解析版本 2.0.0，http transport 转 streamable-http 且 URL 合成 http://localhost:8080/mcp；远程 Type=SSE 归一为 sse 并带 headers；digest 引用版本取 `sha256:abc123`；无标题/无来源时 description 回退 `MCP server dig`、版本回退 0.0.0；DeletionTimestamp 非空时 Status=deleted；pkg/mcpregistry 测试通过（0.401s）。"
+        ],
+        "use_cases": [
+          "把内部 Agent/MCPServer 等 v1alpha1 资源通过 mcpregistry 转换暴露为 VS Code 等 MCP Gallery 可识别的 server.json 兼容目录。",
+          "在 CI/控制器中基于 DefaultApplyFingerprint 计算 Deployment 期望输入指纹并记录依赖快照，判断是否需要重新应用。",
+          "自建企业 AI 资源注册中心，复用 v1alpha1 资源模型、存储/鉴权、运行时适配与 CLI（需 PostgreSQL/Kubernetes 等环境）。"
+        ],
+        "boundaries": [
+          "mcpregistry 仅为 v1alpha1→server.json 的单向只读兼容层，没有发布/写回路径；schema 固定为 2025-12-11 的 v0.1 版本，上游规范变更时需升级本包。",
+          "目录名固定为 `<namespace>/<name>` 且仅允许一个斜杠：空 namespace 视为 default；ParseServerName 对多斜杠、空段均报错，跨命名空间重名需靠目录名区分。",
+          "版本推导有优先级：npm/pypi 的显式 Version 或 OCI identifier 的 tag/digest（digest 优先且保留 `sha256:` 前缀）> 非 latest 的 metadata.tag > 常量 `0.0.0`；metadata.tag 为空或 `latest` 时 _meta.isLatest=true，探针 v1.2.3 为 false。",
+          "远程类型仅大小写不敏感的 `sse` 保留为 sse，其他值都归一为 streamable-http；包传输 type=http 才会合成 localhost URL（port+path），其余按 stdio 输出；描述按 description>title>`MCP server <name>` 回退。",
+          "本页只完成 mcpregistry 的 ServerName/ParseServerName/FromMCPServer 探针与 pkg/mcpregistry 单元测试；未验证 types 指纹、v1alpha1 校验、Postgres 存储/迁移、鉴权中间件、kagent 运行时、MCP 服务端、CLI/UI 与真实注册中心启动。",
+          "版本 v0.5.0，go.mod 声明 go 1.26.9，依赖 huma、bubbletea、go-git、golang-migrate、pgx、MCP go-sdk、prometheus、go-containerregistry、testify 等大量组件；仓库 archived=false、最近推送 2026-12-08、默认分支 main；LICENSE 为 Apache License 2.0。",
+          "站点测试与探针只覆盖 mcpregistry 的转换语义；生产使用需结合数据库迁移、认证授权、容器镜像仓库与 K8s 运行时配置进行集成验证，并关注服务端依赖的安全更新。",
+          "版本 v0.5.0，LICENSE 为 Apache License 2.0 全文；GitHub API license=apache-2.0，archived=false。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/agentregistry-dev/agentregistry v0.5.0（仓库 agentregistry-dev/agentregistry，main 最新 tag）；go.mod 声明 go 1.26.9，依赖 caarlos0/env、huma、bubbletea、go-git、golang-migrate、pgx、MCP go-sdk、prometheus、go-containerregistry 等；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/agentregistry-dev/agentregistry/pkg/mcpregistry -count=1` 通过（0.401s）。",
+          "license_check": "回读模块缓存 LICENSE 为 Apache License Version 2.0 全文；GitHub API license=apache-2.0；仓库 archived=false，最近推送 2026-12-08，默认分支 main。",
+          "observed": "ServerName 空 namespace→default/github、prod/svc；ParseServerName 2 合法 4 非法（同一错误格式）；npm 样例 JSON 含 schema URL、default/demo、1.2.3、registryType npm、registryBaseUrl、runtimeHint npx、stdio、packageArguments、environmentVariables、_meta active/isLatest false 与 RFC3339 时间；OCI tag 2.0.0 + http→streamable-http localhost:8080/mcp + SSE→sse headers；digest 版本 sha256:abc123；空标题描述 `MCP server dig`；deleted 状态与 0.0.0 回退。",
+          "note": "结果仅证明 v0.5.0 在 go1.27.5 下 mcpregistry 转换探针、错误样本与 pkg/mcpregistry 测试；不代表完整注册中心服务、数据库/鉴权/运行时或前端能力。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "mojocn-base64captcha",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R124：按轮次将候选 github.com/mojocn/base64Captcha 从 T-A 升级为 T-B；依据 v1.3.8 的 go.mod/LICENSE/README/源码、go1.27.5 数字驱动生成/解码/校验/错误探针与目标单元测试整理（实际页面 key 为 mojocn-base64captcha）。",
