@@ -2570,15 +2570,38 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的跨平台电池信息库：提供 GetAll/Get 读取归一化电池状态、当前/满充/设计容量（mWh）、充放电功率与电压，并定义 AgnosticState 与 ErrFatal/ErrPartial/Errors 错误模型；适合桌面端电量监控，但单位换算与字段完整性依赖各平台后端。",
     "source_seq": 74,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "提供 GetAll() 与 Get(idx)，返回 Battery{State, Current, Full, Design, ChargeRate, Voltage, DesignVoltage}（mWh/mW/V 归一化 float64）；AgnosticState 含 Undefined/Unknown/Empty/Full/Charging/Discharging/Idle，State 提供 String/Explain/GoString；错误模型含 ErrFatal/ErrPartial/Errors 与 ErrNotFound/ErrAllNotNil；另附 cmd/battery 命令行工具。",
+      "本站 go1.27.5 darwin/arm64 探针：7 个 AgnosticState 常量 String() 依次为 Undefined/Unknown/Empty/Full/Charging/Discharging/Idle；State{Raw:Charging}.String()=Charging、GoString()=`Charging ()`、Explain() 为空串；非法枚举值 99 的 String() 为空串。",
+      "本机真实读取：GetAll() 返回 1 块电池、err=nil，State=Full（raw=2，Explain=FullyCharged），Current=58189.06 mWh、Full=59064.68、Design=61412.94、ChargeRate=0.00、Voltage=13.27 V、DesignVoltage=13.27 V；Get(0) 成功，Get(999) 返回 nil 与 ErrFatal `Could not retrieve battery info: `Not found``。",
+      "错误格式化：ErrFatal{boom} 输出 `Could not retrieve battery info: `boom``；零值 ErrPartial 输出 `{}`、只含 Current 错误时输出 `{Current:bad-current}`；Errors{ef,nil} 输出 `[Could not retrieve battery info: `boom`]`；根包 `go test github.com/distatus/battery -count=1` 通过（0.453s）。"
+    ],
+    "use_cases": [
+      "桌面应用/状态栏读取电池电量、充电状态、电压与健康度（Current/Full/Design 比例）。",
+      "CLI 或监控脚本周期采样电池状态并输出告警（README 附带模仿 acpi -b 的 cmd/battery）。",
+      "跨平台工具中封装统一电池结构，按 ErrFatal/ErrPartial/Errors 区分无电池、部分字段缺失与单块失败。"
+    ],
+    "boundaries": [
+      "真实电池读数完全依赖宿主平台与当前状态：本机探针仅验证 darwin/arm64 一块电池的快照（Full/FullyCharged）；无电池设备、权限受限或虚拟机可能返回 ErrFatal/ErrNotFound，其他平台（Linux/Windows/BSD/Solaris）后端未在本次验证。",
+      "AgnosticState.String() 使用 map 查询：未定义的枚举值（探针 AgnosticState(99)）返回空字符串而非 Unknown；手指构造 State 的 Explain() 为空（只有后端解析时填充 specific 字符串）。",
+      "错误类型需按类型断言处理：Get 可能返回 ErrFatal 或 ErrPartial；GetAll 的 error 可能是 ErrFatal 或 Errors（与返回的电池切片等长、逐项对应），且 ErrPartial 全字段非空会被包装成 ErrFatal{ErrAllNotNil}。",
+      "ChargeRate 约定为非负值，充放电方向由 State 判断；macOS 等平台可能没有独立 DesignVoltage，源码说明会回退为 Voltage（本机探针两者均 13.27）。",
+      "容量单位为 mWh、功率 mW、电压 V，均为 float64；库不做百分比/健康度计算，不保证 Full/Design 恒大于 0，调用方做除法前需自行判零，且不同平台数值精度与采样时机存在差异。",
+      "模块 go.mod 声明 go 1.18，依赖 golang.org/x/sys v0.9.0 与 howett.net/plist v1.0.0；仓库 archived=false、最近推送 2023-09-27、默认分支 master，维护节奏较慢。",
+      "本站只验证状态枚举/错误格式化、一次本机 GetAll/Get 快照与根包测试；未验证充电中/放电中/空电状态、热插拔变化、多电池设备、跨平台构建或长时间采样稳定性。",
+      "版本 v0.11.0，许可证文件为 LICENSE.md（MIT License，Copyright (C) 2016 Karol 'Kenji Takahashi' Woźniak）；GitHub API license=mit，archived=false。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/distatus/battery v0.11.0（仓库 distatus/battery，master 最新 tag）；go.mod 声明 go 1.18，依赖 golang.org/x/sys v0.9.0、howett.net/plist v1.0.0；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/distatus/battery -count=1` 通过（0.453s）。",
+      "license_check": "回读模块缓存 LICENSE.md 为 MIT License（Copyright (C) 2016 Karol 'Kenji Takahashi' Woźniak）；GitHub API license=mit；仓库 archived=false，最近推送 2023-09-27，默认分支 master。",
+      "observed": "AgnosticState 7 常量字符串映射正确，非法值 99→空串；State{Raw:Charging} String=Charging/GoString=`Charging ()`/Explain=\"\"；ErrFatal=`Could not retrieve battery info: `boom``；零值 ErrPartial=`{}`；ErrPartial{Current}=`{Current:bad-current}`；本机 GetAll len=1 err=nil，bat0 state=Full raw=2 explain=FullyCharged current=58189.06 full=59064.68 design=61412.94 charge=0.00 volt=13.27 dvolt=13.27；Get(0) 成功；Get(999) ErrFatal Not found。",
+      "note": "结果仅证明 v0.11.0 在 go1.27.5 darwin/arm64 下上述状态/错误探针、一次本机电池快照与根包测试；不代表其他平台、其他充放电状态或长期采样保证。"
+    },
     "updated_at": "2026-12-16"
   },
   {
