@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>BigCache 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="BigCache 是 数据与格式 / 缓存消息与流 场景下的 Go 开源库，模块路径为 github.com/allegro/bigcache。 查看 Go 模块 github.com/allegro/bigcache…">
+<meta name="description" content="Go 的高吞吐内存缓存库：采用分片与 ring buffer 存储 []byte 条目以规避 GC 压力，提供 New/NewBigCache、Set/Get/Delete/Append/Reset/Len/Capacity/Stats/…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/bigcache.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="BigCache 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="BigCache 是 数据与格式 / 缓存消息与流 场景下的 Go 开源库，模块路径为 github.com/allegro/bigcache。 查看 Go 模块 github.com/allegro/bigcache…">
+<meta property="og:description" content="Go 的高吞吐内存缓存库：采用分片与 ring buffer 存储 []byte 条目以规避 GC 压力，提供 New/NewBigCache、Set/Get/Delete/Append/Reset/Len/Capacity/Stats/…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/bigcache.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,14 +20,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="BigCache 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="BigCache 是 数据与格式 / 缓存消息与流 场景下的 Go 开源库，模块路径为 github.com/allegro/bigcache。 查看 Go 模块 github.com/allegro/bigcache…">
+<meta name="twitter:description" content="Go 的高吞吐内存缓存库：采用分片与 ring buffer 存储 []byte 条目以规避 GC 压力，提供 New/NewBigCache、Set/Get/Delete/Append/Reset/Len/Capacity/Stats/…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"BigCache","description":"BigCache 是 数据与格式 / 缓存消息与流 场景下的 Go 开源库，模块路径为 github.com/allegro/bigcache。","codeRepository":"https://github.com/allegro/bigcache","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/bigcache.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"BigCache","description":"Go 的高吞吐内存缓存库：采用分片与 ring buffer 存储 []byte 条目以规避 GC 压力，提供 New/NewBigCache、Set/Get/Delete/Append/Reset/Len/Capacity/Stats/…","codeRepository":"https://github.com/allegro/bigcache","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/bigcache.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"数据与格式","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/data/"},{"@type":"ListItem","position":4,"name":"BigCache","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/bigcache.html"}]}</script>
 </head>
-<body class="oss-page oss-detail" data-module="github.com/allegro/bigcache" data-key="bigcache">
+<body class="oss-page oss-detail" data-module="github.com/allegro/bigcache/v3" data-key="bigcache">
 <header class="top oss-site-header">
   <div class="wrap oss-wrap oss-header-inner">
     <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/data/index.html">数据与格式</a> / <a href="../../c/data/cache/index.html">缓存消息与流</a></p>
   <h1>BigCache</h1>
-  <p class="oss-lead">BigCache 是 数据与格式 / 缓存消息与流 场景下的 Go 开源库，模块路径为 github.com/allegro/bigcache。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的高吞吐内存缓存库：采用分片与 ring buffer 存储 []byte 条目以规避 GC 压力，提供 New/NewBigCache、Set/Get/Delete/Append/Reset/Len/Capacity/Stats/…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/allegro/bigcache" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -55,35 +55,35 @@
 <div class="oss-detail-content">
 <section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
   <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
-  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/allegro/bigcache</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>Apache-2.0</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>推荐</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2.2 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>数据与格式 / 缓存消息与流</dd></div></dl>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/allegro/bigcache/v3</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>Apache-2.0</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>推荐</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2.2 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>数据与格式 / 缓存消息与流</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>BigCache 是 数据与格式 / 缓存消息与流 场景下的 Go 开源库，模块路径为 github.com/allegro/bigcache。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的高吞吐内存缓存库：采用分片与 ring buffer 存储 []byte 条目以规避 GC 压力，提供 New/NewBigCache、Set/Get/Delete/Append/Reset/Len/Capacity/Stats/Iterator 与可配置 LifeWindow/CleanWindow/MaxEntrySize/HardMaxCacheSize；适合大容量并发缓存，但值为字节切片且过期清理按秒级粒度和…</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/allegro/bigcache" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/cache/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>提供 Config（Shards/LifeWindow/CleanWindow/MaxEntriesInWindow/MaxEntrySize/HardMaxCacheSize/StatsEnabled/Hasher/Logger/OnRemove 回调等）与 DefaultConfig(eviction)、New(ctx, config)/NewBigCache(config)，缓存方法含 Set/Get/GetWithInfo/Append/Delete/Reset/Len/Capacity/Stats/Iterator/KeyMetadata/Close；另含 queue.BytesQueue 与 server 辅助包。</li><li>本站 go1.27.5 探针：DefaultConfig(10m) 默认 Shards=1024、CleanWindow=1s、MaxEntrySize=500、HardMaxCacheSize=0；New err=nil，Set(&quot;my-key&quot;,&quot;hello bigcache&quot;) 后 Get 值相等且 Len=1；缺失 key 返回 ErrEntryNotFound（text=`Entry not found`）；Delete 后 Get 命中 ErrEntryNotFound 且 Len=0；Stats 记录 hits=1/misses=2/delHits=1；Iterator 枚举 a=1/b=2 两个条目。</li><li>配置与容量限制：Shards=3 时 New 返回 `Shards number must be power of two`；Shards=1、HardMaxCacheSize=1（1MB）下 Set 2MB 值返回 `entry is bigger than max shard size`，小值仍可读写且 Capacity=10240；LifeWindow=500ms 且 CleanWindow=1s 时 New 返回 `LifeWindow must be &gt;= 1s when CleanWindow is set`。</li><li>过期清理：CleanWindow=0 的 1 秒 LifeWindow 缓存在 1.2 秒后仍可读到旧值且 Len=1；CleanWindow=1s 时等待 2.5 秒后 Get 命中 ErrEntryNotFound 且 Len=0；Delete 不存在的 key 返回 `Entry not found`；目标测试 `go test github.com/allegro/bigcache/v3 -run &#x27;^(TestCache|TestBigCache|TestConfig|TestStats|TestIterator|TestDelete|TestExpired)&#x27; -count=1` 通过（1.255s）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/allegro/bigcache" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/cache/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>高并发 HTTP/微服务中缓存会话、序列化对象或热点数据，避免大堆对象带来的 GC 停顿。</li><li>需要限制内存上限（HardMaxCacheSize）并按全局 LifeWindow 定期淘汰旧条目的场景。</li><li>通过 Iterator 做缓存键巡检，或结合 OnRemoveWithReason 回调记录淘汰原因与指标。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
   <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
-  <div class="oss-command"><code id="oss-install-command">go get github.com/allegro/bigcache</code><button type="button" data-copy="go get github.com/allegro/bigcache" aria-describedby="oss-copy-status">复制命令</button></div>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/allegro/bigcache/v3</code><button type="button" data-copy="go get github.com/allegro/bigcache/v3" aria-describedby="oss-copy-status">复制命令</button></div>
   <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
   <p class="oss-muted">命令按当前核验的 module 生成；实际安装版本、Go 工具链与依赖以你的 go.mod 和下方证据为准。本页不粘贴完整示例工程，未验证的 API 请查阅上游文档。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/allegro/bigcache/v3 v3.2.0（仓库 allegro/bigcache，main 最新 tag）；go.mod 声明 go 1.22，无外部依赖；本站 go1.27.5 darwin/arm64 经模块代理获取，目标测试 `go test github.com/allegro/bigcache/v3 -run &#x27;^(TestCache|TestBigCache|TestConfig|TestStats|TestIterator|TestDelete|TestExpired)&#x27; -count=1` 通过（1.255s）。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 Apache License Version 2.0 全文；GitHub API license=apache-2.0；仓库 archived=false，最近推送 2026-12-14，默认分支 main。</dd></div><div><dt>observed</dt><dd>DefaultConfig(10m) Shards=1024/CleanWindow=1s/MaxEntrySize=500/HardMaxCacheSize=0；Set/Get hello bigcache equal len=1；missing ErrEntryNotFound=`Entry not found`；Delete 后 Len=0；Stats hits=1 misses=2 delHits=1；Iterator a=1 b=2；Shards=3 报 power of two；1MB/1shard Set 2MB 报 entry is bigger than max shard size，Capacity=10240；CleanWindow=0 过期后仍 Len=1，CleanWindow=1s 2.5s 后 ErrEntryNotFound Len=0；LifeWindow 500ms+CleanWindow 1s 报错；delete missing 返回 Entry not found。</dd></div><div><dt>note</dt><dd>结果仅证明 v3.2.0 在 go1.27.5 下上述缓存操作、配置/容量/过期探针与目标测试；不代表并发压测、GB 级容量或全部回调/Server 能力保证。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/allegro/bigcache" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/cache/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>只接受 []byte 值，不提供泛型/结构体序列化与反序列化；调用方需自行编码（如 JSON/protobuf）并在读路径处理 ErrEntryNotFound。</li><li>没有逐 key TTL 或 LRU：LifeWindow 是全局生存窗口且按整秒粒度计算；CleanWindow&lt;=0 时不启动清理协程，过期条目仍会留在缓存并可被 Get 读到（探针 1.2s 后仍 Len=1）；CleanWindow&gt;0 时也要等清理协程运行后才不可见（探针 2.5s 后消失）。</li><li>Config 有硬性约束：Shards 必须为 2 的幂；MaxEntrySize/MaxEntriesInWindow/HardMaxCacheSize 不可为负；CleanWindow&gt;0 时 LifeWindow 必须 &gt;=1s；HardMaxCacheSize 按分片均分，单条值超过 max shard size 会 Set 失败（探针 1MB/1shard 下 2MB 值报错）。</li><li>模块路径存在主版本差异：仓库根模块 github.com/allegro/bigcache 只到 v1.2.1，当前维护线是 github.com/allegro/bigcache/v3（v3.2.0，go 1.22）；本页 install 命令与 module 字段已改为 /v3，旧代码升级时需改 import 路径。</li><li>Memory 统计与淘汰依赖配置与回调；探针只观察默认配置下的 Stats 计数与 LC 行为，未验证 OnRemove/OnRemoveWithReason 过滤、自定义 Hasher、Append、Close 后访问、HTTP server 或并发压测。</li><li>本站只验证上述 Set/Get/Delete/Iterator/配置校验/容量报错/过期探针与目标测试；未做多协程竞态、超大容量（GB 级）或长时间运行稳定性验证。</li><li>版本 v3.2.0（2026-12-14 推送），go.mod 声明 go 1.22 且无外部依赖；LICENSE 为 Apache License 2.0；GitHub API license=apache-2.0，archived=false，默认分支 main。</li><li>版本 v3.2.0，LICENSE 为 Apache License 2.0 全文。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -97,7 +97,7 @@
 </section>
 <section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
   <h2 id="oss-source-title">来源与更新</h2>
-  <p>仓库：<a href="https://github.com/allegro/bigcache" target="_blank" rel="noopener">BigCache</a><br>模块：<code>github.com/allegro/bigcache</code></p>
+  <p>仓库：<a href="https://github.com/allegro/bigcache" target="_blank" rel="noopener">BigCache</a><br>模块：<code>github.com/allegro/bigcache/v3</code></p>
   <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
 </section>
 </div>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=fc00d3249e04" defer></script>
+<script src="../../../assets/search-index-oss.js?v=dfb0db57f0a3" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>

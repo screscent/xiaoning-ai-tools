@@ -1,6 +1,45 @@
 {
   "items": [
     {
+      "id": "bigcache",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R126：按轮次将候选 github.com/allegro/bigcache 从 T-A 升级为 T-B；依据 v3.2.0 的 go.mod/LICENSE/README/源码、go1.27.5 Set/Get/Delete/Iterator/容量/过期探针与目标测试整理；同时纠正模块路径为当前主版本 github.com/allegro/bigcache/v3。",
+      "date": "2026-12-18",
+      "fields": {
+        "module": "github.com/allegro/bigcache/v3",
+        "summary": "Go 的高吞吐内存缓存库：采用分片与 ring buffer 存储 []byte 条目以规避 GC 压力，提供 New/NewBigCache、Set/Get/Delete/Append/Reset/Len/Capacity/Stats/Iterator 与可配置 LifeWindow/CleanWindow/MaxEntrySize/HardMaxCacheSize；适合大容量并发缓存，但值为字节切片且过期清理按秒级粒度和 CleanWindow 调度。",
+        "capabilities": [
+          "提供 Config（Shards/LifeWindow/CleanWindow/MaxEntriesInWindow/MaxEntrySize/HardMaxCacheSize/StatsEnabled/Hasher/Logger/OnRemove 回调等）与 DefaultConfig(eviction)、New(ctx, config)/NewBigCache(config)，缓存方法含 Set/Get/GetWithInfo/Append/Delete/Reset/Len/Capacity/Stats/Iterator/KeyMetadata/Close；另含 queue.BytesQueue 与 server 辅助包。",
+          "本站 go1.27.5 探针：DefaultConfig(10m) 默认 Shards=1024、CleanWindow=1s、MaxEntrySize=500、HardMaxCacheSize=0；New err=nil，Set(\"my-key\",\"hello bigcache\") 后 Get 值相等且 Len=1；缺失 key 返回 ErrEntryNotFound（text=`Entry not found`）；Delete 后 Get 命中 ErrEntryNotFound 且 Len=0；Stats 记录 hits=1/misses=2/delHits=1；Iterator 枚举 a=1/b=2 两个条目。",
+          "配置与容量限制：Shards=3 时 New 返回 `Shards number must be power of two`；Shards=1、HardMaxCacheSize=1（1MB）下 Set 2MB 值返回 `entry is bigger than max shard size`，小值仍可读写且 Capacity=10240；LifeWindow=500ms 且 CleanWindow=1s 时 New 返回 `LifeWindow must be >= 1s when CleanWindow is set`。",
+          "过期清理：CleanWindow=0 的 1 秒 LifeWindow 缓存在 1.2 秒后仍可读到旧值且 Len=1；CleanWindow=1s 时等待 2.5 秒后 Get 命中 ErrEntryNotFound 且 Len=0；Delete 不存在的 key 返回 `Entry not found`；目标测试 `go test github.com/allegro/bigcache/v3 -run '^(TestCache|TestBigCache|TestConfig|TestStats|TestIterator|TestDelete|TestExpired)' -count=1` 通过（1.255s）。"
+        ],
+        "use_cases": [
+          "高并发 HTTP/微服务中缓存会话、序列化对象或热点数据，避免大堆对象带来的 GC 停顿。",
+          "需要限制内存上限（HardMaxCacheSize）并按全局 LifeWindow 定期淘汰旧条目的场景。",
+          "通过 Iterator 做缓存键巡检，或结合 OnRemoveWithReason 回调记录淘汰原因与指标。"
+        ],
+        "boundaries": [
+          "只接受 []byte 值，不提供泛型/结构体序列化与反序列化；调用方需自行编码（如 JSON/protobuf）并在读路径处理 ErrEntryNotFound。",
+          "没有逐 key TTL 或 LRU：LifeWindow 是全局生存窗口且按整秒粒度计算；CleanWindow<=0 时不启动清理协程，过期条目仍会留在缓存并可被 Get 读到（探针 1.2s 后仍 Len=1）；CleanWindow>0 时也要等清理协程运行后才不可见（探针 2.5s 后消失）。",
+          "Config 有硬性约束：Shards 必须为 2 的幂；MaxEntrySize/MaxEntriesInWindow/HardMaxCacheSize 不可为负；CleanWindow>0 时 LifeWindow 必须 >=1s；HardMaxCacheSize 按分片均分，单条值超过 max shard size 会 Set 失败（探针 1MB/1shard 下 2MB 值报错）。",
+          "模块路径存在主版本差异：仓库根模块 github.com/allegro/bigcache 只到 v1.2.1，当前维护线是 github.com/allegro/bigcache/v3（v3.2.0，go 1.22）；本页 install 命令与 module 字段已改为 /v3，旧代码升级时需改 import 路径。",
+          "Memory 统计与淘汰依赖配置与回调；探针只观察默认配置下的 Stats 计数与 LC 行为，未验证 OnRemove/OnRemoveWithReason 过滤、自定义 Hasher、Append、Close 后访问、HTTP server 或并发压测。",
+          "本站只验证上述 Set/Get/Delete/Iterator/配置校验/容量报错/过期探针与目标测试；未做多协程竞态、超大容量（GB 级）或长时间运行稳定性验证。",
+          "版本 v3.2.0（2026-12-14 推送），go.mod 声明 go 1.22 且无外部依赖；LICENSE 为 Apache License 2.0；GitHub API license=apache-2.0，archived=false，默认分支 main。",
+          "版本 v3.2.0，LICENSE 为 Apache License 2.0 全文。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/allegro/bigcache/v3 v3.2.0（仓库 allegro/bigcache，main 最新 tag）；go.mod 声明 go 1.22，无外部依赖；本站 go1.27.5 darwin/arm64 经模块代理获取，目标测试 `go test github.com/allegro/bigcache/v3 -run '^(TestCache|TestBigCache|TestConfig|TestStats|TestIterator|TestDelete|TestExpired)' -count=1` 通过（1.255s）。",
+          "license_check": "回读模块缓存 LICENSE 为 Apache License Version 2.0 全文；GitHub API license=apache-2.0；仓库 archived=false，最近推送 2026-12-14，默认分支 main。",
+          "observed": "DefaultConfig(10m) Shards=1024/CleanWindow=1s/MaxEntrySize=500/HardMaxCacheSize=0；Set/Get hello bigcache equal len=1；missing ErrEntryNotFound=`Entry not found`；Delete 后 Len=0；Stats hits=1 misses=2 delHits=1；Iterator a=1 b=2；Shards=3 报 power of two；1MB/1shard Set 2MB 报 entry is bigger than max shard size，Capacity=10240；CleanWindow=0 过期后仍 Len=1，CleanWindow=1s 2.5s 后 ErrEntryNotFound Len=0；LifeWindow 500ms+CleanWindow 1s 报错；delete missing 返回 Entry not found。",
+          "note": "结果仅证明 v3.2.0 在 go1.27.5 下上述缓存操作、配置/容量/过期探针与目标测试；不代表并发压测、GB 级容量或全部回调/Server 能力保证。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "agentregistry-dev-agentregistry",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R125：按轮次将候选 github.com/agentregistry-dev/agentregistry 从 T-A 升级为 T-B；依据 v0.5.0 的 go.mod/LICENSE/源码、go1.27.5 mcpregistry 名称/版本/转换探针与 pkg/mcpregistry 测试整理。",
