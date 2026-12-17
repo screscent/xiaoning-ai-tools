@@ -1,6 +1,47 @@
 {
   "items": [
     {
+      "id": "criptalia-spanish-dni-validator",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R151：按轮次将候选 github.com/criptalia/spanish_dni_validator 从 T-A 升级为 T-B；依据伪版本 v0.0.0-20230502125532-3278e5ffc050 的 go.mod/LICENSE.txt/README/源码、go1.27.5 DNI/NIE/CIF/KLM 与类型/输入边界探针、go run -race 冷启动 DATA RACE 实证及上游 14 测试整理。",
+      "date": "2026-12-19",
+      "fields": {
+        "summary": "Go 的西班牙 NIF 校验库：提供 IsValid 及 IsValidDni/IsValidNie/IsValidCif/IsValidOtherPersonalNif 等布尔校验，覆盖 DNI 8 位+字母、NIE X/Y/Z 前缀、CIF 实体与 K/L/M 临时个人税号的校验位算法；适合表单与数据清洗，但不做大写归一、不查注册库且冷启动并发存在 regexCache 数据竞争。",
+        "capabilities": [
+          "模块 github.com/criptalia/spanish_dni_validator（包名 spanish_dni_validator，README 建议 dni 别名导入）；导出 IsValid(nif)（DNI||NIE||CIF||OtherPersonalNif）、IsValidPersonal（DNI||NIE||KLM）、IsValidEntity（=IsValidCif）、IsValidDni、IsValidNie、IsValidCif、IsValidOtherPersonalNif；全部返回 bool，无 error/原因码/归一化输出；go.mod 声明 go 1.13、无第三方依赖（标准库 regexp/strconv/strings）；README 说明为 ulabox/nif-validator PHP 库的移植。",
+          "正向/负向探针：DNI 93471790C/43596386R/00000010X true，93471790A/00000000T/00000000A false（00000000 特判拒绝即使校验位符合表）；NIE X5102754C/Z8327649K/Y4174455S true，X5102754A false；OtherPersonalNif K9514336H true、M3118299M false；CIF A58818501/B65410011/V7565938C/V75659383/F0605378I/Q2238877A/D40022956/A05497920/D80180961 true，A5881850B/Q22388770/F06053787/B65410010/V75659382 false；IsValid/Personal/Entity 分类与各子函数一致。",
+          "校验规则探针：DNI 用 8 位数字 mod23 查表 TRWAGMYFPDXBNJZSQVHLCKE；NIE 把 X/Y/Z 映射 0/1/2 后拼 7 位数字 mod23；CIF/KLM 用 7 位数字加权（偶数位翻倍减9）+补数得到校验数字，PQSW 类型必须字母校验位（Q2238877A true、Q22388770 false），ABEH 类型必须数字（A05497920 true、A0549792A false、A58818501 true、A5881850B false），V/F 等其余类型字母或数字均可（V7565938C 与 V75659383 均 true；F0605378I true 而 F06053787 false）。",
+          "输入归一与并发边界探针：库不做 uppercase/TrimSpace，x5102754c、k9514336h、带尾空格/前导空格/尾换行、9347-1790C、全角数字 ９３４７１７９０Ｃ、空串与垃圾串全部 false；race/main.go 12 goroutine 首次并发调用 IsValid，`go run -race` 退出码 1 报 WARNING: DATA RACE（regex.go:10-11 全局 regexCache map 无锁惰性初始化读写，race-output 含 68 处 DATA RACE/concurrent map 提示）；上游 `go test github.com/criptalia/spanish_dni_validator -count=1` 通过（0.209s；另次 0.622s；14 个 Test 覆盖 valid/invalid 的 DNI/NIE/CIF/KLM 与 Personal/Entity 分类）。"
+        ],
+        "use_cases": [
+          "西班牙用户注册/结算表单中快速校验 DNI（8 位数字+字母）与 NIE（X/Y/Z 开头）格式校验位，做提交前结构筛查。",
+          "校验西班牙公司/机构 CIF/NIF（A/B/.../Q/S/V/W 等类型）与 K/L/M 临时个人 NIF，用于发票、客户或供应商资料清洗。",
+          "需要区分个人与实体时使用 IsValidPersonal（DNI/NIE/KLM）与 IsValidEntity（CIF），或按类型分别调用 IsValidDni/IsValidNie/IsValidCif/IsValidOtherPersonalNif。",
+          "数据质量管道/ETL 中的西班牙税务标识预筛选（先自行 ToUpper/TrimSpace，并注意冷启动并发安全），不替代官方注册库/KYC 验证。"
+        ],
+        "boundaries": [
+          "并发数据竞争（探针实证）：regex.go 的全局 regexCache map 首次访问时无锁懒初始化/写入，`go run -race` 12 goroutine 首次并发 IsValid 直接报 WARNING: DATA RACE（写 vs 读 regex.go:10-11），可能触发 concurrent map writes fatal；包装的并发服务需在启动时单线程预热一次（或 fork 加 sync.Once/mutex）后再并发调用。",
+          "输入必须已是大写且无空白/分隔符：库不做 ToUpper/TrimSpace，探针 x5102754c、k9514336h、带前导/尾随空格或换行、9347-1790C、全角数字 ９３４７１７９０Ｃ 全部 false；调用方需先归一化为大写 ASCII 再去空格，否则合法证件会被拒。",
+          "只做结构与校验位，不查真实注册库：通过仅表示符合西班牙 NIF 算法，不证明号码真实存在/属于本人/有效；IsValid 不含官方 KYC/税务登记验证，也不能用于证明身份；DNI 00000000T 被显式拒绝（00000000 特判）但其他前导零如 00000010X 可过。",
+          "只覆盖西班牙 NIF 子集：DNI（8 数字+字母）、NIE（X/Y/Z+7 数字+字母）、OtherPersonalNif（K/L/M+7 数字+0-9A-Z）、CIF（[ABCDEFGHJNPQRSUVW]+7 数字+0-9A-Z）；不处理护照、欧盟其他税号、NIF 特殊格式/新法规；CIF 类型集不含 I/O/T 等字母。",
+          "类型校验位规则僵化：PQSW 只认字母校验位、ABEH 只认数字校验位，V/F/D/G/J/N/C/R/U 等其余类型字母或数字均可（探针 V7565938C 与 V75659383 均 true）；nifHasLetterCheck 中的 `nif[0:2]==\"00\"` 分支在现有 CIF/KLM 正则（首字符必须字母）下不可达，属源码遗留死条件。",
+          "API 仅返回 bool：没有错误原因（区分长度/字符/校验位/类型错误）、没有归一化后的结果、没有返回类型分类；IsValid 依次尝式 DNI→NIE→CIF→OtherPersonalNif，调用方无法知道命中哪种类型，需自行归类或调用各子函数。",
+          "性能/内存分配：每次调用 regexMatch 会分配 map[string]string 并做多次 []rune/strconv 转换；虽然只编译 4 个固定正则（缓存上限 4 个键），但热路径仍有分配且无基准测试；regexCache 为包级全局状态，fork/多副本测试时需注意共享。",
+          "版本与维护：伪版本 v0.0.0-20230502125532-3278e5ffc050（2023-05-02；仓库 archived=false、master、最近推送 2023-05-02、无 tag）；go.mod 声明 go 1.13 无依赖；LICENSE MIT（Copyright (c) 2020 Criptalia srl），GitHub API license=mit；README 标注移植自 PHP ulabox/nif-validator；旧库 2023 后无提交，法规/类型更新需自行评估。",
+          "测试与证据：上游 14 个表驱动 Test 在 go1.27.5 darwin/arm64 通过（0.209s/0.622s），覆盖 DNI/NIE/CIF/KLM 有效与无效例、Personal/Entity 分类；但不含 lowercase/空白/并发/fuzz/基准用例；本页额外用 race 探针记录 DATA RACE 并在广义边界文档化，记录见 .trae/reports/oss/probes/R151-criptalia-spanish-dni-validator/。",
+          "许可证与依赖边界：MIT 允许商用修改，但需保留版权声明；无第三方依赖（仅标准库），易于审计；许可证文件名为 LICENSE.txt（GitHub API 正常识别 MIT）；使用前需自行加上输入归一化与并发预热保护。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/criptalia/spanish_dni_validator 伪版本 v0.0.0-20230502125532-3278e5ffc050（仓库 criptalia/spanish_dni_validator，无 tag，最近推送 2023-05-02）；go.mod 声明 go 1.13、无第三方依赖（仅标准库 regexp/strconv/strings）；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/criptalia/spanish_dni_validator -count=1` 通过（0.209s；另次 0.622s，14 个 Test）；另用 go run -race 运行 12 goroutine 首次并发探针得到 DATA RACE（exit 1）；探针源码/输出见 .trae/reports/oss/probes/R151-criptalia-spanish-dni-validator/。",
+          "license_check": "回读模块缓存 LICENSE.txt 为 MIT License，Copyright (c) 2020 Criptalia srl；GitHub API license=mit；仓库 archived=false，默认分支 master，最近推送 2023-05-02。",
+          "observed": "IsValid/DNI/NIE/CIF/OtherPersonal: DNI 93471790C 43596386R 00000010X true; 93471790A/00000000T/00000000A false; NIE X/Z/Y samples true, X5102754A false; KLM K9514336H true M3118299M false; CIF samples A/B/V(letter+digit)/F/Q/D true, tampered false; PQSW letter-only; ABEH number-only; V/F accept both. Lowercase/leading-trailing space/newline/hyphen/fullwidth digits/empty false. go run -race 12 goroutines first IsValid -> WARNING: DATA RACE regex.go:10-11 regexCache map lazy init (exit 1, 68 mentions). Tests 14 funcs pass 0.209s (also 0.622s).",
+          "note": "结果仅证明该伪版本在 go1.27.5 darwin/arm64 下输入探针、上游 14 测试与 race 探针；不代表真实证件存在性、官方最新税号规则或生产身份核验。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "tambet-go-asana",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R150：按轮次将候选 github.com/tambet/go-asana 从 T-A 升级为 T-B；依据伪版本 v0.0.0-20161015030314-6c0cb7090a14 的 LICENSE/README/源码、go1.27.5 httptest 13 请求探针（默认 opt_fields/Filter/CreateTask form/UpdateTask JSON/错误/路径 query/BaseURL/context）与上游 10 测试整理。",
