@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>mdlayher/ethernet 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="mdlayher/ethernet 是 网络与系统 / 网络协议 场景下的 Go 开源库，模块路径为 github.com/mdlayher/ethernet。 查看 Go 模块 github.com/mdlayher/ethernet…">
+<meta name="description" content="Go 的以太网帧编解码库：实现 IEEE 802.3 Ethernet II 帧与 802.1Q/802.1ad VLAN 标签的二进制读写，提供 Frame/VLAN 结构、带 IEEE CRC32 校验和的 FCS… 查看 Go…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/network/mdlayher-ethernet.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="mdlayher/ethernet 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="mdlayher/ethernet 是 网络与系统 / 网络协议 场景下的 Go 开源库，模块路径为 github.com/mdlayher/ethernet。 查看 Go 模块 github.com/mdlayher/ethernet…">
+<meta property="og:description" content="Go 的以太网帧编解码库：实现 IEEE 802.3 Ethernet II 帧与 802.1Q/802.1ad VLAN 标签的二进制读写，提供 Frame/VLAN 结构、带 IEEE CRC32 校验和的 FCS… 查看 Go…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/network/mdlayher-ethernet.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="mdlayher/ethernet 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="mdlayher/ethernet 是 网络与系统 / 网络协议 场景下的 Go 开源库，模块路径为 github.com/mdlayher/ethernet。 查看 Go 模块 github.com/mdlayher/ethernet…">
+<meta name="twitter:description" content="Go 的以太网帧编解码库：实现 IEEE 802.3 Ethernet II 帧与 802.1Q/802.1ad VLAN 标签的二进制读写，提供 Frame/VLAN 结构、带 IEEE CRC32 校验和的 FCS… 查看 Go…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"mdlayher/ethernet","description":"mdlayher/ethernet 是 网络与系统 / 网络协议 场景下的 Go 开源库，模块路径为 github.com/mdlayher/ethernet。","codeRepository":"https://github.com/mdlayher/ethernet","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/network/mdlayher-ethernet.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"mdlayher/ethernet","description":"Go 的以太网帧编解码库：实现 IEEE 802.3 Ethernet II 帧与 802.1Q/802.1ad VLAN 标签的二进制读写，提供 Frame/VLAN 结构、带 IEEE CRC32 校验和的 FCS…","codeRepository":"https://github.com/mdlayher/ethernet","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/network/mdlayher-ethernet.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"网络与系统","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/network/"},{"@type":"ListItem","position":4,"name":"mdlayher/ethernet","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/network/mdlayher-ethernet.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/mdlayher/ethernet" data-key="mdlayher-ethernet">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/network/index.html">网络与系统</a> / <a href="../../c/network/protocol/index.html">网络协议</a></p>
   <h1>mdlayher/ethernet</h1>
-  <p class="oss-lead">mdlayher/ethernet 是 网络与系统 / 网络协议 场景下的 Go 开源库，模块路径为 github.com/mdlayher/ethernet。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的以太网帧编解码库：实现 IEEE 802.3 Ethernet II 帧与 802.1Q/802.1ad VLAN 标签的二进制读写，提供 Frame/VLAN 结构、带 IEEE CRC32 校验和的 FCS…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/mdlayher/ethernet" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>mdlayher/ethernet 是 网络与系统 / 网络协议 场景下的 Go 开源库，模块路径为 github.com/mdlayher/ethernet。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的以太网帧编解码库：实现 IEEE 802.3 Ethernet II 帧与 802.1Q/802.1ad VLAN 标签的二进制读写，提供 Frame/VLAN 结构、带 IEEE CRC32 校验和的 FCS 编解码、EtherType 常量与字符串名、VLAN 优先级字段与 Q-in-Q 双标签，并自动填充短 payload 至最小帧长；适合抓包解析、二层工具与造帧场景，但不解析上层协议</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/mdlayher/ethernet" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/network/protocol/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>导出 Frame{Destination,Source net.HardwareAddr, ServiceVLAN,VLAN *VLAN, EtherType EtherType, Payload []byte} 及 MarshalBinary/MarshalFCS/UnmarshalBinary/UnmarshalFCS；VLAN{Priority,DropEligible,ID} 及 MarshalBinary/UnmarshalBinary；EtherType 常量 EtherTypeIPv4=0x0800、EtherTypeARP=0x0806、EtherTypeIPv6=0x86DD、EtherTypeVLAN=0x8100、EtherTypeServiceVLAN=0x88a8 与 String()；Priority 0..7 常量；VLANNone=0x000、VLANMax=0xfff；Broadcast；ErrInvalidFCS、ErrInvalidVLAN。</li><li>VLAN 与 EtherType 探针：EtherType String 2048=EtherTypeIPv4、2054=EtherTypeARP、34525=EtherTypeIPv6、33024=EtherTypeVLAN、34984=EtherTypeServiceVLAN、4660=EtherType(4660)；Broadcast=ff:ff:ff:ff:ff:ff（6 字节）；VLAN{Priority:4,DropEligible:true,ID:100} 编出 hex 9064 并解回 pri=4 drop=true id=100；Priority=8 与 ID=0xfff 返回 invalid VLAN；ID=0xffe 合法（hex 0ffe）；零值 VLAN 合法（hex 0000）；1 字节输入返回 unexpected EOF，2 字节 0fff 返回 invalid VLAN。</li><li>帧编解码探针：Destination=Broadcast、Source=02:00:00:00:00:01、EtherTypeIPv4、Payload=deadbeef（4 字节）编出 60 字节（14 字节头 + 46 字节填充，12..13=0800），解回 payload 46 字节且前 4 字节 deadbeef、其余零、地址与 EtherType 一致；60 字节 IPv6 payload 编出 74 字节并逐字节还原；单 VLAN（ID=42）编出 64 字节（12..13=8100、14..15=002a、16..17=0806）并解回 pri=0 drop=false id=42、payload 46；S-VLAN（pri=7 drop=true id=200）+ C-VLAN（pri=5 drop=false id=300）编出 68 字节（tpid1=88a8 svlan=f0c8 tpid2=8100 cvlan=a12c et=0800）并解回双标签与 payload 46；仅设置 ServiceVLAN 无 VLAN 时 MarshalBinary 返回 invalid VLAN（ErrInvalidVLAN=true）。</li><li>FCS 与错误边界探针：基础帧 MarshalFCS 输出 64 字节，末尾 4 字节 crc=ca9ca79a，UnmarshalFCS 还原 payload 46；篡改最后字节返回 invalid frame check sequence（ErrInvalidFCS=true）；3 字节输入返回 unexpected EOF；13 字节帧 UnmarshalBinary 返回 unexpected EOF；VLAN 截断（12 字节地址+8100+1 字节）返回 unexpected EOF；S-VLAN 后接非 8100 TPID 返回 invalid VLAN；14 字节无 payload 帧解出 payload_len=0、EtherType=ARP。上游 `go test github.com/mdlayher/ethernet -count=1` 通过（0.172s；另次 0.617s）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/mdlayher/ethernet" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/network/protocol/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>二层抓包/发包工具中解析或构造 IEEE 802.3 Ethernet II 帧（IPv4/ARP/IPv6 等 EtherType）及单层 VLAN 标签。</li><li>交换机/网卡测试与网络模拟中构造或校验带 FCS 的帧：使用 MarshalFCS/UnmarshalFCS 计算并核对 IEEE CRC32 帧校验序列。</li><li>需要 802.1ad Q-in-Q 双标签封装的场景，对 ServiceVLAN/VLAN 的优先级、DropEligible 与 12 位 ID 做编解码。</li><li>单元测试或协议教学中用 Frame/VLAN 结构体生成确定字节序列，用于断言、夹具或 pcap 样本构造。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/mdlayher/ethernet v0.0.0-20220221185849-529eae5b6118（仓库 mdlayher/ethernet，无版本 tag，最新提交 2022-02-21）；go.mod 声明 go 1.12，require github.com/mdlayher/packet v1.0.0 与 golang.org/x/net 伪版本 indirect（根包只用标准库）；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/mdlayher/ethernet -count=1` 通过（0.172s；另次 0.617s）；探针源码/输出见 .trae/reports/oss/probes/R137-mdlayher-ethernet/。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE.md 为 MIT License（Copyright (C) 2015 Matt Layher）；README 标注 MIT Licensed；GitHub API license=mit；仓库 archived=false，默认分支 master，最近推送 2022-02-21（无版本 tag，使用伪版本）。</dd></div><div><dt>observed</dt><dd>EtherType String IPv4/ARP/IPv6/VLAN/ServiceVLAN/4660-&gt;EtherType(4660)；Broadcast ff:ff:ff:ff:ff:ff len6；VLAN(4,true,100) hex9064 roundtrip；pri8/idfff ErrInvalidVLAN；idffe hex0ffe ok；zero hex0000 ok；VLAN unmarshal 1B unexpectedEOF，0fff invalid；Frame basic 4B payload -&gt; 60B hex12=0800 payload46 deadbeef+zeros；long 60B -&gt; 74B eq；single VLAN id42 -&gt; 64B tpid8100 vlan002a et0806 payload46；QinQ S(7,true,200)+C(5,false,300) -&gt; 68B 88a8 f0c8 8100 a12c 0800 payload46；ServiceVLAN-only Marshal ErrInvalidVLAN；MarshalFCS 64B tail ca9ca79a unmarshal ok；bad last byte ErrInvalidFCS；FCS 3B unexpectedEOF；13B frame unexpectedEOF；truncated VLAN unexpectedEOF；bad S-VLAN TPID ErrInvalidVLAN；14B min frame payload0 EtherTypeARP；tests 0.172s。</dd></div><div><dt>note</dt><dd>结果仅证明 v0.0.0-20220221185849-529eae5b6118 在 go1.27.5 darwin/arm64 下上述探针与上游测试；不代表真实网卡抓包、硬件校验卸载、jumbo 帧性能或恶意输入 fuzz 保证。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/mdlayher/ethernet" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/network/protocol/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>短 payload 会被自动零填充：MarshalBinary/MarshalFCS 按 minPayload=46 计算长度（不区分是否带 VLAN），探针 4 字节 payload 编出 60 字节、单 VLAN 帧 64 字节、Q-in-Q 帧 68 字节；解包后 payload 为 46 字节（前 4 字节 deadbeef、其余零），发包侧若需区分真实长度须依赖上层长度字段或自行裁剪。</li><li>解包不做最小长度校验：UnmarshalBinary 只要求 len(b)&gt;=14，探针 14 字节无 payload 帧可解出 payload_len=0、EtherType=ARP；注释明确遵循 robustness principle；若依赖固定 60 字节以太网最小帧/填充规范，需调用方自行判断。</li><li>VLAN 校验范围：Priority 仅 0..7（&gt;7 返回 ErrInvalidVLAN）；ID 必须 &lt; 0xfff（0xfff 返回 ErrInvalidVLAN），0xffe 合法且 ID=0（VLANNone）合法；UnmarshalBinary 要求输入恰好 2 字节，否则返回 io.ErrUnexpectedEOF（包括长于 2 字节的输入）。</li><li>Q-in-Q 约束：ServiceVLAN 非 nil 时 VLAN 必须非 nil，否则 MarshalBinary 返回 ErrInvalidVLAN；解包 S-VLAN 后要求紧接 TPID 8100 的 C-VLAN，否则返回 ErrInvalidVLAN；截断的 VLAN 头返回 io.ErrUnexpectedEOF，S-VLAN 后剩余不足 4 字节也返回 io.ErrUnexpectedEOF。</li><li>FCS 语义：MarshalFCS 在帧尾追加 4 字节 IEEE CRC32（大端），UnmarshalFCS 先校验末尾 4 字节再解析前缀；len(b)&lt;4 返回 io.ErrUnexpectedEOF，校验不匹配返回 ErrInvalidFCS；该 FCS 仅用于软件构造/校验，不替代网卡硬件校验卸载。</li><li>硬件地址不校验长度：read() 直接 copy 前 6 字节，Destination/Source 长度不足会保留零字节、超长会被截断；UnmarshalBinary 会为 Destination/Source/Payload 重新分配并复制到独立切片，但不会校验广播/组播/本地管理位等语义。</li><li>Broadcast 是导出可变全局切片：调用方不应修改 ethernet.Broadcast；若直接赋给 Frame.Destination 并修改该全局切片，会共享底层数组影响其他帧；需要独立副本时自行 clone。</li><li>协议范围有限：只处理 IEEE 802.3 Ethernet II 帧（14 字节头：6 目的 + 6 源 + 2 EtherType）与 802.1Q/802.1ad 标签；不解析 802.3 长度字段/LLC/SNAP，不解析 IP/ARP/ICMP 等上层协议，不校验载荷大小上限（jumbo）或 FCS 之外的内容；解包自动识别 8100/88a8 两种 TPID。</li><li>模块与版本：仓库无版本 tag，使用伪版本 v0.0.0-20220221185849-529eae5b6118（提交 529eae5b6118，2022-02-21）；go.mod 声明 go 1.12，require github.com/mdlayher/packet v1.0.0（仅 cmd/etherecho 使用）与 golang.org/x/net 伪版本 indirect；库根包只导入标准库，但 go.mod 依赖仍会进入构建图。</li><li>许可与测试：许可文件为 LICENSE.md（不是 LICENSE），MIT License（Copyright (C) 2015 Matt Layher），README 标注 MIT Licensed，GitHub API license=mit；仓库 archived=false、默认分支 master、最近推送 2022-02-21；上游测试在 go1.27.5 darwin/arm64 通过（0.172s；另次 0.617s），本次仅做结构体编解码/FCS/错误探针，未跑 benchmark、fuzz、race 或真实网卡抓包验证。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=b3305e05489f" defer></script>
+<script src="../../../assets/search-index-oss.js?v=d930679e94f1" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
