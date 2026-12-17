@@ -4995,30 +4995,107 @@ function jsonQuery(s){
   return keys.map(k=>enc(k)+'='+enc(f[k]===null?'':String(f[k]))).join('&');
 }
 function yamlCheck(s){
-  const raw=String(s);let mode='summary',body=raw;
-  const nl=raw.indexOf('\n');
-  if(nl>0){const m=raw.slice(0,nl).trim().match(/^(summary|detail)$/i);if(m){mode=m[1].toLowerCase();body=raw.slice(nl+1);}}
-  if(!body.trim())return '请输入 YAML（映射/列表/标量，支持 # 注释）';
-  const bad=yamlPreflight(body);
-  if(bad)return bad;
-  let o;
-  try{o=yamlParse(body)}catch(e){return '请输入有效 YAML：'+e.message}
-  if(o===null)return '请输入 YAML（至少一行有效内容）';
-  let keys=0,lists=0,depth=0,nulls=0;
-  const walk=(v,d)=>{
-    depth=Math.max(depth,d);
-    if(Array.isArray(v)){lists++;v.forEach(x=>{if(x===null)nulls++;else if(x&&typeof x==='object')walk(x,d+1)})}
-    else if(v&&typeof v==='object'){for(const k of Object.keys(v)){keys++;const x=v[k];if(x===null)nulls++;else if(x&&typeof x==='object')walk(x,d+1)}}
-  };
-  walk(o,1);
-  const head='✓ YAML 结构有效\n键 '+keys+'｜列表 '+lists+'｜最大深度 '+depth+'｜空值 '+nulls;
-  if(mode!=='detail')return head;
-  const typeOf=v=>v===null?'null':Array.isArray(v)?'list':typeof v==='object'?'object':typeof v;
-  const sizeOf=v=>v===null?0:(Array.isArray(v)?v.length:typeof v==='object'?Object.keys(v).length:1);
-  const rows=Array.isArray(o)?o.map((v,i)=>(i+': '+typeOf(v)+'（'+sizeOf(v)+'）'))
-    :(o&&typeof o==='object'?Object.keys(o).map(k=>(k+': '+typeOf(o[k])+'（'+sizeOf(o[k])+'）'))
-    :['(标量) '+typeOf(o)]);
-  return head+'\n\n顶层明细（'+rows.length+' 项）\n'+rows.slice(0,20).join('\n')+(rows.length>20?'\n… 其余 '+(rows.length-20)+' 项省略':'');
+  const INPUT_LIMIT=1000000,LINE_LIMIT=100000,LINES_LIMIT=25000,OUTPUT_LIMIT=800000;
+  const DEPTH_LIMIT=64,NODE_LIMIT=40000,ARRAY_LIMIT=20000;
+  const EMPTY='粘贴 YAML（映射/列表/标量）';
+  const SYNTAX='YAML 解析失败：YAML 语法不正确，请检查缩进、冒号和引号';
+  const MULTIDOC='请输入单文档 YAML：检测到 --- 多文档分隔，请使用「YAML 多文档转 JSON」';
+  const DUP='YAML 键重复：同一映射不能出现重复键';
+  const MSG={input:'输入过大：最多支持 1000000 个 UTF-16 码元',lineLength:'单行过长：最多支持 100000 个字符',lines:'行数过多：最多支持 25000 行',output:'输出过大：最多支持 800000 个输出字符',depth:'YAML 嵌套过深：最多支持 64 层，根节点计 1 层',nodes:'YAML 节点过多：最多支持 40000 个',arrayElements:'数组元素过多：合计最多支持 20000 个'};
+  function fail(msg){const e=new String(msg);e.__xnError=1;e.__xnField='value';return e;}
+  function trimA(t){return t.replace(/^[ \t\r]+|[ \t\r]+$/g,'');}
+  function typeOf(v){if(v===null)return 'null';if(Array.isArray(v))return 'list';if(typeof v==='object')return 'object';if(typeof v==='boolean')return 'boolean';if(typeof v==='number')return 'number';return 'string';}
+  function sizeOf(v){if(v===null)return 0;if(Array.isArray(v))return v.length;if(typeof v==='object')return Object.keys(v).length;return 1;}
+  try{
+    const source=s==null?'':String(s),inputChars=source.length;
+    if(inputChars>INPUT_LIMIT)return fail(MSG.input);
+    const text=source.charCodeAt(0)===0xFEFF?source.slice(1):source;
+    if(/^[ \t\r\n]*$/.test(text))return fail(EMPTY);
+    const rawLines=text.split('\n');
+    if(rawLines.length>LINES_LIMIT)return fail(MSG.lines);
+    for(let li=0;li<rawLines.length;li++){
+      let ln=rawLines[li];if(ln.charCodeAt(ln.length-1)===13)ln=ln.slice(0,-1);
+      if(ln.length>LINE_LIMIT)return fail(MSG.lineLength);
+    }
+    let mode='summary',body=text;
+    const nl=text.indexOf('\n');
+    if(nl>=1){
+      const first=trimA(text.slice(0,nl)).toLowerCase();
+      if(first==='summary'||first==='detail'){mode=first;body=text.slice(nl+1);}
+    }else if(trimA(text).toLowerCase()==='summary'||trimA(text).toLowerCase()==='detail'){
+      return fail(EMPTY);
+    }
+    if(/^[ \t\r\n]*$/.test(body))return fail(EMPTY);
+    if(body.split(/\r?\n/).some(l=>/^---\s*$/.test(l.trim())))return fail(MULTIDOC);
+    const check=yaml2json(body);
+    if(check&&check.__xnError){
+      const m=String(check);
+      if(m.indexOf('输出过大')===0){}
+      else if(m.indexOf('请输入单文档 YAML')===0)return fail(MULTIDOC);
+      else if(m.indexOf('YAML 键重复')===0)return fail(DUP);
+      else if(m.indexOf('YAML 嵌套过深')===0){}
+      else if(m.indexOf('YAML 节点过多')===0){}
+      else if(m.indexOf('数组元素过多')===0){}
+      else if(m.indexOf('输入过大')===0)return fail(MSG.input);
+      else if(m.indexOf('粘贴 YAML')===0||m.indexOf('请输入 YAML')===0)return fail(EMPTY);
+      else return fail(SYNTAX);
+    }
+    const val=yamlParse(body);
+    if(val===null)return fail(EMPTY);
+    const info={nodes:0,arrayElements:0,maxDepth:0,objects:0,arrays:0};
+    function walkTree(v,d){
+      info.nodes++;if(d>info.maxDepth)info.maxDepth=d;
+      if(Array.isArray(v)){info.arrays++;info.arrayElements+=v.length;for(const x of v)walkTree(x,d+1);}
+      else if(v&&typeof v==='object'){info.objects++;for(const k of Object.keys(v))walkTree(v[k],d+1);}
+    }
+    walkTree(val,1);
+    if(info.maxDepth>DEPTH_LIMIT)return fail(MSG.depth);
+    if(info.nodes>NODE_LIMIT)return fail(MSG.nodes);
+    if(info.arrayElements>ARRAY_LIMIT)return fail(MSG.arrayElements);
+    let keys=0,lists=0,depth=0,nulls=0;
+    function walkOld(v,d){
+      if(d>depth)depth=d;
+      if(Array.isArray(v)){lists++;for(const x of v){if(x===null)nulls++;else if(x&&typeof x==='object')walkOld(x,d+1);}}
+      else if(v&&typeof v==='object'){for(const k of Object.keys(v)){keys++;const x=v[k];if(x===null)nulls++;else if(x&&typeof x==='object')walkOld(x,d+1);}}
+    }
+    walkOld(val,1);
+    const head='✓ YAML 结构有效\n键 '+keys+'｜列表 '+lists+'｜最大深度 '+depth+'｜空值 '+nulls;
+    let detailRows=[];
+    if(Array.isArray(val))detailRows=val.map((x,i)=>String(i));
+    else if(val&&typeof val==='object')detailRows=Object.keys(val);
+    else detailRows=['(标量)'];
+    const getVal=(k)=>Array.isArray(val)?val[+k]:(val&&typeof val==='object'?val[k]:val);
+    let raw=head,outLines=head.split('\n'),shown=[];
+    if(mode==='detail'){
+      shown=detailRows.slice(0,20);
+      outLines=['✓ YAML 结构有效','键 '+keys+'｜列表 '+lists+'｜最大深度 '+depth+'｜空值 '+nulls,'','顶层明细（'+detailRows.length+' 项）'];
+      const scalarRoot=!(val&&typeof val==='object');
+      if(scalarRoot){outLines.push('(标量) '+typeOf(val));}
+      else{for(const k of shown){const x=getVal(k);outLines.push(k+': '+typeOf(x)+'（'+sizeOf(x)+'）');}}
+      if(detailRows.length>20)outLines.push('… 其余 '+(detailRows.length-20)+' 项省略');
+      raw=outLines.join('\n');
+    }
+    if(raw.length>OUTPUT_LIMIT)return fail(MSG.output);
+    const rows=[];
+    const metrics=[['键',keys],['列表',lists],['最大深度',depth],['空值',nulls]];
+    for(const [k,v] of metrics)rows.push({rowId:'K'+String(rows.length+1).padStart(5,'0'),key:k,type:'metric',value:String(v),line:2});
+    if(mode==='detail'){
+      const scalarRoot=!(val&&typeof val==='object');
+      if(scalarRoot){
+        const t=typeOf(val);rows.push({rowId:'K'+String(rows.length+1).padStart(5,'0'),key:'(标量)',type:t,value:t,line:5});
+      }else{
+        for(let i=0;i<shown.length;i++){
+          const k=shown[i],x=getVal(k),t=typeOf(x),s=sizeOf(x);
+          rows.push({rowId:'K'+String(rows.length+1).padStart(5,'0'),key:k,type:t,value:t+'（'+s+'）',line:5+i});
+        }
+      }
+      if(detailRows.length>20)rows.push({rowId:'K'+String(rows.length+1).padStart(5,'0'),key:'…',type:'overflow',value:'其余 '+(detailRows.length-20)+' 项省略',line:5+shown.length});
+    }
+    const stats={status:'ok',mode:mode,lines:outLines.length,items:rows.length,keys:keys,lists:lists,maxDepth:depth,nulls:nulls,objects:info.objects,arrays:info.arrays,inputChars:inputChars,outputChars:raw.length,limits:{input:INPUT_LIMIT,lineLength:LINE_LIMIT,lines:LINES_LIMIT,depth:DEPTH_LIMIT,nodes:NODE_LIMIT,arrayElements:ARRAY_LIMIT,output:OUTPUT_LIMIT}};
+    const out=new String(raw);out.__xnYYcheck={stats:stats,rows:rows};return out;
+  }catch(e){
+    return fail(SYNTAX);
+  }
 }
 function jxEnv(s){
   const INPUT_LIMIT=1000000,LINE_LIMIT=100000,LINES_LIMIT=25000,VARS_LIMIT=20000,OUTPUT_LIMIT=800000;
