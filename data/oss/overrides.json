@@ -1,6 +1,44 @@
 {
   "items": [
     {
+      "id": "cristalhq-base64",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R115：按轮次将候选 github.com/cristalhq/base64 从 T-A 升级为 T-B；依据 v0.1.2 的 go.mod/LICENSE/README/源码、go1.27.5 编解码/错误/换行边界探针与根包测试整理。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的 Base64 编解码库：目标是 encoding/base64 的高性能替代，提供 StdEncoding/RawStdEncoding/URLEncoding/RawURLEncoding 与自定义 NewEncoding，支持 Encode/Decode 字符串与字节切片接口；适合吞吐敏感场景，但解码不忽略 CR/LF 换行且错误统一为 ErrWrongData。",
+        "capabilities": [
+          "导出 StdEncoding、RawStdEncoding、URLEncoding、RawURLEncoding 四个编码器与 NewEncoding(lutSe [64]byte, pad bool)；方法覆盖 EncodedLen/DecodedLen、Encode/Decode、EncodeToBytes/DecodeToBytes、EncodeToString/DecodeString、EncodeString/DecodeToString 等，错误哨兵为 ErrWrongData。",
+          "本站 go1.27.5 探针：`hello\\x00\\xff` 经 StdEncoding 编码为 `aGVsbG8A/w==`（12 字符，EncodedLen=12，解码 7 字节与原值相等），RawStdEncoding 为 `aGVsbG8A/w`（10 字符）；`{0xfb,0xff,0x01}` 标准字母表为 `+/8B`、URL 字母表为 `-_8B` 且各自解码还原一致；空输入编码为空串。",
+          "缓冲接口：Encode(dst, src) 输出 `aGVsbG8A/w==`；Decode(dst, src) 返回 n=7、err=nil 且前缀字节与原值相等；DecodedLen(8)=7（Std 与 RawStd 均如此）。",
+          "错误路径：`!!!!`、`aGVsbG8`（缺填充）、`aGVsbG8==`（多余填充）、含 `\\n`/`\\r\\n`、含空格、尾部 `extra` 等输入均返回 ErrWrongData；根包测试 `go test github.com/cristalhq/base64 -count=1` 通过（4.746s）。"
+        ],
+        "use_cases": [
+          "在 JSON/HTTP/存储协议中做 Base64 编解码，并通过替换 import 复用 encoding/base64 风格的 API。",
+          "处理 URL 安全场景时使用 URLEncoding/RawURLEncoding 避免 `+`/`/`，或按需自定义 64 字符字母表与是否填充。",
+          "在热点路径用 Encode/Decode 配合预分配缓冲减少内存分配（README 给出吞吐基准）。"
+        ],
+        "boundaries": [
+          "与标准库行为差异：encoding/base64 默认忽略 CR/LF，而本库解码遇到 `\\n` 或 `\\r\\n`（探针 aGVs\\nbG8=、aGVs\\r\\nbG8=）直接返回 ErrWrongData；读取多行 Base64 文本前需先去除空白/换行，或改用标准库。",
+          "所有解码失败只返回同一个 ErrWrongData，不提供字节偏移或失败原因（README 亦注明错误消息与标准库不同）；需要精确定位损坏位置的调用方应使用 encoding/base64 或自行校验。",
+          "DecodedLen 偏保守：探针 StdEncoding.DecodedLen(8)=7、RawStdEncoding.DecodedLen(8)=7（公式对 n>4 额外加 1）；调用方应按返回长度分配缓冲，不能假定与标准库精确值一致。",
+          "解码不接受空格、制表符或尾部额外字符：`aGVs bG8=`、`aGVsbG8=extra` 均返回 ErrWrongData；不会静默忽略脏数据。",
+          "源码使用 unsafe 做 []byte/string 零拷贝转换，并按大小端拆分 decoder_be/le 等实现；跨架构部署需在目标 GOARCH 上重跑测试，且不要保留并修改被零拷贝引用的底层字节切片。",
+          "版本 v0.1.2，go.mod 声明 go 1.16 且无外部依赖；最近推送 2023-02-25、archived=false；README 的加速数据来自 go1.17 环境，本页未重新做吞吐基准。",
+          "本站只验证上述示例字符串、二进制样本、7 个错误样本与根包测试；未验证超大载荷性能、自定义字母表、并发使用与全部边界长度组合。",
+          "版本 v0.1.2，LICENSE 为 MIT License（Copyright (c) 2021 cristaltech）；GitHub API license=mit，archived=false，默认分支 main。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/cristalhq/base64 v0.1.2（仓库 cristalhq/base64，main 最新 tag）；go.mod 声明 module 与 go 1.16，无外部依赖；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/cristalhq/base64 -count=1` 通过（4.746s）。",
+          "license_check": "回读模块缓存 LICENSE 为 MIT License（Copyright (c) 2021 cristaltech）；GitHub API license=mit；仓库 archived=false，最近推送 2023-02-25，默认分支 main。",
+          "observed": "StdEncoding(\"hello\\x00\\xff\")=`aGVsbG8A/w==`（12 字符，解码相等）；RawStd=`aGVsbG8A/w`（10 字符，解码相等）；{fb ff 01} Std=`+/8B`、URL=`-_8B` 且各自解码相等；空输入编码空串；Encode 到 dst=`aGVsbG8A/w==`；Decode 到 dst n=7 err=nil 前缀相等；7 个错误样本均 ErrWrongData；DecodedLen(8)=7。",
+          "note": "结果仅证明 v0.1.2 在 go1.27.5 下上述编解码、缓冲接口、错误样本与根包测试；不代表吞吐基准、自定义字母表、并发或跨架构保证。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "avast-apkparser",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R114：按轮次将候选 github.com/avast/apkparser 从 T-A 升级为 T-B；依据伪版本 v0.0.0-20261208124133-fba114513238 的 LICENSE/go.mod/源码、go1.27.5 AXML/APK 解析探针与根包测试整理；同时纠正目录中许可证字段（原 Apache-2.0，实际 LICENSE 与 GitHub API 均为 LGPL-3.0）。",
