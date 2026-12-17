@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>lestrrat-go/jwx/v2 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="lestrrat-go/jwx/v2 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/lestrrat-go/jwx/v2。 查看 Go 模块…">
+<meta name="description" content="Go 的 JOSE（JWS/JWE/JWK/JWT）工具库 v2：提供 JWT 签发与解析、JWS 签名校验、JWE 加解密、JWK 密钥解析与集合、JWKS HTTP 缓存等能力；API 覆盖完整，但 v2 已在 go.mod… 查看…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/security/lestrrat-go-jwx-v2.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="lestrrat-go/jwx/v2 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="lestrrat-go/jwx/v2 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/lestrrat-go/jwx/v2。 查看 Go 模块…">
+<meta property="og:description" content="Go 的 JOSE（JWS/JWE/JWK/JWT）工具库 v2：提供 JWT 签发与解析、JWS 签名校验、JWE 加解密、JWK 密钥解析与集合、JWKS HTTP 缓存等能力；API 覆盖完整，但 v2 已在 go.mod… 查看…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/security/lestrrat-go-jwx-v2.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="lestrrat-go/jwx/v2 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="lestrrat-go/jwx/v2 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/lestrrat-go/jwx/v2。 查看 Go 模块…">
+<meta name="twitter:description" content="Go 的 JOSE（JWS/JWE/JWK/JWT）工具库 v2：提供 JWT 签发与解析、JWS 签名校验、JWE 加解密、JWK 密钥解析与集合、JWKS HTTP 缓存等能力；API 覆盖完整，但 v2 已在 go.mod… 查看…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"lestrrat-go/jwx/v2","description":"lestrrat-go/jwx/v2 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/lestrrat-go/jwx/v2。","codeRepository":"https://github.com/lestrrat-go/jwx","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/security/lestrrat-go-jwx-v2.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"lestrrat-go/jwx/v2","description":"Go 的 JOSE（JWS/JWE/JWK/JWT）工具库 v2：提供 JWT 签发与解析、JWS 签名校验、JWE 加解密、JWK 密钥解析与集合、JWKS HTTP 缓存等能力；API 覆盖完整，但 v2 已在 go.mod…","codeRepository":"https://github.com/lestrrat-go/jwx","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/security/lestrrat-go-jwx-v2.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"安全与隐私","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/security/"},{"@type":"ListItem","position":4,"name":"lestrrat-go/jwx/v2","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/security/lestrrat-go-jwx-v2.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/lestrrat-go/jwx/v2" data-key="lestrrat-go-jwx-v2">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/security/index.html">安全与隐私</a> / <a href="../../c/security/auth/index.html">认证与授权</a></p>
   <h1>lestrrat-go/jwx/v2</h1>
-  <p class="oss-lead">lestrrat-go/jwx/v2 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/lestrrat-go/jwx/v2。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的 JOSE（JWS/JWE/JWK/JWT）工具库 v2：提供 JWT 签发与解析、JWS 签名校验、JWE 加解密、JWK 密钥解析与集合、JWKS HTTP 缓存等能力；API 覆盖完整，但 v2 已在 go.mod…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/lestrrat-go/jwx" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>lestrrat-go/jwx/v2 是 安全与隐私 / 认证与授权 场景下的 Go 开源库，模块路径为 github.com/lestrrat-go/jwx/v2。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的 JOSE（JWS/JWE/JWK/JWT）工具库 v2：提供 JWT 签发与解析、JWS 签名校验、JWE 加解密、JWK 密钥解析与集合、JWKS HTTP 缓存等能力；API 覆盖完整，但 v2 已在 go.mod 标记不再维护（官方建议迁移 v4 或 v3），新项目应优先评估升级</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/lestrrat-go/jwx" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/security/auth/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>子包 jwa/jwk/jws/jwe/jwt 覆盖算法标识、密钥解析与集合、JWS 签名校验、JWE 加解密、JWT 令牌构造与解析；README 还提供 HTTP 请求/响应辅助与 JWKS 缓存示例。</li><li>本站 go1.27.5 探针（HS256）：jwt.NewBuilder 构造 iss=https://issuer.example.test、sub=user-42、scope=read:invoices 令牌；jwt.Sign 得到 229 字符、3 段 JWS；jwt.Parse 校验成功并读回 iss/sub/scope；jws.Verify 得到 111 字节 payload。</li><li>错误场景：换用错误 HMAC 密钥解析返回非 nil 错误；已过期令牌（exp 在过去）解析报 `&quot;exp&quot; not satisfied`，使用 WithValidate(true) 同样返回非 nil 错误。</li><li>版本 v2.1.7，go.mod 声明 go 1.25.0 并带弃用注释（no longer maintained，建议 v4 或 v3）；从模块代理获取，`go test github.com/lestrrat-go/jwx/v2/jwt -count=1` 通过（1.044s）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/lestrrat-go/jwx" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/security/auth/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>服务间或对外 API 的 JWT 签发与校验（HS256/RS256 等，需自行管理密钥、issuer/audience 与声明约束）。</li><li>使用 JWK/JWKS 做密钥分发与轮换，或用 JWS 对载荷签名/验签。</li><li>在需要 JWE 加密载荷或统一解析 JOSE 头的项目里作为 JOSE 工具集；但新项目应先评估迁移到官方仍维护的 v3/v4。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/lestrrat-go/jwx/v2 v2.1.7（仓库 lestrrat-go/jwx，默认分支 develop/v4）；go.mod 声明 go 1.25.0 并标注 Deprecated（no longer maintained，建议 v4 或 v3）；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/lestrrat-go/jwx/v2/jwt -count=1` 通过（1.044s）。</dd></div><div><dt>license_check</dt><dd>回读 v2.1.7 LICENSE 原文为 MIT License（Copyright (c) 2015 lestrrat）；GitHub API license=mit；仓库 archived=false，最近推送 2026-12-17。</dd></div><div><dt>observed</dt><dd>HS256 JWT：build_err=nil、sign_err=nil、JWS 229 字符/3 段；jwt.Parse 成功且 iss=https://issuer.example.test、sub=user-42、scope=read:invoices；jws.Verify payload_len=111；错误密钥解析 err 非 nil；过期令牌解析报 `exp` not satisfied 且 WithValidate(true) err 非 nil。</dd></div><div><dt>note</dt><dd>结果仅证明 v2.1.7 在 go1.27.5 下 HS256 JWT 样本与 jwt 子包测试；不代表其它算法、JWE/JWK/JWKS、性能或生产安全配置。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/lestrrat-go/jwx" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/security/auth/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>v2.1.7 go.mod 明确标注 Deprecated/no longer maintained，仓库默认开发分支为 develop/v4；新项目不应直接引入 v2，应优先评估 v3/v4 迁移，本站仅按注册表版本实测。</li><li>本站只实测 HS256 的 JWT 签发/验签/错误密钥/过期校验与 jwt 子包测试；未验证 RS256/ES256/EdDSA、JWK/JWKS 缓存、JWE、HTTP 中间件、并发与性能。</li><li>令牌安全边界（issuer/audience 校验、时钟偏移、密钥长度与轮换、敏感声明加密、吊销）需业务自行实现与配置；探针中的 32 字节 HMAC 密钥仅用于示例，不可用于生产。</li><li>jwt.Parse 失败时可能返回 nil 令牌，调用方必须先检查 err 再使用结果（本站初版探针因未判空触发空指针，属调用方式问题）。</li><li>go.mod 要求 Go 1.25.0；依赖 golang.org/x/crypto、secp256k1、goccy/go-json、option 等；LICENSE 原文 MIT（Copyright (c) 2015 lestrrat），分发前需复核依赖许可与安全公告。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=bb9835184438" defer></script>
+<script src="../../../assets/search-index-oss.js?v=b228cf410931" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
