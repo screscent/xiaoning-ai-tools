@@ -27599,8 +27599,15 @@
    "compose": "{align}\n{value}",
    "example": "left\n[{\"name\":\"小凝\",\"age\":3},{\"name\":\"阿寂\",\"age\":5}]",
    "submitLabel": "转表格",
-   "hint": "对象数组 → Markdown 表格；联合表头、竖线转义、换行 <br>。",
+   "hint": "粘贴 JSON 出表格；列取并集，竖线自动转义。含换行 <br>、嵌套对象与列账本，可复制列名与导出 TSV。",
    "empty": "粘贴对象数组，再点击「转表格」",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^\\|",
+    "title": "转换结果",
+    "tag": "JSON → Markdown · 列账本"
+   },
    "presets": [
     {
      "label": "两行",
@@ -27629,8 +27636,27 @@
       "align": "left",
       "value": "{}"
      }
+    },
+    {
+     "label": "混合场景",
+     "values": {
+      "align": "left",
+      "value": "[{\"name\":\"小凝\",\"ratio\":1.50,\"ok\":true,\"note\":\"a|b\\nc\",\"meta\":{\"k\":1},\"tags\":[\"x\",\"y\"],\"nil\":null},{\"name\":\"阿寂\",\"ratio\":2.0,\"ok\":false,\"note\":null,\"meta\":{},\"tags\":[],\"nil\":\"值\"}]"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "json-md-table-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "json-md-table-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonyaml::tomd": {
    "toolset": "jsonyaml",
