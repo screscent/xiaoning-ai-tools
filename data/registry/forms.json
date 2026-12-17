@@ -27507,8 +27507,15 @@
    "compose": "{dir}\n{value}",
    "example": "auto\n[server]\nhost = \"localhost\"\nport = 8080",
    "submitLabel": "转换",
-   "hint": "TOML↔JSON 双向；[a.b] 嵌套表、[[a]] 表数组；坏行会给出行号。",
+   "hint": "TOML 与 JSON 互转；[section] 会变成嵌套对象。含 # 注释、[a.b] 嵌套表与键值账本（JSON→TOML 支持输出 [[a]] 表数组），可复制键名与导出 TSV。",
    "empty": "粘贴 TOML 或 JSON，再点击「转换」",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^[A-Za-z_\\[{]",
+    "title": "转换结果",
+    "tag": "TOML ↔ JSON · 键值账本"
+   },
    "presets": [
     {
      "label": "TOML→JSON",
@@ -27537,8 +27544,27 @@
       "dir": "auto",
       "value": ""
      }
+    },
+    {
+     "label": "混合场景",
+     "values": {
+      "dir": "totoml",
+      "value": "{\"server\":{\"host\":\"localhost\",\"port\":8080,\"tags\":[\"a\",\"b\"]},\"debug\":true,\"ratio\":1.50}"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "toml-json-table-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "toml-json-table-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonyaml::json2table": {
    "toolset": "jsonyaml",
