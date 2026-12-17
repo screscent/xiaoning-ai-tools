@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>eleata/peppol-go 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="eleata/peppol-go 是 财务与财税 / 发票与票据 场景下的 Go 开源库，模块路径为 github.com/eleata/peppol-go。 查看 Go 模块 github.com/eleata/peppol-go…">
+<meta name="description" content="Go 的 eleata Peppol 发票校验 API 客户端：NewClient 配置 Bearer Key、BaseURL、超时/重试/负载上限，Validate 校验 Peppol BIS… 查看 Go 模块…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/eleata-peppol-go.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="eleata/peppol-go 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="eleata/peppol-go 是 财务与财税 / 发票与票据 场景下的 Go 开源库，模块路径为 github.com/eleata/peppol-go。 查看 Go 模块 github.com/eleata/peppol-go…">
+<meta property="og:description" content="Go 的 eleata Peppol 发票校验 API 客户端：NewClient 配置 Bearer Key、BaseURL、超时/重试/负载上限，Validate 校验 Peppol BIS… 查看 Go 模块…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/eleata-peppol-go.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="eleata/peppol-go 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="eleata/peppol-go 是 财务与财税 / 发票与票据 场景下的 Go 开源库，模块路径为 github.com/eleata/peppol-go。 查看 Go 模块 github.com/eleata/peppol-go…">
+<meta name="twitter:description" content="Go 的 eleata Peppol 发票校验 API 客户端：NewClient 配置 Bearer Key、BaseURL、超时/重试/负载上限，Validate 校验 Peppol BIS… 查看 Go 模块…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"eleata/peppol-go","description":"eleata/peppol-go 是 财务与财税 / 发票与票据 场景下的 Go 开源库，模块路径为 github.com/eleata/peppol-go。","codeRepository":"https://github.com/eleata/peppol-go","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/eleata-peppol-go.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"eleata/peppol-go","description":"Go 的 eleata Peppol 发票校验 API 客户端：NewClient 配置 Bearer Key、BaseURL、超时/重试/负载上限，Validate 校验 Peppol BIS…","codeRepository":"https://github.com/eleata/peppol-go","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/eleata-peppol-go.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"财务与财税","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/finance/"},{"@type":"ListItem","position":4,"name":"eleata/peppol-go","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/eleata-peppol-go.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/eleata/peppol-go" data-key="eleata-peppol-go">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/finance/index.html">财务与财税</a> / <a href="../../c/finance/invoice/index.html">发票与票据</a></p>
   <h1>eleata/peppol-go</h1>
-  <p class="oss-lead">eleata/peppol-go 是 财务与财税 / 发票与票据 场景下的 Go 开源库，模块路径为 github.com/eleata/peppol-go。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的 eleata Peppol 发票校验 API 客户端：NewClient 配置 Bearer Key、BaseURL、超时/重试/负载上限，Validate 校验 Peppol BIS…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/eleata/peppol-go" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>eleata/peppol-go 是 财务与财税 / 发票与票据 场景下的 Go 开源库，模块路径为 github.com/eleata/peppol-go。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的 eleata Peppol 发票校验 API 客户端：NewClient 配置 Bearer Key、BaseURL、超时/重试/负载上限，Validate 校验 Peppol BIS 3、XRechnung、Factur-X、UBL 发票 XML（5xx 与网络错误按指数退避重试），ValidateBatch 以 Base64 JSON 批量入队</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/eleata/peppol-go" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/invoice/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>模块 github.com/eleata/peppol-go，包名 peppol（go 1.22，零第三方依赖）；导出 NewClient(apiKey string, opts ...Option) *Client、DefaultBaseURL=https://api.eleata.io、DefaultTimeout=15s、DefaultRetries=3、DefaultMaxPayload=5_000_000、UserAgent=eleata-go/0.1.0；Option 含 WithBaseURL/WithTimeout/WithRetries/WithMaxPayload/WithHTTPClient；类型 Format（FormatPeppolBIS3=peppol-bis-3、FormatXRechnung=xrechnung-2.x、FormatFacturX=factur-x、FormatUBL=ubl）、ValidationResult{Valid,Format,Errors,Warnings,PublicID,ReportURL,DurationMS}、ValidationError{Level,RuleID,Message,Location}、BatchJob{JobID,Status,TotalFiles}。</li><li>Validate(ctx, format Format, xml []byte) (*ValidationResult, error)：空 apiKey 直接报 `apiKey required`；len(xml) 超 maxPayload 报 `payload exceeds N bytes`；不校验 format 与 XML 内容（空格式/空 XML 也发送）。请求 POST {baseURL}/v1/validate?format=&lt;urlencoded&gt;，头 Authorization `Bearer &lt;key&gt;`、Content-Type application/xml、User-Agent eleata-go/0.1.0；200 解析 JSON 为 ValidationResult（探针解出 valid=false、xrechnung-2.x、1 error/1 warning、public_id、report_url、duration_ms=42）；201 同样按 JSON 解析；204/非 JSON 200 报 `decode response: ...`；4xx 直接报 `HTTP &lt;code&gt;: &lt;body&gt;`（探针 400/429 均只发一次请求）。</li><li>重试策略：仅对 5xx 与传输错误重试最多 maxRetries 次，退避 200*(4&lt;&lt;attempt) ms（第 1 次 800ms、第 2 次 3200ms、第 3 次 12800ms），每次重发新请求体；探针第一次 503 后复跑成功（2 次请求 800ms）、持续 500 在重试 1 次后报 `HTTP 500: boom`（2 次 800ms）、429 不重试；重试休眠不感知 context（ctx 100ms 超时仍阻塞 800ms 后才报 context deadline exceeded）。</li><li>ValidateBatch(ctx, format, files map[string][]byte, webhookURL string) (*BatchJob, error)：把每个文件 Base64（StdEncoding）为 {id,xml}，POST {baseURL}/v1/validate/batch，Content-Type application/json，payload 含 format/files/webhook_url；探针解出 job_id=job_9、status=queued、total_files=2 与 Base64 原文；不检查 apiKey（空 key 也发送）、不检查 maxPayload（WithMaxPayload(1) 仍发送 20 字节文件）、无重试（500 只请求 1 次直接报 `HTTP 500: err`），204/非 JSON 报 decode 错误，空 files 序列化为 `[]`。</li><li>上游自带 peppol_test.go（5 个测试：默认值、Option 应用、空 apiKey、超负载、Format 常量）；本机 go1.27.5 `go test github.com/eleata/peppol-go/... -count=1` 输出 ok 0.334s。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/eleata/peppol-go" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/invoice/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>Go 服务中调用 eleata Peppol 校验 API 做电子发票提交前校验：用 NewClient(env key) 创建客户端，Validate 传入 Peppol BIS 3/XRechnung/Factur-X/UBL 格式与发票 XML，读取 ValidationResult 的 valid、错误/警告列表、public_id、report_url 与耗时。</li><li>批量校验多张发票：用 ValidateBatch 提交 map[文件名]XML 与 webhook_url，把 Base64 文件批量入队，拿回 job_id/status/total_files 跟踪异步任务。</li><li>需要自定义超时、重试次数、负载上限或代理/日志中间件时，通过 WithTimeout/WithRetries/WithMaxPayload/WithBaseURL/WithHTTPClient 注入；默认 15s、3 次重试、5MB 上限。</li><li>做集成测试或本地 mock 时用 WithBaseURL 指向自建 HTTP 服务（httptest），验证请求路径、Bearer 头、查询参数与重试行为。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 tag v0.1.0（仓库 eleata/peppol-go）；go.mod 声明 module github.com/eleata/peppol-go 与 go 1.22，零第三方依赖；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/eleata/peppol-go/... -count=1` 输出 ok 0.334s（5 个测试）；探针以 httptest 模拟服务端，源码/输出见 .trae/reports/oss/probes/R155-eleata-peppol-go/。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2026 eleata；README 标注 MIT。</dd></div><div><dt>observed</dt><dd>Validate POST /v1/validate?format=xrechnung-2.x Bearer evk_test application/xml UA eleata-go/0.1.0 body &lt;Invoice/&gt;; 200 JSON decode valid=false errors=1 warnings=1 pub=pub_1 url=https://r/1 dur=42; empty format accepted; empty xml sends 0-byte body; empty key -&gt; apiKey required; oversize -&gt; payload exceeds 10 bytes; 503 retry attempts=2 elapsed=800ms ok; perm 500 attempts=2 elapsed=800ms err HTTP 500: boom; 400 attempts=1; 429 no retry; 204 -&gt; decode response unexpected end of JSON input; badjson decode error; 201 parses; ctx 100ms attempts=1 elapsed=800ms context deadline exceeded after retry sleep; neterr elapsed=800ms; Batch POST /v1/validate/batch application/json payload format/files(base64)/webhook_url job_id=job_9 queued total_files=2; batch empty key &amp; maxPayload bypass sends with 1 hit err=nil; empty files sends files:[]; batch 500 1 hit no retry; 204/badjson decode errors; badurl dial refused; custom HTTP client called=1 valid=true.</dd></div><div><dt>note</dt><dd>R155 T-B：真实回源 v0.1.0 缓存 + 上游 5 个测试通过 + httptest 探针覆盖协议/重试/超时/批量差异/nil 边界，许可 MIT 已核对。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/eleata/peppol-go" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/invoice/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>只封装远程 API，不在本地校验发票 XML：Validate 不检查 format 是否属于 4 个常量、也不检查 XML 是否合法/为空，所有判断依赖服务端；客户端仅做 apiKey 非空与 maxPayload 长度检查。</li><li>批量接口与同步接口行为不一致：ValidateBatch 不检查 apiKey（空 key 仍发请求）、不检查 maxPayload、没有重试（500 直接报 HTTP 500），webhook_url 不做 URL 校验，空 files 仍发 `files:[]`；files 来自 map 遍历，序列化后的文件顺序不确定。</li><li>重试与超时细节：只对 5xx 与网络错误重试（429/4xx 不重试），退避固定 200*(4&lt;&lt;attempt) ms（0→800ms、1→3200ms、2→12800ms，默认 3 次累计约 16.8s），重试休眠不响应 context 取消；WithTimeout 只对默认创建的 http.Client 生效，注入 WithHTTPClient 后 timeout 不会写进自定义 client；错误信息直接把响应体拼入字符串（`HTTP %d: %s`），大响应体会进入错误文本。</li><li>响应处理：任何 2xx 都按 JSON 解析 ValidationResult/BatchJob，204 或非 JSON 报 `decode response: ...`；不检查 Content-Type；Reader 读取错误被忽略（`body, _ := io.ReadAll`）；Validate 对 3xx 依赖 Go 默认重定向策略。</li><li>API 版本/端点固定为 /v1/validate 与 /v1/validate/batch，UserAgent 常量写死 eleata-go/0.1.0；无日志/指标/限流/文件大小解析/签名能力；仓库仅 peppol.go + peppol_test.go，README 示例为 Validate 用法（注释提到的 client.Validate(context, peppol.ValidateRequest{...}) 与真实签名 Validate(ctx, format, xml) 不一致）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=c22b95bc2df5" defer></script>
+<script src="../../../assets/search-index-oss.js?v=62e598ce13d8" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>

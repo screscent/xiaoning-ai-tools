@@ -1,6 +1,43 @@
 {
   "items": [
     {
+      "id": "eleata-peppol-go",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R155：按轮次将候选 github.com/eleata/peppol-go 从 T-A 升级为 T-B；依据 v0.1.0 的 go.mod/LICENSE/README/源码、go1.27.5 httptest 探针（同步校验协议、5xx 重试与退避、context 不感知、批量接口缺鉴权/负载/重试、204 与坏 JSON、错误体拼接）与上游 5 个测试结果整理。",
+      "date": "2026-12-19",
+      "fields": {
+        "summary": "Go 的 eleata Peppol 发票校验 API 客户端：NewClient 配置 Bearer Key、BaseURL、超时/重试/负载上限，Validate 校验 Peppol BIS 3、XRechnung、Factur-X、UBL 发票 XML（5xx 与网络错误按指数退避重试），ValidateBatch 以 Base64 JSON 批量入队；仅封装远程 API、不本地校验，批量接口无鉴权、无负载检查也无重试。",
+        "capabilities": [
+          "模块 github.com/eleata/peppol-go，包名 peppol（go 1.22，零第三方依赖）；导出 NewClient(apiKey string, opts ...Option) *Client、DefaultBaseURL=https://api.eleata.io、DefaultTimeout=15s、DefaultRetries=3、DefaultMaxPayload=5_000_000、UserAgent=eleata-go/0.1.0；Option 含 WithBaseURL/WithTimeout/WithRetries/WithMaxPayload/WithHTTPClient；类型 Format（FormatPeppolBIS3=peppol-bis-3、FormatXRechnung=xrechnung-2.x、FormatFacturX=factur-x、FormatUBL=ubl）、ValidationResult{Valid,Format,Errors,Warnings,PublicID,ReportURL,DurationMS}、ValidationError{Level,RuleID,Message,Location}、BatchJob{JobID,Status,TotalFiles}。",
+          "Validate(ctx, format Format, xml []byte) (*ValidationResult, error)：空 apiKey 直接报 `apiKey required`；len(xml) 超 maxPayload 报 `payload exceeds N bytes`；不校验 format 与 XML 内容（空格式/空 XML 也发送）。请求 POST {baseURL}/v1/validate?format=<urlencoded>，头 Authorization `Bearer <key>`、Content-Type application/xml、User-Agent eleata-go/0.1.0；200 解析 JSON 为 ValidationResult（探针解出 valid=false、xrechnung-2.x、1 error/1 warning、public_id、report_url、duration_ms=42）；201 同样按 JSON 解析；204/非 JSON 200 报 `decode response: ...`；4xx 直接报 `HTTP <code>: <body>`（探针 400/429 均只发一次请求）。",
+          "重试策略：仅对 5xx 与传输错误重试最多 maxRetries 次，退避 200*(4<<attempt) ms（第 1 次 800ms、第 2 次 3200ms、第 3 次 12800ms），每次重发新请求体；探针第一次 503 后复跑成功（2 次请求 800ms）、持续 500 在重试 1 次后报 `HTTP 500: boom`（2 次 800ms）、429 不重试；重试休眠不感知 context（ctx 100ms 超时仍阻塞 800ms 后才报 context deadline exceeded）。",
+          "ValidateBatch(ctx, format, files map[string][]byte, webhookURL string) (*BatchJob, error)：把每个文件 Base64（StdEncoding）为 {id,xml}，POST {baseURL}/v1/validate/batch，Content-Type application/json，payload 含 format/files/webhook_url；探针解出 job_id=job_9、status=queued、total_files=2 与 Base64 原文；不检查 apiKey（空 key 也发送）、不检查 maxPayload（WithMaxPayload(1) 仍发送 20 字节文件）、无重试（500 只请求 1 次直接报 `HTTP 500: err`），204/非 JSON 报 decode 错误，空 files 序列化为 `[]`。",
+          "上游自带 peppol_test.go（5 个测试：默认值、Option 应用、空 apiKey、超负载、Format 常量）；本机 go1.27.5 `go test github.com/eleata/peppol-go/... -count=1` 输出 ok 0.334s。"
+        ],
+        "use_cases": [
+          "Go 服务中调用 eleata Peppol 校验 API 做电子发票提交前校验：用 NewClient(env key) 创建客户端，Validate 传入 Peppol BIS 3/XRechnung/Factur-X/UBL 格式与发票 XML，读取 ValidationResult 的 valid、错误/警告列表、public_id、report_url 与耗时。",
+          "批量校验多张发票：用 ValidateBatch 提交 map[文件名]XML 与 webhook_url，把 Base64 文件批量入队，拿回 job_id/status/total_files 跟踪异步任务。",
+          "需要自定义超时、重试次数、负载上限或代理/日志中间件时，通过 WithTimeout/WithRetries/WithMaxPayload/WithBaseURL/WithHTTPClient 注入；默认 15s、3 次重试、5MB 上限。",
+          "做集成测试或本地 mock 时用 WithBaseURL 指向自建 HTTP 服务（httptest），验证请求路径、Bearer 头、查询参数与重试行为。"
+        ],
+        "boundaries": [
+          "只封装远程 API，不在本地校验发票 XML：Validate 不检查 format 是否属于 4 个常量、也不检查 XML 是否合法/为空，所有判断依赖服务端；客户端仅做 apiKey 非空与 maxPayload 长度检查。",
+          "批量接口与同步接口行为不一致：ValidateBatch 不检查 apiKey（空 key 仍发请求）、不检查 maxPayload、没有重试（500 直接报 HTTP 500），webhook_url 不做 URL 校验，空 files 仍发 `files:[]`；files 来自 map 遍历，序列化后的文件顺序不确定。",
+          "重试与超时细节：只对 5xx 与网络错误重试（429/4xx 不重试），退避固定 200*(4<<attempt) ms（0→800ms、1→3200ms、2→12800ms，默认 3 次累计约 16.8s），重试休眠不响应 context 取消；WithTimeout 只对默认创建的 http.Client 生效，注入 WithHTTPClient 后 timeout 不会写进自定义 client；错误信息直接把响应体拼入字符串（`HTTP %d: %s`），大响应体会进入错误文本。",
+          "响应处理：任何 2xx 都按 JSON 解析 ValidationResult/BatchJob，204 或非 JSON 报 `decode response: ...`；不检查 Content-Type；Reader 读取错误被忽略（`body, _ := io.ReadAll`）；Validate 对 3xx 依赖 Go 默认重定向策略。",
+          "API 版本/端点固定为 /v1/validate 与 /v1/validate/batch，UserAgent 常量写死 eleata-go/0.1.0；无日志/指标/限流/文件大小解析/签名能力；仓库仅 peppol.go + peppol_test.go，README 示例为 Validate 用法（注释提到的 client.Validate(context, peppol.ValidateRequest{...}) 与真实签名 Validate(ctx, format, xml) 不一致）。"
+        ],
+        "evidence": {
+          "build": "使用 tag v0.1.0（仓库 eleata/peppol-go）；go.mod 声明 module github.com/eleata/peppol-go 与 go 1.22，零第三方依赖；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/eleata/peppol-go/... -count=1` 输出 ok 0.334s（5 个测试）；探针以 httptest 模拟服务端，源码/输出见 .trae/reports/oss/probes/R155-eleata-peppol-go/。",
+          "license_check": "回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2026 eleata；README 标注 MIT。",
+          "observed": "Validate POST /v1/validate?format=xrechnung-2.x Bearer evk_test application/xml UA eleata-go/0.1.0 body <Invoice/>; 200 JSON decode valid=false errors=1 warnings=1 pub=pub_1 url=https://r/1 dur=42; empty format accepted; empty xml sends 0-byte body; empty key -> apiKey required; oversize -> payload exceeds 10 bytes; 503 retry attempts=2 elapsed=800ms ok; perm 500 attempts=2 elapsed=800ms err HTTP 500: boom; 400 attempts=1; 429 no retry; 204 -> decode response unexpected end of JSON input; badjson decode error; 201 parses; ctx 100ms attempts=1 elapsed=800ms context deadline exceeded after retry sleep; neterr elapsed=800ms; Batch POST /v1/validate/batch application/json payload format/files(base64)/webhook_url job_id=job_9 queued total_files=2; batch empty key & maxPayload bypass sends with 1 hit err=nil; empty files sends files:[]; batch 500 1 hit no retry; 204/badjson decode errors; badurl dial refused; custom HTTP client called=1 valid=true.",
+          "note": "R155 T-B：真实回源 v0.1.0 缓存 + 上游 5 个测试通过 + httptest 探针覆盖协议/重试/超时/批量差异/nil 边界，许可 MIT 已核对。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "ibrasho-zatca-fatoora-qr-code",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R154：按轮次将候选 github.com/ibrasho/zatca-fatoora-qr-code 从 T-A 升级为 T-B；依据 v1.1.0 的 go.mod/LICENSE/README/源码、go1.27.5 探针（TLV/Base64 向量、空输入、超过 255 字节长度回绕、TagType 截断、Base64PNG 输出与超长错误、nil panic）与上游测试结果整理。",
