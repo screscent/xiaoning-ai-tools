@@ -195,12 +195,190 @@ function maskAll(s){
   return '脱敏 '+n+' 条\n\n'+out.join('\n');
 }
 function jsonFmt(s){
-  const raw=String(s);let indent=2,sort=false,body=raw;
-  const i=raw.indexOf('\n');
-  if(i>0){const m=raw.slice(0,i).trim().match(/^([248]),(keep|sort)$/i);if(m){indent=+m[1];sort=m[2].toLowerCase()==='sort';body=raw.slice(i+1);}}
-  let o;try{o=JSON.parse(body)}catch(e){return '解析失败：'+e.message}
-  if(sort){const sk=v=>Array.isArray(v)?v.map(sk):(v&&typeof v==='object'?Object.keys(v).sort().reduce((a,k)=>(a[k]=sk(v[k]),a),{}):v);o=sk(o);}
-  return JSON.stringify(o,null,indent);
+  const INPUT_LIMIT=1000000,NODE_LIMIT=40000,DEPTH_LIMIT=256,ARRAY_LIMIT=20000,OUTPUT_LIMIT=800000;
+  const MSG={input:'输入过大：最多支持 1000000 个 UTF-16 码元',emptyInput:'请粘贴 JSON 文本，再点击「格式化」',syntax:'解析失败：JSON 语法不正确，请检查括号、引号和逗号',duplicate:'JSON 成员重复：同一对象不能出现重复成员',depth:'JSON 嵌套过深：最多支持 256 层，根节点计 1 层',nodes:'JSON 节点过多：最多支持 40000 个',arrayElements:'数组元素过多：合计最多支持 20000 个',output:'输出过大：最多支持 800000 个输出字符'};
+  function fail(msg){const e=new String(msg);e.__xnError=1;e.__xnField='value';return e;}
+  function isIdent(k){if(!k.length)return false;const c0=k.charCodeAt(0);if(!((c0>=65&&c0<=90)||(c0>=97&&c0<=122)||c0===95||c0===36))return false;for(let z=1;z<k.length;z++){const c=k.charCodeAt(z);if(!((c>=65&&c<=90)||(c>=97&&c<=122)||(c>=48&&c<=57)||c===95||c===36))return false;}return true;}
+  const source=s==null?'':String(s),inputChars=source.length;
+  if(inputChars>INPUT_LIMIT)return fail(MSG.input);
+  const text=source.charCodeAt(0)===0xFEFF?source.slice(1):source;
+  if(/^[ \t\r\n]*$/.test(text))return fail(MSG.emptyInput);
+  let indent=2,doSort=false,body=text;
+  const nl=text.indexOf('\n');
+  if(nl>0){
+    const cand=text.slice(0,nl).trim();
+    const m=cand.match(/^([248]),(keep|sort)$/i);
+    if(m){indent=Number(m[1]);doSort=m[2].toLowerCase()==='sort';body=text.slice(nl+1);}
+  }
+  if(/^[ \t\r\n]*$/.test(body))return fail(MSG.emptyInput);
+  function lexicalDepth(t){
+    let depth=0,inStr=false,esc=false;
+    for(let j=0;j<t.length;j++){
+      const c=t[j];
+      if(inStr){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inStr=false;continue;}
+      if(c==='"')inStr=true;
+      else if(c==='{'||c==='['){if(++depth>DEPTH_LIMIT){const e=new Error('depth');e.__code='depth';throw e;}}
+      else if(c==='}'||c===']')depth--;
+    }
+  }
+  function makeParser(t){
+    const n=t.length,escMap={'"':'"','\\':'\\','/':'/','b':'\b','f':'\f','n':'\n','r':'\r','t':'\t'};
+    const numberRe=/-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;
+    let i=0;
+    const syntax=()=>{const e=new Error('syntax');e.__code='syntax';throw e;};
+    const ws=()=>{while(i<n&&(t[i]===' '||t[i]==='\t'||t[i]==='\r'||t[i]==='\n'))i++;};
+    function parseString(){
+      i++;let out='';
+      while(i<n){
+        const ch=t[i],code=t.charCodeAt(i);
+        if(ch==='"'){i++;return out;}
+        if(code<0x20)syntax();
+        if(ch!=='\\'){out+=ch;i++;continue;}
+        i++;
+        if(i>=n)syntax();
+        const e=t[i];i++;
+        if(Object.prototype.hasOwnProperty.call(escMap,e)){out+=escMap[e];continue;}
+        if(e!=='u')syntax();
+        if(i+4>n||!/^[0-9a-fA-F]{4}$/.test(t.slice(i,i+4)))syntax();
+        out+=String.fromCharCode(parseInt(t.slice(i,i+4),16));
+        i+=4;
+      }
+      syntax();
+    }
+    function parseValue(){
+      ws();
+      if(i>=n)syntax();
+      const ch=t[i];
+      if(ch==='{'){
+        i++;const pairs=[];ws();
+        if(t[i]==='}'){i++;return {kind:'object',pairs:pairs};}
+        while(true){
+          ws();if(i>=n||t[i]!=='"')syntax();
+          const key=parseString();
+          ws();if(t[i]!==':')syntax();i++;
+          const val=parseValue();
+          pairs.push([key,val]);
+          ws();
+          if(t[i]==='}'){i++;return {kind:'object',pairs:pairs};}
+          if(t[i]!==',')syntax();i++;
+          ws();if(t[i]==='}')syntax();
+        }
+      }
+      if(ch==='['){
+        i++;const items=[];ws();
+        if(t[i]===']'){i++;return {kind:'array',items:items};}
+        while(true){
+          items.push(parseValue());
+          ws();
+          if(t[i]===']'){i++;return {kind:'array',items:items};}
+          if(t[i]!==',')syntax();i++;
+          ws();if(t[i]===']')syntax();
+        }
+      }
+      if(ch==='"')return {kind:'string',value:parseString()};
+      if(t.startsWith('true',i)){i+=4;return {kind:'boolean',value:true};}
+      if(t.startsWith('false',i)){i+=5;return {kind:'boolean',value:false};}
+      if(t.startsWith('null',i)){i+=4;return {kind:'null',value:null};}
+      numberRe.lastIndex=i;const m=numberRe.exec(t);
+      if(m){const raw=m[0];i=numberRe.lastIndex;return {kind:'number',raw:raw};}
+      syntax();
+    }
+    ws();const root=parseValue();ws();if(i!==n)syntax();
+    return root;
+  }
+  function scan(v,depth,counter){
+    counter.nodes++;
+    if(counter.nodes>NODE_LIMIT){const e=new Error('nodes');e.__code='nodes';throw e;}
+    if(depth>DEPTH_LIMIT){const e=new Error('depth');e.__code='depth';throw e;}
+    if(v.kind==='object'){
+      counter.objects++;
+      const seen=new Set();
+      for(const pair of v.pairs){
+        if(seen.has(pair[0])){const e=new Error('duplicate');e.__code='duplicate';throw e;}
+        seen.add(pair[0]);
+        scan(pair[1],depth+1,counter);
+      }
+    }else if(v.kind==='array'){
+      counter.arrayElements+=v.items.length;
+      if(counter.arrayElements>ARRAY_LIMIT){const e=new Error('arrayElements');e.__code='arrayElements';throw e;}
+      for(const child of v.items)scan(child,depth+1,counter);
+    }
+  }
+  let root;
+  try{lexicalDepth(body);root=makeParser(body);}
+  catch(e){if(e&&e.__code==='depth')return fail(MSG.depth);return fail(MSG.syntax);}
+  const counter={nodes:0,objects:0,arrayElements:0};
+  try{scan(root,1,counter);}
+  catch(e){
+    if(e&&e.__code==='duplicate')return fail(MSG.duplicate);
+    if(e&&e.__code==='depth')return fail(MSG.depth);
+    if(e&&e.__code==='nodes')return fail(MSG.nodes);
+    if(e&&e.__code==='arrayElements')return fail(MSG.arrayElements);
+    return fail(MSG.syntax);
+  }
+  function quote(str){
+    const short={'"':'\\"','\\':'\\\\','\b':'\\b','\f':'\\f','\n':'\\n','\r':'\\r','\t':'\\t'};
+    let out='"';
+    for(let z=0;z<str.length;z++){
+      const ch=str[z],code=str.charCodeAt(z);
+      if(Object.prototype.hasOwnProperty.call(short,ch)){out+=short[ch];continue;}
+      if(code<0x20){out+='\\u'+code.toString(16).padStart(4,'0');continue;}
+      if(code>=0xD800&&code<=0xDBFF){
+        const next=z+1<str.length?str.charCodeAt(z+1):0;
+        if(next>=0xDC00&&next<=0xDFFF){out+=ch+str[z+1];z++;continue;}
+        out+='\\u'+code.toString(16).padStart(4,'0');continue;
+      }
+      if(code>=0xDC00&&code<=0xDFFF){out+='\\u'+code.toString(16).padStart(4,'0');continue;}
+      out+=ch;
+    }
+    return out+'"';
+  }
+  function cmpKey(a,b){return a<b?-1:(a>b?1:0);}
+  function sortedPairList(pairs){
+    if(!doSort)return pairs;
+    return pairs.slice().sort((a,b)=>cmpKey(a[0],b[0]));
+  }
+  function pretty(v,level){
+    if(v.kind==='object'){
+      if(!v.pairs.length)return '{}';
+      const pairs=sortedPairList(v.pairs),pad=' '.repeat(indent*(level+1));
+      return '{\n'+pairs.map(p=>pad+quote(p[0])+': '+pretty(p[1],level+1)).join(',\n')+'\n'+' '.repeat(indent*level)+'}';
+    }
+    if(v.kind==='array'){
+      if(!v.items.length)return '[]';
+      const pad=' '.repeat(indent*(level+1));
+      return '[\n'+v.items.map(x=>pad+pretty(x,level+1)).join(',\n')+'\n'+' '.repeat(indent*level)+']';
+    }
+    if(v.kind==='number')return v.raw;
+    if(v.kind==='string')return quote(v.value);
+    if(v.kind==='boolean')return v.value?'true':'false';
+    return 'null';
+  }
+  function keyPath(base,k){return base+(isIdent(k)?'.'+k:'['+quote(k)+']');}
+  const rows=[];let movedCount=0,arrays=0;
+  function walk(v,path){
+    if(v.kind==='object'){
+      const keys=v.pairs.map(p=>p[0]);
+      const ordered=doSort?keys.slice().sort(cmpKey):keys;
+      const pos=new Map();
+      ordered.forEach((k,i)=>pos.set(k,i+1));
+      for(let i=0;i<v.pairs.length;i++){
+        const pair=v.pairs[i],p=keyPath(path,pair[0]),to=pos.get(pair[0]);
+        const moved=(i+1)!==to;
+        if(moved)movedCount++;
+        rows.push({rowId:'K'+String(rows.length+1).padStart(5,'0'),path:p,from:i+1,to:to,moved:moved});
+        walk(pair[1],p);
+      }
+    }else if(v.kind==='array'){
+      arrays++;
+      for(let idx=0;idx<v.items.length;idx++)walk(v.items[idx],path+'['+idx+']');
+    }
+  }
+  walk(root,'$');
+  const raw=pretty(root,0);
+  if(raw.length>OUTPUT_LIMIT)return fail(MSG.output);
+  const stats={status:'ok',indent:indent,sort:doSort?'sort':'keep',keys:rows.length,moved:movedCount,lines:raw.split('\n').length,objects:counter.objects,arrays:arrays,nodes:counter.nodes,arrayElements:counter.arrayElements,inputChars:inputChars,outputChars:raw.length,limits:{input:INPUT_LIMIT,nodes:NODE_LIMIT,depth:DEPTH_LIMIT,arrayElements:ARRAY_LIMIT,output:OUTPUT_LIMIT}};
+  const result=new String(raw);result.__xnFmt={stats:stats,rows:rows};return result;
 }
 function jsonMin(s){
   const fail=(message)=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};
