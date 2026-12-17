@@ -1,6 +1,43 @@
 {
   "items": [
     {
+      "id": "haraj-backend-zatca-sdk-go",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R153：按轮次将候选 github.com/Haraj-backend/zatca-sdk-go 从 T-A 升级为 T-B；依据 v1.0.0 的 go.mod/LICENSE/README/源码、go1.27.5 探针（TLV 编解码/时区与四舍五入/校验错误/恶意截断 panic/未知 tag/重复 tag/NaN/非 UTF-8）与上游 12 例测试结果整理。",
+      "date": "2026-12-19",
+      "fields": {
+        "summary": "Go 的沙特 ZATCA（Fatoora）电子发票二维码载荷库，对卖家名称、税号、RFC3339 时间戳、含税总额与 VAT 总额做 TLV 编码并输出 Base64（EncodeTLV），以及把 Base64 解码还原为 Data 结构（DecodeTLV）；适合生成或解析 Phase 1 静态二维码文本，但不生成二维码图片、不签名，解码端缺少长度边界保护与字段完整性检查。",
+        "capabilities": [
+          "模块 github.com/Haraj-backend/zatca-sdk-go，唯一包 qrcode（零第三方依赖，go.mod 声明 go 1.16）；导出 Data{SellerName string, SellerTaxNumber string, Timestamp time.Time, InvoiceTotal float64, TotalVAT float64}、Data.Validate() error、Data.String() string、EncodeTLV(Data) (string, error)、DecodeTLV(string) (*Data, error) 及 7 个错误变量（ErrMissingSellerName/ErrMissingSellerTaxNumber/ErrMissingTimestamp/ErrMissingInvoiceTotal/ErrMissingTotalVAT/ErrSellerNameTooLong/ErrSellerTaxNumberTooLong）。",
+          "EncodeTLV 按 ZATCA Phase 1 静态二维码 TLV 顺序写 5 个字段：tag1 卖家名称、tag2 税号、tag3 RFC3339 UTC 时间戳、tag4 InvoiceTotal、tag5 TotalVAT，每字段为 1 字节 tag + 1 字节长度 + 值，最终整体做 base64.StdEncoding；时间先转 UTC 并用 time.RFC3339（丢弃亚秒），金额用 %.2f 两位小数（如 1.234 编码为 1.23、0.185 编码为 0.18）。",
+          "DecodeTLV 把 Base64 解码后逐段读取 2 字节头（tag/length）与值，按 tag 1–5 解析回 Data，tag3 用 time.Parse(time.RFC3339)，tag4/5 用 strconv.ParseFloat；未知 tag 被忽略，重复 tag 以后出现的值覆盖前者。",
+          "Data.Validate 检查 SellerName、SellerTaxNumber 非空、Timestamp 非零值、InvoiceTotal 与 TotalVAT 非 0，并限制名称/税号字节长度不超过 255（多字节阿拉伯文按 UTF-8 字节数计算，127 个阿拉伯字符 254 字节可用、128 个 256 字节被拒）。",
+          "Data.String 用 encoding/json 序列化（字段名按 Go 导出字段原样输出，Timestamp 为 RFC3339Nano）。上游自带 qrcode/data_test.go：Validate 8 例 + EncodeTLV 2 例（含阿拉伯文向量）+ DecodeTLV 2 例，本机 go1.27.5 `go test github.com/Haraj-backend/zatca-sdk-go/... -count=1` 输出 ok 0.384s。"
+        ],
+        "use_cases": [
+          "在 Go 服务中为沙特 ZATCA（Fatoora）Phase 1 电子发票生成二维码文本载荷：把卖家名称、15 位税号、开票时间、含税总额与 VAT 总额交给 EncodeTLV，得到的 Base64 字符串用于渲染二维码图片（本库不生成图片，需自行接入二维码渲染库）。",
+          "解析/核验已生成的 ZATCA 二维码 Base64 文本，用 DecodeTLV 还原卖家名称、税号、时间与金额到 Data，用于小票复核、归档或下游系统对账。",
+          "在单元测试或工具中构造标准 TLV 向量对照（QAxCb2JzIFJlY29yZHM... 无阿拉伯文向量与阿拉伯文向量），验证自研实现或跨语言实现与本库输出一致。",
+          "需要与 ZATCA 官方 SDK 2021-11-18 版结果对齐的轻量场景：零依赖、单包、纯编解码，可直接 vendor 或嵌入 CLI/服务。"
+        ],
+        "boundaries": [
+          "仅实现 TLV 编码/解码与 Base64，不生成二维码图片、不做数字签名/证书/CSR/防篡改哈希（README 说明仅产出 QR 的 TLV base64 文本，哈希结果对齐 ZATCA SDK 2021-11-18）；Phase 2 加密二维码、发票 XML/UBL、ZATCA API 对接等均不覆盖。",
+          "DecodeTLV 对畸形输入缺少边界检查：仅 1 字节（缺 length）或 length 大于剩余字节、末尾残留 1 字节时直接 panic（探针捕获 index out of range / slice bounds out of range 共 4 例），调用外部不可信字符串前需自行做长度/完整性校验或 recover。",
+          "DecodeTLV 不调用 Validate：空 Base64 串返回全零 Data 且 err=nil；只含部分 tag（如仅 tag1）、length=0 或未知 tag 均静默接受，缺失的税额/时间/税号保持零值；重复 tag 以后者覆盖前者，不报错。",
+          "Validate 只做非零/非空与两个字段的 255 字节长度检查：InvoiceTotal=0 或 TotalVAT=0（如零税率发票）被当作 Missing 拒绝；负数金额与 NaN/Inf 均通过校验并编码（`NaN`/`+Inf`），解码侧 ParseFloat 可还原；未知 tag 的值一律丢弃。",
+          "时间固定转 UTC 且精度到秒（亚秒截断，RFC3339 无小数秒）；金额固定两位小数且编码时四舍五入，超出两位的精度不可逆；名称/税号以字节长度计，UTF-8 多字节字符边界可能截断；Data.String 对 NaN/Inf 的 json.Marshal 错误被忽略，输出空字符串；仓库仅此单包、无命令行与文档站点，最近版本 2021-12（v1.0.0）。"
+        ],
+        "evidence": {
+          "build": "使用 tag v1.0.0（仓库 Haraj-backend/zatca-sdk-go，默认分支 master，最近推送 2021-12-06，archived=false）；go.mod 声明 module github.com/Haraj-backend/zatca-sdk-go 与 go 1.16，无第三方依赖；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取模块缓存，`go test github.com/Haraj-backend/zatca-sdk-go/... -count=1` 输出 ok github.com/Haraj-backend/zatca-sdk-go/qrcode 0.384s；探针源码与输出见 .trae/reports/oss/probes/R153-haraj-backend-zatca-sdk-go/。",
+          "license_check": "回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2021 Haraj-backend；GitHub API license=mit；仓库 archived=false，默认分支 master，最近推送 2021-12-06。",
+          "observed": "EncodeTLV known vector -> AQxCb2JzIFJlY29yZHMCDzMxMDEyMjM5MzUwMDAwMwMUMjAyMi0wNC0yNVQxNTozMDowMFoEBzEwMDAuMDAFBjE1MC4wMA== (70 bytes, 5 TLV). TZ AST+3 20:30 -> 17:30:00Z; 1.234 -> 1.23, 0.185 -> 0.18, sub-second dropped. Validate: missing name/tax/ts/invoice/vat -> ErrMissing*; 255 ASCII ok / 256 too long; 127 arabic=254 bytes ok / 128=256 too long; -5/-1 and NaN/+Inf accepted by Validate and encoded. Decode: bad base64 -> 'unable to decode base64'; empty -> zero Data err=nil; unknown tag & length0 ignored; only tag1 accepted; dup tag last wins; invalid UTF-8 preserved; NaN decoded, String()='' ; bad time/float -> 'unable to set value for idx: 3/4'; tag_only/len_overflow/trailing_len/len_255_short PANIC (index out of range / slice bounds out of range).",
+          "note": "R153 T-B：真实回源 v1.0.0 缓存 + go test 12 例通过 + 探针覆盖编码/解码/校验/panic 边界，许可 MIT 已核对。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "darrenparkinson-bamboohr",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R152：按轮次将候选 github.com/darrenparkinson/bamboohr 从 T-A 升级为 T-B；依据伪版本 v0.0.0-20201008114907-ff5e3972a74e 的 go.mod/LICENSE/README/源码、go1.27.5 httptest 10 请求探针（New/Auth/目录指针字段/GetEmployee 字段/id 注入/files/multipart/401/204 EOF/201 丢 body/302/domain 注入）与无测试文件事实整理。",
