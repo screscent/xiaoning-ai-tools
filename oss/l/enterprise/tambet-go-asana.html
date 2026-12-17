@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>tambet/go-asana 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="tambet/go-asana 是 企业与办公 / 项目与工单 场景下的 Go 开源库，模块路径为 github.com/tambet/go-asana。 查看 Go 模块 github.com/tambet/go-asana…">
+<meta name="description" content="Go 的 Asana API 客户端：基于可注入 Doer/http.Client 提供 Workspaces/Users/Projects/Tasks/Tags 的查询与任务创建/更新，支持 Filter 的… 查看 Go 模块…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/enterprise/tambet-go-asana.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="tambet/go-asana 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="tambet/go-asana 是 企业与办公 / 项目与工单 场景下的 Go 开源库，模块路径为 github.com/tambet/go-asana。 查看 Go 模块 github.com/tambet/go-asana…">
+<meta property="og:description" content="Go 的 Asana API 客户端：基于可注入 Doer/http.Client 提供 Workspaces/Users/Projects/Tasks/Tags 的查询与任务创建/更新，支持 Filter 的… 查看 Go 模块…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/enterprise/tambet-go-asana.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="tambet/go-asana 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="tambet/go-asana 是 企业与办公 / 项目与工单 场景下的 Go 开源库，模块路径为 github.com/tambet/go-asana。 查看 Go 模块 github.com/tambet/go-asana…">
+<meta name="twitter:description" content="Go 的 Asana API 客户端：基于可注入 Doer/http.Client 提供 Workspaces/Users/Projects/Tasks/Tags 的查询与任务创建/更新，支持 Filter 的… 查看 Go 模块…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"tambet/go-asana","description":"tambet/go-asana 是 企业与办公 / 项目与工单 场景下的 Go 开源库，模块路径为 github.com/tambet/go-asana。","codeRepository":"https://github.com/tambet/go-asana","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/enterprise/tambet-go-asana.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"tambet/go-asana","description":"Go 的 Asana API 客户端：基于可注入 Doer/http.Client 提供 Workspaces/Users/Projects/Tasks/Tags 的查询与任务创建/更新，支持 Filter 的…","codeRepository":"https://github.com/tambet/go-asana","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/enterprise/tambet-go-asana.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"企业与办公","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/enterprise/"},{"@type":"ListItem","position":4,"name":"tambet/go-asana","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/enterprise/tambet-go-asana.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/tambet/go-asana" data-key="tambet-go-asana">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/enterprise/index.html">企业与办公</a> / <a href="../../c/enterprise/pm/index.html">项目与工单</a></p>
   <h1>tambet/go-asana</h1>
-  <p class="oss-lead">tambet/go-asana 是 企业与办公 / 项目与工单 场景下的 Go 开源库，模块路径为 github.com/tambet/go-asana。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的 Asana API 客户端：基于可注入 Doer/http.Client 提供 Workspaces/Users/Projects/Tasks/Tags 的查询与任务创建/更新，支持 Filter 的…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/tambet/go-asana" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>tambet/go-asana 是 企业与办公 / 项目与工单 场景下的 Go 开源库，模块路径为 github.com/tambet/go-asana。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的 Asana API 客户端：基于可注入 Doer/http.Client 提供 Workspaces/Users/Projects/Tasks/Tags 的查询与任务创建/更新，支持 Filter 的 opt_fields/opt_expand 与时间过滤、context 透传、表单或 JSON 请求；适合管理 Asana 任务同步脚本，但不处理 OAuth 认证、无分页、非 401 状态不强校验且依赖未固定版本</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/tambet/go-asana" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/enterprise/pm/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>模块 github.com/tambet/go-asana（根目录无 Go 文件，实际包为 /asana 子目录 package asana；无 go.mod/go.sum）；导出 Doer 接口/DoerFunc、NewClient(doer Doer) *Client（零 doer 用 http.DefaultClient；公开字段 BaseURL、UserAgent `go-asana/0.1`）、ErrUnauthorized；类型 Workspace/User/Project/Task/TaskUpdate{Notes *string; Hearted *bool}/Story/Heart/Tag/Filter{Archived,Assignee,Project,Workspace,CompletedSince,ModifiedSince,OptFields,OptExpand}/Response/Error/Errors；方法 ListWorkspaces/ListUsers/ListProjects/ListTasks/GetTask/UpdateTask/CreateTask/ListProjectTasks/ListTaskStories/ListTags/GetAuthenticatedUser/GetUserByID/Request。</li><li>查询探针（httptest + 自定义 BaseURL 抓 13 请求）：ListWorkspaces/Users/Projects/Tags 自动带默认 opt_fields（name,is_organization；name,email,photo；name,color,archived；name,color,notes）；ListTasks 自定义 Filter{Workspace:1,Assignee:2,CompletedSince:&quot;2026-01-01T00:00:00Z&quot;,OptFields:[name,due_on]} 发出 `assignee=2&amp;completed_since=2026-01-01T00%3A00%3A00Z&amp;opt_fields=name%2Cdue_on&amp;workspace=1`，调用后 opt.OptFields 未改；GetTask(42, OptFields name,created_at) 解析 RFC3339 created_at 与 assignee 邮箱；所有请求带 User-Agent go-asana/0.1 且 context 取消会得到 `context canceled` 错误。</li><li>写入/序列化探针：CreateTask(map[string]string{...}) 实际以 application/x-www-form-urlencoded 发送（body `name=New+Task&amp;notes=hi&amp;workspace=1`），201 响应解析 id=99；UpdateTask(42, TaskUpdate{Notes:&amp;&quot;new&quot;, Hearted:&amp;false}) 以 application/json 发送 `{&quot;data&quot;:{&quot;notes&quot;:&quot;new&quot;,&quot;hearted&quot;:false}}`（指针字段可显式发 false），解析 Updated；即创建走 form、更新走 JSON data wrapper，两种写入格式不统一。</li><li>错误/URL 边界探针：401 立即返回 ErrUnauthorized（errors.Is 为 true，不解析 body）；400 JSON `{&quot;errors&quot;:[...2 项]}` 返回 asana.Errors，Error() 为 `bad param - Bad Request, second - P2`；500 非 JSON body `oops` 返回 `*json.SyntaxError`（invalid character &#x27;o&#x27;），非 401 状态码本身不校验；BaseURL 设为 `server.URL/api`（无尾斜杠）时 ListWorkspaces 请求路径变为 `/workspaces`（/api 前缀丢失）仍 nil；Request(&quot;tasks?foo=bar&quot;, Filter{Workspace:3}) 的 query 被 addOptions 整体覆盖为 `?workspace=3`（foo=bar 丢失）。上游 `go test github.com/tambet/go-asana/asana -count=1` 通过（0.209s；另次 0.715s；10 个 httptest Test 覆盖 List*/UpdateTask/Unauthorized/CreateTask/Errors/NewClient），但模块无 go.mod 需先 `go get -t .../asana` 拉取 go-querystring v1.2.0。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/tambet/go-asana" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/enterprise/pm/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>Go 脚本/服务中读取 Asana workspaces、users、projects、tags 与任务列表（ListWorkspaces/ListUsers/ListProjects/ListTags/ListTasks/GetTask），做任务同步、报表或提醒。</li><li>创建/更新 Asana 任务：CreateTask 用 map 字段提交（目前走 form 编码）、UpdateTask 用 TaskUpdate 指针字段更新 notes/hearted。</li><li>需要自定义 HTTP 客户端时通过 NewClient(doer) 注入带 OAuth Bearer Token、超时、代理、日志/重试的 Doer 或 *http.Client，并用公开 BaseURL 指针改指向测试服务。</li><li>调用未封装的 Asana REST 路径（Request(ctx,path,filter,&amp;out)）并复用 Filter 的 opt_fields/opt_expand、workspace/project/assignee/completed_since/modified_since 查询参数。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/tambet/go-asana 伪版本 v0.0.0-20161015030314-6c0cb7090a14（仓库 tambet/go-asana，无 tag，master 最后推送 2021-07-17，无 go.mod/go.sum）；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取；先 `go get -t github.com/tambet/go-asana/asana@v0.0.0-20161015030314-6c0cb7090a14` 解析出 github.com/google/go-querystring v1.2.0；`go test github.com/tambet/go-asana/asana -count=1` 通过（0.209s；另次 0.715s，10 个 httptest Test）；探针以 httptest 抓包 13 请求，源码/输出见 .trae/reports/oss/probes/R150-tambet-go-asana/。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 The MIT License (MIT)，Copyright (c) 2014 Tambet Masik；GitHub API license=mit；仓库 archived=false，默认分支 master，最近推送 2021-07-17。</dd></div><div><dt>observed</dt><dd>httptest capture 13 requests: default opt_fields for workspaces/users/projects/tags; Filter query assignee/completed_since/opt_fields/workspace; opt not mutated; GetTask RFC3339 created_at + assignee; CreateTask form-urlencoded body name=New+Task&amp;notes=hi&amp;workspace=1 -&gt; 201 id99; UpdateTask JSON {&quot;data&quot;:{&quot;notes&quot;:&quot;new&quot;,&quot;hearted&quot;:false}}; 401 ErrUnauthorized; 400 Errors &quot;bad param - Bad Request, second - P2&quot;; 500 oops -&gt; *json.SyntaxError; path tasks?foo=bar query replaced by workspace=3; BaseURL /api no slash requests /workspaces dropping /api; context canceled propagates; UA go-asana/0.1; upstream 10 tests pass 0.209s (also 0.715s).</dd></div><div><dt>note</dt><dd>结果仅证明该伪版本在 go1.27.5 darwin/arm64 下 httptest 探针与上游 10 测试；未对真实 Asana API 联调，也不代表分页/新字段/速率限制兼容性。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/tambet/go-asana" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/enterprise/pm/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>导入与依赖：根目录无 Go 文件，必须 `import &quot;github.com/tambet/go-asana/asana&quot;`（README 示例也导入 /asana）；仓库无 go.mod/go.sum（GOPATH 风格），依赖 github.com/google/go-querystring 未固定版本，探针 `go get -t` 解析到 v1.2.0；直接 `go test` 会因缺 go.sum 条目 setup failed，需先 go get；伪版本 v0.0.0-20161015030314-6c0cb7090a14（2016-10-15），master 最后推送 2021-07-17，README 自警 API 可能有 breaking changes。</li><li>不处理认证：库明确不做 OAuth/Token 管理，NewClient(nil) 使用 http.DefaultClient（无超时、无默认 Authorization 头）；调用方需自行传入带 Bearer/OAuth Transport 的 Doer/http.Client 并在 ctx 控制超时；401 统一映射 ErrUnauthorized，不包含响应体错误信息。</li><li>无分页支持：ListWorkspaces/ListUsers/ListProjects/ListTasks/ListTags 等只把响应 data 解到切片，Response 结构没有 next_page 字段；Asana 分页返回的 next_page 被丢弃，调用方无法翻页（只能自行 Request 原始 JSON 或改库）；也无法按 offset/limit 参数分页（Filter 无 limit/offset）。</li><li>HTTP 状态处理不完整：只有 401 被特殊处理；其他 4xx/5xx 依赖把 body 解成 `{&quot;errors&quot;:[...]}`，非 JSON 错误体会返回 *json.SyntaxError（如 500 &quot;oops&quot;），HTTP 状态码与非 JSON 错误文本丢失；200 响应同时含 errors 时会返回 Errors；JSON 解析错误直接透传。</li><li>BaseURL 与路径解析陷阱：request 用 `c.BaseURL.ResolveReference(url.Parse(&quot;&lt;path&gt;?...&quot;))` 拼接，路径为相对形式；自定义 BaseURL 必须以 `/` 结尾，否则如 `http://host/api` 加 `workspaces` 会解析成 `http://host/workspaces`（/api 前缀被丢弃）；Request 传入的 path 若自带查询串会被 addOptions 整体覆盖（tasks?foo=bar 变 tasks?workspace=3）。</li><li>CreateTask 与 UpdateTask 序列化不一致：CreateTask 接收 map[string]string 并以 application/x-www-form-urlencoded 发送（toURLValues），不能提交嵌套数组/自定义字段等复杂 JSON；UpdateTask 接收 TaskUpdate（仅 Notes *string、Hearted *bool）并以 `{&quot;data&quot;:...}` JSON 发送；模型缺少 assignee/completed/due_on 等更新字段，修改任务能力有限。</li><li>查询参数与默认 opt_fields：Filter 通过 go-querystring 编码，OptFields/OptExpand 逗号连接；defaultOptFields 按 path 精确匹配（workspaces/users/projects/tasks/tags），带 id 的路径（tasks/42、users/me、projects/&lt;id&gt;/tasks）无默认字段；若 Filter.OptFields 为空会复制 opt 并注入默认（不改调用方 opt），自定义非空则完全覆盖；Archived bool 不能区分未设置与 false（omitempty 省略 false）。</li><li>类型与字段为 2016 年旧子集：Task 仅有 ID/Assignee/AssigneeStatus/CreatedAt/CreatedBy/Completed/Name/Hearts/Notes/ParentTask/Projects/DueOn/DueAt 等，缺 custom_fields/tags/followers/likes/num_hearts 等新字段；Time 字段 CreatedAt 为 time.Time，JSON 时间格式错误会导致解码失败；JSON tag 全 omitempty，零值响应/请求语义受限。</li><li>上下文与并发：request 用 req.WithContext(ctx) 透传 context（取消返回 context canceled 包装错误），但库自身不设超时/重试/速率限制/429 处理；Client 可并发读，但 BaseURL 与 UserAgent 为导出字段，运行时并发修改会 data race；Doer 实现需自行保证并发安全。</li><li>版本/许可/测试：伪版本 v0.0.0-20161015030314-6c0cb7090a14（2016-10-15；仓库 archived=false、master、最近推送 2021-07-17、无 tag）；LICENSE MIT（Copyright (c) 2014 Tambet Masik），GitHub API license=mit；上游 10 个 Test 用 httptest 离线通过（0.209s/0.715s），覆盖主要 CRUD 与 401/Errors；但仓库老旧、无 go.mod 固定依赖，真实 Asana API 新字段/分页/速率限制兼容性未验证。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=ec0f7bf2b451" defer></script>
+<script src="../../../assets/search-index-oss.js?v=340788ceb901" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>

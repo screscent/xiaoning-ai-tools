@@ -58231,15 +58231,41 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的 Asana API 客户端：基于可注入 Doer/http.Client 提供 Workspaces/Users/Projects/Tasks/Tags 的查询与任务创建/更新，支持 Filter 的 opt_fields/opt_expand 与时间过滤、context 透传、表单或 JSON 请求；适合管理 Asana 任务同步脚本，但不处理 OAuth 认证、无分页、非 401 状态不强校验且依赖未固定版本。",
     "source_seq": 1988,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "模块 github.com/tambet/go-asana（根目录无 Go 文件，实际包为 /asana 子目录 package asana；无 go.mod/go.sum）；导出 Doer 接口/DoerFunc、NewClient(doer Doer) *Client（零 doer 用 http.DefaultClient；公开字段 BaseURL、UserAgent `go-asana/0.1`）、ErrUnauthorized；类型 Workspace/User/Project/Task/TaskUpdate{Notes *string; Hearted *bool}/Story/Heart/Tag/Filter{Archived,Assignee,Project,Workspace,CompletedSince,ModifiedSince,OptFields,OptExpand}/Response/Error/Errors；方法 ListWorkspaces/ListUsers/ListProjects/ListTasks/GetTask/UpdateTask/CreateTask/ListProjectTasks/ListTaskStories/ListTags/GetAuthenticatedUser/GetUserByID/Request。",
+      "查询探针（httptest + 自定义 BaseURL 抓 13 请求）：ListWorkspaces/Users/Projects/Tags 自动带默认 opt_fields（name,is_organization；name,email,photo；name,color,archived；name,color,notes）；ListTasks 自定义 Filter{Workspace:1,Assignee:2,CompletedSince:\"2026-01-01T00:00:00Z\",OptFields:[name,due_on]} 发出 `assignee=2&completed_since=2026-01-01T00%3A00%3A00Z&opt_fields=name%2Cdue_on&workspace=1`，调用后 opt.OptFields 未改；GetTask(42, OptFields name,created_at) 解析 RFC3339 created_at 与 assignee 邮箱；所有请求带 User-Agent go-asana/0.1 且 context 取消会得到 `context canceled` 错误。",
+      "写入/序列化探针：CreateTask(map[string]string{...}) 实际以 application/x-www-form-urlencoded 发送（body `name=New+Task&notes=hi&workspace=1`），201 响应解析 id=99；UpdateTask(42, TaskUpdate{Notes:&\"new\", Hearted:&false}) 以 application/json 发送 `{\"data\":{\"notes\":\"new\",\"hearted\":false}}`（指针字段可显式发 false），解析 Updated；即创建走 form、更新走 JSON data wrapper，两种写入格式不统一。",
+      "错误/URL 边界探针：401 立即返回 ErrUnauthorized（errors.Is 为 true，不解析 body）；400 JSON `{\"errors\":[...2 项]}` 返回 asana.Errors，Error() 为 `bad param - Bad Request, second - P2`；500 非 JSON body `oops` 返回 `*json.SyntaxError`（invalid character 'o'），非 401 状态码本身不校验；BaseURL 设为 `server.URL/api`（无尾斜杠）时 ListWorkspaces 请求路径变为 `/workspaces`（/api 前缀丢失）仍 nil；Request(\"tasks?foo=bar\", Filter{Workspace:3}) 的 query 被 addOptions 整体覆盖为 `?workspace=3`（foo=bar 丢失）。上游 `go test github.com/tambet/go-asana/asana -count=1` 通过（0.209s；另次 0.715s；10 个 httptest Test 覆盖 List*/UpdateTask/Unauthorized/CreateTask/Errors/NewClient），但模块无 go.mod 需先 `go get -t .../asana` 拉取 go-querystring v1.2.0。"
+    ],
+    "use_cases": [
+      "Go 脚本/服务中读取 Asana workspaces、users、projects、tags 与任务列表（ListWorkspaces/ListUsers/ListProjects/ListTags/ListTasks/GetTask），做任务同步、报表或提醒。",
+      "创建/更新 Asana 任务：CreateTask 用 map 字段提交（目前走 form 编码）、UpdateTask 用 TaskUpdate 指针字段更新 notes/hearted。",
+      "需要自定义 HTTP 客户端时通过 NewClient(doer) 注入带 OAuth Bearer Token、超时、代理、日志/重试的 Doer 或 *http.Client，并用公开 BaseURL 指针改指向测试服务。",
+      "调用未封装的 Asana REST 路径（Request(ctx,path,filter,&out)）并复用 Filter 的 opt_fields/opt_expand、workspace/project/assignee/completed_since/modified_since 查询参数。"
+    ],
+    "boundaries": [
+      "导入与依赖：根目录无 Go 文件，必须 `import \"github.com/tambet/go-asana/asana\"`（README 示例也导入 /asana）；仓库无 go.mod/go.sum（GOPATH 风格），依赖 github.com/google/go-querystring 未固定版本，探针 `go get -t` 解析到 v1.2.0；直接 `go test` 会因缺 go.sum 条目 setup failed，需先 go get；伪版本 v0.0.0-20161015030314-6c0cb7090a14（2016-10-15），master 最后推送 2021-07-17，README 自警 API 可能有 breaking changes。",
+      "不处理认证：库明确不做 OAuth/Token 管理，NewClient(nil) 使用 http.DefaultClient（无超时、无默认 Authorization 头）；调用方需自行传入带 Bearer/OAuth Transport 的 Doer/http.Client 并在 ctx 控制超时；401 统一映射 ErrUnauthorized，不包含响应体错误信息。",
+      "无分页支持：ListWorkspaces/ListUsers/ListProjects/ListTasks/ListTags 等只把响应 data 解到切片，Response 结构没有 next_page 字段；Asana 分页返回的 next_page 被丢弃，调用方无法翻页（只能自行 Request 原始 JSON 或改库）；也无法按 offset/limit 参数分页（Filter 无 limit/offset）。",
+      "HTTP 状态处理不完整：只有 401 被特殊处理；其他 4xx/5xx 依赖把 body 解成 `{\"errors\":[...]}`，非 JSON 错误体会返回 *json.SyntaxError（如 500 \"oops\"），HTTP 状态码与非 JSON 错误文本丢失；200 响应同时含 errors 时会返回 Errors；JSON 解析错误直接透传。",
+      "BaseURL 与路径解析陷阱：request 用 `c.BaseURL.ResolveReference(url.Parse(\"<path>?...\"))` 拼接，路径为相对形式；自定义 BaseURL 必须以 `/` 结尾，否则如 `http://host/api` 加 `workspaces` 会解析成 `http://host/workspaces`（/api 前缀被丢弃）；Request 传入的 path 若自带查询串会被 addOptions 整体覆盖（tasks?foo=bar 变 tasks?workspace=3）。",
+      "CreateTask 与 UpdateTask 序列化不一致：CreateTask 接收 map[string]string 并以 application/x-www-form-urlencoded 发送（toURLValues），不能提交嵌套数组/自定义字段等复杂 JSON；UpdateTask 接收 TaskUpdate（仅 Notes *string、Hearted *bool）并以 `{\"data\":...}` JSON 发送；模型缺少 assignee/completed/due_on 等更新字段，修改任务能力有限。",
+      "查询参数与默认 opt_fields：Filter 通过 go-querystring 编码，OptFields/OptExpand 逗号连接；defaultOptFields 按 path 精确匹配（workspaces/users/projects/tasks/tags），带 id 的路径（tasks/42、users/me、projects/<id>/tasks）无默认字段；若 Filter.OptFields 为空会复制 opt 并注入默认（不改调用方 opt），自定义非空则完全覆盖；Archived bool 不能区分未设置与 false（omitempty 省略 false）。",
+      "类型与字段为 2016 年旧子集：Task 仅有 ID/Assignee/AssigneeStatus/CreatedAt/CreatedBy/Completed/Name/Hearts/Notes/ParentTask/Projects/DueOn/DueAt 等，缺 custom_fields/tags/followers/likes/num_hearts 等新字段；Time 字段 CreatedAt 为 time.Time，JSON 时间格式错误会导致解码失败；JSON tag 全 omitempty，零值响应/请求语义受限。",
+      "上下文与并发：request 用 req.WithContext(ctx) 透传 context（取消返回 context canceled 包装错误），但库自身不设超时/重试/速率限制/429 处理；Client 可并发读，但 BaseURL 与 UserAgent 为导出字段，运行时并发修改会 data race；Doer 实现需自行保证并发安全。",
+      "版本/许可/测试：伪版本 v0.0.0-20161015030314-6c0cb7090a14（2016-10-15；仓库 archived=false、master、最近推送 2021-07-17、无 tag）；LICENSE MIT（Copyright (c) 2014 Tambet Masik），GitHub API license=mit；上游 10 个 Test 用 httptest 离线通过（0.209s/0.715s），覆盖主要 CRUD 与 401/Errors；但仓库老旧、无 go.mod 固定依赖，真实 Asana API 新字段/分页/速率限制兼容性未验证。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/tambet/go-asana 伪版本 v0.0.0-20161015030314-6c0cb7090a14（仓库 tambet/go-asana，无 tag，master 最后推送 2021-07-17，无 go.mod/go.sum）；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取；先 `go get -t github.com/tambet/go-asana/asana@v0.0.0-20161015030314-6c0cb7090a14` 解析出 github.com/google/go-querystring v1.2.0；`go test github.com/tambet/go-asana/asana -count=1` 通过（0.209s；另次 0.715s，10 个 httptest Test）；探针以 httptest 抓包 13 请求，源码/输出见 .trae/reports/oss/probes/R150-tambet-go-asana/。",
+      "license_check": "回读模块缓存 LICENSE 为 The MIT License (MIT)，Copyright (c) 2014 Tambet Masik；GitHub API license=mit；仓库 archived=false，默认分支 master，最近推送 2021-07-17。",
+      "observed": "httptest capture 13 requests: default opt_fields for workspaces/users/projects/tags; Filter query assignee/completed_since/opt_fields/workspace; opt not mutated; GetTask RFC3339 created_at + assignee; CreateTask form-urlencoded body name=New+Task&notes=hi&workspace=1 -> 201 id99; UpdateTask JSON {\"data\":{\"notes\":\"new\",\"hearted\":false}}; 401 ErrUnauthorized; 400 Errors \"bad param - Bad Request, second - P2\"; 500 oops -> *json.SyntaxError; path tasks?foo=bar query replaced by workspace=3; BaseURL /api no slash requests /workspaces dropping /api; context canceled propagates; UA go-asana/0.1; upstream 10 tests pass 0.209s (also 0.715s).",
+      "note": "结果仅证明该伪版本在 go1.27.5 darwin/arm64 下 httptest 探针与上游 10 测试；未对真实 Asana API 联调，也不代表分页/新字段/速率限制兼容性。"
+    },
     "updated_at": "2026-12-16"
   },
   {
