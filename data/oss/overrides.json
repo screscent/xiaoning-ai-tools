@@ -1,6 +1,41 @@
 {
   "items": [
     {
+      "id": "amalfra-maildir-v3",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R095：依据 v3.0.1 go.mod/README/LICENSE、go1.27.5 Maildir 读写探针与根包测试整理；明确 Process 无参 API 与 README 偏差、仅文件读写不做 RFC822 解析及并发/恢复边界并升级 T-B。",
+      "date": "2026-12-17",
+      "fields": {
+        "summary": "Maildir 邮件存储格式的 Go 读写库：在磁盘上创建 cur/new/tmp 目录，提供 Add、List、Get、Delete 与 Message.GetData/Process 等操作，每个邮件一个唯一文件、依赖文件系统重命名避免锁；适合本地邮件入库与队列式消费，但不解析邮件内容/头/标记，异常恢复与并发场景需自行核验。",
+        "capabilities": [
+          "NewMaildir(path) 创建标准 cur/new/tmp 目录；Add(data) 写入消息并给出唯一 key；List(\"new\"/\"cur\") 按 key 列出；Get(key)、Delete(key) 管理消息；Message.GetData 读内容，Process 将消息从 new 转为 cur。",
+          "本站 go1.27.5 探针：Add(\"Subject: probe\\r\\n\\r\\nhello maildir\") err=nil 且 key 非空；List(new) count=1；GetData err=nil 内容非空；Process() 后 List(cur) count=1；Delete 后 cur count=0；List(\"bogus\") 返回非 nil 错误。",
+          "README 说明采用 Maildir 格式（每邮件独立文件、目录即文件夹），依赖文件系统处理并发添加/移动/删除以消除程序锁；方法含创建目录、添加、列出 new/cur、按 key 读取、Process 与删除。",
+          "版本 v3.0.1（go.mod 声明 go 1.18），根包 `go test github.com/amalfra/maildir/v3 -count=1` 通过（0.620s）。"
+        ],
+        "use_cases": [
+          "本地邮件入库：把收到的原始邮件写入 Maildir，由其他进程扫描 new/cur 做后续解析或归档。",
+          "离线邮件队列/落盘缓冲：借唯一文件名与目录结构避免多进程写锁。",
+          "在脚本或 Go 服务里对 Maildir 目录做简单的消息列表、读取、标记处理与删除。"
+        ],
+        "boundaries": [
+          "README 示例仍写 `message.Process(\"new\")`，但 v3.0.1 实际签名为 `Process()` 无参数（编译探针确认）；以实际 API 为准。",
+          "库只负责 Maildir 文件读写，不解析 RFC822 头/正文结构、不管理 seen 等邮件标记语义（未验证）、不做全文索引或病毒扫描；下游需自行解析与分类。",
+          "本站只验证单协程小样本 add/list/process/delete；未验证并发写、磁盘满/权限错误、断电恢复、超长邮件、Windows 路径与异常恢复策略。",
+          "安全：目录权限、文件名/内容注入、用户输入路径与邮件中敏感数据加密/脱敏需调用方处理；Maildir 格式本身不提供访问控制。",
+          "版本 v3.0.1，MIT License（Copyright (c) 2017 Amal Francis），无运行时外部依赖；仓库 archived=false（最近推送 2025-04-12），分发前仍需复核维护状态与许可。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/amalfra/maildir/v3 v3.0.1（仓库 amalfra/maildir，main 最新标签）；go.mod 声明 go 1.18；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/amalfra/maildir/v3 -count=1` 通过（0.620s）。",
+          "license_check": "回读 v3.0.1 LICENSE 原文为 MIT License（Copyright (c) 2017 Amal Francis）；GitHub API license=mit；仓库 archived=false，最近推送 2025-04-12。",
+          "observed": "NewMaildir 创建目录 is_dir=true；Add err=nil、key 非空；List(new) err=nil count=1；GetData err=nil 且内容非空；Process() err=nil、pkey 非空、List(cur) count=1；Delete err=nil 后 List(cur) count=0；List(bogus) 返回非 nil 错误。",
+          "note": "结果仅证明 v3.0.1 在 go1.27.5 下上述小样本与根包测试；不代表并发、崩溃恢复、RFC822 解析或生产可靠性。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "lestrrat-go-jwx-v2",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R094：依据 v2.1.7 go.mod 弃用声明/README/LICENSE、go1.27.5 HS256 JWT 探针与 jwt 子包测试整理；明确 v2 不再维护、需评估 v3/v4 及算法/密钥/校验边界并升级 T-B。",
