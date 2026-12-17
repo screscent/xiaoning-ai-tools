@@ -23,26 +23,26 @@
 <meta name="twitter:description" content="用于 Go 的 MurmurHash3 非加密哈希实现，提供 32 位、64 位和 128 位摘要、可选 seed 以及流式 hash.Hash 接口，适合分桶、缓存键和非安全指纹；不应作为密码、签名、鉴权或抗恶意碰撞的安全哈希 查看…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
-<link rel="stylesheet" href="../../../assets/oss.css?v=f479eddf37f5">
+<link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"murmur3","description":"用于 Go 的 MurmurHash3 非加密哈希实现，提供 32 位、64 位和 128 位摘要、可选 seed 以及流式 hash.Hash 接口，适合分桶、缓存键和非安全指纹；不应作为密码、签名、鉴权或抗恶意碰撞的安全哈希","codeRepository":"https://github.com/spaolacci/murmur3","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/security/murmur3.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/BSD-3-Clause.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"安全与隐私","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/security/"},{"@type":"ListItem","position":4,"name":"murmur3","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/security/murmur3.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/spaolacci/murmur3" data-key="murmur3">
 <header class="top oss-site-header">
   <div class="wrap oss-wrap oss-header-inner">
-    <a class="brand oss-brand" href="../../../index.html?oss_preview=1">小凝 AI 工具集</a>
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
     <nav class="oss-nav" aria-label="主导航">
-      <a href="../../../index.html?oss_preview=1#tool-sets">工具</a>
-      <a href="../../index.html?oss_preview=1" aria-current="page">开源库</a>
-      <a href="../../../search.html?oss_preview=1">搜索</a>
+      <a href="../../../index.html#tool-sets">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
     </nav>
   </div>
 </header>
 <main class="wrap oss-wrap oss-main">
-  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html?oss_preview=1">首页</a></li><li><a href="../../index.html?oss_preview=1">开源库</a></li><li><a href="../../c/security/index.html?oss_preview=1">安全与隐私</a></li><li><a href="../../c/security/crypto/index.html?oss_preview=1">密码学与哈希</a></li><li aria-current="page">murmur3</li></ol></nav>
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/security/index.html">安全与隐私</a></li><li><a href="../../c/security/crypto/index.html">密码学与哈希</a></li><li aria-current="page">murmur3</li></ol></nav>
 
 <header class="oss-hero oss-detail-hero">
-  <p class="oss-kicker"><a href="../../c/security/index.html?oss_preview=1">安全与隐私</a> / <a href="../../c/security/crypto/index.html?oss_preview=1">密码学与哈希</a></p>
+  <p class="oss-kicker"><a href="../../c/security/index.html">安全与隐私</a> / <a href="../../c/security/crypto/index.html">密码学与哈希</a></p>
   <h1>murmur3</h1>
   <p class="oss-lead">用于 Go 的 MurmurHash3 非加密哈希实现，提供 32 位、64 位和 128 位摘要、可选 seed 以及流式 hash.Hash 接口，适合分桶、缓存键和非安全指纹；不应作为密码、签名、鉴权或抗恶意碰撞的安全哈希</p>
   <div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
@@ -91,8 +91,8 @@
   <p><a class="oss-text-link" href="https://github.com/spaolacci/murmur3" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
 </section>
 <section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
-  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/security/crypto/index.html?oss_preview=1">查看同场景全部 19 个库</a></div>
-  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/alexedwards/argon2id" target="_blank" rel="noopener" data-oss-related-key="alexedwards-argon2id" data-oss-detail-href="alexedwards-argon2id.html?oss_preview=1">alexedwards/argon2id</a></strong><span>alexedwards/argon2id 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/alexedwards/argon2id。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/cespare/xxhash" target="_blank" rel="noopener" data-oss-related-key="cespare-xxhash" data-oss-detail-href="cespare-xxhash.html?oss_preview=1">cespare/xxhash</a></strong><span>cespare/xxhash 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/cespare/xxhash。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/codahale/sss" target="_blank" rel="noopener" data-oss-related-key="codahale-sss" data-oss-detail-href="codahale-sss.html?oss_preview=1">codahale/sss</a></strong><span>codahale/sss 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/codahale/sss。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/consensys/gnark" target="_blank" rel="noopener" data-oss-related-key="consensys-gnark" data-oss-detail-href="consensys-gnark.html?oss_preview=1">consensys/gnark</a></strong><span>consensys/gnark 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/consensys/gnark。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/consensys/gnark-crypto" target="_blank" rel="noopener" data-oss-related-key="consensys-gnark-crypto" data-oss-detail-href="consensys-gnark-crypto.html?oss_preview=1">consensys/gnark-crypto</a></strong><span>consensys/gnark-crypto 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/consensys/gnark-crypto。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/eclipse-keypont/crypto11" target="_blank" rel="noopener" data-oss-related-key="eclipse-keypont-crypto11" data-oss-detail-href="eclipse-keypont-crypto11.html?oss_preview=1">eclipse-keypont/crypto11</a></strong><span>eclipse-keypont/crypto11 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/eclipse-keypont/crypto11。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/security/crypto/index.html">查看同场景全部 19 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/alexedwards/argon2id" target="_blank" rel="noopener" data-oss-related-key="alexedwards-argon2id" data-oss-detail-href="alexedwards-argon2id.html">alexedwards/argon2id</a></strong><span>alexedwards/argon2id 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/alexedwards/argon2id。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/cespare/xxhash" target="_blank" rel="noopener" data-oss-related-key="cespare-xxhash" data-oss-detail-href="cespare-xxhash.html">cespare/xxhash</a></strong><span>cespare/xxhash 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/cespare/xxhash。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/codahale/sss" target="_blank" rel="noopener" data-oss-related-key="codahale-sss" data-oss-detail-href="codahale-sss.html">codahale/sss</a></strong><span>codahale/sss 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/codahale/sss。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/consensys/gnark" target="_blank" rel="noopener" data-oss-related-key="consensys-gnark" data-oss-detail-href="consensys-gnark.html">consensys/gnark</a></strong><span>consensys/gnark 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/consensys/gnark。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/consensys/gnark-crypto" target="_blank" rel="noopener" data-oss-related-key="consensys-gnark-crypto" data-oss-detail-href="consensys-gnark-crypto.html">consensys/gnark-crypto</a></strong><span>consensys/gnark-crypto 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/consensys/gnark-crypto。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/eclipse-keypont/crypto11" target="_blank" rel="noopener" data-oss-related-key="eclipse-keypont-crypto11" data-oss-detail-href="eclipse-keypont-crypto11.html">eclipse-keypont/crypto11</a></strong><span>eclipse-keypont/crypto11 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/eclipse-keypont/crypto11。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
   <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
@@ -113,8 +113,8 @@
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
 <p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
 </div>
-    <p class="oss-footer-links"><a href="../../../index.html?oss_preview=1">返回主站</a><a href="../../index.html?oss_preview=1">开源库首页</a><a href="../../../search.html?oss_preview=1">搜索</a></p>
-    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
 <script src="../../../assets/search-index-oss.js?v=b06f03cbf078" defer></script>

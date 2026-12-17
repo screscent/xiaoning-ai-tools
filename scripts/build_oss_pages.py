@@ -998,7 +998,7 @@ def shell_page(
   <div class="wrap oss-wrap">
     {AUTHOR_HTML}
     <p class="oss-footer-links"><a href="{e(home_preview_href)}">返回主站</a><a href="{e(oss_nav_href)}">开源库首页</a><a href="{e(search_preview_href)}">搜索</a></p>
-    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
 {scripts}

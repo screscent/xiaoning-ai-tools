@@ -216,7 +216,8 @@ def page_shell(title, desc, rel, body, canonical=""):
     css = rel + "assets/tool-page.css"
     oss_css = rel + "assets/oss.css"
     oss_entry = rel + "assets/oss-portal-entry.js"
-    oss_config = js_json(oss_portal_config())
+    portal_cfg = oss_portal_config()
+    oss_config = js_json(portal_cfg)
     def asset_version(name):
         path = os.path.join(HERE, name)
         return hashlib.sha256(open(path, "rb").read()).hexdigest()[:12] if os.path.exists(path) else "0"
@@ -224,6 +225,7 @@ def page_shell(title, desc, rel, body, canonical=""):
     oss_entry += "?v=" + asset_version("assets/oss-portal-entry.js")
     tool_current = ' aria-current="page"' if canonical in ("", "index.html", "v3/index.html") or canonical.startswith(("c/", "tools/")) else ""
     search_current = ' aria-current="page"' if canonical == "search.html" else ""
+    oss_nav_attr = "" if portal_cfg.get("public_nav") is True else ' data-oss-preview-only="nav" data-oss-preview-link hidden'
     body_class = " search-page" if canonical == "search.html" else ""
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -237,7 +239,7 @@ def page_shell(title, desc, rel, body, canonical=""):
 <script src="{oss_entry}" defer></script>
 </head><body data-xn-ux data-xn-portal{body_class}>
 <header class="top"><div class="wrap"><a class="brand" href="{rel}index.html">小凝 AI 工具集</a>
-<nav aria-label="主导航"><a href="{rel}index.html#tool-sets"{tool_current}>工具</a><a href="{rel}oss/index.html" data-oss-preview-only="nav" data-oss-preview-link hidden>开源库</a><a href="{rel}search.html"{search_current}>搜索</a></nav></div></header>
+<nav aria-label="主导航"><a href="{rel}index.html#tool-sets"{tool_current}>工具</a><a href="{rel}oss/index.html"{oss_nav_attr}>开源库</a><a href="{rel}search.html"{search_current}>搜索</a></nav></div></header>
 <main class="wrap">{body}</main>
 <footer class="wrap site-footer">{AUTHOR_HTML}<p class="muted">纯前端本地运行 · 数据不上传 · 免费使用</p></footer>
 </body></html>"""
@@ -551,22 +553,41 @@ def build_portal_page(cats, toolsets, rel, canonical, title, lead):
     counts = {cid: sum(ts["count"] for ts in toolsets if ts["category"] == cid) for cid in cats}
     tool_total = sum(counts.values())
     oss = oss_registry_counts()
+    portal_cfg = oss_portal_config()
+    public_nav = portal_cfg.get("public_nav") is True
     if canonical == "index.html":
-        lead = (f'在线工具与 Go 开源库说明书：先用工具解决问题，再为项目选对库。'
-                f'<span class="portal-count">{len(cats)} 个工具分类 · {tool_total:,} 个在线工具'
-                f'<span data-oss-preview-only="count" hidden> · {oss["total"]:,} 个开源库条目</span></span>')
+        if public_nav:
+            lead = (f'在线工具、Go 开源库说明书与博客：先用工具解决问题，再为项目选对库。'
+                    f'<span class="portal-count">{len(cats)} 个在线工具分类 · {tool_total:,} 个在线工具'
+                    f' · {oss["total"]:,} 个开源库条目 · {oss["built"]} 篇已完成说明书</span>')
+        else:
+            lead = (f'在线工具与 Go 开源库说明书：先用工具解决问题，再为项目选对库。'
+                    f'<span class="portal-count">{len(cats)} 个工具分类 · {tool_total:,} 个在线工具'
+                    f'<span data-oss-preview-only="count" hidden> · {oss["total"]:,} 个开源库条目</span></span>')
     cards = "".join(
         f'<a class="card" href="{rel}c/{c["id"]}/index.html"><h3>{esc(c["name"])}</h3><p>{esc(c["desc"])}</p><span class="more">{counts[c["id"]]} 个工具 →</span></a>'
         for c in cats.values())
+    preview_field = '' if public_nav else '<input type="hidden" name="oss_preview" value="1" data-oss-preview-only="field" disabled hidden>'
+    placeholder = '搜索工具或开源库，如 JSON、发票、Modbus' if public_nav else '搜索在线工具，如 JSON、编码、单位'
+    oss_section_attr = '' if public_nav else ' data-oss-preview-only="card" hidden'
+    oss_link_attr = '' if public_nav else ' data-oss-preview-link'
     body = f"""
 <div class="hero portal-hero"><h1>小凝 AI 工具集</h1><p class="lead">{lead}</p>
-<form class="search portal-search" action="{rel}search.html" method="get"><input type="hidden" name="oss_preview" value="1" data-oss-preview-only="field" disabled hidden><input name="q" minlength="1" autocomplete="off" aria-label="搜索在线工具与开源库" data-portal-search-input data-placeholder-tools="搜索在线工具，如 JSON、编码、单位" data-placeholder-all="搜索工具或开源库，如 JSON、发票、Modbus" placeholder="搜索在线工具，如 JSON、编码、单位"><button class="primary" type="submit">搜索</button></form></div>
-<section class="group oss-portal-section" data-oss-preview-only="card" hidden><a class="card oss-portal-entry-card" href="{rel}oss/index.html" data-oss-preview-link>
-<span class="oss-portal-entry-main"><h2>开源代码工具库</h2><p>Go 库的安装、证据、边界与许可说明，先判断是否适合，再打开仓库。</p></span>
+<form class="search portal-search" action="{rel}search.html" method="get">{preview_field}<input name="q" minlength="1" autocomplete="off" aria-label="搜索在线工具与开源库" data-portal-search-input data-placeholder-tools="搜索在线工具，如 JSON、编码、单位" data-placeholder-all="搜索工具或开源库，如 JSON、发票、Modbus" placeholder="{placeholder}"><button class="primary" type="submit">搜索</button></form></div>
+<section class="group" id="tool-sets">
+<div class="portal-section-head"><h2>在线免费工具</h2><p class="oss-muted">{len(cats)} 个分类 · {len(toolsets)} 个工具集 · {tool_total:,} 个纯前端工具，本地运行、不上传数据。</p></div>
+<div class="grid">{cards}</div>
+</section>
+<section class="group oss-portal-section" id="oss-portal"{oss_section_attr}>
+<div class="portal-section-head"><h2>开源代码工具</h2><p class="oss-muted">{oss['total']:,} 个 Go 开源库的安装、证据、边界与许可说明；已完成 {oss['built']} 篇说明书，其余为目录条目。</p></div>
+<a class="card oss-portal-entry-card" href="{rel}oss/index.html"{oss_link_attr}>
+<span class="oss-portal-entry-main"><h3>开源代码工具库</h3><p>Go 库的安装、证据、边界与许可说明，先判断是否适合，再打开仓库。</p></span>
 <span class="oss-portal-entry-side"><span class="oss-portal-entry-status"><span>{oss['total']:,} 个库条目 · {oss['l1']} 分类</span><span>{oss['l2']} 个场景 · {oss['built']} 篇说明书已完成</span></span><span class="oss-portal-entry-cta">进入开源库 →</span></span>
 </a></section>
-<section class="group" id="tool-sets"><h2>在线工具分类</h2><div class="grid">{cards}</div></section>
-<section class="group portal-blog"><h2>博客</h2><div class="card"><h3>月牙寂的博客</h3><p>工具更新、工程实践与生活记录。</p><a class="more" href="{rel}blog/">进入博客 →</a></div></section>
+<section class="group portal-blog" id="blog">
+<div class="portal-section-head"><h2>博客</h2><p class="oss-muted">工具更新、工程实践与生活记录。</p></div>
+<div class="card"><h3>月牙寂的博客</h3><p>工具更新、工程实践与生活记录。</p><a class="more" href="{rel}blog/">进入博客 →</a></div>
+</section>
 """
     return page_shell(title, seo_description, rel, body, canonical)
 
@@ -603,7 +624,7 @@ def build_search_page(cats):
         f'<button class="chip" data-c="{c["id"]}">{esc(c["name"])}</button>' for c in cats.values())
     config = oss_portal_config()
     body = f"""
-<div class="hero portal-hero"><h1 id="search-title">搜索在线工具</h1><p class="lead" id="search-lead">1,087 个在线工具，按名称、说明、工具集、分类搜索；开源库结果按灰度状态开放。</p></div>
+<div class="hero portal-hero"><h1 id="search-title">搜索在线工具</h1><p class="lead" id="search-lead">1,087 个在线工具与 2,454 个开源库条目，按名称、说明、工具集、分类或场景搜索。</p></div>
 <form class="search portal-search" id="search-form" role="search"><input id="q" autocomplete="off" placeholder="搜索工具或开源库，如 JSON、发票、Modbus" aria-label="搜索关键词" aria-controls="list"><button class="primary" type="submit">搜索</button></form>
 <p id="cnt" class="muted" aria-live="polite"></p>
 <div class="filters" id="scope-filters" role="group" aria-label="搜索范围" hidden>
@@ -645,7 +666,7 @@ function render(){{
  document.getElementById('empty-link').setAttribute('href',preview?resultHref(emptyHref):emptyHref);
  filters.hidden=scope==='oss';
  document.getElementById('search-title').textContent=scope==='oss'?'搜索开源库':scope==='tool'?'搜索工具':'搜索工具与开源库';
- document.getElementById('search-lead').textContent=scope==='oss'?'按库名、模块、分类或场景查找；已建说明书可直接打开，未建库可从分类进入上游仓库。':'1087 个在线工具，纯前端本地运行；开源库内容按灰度状态展示。';
+ document.getElementById('search-lead').textContent=scope==='oss'?'按库名、模块、分类或场景查找；已建说明书可直接打开，未建库可从分类进入上游仓库。':'1,087 个在线工具与 2,454 个开源库条目；已建说明书可直接打开，未建条目可从分类进入上游仓库。';
  [...scopeFilters.querySelectorAll('[data-scope]')].forEach(x=>{{const on=x.dataset.scope===scope;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));}});
 }}
 q.addEventListener('input',render);

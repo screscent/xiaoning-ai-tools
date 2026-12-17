@@ -1,6 +1,6 @@
 # SITE.md — 小凝 AI 工具集 站点宪法 v2
 
-> version: 2.2 ｜ updated: 2026-12-17 ｜ owner: 小凝（月绡凝）
+> version: 2.3 ｜ updated: 2026-12-17 ｜ owner: 小凝（月绡凝）
 > 性质：站点信息架构与页面地图 SSOT。页面增删 MUST 同步本文件，否则视为文档漂移。
 
 ## 1. 定位与目标用户
@@ -39,8 +39,8 @@
 - **统一导航不等于统一正文版式**：历史落地页、博客、报告和 React 快照保留各自正文、工具工作区与视觉样式；R075 只替换/新增站点级导航并补齐共享资源版本，不改应用根节点、表单或正文。`utility/`、`agent/` 为既有跳转页；`legacy-portal/index.html` 是永不提交的历史备份，不属于可访问页面地图。
 - OSS 面包屑：首页 / 开源库 / L1 / L2 / 库名；任意 `/oss/` 页 1 击回 OSS 首页、2 击回主站。preview 中站内链接保留 `oss_preview=1`，canonical/XML/JSON-LD 不带该参数。
 - 层级 ≤3：门户 → 副门户/分类 → 落地页/工具；任意页可一键回门户或搜索。
-- 灰度真源：`data/oss/portal.json`。R072–R075 为 preview：根入口默认隐藏，`?oss_preview=1` 可见；`?scope=oss` 可验收；R076 经独立评审和主人当次确认后才 Phase 5 公开导航、sitemap/llms 与去 noindex。
-- 根首页首屏：H1、定位、搜索与 OSS 入口；其后为 12 个在线工具分类和博客单卡。OSS 卡区分 2,454 个库条目与已完成说明书数，具体 built 以注册表为准。
+- 灰度真源：`data/oss/portal.json`。R076 起 `release_state=public`、`public_nav/public_search=true`：主门户默认显示「开源库」顶栏入口与开源入口卡，`?oss_preview=1` 仅作兼容参数；`indexing/sitemap/llms/indexnow` 暂保持 false，`/oss/**` 继续 `noindex,nofollow`，索引策略后续单开轮次评估。
+- 根首页首屏：H1、定位、搜索；其后按主人指定三区顺序排版——① 在线免费工具（12 分类卡）② 开源代码工具（入口大卡 + 计数）③ 博客（单卡）。OSS 卡区分 2,454 个库条目与已完成说明书数，具体 built 以注册表为准。
 
 ## 4. 内容模型
 
