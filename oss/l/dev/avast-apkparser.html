@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>avast/apkparser 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="avast/apkparser 是 开发与代码 / 语言与解析 场景下的 Go 开源库，模块路径为 github.com/avast/apkparser。 查看 Go 模块 github.com/avast/apkparser…">
+<meta name="description" content="Go 的 APK 解析库：解析 AndroidManifest.xml（二进制 AXML）与 resources.arsc，提供 ParseApk/ParseApkReader/ParseXml/ParseResourceTable……">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/avast-apkparser.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="avast/apkparser 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="avast/apkparser 是 开发与代码 / 语言与解析 场景下的 Go 开源库，模块路径为 github.com/avast/apkparser。 查看 Go 模块 github.com/avast/apkparser…">
+<meta property="og:description" content="Go 的 APK 解析库：解析 AndroidManifest.xml（二进制 AXML）与 resources.arsc，提供 ParseApk/ParseApkReader/ParseXml/ParseResourceTable……">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/avast-apkparser.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="avast/apkparser 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="avast/apkparser 是 开发与代码 / 语言与解析 场景下的 Go 开源库，模块路径为 github.com/avast/apkparser。 查看 Go 模块 github.com/avast/apkparser…">
+<meta name="twitter:description" content="Go 的 APK 解析库：解析 AndroidManifest.xml（二进制 AXML）与 resources.arsc，提供 ParseApk/ParseApkReader/ParseXml/ParseResourceTable……">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"avast/apkparser","description":"avast/apkparser 是 开发与代码 / 语言与解析 场景下的 Go 开源库，模块路径为 github.com/avast/apkparser。","codeRepository":"https://github.com/avast/apkparser","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/avast-apkparser.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"avast/apkparser","description":"Go 的 APK 解析库：解析 AndroidManifest.xml（二进制 AXML）与 resources.arsc，提供 ParseApk/ParseApkReader/ParseXml/ParseResourceTable…","codeRepository":"https://github.com/avast/apkparser","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/avast-apkparser.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/LGPL-3.0.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"开发与代码","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/dev/"},{"@type":"ListItem","position":4,"name":"avast/apkparser","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/avast-apkparser.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/avast/apkparser" data-key="avast-apkparser">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/dev/index.html">开发与代码</a> / <a href="../../c/dev/lang/index.html">语言与解析</a></p>
   <h1>avast/apkparser</h1>
-  <p class="oss-lead">avast/apkparser 是 开发与代码 / 语言与解析 场景下的 Go 开源库，模块路径为 github.com/avast/apkparser。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的 APK 解析库：解析 AndroidManifest.xml（二进制 AXML）与 resources.arsc，提供 ParseApk/ParseApkReader/ParseXml/ParseResourceTable…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">LGPL-3.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/avast/apkparser" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -55,20 +55,20 @@
 <div class="oss-detail-content">
 <section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
   <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
-  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/avast/apkparser</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>Apache-2.0</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>推荐</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2.6 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>开发与代码 / 语言与解析</dd></div></dl>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/avast/apkparser</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>LGPL-3.0</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>推荐</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>2.6 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>开发与代码 / 语言与解析</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>avast/apkparser 是 开发与代码 / 语言与解析 场景下的 Go 开源库，模块路径为 github.com/avast/apkparser。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的 APK 解析库：解析 AndroidManifest.xml（二进制 AXML）与 resources.arsc，提供 ParseApk/ParseApkReader/ParseXml/ParseResourceTable 及自带 ZipReader，并附带 axml2xml 命令行工具；适合 APK 静态分析与清单提取，但采用 LGPL-3.0 许可且不校验 APK 签名</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/avast/apkparser" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/dev/lang/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>提供 ParseApk、ParseApkReader、ParseApkWithZip、NewParser、ParseXml、ParseXmlWithConfig、ParseManifest、ParseResourceTable 与自带 ZipReader（OpenZip/OpenZipReader）；ParseConfig.MaxStringTableBytes 默认 50MB 用于限制单字符串表解码预算；仓库附带 axml2xml 命令行工具。</li><li>本站 go1.27.5 探针：testdata 的 4520 字节二进制 AXML 经 ParseXml 输出 XML 与同目录期望 .xml 完全一致（前缀 `&lt;manifest xmlns:android=&quot;http://schemas.android.com/apk/res/`）；自建 1310 字节的最小 APK（仅含 AndroidManifest.xml）经 ParseApkReader 得 zipErr=nil、manErr=nil、resourcesErr=file does not exist，输出 XML 与期望一致；OpenZipReader 打开该包得到 1 个文件。</li><li>错误路径：明文 XML 清单被拒绝并返回 ErrPlainTextManifest（errors.Is=true）；垃圾字节输入返回 chunk header 解析错误；有效 zip 缺少 AndroidManifest.xml 时返回 `Failed to find AndroidManifest.xml in APK!` 与 resourcesErr=file does not exist。</li><li>根包测试 `go test github.com/avast/apkparser -count=1` 通过（0.429s），覆盖 testdata 解析输出对比与安全校验用例。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/avast/apkparser" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/dev/lang/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>静态分析 APK 时提取 AndroidManifest.xml 为可读 XML，读取 package、versionCode、uses-permission、activity 等声明。</li><li>在服务端/批量工具中解析 resources.arsc 获取资源表，或通过 ParseXmlWithConfig 限制大字符串表内存预算。</li><li>使用仓库自带 axml2xml 命令行工具导出清单，或复用 ZipReader 处理 Android 能容忍的非标准 zip 包。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,15 +79,15 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/avast/apkparser v0.0.0-20261208124133-fba114513238（仓库 avast/apkparser，master 最新提交，无 tag）；go.mod 声明 go 1.25，依赖 github.com/avast/apkverifier 与 github.com/klauspost/compress v1.20.5；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/avast/apkparser -count=1` 通过（0.429s）。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 GNU LESSER GENERAL PUBLIC LICENSE Version 3（29 June 2007）；GitHub API license=lgpl-3.0；仓库 archived=false，最近推送 2026-12-08，默认分支 master。</dd></div><div><dt>observed</dt><dd>testdata 二进制 AXML 4520 字节 ParseXml err=nil 且输出 XML 与期望 .xml 完全相等；自建 1310 字节最小 APK ParseApkReader zipErr=nil/manErr=nil/resourcesErr=file does not exist 且输出与期望相等；明文 XML errors.Is(ErrPlainTextManifest)=true；垃圾字节报 header 解析错误；缺清单 zip 返回 Failed to find AndroidManifest.xml in APK! 与 file does not exist；非 zip 字节 &quot;not a zip&quot; 同样 zipErr=nil 后在 manErr 报缺清单。</dd></div><div><dt>note</dt><dd>结果仅证明该伪版本在 go1.27.5 下上述 AXML/最小 APK 解析、错误样本与根包测试；不代表 resources.arsc 引用解析、签名校验、恶意包防护或 LGPL 合规结论。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/avast/apkparser" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/dev/lang/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>许可证为 GNU Lesser General Public License v3（LGPL-3.0），模块 LICENSE 与 GitHub 仓库元数据一致；LGPL 属著佐权许可，分发/修改前需评估动态或静态链接与源码提供义务，必要时咨询法务；若其他清单标注不一致，以仓库 LICENSE 原文为准。</li><li>ParseXml/ParseApk 只做清单与资源解析，不执行 APK 签名校验；README 中的签名验证能力属于命令行 axml2xml -v 与依赖 apkverifier，安全场景需另行调用 apkverifier 等校验。</li><li>ParseApkReader 对非 zip 字节（探针 &quot;not a zip&quot;）不一定返回 zipErr：探针 zipErr=nil，随后 resourcesErr=file does not exist、manErr=`Failed to find AndroidManifest.xml in APK!`；调用方必须同时检查三个返回值，不能只看 zipErr。</li><li>缺少 resources.arsc 的合法 APK 会返回 resourcesErr=file does not exist（探针最小包如此），manifest 仍正常解析；把 resourcesErr 一律当致命错误会误判无资源包。</li><li>明文 XML 清单不被接受（ErrPlainTextManifest）；解析输入必须是二进制 AXML。探针对二进制头的鲁棒性依赖库内校验，异常输入可能报含异常 totalLen 的 chunk 错误。</li><li>仓库无 semver tag，模块解析为伪版本 v0.0.0-20261208124133-fba114513238；最近推送 2026-12-08、archived=false，go.mod 声明 go 1.25，依赖 avast/apkverifier 与 klauspost/compress。</li><li>本站只验证一个 testdata 二进制清单、最小自建 APK、明文/垃圾/缺清单/伪 zip 样本与根包测试；未验证 resources.arsc 引用解析、签名校验、超大/恶意 APK 资源耗尽与实际应用包。</li><li>版本 v0.0.0-20261208124133-fba114513238，LICENSE 为 GNU Lesser General Public License v3（LGPL-3.0）；GitHub API license=lgpl-3.0，默认分支 master。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
-  <p>源目录记录的许可证为 <strong>Apache-2.0</strong>。请结合本页验证证据与上游 LICENSE 复核具体版本；本页不构成法律意见，也未替代全部直接、间接依赖及商用、分发、修改场景的许可审查。</p>
+  <p>源目录记录的许可证为 <strong>LGPL-3.0</strong>。请结合本页验证证据与上游 LICENSE 复核具体版本；本页不构成法律意见，也未替代全部直接、间接依赖及商用、分发、修改场景的许可审查。</p>
   <p><a class="oss-text-link" href="https://github.com/avast/apkparser" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
 </section>
 <section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=b159ac08285c" defer></script>
+<script src="../../../assets/search-index-oss.js?v=e425f91e22a6" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>

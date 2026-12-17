@@ -1069,22 +1069,45 @@
     "l2": "lang",
     "confidence": "高",
     "confidence_key": "high",
-    "license": "Apache-2.0",
+    "license": "LGPL-3.0",
     "quality_tier": "推荐",
     "size_mb": 2.6,
     "dependency": "通过",
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的 APK 解析库：解析 AndroidManifest.xml（二进制 AXML）与 resources.arsc，提供 ParseApk/ParseApkReader/ParseXml/ParseResourceTable 及自带 ZipReader，并附带 axml2xml 命令行工具；适合 APK 静态分析与清单提取，但采用 LGPL-3.0 许可且不校验 APK 签名。",
     "source_seq": 34,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "提供 ParseApk、ParseApkReader、ParseApkWithZip、NewParser、ParseXml、ParseXmlWithConfig、ParseManifest、ParseResourceTable 与自带 ZipReader（OpenZip/OpenZipReader）；ParseConfig.MaxStringTableBytes 默认 50MB 用于限制单字符串表解码预算；仓库附带 axml2xml 命令行工具。",
+      "本站 go1.27.5 探针：testdata 的 4520 字节二进制 AXML 经 ParseXml 输出 XML 与同目录期望 .xml 完全一致（前缀 `<manifest xmlns:android=\"http://schemas.android.com/apk/res/`）；自建 1310 字节的最小 APK（仅含 AndroidManifest.xml）经 ParseApkReader 得 zipErr=nil、manErr=nil、resourcesErr=file does not exist，输出 XML 与期望一致；OpenZipReader 打开该包得到 1 个文件。",
+      "错误路径：明文 XML 清单被拒绝并返回 ErrPlainTextManifest（errors.Is=true）；垃圾字节输入返回 chunk header 解析错误；有效 zip 缺少 AndroidManifest.xml 时返回 `Failed to find AndroidManifest.xml in APK!` 与 resourcesErr=file does not exist。",
+      "根包测试 `go test github.com/avast/apkparser -count=1` 通过（0.429s），覆盖 testdata 解析输出对比与安全校验用例。"
+    ],
+    "use_cases": [
+      "静态分析 APK 时提取 AndroidManifest.xml 为可读 XML，读取 package、versionCode、uses-permission、activity 等声明。",
+      "在服务端/批量工具中解析 resources.arsc 获取资源表，或通过 ParseXmlWithConfig 限制大字符串表内存预算。",
+      "使用仓库自带 axml2xml 命令行工具导出清单，或复用 ZipReader 处理 Android 能容忍的非标准 zip 包。"
+    ],
+    "boundaries": [
+      "许可证为 GNU Lesser General Public License v3（LGPL-3.0），模块 LICENSE 与 GitHub 仓库元数据一致；LGPL 属著佐权许可，分发/修改前需评估动态或静态链接与源码提供义务，必要时咨询法务；若其他清单标注不一致，以仓库 LICENSE 原文为准。",
+      "ParseXml/ParseApk 只做清单与资源解析，不执行 APK 签名校验；README 中的签名验证能力属于命令行 axml2xml -v 与依赖 apkverifier，安全场景需另行调用 apkverifier 等校验。",
+      "ParseApkReader 对非 zip 字节（探针 \"not a zip\"）不一定返回 zipErr：探针 zipErr=nil，随后 resourcesErr=file does not exist、manErr=`Failed to find AndroidManifest.xml in APK!`；调用方必须同时检查三个返回值，不能只看 zipErr。",
+      "缺少 resources.arsc 的合法 APK 会返回 resourcesErr=file does not exist（探针最小包如此），manifest 仍正常解析；把 resourcesErr 一律当致命错误会误判无资源包。",
+      "明文 XML 清单不被接受（ErrPlainTextManifest）；解析输入必须是二进制 AXML。探针对二进制头的鲁棒性依赖库内校验，异常输入可能报含异常 totalLen 的 chunk 错误。",
+      "仓库无 semver tag，模块解析为伪版本 v0.0.0-20261208124133-fba114513238；最近推送 2026-12-08、archived=false，go.mod 声明 go 1.25，依赖 avast/apkverifier 与 klauspost/compress。",
+      "本站只验证一个 testdata 二进制清单、最小自建 APK、明文/垃圾/缺清单/伪 zip 样本与根包测试；未验证 resources.arsc 引用解析、签名校验、超大/恶意 APK 资源耗尽与实际应用包。",
+      "版本 v0.0.0-20261208124133-fba114513238，LICENSE 为 GNU Lesser General Public License v3（LGPL-3.0）；GitHub API license=lgpl-3.0，默认分支 master。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/avast/apkparser v0.0.0-20261208124133-fba114513238（仓库 avast/apkparser，master 最新提交，无 tag）；go.mod 声明 go 1.25，依赖 github.com/avast/apkverifier 与 github.com/klauspost/compress v1.20.5；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/avast/apkparser -count=1` 通过（0.429s）。",
+      "license_check": "回读模块缓存 LICENSE 为 GNU LESSER GENERAL PUBLIC LICENSE Version 3（29 June 2007）；GitHub API license=lgpl-3.0；仓库 archived=false，最近推送 2026-12-08，默认分支 master。",
+      "observed": "testdata 二进制 AXML 4520 字节 ParseXml err=nil 且输出 XML 与期望 .xml 完全相等；自建 1310 字节最小 APK ParseApkReader zipErr=nil/manErr=nil/resourcesErr=file does not exist 且输出与期望相等；明文 XML errors.Is(ErrPlainTextManifest)=true；垃圾字节报 header 解析错误；缺清单 zip 返回 Failed to find AndroidManifest.xml in APK! 与 file does not exist；非 zip 字节 \"not a zip\" 同样 zipErr=nil 后在 manErr 报缺清单。",
+      "note": "结果仅证明该伪版本在 go1.27.5 下上述 AXML/最小 APK 解析、错误样本与根包测试；不代表 resources.arsc 引用解析、签名校验、恶意包防护或 LGPL 合规结论。"
+    },
     "updated_at": "2026-12-16"
   },
   {
