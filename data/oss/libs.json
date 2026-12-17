@@ -70488,7 +70488,7 @@
   {
     "id": "tomrford-gocan-asc",
     "repo": "tomrford/gocan/asc",
-    "module": "github.com/tomrford/gocan/asc",
+    "module": "github.com/tomrford/gocan",
     "url": "https://github.com/tomrford/gocan",
     "name": "tomrford/gocan/asc",
     "l1": "security",
@@ -70502,15 +70502,37 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "gocan 的 Vector ASCII CAN trace 写出器：把 gocan 帧与事件（经典 CAN/CAN FD/远程帧、控制器状态、错误帧、接收溢出）按 ASC 文本行流式写入，带 header/footer、微秒时间戳与本地时间日期；MIT。不足：仅写不读，无解析器；分类记为 security/vuln 与实际不符；Writer 非并发安全；无 README/fuzz。",
     "source_seq": 2374,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "模块根 github.com/tomrford/gocan v0.12.1（goproxy.cn 2026-11-27T09:02:37Z），本页聚焦子包 github.com/tomrford/gocan/asc（libs module 字段记录的是包路径 github.com/tomrford/gocan/asc，并非独立模块，此处已将 libs module 修正为根模块；`go get github.com/tomrford/gocan` 并导入 `github.com/tomrford/gocan/asc`）；MIT © 2026 Tom Ford；go.mod `go 1.25.0`，require golang.org/x/sys v0.47.0、golang.org/x/text v0.40.0 + go.sum；asc 包仅 1 个非测试 Go 文件 writer.go 260 行（writer_test.go 290 行、example_test.go 40 行），4 Test + 1 Example + 1 Benchmark；根 README 一行索引、无包级 README；`gofmt -s -l asc/` 与 `go vet ./asc/` 干净。",
+      "Writer API 与生命周期（writer.go）：`NewWriter(output io.Writer) *Writer` 内部包 `bufio.Writer`，编译期断言实现 `gocan.RecordWriter`；`WriteFrame(gocan.FrameEvent) error`、`WriteEvent(gocan.Event) error`、`Flush() error`、`Close() error`；既可直接逐条写，也可配合 `gocan.Capture.WriteRecords(gocan.Range{} / gocan.Since(cursor), writer)` 迭代导出；header 在首条有效记录时按该记录时间写入，从未写入记录时 `Close` 只 Flush 不输出 header/footer；`Close` 写 `End TriggerBlock` 页脚并 Flush，但不关闭底层 io.Writer，重复 Close 幂等并返回首次 Close 的错误；关闭后 WriteFrame/WriteEvent 返回 `asc: writer is closed`；Writer 缓冲输出且非并发安全；不检查 nil io.Writer。",
+      "ASC 文本格式（writer.go）：header 5 行为 `date <Mon Jan 02 15:04:05.000 2006>`（time.Local 本地时间，ASC 无时区字段）、`base hex timestamps absolute`、`internal events logged`、`Begin Triggerblock <同日期>`、` 0.000000 Start of measurement`；时间戳相对首条记录，格式 `%9d.%06d`（秒宽 9 左补空格、微秒 6 位补 0），用 `Microseconds()` 截断亚微秒（+5.999us→0.000005），倒退记录返回错误且不写入不更新 last，相等时间允许，1e9 秒可写；经典帧 `<ts> <bus> <IDHEX[? x]> <Rx|Tx> d|r <DLC hex> <大写数据字节>`，扩展帧 ID 后加 `x`，远程帧用 `r` 仅写 DLC hex 无数据，经典手工 DLC>8 时 DLC 写 hex 但 DataLength 截为 8 字节；CAN FD 帧行 `CANFD <bus> <Tx|Rx> <IDHEX[x]> - <BRS 0/1><ESI 0/1?> <ESI 0/1?> <DLC hex> <len 十进制> <字节...> 0 0 <flags hex: 0x1000|BRS<<13|ESI<<14> 0 0 0 0 0`，FD DLC 按 9..15 映射 12/16/20/24/32/48/64 字节。",
+      "事件写出与输入校验（writer.go + gocan event/frame Validate）：`WriteEvent` 支持 `gocan.EventControllerState` → `CAN <bus> Status:chip status <error active|error warning|error passive|bus off>`，仅 `ErrorCountsKnown` 为真时追加 ` - TxErr: <n> RxErr: <n>`（uint8 计数）；`EventErrorFrame` → `<bus> ErrorFrame`；`EventReceiveOverrun` → `CAN <bus> Status:receive queue overrun`；`WriteFrame`/`WriteEvent` 都先调用 Validate：bus 非 0、时间非零、方向仅 Receive/Transmit、帧 ID 标准 ≤0x7FF/扩展 ≤0x1FFFFFFF、DLC ≤15、远程帧不可带 FD、BRS/ESI 仅限 FD；事件 kind 仅 1..3、控制器状态 1..4、ErrorCountsKnown=false 时计数必须为 0、错误帧/接收溢出不得携带控制器细节；非法输入在写入前返回 gocan 错误，不产生记录也不写 header。"
+    ],
+    "use_cases": [
+      "导出并回放 Vector ASC 轨迹：把从 SocketCAN/驱动采集并写入 gocan.Capture 的帧与事件，通过 `capture.WriteRecords(gocan.Range{}, writer)` 流式导出为 Vector ASC 文本，供 CANoe/CANalyzer 或支持 ASC 的解析器离线回放、时间线分析与信号观察；用 `gocan.Since(cursor)` 游标可增量导出后续记录而不重复。",
+      "测试与仿真输出：在纯 Go 测试或硬件在环回环中构造经典/扩展/远程帧、CAN FD 帧（BRS/ESI、12/16/20/24/32/48/64 字节）以及控制器四态、错误帧、接收溢出事件，直接写入 bytes.Buffer 或文件并断言字节级文本格式，无需外部 CAN 硬件或 Vector 工具即可验证总线逻辑。",
+      "自定义采集管道：asc.Writer 满足 gocan.RecordWriter 契约，可接入已有 Capture/总线记录链路，逐条 WriteFrame/WriteEvent 并按需 Flush 落盘，用于测试台日志记录，或与其它 gocan 写出器（如 MF4、candump 文本格式）并行对比同一 Capture 的输出。"
+    ],
+    "boundaries": [
+      "**分类与定位边界**：libs 将本站点记为 security/vuln 明显误配——包注释明确 `Package asc writes Vector ASCII CAN trace files.`，它是 CAN 轨迹日志格式写出器，不是安全/漏洞扫描、审计或利用工具；按能力更接近 data/format（轨迹/日志格式）或 industry/industrial（汽车 CAN 工具）。页面按真实用途描述，分类纠偏留待后续统一治理，调用方不应把它当作安全组件。",
+      "**功能与格式范围边界**：仅实现 writer，没有 reader/parser，不能读取、解析或校验已有 ASC 文件，也不支持格式转换/回放/差分；单条记录仅覆盖 gocan 帧与三种事件，不支持触发块/合并块/多 measurement block/统计摘要/信号定义/注释/自定义 header/版本配置/压缩或二进制变体；不支持 CAN XL、LIN、FlexRay 等其他总线日志；ASCII 输出字段顺序与大小写固定，无格式选项。",
+      "**header/footer 与时间戳语义边界**：header/footer 字符串固定（`date ...`、`base hex timestamps absolute`、`internal events logged`、`Begin Triggerblock ...`、` 0.000000 Start of measurement`、`End TriggerBlock`），无时区字段且日期按进程 `time.Local` 的 `Mon Jan 02 15:04:05.000 2006` 渲染，跨时区运行 header 会变（探针 -4h/UTC/+5:30 分别为 08:34:56.789/12:34:56.789/18:04:56.789）；start 为第一条有效记录时间，offset 用 `Sub(start).Microseconds()` 截断亚微秒；秒宽 9 无上限检查，1e9 秒输出 `1000000000.000000`；时间戳倒退按 `Before(last)` 拒绝该条且不写不更新 last，相等允许；header 可能仍在 bufio 缓冲中，需 Flush/Close 或缓冲填满才落到底层。",
+      "**事件表达与校验边界**：`WriteEvent` 只能表达 gocan 三种 `EventKind`，控制器状态仅四态文案，TxErr/RxErr 为 uint8 且仅在 `ErrorCountsKnown=true` 时输出；错误帧、接收溢出无额外 ASC 字段；源码中 `default: unsupported event kind` 分支因 `event.Validate()` 先行实际不可达，非法 kind 会以 `gocan: event has invalid kind N` 返回；`WriteFrame`/`WriteEvent` 校验失败发生在写 header/记录之前（探针无效首条后输出长度仍为 0），且错误类型来自 gocan 根包（如 no bus/no timestamp/invalid direction/controller-state details）。",
+      "**并发、生命周期与错误处理边界**：Writer 明确非并发安全，多 goroutine 共享需外部加锁；没有 nil io.Writer 防护，传入 nil 会在首次写入时 panic；Close 不关闭底层 writer（探针跟踪 writer 的 closed=false），也不负责释放调用方资源；重复 Close 返回首次 closeErr（footer 写失败或 Flush 失败均保留，errors.Is 可用）；从未写记录时 Close 不输出 footer；底层 writer 错误经 bufio 在缓冲刷新时暴露（大流量探针第 30 条返回 net down），writeRecord 仅在写入成功后更新 last，header 的 started 在 writeHeader 成功后置位，因此 header 写成功但后续记录失败时 writer 已视为 started。",
+      "**测试、文档与工程边界**：asc 包只有 4 个 Test（流式输出与 time.Local 固定、时间戳字段宽度与截断、控制器四态、Close 失败跨调用保留）、1 个 Example、1 个 Benchmark（8/64 帧与 event 全 0 allocs）；无 Fuzz、无与真实 Vector 工具的互操作验证、无读取往返测试、无包 README/CLI；全模块 `go test ./...` 与 vet 干净、gofmt 仅 mf4/writer_test.go 例外；asc 源码仅依赖标准库与 gocan 根包（模块 go.mod 另声明 x/sys、x/text）；v0.x API 无兼容承诺。",
+      "**模块归属与集成边界**：libs module 原记录包路径 `github.com/tomrford/gocan/asc`，现修正为根模块 `github.com/tomrford/gocan`（`go get github.com/tomrford/gocan` 后 import `.../asc`）；`size_mb` 0.461 是根模块体量而非单包体积；只能写入 gocan 的 `Frame`/`FrameEvent`/`Event` 类型，其他 CAN 库（go-can、SocketCAN）数据结构需先转换；`RecordWriter` 契约与 `Capture.WriteRecords` 游标配合时依赖 gocan Capture 语义，本包不校验记录时间是否单调以外的业务语义。"
+    ],
+    "evidence": {
+      "build": "回源根模块 github.com/tomrford/gocan v0.12.1（goproxy.cn 2026-11-27T09:02:37Z）；libs module 字段 github.com/tomrford/gocan/asc 为包路径，此处修正为根模块；MIT © 2026 Tom Ford；go.mod go 1.25.0，require x/sys v0.47.0、x/text v0.40.0 + go.sum；asc 包 1 非测试文件 writer.go 260 行 + writer_test.go 290 行 + example_test.go 40 行，4 Test + 1 Example + 1 Benchmark。复制 /tmp/r213src 后 go vet ./asc/ exit0、gofmt -s -l asc/ 干净；go test ./asc/ -count=1 ok 0.183s；go test -race ./asc/ -count=1 ok 1.402s；go test -run '^$' -bench . -benchmem ./asc/：BenchmarkWriter/8 56.31 ns/op、/64 102.3 ns/op、/event 41.30 ns/op，均 0 B/op 0 allocs/op。探针源码与输出见 .trae/reports/oss/probes/R216-tomrford-gocan-asc/。",
+      "license_check": "根 LICENSE 为 MIT License, Copyright (c) 2026 Tom Ford；目录 libs 记录 MIT 与上游一致；依赖 golang.org/x/sys 与 x/text 为 BSD-3-Clause，go.sum 锁定。",
+      "observed": "time.Local=-4h start=2026-08-01T12:34:56.789Z: header date Sat Aug 01 08:34:56.789 2026 / base hex timestamps absolute / internal events logged / Begin Triggerblock same / ' 0.000000 Start of measurement'; classic Rx 0.000000 1 123 Rx d 2 AA BB; extended Tx 0.000001 1 1ABCDEFx Tx d 1 01; remote Tx 0.000002 2 321 Tx r 8; ext remote DLC0 0.000003 2 12345x Rx r 0; manual classic DLC15 -> d f AA BB + 6 zeros; equal ts allowed; regress rejected (asc: timestamp ... precedes previous record); +5.999us -> 0.000005; 1e9s -> 1000000000.000000; footer End TriggerBlock. FD: 12B ext BRS+ESI -> CANFD 2 Tx 1ABCDEx - 1 1 9 12 00..0B 0 0 7000 0 0 0 0 0; 64B std -> DLC f len 64 flags 1000; 20B BRS -> DLC b len 20 flags 3000; 0B -> CANFD 1 Rx 200 - 0 0 0 0 0 0 1000 0 0 0 0 0. Events: error active (no counts); error warning - TxErr 96 RxErr 12; error passive - TxErr 132 RxErr 0; bus off - TxErr 0 RxErr 0; 2 ErrorFrame; CAN 3 Status:receive queue overrun. Edges: close without records 0 bytes; invalid first event no header output; UTC header 12:34:56.789, +05:30 header 18:04:56.789; Close does not close underlying writer, repeated Close same error disk full, writes after close asc: writer is closed; fail writer large volume fails at record i=30 net down; capture Append+WriteRecords end-to-end matches and output buffered until Close (len 0 before). Validation covered bus0/zero time/bad direction/flags/ID bounds/DLC16/FD constraints/event kind0,9/state5/unknown counts/errorframe details/constructors.",
+      "note": "R216 T-B：真实回源根模块 v0.12.1（MIT © 2026 Tom Ford，Go 1.25.0）+ go1.27.5 asc 包 4 Test+1 Example+1 Benchmark（0 allocs）、race 1.402s、vet/gofmt 干净 + 探针覆盖 header/footer、经典/扩展/远程/CAN FD（BRS/ESI/DLC 9..15）、四态与三类事件、微秒截断/倒退/相等时间、Close/错误保留/底层未关闭、校验错误与 Capture.WriteRecords 集成；libs module 修正为根模块并登记 security/vuln 分类明显误配。"
+    },
     "updated_at": "2026-12-16"
   },
   {

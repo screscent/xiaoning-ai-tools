@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>tomrford/gocan/asc 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="tomrford/gocan/asc 是 安全与隐私 / 漏洞与供应链 场景下的 Go 开源库，模块路径为 github.com/tomrford/gocan/asc。 查看 Go 模块…">
+<meta name="description" content="gocan 的 Vector ASCII CAN trace 写出器：把 gocan 帧与事件（经典 CAN/CAN FD/远程帧、控制器状态、错误帧、接收溢出）按 ASC 文本行流式写入，带… 查看 Go 模块…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/security/tomrford-gocan-asc.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="tomrford/gocan/asc 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="tomrford/gocan/asc 是 安全与隐私 / 漏洞与供应链 场景下的 Go 开源库，模块路径为 github.com/tomrford/gocan/asc。 查看 Go 模块…">
+<meta property="og:description" content="gocan 的 Vector ASCII CAN trace 写出器：把 gocan 帧与事件（经典 CAN/CAN FD/远程帧、控制器状态、错误帧、接收溢出）按 ASC 文本行流式写入，带… 查看 Go 模块…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/security/tomrford-gocan-asc.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,14 +20,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="tomrford/gocan/asc 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="tomrford/gocan/asc 是 安全与隐私 / 漏洞与供应链 场景下的 Go 开源库，模块路径为 github.com/tomrford/gocan/asc。 查看 Go 模块…">
+<meta name="twitter:description" content="gocan 的 Vector ASCII CAN trace 写出器：把 gocan 帧与事件（经典 CAN/CAN FD/远程帧、控制器状态、错误帧、接收溢出）按 ASC 文本行流式写入，带… 查看 Go 模块…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"tomrford/gocan/asc","description":"tomrford/gocan/asc 是 安全与隐私 / 漏洞与供应链 场景下的 Go 开源库，模块路径为 github.com/tomrford/gocan/asc。","codeRepository":"https://github.com/tomrford/gocan","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/security/tomrford-gocan-asc.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"tomrford/gocan/asc","description":"gocan 的 Vector ASCII CAN trace 写出器：把 gocan 帧与事件（经典 CAN/CAN FD/远程帧、控制器状态、错误帧、接收溢出）按 ASC 文本行流式写入，带…","codeRepository":"https://github.com/tomrford/gocan","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/security/tomrford-gocan-asc.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"安全与隐私","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/security/"},{"@type":"ListItem","position":4,"name":"tomrford/gocan/asc","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/security/tomrford-gocan-asc.html"}]}</script>
 </head>
-<body class="oss-page oss-detail" data-module="github.com/tomrford/gocan/asc" data-key="tomrford-gocan-asc">
+<body class="oss-page oss-detail" data-module="github.com/tomrford/gocan" data-key="tomrford-gocan-asc">
 <header class="top oss-site-header">
   <div class="wrap oss-wrap oss-header-inner">
     <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/security/index.html">安全与隐私</a> / <a href="../../c/security/vuln/index.html">漏洞与供应链</a></p>
   <h1>tomrford/gocan/asc</h1>
-  <p class="oss-lead">tomrford/gocan/asc 是 安全与隐私 / 漏洞与供应链 场景下的 Go 开源库，模块路径为 github.com/tomrford/gocan/asc。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">gocan 的 Vector ASCII CAN trace 写出器：把 gocan 帧与事件（经典 CAN/CAN FD/远程帧、控制器状态、错误帧、接收溢出）按 ASC 文本行流式写入，带…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/tomrford/gocan" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -55,35 +55,35 @@
 <div class="oss-detail-content">
 <section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
   <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
-  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/tomrford/gocan/asc</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>推荐·待完善</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>中</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>0.461 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>安全与隐私 / 漏洞与供应链</dd></div></dl>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/tomrford/gocan</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>推荐·待完善</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>中</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>0.461 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>安全与隐私 / 漏洞与供应链</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>tomrford/gocan/asc 是 安全与隐私 / 漏洞与供应链 场景下的 Go 开源库，模块路径为 github.com/tomrford/gocan/asc。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>gocan 的 Vector ASCII CAN trace 写出器：把 gocan 帧与事件（经典 CAN/CAN FD/远程帧、控制器状态、错误帧、接收溢出）按 ASC 文本行流式写入，带 header/footer、微秒时间戳与本地时间日期；不足：仅写不读，无解析器</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/tomrford/gocan" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/security/vuln/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>模块根 github.com/tomrford/gocan v0.12.1（goproxy.cn 2026-11-27T09:02:37Z），本页聚焦子包 github.com/tomrford/gocan/asc（libs module 字段记录的是包路径 github.com/tomrford/gocan/asc，并非独立模块，此处已将 libs module 修正为根模块；`go get github.com/tomrford/gocan` 并导入 `github.com/tomrford/gocan/asc`）；MIT © 2026 Tom Ford；go.mod `go 1.25.0`，require golang.org/x/sys v0.47.0、golang.org/x/text v0.40.0 + go.sum；asc 包仅 1 个非测试 Go 文件 writer.go 260 行（writer_test.go 290 行、example_test.go 40 行），4 Test + 1 Example + 1 Benchmark；根 README 一行索引、无包级 README；`gofmt -s -l asc/` 与 `go vet ./asc/` 干净。</li><li>Writer API 与生命周期（writer.go）：`NewWriter(output io.Writer) *Writer` 内部包 `bufio.Writer`，编译期断言实现 `gocan.RecordWriter`；`WriteFrame(gocan.FrameEvent) error`、`WriteEvent(gocan.Event) error`、`Flush() error`、`Close() error`；既可直接逐条写，也可配合 `gocan.Capture.WriteRecords(gocan.Range{} / gocan.Since(cursor), writer)` 迭代导出；header 在首条有效记录时按该记录时间写入，从未写入记录时 `Close` 只 Flush 不输出 header/footer；`Close` 写 `End TriggerBlock` 页脚并 Flush，但不关闭底层 io.Writer，重复 Close 幂等并返回首次 Close 的错误；关闭后 WriteFrame/WriteEvent 返回 `asc: writer is closed`；Writer 缓冲输出且非并发安全；不检查 nil io.Writer。</li><li>ASC 文本格式（writer.go）：header 5 行为 `date &lt;Mon Jan 02 15:04:05.000 2006&gt;`（time.Local 本地时间，ASC 无时区字段）、`base hex timestamps absolute`、`internal events logged`、`Begin Triggerblock &lt;同日期&gt;`、` 0.000000 Start of measurement`；时间戳相对首条记录，格式 `%9d.%06d`（秒宽 9 左补空格、微秒 6 位补 0），用 `Microseconds()` 截断亚微秒（+5.999us→0.000005），倒退记录返回错误且不写入不更新 last，相等时间允许，1e9 秒可写；经典帧 `&lt;ts&gt; &lt;bus&gt; &lt;IDHEX[? x]&gt; &lt;Rx|Tx&gt; d|r &lt;DLC hex&gt; &lt;大写数据字节&gt;`，扩展帧 ID 后加 `x`，远程帧用 `r` 仅写 DLC hex 无数据，经典手工 DLC&gt;8 时 DLC 写 hex 但 DataLength 截为 8 字节；CAN FD 帧行 `CANFD &lt;bus&gt; &lt;Tx|Rx&gt; &lt;IDHEX[x]&gt; - &lt;BRS 0/1&gt;&lt;ESI 0/1?&gt; &lt;ESI 0/1?&gt; &lt;DLC hex&gt; &lt;len 十进制&gt; &lt;字节...&gt; 0 0 &lt;flags hex: 0x1000|BRS&lt;&lt;13|ESI&lt;&lt;14&gt; 0 0 0 0 0`，FD DLC 按 9..15 映射 12/16/20/24/32/48/64 字节。</li><li>事件写出与输入校验（writer.go + gocan event/frame Validate）：`WriteEvent` 支持 `gocan.EventControllerState` → `CAN &lt;bus&gt; Status:chip status &lt;error active|error warning|error passive|bus off&gt;`，仅 `ErrorCountsKnown` 为真时追加 ` - TxErr: &lt;n&gt; RxErr: &lt;n&gt;`（uint8 计数）；`EventErrorFrame` → `&lt;bus&gt; ErrorFrame`；`EventReceiveOverrun` → `CAN &lt;bus&gt; Status:receive queue overrun`；`WriteFrame`/`WriteEvent` 都先调用 Validate：bus 非 0、时间非零、方向仅 Receive/Transmit、帧 ID 标准 ≤0x7FF/扩展 ≤0x1FFFFFFF、DLC ≤15、远程帧不可带 FD、BRS/ESI 仅限 FD；事件 kind 仅 1..3、控制器状态 1..4、ErrorCountsKnown=false 时计数必须为 0、错误帧/接收溢出不得携带控制器细节；非法输入在写入前返回 gocan 错误，不产生记录也不写 header。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/tomrford/gocan" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/security/vuln/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>导出并回放 Vector ASC 轨迹：把从 SocketCAN/驱动采集并写入 gocan.Capture 的帧与事件，通过 `capture.WriteRecords(gocan.Range{}, writer)` 流式导出为 Vector ASC 文本，供 CANoe/CANalyzer 或支持 ASC 的解析器离线回放、时间线分析与信号观察；用 `gocan.Since(cursor)` 游标可增量导出后续记录而不重复。</li><li>测试与仿真输出：在纯 Go 测试或硬件在环回环中构造经典/扩展/远程帧、CAN FD 帧（BRS/ESI、12/16/20/24/32/48/64 字节）以及控制器四态、错误帧、接收溢出事件，直接写入 bytes.Buffer 或文件并断言字节级文本格式，无需外部 CAN 硬件或 Vector 工具即可验证总线逻辑。</li><li>自定义采集管道：asc.Writer 满足 gocan.RecordWriter 契约，可接入已有 Capture/总线记录链路，逐条 WriteFrame/WriteEvent 并按需 Flush 落盘，用于测试台日志记录，或与其它 gocan 写出器（如 MF4、candump 文本格式）并行对比同一 Capture 的输出。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
   <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
-  <div class="oss-command"><code id="oss-install-command">go get github.com/tomrford/gocan/asc</code><button type="button" data-copy="go get github.com/tomrford/gocan/asc" aria-describedby="oss-copy-status">复制命令</button></div>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/tomrford/gocan</code><button type="button" data-copy="go get github.com/tomrford/gocan" aria-describedby="oss-copy-status">复制命令</button></div>
   <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
   <p class="oss-muted">命令按当前核验的 module 生成；实际安装版本、Go 工具链与依赖以你的 go.mod 和下方证据为准。本页不粘贴完整示例工程，未验证的 API 请查阅上游文档。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>回源根模块 github.com/tomrford/gocan v0.12.1（goproxy.cn 2026-11-27T09:02:37Z）；libs module 字段 github.com/tomrford/gocan/asc 为包路径，此处修正为根模块；MIT © 2026 Tom Ford；go.mod go 1.25.0，require x/sys v0.47.0、x/text v0.40.0 + go.sum；asc 包 1 非测试文件 writer.go 260 行 + writer_test.go 290 行 + example_test.go 40 行，4 Test + 1 Example + 1 Benchmark。复制 /tmp/r213src 后 go vet ./asc/ exit0、gofmt -s -l asc/ 干净；go test ./asc/ -count=1 ok 0.183s；go test -race ./asc/ -count=1 ok 1.402s；go test -run &#x27;^$&#x27; -bench . -benchmem ./asc/：BenchmarkWriter/8 56.31 ns/op、/64 102.3 ns/op、/event 41.30 ns/op，均 0 B/op 0 allocs/op。探针源码与输出见 .trae/reports/oss/probes/R216-tomrford-gocan-asc/。</dd></div><div><dt>license_check</dt><dd>根 LICENSE 为 MIT License, Copyright (c) 2026 Tom Ford；目录 libs 记录 MIT 与上游一致；依赖 golang.org/x/sys 与 x/text 为 BSD-3-Clause，go.sum 锁定。</dd></div><div><dt>observed</dt><dd>time.Local=-4h start=2026-08-01T12:34:56.789Z: header date Sat Aug 01 08:34:56.789 2026 / base hex timestamps absolute / internal events logged / Begin Triggerblock same / &#x27; 0.000000 Start of measurement&#x27;; classic Rx 0.000000 1 123 Rx d 2 AA BB; extended Tx 0.000001 1 1ABCDEFx Tx d 1 01; remote Tx 0.000002 2 321 Tx r 8; ext remote DLC0 0.000003 2 12345x Rx r 0; manual classic DLC15 -&gt; d f AA BB + 6 zeros; equal ts allowed; regress rejected (asc: timestamp ... precedes previous record); +5.999us -&gt; 0.000005; 1e9s -&gt; 1000000000.000000; footer End TriggerBlock. FD: 12B ext BRS+ESI -&gt; CANFD 2 Tx 1ABCDEx - 1 1 9 12 00..0B 0 0 7000 0 0 0 0 0; 64B std -&gt; DLC f len 64 flags 1000; 20B BRS -&gt; DLC b len 20 flags 3000; 0B -&gt; CANFD 1 Rx 200 - 0 0 0 0 0 0 1000 0 0 0 0 0. Events: error active (no counts); error warning - TxErr 96 RxErr 12; error passive - TxErr 132 RxErr 0; bus off - TxErr 0 RxErr 0; 2 ErrorFrame; CAN 3 Status:receive queue overrun. Edges: close without records 0 bytes; invalid first event no header output; UTC header 12:34:56.789, +05:30 header 18:04:56.789; Close does not close underlying writer, repeated Close same error disk full, writes after close asc: writer is closed; fail writer large volume fails at record i=30 net down; capture Append+WriteRecords end-to-end matches and output buffered until Close (len 0 before). Validation covered bus0/zero time/bad direction/flags/ID bounds/DLC16/FD constraints/event kind0,9/state5/unknown counts/errorframe details/constructors.</dd></div><div><dt>note</dt><dd>R216 T-B：真实回源根模块 v0.12.1（MIT © 2026 Tom Ford，Go 1.25.0）+ go1.27.5 asc 包 4 Test+1 Example+1 Benchmark（0 allocs）、race 1.402s、vet/gofmt 干净 + 探针覆盖 header/footer、经典/扩展/远程/CAN FD（BRS/ESI/DLC 9..15）、四态与三类事件、微秒截断/倒退/相等时间、Close/错误保留/底层未关闭、校验错误与 Capture.WriteRecords 集成；libs module 修正为根模块并登记 security/vuln 分类明显误配。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/tomrford/gocan" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/security/vuln/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>**分类与定位边界**：libs 将本站点记为 security/vuln 明显误配——包注释明确 `Package asc writes Vector ASCII CAN trace files.`，它是 CAN 轨迹日志格式写出器，不是安全/漏洞扫描、审计或利用工具；按能力更接近 data/format（轨迹/日志格式）或 industry/industrial（汽车 CAN 工具）。页面按真实用途描述，分类纠偏留待后续统一治理，调用方不应把它当作安全组件。</li><li>**功能与格式范围边界**：仅实现 writer，没有 reader/parser，不能读取、解析或校验已有 ASC 文件，也不支持格式转换/回放/差分；单条记录仅覆盖 gocan 帧与三种事件，不支持触发块/合并块/多 measurement block/统计摘要/信号定义/注释/自定义 header/版本配置/压缩或二进制变体；不支持 CAN XL、LIN、FlexRay 等其他总线日志；ASCII 输出字段顺序与大小写固定，无格式选项。</li><li>**header/footer 与时间戳语义边界**：header/footer 字符串固定（`date ...`、`base hex timestamps absolute`、`internal events logged`、`Begin Triggerblock ...`、` 0.000000 Start of measurement`、`End TriggerBlock`），无时区字段且日期按进程 `time.Local` 的 `Mon Jan 02 15:04:05.000 2006` 渲染，跨时区运行 header 会变（探针 -4h/UTC/+5:30 分别为 08:34:56.789/12:34:56.789/18:04:56.789）；start 为第一条有效记录时间，offset 用 `Sub(start).Microseconds()` 截断亚微秒；秒宽 9 无上限检查，1e9 秒输出 `1000000000.000000`；时间戳倒退按 `Before(last)` 拒绝该条且不写不更新 last，相等允许；header 可能仍在 bufio 缓冲中，需 Flush/Close 或缓冲填满才落到底层。</li><li>**事件表达与校验边界**：`WriteEvent` 只能表达 gocan 三种 `EventKind`，控制器状态仅四态文案，TxErr/RxErr 为 uint8 且仅在 `ErrorCountsKnown=true` 时输出；错误帧、接收溢出无额外 ASC 字段；源码中 `default: unsupported event kind` 分支因 `event.Validate()` 先行实际不可达，非法 kind 会以 `gocan: event has invalid kind N` 返回；`WriteFrame`/`WriteEvent` 校验失败发生在写 header/记录之前（探针无效首条后输出长度仍为 0），且错误类型来自 gocan 根包（如 no bus/no timestamp/invalid direction/controller-state details）。</li><li>**并发、生命周期与错误处理边界**：Writer 明确非并发安全，多 goroutine 共享需外部加锁；没有 nil io.Writer 防护，传入 nil 会在首次写入时 panic；Close 不关闭底层 writer（探针跟踪 writer 的 closed=false），也不负责释放调用方资源；重复 Close 返回首次 closeErr（footer 写失败或 Flush 失败均保留，errors.Is 可用）；从未写记录时 Close 不输出 footer；底层 writer 错误经 bufio 在缓冲刷新时暴露（大流量探针第 30 条返回 net down），writeRecord 仅在写入成功后更新 last，header 的 started 在 writeHeader 成功后置位，因此 header 写成功但后续记录失败时 writer 已视为 started。</li><li>**测试、文档与工程边界**：asc 包只有 4 个 Test（流式输出与 time.Local 固定、时间戳字段宽度与截断、控制器四态、Close 失败跨调用保留）、1 个 Example、1 个 Benchmark（8/64 帧与 event 全 0 allocs）；无 Fuzz、无与真实 Vector 工具的互操作验证、无读取往返测试、无包 README/CLI；全模块 `go test ./...` 与 vet 干净、gofmt 仅 mf4/writer_test.go 例外；asc 源码仅依赖标准库与 gocan 根包（模块 go.mod 另声明 x/sys、x/text）；v0.x API 无兼容承诺。</li><li>**模块归属与集成边界**：libs module 原记录包路径 `github.com/tomrford/gocan/asc`，现修正为根模块 `github.com/tomrford/gocan`（`go get github.com/tomrford/gocan` 后 import `.../asc`）；`size_mb` 0.461 是根模块体量而非单包体积；只能写入 gocan 的 `Frame`/`FrameEvent`/`Event` 类型，其他 CAN 库（go-can、SocketCAN）数据结构需先转换；`RecordWriter` 契约与 `Capture.WriteRecords` 游标配合时依赖 gocan Capture 语义，本包不校验记录时间是否单调以外的业务语义。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -97,7 +97,7 @@
 </section>
 <section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
   <h2 id="oss-source-title">来源与更新</h2>
-  <p>仓库：<a href="https://github.com/tomrford/gocan" target="_blank" rel="noopener">tomrford/gocan/asc</a><br>模块：<code>github.com/tomrford/gocan/asc</code></p>
+  <p>仓库：<a href="https://github.com/tomrford/gocan" target="_blank" rel="noopener">tomrford/gocan/asc</a><br>模块：<code>github.com/tomrford/gocan</code></p>
   <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
 </section>
 </div>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=9bf087d69945" defer></script>
+<script src="../../../assets/search-index-oss.js?v=3170daa61dad" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
