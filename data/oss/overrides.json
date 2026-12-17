@@ -1,6 +1,44 @@
 {
   "items": [
     {
+      "id": "invopop-gobl-sa-zatca",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R164：按轮次将候选 github.com/invopop/gobl.sa.zatca 从 T-A 升级为 T-B；依据 v0.0.7 的 go.mod/LICENSE/README/源码、go1.27.5 探针（16 份 GOBL→UBL 金样逐字节比对、16 份 UBL→GOBL 导入、KSA-2 交易类型解析边界、VATEX-SA 16 码目录）与根/addon/vatexsa/ubl 测试结果整理。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的沙特 ZATCA（FATOORA）GOBL 税费插件与 UBL 转换器：注册 sa-zatca-v1 addon 与 vatex-sa 免税目录，提供 BR-KSA 规则、KSA-2 交易类型解析及 ZATCA 定制化 UBL XML 导出与导入；16 份示例转换与金样逐字节相同、XML 往返成立，但 ParseInvoiceType 不报格式错误，模块也不含 XML 签名与提交。",
+        "capabilities": [
+          "模块 github.com/invopop/gobl.sa.zatca（Apache-2.0，go 1.25.0；依赖 gobl v0.508.1、gobl.ubl v0.90.0、invopop/phorm、invopop/validation、xmldsig 等）；包结构：addon 注册 sa-zatca-v1（extensions、normalizers、scenarios、tags、BR-KSA 规则集）、catalogues/vatexsa 注册 VATEX-SA 免税原因目录、ubl 注册 ubl+sa-zatca-v1 格式（FormatZATCA、KeyZATCA）、data 内嵌 vatex_sa.json、examples 17 份 YAML 与 examples/out 金样 JSON、ubl/testdata 16 份 convert/parse 样例。",
+          "GOBL→UBL 导出：对 ubl/testdata/convert/zatca 下 16 份 GOBL 示例（standard/simplified 发票、借贷项、免税、零税率、含税价、自开票、第三方、名义、汇总、出口、USD）执行 env.Calculate+Validate+goblubl.ExportInvoice(WithFormat(FormatZATCA))+Encode，全部成功且与金样 XML 逐字节一致（长度 5193–9835 字节，如 standard-invoice 5323、simplified-invoice 5193、credit-note-summary 9835）；XML 含 CustomizationID `urn:cen.eu:en16931:2017#compliant#urn:zatca.gov.sa:e-invoicing:1.0`、ProfileID `reporting:1.0`、UUID、IssueDate/IssueTime、InvoiceTypeCode name=0100000 值 388、DocumentCurrencyCode/TaxCurrencyCode SAR、AccountingSupplierParty/AccountingCustomerParty/LegalEntity/PartyTaxScheme/TaxTotal/LegalMonetaryTotal/InvoiceLine 共 15 类关键节点。",
+          "UBL→GOBL 导入与往返：对 parse/zatca 下 16 份 XML 执行 goblubl.Decode+Import(WithFormat(FormatZATCA)) 全部成功，还原 type（credit-note/debit-note/standard）、code、payable、行数与 sa-zatca-invoice-type（如 standard-third-party=0110000、standard-export=0100100、standard-nominal=0101000、standard-self-billed=0100001、credit-note-summary=0100010），再次 Calculate/Validate 均 nil；导出后 Decode+Import 同份 16 个样例亦全部可逆（code/payable/行数一致）；解析 `<not-invoice/>` 报 `unknown document type`。",
+          "KSA-2 交易类型：InvTypeCodeLen=7，ParseInvoiceType 按位解析 TTXNESO：0100000 标准、0200000 简化、0101010 nominal+summary、0211111 全部标志、0100011 summary+self-billed；合法码 Code() 往返一致；但函数不报格式错误：`9900000`/`010000`/空串均得零值并 Code()→`0100000`，`02abcde` 仅按前两位简化且 Code()→`0200000`（非法码由 BR-KSA-06 规则在 Validate 阶段拦截，文档注释明确）。",
+          "VATEX-SA 目录与扩展：内嵌 data/catalogues/vatex_sa.json 2983 字节，1 个扩展 key=vatex-sa，共 16 个值（首 VATEX-SA-29、末 VATEX-SA-OOS）；常量 V1=`sa-zatca-v1`、ExtKeyInvoiceType=`sa-zatca-invoice-type`、ExtKeyVATEX=`vatex-sa`；README 说明 addon 覆盖 B2B/B2G 标准票清关与 B2C 简票报送及信用/借记、出口、汇总、名义、第三方、自开票变体，并指出未导入 addon 时 `$addons: sa-zatca-v1` 会报 add-on must be registered。",
+          "上游测试：`go test github.com/invopop/gobl.sa.zatca/... -count=1` 根包 0.513s、addon 1.347s、catalogues/vatexsa 0.831s、ubl 1.965s 均 ok，data 包 [no test files]；测试含 17 份 examples 金样、ubl 16 份 convert/parse 金样与 KSA-2/VATEX 规则用例（phorm schematron 校验需 -validate 开关与外部 phorm 客户端）。"
+        ],
+        "use_cases": [
+          "在 GOBL 生态中生成沙特 ZATCA Phase 2 电子发票 UBL XML：空导入 addon 与 ubl 包注册 sa-zatca-v1 / ubl+sa-zatca-v1，构建 PLN/SAR 或外币 bill.Invoice（带 simplified/export/third-party/nominal/summary/self-billed 标签），计算校验后用 goblubl.ExportInvoice(WithFormat(zatcaubl.FormatZATCA)) 得到 XML。",
+          "把 ZATCA UBL XML（标准/简化发票、信用/借记单）解析回 GOBL：goblubl.Decode + goblubl.Import(WithFormat(FormatZATCA)) 还原发票类型、KSA-2 交易类型、金额与行项目，再做计算/校验或转 JSON 存档。",
+          "在 GOBL 文档或校验器中处理 KSA-2 7 位交易类型：用 zatca.ParseInvoiceType(code) 取 Simplified/ThirdParty/Nominal/Export/Summary/SelfBilled 布尔标志，或用 InvoiceType.Code() 反向生成码；结合 BR-KSA 规则验证合法码集合。",
+          "需要在 GOBL 中使用 VATEX-SA 免税原因（cef-vatex 扩展）时依赖本模块注册的 vatex-sa 目录与 16 个官方代码；也可复用 ubl/testdata 金样做 XML 结构回归。"
+        ],
+        "boundaries": [
+          "职责范围：只包含 GOBL 税费插件、VATEX-SA 目录与 UBL XML 导出/导入，不含 ZATCA XML 数字签名（XAdES/CSID）、二维码 TLV 生成、FATOORA API 提交/清关/报送或证书管理；这些需另接其他库或自研；README 明确“与生态系统格式转换器不同，它是真正的 addon”。",
+          "ParseInvoiceType 对畸形输入静默降级：任意非法码（9900000/空串/短串/含字母）都不报错，返回零值或按位猜测，Code() 可能把非法输入规范成 0100000/0200000；必须调用 env.Validate 触发 BR-KSA-06 才能拒绝，单独使用 ParseInvoiceType 做校验会被误导。",
+          "模块处于 0.0.x：v0.0.7（最新 tag 仅到 v0.0.7），README 仍写 go.mod 需 pin 到 gobl addon-sa 分支伪版本（实际 go.mod 已用 gobl v0.508.1，文档滞后）；导出的 XML 只做结构生成与 GOBL 规则校验，phorm schematron/XSD 验证需 `-validate` 与外部客户端，默认测试不跑；不能保证通过 ZATCA 官方 XSD/Schematron 全部规则。",
+          "功能与边界细节：ZATCA 把所有单据视为 Invoice（credit note 导出时由 creditNoteAsInvoice 改写为 Invoice 结构并用 InvoiceTypeCode 388/381 等区分）；导出会清空 SchemaLocation；XML 不含 PDF/A-3 嵌入或签名；阶段覆盖 B2B/B2C 变体但不含连续发票/预付款等更复杂场景；import 对未知 XML 只报 unknown document type。",
+          "依赖与生态：go 1.25.0 要求较新；依赖 gobl 0.508.x/gobl.ubl 0.90.x/phorm/xmldsig 等较大依赖树；examples 为 YAML 金样、testdata 为 JSON 金样且路径相对，下游复用需拷贝；模块无 CLI，仅库；17+16 样例覆盖广但仍属 Invopop 生态对 ZATCA 的建模，非 ZATCA 官方 SDK。"
+        ],
+        "evidence": {
+          "build": "使用 tag v0.0.7（仓库 invopop/gobl.sa.zatca）；go.mod 声明 go 1.25.0，require gobl v0.508.1、gobl.ubl v0.90.0、invopop/phorm v0.1.5、stretchr/testify v1.11.1；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取（GOSUMDB=off）；`go test github.com/invopop/gobl.sa.zatca/... -count=1` 根包 0.513s、addon 1.347s、catalogues/vatexsa 0.831s、ubl 1.965s 全 ok（data 无测试）；探针源码/输出见 .trae/reports/oss/probes/R164-invopop-gobl-sa-zatca/。",
+          "license_check": "回读模块缓存 LICENSE 为 Apache License Version 2.0（January 2004）；README 标注 Apache 2.0，Copyright 2026 Invopop S.L.。",
+          "observed": "ParseInvoiceType: 0100000 standard; 0200000 simplified; 0101010 nominal+summary; 0211111 all flags; 0100011 summary+self; 9900000/010000/empty -> Code 0100000; 02abcde -> Code 0200000; valid code roundtrip. vatex_sa.json len 2983 exts 1 key vatex-sa values 16 first VATEX-SA-29 last VATEX-SA-OOS. 16 convert examples calc/validate nil, ExportInvoice+Encode golden byte match true, XML len 5193-9835; tags CustomizationID urn:cen.eu:en16931:2017#compliant#urn:zatca.gov.sa:e-invoicing:1.0, ProfileID reporting:1.0, UUID 0195ce71-..., IssueTime 12:00:00, InvoiceTypeCode name=0100000 388, DocumentCurrencyCode SAR TaxCurrencyCode SAR. 16 parse XML imported, types/codes/payables/invtype restored (0110000/0100100/0101000/0100001/0100010), calc+validate nil. Decode+Import of exported 16 all ok. decode invalid err unknown document type.",
+          "note": "R164 T-B：真实回源 v0.0.7 缓存 + 根/addon/vatexsa/ubl 测试通过 + 16 份转换金样逐字节一致 + 16 份解析导入往返 + KSA-2/VATEX 探针，Apache-2.0 已核对。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "invopop-gobl-pl-ksef",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R163：按轮次将候选 github.com/invopop/gobl.pl.ksef 从 T-A 升级为 T-B；依据 v0.51.0 的 go.mod/LICENSE/README/源码、go1.27.5 探针（6 份 examples GOBL↔FA(3) 转换与往返稳定性、免税样例往返变化、AdjustRounding 容差边界、NIP 校验位未拦截、QR 链接与 ServiceError 类型）与根/addon/api/test 测试结果整理。",
