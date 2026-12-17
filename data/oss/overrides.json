@@ -1,6 +1,41 @@
 {
   "items": [
     {
+      "id": "tdewolff-parse",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R089：依据 v2.25.0 go.mod/README/LICENSE.md、go1.27.5 HTML/JSON/CSS 流式解析探针与目标子包测试整理；补全子包能力、strconv 精度、Lexer.Peek 约束与下游语义边界并升级 T-B。",
+      "date": "2026-12-17",
+      "fields": {
+        "summary": "Go 编写的网页格式词法与语法解析库：提供 buffer 词法缓冲、strconv 转换及 CSS/HTML/JS/JSON/SVG/XML 子包，强调流式与高性能；适合构建压缩器、格式化器与静态分析工具，但各子包覆盖范围、规范版本与精度边界需结合文档核对。",
+        "capabilities": [
+          "根包提供 parse.Input（NewInput/NewInputString/NewInputBytes）及位置/错误类型；子包覆盖 buffer 词法缓冲、strconv 转换、css、html、js、json、svg、xml。",
+          "html.NewLexer 流式产出 token：样本 `<div class=\"x\">Hello <b>world</b></div>` 识别 9 个 token（StartTag/Attribute/Text/EndTag 等），attrs=1，Err()=EOF。",
+          "json.NewParser 按语法单元流式解析：样本 `{\"a\":1,\"b\":[true,null],\"c\":\"x\"}` 产出 11 个 token（对象/数组/字面量/数字/字符串），Err()=EOF；css.NewLexer 对 `body{color:#fff;margin:1px 2px}` 产出 12 个 token（Ident/Hash/Dimension 等），Err()=EOF。",
+          "README 说明所有子包面向流式与高性能；JS 词法对应 ECMA-262 6.0、HTML5、CSS Syntax Level 3、JSON ECMA-404、XML 1.0 第五版，并提到部分子包使用 hash 加速常见字节串比较。"
+        ],
+        "use_cases": [
+          "构建 HTML/CSS/JS/JSON/XML 的压缩器、格式化器、语法高亮或自定义静态检查工具，按 token/语法单元流式处理大文件。",
+          "在需要自己控制解析流程的工具里复用 parse.Input 与 buffer 词法缓冲，减少整文件读入后的重复拷贝。",
+          "作为解析层基础组件配合下游 AST/规则逻辑做文本分析；完整语义校验、位置映射与错误恢复由调用方实现。"
+        ],
+        "boundaries": [
+          "本站只实测 HTML/JSON/CSS 三个小样本和根包/html/json/css/xml 目标测试；未验证 JS/SVG 子包、全部规范条款、畸形输入恢复、超长输入、内存占用与吞吐。",
+          "README 明确 strconv 的浮点转字符串约快一倍但“不够精确”，要求精确十进制或财务输出的场景不应直接使用该子包。",
+          "README 提醒 buffer Lexer.Peek 必须逐字符 peek，跳过字节可能跳过 0 并在越界索引时 panic；本站未做 fuzz、随机畸形输入或恶意输入测试。",
+          "各子包是词法/语法基础组件，不提供完整 DOM/样式计算、JS 执行、JSON schema 校验或安全过滤；下游需自行处理语义校验、错误恢复、位置映射与 XSS 等安全问题。",
+          "版本 v2.25.0，go.mod 声明 go 1.19；LICENSE.md 为 MIT 原文（Copyright 2015 Taco de Wolff）；测试依赖 github.com/tdewolff/test v1.0.12，分发前需复核依赖许可。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/tdewolff/parse/v2 v2.25.0（仓库 tdewolff/parse，master 最新标签）；go.mod 声明 go 1.19。本站 go1.27.5 darwin/arm64 从模块代理获取，复制到可写目录运行 `go test . ./html ./json ./css ./xml -count=1` 全部通过（0.441s/0.846s/1.206s/1.592s/2.030s）。",
+          "license_check": "回读 v2.25.0 LICENSE.md 为 MIT 许可文本（Copyright (c) 2015 Taco de Wolff）；GitHub API license=mit；仓库 archived=false，最近推送 2026-11-16。",
+          "observed": "HTML 样本 `<div class=\"x\">Hello <b>world</b></div>` 产出 9 token、attrs=1、err=EOF；JSON 样本 `{\"a\":1,\"b\":[true,null],\"c\":\"x\"}` 产出 11 个 GrammarType token、err=EOF；CSS 样本 `body{color:#fff;margin:1px 2px}` 产出 12 token（Ident/LeftBrace/Ident/Colon/Hash/Semicolon/Dimension/Whitespace/RightBrace）、err=EOF。",
+          "note": "结果仅证明 v2.25.0 在 go1.27.5 下上述小样本的流式词法/语法输出与目标子包测试；不代表规范完全一致、JS/XML/SVG 行为、性能或畸形输入鲁棒性。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "maypok86-otter-v2",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R088：依据 v2.4.0 go.mod/README/LICENSE、go1.27.5 缓存读写/Loader/统计/过期探针与可写副本根包测试整理；补全泛型 API、驱逐异步观测、持久化权限与分布式边界并升级 T-B。",
