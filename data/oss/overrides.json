@@ -1,6 +1,41 @@
 {
   "items": [
     {
+      "id": "hallelx2-pdftable",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R098：依据 v0.4.0 go.mod/README/LICENSE、上游 testdata 两个 PDF 的 ExtractText/ExtractTables 探针与根包测试整理；明确仓库改名 pdfgrab、README 版本滞后、未测策略/OCR/复杂版面边界并升级 T-B。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 原生 PDF 版面与表格抽取库（借鉴 Python pdfplumber 的对象模型）：基于 pdfcpu 读取 PDF 内容流，暴露字符/线/矩形/曲线等定位对象，支持 Words/ExtractText 与 lines、lines_strict、text、explicit 等表格识别策略；适合从文本型 PDF 提取表格，但扫描件/复杂版面与策略参数需按文档核对。",
+        "capabilities": [
+          "提供 Open/OpenBytes/OpenFile 打开 PDF，Document.NumPages/Page/Pages/Close；Page 暴露 Chars/Lines/Rects/Curves/Words/ExtractText/ExtractTextSimple/FindTables/ExtractTables；TableSettings 支持 VerticalStrategy/HorizontalStrategy 各四种策略。",
+          "本站 go1.27.5 探针：上游 testdata/table-2x3-ruled.pdf 打开后 pages=1、页面 612.0x792.0，ExtractText 长度 24，ExtractTables 得到 1 张表（3 行 2 列，首行 [\"Name\" \"Age\"]）；simple1.pdf text_len=63、tables=0；OpenBytes(\"not a pdf\") 返回非 nil 错误。",
+          "README 说明其基于 pdfcpu 做底层对象解析/xref/FlateDecode，解压之上实现操作符分发、文本状态、字形定位、ToUnicode CMap 与字体编码；提供 pdftable CLI 与四种表格策略（lines/lines_strict/text/explicit），可按轴混搭。",
+          "版本 v0.4.0（go.mod 声明 go 1.25.0，依赖 pdfcpu v0.12.1），根包 `go test github.com/hallelx2/pdftable -count=1` 通过（0.610s）。"
+        ],
+        "use_cases": [
+          "从文本型 PDF 报表/发票/论文中抽取表格为二维字符串切片，并读取单元格坐标用于复核或高亮。",
+          "抽取每页的字符/线/矩形定位对象，自行实现版面分析、关键字定位或结构化解析。",
+          "作为 Go 服务中的 PDF 文本与表格解析组件，替代只能输出散乱词袋的简单抽取方案。"
+        ],
+        "boundaries": [
+          "仓库 GitHub API 重定向到 hallelx2/pdfgrab（改名），模块路径仍为 github.com/hallelx2/pdftable；README 仍写 v0.3.0 安装示例与状态，实际模块为 v0.4.0，需注意文档滞后。",
+          "本站只验证 testdata 两个 PDF 的默认 lines 策略（table-2x3-ruled 得到 3x2 表、simple1 无表）与坏输入错误；未验证 lines_strict/text/explicit、按轴混搭、vectorless-* 样本、多页/旋转页、加密/损坏 PDF 与真实业务报表。",
+          "库面向文本型 PDF 的定位与表格启发式，不做 OCR、不识别扫描图片中的文字；复杂合并单元格、跨页表、倾斜/手写内容与无框表格的结果需按实际样本评估并调参。",
+          "表格识别基于几何聚类与容差（SnapTolerance/JoinTolerance 等），结果受版面影响；生产使用应准备回归样本与人工复核/兜底流程。",
+          "要求 Go 1.25+（使用标准库 iter 与 pdfcpu v0.12.1），依赖 pdfcpu 及若干间接模块；LICENSE 原文 MIT（Copyright (c) 2026 Halleluyah Oludele），分发前需核对全部依赖许可与安全公告。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/hallelx2/pdftable v0.4.0（仓库已改名为 hallelx2/pdfgrab，模块路径不变）；go.mod 声明 go 1.25.0，依赖 pdfcpu v0.12.1；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/hallelx2/pdftable -count=1` 通过（0.610s）。",
+          "license_check": "回读 v0.4.0 LICENSE 原文为 MIT License（Copyright (c) 2026 Halleluyah Oludele）；GitHub API（经重定向）license=mit，full_name=hallelx2/pdfgrab，archived=false，最近推送 2026-10-13。",
+          "observed": "table-2x3-ruled.pdf：pages=1、612.0x792.0、text_len=24 err=nil、tables=1 err=nil、3 行 2 列、首行 [\"Name\" \"Age\"]；simple1.pdf：pages=1、text_len=63、tables=0；OpenBytes(\"not a pdf\") 返回非 nil 错误。",
+          "note": "结果仅证明 v0.4.0 在 go1.27.5 下上述两个样本的默认策略与根包测试；不代表其它策略、扫描件 OCR、复杂版面或生产准确率。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "elliotchance-pie-v2",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R097：依据 v2.10.0 go.mod/LICENSE/sort.go 注释、go1.27.5 集合处理探针与根包测试整理；补全泛型 API、Sort 非稳定/新建切片、Filter nil 与链式 API 未测边界并升级 T-B。",

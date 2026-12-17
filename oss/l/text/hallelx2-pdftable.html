@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>hallelx2/pdftable 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="hallelx2/pdftable 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/hallelx2/pdftable。 查看 Go 模块…">
+<meta name="description" content="Go 原生 PDF 版面与表格抽取库（借鉴 Python pdfplumber 的对象模型）：基于 pdfcpu 读取 PDF 内容流，暴露字符/线/矩形/曲线等定位对象，支持 Words/ExtractText 与… 查看 Go 模块…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/text/hallelx2-pdftable.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="hallelx2/pdftable 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="hallelx2/pdftable 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/hallelx2/pdftable。 查看 Go 模块…">
+<meta property="og:description" content="Go 原生 PDF 版面与表格抽取库（借鉴 Python pdfplumber 的对象模型）：基于 pdfcpu 读取 PDF 内容流，暴露字符/线/矩形/曲线等定位对象，支持 Words/ExtractText 与… 查看 Go 模块…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/text/hallelx2-pdftable.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="hallelx2/pdftable 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="hallelx2/pdftable 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/hallelx2/pdftable。 查看 Go 模块…">
+<meta name="twitter:description" content="Go 原生 PDF 版面与表格抽取库（借鉴 Python pdfplumber 的对象模型）：基于 pdfcpu 读取 PDF 内容流，暴露字符/线/矩形/曲线等定位对象，支持 Words/ExtractText 与… 查看 Go 模块…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"hallelx2/pdftable","description":"hallelx2/pdftable 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/hallelx2/pdftable。","codeRepository":"https://github.com/hallelx2/pdftable","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/text/hallelx2-pdftable.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"hallelx2/pdftable","description":"Go 原生 PDF 版面与表格抽取库（借鉴 Python pdfplumber 的对象模型）：基于 pdfcpu 读取 PDF 内容流，暴露字符/线/矩形/曲线等定位对象，支持 Words/ExtractText 与…","codeRepository":"https://github.com/hallelx2/pdftable","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/text/hallelx2-pdftable.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"文本与文档","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/text/"},{"@type":"ListItem","position":4,"name":"hallelx2/pdftable","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/text/hallelx2-pdftable.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/hallelx2/pdftable" data-key="hallelx2-pdftable">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/text/index.html">文本与文档</a> / <a href="../../c/text/doc/index.html">文档与 PDF</a></p>
   <h1>hallelx2/pdftable</h1>
-  <p class="oss-lead">hallelx2/pdftable 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/hallelx2/pdftable。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 原生 PDF 版面与表格抽取库（借鉴 Python pdfplumber 的对象模型）：基于 pdfcpu 读取 PDF 内容流，暴露字符/线/矩形/曲线等定位对象，支持 Words/ExtractText 与…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/hallelx2/pdftable" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>hallelx2/pdftable 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/hallelx2/pdftable。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 原生 PDF 版面与表格抽取库（借鉴 Python pdfplumber 的对象模型）：基于 pdfcpu 读取 PDF 内容流，暴露字符/线/矩形/曲线等定位对象，支持 Words/ExtractText 与 lines、lines_strict、text、explicit 等表格识别策略；适合从文本型 PDF 提取表格，但扫描件/复杂版面与策略参数需按文档核对</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/hallelx2/pdftable" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/text/doc/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>提供 Open/OpenBytes/OpenFile 打开 PDF，Document.NumPages/Page/Pages/Close；Page 暴露 Chars/Lines/Rects/Curves/Words/ExtractText/ExtractTextSimple/FindTables/ExtractTables；TableSettings 支持 VerticalStrategy/HorizontalStrategy 各四种策略。</li><li>本站 go1.27.5 探针：上游 testdata/table-2x3-ruled.pdf 打开后 pages=1、页面 612.0x792.0，ExtractText 长度 24，ExtractTables 得到 1 张表（3 行 2 列，首行 [&quot;Name&quot; &quot;Age&quot;]）；simple1.pdf text_len=63、tables=0；OpenBytes(&quot;not a pdf&quot;) 返回非 nil 错误。</li><li>README 说明其基于 pdfcpu 做底层对象解析/xref/FlateDecode，解压之上实现操作符分发、文本状态、字形定位、ToUnicode CMap 与字体编码；提供 pdftable CLI 与四种表格策略（lines/lines_strict/text/explicit），可按轴混搭。</li><li>版本 v0.4.0（go.mod 声明 go 1.25.0，依赖 pdfcpu v0.12.1），根包 `go test github.com/hallelx2/pdftable -count=1` 通过（0.610s）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/hallelx2/pdftable" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/text/doc/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>从文本型 PDF 报表/发票/论文中抽取表格为二维字符串切片，并读取单元格坐标用于复核或高亮。</li><li>抽取每页的字符/线/矩形定位对象，自行实现版面分析、关键字定位或结构化解析。</li><li>作为 Go 服务中的 PDF 文本与表格解析组件，替代只能输出散乱词袋的简单抽取方案。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/hallelx2/pdftable v0.4.0（仓库已改名为 hallelx2/pdfgrab，模块路径不变）；go.mod 声明 go 1.25.0，依赖 pdfcpu v0.12.1；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/hallelx2/pdftable -count=1` 通过（0.610s）。</dd></div><div><dt>license_check</dt><dd>回读 v0.4.0 LICENSE 原文为 MIT License（Copyright (c) 2026 Halleluyah Oludele）；GitHub API（经重定向）license=mit，full_name=hallelx2/pdfgrab，archived=false，最近推送 2026-10-13。</dd></div><div><dt>observed</dt><dd>table-2x3-ruled.pdf：pages=1、612.0x792.0、text_len=24 err=nil、tables=1 err=nil、3 行 2 列、首行 [&quot;Name&quot; &quot;Age&quot;]；simple1.pdf：pages=1、text_len=63、tables=0；OpenBytes(&quot;not a pdf&quot;) 返回非 nil 错误。</dd></div><div><dt>note</dt><dd>结果仅证明 v0.4.0 在 go1.27.5 下上述两个样本的默认策略与根包测试；不代表其它策略、扫描件 OCR、复杂版面或生产准确率。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/hallelx2/pdftable" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/text/doc/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>仓库 GitHub API 重定向到 hallelx2/pdfgrab（改名），模块路径仍为 github.com/hallelx2/pdftable；README 仍写 v0.3.0 安装示例与状态，实际模块为 v0.4.0，需注意文档滞后。</li><li>本站只验证 testdata 两个 PDF 的默认 lines 策略（table-2x3-ruled 得到 3x2 表、simple1 无表）与坏输入错误；未验证 lines_strict/text/explicit、按轴混搭、vectorless-* 样本、多页/旋转页、加密/损坏 PDF 与真实业务报表。</li><li>库面向文本型 PDF 的定位与表格启发式，不做 OCR、不识别扫描图片中的文字；复杂合并单元格、跨页表、倾斜/手写内容与无框表格的结果需按实际样本评估并调参。</li><li>表格识别基于几何聚类与容差（SnapTolerance/JoinTolerance 等），结果受版面影响；生产使用应准备回归样本与人工复核/兜底流程。</li><li>要求 Go 1.25+（使用标准库 iter 与 pdfcpu v0.12.1），依赖 pdfcpu 及若干间接模块；LICENSE 原文 MIT（Copyright (c) 2026 Halleluyah Oludele），分发前需核对全部依赖许可与安全公告。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=94497943fcd4" defer></script>
+<script src="../../../assets/search-index-oss.js?v=3a66cce72536" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
