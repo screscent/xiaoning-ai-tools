@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>star-tex.org/x/tex/font/afm 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="star-tex.org/x/tex/font/afm 是 文本与文档 / 排版与字体 场景下的 Go 开源库，模块路径为 star-tex.org/x/tex。 查看 Go 模块 star-tex.org/x/tex…">
+<meta name="description" content="Go 的 Adobe Font Metrics（AFM）解析库：提供 Parse(io.Reader) 解析字体度量、EncodingScheme/CharMetrics/Metrics 读取编码方案、字符名/代码与字体度量；适合……">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/text/star-tex-org-x-tex-font-afm.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="star-tex.org/x/tex/font/afm 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="star-tex.org/x/tex/font/afm 是 文本与文档 / 排版与字体 场景下的 Go 开源库，模块路径为 star-tex.org/x/tex。 查看 Go 模块 star-tex.org/x/tex…">
+<meta property="og:description" content="Go 的 Adobe Font Metrics（AFM）解析库：提供 Parse(io.Reader) 解析字体度量、EncodingScheme/CharMetrics/Metrics 读取编码方案、字符名/代码与字体度量；适合……">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/text/star-tex-org-x-tex-font-afm.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="star-tex.org/x/tex/font/afm 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="star-tex.org/x/tex/font/afm 是 文本与文档 / 排版与字体 场景下的 Go 开源库，模块路径为 star-tex.org/x/tex。 查看 Go 模块 star-tex.org/x/tex…">
+<meta name="twitter:description" content="Go 的 Adobe Font Metrics（AFM）解析库：提供 Parse(io.Reader) 解析字体度量、EncodingScheme/CharMetrics/Metrics 读取编码方案、字符名/代码与字体度量；适合……">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"star-tex.org/x/tex/font/afm","description":"star-tex.org/x/tex/font/afm 是 文本与文档 / 排版与字体 场景下的 Go 开源库，模块路径为 star-tex.org/x/tex。","codeRepository":"https://star-tex.org/x/tex/font/afm","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/text/star-tex-org-x-tex-font-afm.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/BSD-3-Clause.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"star-tex.org/x/tex/font/afm","description":"Go 的 Adobe Font Metrics（AFM）解析库：提供 Parse(io.Reader) 解析字体度量、EncodingScheme/CharMetrics/Metrics 读取编码方案、字符名/代码与字体度量；适合…","codeRepository":"https://star-tex.org/x/tex/font/afm","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/text/star-tex-org-x-tex-font-afm.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/BSD-3-Clause.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"文本与文档","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/text/"},{"@type":"ListItem","position":4,"name":"star-tex.org/x/tex/font/afm","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/text/star-tex-org-x-tex-font-afm.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="star-tex.org/x/tex" data-key="star-tex-org-x-tex-font-afm">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/text/index.html">文本与文档</a> / <a href="../../c/text/typography/index.html">排版与字体</a></p>
   <h1>star-tex.org/x/tex/font/afm</h1>
-  <p class="oss-lead">star-tex.org/x/tex/font/afm 是 文本与文档 / 排版与字体 场景下的 Go 开源库，模块路径为 star-tex.org/x/tex。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的 Adobe Font Metrics（AFM）解析库：提供 Parse(io.Reader) 解析字体度量、EncodingScheme/CharMetrics/Metrics 读取编码方案、字符名/代码与字体度量；适合…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://star-tex.org/x/tex/font/afm" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>star-tex.org/x/tex/font/afm 是 文本与文档 / 排版与字体 场景下的 Go 开源库，模块路径为 star-tex.org/x/tex。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的 Adobe Font Metrics（AFM）解析库：提供 Parse(io.Reader) 解析字体度量、EncodingScheme/CharMetrics/Metrics 读取编码方案、字符名/代码与字体度量；适合 TeX/排版流程统计 AFM 字体信息，但导出字段有限且对空或损坏输入缺少错误提示</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://star-tex.org/x/tex/font/afm" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/text/typography/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>提供 AFM 解析入口 Parse(io.Reader) (*Font, error)；Font 暴露 Metrics()（Height/Ascent/Descent/XHeight/CapHeight/CaretSlope）、EncodingScheme()、CharMetrics()，CharMetric 暴露字符代码 Code() 与 PostScript 名称 Name()。</li><li>本站 go1.27.5 探针：解析内嵌 AFM 样例得到 EncodingScheme=AdobeStandardEncoding、2 个字符度量（code=32/name=space、code=-1/name=onehalf）、Metrics{Height:70400, Ascent:43712, Descent:13120, XHeight:28224, CapHeight:41792, CaretSlope:(277324,1000000)}。</li><li>解析上游 testdata/times-with-composites.afm 夹具无错，得到 2 个字符度量、EncodingScheme=AdobeStandardEncoding。</li><li>包级测试 `go test star-tex.org/x/tex/font/afm -count=1` 通过（0.428s），覆盖 kpath 字体 Metrics 断言与 testdata 解析。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://star-tex.org/x/tex/font/afm" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/text/typography/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>在 TeX/PDF 排版或字体处理流程中读取 AFM 文件，获取字体度量与字符名映射。</li><li>把 AFM 字符代码映射为 PostScript 名称，用于生成排版映射表或做编码方案核对。</li><li>在测试/构建工具中解析上游 AFM 夹具，校验 Metrics 与字符数量。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 star-tex.org/x/tex v0.7.1（仓库 star-tex.org/x/tex/font/afm 对应的 star-tex 模块，最新 tag v0.7.1）；go.mod 声明 go 1.23.0 并含 retract（v0.3.0、v0.1.1、v0.1.0）；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test star-tex.org/x/tex/font/afm -count=1` 通过（0.428s）。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 BSD-3-Clause 风格三条款文本（Copyright ©2021 The star-tex Authors）；源码文件头注明 BSD-style license；模块由 star-tex 项目在 sourcehut 维护（README 构建徽标指向 builds.sr.ht/~sbinet/star-tex）。</dd></div><div><dt>observed</dt><dd>内嵌 AFM 样例 Parse err=nil，EncodingScheme=AdobeStandardEncoding，2 字符（32/space、-1/onehalf），Metrics height=70400/ascent=43712/descent=13120/xheight=28224/capheight=41792/caret=(277324,1000000)；上游 times-with-composites.afm Parse err=nil 2 字符；空输入 err=nil chars=0；垃圾文本打印 invalid FontMetrics token 后 err=nil chars=0；缺 EndFontMetrics err=nil chars=1；截断 StartCharMetrics err=nil chars=1。</dd></div><div><dt>note</dt><dd>结果仅证明 v0.7.1 font/afm 包在 go1.27.5 下上述样例、夹具、畸形输入与包测试；不代表完整 AFM 规范、宽度/字距访问、TeX 全套字体或大规模解析性能。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://star-tex.org/x/tex/font/afm" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/text/typography/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>Parse 对空输入、纯垃圾文本、缺少 EndFontMetrics、被截断的 StartCharMetrics 均返回 nil 错误（空输入得到 0 字符的 Font；垃圾文本仅在标准日志打印 invalid FontMetrics token 后得到 0 字符；截断样例得到 1 字符）；调用方不可仅凭 err==nil 判定文件有效，需自行校验字符数与必需字段。</li><li>探针解析垃圾输入时库通过 Go 标准 log 输出到进程日志（stderr），属于副作用；批量解析不可信文件时需注意日志噪声。</li><li>CharMetric 只导出 Code()/Name()，字符宽度 WX、包围盒 B、连字与字距等虽然被解析进内部字段但无公开访问器；需要宽度/bbox/kerning 的场景无法仅靠本包读取。</li><li>只提供 AFM 读取解析，不含 AFM 写出/生成、PFB/TTF 字体加载或排版布局；Metrics 返回值使用 golang.org/x/image/font.Metrics（26.6 定点数）。</li><li>模块 star-tex.org/x/tex 是 Go 实现的 TeX 引擎，go.mod 含 retract（v0.3.0、v0.1.x）；仓库/构建在 sourcehut（README 徽标 builds.sr.ht/~sbinet/star-tex），非 GitHub 托管，需按模块版本锁定 v0.7.1。</li><li>本站只验证内嵌 AFM 样例、上游一个 testdata 夹具与 4 个畸形输入；未覆盖含字距/复合字形的完整 TeX 字体库存、超大文件、UTF-8 注释与非标准扩展字段。</li><li>版本 v0.7.1（2025-04-12），LICENSE 为 BSD-3-Clause（Copyright ©2021 The star-tex Authors）；go.mod 声明 go 1.23.0，模块依赖 codeberg.org/go-pdf/fpdf、golang.org/x/image、modernc.org/knuth 等。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=540b9d730851" defer></script>
+<script src="../../../assets/search-index-oss.js?v=776adb75e4b5" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
