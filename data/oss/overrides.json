@@ -1,6 +1,45 @@
 {
   "items": [
     {
+      "id": "zclwy-apkparser",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R122：按轮次将候选 github.com/zclwy/apkparser 从 T-A 升级为 T-B；依据 v0.1.4 的 LICENSE/go.mod/README/源码与 helloworld.apk 夹具、go1.27.5 解析/错误探针与根包测试整理；同时纠正目录许可证字段（原 MIT，实际 LICENSE 与 GitHub API 均为 Apache-2.0）。",
+      "date": "2026-12-18",
+      "fields": {
+        "license": "Apache-2.0",
+        "summary": "Go 的 Android APK 信息提取库：基于 avast/apkparser 与 apkverifier 读取 APK 清单、资源表、图标与签名证书，输出 AppInfo（应用名/包名/版本名/版本号/权限/32/64 位支持/MD5/证书摘要）；适合应用市场与安全扫描流水线，但仓库测试夹具体量较大且依赖上游 apkverifier。",
+        "capabilities": [
+          "提供 New(name, Option) 与 NewFromReader(*os.File, Option) 提取 AppInfo：Name、BundleId、Version、Build、Icon、Size、CertInfo（Md5/Sha1/Sha256）、Md5/Sha1/Sha256、SupportOS64/32、Permissions、Min/Max/TargetSdkVersion；Option 支持 WithIcon/WithSignature/IgnoreSignatureError/WithMd5/WithSha1/WithSha256；另导出 XMLFile/NewXMLFile、TableFile/NewTableFile、ResID/IsResID/ParseResID 与 cmd 命令行工具。",
+          "本站 go1.27.5 探针：仓库夹具 helloworld.apk（37,073,200 字节）以 WithSignature/IgnoreSignatureError/WithMd5/WithSha1/WithSha256 解析 err=nil，得 Name=王者换肤、BundleId=com.xmwangzhehf.pifu、Version=6.5.9、Build=659、MinSdk=21/MaxSdk=0/TargetSdk=31、SupportOS32/64=true、Permissions=33 项（首项 INTERNET，末项 oplus.permission.settings.LAUNCH_FOR_EXPORT）。",
+          "摘要：Md5=b4c8f2f588beaf2b010ec60db6254925（文件大小同 37,073,200），Sha1 长度 40（前缀 f20d9c1ea84a）、Sha256 长度 64（前缀 df232224a5e3）；CertInfo.Md5=929660bf36f3603ace917c57872e98a6，CertInfo.Sha1/Sha256 长度 40/64。",
+          "错误路径：不存在的 APK 路径返回错误；写入 `not an apk zip` 的假文件返回错误 `zip: not a valid zip file`；在可写副本运行根包测试 `go test . -count=1` 通过（0.967s）。"
+        ],
+        "use_cases": [
+          "应用市场/分发平台批量提取 APK 的应用名、包名、版本、构建号、SDK 版本、权限列表与 32/64 位支持情况。",
+          "安全扫描流水线获取 APK 文件与签名证书的 MD5/SHA1/SHA256 指纹，做样本归档与一致性比对。",
+          "需要读取 Android 二进制 XML 与 resources.arsc 时复用 XMLFile/TableFile 辅助解析器，或用 cmd 工具快速查看信息。"
+        ],
+        "boundaries": [
+          "许可证为 Apache License 2.0（仓库 LICENSE 与 GitHub API license=apache-2.0 一致）；分发需保留 LICENSE/NOTICE 并按 Apache 条款标注修改，若其他清单标注不一致以仓库 LICENSE 原文为准。",
+          "仓库夹具 helloworld.apk 体积约 37 MB；解析 WithMd5/WithSha1/WithSha256 时会读取整文件计算摘要，探针一次解析约 1.9 秒，批量处理大量/超大 APK 时需评估 IO 与内存占用。",
+          "根包测试直接使用 testdata/helloworld.apk，且在 Icon 非空时会把 PNG 写到 testdata/ 下；在没有写权限的只读模块缓存里可能导致测试失败，应在可写副本运行（本次在 /tmp 可写副本测试通过 0.967s）。",
+          "WithSignature 依赖 apkverifier 校验签名；严格模式（IgnoreSignatureError=false）遇到签名异常会直接返回错误，容错模式虽可继续但证书信息可能缺失，调用方需区分签名失败与解析失败。",
+          "NewFromReader 的参数类型是 *os.File 而非 io.Reader/io.ReaderAt（内部通过 Stat 获取大小并复用文件句柄）；不能直接传入网络流或 bytes.Reader。",
+          "AppInfo 中 MaxSdkVersion=0 表示清单未声明（探针夹具即 0）；未启用 WithIcon 时 Icon 为 nil；库不提供安装包反编译、dex 分析、资源全量解码或恶意行为检测。",
+          "版本 v0.1.4，go.mod 声明 go 1.19，依赖 avast/apkverifier 与 avast/apkparser（伪版本）；仓库 archived=false、最近推送 2025-11-27、默认分支 master。",
+          "本站只验证一个 37 MB 夹具的 AppInfo/哈希/证书摘要、缺文件与坏 zip 两个错误样本、XMLFile/TableFile 间接路径与可写副本根包测试；未验证图标解码、签名失败分支、恶意构造 APK、多 APK 并发或 cmd 工具。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/zclwy/apkparser v0.1.4（仓库 zclwy/apkparser，master 最新 tag）；go.mod 声明 go 1.19，依赖 avast/apkverifier 与 avast/apkparser 伪版本；本站 go1.27.5 darwin/arm64 经模块代理获取，在可写副本运行 `go test . -count=1` 通过（0.967s）；探针 New(helloworld.apk) err=nil。",
+          "license_check": "回读模块缓存 LICENSE 为 Apache License Version 2.0 全文；GitHub API license=apache-2.0；仓库 archived=false，最近推送 2025-11-27，默认分支 master。",
+          "observed": "helloworld.apk size=37073200；Name=王者换肤 BundleId=com.xmwangzhehf.pifu Version=6.5.9 Build=659 MinSdk=21 MaxSdk=0 TargetSdk=31 Support32/64=true Permissions=33 Md5=b4c8f2f588beaf2b010ec60db6254925 Sha1 len=40 Sha256 len=64 CertInfo.Md5=929660bf36f3603ace917c57872e98a6；缺失文件 err!=nil；坏 zip err=`zip: not a valid zip file`。",
+          "note": "结果仅证明 v0.1.4 在 go1.27.5 下上述夹具、错误样本与根包测试；不代表图标解码、严格签名模式、恶意 APK 防护或大批量性能保证。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "distatus-battery",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R121：按轮次将候选 github.com/distatus/battery 从 T-A 升级为 T-B；依据 v0.11.0 的 go.mod/LICENSE.md/README/源码、go1.27.5 状态/错误/本机电池探针与根包测试整理。",
