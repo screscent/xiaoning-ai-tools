@@ -29,7 +29,7 @@ def git(*args: str) -> str:
 
 
 def changed_status() -> dict[str, str]:
-    out = git("status", "--porcelain=v1")
+    out = git("status", "--porcelain=v1", "-uall")
     result = {}
     for line in out.splitlines():
         if not line.strip():
