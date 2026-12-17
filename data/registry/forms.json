@@ -25930,10 +25930,14 @@
    "compose": "{value}",
    "example": "{\"b\":1,\"a\":2}",
    "submitLabel": "排序键",
-   "hint": "递归按键排序，所有对象的键名按字母升序；数组逐项处理。",
-   "empty": "粘贴 JSON 后点击「排序键」",
+   "hint": "递归按 UTF-16 码元排序对象键，不使用本地化规则；数组顺序不变，数字保留原文。可核对键序变化对象并导出当前筛选 TSV。",
+   "empty": "粘贴 JSON 后点击「排序键」；默认示例可直接运行",
    "result": {
-    "primaryMatch": "^\\{"
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^[\\[{0-9\"ntf-]",
+    "title": "排序后的 JSON",
+    "tag": "递归键排序 · 源文数字"
    },
    "presets": [
     {
@@ -25960,7 +25964,19 @@
       "value": "{bad}"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "sort-order-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "sort-order-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": false,
+    "live": false
+   }
   },
   "jsonx::uniq": {
    "toolset": "jsonx",
