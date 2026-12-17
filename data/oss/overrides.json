@@ -1,6 +1,47 @@
 {
   "items": [
     {
+      "id": "gosqlparser",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R143：按轮次将候选 github.com/krasun/gosqlparser 从 T-A 升级为 T-B；依据 v1.0.5 的 go.mod/LICENSE/README/源码、go1.27.5 六类语句解析/JSON/错误/常量探针与上游测试整理，并记录语法子集/无执行/LIMIT 尾随分号忽略等边界。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的轻量 SQL 解析库：Parse 把 SQL 解析为 Select/Insert/Update/Delete/CreateTable/DropTable 并可按 JSON 输出，支持 SELECT 列/WHERE 的 == 与 AND/LIMIT、INSERT/UPDATE/DELETE 与 CREATE/DROP TABLE，关键字大小写不敏感；适合数据库或 CSV 查询原型，但不支持 OR/比较运算/子查询且不执行 SQL。",
+        "capabilities": [
+          "导出 Parse(input string) (Statement, error)；Statement 接口 GetType() 返回 StatementType（StatementSelect=0/Update=1/Insert=2/Delete=3/CreateTable=4/DropTable=5）；语句结构体 Select{Table,Columns,Where,Limit}、Insert/Update{Table,Columns,Values,Where?}、Delete{Table,Where}、CreateTable{Name,Columns,Engine}、DropTable{Table}、ColumnDefinition{Name,Type}；Expr 实现 ExprIdentifier/ExprValueInteger/ExprValueString/ExprOperation 与 Where{Expr}；EngineType 常量 EngineDefault=0/EngineLSM=1/EngineBPTree=2；ColumnType（TypeInteger=0/TypeString=1 及 Name() 返回 integer/string/unknown）；Operator 0=Equals、1=LogicalAnd。",
+          "SELECT 探针：`SELECT col1, col2 FROM table1` 得 Table=table1、Columns=[col1,col2]、Where=null、Limit=\"\"（type=0）；`SELECT col1, col2 FROM table1 WHERE col1 == \"abc\" AND col3 == 5 LIMIT 10` JSON 与 README 示例逐字段一致（左侧 ExprOperation(col1 == \"abc\")、Operator=1、右侧 ExprOperation(col3 == 5)，字符串值保留引号，Limit=\"10\"）；小写关键字 `select ... from ... where ... and ... limit ...` 同样成功；Unicode 标识符 `SELECT 名称 FROM 表1 WHERE 名称 == \"中文\"` 成功；`SELECT c1 FROM t LIMIT 0` 得 Limit=\"0\"。",
+          "其它语句探针：`INSERT INTO table1 (col1, col2) VALUES (\"val1\", 25)` 得 Insert（type=2，Columns=[col1,col2]、Values=[\"\\\"val1\\\"\",\"25\"]）；省略 INTO 的 `INSERT table1 (col1) VALUES (7)` 成功；`UPDATE table1 SET col1 = \"val1\", col2 = 2` 与带 WHERE 版本得 Update（type=1）；`DELETE FROM table1` 与带 WHERE 的 AND 表达式得 Delete（type=3）；`CREATE TABLE table1 (col1 INTEGER, col2 STRING)` 得 Engine=0、列类型 0/1，ENGINE=LSM/BPTREE（含小写 `engine=bptree`）得 Engine 1/2（type=4）；`DROP TABLE table1` 得 DropTable（type=5）；ColumnType.Name 对 99 返回 unknown。",
+          "错误边界探针：空串、`table1`、`SELECT`、`SELECT * FROM t`、`SELECT a, FROM t`、WHERE 单等号 `=`、UPDATE 双等号 `==`、INSERT 浮点 `1.5`、WHERE 负数 `-1`、无 LIMIT 的尾随分号 `;`、转义引号 `\\\"`、单引号字符串、OR、ORDER BY、括号 `(a == 1)`、`VALUES (null)`、`!=` 均返回具体错误（unexpected rune 或 expected X, but got Y）；`SELECT a FROM t LIMIT 10;` 被成功解析（LIMIT 后未校验 tokenEnd，尾随分号被忽略）。上游测试 `go test github.com/krasun/gosqlparser -count=1` 通过（0.195s；另次 0.696s）。"
+        ],
+        "use_cases": [
+          "数据库引擎/CSV 查询原型的前端 SQL 解析：把 SELECT/INSERT/UPDATE/DELETE/CREATE TABLE/DROP TABLE 文本转换为结构体，再由自定义执行器遍历 Where 表达式。",
+          "内部 API 或命令行工具用简化 SQL 语句查询表结构数据，解析结果可直接 json.Marshal 输出给前端或日志做调试。",
+          "教学或实验场景：验证 SQL 语句 AST 结构、演示递归下降/词法分析，或构造固定语句对象做测试夹具。",
+          "把 CREATE TABLE 中的列定义（INTEGER/STRING）与 ENGINE（LSM/BPTREE）解析出来用于轻量 schema 配置或建表脚本生成。"
+        ],
+        "boundaries": [
+          "SQL 语法子集极小：仅支持 SELECT/INSERT/UPDATE/DELETE/CREATE TABLE/DROP TABLE 六类语句；WHERE 只支持 `==` 与 `AND` 链，不支持 OR、!=、<、>、<=、>=、括号分组、IN、LIKE、IS NULL 等；探针中 `OR`、`!=`、`(a == 1)` 均报错。",
+          "不支持常见 SQL 扩展：`SELECT *`、ORDER BY、GROUP BY、JOIN、DISTINCT、子查询、UNION、LIMIT 偏移、多语句、注释（-- 或 /* */）与分号结束都不支持（无 LIMIT 时尾随 `;` 报 unexpected rune；有 LIMIT 时尾随 `;` 反而被忽略，因 parseSelect 未校验 tokenEnd）。",
+          "字面量类型受限：整数只接受连续数字（浮点 `1.5` 与负数 `-1` 报 unexpected rune）；字符串仅支持双引号且值字符串保留原始双引号、不支持反斜杠转义（`\"a\\\"b\"` 被提前截断报错）、不支持单引号；INSERT/UPDATE 值只能是整数或双引号字符串，不支持 null/布尔/函数表达式。",
+          "语句结构与语义限制：SELECT 列只接受标识符（不支持别名 AS 或表达式列）；UPDATE 只能 SET 列=整数/字符串（不支持列运算）；INSERT 必须给出列清单与 VALUES 且不支持多行 VALUES；CREATE TABLE 列类型仅 INTEGER/STRING，ENGINE 仅 LSM/BPTREE（或省略）；DROP TABLE 不接受 IF EXISTS/CASCADE。",
+          "不做执行或校验：Parse 只返回语法结构，不验证表/列是否存在、不检查 INSERT 列数与 VALUES 数是否一致、不校验 LIMIT 非负/上限、不计算 WHERE 结果、不执行 SQL；也不能把结果直接当作安全 SQL 或 ORM 使用。",
+          "关键字大小写不敏感而标识符保留原样：lexer 用 strings.ToUpper(word) 查 keywords，`select ... from ...` 可解析；标识符（表名/列名）支持 Unicode 字母与数字/下划线（探针中文表名列名成功），但空格/连字符/引号标识符不支持；大小写保留可能导致下游按名称匹配时需自行统一。",
+          "错误信息为文本字符串（fmt.Errorf），没有错误码/位置（源码 TODO 注记 token position 未实现）；错误信息包含期望 token 与 got 值，可用于调试但不同版本可能变化；Parse 出错时 statement 为 nil（除个别? 探针错误均 type=-1）。",
+          "字符串/词法边界需注意：lexString 只扫描到下一个双引号，不处理转义与多字节内容校验；标识符允许 Unicode 字母；`=` 与 `==` 区分（WHERE 需要 ==、UPDATE 需要 =），混用会报 expected equals/assign；分号被 lexer 视为 unexpected rune。",
+          "JSON 输出依赖结构体导出字段：json.Marshal(Statement) 会输出 Table/Columns/Where/Limit 等字段（Where 为接口嵌套 ExprOperation 字段 Left/Operator/Right 或 ExprIdentifier.Name/ExprValue*.Value）；没有自定义 MarshalJSON 与 schema 版本，字段/枚举值变化会影响消费方；ColumnType/StatementType 是整数枚举，需对照常量解析。",
+          "版本与许可：v1.0.5（tag 2021-12-30；仓库默认分支 main、最近推送 2025-01-15、archived=false）；go.mod 声明 go 1.17，无第三方依赖（仅标准库 fmt/strings/unicode/utf8）；The MIT License (MIT)（Copyright (c) 2021 Dmytro Krasun），GitHub API license=mit；上游 `go test github.com/krasun/gosqlparser -count=1` 通过（0.195s；另次 0.696s），本次探针为单线程样本，未做 fuzz/大查询/并发验证。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/krasun/gosqlparser v1.0.5（仓库 krasun/gosqlparser，最新 tag v1.0.5，时间 2021-12-30）；go.mod 声明 go 1.17、无第三方依赖（仅标准库 fmt/strings/unicode/utf8）；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/krasun/gosqlparser -count=1` 通过（0.195s；另次 0.696s）；探针源码/输出见 .trae/reports/oss/probes/R143-gosqlparser/。",
+          "license_check": "回读模块缓存 LICENSE 为 The MIT License (MIT)，Copyright (c) 2021 Dmytro Krasun；GitHub API license=mit；仓库 archived=false，默认分支 main，最近推送 2025-01-15。",
+          "observed": "SELECT simple json Table table1 Columns col1,col2 Where null Limit \"\"; SELECT WHERE AND LIMIT JSON matches README; lowercase keywords ok; unicode identifiers ok; LIMIT 0 -> \"0\"; INSERT with/without INTO; UPDATE with where; DELETE with where; CREATE default/LSM/BPTREE incl lowercase engine; DROP TABLE; errors: empty/table1/SELECT/SELECT*/trailing comma/single =/UPDATE ==/float 1.5/negative -1/semicolon without LIMIT/escaped quote/single quote/OR/ORDER BY/parens/null/!=; SELECT ... LIMIT 10; accepted (trailing semicolon ignored); constants type 0..5 ColumnType names Engine 0/1/2; tests 0.195s (also 0.696s).",
+          "note": "结果仅证明 v1.0.5 在 go1.27.5 darwin/arm64 下上述解析探针与上游测试；不代表完整 SQL 兼容、执行引擎正确性、性能或并发安全。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "dimuska139-go-email-normalizer-v2",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R142：按轮次将候选 github.com/dimuska139/go-email-normalizer/v2 从 T-A 升级为 T-B；依据 v2.0.1 的 go.mod/LICENSE/README/源码、go1.27.5 十家服务商规则与自定义规则/畸形输入/AddRule 边界探针和上游测试整理。",
