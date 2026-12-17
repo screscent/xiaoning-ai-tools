@@ -1,6 +1,42 @@
 {
   "items": [
     {
+      "id": "mdlayher-arp",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R109：按轮次将候选 github.com/mdlayher/arp 从 T-A 升级为 T-B；依据伪版本 v0.0.0-20260923112748-e9ee4960293e 的 go.mod/LICENSE、go1.27.5 ARP 报文编解码/边界探针与根包测试整理。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的 ARP 协议库：按 RFC 826 提供 ARP Packet 构造与二进制编解码，以及基于原生套接字的 Client（Dial/Request/Resolve/Reply/Read/WriteTo）；适合局域网二层地址解析与 ARP 工具，但需要特权/平台支持且仓库无版本标签。",
+        "capabilities": [
+          "实现 RFC 826 ARP 报文：Packet 含 HardwareType/ProtocolType/Operation 与收发方硬件/IP 地址；NewPacket 校验硬件地址长度与 IPv4，MarshalBinary/UnmarshalBinary 负责 28 字节以太网/IPv4 报文编解码，Operation.String() 输出 OperationRequest/OperationReply。",
+          "本站 go1.27.5 探针：NewPacket(OperationRequest, 02:00:00:00:00:01, 192.0.2.10, 00:00:00:00:00:00, 192.0.2.20) 成功；MarshalBinary 得 28 字节 `0001080006040001020000000001C000020A000000000000C0000214`；UnmarshalBinary 还原收发方硬件/IP/操作码一致；Reply 报文 28 字节 `0001080006040002000000000000C0000214020000000001C000020A`。",
+          "Client 提供 Dial(interface)、New(interface, PacketConn)、Request、Resolve、Reply、Read、WriteTo、Close 与 SetDeadline/SetReadDeadline/SetWriteDeadline，可用于在指定网卡上收发 ARP 报文。",
+          "错误路径：硬件地址少于 6 字节、非广播目标地址时收发硬件长度不一致、非 IPv4 地址均被 NewPacket 拒绝；短输入、零长度地址/协议长度、IPLength=3 的报文被 UnmarshalBinary 拒绝；根包 `go test github.com/mdlayher/arp -count=1` 通过（0.459s）。"
+        ],
+        "use_cases": [
+          "在局域网中发送 ARP Request 或 Resolve 目标 IPv4 的 MAC 地址，或作为 ARP 代理/测试工具回复 ARP Reply。",
+          "离线构造与解析 28 字节 ARP 报文，用于抓包分析、测试夹具或协议学习。",
+          "在网络诊断/实验工具中通过指定网卡与自定义 PacketConn 注入或读取 ARP 帧。"
+        ],
+        "boundaries": [
+          "仓库无 semver 标签，模块代理解析为伪版本 v0.0.0-20260923112748-e9ee4960293e；最近推送 2026-09-23、archived=false，依赖 ethernet/packet/socket/x/net/x/sync/x/sys 等模块，升级需锁定伪版本。",
+          "探针显示广播目标地址（ff:ff:ff:ff:ff:ff）会跳过收发硬件长度一致性校验：8 字节源硬件地址配 6 字节广播目标时 NewPacket 仍返回 nil 错误并生成 HardwareAddrLength=8 的报文，调用方需自行约束硬件地址长度。",
+          "UnmarshalBinary 对报文尾部多余字节不报错：在合法 28 字节后追加 `de ad` 仍返回 nil 错误；解析不可信帧时应按报文自身长度校验并确认输入无多余内容。",
+          "Client 的 Dial/Request/Resolve/Reply/Read/WriteTo 依赖指定网卡的 IPv4 地址与原生套接字权限（通常需 root/CAP_NET_RAW），且会真实发包/监听网络；本站未执行真实网络收发实测，只验证报文编解码与构造错误路径。",
+          "本站只验证单个 Request/Reply 报文编解码、6 个错误/边界样本与根包测试；未验证非以太网硬件类型、VLAN/代理 ARP 场景、并发收发、超时/关闭行为与模糊测试语料。",
+          "版本 v0.0.0-20260923112748-e9ee4960293e，许可证文件为 LICENSE.md（MIT License，Copyright (C) 2015 Matt Layher，README 注明部分代码源自 Go 标准库）；GitHub API license=mit，archived=false。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/mdlayher/arp v0.0.0-20260923112748-e9ee4960293e（仓库 mdlayher/arp，master 最新提交，无 tag）；go.mod 声明 go 1.23.0，依赖 mdlayher/ethernet、mdlayher/packet v1.1.2 等；本站 go1.27.5 darwin/arm64 经模块代理获取，根包 `go test github.com/mdlayher/arp -count=1` 通过（0.459s）。",
+          "license_check": "回读模块缓存 LICENSE.md 为 MIT License（Copyright (C) 2015 Matt Layher）；README 注明部分代码来自 Go 标准库；GitHub API license=mit；仓库 archived=false，最近推送 2026-09-23，默认分支 master。",
+          "observed": "Request 报文 28 字节 `0001080006040001020000000001C000020A000000000000C0000214`、Reply 报文 `0001080006040002000000000000C0000214020000000001C000020A`；UnmarshalBinary 往返收发方硬件/IP/操作码一致；8 字节源硬件+广播目标 err=nil；尾部追加 de ad err=nil 且字段正常；短硬件/长度不匹配/IPv6/短输入/零长度/IPLength=3 均返回错误。",
+          "note": "结果仅证明该伪版本在 go1.27.5 下上述 ARP 报文编解码、构造与错误样本及根包测试；不代表真实网卡发包/抓包、特权行为、并发或协议栈完整性保证。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "asn1-ber",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R108：按轮次将候选 github.com/go-asn1-ber/asn1-ber 从 T-A 升级为 T-B；依据 v1.5.8 的 go.mod/LICENSE、go1.27.5 BER 编解码/边界探针与根包测试整理。",
