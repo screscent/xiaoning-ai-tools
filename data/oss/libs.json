@@ -51357,15 +51357,39 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的 TaxJar Sales Tax API v2 官方客户端：TaxForOrder、订单/退款/客户 CRUD、税率与地址/VAT 校验、NexusRegions、SummaryRates，支持 Bearer APIKey、自定义头、超时与沙箱；缺 APIKey 时 log.Fatal 退出、税率订单响应要求数字为字符串、非 JSON 错误丢状态、User-Agent 暴露 uname 主机信息，且无 context 与重试。",
     "source_seq": 1744,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "模块 github.com/taxjar/taxjar-go（MIT © 2019 TaxJar，go 1.12；依赖 google/go-querystring v1.0.0、pkg/errors，测试用 ginkgo/gomega + ghttp）；客户端类型为 Config（非独立 struct），NewClient(config ...Config) 返回 Config，字段 APIURL（默认 https://api.taxjar.com，SandboxAPIURL=https://api.sandbox.taxjar.com）、APIKey、APIVersion（默认 v2）、Headers map[string]interface{}、HTTPClient、Timeout（默认 30s）、Transport（DefaultTransport 含 DNS 10s/TLS 10s/响应头 3s 等）；方法：Categories、TaxForOrder、Create/Show/Update/Delete/ListOrder、Create/Show/Update/Delete/ListRefund、Create/Show/Update/Delete/ListCustomer、RatesForLocation、NexusRegions、Validate、ValidateAddress、SummaryRates；版本常量 version.go=1.1.1。",
+      "请求与头：GET /v2/categories 捕获 headers Authorization=`Bearer test123`、Content-Type=application/json、自定义 X-Custom=abc、User-Agent 形如 `TaxJar/Go (Darwin 192.168.1.4 25.6.0 Darwin Kernel Version ... arm64; arm64; go 1.27.5) taxjar-go/1.1.1`；尝试用 Headers 覆盖 authorization/user-agent 被跳过（仍 Bearer k 与 TaxJar UA）；X-Ok 正常附加；POST /v2/taxes 发送 JSON `{\"from_country\":\"US\",\"from_zip\":\"92093\",...,\"amount\":100,\"shipping\":5}`（omitempty 生效但 shipping 始终输出）；自定义 APIVersion=v9 得 /v9/categories；APIURL 带尾斜杠时生成 //v2/categories 双斜杠路径。",
+      "业务方法：TaxForOrder 解出 amount_to_collect 8.25、rate 0.0825、state CA、freight_taxable=false；RatesForLocation(\"90001\", country/state/city/street) 请求 /v2/rates/90001?city=Los+Angeles&country=US&state=CA&street=1+Main，解出 combined 0.09/standard 0.06/state_rate 0.06/freight=true；Validate(DEF VAT) 请求 /v2/validation?vat=DE123456789 解出 valid/exists/country DE/name ACME，空 VAT 请求无查询串；CreateOrder POST /v2/transactions/orders、ShowOrder GET /v2/transactions/orders/T1、DeleteOrder DELETE 同路径，均返回 Order id T1。",
+      "JSON 契约与路径处理：Rate 结构的 standard_rate/reduced_rate/combined_rate 等均带 `,string` 标签，Order 的 amount/shipping/sales_tax 同样带 `,string`；当 mock 返回 JSON 数字（0.07 或 amount:100）时 Unmarshal 直接失败 `json: cannot unmarshal number into Go struct field .rate.standard_rate of type float64` / `.order.amount`；RatesForLocation 的 zip 直接拼进路径（\"12345/extra\" 得 /v2/rates/12345/extra），zip 中 `?x=1` 被后续 query 编码覆盖为只剩 country=US；ShowOrder/DeleteOrder 的 transactionID 也直接拼接未转义。",
+      "错误处理：404 JSON {\"error\":\"not_found\",\"detail\":\"Transaction not found\",\"status\":404} 返回 *taxjar.Error（errors.As 成功、Error()=`taxjar: 404 not_found - Transaction not found`）；但 500 纯文本与 400 空体仍返回 *taxjar.Error{Status:0,Err:\"\",Detail:\"\"}，Error()=`taxjar: 0  - `，丢弃 HTTP 状态与响应体；200 坏 JSON 返回标准 json 语法错误；客户端无错误响应体保留或重试。",
+      "客户端怪癖/进程行为：APIKey 为空时 addHeaders 调 log.Fatal，子进程探针捕获 exitcode=1 且输出 `taxjar: missing \\`APIKey\\` field must be set on client`（库不可嵌入服务）；setTimeouts 会把 Timeout/Transport 直接写入外部传入的共享 *http.Client（探针 shared.Timeout 与 Transport 被改动）；Headers 值不是 string 时 `val.(string)` panic（interface conversion int not string）；Timeout=30ms 对慢服务返回 context deadline exceeded；API 方法均不接受 context.Context，无重试/限速/请求 ID。",
+      "上游测试：`go test github.com/taxjar/taxjar-go/... -count=1`（补 ginkgo/gomega 的 go.sum 后）根包 ok 0.219s [no tests to run]（仅 doc 示例）、test 包 ok 0.536s（Ginkgo + ghttp mock 覆盖头、方法、客户端、live token 等；test/mocks 为生成 mock）；example 无测试。"
+    ],
+    "use_cases": [
+      "在 Go 服务中调用 TaxJar Sales Tax API v2 计算美国销售税：NewClient(Config{APIKey: os.Getenv(\"TAXJAR_API_KEY\"), APIURL: ...}) 后 TaxForOrder(TaxForOrderParams{From/To 地址、Amount、Shipping、LineItems}) 读取 Tax.AmountToCollect/Rate/Breakdown。",
+      "同步订单与退款交易：CreateOrder/UpdateOrder/ShowOrder/ListOrders/DeleteOrder 与对应 Refund 方法用于把电商订单写入 TaxJar 做申报对账；客户 CRUD 管理 exemption 与 customer_id。",
+      "按邮编/地址查税率与地址校验：RatesForLocation(zip, RatesForLocationParams) 获取 combined_rate/state_rate/county_rate 等（注意 API 返回的税率为 JSON 字符串），ValidateAddress 标准化地址，Validate(VAT) 走 VIES 校验欧盟税号，NexusRegions/SummaryRates 拉取应税州与汇总税率。",
+      "切换沙箱或自建代理：通过 Config.APIURL=taxjar.SandboxAPIURL 或自建网关地址、Config.APIVersion、Config.Headers（字符串值）与自定义 Timeout/Transport/HTTPClient 适配测试与代理环境。"
+    ],
+    "boundaries": [
+      "进程级致命行为：APIKey 为空时 sendRequest 前 addHeaders 调 log.Fatal 直接退出整个进程（探针子进程 exit 1），不能作为可恢复错误处理；库初始化后每次请求才检查，无前置校验；无 context.Context 参数，超时只能靠 Config.Timeout（默认 30s），无法按请求取消。",
+      "HTTP 错误处理丢失信息：任何 >=400 都尝试把 body 解析为 Error，解析失败也返回非 nil *Error 但 Status=0/Err=\"\"/Detail=\"\"，Error() 变成 `taxjar: 0  - `，HTTP 状态码与原始 body 全丢；失败响应体长度/内容不可见，不利于日志与告警；2xx 非 JSON 才返回 json 语法错；无重试/退避/429 Retry-After 处理。",
+      "JSON 响应契约严格依赖 `,string`：Rate 的各税率字段与 Order 的 amount/shipping/sales_tax 要求字符串形式，若 API/代理返回数字则 Unmarshal 失败（探针报 cannot unmarshal number into Go struct field）；TaxForOrder 的请求金额是 float64 JSON 数字、响应 Tax 是 float64，精度与金额小数字段不统一；Order/Refund 结构固定，TaxJar 新增字段会被忽略。",
+      "路径/URL 拼接未转义：RatesForLocation 的 zip、ShowOrder/DeleteOrder 的 transactionID 直接字符串拼接（zip 含 / 得额外路径、含 ? 被 query 编码覆盖）；APIURL 尾随 / 会产生 //v2/... 双斜杠；User-Agent 通过执行 `uname -a` 获取平台信息，探针显示包含本机主机名/IP（192.168.1.4）与内核版本，存在信息暴露且每次请求跑子进程。",
+      "共享客户端副作用与类型安全：Config.HTTPClient 若由调用方共享，setTimeouts 会直接修改其 Timeout 与 Transport；Headers 值用 val.(string) 断言，非字符串会 panic；Config 是值类型而方法指针接收者，复制后修改不共享；项目 go 1.12、使用已弃用 ioutil、Travis 旧徽章，最新 tag 1.1.1，测试主要依赖 ghttp mock 与需密钥的 LiveToken，维护活跃度低。"
+    ],
+    "evidence": {
+      "build": "使用 tag v1.1.1（仓库 taxjar/taxjar-go，版本列表 v1.0.0/v1.1.0/v1.1.1）；go.mod 声明 go 1.12，require google/go-querystring v1.0.0、pkg/errors v0.8.1、onsi/ginkgo v1.10.1、onsi/gomega v1.7.0 等；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，补 ginkgo/gomega 的 go.sum 后 `go test github.com/taxjar/taxjar-go/... -count=1` 根包 ok 0.219s [no tests to run]、test 包 ok 0.536s、example/test/mocks 无测试；探针源码/输出见 .trae/reports/oss/probes/R171-taxjar-taxjar-go/。",
+      "license_check": "回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2019 TaxJar；README 徽章标注 MIT 并声明官方 Go client for Sales Tax API v2。",
+      "observed": "Missing APIKey child process exitcode=1 output taxjar: missing `APIKey` field must be set on client. Defaults URL https://api.taxjar.com ver v2 timeout 0 HTTPClient nil; SandboxAPIURL https://api.sandbox.taxjar.com DefaultTimeout 30s. Categories GET /v2/categories headers Bearer test123 application/json custom X-Custom abc UA TaxJar/Go (Darwin 192.168.1.4 ... go 1.27.5) taxjar-go/1.1.1; shared http.Client timeout_set=true transport_set=true. TaxForOrder POST /v2/taxes body with from/to fields amount 100 shipping 5 response amount 8.25 rate 0.0825 state CA. RatesForLocation path /v2/rates/90001 query city=Los+Angeles&country=US&state=CA&street=1+Main combined 0.09 standard 0.06 freight true; numeric JSON error cannot unmarshal number into Go struct field .rate.standard_rate; zip slash path /v2/rates/12345/extra; zip query path /v2/rates/90001 query country=US; Validate vat query; empty vat query empty. Orders numeric response error .order.amount; create POST /v2/transactions/orders body_has_txid=true; show GET /v2/transactions/orders/T1; delete DELETE same. Errors: 404 json typed Error \"taxjar: 404 not_found - Transaction not found\"; 500 plain typed Error \"taxjar: 0  - \" status 0; 400 empty same; 200 bad json syntax error. Non-string header PANIC interface conversion int not string; trailing slash APIURL path //v2/categories; apiversion v9 path /v9/categories; timeout 30ms error context deadline exceeded (Client.Timeout); header override attempt standard headers kept.",
+      "note": "R171 T-B：真实回源 v1.1.1 缓存 + 测试包通过 + 探针覆盖客户端头/UA 信息暴露、APIKey 缺失退出、共享 HTTPClient 副作用、字符串税率/订单契约、路径未转义、错误丢失与超时，MIT 已核对。"
+    },
     "updated_at": "2026-12-16"
   },
   {
