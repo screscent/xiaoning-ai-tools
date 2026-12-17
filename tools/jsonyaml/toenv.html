@@ -5,12 +5,12 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../assets/tool-page.css">
-<link rel="stylesheet" href="../../assets/oss.css">
-<script>window.OSS_PORTAL_CONFIG={"schema": "oss-portal-release@1", "release_state": "public", "public_nav": true, "public_search": true, "indexing": false, "sitemap": false, "llms": false, "indexnow": false, "preview_query": "oss_preview=1", "updated_at": "2026-12-17", "owner": "小凝（月绡凝）", "reason": "R076：主人指示打通主门户到开源代码工具副门户的公开导航与三区排版；索引、sitemap/llms、IndexNow 暂保持关闭，后续单独评估。"};</script>
-<script src="../../assets/oss-portal-entry.js" defer></script>
+<link rel="stylesheet" href="../../assets/oss.css?v=cde96a65792e">
+<script>window.OSS_PORTAL_CONFIG={"release_state": "public", "public_nav": true, "public_search": true, "indexing": false, "sitemap": false, "llms": false, "schema": "oss-portal-release@1", "indexnow": false, "preview_query": "oss_preview=1", "updated_at": "2026-12-17", "owner": "小凝（月绡凝）", "reason": "R076：主人指示打通主门户到开源代码工具副门户的公开导航与三区排版；索引、sitemap/llms、IndexNow 暂保持关闭，后续单独评估。"};</script>
+<script src="../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </head><body data-xn-ux data-xn-portal>
 <header class="top"><div class="wrap"><a class="brand" href="../../index.html">小凝 AI 工具集</a>
-<nav aria-label="主导航"><a href="../../index.html#tool-sets" aria-current="page">工具</a><a href="../../oss/index.html" data-oss-preview-only="nav" data-oss-preview-link hidden>开源库</a><a href="../../search.html">搜索</a></nav></div></header>
+<nav aria-label="主导航"><a href="../../index.html#tool-sets" aria-current="page">工具</a><a href="../../oss/index.html">开源库</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/json/index.html">JSON 与数据</a> / <a href="../../tools/jsonyaml/index.html">JSON 与 YAML</a> / JSON 转 .env</div>
 
@@ -21,21 +21,24 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="jsonyaml::toenv">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">配置变环境变量；下划线扁平化，含空格/井号/换行会自动加引号。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">转 .env</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
+<section class="panel tool-workspace" data-form="jsonyaml::toenv" data-shape="json-env-export-ledger" data-workspace="W-05+W-12" data-relation="R4">
+  <div class="ws-grid">
+    <div class="ws-preview">
+      <div id="resultCard" class="result-card is-empty" data-result-view="rv07" aria-live="polite"><p class="result-empty">粘贴 JSON 对象，再点击「转 .env」</p></div>
+    </div>
+    <div class="ws-controls">
+      <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">配置变环境变量；嵌套会用下划线扁平化。含空格/引号/井号/换行自动加引号，并可导出变量账本 TSV。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+      <div id="toolFormFields" class="form-grid"></div>
+      <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+      <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+      <div class="actions form-actions">
+        <button id="formRun" class="primary" type="button">转 .env</button>
+        <button id="formReset" class="ghost" type="button">重置</button>
+        <button id="formCopy" class="ghost" type="button">复制结果</button>
+        <span id="formMsg" class="msg" aria-live="polite"></span>
+      </div>
+    </div>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴 JSON 对象，再点击「转 .env」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/jsonyaml/y2j.html">YAML 转 JSON</a><a class="chip" href="../../tools/jsonyaml/j2y.html">JSON 转 YAML</a><a class="chip" href="../../tools/jsonyaml/fmt.html">YAML 格式化</a><a class="chip" href="../../tools/jsonyaml/flat.html">JSON 扁平化</a></div></section>
 <details class="advanced-input">
@@ -47,7 +50,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "toenv"};</script>
-<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "mode", "type": "segment", "label": "键名大小写", "default": "upper", "options": [{"value": "upper", "label": "大写"}, {"value": "keep", "label": "原样"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "JSON", "default": "{\"app\":{\"name\":\"小凝\",\"port\":3000},\"debug\":true}", "placeholder": "粘贴 JSON 对象（可嵌套，将用下划线扁平化）"}], "compose": "{mode}\n{value}", "example": "upper\n{\"app\":{\"name\":\"小凝\",\"port\":3000},\"debug\":true}", "submitLabel": "转 .env", "hint": "配置变环境变量；下划线扁平化，含空格/井号/换行会自动加引号。", "empty": "粘贴 JSON 对象，再点击「转 .env」", "presets": [{"label": "嵌套", "values": {"mode": "upper", "value": "{\"app\":{\"name\":\"小凝\",\"port\":3000},\"debug\":true}"}}, {"label": "原样", "values": {"mode": "keep", "value": "{\"app\":{\"name\":\"小凝\",\"port\":3000},\"debug\":true}"}}, {"label": "数组", "values": {"mode": "upper", "value": "{\"list\":[1,2]}"}}, {"label": "非对象", "values": {"mode": "upper", "value": "[1,2]"}}], "key": "toenv"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "mode", "type": "segment", "label": "键名大小写", "default": "upper", "options": [{"value": "upper", "label": "大写"}, {"value": "keep", "label": "原样"}]}, {"id": "value", "type": "text", "multiline": true, "rows": 12, "label": "JSON", "default": "{\"app\":{\"name\":\"小凝\",\"port\":3000},\"debug\":true}", "placeholder": "粘贴 JSON 对象（可嵌套，将用下划线扁平化）"}], "compose": "{mode}\n{value}", "example": "upper\n{\"app\":{\"name\":\"小凝\",\"port\":3000},\"debug\":true}", "submitLabel": "转 .env", "hint": "配置变环境变量；嵌套会用下划线扁平化。含空格/引号/井号/换行自动加引号，并可导出变量账本 TSV。", "empty": "粘贴 JSON 对象，再点击「转 .env」", "result": {"view": "rv07", "allowPlainOutput": true, "primaryMatch": "^[A-Za-z_][A-Za-z0-9_]*=", "title": "转换结果", "tag": "JSON → .env · 变量账本"}, "presets": [{"label": "嵌套", "values": {"mode": "upper", "value": "{\"app\":{\"name\":\"小凝\",\"port\":3000},\"debug\":true}"}}, {"label": "原样", "values": {"mode": "keep", "value": "{\"app\":{\"name\":\"小凝\",\"port\":3000},\"debug\":true}"}}, {"label": "数组", "values": {"mode": "upper", "value": "{\"list\":[1,2]}"}}, {"label": "非对象", "values": {"mode": "upper", "value": "[1,2]"}}, {"label": "混合场景", "values": {"mode": "upper", "value": "{\"app\":{\"name\":\"小凝\",\"port\":3000,\"tags\":[\"a b\",\"#x\"],\"meta\":{\"empty\":null,\"flag\":false,\"ratio\":1.50}},\"debug\":true}"}}], "copyLabel": "复制结果", "shape": "json-env-export-ledger", "workspace": {"model": "W-05+W-12", "relation": "R4", "layout": "json-env-export-ledger", "result": "rv07", "initialRun": true, "presetToggle": true, "copyRaw": true, "live": false}, "key": "toenv"};</script>
 <script src="../../assets/toolsets/jsonyaml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
