@@ -4194,15 +4194,39 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的离线商业标识校验库：用默认 Validator 校验 SIREN、SIRET、LEI、VAT（多地区校验位）、DUNS、EIN、英国公司号、EUID、EORI 与国家注册号，按 format→checksum→registry 分层产出结构化结果与稳定 ReasonCode，提供 Luhn、Mod9710 与规范化辅助；适合 KYC 与发票/供应商入网表单，但不做在线登记处查询。",
     "source_seq": 122,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "根包定义 IdentifierKind（euid/vat/siren/siret/duns/lei/ein/company_number/national_registration_number/eori）、IdentifierInput{Kind,Value,CountryCode}、ValidationResult（Kind/Level/Status/InputValue/CanonicalValue/CountryCode/ReasonCode/Message）、Validator（NewValidator + WithProvider/WithProviders、ValidateFormat/ValidateChecksum/Validate/LookupRegistry/Provider）及 Provider/FormatValidator/ChecksumValidator/RegistryLookup 接口；defaults.New() 一次注册全部默认 provider，另有 provider 子包选项（VAT WithLegacy、SIREN/SIRET WithDerogation、EUID WithCountryValidator）。",
+      "本站 go1.27.5 探针（defaults.New()）：SIREN `552 100 554` 产出 2 条结果 format=valid canonical=552100554、checksum=valid reason=ok；`732829321` format=valid 但 checksum=invalid reason=invalid_checksum；`not-a-number` 仅 1 条 format=invalid canonical=notanumber reason=invalid_length；SIRET `73282932000074`、LEI `5493001KJTIIGC8Y1R12`、VAT `DE136695976` 与 `GB562235987` 均 format+checksum 双 valid。",
+      "VAT/其他类型：`GB562235980` format=valid checksum=invalid；VAT Value=`136695976` 搭配 CountryCode=`de` 归一为 canonical `DE136695976` country=DE 且双 valid；EIN `12-3456789` canonical=123456789 为 format=valid + checksum=unsupported（reason=unsupported_checksum）；EORI `FR12345678900012` 同为 format=valid + checksum=unsupported；未知 kind 返回单条 format=unsupported reason=unsupported_kind。",
+      "边界路径与辅助：空 Validator ValidateFormat 返回 unsupported_kind（message=`no provider registered for kind`）；defaults.New().LookupRegistry 返回 unsupported_registry（message=`registry lookup not supported`）；ValidateChecksum 遇坏格式先返回 level=checksum status=invalid reason=invalid_length；Luhn(552100554)=true/(732829321)=false、Mod9710(5493001KJTIIGC8Y1R12)=true/末位改 3=false；NormalizeCountryCode 仅大写（uk→UK、gr→GR）；VAT provider Capabilities={Format:true Checksum:true Registry:false}；`go test github.com/hyperscale-stack/businessid/... -count=1` 全部 12 个包通过（最长 4.015s）。"
+    ],
+    "use_cases": [
+      "KYC/供应商/发票表单离线校验法国 SIREN/SIRET、LEI、VAT（DE/GB 等）、EIN、EORI 等编号格式与校验位，并按 ReasonCode 返回可本地化错误。",
+      "按需只引入对应 providers 子包并用 NewValidator(WithProvider(...)) 组装校验器，控制依赖与支持范围。",
+      "作为可插拔校验内核：自定义 Provider/RegistryLookup 接入企业主数据或后续在线登记处查询。"
+    ],
+    "boundaries": [
+      "纯离线库：所有默认 provider 均未实现 RegistryLookup，调用 LookupRegistry 返回 ValidationStatusUnsupported/ReasonUnsupportedRegistry（message=`registry lookup not supported`）；校验位和格式通过不代表企业真实存在或活跃，真实核验需自行实现 RegistryLookup 并承担网络 I/O 与数据源合规。",
+      "未注册/未知 kind 不返回 Go error，而是返回 Status=unsupported、ReasonCode=unsupported_kind（message=`no provider registered for kind`）；Validate 总是返回非空结果切片，调用方必须检查每层 Status/ReasonCode，不能只看 err==nil。",
+      "Validate 遇 format invalid 就只返回 1 条 format 结果，不再做 checksum；而仅支持格式的 provider（探针中的 EIN/EORI，README 还列出 DUNS 等）在 format valid 后会追加 checksum=unsupported 的条目——Unsupported 不能当成校验通过。",
+      "canonical value 会去除空格并转大写（`552 100 554`→`552100554`、`not-a-number`→`notanumber`），与原始 InputValue 一并保留在结果中；NormalizeCountryCode 仅做 TrimUpper（uk→UK、gr→GR），README 所述 VAT 的 GR→EL、UK→GB 别名需由 VAT provider 内部处理，通用函数不做别名映射。",
+      "Missing/错误 CountryCode 的行为随 kind 而异：探针中 VAT 数字号 136695976 + 小写 de 可规范化为 DE136695976；README 说明 EUID/national registration 等对 CountryCode 有要求，缺失或与国家不匹配时会返回 missing_country_code/country_mismatch 等原因码，接入时应按 kind 提供 ISO 两字母代码。",
+      "同一 Kind 重复注册时后者覆盖前者；nil 或 typed-nil Provider 会被静默跳过；Provider/自定义实现返回 nil 结果或 error 时 Validator 会包装为 error 返回，适配器需保证不返回 nil。",
+      "版本无 semver tag，模块代理最新伪版本 v0.0.0-20260723093653-276faf579ff0；go.mod 声明 go 1.26，测试依赖 testify v1.11.1；仓库最近推送 2026-07-23、archived=false、默认分支 main；MIT License（LICENSE.md，Copyright (c) 2020 Axel Etcheverry）。",
+      "本次只验证探针中的 SIREN/SIRET/LEI/DE-VAT/GB-VAT/EIN/EORI、空 Validator、registry 不支持、Luhn/Mod9710/规范化函数与 12 包测试；未逐一复核全部 VAT 国家字母表、EUID 各国登记号、national registration、WithLegacy/WithDerogation 选项或并发安全。",
+      "MIT License（LICENSE.md，Copyright (c) 2020 Axel Etcheverry）；GitHub API license=mit。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/hyperscale-stack/businessid 伪版本 v0.0.0-20260723093653-276faf579ff0（仓库 hyperscale-stack/businessid，无 tag）；go.mod 声明 go 1.26，测试依赖 stretchr/testify v1.11.1；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/hyperscale-stack/businessid/... -count=1` 12 个包全部通过（最长 4.015s）。",
+      "license_check": "回读模块缓存 LICENSE.md 为 MIT License（Copyright (c) 2020 Axel Etcheverry）；GitHub API license=mit；仓库 archived=false，最近推送 2026-07-23，默认分支 main。",
+      "observed": "SIREN 552 100 554→format+checksum valid canonical 552100554；732829321→checksum invalid_checksum；not-a-number→1 条 format invalid_length canonical notanumber；SIRET 73282932000074 与 LEI 5493001KJTIIGC8Y1R12 双 valid；VAT DE136695976/GB562235987 双 valid、GB562235980 checksum invalid、136695976+cc de→DE136695976 双 valid；EIN 12-3456789→123456789 format valid+checksum unsupported；EORI FR12345678900012 同；unknown kind→unsupported_kind；空 Validator→unsupported_kind message no provider registered for kind；registry→unsupported_registry message registry lookup not supported；VAT caps={Format:true Checksum:true Registry:false}；Luhn true/false；Mod9710 true/false；NormalizeCountryCode uk→UK/gr→GR/de→DE。",
+      "note": "结果仅证明该伪版本在 go1.27.5 下上述探针与 12 包测试；不代表全部国家规则、可选配置或在线登记处查询保证。"
+    },
     "updated_at": "2026-12-16"
   },
   {
