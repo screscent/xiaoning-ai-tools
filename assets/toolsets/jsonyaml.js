@@ -3120,16 +3120,451 @@ function yamlPreflight(body){
   return null;
 }
 function yaml2json(s){
-  const raw=String(s);let out='pretty',body=raw;
-  const i=raw.indexOf('\n');
-  if(i>0){const m=raw.slice(0,i).trim().match(/^(pretty|compact)$/i);if(m){out=m[1].toLowerCase();body=raw.slice(i+1);}}
-  const bad=yamlPreflight(body);
-  if(bad)return bad;
+  const INPUT_LIMIT=1000000,NODE_LIMIT=40000,DEPTH_LIMIT=64,ARRAY_LIMIT=20000,OUTPUT_LIMIT=800000,MAX_SAFE=9007199254740991n;
+  const MSG={input:'输入过大：最多支持 1000000 个 UTF-16 码元',emptyInput:'粘贴 YAML（映射/列表/标量，支持 # 注释）',multiDoc:'请输入单文档 YAML：检测到 --- 多文档分隔，请使用「YAML 多文档转 JSON」',duplicate:'YAML 键重复：同一映射不能出现重复键（{path}）',depth:'YAML 嵌套过深：最多支持 64 层，根节点计 1 层',nodes:'YAML 节点过多：最多支持 40000 个',arrayElements:'数组元素过多：合计最多支持 20000 个',output:'输出过大：最多支持 800000 个输出字符'};
+  function fail(msg){const e=new String(msg);e.__xnError=1;e.__xnField='value';return e;}
+  function err(code,msg){const e=new Error(msg);e.__yaml=true;e.code=code;e.msg=msg;return e;}
+  function indentMsg(ln){return '请输入有效 YAML：第 '+ln+' 行缩进异常';}
+  function nocolonMsg(ln){return '请输入有效 YAML：第 '+ln+' 行缺少冒号（key: value）';}
+  function emptykeyMsg(ln){return '请输入有效 YAML：第 '+ln+' 行键名为空';}
+  function unclosedMsg(ln){return '请输入有效 YAML：第 '+ln+' 行引号未闭合';}
+  function trailMsg(ln){return '请输入有效 YAML：第 '+ln+' 行引号后存在多余内容';}
+  function badescMsg(ln){return '请输入有效 YAML：第 '+ln+' 行引号转义无效';}
+  function flowMsg(ln){return '请输入有效 YAML：第 '+ln+' 行行内结构无效';}
+  function dupMsg(path){return 'YAML 键重复：同一映射不能出现重复键（'+path+'）';}
+  const IDENT=/^[A-Za-z_$][A-Za-z0-9_$]*$/;
+  function keyPath(base,k){return base+(IDENT.test(k)?'.'+k:'['+quote(k)+']');}
+  const ORD=new WeakMap();
+  function newObj(){const o=Object.create(null);ORD.set(o,[]);return o;}
+  function objHas(o,k){return Object.prototype.hasOwnProperty.call(o,k);}
+  function objSet(o,k,v){if(!objHas(o,k))ORD.get(o).push(k);o[k]=v;}
+  function objKeys(o){return ORD.get(o)||Object.keys(o);}
+  function quote(str){
+    const short={'"':'\\"','\\':'\\\\','\b':'\\b','\f':'\\f','\n':'\\n','\r':'\\r','\t':'\\t'};
+    let out='"';
+    for(let z=0;z<str.length;z++){
+      const ch=str[z],code=str.charCodeAt(z);
+      if(Object.prototype.hasOwnProperty.call(short,ch)){out+=short[ch];continue;}
+      if(code<0x20){out+='\\u'+code.toString(16).padStart(4,'0');continue;}
+      if(code>=0xD800&&code<=0xDBFF){
+        const next=z+1<str.length?str.charCodeAt(z+1):0;
+        if(next>=0xDC00&&next<=0xDFFF){out+=ch+str[z+1];z++;continue;}
+        out+='\\u'+code.toString(16).padStart(4,'0');continue;
+      }
+      if(code>=0xDC00&&code<=0xDFFF){out+='\\u'+code.toString(16).padStart(4,'0');continue;}
+      out+=ch;
+    }
+    return out+'"';
+  }
+  function stripComment(line){
+    let out='',quoteCh=null;
+    for(let i=0;i<line.length;i++){
+      const ch=line[i];
+      if(quoteCh){
+        out+=ch;
+        if(quoteCh==='"'&&ch==='\\'&&i+1<line.length){out+=line[i+1];i++;continue;}
+        if(quoteCh==="'"&&ch==="'"&&i+1<line.length&&line[i+1]==="'"){out+="'";i++;continue;}
+        if(ch===quoteCh)quoteCh=null;
+        continue;
+      }
+      if(ch==='"'||ch==="'"){quoteCh=ch;out+=ch;continue;}
+      if(ch==='#'&&(i===0||line[i-1]===' '||line[i-1]==='\t'))break;
+      out+=ch;
+    }
+    return out;
+  }
+  function findSep(text){
+    let quoteCh=null,depth=0;
+    for(let i=0;i<text.length;i++){
+      const ch=text[i];
+      if(quoteCh){
+        if(quoteCh==='"'&&ch==='\\'&&i+1<text.length){i++;continue;}
+        if(quoteCh==="'"&&ch==="'"&&i+1<text.length&&text[i+1]==="'"){i++;continue;}
+        if(ch===quoteCh)quoteCh=null;
+        continue;
+      }
+      if(ch==='"'||ch==="'"){quoteCh=ch;continue;}
+      if(ch==='['||ch==='{'){depth++;continue;}
+      if(ch===']'||ch==='}'){if(depth>0)depth--;continue;}
+      if(ch===':'&&depth===0&&(i+1===text.length||text[i+1]===' '||text[i+1]==='\t'))return i;
+    }
+    return -1;
+  }
+  function decodeDouble(text,ln){
+    let i=1,out='',n=text.length;const esc={'"':'"','\\':'\\','/':'/','b':'\b','f':'\f','n':'\n','r':'\r','t':'\t'};
+    while(i<n){
+      const ch=text[i];
+      if(ch==='"'){
+        if(text.slice(i+1).trim()!=='')throw err('trail',trailMsg(ln));
+        return out;
+      }
+      if(ch==='\\'){
+        i++;
+        if(i>=n)throw err('esc',badescMsg(ln));
+        const e=text[i];i++;
+        if(Object.prototype.hasOwnProperty.call(esc,e)){out+=esc[e];continue;}
+        if(e==='u'){
+          if(i+4>n||!/^[0-9a-fA-F]{4}$/.test(text.slice(i,i+4)))throw err('esc',badescMsg(ln));
+          const code=parseInt(text.slice(i,i+4),16);i+=4;
+          if(code>=0xD800&&code<=0xDBFF&&i+6<=n&&text[i]==='\\'&&text[i+1]==='u'&&/^[0-9a-fA-F]{4}$/.test(text.slice(i+2,i+6))){
+            const lo=parseInt(text.slice(i+2,i+6),16);
+            if(lo>=0xDC00&&lo<=0xDFFF){out+=String.fromCodePoint(0x10000+((code-0xD800)<<10)+(lo-0xDC00));i+=6;continue;}
+          }
+          out+=String.fromCharCode(code);continue;
+        }
+        throw err('esc',badescMsg(ln));
+      }
+      out+=ch;i++;
+    }
+    throw err('unclosed',unclosedMsg(ln));
+  }
+  function decodeSingle(text,ln){
+    let i=1,out='',n=text.length;
+    while(i<n){
+      const ch=text[i];
+      if(ch==="'"){
+        if(i+1<n&&text[i+1]==="'"){out+="'";i+=2;continue;}
+        if(text.slice(i+1).trim()!=='')throw err('trail',trailMsg(ln));
+        return out;
+      }
+      out+=ch;i++;
+    }
+    throw err('unclosed',unclosedMsg(ln));
+  }
+  function parseQuoted(text,ln){
+    if(text[0]==='"')return decodeDouble(text,ln);
+    if(text[0]==="'")return decodeSingle(text,ln);
+    throw err('flow',flowMsg(ln));
+  }
+  function scalarPlain(t,ln){
+    if(t==='true')return true;
+    if(t==='false')return false;
+    if(t==='null'||t==='~')return null;
+    if(/^-?(?:0|[1-9]\d*)$/.test(t)){
+      try{const b=BigInt(t);if(b<=MAX_SAFE&&b>=-MAX_SAFE)return Number(t);}catch(e){}
+      return t;
+    }
+    if(/^-?(?:0|[1-9]\d{0,8})\.\d{1,6}$/.test(t))return Number(t);
+    return t;
+  }
+  function FlowParser(text,ln,parentDepth){
+    this.t=text;this.ln=ln;this.parentDepth=parentDepth;this.i=0;
+    this.bad=()=>{throw err('flow',flowMsg(this.ln));};
+    this.ws=()=>{while(this.i<this.t.length&&(this.t[this.i]===' '||this.t[this.i]==='\t'))this.i++;};
+    this.parse=(path)=>{
+      const v=this.value(path,this.parentDepth);
+      this.ws();if(this.i!==this.t.length)this.bad();
+      return v;
+    };
+    this.value=(path,depth)=>{
+      this.ws();if(this.i>=this.t.length)this.bad();
+      const ch=this.t[this.i];
+      if(ch==='[')return this.seq(path,depth);
+      if(ch==='{')return this.map(path,depth);
+      if(ch==='"'){
+        const start=this.i;this.i++;let closed=false;
+        while(this.i<this.t.length){
+          const c=this.t[this.i];
+          if(c==='\\'){
+            if(this.i+1<this.t.length){this.i+=2;continue;}
+            throw err('esc',badescMsg(this.ln));
+          }
+          if(c==='"'){this.i++;closed=true;break;}
+          this.i++;
+        }
+        if(!closed)throw err('unclosed',unclosedMsg(this.ln));
+        return decodeDouble(this.t.slice(start,this.i),this.ln);
+      }
+      if(ch==="'"){
+        const start=this.i;this.i++;let closed=false;
+        while(this.i<this.t.length){
+          const c=this.t[this.i];
+          if(c==="'"){
+            if(this.i+1<this.t.length&&this.t[this.i+1]==="'"){this.i+=2;continue;}
+            this.i++;closed=true;break;
+          }
+          this.i++;
+        }
+        if(!closed)throw err('unclosed',unclosedMsg(this.ln));
+        return decodeSingle(this.t.slice(start,this.i),this.ln);
+      }
+      const start=this.i;let q=null;
+      while(this.i<this.t.length){
+        const c=this.t[this.i];
+        if(q){
+          if(q==='"'&&c==='\\'&&this.i+1<this.t.length){this.i+=2;continue;}
+          if(c===q)q=null;
+          this.i++;continue;
+        }
+        if(c==='"'||c==="'"){q=c;this.i++;continue;}
+        if(c===','||c===']'||c==='}')break;
+        this.i++;
+      }
+      const token=this.t.slice(start,this.i).trim();
+      if(token==='')this.bad();
+      return scalarPlain(token,this.ln);
+    };
+    this.seq=(path,depth)=>{
+      const d=depth+1;if(d>DEPTH_LIMIT)throw err('depth',MSG.depth);
+      this.i++;const arr=[];this.ws();
+      if(this.i<this.t.length&&this.t[this.i]===']'){this.i++;return arr;}
+      while(true){
+        arr.push(this.value(path+'['+arr.length+']',d));
+        this.ws();if(this.i>=this.t.length)this.bad();
+        if(this.t[this.i]===']'){this.i++;return arr;}
+        if(this.t[this.i]!==',')this.bad();
+        this.i++;this.ws();
+        if(this.i<this.t.length&&this.t[this.i]===']')this.bad();
+      }
+    };
+    this.map=(path,depth)=>{
+      const d=depth+1;if(d>DEPTH_LIMIT)throw err('depth',MSG.depth);
+      this.i++;const obj=newObj();this.ws();
+      if(this.i<this.t.length&&this.t[this.i]==='}'){this.i++;return obj;}
+      while(true){
+        this.ws();const start=this.i;let q=null;
+        while(this.i<this.t.length){
+          const c=this.t[this.i];
+          if(q){
+            if(q==='"'&&c==='\\'){
+              if(this.i+1<this.t.length){this.i+=2;continue;}
+              throw err('esc',badescMsg(this.ln));
+            }
+            if(c===q)q=null;
+            this.i++;continue;
+          }
+          if(c==='"'||c==="'"){q=c;this.i++;continue;}
+          if(c===':')break;
+          if(c===','||c==='}'||c===']')this.bad();
+          this.i++;
+        }
+        if(this.i>=this.t.length||this.t[this.i]!==':')this.bad();
+        const keyRaw=this.t.slice(start,this.i).trim();
+        if(keyRaw==='')this.bad();
+        const key=(keyRaw[0]==='"'||keyRaw[0]==="'")?parseQuoted(keyRaw,this.ln):keyRaw;
+        const childPath=keyPath(path,key);
+        if(objHas(obj,key))throw err('dup',dupMsg(childPath));
+        this.i++;this.ws();
+        objSet(obj,key,this.value(childPath,d));
+        this.ws();if(this.i>=this.t.length)this.bad();
+        if(this.t[this.i]==='}'){this.i++;return obj;}
+        if(this.t[this.i]!==',')this.bad();
+        this.i++;this.ws();
+        if(this.i<this.t.length&&this.t[this.i]==='}')this.bad();
+      }
+    };
+  }
+  function parseScalar(text,ln,path,parentDepth){
+    const t=text.trim();
+    if(t[0]==='"')return decodeDouble(t,ln);
+    if(t[0]==="'")return decodeSingle(t,ln);
+    if(t[0]==='['||t[0]==='{')return new FlowParser(t,ln,parentDepth).parse(path);
+    return scalarPlain(t,ln);
+  }
+  function isListItem(t){return t==='-'||t.startsWith('- ');}
+  function YamlParser(lines){this.lines=lines;this.i=0;
+    this.now=()=>this.i<this.lines.length?this.lines[this.i]:null;
+    this.parseRoot=()=>{
+      if(this.lines.length===1){
+        const l=this.lines[0];
+        if(!isListItem(l.text)&&findSep(l.text)<0)return parseScalar(l.text,l.ln,'$',0);
+      }
+      const v=this.parseBlock(this.lines[0].ind,'$',1);
+      if(this.i<this.lines.length)throw err('indent',indentMsg(this.lines[this.i].ln));
+      return v;
+    };
+    this.parseBlock=(indent,path,depth)=>{
+      if(depth>DEPTH_LIMIT)throw err('depth',MSG.depth);
+      const cur=this.now();
+      if(!cur)throw err('indent',indentMsg(1));
+      return isListItem(cur.text)?this.seq(indent,path,depth):this.map(indent,path,depth);
+    };
+    this.map=(indent,path,depth)=>{
+      const obj=newObj();
+      while(this.i<this.lines.length){
+        const cur=this.lines[this.i];
+        if(cur.ind!==indent||isListItem(cur.text))break;
+        const sep=findSep(cur.text);
+        if(sep<0)throw err('nocolon',nocolonMsg(cur.ln));
+        const keyRaw=cur.text.slice(0,sep).trim(),rest=cur.text.slice(sep+1).trim();
+        if(keyRaw==='')throw err('emptykey',emptykeyMsg(cur.ln));
+        const key=(keyRaw[0]==='"'||keyRaw[0]==="'")?parseQuoted(keyRaw,cur.ln):keyRaw;
+        const kp=keyPath(path,key);
+        if(objHas(obj,key))throw err('dup',dupMsg(kp));
+        this.i++;
+        let val;
+        if(rest!==''){
+          val=parseScalar(rest,cur.ln,kp,depth);
+          const nxt=this.now();
+          if(nxt&&nxt.ind>indent)throw err('indent',indentMsg(nxt.ln));
+        }else{
+          const nxt=this.now();
+          if(nxt&&nxt.ind>indent){if(depth+1>DEPTH_LIMIT)throw err('depth',MSG.depth);val=this.parseBlock(nxt.ind,kp,depth+1);}
+          else val=null;
+        }
+        objSet(obj,key,val);
+      }
+      const nxt=this.now();
+      if(nxt&&nxt.ind>indent)throw err('indent',indentMsg(nxt.ln));
+      return obj;
+    };
+    this.seq=(indent,path,depth)=>{
+      const arr=[];
+      while(this.i<this.lines.length){
+        const cur=this.lines[this.i];
+        if(cur.ind!==indent||!isListItem(cur.text))break;
+        const content=cur.text.slice(1).trim(),itemPath=path+'['+arr.length+']';
+        this.i++;
+        let val;
+        if(content===''){
+          const nxt=this.now();
+          if(nxt&&nxt.ind>indent){if(depth+1>DEPTH_LIMIT)throw err('depth',MSG.depth);val=this.parseBlock(nxt.ind,itemPath,depth+1);}
+          else val=null;
+        }else{
+          const sep=findSep(content);
+          if(sep>=0){
+            const keyRaw=content.slice(0,sep).trim(),rest=content.slice(sep+1).trim();
+            if(keyRaw==='')throw err('emptykey',emptykeyMsg(cur.ln));
+            const key=(keyRaw[0]==='"'||keyRaw[0]==="'")?parseQuoted(keyRaw,cur.ln):keyRaw;
+            const kp=keyPath(itemPath,key),obj=newObj();
+            let v1;
+            if(rest!==''){
+              v1=parseScalar(rest,cur.ln,kp,depth);
+              const nxt=this.now();
+              if(nxt&&nxt.ind>indent+2)throw err('indent',indentMsg(nxt.ln));
+              if(nxt&&nxt.ind>indent&&nxt.ind<indent+2)throw err('indent',indentMsg(nxt.ln));
+            }else{
+              const nxt=this.now();
+              if(nxt&&nxt.ind>indent+2){if(depth+1>DEPTH_LIMIT)throw err('depth',MSG.depth);v1=this.parseBlock(nxt.ind,kp,depth+1);}
+              else v1=null;
+            }
+            objSet(obj,key,v1);
+            const contIndent=indent+2;
+            while(this.i<this.lines.length){
+              const nxt=this.lines[this.i];
+              if(nxt.ind!==contIndent||isListItem(nxt.text))break;
+              const csep=findSep(nxt.text);
+              if(csep<0)throw err('nocolon',nocolonMsg(nxt.ln));
+              const k2raw=nxt.text.slice(0,csep).trim(),r2=nxt.text.slice(csep+1).trim();
+              if(k2raw==='')throw err('emptykey',emptykeyMsg(nxt.ln));
+              const k2=(k2raw[0]==='"'||k2raw[0]==="'")?parseQuoted(k2raw,nxt.ln):k2raw;
+              const kp2=keyPath(itemPath,k2);
+              if(objHas(obj,k2))throw err('dup',dupMsg(kp2));
+              this.i++;
+              let v2;
+              if(r2!==''){
+                v2=parseScalar(r2,nxt.ln,kp2,depth);
+                const after=this.now();
+                if(after&&after.ind>contIndent)throw err('indent',indentMsg(after.ln));
+              }else{
+                const after=this.now();
+                if(after&&after.ind>contIndent){if(depth+1>DEPTH_LIMIT)throw err('depth',MSG.depth);v2=this.parseBlock(after.ind,kp2,depth+1);}
+                else v2=null;
+              }
+              objSet(obj,k2,v2);
+            }
+            const after=this.now();
+            if(after&&after.ind>indent&&after.ind!==contIndent)throw err('indent',indentMsg(after.ln));
+            val=obj;
+          }else{
+            val=parseScalar(content,cur.ln,itemPath,depth);
+            const nxt=this.now();
+            if(nxt&&nxt.ind>indent)throw err('indent',indentMsg(nxt.ln));
+          }
+        }
+        arr.push(val);
+      }
+      return arr;
+    };
+  }
+  function fmtNum(v){
+    if(v===0||Object.is(v,-0))return '0';
+    return String(v);
+  }
+  function scalarJson(v){
+    if(v===null)return 'null';
+    if(typeof v==='boolean')return v?'true':'false';
+    if(typeof v==='number')return fmtNum(v);
+    return quote(v);
+  }
+  function serialize(v,pretty,level){
+    if(Array.isArray(v)){
+      if(!v.length)return '[]';
+      if(pretty){
+        const pad='  '.repeat(level+1);
+        return '[\n'+v.map(c=>pad+serialize(c,true,level+1)).join(',\n')+'\n'+'  '.repeat(level)+']';
+      }
+      return '['+v.map(c=>serialize(c,false,level+1)).join(',')+']';
+    }
+    if(v!==null&&typeof v==='object'){
+      const keys=objKeys(v);
+      if(!keys.length)return '{}';
+      if(pretty){
+        const pad='  '.repeat(level+1);
+        return '{\n'+keys.map(k=>pad+quote(k)+': '+serialize(v[k],true,level+1)).join(',\n')+'\n'+'  '.repeat(level)+'}';
+      }
+      return '{'+keys.map(k=>quote(k)+':'+serialize(v[k],false,level+1)).join(',')+'}';
+    }
+    return scalarJson(v);
+  }
   try{
-    const v=yamlParse(body);
-    if(v===null)return '请输入 YAML（至少一行有效内容）';
-    return JSON.stringify(v,null,out==='compact'?0:2);
-  }catch(e){return '请输入有效 YAML：'+e.message}
+    const source=s==null?'':String(s),inputChars=source.length;
+    if(inputChars>INPUT_LIMIT)return fail(MSG.input);
+    const text=source.charCodeAt(0)===0xFEFF?source.slice(1):source;
+    let out='pretty',body=text;
+    const nl=text.indexOf('\n');
+    if(nl>0){
+      const cand=text.slice(0,nl).trim();
+      if(/^(pretty|compact)$/i.test(cand)){out=cand.toLowerCase();body=text.slice(nl+1);}
+    }
+    const rawLines=body.split('\n');
+    for(let ln=0;ln<rawLines.length;ln++){
+      const line=rawLines[ln].endsWith('\r')?rawLines[ln].slice(0,-1):rawLines[ln];
+      if(line.trim()==='---')return fail(MSG.multiDoc);
+    }
+    const lines=[];
+    for(let ln=0;ln<rawLines.length;ln++){
+      const raw=rawLines[ln].endsWith('\r')?rawLines[ln].slice(0,-1):rawLines[ln];
+      const noComment=stripComment(raw);
+      if(noComment.trim()==='')continue;
+      const indStr=noComment.match(/^[ \t]*/)[0];
+      let ind=0;for(const ch of indStr)ind+=ch==='\t'?2:1;
+      lines.push({ind:ind,text:noComment.trim(),ln:ln+1});
+    }
+    if(!lines.length)return fail(MSG.emptyInput);
+    const value=new YamlParser(lines).parseRoot();
+    const c={objects:0,arrays:0,nodes:0,maxDepth:0,keys:0,leaves:0,numbers:0,booleans:0,nulls:0,arrayElements:0};
+    const rows=[];
+    function walk(v,path,depth){
+      c.nodes++;
+      if(c.nodes>NODE_LIMIT)throw err('nodes',MSG.nodes);
+      if(Array.isArray(v)){
+        c.arrays++;if(depth>c.maxDepth)c.maxDepth=depth;
+        c.arrayElements+=v.length;
+        if(c.arrayElements>ARRAY_LIMIT)throw err('arrayElements',MSG.arrayElements);
+        for(let idx=0;idx<v.length;idx++)walk(v[idx],path+'['+idx+']',depth+1);
+      }else if(v!==null&&typeof v==='object'){
+        c.objects++;const ks=objKeys(v);c.keys+=ks.length;if(depth>c.maxDepth)c.maxDepth=depth;
+        for(const k of ks)walk(v[k],keyPath(path,k),depth+1);
+      }else{
+        c.leaves++;
+        let jt;
+        if(v===null){jt='null';c.nulls++;}
+        else if(typeof v==='boolean'){jt='boolean';c.booleans++;}
+        else if(typeof v==='number'){jt='number';c.numbers++;}
+        else jt='string';
+        rows.push({rowId:'T'+String(rows.length+1).padStart(5,'0'),path:path,jsonType:jt,value:scalarJson(v)});
+      }
+    }
+    walk(value,'$',1);
+    const raw=serialize(value,out==='pretty',0);
+    if(raw.length>OUTPUT_LIMIT)return fail(MSG.output);
+    const stats={status:'ok',out:out,lines:raw.split('\n').length,keys:c.keys,objects:c.objects,arrays:c.arrays,nodes:c.nodes,maxDepth:c.maxDepth,leaves:c.leaves,numbers:c.numbers,booleans:c.booleans,nulls:c.nulls,inputChars:inputChars,outputChars:raw.length,limits:{input:INPUT_LIMIT,nodes:NODE_LIMIT,depth:DEPTH_LIMIT,arrayElements:ARRAY_LIMIT,output:OUTPUT_LIMIT}};
+    const result=new String(raw);result.__xnY2j={stats:stats,rows:rows};return result;
+  }catch(e){
+    if(e&&e.__yaml)return fail(e.msg);
+    return fail('请输入有效 YAML：'+String(e&&e.message||e));
+  }
 }
 function yamlDump(v,ind,u){
   u=u||'  ';
