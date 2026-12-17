@@ -26311,7 +26311,7 @@
      "id": "value",
      "type": "text",
      "multiline": true,
-     "rows": 8,
+     "rows": 10,
      "label": "模式 + JSON/Base64",
      "default": "encode\n{\"name\":\"小凝\",\"age\":3}",
      "placeholder": "首行 encode 或 decode，其后 JSON/Base64"
@@ -26320,8 +26320,15 @@
    "compose": "{value}",
    "example": "encode\n{\"name\":\"小凝\",\"age\":3}",
    "submitLabel": "转换",
-   "hint": "模式和内容分两行：第一行写 encode 或 decode。",
-   "empty": "首行写 encode 或 decode，其后粘贴 JSON 或 Base64",
+   "hint": "首行写 encode 或 decode，其余行粘贴 JSON 或 Base64；encode 严格解析 JSON 并保留数字原文与成员顺序，decode 先校验标准 Base64 与 UTF-8，JSON 结果自动美化，纯文本原样返回。可核对转换步骤并复制结果或步骤 TSV。",
+   "empty": "首行写 encode 或 decode，其后粘贴 JSON 或 Base64，再点击「转换」；默认示例可直接运行",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^[\\s\\S]",
+    "title": "转换结果",
+    "tag": "编码 · 转换步骤"
+   },
    "presets": [
     {
      "label": "编码",
@@ -26347,7 +26354,19 @@
       "value": "{\"a\":1}"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "base64-conversion-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "base64-conversion-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonx::groupby": {
    "toolset": "jsonx",

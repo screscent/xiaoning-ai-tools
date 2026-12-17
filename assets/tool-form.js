@@ -5827,6 +5827,47 @@
       render();
     }
 
+    function renderJsonBase64Shell(raw, meta) {
+      if (!meta || !Array.isArray(meta.steps) || !meta.stats) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var st = meta.stats;
+      return '<div class="ws-xnpaths ws-xnbase64">' +
+        '<div class="ws-xnpaths-head"><div><h3>转换结果与步骤账本</h3><p>首行指定 encode 或 decode；encode 严格解析 JSON 并保留数字原文与成员顺序，decode 校验标准 Base64 与 UTF-8，JSON 自动美化、纯文本原样返回。</p></div><span class="ws-xnpaths-tag">编码 · 转换步骤</span></div>' +
+        '<dl class="ws-xnpaths-stats"><div><dt>模式</dt><b data-xnbase64-stat="mode"></b></div><div><dt>输入 / 输出字符</dt><b data-xnbase64-stat="chars">' + Number(st.inputChars || 0) + ' / ' + Number(st.outputChars || 0) + '</b></div><div><dt>字节数</dt><b data-xnbase64-stat="bytes">' + Number(st.byteLength || 0) + '</b></div><div><dt>填充（=）</dt><b data-xnbase64-stat="padding">' + Number(st.padding || 0) + ' 个 =</b></div></dl>' +
+        '<div class="ws-xnbase64-raw"><h4>转换结果</h4><pre class="result-code"><code data-xnbase64-raw="1"></code></pre></div>' +
+        '<div class="ws-xnpaths-tools"><button type="button" class="ghost ws-xnpaths-export" data-xnbase64-export>复制步骤 TSV</button></div>' +
+        '<div class="ws-xnpaths-tablewrap"><table class="ws-xnpaths-table ws-xnbase64-table"><caption>每次转换固定四步：模式识别、严格解析或 Base64 校验、UTF-8 编码或解码、结果识别；明细记录字符数用于核对转换过程</caption><thead><tr><th scope="col">步骤</th><th scope="col">阶段</th><th scope="col">明细</th><th scope="col">字符数</th></tr></thead><tbody data-xnbase64-rows></tbody></table></div></div>';
+    }
+    function mountJsonBase64(raw, meta) {
+      var box = card.querySelector(".ws-xnbase64"); if (!box) return;
+      var stats = meta.stats || {}, allSteps = meta.steps || [];
+      var tbody = box.querySelector("[data-xnbase64-rows]"), exportButton = box.querySelector("[data-xnbase64-export]");
+      var modeNode = box.querySelector('[data-xnbase64-stat="mode"]'); if (modeNode) modeNode.textContent = String(stats.mode || "");
+      var charsNode = box.querySelector('[data-xnbase64-stat="chars"]'); if (charsNode) charsNode.textContent = Number(stats.inputChars || 0) + " / " + Number(stats.outputChars || 0);
+      var bytesNode = box.querySelector('[data-xnbase64-stat="bytes"]'); if (bytesNode) bytesNode.textContent = String(Number(stats.byteLength || 0));
+      var paddingNode = box.querySelector('[data-xnbase64-stat="padding"]'); if (paddingNode) paddingNode.textContent = Number(stats.padding || 0) + " 个 =";
+      function copyText(text, ok) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { if (msg) msg.textContent = ok; }).catch(function () { if (msg) msg.textContent = "复制失败"; }); else if (msg) msg.textContent = "复制不可用"; }
+      function cell(tag, cls, label, text, code) { var td = document.createElement(tag); td.className = cls; td.dataset.label = label; if (code) { var c = document.createElement("code"); c.textContent = text; td.appendChild(c); } else td.textContent = text; return td; }
+      function makeRow(r) {
+        var tr = document.createElement("tr"); tr.className = "ws-xnpaths-row ws-xnbase64-row"; tr.dataset.stepId = r.stepId;
+        tr.appendChild(cell("td", "ws-xnbase64-step", "步骤", r.stepId, true));
+        tr.appendChild(cell("td", "ws-xnbase64-stage", "阶段", r.stage, false));
+        tr.appendChild(cell("td", "ws-xnbase64-detail", "明细", r.detail, false));
+        tr.appendChild(cell("td", "ws-xnbase64-chars", "字符数", String(r.chars), false));
+        return tr;
+      }
+      var fragment = document.createDocumentFragment();
+      allSteps.forEach(function (r) { fragment.appendChild(makeRow(r)); });
+      tbody.replaceChildren(fragment);
+      exportButton.disabled = false; exportButton.setAttribute("aria-disabled", "false");
+      function tsvCell(v) { return String(v).replace(/\\/g, "\\\\").replace(/\t/g, "\\t").replace(/\r/g, "\\r").replace(/\n/g, "\\n"); }
+      exportButton.addEventListener("click", function (event) {
+        event.preventDefault(); event.stopPropagation();
+        var lines = ["stepId\tstage\tdetail\tchars"];
+        allSteps.forEach(function (r) { lines.push([r.stepId, r.stage, r.detail, r.chars].map(tsvCell).join("\t")); });
+        copyText(lines.join("\n"), "已导出步骤 TSV");
+      });
+    }
+
     function renderCsvTable(raw, meta) {
       if (!meta || !Array.isArray(meta.header) || !Array.isArray(meta.rows)) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var stats = '<dl class="ws-csvtable-stats">' +
@@ -7263,9 +7304,9 @@
       card.className = "result-card is-error";
       card.dataset.raw = String(text == null ? "" : text);
       delete card.dataset.hasResult;
-      card.innerHTML = '<p class="result-error" id="formError" tabindex="-1">' + esc(text) + "</p>" + (cfg.key === "types" ? '<button type="button" class="ghost ws-xntypes-export" data-typestats-export disabled aria-disabled="true">复制六类 TSV</button>' : "") + (cfg.key === "pathvals" ? '<button type="button" class="ghost ws-xnpaths-export" data-pathvals-export disabled aria-disabled="true">复制筛选 TSV</button>' : "") + (cfg.key === "renamekey" ? '<div class="ws-xnrename-error-actions"><button type="button" class="ghost" data-xnrename-json-copy disabled aria-disabled="true">复制 JSON</button><button type="button" class="ghost ws-xnpaths-export" data-xnrename-export disabled aria-disabled="true">复制筛选 TSV</button></div>' : "") + (cfg.key === "sortkeys" ? '<div class="ws-xnrename-error-actions"><button type="button" class="ghost" data-xnsort-json-copy disabled aria-disabled="true">复制 JSON</button><button type="button" class="ghost ws-xnpaths-export" data-xnsort-export disabled aria-disabled="true">复制顺序 TSV</button></div>' : "") + (cfg.key === "uniq" ? '<div class="ws-xnrename-error-actions"><button type="button" class="ghost" data-xnuniq-json-copy disabled aria-disabled="true">复制 JSON</button><button type="button" class="ghost" data-xnuniq-kept-copy disabled aria-disabled="true">复制保留 JSON</button><button type="button" class="ghost ws-xnpaths-export" data-xnuniq-export disabled aria-disabled="true">复制筛选 TSV</button></div>' : "") + (cfg.key === "jsonl" ? '<div class="ws-xnrename-error-actions"><button type="button" class="ghost" data-xnjsonl-payload-copy disabled aria-disabled="true">复制内容</button><button type="button" class="ghost ws-xnpaths-export" data-xnjsonl-export disabled aria-disabled="true">复制筛选 TSV</button></div>' : "") + (cfg.key === "jsonptr" ? '<div class="ws-xnrename-error-actions"><button type="button" class="ghost" data-xnjsonptr-payload-copy disabled aria-disabled="true">复制内容</button><button type="button" class="ghost ws-xnpaths-export" data-xnjsonptr-export disabled aria-disabled="true">复制筛选 TSV</button></div>' : "") + (cfg.key === "pickkeys" ? '<div class="ws-xnrename-error-actions"><button type="button" class="ghost" data-xnpickkeys-compact-copy disabled aria-disabled="true">复制紧凑 JSON</button><button type="button" class="ghost ws-xnpaths-export" data-xnpickkeys-export disabled aria-disabled="true">复制筛选 TSV</button></div>' : "") + (cfg.key === "dropkeys" ? '<div class="ws-xnrename-error-actions"><button type="button" class="ghost" data-xndropkeys-compact-copy disabled aria-disabled="true">复制紧凑 JSON</button><button type="button" class="ghost ws-xnpaths-export" data-xndropkeys-export disabled aria-disabled="true">复制筛选 TSV</button></div>' : "");
+      card.innerHTML = '<p class="result-error" id="formError" tabindex="-1">' + esc(text) + "</p>" + (cfg.key === "types" ? '<button type="button" class="ghost ws-xntypes-export" data-typestats-export disabled aria-disabled="true">复制六类 TSV</button>' : "") + (cfg.key === "pathvals" ? '<button type="button" class="ghost ws-xnpaths-export" data-pathvals-export disabled aria-disabled="true">复制筛选 TSV</button>' : "") + (cfg.key === "renamekey" ? '<div class="ws-xnrename-error-actions"><button type="button" class="ghost" data-xnrename-json-copy disabled aria-disabled="true">复制 JSON</button><button type="button" class="ghost ws-xnpaths-export" data-xnrename-export disabled aria-disabled="true">复制筛选 TSV</button></div>' : "") + (cfg.key === "sortkeys" ? '<div class="ws-xnrename-error-actions"><button type="button" class="ghost" data-xnsort-json-copy disabled aria-disabled="true">复制 JSON</button><button type="button" class="ghost ws-xnpaths-export" data-xnsort-export disabled aria-disabled="true">复制顺序 TSV</button></div>' : "") + (cfg.key === "uniq" ? '<div class="ws-xnrename-error-actions"><button type="button" class="ghost" data-xnuniq-json-copy disabled aria-disabled="true">复制 JSON</button><button type="button" class="ghost" data-xnuniq-kept-copy disabled aria-disabled="true">复制保留 JSON</button><button type="button" class="ghost ws-xnpaths-export" data-xnuniq-export disabled aria-disabled="true">复制筛选 TSV</button></div>' : "") + (cfg.key === "jsonl" ? '<div class="ws-xnrename-error-actions"><button type="button" class="ghost" data-xnjsonl-payload-copy disabled aria-disabled="true">复制内容</button><button type="button" class="ghost ws-xnpaths-export" data-xnjsonl-export disabled aria-disabled="true">复制筛选 TSV</button></div>' : "") + (cfg.key === "jsonptr" ? '<div class="ws-xnrename-error-actions"><button type="button" class="ghost" data-xnjsonptr-payload-copy disabled aria-disabled="true">复制内容</button><button type="button" class="ghost ws-xnpaths-export" data-xnjsonptr-export disabled aria-disabled="true">复制筛选 TSV</button></div>' : "") + (cfg.key === "pickkeys" ? '<div class="ws-xnrename-error-actions"><button type="button" class="ghost" data-xnpickkeys-compact-copy disabled aria-disabled="true">复制紧凑 JSON</button><button type="button" class="ghost ws-xnpaths-export" data-xnpickkeys-export disabled aria-disabled="true">复制筛选 TSV</button></div>' : "") + (cfg.key === "dropkeys" ? '<div class="ws-xnrename-error-actions"><button type="button" class="ghost" data-xndropkeys-compact-copy disabled aria-disabled="true">复制紧凑 JSON</button><button type="button" class="ghost ws-xnpaths-export" data-xndropkeys-export disabled aria-disabled="true">复制筛选 TSV</button></div>' : "") + (cfg.key === "jsonbase64" ? '<button type="button" class="ghost ws-xnpaths-export" data-xnbase64-export disabled aria-disabled="true">复制步骤 TSV</button>' : "");
       setFieldError(field);
-      if (cfg.key === "renamekey" || cfg.key === "sortkeys" || cfg.key === "uniq" || cfg.key === "jsonl" || cfg.key === "jsonptr" || cfg.key === "pickkeys" || cfg.key === "dropkeys") { var errorNode = card.querySelector("#formError"); if (errorNode) errorNode.focus({ preventScroll: true }); }
+      if (cfg.key === "renamekey" || cfg.key === "sortkeys" || cfg.key === "uniq" || cfg.key === "jsonl" || cfg.key === "jsonptr" || cfg.key === "pickkeys" || cfg.key === "dropkeys" || cfg.key === "jsonbase64") { var errorNode = card.querySelector("#formError"); if (errorNode) errorNode.focus({ preventScroll: true }); }
       if (state) state.textContent = "需要调整";
       var out = $("out"); if (out) out.textContent = String(text || "");
     }
@@ -7607,6 +7648,7 @@
         else if (cfg.key === "jsonptr" && meta && meta.jsonptr) card.innerHTML = renderJsonPtrShell(raw, meta.jsonptr);
         else if (cfg.key === "pickkeys" && meta && meta.pickKeys) card.innerHTML = renderJsonPickKeysShell(raw, meta.pickKeys);
         else if (cfg.key === "dropkeys" && meta && meta.dropKeys) card.innerHTML = renderJsonDropKeysShell(raw, meta.dropKeys);
+        else if (cfg.key === "jsonbase64" && meta && meta.base64) card.innerHTML = renderJsonBase64Shell(raw, meta.base64);
         else card.innerHTML = ws.layout === "gradient-fill" ? renderGradient(raw)
           : ws.layout === "shadow-preview" ? renderShadow(raw)
           : meta && meta.csvTable ? renderCsvTable(raw, meta.csvTable)
@@ -7709,6 +7751,11 @@
         var dropRawNode = card.querySelector("[data-xndropkeys-raw]");
         if (dropRawNode) dropRawNode.textContent = raw;
         mountJsonDropKeys(raw, meta.dropKeys);
+      }
+      if (cfg.key === "jsonbase64" && meta && meta.base64) {
+        var base64RawNode = card.querySelector("[data-xnbase64-raw]");
+        if (base64RawNode) base64RawNode.textContent = raw;
+        mountJsonBase64(raw, meta.base64);
       }
       if (cfg.key === "unflat" && meta && meta.jsonUnflat) {
         var unflatRawNode = card.querySelector("[data-unflat-raw]");
@@ -7817,7 +7864,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v), v.__xnField); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, clean: v.__xnClean, keyStats: v.__xnKeyStats, typeStats: v.__xnTypeStats, pathValues: v.__xnPathValues, renameKeys: v.__xnRenameKeys, sortKeys: v.__xnSortKeys, uniq: v.__xnUniq, jsonl: v.__xnJsonl, jsonptr: v.__xnJsonptr, pickKeys: v.__xnPickKeys, dropKeys: v.__xnDropKeys, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, csvTable: v.__xnCsvTable, jsonTable: v.__xnJsonTable, jsonTree: v.__xnJsonTree, jsonFlat: v.__xnFlat, jsonUnflat: v.__xnUnflat, jsonSchema: v.__xnSchema, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, clean: v.__xnClean, keyStats: v.__xnKeyStats, typeStats: v.__xnTypeStats, pathValues: v.__xnPathValues, renameKeys: v.__xnRenameKeys, sortKeys: v.__xnSortKeys, uniq: v.__xnUniq, jsonl: v.__xnJsonl, jsonptr: v.__xnJsonptr, pickKeys: v.__xnPickKeys, dropKeys: v.__xnDropKeys, base64: v.__xnBase64, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, csvTable: v.__xnCsvTable, jsonTable: v.__xnJsonTable, jsonTree: v.__xnJsonTree, jsonFlat: v.__xnFlat, jsonUnflat: v.__xnUnflat, jsonSchema: v.__xnSchema, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
       }).catch(function (e) {
         if (requestId === latestSubmit) setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {
