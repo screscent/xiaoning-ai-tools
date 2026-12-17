@@ -1,6 +1,45 @@
 {
   "items": [
     {
+      "id": "jhoonb-archivex",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R131：按轮次将候选 github.com/jhoonb/archivex 从 T-A 升级为 T-B；依据伪版本 v0.0.0-20201016144719-6a343cdae81d 的 LICENSE/README/源码、go1.27.5 Zip/Tar/TarGz 创建、条目命名、错误探针与可写副本包测试整理。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的目录/文件归档库：ZipFile 与 TarFile 实现统一 Archivex 接口，提供 Create/CreateWriter/Add/AddAll/Close，可递归打包目录（可选包含顶层目录）并支持 tar.gz 压缩与自定义 io.Writer 输出；适合轻量目录备份与导出，但存在文件名与扩展名错配、带 FileInfo 时忽略自定义条目名等缺陷。",
+        "capabilities": [
+          "导出 Archivex 接口（Create(name)、CreateWriter(name, w)、Add(name, file, info)、AddAll(dir, includeCurrentFolder)、Close）与 ZipFile/TarFile 实现、ArchiveWriteFunc 类型；ZipFile.Create 自动补 .zip（.tar.gz 替换为 .zip），TarFile.Create 支持 .tar 与 .tar.gz（gzip 压缩）；单文件 archivex.go，无外部依赖。",
+          "本站 go1.27.5 探针（work/src 含 a.txt=alpha 与 sub/b.txt=beta）：ZipFile.Create(\"out/bundle\") 得 Name=out/bundle.zip 且文件存在；AddAll(\"src\",false) 与 Add(\"custom.txt\",reader,nil) err=nil；Close err=nil 输出 645 字节；zip 读取条目为 a.txt(5,alpha)、sub/(0,空目录条)、sub/b.txt(4,beta)、custom.txt(6,custom)、a.txt(5,alpha)。",
+          "TarFile：Create(\"out/tarplain\") 后 t.Name=`out/tarplain.tar`，但实际落盘文件是 `out/tarplain`（`out/tarplain.tar` 不存在）；AddAll(\"src\",true)+Add(\"custom.txt\",reader,nil) 后条目为 src/a.txt(5,alpha)、src/sub(目录 type=5 无尾斜杠)、src/sub/b.txt(4,beta)、custom.txt(10,custom-tar)；Create(\"out/pkg.tar.gz\") compressed=true、文件 183 字节且头部魔数 `1f 8b`，解压后条目 a.txt、sub（目录）、sub/b.txt。",
+          "错误与 Writer：Zip/Tar Create 目标父目录不存在均返回非 nil error；AddAll 缺失目录返回 `open nosuchdir: no such file or directory`；Tar Add 传入 FileInfo(size=5) 但 reader 仅 2 字节返回 `unexpected amount of bytes copied`；TarFile.CreateWriter(\"mem.tar\",&bytes.Buffer) 后 Add+Close 得 2048 字节（tar 块填充）；在 /tmp 可写副本补 go.mod 后 `go test . -count=1` 通过（0.411s）。"
+        ],
+        "use_cases": [
+          "把目录递归导出为 zip/tar/tar.gz 归档，用于日志/配置/构建产物打包与下载接口。",
+          "通过 CreateWriter 直接把归档写入 HTTP 响应或内存缓冲（bytes.Buffer），避免临时文件。",
+          "需要同时支持 zip 与 tar 的简单归档服务，或作为更复杂归档库的轻量替代。"
+        ],
+        "boundaries": [
+          "模块解析特殊：仓库无 tag 且无 go.mod，实际 `go get github.com/jhoonb/archivex@latest` 在 goproxy.cn 报 no matching versions、proxy.golang.org 超时；本次通过 GitHub master commit `6a343cdae81d` + GOPROXY=direct GOSUMDB=off 取得伪版本 v0.0.0-20201016144719-6a343cdae81d，生产应固定 commit/校验 go.sum 或 vendor。",
+          "ZipFile.Add 与 TarFile.Add 在传入非 nil os.FileInfo 时会忽略 name 参数：Zip 直接使用 zip.FileInfoHeader(info) 且不覆盖 header.Name，Tar 调用 tar.FileInfoHeader(info, name) 且保留 info.Name；探针传 name=ignored-name 实际生成条目 a.txt（zip 出现重复 a.txt）。需要自定义归档内路径时传 info=nil（Tar 为确定大小会把整个 reader 读入内存，大文件有内存风险）。",
+          "TarFile.Create 存在文件名与扩展名错配缺陷：configureName 会把 t.Name 改成带 .tar/.tar.gz 或把 .zip 替换成 .tar.gz，但 os.Create 使用原始入参名称；探针 Create(\"out/tarplain\") 后 t.Name=out/tarplain.tar 而实际文件是 out/tarplain。调用方应显式传入 .tar 或 .tar.gz 后缀，并检查实际落盘路径与 t.Name 是否相同。",
+          "ZipFile.Create/CreateWriter 未把底层 writer/file 赋给 z.out，Close 只关闭/刷新 zip.Writer 而不关闭 *os.File；批量循环创建 zip 可能泄漏文件描述符，需在高频场景验证或用 CreateWriter 自行管理文件。TarFile.Create 会设置 t.out 并在 Close 中关闭 tar/gzip/file。",
+          "Zip Create 会把非 .zip 名称改写（无扩展名补 .zip，.tar.gz 换成 .zip）；Tar AddAll includeCurrentFolder=true 时不会输出根目录自身条目，仅子目录会以 TypeDir 条目出现且 Tar 目录名无尾斜杠（Zip 目录带 `/`）；Tar Add 带 FileInfo 时校验复制字节数与 info.Size() 相同，否则报 unexpected amount of bytes copied。",
+          "库只提供打包创建，没有解包/提取/过滤/进度/上下文能力；来源目录需可读且直属文件会逐个打开关闭；Tar 符号链接在 AddAll 中读取失败会直接 panic（源码 os.Readlink 后 panic(err)），Add 中间失败会留下部分归档需调用方 Close 并清理。",
+          "仓库最近推送 2020-10-16、archived=false、默认分支 master；README 提示代码经过大幅修改且与原始 archivex 接口不兼容；伪版本 v0.0.0-20201016144719-6a343cdae81d 使用 ioutil 等旧写法，测试会在当前目录写 testresults（只读模块缓存无法直接跑，需可写副本）。",
+          "BSD-3-Clause（LICENSE，Copyright (c) 2014, Jhonathan Paulo Banczek）；GitHub API license=bsd-3-clause。",
+          "本次只验证 zip/tar/tar.gz 创建、AddAll/Add/CreateWriter、命名缺陷、目录/短读错误与可写副本测试；未验证符号链接、权限位、超大文件、并发或恶意归档。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/jhoonb/archivex 伪版本 v0.0.0-20201016144719-6a343cdae81d（仓库 jhoonb/archivex，无 tag、无 go.mod，经直接 VCS 拉取 commit 6a343cdae81d）；包仅依赖标准库；本站 go1.27.5 darwin/arm64 在可写副本补 go.mod 后 `go test . -count=1` 通过（0.411s）。",
+          "license_check": "回读模块缓存 LICENSE 为 BSD 3-Clause 文本（Copyright (c) 2014, Jhonathan Paulo Banczek）；GitHub API license=bsd-3-clause；仓库 archived=false，最近推送 2020-10-16，默认分支 master。",
+          "observed": "Zip Create bundle→Name out/bundle.zip exists；AddAll false + Add nil + Add with info ignored-name → 条目 a.txt(5 alpha)/sub/(0)/sub/b.txt(4 beta)/custom.txt(6 custom)/a.txt(5 alpha)，Close 645 字节；Zip weird.tar.gz→out/weird.zip；Tar Create out/tarplain→t.Name out/tarplain.tar 但 raw out/tarplain 存在；AddAll true + Add custom + Add info ignored-name → src/a.txt(5 alpha)/src/sub(dir type5)/src/sub/b.txt(4 beta)/custom.txt(10 custom-tar)/a.txt(5 alpha)；tar.gz out/pkg.tar.gz compressed size183 魔数 1f8b 条目 a.txt/sub/sub/b.txt；缺父目录 Create 报错；AddAll nosuchdir 报 open 错误；Tar Add FileInfo(size5)+2字节 reader 报 unexpected amount of bytes copied；CreateWriter mem.tar 2048 字节。",
+          "note": "结果仅证明该伪版本在 go1.27.5 下上述创建/错误探针与可写副本测试；不代表符号链接、大文件、并发或解包能力。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "hyperscale-stack-businessid",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R130：按轮次将候选 github.com/hyperscale-stack/businessid 从 T-A 升级为 T-B；依据伪版本 v0.0.0-20260723093653-276faf579ff0 的 LICENSE.md/go.mod/README/源码、go1.27.5 多类型校验/分层/空 validator/registry/辅助函数探针与全模块 12 包测试整理。",

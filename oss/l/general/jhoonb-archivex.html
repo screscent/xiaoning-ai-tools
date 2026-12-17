@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>jhoonb/archivex 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="jhoonb/archivex 是 通用与基础 / 文件与归档 场景下的 Go 开源库，模块路径为 github.com/jhoonb/archivex。 查看 Go 模块 github.com/jhoonb/archivex…">
+<meta name="description" content="Go 的目录/文件归档库：ZipFile 与 TarFile 实现统一 Archivex 接口，提供 Create/CreateWriter/Add/AddAll/Close，可递归打包目录（可选包含顶层目录）并支持 tar.gz……">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/general/jhoonb-archivex.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="jhoonb/archivex 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="jhoonb/archivex 是 通用与基础 / 文件与归档 场景下的 Go 开源库，模块路径为 github.com/jhoonb/archivex。 查看 Go 模块 github.com/jhoonb/archivex…">
+<meta property="og:description" content="Go 的目录/文件归档库：ZipFile 与 TarFile 实现统一 Archivex 接口，提供 Create/CreateWriter/Add/AddAll/Close，可递归打包目录（可选包含顶层目录）并支持 tar.gz……">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/general/jhoonb-archivex.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="jhoonb/archivex 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="jhoonb/archivex 是 通用与基础 / 文件与归档 场景下的 Go 开源库，模块路径为 github.com/jhoonb/archivex。 查看 Go 模块 github.com/jhoonb/archivex…">
+<meta name="twitter:description" content="Go 的目录/文件归档库：ZipFile 与 TarFile 实现统一 Archivex 接口，提供 Create/CreateWriter/Add/AddAll/Close，可递归打包目录（可选包含顶层目录）并支持 tar.gz……">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"jhoonb/archivex","description":"jhoonb/archivex 是 通用与基础 / 文件与归档 场景下的 Go 开源库，模块路径为 github.com/jhoonb/archivex。","codeRepository":"https://github.com/jhoonb/archivex","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/general/jhoonb-archivex.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/BSD-3-Clause.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"jhoonb/archivex","description":"Go 的目录/文件归档库：ZipFile 与 TarFile 实现统一 Archivex 接口，提供 Create/CreateWriter/Add/AddAll/Close，可递归打包目录（可选包含顶层目录）并支持 tar.gz…","codeRepository":"https://github.com/jhoonb/archivex","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/general/jhoonb-archivex.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/BSD-3-Clause.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"通用与基础","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/general/"},{"@type":"ListItem","position":4,"name":"jhoonb/archivex","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/general/jhoonb-archivex.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/jhoonb/archivex" data-key="jhoonb-archivex">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/general/index.html">通用与基础</a> / <a href="../../c/general/file/index.html">文件与归档</a></p>
   <h1>jhoonb/archivex</h1>
-  <p class="oss-lead">jhoonb/archivex 是 通用与基础 / 文件与归档 场景下的 Go 开源库，模块路径为 github.com/jhoonb/archivex。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的目录/文件归档库：ZipFile 与 TarFile 实现统一 Archivex 接口，提供 Create/CreateWriter/Add/AddAll/Close，可递归打包目录（可选包含顶层目录）并支持 tar.gz…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/jhoonb/archivex" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>jhoonb/archivex 是 通用与基础 / 文件与归档 场景下的 Go 开源库，模块路径为 github.com/jhoonb/archivex。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的目录/文件归档库：ZipFile 与 TarFile 实现统一 Archivex 接口，提供 Create/CreateWriter/Add/AddAll/Close，可递归打包目录（可选包含顶层目录）并支持 tar.gz 压缩与自定义 io.Writer 输出；适合轻量目录备份与导出，但存在文件名与扩展名错配、带 FileInfo 时忽略自定义条目名等缺陷</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/jhoonb/archivex" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/general/file/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>导出 Archivex 接口（Create(name)、CreateWriter(name, w)、Add(name, file, info)、AddAll(dir, includeCurrentFolder)、Close）与 ZipFile/TarFile 实现、ArchiveWriteFunc 类型；ZipFile.Create 自动补 .zip（.tar.gz 替换为 .zip），TarFile.Create 支持 .tar 与 .tar.gz（gzip 压缩）；单文件 archivex.go，无外部依赖。</li><li>本站 go1.27.5 探针（work/src 含 a.txt=alpha 与 sub/b.txt=beta）：ZipFile.Create(&quot;out/bundle&quot;) 得 Name=out/bundle.zip 且文件存在；AddAll(&quot;src&quot;,false) 与 Add(&quot;custom.txt&quot;,reader,nil) err=nil；Close err=nil 输出 645 字节；zip 读取条目为 a.txt(5,alpha)、sub/(0,空目录条)、sub/b.txt(4,beta)、custom.txt(6,custom)、a.txt(5,alpha)。</li><li>TarFile：Create(&quot;out/tarplain&quot;) 后 t.Name=`out/tarplain.tar`，但实际落盘文件是 `out/tarplain`（`out/tarplain.tar` 不存在）；AddAll(&quot;src&quot;,true)+Add(&quot;custom.txt&quot;,reader,nil) 后条目为 src/a.txt(5,alpha)、src/sub(目录 type=5 无尾斜杠)、src/sub/b.txt(4,beta)、custom.txt(10,custom-tar)；Create(&quot;out/pkg.tar.gz&quot;) compressed=true、文件 183 字节且头部魔数 `1f 8b`，解压后条目 a.txt、sub（目录）、sub/b.txt。</li><li>错误与 Writer：Zip/Tar Create 目标父目录不存在均返回非 nil error；AddAll 缺失目录返回 `open nosuchdir: no such file or directory`；Tar Add 传入 FileInfo(size=5) 但 reader 仅 2 字节返回 `unexpected amount of bytes copied`；TarFile.CreateWriter(&quot;mem.tar&quot;,&amp;bytes.Buffer) 后 Add+Close 得 2048 字节（tar 块填充）；在 /tmp 可写副本补 go.mod 后 `go test . -count=1` 通过（0.411s）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/jhoonb/archivex" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/general/file/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>把目录递归导出为 zip/tar/tar.gz 归档，用于日志/配置/构建产物打包与下载接口。</li><li>通过 CreateWriter 直接把归档写入 HTTP 响应或内存缓冲（bytes.Buffer），避免临时文件。</li><li>需要同时支持 zip 与 tar 的简单归档服务，或作为更复杂归档库的轻量替代。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/jhoonb/archivex 伪版本 v0.0.0-20201016144719-6a343cdae81d（仓库 jhoonb/archivex，无 tag、无 go.mod，经直接 VCS 拉取 commit 6a343cdae81d）；包仅依赖标准库；本站 go1.27.5 darwin/arm64 在可写副本补 go.mod 后 `go test . -count=1` 通过（0.411s）。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 BSD 3-Clause 文本（Copyright (c) 2014, Jhonathan Paulo Banczek）；GitHub API license=bsd-3-clause；仓库 archived=false，最近推送 2020-10-16，默认分支 master。</dd></div><div><dt>observed</dt><dd>Zip Create bundle→Name out/bundle.zip exists；AddAll false + Add nil + Add with info ignored-name → 条目 a.txt(5 alpha)/sub/(0)/sub/b.txt(4 beta)/custom.txt(6 custom)/a.txt(5 alpha)，Close 645 字节；Zip weird.tar.gz→out/weird.zip；Tar Create out/tarplain→t.Name out/tarplain.tar 但 raw out/tarplain 存在；AddAll true + Add custom + Add info ignored-name → src/a.txt(5 alpha)/src/sub(dir type5)/src/sub/b.txt(4 beta)/custom.txt(10 custom-tar)/a.txt(5 alpha)；tar.gz out/pkg.tar.gz compressed size183 魔数 1f8b 条目 a.txt/sub/sub/b.txt；缺父目录 Create 报错；AddAll nosuchdir 报 open 错误；Tar Add FileInfo(size5)+2字节 reader 报 unexpected amount of bytes copied；CreateWriter mem.tar 2048 字节。</dd></div><div><dt>note</dt><dd>结果仅证明该伪版本在 go1.27.5 下上述创建/错误探针与可写副本测试；不代表符号链接、大文件、并发或解包能力。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/jhoonb/archivex" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/general/file/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>模块解析特殊：仓库无 tag 且无 go.mod，实际 `go get github.com/jhoonb/archivex@latest` 在 goproxy.cn 报 no matching versions、proxy.golang.org 超时；本次通过 GitHub master commit `6a343cdae81d` + GOPROXY=direct GOSUMDB=off 取得伪版本 v0.0.0-20201016144719-6a343cdae81d，生产应固定 commit/校验 go.sum 或 vendor。</li><li>ZipFile.Add 与 TarFile.Add 在传入非 nil os.FileInfo 时会忽略 name 参数：Zip 直接使用 zip.FileInfoHeader(info) 且不覆盖 header.Name，Tar 调用 tar.FileInfoHeader(info, name) 且保留 info.Name；探针传 name=ignored-name 实际生成条目 a.txt（zip 出现重复 a.txt）。需要自定义归档内路径时传 info=nil（Tar 为确定大小会把整个 reader 读入内存，大文件有内存风险）。</li><li>TarFile.Create 存在文件名与扩展名错配缺陷：configureName 会把 t.Name 改成带 .tar/.tar.gz 或把 .zip 替换成 .tar.gz，但 os.Create 使用原始入参名称；探针 Create(&quot;out/tarplain&quot;) 后 t.Name=out/tarplain.tar 而实际文件是 out/tarplain。调用方应显式传入 .tar 或 .tar.gz 后缀，并检查实际落盘路径与 t.Name 是否相同。</li><li>ZipFile.Create/CreateWriter 未把底层 writer/file 赋给 z.out，Close 只关闭/刷新 zip.Writer 而不关闭 *os.File；批量循环创建 zip 可能泄漏文件描述符，需在高频场景验证或用 CreateWriter 自行管理文件。TarFile.Create 会设置 t.out 并在 Close 中关闭 tar/gzip/file。</li><li>Zip Create 会把非 .zip 名称改写（无扩展名补 .zip，.tar.gz 换成 .zip）；Tar AddAll includeCurrentFolder=true 时不会输出根目录自身条目，仅子目录会以 TypeDir 条目出现且 Tar 目录名无尾斜杠（Zip 目录带 `/`）；Tar Add 带 FileInfo 时校验复制字节数与 info.Size() 相同，否则报 unexpected amount of bytes copied。</li><li>库只提供打包创建，没有解包/提取/过滤/进度/上下文能力；来源目录需可读且直属文件会逐个打开关闭；Tar 符号链接在 AddAll 中读取失败会直接 panic（源码 os.Readlink 后 panic(err)），Add 中间失败会留下部分归档需调用方 Close 并清理。</li><li>仓库最近推送 2020-10-16、archived=false、默认分支 master；README 提示代码经过大幅修改且与原始 archivex 接口不兼容；伪版本 v0.0.0-20201016144719-6a343cdae81d 使用 ioutil 等旧写法，测试会在当前目录写 testresults（只读模块缓存无法直接跑，需可写副本）。</li><li>BSD-3-Clause（LICENSE，Copyright (c) 2014, Jhonathan Paulo Banczek）；GitHub API license=bsd-3-clause。</li><li>本次只验证 zip/tar/tar.gz 创建、AddAll/Add/CreateWriter、命名缺陷、目录/短读错误与可写副本测试；未验证符号链接、权限位、超大文件、并发或恶意归档。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=f43fb2eea56d" defer></script>
+<script src="../../../assets/search-index-oss.js?v=d055da0a13cd" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
