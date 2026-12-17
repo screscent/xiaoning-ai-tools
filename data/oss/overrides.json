@@ -1,6 +1,42 @@
 {
   "items": [
     {
+      "id": "theluckystrike-us-paycheck-tax",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R157：按轮次将候选 github.com/theluckystrike/us-paycheck-tax 从 T-A 升级为 T-B；依据 v0.0.5 的 go.mod/LICENSE/README/源码、go1.27.5 探针（7 档边界、负数、FICA 176100 封顶、附加医保缺失、NaN/Inf/float 精度）与上游 2 个烟雾测试结果整理。",
+      "date": "2026-12-19",
+      "fields": {
+        "summary": "Go 的 2025 美国联邦个税与 FICA 估算库：FederalIncomeTax 按单身申报 7 档累进税率计算联邦所得税（负数输入归零），Fica 计算社会安全税（工资基数 176100 封顶 6.2%）与 1.45% 医疗保险税；仅两个纯函数、不含州税/标准扣除/附加医保税，未附精确断言用例。",
+        "capabilities": [
+          "模块 github.com/theluckystrike/us-paycheck-tax，包名 uspaychecktax（go 1.21，零第三方依赖，仅 uspaychecktax.go 51 行）；导出两个函数：FederalIncomeTax(taxable float64) float64 与 Fica(gross float64) float64；无结构体、无状态、无配置。",
+          "FederalIncomeTax 使用未导出的 singleBrackets 切片（2025 单身申报 7 档：11925/10%、48475/12%、103350/22%、197300/24%、250525/32%、626350/35%、1e18/37%），对 taxable<=0 直接返回 0，其余按各档上限分段累加 (top-prev)*rate；探针：60000→8114、100000→16914、300000→74547.25、626350→188769.75、1e9→369957020.25；边界 48475→5578.5、103350→17651、197300→40199、250525→57231 与手算一致。",
+          "Fica 计算 6.2% 社会安全税（gross>176100 时基数封顶为 176100）加 1.45% 医疗保险税：50000→3825、176100→13471.65、176101→13471.6645、300000→15268.2（未加 200000 以上 0.9% 附加医保税）、1e6→25418.2；无负数保护，gross=-100 返回 -7.65。",
+          "精度与特殊值：直接 float64 运算不四舍五入到分；NaN 输入两函数均返回 NaN；FederalIncomeTax(+Inf) 走完最后一档 1e18 上限得到约 3.7e17 而非 +Inf；Fica(+Inf)=+Inf；样例 100000 年薪联邦税 16914 + FICA 7650 = 24564，月结余（未计州税/扣除）6286.33。",
+          "上游自带 uspaychecktax_test.go 仅 2 个烟雾测试（FederalIncomeTax(60000)>0、Fica(50000)>0，无精确金额断言）；本机 go1.27.5 `go test github.com/theluckystrike/us-paycheck-tax/... -count=1` 输出 ok 0.410s。"
+        ],
+        "use_cases": [
+          "在 Go 的薪资/预算工具里快速估算 2025 年美国单身申报人的联邦所得税（FederalIncomeTax）与 FICA 合计（Fica），用于展示税前税后对比或做财务建模。",
+          "把 taxable 与 gross 作为年度金额输入时，可直接相加得到联邦层扣除额（如 100000 年薪联邦税+FICA=24564），再自行叠加州税与 401(k) 等扣除。",
+          "作为教学或测试数据对照：用标准 7 档边界（11925/48475/103350/197300/250525/626350）核对自研累进税实现的分段累加逻辑。",
+          "轻量嵌入：单文件零依赖，适合 CLI、示例程序或演示页面的后端估算（README 指向 statewage.com 的州税计算器）。"
+        ],
+        "boundaries": [
+          "仅为联邦层估算：不计算州税/地方税（九州无工资税）、标准扣除、税收抵免、401(k)/HSA 等税前扣除、婚姻/户主等其他申报身份、资本利得、AMT、税年变化；包注释明确“estimates for modelling only, not tax advice”，不能作为实际工资或报税依据。",
+          "Fica 行为边界：只算 6.2% 社会安全税（2025 工资基数 176100 封顶）与 1.45% Medicare，不含 200000 以上 0.9% 附加医保税（300000 时少算 900）；对负数 gross 无保护，Fica(-100) 返回 -7.65，与 FederalIncomeTax 对负数返回 0 不一致；gross=0 返回 0。",
+          "精度与极端输入：全程 float64 不做分位四舍五入（176100.01 得 13471.650145）；FederalIncomeTax(NaN)=NaN、Fica(NaN)=NaN；FederalIncomeTax(+Inf) 因最高档上限 1e18 返回约 3.7e17 而非 +Inf；税率与档位硬编码在未导出变量，无法按税年或申报身份配置。",
+          "测试覆盖很薄：上游 2 个用例只断言结果 > 0，没有边界/金额/负数/精度断言；未导出 bracket 无法从外部读取校验；README 仅一句话加外部链接；模块 2026 年发布 v0.0.5，尚无 API 稳定性承诺。"
+        ],
+        "evidence": {
+          "build": "使用 tag v0.0.5（仓库 theluckystrike/us-paycheck-tax）；go.mod 声明 module github.com/theluckystrike/us-paycheck-tax 与 go 1.21，零第三方依赖；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/theluckystrike/us-paycheck-tax/... -count=1` 输出 ok 0.410s（2 个烟雾测试）；探针源码/输出见 .trae/reports/oss/probes/R157-theluckystrike-us-paycheck-tax/。",
+          "license_check": "回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2026 theluckystrike；README 标注 License: MIT。",
+          "observed": "FederalIncomeTax: 0/-1/-100000 -> 0; 11925 -> 1192.5; 11925.01 -> 1192.5012; 60000 -> 8114; 100000 -> 16914; 48475 -> 5578.5; 103350 -> 17651; 197300 -> 40199; 250525 -> 57231; 300000 -> 74547.25; 626350 -> 188769.75; 1e9 -> 369957020.25; +Inf -> 369999999999957056; NaN -> NaN. Fica: 0 -> 0; -100 -> -7.65; 50000 -> 3825; 176100 -> 13471.65; 176100.01 -> 13471.650145; 176101 -> 13471.6645; 200000 -> 13818.2; 300000 -> 15268.2; 1e6 -> 25418.2; +Inf -> +Inf; NaN -> NaN. Sample 100000 total=24564 monthly=6286.33.",
+          "note": "R157 T-B：真实回源 v0.0.5 缓存 + 探针覆盖 7 档边界/负数/FICA 封顶/NaN/Inf/精度 + 上游 2 个烟雾测试通过，MIT 已核对。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "enthus-golang-sap-oci-5",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R156：按轮次将候选 github.com/enthus-golang/sap-oci-5 从 T-A 升级为 T-B；依据 v0.1.0 的 go.mod/LICENSE/README/源码、go1.27.5 探针（Time 编解码/时区与零值/年份越界/非法格式、Catalog/Item JSON 形状、omitempty、validate 标签不生效、NotCompliant 常量重复）与无测试文件事实整理。",

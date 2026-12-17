@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>theluckystrike/us-paycheck-tax 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="theluckystrike/us-paycheck-tax 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/theluckystrike/us-paycheck-tax。 查看 Go 模块…">
+<meta name="description" content="Go 的 2025 美国联邦个税与 FICA 估算库：FederalIncomeTax 按单身申报 7 档累进税率计算联邦所得税（负数输入归零），Fica 计算社会安全税（工资基数 176100 封顶 6.2%）与 1.45%…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/theluckystrike-us-paycheck-tax.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="theluckystrike/us-paycheck-tax 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="theluckystrike/us-paycheck-tax 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/theluckystrike/us-paycheck-tax。 查看 Go 模块…">
+<meta property="og:description" content="Go 的 2025 美国联邦个税与 FICA 估算库：FederalIncomeTax 按单身申报 7 档累进税率计算联邦所得税（负数输入归零），Fica 计算社会安全税（工资基数 176100 封顶 6.2%）与 1.45%…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/theluckystrike-us-paycheck-tax.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="theluckystrike/us-paycheck-tax 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="theluckystrike/us-paycheck-tax 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/theluckystrike/us-paycheck-tax。 查看 Go 模块…">
+<meta name="twitter:description" content="Go 的 2025 美国联邦个税与 FICA 估算库：FederalIncomeTax 按单身申报 7 档累进税率计算联邦所得税（负数输入归零），Fica 计算社会安全税（工资基数 176100 封顶 6.2%）与 1.45%…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"theluckystrike/us-paycheck-tax","description":"theluckystrike/us-paycheck-tax 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/theluckystrike/us-paycheck-tax。","codeRepository":"https://github.com/theluckystrike/us-paycheck-tax","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/theluckystrike-us-paycheck-tax.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"theluckystrike/us-paycheck-tax","description":"Go 的 2025 美国联邦个税与 FICA 估算库：FederalIncomeTax 按单身申报 7 档累进税率计算联邦所得税（负数输入归零），Fica 计算社会安全税（工资基数 176100 封顶 6.2%）与 1.45% 医疗保险税","codeRepository":"https://github.com/theluckystrike/us-paycheck-tax","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/theluckystrike-us-paycheck-tax.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"财务与财税","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/finance/"},{"@type":"ListItem","position":4,"name":"theluckystrike/us-paycheck-tax","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/theluckystrike-us-paycheck-tax.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/theluckystrike/us-paycheck-tax" data-key="theluckystrike-us-paycheck-tax">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/finance/index.html">财务与财税</a> / <a href="../../c/finance/tax/index.html">税务</a></p>
   <h1>theluckystrike/us-paycheck-tax</h1>
-  <p class="oss-lead">theluckystrike/us-paycheck-tax 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/theluckystrike/us-paycheck-tax。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的 2025 美国联邦个税与 FICA 估算库：FederalIncomeTax 按单身申报 7 档累进税率计算联邦所得税（负数输入归零），Fica 计算社会安全税（工资基数 176100 封顶 6.2%）与 1.45% 医疗保险税</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/theluckystrike/us-paycheck-tax" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>theluckystrike/us-paycheck-tax 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/theluckystrike/us-paycheck-tax。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的 2025 美国联邦个税与 FICA 估算库：FederalIncomeTax 按单身申报 7 档累进税率计算联邦所得税（负数输入归零），Fica 计算社会安全税（工资基数 176100 封顶 6.2%）与 1.45% 医疗保险税</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/theluckystrike/us-paycheck-tax" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>模块 github.com/theluckystrike/us-paycheck-tax，包名 uspaychecktax（go 1.21，零第三方依赖，仅 uspaychecktax.go 51 行）；导出两个函数：FederalIncomeTax(taxable float64) float64 与 Fica(gross float64) float64；无结构体、无状态、无配置。</li><li>FederalIncomeTax 使用未导出的 singleBrackets 切片（2025 单身申报 7 档：11925/10%、48475/12%、103350/22%、197300/24%、250525/32%、626350/35%、1e18/37%），对 taxable&lt;=0 直接返回 0，其余按各档上限分段累加 (top-prev)*rate；探针：60000→8114、100000→16914、300000→74547.25、626350→188769.75、1e9→369957020.25；边界 48475→5578.5、103350→17651、197300→40199、250525→57231 与手算一致。</li><li>Fica 计算 6.2% 社会安全税（gross&gt;176100 时基数封顶为 176100）加 1.45% 医疗保险税：50000→3825、176100→13471.65、176101→13471.6645、300000→15268.2（未加 200000 以上 0.9% 附加医保税）、1e6→25418.2；无负数保护，gross=-100 返回 -7.65。</li><li>精度与特殊值：直接 float64 运算不四舍五入到分；NaN 输入两函数均返回 NaN；FederalIncomeTax(+Inf) 走完最后一档 1e18 上限得到约 3.7e17 而非 +Inf；Fica(+Inf)=+Inf；样例 100000 年薪联邦税 16914 + FICA 7650 = 24564，月结余（未计州税/扣除）6286.33。</li><li>上游自带 uspaychecktax_test.go 仅 2 个烟雾测试（FederalIncomeTax(60000)&gt;0、Fica(50000)&gt;0，无精确金额断言）；本机 go1.27.5 `go test github.com/theluckystrike/us-paycheck-tax/... -count=1` 输出 ok 0.410s。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/theluckystrike/us-paycheck-tax" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>在 Go 的薪资/预算工具里快速估算 2025 年美国单身申报人的联邦所得税（FederalIncomeTax）与 FICA 合计（Fica），用于展示税前税后对比或做财务建模。</li><li>把 taxable 与 gross 作为年度金额输入时，可直接相加得到联邦层扣除额（如 100000 年薪联邦税+FICA=24564），再自行叠加州税与 401(k) 等扣除。</li><li>作为教学或测试数据对照：用标准 7 档边界（11925/48475/103350/197300/250525/626350）核对自研累进税实现的分段累加逻辑。</li><li>轻量嵌入：单文件零依赖，适合 CLI、示例程序或演示页面的后端估算（README 指向 statewage.com 的州税计算器）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 tag v0.0.5（仓库 theluckystrike/us-paycheck-tax）；go.mod 声明 module github.com/theluckystrike/us-paycheck-tax 与 go 1.21，零第三方依赖；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/theluckystrike/us-paycheck-tax/... -count=1` 输出 ok 0.410s（2 个烟雾测试）；探针源码/输出见 .trae/reports/oss/probes/R157-theluckystrike-us-paycheck-tax/。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2026 theluckystrike；README 标注 License: MIT。</dd></div><div><dt>observed</dt><dd>FederalIncomeTax: 0/-1/-100000 -&gt; 0; 11925 -&gt; 1192.5; 11925.01 -&gt; 1192.5012; 60000 -&gt; 8114; 100000 -&gt; 16914; 48475 -&gt; 5578.5; 103350 -&gt; 17651; 197300 -&gt; 40199; 250525 -&gt; 57231; 300000 -&gt; 74547.25; 626350 -&gt; 188769.75; 1e9 -&gt; 369957020.25; +Inf -&gt; 369999999999957056; NaN -&gt; NaN. Fica: 0 -&gt; 0; -100 -&gt; -7.65; 50000 -&gt; 3825; 176100 -&gt; 13471.65; 176100.01 -&gt; 13471.650145; 176101 -&gt; 13471.6645; 200000 -&gt; 13818.2; 300000 -&gt; 15268.2; 1e6 -&gt; 25418.2; +Inf -&gt; +Inf; NaN -&gt; NaN. Sample 100000 total=24564 monthly=6286.33.</dd></div><div><dt>note</dt><dd>R157 T-B：真实回源 v0.0.5 缓存 + 探针覆盖 7 档边界/负数/FICA 封顶/NaN/Inf/精度 + 上游 2 个烟雾测试通过，MIT 已核对。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/theluckystrike/us-paycheck-tax" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>仅为联邦层估算：不计算州税/地方税（九州无工资税）、标准扣除、税收抵免、401(k)/HSA 等税前扣除、婚姻/户主等其他申报身份、资本利得、AMT、税年变化；包注释明确“estimates for modelling only, not tax advice”，不能作为实际工资或报税依据。</li><li>Fica 行为边界：只算 6.2% 社会安全税（2025 工资基数 176100 封顶）与 1.45% Medicare，不含 200000 以上 0.9% 附加医保税（300000 时少算 900）；对负数 gross 无保护，Fica(-100) 返回 -7.65，与 FederalIncomeTax 对负数返回 0 不一致；gross=0 返回 0。</li><li>精度与极端输入：全程 float64 不做分位四舍五入（176100.01 得 13471.650145）；FederalIncomeTax(NaN)=NaN、Fica(NaN)=NaN；FederalIncomeTax(+Inf) 因最高档上限 1e18 返回约 3.7e17 而非 +Inf；税率与档位硬编码在未导出变量，无法按税年或申报身份配置。</li><li>测试覆盖很薄：上游 2 个用例只断言结果 &gt; 0，没有边界/金额/负数/精度断言；未导出 bracket 无法从外部读取校验；README 仅一句话加外部链接；模块 2026 年发布 v0.0.5，尚无 API 稳定性承诺。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=f4e809390390" defer></script>
+<script src="../../../assets/search-index-oss.js?v=3d5b6e7d6c55" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
