@@ -26450,10 +26450,14 @@
    "compose": "{value}",
    "example": "city,age,sum\n[{\"name\":\"小凝\",\"age\":3,\"city\":\"上海\"},{\"name\":\"阿寂\",\"age\":5,\"city\":\"北京\"},{\"name\":\"小月\",\"age\":4,\"city\":\"上海\"}]",
    "submitLabel": "汇总",
-   "hint": "先分组再算一列；首行写 分组键,数值键,sum|avg|min|max|count。",
-   "empty": "首行写 分组键,数值键,操作、其后粘贴 JSON 数组，再点击「汇总」",
+   "hint": "首行写 分组键,数值键,sum|avg|min|max|count（逗号或中文逗号，操作缺省 sum）；其余行粘贴 JSON 数组，严格解析保留数字原文与成员顺序，按组首次出现顺序输出；仅有限 JSON number 计入，缺失/字符串/布尔/null 忽略，count 统计组内全部成员。可核对分组账本并导出分组 TSV。",
+   "empty": "首行写 分组键,数值键,操作、其后粘贴 JSON 数组，再点击「汇总」；默认示例可直接运行",
    "result": {
-    "primaryMatch": "^\\{"
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^[\\s\\S]",
+    "title": "聚合结果",
+    "tag": "聚合 · 组账本"
    },
    "presets": [
     {
@@ -26480,7 +26484,19 @@
       "value": "[1]"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "aggregate-group-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "aggregate-group-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonx::jsonpatch": {
    "toolset": "jsonx",
