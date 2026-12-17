@@ -6,7 +6,11 @@
   var rootPrefix = scriptNode ? scriptNode.getAttribute("src").replace(/assets\/oss-search\.js.*$/, "") : "";
 
   function resultUrl(path) {
-    return new URL(rootPrefix + "oss/" + path, document.baseURI).href;
+    var url = new URL(rootPrefix + "oss/" + path, document.baseURI);
+    if (new URLSearchParams(window.location.search).get("oss_preview") === "1") {
+      url.searchParams.set("oss_preview", "1");
+    }
+    return url.href;
   }
 
   function initRelated(index) {

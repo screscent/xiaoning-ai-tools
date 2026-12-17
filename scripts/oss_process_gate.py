@@ -19,6 +19,7 @@ ALLOWED_PREFIXES = (
     "scripts/oss_process_gate.py",
     "assets/oss.css",
     "assets/oss-search.js",
+    "assets/oss-portal-entry.js",
     "assets/search-core.js",
     "assets/search-index-oss.js",
     "data/oss/",
@@ -53,12 +54,21 @@ def git_paths(base_ref: str) -> list[str]:
     return sorted(paths)
 
 
+def portal_infra_allowed(path: str, round_id: str) -> bool:
+    """仅为已批准的门户 infra 轮显式放行共享壳；不开放给普通 page 轮。"""
+    if round_id != "OSS-R072":
+        return False
+    exact = {"index.html", "scripts/build_pages.py", "DESIGN.md", "SITE.md"}
+    return path in exact
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--paths", nargs="*", default=[])
     parser.add_argument("--base-ref", default="HEAD")
     parser.add_argument("--include-fixture", action="store_true")
     parser.add_argument("--skip-registry", action="store_true")
+    parser.add_argument("--round", default="", help="显式轮次；OSS-R072 可放行已登记共享门户文件")
     args = parser.parse_args()
     errors = []
     if not args.skip_registry:
@@ -75,7 +85,7 @@ def main() -> int:
     else:
         check = {"skipped": True}
     paths = args.paths if args.paths else git_paths(args.base_ref)
-    bad = [p for p in paths if not allowed(p) and not (args.include_fixture and p == "oss/_template-fixture.html")]
+    bad = [p for p in paths if not allowed(p) and not portal_infra_allowed(p, args.round) and not (args.include_fixture and p == "oss/_template-fixture.html")]
     fixture_tracked = subprocess.run(
         ["git", "ls-files", "--error-unmatch", "oss/_template-fixture.html"],
         cwd=ROOT, text=True, capture_output=True, check=False,

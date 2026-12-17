@@ -700,6 +700,49 @@ def relative_href(from_rel: str, to_rel: str) -> str:
     return value
 
 
+def portal_config() -> dict:
+    path = DATA_DIR / "portal.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {"release_state": "preview", "public_nav": False, "public_search": False}
+
+
+def preview_enabled() -> bool:
+    config = portal_config()
+    return config.get("release_state") in {"preview", "hidden"} and config.get("public_nav") is not True
+
+
+def preview_href(href: str, from_rel: str) -> str:
+    """preview 仅用于站内验收链接；canonical/sitemap 永不调用此函数。"""
+    if not preview_enabled():
+        return href
+    path, sep, fragment = href.partition("#")
+    if not path or path.startswith(("http://", "https://", "mailto:", "tel:", "javascript:")):
+        return href
+    target_path = ((ROOT / from_rel).parent / path).resolve()
+    try:
+        target_path.relative_to(ROOT.resolve())
+    except ValueError:
+        return href
+    if target_path.suffix and target_path.suffix != ".html":
+        return href
+    if "oss_preview=1" in path:
+        return href
+    return path + ("&" if "?" in path else "?") + "oss_preview=1" + (sep + fragment if sep else "")
+
+
+def decorate_internal_preview_links(html_text: str, from_rel: str) -> str:
+    """统一处理正文静态 href；不改 data-* 候选、canonical、资源或外部链接。"""
+    if not preview_enabled():
+        return html_text
+
+    def repl(match: re.Match) -> str:
+        prefix, href, suffix = match.group(1), match.group(2), match.group(3)
+        return prefix + preview_href(href, from_rel) + suffix
+
+    return re.sub(r'(\bhref=")([^"]+)(")', repl, html_text)
+
+
 PROCESS_MARKERS = re.compile(
     r"构建(?:失败|通过|复核|未通过|结果)?|go\s+build|子包(?:导入|构建)|导入通过|"
     r"许可(?:证)?(?:实读|实证|核验|复核|迁移|为|字段|记录)|^(?:许可|许可证).{0,8}(?:实读|实证|核验|复核)|"
@@ -830,23 +873,36 @@ def shell_page(
     # 上面的切片保留目录前缀，例如 ../../；OSS 首页另行计算。
     oss_home = relative_href(rel_path, "oss/index.html")
     search_href = prefix + "search.html"
+    home_href = prefix + "index.html"
+    tools_href = home_href + "#tool-sets"
+    oss_nav_href = preview_href(oss_home, rel_path)
+    home_preview_href = preview_href(home_href, rel_path)
+    search_preview_href = preview_href(search_href, rel_path)
+    is_oss_home = rel_path == "oss/index.html"
+    is_oss_content = rel_path.startswith("oss/")
+    is_search = rel_path == "search.html"
     scripts = ""
     index_path = ASSETS_DIR / "search-index-oss.js"
     index_version = hashlib.sha256(index_path.read_bytes()).hexdigest()[:12] if index_path.exists() else "0"
+    search_script_path = ASSETS_DIR / "oss-search.js"
+    search_version = hashlib.sha256(search_script_path.read_bytes()).hexdigest()[:12] if search_script_path.exists() else "0"
+    portal_entry_path = ASSETS_DIR / "oss-portal-entry.js"
+    portal_entry_version = hashlib.sha256(portal_entry_path.read_bytes()).hexdigest()[:12] if portal_entry_path.exists() else "0"
     if include_search_index:
         scripts += f'<script src="{e(prefix)}assets/search-index-oss.js?v={index_version}" defer></script>\n'
-    scripts += f'<script src="{e(prefix)}assets/oss-search.js?v={index_version}" defer></script>'
+    scripts += f'<script src="{e(prefix)}assets/oss-search.js?v={search_version}" defer></script>'
+    scripts += f'\n<script src="{e(prefix)}assets/oss-portal-entry.js?v={portal_entry_version}" defer></script>'
     crumb_items = []
     for name, href in crumbs:
         if href:
-            crumb_items.append(f'<li><a href="{e(href)}">{e(name)}</a></li>')
+            crumb_items.append(f'<li><a href="{e(preview_href(href, rel_path))}">{e(name)}</a></li>')
         else:
             crumb_items.append(f'<li aria-current="page">{e(name)}</li>')
     structured = "\n".join(
         '<script type="application/ld+json">' + compact_json(data) + "</script>"
         for data in (json_ld or [])
     )
-    return f"""<!DOCTYPE html>
+    page_html = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -877,12 +933,11 @@ def shell_page(
 <body class="oss-page {e(body_class)}" {body_attrs}>
 <header class="top oss-site-header">
   <div class="wrap oss-wrap oss-header-inner">
-    <a class="brand oss-brand" href="{e(prefix)}index.html">小凝 AI 工具集</a>
+    <a class="brand oss-brand" href="{e(home_preview_href)}">小凝 AI 工具集</a>
     <nav class="oss-nav" aria-label="主导航">
-      <a href="{e(prefix)}index.html">主站</a>
-      <a href="{e(prefix)}index.html">工具</a>
-      <a href="{e(oss_home)}" aria-current="page">开源库</a>
-      <a href="{e(search_href)}">搜索</a>
+      <a href="{e(preview_href(tools_href, rel_path))}">工具</a>
+      <a href="{e(oss_nav_href)}"{' aria-current="page"' if is_oss_content else ''}>开源库</a>
+      <a href="{e(search_preview_href)}"{' aria-current="page"' if is_search else ''}>搜索</a>
     </nav>
   </div>
 </header>
@@ -893,7 +948,7 @@ def shell_page(
 <footer class="oss-site-footer">
   <div class="wrap oss-wrap">
     {AUTHOR_HTML}
-    <p class="oss-footer-links"><a href="{e(prefix)}index.html">返回主站</a><a href="{e(oss_home)}">开源库首页</a><a href="{e(search_href)}">搜索</a></p>
+    <p class="oss-footer-links"><a href="{e(home_preview_href)}">返回主站</a><a href="{e(oss_nav_href)}">开源库首页</a><a href="{e(search_preview_href)}">搜索</a></p>
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。预览内容暂不参与搜索引擎索引。</p>
   </div>
 </footer>
@@ -901,6 +956,8 @@ def shell_page(
 </body>
 </html>
 """
+    head, sep, body_html = page_html.partition("</head>")
+    return head + sep + decorate_internal_preview_links(body_html, rel_path)
 
 
 def lib_meta(lib: dict, include_confidence: bool = True) -> str:
@@ -942,8 +999,8 @@ def scenario_url(l1: dict, scenario: dict, current_rel: str) -> str:
 def render_portal(categories, scenarios, libs) -> str:
     rel = "oss/index.html"
     built = sum(bool(x.get("built")) for x in libs)
-    active = sum(bool(x.get("build_page")) for x in scenarios)
-    cat_map = {x["id"]: x for x in categories}
+    config = portal_config()
+    kicker = "开源库目录 · 预览" if config.get("release_state") != "public" else "开源代码工具说明书"
     cards = []
     for cat in categories:
         href = relative_href(rel, f"oss/c/{cat['id']}/index.html")
@@ -956,7 +1013,7 @@ def render_portal(categories, scenarios, libs) -> str:
 </article>""")
     content = f"""
 <header class="oss-hero">
-  <p class="oss-kicker">OSS 开源代码说明书 · 目录预览</p>
+  <p class="oss-kicker">{e(kicker)}</p>
   <h1>先判断是否适合，再打开仓库</h1>
   <p class="oss-lead">覆盖 {len(libs)} 个 Go 开源库，按 {len(categories)} 个技术大类、{len(scenarios)} 个使用场景组织。许可证、质量分级与仓库入口集中呈现；已完成的说明书会逐步补充能力、安装、证据与边界。</p>
   <form class="oss-search" id="oss-search-form" role="search">
@@ -967,9 +1024,9 @@ def render_portal(categories, scenarios, libs) -> str:
   <p class="oss-search-hint" id="oss-search-status" aria-live="polite">已索引 {len(libs)} 个库与全部分类/场景；{built} 个已有独立说明书，其余结果定位到分类中的库卡。</p>
   <div class="oss-search-results" id="oss-search-results" hidden></div>
   <dl class="oss-stats">
-    <div><dt>注册表主集</dt><dd>{len(libs)}</dd></div>
+    <div><dt>库条目</dt><dd>{len(libs)}</dd></div>
     <div><dt>技术分类</dt><dd>{len(categories)}</dd></div>
-    <div><dt>独立场景页</dt><dd>{active}</dd></div>
+    <div><dt>使用场景</dt><dd>{len(scenarios)}</dd></div>
     <div><dt>已完成说明书</dt><dd>{built}</dd></div>
   </dl>
 </header>

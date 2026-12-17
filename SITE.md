@@ -34,11 +34,11 @@
 
 ## 3. 导航结构
 
-- 全局头：统一门户 / 工具 / 开源库（OSS preview 或 Phase 5 公开）/ 搜索；既有副门户与博客链接按原页面保留。
-- OSS 面包屑：首页 / 开源库 / L1 / L2 / 库名；任意 `/oss/` 页 1 击回 OSS 首页、2 击回主站。
+- 根首页、搜索与 `/oss/**` 的 K0 为：品牌（回首页）/ 工具 / 开源库 / 搜索；OSS 当前态用 `aria-current="page"`。其他页面族的覆盖按 `docs/方案/04` §3.1 分轮接入，R075 盘点并处理历史页与例外，不得把 R072 称为全站 K0 已统一。
+- OSS 面包屑：首页 / 开源库 / L1 / L2 / 库名；任意 `/oss/` 页 1 击回 OSS 首页、2 击回主站。preview 中站内链接保留 `oss_preview=1`，canonical/XML/JSON-LD 不带该参数。
 - 层级 ≤3：门户 → 副门户/分类 → 落地页/工具；任意页可一键回门户或搜索。
-- 灰度真源：`data/oss/portal.json`。R002 为 preview：根入口默认隐藏，`?oss_preview=1` 可见；`?scope=oss` 可验收；Phase 5 才公开导航、sitemap/llms 与去 noindex。
-- 首页首屏必须出现：三条主线（1041/131/30）、搜索框、最新文章 3 卡。
+- 灰度真源：`data/oss/portal.json`。R072–R075 为 preview：根入口默认隐藏，`?oss_preview=1` 可见；`?scope=oss` 可验收；R076 经独立评审和主人当次确认后才 Phase 5 公开导航、sitemap/llms 与去 noindex。
+- 根首页首屏：H1、定位、搜索与 OSS 入口；其后为 12 个在线工具分类和博客单卡。OSS 卡区分 2,454 个库条目与已完成说明书数，具体 built 以注册表为准。
 
 ## 4. 内容模型
 
