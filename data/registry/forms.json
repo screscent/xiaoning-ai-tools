@@ -25995,10 +25995,14 @@
    "compose": "{value}",
    "example": "[1,2,2,3]",
    "submitLabel": "去重",
-   "hint": "重复项只留一次，标量与对象都按值去重；结果保留原始顺序。",
-   "empty": "粘贴 JSON 数组后点击「去重」",
+   "hint": "对象按键名集合比较（成员顺序不影响），数组顺序敏感；数字按 JSON 值精确相等（1 与 1.0、-0 与 0 相等），保留首次项原文与顺序。可核对重复位置并导出当前筛选 TSV。",
+   "empty": "粘贴 JSON 数组后点击「去重」；默认示例可直接运行",
    "result": {
-    "primaryMatch": "^去重 "
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^去重 ",
+    "title": "去重后的 JSON",
+    "tag": "首次保留 · 结构相等"
    },
    "presets": [
     {
@@ -26025,7 +26029,19 @@
       "value": "{\"a\":1}"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "uniq-duplicate-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "uniq-duplicate-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonx::jsonl": {
    "toolset": "jsonx",

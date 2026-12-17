@@ -1233,17 +1233,186 @@ function jxSortKeys(s){
   }catch(e){if(e&&e.__sortCode&&e.message)return fail(e.message);return fail('排序失败：当前 JSON 超出浏览器处理能力，请减少嵌套、节点或数组长度后重试')}
 }
 function jxUniq(s){
-  let v;
-  try{v=JSON.parse(String(s))}catch(e){return 'JSON 解析失败：'+e.message}
-  if(!Array.isArray(v))return '请输入 JSON 数组';
-  const seen=new Set(), out=[];
-  v.forEach(x=>{
-    const k=x&&typeof x==='object'?JSON.stringify(x):String(x);
-    if(seen.has(k))return;
-    seen.add(k);
-    out.push(x);
-  });
-  return '去重 '+(v.length-out.length)+' / '+v.length+' 项\n'+JSON.stringify(out,null,2);
+  const INPUT_LIMIT=2000000,NODE_LIMIT=40000,DEPTH_LIMIT=256,ARRAY_LIMIT=20000,OUTPUT_LIMIT=2000000;
+  const SYNTAX_MSG='解析失败：JSON 语法不正确，请检查双引号、逗号和括号；例如 [1,2,2,3]';
+  const fail=message=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};
+  if(typeof s!=='string')s=String(s==null?'':s);
+  if(!s||/^[\t\r\n ]*$/.test(s))return fail('请输入 JSON 数组：最外层必须是数组，例如 [1,2,2,3]');
+  if(s.length>INPUT_LIMIT)return fail('JSON 输入过大：最多支持 2000000 个 UTF-16 码元');
+  let source=s.charCodeAt(0)===0xFEFF?s.slice(1):s;
+  const n=source.length;
+  {
+    let depth=0,inStr=false,esc=false;
+    for(let j=0;j<n;j++){
+      const c=source[j];
+      if(inStr){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inStr=false;continue;}
+      if(c==='"')inStr=true;
+      else if(c==='{'||c==='['){if(++depth>DEPTH_LIMIT)return fail('JSON 嵌套过深：最多支持 256 层，根节点计 1 层');}
+      else if(c==='}'||c===']')depth--;
+    }
+  }
+  let i=0;
+  const syntax=()=>{const e=new Error(SYNTAX_MSG);e.__syn=1;throw e};
+  const ws=()=>{while(i<n&&(source[i]===' '||source[i]==='\t'||source[i]==='\r'||source[i]==='\n'))i++};
+  const escMap={'"':'"','\\':'\\','/':'/','b':'\b','f':'\f','n':'\n','r':'\r','t':'\t'};
+  function parseString(){
+    i++;let out='';
+    while(i<n){
+      const ch=source[i],code=source.charCodeAt(i);
+      if(ch==='"'){i++;return out;}
+      if(code<0x20)syntax();
+      if(ch!=='\\'){out+=ch;i++;continue;}
+      i++;
+      if(i>=n)syntax();
+      const e=source[i];i++;
+      if(Object.prototype.hasOwnProperty.call(escMap,e)){out+=escMap[e];continue;}
+      if(e!=='u')syntax();
+      if(i+4>n||!/^[0-9a-fA-F]{4}$/.test(source.slice(i,i+4)))syntax();
+      out+=String.fromCharCode(parseInt(source.slice(i,i+4),16));
+      i+=4;
+    }
+    syntax();
+  }
+  const numberRe=/-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;
+  function parseValue(depth){
+    ws();
+    if(i>=n)syntax();
+    const ch=source[i];
+    if(ch==='{'){
+      i++;const pairs=[];ws();
+      if(source[i]==='}'){i++;return {kind:'object',pairs};}
+      while(true){
+        ws();if(i>=n||source[i]!=='"')syntax();
+        const key=parseString();
+        ws();if(source[i]!==':')syntax();i++;
+        const val=parseValue(depth+1);
+        pairs.push([key,val]);
+        ws();
+        if(source[i]==='}'){i++;return {kind:'object',pairs};}
+        if(source[i]!==',')syntax();i++;
+        ws();if(source[i]==='}')syntax();
+      }
+    }
+    if(ch==='['){
+      i++;const items=[];ws();
+      if(source[i]===']'){i++;return {kind:'array',items};}
+      while(true){
+        items.push(parseValue(depth+1));
+        ws();
+        if(source[i]===']'){i++;return {kind:'array',items};}
+        if(source[i]!==',')syntax();i++;
+        ws();if(source[i]===']')syntax();
+      }
+    }
+    if(ch==='"')return {kind:'string',value:parseString()};
+    if(source.startsWith('true',i)){i+=4;return {kind:'boolean',value:true};}
+    if(source.startsWith('false',i)){i+=5;return {kind:'boolean',value:false};}
+    if(source.startsWith('null',i)){i+=4;return {kind:'null',value:null};}
+    numberRe.lastIndex=i;const m=numberRe.exec(source);
+    if(m){const raw=m[0];i=numberRe.lastIndex;return {kind:'number',raw};}
+    syntax();
+  }
+  let root;
+  try{ws();root=parseValue(1);ws();if(i!==n)syntax();}catch(e){return fail(SYNTAX_MSG);}
+  let nodes=0,objects=0,arrays=0,arrayElements=0,unsafeNumbers=0,overflowNumbers=0,scanFail=null;
+  function scan(v,depth){
+    if(scanFail)return;
+    nodes++;
+    if(nodes>NODE_LIMIT){scanFail='JSON 节点过多：最多支持 40000 个';return;}
+    if(depth>DEPTH_LIMIT){scanFail='JSON 嵌套过深：最多支持 256 层，根节点计 1 层';return;}
+    if(v.kind==='object'){
+      objects++;
+      const seen=new Set();
+      for(const pair of v.pairs){
+        const k=pair[0];
+        if(seen.has(k)){scanFail='JSON 成员重复：同一对象不能出现重复成员';return;}
+        seen.add(k);
+        scan(pair[1],depth+1);
+        if(scanFail)return;
+      }
+    }else if(v.kind==='array'){
+      arrays++;
+      arrayElements+=v.items.length;
+      if(arrayElements>ARRAY_LIMIT){scanFail='数组元素过多：合计最多支持 20000 个';return;}
+      for(const child of v.items){scan(child,depth+1);if(scanFail)return;}
+    }else if(v.kind==='number'){
+      const num=Number(v.raw),finite=Number.isFinite(num);
+      const unsafe=!finite||(Number.isInteger(num)&&Math.abs(num)>Number.MAX_SAFE_INTEGER);
+      if(unsafe){unsafeNumbers++;if(!finite)overflowNumbers++;}
+    }
+  }
+  scan(root,1);
+  if(scanFail)return fail(scanFail);
+  if(root.kind!=='array')return fail('请输入 JSON 数组，例如 [1,2,2,3]');
+  function numberKey(raw){
+    const sign=raw[0]==='-'?-1:1;
+    const s=sign<0?raw.slice(1):raw;
+    let mantissa=s,exp=0n;
+    const ei=s.search(/[eE]/);
+    if(ei>=0){mantissa=s.slice(0,ei);let et=s.slice(ei+1);if(et[0]==='+')et=et.slice(1);exp=BigInt(et);}
+    const dot=mantissa.indexOf('.');
+    const whole=dot>=0?mantissa.slice(0,dot):mantissa;
+    const frac=dot>=0?mantissa.slice(dot+1):'';
+    const digits=whole+frac;
+    let leading=0;while(leading<digits.length&&digits[leading]==='0')leading++;
+    const nonzero=digits.slice(leading);
+    if(!nonzero.length)return 'zero';
+    const scientific=BigInt(whole.length-1-leading)+exp;
+    let end=nonzero.length;while(end>0&&nonzero[end-1]==='0')end--;
+    const significant=nonzero.slice(0,end);
+    return (sign<0?'-':'+')+significant+'e'+scientific.toString();
+  }
+  function canonical(node){
+    if(node.kind==='null')return 'null';
+    if(node.kind==='boolean')return 'bool:'+(node.value?'true':'false');
+    if(node.kind==='string')return 'string:'+JSON.stringify(node.value);
+    if(node.kind==='number')return 'number:'+numberKey(node.raw);
+    if(node.kind==='array')return 'array:['+node.items.map(canonical).join(',')+']';
+    const pairs=node.pairs.slice().sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+    return 'object:{'+pairs.map(p=>JSON.stringify(p[0])+':'+canonical(p[1])).join(',')+'}';
+  }
+  function serialize(node,level){
+    const pad='  '.repeat(level),inner='  '.repeat(level+1);
+    if(node.kind==='null')return 'null';
+    if(node.kind==='boolean')return node.value?'true':'false';
+    if(node.kind==='number')return node.raw;
+    if(node.kind==='string')return JSON.stringify(node.value);
+    if(node.kind==='array'){
+      if(!node.items.length)return '[]';
+      return '[\n'+node.items.map(x=>inner+serialize(x,level+1)).join(',\n')+'\n'+pad+']';
+    }
+    if(!node.pairs.length)return '{}';
+    return '{\n'+node.pairs.map(p=>inner+JSON.stringify(p[0])+': '+serialize(p[1],level+1)).join(',\n')+'\n'+pad+'}';
+  }
+  function utf16Slice(str,max){
+    if(str.length<=max)return str;
+    const budget=max-1;let out='',units=0;
+    for(const ch of str){const u=ch.length;if(units+u>budget)break;out+=ch;units+=u;}
+    return out+'…';
+  }
+  try{
+    const kept=[],rows=[],groups=[],firstByKey=new Map(),groupByKey=new Map();
+    for(let idx=0;idx<root.items.length;idx++){
+      const item=root.items[idx],index=idx+1,key=canonical(item);
+      if(!firstByKey.has(key)){firstByKey.set(key,index);kept.push(item);continue;}
+      let g=groupByKey.get(key);
+      if(!g){
+        g={groupId:'G'+String(groups.length+1).padStart(5,'0'),keptIndex:firstByKey.get(key),indices:[firstByKey.get(key)],count:1};
+        groupByKey.set(key,g);groups.push(g);
+      }
+      g.indices.push(index);g.count++;
+      rows.push({rowId:'D'+String(rows.length+1).padStart(5,'0'),index:index,keptIndex:firstByKey.get(key),groupId:g.groupId,kind:item.kind,preview:utf16Slice(serialize(item,0),80)});
+    }
+    const arrayText=serialize({kind:'array',items:kept},0);
+    const raw='去重 '+rows.length+' / '+root.items.length+' 项\n'+arrayText;
+    if(raw.length>OUTPUT_LIMIT)return fail('去重结果过大：最多支持 2000000 个输出字符，请减少输入');
+    const stats={status:'ok',total:root.items.length,kept:kept.length,removed:rows.length,duplicateGroups:groups.length,nodes:nodes,objects:objects,arrays:arrays,arrayElements:arrayElements,unsafeNumbers:unsafeNumbers,overflowNumbers:overflowNumbers,outputChars:raw.length,duplicateMembers:0,truncated:false,limits:{input:INPUT_LIMIT,nodes:NODE_LIMIT,depth:DEPTH_LIMIT,arrayElements:ARRAY_LIMIT,output:OUTPUT_LIMIT}};
+    const result=new String(raw);
+    result.__xnUniq={stats:stats,rows:rows,groups:groups};
+    return result;
+  }catch(e){
+    return fail('去重失败：当前 JSON 超出浏览器处理能力，请减少嵌套、节点或数组长度后重试');
+  }
 }
 function jxJsonl(s){
   const t=String(s).trim();
