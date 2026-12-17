@@ -4271,22 +4271,45 @@
     "l2": "cache",
     "confidence": "高",
     "confidence_key": "high",
-    "license": "MIT",
+    "license": "BSD-3-Clause",
     "quality_tier": "推荐",
     "size_mb": 2.2,
     "dependency": "通过",
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的并发安全内存缓存库：以全局 Cache(name) 获取 CacheTable，支持任意类型键值与带访问续期的 lifeSpan、Value/Add/NotFoundAdd/Delete/Exists/Flush/MostAccessed、DataLoader 回填以及 added/about-to-delete 回调；适合进程内短期缓存，但条目过期依赖定时清理且无容量上限或 LRU。",
     "source_seq": 125,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "包级 Cache(table string) 惰性创建并返回全局 *CacheTable；CacheTable 提供 Add/Value/NotFoundAdd/Delete/Exists/Flush/Count/Foreach/MostAccessed、SetDataLoader、Set/Add/RemoveAddedItemCallback、Set/Add/RemoveAboutToDeleteItemCallback 与 SetLogger；CacheItem 提供 NewCacheItem、KeepAlive、LifeSpan/CreatedOn/AccessedOn/AccessCount/Key/Data 与 AboutToExpire 回调；错误哨兵为 ErrKeyNotFound 与 ErrKeyNotFoundOrLoadable。",
+      "本站 go1.27.5 探针：Cache(\"oss_probe\") Flush 后 Count=0；Add(\"user\",2s,\"alice\") 触发 added 回调 1 次、AccessCount=0；Value 两次后 AccessCount=2；Exists(\"user\")=true、Exists(\"missing\")=false、MostAccessed(1) 首位为 user；NotFoundAdd 已存在 key 返回 false、新 key 返回 true 且 Count=2；Delete(\"user\") 触发 about-to-delete 回调并令 Count=1。",
+      "错误与加载器：缺失 Value/Delete 均命中 ErrKeyNotFound（text=`Key not found in cache`）；SetDataLoader 返回 NewCacheItem 时 Value(\"lazy\") 得 `loaded:lazy` 且 Count=2；loader 返回 nil 时命中 ErrKeyNotFoundOrLoadable（text=`Key not found and could not be loaded into cache`）；置空 loader 后 Value 返回 ErrKeyNotFound。",
+      "过期与续期：Add(\"exp\",150ms,\"temp\") 后等待 350ms，Value 得 ErrKeyNotFound 且 about-to-delete 回调增加 1；Add(\"ka\",150ms) 在 90ms 访问一次后 190ms 再访问仍存在，此后静默 220ms 再访问得 ErrKeyNotFound（滑动续期）；Flush 后 Count=0；包测试 `go test github.com/muesli/cache2go -count=1` 通过（3.606s）。"
+    ],
+    "use_cases": [
+      "进程内缓存会话、配置或短时计算结果：Value 命中自动续期（KeepAlive），适合按最近访问时间淘汰的场景。",
+      "按表名区分业务缓存并通过 DataLoader 在未命中时回填数据（如从数据库/远端加载）。",
+      "通过 added/about-to-delete 回调与 MostAccessed 做简单观测、热点统计或审计日志。"
+    ],
+    "boundaries": [
+      "许可证与目录初值不一致：仓库内 LICENSE.txt 全文为 BSD 3-Clause（Copyright (c) 2012 Radu Ioan Fericean; 2013-2017 Christian Muehlhaeuser），含保留版权/二进制再分发声明/不得背书三条款；GitHub API 识别为 other/NOASSERTION，目录原记 MIT。本页已改为 BSD-3-Clause，分发需保留声明与免责条款。",
+      "缓存表名存于包级全局 map 且没有删除表的 API：Cache(name) 一旦调用就一直保留表对象（Flush 只清空条目与计时器），按用户/租户拼接表名会累积内存泄漏。",
+      "lifeSpan 是滑动过期：每次 Value 命中都会 KeepAlive 重置计时；lifeSpan=0 表示永不过期；清理依赖每个表基于最近到期时间安排的 timer goroutine，过期条目要等清理任务运行后才移除，不是逐 key TTL 精确扣时。",
+      "没有容量上限、LRU/LFU 淘汰或内存统计：未过期条目持续占用内存直到显式 Delete/Flush 或过期，需调用方自行限制 key 数量与 value 大小。key 类型为 interface{}，作为 map 键要求可比较（切片/map/函数作为 key 会运行时 panic）。",
+      "DataLoader 在 Value 未命中时调用并以其返回的 *CacheItem 的 lifeSpan/data 写入表（通过 Add 复制）；返回 nil 触发 ErrKeyNotFoundOrLoadable；本次未做并发未命中回填、回调并发或 -race 检测，回调内阻塞/panic 没有隔离。",
+      "仓库无 semver tag，模块代理最新伪版本为 v0.0.0-20221011235721-518229cd8021；go.mod 声明 go 1.15 且无外部依赖；仓库最近推送 2024-07-02、archived=false、默认分支 master；README 仍写 Go 1.2+ 与 GOPATH 用法。",
+      "本站只验证上述 Add/Value/Delete/NotFoundAdd/MostAccessed/loader/过期与滑动续期/Flush 探针和包测试；未验证并发竞态、超大值、跨表隔离、日志回调或生产长时间运行。",
+      "BSD-3-Clause（LICENSE.txt，Copyright (c) 2012 Radu Ioan Fericean; 2013-2017 Christian Muehlhaeuser）。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/muesli/cache2go 伪版本 v0.0.0-20221011235721-518229cd8021（仓库 muesli/cache2go，无 tag）；go.mod 声明 go 1.15、无外部依赖；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/muesli/cache2go -count=1` 通过（3.606s）。",
+      "license_check": "回读模块缓存 LICENSE.txt 为 BSD 3-Clause 全文（Copyright (c) 2012 Radu Ioan Fericean; 2013-2017 Christian Muehlhaeuser）；GitHub API license=other/NOASSERTION；仓库 archived=false，最近推送 2024-07-02，默认分支 master。",
+      "observed": "Add user added_cb=1 access=0 count=1；Value 两次 access=2；Exists user/missing=true/false；MostAccessed(1)=user；NotFoundAdd existing=false new=true count=2；Delete user about_to_delete +1 count=1；missing Value/Delete ErrKeyNotFound text Key not found in cache；loader lazy loaded:lazy count=2；loader fail ErrKeyNotFoundOrLoadable Key not found and could not be loaded into cache；nil loader ErrKeyNotFound；exp 150ms/350ms 后 ErrKeyNotFound 且回调+1；ka 90ms 访问、190ms 再访问仍存在，之后静默 220ms ErrKeyNotFound；Flush count=0。",
+      "note": "结果仅证明该伪版本在 go1.27.5 下上述内存缓存探针与包测试；不代表并发竞态、海量 key/大 value、跨表长期运行或 loader 并发安全保证。"
+    },
     "updated_at": "2026-12-16"
   },
   {
