@@ -288,15 +288,37 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的 A2A Agent Development Kit：提供 Agent Card/Message/Part/Task 等 A2A 协议类型、Part 编解码与消息/CloudEvent 辅助函数，以及 server/client 包用于搭建和调用 A2A 智能体；适合多智能体协作服务，但项目处于早期阶段、API 可能破坏性变更且依赖较重。",
     "source_seq": 10,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "types 包定义 A2A 协议类型（AgentCard/Message/Part/Task 等）与辅助构造器：CreateTextPart/CreateDataPart/CreateFilePart、Part.IsFile/DataMap、MarshalParts/UnmarshalParts/UnmarshalPart；Message 实现自定义 UnmarshalJSON 自动还原 Parts。",
+      "本站 go1.27.5 探针：Text/Data/File 三个 Part 经 MarshalParts 得 191 字节 JSON `[{\"metadata\":{\"lang\":\"zh\"},\"text\":\"hello ADK\"},{\"data\":{\"count\":3,\"ok\":true},\"metadata\":{\"lang\":\"zh\"}},{\"filename\":\"a.txt\",\"mediaType\":\"text/plain\",\"metadata\":{\"lang\":\"zh\"},\"raw\":\"aGVsbG8=\"}]`；UnmarshalParts 还原 3 个 Part，文本/Datamap/IsFile 均符合预期。",
+      "消息与事件辅助：NewAssistantMessage、NewToolResultMessage、NewStreamingStatusMessage、NewInputRequiredMessage 以及 NewAgentEvent/NewDeltaEvent/NewIterationCompletedEvent/NewMessageEvent 构造 CloudEvent；探针中 NewToolResultMessage 序列化为 `{\"messageId\":\"tool-result-tc1\",\"parts\":[{\"data\":{\"error\":false,\"result\":{\"ok\":true},\"tool_call_id\":\"tc1\",\"tool_name\":\"echo\"}}],\"role\":\"ROLE_AGENT\"}`。",
+      "非法输入：UnmarshalPart 收到坏 JSON、UnmarshalParts 收到非数组、元素中含坏 JSON、Message 中 `{\"text\":123}` 字段类型错误均返回非 nil 错误；types 包测试 `go test github.com/inference-gateway/adk/types -count=1` 通过（0.420s）。"
+    ],
+    "use_cases": [
+      "搭建符合 A2A 协议的 Go 智能体服务或客户端，复用 types 包交换 AgentCard、Message、Task、Part。",
+      "把文本/结构化数据/文件 Part 编码为 A2A JSON，或在服务端解析并回写 Message。",
+      "生成工具结果消息与 CloudEvent 流式增量事件（delta/iteration-completed）。"
+    ],
+    "boundaries": [
+      "README 明确标注 Early Stage Warning：项目处于早期阶段、Breaking changes are expected，生产环境应锁定版本并准备升级改动；这里锁定 v0.35.3。",
+      "MarshalParts(nil) 输出 `null` 而非空数组 `[]`（探针 nil_marshal=\"null\" err=nil）；对期望 JSON 数组的消费方需先规范化空切片。",
+      "NewToolResultMessage 构造的 Message Role 为 RoleAgent，序列化后 role 字段是 `ROLE_AGENT`（大写枚举串），而 Message.UnmarshalJSON 接受普通字符串；与其他 A2A 实现交互时需对齐 role 枚举拼写。",
+      "CreateFilePart 仅按传入指针填充字段，不做 raw/url 至少其一的校验；Part 为宽松结构，符合 IsFile() 定义（Raw 或 URL 非 nil）但不验证文件名/媒体类型与内容一致性。",
+      "模块 go.mod 声明 go 1.27.4，依赖较重（cloudevents、gin、go-oidc、go-jose、mcp-golang、minio、prometheus、redis、zap、opentelemetry 及 inference-gateway/sdk）；拉取/构建成本高于纯工具库。",
+      "本站只实测 types 包的 Part/Message/Event 编解码与错误样本及 types 包测试；未验证 server/client 包、A2A HTTP/JSON-RPC 传输、OIDC 鉴权、Redis/S3 存储、MCP 工具调用、真实 LLM 与多智能体编排。",
+      "版本 v0.35.3，LICENSE 为 Apache License 2.0 全文；GitHub API license=apache-2.0；仓库 archived=false，最近推送 2026-12-14，默认分支 main。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/inference-gateway/adk v0.35.3（仓库 inference-gateway/adk，main 最新 tag）；go.mod 声明 go 1.27.4，依赖 cloudevents、gin、go-oidc、go-jose、mcp-golang、minio、prometheus、redis、zap、otel 与 inference-gateway/sdk v1.48.0 等；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/inference-gateway/adk/types -count=1` 通过（0.420s）。",
+      "license_check": "回读模块缓存 LICENSE 为 Apache License Version 2.0 全文；GitHub API license=apache-2.0；仓库 archived=false，最近推送 2026-12-14，默认分支 main。",
+      "observed": "三 Part MarshalParts 得 191 字节 JSON（text/data/file 各一，metadata lang=zh）；UnmarshalParts err=nil count=3 text=hello ADK dataMap=map[count:3 ok:true] isFile=false/true；Message JSON 解析 role=agent id=m1 parts=2；NewToolResultMessage JSON role=ROLE_AGENT data 含 tool_call_id/tool_name/result/error；4 个非法输入均报错；MarshalParts(nil)=\"null\" err=nil。",
+      "note": "结果仅证明 v0.35.3 types 包在 go1.27.5 下上述 Part/Message/Event 编解码与错误样本及 types 包测试；不代表 server/client、传输层、鉴权、存储或 LLM 集成保证。"
+    },
     "updated_at": "2026-12-16"
   },
   {
