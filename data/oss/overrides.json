@@ -1,6 +1,47 @@
 {
   "items": [
     {
+      "id": "dimuska139-go-email-normalizer-v2",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R142：按轮次将候选 github.com/dimuska139/go-email-normalizer/v2 从 T-A 升级为 T-B；依据 v2.0.1 的 go.mod/LICENSE/README/源码、go1.27.5 十家服务商规则与自定义规则/畸形输入/AddRule 边界探针和上游测试整理。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的邮箱地址归一化库：使用 Normalizer 按域名匹配内置 Google/Apple/Yahoo/Outlook/Protonmail/Yandex 等十家服务商规则，去除 Gmail 点号与 + 后缀、处理别名域与大小写，也支持 AddRule 注册自定义 ProcessUsername/ProcessDomain 规则；适合注册查重与统计前的邮箱规范化，但不校验邮箱语法且规则覆盖有限。",
+        "capabilities": [
+          "包名 emailnormalizer；导出 NewNormalizer()、(*Normalizer).AddRule(domain, NormalizingRule)、(*Normalizer).Normalize(email) string；NormalizingRule 接口为 ProcessUsername(string) string 与 ProcessDomain(string) string；内置规则 AppleRule/FastmailRule/GoogleRule/MicrosoftRule/ProtonmailRule/RackspaceRule/RamblerRule/YahooRule/YandexRule/ZohoRule，默认注册 icloud.com/me.com、fastmail 域名、gmail/googlemail/google.com、hotmail/live/msn/outlook/passport 系列、protonmail/proton.me/pm.me、emailsrvr.com、rambler.ru 系列、yahoo 多地区与 ymail、yandex 多地区与 ya.ru、zoho.com。",
+          "Google 与通用探针：vasya+pupkin@gmail.com→vasya@gmail.com；t.e-St+vasya@gmail.com→te-st@gmail.com；t.e-St+@googlemail.com→te-st@gmail.com；t.e-St+@google.com→te-st@google.com（google.com 保留域名，其余 Google 域归 gmail.com）；a.b-c+d@gmail.com→ab-c@gmail.com；.user@gmail.com→user@gmail.com；a_b@GMAIL.COM→a_b@gmail.com；a+b+c@gmail.com→a@gmail.com；未知域 t.e+tag@unknown.org 原样保留用户名但域名小写；\" tE-S-t@CustomRules.com.\"→tE-S-t@customrules.com。",
+          "各服务商规则探针：Yahoo t+.-est@yahoo.com→t+.est@yahoo.com（仅去 -，保留 +）；Apple t.e+tag@me.com 与 @icloud.com 均→t.etag@icloud.com（去 +、域归 icloud.com）；Microsoft/Outlook/Fastmail/Rackspace/Zoho/Rambler t.e+tag→t.etag 并保留各自域名；Protonmail t.e+tag@protonmail.com→te@protonmail.com、@proton.me→te@proton.me（lower、去点、截 +，域名保持）；Yandex @yandex.com/@ya.ru/@narod.ru 均→t.etag@yandex.ru（去 +、- 变 .、域统一 yandex.ru）。",
+          "边界与自定义规则探针：首尾空格与一个或多个末尾点被移除（\"email@gmail.com. \"→email@gmail.com；\"a..b@gmail.com..\"→ab@gmail.com）；无 @ 的 \"emAilgmail.cOm.\"→\"emAilgmail.cOm\"（不 lowercase）；多 @ \"a@b@c.com\"、空本地 \"@gmail.com\"、空域 \"user@\" 不报错原样/按规则输出；局部空格 \"a b@gmail.com\" 保留；\"user@.gmail.com\" 保留；AddRule(\"customrules.com\",&dashRule) 后 \" tE-S-t@CustomRules.com.\"→\"tESt@customrules.com\"；AddRule 键大小写敏感（\"Example.COM\" 不命中、小写键命中输出 ABC@domain.example）；可覆盖内置 gmail.com 规则；AddRule(domain,nil) 后 Normalize 该域触发 nil pointer dereference panic。上游测试 `go test github.com/dimuska139/go-email-normalizer/v2 -count=1` 通过（0.207s；另次 0.483s）。"
+        ],
+        "use_cases": [
+          "用户注册/登录去重前把邮箱转为规范形式（如 Google 的 vasya+pupkin@gmail.com 与 v.a.s.y.a@gmail.com 归一为 vasya@gmail.com），降低同一用户重复注册。",
+          "邮件营销/CRM 统计前清洗邮箱域别名与大小写：把 googlemail.com 归 gmail.com、me.com 归 icloud.com、yandex.com/ya.ru 归 yandex.ru 等。",
+          "按服务商规则处理用户名别名：Gmail/Protonmail 去点与 + 后缀、Yahoo 去 -、Microsoft/Apple 等去 +，或接入自定义服务商规则（AddRule 实现 NormalizingRule）。",
+          "作为数据管道预处理步骤：先 Trim 空格与尾点、统一域名小写，再对未知域保留用户名大小写仅规范化域名（邮件投递/日志分类时保持原地址语义）。"
+        ],
+        "boundaries": [
+          "不校验邮箱语法：Normalize 只做 TrimSpace/TrimRight(\".\")、按 @ 切一次并应用规则；无 @、多个 @、空用户名（@gmail.com）、空域名（user@）、局部含空格（\"a b@gmail.com\"）都不会报错，直接返回原样或按规则处理，不能当作邮箱合法性校验器。",
+          "未知域只 lowercase 域名，不改用户名（保留大小写）：emAil@tEsT.cOm.→emAil@test.com；无 @ 的字符串只做首尾空白/trailing dot 处理且保留大小写（emAilgmail.cOm.→emAilgmail.cOm）；因此若业务要求全小写，需自行 lowercase 用户名或全部返回后自行处理。",
+          "各服务商规则差异明显且为硬编码：Google 去点+截 + 且 google.com 例外保留域名；Protonmail 去点+截 + 但域名不归并；Yahoo 只去 -（保留 +）；Apple/Microsoft/Fastmail/Rackspace/Zoho/Rambler 只去 +（保留点）；Yandex 去 +、- 变 . 且所有 Yandex 域统一为 yandex.ru；Apple 的 me.com/icloud.com 统一为 icloud.com；规则列表在 domains.go/各 *_rule.go 中硬编码，可能滞后服务商新增别名。",
+          "AddRule 键必须是小写域名：Normalize 会先 strings.ToLower(domain) 再查 rules map，传 \"Example.COM\" 键不会被 \"abc@example.com\" 命中（探针输出保持 abc@example.com）；应始终用 lowercase 键注册；AddRule 可覆盖内置规则（探针覆盖 gmail.com 后输出 A.B+C@domain.example）。",
+          "nil 规则会导致 panic：AddRule(domain, nil) 后 Normalize 该域会调用 nil 接口方法触发 nil pointer dereference（探针 recover 捕获）；AddRule 也不做域名合法性或空策略校验，生产应先校验 strategy 非 nil。",
+          "Normalizer 不含锁、非并发写安全：rules 是普通 map，NewNormalizer 初始化后只读调用 Normalize 通常安全，但多 goroutine 同时 AddRule 与 Normalize 会产生数据竞争；应在启动阶段配置完规则后再并发使用。",
+          "TrimRight(prepared, \".\") 移除所有尾部点而非仅一个（a..b@gmail.com..→ab@gmail.com），且会先 TrimSpace；内部空格、前导点（.user@gmail.com 由 Google 规则去点，未知域不处理）、域名中的多余点（user@.gmail.com 不匹配规则）都不做语法修正。",
+          "规则语义不是严格 RFC 5322/5343 规范化：不处理国际化域名 Punycode/Unicode 归一、引号本地部、大小写折叠 Quoted-Printable、注释或显示名（\"Name <a@b.com>\" 不解析）；Gmail 的点号忽略与 + 截断是服务商约定，不等于标准化邮箱格式。",
+          "版本与依赖：v2.0.1（tag 2024-06-05；仓库默认分支 master、最近推送 2025-01-26、archived=false）；go.mod 声明 go 1.14，require github.com/stretchr/testify v1.6.1（仅测试使用，运行代码只用标准库 strings）；MIT License（Copyright (c) 2020 Dmitriy Swiridov），GitHub API license=mit；模块路径为 /v2。",
+          "测试与范围：上游测试（normalizer_test.go 与各服务商规则测试）在 go1.27.5 darwin/arm64 通过（0.207s；另次 0.483s）；本次探针为单线程样本，未覆盖全部 describe 域列表逐项、Unicode/IDN、超长字符串 fuzz 或多协程竞争；库只做邮箱字符串规范化，不存储用户、不做重复注册判定或验证码/投递校验。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/dimuska139/go-email-normalizer/v2 v2.0.1（仓库 dimuska139/go-email-normalizer，最新 tag v2.0.1，时间 2024-06-05）；v2 go.mod 声明 go 1.14，require github.com/stretchr/testify v1.6.1（仅测试）；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/dimuska139/go-email-normalizer/v2 -count=1` 通过（0.207s；另次 0.483s）；探针源码/输出见 .trae/reports/oss/probes/R142-dimuska139-go-email-normalizer-v2/。",
+          "license_check": "回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2020 Dmitriy Swiridov；GitHub API license=mit；仓库 archived=false，默认分支 master，最近推送 2025-01-26。",
+          "observed": "Google: vasya+pupkin@gmail.com -> vasya@gmail.com; t.e-St+vasya@gmail.com -> te-st@gmail.com; t.e-St+@googlemail.com -> te-st@gmail.com; t.e-St+@google.com -> te-st@google.com; unknown keeps local case & lower domain; Yahoo removes - only keeps +; Apple strips + and me/icloud -> icloud.com; Microsoft/Fastmail/Rackspace/Zoho/Rambler strip + keep dots/domain; Protonmail strips dots/+ lowercase domain preserved; Yandex strips + converts - to . and all domains -> yandex.ru; trim spaces/trailing dots; no-@ no lowercase; multiple @/empty local/empty domain no error; local spaces kept; AddRule lowercase key works, uppercase key not matched, override gmail works, nil rule panics; tests 0.207s (also 0.483s).",
+          "note": "结果仅证明 v2.0.1 在 go1.27.5 darwin/arm64 下上述归一化探针与上游测试；不代表全部服务商规则、国际化域名、并发安全或邮箱合法性验证。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "moriloop-influxdb-line-protocol-to-json",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R141：按轮次将候选 github.com/moriloop/influxdb-line-protocol-to-json 从 T-A 升级为 T-B；依据伪版本 v0.0.0-20180808074204-18618fc69320 的 LICENSE/README/源码、go1.27.5 LineToMap/LinesToJson/转义/畸形输入/CRLF 探针与上游测试整理，并记录无 go.mod、字符串值、畸形输入 panic 等边界。",
