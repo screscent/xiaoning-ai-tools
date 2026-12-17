@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>darrenparkinson/bamboohr 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="darrenparkinson/bamboohr 是 企业与办公 / ERP/CRM/HR 场景下的 Go 开源库，模块路径为 github.com/darrenparkinson/bamboohr。 查看 Go 模块…">
+<meta name="description" content="Go 的 BambooHR API 客户端：New 创建 Basic 认证客户端（默认 10 秒超时），实现员工目录 GetEmployeeDirectory、按 ID/字段 GetEmployee、员工文件分类列表与… 查看 Go…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/enterprise/darrenparkinson-bamboohr.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="darrenparkinson/bamboohr 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="darrenparkinson/bamboohr 是 企业与办公 / ERP/CRM/HR 场景下的 Go 开源库，模块路径为 github.com/darrenparkinson/bamboohr。 查看 Go 模块…">
+<meta property="og:description" content="Go 的 BambooHR API 客户端：New 创建 Basic 认证客户端（默认 10 秒超时），实现员工目录 GetEmployeeDirectory、按 ID/字段 GetEmployee、员工文件分类列表与… 查看 Go…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/enterprise/darrenparkinson-bamboohr.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="darrenparkinson/bamboohr 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="darrenparkinson/bamboohr 是 企业与办公 / ERP/CRM/HR 场景下的 Go 开源库，模块路径为 github.com/darrenparkinson/bamboohr。 查看 Go 模块…">
+<meta name="twitter:description" content="Go 的 BambooHR API 客户端：New 创建 Basic 认证客户端（默认 10 秒超时），实现员工目录 GetEmployeeDirectory、按 ID/字段 GetEmployee、员工文件分类列表与… 查看 Go…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"darrenparkinson/bamboohr","description":"darrenparkinson/bamboohr 是 企业与办公 / ERP/CRM/HR 场景下的 Go 开源库，模块路径为 github.com/darrenparkinson/bamboohr。","codeRepository":"https://github.com/darrenparkinson/bamboohr","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/enterprise/darrenparkinson-bamboohr.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"darrenparkinson/bamboohr","description":"Go 的 BambooHR API 客户端：New 创建 Basic 认证客户端（默认 10 秒超时），实现员工目录 GetEmployeeDirectory、按 ID/字段 GetEmployee、员工文件分类列表与…","codeRepository":"https://github.com/darrenparkinson/bamboohr","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/enterprise/darrenparkinson-bamboohr.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"企业与办公","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/enterprise/"},{"@type":"ListItem","position":4,"name":"darrenparkinson/bamboohr","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/enterprise/darrenparkinson-bamboohr.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/darrenparkinson/bamboohr" data-key="darrenparkinson-bamboohr">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/enterprise/index.html">企业与办公</a> / <a href="../../c/enterprise/erp/index.html">ERP/CRM/HR</a></p>
   <h1>darrenparkinson/bamboohr</h1>
-  <p class="oss-lead">darrenparkinson/bamboohr 是 企业与办公 / ERP/CRM/HR 场景下的 Go 开源库，模块路径为 github.com/darrenparkinson/bamboohr。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的 BambooHR API 客户端：New 创建 Basic 认证客户端（默认 10 秒超时），实现员工目录 GetEmployeeDirectory、按 ID/字段 GetEmployee、员工文件分类列表与…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/darrenparkinson/bamboohr" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>darrenparkinson/bamboohr 是 企业与办公 / ERP/CRM/HR 场景下的 Go 开源库，模块路径为 github.com/darrenparkinson/bamboohr。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的 BambooHR API 客户端：New 创建 Basic 认证客户端（默认 10 秒超时），实现员工目录 GetEmployeeDirectory、按 ID/字段 GetEmployee、员工文件分类列表与 multipart 上传 UploadEmployeeFile；适合同步 BambooHR 员工与文件，但仅覆盖少数端点、没有用例、3xx/204 处理有缺陷且 employeeID 未转义</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/darrenparkinson/bamboohr" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/enterprise/erp/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>模块 github.com/darrenparkinson/bamboohr（package bamboohr）；导出 New(apikey, companyDomain string, client *http.Client) (*Client,error)（空 key/domain 返回 apikey required/companyDomain required；nil client 默认 Timeout 10s；BaseURL=https://api.bamboohr.com/api/gateway.php/&lt;domain&gt;/v1；Auth=Basic base64(apikey+\&quot;:x\&quot;)）；Client 公开 BaseURL/HTTPClient/Auth；GetEmployeeDirectory(ctx) ([]Employee,error)、GetEmployee(ctx,id,fields ...EmployeeField) (Employee,error)、GetEmployeeFilesAndCategories(ctx,id) ([]EmployeeCategory,error)、UploadEmployeeFile(ctx,employeeID,categoryID,fileName,filePath,share) error；类型 Employee/EmployeeResponse/EmployeeField（17 个字段常量 DisplayName/FirstName/.../CanUploadPhoto）、EmployeeCategoryResponse/EmployeeCategory/File。</li><li>查询探针（httptest+覆盖 BaseURL 抓 10 请求）：GetEmployeeDirectory GET /api/gateway.php/acme/v1/employees/directory，Authorization `Basic c2VjcmV0LWtleTp4`、Accept application/json；解出 2 员工：photoUploaded:true 为 *bool true、canUploadPhoto:0 为 *int 非 nil 0，缺失字段为 nil 指针；GetEmployee(42) 默认带 `fields=DisplayName%2CFirstName%2C...%2CCanUploadPhoto`（17 字段全量），自定义传 DisplayName,FirstName 得 `fields=DisplayName%2CFirstName`；id=&quot;42/extra&quot; 未转义直接拼成路径 /employees/42/extra。</li><li>文件探针：GetEmployeeFilesAndCategories(7) GET /api/gateway.php/acme/v1/employees/7/files/view/，解出 category id=3 name=Docs 与 file id=9 name=a.txt；UploadEmployeeFile(7,3,hello.txt,本地文件,yes) POST /api/gateway.php/acme/v1/employees/7/files/，Content-Type multipart/form-data，表单字段 category=3、fileName=hello.txt、share=yes、file 部分 filename=hello.txt（application/octet-stream，内容 hello），201 返回 nil；本地文件不存在返回 open ... no such file 且不发请求。</li><li>状态/错误探针：401 返回 `error from bamboo, status code: 401`（不读响应体）；上传返回 204 时 makeRequest 因非 201 进入 json Decode 空 body 返回 `EOF`（虽 2xx 成功）；目录返回 201 时提前 return nil 不解析 body，得 err=nil 且返回 nil 切片（丢失员工数据）；302（禁用重定向）状态 &lt;400 被当成功进入 Decode 空 body 返回 EOF；companyDomain 传 `acme/path?x=1` 不校验，BaseURL 拼成 `.../acme/path?x=1/v1`。上游模块无测试文件，`go test github.com/darrenparkinson/bamboohr -count=1` 输出 [no test files]（exit 0）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/darrenparkinson/bamboohr" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/enterprise/erp/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>Go 服务或同步脚本中读取 BambooHR 员工目录（GetEmployeeDirectory）与单个员工资料（GetEmployee，可指定 DisplayName/FirstName/LastName/WorkEmail 等 17 个字段），同步到内部 HR/IT 系统。</li><li>按员工 ID 列出其文件分类与文件清单（GetEmployeeFilesAndCategories），读取分类 ID/文件元数据用于档案校验或展示。</li><li>以 multipart 方式向指定员工与分类上传文件（UploadEmployeeFile：category/fileName/share/file 字段），自动把员工入职/合同文档推送到 BambooHR。</li><li>通过可替换的 HTTPClient 与公开 BaseURL/Auth 字段接入自定义代理/测试服务，或用 context 控制超时（默认 client 10s）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/darrenparkinson/bamboohr 伪版本 v0.0.0-20201008114907-ff5e3972a74e（仓库 darrenparkinson/bamboohr，无 tag，main 最近推送 2021-01-28）；go.mod 声明 go 1.15，require gopkg.in/errgo.v2 v2.1.0；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/darrenparkinson/bamboohr -count=1` 输出 [no test files]（exit 0）；探针以 httptest 抓包 10 请求（BaseURL 覆盖测试服务），源码/输出见 .trae/reports/oss/probes/R152-darrenparkinson-bamboohr/。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 MIT License，Copyright (c) [2020] [Darren Parkinson]；GitHub API license=mit；仓库 archived=false，默认分支 main，最近推送 2021-01-28。</dd></div><div><dt>observed</dt><dd>New: empty key -&gt; apikey required; empty domain -&gt; companyDomain required; base https://api.bamboohr.com/api/gateway.php/acme/v1; Auth Basic c2VjcmV0LWtleTp4; default timeout 10s. Directory GET /employees/directory with auth/accept; decoded photoUploaded true (*bool) canUploadPhoto 0 (*int nonnil), missing nil. GetEmployee default 17 fields comma encoded; custom 2 fields; id 42/extra -&gt; /employees/42/extra. Files list /employees/7/files/view/ decodes category/file. Upload POST /employees/7/files/ multipart category/fileName/share/file hello.txt -&gt; 201 nil; missing file open error. 401 -&gt; error from bamboo status code 401; upload 204 -&gt; EOF; directory 201 -&gt; nil slice nil err no decode; 302 -&gt; EOF; domain acme/path?x=1 -&gt; malformed BaseURL. Tests [no test files].</dd></div><div><dt>note</dt><dd>结果仅证明该伪版本在 go1.27.5 darwin/arm64 下 httptest 探针与无测试文件事实；未对真实 BambooHR 实例联调，不代表大文件/并发/限流或最新 API 字段兼容。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/darrenparkinson/bamboohr" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/enterprise/erp/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>端点覆盖很少：只实现员工目录、单员工、员工文件列表、员工文件上传；README 明确账号字段接口（Get A List of Fields/Get Details For List Fields）因 ID 不一致被暂时移除；没有新增/更新员工、离职、请假、时间表、报表等端点；缺分页/批量。</li><li>状态码处理有缺陷：makeRequest 把 200&lt;=Status&lt;400 全视为成功（302 也过），但仅 201 提前 return nil；204 或 3xx 会继续 JSON Decode 空 body 返回 `EOF`（探针上传 204 报 EOF 但服务端已成功）；201 又提前返回丢弃响应体（目录返回 201 时 err=nil 但 employees 为 nil）；非 2xx/3xx 只返回 `error from bamboo, status code: N`，不包含响应体错误详情。</li><li>无任何测试文件：`go test github.com/darrenparkinson/bamboohr -count=1` 输出 [no test files]；本页证据来自 httptest 抓包探针（10 个请求）与代码审阅；没有回归测试保障，升级/修改风险需自行覆盖。</li><li>路径/域名未做转义校验：GetEmployee/GetEmployeeFilesAndCategories/UploadEmployeeFile 用 fmt.Sprintf 直接拼 employeeID/categoryID/ids（探针 id=&quot;42/extra&quot; 变成 /employees/42/extra，可路径注入/遍历）；companyDomain 也不校验，传 `acme/path?x=1` 会生成畸形 BaseURL；调用方须自行 URL 编码/白名单校验参数。</li><li>数据模型固定且无 json tag：Employee/Category/File 字段依赖 encoding/json 的字段名大小写不敏感匹配，无法捕获自定义字段或额外字段；PhotoUploaded *bool、CanUploadPhoto *int 用指针区分 0/false 缺失；EmployeeCategoryResponse 内嵌 employee.ID 为 int；字段名与 API 版本变化时可能静默丢字段。</li><li>上传实现细节：UploadEmployeeFile 先 `file, err := os.Open(filePath)` 再 `defer file.Close()` 后判断 err（缺失文件时仍执行 nil Close，探针未 panic 返回 open 错误）；表单字段固定 category/fileName/share/file，part filename 用 filepath.Base；上传响应 201 正常但 200/204 会因 Decode 空 body 报 EOF；不校验文件大小/类型，文件内容直接读入内存 buffer 再发送（大文件占用内存）。</li><li>认证与默认行为：New 仅接受非空 apikey/companyDomain（只做空串校验，无域名格式验证）；Auth 为 Basic base64(apikey+&quot;:x&quot;)（BambooHR API Key 约定密码 x）；Accept 固定 application/json；默认 http.Client Timeout=10s；无重试/退避/限流/代理配置；Client 字段导出可直接改 BaseURL/Auth，便于测试也可绕过校验。</li><li>上下文与并发：GetEmployeeDirectory/GetEmployee/GetEmployeeFilesAndCategories/UploadEmployeeFile 都用 req.WithContext(ctx) 透传 context；但 makeRequest 不区分错误类型（网络错误原样返回，状态错误纯文本），且 HTTPClient 为导出字段，并发修改会产生竞态；只读使用 Client 时各请求独立无共享可变状态。</li><li>版本与维护：伪版本 v0.0.0-20201008114907-ff5e3972a74e（2020-10-08；仓库 archived=false、main、最近推送 2021-01-28、无 tag）；go.mod 声明 go 1.15，require gopkg.in/errgo.v2 v2.1.0；LICENSE MIT（Copyright (c) [2020] [Darren Parkinson]），GitHub API license=mit；旧库多年未更新，BambooHR API 新字段/版本变更可能不兼容。</li><li>测试与验证范围：本次探针覆盖 10 个 httptest 请求（New 校验/默认超时/Auth、目录指针字段、GetEmployee 全量/自定义字段、slash id、files 列表、multipart 上传 201、缺文件、401、204、201 目录、302、domain 注入）；未对真实 BambooHR 实例联调、未做大文件/并发/限流验证；探针输出记录见 .trae/reports/oss/probes/R152-darrenparkinson-bamboohr/。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=71f58a32aaa8" defer></script>
+<script src="../../../assets/search-index-oss.js?v=cd8137a373c2" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
