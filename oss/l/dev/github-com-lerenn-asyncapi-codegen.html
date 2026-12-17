@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>github.com/lerenn/asyncapi-codegen 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="github.com/lerenn/asyncapi-codegen 是 开发与代码 / 生成与规则 场景下的 Go 开源库，模块路径为 github.com/lerenn/asyncapi-codegen。 查看 Go 模块…">
+<meta name="description" content="AsyncAPI 规范的 Go 代码生成器：读取 AsyncAPI 2.6.0/3.0.0 的 YAML/JSON 定义，生成面向 Kafka/NATS/JetStream/自定义 Broker 的控制器与消息类型，并提供…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/github-com-lerenn-asyncapi-codegen.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="github.com/lerenn/asyncapi-codegen 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="github.com/lerenn/asyncapi-codegen 是 开发与代码 / 生成与规则 场景下的 Go 开源库，模块路径为 github.com/lerenn/asyncapi-codegen。 查看 Go 模块…">
+<meta property="og:description" content="AsyncAPI 规范的 Go 代码生成器：读取 AsyncAPI 2.6.0/3.0.0 的 YAML/JSON 定义，生成面向 Kafka/NATS/JetStream/自定义 Broker 的控制器与消息类型，并提供…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/github-com-lerenn-asyncapi-codegen.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="github.com/lerenn/asyncapi-codegen 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="github.com/lerenn/asyncapi-codegen 是 开发与代码 / 生成与规则 场景下的 Go 开源库，模块路径为 github.com/lerenn/asyncapi-codegen。 查看 Go 模块…">
+<meta name="twitter:description" content="AsyncAPI 规范的 Go 代码生成器：读取 AsyncAPI 2.6.0/3.0.0 的 YAML/JSON 定义，生成面向 Kafka/NATS/JetStream/自定义 Broker 的控制器与消息类型，并提供…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"github.com/lerenn/asyncapi-codegen","description":"github.com/lerenn/asyncapi-codegen 是 开发与代码 / 生成与规则 场景下的 Go 开源库，模块路径为 github.com/lerenn/asyncapi-codegen。","codeRepository":"https://github.com/lerenn/asyncapi-codegen","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/github-com-lerenn-asyncapi-codegen.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"github.com/lerenn/asyncapi-codegen","description":"AsyncAPI 规范的 Go 代码生成器：读取 AsyncAPI 2.6.0/3.0.0 的 YAML/JSON 定义，生成面向 Kafka/NATS/JetStream/自定义 Broker 的控制器与消息类型，并提供 Broker…","codeRepository":"https://github.com/lerenn/asyncapi-codegen","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/github-com-lerenn-asyncapi-codegen.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"开发与代码","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/dev/"},{"@type":"ListItem","position":4,"name":"github.com/lerenn/asyncapi-codegen","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/github-com-lerenn-asyncapi-codegen.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/lerenn/asyncapi-codegen" data-key="github-com-lerenn-asyncapi-codegen">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/dev/index.html">开发与代码</a> / <a href="../../c/dev/tooling/index.html">生成与规则</a></p>
   <h1>github.com/lerenn/asyncapi-codegen</h1>
-  <p class="oss-lead">github.com/lerenn/asyncapi-codegen 是 开发与代码 / 生成与规则 场景下的 Go 开源库，模块路径为 github.com/lerenn/asyncapi-codegen。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">AsyncAPI 规范的 Go 代码生成器：读取 AsyncAPI 2.6.0/3.0.0 的 YAML/JSON 定义，生成面向 Kafka/NATS/JetStream/自定义 Broker 的控制器与消息类型，并提供 Broker…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/lerenn/asyncapi-codegen" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>github.com/lerenn/asyncapi-codegen 是 开发与代码 / 生成与规则 场景下的 Go 开源库，模块路径为 github.com/lerenn/asyncapi-codegen。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>AsyncAPI 规范的 Go 代码生成器：读取 AsyncAPI 2.6.0/3.0.0 的 YAML/JSON 定义，生成面向 Kafka/NATS/JetStream/自定义 Broker 的控制器与消息类型，并提供 Broker 控制器、中间件、校验、日志与扩展包；适合事件驱动 API 的代码先行/契约生成，但规范特性覆盖、Broker 集成与生成代码兼容性需按项目核对</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/lerenn/asyncapi-codegen" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/dev/tooling/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>CLI `asyncapi-codegen -i &lt;spec&gt; -p &lt;pkg&gt; -o &lt;out.go&gt;`（或 go:generate）读取 AsyncAPI 定义生成 Go 代码；README 列出 AsyncAPI 2.6.0/3.0.0、Kafka、NATS/JetStream、自定义 Broker、JSON 格式、日志与版本扩展等支持项。</li><li>本站 go1.27.5 探针：对最小 2.6.0 规格（channel /hello subscribe payload {name:string}）运行 `go run github.com/lerenn/asyncapi-codegen/cmd/asyncapi-codegen@v0.65.1 -i asyncapi.yaml -p probe -o gen.go`，退出码 0，生成 gen.go 15,824 字节、含 23 个 func 的控制器代码；随后 `go mod tidy &amp;&amp; go build ./...` 构建生成代码退出码 0。</li><li>错误路径：传入不存在的 missing.yaml，CLI 退出码 1，输出 `open ./missing.yaml: no such file or directory`。</li><li>版本 v0.65.1（go.mod 声明 go 1.24、toolchain go1.24.0；依赖 cloud.google.com/go v0.114.0、validator/v10 v10.20.0、yaml、uuid、strcase 等）；`go test github.com/lerenn/asyncapi-codegen/pkg/asyncapi -count=1` 通过（0.420s；pkg/codegen 无测试文件）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/lerenn/asyncapi-codegen" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/dev/tooling/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>从 AsyncAPI 契约生成 Go 消息结构、订阅/发布控制器与应用骨架，减少手写 Broker 适配样板代码。</li><li>在 Kafka/NATS/JetStream 事件驱动项目中用 go:generate 把 asyncapi.yaml 生成代码纳入构建流程。</li><li>用生成的 AppController/UserController 与 extensions 中间件做消息校验、日志与自定义 Broker 接入（需自行集成验证）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/lerenn/asyncapi-codegen v0.65.1（仓库 lerenn/asyncapi-codegen，main 最新标签）；go.mod 声明 go 1.24、toolchain go1.24.0；本站 go1.27.5 darwin/arm64 经模块代理获取，CLI 生成最小 2.6.0 规格并 `go build ./...` 通过，`go test github.com/lerenn/asyncapi-codegen/pkg/asyncapi -count=1` 通过（0.420s）。</dd></div><div><dt>license_check</dt><dd>回读 v0.65.1 LICENSE 原文为 Apache License 2.0；GitHub API license=apache-2.0；仓库 archived=false，最近推送 2026-12-16。</dd></div><div><dt>observed</dt><dd>minimal spec：CLI 退出码 0，gen.go 15,824 字节、23 个 func、首行声明 generated by asyncapi-codegen v0.65.1；生成代码 `go build ./...` 退出码 0；missing.yaml 退出码 1 并报 open 错误；pkg/asyncapi 测试 0.420s 通过；pkg/codegen 无测试文件。</dd></div><div><dt>note</dt><dd>结果仅证明 v0.65.1 在 go1.27.5 下最小规格生成/编译与 pkg/asyncapi 单测；不代表完整 AsyncAPI 特性、Broker 集成或生产可用性。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/lerenn/asyncapi-codegen" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/dev/tooling/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>README 自述仍在逐步覆盖完整 AsyncAPI 规范，部分特性可能缺失；本站只测最小 2.6.0 规格生成与编译，未覆盖 3.0.0、复杂 schema/$ref/扩展、channel bindings、operation 与消息校验。</li><li>本站未运行 Kafka/NATS/JetStream 实际 Broker 集成，只验证代码生成与编译；生成代码运行时依赖 `github.com/lerenn/asyncapi-codegen/pkg/extensions`，Broker 连接、重试、死信、TLS/认证需按环境验证。</li><li>CLI 仅在一个样本上验证；pkg/codegen 无测试文件，pkg/asyncapi 单测通过（0.420s）；更完整的生成输出回归需自行覆盖。</li><li>项目依赖较多且 go.mod 声明 go 1.24 + toolchain go1.24.0；生成代码与项目 Go 版本/依赖版本需锁定与复现，避免 CI 漂移。</li><li>版本 v0.65.1，Apache License 2.0（LICENSE 原文），默认分支 main，archived=false，最近推送 2026-12-16；分发前核对依赖许可与生成代码中可能包含的第三方片段。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=e1b30aa72385" defer></script>
+<script src="../../../assets/search-index-oss.js?v=36f1b7d4c9bc" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
