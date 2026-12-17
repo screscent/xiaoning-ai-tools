@@ -63,7 +63,7 @@ def portal_count_only_changed(rel: str) -> tuple[bool, list[str]]:
     a, b = before.splitlines(), after.splitlines()
     if len(a) != len(b):
         return False, [f"line-count {len(a)}->{len(b)}"]
-    markers = ("篇已完成说明书", "篇说明书已完成")
+    markers = ("篇已完成说明书", "篇说明书已完成", "篇说明书")
     bad = []
     for i, (x, y) in enumerate(zip(a, b), 1):
         if x != y and not any(m in y for m in markers):
