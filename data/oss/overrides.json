@@ -1,6 +1,43 @@
 {
   "items": [
     {
+      "id": "boltframe-aftereffects-aep-parser",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R119：按轮次将候选 github.com/boltframe/aftereffects-aep-parser 从 T-A 升级为 T-B；依据伪版本 v0.0.0-20220207000209-cdc61856c1db 的 go.mod/LICENSE/README/源码与 data 夹具、go1.27.5 解析/错误探针与根包测试整理。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的 After Effects 工程文件（.aep）解析库：基于 RIFX 块结构读取项目深度与表达式引擎，遍历根文件夹/合成/素材项并提取图层开关、效果、文字属性与合成参数；适合离线分析 AEP 项目，但为社区非官方逆向实现且仓库无版本标签。",
+        "capabilities": [
+          "提供 Open(path) 与 FromReader(io.Reader) 解析 .aep，返回 Project{ExpressionEngine, Depth, RootFolder, Items}；Item 区分 Folder/Composition/Footage，含 FolderContents、FootageDimensions/Framerate/Seconds/Type、BackgroundColor、CompositionLayers；Layer 含 Quality/SamplingMode/FrameBlendMode 及 12 个开关与 Effects/Text；另导出 Property/PropertyTypeName 与 BPC8/16/32 常量。",
+          "本站 go1.27.5 探针：ExEn-js.aep ExpressionEngine=javascript-1.0、ExEn-es.aep=extendscript；BPC-8/16/32.aep 的 Depth 分别为 0/1/2；各文件 RootFolder.Name=root、Items 长度 1。",
+          "Item-01.aep：根文件夹 4 个子项、Items 共 12 个；Folder 01 id=46 内含 Comp 01（Composition，dim=[351 856]，fps=21，sec=31，bg=[15 75 82]）；Footage 文件夹中 Missing Footage id=71（Footage，fps=123.45669555664062，dim=[1234 5678]）与 Red Solid 1（FootageType=9）。",
+          "Layer-01.aep 的 Comp 含 17 个图层，探针核对首层 CollapseTransformEnabled=true、第二层 EffectsEnabled=true、第 13 层 Quality=1；Property-01.aep 解析出 4 个 Items、2 个根子项；根包 `go test github.com/boltframe/aftereffects-aep-parser -count=1` 通过（0.416s）。"
+        ],
+        "use_cases": [
+          "离线统计 .aep 工程中的合成数量、分辨率、帧率、时长与文件夹结构，无需启动 After Effects。",
+          "批量检查素材项（Footage/Solid/Placeholder）与图层开关（3D、Solo、Adjustment、MotionBlur 等），做项目审计或自动化流水线预处理。",
+          "作为 RIFX/AEP 逆向研究基础，结合库内结构体读取图层效果与文字属性的层级。"
+        ],
+        "boundaries": [
+          "README 明确这是非官方（unofficial）逆向解析实现，依赖对 AEP 二进制布局的理解；Adobe 在新版本 After Effects 中改变格式时可能失效，新版本工程文件应先小样本验证。",
+          "仓库无 semver tag，模块解析为伪版本 v0.0.0-20220207000209-cdc61856c1db；最近推送 2022-02-07、archived=false；go.mod 声明 go 1.17，依赖 github.com/rioam2/rifx 伪版本 v0.0.0-20200718170510-a8114e272da2。",
+          "解析器按固定偏移读取块结构，未提供完整 AE 对象模型与写回/保存能力；只读解析 Project/Item/Layer/Property 的导出字段，不能编辑或生成 .aep。",
+          "错误路径探针：不存在文件返回 os not exist 错误；垃圾文本、空输入、仅含 RIFX/Egg! 头部的截断输入均返回错误；但未对构造的畸形块/超大偏移做模糊测试，不可信来源文件解析前应做沙箱或恢复保护。",
+          "Items map 以 uint32 ID 为键，根文件夹固定 ID=0、Name=root；未命名图层会在解析后回填源素材名称；不同工程可能存在 ID 冲突或未解析引用，探针未覆盖。",
+          "本站只验证仓库自带 data 目录中 ExEn-js/es、BPC-8/16/32、Item-01、Layer-01、Property-01 等夹具的抽样字段、4 个错误输入与根包测试；未验证全部 8 个夹具所有字段、复杂嵌套合成、大型工程性能或并发。",
+          "版本 v0.0.0-20220207000209-cdc61856c1db，LICENSE 为 MIT License（Copyright (c) 2020 Boltframe）；GitHub API license=mit，archived=false，默认分支 master。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/boltframe/aftereffects-aep-parser v0.0.0-20220207000209-cdc61856c1db（仓库 boltframe/aftereffects-aep-parser，master 最新提交，无 tag）；go.mod 声明 go 1.17，依赖 rioam2/rifx；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/boltframe/aftereffects-aep-parser -count=1` 通过（0.416s）。",
+          "license_check": "回读模块缓存 LICENSE 为 MIT License（Copyright (c) 2020 Boltframe）；GitHub API license=mit；仓库 archived=false，最近推送 2022-02-07，默认分支 master。",
+          "observed": "ExEn-js=javascript-1.0、ExEn-es=extendscript；BPC-8/16/32 Depth=0/1/2；Item-01 root_children=4 items=12，Folder 01 id=46 子项 Comp 01 Composition dim=[351 856] fps=21 sec=31 bg=[15 75 82]，Missing Footage id=71 fps=123.45669555664062 dim=[1234 5678]，Red Solid 1 ftype=9；Layer-01 layers=17 l0collapse=true l1fx=true l12qual=1；Property-01 items=4 root_children=2；缺文件/垃圾/空输入/仅头输入均返回错误。",
+          "note": "结果仅证明该伪版本在 go1.27.5 下上述夹具抽样字段、错误样本与根包测试；不代表所有 AEP 版本、全部对象字段或恶意输入防护保证。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "jpierer-astar",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R118：按轮次将候选 github.com/jpierer/astar 从 T-A 升级为 T-B；依据伪版本 v0.0.0-20210728145638-e70b1f851b33 的 go.mod/LICENSE/源码、go1.27.5 网格寻路/权重/边界探针与根包测试整理。",
