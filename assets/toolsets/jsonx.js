@@ -9967,32 +9967,253 @@ function jxJsonc(s){
   const result=new String(raw);result.__xnJsonc={stats:stats,rows:rows};return result;
 }
 function jxToTs(s){
-  const raw=String(s);let i=raw.indexOf('\n'),name='Root',body=raw;
-  if(i>0&&!/^[\[{]/.test(raw.slice(0,i).trim())){name=raw.slice(0,i).trim()||'Root';body=raw.slice(i+1);}
-  let o;try{o=JSON.parse(body)}catch(e){return 'JSON 解析失败：'+e.message}
-  const cap=k=>{const x=String(k).replace(/[^A-Za-z0-9]+(.)?/g,(m,c)=>c?c.toUpperCase():'').replace(/^./,c=>c.toUpperCase());return x||'Type';};
-  const ifs=[];
-  const typeOf=(v,k)=>{
-    if(v===null)return 'null';
-    if(Array.isArray(v))return v.length?typeOf(v[0],k)+'[]':'unknown[]';
-    if(v&&typeof v==='object'){
-      const iname=cap(k);
-      const rows=Object.keys(v).map(key=>'  '+key+': '+typeOf(v[key],key)+';');
-      ifs.push('export interface '+iname+' {\n'+rows.join('\n')+'\n}');
-      return iname;
+  const INPUT_LIMIT=1000000,NODE_LIMIT=40000,DEPTH_LIMIT=256,ARRAY_LIMIT=20000,OUTPUT_LIMIT=800000;
+  const MSG={input:'输入过大：最多支持 1000000 个 UTF-16 码元',emptyInput:'请粘贴 JSON 样例；第一行可写接口名',emptyBody:'接口名后没有 JSON 内容：请粘贴 JSON 样例',invalidName:'接口名不合法：请使用英文字母、数字、_ 或 $，不能以数字开头且不能是保留字',syntax:'JSON 解析失败：JSON 语法不正确，请检查括号、引号和逗号',duplicate:'JSON 成员重复：同一对象不能出现重复成员',depth:'JSON 嵌套过深：最多支持 256 层，根节点计 1 层',nodes:'JSON 节点过多：最多支持 40000 个',arrayElements:'数组元素过多：合计最多支持 20000 个',output:'输出过大：最多支持 800000 个输出字符'};
+  const RESERVED=['break','case','catch','class','const','continue','debugger','default','delete','do','else','enum','export','extends','false','finally','for','function','if','import','in','instanceof','interface','let','new','null','package','private','protected','public','return','static','super','switch','this','throw','true','try','typeof','var','void','while','with','yield','implements','await'];
+  function fail(msg){const e=new String(msg);e.__xnError=1;e.__xnField='value';return e;}
+  function isIdent(k){if(!k.length)return false;const c0=k.charCodeAt(0);if(!((c0>=65&&c0<=90)||(c0>=97&&c0<=122)||c0===95||c0===36))return false;for(let z=1;z<k.length;z++){const c=k.charCodeAt(z);if(!((c>=65&&c<=90)||(c>=97&&c<=122)||(c>=48&&c<=57)||c===95||c===36))return false;}return true;}
+  const source=s==null?'':String(s),inputChars=source.length;
+  if(inputChars>INPUT_LIMIT)return fail(MSG.input);
+  const text=source.charCodeAt(0)===0xFEFF?source.slice(1):source;
+  if(/^[ \t\r\n]*$/.test(text))return fail(MSG.emptyInput);
+  let name='Root',body=text;
+  const nl=text.indexOf('\n');
+  if(nl>=0){
+    const cand=text.slice(0,nl).replace(/^[ \t\r]+|[ \t\r]+$/g,'');
+    if(cand){
+      const c0=cand.charAt(0);
+      const isJsonStart=c0==='{'||c0==='['||c0==='"'||c0==='-'||(c0>='0'&&c0<='9')||cand==='true'||cand==='false'||cand==='null';
+      if(!isJsonStart){
+        if(!isIdent(cand)||RESERVED.indexOf(cand)>=0)return fail(MSG.invalidName);
+        name=cand;body=text.slice(nl+1);
+      }
     }
-    return typeof v==='string'?'string':typeof v==='number'?'number':typeof v==='boolean'?'boolean':'unknown';
-  };
-  if(o&&typeof o==='object'&&!Array.isArray(o)){
-    const rows=Object.keys(o).map(k=>'  '+k+': '+typeOf(o[k],k)+';');
-    ifs.unshift('export interface '+name+' {\n'+rows.join('\n')+'\n}');
-    return ifs.join('\n\n');
   }
-  if(Array.isArray(o)){
-    const item=typeOf(o,name+'Item');
-    return ['export type '+name+' = '+item+';'].concat(ifs).join('\n\n');
+  if(/^[ \t\r\n]*$/.test(body))return fail(MSG.emptyBody);
+  function lexicalDepth(t){
+    let depth=0,inStr=false,esc=false;
+    for(let j=0;j<t.length;j++){
+      const c=t[j];
+      if(inStr){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inStr=false;continue;}
+      if(c==='"')inStr=true;
+      else if(c==='{'||c==='['){if(++depth>DEPTH_LIMIT){const e=new Error('depth');e.__code='depth';throw e;}}
+      else if(c==='}'||c===']')depth--;
+    }
   }
-  return ['export type '+name+' = '+typeOf(o,name)+';'].concat(ifs).join('\n\n');
+  function makeParser(t){
+    const n=t.length,escMap={'"':'"','\\':'\\','/':'/','b':'\b','f':'\f','n':'\n','r':'\r','t':'\t'};
+    const numberRe=/-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;
+    let i=0;
+    const syntax=()=>{const e=new Error('syntax');e.__code='syntax';throw e;};
+    const ws=()=>{while(i<n&&(t[i]===' '||t[i]==='\t'||t[i]==='\r'||t[i]==='\n'))i++;};
+    function parseString(){
+      i++;let out='';
+      while(i<n){
+        const ch=t[i],code=t.charCodeAt(i);
+        if(ch==='"'){i++;return out;}
+        if(code<0x20)syntax();
+        if(ch!=='\\'){out+=ch;i++;continue;}
+        i++;
+        if(i>=n)syntax();
+        const e=t[i];i++;
+        if(Object.prototype.hasOwnProperty.call(escMap,e)){out+=escMap[e];continue;}
+        if(e!=='u')syntax();
+        if(i+4>n||!/^[0-9a-fA-F]{4}$/.test(t.slice(i,i+4)))syntax();
+        out+=String.fromCharCode(parseInt(t.slice(i,i+4),16));
+        i+=4;
+      }
+      syntax();
+    }
+    function parseValue(){
+      ws();
+      if(i>=n)syntax();
+      const ch=t[i];
+      if(ch==='{'){
+        i++;const pairs=[];ws();
+        if(t[i]==='}'){i++;return {kind:'object',pairs:pairs};}
+        while(true){
+          ws();if(i>=n||t[i]!=='"')syntax();
+          const key=parseString();
+          ws();if(t[i]!==':')syntax();i++;
+          const val=parseValue();
+          pairs.push([key,val]);
+          ws();
+          if(t[i]==='}'){i++;return {kind:'object',pairs:pairs};}
+          if(t[i]!==',')syntax();i++;
+          ws();if(t[i]==='}')syntax();
+        }
+      }
+      if(ch==='['){
+        i++;const items=[];ws();
+        if(t[i]===']'){i++;return {kind:'array',items:items};}
+        while(true){
+          items.push(parseValue());
+          ws();
+          if(t[i]===']'){i++;return {kind:'array',items:items};}
+          if(t[i]!==',')syntax();i++;
+          ws();if(t[i]===']')syntax();
+        }
+      }
+      if(ch==='"')return {kind:'string',value:parseString()};
+      if(t.startsWith('true',i)){i+=4;return {kind:'boolean',value:true};}
+      if(t.startsWith('false',i)){i+=5;return {kind:'boolean',value:false};}
+      if(t.startsWith('null',i)){i+=4;return {kind:'null',value:null};}
+      numberRe.lastIndex=i;const m=numberRe.exec(t);
+      if(m){const raw=m[0];i=numberRe.lastIndex;return {kind:'number',raw:raw};}
+      syntax();
+    }
+    ws();const root=parseValue();ws();if(i!==n)syntax();
+    return root;
+  }
+  function scan(v,depth,counter){
+    counter.nodes++;
+    if(counter.nodes>NODE_LIMIT){const e=new Error('nodes');e.__code='nodes';throw e;}
+    if(depth>DEPTH_LIMIT){const e=new Error('depth');e.__code='depth';throw e;}
+    if(v.kind==='object'){
+      counter.objects++;
+      const seen=new Set();
+      for(const pair of v.pairs){
+        if(seen.has(pair[0])){const e=new Error('duplicate');e.__code='duplicate';throw e;}
+        seen.add(pair[0]);
+        scan(pair[1],depth+1,counter);
+      }
+    }else if(v.kind==='array'){
+      counter.arrayElements+=v.items.length;
+      if(counter.arrayElements>ARRAY_LIMIT){const e=new Error('arrayElements');e.__code='arrayElements';throw e;}
+      for(const child of v.items)scan(child,depth+1,counter);
+    }
+  }
+  let root;
+  try{lexicalDepth(body);root=makeParser(body);}
+  catch(e){if(e&&e.__code==='depth')return fail(MSG.depth);return fail(MSG.syntax);}
+  const counter={nodes:0,objects:0,arrayElements:0};
+  try{scan(root,1,counter);}
+  catch(e){
+    if(e&&e.__code==='duplicate')return fail(MSG.duplicate);
+    if(e&&e.__code==='depth')return fail(MSG.depth);
+    if(e&&e.__code==='nodes')return fail(MSG.nodes);
+    if(e&&e.__code==='arrayElements')return fail(MSG.arrayElements);
+    return fail(MSG.syntax);
+  }
+  function quote(str){
+    const short={'"':'\\"','\\':'\\\\','\b':'\\b','\f':'\\f','\n':'\\n','\r':'\\r','\t':'\\t'};
+    let out='"';
+    for(let z=0;z<str.length;z++){
+      const ch=str[z],code=str.charCodeAt(z);
+      if(Object.prototype.hasOwnProperty.call(short,ch)){out+=short[ch];continue;}
+      if(code<0x20){out+='\\u'+code.toString(16).padStart(4,'0');continue;}
+      if(code>=0xD800&&code<=0xDBFF){
+        const next=z+1<str.length?str.charCodeAt(z+1):0;
+        if(next>=0xDC00&&next<=0xDFFF){out+=ch+str[z+1];z++;continue;}
+        out+='\\u'+code.toString(16).padStart(4,'0');continue;
+      }
+      if(code>=0xDC00&&code<=0xDFFF){out+='\\u'+code.toString(16).padStart(4,'0');continue;}
+      out+=ch;
+    }
+    return out+'"';
+  }
+  const interfaces=[],used=new Map();
+  function reserve(base){let nm=base,k=2;while(used.has(nm)){nm=base+String(k);k++;}used.set(nm,true);return nm;}
+  function pascal(k){
+    const segs=String(k).split(/[^A-Za-z0-9]+/).filter(Boolean);
+    if(!segs.length)return 'Type';
+    let out=segs.map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join('');
+    if(out.charAt(0)>='0'&&out.charAt(0)<='9')out='Type'+out;
+    return out;
+  }
+  function hasTopUnion(t){
+    let d=0;
+    for(let z=0;z<t.length-2;z++){
+      const c=t[z];
+      if(c==='(')d++;
+      else if(c===')')d--;
+      else if(d===0&&t.slice(z,z+3)===' | ')return true;
+    }
+    return false;
+  }
+  function wrapArray(t){if(t==='unknown')return 'unknown[]';return hasTopUnion(t)?'('+t+')[]':t+'[]';}
+  function cat(v){if(v.kind==='object')return 'object';if(v.kind==='array')return 'array';if(v.kind==='null')return 'null';if(v.kind==='boolean')return 'boolean';if(v.kind==='number')return 'number';return 'string';}
+  function buildInterface(nodes,base,kind){
+    const nm=reserve(base);
+    const iface={name:nm,kind:kind||'nested',fields:[]};
+    interfaces.push(iface);
+    const order=[],per=new Map();
+    for(const obj of nodes){
+      for(const pair of obj.pairs){
+        const k=pair[0];
+        if(!per.has(k)){per.set(k,[]);order.push(k);}
+        per.get(k).push(pair[1]);
+      }
+    }
+    for(const k of order){
+      const vals=per.get(k);
+      const optional=vals.length<nodes.length;
+      iface.fields.push({key:k,type:inferValues(vals,pascal(k)),optional:optional});
+    }
+    return nm;
+  }
+  function inferSingle(v,base){
+    const c=cat(v);
+    if(c==='object')return buildInterface([v],base);
+    if(c==='array')return inferValues([v],base);
+    return c;
+  }
+  function inferValues(vals,base){
+    if(!vals.length)return 'unknown';
+    const cats=vals.map(cat);
+    if(cats.every(c=>c==='object'))return buildInterface(vals,base);
+    if(cats.every(c=>c==='array')){
+      const elems=[];
+      for(const arr of vals)for(const x of arr.items)elems.push(x);
+      if(!elems.length)return 'unknown[]';
+      return wrapArray(inferValues(elems,base));
+    }
+    const types=[];
+    for(const v of vals){const t=inferSingle(v,base);if(types.indexOf(t)<0)types.push(t);}
+    return types.join(' | ');
+  }
+  function keyText(k){return isIdent(k)?k:quote(k);}
+  function renderInterface(iface){
+    const lines=['export interface '+iface.name+' {'];
+    for(const f of iface.fields)lines.push('  '+keyText(f.key)+(f.optional?'?':'')+': '+f.type+';');
+    lines.push('}');
+    return lines.join('\n');
+  }
+  let rootKind,raw;
+  if(root.kind==='object'){
+    rootKind='object';
+    buildInterface([root],name,'root');
+    raw=interfaces.map(renderInterface).join('\n\n');
+  }else if(root.kind==='array'){
+    rootKind='array';
+    let rootType;
+    if(!root.items.length)rootType='unknown[]';
+    else rootType=wrapArray(inferValues(root.items,name+'Item'));
+    const decl='export type '+name+' = '+rootType+';';
+    if(interfaces.length){interfaces[0].kind='item';raw=decl+'\n\n'+interfaces.map(renderInterface).join('\n\n');}
+    else raw=decl;
+  }else{
+    rootKind='scalar';
+    raw='export type '+name+' = '+inferSingle(root,name)+';';
+  }
+  if(raw.length>OUTPUT_LIMIT)return fail(MSG.output);
+  let arrays=0;const stack=[root];
+  while(stack.length){
+    const v=stack.pop();
+    if(v.kind==='array'){arrays++;for(const x of v.items)stack.push(x);}
+    else if(v.kind==='object'){for(const pair of v.pairs)stack.push(pair[1]);}
+  }
+  const rows=[];
+  let totalFields=0,totalOptional=0;
+  for(let idx=0;idx<interfaces.length;idx++){
+    const iface=interfaces[idx];
+    let optional=0;
+    for(const f of iface.fields)if(f.optional)optional++;
+    rows.push({rowId:'I'+String(idx+1).padStart(5,'0'),name:iface.name,kind:iface.kind,fields:iface.fields.length,optional:optional});
+    totalFields+=iface.fields.length;totalOptional+=optional;
+  }
+  const stats={status:'ok',interfaces:rows.length,fields:totalFields,optional:totalOptional,arrays:arrays,objects:counter.objects,nodes:counter.nodes,arrayElements:counter.arrayElements,inputChars:inputChars,outputChars:raw.length,rootKind:rootKind,limits:{input:INPUT_LIMIT,nodes:NODE_LIMIT,depth:DEPTH_LIMIT,arrayElements:ARRAY_LIMIT,output:OUTPUT_LIMIT}};
+  const result=new String(raw);result.__xnJson2ts={stats:stats,rows:rows};return result;
 }
 function jxNumSafe(s){
   let o;try{o=JSON.parse(String(s))}catch(e){return 'JSON 解析失败：'+e.message}
