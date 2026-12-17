@@ -25865,10 +25865,14 @@
    "compose": "{value}",
    "example": "name=title\n{\"name\":\"小凝\",\"age\":3}",
    "submitLabel": "改名",
-   "hint": "首行写映射（旧键=新键，逗号分隔），逐层改键名并统计处数。",
-   "empty": "首行写映射、其后粘贴 JSON，再点击「改名」",
+   "hint": "首行旧键=新键（中英文逗号分隔），第二行起为 JSON；按原始键一次性递归改名，新键不会再次映射。可核对命中明细并导出筛选 TSV。",
+   "empty": "首行写 旧键=新键，换行后粘贴 JSON；默认示例可直接改名",
    "result": {
-    "primaryMatch": "^\\{"
+    "view": "rv02",
+    "allowPlainOutput": true,
+    "primaryMatch": "^[\\[{0-9\"ntf-]",
+    "title": "改名后 JSON",
+    "tag": "递归改名 · 源文数字"
    },
    "presets": [
     {
@@ -25895,7 +25899,19 @@
       "value": "{\"a\":1}"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "rename-mapping-ledger",
+   "workspace": {
+    "model": "W-11+W-12",
+    "relation": "R2",
+    "layout": "rename-mapping-ledger",
+    "result": "rv02",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": false,
+    "live": false
+   }
   },
   "jsonx::sortkeys": {
    "toolset": "jsonx",

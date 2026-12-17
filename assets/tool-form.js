@@ -5404,6 +5404,69 @@
       render();
     }
 
+    function renderJsonRenameKeysShell(raw, meta) {
+      if (!meta || !Array.isArray(meta.rows) || !Array.isArray(meta.mappings) || !meta.stats) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
+      var st = meta.stats;
+      var mappingItems = meta.mappings.map(function (m, i) {
+        return '<li data-rename-mapping="' + i + '"><code class="ws-xnrename-old"></code><span aria-hidden="true">→</span><code class="ws-xnrename-new"></code></li>';
+      }).join("");
+      return '<div class="ws-xnpaths ws-xnrename" data-total="' + Number(st.renamed || 0) + '" data-matches="0" data-shown="0">' +
+        '<div class="ws-xnpaths-head"><div><h3>改名结果与命中明细</h3><p>每个对象成员只按原始键查一次映射；新键不会再次改名。不同对象允许同名，同一对象内的键冲突会被拦截。</p></div><span class="ws-xnpaths-tag">递归改名 · 源文数字</span></div>' +
+        '<dl class="ws-xnpaths-stats"><div><dt>实际改名</dt><b data-rename-stat="renamed">' + Number(st.renamed || 0) + '</b></div><div><dt>有效映射</dt><b data-rename-stat="mappings">' + Number(st.mappingCount || 0) + '</b></div><div><dt>重复 old / 空新键</dt><b data-rename-stat="duplicates">' + Number(st.duplicateMappings || 0) + ' / ' + Number(st.ignoredEmptyTargets || 0) + '</b></div><div><dt>无效段 / 数字提醒</dt><b data-rename-stat="invalid">' + Number(st.invalidMappingSegments || 0) + ' / ' + (Number(st.unsafeNumbers || 0) + Number(st.overflowNumbers || 0)) + '</b></div></dl>' +
+        '<details class="ws-xnrename-mappings"><summary>查看映射清单（' + meta.mappings.length + ' 个有效 old，重复项显示最后生效的新键）</summary><ol>' + mappingItems + '</ol></details>' +
+        '<div class="ws-xnrename-json"><h4>改名后 JSON</h4><pre class="result-code"><code data-xnrename-raw="1"></code></pre></div>' +
+        '<div class="ws-xnpaths-tools"><label class="ws-xnpaths-search"><span>搜索 old、new 或路径</span><input type="search" data-xnrename-search placeholder="例如 name、title、users[0]" autocomplete="off"></label><button type="button" class="ghost" data-xnrename-clear>清空搜索</button><button type="button" class="ghost" data-xnrename-json-copy>复制 JSON</button><button type="button" class="ghost ws-xnpaths-export" data-xnrename-export>复制筛选 TSV</button></div>' +
+        '<p class="ws-xnpaths-status" data-xnrename-status aria-live="polite"></p>' +
+        '<div class="ws-xnpaths-tablewrap"><table class="ws-xnpaths-table ws-xnrename-table"><caption>每次实际改名一行；路径用于定位，不支持 JSONPath 查询</caption><thead><tr><th scope="col">#</th><th scope="col">原键 → 新键</th><th scope="col">路径</th><th scope="col">操作</th></tr></thead><tbody data-xnrename-rows></tbody></table></div>' +
+        '<p class="ws-xnpaths-empty" data-xnrename-empty hidden><strong>没有匹配的改名记录</strong><span>清空搜索可恢复全部命中；完整 JSON 与复制结果不受筛选影响。</span></p>' +
+        '<button type="button" class="ghost ws-xnpaths-more" data-xnrename-more hidden>再显示 300 条</button>' +
+        '<p class="ws-xnpaths-note">JSON 保留对象源顺序和数字原文。TSV 表头为 index/oldKey/newKey/path，转义反斜杠、Tab、CR 和 LF，导出当前筛选的全部行，不受分批显示限制。</p></div>';
+    }
+    function mountJsonRenameKeys(raw, meta) {
+      var box = card.querySelector(".ws-xnrename"); if (!box) return;
+      var allRows = meta.rows, PAGE = 300, query = "", limit = PAGE, matched = [];
+      var tbody = box.querySelector("[data-xnrename-rows]"), search = box.querySelector("[data-xnrename-search]"), clear = box.querySelector("[data-xnrename-clear]"), exportButton = box.querySelector("[data-xnrename-export]"), jsonButton = box.querySelector("[data-xnrename-json-copy]"), more = box.querySelector("[data-xnrename-more]"), status = box.querySelector("[data-xnrename-status]"), empty = box.querySelector("[data-xnrename-empty]");
+      function copyText(text, ok) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { if (msg) msg.textContent = ok; }).catch(function () { if (msg) msg.textContent = "复制失败"; }); else if (msg) msg.textContent = "复制不可用"; }
+      function jsonOnly() { var suffix = "\n\n改名 " + Number(meta.stats.renamed || 0) + " 处", at = raw.lastIndexOf(suffix); return at >= 0 ? raw.slice(0, at) : raw; }
+      function filtered() { var q = query.trim().toLowerCase(); return q ? allRows.filter(function (r) { return [r.oldKey, r.newKey, r.path].join(" ").toLowerCase().indexOf(q) >= 0; }) : allRows; }
+      function makeRow(r) {
+        var tr = document.createElement("tr"); tr.className = "ws-xnpaths-row ws-xnrename-row"; tr.dataset.rowId = r.rowId; tr.dataset.index = String(r.index);
+        var no = document.createElement("td"); no.className = "ws-xnpaths-no"; no.textContent = String(r.index); tr.appendChild(no);
+        var keys = document.createElement("td"); keys.className = "ws-xnrename-keys"; var oldCode = document.createElement("code"); oldCode.className = "ws-xnrename-old"; oldCode.textContent = r.oldKey; var arrow = document.createElement("span"); arrow.setAttribute("aria-hidden", "true"); arrow.textContent = " → "; var newCode = document.createElement("code"); newCode.className = "ws-xnrename-new"; newCode.textContent = r.newKey; keys.appendChild(oldCode); keys.appendChild(arrow); keys.appendChild(newCode); tr.appendChild(keys);
+        var pathCell = document.createElement("td"); pathCell.className = "ws-xnpaths-path"; var pathCode = document.createElement("code"); pathCode.textContent = r.path; pathCell.appendChild(pathCode); tr.appendChild(pathCell);
+        var actions = document.createElement("td"); actions.className = "ws-xnpaths-actions"; var pathButton = document.createElement("button"); pathButton.type = "button"; pathButton.dataset.xnrenamePath = r.rowId; pathButton.textContent = "复制路径"; pathButton.setAttribute("aria-label", "复制第 " + r.index + " 条改名路径"); actions.appendChild(pathButton); tr.appendChild(actions); return tr;
+      }
+      function render() {
+        matched = filtered(); var shown = Math.min(limit, matched.length);
+        var fragment = document.createDocumentFragment(); for (var i = 0; i < shown; i++) fragment.appendChild(makeRow(matched[i]));
+        tbody.replaceChildren(fragment);
+        box.dataset.matches = String(matched.length); box.dataset.shown = String(shown);
+        status.textContent = allRows.length ? "显示 " + shown + " / " + matched.length + " 条匹配（全部实际改名 " + allRows.length + " 处）" : "没有命中任何对象键；JSON 已保留，可复制后继续核对";
+        empty.hidden = !(matched.length === 0 && allRows.length > 0);
+        more.hidden = shown >= matched.length; more.textContent = "再显示 300 条（剩余 " + Math.max(0, matched.length - shown) + "）";
+        exportButton.disabled = allRows.length === 0; exportButton.setAttribute("aria-disabled", allRows.length === 0 ? "true" : "false");
+        search.disabled = allRows.length === 0; clear.disabled = allRows.length === 0;
+        jsonButton.disabled = false; jsonButton.setAttribute("aria-disabled", "false");
+        box.querySelectorAll("[data-rename-mapping]").forEach(function (li) { var m = meta.mappings[Number(li.dataset.renameMapping)]; li.querySelector(".ws-xnrename-old").textContent = m.oldKey; li.querySelector(".ws-xnrename-new").textContent = m.newKey || "（空：保留原键）"; });
+      }
+      search.addEventListener("input", function () { query = search.value; limit = PAGE; render(); });
+      clear.addEventListener("click", function () { query = ""; search.value = ""; limit = PAGE; render(); search.focus(); });
+      more.addEventListener("click", function () { limit += PAGE; render(); });
+      jsonButton.addEventListener("click", function (event) { event.preventDefault(); event.stopPropagation(); copyText(jsonOnly(), "已复制 JSON"); });
+      tbody.addEventListener("click", function (event) {
+        var button = event.target && event.target.closest ? event.target.closest("[data-xnrename-path]") : null; if (!button || !tbody.contains(button)) return;
+        event.preventDefault(); event.stopPropagation(); var row = allRows.find(function (r) { return r.rowId === button.dataset.xnrenamePath; }); if (row) copyText(row.path, "已复制路径");
+      });
+      function tsvCell(v) { return String(v).replace(/\\/g, "\\\\").replace(/\t/g, "\\t").replace(/\r/g, "\\r").replace(/\n/g, "\\n"); }
+      exportButton.addEventListener("click", function (event) {
+        event.preventDefault(); event.stopPropagation();
+        if (!matched.length) { if (msg) msg.textContent = allRows.length ? "没有可导出的命中" : "还没有改名记录可导出"; return; }
+        var lines = ["index\toldKey\tnewKey\tpath"]; matched.forEach(function (r) { lines.push([r.index, r.oldKey, r.newKey, r.path].map(tsvCell).join("\t")); });
+        copyText(lines.join("\n"), "已导出筛选 TSV");
+      });
+      render();
+    }
+
     function renderCsvTable(raw, meta) {
       if (!meta || !Array.isArray(meta.header) || !Array.isArray(meta.rows)) return '<pre class="result-code"><code>' + esc(raw) + '</code></pre>';
       var stats = '<dl class="ws-csvtable-stats">' +
@@ -6840,8 +6903,9 @@
       card.className = "result-card is-error";
       card.dataset.raw = String(text == null ? "" : text);
       delete card.dataset.hasResult;
-      card.innerHTML = '<p class="result-error" id="formError">' + esc(text) + "</p>" + (cfg.key === "types" ? '<button type="button" class="ghost ws-xntypes-export" data-typestats-export disabled aria-disabled="true">复制六类 TSV</button>' : "") + (cfg.key === "pathvals" ? '<button type="button" class="ghost ws-xnpaths-export" data-pathvals-export disabled aria-disabled="true">复制筛选 TSV</button>' : "");
+      card.innerHTML = '<p class="result-error" id="formError" tabindex="-1">' + esc(text) + "</p>" + (cfg.key === "types" ? '<button type="button" class="ghost ws-xntypes-export" data-typestats-export disabled aria-disabled="true">复制六类 TSV</button>' : "") + (cfg.key === "pathvals" ? '<button type="button" class="ghost ws-xnpaths-export" data-pathvals-export disabled aria-disabled="true">复制筛选 TSV</button>' : "") + (cfg.key === "renamekey" ? '<div class="ws-xnrename-error-actions"><button type="button" class="ghost" data-xnrename-json-copy disabled aria-disabled="true">复制 JSON</button><button type="button" class="ghost ws-xnpaths-export" data-xnrename-export disabled aria-disabled="true">复制筛选 TSV</button></div>' : "");
       setFieldError(field);
+      if (cfg.key === "renamekey") { var errorNode = card.querySelector("#formError"); if (errorNode) errorNode.focus({ preventScroll: true }); }
       if (state) state.textContent = "需要调整";
       var out = $("out"); if (out) out.textContent = String(text || "");
     }
@@ -7191,6 +7255,8 @@
           : cfg.key === "types" && meta && meta.typeStats ? renderJsonTypeStatsShell(raw, meta.typeStats)
           : cfg.key === "pathvals" && meta && meta.pathValues ? renderJsonPathValuesShell(raw, meta.pathValues)
           : '<pre class="result-code"><code>' + esc(raw) + "</code></pre>";
+      } else if ((view === "rv02" || view === "RV-02") && cfg.key === "renamekey" && meta && meta.renameKeys) {
+        card.innerHTML = renderJsonRenameKeysShell(raw, meta.renameKeys);
       } else if (view === "rv02" || view === "RV-02") {
         var rows = raw.split(/\r?\n/).map(function (line) {
           var m = line.match(/^(.*?)\s*(?:=|:|：)\s*(.+)$/);
@@ -7242,6 +7308,11 @@
         var pathValuesRawNode = card.querySelector("[data-pathvals-raw]");
         if (pathValuesRawNode) pathValuesRawNode.textContent = raw;
         mountJsonPathValues(raw, meta.pathValues);
+      }
+      if (cfg.key === "renamekey" && meta && meta.renameKeys) {
+        var renameRawNode = card.querySelector("[data-xnrename-raw]");
+        if (renameRawNode) renameRawNode.textContent = raw;
+        mountJsonRenameKeys(raw, meta.renameKeys);
       }
       if (cfg.key === "unflat" && meta && meta.jsonUnflat) {
         var unflatRawNode = card.querySelector("[data-unflat-raw]");
@@ -7350,7 +7421,7 @@
         if (v && typeof v === "object" && v.__xnError) { setError(String(v), v.__xnField); return; }
         var text = String(v == null ? "" : v);
         if (!((cfg.result && cfg.result.allowPlainOutput)) && isBad(text)) setError(text);
-        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, clean: v.__xnClean, keyStats: v.__xnKeyStats, typeStats: v.__xnTypeStats, pathValues: v.__xnPathValues, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, csvTable: v.__xnCsvTable, jsonTable: v.__xnJsonTable, jsonTree: v.__xnJsonTree, jsonFlat: v.__xnFlat, jsonUnflat: v.__xnUnflat, jsonSchema: v.__xnSchema, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
+        else setResult(text, v && typeof v === "object" ? v.__xnWarning : "", v && typeof v === "object" ? { decoded: v.__xnDecoded, unresolved: v.__xnUnresolved, bom: v.__xnBom, newline: v.__xnNewline, surrogate: v.__xnSurrogate, csv: v.__xnCsv, zero: v.__xnZero, homo: v.__xnHomo, url: v.__xnUrlSafe, regex: v.__xnRegex, round: v.__xnRound, charset: v.__xnCharset, trim: v.__xnTrim, rmblank: v.__xnRmBlank, blank2one: v.__xnBlankToOne, squeeze: v.__xnSqueeze, quote: v.__xnQuote, unquote: v.__xnUnquote, linenum: v.__xnLineNum, subst: v.__xnSubst, wrap: v.__xnWrap, unique: v.__xnUnique, sort: v.__xnSort, clean: v.__xnClean, keyStats: v.__xnKeyStats, typeStats: v.__xnTypeStats, pathValues: v.__xnPathValues, renameKeys: v.__xnRenameKeys, case: v.__xnCase, width: v.__xnWidth, bytes: v.__xnBytes, punct: v.__xnPunct, denumber: v.__xnDenumber, strip: v.__xnStrip, ini: v.__xnIni, cipher: v.__xnCipher, space: v.__xnSpace, punctCn: v.__xnPunctCn, punctEn: v.__xnPunctEn, urlParts: v.__xnUrlParts, qsRows: v.__xnQsParse, qsBuild: v.__xnQsBuild, urlJoin: v.__xnUrlJoin, urlClean: v.__xnUrlClean, bulk: v.__xnBulk, qsJson: v.__xnQsJson, norm: v.__xnNorm, hosts: v.__xnHosts, toMd: v.__xnToMd, segments: v.__xnSegments, find: v.__xnFind, compare: v.__xnCompare, base: v.__xnBase, resolve: v.__xnResolve, qssort: v.__xnQsSort, qsremove: v.__xnQsRemove, qsmerge: v.__xnQsMerge, slug: v.__xnSlug, urlext: v.__xnUrlExt, urllist: v.__xnUrlList, urlmask: v.__xnUrlMask, urlcheck: v.__xnUrlCheck, formdecode: v.__xnFormDecode, pathParse: v.__xnPathParse, rename: v.__xnRename, slash: v.__xnSlash, size: v.__xnSize, join: v.__xnJoin, glob: v.__xnGlob, ext: v.__xnExt, tree: v.__xnTree, extstat: v.__xnExtStat, rel: v.__xnRel, relcalc: v.__xnRelcalc, renum: v.__xnRenum, sanitize: v.__xnSanitize, natsort: v.__xnNatsort, prefix: v.__xnPrefix, pathcheck: v.__xnPathCheck, dirs: v.__xnDirs, extswap: v.__xnExtSwap, depth: v.__xnDepth, tocsv: v.__xnPathCsv, csvTable: v.__xnCsvTable, jsonTable: v.__xnJsonTable, jsonTree: v.__xnJsonTree, jsonFlat: v.__xnFlat, jsonUnflat: v.__xnUnflat, jsonSchema: v.__xnSchema, sizesum: v.__xnSizeSum, dupbase: v.__xnDupBase, pathUrl: v.__xnPathUrl, pathQuote: v.__xnPathQuote, pathLevelStat: v.__xnPathLevelStat } : null);
       }).catch(function (e) {
         if (requestId === latestSubmit) setError("运行失败：" + (e && e.message ? e.message : e));
       }).then(function () {

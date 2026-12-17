@@ -1099,31 +1099,75 @@ function jxPathValues(s){
   }catch(e){if(e&&e.__pathCode&&e.message)return fail(e.message);return fail('叶子路径分析失败：当前 JSON 超出浏览器处理能力，请减少嵌套、节点或数组长度后重试')}
 }
 function jxRenameKeys(s){
-  const i=String(s).indexOf('\n');
-  if(i<0)return '首行写映射（old=new），其后 JSON';
-  const map={};
-  for(const pair of String(s).slice(0,i).split(/[,，]/)){
-    const k=pair.indexOf('=');
-    if(k>0)map[pair.slice(0,k).trim()]=pair.slice(k+1).trim();
+  const INPUT_LIMIT=2000000,NODE_LIMIT=40000,DEPTH_LIMIT=256,ARRAY_LIMIT=20000,MAPPING_LIMIT=2000,PATH_LIMIT=1000000,OUTPUT_LIMIT=2000000;
+  const EXAMPLE='name=title\n{"name":"小凝","age":3}',MISSING='首行写映射（old=new），其后 JSON',FORMAT='首行格式：旧键=新键，逗号分隔';
+  const fail=message=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};
+  if(typeof s!=='string')s=String(s==null?'':s);
+  if(!s||/^[\t\r\n ]*$/.test(s))return fail('请输入映射首行和 JSON：第一行写 旧键=新键，换行后粘贴 JSON，例如 '+EXAMPLE);
+  if(s.length>INPUT_LIMIT)return fail('JSON 输入过大：最多支持 2000000 个 UTF-16 码元');
+  const at=s.indexOf('\n');if(at<0)return fail(MISSING);
+  const first=s.slice(0,at).replace(/\r$/,''),jsonSource0=s.slice(at+1);
+  const segments=first.split(/[,，]/).map(x=>x.trim()).filter(Boolean);
+  if(segments.length>MAPPING_LIMIT)return fail('映射项过多：首行最多支持 2000 个非空逗号分隔项');
+  const mappings=new Map(),mappingOrder=[];let mappingPairs=0,duplicateMappings=0,invalidMappingSegments=0,ignoredEmptyTargets=0;
+  for(const pair of segments){const eq=pair.indexOf('='),oldKey=eq>0?pair.slice(0,eq).trim():'',newKey=eq>=0?pair.slice(eq+1).trim():'';if(eq<=0||!oldKey){invalidMappingSegments++;continue}mappingPairs++;if(!newKey)ignoredEmptyTargets++;if(mappings.has(oldKey))duplicateMappings++;else mappingOrder.push(oldKey);mappings.set(oldKey,newKey)}
+  if(!mappings.size)return fail(FORMAT);
+  if(!jsonSource0||/^[\t\r\n ]*$/.test(jsonSource0))return fail('JSON 输入为空：映射首行之后需要换行粘贴 JSON，例如 '+EXAMPLE);
+  let source=jsonSource0.charCodeAt(0)===0xFEFF?jsonSource0.slice(1):jsonSource0;
+  const n=source.length,nodes=[],numberRe=/-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;let i=0,arrayElements=0,maxDepth=1;
+  const syntax=()=>{const e=new Error('解析失败：JSON 语法不正确，请检查双引号、逗号和括号；映射首行之后的 JSON 例如 {"name":"小凝"}');e.__renameCode='syntax';throw e};
+  const resource=(code,message)=>{const e=new Error(message);e.__renameCode=code;throw e};
+  const ws=()=>{while(i<n&&(source[i]===' '||source[i]==='\t'||source[i]==='\r'||source[i]==='\n'))i++};
+  const norm=v=>{let out='';for(let j=0;j<v.length;j++){const u=v.charCodeAt(j);if(u>=0xD800&&u<=0xDBFF&&j+1<v.length){const l=v.charCodeAt(j+1);if(l>=0xDC00&&l<=0xDFFF){out+=v[j]+v[j+1];j++;continue}}out+=v[j]}return out};
+  function lexicalDepth(){let depth=0,inStr=false,esc=false;for(let j=0;j<n;j++){const c=source[j];if(inStr){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inStr=false;continue}if(c==='"')inStr=true;else if(c==='{'||c==='['){if(++depth>DEPTH_LIMIT)resource('depth','JSON 嵌套过深：最多支持 256 层，根节点计 1 层')}else if(c==='}'||c===']')depth--}}
+  function parseString(){i++;let out='';const simple={'"':'"','\\':'\\','/':'/','b':'\b','f':'\f','n':'\n','r':'\r','t':'\t'};while(i<n){const ch=source[i],code=source.charCodeAt(i);if(ch==='"'){i++;return norm(out)}if(code<0x20)syntax();if(ch!=='\\'){out+=ch;i++;continue}i++;if(i>=n)syntax();const esc=source[i];i++;if(Object.prototype.hasOwnProperty.call(simple,esc)){out+=simple[esc];continue}if(esc!=='u')syntax();if(i+4>n||!/^[0-9a-fA-F]{4}$/.test(source.slice(i,i+4)))syntax();out+=String.fromCharCode(parseInt(source.slice(i,i+4),16));i+=4}syntax()}
+  function parseValue(depth){if(nodes.length>=NODE_LIMIT)resource('nodes','JSON 节点过多：最多支持 40000 个');if(depth>DEPTH_LIMIT)resource('depth','JSON 嵌套过深：最多支持 256 层，根节点计 1 层');maxDepth=Math.max(maxDepth,depth);const node={kind:null,children:[],value:null,numberRaw:null};nodes.push(node);ws();if(i>=n)syntax();const ch=source[i];
+    if(ch==='{'){node.kind='object';i++;ws();if(source[i]==='}'){i++;return node}const seen=new Set();while(true){ws();if(i>=n||source[i]!=='"')syntax();const key=parseString();if(seen.has(key))resource('duplicate','JSON 成员重复：同一对象不能出现重复成员');seen.add(key);ws();if(source[i]!==':')syntax();i++;const child=parseValue(depth+1);node.children.push([key,child]);ws();if(source[i]==='}'){i++;return node}if(source[i]!==',')syntax();i++;ws();if(source[i]==='}')syntax()}}
+    if(ch==='['){node.kind='array';i++;ws();if(source[i]===']'){i++;return node}while(true){node.children.push(parseValue(depth+1));arrayElements++;if(arrayElements>ARRAY_LIMIT)resource('arrayElements','数组元素过多：合计最多支持 20000 个');ws();if(source[i]===']'){i++;return node}if(source[i]!==',')syntax();i++;ws();if(source[i]===']')syntax()}}
+    if(ch==='"'){node.kind='string';node.value=parseString();return node}
+    if(source.startsWith('true',i)){i+=4;node.kind='boolean';node.value=true;return node}
+    if(source.startsWith('false',i)){i+=5;node.kind='boolean';node.value=false;return node}
+    if(source.startsWith('null',i)){i+=4;node.kind='null';node.value=null;return node}
+    numberRe.lastIndex=i;const m=numberRe.exec(source);if(m){const raw=m[0];i=numberRe.lastIndex;if(i<n&&(/[A-Za-z_]/.test(source[i])||source[i]==='.'))syntax();node.kind='number';node.numberRaw=raw;return node}syntax();
   }
-  const cnt=Object.keys(map).length;
-  if(!cnt)return '首行格式：旧键=新键，逗号分隔';
-  let o;try{o=JSON.parse(String(s).slice(i+1))}catch(e){return 'JSON 解析失败：'+e.message}
-  let n=0;
-  const walk=v=>{
-    if(Array.isArray(v))return v.map(walk);
-    if(v&&typeof v==='object'){
-      const out={};
-      for(const k of Object.keys(v)){
-        let nk=k;
-        if(map[k]){nk=map[k];n++}
-        out[nk]=walk(v[k]);
+  const ident=/^[A-Za-z_$][A-Za-z0-9_$]*$/;
+  const childPath=(parent,key,index)=>{if(index!=null)return parent+'['+index+']';if(ident.test(key))return parent+(parent?'.':'')+key;return parent+'['+JSON.stringify(key)+']'};
+  try{
+    lexicalDepth();ws();const root=parseValue(1);ws();if(i!==n)syntax();
+    let renamed=0,pathChars=0,estimatedOutput=0;const rows=[];
+    const stack=[{v:root,path:'',assign:function(node){out=node},stage:0,index:0,children:null,pairs:null,seen:null}];let out=null;
+    while(stack.length){
+      const f=stack[stack.length-1],v=f.v;
+      if(v.kind==='array'){
+        if(f.stage===0){f.children=[];f.stage=1}
+        if(f.index>=v.children.length){f.assign({kind:'array',children:f.children});stack.pop();continue}
+        const idx=f.index++,child=v.children[idx];
+        stack.push({v:child,path:childPath(f.path,null,idx),assign:function(node){f.children.push(node)},stage:0,index:0,children:null,pairs:null,seen:null});
+        continue;
       }
-      return out;
+      if(v.kind==='object'){
+        if(f.stage===0){f.pairs=[];f.seen=new Set();f.stage=1}
+        if(f.index>=v.children.length){f.assign({kind:'object',children:f.pairs});stack.pop();continue}
+        const pair=v.children[f.index++],oldKey=pair[0],child=pair[1],mapped=mappings.get(oldKey),newKey=mapped||oldKey;
+        if(f.seen.has(newKey))resource('collision','改名后键冲突：同一对象的多个成员将变为同一键名，请调整映射');
+        f.seen.add(newKey);
+        const p=childPath(f.path,oldKey,null);
+        if(mapped){pathChars+=p.length;if(pathChars>PATH_LIMIT)resource('pathChars','命中路径过大：全部改名路径合计最多支持 1000000 个 UTF-16 码元');renamed++;rows.push({rowId:'R'+String(renamed).padStart(5,'0'),index:renamed,oldKey,newKey,path:p})}
+        estimatedOutput+=JSON.stringify(newKey).length+2;
+        if(estimatedOutput>OUTPUT_LIMIT)resource('output','改名结果过大：最多支持 2000000 个输出字符，请减少输入或缩短新键名');
+        stack.push({v:child,path:p,assign:function(node){f.pairs.push([newKey,node])},stage:0,index:0,children:null,pairs:null,seen:null});
+        continue;
+      }
+      f.assign(v);stack.pop();
     }
-    return v;
-  };
-  return JSON.stringify(walk(o),null,2)+'\n\n改名 '+n+' 处';
+    function serialize(v,level){const pad='  '.repeat(level),inner='  '.repeat(level+1);if(v.kind==='null')return'null';if(v.kind==='boolean')return v.value?'true':'false';if(v.kind==='number')return v.numberRaw;if(v.kind==='string')return JSON.stringify(v.value);if(v.kind==='array'){if(!v.children.length)return'[]';return'[\n'+v.children.map(x=>inner+serialize(x,level+1)).join(',\n')+'\n'+pad+']'}if(!v.children.length)return'{}';return'{\n'+v.children.map(([k,x])=>inner+JSON.stringify(k)+': '+serialize(x,level+1)).join(',\n')+'\n'+pad+'}'}
+    const jsonText=serialize(out,0),raw=jsonText+'\n\n改名 '+renamed+' 处';if(raw.length>OUTPUT_LIMIT)resource('output','改名结果过大：最多支持 2000000 个输出字符，请减少输入或缩短新键名');
+    let unsafeNumbers=0,overflowNumbers=0;for(const v of nodes){if(v.kind==='number'){const num=Number(v.numberRaw),finite=Number.isFinite(num);if(!finite||(Number.isInteger(num)&&Math.abs(num)>Number.MAX_SAFE_INTEGER)){unsafeNumbers++;if(!finite)overflowNumbers++}}}
+    const objects=nodes.filter(v=>v.kind==='object').length,arrays=nodes.filter(v=>v.kind==='array').length;
+    const stats={status:'ok',mappingItems:segments.length,mappingPairs,mappingCount:mappings.size,duplicateMappings,invalidMappingSegments,ignoredEmptyTargets,renamed,nodes:nodes.length,objects,arrays,arrayElements,unsafeNumbers,overflowNumbers,maxDepth,pathChars,outputChars:raw.length,duplicateMembers:0,truncated:false,limits:{input:INPUT_LIMIT,nodes:NODE_LIMIT,depth:DEPTH_LIMIT,arrayElements:ARRAY_LIMIT,mappings:MAPPING_LIMIT,pathChars:PATH_LIMIT,output:OUTPUT_LIMIT}};
+    const mappingRows=mappingOrder.map(oldKey=>({oldKey,newKey:mappings.get(oldKey)}));
+    const result=new String(raw);result.__xnRenameKeys={stats,rows,mappings:mappingRows};return result;
+  }catch(e){if(e&&e.__renameCode&&e.message)return fail(e.message);return fail('改名失败：当前 JSON 超出浏览器处理能力，请减少嵌套、节点或数组长度后重试')}
 }
 // ===== JSON 补充（键名排序 / 数组去重 / JSONL 互转）=====
 function jxSortKeys(s){
