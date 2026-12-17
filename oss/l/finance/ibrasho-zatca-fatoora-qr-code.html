@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>ibrasho/zatca-fatoora-qr-code 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="ibrasho/zatca-fatoora-qr-code 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/ibrasho/zatca-fatoora-qr-code。 查看 Go 模块…">
+<meta name="description" content="Go 的沙特 ZATCA Fatoora 电子发票二维码编码库：用 NewQRData 组装卖家名称、VAT 税号、时间戳、含税总额与 VAT 总额五个标签，经 TLV 编码输出字节或 Base64，并可用 Base64PNG…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/ibrasho-zatca-fatoora-qr-code.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="ibrasho/zatca-fatoora-qr-code 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="ibrasho/zatca-fatoora-qr-code 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/ibrasho/zatca-fatoora-qr-code。 查看 Go 模块…">
+<meta property="og:description" content="Go 的沙特 ZATCA Fatoora 电子发票二维码编码库：用 NewQRData 组装卖家名称、VAT 税号、时间戳、含税总额与 VAT 总额五个标签，经 TLV 编码输出字节或 Base64，并可用 Base64PNG…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/ibrasho-zatca-fatoora-qr-code.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="ibrasho/zatca-fatoora-qr-code 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="ibrasho/zatca-fatoora-qr-code 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/ibrasho/zatca-fatoora-qr-code。 查看 Go 模块…">
+<meta name="twitter:description" content="Go 的沙特 ZATCA Fatoora 电子发票二维码编码库：用 NewQRData 组装卖家名称、VAT 税号、时间戳、含税总额与 VAT 总额五个标签，经 TLV 编码输出字节或 Base64，并可用 Base64PNG…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"ibrasho/zatca-fatoora-qr-code","description":"ibrasho/zatca-fatoora-qr-code 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/ibrasho/zatca-fatoora-qr-code。","codeRepository":"https://github.com/ibrasho/zatca-fatoora-qr-code","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/ibrasho-zatca-fatoora-qr-code.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"ibrasho/zatca-fatoora-qr-code","description":"Go 的沙特 ZATCA Fatoora 电子发票二维码编码库：用 NewQRData 组装卖家名称、VAT 税号、时间戳、含税总额与 VAT 总额五个标签，经 TLV 编码输出字节或 Base64，并可用 Base64PNG 直接生成…","codeRepository":"https://github.com/ibrasho/zatca-fatoora-qr-code","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/ibrasho-zatca-fatoora-qr-code.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"财务与财税","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/finance/"},{"@type":"ListItem","position":4,"name":"ibrasho/zatca-fatoora-qr-code","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/ibrasho-zatca-fatoora-qr-code.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/ibrasho/zatca-fatoora-qr-code" data-key="ibrasho-zatca-fatoora-qr-code">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/finance/index.html">财务与财税</a> / <a href="../../c/finance/tax/index.html">税务</a></p>
   <h1>ibrasho/zatca-fatoora-qr-code</h1>
-  <p class="oss-lead">ibrasho/zatca-fatoora-qr-code 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/ibrasho/zatca-fatoora-qr-code。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的沙特 ZATCA Fatoora 电子发票二维码编码库：用 NewQRData 组装卖家名称、VAT 税号、时间戳、含税总额与 VAT 总额五个标签，经 TLV 编码输出字节或 Base64，并可用 Base64PNG 直接生成…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/ibrasho/zatca-fatoora-qr-code" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>ibrasho/zatca-fatoora-qr-code 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/ibrasho/zatca-fatoora-qr-code。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的沙特 ZATCA Fatoora 电子发票二维码编码库：用 NewQRData 组装卖家名称、VAT 税号、时间戳、含税总额与 VAT 总额五个标签，经 TLV 编码输出字节或 Base64，并可用 Base64PNG 直接生成 512 像素 PNG 二维码的 data URL；不做字段校验、不支持解码，名称超 255 字节时长度字节会回绕</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/ibrasho/zatca-fatoora-qr-code" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>模块 github.com/ibrasho/zatca-fatoora-qr-code，包名 fatoora（go 1.17）；导出 NewQRData(sellerName, vatRegistrationNumber, invoiceTimestamp, invoiceTotal, vatTotal string) *QRData、QRData{Tags []Tag}、(*QRData).TLV() []byte、(*QRData).Base64() string、(*QRData).Base64PNG() (string, error)、Tag{Type TagType, Value string}、NewTag(TagType, string) Tag、Tag.TLV() []byte，以及 TagType 常量 SellerName(1)/VATRegistrationNumber(2)/InvoiceTimestamp(3)/InvoiceTotal(4)/VATTotal(5)/InvoiceHash(6)/Signature(7)/PublicKey(8)/StampSignature(9) 与对应 New*Tag 构造器。</li><li>TLV 编码逐标签写 1 字节 Type + 1 字节 len(Value) + Value 字节；NewQRData 固定按 tag 1–5 顺序组装五个标签，TLV 直接拼接各标签，Base64 用 base64.StdEncoding 编码整个字节流；探针标准向量（Bobs Records/310122393500003/2022-04-25T15:30:00Z/1000.00/150.00）输出 hex 010C...3030 与 AQxCb2JzIFJlY29yZHM... 与上游测试一致，阿拉伯文名称按 UTF-8 字节长度计算。</li><li>Base64PNG 把 Base64 文本交给 github.com/skip2/go-qrcode 的 qr.Encode(content, qr.Medium, 512)，再返回 `data:image/png;base64,` + PNG 内容；探针标准发票输出 data URL 长度 1402（PNG 1034 字节、魔数 89504E470D0A1A0A）且两次调用结果相同，空字段输入也能生成（长度 670），Base64 文本长 6688 时返回 `content too long to encode`。</li><li>无任何校验/解码 API：空字符串与任意字符串均被接受并编码（空五字段 TLV 为 01000200030004000500，Base64 为 AQACAAMABAAFAA==）；可自定义 Tags 追加 tag 6–9（探针 multi 输出 010141060468617368...）；TagType 按 byte 截断编码（-1 与 255 均为 FF，12 为 0C）；nil *QRData 调用 TLV 会空指针 panic。</li><li>上游自带测试：qr_test.go 的 TestQRCode_TLV（1 组标准向量）与 TestQRCode_Base64（3 组含阿拉伯文向量），tag_test.go 的 TestTag_Encode（10 组标签编码）；本机 go1.27.5 `go test github.com/ibrasho/zatca-fatoora-qr-code/... -count=1` 输出 ok 0.398s（依赖 testify v1.7.0）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/ibrasho/zatca-fatoora-qr-code" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>在 Go 服务中生成 ZATCA Fatoora Phase 1 电子发票二维码：把卖家名称、VAT 注册号、RFC3339 时间戳、两位小数含税总额与 VAT 总额交给 NewQRData，用 Base64() 取二维码文本，或用 Base64PNG() 直接得到 512 像素 PNG 的 data URL 嵌入小票/网页。</li><li>需要把已格式化的字符串直接转为 TLV 字节流的场景：按需追加 InvoiceHash/Signature/PublicKey/StampSignature 等 tag 6–9，用 TLV() 得到原始字节做自定义编码或存储。</li><li>教学或对齐测试：使用上游提供的标准向量（Bobs Records 与阿拉伯文发票）对照自研 ZATCA TLV 编码实现，确认 tag 顺序、单字节长度头与 Base64 输出一致。</li><li>轻量嵌入：单包 + skip2/go-qrcode 一个二维码依赖，适合既出 Base64 文本又需要现成 PNG 的 Go 后端。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 tag v1.1.0（仓库 ibrasho/zatca-fatoora-qr-code）；go.mod 声明 module github.com/ibrasho/zatca-fatoora-qr-code 与 go 1.17，require github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e 与 github.com/stretchr/testify v1.7.0（indirect davecgh/go-spew v1.1.0、pmezard/go-difflib v1.0.0、yaml.v3）；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/ibrasho/zatca-fatoora-qr-code/... -count=1` 输出 ok 0.398s；探针源码/输出见 .trae/reports/oss/probes/R154-ibrasho-zatca-fatoora-qr-code/。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2022 Ibrahim AshShohail；仓库为公开 GitHub 仓库 ibrasho/zatca-fatoora-qr-code。</dd></div><div><dt>observed</dt><dd>Standard vector TLV hex 010C426F6273205265636F726473020F... matches upstream; Base64 AQxCb2JzIFJlY29yZHM...; arabic b64 len(tlv)=62. Empty 5 fields -&gt; 01000200030004000500 / AQACAAMABAAFAA==. 260-byte name -&gt; header 0104 (length wraps to 4); 256-byte -&gt; header 0100. TagType 0/6/7/8/9/12/255/-1 encode 000176/060176/.../FF0176. Multi tags 6-9 hex 0101410604686173680703736967080370756209057374616D70. Base64PNG standard: data URL len 1402, PNG 1034 bytes magic 89504E470D0A1A0A, deterministic true; empty data URL len 670; huge b64 len 6688 -&gt; error &#x27;content too long to encode&#x27;; nil QRData panics.</dd></div><div><dt>note</dt><dd>R154 T-B：真实回源 v1.1.0 缓存 + 上游 4 个测试通过 + 探针覆盖标准向量/空输入/255 字节回绕/TagType 截断/PNG data URL 与超长错误，许可 MIT 已核对。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/ibrasho/zatca-fatoora-qr-code" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>只编码不校验：NewQRData 与 Tag.TLV 对空字符串、非法时间戳、非数字金额、负值都原样编码，没有 Validate/Decode；输入格式与 ZATCA 规范（两位小数金额、RFC3339 时间等）需调用方自行保证。</li><li>单字节长度上限未检查：Tag.TLV 用 byte(len(Value)) 写长度，Value 超过 255 字节直接回绕（探针 260 字节名称写成长度 0x04、256 字节写成 0x00，输出损坏的 TLV 且无 error）；长名称/阿拉伯文多字节内容需调用方先截断或拒收。</li><li>TagType 未范围限制：Tag.TLV 用 byte(t.Type) 直接写头（-1 与 255 都编码为 FF，12 编码为 0C）；只有 9 个常量，未知 tag 也能写入；Tags 顺序由调用方决定，不强制按 1–5 排列。</li><li>只支持 Phase 1 静态二维码的五个字段；tag 6–9 仅提供通用 Tag 构造，不包含 Phase 2 加密/签名逻辑，也不生成 CSR/发票 XML/防篡改哈希；Base64PNG 依赖 skip2/go-qrcode 512px Medium 固定参数，内容过长会返回 `content too long to encode`，空/畸形内容不会提前报错。</li><li>nil *QRData 调用 TLV/Base64 会空指针 panic；库不读版本/时间，时间戳只是普通字符串不做时区归一；仓库仅单包、测试依赖 testify v1.7.0（indirect go-spew/difflib/yaml.v3），最近 tag 为 v1.1.0（2022）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=c8d1339d6cbf" defer></script>
+<script src="../../../assets/search-index-oss.js?v=c22b95bc2df5" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
