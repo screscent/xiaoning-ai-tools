@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>omniboost/go-datev-api 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="omniboost/go-datev-api 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/omniboost/go-datev-api。 查看 Go 模块…">
+<meta name="description" content="Go 的 DATEV 平台 API 客户端：按端点生成请求结构覆盖 clients、单据类型、单据上传与 multipart、EXTF 文件导入与任务状态、令牌撤销，内置 OAuth2 配置、schema 与 query…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/omniboost-go-datev-api.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="omniboost/go-datev-api 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="omniboost/go-datev-api 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/omniboost/go-datev-api。 查看 Go 模块…">
+<meta property="og:description" content="Go 的 DATEV 平台 API 客户端：按端点生成请求结构覆盖 clients、单据类型、单据上传与 multipart、EXTF 文件导入与任务状态、令牌撤销，内置 OAuth2 配置、schema 与 query…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/omniboost-go-datev-api.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="omniboost/go-datev-api 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="omniboost/go-datev-api 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/omniboost/go-datev-api。 查看 Go 模块…">
+<meta name="twitter:description" content="Go 的 DATEV 平台 API 客户端：按端点生成请求结构覆盖 clients、单据类型、单据上传与 multipart、EXTF 文件导入与任务状态、令牌撤销，内置 OAuth2 配置、schema 与 query…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"omniboost/go-datev-api","description":"omniboost/go-datev-api 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/omniboost/go-datev-api。","codeRepository":"https://github.com/omniboost/go-datev-api","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/omniboost-go-datev-api.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"omniboost/go-datev-api","description":"Go 的 DATEV 平台 API 客户端：按端点生成请求结构覆盖 clients、单据类型、单据上传与 multipart、EXTF 文件导入与任务状态、令牌撤销，内置 OAuth2 配置、schema 与 query 编码及错误解析…","codeRepository":"https://github.com/omniboost/go-datev-api","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/omniboost-go-datev-api.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"财务与财税","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/finance/"},{"@type":"ListItem","position":4,"name":"omniboost/go-datev-api","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/omniboost-go-datev-api.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/omniboost/go-datev-api" data-key="omniboost-go-datev-api">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/finance/index.html">财务与财税</a> / <a href="../../c/finance/tax/index.html">税务</a></p>
   <h1>omniboost/go-datev-api</h1>
-  <p class="oss-lead">omniboost/go-datev-api 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/omniboost/go-datev-api。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的 DATEV 平台 API 客户端：按端点生成请求结构覆盖 clients、单据类型、单据上传与 multipart、EXTF 文件导入与任务状态、令牌撤销，内置 OAuth2 配置、schema 与 query 编码及错误解析…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/omniboost/go-datev-api" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>omniboost/go-datev-api 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/omniboost/go-datev-api。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的 DATEV 平台 API 客户端：按端点生成请求结构覆盖 clients、单据类型、单据上传与 multipart、EXTF 文件导入与任务状态、令牌撤销，内置 OAuth2 配置、schema 与 query 编码及错误解析；写法较陈旧，SetMediaType/SetCharset/SetUserAgent 不生效，GET 请求附带 `{}` 请求体，撤销令牌绕过自定义 HTTPClient，部分异常只给解码错误</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/omniboost/go-datev-api" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>模块 github.com/omniboost/go-datev-api，包名 datev_api（go 1.25.3；依赖 gorilla/schema v1.2.0、omniboost/go-httperr、pkg/errors、golang.org/x/oauth2 v0.12.0、guregu/null.v3）；导出 Client（NewClient(httpClient)、Set/Get HTTPClient/BaseURL/RevokeURL/MediaType/Charset/ClientID/ClientSecret/DatevClientID/Oauth/UserAgent/DisallowUnknownFields/BeforeRequestDo、GetEndpointURL、NewRequest、Do、Unmarshal）、Request/QueryParams/PathParams/Form 接口、Oauth2Config/NewOauth2Config、ErrorResponse、工具函数 GetFileContentType/CreateFormFile 与 utils 编码工具；端点为按 V2/V3 接口生成的手写请求类型：ClientsGet、AccountingDocumentTypesGet、AccountingDocumentsPut（multipart）、AccountingExtfFilesUpload、AccountingExtfJobs、AccountingExtfJobStatus、TokenRevocation。</li><li>请求构造：客户端 baseURL 默认模板 `https://{{.service}}.api.datev.de/platform/`，由 PathParams 提供 service（accounting-documents / accounting-extf-files 等），DatevClientID 填 {{.client_id}}；NewClientsGetRequest 生成的 URL 为 {base}/v2/clients，实际发 GET 但带了 `{}` 请求体（Content-Length 3）与 Content-Type application/json; charset=utf-8，头 Accept application/json、User-Agent go-datev/0.0.1、X-DATEV-Client-Id 取 SetClientID 值；响应 JSON 数组解成 []DocumentType（探针 Beleg/cat/S）。</li><li>端点行为（httptest 抓包）：AccountingExtfFilesUpload 以 POST /v3/clients/{DatevClientID}/extf-files/import 发原始 octet-stream 体（无 multipart），头 Filename=batch.extf、Content-Type application/octet-stream，响应 Location `/v3/clients/.../jobs/abc-123` 解析出 GUID=abc-123、Retry-After=7，Location 空白或尾部斜杠时 GUID 为空字符串且无错误；AccountingDocumentsPut 以 PUT /v2/clients/{client_id}/documents/{guid} 发 multipart/form-data（file part filename=a.pdf application/octet-stream 内容完整 + metadata 字段 JSON category/folder/register），解出响应 id 与 files；TokenRevocation 以 POST 到 RevokeURL 发 application/x-www-form-urlencoded `token=...&amp;token_type_hint=...` 并设置 Basic Auth，但 Do 内临时把 c.http 替换为 http.DefaultClient，探针自定义 HTTPClient 计数为 0。</li><li>错误处理：404 带 title/status/detail/moreInformation/affected_elements 得 `Not Found (404): extra Missing doc n: r`；401 得 `Unauthorized (401): bad token`；状态字段为字符串 `&quot;404&quot;` 也能解析；404 空 JSON `{}` 最终得 `404 Not Found`（httperr 兜底，丢弃 JSON 细节）；500 纯文本 `oops` 只给 `invalid character &#x27;o&#x27;...`（不谈 HTTP 状态）；500 空体得 `response body is empty`；204 无内容与 201 `{}` 无错误；DisallowUnknownFields=true 时未知字段报错附带 ErrorResponse 解码错误；ErrorResponse.Error 在 Title 为空时即使有 Detail/HTTPMessage 也输出空串。</li><li>类型与工具：Date 的 MarshalJSON 为指针接收者导致直接传值/结构体字段走内嵌 time.Time 的 RFC3339（Date{2024-05-06} 输出 `2024-05-06T00:00:00Z`，零值值编码 `0001-01-01T00:00:00Z`；只有 *Date 零值输出 null），MarshalSchema 输出 `2006-01-02`；UnmarshalJSON 接受 RFC3339/2006-01-02/2006-01-02T15:04:05，空串与 null 不报错，坏输入在解析失败前打印 log。StringInt 支持数字或字符串（&quot;404&quot;→404），IntString 支持字符串或整数；GetFileContentType 读 512 字节且不回退 reader（600 字节文本后剩 88 字节，小于 512 的 reader 被读尽）；utils.AddURLValuesToRequest 保留 `$` 前缀并把空格编码为 `+`，skipEmpty=true 跳过空串与 &quot;0&quot;。</li><li>上游测试：`go test github.com/omniboost/go-datev-api/... -count=1` 需要 TestMain 读取 BASE_URL/CLIENT_ID/CLIENT_SECRET/REFRESH_TOKEN/ACCESS_TOKEN/DATEV_CLIENT_ID/TOKEN_URL/REVOKE_URL 并创建真实 OAuth2 客户端；离线无真实令牌时 5 个用例均以 `oauth2: token expired and refresh token is not set` 失败（0.444s），utils 包无测试文件。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/omniboost/go-datev-api" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>在 Go 后端接入 DATEV 平台 API：用 NewClient 配合 oauth2.Config.Client(token) 注入带自动刷新令牌的 HTTPClient，设置 ClientID/ClientSecret/DatevClientID，然后调用各端点的 NewXxxRequest 构造请求并 Do 取响应。</li><li>上传 DATEV EXTF 记账文件并轮询任务：AccountingExtfFilesUpload 传 FormFile{Filename, Content} 得到 GUID 与 Retry-After，再用 AccountingExtfJobs/AccountingExtfJobStatus 查询任务结果。</li><li>以 multipart 方式上传单据文件与元数据：AccountingDocumentsPut 设置 GUID、FileMetaData{Category,Folder,Register} 与 FormFile，拿到响应中的文档 id 与 files 列表；或查询 clients/单据类型（ClientsGet/AccountingDocumentTypesGet）。</li><li>需要撤销 OAuth 令牌时用 TokenRevocationRequest 配置 token 与 token_type_hint，走 RevokeURL + Basic Auth 提交；工具函数 utils 可编码 null.Float/null.Bool 查询参数并保留 `$` 字段名。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,12 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用伪版本 v0.0.0-20260616160922-d244d8a7844e（仓库 omniboost/go-datev-api，无 tag，2026-06-16 提交）；go.mod 声明 go 1.25.3，require gorilla/schema v1.2.0、omniboost/go-httperr、pkg/errors v0.9.1、golang.org/x/oauth2 v0.12.0、gopkg.in/guregu/null.v3 v3.5.0；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，`go test github.com/omniboost/go-datev-api/... -count=1` 因 TestMain 需真实 DATEV OAuth 环境变量（BASE_URL/CLIENT_ID/CLIENT_SECRET/REFRESH_TOKEN/ACCESS_TOKEN/DATEV_CLIENT_ID/TOKEN_URL/REVOKE_URL）而 5 个用例全失败于 `oauth2: token expired and refresh token is not set`（0.444s），utils 包 [no test files]；探针以 httptest 模拟服务端，源码/输出见 .trae/reports/oss/probes/R162-omniboost-go-datev-api/。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2018 Omniboost B.V.；模块无 README 文件。</dd></div><div><dt>observed</dt><dd>Default base template https://{{.service}}.api.datev.de/platform/, revoke https://api.datev.de/revoke, media application/json, charset utf-8, ua go-datev/0.0.1; SetMediaType/Charset/UserAgent ineffective. ClientsGet URL {base}/v2/clients, captured GET body &quot;{}
+&quot; cl=3 headers ct application/json; charset=utf-8 accept application/json ua go-datev/0.0.1 X-DATEV-Client-Id cid-1; response decoded DocumentTypes len 1 Beleg. Errors: 404 title -&gt; Not Found (404): extra Missing doc n: r; 404 {} -&gt; 404 Not Found; 500 plain -&gt; invalid character &#x27;o&#x27;; 500 empty -&gt; response body is empty; 201 {} nil; 204 nil; disallow unknown -&gt; joined unknown field and cannot unmarshal array into ErrorResponse. Upload POST /v3/clients/dcid-9/extf-files/import ct application/octet-stream Filename batch.extf body EXTF;700;21 -&gt; GUID abc-123 retry 7; empty/trailing Location GUID empty nil. Documents PUT /v2/clients/dcid-9/documents/g-123 multipart file a.pdf DOCDATA + metadata JSON; response id doc-1 files 1. Revocation POST /revoke form token=tok-1&amp;token_type_hint=refresh_token Basic auth present customHTTPClient calls=0. Date value marshal RFC3339 including zero 0001-01-01T00:00:00Z, pointer zero null, struct field RFC3339; schema 2024-05-06; unmarshal invalid logs. GetFileContentType 600 -&gt; text/plain leaves 88 bytes; 5 -&gt; octet-stream consumes all. AddURLValuesToRequest rawquery $top=5&amp;filter=a+b&amp;z=9; skipEmpty c=1.</dd></div><div><dt>note</dt><dd>R162 T-B：真实回源伪版本缓存 + httptest 抓包覆盖 7 个端点与错误路径 + 类型/工具边界，MIT 已核对；上游用例依赖真实 DATEV 凭据离线失败已如实记录。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/omniboost/go-datev-api" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>客户端行为缺陷：SetMediaType/SetCharset/SetUserAgent 无效（MediaType()/Charset()/UserAgent() 读取包级常量而非字段，探针设置后仍返回 application/json、utf-8、go-datev/0.0.1）；所有端点 Do 都以 NewRequest(nil, r) 构造请求，无法传入 context 取消；GET 请求因 RequestBodyInterface 返回空结构体而非 nil，会附带 `{}` 请求体（3 字节）。</li><li>撤销令牌线与自定义客户端不一致：TokenRevocationRequest.Do 临时把 Client 的 HTTPClient 换成 http.DefaultClient 再恢复，绕过调用方配置的超时/TLS/代理/OAuth2 Transport（探针自定义 RoundTripper 计数为 0）；且替换不是 defer，Do 若异常提前返回会遗留被换掉的客户端。</li><li>错误处理粗糙：非 2xx 非 JSON 响应只暴露 json.Unmarshal 错误而不含 HTTP 状态码；404 `{}` 只给 `404 Not Found` 丢失 payload 细节；ErrorResponse.Error 在 Title 为空时返回空串（CheckResponse 走兜底）；DisallowUnknownFields 时错误会拼接 ErrorResponse 解码失败；Do 中 defer 关闭 body 的赋值对返回值无效（关闭错误不会传出）；CheckResponse 读取 body 后虽回填但依赖 ContentLength==0 判断空体，chunked 空响应行为依赖 ContentLength 语义。</li><li>Date 自定义 JSON 失效：MarshalJSON 为 *Date 指针接收者，直接传值或结构体字段（值类型）会走内嵌 time.Time 的 RFC3339（零值输出 `0001-01-01T00:00:00Z` 而非 null / 2006-01-02 格式），只有 *Date 零值输出 null；UnmarshalJSON 失败前调用 log.Println 污染日志；StringInt/IntString 的零值语义与 IsEmpty 需调用方注意。</li><li>GetFileContentType 会消耗传入 io.Reader 的前 512 字节且不回退（600 字节文本剩 88 字节；CreateFormFile 若配合流式 reader 使用会截断文件头）；GetEndpointURL 中 template.Parse/Execute 与 url.Parse 错误使用 log.Fatal 直接退出进程，BaseURL/路径模板错误无法作为 error 处理；模块无 README，LICENSE 为 MIT（Copyright (c) 2018 Omniboost B.V.）；测试需要真实 DATEV 凭据（BASE_URL/CLIENT_ID/... 等 8 个环境变量），离线不可运行；代码多为手写模板生成，api 覆盖端点有限（仅 7 个请求类型）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +118,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=6a9321efb2cb" defer></script>
+<script src="../../../assets/search-index-oss.js?v=62d2533eefac" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
