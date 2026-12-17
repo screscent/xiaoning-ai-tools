@@ -3790,16 +3790,90 @@ function json2yaml(s){
   }
 }
 function yamlFmt(s){
-  const raw=String(s);let unit='  ',body=raw;
-  const nl=raw.indexOf('\n');
-  if(nl>0){const m=raw.slice(0,nl).trim().match(/^([24])$/);if(m){unit=m[1]==='4'?'    ':'  ';body=raw.slice(nl+1);}}
-  const bad=yamlPreflight(body);
-  if(bad)return bad;
+  const INPUT_LIMIT=1000000,LINE_LIMIT=100000,LINES_LIMIT=25000,OUTPUT_LIMIT=800000;
+  const DEPTH_LIMIT=64,NODE_LIMIT=40000,ARRAY_LIMIT=20000;
+  const EMPTY='粘贴 YAML（映射/列表/标量，支持 # 注释）';
+  const SYNTAX='YAML 解析失败：YAML 语法不正确，请检查缩进、冒号和引号';
+  const MULTIDOC='请输入单文档 YAML：检测到 --- 多文档分隔，请使用「YAML 多文档转 JSON」';
+  const DUP='YAML 键重复：同一映射不能出现重复键';
+  const MSG={input:'输入过大：最多支持 1000000 个 UTF-16 码元',lineLength:'单行过长：最多支持 100000 个字符',lines:'行数过多：最多支持 25000 行',output:'输出过大：最多支持 800000 个输出字符',depth:'YAML 嵌套过深：最多支持 64 层，根节点计 1 层',nodes:'YAML 节点过多：最多支持 40000 个',arrayElements:'数组元素过多：合计最多支持 20000 个'};
+  function fail(msg){const e=new String(msg);e.__xnError=1;e.__xnField='value';return e;}
+  function trimA(t){return t.replace(/^[ \t\r]+|[ \t\r]+$/g,'');}
   try{
-    const v=yamlParse(body);
-    if(v===null)return '请输入 YAML（至少一行有效内容）';
-    return yamlDump(v,0,unit);
-  }catch(e){return '请输入有效 YAML：'+e.message}
+    const source=s==null?'':String(s),inputChars=source.length;
+    if(inputChars>INPUT_LIMIT)return fail(MSG.input);
+    const text=source.charCodeAt(0)===0xFEFF?source.slice(1):source;
+    if(/^[ \t\r\n]*$/.test(text))return fail(EMPTY);
+    const rawLines=text.split('\n');
+    if(rawLines.length>LINES_LIMIT)return fail(MSG.lines);
+    for(let li=0;li<rawLines.length;li++){
+      let ln=rawLines[li];if(ln.charCodeAt(ln.length-1)===13)ln=ln.slice(0,-1);
+      if(ln.length>LINE_LIMIT)return fail(MSG.lineLength);
+    }
+    let token='2',body=text;
+    const nl=text.indexOf('\n');
+    if(nl>=1){
+      const first=trimA(text.slice(0,nl));
+      if(first==='2'||first==='4'){token=first;body=text.slice(nl+1);}
+    }else if(trimA(text)==='2'||trimA(text)==='4'){
+      return fail(EMPTY);
+    }
+    if(/^[ \t\r\n]*$/.test(body))return fail(EMPTY);
+    if(body.split(/\r?\n/).some(l=>/^---\s*$/.test(l.trim())))return fail(MULTIDOC);
+    const check=yaml2json(body);
+    if(check&&check.__xnError){
+      const m=String(check);
+      if(m.indexOf('输出过大')===0){}
+      else if(m.indexOf('请输入单文档 YAML')===0)return fail(MULTIDOC);
+      else if(m.indexOf('YAML 键重复')===0)return fail(DUP);
+      else if(m.indexOf('YAML 嵌套过深')===0){}
+      else if(m.indexOf('YAML 节点过多')===0){}
+      else if(m.indexOf('数组元素过多')===0){}
+      else if(m.indexOf('输入过大')===0)return fail(MSG.input);
+      else if(m.indexOf('粘贴 YAML')===0)return fail(EMPTY);
+      else return fail(SYNTAX);
+    }
+    const val=yamlParse(body);
+    if(val===null)return fail(EMPTY);
+    const unit=token==='4'?'    ':'  ';
+    const counts={objects:0,arrays:0,numbers:0,booleans:0,strings:0,nulls:0};
+    let nodes=0,arrayElements=0,maxDepth=0;
+    function walk(v,d){
+      if(d>maxDepth)maxDepth=d;
+      nodes++;
+      if(v!==null&&typeof v==='object'){
+        if(Array.isArray(v)){
+          counts.arrays++;arrayElements+=v.length;
+          for(const x of v)walk(x,d+1);
+        }else{
+          counts.objects++;
+          for(const k of Object.keys(v))walk(v[k],d+1);
+        }
+      }else if(typeof v==='number')counts.numbers++;
+      else if(typeof v==='boolean')counts.booleans++;
+      else if(typeof v==='string')counts.strings++;
+      else counts.nulls++;
+    }
+    walk(val,1);
+    if(maxDepth>DEPTH_LIMIT)return fail(MSG.depth);
+    if(nodes>NODE_LIMIT)return fail(MSG.nodes);
+    if(arrayElements>ARRAY_LIMIT)return fail(MSG.arrayElements);
+    const raw=yamlDump(val,0,unit);
+    if(raw.length>OUTPUT_LIMIT)return fail(MSG.output);
+    const outLines=raw.split('\n');
+    const rows=[];
+    for(let i=0;i<outLines.length;i++){
+      const line=outLines[i],trimmed=line.replace(/^ +/,''),ind=line.length-trimmed.length;
+      let type='scalar';
+      if(/^- /.test(trimmed)||trimmed==='-')type='sequence';
+      else if(/^[^:]+:(\s|$)/.test(trimmed))type='mapping';
+      rows.push({rowId:'Y'+String(i+1).padStart(5,'0'),key:String(ind),type:type,value:trimmed,line:i+1});
+    }
+    const stats={status:'ok',indent:Number(token),lines:outLines.length,items:rows.length,objects:counts.objects,arrays:counts.arrays,strings:counts.strings,numbers:counts.numbers,booleans:counts.booleans,nulls:counts.nulls,inputChars:inputChars,outputChars:raw.length,limits:{input:INPUT_LIMIT,lineLength:LINE_LIMIT,lines:LINES_LIMIT,output:OUTPUT_LIMIT,depth:DEPTH_LIMIT,nodes:NODE_LIMIT,arrayElements:ARRAY_LIMIT}};
+    const out=new String(raw);out.__xnYFmt={stats:stats,rows:rows};return out;
+  }catch(e){
+    return fail(SYNTAX);
+  }
 }
 function jsonFlat(s){
   const INPUT_LIMIT=1000000,LINE_LIMIT=100000,LINES_LIMIT=25000,OUTPUT_LIMIT=800000;
