@@ -9904,15 +9904,38 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的法国 Factur-X/EN 16931 电子发票库：以分币 int64 与基点税率建模，支持 CII/UBL/Factur-X PDF 生成与解析、JSON 解码、170+ BR/BR-CO/BR-FR 规则校验及 CLI；依赖仅 x/text、MIT 许可；探针显示 UBL 解码器读不了自己生成的带 cbc 前缀 XML，JSON 编码缺失，Profile/币种/数量/单位等校验偏松，PDF/A-3 字体与输出意图仍在开发。",
     "source_seq": 311,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "模块 github.com/tahayassine/facturx-go（MIT © 2026 Taha Yassine and facturx-go contributors，go 1.24.0；唯一依赖 golang.org/x/text v0.29.0）；包：pkg/en16931（Invoice 规范模型 50+ 字段：Number/IssueDate/TypeCode/CurrencyCode/ProcessControl/Seller/Buyer/Payee/PaymentInstructions/Allowances/Charges/Totals/TaxBreakdown/Lines，金额 int64 分、税率 int 基点 FRVATNormal=2000；ValidationError{rule,field,message}/ValidationResult/Validate 与 170+ BR/BR-CO/BR-FR 规则、codelists 常量）、pkg/cii（Encode/Decode CII UN/CEFACT D16B）、pkg/ubl（Encode/Decode UBL 2.1）、pkg/facturx（Generate/GenerateXML/Parse/ExtractXML/DetectProfile/ProfileFromURN，5 档 Profile 常量与 URN/XMP 映射）、pkg/convert（FormatCII/UBL/FacturX/JSON、ParseFormat、Detect、Decode、Encode、Convert）、cmd/cli（generate/validate/convert/inspect）、Makefile/CI/release 工作流。",
+      "规范模型与校验基线：validInvoice（FR32123456789/VAT 20%/1000.00 net → 1200.00 TTC）Validate valid=true errs=0；规则码命名 BR-1、BR-2、BR-3、BR-4、BR-6、BR-7、BR-14、BR-15、BR-16、BR-12、BR-13、BR-22、BR-CO-13、BR-FR-01（缺 SIRET）、BR-FR-02（FRXX123 税号）、BR-FR-03（非法 TVA 费率）；JSON marshal 得 999 字节，convert.Detect=json，Decode(JSON) 后 reflect.DeepEqual 原发票为 true，issue_date 为 2026-05-07T00:00:00Z、tax_inclusive_amount=120000。",
+      "CII/UBL/JSON 转换实测：CII Encode 4415 字节（含 CrossIndustryInvoice 与 urn:cen.eu:en16931:2017），Detect=cii，Decode 后 DeepEqual=true；**UBL Encode 3479 字节包含 `<cbc:IssueDate>2026-05-07</cbc:IssueDate>`，Detect=ubl，但 Decode(UBL) 报 `ubl: parse issue date: parsing time \"\" as \"2006-01-02\"`，因为 cbc:/cac: 前缀写在 xml tag 并被按命名空间解析，解包全空 → Convert(CII→UBL) 得 3479 字节，而 Convert(UBL→CII) 直接失败**；**Encode(inv, FormatJSON) 报 `unsupported output format: json`，Convert(JSON→JSON) 同样失败**，与 ParseFormat 接受 json、Decode(JSON) 可用、README 宣称 JSON 直序列化不一致；Detect 对 `%PDF-1.4` 即判 facturx，对 `{}` 判 json、空/非 XML/`<foo/>` 为 false。",
+      "Factur-X PDF 实测：ProfileMinimum/BasicWL/Basic/EN16931/Extended 与非法 Profile(99) 均 Generate 成功（10928–10931 字节，%PDF- 开头、含 /AF、fx 扩展命名空间），Profile(99).String()=UNKNOWN、URN=\"\"；ProfileEN16931 生成的 10931 字节 PDF Detect=facturx、facturx.Parse 成功且 number/行数 1/totals 相等、en16931.Validate(parsed).Valid=true、DetectProfile 得 EN 16931、ExtractXML 得 4415 字节 CII XML；对纯 CII XML 调用 ExtractXML/Parse 报 `no embedded CII XML found in PDF`；Convert(CII→FacturX) 10931 字节成功；ProfileFromURN 仅精确匹配 urn:cen.eu:en16931:2017、#compliant basic、#conformant extended 三种，minimum/basicwl/#compliant en16931 形式均返回 ok=false 回落 MINIMUM；**Generate 对空发票号等无效发票不拒绝（err=nil）仍输出 PDF**。",
+      "校验规则变异：missing spec BR-1、number BR-2、zero date BR-3、bad type 999 BR-4、seller 名空 BR-6、buyer 名空 BR-7、inclusive 偏差报 BR-14/BR-15、due>incl BR-15、tax 差 1 分 BR-14/BR-CO-13、Line NetAmount 差 1 分 BR-12/BR-13、qty 0 BR-22、负净额 BR-12/BR-13、非法法国税率 BR-FR-03、无行 BR-16/BR-12/BR-13、无税拆分 BR-CO-13、缺 SIRET BR-FR-01、FRXX 税号 BR-FR-02；但 **货币 ZZZ、卖方缺 VAT 号、数量 abc、单位 ZZZ、买方缺 VAT 号均 valid=true 0 错误**。",
+      "上游测试/许可：`go test github.com/tahayassine/facturx-go/... -count=1` → pkg/cii ok 0.408s、pkg/en16931 ok 0.811s、pkg/facturx ok 1.268s；**pkg/ubl 与 pkg/convert 均 [no test files]**（UBL 解码缺陷未被测试覆盖），cmd/cli 无测试；LICENSE MIT；README 自述首个 Go 原生法国电子发票库、对标 2026–2027 强制改革，状态表标注 Strict PDF/A-3b（字体嵌入、output intent）in progress。"
+    ],
+    "use_cases": [
+      "校验法国/欧盟电子发票语义：把 CII/UBL/JSON/Factur-X PDF 解码为 en16931.Invoice，调用 en16931.Validate 得 ValidationResult{Valid, Errors[]}，按 BR-*/BR-CO-*/BR-FR-* 规则定位字段，用于入账前自动预检与纠错。",
+      "生成 CII XML 或 Factur-X PDF：构造 en16931.Invoice（金额用分、税率用基点）→ convert.Encode(inv, FormatCII) 或 facturx.Generate(inv, GenerateOptions{Profile: EN16931})，得到可嵌入业务流程的发票 XML/PDF。",
+      "解析 Factur-X PDF：facturx.Parse/ExtractXML/DetectProfile 从 PDF/A-3 提取 CII XML 并识别档案，再走 Validate；convert.Detect 可自动判定输入是 CII、UBL、Factur-X 还是 JSON。",
+      "CLI 快速流水线：`go install .../cmd/cli@latest` 后用 generate/validate/convert/inspect 生成样例、批量校验、做 CII→UBL 或 CII→Factur-X 转换与 JSON 检视（注意 UBL→其他与 JSON 输出当前不可用）。"
+    ],
+    "boundaries": [
+      "**UBL 解码不可用**：pkg/ubl 的 XML tag 写成 `cbc:IssueDate` 等带前缀形式，按命名空间解析后不匹配带 xmlns 前缀的合法 UBL，Decode 立即报 parse issue date 错误（读不了自己 Encode 的输出），pkg/ubl 与 pkg/convert 均无测试文件；因此 Convert(CII→UBL) 可出字节但 Convert(UBL→*) 全部失败，README 的“所有格式互转/round-trip”在 UBL 方向不成立。",
+      "JSON 契约不对称：ParseFormat 与 Decode 接受 json，但 Encode(inv, FormatJSON) 与 Convert(..., FormatJSON) 返回 `unsupported output format: json`，pkg/en16931 虽带 json tag 需调用方自行 encoding/json；README 宣称 JSON 直接序列化与 170+ 规则全覆盖、每规则有测试，实际校验仍有缺口。",
+      "校验规则宽松：French 规则只在卖家税号存在时校验格式（空 VAT 号通过）、货币代码 ZZZ 不报错、行 Quantity=\"abc\" 与 UnitCode=\"ZZZ\" 不报错、买家缺税号通过；部分规则码为 BR-1..BR-16（非官方 BR-01 格式）；Generate 不先 Validate，Profile 传非法值（如 99）仍成功输出带 UNKNOWN/空 URN 的 PDF；ProfileFromURN 仅识别 3 种精确串（minimum/basicwl/#compliant en16931 失败回落 MINIMUM）。",
+      "PDF/合规边界：自述 Strict PDF/A-3b（字体嵌入、OutputIntent）仍在开发；Generate 输出约 10.9KB 的简化视觉 PDF，是否真正符合 PDF/A-3b、XMP 扩展 schema 与 /AF 关联细节需外部验证；Detect 只看 `%PDF-` 前缀即判 facturx，普通 PDF 在 Parse 时才报 no embedded CII XML；ExtractXML 仅支持 CII（不支持嵌入 UBL 的 Factur-X）；无数字签名、无税务平台/PPF 传输、无 Schematron 官方校验。",
+      "工程与治理：v0.1.0 首个版本，README 营销化表述较多（“first Go-native”等）与实测不符；依赖极轻（仅 x/text）与 go 1.24 要求；金额 int64 分与税率基点设计清晰、避免 float，但大额/超 64 位溢出未防护；测试集中在 cii/en16931/facturx（合计约 2.5s），UBL/convert 无测试；仓库含 CODE_OF_CONDUCT/CONTRIBUTING/SECURITY/CI/release 工作流与 CLI，生态与维护仍早期。"
+    ],
+    "evidence": {
+      "build": "使用 tag v0.1.0（仓库 tahayassine/facturx-go）；go.mod 声明 go 1.24.0，require golang.org/x/text v0.29.0；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取；`go test github.com/tahayassine/facturx-go/... -count=1` → pkg/cii ok 0.408s、pkg/en16931 ok 0.811s、pkg/facturx ok 1.268s，pkg/ubl 与 pkg/convert [no test files]，cmd/cli 无测试；探针源码/输出见 .trae/reports/oss/probes/R174-tahayassine-facturx-go/。",
+      "license_check": "回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2026 Taha Yassine and facturx-go contributors；README 徽章 License: MIT；无额外 NOTICE。",
+      "observed": "baseline valid true errs 0; FRVATNormal 2000 TypeCommercialInvoice 380. ParseFormat cii/ubl/facturx/json ok (case-insensitive), pdf/xml/empty unknown. JSON Encode error unsupported output format: json; Marshal 999 bytes detect json true Decode DeepEqual true date 2026-05-07T00:00:00Z. CII 4415 bytes detect cii DeepEqual true. UBL 3479 bytes has cbc:IssueDate 2026-05-07 detect ubl but Decode error ubl: parse issue date parsing time \"\" as 2006-01-02; Convert CII->UBL 3479 ok; UBL->CII fails same; JSON->JSON unsupported. Detect %PDF-1.4 facturx true; {} json true; empty/nonxml/foo false. FacturX Generate profiles 0..4 and 99: 10928-10931 bytes %PDF-/AF/fxns true; Profile99 String UNKNOWN URN empty; Parse PDF ok number equal lines 1 totals equal Validate valid; DetectProfile pdf/xml 3 EN 16931; ExtractXML 4415 CII; ExtractXML XML error no embedded CII XML found; Convert CII->FacturX 10931 ok; FacturX->JSON unsupported; ProfileFromURN exact 3 accepted others false; Generate invalid invoice err nil. Mutations: no_spec BR-1, no_number BR-2, zero_date BR-3, bad_type BR-4, bad_currency valid true, no_seller_name BR-6, no_seller_vat_fr valid true, bad_fr_vat BR-FR-02, no_siret BR-FR-01, no_buyer_name BR-7, inclusive_off BR-14/15, due_gt_incl BR-15, tax_mismatch BR-14/BR-CO-13, line_total_mismatch BR-12/13, bad_quantity valid true, zero_qty BR-22, neg_net BR-12/13, bad_tax_rate BR-FR-03, no_lines BR-16/12/13, no_breakdown BR-CO-13, bad_unit valid true, no_currency_vat valid true.",
+      "note": "R174 T-B：真实回源 v0.1.0 缓存 + 3 包测试通过 + 探针覆盖模型/校验变异/CII/UBL/JSON/Factur-X PDF 与 Profile，暴露 UBL 解码失败、JSON 编码缺失与校验宽松；MIT 已核对。"
+    },
     "updated_at": "2026-12-16"
   },
   {
