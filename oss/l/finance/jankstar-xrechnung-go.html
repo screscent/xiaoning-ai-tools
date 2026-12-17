@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>jankstar/xrechnung-go 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="jankstar/xrechnung-go 是 财务与财税 / 发票与票据 场景下的 Go 开源库，模块路径为 github.com/jankstar/xrechnung-go。 查看 Go 模块…">
+<meta name="description" content="Go 的 XRechnung/UBL 发票结构库：Invoice2 结构做 XML/结构体/JSON 互转，XMLConvertStructure 仅查发票号/日期/类型/币种映射含码表；解析样例可得抬头与行项目，但多个… 查看 Go…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/jankstar-xrechnung-go.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="jankstar/xrechnung-go 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="jankstar/xrechnung-go 是 财务与财税 / 发票与票据 场景下的 Go 开源库，模块路径为 github.com/jankstar/xrechnung-go。 查看 Go 模块…">
+<meta property="og:description" content="Go 的 XRechnung/UBL 发票结构库：Invoice2 结构做 XML/结构体/JSON 互转，XMLConvertStructure 仅查发票号/日期/类型/币种映射含码表；解析样例可得抬头与行项目，但多个… 查看 Go…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/jankstar-xrechnung-go.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="jankstar/xrechnung-go 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="jankstar/xrechnung-go 是 财务与财税 / 发票与票据 场景下的 Go 开源库，模块路径为 github.com/jankstar/xrechnung-go。 查看 Go 模块…">
+<meta name="twitter:description" content="Go 的 XRechnung/UBL 发票结构库：Invoice2 结构做 XML/结构体/JSON 互转，XMLConvertStructure 仅查发票号/日期/类型/币种映射含码表；解析样例可得抬头与行项目，但多个… 查看 Go…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"jankstar/xrechnung-go","description":"jankstar/xrechnung-go 是 财务与财税 / 发票与票据 场景下的 Go 开源库，模块路径为 github.com/jankstar/xrechnung-go。","codeRepository":"https://github.com/jankstar/xrechnung-go","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/jankstar-xrechnung-go.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"jankstar/xrechnung-go","description":"Go 的 XRechnung/UBL 发票结构库：Invoice2 结构做 XML/结构体/JSON 互转，XMLConvertStructure 仅查发票号/日期/类型/币种映射含码表；解析样例可得抬头与行项目，但多个…","codeRepository":"https://github.com/jankstar/xrechnung-go","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/jankstar-xrechnung-go.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"财务与财税","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/finance/"},{"@type":"ListItem","position":4,"name":"jankstar/xrechnung-go","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/jankstar-xrechnung-go.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/jankstar/xrechnung-go" data-key="jankstar-xrechnung-go">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/finance/index.html">财务与财税</a> / <a href="../../c/finance/invoice/index.html">发票与票据</a></p>
   <h1>jankstar/xrechnung-go</h1>
-  <p class="oss-lead">jankstar/xrechnung-go 是 财务与财税 / 发票与票据 场景下的 Go 开源库，模块路径为 github.com/jankstar/xrechnung-go。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的 XRechnung/UBL 发票结构库：Invoice2 结构做 XML/结构体/JSON 互转，XMLConvertStructure 仅查发票号/日期/类型/币种映射含码表；解析样例可得抬头与行项目，但多个…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/jankstar/xrechnung-go" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>jankstar/xrechnung-go 是 财务与财税 / 发票与票据 场景下的 Go 开源库，模块路径为 github.com/jankstar/xrechnung-go。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的 XRechnung/UBL 发票结构库：Invoice2 结构做 XML/结构体/JSON 互转，XMLConvertStructure 仅查发票号/日期/类型/币种映射含码表；解析样例可得抬头与行项目，但多个 Note/TaxSubtotal 被覆盖</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/jankstar/xrechnung-go" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/invoice/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>模块 github.com/jankstar/xrechnung-go v0.1.0（Apache-2.0；go.mod 声明 go 1.20、零外部依赖；仅单包 xrechnung：xrechnung.go 201 行、xrechnung_struc.go 954 行（chidley 生成 + 手工调整）、xrechnung_test.go 90 行；无 go.sum、无 testdata/XML 夹具；README 描述为德国 XRechnung 3.0.1 / OASIS UBL 2.1 电子发票 XML↔Go 结构↔JSON 转换库，2024/01/26 新增 ProfileID 与 EndpointID）。</li><li>转换 API：XMLToStructure(xmlData string) (Invoice2, error) 用 encoding/xml Unmarshal；StructureToXML(Invoice2) (string, error) 用 xml.Marshal；JsonToStructure(jsonData string) (Invoice2, error) 与 StructureToJson(Invoice2) (string, error) 用 encoding/json；全是值类型传参返回字符串，不读写文件、无网络、无外部依赖。</li><li>Invoice2 结构（由 UBL Invoice 2.1 生成的 ~30 个顶层字段、大量嵌套值结构体）：XMLName Invoice、根命名空间属性 AttrXmlnscac/cbc/ubl/cec/xmlns、AccountingCost、AccountingCustomerParty、AccountingSupplierParty、AdditionalDocumentReference 切片、AllowanceCharge 切片、BuyerReference、ContractDocumentReference、CustomizationID、Delivery、DocumentCurrencyCode、DueDate、ID、InvoiceLine 切片、InvoicePeriod、InvoiceTypeCode、IssueDate、LegalMonetaryTotal（LineExtension/TaxExclusive/TaxInclusive/PayableAmount 及 currencyID 属性）、Note、OrderReference、OriginatorDocumentReference、PayeeParty、PaymentMeans、PaymentTerms、ProfileID、ProjectReference、TaxCurrencyCode、TaxPointDate、TaxRepresentativeParty、TaxTotal（TaxAmount/TaxSubtotal 单值）、UBLVersionID；每个标量结构体带 XMLName/xml:</li><li>XMLConvertStructure() ([]InvoiceDataElement, error) 检查 6 个抬头元素：BT-1 发票号（必填）、BT-2 开票日期（必填）、BT-3 发票类型码（必填并映射 CInvoiceTypeCode 8 个码 326/380/384/389/381/875/876/877）、BT-5 发票币种（必填并映射 CCurrency 279 条 ISO 4217 国家/币种表）、BT-6 增值税会计币种（可选，填了则映射）、BT-7 VAT 时点日期（值恒空、不校验）；每个元素返回 Name/ID/Value/Code/DataType/Description（大段德文说明）与 Error；定义 CValueAddedTaxPointDateCode 3 个码但未使用。</li><li>辅助结构：InvoiceDataElement{Name,ID,Value,Code TCode,DataType,Description,Error}；TCode{ID,Text}；TCurrencyElement{Entity,CurrencyName,CurrencyID,CurrencyNum,MinorUnit}；CCurrency 含 279 条（多国共享 EUR/USD 等重复行、含 HRK/CUC 等旧币与空币种 Antarctica 行）；CheckAndConvert 常量与未导出 task 切片用于防重入但未被正常 API 持久化。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/jankstar/xrechnung-go" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/invoice/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>在 Go 中快速把一份 UBL 2.1 / XRechnung XML 反序列化成结构化 Invoice2：读取发票号、日期、类型码、币种、ProfileID/CustomizationID、买卖方 Party、LegalMonetaryTotal、TaxTotal、InvoiceLine 等字段做展示或二次处理（注意多条 Note/TaxSubtotal/PaymentMeans 只保留最后一条）。</li><li>抬头字段初筛：对 XMLToStructure 得到的 Invoice2 调用 XMLConvertStructure，拿到 BT-1/2/3/5/6 的取值、码表映射文本与缺失/非法错误列表，作为 XRechnung 校验前的轻量检查；也可读取 CInvoiceTypeCode/CCurrency 码表做下拉枚举。</li><li>JSON 转换：用 StructureToJson 将发票结构导出为 JSON 供前端/日志查看（内容冗长且含 XMLName 对象），或用 JsonToStructure 从已有 JSON 还原 Invoice2 后再转 XML（注意 StructureToXML 当前命名空间输出有缺陷，回读会全空）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>回源 tag v0.1.0：go.mod 仅 module github.com/jankstar/xrechnung-go + go 1.20，零 require、无 go.sum；仓库仅 5 个文件（xrechnung.go 201 行、xrechnung_struc.go 954 行、xrechnung_test.go 90 行、README、LICENSE），无 testdata/XML 夹具、无 CI；本站 go1.27.5 darwin/arm64；复制到 /tmp/r183src 后 `go build ./...` exit 0、`go test ./... -count=1 -v` 两个测试 PASS（0.467s，TestXMLToStructure 打印 open UBL-Invoice-2.1-Example.xml: no such file or directory 后提前 return；TestStructureToXML 断言被注释）、`go vet ./...` 无输出；探针源码/输出见 .trae/reports/oss/probes/R183-jankstar-xrechnung-go/。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 Apache License Version 2.0, January 2004；目录 libs 记录 Apache-2.0 与上游一致；README 未另标其他许可；无 NOTICE。</dd></div><div><dt>observed</dt><dd>tables: CInvoiceTypeCode 8 (326..877), CValueAddedTaxPointDateCode 3 (3/35/432), CCurrency 279. XMLToStructure sample err nil ID RE-2026-001 IssueDate 2026-07-31 TypeCode 380 Currency EUR TaxCurrency EUR ProfileID urn:fdc:peppol... CustomizationID urn:cen.eu:...xrechnung_3.0 notes Note two (2 input only last) supplier Seller GmbH buyer Buyer AG city Berlin country DE payable 172.50/EUR taxExclusive 150 taxInclusive 172.50 taxAmount 19.00 taxSubtotalPercent 7 (2 subtotals 19/7 only last) taxSubtotalTaxable 50 taxSubtotalTax 3.50 lines 2 line1 ID1 qty2/C62 amt100/EUR name Item A price50/EUR line2 ID2 name Item B. XMLConvertStructure sample err nil fields 6: BT-1 RE-2026-001 nil; BT-2 2026-07-31 nil; BT-3 380 code 380/Commercial invoice nil; BT-5 EUR code EUR/Euro nil; BT-6 EUR code EUR/Euro nil; BT-7 empty nil. Second call err nil (guard unreachable). zero: 6 fields, errors BT-1/2/3/5 no value, BT-6/7 nil. invalidType 999 code mapping not valid; creditNote 381 mapped; invalidCurrency ZZZ error; lowercase eur error; taxCurrency USD mapped; taxCurrency ZZZ error; only-fields bad date/empty parties/amounts errors=0; all 8 type codes mapped. XMLToStructure edges: empty EOF, not xml EOF, wrong root expected element type &lt;Invoice&gt; but have &lt;Foo&gt;, malformed syntax error, no namespace err nil id empty, unknown fields err nil id x. StructureToXML empty err nil len 4154 tokens 288 wellformed true head &lt;Invoice xmlns:_xmlns=&quot;xmlns&quot; _xmlns:cac=&quot;&quot; _xmlns:cbc=&quot;&quot; _xmlns:ubl=&quot;&quot; _xmlns:cec=&quot;&quot; xmlns=&quot;&quot;&gt;&lt;AccountingCost&gt;&lt;/AccountingCost&gt; xmlnsCount 8 elementCount 288. StructureToXML parsed msg len 6007 tokens 417 wellformed true head same _xmlns pattern with namespaces but children no xmlns; containsID/Seller/InvoiceLine/Payable true; roundtrip XMLToStructure err nil but ID/seller/payable/taxPercent/lines/notes all empty (0). StructureToJson empty len 7787 valid true head Invoice Space Local; msg len 15802 valid true head includes Invoice Name Space/Local and AttrXmlnscac; json roundtrip err nil ID RE-2026-001 currency EUR seller Seller GmbH payable 172.50 lines 2; JsonToStructure bad error; ok ID RE-2026-001.</dd></div><div><dt>note</dt><dd>R183 T-B：真实回源 v0.1.0（Apache-2.0，go 1.20 零依赖，5 文件无夹具）+ go1.27.5 探针覆盖 XMLToStructure 样例与边界、XMLConvertStructure 码表映射/缺口/守卫、StructureToXML 命名空间输出与回读、空结构输出体积、JSON 互转、重复 Note/TaxSubtotal 丢失；上游 2 测试 PASS 但断言无效。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/jankstar/xrechnung-go" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/invoice/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>**StructureToXML 输出的命名空间损坏且无法回读**：根节点输出 `&lt;Invoice xmlns:_xmlns=&quot;xmlns&quot; _xmlns:cac=&quot;...&quot; _xmlns:cbc=&quot;...&quot; _xmlns:ubl=&quot;...&quot; _xmlns:cec=&quot;...&quot; xmlns=&quot;&quot;&gt;`（把 `xmlns cac` 标签误解析成 _xmlns 伪前缀 + 空默认 xmlns），子元素因 XMLName 标签覆盖父字段命名空间而全部丢失 UBL/cbc/cac 命名空间；探针把解析出的样例再 StructureToXML 后 XMLToStructure 回读 err=nil 但 ID/卖方/应付/行项目/税/备注全为空，**自产 XML 不能自解析**，无法作为合规 XRechnung 发送。</li><li>**空结构也输出大量空元素**：所有字段均为非指针值结构体，`omitempty` 对 struct 无效，StructureToXML(Invoice2{}) 输出 4154 字节 / 288 token 的嵌套空元素与 8 个 xmlns 属性（well-formed 但语义垃圾）；JSON 同理，StructureToJson(空) 7787 字节、样例 15802 字节，且包含 XMLName 对象序列化形式（`&quot;Invoice&quot;:{&quot;Space&quot;:&quot;...&quot;,&quot;Local&quot;:&quot;Invoice&quot;}`、`&quot;AccountingCost&quot;:{&quot;AccountingCost&quot;:{&quot;Space&quot;:&quot;&quot;,&quot;Local&quot;:&quot;&quot;}}`），JSON 形状怪异冗长。</li><li>**XML 模型丢重复元素**：TaxTotal.TaxSubtotal、Note、PaymentMeans、PartyTaxScheme、TaxTotal、InvoicePeriod、PartyLegalEntity 等均为单值结构体而非切片；探针样例含 2 条 Note（Note one/Note two）只保留最后 Note two，2 个 TaxSubtotal（19%/7%）只保留最后 7%/3.50，19% 分组与第一条备注静默丢失；同理多次 PaymentMeans/PartyTaxScheme/TaxTotal 会被覆盖；AdditionalDocumentReference/AllowanceCharge/InvoiceLine 为切片可保留。UBL/XRechnung 常见的多备注、多税率分组场景会失真。</li><li>**XMLConvertStructure 校验范围极窄且守卫失效**：仅检查 BT-1/2/3/5/6 六个抬头元素是否存在与类型/币种码映射，不校验日期格式（探针 IssueDate=&quot;not-a-date&quot; 无错误）、不校 ProfileID/CustomizationID、不校卖方/买方/行项目/金额/税额/合计/UBLVersionID；值接收者导致 `me.task = append(me.task, CheckAndConvert)` 只改副本，重复调用第二次仍 err=nil（&quot;CheckAndConvert already run&quot; 守卫不可达）；BT-7 描述存在但 Value 恒空不做任何映射，CValueAddedTaxPointDateCode 定义后未用；币种校验对大小写敏感（eur 报 code mapping not valid），码表 279 条覆盖有限；错误用 errors.New(fmt.Sprintf(...)) 风格。</li><li>**解析边界与测试空洞**：XMLToStructure 空串/非 XML 报 EOF，错根元素报 expected element type &lt;Invoice&gt; but have &lt;Foo&gt;，坏语法报 XML syntax error，无命名空间 XML 可解析但字段空、未知字段忽略；上游仅有 2 个测试且 TestXMLToStructure 打开仓库不存在的 UBL-Invoice-2.1-Example.xml 失败后只 fmt.Print + return（不 Fatal，PASS），TestStructureToXML 的断言被注释掉（got 非空也不失败），仓库无任何夹具 XML，validate 规则无 golden/schematron 对照；go build 与 go vet 干净但无 CI/无 go.sum。</li><li>**成熟度与合规边界**：库自称 XRechnung 3.0.1/UBL 2.1，但只是 chidley 自动生成结构体 + 少量手工调整，没有 XRechnung/EN 16931 业务规则、合计与税额计算、必填多语言说明校验、Schematron/XSD 验证、UBL 版本切换、CII/ZUGFeRD 支持、PDF 嵌入、签名或发送能力；仅适合学习 UBL 字段映射或作为结构体草稿，不应把 StructureToXML 产物直接提交给德国电子发票平台；Apache-2.0 许可宽松。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=2775e3c95eb0" defer></script>
+<script src="../../../assets/search-index-oss.js?v=6276e5d06114" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
