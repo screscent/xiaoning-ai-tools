@@ -1058,15 +1058,37 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的纯 Go APFS 读写库：提供 FormatContainer/OpenContainer/OpenContainerRW 与 Container/Volume API，可格式化容器、创建/读写/删除文件与目录、管理快照/扩展属性，并支持 GPT 容器与 FileVault 软件解密；适合磁盘镜像与取证工具，但 FormatContainer 要求目标文件已存在且包名为 filesystem_apfs。",
     "source_seq": 31,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "提供 OpenContainer/OpenContainerRW/OpenContainerOptions/OpenContainerAuto、FormatContainer/FormatContainerEncrypted/FormatContainerEncryptedGPT、FormatAppleDmg，以及 Container（Volumes/OpenVolume/OpenSnapshot/AddVolume/Commit/Close/SetVerifyHashes/Grow/Shrink/Resize）与 Volume（ReadFile/WriteFile/CreateFile/CreateDirectory/Delete/Rename/XAttr/快照等）读写 API；另有 filesystem.Filesystem 包装的 Open/OpenWithOptions/OpenWithKeys/Format/OpenFDE/OpenFDELimited/OpenFromBlockDevice。",
+      "本站 go1.27.5 darwin/arm64 探针：FormatContainer 对 4*4096 字节目标报 `size 16384 bytes is too small (need at least 372736 for metadata)`；预先创建空文件后 FormatContainer(8<<20, \"probevol\") err=nil，文件大小 8388608 字节。",
+      "OpenContainerRW 打开后 Volumes() 返回 1 个卷（Index=0、OID=1026、Name 为空），OpenVolume(0).Name()=\"probevol\"、初始 ListInodes()=2（root/private-dir）；CreateFile(2,\"hello.txt\",\"hello apfs\") 返回 oid=1000，Commit/Close 均 err=nil。",
+      "重新以 OpenContainer 只读打开并 SetVerifyHashes(true)：OpenVolume(0).Name()=\"probevol\"，ListInodes() 返回 3 项（private-dir id=3/parent=1、root id=2/parent=1、hello.txt id=1000/parent=2/size=10）；ReadFile(hello.txt) 得到 `hello apfs`（equal=true）；缺文件与坏镜像（\"not an apfs container\"）均报错；目标测试 `go test github.com/go-filesystems/apfs -run '^TestFormatContainer' -count=1` 通过（0.645s）。"
+    ],
+    "use_cases": [
+      "在无 macOS 环境下用纯 Go 创建 APFS 镜像、写入文件/目录并提交，用于测试夹具、构建流水线与磁盘镜像工具。",
+      "磁盘镜像/取证服务读取真实 APFS 容器目录树与文件（含 GPT 自动定位、快照与扩展属性），或对 FileVault 加密镜像做带口令解锁。",
+      "需要与 Apple apfs.kext 兼容的镜像生成场景（README 提供与 hdiutil/fsck_apfs 的兼容矩阵）。"
+    ],
+    "boundaries": [
+      "FormatContainer 内部以 os.O_RDWR 打开目标但没有 O_CREATE：目标文件必须已存在（探针直接调用报 `apfs: format: open /tmp/r123-probe.apfs: ... no such file or directory`）；调用前应自行创建空文件/truncate 目标。最小尺寸为 372736 字节（91 个 4096 块），过小返回明确错误。",
+      "Go 包声明名为 filesystem_apfs 而非 apfs：未加别名的 `import \"github.com/go-filesystems/apfs\"` 会以 filesystem_apfs 名称引入（探针需 `import apfs \"github.com/go-filesystems/apfs\"` 才能使用 apfs.* 标识符），移植 README 示例时注意导入别名。",
+      "Volumes() 返回的 VolumeInfo.Name 在打开前是空字符串（探针 Index=0 Name=\"\"），需 OpenVolume 后才由卷超级块填充；Inode 列表含 root/private-dir 特殊目录且 ID 非连续（探针新文件 oid=1000），遍历时不能假设顺序或从 0 开始。",
+      "写操作需要可写后端：OpenContainer 会把写句柄置空（只读），必须使用 OpenContainerRW/OpenContainerRWAuto 并在修改后调用 Commit() 才会持久化；探针显式 Commit 后重开才读到 hello.txt。",
+      "SetVerifyHashes(true) 才会对 hashed B-tree 子块做 SHA-256 校验（默认关闭）；取证或不可信镜像场景建议开启并配合 Options/IgnoreChecksums 的取舍，而 FileVault KDF 应使用 OpenFDELimited 限制 PBKDF2/Argon2 资源。",
+      "本页只完成 FormatContainer→CreateFile→Commit→重开读取—校验的最小闭环与 TestFormatContainer 目标测试；未验证 FileVault/加密容器、GPT 自动定位、DMG 输出、快照/压缩/符号链接/硬链接/扩展属性、Grow/Shrink、hdiutil 挂载与 fsck_apfs、fuzz 畸形镜像。",
+      "版本 v0.8.8（2026-12-17），go.mod 声明 go 1.27.4，依赖 go-compressions/lzfse v0.6.0、go-fde/apfs v0.5.1、go-filesystems/interface v0.6.0、go-simd/adler32 v0.3.0、go-volumes/gpt v0.3.1、go-volumes/safeio v0.1.1、golang.org/x/crypto v0.61.0 等；仓库 archived=false、最近推送 2026-12-17、默认分支 main；LICENSE 为 BSD 3-Clause（Copyright (c) 2026, the go-filesystems authors）。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/go-filesystems/apfs v0.8.8（仓库 go-filesystems/apfs，main 最新 tag）；go.mod 声明 go 1.27.4，依赖 go-compressions/lzfse、go-fde/apfs、go-filesystems/interface、go-simd/adler32、go-volumes/gpt、go-volumes/safeio、golang.org/x/crypto 等；本站 go1.27.5 darwin/arm64 经模块代理获取，目标测试 `go test github.com/go-filesystems/apfs -run '^TestFormatContainer' -count=1` 通过（0.645s）。",
+      "license_check": "回读模块缓存 LICENSE 为 BSD 3-Clause License（Copyright (c) 2026, the go-filesystems authors）；GitHub API license=bsd-3-clause；仓库 archived=false，最近推送 2026-12-17，默认分支 main。",
+      "observed": "小尺寸 4*4096 报 size too small（need 372736）；预创建文件后 FormatContainer 8<<20 err=nil 文件 8388608 字节；OpenContainerRW 后 Volumes=1（Index0/OID1026/Name空）、OpenVolume Name=probevol、初始 inodes=2；CreateFile oid=1000、Commit/Close err=nil；重开 SetVerifyHashes(true) 后 inodes=3（private-dir id3 parent1、root id2 parent1、hello.txt id1000 parent2 size10），ReadFile=\"hello apfs\" equal=true；缺失文件与 \"not an apfs container\" 均报错（后者 `apfs: read block 0: EOF`）。",
+      "note": "结果仅证明 v0.8.8 在 go1.27.5 下上述格式化/读写/校验/错误样本与 TestFormatContainer 目标测试；不代表加密容器、GPT/DMG、快照或 macOS 挂载兼容保证。"
+    },
     "updated_at": "2026-12-16"
   },
   {
