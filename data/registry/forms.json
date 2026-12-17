@@ -26060,10 +26060,14 @@
    "compose": "{value}",
    "example": "[{\"a\":1},{\"b\":2}]",
    "submitLabel": "转换",
-   "hint": "每行一条记录；以 [ 开头按数组转行，否则按行解析转数组。",
-   "empty": "粘贴 JSON 数组或 JSON Lines 后点击「转换」",
+   "hint": "去 BOM 与首部空白后以 [ 开头按数组转行，否则按行解析转数组；空行忽略但保留物理行号；严格解析保留数字原文与成员顺序。可核对逐记录账本并导出筛选 TSV。",
+   "empty": "粘贴 JSON 数组或 JSON Lines 后点击「转换」；默认示例可直接运行",
    "result": {
-    "primaryMatch": "^JSON → JSON Lines"
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^JSON (→|Lines →)",
+    "title": "转换结果",
+    "tag": "逐行账本 · 原文数字"
    },
    "presets": [
     {
@@ -26090,7 +26094,19 @@
       "value": "{\"a\":1}\n{bad}"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "jsonl-direction-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "jsonl-direction-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonx::jsonptr": {
    "toolset": "jsonx",
