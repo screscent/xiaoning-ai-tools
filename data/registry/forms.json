@@ -26580,16 +26580,20 @@
      "rows": 12,
      "label": "带注释 JSON",
      "default": "{\n  // 名字\n  \"name\": \"小凝\", /* 年龄 */\n  \"age\": 3,\n  \"tags\": [\"a\", \"b\"] // 尾注释\n}",
-     "placeholder": "支持 // 与 /* */，字符串内的 // 不会被删除"
+     "placeholder": "支持 // 与 /* */，字符串内注释不受影响"
     }
    ],
    "compose": "{value}",
    "example": "{\n  // 名字\n  \"name\": \"小凝\", /* 年龄 */\n  \"age\": 3,\n  \"tags\": [\"a\", \"b\"] // 尾注释\n}",
    "submitLabel": "去注释",
-   "hint": "先把注释去掉；字符串里的 // 不受影响。",
-   "empty": "粘贴带 // 或 /* */ 注释的 JSON，再点击「去注释」",
+   "hint": "先把注释去掉，再把尾逗号清理；字符串里的 // 与 /* */ 不受影响。严格解析保留数字原文与成员顺序，可核对移除账本并导出移除 TSV。",
+   "empty": "粘贴带 // 或 /* */ 注释的 JSON，再点击「去注释」；默认示例可直接运行",
    "result": {
-    "primaryMatch": "^\\{"
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^[\\s\\S]",
+    "title": "去注释结果",
+    "tag": "去注释 · 移除账本"
    },
    "presets": [
     {
@@ -26615,8 +26619,26 @@
      "values": {
       "value": "{\"a\":1"
      }
+    },
+    {
+     "label": "字符串保护",
+     "values": {
+      "value": "{\"u\":\"http://x\",\"s\":\"/* 保留 */\"}"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "jsonc-clean-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "jsonc-clean-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonx::json2ts": {
    "toolset": "jsonx",

@@ -9707,17 +9707,264 @@ function jxPatch(s){
   }
 }
 function jxJsonc(s){
-  const t=String(s);let out='',q=false;
-  for(let i=0;i<t.length;i++){
-    const c=t[i],n=t[i+1];
-    if(q){out+=c;if(c==='\\'){out+=n||'';i++;}else if(c==='"')q=false;continue;}
-    if(c==='"'){q=true;out+=c;continue;}
-    if(c==='/'&&n==='/'){while(i<t.length&&t[i]!=='\n')i++;out+='\n';continue;}
-    if(c==='/'&&n==='*'){i+=2;while(i<t.length&&!(t[i]==='*'&&t[i+1]==='/'))i++;i++;out+=' ';continue;}
-    out+=c;
+  const INPUT_LIMIT=1000000,NODE_LIMIT=40000,DEPTH_LIMIT=256,ARRAY_LIMIT=20000,OUTPUT_LIMIT=800000;
+  const EMPTY_INPUT='请粘贴带注释的 JSON 文本';
+  const EMPTY_CLEANED='去注释后没有可解析的 JSON 内容';
+  const UNTERMINATED='块注释没有闭合：请检查 /* 与 */';
+  const SYNTAX_MSG='去注释后仍无法解析：JSON 语法不正确，请检查括号和逗号';
+  const DUP_MSG='JSON 成员重复：同一对象不能出现重复成员';
+  const DEPTH_MSG='JSON 嵌套过深：最多支持 256 层，根节点计 1 层';
+  const NODES_MSG='JSON 节点过多：最多支持 40000 个';
+  const ARRAY_MSG='数组元素过多：合计最多支持 20000 个';
+  const INPUT_MSG='输入过大：最多支持 1000000 个 UTF-16 码元';
+  const OUTPUT_MSG='输出过大：最多支持 800000 个输出字符';
+  const fail=message=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};
+  if(s==null)s='';else if(typeof s!=='string')s=String(s);
+  const inputChars=s.length;
+  if(inputChars>INPUT_LIMIT)return fail(INPUT_MSG);
+  const text=s.charCodeAt(0)===0xFEFF?s.slice(1):s;
+  if(/^[ \t\r\n]*$/.test(text))return fail(EMPTY_INPUT);
+  function lexicalDepth(t){
+    let depth=0,inStr=false,esc=false;
+    for(let j=0;j<t.length;j++){
+      const c=t[j];
+      if(inStr){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inStr=false;continue;}
+      if(c==='"')inStr=true;
+      else if(c==='{'||c==='['){if(++depth>DEPTH_LIMIT){const e=new Error('depth');e.__code='depth';throw e;}}
+      else if(c==='}'||c===']')depth--;
+    }
   }
-  out=out.replace(/,\s*([}\]])/g,'$1');
-  try{return JSON.stringify(JSON.parse(out),null,2)}catch(e){return '去注释后仍无法解析：'+e.message}
+  function makeParser(t){
+    const n=t.length,escMap={'"':'"','\\':'\\','/':'/','b':'\b','f':'\f','n':'\n','r':'\r','t':'\t'};
+    const numberRe=/-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;
+    let i=0;
+    const syntax=()=>{const e=new Error('syntax');e.__code='syntax';throw e};
+    const ws=()=>{while(i<n&&(t[i]===' '||t[i]==='\t'||t[i]==='\r'||t[i]==='\n'))i++};
+    function parseString(){
+      i++;let out='';
+      while(i<n){
+        const ch=t[i],code=t.charCodeAt(i);
+        if(ch==='"'){i++;return out;}
+        if(code<0x20)syntax();
+        if(ch!=='\\'){out+=ch;i++;continue;}
+        i++;
+        if(i>=n)syntax();
+        const e=t[i];i++;
+        if(Object.prototype.hasOwnProperty.call(escMap,e)){out+=escMap[e];continue;}
+        if(e!=='u')syntax();
+        if(i+4>n||!/^[0-9a-fA-F]{4}$/.test(t.slice(i,i+4)))syntax();
+        out+=String.fromCharCode(parseInt(t.slice(i,i+4),16));
+        i+=4;
+      }
+      syntax();
+    }
+    function parseValue(){
+      ws();
+      if(i>=n)syntax();
+      const ch=t[i];
+      if(ch==='{'){
+        i++;const pairs=[];ws();
+        if(t[i]==='}'){i++;return {kind:'object',pairs};}
+        while(true){
+          ws();if(i>=n||t[i]!=='"')syntax();
+          const key=parseString();
+          ws();if(t[i]!==':')syntax();i++;
+          const val=parseValue();
+          pairs.push([key,val]);
+          ws();
+          if(t[i]==='}'){i++;return {kind:'object',pairs};}
+          if(t[i]!==',')syntax();i++;
+          ws();if(t[i]==='}')syntax();
+        }
+      }
+      if(ch==='['){
+        i++;const items=[];ws();
+        if(t[i]===']'){i++;return {kind:'array',items};}
+        while(true){
+          items.push(parseValue());
+          ws();
+          if(t[i]===']'){i++;return {kind:'array',items};}
+          if(t[i]!==',')syntax();i++;
+          ws();if(t[i]===']')syntax();
+        }
+      }
+      if(ch==='"')return {kind:'string',value:parseString()};
+      if(t.startsWith('true',i)){i+=4;return {kind:'boolean',value:true};}
+      if(t.startsWith('false',i)){i+=5;return {kind:'boolean',value:false};}
+      if(t.startsWith('null',i)){i+=4;return {kind:'null',value:null};}
+      numberRe.lastIndex=i;const m=numberRe.exec(t);
+      if(m){const raw=m[0];i=numberRe.lastIndex;return {kind:'number',raw};}
+      syntax();
+    }
+    ws();const root=parseValue();ws();if(i!==n)syntax();
+    return root;
+  }
+  function scan(v,depth,counter){
+    counter.nodes++;
+    if(counter.nodes>NODE_LIMIT){const e=new Error('nodes');e.__code='nodes';throw e;}
+    if(depth>DEPTH_LIMIT){const e=new Error('depth');e.__code='depth';throw e;}
+    if(v.kind==='object'){
+      counter.objects++;
+      const seen=new Set();
+      for(const pair of v.pairs){
+        if(seen.has(pair[0])){const e=new Error('duplicate');e.__code='duplicate';throw e;}
+        seen.add(pair[0]);
+        scan(pair[1],depth+1,counter);
+      }
+    }else if(v.kind==='array'){
+      counter.arrayElements+=v.items.length;
+      if(counter.arrayElements>ARRAY_LIMIT){const e=new Error('arrayElements');e.__code='arrayElements';throw e;}
+      for(const child of v.items)scan(child,depth+1,counter);
+    }
+  }
+  function quote(str){
+    const short={'"':'\\"','\\':'\\\\','\b':'\\b','\f':'\\f','\n':'\\n','\r':'\\r','\t':'\\t'};
+    let out='"';
+    for(let i=0;i<str.length;i++){
+      const ch=str[i],code=str.charCodeAt(i);
+      if(Object.prototype.hasOwnProperty.call(short,ch)){out+=short[ch];continue;}
+      if(code<0x20){out+='\\u'+code.toString(16).padStart(4,'0');continue;}
+      if(code>=0xD800&&code<=0xDBFF){
+        const next=i+1<str.length?str.charCodeAt(i+1):0;
+        if(next>=0xDC00&&next<=0xDFFF){out+=ch+str[i+1];i++;continue;}
+        out+='\\u'+code.toString(16).padStart(4,'0');continue;
+      }
+      if(code>=0xDC00&&code<=0xDFFF){out+='\\u'+code.toString(16).padStart(4,'0');continue;}
+      out+=ch;
+    }
+    return out+'"';
+  }
+  function compact(node){
+    if(node.kind==='null')return 'null';
+    if(node.kind==='boolean')return node.value?'true':'false';
+    if(node.kind==='number')return node.raw;
+    if(node.kind==='string')return quote(node.value);
+    if(node.kind==='array')return '['+node.items.map(compact).join(',')+']';
+    return '{'+node.pairs.map(p=>quote(p[0])+':'+compact(p[1])).join(',')+'}';
+  }
+  function pretty(node,indent){
+    if(node.kind==='object'){
+      if(!node.pairs.length)return '{}';
+      const pad=' '.repeat(indent+2);
+      return '{\n'+node.pairs.map(p=>pad+quote(p[0])+': '+pretty(p[1],indent+2)).join(',\n')+'\n'+' '.repeat(indent)+'}';
+    }
+    if(node.kind==='array'){
+      if(!node.items.length)return '[]';
+      const pad=' '.repeat(indent+2);
+      return '[\n'+node.items.map(x=>pad+pretty(x,indent+2)).join(',\n')+'\n'+' '.repeat(indent)+']';
+    }
+    return compact(node);
+  }
+  function countArrays(node){
+    let count=0;const stack=[node];
+    while(stack.length){
+      const v=stack.pop();
+      if(v.kind==='array'){count++;for(const x of v.items)stack.push(x);}
+      else if(v.kind==='object'){for(const p of v.pairs)stack.push(p[1]);}
+    }
+    return count;
+  }
+  const n=text.length;
+  let i=0,line=1,col=1,clean='';
+  const outParts=[],removeList=[];
+  function adv(c){if(c==='\n'){line++;col=1;}else col+=c.length;}
+  function isWs(c){return c===' '||c==='\t'||c==='\r'||c==='\n';}
+  function skipWsComments(pos){
+    let j=pos;
+    while(j<n){
+      const c=text[j];
+      if(isWs(c)){j++;continue;}
+      if(c==='/'&&j+1<n&&text[j+1]==='/'){
+        j+=2;
+        while(j<n&&text[j]!=='\n'){
+          if(text[j]==='\r'&&j+1<n&&text[j+1]==='\n')break;
+          j++;
+        }
+        continue;
+      }
+      if(c==='/'&&j+1<n&&text[j+1]==='*'){
+        const k=text.indexOf('*/',j+2);
+        if(k<0)return n;
+        j=k+2;continue;
+      }
+      return j;
+    }
+    return n;
+  }
+  while(i<n){
+    const c=text[i];
+    if(c==='\"'){
+      outParts.push(c);adv(c);i++;
+      while(i<n){
+        const ch=text[i];
+        if(ch==='\\'){
+          outParts.push(ch);adv(ch);i++;
+          if(i<n){outParts.push(text[i]);adv(text[i]);i++;}
+          continue;
+        }
+        outParts.push(ch);adv(ch);i++;
+        if(ch==='\"')break;
+      }
+      continue;
+    }
+    if(c==='/'&&i+1<n&&text[i+1]==='/'){
+      const sl=line,sc=col;let j=i+2;
+      while(j<n&&text[j]!=='\n'){
+        if(text[j]==='\r'&&j+1<n&&text[j+1]==='\n')break;
+        j++;
+      }
+      if(j<n&&text[j]==='\r'&&j+1<n&&text[j+1]==='\n')j=j;
+      const raw=text.slice(i,j).replace(/\r\n?/g,'\n');
+      removeList.push({kind:'行注释',line:sl,column:sc,text:raw});
+      for(let k=i;k<j;k++)adv(text[k]);
+      i=j;continue;
+    }
+    if(c==='/'&&i+1<n&&text[i+1]==='*'){
+      const sl=line,sc=col;
+      const end=text.indexOf('*/',i+2);
+      if(end<0)return fail(UNTERMINATED);
+      const raw=text.slice(i,end+2).replace(/\r\n?/g,'\n');
+      removeList.push({kind:'块注释',line:sl,column:sc,text:raw});
+      for(let k=i;k<end+2;k++)adv(text[k]);
+      i=end+2;outParts.push(' ');continue;
+    }
+    if(c===','){
+      const nxt=skipWsComments(i+1);
+      if(nxt<n&&(text[nxt]==='}'||text[nxt]===']')){
+        removeList.push({kind:'尾逗号',line:line,column:col,text:','});
+        adv(c);i++;continue;
+      }
+      outParts.push(c);adv(c);i++;continue;
+    }
+    outParts.push(c);adv(c);i++;
+  }
+  clean=outParts.join('');
+  if(/^[ \t\r\n]*$/.test(clean))return fail(EMPTY_CLEANED);
+  let root;
+  try{lexicalDepth(clean);root=makeParser(clean);}
+  catch(e){if(e&&e.__code==='depth')return fail(DEPTH_MSG);return fail(SYNTAX_MSG);}
+  const counter={nodes:0,objects:0,arrayElements:0,unsafeNumbers:0,overflowNumbers:0};
+  try{scan(root,1,counter);}
+  catch(e){
+    if(e&&e.__code==='duplicate')return fail(DUP_MSG);
+    if(e&&e.__code==='depth')return fail(DEPTH_MSG);
+    if(e&&e.__code==='nodes')return fail(NODES_MSG);
+    if(e&&e.__code==='arrayElements')return fail(ARRAY_MSG);
+    return fail(SYNTAX_MSG);
+  }
+  const raw=pretty(root,0);
+  if(raw.length>OUTPUT_LIMIT)return fail(OUTPUT_MSG);
+  let lineComments=0,blockComments=0,trailing=0;
+  const rows=[];
+  for(let idx=0;idx<removeList.length;idx++){
+    const r=removeList[idx];
+    if(r.kind==='行注释')lineComments++;
+    else if(r.kind==='块注释')blockComments++;
+    else trailing++;
+    rows.push({rowId:'R'+String(idx+1).padStart(5,'0'),kind:r.kind,line:r.line,column:r.column,text:r.text});
+  }
+  const stats={status:'ok',comments:lineComments+blockComments,lineComments:lineComments,blockComments:blockComments,trailingCommas:trailing,removals:rows.length,nodes:counter.nodes,objects:counter.objects,arrays:countArrays(root),arrayElements:counter.arrayElements,inputChars:inputChars,outputChars:raw.length,limits:{input:INPUT_LIMIT,nodes:NODE_LIMIT,depth:DEPTH_LIMIT,arrayElements:ARRAY_LIMIT,output:OUTPUT_LIMIT}};
+  const result=new String(raw);result.__xnJsonc={stats:stats,rows:rows};return result;
 }
 function jxToTs(s){
   const raw=String(s);let i=raw.indexOf('\n'),name='Root',body=raw;
