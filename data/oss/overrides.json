@@ -1,6 +1,46 @@
 {
   "items": [
     {
+      "id": "gogs-chardet",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R132：计划候选 pierrre-archivefile 经 S1 回源确认 archived=true，按 stop_condition 换页为 gogs-chardet；依据伪版本 v0.0.0-20211120154057-b7413eaefb8f 的 LICENSE/icu-license/go.mod/README/源码、go1.27.5 多编码检测/短输入/空输入/夹具探针与 -vet=off 包测试整理。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的字符集检测库：基于 ICU 识别器实现 NewTextDetector/NewHtmlDetector 与 DetectBest/DetectAll，可对字节流给出 IANA 字符集名称、语言与 1-100 置信度并按分值降序筛选；适合导入未知编码文本时预判编码，但对短文本与二进制数据置信度与结果可能不可靠。",
+        "capabilities": [
+          "导出 Detector（NewTextDetector/NewHtmlDetector）、Result{Charset,Language,Confidence}(1-100)、DetectBest（最高置信度结果）、DetectAll（置信度>0、按 Charset 去重、按置信度降序的结果）与 NotDetectedError；内置 39 个识别器，覆盖 UTF-8/UTF-16BE/LE/UTF-32BE/LE、各语言 ISO-8859-x、windows-1251/1256、KOI8-R、Shift_JIS、GB18030、EUC-JP、EUC-KR、Big5、ISO-2022-JP/KR/CN、IBM424/420 等，仅用标准库。",
+          "本站 go1.27.5 探针：官方示例 GB18030 字节流 DetectBest 得 GB18030/zh/100；UTF-8 `Hello, 世界! café` 得 UTF-8/空语言/80；UTF-16LE BOM `Hi!` 得 UTF-16LE/空语言/100；仅 ASCII 文本得 ISO-8859-1/en/20；DetectAll(GB18030 示例) 输出 4 条：GB18030/zh/100、Shift_JIS/ja/10、Big5/zh/10、windows-1252/fr/5。",
+          "短/边缘输入：10 字节 Shift_JIS `こんにちは` 被识别为 KOI8-R/ru/42；8 字节 Big5 `中文測試` 被识别为 ISO-8859-1/no/42；nil 或空切片 DetectBest 均得 UTF-8/空语言/10 且 err=nil（未返回 NotDetectedError），DetectAll(nil) 同样仅含 1 条 UTF-8 结果；全 0x00..0x05 二进制得 UTF-32BE/80。",
+          "夹具：testdata/utf8_bom.html（210,960 字节）文字/HTML 检测器均 UTF-8/100；gb18030.html（9,391 字节）GB18030/zh/100；shift_jis.html（14,290 字节）Shift_JIS/ja/100；euc_kr.html（72,262 字节）EUC-KR/ko/100；默认 `go test` 因 example 命名被 vet 拒绝（ExampleTextDetector refers to unknown identifier: TextDetector），加 `-vet=off` 后通过（0.392s）。"
+        ],
+        "use_cases": [
+          "导入 CSV/TXT/HTML/日志等未知编码文件时先探测字符集与语言，再交给对应 decoder 解码。",
+          "Web 表单上传或历史数据迁移前识别 GB18030、Shift_JIS、EUC-KR、UTF-16 等常见编码。",
+          "在文本分析/搜索入库流水线中结合置信度阈值决定是否人工复核或拒绝导入。"
+        ],
+        "boundaries": [
+          "只做字符集猜测，不做解码或内容合法性校验：给出的 Charset 需自行映射到解码器（如 golang.org/x/text/encoding 或第三方），并对解码后的文本做业务校验；低置信度、短输入、混合编码或截断文本可能给出错误结果。",
+          "短文本不可靠：探针中 10 字节 Shift_JIS 被判 KOI8-R/ru/42、8 字节 Big5 被判 ISO-8859-1/no/42；ASCII-only 文本被归为 ISO-8859-1/en/20；生产接入应设置最小长度/置信度阈值（例如只接受高置信度或白名单字符集）并保留人工复核通道。",
+          "空输入不会触发 NotDetectedError：DetectBest(nil) 与 DetectBest([]byte{}) 均为 UTF-8/置信度 10 且 err=nil，DetectAll(nil) 仅含单条 UTF-8 结果；二进制零字节序列被判 UTF-32BE/80。不能把 err==nil 当作检测可靠，也不要对未知二进制盲目调用。",
+          "Confidence 是 1-100 的启发式分值而非概率；DetectAll 仅过滤 >0 并按 Charset 去重、降序排列，同一字符集只保留最高分条目；Language 对 UTF-8/UTF-16 等可为空字符串。",
+          "HTML 检测器仅把 stripTag 置为 true，在识别前剥离标签；本次 4 个 HTML 夹具的文字检测器结果完全相同；不要假设它会解析 `<meta charset>` 或 HTTP 头，编码声明应优先从协议/HTML meta 获取。",
+          "每次 DetectBest/DetectAll 会为全部 39 个识别器各启动一个 goroutine 并等待全部完成，没有提前结束或 context 取消；高频小文本调用需评估并发开销；输入为完整 []byte，需调用方自行限制读取大小。",
+          "许可证：LICENSE 为 MIT 文本（Copyright (c) 2012 chardet Authors），目录与 GitHub API 许可识别有差异（API 为 other/NOASSERTION）；仓库同时附带 icu-license.html（ICU License，Copyright 1995-2012 IBM and others）因算法/数据源自 ICU，再分发时应同时保留 MIT 与 ICU 声明。",
+          "无 semver tag，模块代理最新伪版本为 v0.0.0-20211120154057-b7413eaefb8f；go.mod 仅 `module github.com/gogs/chardet`（无 go 版本指令），无外部依赖；仓库 gogs/chardet 是 saintfish/chardet 的 fork，最近推送 2023-01-30、archived=false、默认分支 master。",
+          "现代 Go 默认 `go test` 因 example_test.go 的旧式 ExampleTextDetector 命名触发 vet 错误（refers to unknown identifier: TextDetector），需 `-vet=off` 或修正示例名；包本身 import 使用不受影响。",
+          "本次仅验证上述 GB18030/UTF-8/UTF-16LE/ASCII/短 SJIS/Big5/空输入/二进制与 4 个 HTML 夹具和包测试；未逐一验证其余 39 个识别器、ISO-2022 系列、IBM/Arabic/Hebrew、长文档或流式输入。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/gogs/chardet 伪版本 v0.0.0-20211120154057-b7413eaefb8f（仓库 gogs/chardet，无 tag）；go.mod 仅 module 行、无外部依赖；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/gogs/chardet -count=1 -vet=off` 通过（0.392s）；默认 vet 因 ExampleTextDetector 命名失败。",
+          "license_check": "回读模块缓存 LICENSE 为 MIT 文本（Copyright (c) 2012 chardet Authors），另含 icu-license.html（ICU License，Copyright 1995-2012 IBM and others）；GitHub API license=other/NOASSERTION；仓库 archived=false，最近推送 2023-01-30，默认分支 master。",
+          "observed": "GB18030 示例→GB18030/zh/100；UTF-8 Hello 世界 café→UTF-8/\"\"/80；ASCII→ISO-8859-1/en/20；10B SJIS→KOI8-R/ru/42；8B Big5→ISO-8859-1/no/42；UTF-16LE BOM→UTF-16LE/100；nil 与空切片→UTF-8/10 err=nil；0x00..0x05→UTF-32BE/80；DetectAll GB 输出 4 条 GB18030 100/Shift_JIS ja 10/Big5 zh 10/windows-1252 fr 5；testdata utf8_bom 210960B→UTF-8/100、gb18030 9391B→GB18030/zh/100、shift_jis 14290B→Shift_JIS/ja/100、euc_kr 72262B→EUC-KR/ko/100（文字与 HTML 检测器结果相同）。",
+          "note": "结果仅证明该伪版本在 go1.27.5 下上述检测探针与 -vet=off 包测试；不代表所有识别器、长文档或流式场景的准确率保证。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "jhoonb-archivex",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R131：按轮次将候选 github.com/jhoonb/archivex 从 T-A 升级为 T-B；依据伪版本 v0.0.0-20201016144719-6a343cdae81d 的 LICENSE/README/源码、go1.27.5 Zip/Tar/TarGz 创建、条目命名、错误探针与可写副本包测试整理。",

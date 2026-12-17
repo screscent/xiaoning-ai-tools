@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>gogs/chardet 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="gogs/chardet 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/gogs/chardet。 查看 Go 模块 github.com/gogs/chardet…">
+<meta name="description" content="Go 的字符集检测库：基于 ICU 识别器实现 NewTextDetector/NewHtmlDetector 与 DetectBest/DetectAll，可对字节流给出 IANA 字符集名称、语言与 1-100… 查看 Go 模块…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/text/gogs-chardet.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="gogs/chardet 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="gogs/chardet 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/gogs/chardet。 查看 Go 模块 github.com/gogs/chardet…">
+<meta property="og:description" content="Go 的字符集检测库：基于 ICU 识别器实现 NewTextDetector/NewHtmlDetector 与 DetectBest/DetectAll，可对字节流给出 IANA 字符集名称、语言与 1-100… 查看 Go 模块…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/text/gogs-chardet.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="gogs/chardet 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="gogs/chardet 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/gogs/chardet。 查看 Go 模块 github.com/gogs/chardet…">
+<meta name="twitter:description" content="Go 的字符集检测库：基于 ICU 识别器实现 NewTextDetector/NewHtmlDetector 与 DetectBest/DetectAll，可对字节流给出 IANA 字符集名称、语言与 1-100… 查看 Go 模块…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"gogs/chardet","description":"gogs/chardet 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/gogs/chardet。","codeRepository":"https://github.com/gogs/chardet","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/text/gogs-chardet.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"gogs/chardet","description":"Go 的字符集检测库：基于 ICU 识别器实现 NewTextDetector/NewHtmlDetector 与 DetectBest/DetectAll，可对字节流给出 IANA 字符集名称、语言与 1-100…","codeRepository":"https://github.com/gogs/chardet","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/text/gogs-chardet.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"文本与文档","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/text/"},{"@type":"ListItem","position":4,"name":"gogs/chardet","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/text/gogs-chardet.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/gogs/chardet" data-key="gogs-chardet">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/text/index.html">文本与文档</a> / <a href="../../c/text/textproc/index.html">文本处理与国际化</a></p>
   <h1>gogs/chardet</h1>
-  <p class="oss-lead">gogs/chardet 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/gogs/chardet。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的字符集检测库：基于 ICU 识别器实现 NewTextDetector/NewHtmlDetector 与 DetectBest/DetectAll，可对字节流给出 IANA 字符集名称、语言与 1-100…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/gogs/chardet" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>gogs/chardet 是 文本与文档 / 文本处理与国际化 场景下的 Go 开源库，模块路径为 github.com/gogs/chardet。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的字符集检测库：基于 ICU 识别器实现 NewTextDetector/NewHtmlDetector 与 DetectBest/DetectAll，可对字节流给出 IANA 字符集名称、语言与 1-100 置信度并按分值降序筛选；适合导入未知编码文本时预判编码，但对短文本与二进制数据置信度与结果可能不可靠</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/gogs/chardet" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/text/textproc/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>导出 Detector（NewTextDetector/NewHtmlDetector）、Result{Charset,Language,Confidence}(1-100)、DetectBest（最高置信度结果）、DetectAll（置信度&gt;0、按 Charset 去重、按置信度降序的结果）与 NotDetectedError；内置 39 个识别器，覆盖 UTF-8/UTF-16BE/LE/UTF-32BE/LE、各语言 ISO-8859-x、windows-1251/1256、KOI8-R、Shift_JIS、GB18030、EUC-JP、EUC-KR、Big5、ISO-2022-JP/KR/CN、IBM424/420 等，仅用标准库。</li><li>本站 go1.27.5 探针：官方示例 GB18030 字节流 DetectBest 得 GB18030/zh/100；UTF-8 `Hello, 世界! café` 得 UTF-8/空语言/80；UTF-16LE BOM `Hi!` 得 UTF-16LE/空语言/100；仅 ASCII 文本得 ISO-8859-1/en/20；DetectAll(GB18030 示例) 输出 4 条：GB18030/zh/100、Shift_JIS/ja/10、Big5/zh/10、windows-1252/fr/5。</li><li>短/边缘输入：10 字节 Shift_JIS `こんにちは` 被识别为 KOI8-R/ru/42；8 字节 Big5 `中文測試` 被识别为 ISO-8859-1/no/42；nil 或空切片 DetectBest 均得 UTF-8/空语言/10 且 err=nil（未返回 NotDetectedError），DetectAll(nil) 同样仅含 1 条 UTF-8 结果；全 0x00..0x05 二进制得 UTF-32BE/80。</li><li>夹具：testdata/utf8_bom.html（210,960 字节）文字/HTML 检测器均 UTF-8/100；gb18030.html（9,391 字节）GB18030/zh/100；shift_jis.html（14,290 字节）Shift_JIS/ja/100；euc_kr.html（72,262 字节）EUC-KR/ko/100；默认 `go test` 因 example 命名被 vet 拒绝（ExampleTextDetector refers to unknown identifier: TextDetector），加 `-vet=off` 后通过（0.392s）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/gogs/chardet" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/text/textproc/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>导入 CSV/TXT/HTML/日志等未知编码文件时先探测字符集与语言，再交给对应 decoder 解码。</li><li>Web 表单上传或历史数据迁移前识别 GB18030、Shift_JIS、EUC-KR、UTF-16 等常见编码。</li><li>在文本分析/搜索入库流水线中结合置信度阈值决定是否人工复核或拒绝导入。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/gogs/chardet 伪版本 v0.0.0-20211120154057-b7413eaefb8f（仓库 gogs/chardet，无 tag）；go.mod 仅 module 行、无外部依赖；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/gogs/chardet -count=1 -vet=off` 通过（0.392s）；默认 vet 因 ExampleTextDetector 命名失败。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 MIT 文本（Copyright (c) 2012 chardet Authors），另含 icu-license.html（ICU License，Copyright 1995-2012 IBM and others）；GitHub API license=other/NOASSERTION；仓库 archived=false，最近推送 2023-01-30，默认分支 master。</dd></div><div><dt>observed</dt><dd>GB18030 示例→GB18030/zh/100；UTF-8 Hello 世界 café→UTF-8/&quot;&quot;/80；ASCII→ISO-8859-1/en/20；10B SJIS→KOI8-R/ru/42；8B Big5→ISO-8859-1/no/42；UTF-16LE BOM→UTF-16LE/100；nil 与空切片→UTF-8/10 err=nil；0x00..0x05→UTF-32BE/80；DetectAll GB 输出 4 条 GB18030 100/Shift_JIS ja 10/Big5 zh 10/windows-1252 fr 5；testdata utf8_bom 210960B→UTF-8/100、gb18030 9391B→GB18030/zh/100、shift_jis 14290B→Shift_JIS/ja/100、euc_kr 72262B→EUC-KR/ko/100（文字与 HTML 检测器结果相同）。</dd></div><div><dt>note</dt><dd>结果仅证明该伪版本在 go1.27.5 下上述检测探针与 -vet=off 包测试；不代表所有识别器、长文档或流式场景的准确率保证。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/gogs/chardet" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/text/textproc/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>只做字符集猜测，不做解码或内容合法性校验：给出的 Charset 需自行映射到解码器（如 golang.org/x/text/encoding 或第三方），并对解码后的文本做业务校验；低置信度、短输入、混合编码或截断文本可能给出错误结果。</li><li>短文本不可靠：探针中 10 字节 Shift_JIS 被判 KOI8-R/ru/42、8 字节 Big5 被判 ISO-8859-1/no/42；ASCII-only 文本被归为 ISO-8859-1/en/20；生产接入应设置最小长度/置信度阈值（例如只接受高置信度或白名单字符集）并保留人工复核通道。</li><li>空输入不会触发 NotDetectedError：DetectBest(nil) 与 DetectBest([]byte{}) 均为 UTF-8/置信度 10 且 err=nil，DetectAll(nil) 仅含单条 UTF-8 结果；二进制零字节序列被判 UTF-32BE/80。不能把 err==nil 当作检测可靠，也不要对未知二进制盲目调用。</li><li>Confidence 是 1-100 的启发式分值而非概率；DetectAll 仅过滤 &gt;0 并按 Charset 去重、降序排列，同一字符集只保留最高分条目；Language 对 UTF-8/UTF-16 等可为空字符串。</li><li>HTML 检测器仅把 stripTag 置为 true，在识别前剥离标签；本次 4 个 HTML 夹具的文字检测器结果完全相同；不要假设它会解析 `&lt;meta charset&gt;` 或 HTTP 头，编码声明应优先从协议/HTML meta 获取。</li><li>每次 DetectBest/DetectAll 会为全部 39 个识别器各启动一个 goroutine 并等待全部完成，没有提前结束或 context 取消；高频小文本调用需评估并发开销；输入为完整 []byte，需调用方自行限制读取大小。</li><li>许可证：LICENSE 为 MIT 文本（Copyright (c) 2012 chardet Authors），目录与 GitHub API 许可识别有差异（API 为 other/NOASSERTION）；仓库同时附带 icu-license.html（ICU License，Copyright 1995-2012 IBM and others）因算法/数据源自 ICU，再分发时应同时保留 MIT 与 ICU 声明。</li><li>无 semver tag，模块代理最新伪版本为 v0.0.0-20211120154057-b7413eaefb8f；go.mod 仅 `module github.com/gogs/chardet`（无 go 版本指令），无外部依赖；仓库 gogs/chardet 是 saintfish/chardet 的 fork，最近推送 2023-01-30、archived=false、默认分支 master。</li><li>现代 Go 默认 `go test` 因 example_test.go 的旧式 ExampleTextDetector 命名触发 vet 错误（refers to unknown identifier: TextDetector），需 `-vet=off` 或修正示例名；包本身 import 使用不受影响。</li><li>本次仅验证上述 GB18030/UTF-8/UTF-16LE/ASCII/短 SJIS/Big5/空输入/二进制与 4 个 HTML 夹具和包测试；未逐一验证其余 39 个识别器、ISO-2022 系列、IBM/Arabic/Hebrew、长文档或流式输入。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=d055da0a13cd" defer></script>
+<script src="../../../assets/search-index-oss.js?v=85d76803da07" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
