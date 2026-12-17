@@ -8933,15 +8933,39 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的 EN 16931 电子发票读写校验库：解析 CII（ZUGFeRD/Factur-X）与 UBL（PEPPOL BES）并可互转，提供必填、金额、VAT、德法细则与代码表规则校验、发票生成与总计计算、IBAN 检查与 PDF 拆包；采用 BSD-3-Clause 与定点 decimal；文档标明 work in progress，规则覆盖为本地/Schematron 子集，不替代官方 Schematron/XSD 全量检查。",
     "source_seq": 278,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "模块 github.com/speedata/einvoice（BSD-3-Clause © 2024 Patrick Gundlach，go 1.26.0；依赖 beevik/etree、shopspring/decimal v1.6.0、speedata/cxpath/goxml/goxpath、pdfdisassembler v0.0.9、golang.org/x/term/net/text/sys）；根包提供 ParseReader、ParseXMLFile、Invoice 模型（50+ 业务字段：GuidelineSpecifiedDocumentContextParameter、SchemaType、InvoiceNumber、Issue/InvoiceDate、InvoiceCurrencyCode、Seller/Buyer/Party、PaymentMeans、InvoiceLines、TradeTaxes、AllowanceCharge、TaxBasisTotal/TaxTotal/GrandTotal/DuePayableAmount、isParsed 私有态等）、Invoice.Validate()、Warnings()、Write(io.Writer)、UpdateApplicableTradeTax(map)、UpdateTotals()、profile 判断（IsMinimum/IsBasicWL/IsBasic/IsEN16931/IsExtended/IsXRechnung/ProfileLevel/MeetsProfileLevel）、ProfileName/IsProfileURN、ValidateEASCode/ValidatePEPPOLSpecificationID/ValidateBusinessProcessID、UsesPEPPOLBusinessProcess；子包 rules（EN16931/CII/UBL/PEPPOL/XRechnung 规则常量与语法表）、pkg/codelists（生成代码表）、cmd/einvoice（parse/info/validate/pdf/hybrid 子命令与模板）。",
+      "CII 解析/写回：ParseXMLFile(testdata/cii/en16931/zugferd-en16931-einfach.xml) 得 number=471102、seller=Lieferant GmbH、SchemaType=ZUGFeRD/Factur-X、spec=urn:cen.eu:en16931:2017、profile=EN 16931、level=4、currency=EUR、due/grand=529.87、2 行；Validate nil、warnings=0；Write 输出 7201 字节含 CrossIndustryInvoice 根，ParseReader 反解 number/due 相同且 Validate nil。",
+      "UBL 与互转：UBL fixture testdata/peppol/valid/base-example.xml 解析得 SchemaType=UBL、spec=urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0、profile=PEPPOL BIS Billing 3.0、number=Snippet1、seller=SupplierOfficialName Ltd、due/grand=1656.25、Validate nil；把 CII 发票 SchemaType 改为 UBL 后 Write 得 6085 字节 Invoice XML，ParseReader 反解得 SchemaType=UBL、number=471102、grand=529.87、Validate nil（实现 CII↔UBL 转换）；所有 6 个档案策略 fixture（minimum/basicwl/basic/en16931/extended/xrechnung）解析并 Validate nil，ProfileLevel 与标志对应 1/2/3/4/5/4。",
+      "发票生成与计算：按示例构造 2 行（8×120=960 税 19%、2×24.50=49 税 7%）发票，UpdateApplicableTradeTax(nil)+UpdateTotals 得 VAT 19% 182.40 on 960.00、VAT 7% 3.43 on 49.00、LineTotal 1009.00、TaxTotal 185.83、GrandTotal/Due 1194.83；Validate nil；重复 UpdateTotals 幂等（GrandTotal 不变）；Write 6328 字节，ParseReader 反解 Validate nil 且 GrandTotal 相等。",
+      "规则校验与变异：删除 InvoiceNumber 报 BR-02（Violations 含 [BR-02]）；DuePayableAmount 加 1 报 [BR-CO-16]；最小发票切到 SpecXRechnung30 报 [BR-DE-2]（缺卖方联系人）；补齐联系人并设置无效 IBAN DE00123456789012345678 作为 XRechnung 时 Violations 为空但 Warnings 含 [BR-DE-28 BR-DE-19]（IBAN 格式为警告 BR-DE-19，未阻断）；ProfileName 对 EN16931/Factur-X Basic/BasicWL/Minimum/XRechnung 3.0/PEPPOL 3.0 返回正确名称、未知 URN 返回 Unknown 且 IsProfileURN=false；ValidateEASCode 0088/9999 通过空报错，ValidatePEPPOLSpecificationID 与 ValidateBusinessProcessID 对合法 URN 通过、urn:bad 报具体格式错误。",
+      "错误输入与测试：空串/非 XML/无命名空间 Invoice/CrossIndustryInvoice 与两份 malformed fixture 均报 `empty root element namespace`；testdata/negative/missing_fields 目录文件不存在（探针报 open no such file，实际仓库负例仅 malformed XML）。上游测试：`go test github.com/speedata/einvoice/... -count=1`（补 pdfdisassembler/x-term go.sum 后）根包 ok 4.069s、cmd/einvoice ok 0.485s、pkg/codelists ok 0.586s，cmd/gencodelists/genrules 与 rules 无测试；测试覆盖计算、IBAN、CII/UBL 解析、profile、德国/波兰? 规则、代码表、CLI 与 benchmark。",
+      "CLI/辅助：cmd/einvoice 提供 parse、info、validate、pdf（从 ZUGFeRD PDF 拆 XML）、hybrid（PDF/A-3 混合装配？）及 info_template_helper；cmd/gencodelists 与 cmd/genrules 从官方清单生成代码表/语法规则；根目录含 CLAUDE.md、Rakefile、benchmark_test、testdata 多档案（cii basic/basicwl/en16931/extended/minimum/xrechnung、peppol valid/invalid、negative）。"
+    ],
+    "use_cases": [
+      "读取并校验 EN 16931 电子发票：einvoice.ParseXMLFile/ParseReader 自动识别 CII 或 UBL，检查 Invoice.Validate() 返回的 *ValidationError（按 Rule.Code/Text 分违反与警告），适合财务系统入账前预检。",
+      "在 CII（ZUGFeRD/Factur-X）与 UBL（PEPPOL BIS）之间转换：解析后用 inv.Write 并在写前设置 inv.SchemaType=CII 或 UBL，命令行亦可 parse/validate 出结果；适用于不同客户/国家接入格式统一。",
+      "用 Go 程序化生成电子发票：构造 Invoice（卖方/买方、付款方式、行项目）、UpdateApplicableTradeTax(map 豁免原因)、UpdateTotals 自动算税与总额、Validate 通过后 Write 输出 CII/UBL，配合 Testdata 的 XRechnung/PEPPOL 规则做准入。",
+      "处理 PDF 电子发票与 CLI 流水线：cmd/einvoice pdf 拆解 ZUGFeRD/Factur-X PDF 中的 XML，hybrid 处理混合 PDF/A-3，info 汇总发票元数据，validate 在 CI 中批量检查 XML；用 pkg/codelists 或 rules 生成代码表与规则资产。"
+    ],
+    "boundaries": [
+      "文档自称 work in progress / 仍在演进：README 顶部标注 Work in progress，版本 v0.1.1；规则实现是 EN 16931/PEPPOL/XRechnung/German BR-DE 的本地 Go 规则与部分 Schematron 语法子集，不保证等价于官方 Schematron/XSD 全量校验，也不含 XSD 验证、数字签名/XMLDSig 或 PEPPOL AS4 发送；生产合规仍应跑官方 Schematron 并保留人工复核。",
+      "数据模型/解析细节：金额接受 shopspring/decimal 但也提供 float 风格构造辅助；未识别/缺命名空间 XML 报统一 `empty root element namespace`，无更细错误定位；ParseReader 对约 50 字段做宽松解析，部分字段默认值/空值需调用方判断（如 SpecXRechnung 缺联系人仅 BR-DE-2）；testdata/negative/missing_fields 目录缺失文件，负例覆盖有限。",
+      "验证行为分级：IBAN 校验仅在 XRechnung 下作为警告 BR-DE-19，不阻断 Valid；部分规则（如 PEPPOL R120/R121、BR-DE 系列）依赖 profile 识别；profile 级别判断使用 URN 前缀匹配，未知 URN 返回 level 0/Unknown；手工构建的 Invoice SchemaType 默认 SchemaTypeUnknown（程序化生成需显式设 CII/UBL）。",
+      "构建/依赖与许可：go.mod 要求 Go 1.26.0（很新，低于该版本无法编译）；依赖 cxpath/goxml/goxpath 自研 XPath、pdfdisassembler、x/term 等，cmd/einvoice 首次测试因缺 go.sum 需 go get；License 为 BSD-3-Clause（License.md 全文，非 MIT，含 NOTICE），商用需保留版权与免责声明；仓库含 CLAUDE.md、Rakefile 与较多测试/benchmark 数据，模块文档葡/英/德混合（规则文本德语/英语）。",
+      "功能边界：根包未导出 IBAN 校验函数（isValidIBAN 私有，仅在验证器内部用）；不提供税务计算的多币种汇率转换、税务申报接口或电子签名；CLI 的 pdf/hybrid 面向 PDF/A-3 附属 XML，不能替代专业 PDF/A 工具；codelists 生成代码需外部源，rules 生成依赖 genrules 流程；无网络 API 客户端/发送与回执处理。"
+    ],
+    "evidence": {
+      "build": "使用 tag v0.1.1（仓库 speedata/einvoice，版本列表 v0.0.21..v0.1.1）；go.mod 声明 go 1.26.0，require etree v1.8.1、go-cmp v0.7.0、decimal v1.6.0、cxpath v0.0.15、goxml v1.0.12、goxpath v1.0.23、pdfdisassembler v0.0.9、x/term v0.48.0 等；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取，补 cmd 依赖后 `go test github.com/speedata/einvoice/... -count=1` 根包 ok 4.069s、cmd/einvoice ok 0.485s、pkg/codelists ok 0.586s，rules/gencodelists/genrules 无测试；探针源码/输出见 .trae/reports/oss/probes/R173-speedata-einvoice/。",
+      "license_check": "回读模块缓存 License.md 为 BSD 3-Clause（Copyright 2024 Patrick Gundlach, Berlin，含三条款与免责声明），另有 NOTICE；README 徽章/文档标注许可证，非 MIT。",
+      "observed": "CII fixture parse number 471102 seller Lieferant GmbH schema ZUGFeRD/Factur-X profile EN 16931 level 4 due 529.87 EUR lines 2 Validate nil warnings 0; Write 7201 bytes CrossIndustryInvoice reparse ok. UBL fixture base-example schema UBL PEPPOL BIS Billing 3.0 number Snippet1 due 1656.25 Validate nil. CII->UBL Write 6085 bytes reparse SchemaType UBL number 471102 grand 529.87 Validate nil. Profiles levels minimum1 basicwl2 basic3 en16931 4 extended5 xrechnung4 all valid. Built invoice VAT 19% 182.40 on 960, 7% 3.43 on 49, LineTotal 1009 TaxTotal 185.83 GrandTotal 1194.83 valid; UpdateTotals idempotent; write 6328 bytes reparse valid. Mutations: no number BR-02; Due+1 BR-CO-16; XRechnung minimal BR-DE-2; bad IBAN under XRechnung violations empty warnings BR-DE-28 and BR-DE-19. ProfileName mappings; EAS 0088/9999 ok empty error; PEPPOL spec/BP valid ok urn:bad errors. Malformed/empty/unknown namespace empty root element namespace error. missing_fields fixture file absent.",
+      "note": "R173 T-B：真实回源 v0.1.1 缓存 + 根/cmd/codelists 测试通过 + 探针覆盖 CII/UBL 解析/互转/计算/变异规则/IBAN 警告/profile/代码校验，BSD-3-Clause 已核对。"
+    },
     "updated_at": "2026-12-16"
   },
   {
