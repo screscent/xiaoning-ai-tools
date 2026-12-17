@@ -1,6 +1,46 @@
 {
   "items": [
     {
+      "id": "zingyao-chinese-number",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R134：按轮次将候选 github.com/ZingYao/chinese_number 从 T-A 升级为 T-B；依据 v1.0.0 的 go.mod/LICENSE/README/源码、go1.27.5 中英数字双向转换探针与确定性包测试整理，并记录前导十/亿级多余万/未知单字符静默等实测边界。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的中文数字与 int64 双向转换库：提供简体（一二三）与繁体大写（壹贰叁）两套词表，支持 Number2Simplified/Number2Traditional 数字转中文与 Simplified2Number/Traditional2Number/Chinese2Number 解析，可用 LangType 常量选择词表；适合金额大写、中文读数与文本解析，但词表与格式边界需自行校验。",
+        "capabilities": [
+          "导出 Simplified2Number/Traditional2Number/Chinese2Number(LangType,str) 解析与 Number2Simplified/Number2Traditional/Number2Chinese(LangType,int64) 生成；LangType 常量 Simplified=1、Traditional=2；词表位于 simplified/traditional 子包，含 Zero..Nine、十/百/千/万/亿/兆/京常量、NumArr、ChineseNum、ChineseUnit 与 UnitArr（兆、亿、万、千、百、十）；仅运行时依赖 github.com/gobwas/glob v0.2.3 的 util/runes.IndexAny。",
+          "本站 go1.27.5 darwin/arm64 探针：Number2Simplified 对 0/1/10/11/20/101/110/1001/1010/10000/100000 得 零/一/一十/一十一/二十/一百零一/一百一十/一千零一/一千零一十/一万/一十万；-105 得 负一百零五；MaxInt64 得 九百二十二亿三千三百七十二万零三百六十八亿五千四百七十七万五千八百零七；MinInt64 得 负九百二十二亿三千三百七十二万零三百六十八亿五千四百七十七万五千八百零八；Number2Traditional 输出 壹贰叁/拾佰仟 大写词表（如 123=壹佰贰拾叁、10=壹拾）。",
+          "中文转数字：Simplified2Number 对 一百零五/一百五 均得 105、一千零一=1001、一万零一=10001、一亿零一=100000001、一兆=1000000000000、负一百=-100；README 长串 一百九十二亿三千一百一十六万八千九百五十二亿四千零八十六万五千二百一十三=1923116895240865213；Traditional2Number 对 壹佰贰拾叁=123、玖佰贰拾叁=923、负壹佰=-100。",
+          "往返与包测试：0/7/105/1010/10001/MaxInt64/MinInt64 的 Number2Simplified→Simplified2Number 往返还原原值；上游 test 子包三枚确定性测试（TestStr2Num、TestChinese2NumberUnit、TestNumber2Chinese）通过（0.242s），而 TestAllNum 从 MinInt64 遍历到 MaxInt64，整包 go test 实际无法结束。"
+        ],
+        "use_cases": [
+          "财务/发票/合同类场景把金额整数转成中文大写（Number2Traditional，如 123→壹佰贰拾叁），或从中文大写金额回读 int64。",
+          "中文读数、字幕/文本规范化、教育类工具中把 int64 生成简体中文数字（数量、编号、日期读法）。",
+          "导入含中文数字的历史文本/表格时批量解析为整数，并配合输入字符白名单与长度限制使用。"
+        ],
+        "boundaries": [
+          "单字符未知字与空输入不报错：源码在剩余单字符不属于数字表时仅 fmt.Println 后返回 (0,nil)，探针 Simplified2Number(\"两\") 向 stdout 输出一行“两”并得 0；空串 \"\" 得 0,nil；“负”得 0,nil；\"一百a\" 输出 \"a\" 得 100,nil。生产接入前应自行校验字符集并注意该 stdout 副作用。",
+          "简写“十”解析有缺陷：以“十”开头时前段空串按 0 处理，探针 \"十\"→0、\"十二\"→2（而非 10/12）；生成侧 10 输出 \"一十\"、11 输出 \"一十一\"。若需兼容“十/十二”等常见写法，调用前应先规范化或补前导“一”；\"一十\" 才解析为 10。",
+          "亿级生成出现多余“万”：探针 Number2Simplified(100000000)=\"一亿万\"、100000010=\"一亿万零一十\"，100010000=\"一亿零一万\"；解析 \"一亿万零一\" 虽仍得 100000001，但生成文本不符合规范中文数字。亿位整数倍/含零场景对外输出前需人工校验或自行修正。",
+          "重复单位与“京”：解析 \"一百百\" 得 10000（oldUnit 相同会先乘单位）；\"一京\" 报错 str:一京 is not a simplified chinese number，虽然 simplified 包定义了 Quadrillion=\"京\" 但 UnitArr 未包含；\"一二\"、\"100\"、简体输入传给 Simplified2Number 之外的繁体/混用输入会报错，且 Traditional2Number 的错误文案仍写 \"is not a simplified chinese number\"。",
+          "输入语法支持面窄：解析前全局删除“零”，再按 兆、亿、万、千、百、十 顺序匹配并递归前段；只接受词表内字符，不支持“两/俩”、阿拉伯数字混排、小数点、百分号、千分位逗号、负号括号或正号“正”；\"一百零五\" 与 \"一百五\" 等价得 105。",
+          "负号处理粗粒度：输入任意位置含“负”即记负号并全局移除所有“负”，不校验位置；\"负\" 单字得 0,nil；“负一百零五”还原 -105；不支持括号负数或 Unicode 负号。",
+          "版本与许可：v1.0.0（仓库唯一 tag，最近推送 2023-10-25，默认分支 master，archived=false）；go.mod 声明 go 1.18，require github.com/gobwas/glob v0.2.3；LICENSE 为 Apache License 2.0 全文，但版权行仍为模板占位（Copyright [yyyy] [name of copyright owner]），未填具体版权人；GitHub API license=apache-2.0。",
+          "测试范围：上游 test/util_test.go 中 TestAllNum 以 for i := int64(math.MinInt64); i < math.MaxInt64; i++ 全量枚举，实际无法跑完，直接 go test ./... 会长时间不结束；本次仅运行 TestStr2Num/TestChinese2NumberUnit/TestNumber2Chinese（0.242s），未执行穷举测试。",
+          "包结构与可变全局：根包导出转换函数；simplified/traditional 子包的 NumArr、ChineseNum、ChineseUnit、UnitArr 均为导出可变 slice/map，外部修改会影响解析行为；test 子包为独立测试包，不在根包内。",
+          "本次只验证单线程整数转换探针与三枚上游确定性测试；未做并发、超大文本、模糊输入 fuzz 或与 GB/T 中文数字规范的对照；票据/合同等正式场景应补充单元测试覆盖零/万/亿边界或选用合规实现。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/ZingYao/chinese_number v1.0.0（仓库 ZingYao/chinese_number，唯一 tag v1.0.0，默认分支 master）；go.mod 声明 go 1.18，依赖 github.com/gobwas/glob v0.2.3；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取；运行 go test github.com/ZingYao/chinese_number/test -run 'TestStr2Num|TestChinese2NumberUnit|TestNumber2Chinese' -count=1 通过（0.242s）；整包含不可结束的 TestAllNum 未执行。",
+          "license_check": "回读模块缓存 LICENSE 为 Apache License 2.0 全文（版权行仍为模板占位 Copyright [yyyy] [name of copyright owner]）；GitHub API license=apache-2.0；仓库 archived=false，最近推送 2023-10-25，默认分支 master。",
+          "observed": "N2S 0=零 10=一十 11=一十一 101=一百零一 1001=一千零一 100000=一十万 100000001=一亿万零一 Max=九百二十二亿...八千零七 Min=负九百二十二亿...八百零八；N2T 123=壹佰贰拾叁；S2N 十=0 十二=2 一百零五=105 一百五=105 负一百=-100 一兆=1000000000000 一京 err 一百百=10000 两=0 nil 一百a=100 nil 空=0 nil；T2N 壹佰贰拾叁=123 玖佰贰拾叁=923；N2S 100000000=一亿万 100000010=一亿万零一十 100010000=一亿零一万；RT 0/7/105/1010/10001/Max/Min 一致。",
+          "note": "结果仅证明 v1.0.0 在 go1.27.5 darwin/arm64 下上述探针与三枚确定性测试；不代表其他 Go 版本、并发安全或中文数字规范完备性。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "kelindar-bitmap",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R133：按轮次将候选 github.com/kelindar/bitmap 从 T-A 升级为 T-B；依据 v1.5.7 的 go.mod/LICENSE/README/源码、go1.27.5 集合运算/过滤/克隆/编解码/JSON/泛型聚合探针与包测试整理。",
