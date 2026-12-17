@@ -1,6 +1,41 @@
 {
   "items": [
     {
+      "id": "kljensen-snowball",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R090：依据 v0.10.0 go.mod/README/LICENSE、go1.27.5 多语言词干探针与目标子包测试整理；明确词干非原形、停止词参数、语言范围与 README 版本偏差边界并升级 T-B。",
+      "date": "2026-12-17",
+      "fields": {
+        "summary": "Snowball 词干提取（stemming）算法的 Go 实现：提供统一 snowball.Stem 与 English/Spanish/French/Russian/Swedish/Norwegian/Hungarian 等语言子包，按语言规则去掉词缀；可用于搜索索引与文本归一化，但结果属于词干而非词典原形，需结合业务词表与语言范围核对。",
+        "capabilities": [
+          "顶层仅导出 snowball.Stem(word, language, stemStopWords) (string, error)；各语言子包提供对应 Stem，公共逻辑位于 snowballword/romance 等包。",
+          "English 样本：Accumulations→accumul、running→run、cats→cat、studies→studi、connected→connect；stemStopWords 取 true/false 时这些词结果一致，and/is 在两种取值下保持原样。",
+          "多语言入口：spanish、french、russian、swedish、norwegian、hungarian 对样本 running 均无错误并输出 running；未知语言 klingon 报错 `Unknown language: klingon`。",
+          "README 说明覆盖 English、Spanish、French、Russian、Swedish、Norwegian、Hungarian；实现以 rune 操作和 SnowballWord/R1/R2 区域索引为主，声明未使用 map 或正则；LICENSE 为 MIT。"
+        ],
+        "use_cases": [
+          "为英文搜索/倒排索引做轻量词干归一化，让 running/runs 等变体共享词干前缀（需配合原始词与同义词管理）。",
+          "在文本分类、关键词统计或日志聚合前做可复现的按语言词干处理，减少词形变体带来的维度膨胀。",
+          "作为 Snowball 算法的 Go 阅读/扩展基线，研究多语言词干规则与 rune 级实现；也可通过 gostem 命令行做离线试跑。"
+        ],
+        "boundaries": [
+          "本站只对 7 个英文词与 6 个非英文语言入口各 1 词做探针；未验证各语言完整词表、变音符号/连字、混合语言、长文本、并发与性能。",
+          "输出是词干而非词典原形（如 studies→studi）；直接用于界面展示或精确匹配可能得到不自然的词，需保留原始词或结合词形还原/词表方案。",
+          "停止词参数 stemStopWords 对 and/is 样本无影响；停止词清单、大小写规则与各语言差异未全量核对，需按目标语言验证。",
+          "未验证非拉丁文字词形（如俄语）、未列语言、词性消歧、同形异义词与领域专有名词；词干相同不等于语义相同，不能据此合并业务实体。",
+          "版本 v0.10.0，go.mod 声明 go 1.19；LICENSE 原文 MIT（Copyright (c) The project creators and maintainers）；README 标注的 latest release 仍为 v0.9.0，与实际 tag 有偏差；分发前需复核依赖与许可。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/kljensen/snowball v0.10.0（仓库 kljensen/snowball，master 最新标签）；go.mod 声明 go 1.19。本站 go1.27.5 darwin/arm64 从模块代理获取，复制到可写目录运行 `go test . ./english ./spanish ./french ./russian ./swedish ./norwegian ./hungarian -count=1` 全部通过（0.794s/0.395s/3.082s/2.308s/1.124s/1.913s/1.512s/2.701s）。",
+          "license_check": "回读 v0.10.0 LICENSE 原文为 MIT License（Copyright (c) The project creators and maintainers）；GitHub API license=mit；仓库 archived=false，最近推送 2025-11-13。",
+          "observed": "English stemStopWords=true/false：Accumulations→accumul、running→run、cats→cat、studies→studi、connected→connect、and→and、is→is；spanish/french/russian/swedish/norwegian/hungarian 对 running 均无错误（输出 running）；未知语言 klingon 报错 `Unknown language: klingon`。",
+          "note": "结果仅证明 v0.10.0 在 go1.27.5 下这些样本与目标子包测试；不代表全语言词表、准确性、性能或生产可用性。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "tdewolff-parse",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R089：依据 v2.25.0 go.mod/README/LICENSE.md、go1.27.5 HTML/JSON/CSS 流式解析探针与目标子包测试整理；补全子包能力、strconv 精度、Lexer.Peek 约束与下游语义边界并升级 T-B。",
