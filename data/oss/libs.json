@@ -37155,7 +37155,7 @@
   {
     "id": "jdkato-prose",
     "repo": "jdkato/prose",
-    "module": "github.com/jdkato/prose",
+    "module": "github.com/jdkato/prose/v3",
     "url": "https://github.com/jdkato/prose",
     "name": "jdkato/prose",
     "l1": "text",
@@ -37169,15 +37169,34 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "用于 Go 的自然语言处理库，提供分词、句子切分、词性标注、英文命名实体识别、可读性指标和大小写转换；v3 增加字节偏移与多语言能力，但实体识别仍限英文，输出适合作为文本处理候选而非事实结论。",
     "source_seq": 1290,
-    "content_tier": "T-A",
-    "built": false,
+    "content_tier": "T-B",
+    "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "NewDocument 后可读取 Tokens、Sentences 和 Entities；Token、Sentence、Entity 带源文本字节偏移，可用 Start/End 与原文切片核对。",
+      "v3 README 说明分词支持多语言，断句和词性标注覆盖 12 种语言；具体语言、模型和选项应以目标版本的文档为准，本站只实测英文样本。",
+      "英文命名实体可返回 PERSON、GPE 等候选标签；另提供 Flesch–Kincaid、Gunning fog、SMOG、Coleman–Liau 等可读性指标及 title/sentence case 转换，本站未逐项验证这些功能。",
+      "纯 Go、无 cgo、无外部服务；v3.4.1 的指定英文样本、字节偏移和上游全包测试已在本站通过。"
+    ],
+    "use_cases": [
+      "对英文反馈、报道、合同或工单做句子切分、词语与标点分析、词性特征提取，为搜索、分类和规则处理提供输入。",
+      "从英文文本中生成人物、地点、组织等待复核的实体候选，或利用字节偏移把标注结果回链到原文位置。",
+      "在离线文本管线中计算可读性指标、统一标题大小写或进行预处理；正式业务结论仍需领域规则、人工审校和事实核验。"
+    ],
+    "boundaries": [
+      "命名实体识别目前仅英文；12 种语言的断句/词性支持不等于各方言、混合语言、领域术语或中文等文本均达到相同准确率。本站未验证中文及其它语言、多字节边界和大规模语料。",
+      "实体和词性可能误判：实测把 Acme Corp 标为 PERSON，而不是组织。不能直接把 PERSON/GPE 等标签当作合同主体、人物身份、地址真实性或法律关系证明。",
+      "它不是事实核查、情感分析、摘要、机器翻译、句法分析或语法纠错服务；可读性分数和大小写转换也不代表文章事实正确、逻辑严谨或适合目标读者。",
+      "未验证不同模型/选项、长文档、并发、上下文取消、内存占用、性能、fuzz 和恶意输入；完整依赖许可与训练数据/模型来源需在分发前复核。LICENSE 原文虽为 MIT，GitHub 自动识别曾返回 NOASSERTION，平台展示与法律审查应分别处理。"
+    ],
+    "evidence": {
+      "build": "使用 v3.4.1，对应提交 cae0ea1fecc46bad1c7790b47fb0e105b3bd43ca（2026-12-16），go.mod 为 `github.com/jdkato/prose/v3`、go 1.25。本站以 go1.26.4、CGO_ENABLED=0 获取并运行，`go test github.com/jdkato/prose/v3 -count=1` 全包通过。",
+      "license_check": "已回读 v3.4.1 LICENSE 原文为 MIT License（Copyright (c) 2017-2026 Joseph Kato）；GitHub license API 返回 NOASSERTION/Other，未把平台识别结果伪称为 MIT。仍需复核依赖、模型/训练数据及分发要求。",
+      "observed": "输入 `Acme Corp signed a contract in Shanghai. Marie Curie studied in Paris.` 得到 tokens=14、sentences=2、entities=4；Acme=NNP、signed=VBD，Acme Corp=PERSON、Shanghai=GPE、Marie Curie=PERSON、Paris=GPE。所有 token 的 Start/End 均满足 `src[Start:End()] == Text`，其中 Acme 为 0..4、signed 为 10..16、Shanghai 为 31..39。",
+      "note": "结果只证明该英文样本的分词、词性、实体候选、字节偏移和上游测试，不证明其它语言、全部实体类型、可读性公式或事实/语法正确性。Acme Corp 被标为 PERSON 是明确的误标风险示例，不能据此认定其主体类型。"
+    },
     "updated_at": "2026-12-16"
   },
   {
