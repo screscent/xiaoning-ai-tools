@@ -52798,15 +52798,37 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的巴西电子税务文档 SDK：为 NF-e、NFC-e、CT-e、MDF-e、NFS-e 等二十余 profiles 与 473 份官方 XSD 生成 Go 类型及官方结构校验（调用 xmllint），并提供 nfe 助手的访问键校验位、NFe 组装/规则校验/XML 与 JSON 往返、cclasstrib 税码表与 protocolos 信封；不做签名与传输，运行时依赖 xmllint。",
     "source_seq": 1798,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "模块 github.com/GaabsDev/fiscal-tributario-brasil（go 1.22，MIT，零第三方依赖，单一 Go 模块）；24 个 bindings 顶层目录共 473 个下划线包，每个包由 XSD 生成类型（如 bindings/nfe/nfe_v4_00.NFe/TNFe/...）并提供 ValidateXML(ctx, []byte) error、Parse(ctx, []byte, target) error、Marshal(ctx, any) ([]byte,error)；根包仅 doc.go 文档；另有 24 个顶层辅助包（nfe、nfce、cte、cteos、gtve、mdfe、bpe、nfcom、nf3e、nfse、dce、nfag、nfgas、nfeabi、nfeouro、nfsevia、dere、cclasstrib、protocolos 等）与 schemafiles/（内嵌 XSD 与 xmllint 驱动）。",
+      "校验引擎（schemafiles/nfe）：Validate 仅允许注册表内 4 个条目（PL_010h_v1.03/NFe/nfe_v4.00.xsd 与 3 个 Evento xsd），拒绝 >50MiB XML，大小写不敏感检查 `<!DOCTYPE`/`<!ENTITY` 并报 `DTD e declarações de entidades não são aceitas`；把内嵌 XSD 解压到临时目录后执行 `xmllint --nonet --noout --schema <entry> -`，失败时返回 `validação XSD falhou: <exit>: <xmllint 输出>`；探针：官方结构样例 6088 字节 ValidateXML nil、Parse 得 NFe/versao=4.00/Id 47 字符、Marshal 回 6088 字节且含 NFe 与 Signature；`<invalid/>` 报 `Schemas validity error` 与 fails to validate；`<NFe>` 报 parser error；DTD/ENTITY 拒绝；PATH 中无 xmllint 时报 `exec: \"xmllint\": executable file not found in $PATH`；已取消 context 报 context canceled/killed。",
+      "nfe 助手包：GenerateChaveAcesso(cUF,aamm,cnpj,mod,serie,nNF,tpEmis,cNF) 生成 44 位访问键；探针 `35260112345678000195550010000000011000000012` Validate nil，篡改校验位报 `dígito verificador da chave de acesso inválido (calculado 2, informado 0)`，长度不足报 exactly 44 位；NewNFe(\"\",chave) 默认 versão=4.00、Id=`NFe`+44 位，AddItem 自动填 nItem=1,2；空 NFe Validate 汇总 29 条 error（hasErrors=true、warnings=0），GetDocumentedRules 返回 35 条；ToXML 2324 字节带 XML 声明与缩进、ToXMLCompact 1541 字节、UnmarshalXML 往返保留 Id 与 2 个 item、ToJSON 2088 字节并可 UnmarshalJSON 往返。",
+      "类型边界：Decimal 保持字符串精确表示，Validate(fractionDigits) 对 `1.230` 报 excesso（最多 2）；空串与 `abc` 的 IsZero/Float64 行为不同；NewDecimalFromFloat(1.235,2)=`1.24`、2.675→`2.67`（float 舍入提示）。Date 校验格式与日历（2023-02-29 报日历无效，空串 nil）；DateTime 仅正则校验，接受 `2026-10-06T12:00:00`（无时区）与 `2026-99-99T99:99:99` 这类非法日期时间，空串 nil；协议包 DetEventoTributacaoSimplesNacional 空值 Validate 报 `versão do evento 412140 deve ser 1.00`。",
+      "cclasstrib 税码表：Registry/List 共 173 条按 Code 升序；首条 000001（CST 000）；IsValid 对首尾空白 trim 后命中、未知 999999 与空串 false；IsApplicableToModel 对 55/57 均 true（Applicability 10 个模型键）；Get 返回名称/描述长度 52 的定义。上游定向测试 `go test .../nfe .../cclasstrib .../protocolos .../bindings/nfe/nfe_v4_00 .../schemafiles/nfe -count=1` 全部 ok（nfe 1.781s、cclasstrib 0.777s、protocolos 1.164s、bindings/nfe/nfe_v4_00 1.588s）。"
+    ],
+    "use_cases": [
+      "在 Go 服务中读取并校验巴西电子发票 XML：选 bindings 对应包（如 nfe_v4_00）调用 Parse 先按官方 XSD 校验再解到强类型结构，或 ValidateXML 只做结构校验，用 Marshal 序列化并复检。",
+      "使用 nfe 助手包构造/审计 NF-e 4.00：GenerateChaveAcesso 生成 44 位访问键并校验位校验，NewNFe/SetEmitente/SetDestinatario/AddItem/SetTotal/AddPagamento 组装，Validate 汇总结构与业务规则错误，ToXML/ToXMLCompact/ToJSON 输出。",
+      "按 2026 税改（IBS/CBS）查 cclasstrib 税码表：List/Get 查定义、IsValid 判断存在、IsApplicableToModel 判断是否适用于 55/57 等模型、IsFuel 判断燃料类别。",
+      "用 protocolos 包解析/生成 nfeProc、evento、retEnviNFe、retConsStatServ 等 SEFAZ 信封结构；结合 nfe.DateTime/Decimal 保持税务时间与金额的精确字面量。"
+    ],
+    "boundaries": [
+      "只做 XML 结构 XSD 校验与业务规则检查，不做数字签名、证书管理、SEFAZ 传输或业务税务定性（README/doc.go 明确）；需要自行处理签名、SOAP 通信与授权返回码。",
+      "运行时强依赖外部 `xmllint` 可执行文件（README 要求安装 libxml2）：PATH 中缺失时报 `exec: \"xmllint\": executable file not found in $PATH`；每次 Validate 都解压内嵌 XSD 到临时目录并 fork 进程（含 --nonet），批量校验有进程与临时目录开销；取消 context 依赖 exec.CommandContext。",
+      "校验器固定注册 4 个 schema（nfe_v4.00.xsd 与 e110001/e110300/e412140 三个事件）；tests 包中的 473 个 schema 中其余事件/服务条目会报 `schema não registrado`。大小写不敏感的 `<!DOCTYPE`/`<!ENTITY` 文本检查会把 XML 注释或 CDATA 中出现该字样的合法文档一并拒绝（探针 comment_dtd 报 DTD 拒绝）；50MiB 上限在解压前检查。",
+      "DateTime.Validate 只做正则可选时区匹配，不校验日历合法性也不强制时区：`2026-99-99T99:99:99` 与无时区 `2026-10-06T12:00:00` 均通过，空串也通过（由上层结构校验/XML 类型兜底）；Decimal.Validate 对空串也返回 nil；NewDecimalFromFloat 受 float64 舍入影响（2.675→2.67），作者建议使用字符串精确值。",
+      "API 以 XSD 生成的海量类型为主（bindings 下 473 个包、单文件数千行），根包无运行时 API；README 宣传 TypeScript/.NET/Python/Rust SDK 但本 Go 模块只含 Go 代码；文档称 `go test ./...` 需 xmllint 且全量 473 包执行较慢；最近 v0.4.0，schema 绑定每年/每 NT 更新，生成代码不可手改。"
+    ],
+    "evidence": {
+      "build": "使用 tag v0.4.0（仓库 GaabsDev/fiscal-tributario-brasil）；go.mod 声明 module github.com/GaabsDev/fiscal-tributario-brasil 与 go 1.22，零第三方依赖；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取（模块缓存含 bindings 24 目录 473 个 validate.go）；xmllint 位于 /usr/bin/xmllint；定向测试 `go test github.com/GaabsDev/fiscal-tributario-brasil/nfe github.com/GaabsDev/fiscal-tributario-brasil/cclasstrib github.com/GaabsDev/fiscal-tributario-brasil/protocolos github.com/GaabsDev/fiscal-tributario-brasil/bindings/nfe/nfe_v4_00 github.com/GaabsDev/fiscal-tributario-brasil/schemafiles/nfe -count=1` 输出 ok（nfe 1.781s、cclasstrib 0.777s、protocolos 1.164s、bindings 1.588s；根包与 schemafiles/nfe [no test files]）；探针源码/输出见 .trae/reports/oss/probes/R159-gaabsdev-fiscal-tributario-brasil/。",
+      "license_check": "回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2026 GaabsDev；README 标注 MIT 并要求署名。",
+      "observed": "structural_0.xml len=6088 ValidateXML nil; Parse err=nil root=NFe versao=4.00 idlen=47; Marshal err=nil len=6088 hasNFe=true hasSignature=true. invalid_root -> Schemas validity error; malformed -> parser error; dtd_upper/lower -> DTD rejected; entity -> parser error Entity not defined; comment_dtd -> DTD rejected (false positive); parse invalid err schema; marshal empty struct err non-nil; missing xmllint -> exec not found in $PATH; canceled ctx -> context canceled. Chave 44 digits Validate nil; tampered check digit error; short 3 -> exactly 44. NewNFe versao 4.00 Id len 47; AddItem nItem 1,2; empty Validate 29 errors/warnings 0; documented rules 35; ToXML 2324/Compact 1541/JSON 2088; XML+JSON roundtrip ok. Decimal 1.230 validate(2) excess error; fromfloat 1.235->1.24 2.675->2.67. Date 2023-02-29 calendar error; DateTime no-tz and 2026-99-99T99:99:99 accepted nil. cclasstrib count 173 first 000001 CST 000 sorted true; trim valid, unknown/empty false; model 55/57 true; get desc 52; proto empty -> versão 412140 deve ser 1.00.",
+      "note": "R159 T-B：真实回源 v0.4.0 缓存 + 定向 5 包测试通过 + xmllint 结构校验/DTD 注释误伤/DateTime 宽松/nfe 助手与 cclasstrib 探针，MIT 已核对。"
+    },
     "updated_at": "2026-12-16"
   },
   {
