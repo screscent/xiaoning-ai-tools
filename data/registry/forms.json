@@ -26728,8 +26728,15 @@
    "compose": "{value}",
    "example": "{\"id\":9007199254740993,\"name\":\"小凝\"}",
    "submitLabel": "检测",
-   "hint": "看看有没有超长整数；超过 ±2^53-1 会被 JS 截断。",
-   "empty": "粘贴 JSON，再点击「检测」",
+   "hint": "看看有没有超长整数；超过 ±2^53-1 会被 JS 截断。严格解析保留数字原文并可核对风险账本与行号，支持导出风险 TSV。",
+   "empty": "粘贴 JSON，再点击「检测」；默认示例可直接运行",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^[\\s\\S]",
+    "title": "大整数检测结果",
+    "tag": "大整数 · 风险账本"
+   },
    "presets": [
     {
      "label": "大整数",
@@ -26754,8 +26761,26 @@
      "values": {
       "value": "{bad}"
      }
+    },
+    {
+     "label": "边界样例",
+     "values": {
+      "value": "{\n  \"safe\": 9007199254740991,\n  \"over\": 9007199254740992,\n  \"dec\": 1.5,\n  \"exp\": 1e20\n}"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "jsonnum-unsafe-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "jsonnum-unsafe-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonx::fmt": {
    "toolset": "jsonx",
