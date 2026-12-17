@@ -2600,15 +2600,36 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的 BER-TLV 编解码库：用 TLV 结构表示标签、值与嵌套子 TLV，提供 Encode/Decode 与 PrettyPrint，支持单字节与多字节标签及长短长度形式；适合 EMV 芯片卡等 TLV 数据解析与构造场景，但仓库无版本标签且对不定长编码缺少严格拒绝。",
     "source_seq": 84,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "提供 TLV{Tag, Value, TLVs} 基础结构以及 NewTag/NewComposite 构造器；Encode 接收 []TLV 输出 BER-TLV 字节流，Decode 递归解析为 TLV 树，PrettyPrint 以缩进文本打印嵌套结构。",
+      "本站 go1.27.5 探针：构造 6F/84/A5/BF0C/61/4F/50 嵌套 FCI 样例，Encode 得十六进制 `6F22840432504159A51ABF0C1761154F07A0000000041010500A4D617374657263617264`（err=nil），Decode 后与原始 TLV 树逐字段相等；PrettyPrint 正确输出多层缩进。",
+      "长度编码：短形式 <128 直接 1 字节；探针用 200 字节值触发长形式，编码头部 `8481C8`（总长 203 字节），Decode 往返字段长度保持 200。",
+      "错误路径：十六进制标签非法（ZZ）、非 constructed 标签携带子 TLV、数据长度不足、缺少长度字节、空标签、多字节简单标签（8401）均返回非 nil 错误；根包 `go test github.com/alovak/bertlv -count=1` 通过（0.405s）。"
+    ],
+    "use_cases": [
+      "解析 EMV 芯片卡 FCI、PDOL、AID 等 BER-TLV 响应数据，或把业务字段构造成 BER-TLV 下发。",
+      "在智能卡/支付协议调试工具中用 PrettyPrint 快速查看嵌套 TLV 结构。",
+      "把上游返回的十六进制或字节串解码为 TLV 树后按标签提取字段（如 4F 应用标识、50 应用标签、87 优先级）。"
+    ],
+    "boundaries": [
+      "仓库无 semver 版本标签，模块代理解析为伪版本 v0.0.0-20241027183209-f7ca73aa65fa；最近推送 2024-10-27、archived=false，升级时需按 commit 锁定版本。",
+      "探针发现 Decode 对不定长度字节 `84 80` 不报错而是按长度 0 解析出一个空值 TLV；BER 不定长编码（0x80）应被拒绝或显式处理，不可信输入需先做长度校验。",
+      "库不限制输入大小/tag 长度/嵌套深度，递归解析可能被恶意构造数据消耗栈与 CPU；生产入口应限制报文大小与最大嵌套深度。",
+      "Decode 返回的 Tag 统一转为大写十六进制字符串，Encode 要求合法十六进制字符串；标签大小写/格式错误在编码期报错，嵌套 composite 仅按首字节 0x20 判定，语义校验需调用方补充。",
+      "本站只验证单个 FCI 嵌套样例、200 字节长形式长度与 6 个错误样本；未验证多字节多级扩展标签边界、超大长度（>64KB）、并发安全与 PrettyPrint 自定义输出目标。",
+      "版本 v0.0.0-20241027183209-f7ca73aa65fa，LICENSE 为 Apache License 2.0 全文；GitHub API license=apache-2.0，archived=false；分发需保留 NOTICE/许可声明。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/alovak/bertlv v0.0.0-20241027183209-f7ca73aa65fa（仓库 alovak/bertlv，master 最新提交，无 tag）；go.mod 声明 go 1.23.1，仅测试依赖 stretchr/testify v1.9.0；本站 go1.27.5 darwin/arm64 经模块代理获取，根包 `go test github.com/alovak/bertlv -count=1` 通过（0.405s）。",
+      "license_check": "回读模块缓存 LICENSE 为 Apache License Version 2.0 全文；GitHub API license=apache-2.0；仓库 archived=false，最近推送 2024-10-27，默认分支 master。",
+      "observed": "Encode 嵌套 FCI 得 34 字节 `6F22840432504159A51ABF0C1761154F07A0000000041010500A4D617374657263617264` err=nil；Decode 往返 deep equal=true；200 字节值长形式头部 `8481C8`、总长 203、往返长度 200；`84 80` 不以错误拒绝而得到 1 个空值 TLV；6 个畸形输入均返回非 nil 错误。",
+      "note": "结果仅证明该伪版本在 go1.27.5 下上述编解码样例、错误样本与根包测试；不代表不定长 BER、大输入、深度嵌套、并发或协议层语义保证。"
+    },
     "updated_at": "2026-12-16"
   },
   {
