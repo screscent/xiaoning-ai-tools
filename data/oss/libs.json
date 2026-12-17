@@ -484,15 +484,35 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "解析 Ansible inventory 文件的 Go 库：支持 INI 风格清单的变量、主机模式、嵌套组与 group_vars/host_vars 加载，提供 Parse/ParseFile/ParseString、MatchHosts/MatchGroups/MatchVars 与 InventoryData 结构；适合在 Go 中读取 Ansible 主机清单，但需核对与 Ansible 官方解析的差异及维护活跃度。",
     "source_seq": 17,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "提供 Parse/ParseFile/ParseString 解析清单为 InventoryData（Groups/Hosts 含全部组与主机）；Group 含 Vars/Hosts/Children/Parents，Host 含 Name/Port/Vars/Groups；支持 MatchHosts/MatchGroups/MatchVars 与 AddVars 加载 group_vars/host_vars。",
+      "本站 go1.27.5 探针：ParseString 解析 [web]/[db]/[prod:children] 样本 err=nil，hosts=3（db1/web1/web2）、groups=5（all/db/prod/ungrouped/web）；web1 的 ansible_host=10.0.0.1、http_port=80、默认 Port=22；prod 有 2 个子组；MatchHosts(\"web*\") 匹配 2 台且含 web2；坏输入 `[web\\nhost1` 返回非 nil 错误。",
+      "README 列出支持：变量、主机模式、嵌套组、从 group_vars 与 host_vars 加载变量，并公开列出函数/类型 API；同时标注 InventoryData.Match 已弃用，建议 MatchHosts。",
+      "版本 v1.6.0（go.mod 声明 go 1.20；依赖 google/shlex、samber/lo v1.38.1、golang.org/x/exp、yaml.v3、testify），根包 `go test github.com/relex/aini -count=1` 通过（0.412s）。"
+    ],
+    "use_cases": [
+      "在 Go 自动化/运维工具中读取 Ansible inventory，获得主机、组、父子关系与变量映射。",
+      "用 MatchHosts/MatchGroups 按主机模式筛选目标清单，或处理后加载 group_vars/host_vars。",
+      "把 Ansible 清单转换为内部结构，供批量任务、配置生成或巡检系统使用。"
+    ],
+    "boundaries": [
+      "本站只验证一个 INI 样本（3 主机/5 组/嵌套组）与一个坏输入；未验证 YAML 清单、AddVars（group_vars/host_vars）、MatchVars、复杂模式（取反/交集/正则）、host:port 解析与重复主机/组的行为。",
+      "README 自述尽量贴近 Ansible 官方解析逻辑，但并非 Ansible 本身；边界语法差异、插件/动态 inventory 与 ansible.cfg 语义需按实际清单对照核对。",
+      "未测试大清单/数千主机的性能、并发安全与错误定位信息；Parse 错误后的可读性与恢复策略需按业务处理。",
+      "库只负责解析与匹配，不含连接/执行/SSH/配置管理能力；敏感变量与文件读取权限由调用方管控。",
+      "版本 v1.6.0，MIT License（Copyright (c) 2020 RELEX Oy），默认分支 master，archived=false，最近推送 2024-07-29（维护节奏较慢）；依赖 yaml.v3/lo/x/exp 等，分发前核对依赖许可与维护状态。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/relex/aini v1.6.0（仓库 relex/aini，master 最新标签）；go.mod 声明 go 1.20，依赖 google/shlex、samber/lo v1.38.1、golang.org/x/exp、yaml.v3、testify；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/relex/aini -count=1` 通过（0.412s）。",
+      "license_check": "回读 v1.6.0 LICENSE 原文为 MIT License（Copyright (c) 2020 RELEX Oy）；GitHub API license=mit；仓库 archived=false，最近推送 2024-07-29。",
+      "observed": "ParseString 样本：err=nil、hosts=3（db1/web1/web2）、groups=5（all/db/prod/ungrouped/web）；web1 ansible_host=10.0.0.1、http_port=80、Port=22；prod 子组=2；MatchHosts(\"web*\") count=2 且含 web2；坏输入 `[web\\nhost1` 返回非 nil 错误。",
+      "note": "结果仅证明 v1.6.0 在 go1.27.5 下上述 INI 样本与根包测试；不代表 YAML/group_vars/复杂模式或大规模清单行为。"
+    },
     "updated_at": "2026-12-16"
   },
   {

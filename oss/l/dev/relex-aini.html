@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>relex/aini 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="relex/aini 是 开发与代码 / 配置加载 场景下的 Go 开源库，模块路径为 github.com/relex/aini。 查看 Go 模块 github.com/relex/aini 的安装命令、许可证、验证证据、限制与相关库。">
+<meta name="description" content="解析 Ansible inventory 文件的 Go 库：支持 INI 风格清单的变量、主机模式、嵌套组与 group_vars/host_vars 加载，提供… 查看 Go 模块 github.com/relex/aini…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/relex-aini.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="relex/aini 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="relex/aini 是 开发与代码 / 配置加载 场景下的 Go 开源库，模块路径为 github.com/relex/aini。 查看 Go 模块 github.com/relex/aini 的安装命令、许可证、验证证据、限制与相关库。">
+<meta property="og:description" content="解析 Ansible inventory 文件的 Go 库：支持 INI 风格清单的变量、主机模式、嵌套组与 group_vars/host_vars 加载，提供… 查看 Go 模块 github.com/relex/aini…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/relex-aini.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="relex/aini 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="relex/aini 是 开发与代码 / 配置加载 场景下的 Go 开源库，模块路径为 github.com/relex/aini。 查看 Go 模块 github.com/relex/aini 的安装命令、许可证、验证证据、限制与相关库。">
+<meta name="twitter:description" content="解析 Ansible inventory 文件的 Go 库：支持 INI 风格清单的变量、主机模式、嵌套组与 group_vars/host_vars 加载，提供… 查看 Go 模块 github.com/relex/aini…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"relex/aini","description":"relex/aini 是 开发与代码 / 配置加载 场景下的 Go 开源库，模块路径为 github.com/relex/aini。","codeRepository":"https://github.com/relex/aini","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/relex-aini.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"relex/aini","description":"解析 Ansible inventory 文件的 Go 库：支持 INI 风格清单的变量、主机模式、嵌套组与 group_vars/host_vars 加载，提供…","codeRepository":"https://github.com/relex/aini","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/relex-aini.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"开发与代码","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/dev/"},{"@type":"ListItem","position":4,"name":"relex/aini","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/dev/relex-aini.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/relex/aini" data-key="relex-aini">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/dev/index.html">开发与代码</a> / <a href="../../c/dev/config/index.html">配置加载</a></p>
   <h1>relex/aini</h1>
-  <p class="oss-lead">relex/aini 是 开发与代码 / 配置加载 场景下的 Go 开源库，模块路径为 github.com/relex/aini。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">基础</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">解析 Ansible inventory 文件的 Go 库：支持 INI 风格清单的变量、主机模式、嵌套组与 group_vars/host_vars 加载，提供…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">基础</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/relex/aini" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>relex/aini 是 开发与代码 / 配置加载 场景下的 Go 开源库，模块路径为 github.com/relex/aini。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>解析 Ansible inventory 文件的 Go 库：支持 INI 风格清单的变量、主机模式、嵌套组与 group_vars/host_vars 加载，提供 Parse/ParseFile/ParseString、MatchHosts/MatchGroups/MatchVars 与 InventoryData 结构；适合在 Go 中读取 Ansible 主机清单，但需核对与 Ansible 官方解析的差异及维护活跃度</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/relex/aini" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/dev/config/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>提供 Parse/ParseFile/ParseString 解析清单为 InventoryData（Groups/Hosts 含全部组与主机）；Group 含 Vars/Hosts/Children/Parents，Host 含 Name/Port/Vars/Groups；支持 MatchHosts/MatchGroups/MatchVars 与 AddVars 加载 group_vars/host_vars。</li><li>本站 go1.27.5 探针：ParseString 解析 [web]/[db]/[prod:children] 样本 err=nil，hosts=3（db1/web1/web2）、groups=5（all/db/prod/ungrouped/web）；web1 的 ansible_host=10.0.0.1、http_port=80、默认 Port=22；prod 有 2 个子组；MatchHosts(&quot;web*&quot;) 匹配 2 台且含 web2；坏输入 `[web\nhost1` 返回非 nil 错误。</li><li>README 列出支持：变量、主机模式、嵌套组、从 group_vars 与 host_vars 加载变量，并公开列出函数/类型 API；同时标注 InventoryData.Match 已弃用，建议 MatchHosts。</li><li>版本 v1.6.0（go.mod 声明 go 1.20；依赖 google/shlex、samber/lo v1.38.1、golang.org/x/exp、yaml.v3、testify），根包 `go test github.com/relex/aini -count=1` 通过（0.412s）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/relex/aini" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/dev/config/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>在 Go 自动化/运维工具中读取 Ansible inventory，获得主机、组、父子关系与变量映射。</li><li>用 MatchHosts/MatchGroups 按主机模式筛选目标清单，或处理后加载 group_vars/host_vars。</li><li>把 Ansible 清单转换为内部结构，供批量任务、配置生成或巡检系统使用。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/relex/aini v1.6.0（仓库 relex/aini，master 最新标签）；go.mod 声明 go 1.20，依赖 google/shlex、samber/lo v1.38.1、golang.org/x/exp、yaml.v3、testify；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/relex/aini -count=1` 通过（0.412s）。</dd></div><div><dt>license_check</dt><dd>回读 v1.6.0 LICENSE 原文为 MIT License（Copyright (c) 2020 RELEX Oy）；GitHub API license=mit；仓库 archived=false，最近推送 2024-07-29。</dd></div><div><dt>observed</dt><dd>ParseString 样本：err=nil、hosts=3（db1/web1/web2）、groups=5（all/db/prod/ungrouped/web）；web1 ansible_host=10.0.0.1、http_port=80、Port=22；prod 子组=2；MatchHosts(&quot;web*&quot;) count=2 且含 web2；坏输入 `[web\nhost1` 返回非 nil 错误。</dd></div><div><dt>note</dt><dd>结果仅证明 v1.6.0 在 go1.27.5 下上述 INI 样本与根包测试；不代表 YAML/group_vars/复杂模式或大规模清单行为。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/relex/aini" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/dev/config/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>本站只验证一个 INI 样本（3 主机/5 组/嵌套组）与一个坏输入；未验证 YAML 清单、AddVars（group_vars/host_vars）、MatchVars、复杂模式（取反/交集/正则）、host:port 解析与重复主机/组的行为。</li><li>README 自述尽量贴近 Ansible 官方解析逻辑，但并非 Ansible 本身；边界语法差异、插件/动态 inventory 与 ansible.cfg 语义需按实际清单对照核对。</li><li>未测试大清单/数千主机的性能、并发安全与错误定位信息；Parse 错误后的可读性与恢复策略需按业务处理。</li><li>库只负责解析与匹配，不含连接/执行/SSH/配置管理能力；敏感变量与文件读取权限由调用方管控。</li><li>版本 v1.6.0，MIT License（Copyright (c) 2020 RELEX Oy），默认分支 master，archived=false，最近推送 2024-07-29（维护节奏较慢）；依赖 yaml.v3/lo/x/exp 等，分发前核对依赖许可与维护状态。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=2b53f5363d82" defer></script>
+<script src="../../../assets/search-index-oss.js?v=e1b30aa72385" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
