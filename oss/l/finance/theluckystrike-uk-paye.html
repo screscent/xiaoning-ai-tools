@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>theluckystrike/uk-paye 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="theluckystrike/uk-paye 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/theluckystrike/uk-paye。 查看 Go 模块…">
+<meta name="description" content="Go 的英国 2025/26 所得税与雇员国民保险计算包：仅两个浮点函数 IncomeTax 与 NationalInsurance，按英格兰/威尔士/北爱尔兰税率、个人免税额 12570 及 100000 英镑递减、40%/45%……">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/theluckystrike-uk-paye.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="theluckystrike/uk-paye 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="theluckystrike/uk-paye 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/theluckystrike/uk-paye。 查看 Go 模块…">
+<meta property="og:description" content="Go 的英国 2025/26 所得税与雇员国民保险计算包：仅两个浮点函数 IncomeTax 与 NationalInsurance，按英格兰/威尔士/北爱尔兰税率、个人免税额 12570 及 100000 英镑递减、40%/45%……">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/theluckystrike-uk-paye.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="theluckystrike/uk-paye 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="theluckystrike/uk-paye 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/theluckystrike/uk-paye。 查看 Go 模块…">
+<meta name="twitter:description" content="Go 的英国 2025/26 所得税与雇员国民保险计算包：仅两个浮点函数 IncomeTax 与 NationalInsurance，按英格兰/威尔士/北爱尔兰税率、个人免税额 12570 及 100000 英镑递减、40%/45%……">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"theluckystrike/uk-paye","description":"theluckystrike/uk-paye 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/theluckystrike/uk-paye。","codeRepository":"https://github.com/theluckystrike/uk-paye","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/theluckystrike-uk-paye.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"theluckystrike/uk-paye","description":"Go 的英国 2025/26 所得税与雇员国民保险计算包：仅两个浮点函数 IncomeTax 与 NationalInsurance，按英格兰/威尔士/北爱尔兰税率、个人免税额 12570 及 100000 英镑递减、40%/45%…","codeRepository":"https://github.com/theluckystrike/uk-paye","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/theluckystrike-uk-paye.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"财务与财税","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/finance/"},{"@type":"ListItem","position":4,"name":"theluckystrike/uk-paye","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/finance/theluckystrike-uk-paye.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/theluckystrike/uk-paye" data-key="theluckystrike-uk-paye">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/finance/index.html">财务与财税</a> / <a href="../../c/finance/tax/index.html">税务</a></p>
   <h1>theluckystrike/uk-paye</h1>
-  <p class="oss-lead">theluckystrike/uk-paye 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/theluckystrike/uk-paye。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的英国 2025/26 所得税与雇员国民保险计算包：仅两个浮点函数 IncomeTax 与 NationalInsurance，按英格兰/威尔士/北爱尔兰税率、个人免税额 12570 及 100000 英镑递减、40%/45%…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/theluckystrike/uk-paye" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>theluckystrike/uk-paye 是 财务与财税 / 税务 场景下的 Go 开源库，模块路径为 github.com/theluckystrike/uk-paye。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的英国 2025/26 所得税与雇员国民保险计算包：仅两个浮点函数 IncomeTax 与 NationalInsurance，按英格兰/威尔士/北爱尔兰税率、个人免税额 12570 及 100000 英镑递减、40%/45% 档与 NI 8%/2% 档计算；实现简洁无外部依赖，但只算年度估算、不做分币舍入，也不含苏格兰税率、养老与学贷</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/theluckystrike/uk-paye" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>模块 github.com/theluckystrike/uk-paye，包名 ukpaye（go 1.21，无任何外部依赖）；导出两个纯函数：IncomeTax(gross float64) float64 计算英格兰/威尔士/北爱尔兰 2025/26 年度所得税，NationalInsurance(earnings float64) float64 计算 Class 1 雇员国民保险；包注释声明结果仅为估算并指向 ukmoneycalc.com 参考计算器，MIT 许可，测试仅 2 个非零检查。</li><li>所得税分段：个人免税额 12570；超过 100000 后按每 2 英镑减 1 英镑递减，至 125140 降为 0；taxable=gross-pa；基本档 0–37700 税率 20%，高税率档 37700–112570 税率 40%，附加档 112570+ 税率 45%。探针：12570→0、12571→0.20、20000→1486、40000→5486、50270→7540、60000→11432、100000→27432、100001→27432.60、110000→33432、125139→43143.825、125140→43144.50、150000→54331.50、1e6→436831.50，全部与手算一致。</li><li>国民保险：低于/等于 12570 为 0；12570–50270 区间 8%；超过 50270 部分 2%。探针：12570→0、12571→0.08、20000→594.40、40000→2194.40、50270→3016、50271→3016.02、60000→3210.60、100000→4010.60、150000→5010.60；边际跳变验证 12570→12571 税 0.20、50270→50271 税 0.40、100000→100001 与 110000→110001 税 0.60（含免税额递减实际边际 60%）、150000→150001 税 0.45。</li><li>净收入样例：gross 20000 税 1486+NI 594.40=净 17919.60（有效 10.402%）；40000→32319.60（19.201%）；50270→39714.00（20.9986%）；60000→45357.40（24.4043%）；100000→68557.40（31.4426%）；125140→77482.10（38.0837%）。</li><li>边界与异常：负数与 -Inf 输入两函数均返回 0；NaN 传播为 NaN；+Inf 传播为 +Inf；12570.01 税 0.002/NI 0.0008、125139→税 43143.825 出现分以下浮点（未做便士舍入）；100000.01→100000 反向税差 -0.006 亦见分币以下精度；单次调用微秒级（探针计时 0.000–0.009ms）；无状态可并发。</li><li>上游测试：`go test github.com/theluckystrike/uk-paye/... -count=1` 输出 `ok github.com/theluckystrike/uk-paye 0.384s`（仅 TestIncomeTax/TestNI 断言 40000 与 50000 结果 &gt;0，未覆盖边界）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/theluckystrike/uk-paye" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>在 Go 服务里快速估算英国年度到手工资：给 gross 调 IncomeTax 与 NationalInsurance 后相减得净收入，并把两个函数结果分别展示或加总。</li><li>做报价/预算原型或测试数据生成：用纯函数批量生成 2025/26 英格兰/威尔士/北爱尔兰不同年薪的税、NI、净收入与有效税率基准。</li><li>作为 UKMoneyCalc 相关工具或教学材料的计算内核：与页面计算口径对照，验证 100000 英镑免税额递减与 8%/2% NI 档位的边际效果。</li><li>嵌入无依赖的小型 Go 项目（零外部依赖、无全局状态、单文件 70 行左右），并配套自建更完整的边界测试。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 tag v0.0.4（仓库 theluckystrike/uk-paye，goproxy 版本列表 v0.0.1–v0.0.4）；go.mod 声明 module github.com/theluckystrike/uk-paye、go 1.21、无 require；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取；`go test github.com/theluckystrike/uk-paye/... -count=1` 输出 ok 0.384s（仅 2 个简单断言）；探针源码/输出见 .trae/reports/oss/probes/R165-theluckystrike-uk-paye/。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2026 theluckystrike；README 标注 License: MIT。</dd></div><div><dt>observed</dt><dd>IncomeTax: -1000/0/12569/12570 -&gt; 0; 12570.01 -&gt; 0.002; 12571 -&gt; 0.2; 20000 -&gt; 1486; 40000 -&gt; 5486; 50270 -&gt; 7540; 60000 -&gt; 11432; 100000 -&gt; 27432; 100001 -&gt; 27432.60; 110000 -&gt; 33432; 125139 -&gt; 43143.825; 125140 -&gt; 43144.50; 150000 -&gt; 54331.50; 1e6 -&gt; 436831.50. NationalInsurance: &lt;=12570 -&gt; 0; 12571 -&gt; 0.08; 20000 -&gt; 594.40; 40000 -&gt; 2194.40; 50270 -&gt; 3016; 50271 -&gt; 3016.02; 60000 -&gt; 3210.60; 100000 -&gt; 4010.60; 150000 -&gt; 5010.60. Marginal: 12570-&gt;12571 tax +0.20; 50270-&gt;50271 +0.40; 100000-&gt;100001 +0.60; 110000-&gt;110001 +0.60; 150000-&gt;150001 +0.45. NaN-&gt;NaN; +Inf-&gt;+Inf; -Inf-&gt;0; negatives -&gt; 0. Net: 40000 -&gt; 32319.60; 50270 -&gt; 39714.00; 60000 -&gt; 45357.40; 100000 -&gt; 68557.40; 125140 -&gt; 77482.10. Fractional pence outputs present at 12570.005.</dd></div><div><dt>note</dt><dd>R165 T-B：真实回源 v0.0.4 缓存 + 上游测试 0.384s + 探针覆盖 18 档所得税、13 档 NI、边际税率、免税额递减、NaN/Inf/负数与净收入，MIT 已核对。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/theluckystrike/uk-paye" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/finance/tax/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>仅覆盖英格兰/威尔士/北爱尔兰税率，不含苏格兰所得税档位；不处理个人免税额婚姻转移、盲人 allowance、养老金缴费（净薪/薪金牺牲）、学生贷款、儿童福利税、雇佣状态、地区税码或工资周期（周/月）分摊。</li><li>输出为 float64 年度估算：不做分币四舍五入或 HMRC 查表/逐周舍入，125139 等边界得到 43143.825 这类分以下值；直接用于工资单需自行按 HMRC 规则取整并处理高频/累计税制。</li><li>参数不做校验：负数与 -Inf 静默返回 0，NaN 返回 NaN，+Inf 返回 +Inf，无 error 返回；预算上限与节日等非标准值硬编码在源码常量中，税率年度切换需改代码/换版本（当前仅 2025/26 常量，缺少年份参数或配置）。</li><li>功能面很窄：只有 IncomeTax 与 NationalInsurance 两个函数，无雇主 NI、总成本、净薪计算组合函数或 breakdown 结构体；README 只有几行并指向商业计算器站点，测试仅 2 个 &gt;0 断言，缺少边界与官方 HMRC 金样，项目 tag 仅到 v0.0.4，属个人/站点配套库。</li><li>性能与文档：无 Rate/Region 抽象或可替换年度表，国际/多地区扩展需替换源码；注释称“Thresholds follow the published HMRC figures for the current tax year”，但 2026/27 起阈值变化需自行核对；MIT 许可仅版权所有 2026 theluckystrike。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=017741947226" defer></script>
+<script src="../../../assets/search-index-oss.js?v=acd49cdf6e16" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
