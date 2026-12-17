@@ -2235,15 +2235,37 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的 base256 表情编码库：提供 EncodeToString/DecodeString 与 NewEncoder/NewDecoder 流式接口，把每个字节映射为 4 字节 UTF-8 表情字符并使用两组表交替编码；适合趣味文本混淆与 emoji 数据传输，但解码会静默跳过非表情字符且仓库无 go.mod、多年未更新。",
     "source_seq": 70,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "提供 EncodeToString/DecodeString 字符串接口与 NewEncoder/NewDecoder 流式接口；内部用两组 [256]rune 表情表按字节交替编码，每个字节对应一个 4 字节 UTF-8 表情字符。",
+      "本站 go1.27.5 探针：EncodeToString([]byte(\"Hello, 世界\")) 得 `👾🍧🙆🍬🙇🌱😌🚟💦🏥🐴🏤👈`（13 个 rune、52 字节），DecodeString 还原为原字符串（equal=true）；空输入编码与解码长度均为 0。",
+      "流式接口：NewEncoder 写入 \"abc\" 并 Close 得 `💂🍥👳`，NewDecoder 读回 \"abc\"；对 2 个表情的输出使用 5 字节缓冲读取得到 n=2、err=EOF。",
+      "根包测试 `go test github.com/Equim-chan/base256 -count=1` 通过（0.394s）。"
+    ],
+    "use_cases": [
+      "把短文本/开关配置/趣味载荷编码为 emoji 字符串用于演示、社交文案或无害混淆。",
+      "需要把二进制或文本数据经 emoji 通道（聊天、日志装饰）搬运时，使用流式 NewEncoder/NewDecoder 处理。",
+      "作为自定义 256 符号表编码的示例实现，学习双表交替与 rune 映射。"
+    ],
+    "boundaries": [
+      "DecodeString 与 NewDecoder 会静默跳过非 base256 表情字符且不报错：探针 `abc👾xyz🍧!?` 解为 \"He\"（仅保留 👾→H、🍧→e），纯 ASCII \"Hello, 世界\" 解为空；数据混入普通文本或表情损坏时会无声丢字节，且无校验和/错误反馈。",
+      "编码按字节在两组表之间交替，但 README 明确该交替规则不作用于解码，解码仅依赖 rune 唯一映射；若上游数据顺序被改动或重复，解码结果会错位且无法检测。",
+      "仓库 v0.1.0 无 go.mod 文件（模块由 Go 工具链按仓库路径合成），README 仍写旧安装路径 ekyu.moe/base256；探针实际 import github.com/Equim-chan/base256 可用，引用时需以模块路径为准。",
+      "仓库仅 tag v0.1.0，最近推送 2020-02-02、archived=false；长期未更新，不宜依赖其做安全或长稳数据传输。",
+      "API 不返回 error（仅流式 Reader/Writer 涉及 io 错误）；每个字节膨胀为 4 字节 UTF-8，体积约为原始数据的 4 倍，不属于加密、压缩或错误纠正机制。",
+      "本站只验证 README 样例、空输入、3 组脏数据/流式样本与根包测试；未验证超大流、并发读写、全部 512 个表项逐一往返或跨版本表稳定性。",
+      "版本 v0.1.0，LICENSE 为 BSD 3-Clause（Copyright (c) 2017, Equim）；GitHub API license=bsd-3-clause，archived=false，默认分支 master。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/Equim-chan/base256 v0.1.0（仓库 Equim-chan/base256，master 最新 tag；仓库无 go.mod，由模块代理合成模块元数据）；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/Equim-chan/base256 -count=1` 通过（0.394s）。",
+      "license_check": "回读模块缓存 LICENSE 为 BSD 3-Clause License（Copyright (c) 2017, Equim, All rights reserved）；GitHub API license=bsd-3-clause；仓库 archived=false，最近推送 2020-02-02，默认分支 master。",
+      "observed": "EncodeToString(\"Hello, 世界\") 得 `👾🍧🙆🍬🙇🌱😌🚟💦🏥🐴🏤👈`（13 runes、52 字节），DecodeString 还原 equal=true；空输入编码/解码长度 0；`abc👾xyz🍧!?` 解码为 \"He\"；ASCII 字符串解码长度 0；流式 abc→`💂🍥👳`→abc；5 字节缓冲读 2 个表情返回 n=2、err=EOF。",
+      "note": "结果仅证明 v0.1.0 在 go1.27.5 下上述编解码、流式与脏数据样本及根包测试；不代表全部表项、超大流、并发或数据完整性校验保证。"
+    },
     "updated_at": "2026-12-16"
   },
   {

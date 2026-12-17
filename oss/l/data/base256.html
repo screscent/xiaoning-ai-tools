@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>base256 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="base256 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/Equim-chan/base256。 查看 Go 模块 github.com/Equim-chan/base256…">
+<meta name="description" content="Go 的 base256 表情编码库：提供 EncodeToString/DecodeString 与 NewEncoder/NewDecoder 流式接口，把每个字节映射为 4 字节 UTF-8 表情字符并使用两组表交替编码… 查看…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/base256.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="base256 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="base256 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/Equim-chan/base256。 查看 Go 模块 github.com/Equim-chan/base256…">
+<meta property="og:description" content="Go 的 base256 表情编码库：提供 EncodeToString/DecodeString 与 NewEncoder/NewDecoder 流式接口，把每个字节映射为 4 字节 UTF-8 表情字符并使用两组表交替编码… 查看…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/base256.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="base256 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="base256 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/Equim-chan/base256。 查看 Go 模块 github.com/Equim-chan/base256…">
+<meta name="twitter:description" content="Go 的 base256 表情编码库：提供 EncodeToString/DecodeString 与 NewEncoder/NewDecoder 流式接口，把每个字节映射为 4 字节 UTF-8 表情字符并使用两组表交替编码… 查看…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"base256","description":"base256 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/Equim-chan/base256。","codeRepository":"https://github.com/Equim-chan/base256","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/base256.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/BSD-3-Clause.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"base256","description":"Go 的 base256 表情编码库：提供 EncodeToString/DecodeString 与 NewEncoder/NewDecoder 流式接口，把每个字节映射为 4 字节 UTF-8 表情字符并使用两组表交替编码…","codeRepository":"https://github.com/Equim-chan/base256","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/base256.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/BSD-3-Clause.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"数据与格式","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/data/"},{"@type":"ListItem","position":4,"name":"base256","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/base256.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/Equim-chan/base256" data-key="base256">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/data/index.html">数据与格式</a> / <a href="../../c/data/format/index.html">序列化与格式</a></p>
   <h1>base256</h1>
-  <p class="oss-lead">base256 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/Equim-chan/base256。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的 base256 表情编码库：提供 EncodeToString/DecodeString 与 NewEncoder/NewDecoder 流式接口，把每个字节映射为 4 字节 UTF-8 表情字符并使用两组表交替编码…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">BSD-3-Clause</span><span class="oss-badge oss-badge-quality">可用</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/Equim-chan/base256" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>base256 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/Equim-chan/base256。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的 base256 表情编码库：提供 EncodeToString/DecodeString 与 NewEncoder/NewDecoder 流式接口，把每个字节映射为 4 字节 UTF-8 表情字符并使用两组表交替编码；适合趣味文本混淆与 emoji 数据传输，但解码会静默跳过非表情字符且仓库无 go.mod、多年未更新</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/Equim-chan/base256" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/format/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>提供 EncodeToString/DecodeString 字符串接口与 NewEncoder/NewDecoder 流式接口；内部用两组 [256]rune 表情表按字节交替编码，每个字节对应一个 4 字节 UTF-8 表情字符。</li><li>本站 go1.27.5 探针：EncodeToString([]byte(&quot;Hello, 世界&quot;)) 得 `👾🍧🙆🍬🙇🌱😌🚟💦🏥🐴🏤👈`（13 个 rune、52 字节），DecodeString 还原为原字符串（equal=true）；空输入编码与解码长度均为 0。</li><li>流式接口：NewEncoder 写入 &quot;abc&quot; 并 Close 得 `💂🍥👳`，NewDecoder 读回 &quot;abc&quot;；对 2 个表情的输出使用 5 字节缓冲读取得到 n=2、err=EOF。</li><li>根包测试 `go test github.com/Equim-chan/base256 -count=1` 通过（0.394s）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/Equim-chan/base256" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/format/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>把短文本/开关配置/趣味载荷编码为 emoji 字符串用于演示、社交文案或无害混淆。</li><li>需要把二进制或文本数据经 emoji 通道（聊天、日志装饰）搬运时，使用流式 NewEncoder/NewDecoder 处理。</li><li>作为自定义 256 符号表编码的示例实现，学习双表交替与 rune 映射。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/Equim-chan/base256 v0.1.0（仓库 Equim-chan/base256，master 最新 tag；仓库无 go.mod，由模块代理合成模块元数据）；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/Equim-chan/base256 -count=1` 通过（0.394s）。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 BSD 3-Clause License（Copyright (c) 2017, Equim, All rights reserved）；GitHub API license=bsd-3-clause；仓库 archived=false，最近推送 2020-02-02，默认分支 master。</dd></div><div><dt>observed</dt><dd>EncodeToString(&quot;Hello, 世界&quot;) 得 `👾🍧🙆🍬🙇🌱😌🚟💦🏥🐴🏤👈`（13 runes、52 字节），DecodeString 还原 equal=true；空输入编码/解码长度 0；`abc👾xyz🍧!?` 解码为 &quot;He&quot;；ASCII 字符串解码长度 0；流式 abc→`💂🍥👳`→abc；5 字节缓冲读 2 个表情返回 n=2、err=EOF。</dd></div><div><dt>note</dt><dd>结果仅证明 v0.1.0 在 go1.27.5 下上述编解码、流式与脏数据样本及根包测试；不代表全部表项、超大流、并发或数据完整性校验保证。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/Equim-chan/base256" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/format/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>DecodeString 与 NewDecoder 会静默跳过非 base256 表情字符且不报错：探针 `abc👾xyz🍧!?` 解为 &quot;He&quot;（仅保留 👾→H、🍧→e），纯 ASCII &quot;Hello, 世界&quot; 解为空；数据混入普通文本或表情损坏时会无声丢字节，且无校验和/错误反馈。</li><li>编码按字节在两组表之间交替，但 README 明确该交替规则不作用于解码，解码仅依赖 rune 唯一映射；若上游数据顺序被改动或重复，解码结果会错位且无法检测。</li><li>仓库 v0.1.0 无 go.mod 文件（模块由 Go 工具链按仓库路径合成），README 仍写旧安装路径 ekyu.moe/base256；探针实际 import github.com/Equim-chan/base256 可用，引用时需以模块路径为准。</li><li>仓库仅 tag v0.1.0，最近推送 2020-02-02、archived=false；长期未更新，不宜依赖其做安全或长稳数据传输。</li><li>API 不返回 error（仅流式 Reader/Writer 涉及 io 错误）；每个字节膨胀为 4 字节 UTF-8，体积约为原始数据的 4 倍，不属于加密、压缩或错误纠正机制。</li><li>本站只验证 README 样例、空输入、3 组脏数据/流式样本与根包测试；未验证超大流、并发读写、全部 512 个表项逐一往返或跨版本表稳定性。</li><li>版本 v0.1.0，LICENSE 为 BSD 3-Clause（Copyright (c) 2017, Equim）；GitHub API license=bsd-3-clause，archived=false，默认分支 master。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=776adb75e4b5" defer></script>
+<script src="../../../assets/search-index-oss.js?v=3ab8e91743c9" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
