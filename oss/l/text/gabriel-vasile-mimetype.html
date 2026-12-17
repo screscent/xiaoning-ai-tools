@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>gabriel-vasile/mimetype 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="gabriel-vasile/mimetype 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/gabriel-vasile/mimetype。 查看 Go 模块…">
+<meta name="description" content="基于魔数（magic numbers）检测 MIME 类型与文件扩展名的 Go 库：提供 Detect/DetectReader/DetectFile、字符集与层级父类型、扩展自定义格式等能力，无 C 绑定且声明并发安全… 查看 Go…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/text/gabriel-vasile-mimetype.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="gabriel-vasile/mimetype 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="gabriel-vasile/mimetype 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/gabriel-vasile/mimetype。 查看 Go 模块…">
+<meta property="og:description" content="基于魔数（magic numbers）检测 MIME 类型与文件扩展名的 Go 库：提供 Detect/DetectReader/DetectFile、字符集与层级父类型、扩展自定义格式等能力，无 C 绑定且声明并发安全… 查看 Go…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/text/gabriel-vasile-mimetype.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="gabriel-vasile/mimetype 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="gabriel-vasile/mimetype 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/gabriel-vasile/mimetype。 查看 Go 模块…">
+<meta name="twitter:description" content="基于魔数（magic numbers）检测 MIME 类型与文件扩展名的 Go 库：提供 Detect/DetectReader/DetectFile、字符集与层级父类型、扩展自定义格式等能力，无 C 绑定且声明并发安全… 查看 Go…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"gabriel-vasile/mimetype","description":"gabriel-vasile/mimetype 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/gabriel-vasile/mimetype。","codeRepository":"https://github.com/gabriel-vasile/mimetype","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/text/gabriel-vasile-mimetype.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"gabriel-vasile/mimetype","description":"基于魔数（magic numbers）检测 MIME 类型与文件扩展名的 Go 库：提供 Detect/DetectReader/DetectFile、字符集与层级父类型、扩展自定义格式等能力，无 C 绑定且声明并发安全…","codeRepository":"https://github.com/gabriel-vasile/mimetype","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/text/gabriel-vasile-mimetype.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"文本与文档","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/text/"},{"@type":"ListItem","position":4,"name":"gabriel-vasile/mimetype","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/text/gabriel-vasile-mimetype.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/gabriel-vasile/mimetype" data-key="gabriel-vasile-mimetype">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/text/index.html">文本与文档</a> / <a href="../../c/text/doc/index.html">文档与 PDF</a></p>
   <h1>gabriel-vasile/mimetype</h1>
-  <p class="oss-lead">gabriel-vasile/mimetype 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/gabriel-vasile/mimetype。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">基于魔数（magic numbers）检测 MIME 类型与文件扩展名的 Go 库：提供 Detect/DetectReader/DetectFile、字符集与层级父类型、扩展自定义格式等能力，无 C 绑定且声明并发安全…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/gabriel-vasile/mimetype" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>gabriel-vasile/mimetype 是 文本与文档 / 文档与 PDF 场景下的 Go 开源库，模块路径为 github.com/gabriel-vasile/mimetype。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>基于魔数（magic numbers）检测 MIME 类型与文件扩展名的 Go 库：提供 Detect/DetectReader/DetectFile、字符集与层级父类型、扩展自定义格式等能力，无 C 绑定且声明并发安全；适合上传校验与文件分类的兜底识别，但魔数检测存在误判与性能成本，优先使用协议自带的 Content-Type</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/gabriel-vasile/mimetype" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/text/doc/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>提供 Detect([]byte)、DetectReader(io.Reader)、DetectFile(path) 三个入口；MIME 对象提供 String、Extension、Is、Parent，支持 SetLimit 调整读取字节上限与 Extend 扩展自定义格式。</li><li>本站 go1.27.5 探针：PDF 头→application/pdf(.pdf)、PNG 头→image/png(.png)、JSON 文本→application/json(.json, parent text/plain)、HTML→text/html; charset=utf-8(.html)、纯文本→text/plain; charset=utf-8(.txt)、ZIP 头→application/zip(.zip)；DetectReader(PDF)→application/pdf 且 err=nil。</li><li>README 列出特性：快速精确的 MIME/扩展名检测、大量支持类型（supported_mimes.md）、可扩展、常见格式优先、文本/二进制区分、无外部依赖、声明并发安全；并称对照 libmagic 约 5 万样本做比较。</li><li>版本 v1.4.16（go.mod 声明 go 1.24）；从可写源码副本运行根包 `go test . -count=1` 通过（0.871s）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/gabriel-vasile/mimetype" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/text/doc/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>文件上传、对象存储或离线归档入库前的 MIME/扩展名初筛，与协议 Content-Type、扩展名检查形成多层校验。</li><li>命令行或批处理工具判断文件文本/二进制属性与常见格式，决定是否走后续解析器（PDF/图片/压缩包等）。</li><li>通过 Extend 注册内部格式检测器，或结合 SetLimit 对签名位于文件尾部的格式增大读取上限。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/gabriel-vasile/mimetype v1.4.16（仓库 gabriel-vasile/mimetype，master 最新标签）；go.mod 声明 go 1.24；本站 go1.27.5 darwin/arm64 从模块代理获取，并在可写源码副本运行根包 `go test . -count=1` 通过（0.871s）。</dd></div><div><dt>license_check</dt><dd>回读 v1.4.16 LICENSE 原文为 MIT License（Copyright (c) 2018 Gabriel Vasile）；GitHub API license=mit；仓库 archived=false，最近推送 2026-12-17。</dd></div><div><dt>observed</dt><dd>pdf→application/pdf(.pdf, is_pdf=true)；png→image/png(.png)；json 文本→application/json(.json, parent text/plain, is_json=true)；html→text/html; charset=utf-8(.html)；plain→text/plain; charset=utf-8(.txt)；zip 头→application/zip(.zip)；empty→text/plain(.txt)；DetectReader(PDF)→application/pdf err=nil。</dd></div><div><dt>note</dt><dd>结果仅证明 v1.4.16 在 go1.27.5 下这些小样本的检测结果与根包测试；不代表所有支持格式、误判率、性能或安全检测能力。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/gabriel-vasile/mimetype" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/text/doc/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>README 明确建议只把魔数检测当作最后手段：速度、准确性与规范性都不如协议元数据；HTTP/SMTP 等场景应优先读取 Content-Type 等字段。</li><li>探针中空字节输入被识别为 text/plain(.txt) 而非 application/octet-stream；无签名/伪装/损坏内容可能误判，不能替代业务校验、病毒扫描与权限控制。</li><li>部分格式签名位于文件尾部（如 Microsoft Office 文档），默认读取上限可能漏检；README 建议用 SetLimit 增大上限或设为 0 全量读取（会带来成本）。</li><li>go.mod 含 retract 记录：v1.4.15 对特制 CDF 文件存在二次时间问题（GHSA-jjmc-jx7j-hp68）、v1.4.14 32 位整数溢出 panic、v1.4.4 测试文件被防病毒软件标记；选版本需避开被撤回版本并评估安全公告。</li><li>本站只做 7 个小样本与根包测试，未验证复杂容器格式、损坏/超大文件、并发吞吐与自定义扩展；它不是文档解析器或内容安全检测器。LICENSE 原文 MIT（Copyright (c) 2018 Gabriel Vasile），分发前复核依赖与许可。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=3d4f0992a0db" defer></script>
+<script src="../../../assets/search-index-oss.js?v=8f2f5d1e93c6" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>

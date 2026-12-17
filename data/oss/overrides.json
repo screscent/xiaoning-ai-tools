@@ -1,6 +1,41 @@
 {
   "items": [
     {
+      "id": "gabriel-vasile-mimetype",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R091：依据 v1.4.16 go.mod/README/LICENSE、go1.27.5 MIME 探针与根包测试整理；补全魔数探测能力、空输入/尾部签名/误判边界及 retract 安全公告记录并升级 T-B。",
+      "date": "2026-12-17",
+      "fields": {
+        "summary": "基于魔数（magic numbers）检测 MIME 类型与文件扩展名的 Go 库：提供 Detect/DetectReader/DetectFile、字符集与层级父类型、扩展自定义格式等能力，无 C 绑定且声明并发安全；适合上传校验与文件分类的兜底识别，但魔数检测存在误判与性能成本，优先使用协议自带的 Content-Type。",
+        "capabilities": [
+          "提供 Detect([]byte)、DetectReader(io.Reader)、DetectFile(path) 三个入口；MIME 对象提供 String、Extension、Is、Parent，支持 SetLimit 调整读取字节上限与 Extend 扩展自定义格式。",
+          "本站 go1.27.5 探针：PDF 头→application/pdf(.pdf)、PNG 头→image/png(.png)、JSON 文本→application/json(.json, parent text/plain)、HTML→text/html; charset=utf-8(.html)、纯文本→text/plain; charset=utf-8(.txt)、ZIP 头→application/zip(.zip)；DetectReader(PDF)→application/pdf 且 err=nil。",
+          "README 列出特性：快速精确的 MIME/扩展名检测、大量支持类型（supported_mimes.md）、可扩展、常见格式优先、文本/二进制区分、无外部依赖、声明并发安全；并称对照 libmagic 约 5 万样本做比较。",
+          "版本 v1.4.16（go.mod 声明 go 1.24）；从可写源码副本运行根包 `go test . -count=1` 通过（0.871s）。"
+        ],
+        "use_cases": [
+          "文件上传、对象存储或离线归档入库前的 MIME/扩展名初筛，与协议 Content-Type、扩展名检查形成多层校验。",
+          "命令行或批处理工具判断文件文本/二进制属性与常见格式，决定是否走后续解析器（PDF/图片/压缩包等）。",
+          "通过 Extend 注册内部格式检测器，或结合 SetLimit 对签名位于文件尾部的格式增大读取上限。"
+        ],
+        "boundaries": [
+          "README 明确建议只把魔数检测当作最后手段：速度、准确性与规范性都不如协议元数据；HTTP/SMTP 等场景应优先读取 Content-Type 等字段。",
+          "探针中空字节输入被识别为 text/plain(.txt) 而非 application/octet-stream；无签名/伪装/损坏内容可能误判，不能替代业务校验、病毒扫描与权限控制。",
+          "部分格式签名位于文件尾部（如 Microsoft Office 文档），默认读取上限可能漏检；README 建议用 SetLimit 增大上限或设为 0 全量读取（会带来成本）。",
+          "go.mod 含 retract 记录：v1.4.15 对特制 CDF 文件存在二次时间问题（GHSA-jjmc-jx7j-hp68）、v1.4.14 32 位整数溢出 panic、v1.4.4 测试文件被防病毒软件标记；选版本需避开被撤回版本并评估安全公告。",
+          "本站只做 7 个小样本与根包测试，未验证复杂容器格式、损坏/超大文件、并发吞吐与自定义扩展；它不是文档解析器或内容安全检测器。LICENSE 原文 MIT（Copyright (c) 2018 Gabriel Vasile），分发前复核依赖与许可。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/gabriel-vasile/mimetype v1.4.16（仓库 gabriel-vasile/mimetype，master 最新标签）；go.mod 声明 go 1.24；本站 go1.27.5 darwin/arm64 从模块代理获取，并在可写源码副本运行根包 `go test . -count=1` 通过（0.871s）。",
+          "license_check": "回读 v1.4.16 LICENSE 原文为 MIT License（Copyright (c) 2018 Gabriel Vasile）；GitHub API license=mit；仓库 archived=false，最近推送 2026-12-17。",
+          "observed": "pdf→application/pdf(.pdf, is_pdf=true)；png→image/png(.png)；json 文本→application/json(.json, parent text/plain, is_json=true)；html→text/html; charset=utf-8(.html)；plain→text/plain; charset=utf-8(.txt)；zip 头→application/zip(.zip)；empty→text/plain(.txt)；DetectReader(PDF)→application/pdf err=nil。",
+          "note": "结果仅证明 v1.4.16 在 go1.27.5 下这些小样本的检测结果与根包测试；不代表所有支持格式、误判率、性能或安全检测能力。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "kljensen-snowball",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R090：依据 v0.10.0 go.mod/README/LICENSE、go1.27.5 多语言词干探针与目标子包测试整理；明确词干非原形、停止词参数、语言范围与 README 版本偏差边界并升级 T-B。",
