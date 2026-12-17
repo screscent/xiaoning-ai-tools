@@ -7361,15 +7361,35 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "PDF 转 Markdown 的 Go 工具库：使用 pdfium（go-pdfium webassembly 运行时）抽取带字体/字号/颜色/坐标的字符，再做版面与样式分析，输出标题、段落、列表、代码块与表格等 Markdown；API 提供 ConvertFile/ConvertBytes/ConvertReader/ConvertPageRange 与配置项，但项目较新、复杂版面/旋转文本准确率需按样本核对。",
     "source_seq": 251,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "提供 docmill.New/NewWithConfig/NewConverter 创建转换器，ConvertFile/ConvertBytes/ConvertReader/ConvertPageRange 转换，GetDocumentInfo 读取文档信息，Config 支持标题阈值、表格检测、分页符、指标日志等选项。",
+      "本站 go1.27.5 探针：三份 PDF 的 ConvertFile 均 err=nil；table-2x3-ruled.pdf 输出 33 字符 `Name Age / Alice 30 / Bob 25`；simple1.pdf 输出 67 字符（含重复 `Hello World` 与逐字母间隔文本）；issue-140-example.pdf 输出 3198 字符（旋转/复杂版面下文本顺序错乱，如 `r e b m u n O P e t a R ...`）；ConvertBytes(\"not a pdf\") 返回非 nil 错误。",
+      "README 说明基于 pdfium 文本抽取，三阶段流水：字符抽取→结构分析→Markdown 输出；声称支持 H1-H6、段落、列表、代码块、粗斜体、对齐、表格、多栏与分页符，并提供 CLI 与指标配置。",
+      "版本 v0.1.3（go.mod 声明 go 1.25.1，依赖 go-pdfium v1.17.2、markdown v0.1.0 等），根包 `go test github.com/ivanvanderbyl/docmill -count=1` 通过（23.397s）。"
+    ],
+    "use_cases": [
+      "把文本型 PDF（报告、论文、说明书）批量转成 Markdown 以便检索、摘要或二次编辑。",
+      "作为 Go 服务中的 PDF→Markdown 组件，结合标题/段落/列表/表格识别输出结构化文本。",
+      "在已接受 pdfium webassembly 运行时的环境中，用 ConvertBytes/ConvertReader 做无落盘转换。"
+    ],
+    "boundaries": [
+      "许可信号不一致：v0.1.3 LICENSE 文件为 MIT（Copyright (c) 2026 Ivan Vanderbyl），但 GitHub API license 字段为 Other/NOASSERTION；商业化/分发前需法务核对 LICENSE 与 go-pdfium/pdfium 等依赖许可。",
+      "依赖 go-pdfium v1.17.2 与 webassembly 池，需核对运行环境对 wasm 资源、内存占用、初始化耗时与并发池（代码中 MinIdle/MaxIdle/MaxTotal=1）的要求；本站未做并发与性能压测。",
+      "输出准确性有限：探针中 table-2x3-ruled.pdf 输出为分行文本而非管道表格；simple1.pdf 出现重复与逐字母间隔文本；issue-140-example.pdf 旋转复杂版面文本顺序错乱；生产使用需按真实样本回归并设计校验/兜底。",
+      "本站只验证 3 个 PDF 样本与根包测试；未验证命令行、配置项组合、多页/加密/扫描件 OCR、超大文件、表格/列表/代码块样式准确率；README 性能宣称（约 1,000 页/秒）未复测。",
+      "项目为 v0.1.x 早期版本（仓库含 KNOWN-ISSUES.md/IMPROVEMENTS.md，最近推送 2026-12-03），API 与输出格式可能变动；生产使用需锁定版本并评估维护活跃度。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/ivanvanderbyl/docmill v0.1.3（仓库 ivanvanderbyl/docmill，main 最新标签）；go.mod 声明 go 1.25.1，依赖 go-pdfium v1.17.2 等；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/ivanvanderbyl/docmill -count=1` 通过（23.397s）。",
+      "license_check": "回读 v0.1.3 LICENSE 原文为 MIT License（Copyright (c) 2026 Ivan Vanderbyl）；但 GitHub API license 返回 other/NOASSERTION，二者不一致；仓库 archived=false，最近推送 2026-12-03。",
+      "observed": "docmill.New err=nil；三份 PDF GetDocumentInfo/ConvertFile err 均 nil：table-2x3-ruled.pdf md_len=33（Name Age/Alice 30/Bob 25）、simple1.pdf md_len=67（含重复 Hello World 与逐字母间隔）、issue-140-example.pdf md_len=3198（旋转文本顺序错乱）；ConvertBytes(\"not a pdf\") 返回非 nil 错误。",
+      "note": "结果仅证明 v0.1.3 在 go1.27.5 下上述 3 个样本与根包测试；不代表表格/多栏/OCR、并发性能或生产准确率。"
+    },
     "updated_at": "2026-12-16"
   },
   {
