@@ -1,6 +1,45 @@
 {
   "items": [
     {
+      "id": "kelindar-bitmap",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R133：按轮次将候选 github.com/kelindar/bitmap 从 T-A 升级为 T-B；依据 v1.5.7 的 go.mod/LICENSE/README/源码、go1.27.5 集合运算/过滤/克隆/编解码/JSON/泛型聚合探针与包测试整理。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的稠密位图（bitset）库：Bitmap 以 []uint64 为底层，提供 Set/Remove/Contains/Count/Min/Max/CountTo、And/Or/AndNot/Xor 布尔运算、Range/Filter 迭代过滤、ToBytes/FromBytes/WriteTo/ReadFrom 与 JSON 编解码，并使用 SIMD 汇编加速与 Clone/Clear 复用；适合倒排索引与列式过滤，但不适合极稀疏超大集合。",
+        "capabilities": [
+          "Bitmap 类型为 []uint64，提供 Set/Remove/Contains/Ones/Min/Max/MinZero/MaxZero/Count/CountTo/Grow/Shrink/Clear；布尔运算 And/AndNot/Or/Xor 支持 variadic extra；Range/Filter 迭代与原地过滤；Clone(into *Bitmap)；编解码 FromBytes/ToBytes/ReadFrom/WriteTo/MarshalJSON/UnmarshalJSON；泛型聚合 Sum/Min/Max[T simd.Number]；按 amd64/arm64 提供汇编加速并有 generic 回退。",
+          "本站 go1.27.5 darwin/arm64 探针：Set(3)/Set(64)/Set(100) 后 Range 得 [3,64,100]、Count=3、Contains(3/100)=true、Contains(4)=false；Min=3/true、Max=100/true；空 Bitmap Min=0/false Count=0；CountTo(64)=1、CountTo(65)=2；Remove(64) 后为 [3,100] Count=2；对 nil Bitmap Remove(1000) 无 panic 且 len=0。",
+          "集合运算：a={1,2,3}、x={2,3,4} 时 And={2,3}、Or={1,2,3,4}、AndNot={1}、Xor={1,4}；And(x,z{3})={3}、Or(x,z)={1,2,3,4}；Filter 偶数作用于 {0,2,5,7} 得 {0,2}；Clone(nil) 后修改副本不影响原集合；Clone(&reuse) 会复用并截短目标长度（len=1）。",
+          "编解码与聚合：ToBytes 长度 16、FromBytes 还原首元素 3；WriteTo 写 20 字节 err=nil、ReadFrom 还原 [3,100]；空 Bitmap WriteTo 写 4 字节头，ReadFrom err=nil；JSON 序列化为 `\"00000010000000000000000000000008\"` 且反序列化还原 [3,100]，非法十六进制报 encoding/hex 错误，JSON null 得 len=0 err=nil；Sum/Min/Max 对 src{10,20,30,40} 与 sel{1,3} 得 60/20/40，空 filter 得 sum=0 且 hit=false；Ones 作用于单 word 得 18446744073709551615、Count=64；包测试通过（0.469s）。"
+        ],
+        "use_cases": [
+          "倒排索引/列式数据库中的位图索引：对多条件属性做 And/Or/AndNot/Xor 组合后 Range 遍历命中行号。",
+          "密集 ID 集合的成员判断、计数、最小/最大值与 CountTo 前缀统计，或配合 Sum/Min/Max 对被选中列做聚合。",
+          "需要序列化位图的缓存/网络协议场景，使用 WriteTo/ReadFrom 流式格式或 JSON 十六进制字符串格式传输。"
+        ],
+        "boundaries": [
+          "FromBytes/ToBytes 不做拷贝，通过 unsafe 共享底层内存：对返回的 []byte 修改会改变 Bitmap，反之亦然；FromBytes 在 len(buffer)%8 != 0 时会 panic（源码检查）；需要持久化或跨 goroutine 修改时应自行复制到新切片。",
+          "ReadFrom/WriteTo 使用自定义二进制格式：4 字节大端长度头 + 原始 uint64 小端字节；空 Bitmap 写 4 字节零长度头，ReadFrom 对零长度返回 err=nil 且得到零值（不会返回 not-found 类错误）；读取不可信流前应限制 header 长度避免大分配。",
+          "复用非空 Bitmap 作为 ReadFrom 目标时，源码按目标当前长度 dst.ToBytes() 读取而不是按 header 长度截断，可能多读或与 header 不一致；本次只验证零值接收方，复用前建议先 Clear 或使用 ReadFrom(r) 返回新对象。",
+          "JSON 编解码不是通用数组格式：MarshalJSON 输出按 word 反序的大写十六进制字符串（每个 word 补足 16 位），空/零值语义与 null 反序列化会得到长度 0 且 err=nil；与其他语言 bitmap JSON 互操作时需按该格式自行实现。",
+          "Bitmap 是切片类型，直接赋值只是浅拷贝共享底层数组；修改前必须 Clone(nil) 或用 Clone(&dst) 写入独立目标。And/AndNot/Or/Xor/Filter/Set/Remove/Ones 均原地修改接收者，Ones 只把已有 word 填满（探针单 word 得 64 位）。",
+          "位下标为 uint32，按当前长度 Grow；底层为稠密每 64 位一个 uint64，超大稀疏索引内存占用高（README 建议稀疏场景用 roaring 类实现）；MinZero/MaxZero 只在当前 word 范围找零位。",
+          "依赖 SIMD 汇编（amd64 AVX/AVX512、arm64 NEON、Apple 汇编标注）与 generic 回退，运行时依赖 kelindar/simd 与 klauspost/cpuid；本次仅在 darwin/arm64 实测行为正确，未在其他架构/CPU 特性组合或并发修改场景下验证。",
+          "版本 v1.5.7（仓库最近推送 2026-09-23、默认分支 main、archived=false）；go.mod 声明 go 1.24.0，依赖 kelindar/simd v1.2.0、klauspost/cpuid/v2 v2.3.0（测试 testify v1.11.1，间接 golang.org/x/sys v0.41.0）；MIT License（Copyright (c) 2021 Roman Atachiants），GitHub API license=mit。",
+          "本次只验证单线程集合/布尔/过滤/克隆/编解码/JSON/泛型聚合探针与包测试；未做并发读写、性能基准对比、跨架构或恶意二进制头 fuzz。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/kelindar/bitmap v1.5.7（仓库 kelindar/bitmap，main 最新 tag）；go.mod 声明 go 1.24.0，依赖 kelindar/simd v1.2.0、klauspost/cpuid/v2 v2.3.0，测试依赖 testify v1.11.1；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/kelindar/bitmap -count=1` 通过（0.469s）。",
+          "license_check": "回读模块缓存 LICENSE 为 MIT License（Copyright (c) 2021 Roman Atachiants）；GitHub API license=mit；仓库 archived=false，最近推送 2026-09-23，默认分支 main。",
+          "observed": "Set 3/64/100→bits [3,64,100] count3 min3 max100 countto64=1 countto65=2；Remove64→[3,100] count2；bool And{2,3} Or{1,2,3,4} AndNot{1} Xor{1,4}；And extra{3} Or extra{1,2,3,4}；Filter even{0,2}；clone 独立、reuse len1；ToBytes16；WriteTo20 ReadFrom[3,100]；empty WriteTo4 ReadFrom err nil；JSON 00000010000000000000000000000008 roundtrip；bad ZZZ hex err；JSON null len0 err nil；Sum60 Min20 Max40；empty filter hit false；Ones word max count64。",
+          "note": "结果仅证明 v1.5.7 在 go1.27.5 darwin/arm64 下上述探针与包测试；不代表其他架构、并发安全或恶意输入防护保证。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "gogs-chardet",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R132：计划候选 pierrre-archivefile 经 S1 回源确认 archived=true，按 stop_condition 换页为 gogs-chardet；依据伪版本 v0.0.0-20211120154057-b7413eaefb8f 的 LICENSE/icu-license/go.mod/README/源码、go1.27.5 多编码检测/短输入/空输入/夹具探针与 -vet=off 包测试整理。",
