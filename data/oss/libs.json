@@ -2559,15 +2559,38 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的 Base64 Captcha 库：提供 DriverDigit/DriverString/DriverMath/DriverChinese/DriverLanguage/DriverAudio 等驱动、MemoryStore/StoreSyncMap 存储与 NewCaptcha 生成接口，输出 data:image/png;base64 图片或音频与校验 ID/答案；适合登录/表单人机校验，但需自行接入分布式存储与前端交互。",
     "source_seq": 72,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "提供 Driver 接口与内置驱动 DriverDigit/DriverString/DriverMath/DriverChinese/DriverLanguage/DriverAudio；Store 接口与 NewMemoryStore(collectNum, expiration)、NewStoreSyncMap(liveTime)；NewCaptcha(driver,store) 的 Generate() 返回 (id, b64s, answer, err)，Verify(id, answer, clear) 校验；另有 RandomId、RandText、DefaultEmbeddedFonts 与 2FA 辅助。",
+      "本站 go1.27.5 探针：NewDriverDigit(80,240,5,0.7,80) + NewMemoryStore(10,5m) 生成 err=nil，id 长度 20、answer 为 5 位数字，b64 字符串长 2770、前缀 `data:image/png;base64,`；Base64 解码得 2059 字节且 PNG 魔数 `\\x89PNG\\r\\n\\x1a\\n` 有效，png.DecodeConfig 得 240x80。",
+      "校验语义：Verify(id, answer, false)=true 且重复校验仍为 true；Verify(id, answer, true)=true 并消耗存储项，随后 Verify(id,\"00000\",false)=false；存储值 \"AbC\" 对 \"abc\" 与 \" AbC \" 均返回 true（TrimSpace+EqualFold）；空 id/answer 的 store.Verify 返回 false。",
+      "错误与工具：自定义 DrawCaptcha 返回错误 \"draw failed\" 的驱动时 Generate 原样返回该错误；RandomId() 长度 20，RandText(6,\"0123456789\") 长度 6；目标单元测试 `go test github.com/mojocn/base64Captcha -run '^(TestDriverDigit|TestMemoryStore|TestCaptcha|TestRandom)' -count=1` 通过（1.470s）。"
+    ],
+    "use_cases": [
+      "Web API 登录/注册/评论表单生成数字或字母验证码，将 data URL 直接返回给前端 img 展示。",
+      "需要算术题、中文字符、多语言或语音验证码时选用对应内置驱动并配合自定义字体存储。",
+      "使用 NewStoreSyncMap 或自行实现 Store 接口接入 Redis 等共享存储，在多实例服务间校验验证码。"
+    ],
+    "boundaries": [
+      "校验通过 TrimSpace + strings.EqualFold 做大小写不敏感比较：探针中存储值 \"AbC\" 可被 \"abc\" 与前后带空格的 \" AbC \" 通过；若业务要求大小写敏感，不能直接使用 Captcha.Verify 默认语义。",
+      "Verify 的 clear 参数控制是否一次性消耗：clear=false 时校验不会删除存储项（探针重复校验仍 true），clear=true 后才删除（随后重验 false）；生产登录流程应使用一次性消耗并设置过期与重试限流。",
+      "MemoryStore 为进程内存储，配置 collectNum 与 expiration 后会在写入超过阈值时触发清理；多实例部署需换共享 Store，否则其他实例无法校验；探针只检查短时有效期内存行为，未实测过期清理。",
+      "本页仅实测 DriverDigit 数字驱动（240x80 PNG、2059 字节/2770 base64 字符）；DriverAudio/DriverMath/DriverChinese/DriverLanguage/DriverString、嵌入字体渲染、2FA 与自定义 Store 未覆盖。",
+      "生成依赖随机与图形扰动，不等同于独立安全认证机制；应与 HTTPS、会话绑定、频率限制、时效与防重放策略配合，避免被批量识别或暴力尝试。",
+      "包名与导入路径为 github.com/mojocn/base64Captcha；LICENSE 文本为 Apache License 2.0（Copyright 2019 Eric neochau@gmail.com），但 GitHub API license 识别为 other/NOASSERTION；若合规流程依赖自动识别需人工按 LICENSE 原文复核。",
+      "版本 v1.3.8，go.mod 声明 go 1.16，依赖 github.com/golang/freetype 伪版本与 golang.org/x/image v0.23.0；仓库 archived=false、最近推送 2025-09-29、默认分支 master。",
+      "版本 v1.3.8，LICENSE 为 Apache License 2.0（Copyright 2019 Eric neochau@gmail.com）。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/mojocn/base64Captcha v1.3.8（仓库 mojocn/base64Captcha，master 最新 tag）；go.mod 声明 go 1.16，依赖 github.com/golang/freetype 伪版本与 golang.org/x/image v0.23.0；本站 go1.27.5 darwin/arm64 经模块代理获取，目标单元测试通过（1.470s）。",
+      "license_check": "回读模块缓存 LICENSE 为 Apache License 2.0 文本（Copyright 2019 Eric neochau@gmail.com）；GitHub API license=other/NOASSERTION；仓库 archived=false，最近推送 2025-09-29，默认分支 master。",
+      "observed": "Generate id_len=20 answer=09659(5位) b64_len=2770 prefix=data:image/png;base64,；base64 解码 2059 字节 PNG 魔数有效，DecodeConfig 240x80；Verify 不清理时重复 true，clear=true 消耗后 false；\"AbC\" 对 \"abc\"/\" AbC \" true；空 id/answer false；失败驱动错误 draw failed 传播；RandomId 20 位；RandText 长度 6。",
+      "note": "结果仅证明 v1.3.8 在 go1.27.5 下数字驱动生成/解码/校验/错误样本与目标单元测试；不代表音频/算术/中文/多语言驱动、字体渲染、分布式 Store 或安全防护保证。"
+    },
     "updated_at": "2026-12-16"
   },
   {
