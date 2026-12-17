@@ -49847,15 +49847,38 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的巴西电子发票生态库 GoNFE：子包覆盖 NF-e/NFC-e、CT-e/CT-e OS、MDF-e、事件与分发、PDF 辅助单据、SEFAZ SOAP/mTLS、签名与 PKCS#12 证书，金额用定点十进制，提供 44 位访问键与 NFC-e QR 哈希；依赖单库，但校验偏宽松（访问键不查 CNPJ 校验位、IE 接受 ISENTO），ParseDecimalBR 误读美式千分位为小数，版面未经 SEFAZ 确认。",
     "source_seq": 1696,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "模块 github.com/mschunke/gonfe（MIT © 2026 mschunke，go 1.23，唯一外部依赖 software.sslmate.com/src/go-pkcs12 v0.7.3 + x/crypto 间接）；根包仅版本常量 Versao=0.5.0/VersaoLeiaute=4.00；子包：nfe（NF-e 55/NFC-e 65 模型、Nova/Preparar/Validar/XML/XMLIndentado/Ler/MontarLote/MontarNFeProc/LerNFeProc/AjustarParaHomologacao、Erros 字段错误）、nfce（PreencherSuplemento/QRCodeOnline/MontarQRCode/ConferirQRCode/URLQRCode/URLConsulta/UFsComEndereco）、cte、cteos、mdfe、evento、dfe、danfe（DANFE/Gerar/Cupom/DACTE/DACTEOS/DAMDFE）、sefaz（按 UF 服务地址与 mTLS SOAP 客户端）、xmldsig、certificado（PKCS#12 A1）、chave（44 位访问键）、tipos（Decimal/Data/DataHora）、validacao（CPF/CNPJ/IE）、uf（IBGE/时区）、internal/pdf（纯 Go PDF 与 Code128）、internal/xmldom、internal/norm。",
+      "访问键 chave：Nova 按 cUF+AAMM+CNPJ+mod+série+nNF+tpEmis+cNF 拼 43 位并追加 mod-11 DV，样例得到 `43260312345678000195550010000000571102030403`，Parse 反解字段一致，Formatar 11 组四位、Limpar 去 NFe 前缀与标点、Validar 对末位改动报 `dígito verificador 9, esperado 3`；非法 CUF 99/月 13/CNPJ 3 位/型号 0/号 0/cNF 与 nNF 相同/cNF 2 位/tpEmis 0 均报对应错误；GerarCodigoNumerico(57) 返回 8 位且不等于 57。",
+      "定点十进制与文档校验：tipos.Decimal 0.1+0.2=0.3 精确；149.90 的 18% 保留 2 位为 26.98（10 位为 26.9820000000）；1.005 ComCasas(2)=1.01；ParseDecimal(\"1.234,56\") 报非数字、ParseDecimalBR 得 1234.56；但 ParseDecimalBR(\"1,234.56\") 误得 1.23456（把逗号当小数、点并入整数）；Data/DataHora 严格输出 2026-03-04 与 2026-03-04T14:20:00-03:00，坏值报格式错。validacao：CPF 52998224725/带掩码有效、11111111111 全同报错、改末位报第二校验位；CNPJ 12345678000195 有效、全同/错校验位/短/空报错；IE RS 0961234567、ISENTO、1234567890 均判有效、空报错；FormatarCEP 90160-091。",
+      "NF-e 全链路：按示例构造 1 项 149.90、ICMS 18% 日历发票，Preparar 与 Validar 均 nil，Chave 与示例 `43260312345678000195550010000000571102030403` 相同，vProd=149.90、vICMS=26.98、vNF=149.90；XML 2281 字节含 `<NFe`，Ler 反解 Chave 与 vNF 一致；XMLIndentado 3332 字节，XMLDeclarado 加 `<?xml version=\"1.0\" encoding=\"UTF-8\"?>`；坏样例（缺 natOp/错 CNPJ/全同 CPF/无 item/无 pag）Validar 返回 Erros 5 项字段 ide.natOp、emit.CNPJ、dest.CPF、det、pag；MontarLote 2395 字节含 enviNFe；ProtNFe cStat=100 Autorizada=true、Resumo `100 Autorizado o uso da NF-e (protocolo 143260000123456)`；MontarNFeProc 2650 字节含 protNFe，LerNFeProc 反解 Chave 与 cStat 100 一致。",
+      "NFC-e QR 与 DANFE：QRCodeOnline(Chave, homologacao, CSC{Id:\"1\",Codigo:\"ABC\"}, sefaz.rs URL) 得 `https://www.sefaz.rs.gov.br/NFCE/NFCE-COM.aspx?p=<chave>|2|2|000001|97372cfb03c196c5185b66815320fe7d4a7b419a`；ConferirQRCode nil、篡改参数报 hash 不符、缺 p 参数报错；4 组非法 CSC 均拒绝；MontarQRCode 对已有 query 用 `&p=`；27 个 UF 有地址，RS/SP/AC QR 与查询地址正确，未知 UF ZZ 报错；PreencherSuplemento 对型号 55 报仅 NFC-e 可用（离线 tpEmis=9 由源码拒绝，需改用 MontarQRCode）。danfe.DANFE(n, prot, Opcoes{}) 生成 17042 字节 `%PDF-`；Gerar(proc) 17087 字节 `%PDF-`；Cupom 对型号 55 报错；DANFE(nil) 报 nota ausente。",
+      "上游测试：`go test github.com/mschunke/gonfe/... -count=1` 全部离线通过：certificado 1.107s、chave 0.797s、cte 1.368s、cteos 1.938s、danfe 4.745s、dfe 2.255s、evento 2.887s、internal/norm 3.019s、internal/pdf 3.357s、internal/xmldom 3.731s、mdfe 3.645s、nfce 3.523s、nfe 3.725s、sefaz 3.699s、tipos 3.373s、uf 3.115s、validacao 3.341s、xmldsig 3.949s；根包与 exemplos/internal/certtest 无测试文件。"
+    ],
+    "use_cases": [
+      "在 Go 后端生成并发送巴西 NF-e/NFC-e：nfe.Nova 建模 → Preparar 计算总额与访问键 → Validar 本地字段校验 → certificado 加载 A1 证书 → AssinarCom 签名 → sefaz 客户端 Autorizar/EsperarProcessamento → MontarNFeProc 生成分发文件。",
+      "生成 NFC-e 消费者二维码与查询地址：nfce.PreencherSuplemento（准备后签名前调用）或 QRCodeOnline/MontarQRCode，并用 ConferirQRCode 校验收到的二维码，用 URLQRCode/URLConsulta 按 UF 与环境取默认地址（也支持 Opcoes 覆盖）。",
+      "打印辅助单据：danfe.DANFE/DACTE/DACTEOS/DAMDFE 与 nfce 杯券（Cupom）用纯 Go 输出 PDF（base-14 字体 + Code128），无需 CGO；danfe.Gerar 可直接从 nfeProc XML 生成对应 A4 或小票 PDF。",
+      "复用底层包做自定义处理：chave.Nova/Parse/Formatar 处理 44 位访问键，tipos.Decimal 定点十进制与 Percentual 精确算税，validacao 校验 CPF/CNPJ/IE，evento 构造取消/CC-e/作废/收件人 Manifestação 事件，dfe 处理 DF-e 分发，uf 取 IBGE 代码与时区。"
+    ],
+    "boundaries": [
+      "校验偏宽松：chave.validarCampos 只查 CNPJ 为 14 位数字、不校验 CNPJ mod-11 校验位（代码直接使用 12345678000195 等）；validacao.ValidarIE RS 对任意 10 位数字与 ISENTO 放行（探针 1234567890 返回 nil），实际 IE 规则需调用方复核；RFC/UF 地址表为手工快照（27 UF），QR 地址变动需通过 Opcoes 覆盖。",
+      "ParseDecimalBR 存在误解析风险：\"/1,234.56\" 被读成 1.23456 而非报错或 1234.56；ParseDecimal 则拒绝逗号；金额使用 int64 非缩放整数与固定 casas，极大金额或混合 casas 运算需注意溢出与缩放；Percentual/Multiplicar 默认保留原 casas，需 ComCasas 显式舍入。",
+      "DANFE 版面非官方复刻：README/包文档明确不是毫米级复刻、未在任何 SEFAZ 做视觉确认，生产前需按各州要求核对；库只生成 QR Code 文本矩阵所需 URL，不生成 QR 位图（图片需另外库）；电子签名仅本地 XMLDSig（含 c14n），仍需真实 A1 证书；SEFAZ 客户端虽实现 mTLS/SOAP 但本页未联网实测线上服务。",
+      "范围与覆盖：docs 标注 NF-e/NFC-e/CT-e/CT-e OS/MDF-e/事件/分发/DANFE 系列完整，但不含 NFS-e（市政服务发票）、SAT/CF-e、NF3e 等其它巴西单据；CT-e OS 不跑道路运输；需要 Go 1.23+；单一外部依赖 PKCS#12；错误文案为葡萄牙语；XML 字段与 XSD 顺序镜像但未内嵌 XSD 校验器。",
+      "工程成熟度：版本 0.5.0，单维护者项目，文档为 MkDocs（docs/）+ 示例目录；内部 pdf/xmldom 自研需自己对位；部分行为如 QR 离线模式要手工调用 MontarQRCode（PreencherSuplemento 会拒绝 tpEmis=9）；测试覆盖 18 个包但未联网调用 SEFAZ；root 包无功能。"
+    ],
+    "evidence": {
+      "build": "使用 tag v0.5.0（仓库 mschunke/gonfe，版本列表 v0.1.0–v0.5.0）；go.mod 声明 go 1.23，require software.sslmate.com/src/go-pkcs12 v0.7.3（golang.org/x/crypto v0.11.0 间接）；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取；`go test github.com/mschunke/gonfe/... -count=1` 18 个包全 ok（certificado 1.107s、chave 0.797s、cte 1.368s、cteos 1.938s、danfe 4.745s、dfe 2.255s、evento 2.887s、norm 3.019s、pdf 3.357s、xmldom 3.731s、mdfe 3.645s、nfce 3.523s、nfe 3.725s、sefaz 3.699s、tipos 3.373s、uf 3.115s、validacao 3.341s、xmldsig 3.949s），root/exemplos/certtest 无测试；探针源码/输出见 .trae/reports/oss/probes/R168-mschunke-gonfe/。",
+      "license_check": "回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2026 mschunke；README 徽章标注 licença MIT；另有 SECURITY.md/CONTRIBUTING.md/CHANGELOG.md。",
+      "observed": "chave Nova 43260312345678000195550010000000571102030403 Parse roundtrip Formatar 11 groups; bad dv error esperado 3; invalid field matrix errors; GerarCodigoNumerico len 8 neq 57. CPF/CNPJ valid/invalid; IE RS 0961234567/ISENTO/1234567890 nil, empty error. Decimal 0.1+0.2=0.3; 149.90*18%=26.98 raw 26.9820000000; ParseDecimalBR('1,234.56')=1.23456; ParseDecimal('1.234,56') error. NFe example key match expected, vProd 149.90 vICMS 26.98 vNF 149.90 XML 2281 bytes Ler ok; invalid 5 fields; lote 2395 enviNFe; prot cStat 100 resumo; proc 2650 protNFe LerNFeProc ok. NFC-e QR URL hash 97372cfb03c196c5185b66815320fe7d4a7b419a Conferir nil tamper hash mismatch; 27 UFs; unknown ZZ error; PreencherSuplemento model 55 error. DANFE 17042 bytes %PDF; Gerar 17087 bytes; Cupom model 55 error; nil error.",
+      "note": "R168 T-B：真实回源 v0.5.0 缓存 + 18 包测试全过 + 探针覆盖访问键/SEFAZ 文档校验/定点十进制/NF-e 全链路/QR 哈希与篡改检测/DANFE PDF，MIT 已核对。"
+    },
     "updated_at": "2026-12-16"
   },
   {
