@@ -27691,7 +27691,7 @@
    "compose": "{indent}\n{value}",
    "example": "2\n{\"name\":\"小凝\",\"profile\":{\"city\":\"上海\"},\"tags\":[\"a\",\"b\"]}",
    "submitLabel": "转大纲",
-   "hint": "JSON 变大纲；嵌套缩进、数组逐项；空容器标注（空）。",
+   "hint": "JSON 变 Markdown 大纲；嵌套用缩进，数组逐项列出。含空容器标记、数字原文与项账本，可复制路径与导出 TSV。",
    "empty": "粘贴 JSON，再点击「转大纲」",
    "presets": [
     {
@@ -27721,8 +27721,34 @@
       "indent": "2",
       "value": "{bad}"
      }
+    },
+    {
+     "label": "混合场景",
+     "values": {
+      "indent": "2",
+      "value": "{\"title\":\"demo\",\"emptyObj\":{},\"emptyArr\":[],\"nums\":[1.50,2],\"flag\":false,\"nil\":null,\"nested\":{\"k\":\"v\"}}"
+     }
     }
-   ]
+   ],
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^- ",
+    "title": "转换结果",
+    "tag": "JSON → Markdown 大纲 · 项账本"
+   },
+   "copyLabel": "复制结果",
+   "shape": "json-md-outline-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "json-md-outline-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonyaml::flat": {
    "toolset": "jsonyaml",
