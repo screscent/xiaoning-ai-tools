@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>wkoszek/imgstat 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="wkoszek/imgstat 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/wkoszek/imgstat。 查看 Go 模块 github.com/wkoszek/imgstat…">
+<meta name="description" content="Go 图像色彩分析 CLI/库：Top-N 直方图、色偏/colorfulness/动态范围、Laplacian 锐度、Sobel 边缘、加权 k-means 调色板；支持 JPEG/PNG/GIF/BMP/TIFF/WebP 与……">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/media/wkoszek-imgstat.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="wkoszek/imgstat 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="wkoszek/imgstat 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/wkoszek/imgstat。 查看 Go 模块 github.com/wkoszek/imgstat…">
+<meta property="og:description" content="Go 图像色彩分析 CLI/库：Top-N 直方图、色偏/colorfulness/动态范围、Laplacian 锐度、Sobel 边缘、加权 k-means 调色板；支持 JPEG/PNG/GIF/BMP/TIFF/WebP 与……">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/media/wkoszek-imgstat.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="wkoszek/imgstat 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="wkoszek/imgstat 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/wkoszek/imgstat。 查看 Go 模块 github.com/wkoszek/imgstat…">
+<meta name="twitter:description" content="Go 图像色彩分析 CLI/库：Top-N 直方图、色偏/colorfulness/动态范围、Laplacian 锐度、Sobel 边缘、加权 k-means 调色板；支持 JPEG/PNG/GIF/BMP/TIFF/WebP 与……">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"wkoszek/imgstat","description":"wkoszek/imgstat 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/wkoszek/imgstat。","codeRepository":"https://github.com/wkoszek/imgstat","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/media/wkoszek-imgstat.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"wkoszek/imgstat","description":"Go 图像色彩分析 CLI/库：Top-N 直方图、色偏/colorfulness/动态范围、Laplacian 锐度、Sobel 边缘、加权 k-means 调色板；支持 JPEG/PNG/GIF/BMP/TIFF/WebP 与…","codeRepository":"https://github.com/wkoszek/imgstat","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/media/wkoszek-imgstat.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"图像与媒体","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/media/"},{"@type":"ListItem","position":4,"name":"wkoszek/imgstat","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/media/wkoszek-imgstat.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/wkoszek/imgstat" data-key="wkoszek-imgstat">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/media/index.html">图像与媒体</a> / <a href="../../c/media/image/index.html">图像处理</a></p>
   <h1>wkoszek/imgstat</h1>
-  <p class="oss-lead">wkoszek/imgstat 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/wkoszek/imgstat。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 图像色彩分析 CLI/库：Top-N 直方图、色偏/colorfulness/动态范围、Laplacian 锐度、Sobel 边缘、加权 k-means 调色板；支持 JPEG/PNG/GIF/BMP/TIFF/WebP 与…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/wkoszek/imgstat" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>wkoszek/imgstat 是 图像与媒体 / 图像处理 场景下的 Go 开源库，模块路径为 github.com/wkoszek/imgstat。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 图像色彩分析 CLI/库：Top-N 直方图、色偏/colorfulness/动态范围、Laplacian 锐度、Sobel 边缘、加权 k-means 调色板；支持 JPEG/PNG/GIF/BMP/TIFF/WebP 与 stdin</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/wkoszek/imgstat" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/media/image/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>模块 github.com/wkoszek/imgstat v0.2.0（proxy.golang.org 2026-04-30T06:19:16Z，hash 46b1c4cdd9573e7313eade3427a94b997a233af5；goproxy.cn 持续 temporarily unavailable，本机缓存已有）；MIT © 2024 Adam Koszek；go.mod go 1.23.0、require golang.org/x/image v0.25.0（BSD-3-Clause）并附 go.sum；2 个非测试 Go 文件 380 行（imgstat.go 6,338 字节、cmd/imgstat/main.go 3,217 字节）、2 个测试文件 137 行、6 个 Test 函数（2 测试包）；无 testdata，仅 README/Makefile/LICENSE/.gitignore；无 version 输出与 changelog；README 声明 Requires Go 1.22+，与 go.mod go 1.23.0 略有出入。</li><li>图像色彩统计库：`pkg imgstat` 导出 `Px{R,G,B}`、`Entry{Px,Count}`、`Stats{Mean/Std RGB, Luma/StdLuma, Entropy, Saturation, Cast, Colorfulness, DynRange, Sharpness, EdgeDensity}`；`Histo(img)` 遍历像素用 `color.NRGBAModel.Convert` 建颜色频次表并按 Count 降序返回 `(entries,total)`；`CalcStats(entries,total)` 按唯一色加权计算均值/标准差、BT.601 亮度 0.299R+0.587G+0.114B 的均值与标准差、Shannon 熵、HSL 饱和度、gray-world 色偏、Hasler-Süsstrunk colorfulness、动态范围 (maxLuma-minLuma)/255；`ConvStats(img)` 二次遍历像素求 4 邻域 Laplacian 方差锐度与固定阈值 30 的 Sobel 边缘密度；`Kmeans(entries,k)` 以频次表权重做至多 20 轮加权 k-means 调色板合并。</li><li>CLI：`cmd/imgstat` 提供 `-n`（默认 20，直方图 Top-N）、`-k`（默认 6，k-means 簇数，0 关闭）、`-c`（用 ANSI truecolor 转义给 hex 上色，README 参数表未列出）；无文件参数读 stdin（name=stdin）；用 `image.Decode` 按内容识别格式而不看扩展名，空导入 image/png、image/jpeg、image/gif 与 x/image bmp、tiff、webp；输出 `# name format WxH Npx M colors` 头、Top-N 色表（hex/r/g/b/n/%）、mean/stddev/sharp/edges、palette 色表；多文件逐个输出无分隔，单个失败继续后续；退出码 0 全部成功、1 打开或解码失败、2 参数/flag 错误；`-n 0` 跳过直方图行，`-k 0` 跳过 palette。</li><li>格式与运行范围：探针生成的 PNG/JPEG/GIF/BMP/TIFF 均可解码并识别正确格式（JPEG 4 色源因有损压缩变为 15 色）；PNG 复制为 .dat 仍识别为 png；GIF 经 image.Decode 只取首帧；WebP 仅空白导入解码器未实测；不读取 EXIF 方向/ICC/色彩配置文件；整图解码进内存后逐像素建 map，无尺寸上限/下采样；输出为面向终端的文本注释格式，无 JSON/CSV 导出、无区域裁剪或动画分析；依赖仅 golang.org/x/image v0.25.0。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/wkoszek/imgstat" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/media/image/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>终端快速查看图片配色与画质：`imgstat photo.jpg` 输出 Top 20 主色、均值/标准差/亮度/饱和度/信息熵、色偏/colorfulness/动态范围、Laplacian 锐度与 Sobel 边缘密度百分比；用 `-n 5` 控制主色条数、`-k 8` 合并 k-means 调色板、`-k 0` 关闭调色板、`-c` 为 hex 值着色，适合在 HTML/CSS 取色或批量筛查图片时人工判读。</li><li>批处理/管道筛查与格式探测：`cat image.webp | imgstat` 从标准输入分析并报告实际格式与尺寸；`imgstat *.png` 逐个输出各图头部与指标，坏图报错并置退出码 1，便于在 shell 脚本中按退出码过滤失败文件，或用 `#` 注释行匹配需要项。</li><li>Go 服务中复用色彩分析：直接调用 `imgstat.Histo(img)` 获取颜色直方图与总像素、`imgstat.CalcStats(entries,total)` 计算色彩/亮度/熵/动态范围、`imgstat.ConvStats(img)` 计算锐度与边缘密度、`imgstat.Kmeans(entries,k)` 生成主色板，用于图片审核、缩略图质量判断或简单视觉特征提取。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>回源 v0.2.0（goproxy.cn 持续 temporarily unavailable；proxy.golang.org @latest 返回 Version v0.2.0、Time 2026-04-30T06:19:16Z、Hash 46b1c4cdd9573e7313eade3427a94b997a233af5；本机模块缓存 github.com/wkoszek/imgstat@v0.2.0）：go.mod module github.com/wkoszek/imgstat、go 1.23.0、require golang.org/x/image v0.25.0、go.sum 2 行；MIT © 2024 Adam Koszek；2 个非测试 Go 文件 380 行（imgstat.go 6,338 字节、cmd/imgstat/main.go 3,217 字节）、2 个测试文件 137 行、6 个 Test 函数；无 testdata；README/Makefile/LICENSE/.gitignore。复制 /tmp/r203src 后 go build ./...、go vet ./... exit 0，go test ./... -count=1 根 0.873s、cmd/imgstat 0.477s 两包全 ok；探针源码与输出见 .trae/reports/oss/probes/R203-wkoszek-imgstat/。</dd></div><div><dt>license_check</dt><dd>模块 LICENSE 为 MIT License, Copyright (c) 2024 Adam Koszek；依赖 golang.org/x/image v0.25.0 的 LICENSE 为 BSD-3-Clause（Copyright 2009 The Go Authors，保留版权与免责声明条款）；目录 libs 记录 MIT 与上游一致；无其他第三方依赖。</dd></div><div><dt>observed</dt><dd>A1 2x2 3红+1蓝 total4 entries2 mean 191.25/0/63.75 std 110.42/0/110.42 luma 64.4512 stdluma 20.4274 entropy 0.8113 sat 1.0 cast 106.25/-85/-21.25 colorful 257.2257 dyn 0.185 sharp 0 edge 0. A2 solid luma 76.245 ent 0 sat 1 std 0 dyn 0 sharp 0 edge 0. A3 NRGBA alpha0 (200,100,50) counted. A4 RGBA premul (100,0,0,128)-&gt;(199,0,0), alpha0-&gt;(0,0,0). A5 empty statsZero true. B1 4x4 center-white sharp 0.0000 edges 1.0000 luma 63.75 ent 0.8113 sat 0. B2 2x2 0/0. B3 random 20000 negSharp 0. C1 Kmeans k=1 returns (255,0,0)x4 instead of mean (191,0,63). C2 k=0 nil. C3 k=-2 nil. C4 k=5 with 2 entries returns len2. C5 4colors k=2 -&gt; (182,109,0)x7 (0,0,255)x3. C6 empty k=3 len0. CLI: sample.png 4x4 16px 4 colors red 6 37.5% green 4 25% blue 4 25% white 2 12.5%, mean 128/96/96 luma 105.2±71.2 sat 0.88 entropy 1.91 sharp 34528.9 edges 100.0%; -k 1 output ff0000 100.0% while mean 128/96/96; -k 0 no palette; -n 0 no hist rows; -c emits ANSI 48;2;255;0;0 / 38;2;255;255;255; PNG copied sample.dat decoded png; jpg/gif/bmp/tiff decoded (jpeg 15 colors); bad image stderr exit1 stdout empty; missing+valid continues valid exit1; negative n/k exit2; non-int n exit2; unknown flag/--version exit2; -h exit0; tie.png 40 runs top order 4 variants 19/8/7/6; sample.png k=2 20 runs 18x aa7f2a/0000ff vs 2x aa2a7f/00ff00:0; alpha.png transparent red 50% + blue 50%; alpha2.png transparent+opaque red 100%.</dd></div><div><dt>note</dt><dd>R203 T-B：真实回源 v0.2.0（MIT © 2024 Adam Koszek，依赖 golang.org/x/image v0.25.0 BSD-3-Clause，Go 1.23.0）+ go1.27.5 探针覆盖 CalcStats 已知值、alpha 语义、ConvStats、Kmeans k=1 缺陷与 k&gt;=n 别名、5 种格式解码、CLI 参数/退出码与等频顺序/调色板稳定性；上游 2 包 6 个 Test 全绿但核心指标/格式/主流程未覆盖。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/wkoszek/imgstat" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/media/image/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>**直方图等频顺序与 k-means 非确定性边界**：`Histo` 用 Go map 统计颜色后仅按 Count 降序 `sort.Slice`，未设次级排序键；等频颜色在 map 迭代随机化下顺序每次运行可能不同。探针以 4 色各 1 像素的 tie.png 连跑 40 次，Top-4 顺序出现 4 种分布（19/8/7/6）；sample.png 的绿色与蓝色各 25%，文件输入与 stdin 运行时顺序互换。`Kmeans` 以频次表前 k 项作初始质心，等频顺序会改变聚类结果：sample.png 在 `-k 2` 连跑 20 次得到两种输出——aa7f2a(170,127,42) 75% + 0000ff 25%（18 次）与 aa2a7f(170,42,127) 75% + 00ff00 0%（2 次，出现 0% 空簇）；依赖调色板稳定性的脚本需自行排序或固定输入色序。</li><li>**Kmeans 算法与 k=1 边界**：`Kmeans(entries, 1)` 存在初始化缺陷——assign 数组初始全 0，k=1 时所有条目都归到簇 0，首轮 changed 保持 false 直接 break，未执行加权均值重算，因此返回频次最高的颜色而非全图加权均值：探针 3 红 + 1 蓝输入 k=1 得到 (255,0,0)x4（100%），而正确加权均值应为 (191,0,63)；CLI `-k 1` 同样输出 ff0000 100%，与同图 mean 128/96/96 矛盾。`k&lt;=0` 返回 nil；`k&gt;=len(entries)` 直接返回输入切片（不补齐到 k、不复制，例如 2 色输入 `-k 5` 得到 len=2，CLI 头按实际 len 打印 `palette k=2`）；空 entries 配 k=3 返回 len 0；`-k 0` 在 CLI 层跳过 palette 输出。</li><li>**Alpha 通道与透明像素边界**：`pixelAt` 统一走 `color.NRGBAModel.Convert`，完全忽略 alpha：NRGBA 透明像素 `{200,100,50,A=0}` 的 RGB 仍进入直方图与全部统计；透明 PNG（2 个透明红像素 + 2 个不透明蓝像素）输出红蓝各 50.0%，alpha2.png（1 透明红 + 1 不透明红）合并为 ff0000 100%；RGBA 预乘像素 `(100,0,0,128)` 被回转成未预乘 (199,0,0)，而 alpha=0 的预乘黑为 (0,0,0)。因此带透明区域或蒙版的 PNG/WebP 会把隐藏 RGB 计入均值、熵、色偏、动态范围与调色板；库测试 TestHistoUsesStraightRGBForAlphaPixels 明确按直通 RGB 语义设计，需要仅统计可见像素的调用方应自行预处理或合成背景。</li><li>**统计指标语义边界**：`CalcStats` 以唯一色频次加权而非逐像素累加：探针 2x2（3 红 + 1 蓝）得 mean 191.25/0/63.75、std 110.42/0/110.42、luma 64.4512±20.4274、entropy 0.8113（对应 3:1 概率）、sat 1.0、cast R+106.25 G-85 B-21.25、colorfulness 257.2257、dynrange 0.185；纯色图 entropy 0、dynrange 0、sharp/edge 0；空图返回零值 Stats。README 示例标注 entropy ~13 为噪声、~0 为纯色，actual 取值取决于图像分布；`Colorfulness` 采用 Hasler-Süsstrunk 公式；`Saturation` 为 HSL 饱和度加权均值；`DynRange` 以唯一色亮度极差除以 255；无 gamma/线性光空间转换，也不输出直方图分位数。</li><li>**ConvStats 锐度与边缘边界**：`ConvStats` 在宽或高小于 3 时直接返回 0,0（2x2 探针为 0/0）；内部为每个像素再调 `pixelAt` 转 NRGBA 取 BT.601 亮度，用 4 邻域 Laplacian（中心 -4）计算方差作为 sharpness，用 Sobel 梯度幅值超过固定阈值 30 的像素占 (w-2)*(h-2) 比例作为 EdgeDensity；未归一化亮度方差，4x4 高对比 sample 输出 sharp 34528.9、edges 100.0%，而 4x4 中心 2x2 白对称图案各内点 Laplacian 相同导致 sharp 0.0000、edges 1.0000；探针 20,000 个随机 5x5 未见负方差但公式 `E[X²]-E[X]²` 未做 clamp；锐度/边缘阈值与尺度为经验值，不保证与摄影锐度或其它库可直接比较。</li><li>**测试与夹具边界**：上游仅 6 个 Test 函数（根 3 个：直通 RGB alpha 单像素、空图零值 Stats、Kmeans k=0 返回 nil；cmd 3 个：report 负 -n / 负 -k 报错、单色图 palette 头 k=1），测试 137 行对源码 380 行；未断言任何非空 CalcStats 数值、ConvStats 锐度/边缘、Kmeans 聚类质心/权重/收敛/确定性、CLI main 端到端、图像格式解码、多文件、stdin、-c 颜色化；无 testdata 与 golden 文件；未跑 race/coverage/bench/fuzz；核心算法变化可能不被现有测试捕获。</li><li>**CLI、文档与许可边界**：MIT License © 2024 Adam Koszek；依赖 golang.org/x/image v0.25.0 为 BSD-3-Clause，go.sum 2 行；`flag` 提供 -n（默认 20）、-k（默认 6）、-c（未写入 README 参数表）与隐式 -h（退出 0）；`--version`/未知 flag 退出 2，非整数 -n 退出 2，负 -n/-k 先由 main 判退 2（report 内也校验），坏图 stderr 报错退出 1 且 stdout 为空，缺失文件+有效文件时继续输出有效文件并最终退出 1；多文件输出间无分隔行；`-k` 大于颜色数时 palette 头按实际颜色数打印；README 写 Requires Go 1.22+ 与 go.mod go 1.23.0 不一致；无版本子命令、无 JSON/CSV 输出、无配置文件；分类 media/image 与图像色彩分析用途贴切。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=ddce972cd215" defer></script>
+<script src="../../../assets/search-index-oss.js?v=e75ee993ffce" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
