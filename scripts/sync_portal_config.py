@@ -22,9 +22,29 @@ def asset_hash(rel: str) -> str:
     return hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()[:12]
 
 
-def canonical_config() -> str:
+def target_config() -> dict:
     data = json.loads(PORTAL_CONFIG.read_text(encoding="utf-8"))
-    return json.dumps(data, ensure_ascii=False, separators=(", ", ": "))
+    defaults = {
+        "release_state": "hidden", "public_nav": False, "public_search": False,
+        "indexing": False, "sitemap": False, "llms": False,
+    }
+    defaults.update(data)
+    return defaults
+
+
+def canonical_config() -> str:
+    return json.dumps(target_config(), ensure_ascii=False, separators=(", ", ": "))
+
+
+def sync_config_text(text: str, target_obj: dict, target_str: str) -> str:
+    def repl(match):
+        try:
+            if json.loads(match.group(1)) == target_obj:
+                return match.group(0)
+        except json.JSONDecodeError:
+            pass
+        return "window.OSS_PORTAL_CONFIG=" + target_str + ";"
+    return PATTERN.sub(repl, text)
 
 
 def refresh_asset_versions(text: str) -> str:
@@ -52,6 +72,7 @@ def main() -> int:
     args = parser.parse_args()
     if sum(bool(x) for x in (args.check, args.apply)) != 1:
         parser.error("必须且只能选择 --check 或 --apply")
+    target_obj = target_config()
     target = canonical_config()
     changed = []
     scanned = 0
@@ -62,7 +83,7 @@ def main() -> int:
         scanned += 1
         new = refresh_asset_versions(text)
         if "window.OSS_PORTAL_CONFIG" in new:
-            new = PATTERN.sub("window.OSS_PORTAL_CONFIG=" + target + ";", new)
+            new = sync_config_text(new, target_obj, target)
         if new != text:
             changed.append(path.relative_to(ROOT).as_posix())
             if args.apply:
