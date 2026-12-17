@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>lionralfs/simplex 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="lionralfs/simplex 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/lionralfs/simplex。 查看 Go 模块…">
+<meta name="description" content="Go 实现的单纯形法（Simplex）线性规划求解库，面向标准形最大化 LP 问题；代码短小、仅暴露 Solve 一个函数，作者明确声明非生产可用，且求解过程会向标准输出打印调试矩阵 查看 Go 模块…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/math/lionralfs-simplex.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="lionralfs/simplex 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="lionralfs/simplex 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/lionralfs/simplex。 查看 Go 模块…">
+<meta property="og:description" content="Go 实现的单纯形法（Simplex）线性规划求解库，面向标准形最大化 LP 问题；代码短小、仅暴露 Solve 一个函数，作者明确声明非生产可用，且求解过程会向标准输出打印调试矩阵 查看 Go 模块…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/math/lionralfs-simplex.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="lionralfs/simplex 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="lionralfs/simplex 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/lionralfs/simplex。 查看 Go 模块…">
+<meta name="twitter:description" content="Go 实现的单纯形法（Simplex）线性规划求解库，面向标准形最大化 LP 问题；代码短小、仅暴露 Solve 一个函数，作者明确声明非生产可用，且求解过程会向标准输出打印调试矩阵 查看 Go 模块…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"lionralfs/simplex","description":"lionralfs/simplex 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/lionralfs/simplex。","codeRepository":"https://github.com/lionralfs/simplex","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/math/lionralfs-simplex.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"lionralfs/simplex","description":"Go 实现的单纯形法（Simplex）线性规划求解库，面向标准形最大化 LP 问题；代码短小、仅暴露 Solve 一个函数，作者明确声明非生产可用，且求解过程会向标准输出打印调试矩阵","codeRepository":"https://github.com/lionralfs/simplex","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/math/lionralfs-simplex.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"数学与工程","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/math/"},{"@type":"ListItem","position":4,"name":"lionralfs/simplex","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/math/lionralfs-simplex.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/lionralfs/simplex" data-key="lionralfs-simplex">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/math/index.html">数学与工程</a> / <a href="../../c/math/numeric/index.html">数学与数值</a></p>
   <h1>lionralfs/simplex</h1>
-  <p class="oss-lead">lionralfs/simplex 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/lionralfs/simplex。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 实现的单纯形法（Simplex）线性规划求解库，面向标准形最大化 LP 问题；代码短小、仅暴露 Solve 一个函数，作者明确声明非生产可用，且求解过程会向标准输出打印调试矩阵</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">优选</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/lionralfs/simplex" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>lionralfs/simplex 是 数学与工程 / 数学与数值 场景下的 Go 开源库，模块路径为 github.com/lionralfs/simplex。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 实现的单纯形法（Simplex）线性规划求解库，面向标准形最大化 LP 问题；代码短小、仅暴露 Solve 一个函数，作者明确声明非生产可用，且求解过程会向标准输出打印调试矩阵</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/lionralfs/simplex" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/math/numeric/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>仅导出 Solve(maximize mat.Vector, constraints *mat.Dense) float64：按行传入系数矩阵，最后一列为 ≤ 约束右端值，前面各列为变量系数，返回最大化目标值。</li><li>本站以伪版本 v0.0.0-20200605213956-bc9a2b373c8e（commit bc9a2b373c8e，2020-06-05）实测：max 3x+5y，约束 x&lt;=4、2y&lt;=12、3x+2y&lt;=18，返回 OPTIMUM=36.000000；max x+y，约束 x&lt;=2、y&lt;=3、x+y&lt;=4 返回 4.000000。</li><li>依赖 gonum.org/v1/gonum/mat 做矩阵运算（本次拉取 gonum v0.17.0）；仓库无 go.mod，通过 Go 伪版本方式获取。</li><li>上游 simplex_test.go 含 2 个测试（期望 13 与 7）；本站 go1.27.5 运行 `go test github.com/lionralfs/simplex -count=1` 通过（0.388s）。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/lionralfs/simplex" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/math/numeric/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>在课堂、原型或小型工具中验证标准形式的线性规划最大化问题（非负变量、≤ 约束）。</li><li>作为算法阅读材料，研究 Go + gonum/mat 下单纯形表/换基流程的最小实现。</li><li>在需要轻量 LP 计算的离线实验里做草稿试算；正式生产、约束复杂或需错误处理/灵敏度分析时不应直接依赖。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用伪版本 v0.0.0-20200605213956-bc9a2b373c8e（commit bc9a2b373c8e90ec9af726e22865a1177d0c376b，master 最新 2020-06-05；仓库无 go.mod/无 tag）；本站 go1.27.5 darwin/arm64 获取该伪版本，并拉取 gonum.org/v1/gonum v0.17.0；`go test github.com/lionralfs/simplex -count=1` 通过（0.388s，2 个上游测试）。</dd></div><div><dt>license_check</dt><dd>回读 master LICENSE 原文为 MIT License（Copyright (c) 2017 Lion Ralfs）；GitHub API license=mit；仓库 archived=false，最近推送 2020-06-05。</dd></div><div><dt>observed</dt><dd>max 3x+5y，约束 x&lt;=4、2y&lt;=12、3x+2y&lt;=18 时 Solve 返回 36.000000；max x+y，约束 x&lt;=2、y&lt;=3、x+y&lt;=4 时返回 4.000000；运行期间标准输出打印 Current base vars、A matrix、c vector、b vector、B matrix 等调试矩阵。</dd></div><div><dt>note</dt><dd>结果只证明该伪版本在 go1.27.5 下对两个小型标准形 LP 的返回值与上游 2 个测试；不证明其数值稳定性、不可行/无界处理、性能、并发安全或生产可用性。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/lionralfs/simplex" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/math/numeric/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>作者在 README 明确声明 not production-ready at all；项目自 2020-06 后无提交、无版本 tag、无 go.mod，依赖 API 与维护风险需自行评估。</li><li>只暴露一个 Solve 函数并返回 float64，没有错误返回、不可行/无界状态码、灵敏度分析或整数变量支持；本次未验证不可行、无界、退化与大规模稀疏问题。</li><li>求解过程会向标准输出打印 base vars、A/c/b/B 等调试矩阵（本站实测输出大量矩阵文本），在服务/并发/日志敏感场景会污染输出；源码中还可见 maxIterations=10 的硬编码上限。</li><li>约束格式要求约定为 ≤ 且右端非负（典型标准形）；负系数、非标准约束转换、数值稳定性、浮点误差、并发与性能均未验证。</li><li>MIT License（v2.16.2 无关；原文 Copyright (c) 2017 Lion Ralfs）；依赖 gonum 的许可与间接依赖（gonum 传递依赖）在分发前需一并复核。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=70afc8727755" defer></script>
+<script src="../../../assets/search-index-oss.js?v=3148f840293d" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
