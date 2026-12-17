@@ -59808,15 +59808,39 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 的英国 2026/27 工资单计算引擎与 JSON API：覆盖 PAYE 累进/周月 W1、苏格兰与威尔士税码、Class 1 NI、学生与研究生贷款、自动入保养老金及 5000 人批量工资跑批，金额用整数便士与有理数并拒绝 JSON 数字，输出 RFC 9457 问题详情；仅含单一税年 2026-27，不含两周/四周薪、第 53 周、董事 NI、法定津贴与 RTI。",
     "source_seq": 2036,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "模块 github.com/mithil2k2000-tech/uk-payroll-engine（MIT，go 1.24，无外部依赖）；包：money（Pence int64、Pounds、Parse、String、MarshalJSON/UnmarshalJSON 金额字符串、FloorPence/CeilPence/FloorPounds/CeilPounds/Trunc4/RoundPenceHalfDown/RoundPenceHalfUp/Max/Min/Clamp、Percent/R、Rat）、paye（ParseTaxCode、Input/Result、Calculate、 England/Wales/Scotland、Allowance/KCode/BasicRate/DRate/NoTax 与 W1/M1/X）、ni（Calculate、类别 A/C/H/M/X/Z 员工与雇主）、studentloan（Plans 1/2/4/5 与 postgraduate）、pension（Scheme{Method NetPay/ReliefAtSource/SalarySacrifice, EmployeePercent, EmployerPercent}、Validate、Calculate）、taxyear（Rules、Lookup、Supported、Latest、Frequency Weekly/Monthly、PeriodAmounts）、payroll（Employee、YearToDate、Input、Payslip、Deductions、EmployerCosts、ValidationError、Calculate、Run/RunInput/RunResult/Totals、MaxRunSize=5000）、api（New(log,version) http.Handler、Problem、MaxBodyBytes=4MiB）、cmd/payrolld、cmd/wasm、web 演示与 openapi.yaml。",
+      "金额与舍入：money.Parse 接受 \"2500.00\"/\"1234\"/\"1234.5\"/\"-1234.56\"/\" 12.5 \"，拒绝空串/\"1,000.00\"/\"12.345\"/\".50\"/\"12.\"/\"+1\"/\"abc\"；JSON 数字 2500 报 `money must be a string such as \"1234.56\"`，字符串 \"2500.00\" 得 2500.00。舍入探针：1.999→floorP 1.99/ceilP 2.00/floorLb 1.00/ceilLb 2.00；0.005 halfDown 0.00、halfUp 0.01；0.0051 halfDown 0.01；1/3 Trunc4 0.3333；-1.999 floorP -2.00/floorLb -2.00；全部按有理数精确计算。",
+      "税码与 HMRC 周薪样例：ParseTaxCode 支持 1257L/小写/1257M、S1257L、C1257L、C1257L M1、S1257L W1、1257L X、1257L W1（cumulative=false）、K475、SK100、BR、D0、SD2、D9（接受 D9）、0T、NT，拒绝 1257L M2/1257Q/K0/空串/S/C/ABC；payroll.Calculate 周薪 2000 代码 1257L 第 1 周得税 558.20、NI 78.66、净 1363.14、雇主 NI 285.60，与 README 的 HMRC 周金样一致；注意累计制需传入 YTD，探针零 YTD 时第 2 周得 316.40、第 52 周得 0.00。",
+      "月薪综合样例：gross 2500.00、1257L、NI A、学生贷款 Plan 2、net_pay 养老金 5%/3% → taxable 2401.00、niable 2500.00、税 270.40、NI 116.16、SL 4.00、养老 99.00、扣除合计 489.56、净 2010.44、雇主 NI 312.45、雇主养老 59.40、总成本 2871.85；salary sacrifice 5%/3% + 研究生贷款 → sacrificed 99.00、taxable 2401.00、niable 2401.00、税 270.40、NI 108.24、SL 0.00、PG 39.00、净 1983.36。",
+      "批量与校验：Run 两名员工（2500 1257L + 1000 BR）得 2 张工资单、gross 3500.00、净 2893.64、税 490.20、员工 NI 116.16、雇主 NI 399.90、HMRC 负债 1006.26、雇主总成本 3899.90；重复 ID 报 employees[1].employee.id duplicate、空列表报 at least one employee required、5001 人报 limited to 5000；Calculate 对 2099-00 先在 tax_year 报不支持即返回（其余字段未同时列出）。taxyear.Supported=[2026-27]，Rules 含 England 2 档、NI LEL 129/559、PT 242/1048、ST 96/417、UEL/UST/AUST 967/4189、4 个学生贷款计划、养老金触发 192/833、来源列表。",
+      "HTTP API（httptest）：GET /healthz 200 JSON、/v1/tax-years 返回 [2026-27]、/v1/tax-years/2026-27 200 含 starts 2026-04-06/ends 2027-04-05、不存在税年 404 application/problem+json、未知路径 404 text/plain；POST /v1/payslips README JSON 得 200（14 字段、gross_pay 2500.00）；数字金额 400 problem+json detail=must be a string；Content-Type text/plain 415；坏税码 422 problem+json errors 列字段；尾随 JSON 对象 400；未知字段 400 `json: unknown field`；POST /v1/payroll-runs 200 含 totals；超过 4MiB 413 Request too large；GET /openapi.yaml 200 application/yaml 7441 字节。",
+      "上游测试：`go test github.com/mithil2k2000-tech/uk-payroll-engine/... -count=1` 全过：api 0.453s、money 1.237s、ni 0.835s、paye 2.433s、payroll 1.641s、pension 3.233s、studentloan 2.832s、taxyear 2.037s，cmd/payrolld 无测试文件。"
+    ],
+    "use_cases": [
+      "在 Go 后端计算英国单员工工资单：用 payroll.Calculate 传入税年/周月频次/期数、员工税码/NI 类别/学生贷款/养老金和 YTD，取扣款、净薪、雇主成本与新 YTD。",
+      "批量发薪与汇总 HMRC 负债：payroll.Run 一次最多 5000 人，先整体校验（重复 ID/人数/字段）再返回全部工资单与 Totals（gross/net/税/NI/贷款/养老/雇主成本/HMRC 负债）。",
+      "提供 HTTP 微服务：api.New(log, version) 暴露 /healthz、/v1/tax-years、/v1/tax-years/{name}、/v1/payslips、/v1/payroll-runs 与 /openapi.yaml，输出 RFC 9457 problem+json 字段级错误；cmd/payrolld 可直接运行，cmd/wasm 可编到浏览器演示。",
+      "复用底层包做自定义催算：money 便士/有理数舍入工具、paye.ParseTaxCode/Calculate（含苏格兰/威尔士、K 码、BR/D0-D9、NT、W1/M1/X）、ni.Calculate、studentloan.Calculate、pension.Calculate、taxyear.Rules 数据化阈值。"
+    ],
+    "boundaries": [
+      "仅支持税年 2026-27（taxyear.Supported=[2026-27]），Rules 硬编码为新税年文件；不含两周/四周薪、第 53 周、董事年度 NI、法定津贴（SSP/SMP）、实物福利与 RTI 提交（README 明确 Not yet covered）；仅周薪/月薪两种频率。",
+      "累计制 PAYE 强依赖调用方传对 YTD：探针零 YTD 下第 2 周税 316.40、第 52 周 0.00 与 HMRC 全年场景不同，库不会自动从历史工资单推算前值；W1/M1/X 必须写入税码字符串；示例中的 £558.20 是第 1 周金样，跨期使用须自行累积 YearToDate（Gross/Taxable/Tax/NI/贷款/养老）。",
+      "Validate 聚合行为有限：Calculate 遇到未知税年直接单条返回（其余字段不再校验），Run 仅先校验人数/重复 ID 再逐人 Calculate 并聚合 position 错误；税率/阈值按 2026-27 公布值写入但未连接 HMRC 实时表，苏格兰六档、威尔士 C 码、50% 监管上限等边界需按自身场景核对；D 码接受 D0-D9（README 只列 D0-D3）。",
+      "部署与依赖边界：cmd/wasm 需 GOOS=js GOARCH=wasm；Dockerfile/Makefile 提供构建，API 中间件记录 request_id 与 slog；金额 JSON 只收字符串（方便防浮点但前端需转换）；schema 变化或税年切换需升级版本/补 Rules；单一维护者 MIT 项目，版本无 tag（仅伪版本），README 中演示页依赖 GitHub Pages。",
+      "养老金/学生贷款组合细节：养老金计算基于 qualifying earnings（2526 月度下限 520/上限 4189 区间）且三种方法分别影响 taxable/niable；salary sacrifice 同时降低 NIable 从而影响 SL/PG 结果（探针 SL 从 4.00 变 0.00）；最低缴费校验通过 Scheme.Validate，但具体方案合规与自动入保豁免需调用方另行处理。"
+    ],
+    "evidence": {
+      "build": "使用伪版本 v0.0.0-20261016101145-063224e6c952（仓库 mithil2k2000-tech/uk-payroll-engine，无 tag，2026-10-16 提交）；go.mod 声明 go 1.24、无 require；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取；`go test github.com/mithil2k2000-tech/uk-payroll-engine/... -count=1` 全过：api 0.453s、money 1.237s、ni 0.835s、paye 2.433s、payroll 1.641s、pension 3.233s、studentloan 2.832s、taxyear 2.037s，cmd/payrolld 无测试；探针源码/输出见 .trae/reports/oss/probes/R166-mithil2k2000-tech-uk-payroll-engine/。",
+      "license_check": "回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2026 Mithil Nagabuthula；README 标注 License: MIT。",
+      "observed": "money.Parse accepts 2500.00/1234/1234.5/-1234.56/trim; rejects empty/1,000.00/12.345/.50/12./+1/abc; JSON number rejected money must be a string. Rounding values exact. ParseTaxCode variants incl C1257L M1, S1257L W1, 1257L X, K475, SK100, BR, D0, SD2, D9, 0T, NT; rejects 1257L M2/1257Q/K0/empty/S/C/ABC. Weekly 2000 1257L week1 tax 558.20 ni 78.66 net 1363.14 employerNI 285.60; zero YTD week2 316.40 week52 0.00. Monthly 2500 net_pay 5/3 + SL2: taxable 2401 niable 2500 tax 270.40 ni 116.16 sl 4.00 pen 99.00 total 489.56 net 2010.44 employerNI 312.45 employerPen 59.40 cost 2871.85. Salary sacrifice 5/3 + PG: sacrificed 99 taxable 2401 niable 2401 tax 270.40 ni 108.24 sl 0.00 pg 39.00 net 1983.36. Run 2 employees totals gross 3500 net 2893.64 tax 490.20 employeeNI 116.16 employerNI 399.90 hmrc 1006.26 employerCost 3899.90; dup/empty/5001 errors. API routes status/ct/body verified: 200/404 problem+json/415/422/400/413; openapi 7441 bytes.",
+      "note": "R166 T-B：真实回源伪版本缓存 + 8 包测试全过 + 探针覆盖金额解析/有理数舍入/税码矩阵/HMRC 周薪/月薪养老金学贷/批量汇总/校验与 httptest API，MIT 已核对。"
+    },
     "updated_at": "2026-12-16"
   },
   {
