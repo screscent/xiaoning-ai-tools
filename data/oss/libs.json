@@ -21888,15 +21888,35 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "轻量级 Go 结构体校验库：使用 validate 标签与可配置规则（not_empty、required、enum、min、max、min_bound、max_bound 等）校验字段，提供 Validator/DefaultValidate/RawValidate 与自定义规则扩展；API 小巧，但字段不合规时布尔位仍为 true，调用方必须检查 err，且仅按顶层字段/标签规则处理。",
     "source_seq": 756,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "提供 gody.NewValidator 配合 AddRules/SetTagName/Validate，以及函数式入口 gody.DefaultValidate/RawDefaultValidate、gody.Validate/RawValidate 与 ValidateFields；默认规则集含 NotEmpty、Required、Enum、Max、Min、MaxBound、MinBound，可追加自定义规则。",
+      "本站 go1.27.5 探针：RequestBody{Name string `validate:\"not_empty\"`; Age int `validate:\"min=21\"`}；合法样本 {Alice,21} 得到 ok=true err=nil；非法样本 {\"\",18} 得到 ok=true err=`field name cannot be empty`；DefaultValidate 对合法/非法样本结果相同；重复添加规则返回非 nil 的 ErrDuplicatedRule。",
+      "README 示例演示 HTTP 请求 JSON 解码后用 Validator 校验 name=not_empty、age=min=21，并列出 RawValidate/DefaultValidate 等函数式入口与自定义规则说明。",
+      "版本 v2.2.0（go.mod 声明 go 1.13），根包 `go test github.com/guiferpa/gody/v2 -count=1` 通过（0.391s）。"
+    ],
+    "use_cases": [
+      "轻量 HTTP 接口或命令参数校验：对请求结构体的必填、范围等基础字段做快速检查。",
+      "在不想引入大型校验框架的小服务里，用 validate 标签 + DefaultValidate/Validator 组合自定义规则。",
+      "离线数据导入前对结构体字段做基础非空/数值下限检查，再交给业务层做语义校验。"
+    ],
+    "boundaries": [
+      "探针确认校验失败时 Validate 返回 `(true, err)`：布尔位并不表示通过，调用方必须同时检查 err；只看 bool 会误判成功。",
+      "ValidateFields 遇到首个规则错误即返回，不汇总全部字段错误；错误信息为字符串（如 `field name cannot be empty`），缺少结构化字段路径与多语言信息，适合轻量接口校验。",
+      "本站只验证顶层字段的 not_empty/min 两个规则与 DefaultValidate；未验证 enum/max_bound/min_bound/required、嵌套结构体/切片/指针/匿名嵌入、并发安全与自定义规则边界。",
+      "库不提供 JSON/SQL/业务语义校验、跨字段规则、错误码映射或请求体大小限制；服务端仍需自行做类型、范围、授权与输入清洗。",
+      "版本 v2.2.0，MIT License（Copyright (c) 2018 Guilherme Paixão），无运行时外部依赖；仓库 archived=false、最近推送 2025-05-30，但 go.mod 为 go 1.13，生产使用前需评估维护活跃度。"
+    ],
+    "evidence": {
+      "build": "使用 github.com/guiferpa/gody/v2 v2.2.0（仓库 guiferpa/gody，main 最新标签）；go.mod 声明 go 1.13；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/guiferpa/gody/v2 -count=1` 通过（0.391s）。",
+      "license_check": "回读 v2.2.0 LICENSE 原文为 MIT License（Copyright (c) 2018 Guilherme Paixão）；GitHub API license=mit；archived=false，最近推送 2025-05-30。",
+      "observed": "合法样本 ok=true err=nil；非法样本（Name 空、Age 18）ok=true err=`field name cannot be empty`；DefaultValidate 合法 ok=true err=nil、非法 ok=true err=`field name cannot be empty`；重复 AddRules(NotEmpty) 返回非 nil 错误。",
+      "note": "结果仅证明 v2.2.0 在 go1.27.5 下上述两个字段规则样本与根包测试；不代表嵌套类型、全部规则、并发或业务语义校验。"
+    },
     "updated_at": "2026-12-16"
   },
   {
