@@ -1,6 +1,44 @@
 {
   "items": [
     {
+      "id": "vatnode-eu-vat-rates-data-go",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R169：按轮次将候选 github.com/vatnode/eu-vat-rates-data-go 从 T-A 升级为 T-B；依据 v1.23.0 的 go.mod/LICENSE/README/源码与内嵌数据、go1.27.5 探针（45 国税率样例、EU 27、格式校验全部国家/EL 与 GR、GetAllRates 切片泄漏、RawDataset 内部 map 泄漏、GetFlag 任意两字母）与上游测试结果整理。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的欧洲 45 国 VAT 税率离线数据包：内嵌 JSON 提供标准/优惠/超低/停车税率、EU 成员标志、本地税名缩写、税号格式与正则校验、国旗表情和数据集版本，零依赖且按日更新；拷贝与校验偏松：GetAllRates 仅浅拷贝（改 Reduced 切片或指针会污染全局数据），RawDataset 直接暴露内部 map，ValidateFormat 只做正则不做校验位，且不含 VIES 实查。",
+        "capabilities": [
+          "模块 github.com/vatnode/eu-vat-rates-data-go，包名 euvatrates（MIT © 2026 Iurii Rogulia，go 1.21，零外部依赖）；内嵌 eu-vat-rates-data.json（version 2026-12-17，source `European Commission TEDB`，45 国）；导出 VatRate{Country,Currency,EUMember,VATName,VATAbbr,Standard,Reduced,SuperReduced,Parking,Format,Pattern,Identifiers}、Identifiers 多语言登记/税号名称、Dataset{Version,Source,URL,Rates}、GetRate、GetStandardRate、GetAllRates、IsEUMember、HasRate、DataVersion、ValidateFormat、RawDataset、GetFlag；仅 2 个源文件 + 覆盖/单测共 30 余用例。",
+          "数据规模与样例：45 个国家/地区 key（AD,AL,AT,BA,BE,BG,CH,CY,CZ,DE,DK,EE,ES,FI,FR,GB,GE,GR,HR,HU,IE,IS,IT,LI,LT,LU,LV,MC,MD,ME,MK,MT,NL,NO,PL,PT,RO,RS,SE,SI,SK,TR,UA,XI,XK），EU 成员 27、非 EU 18；探针补丁前 GetRate 输出 FI 25.5（优惠 10/13.5、eu=true）、DE 19（[7]）、FR 20（[0.9 1.05 5.5 8.5 10 13], super 2.1）、GB 20（[5], eu=false）、NO 25（[12 15]）、CH 8.1（[2.6 3.8]）、HU 27（[5 18]）、LU 17（[8 14], super 3, parking 14）、GR 24（[6 13 17], super 4, parking 13）、UA 20（[7 14], eu=false）、TR 20（[1 10], eu=false）；US/XX/空串/` de ` 均 not found；所有标准税率>0、优惠≤标准（异常计数 0），3 国 Reduced 为空。",
+          "查询与成员判断：GetRate/HasRate/IsEUMember 对代码大写归一化（de/FI 均可），未知/空/带空格代码 false；GetStandardRate(\"DE\")=19/true、\"XX\"=0/false、\"fi\"=25.5/true；GetFlag(\"FI\")=🇫🇮、\"GB\"=🇬🇧、空串/F1 返回空串，但任意两字母（如 XX）也会生成区域指示符表情；DataVersion=2026-12-17，RawDataset().Version 同值、Source 为 European Commission TEDB、Rates 45 项，Dataset.URL 为空（JSON 的 publisher 字段未建模）。",
+          "税号格式校验 ValidateFormat：ATU12345678、DE123456789、FI12345678、小写 atu12345678、GB 9 位与 12 位、CHE123456789、NO123456789MVA、TR/UA/RS/ME/IS/AL 等 45 国正则模式均可用；EL/el 前缀映射到 GR 数据（EL123456789 true），但 GR123456789 false（GR 模式要求 EL 开头）；空/A/INVALID/XX/DE12/ATU1234567/DE1234567890/带空格/首尾换行均 false；DE000000000 判 true（纯正则，不验证校验位、不核查号码存在性）；45 个 Pattern 均为无国家前缀的非锚定 ^[A-Z]{2} 变体，实现统一截去前两字符后匹配。",
+          "拷贝/并发缺陷实测：GetAllRates 返回的 map 替换顶层条目不会泄漏（m[\"FI\"]=Tampered 后 GetRate 仍为 Finland），但 **修改 m[\"FI\"].Reduced[0]=99.99 会污染全局数据**（再取 FI 得 99.99）；**RawDataset().Rates 直接指向内部 map，写 raw2.Rates[\"FI\"]={TamperedRaw} 后 GetRate(\"FI\") 返回 TamperedRaw 且 IsEUMember(\"FI\") 变 false**，会破坏同进程其他调用；SuperReduced/Parking 为指针同样共享。",
+          "上游测试：`go test github.com/vatnode/eu-vat-rates-data-go/... -count=1` → ok 0.538s（约 30 用例覆盖大小写、标准率、GetAllRates 顶层篡改、成员、格式 EL/GR、45 国 Pattern/Format 非空、Dataset 45、国旗、27 EU 与货币）；README 声明 EU 数据来自 EC TEDB 且每日由 GitHub Actions 检查、仅在税率变化时打新 tag，非 EU 手工维护，并提供商业 vatnode.dev VIES API 外链。"
+        ],
+        "use_cases": [
+          "在 Go 结算/开票服务中内置欧洲 VAT 税率：按国家代码调 GetRate 取标准/优惠/超低/停车税率与本地税名缩写，或用 GetStandardRate 快速取标准率；适用于欧盟 B2B/B2C 计税初算与展示。",
+          "离线粗校验客户 VAT 号格式：ValidateFormat 在调用 VIES 前先按国家正则与长度过滤明显错误（支持 EL 希腊前缀与 NO/TR/UA 等无前缀模式），避免无效外部请求。",
+          "生成国籍/地区展示：GetFlag 由 ISO 两字母计算国旗 emoji（无需查表），配合 Country/VATName/VATAbbr 做多语言界面与发票抬头。",
+          "把该包当作只读参考数据源：用 GetAllRates 遍历 45 国税率制作报表/缓存（注意不要修改 Reduced/SuperReduced/Parking），用 DataVersion 记录数据版本，用 RawDataset 读取 Version/Source 元信息。"
+        ],
+        "boundaries": [
+          "仅提供税率与格式正则，不调用 VIES、不验证增值税号真实存在或状态；ValidateFormat 只看形状（DE000000000 通过），无法替代 VIES 实查、校验位验证或税务合规确认；README 明确推荐其商业 API 做 live VIES，数据来自 EC TEDB 的 EU 部分每日自动更新，非 EU 18 国为手工维护可能滞后。",
+          "拷贝语义有陷阱：GetAllRates 注释称“copy of the full rates map”，但只复制 map 顶层，VatRate 内 Reduced 切片与 SuperReduced/Parking 指针仍共享全局数据，修改会污染其他调用（探针实测 99.99 泄漏）；RawDataset 直接返回内部 map，任意写入会永久改写当前进程的税率/成员判断（探针写入后 FI 变 TamperedRaw 且 IsEUMember 变 false），多 goroutine 下也不是并发安全写。",
+          "数据建模与接口细节：Dataset 结构体未包含 JSON 中的 publisher 对象，RawDataset().URL 为空串；VATRate 用 float64 表示税率（0.1 类小数无法精确表示，仅适合展示/粗略计算）；GetRate 不 trim 空格且要求两位代码；GetFlag 对任意两字母（如 XX）都返回国旗 emoji 而不检查是否在数据集中；3 个国家 Reduced 为空切片；希腊在数据集中 key 为 GR，但税号前缀用 EL，GR 前缀本身校验失败。",
+          "范围/治理：只覆盖 45 个欧洲辖区，不含 US 各州销售税或其他地区；数据集版本日期为 2026-12-17，更新依赖上游仓库 Actions 与维护者发布 tag，不提供运行时远程刷新或历史版本切换；许可证 MIT 但数据来源 EC TEDB 与商业站点关联，商用前建议核对上游数据许可与更新 SLA；单维护者项目，测试只覆盖静态断言，不验证真实税号。",
+          "工程集成：包初始化在 JSON 解析失败时直接 panic（内嵌数据正常时无风险）；无 context/cache/API 封装；Identifiers 多语言名称大量 nil map（部分国家 registry_code_name 为 nil），访问前需判空；仅在 Go 1.21+ 可用（用 range 整数等新语法）。"
+        ],
+        "evidence": {
+          "build": "使用 tag v1.23.0（仓库 vatnode/eu-vat-rates-data-go，版本列表 v1.19.0–v1.23.0）；go.mod 声明 go 1.21、零外部依赖；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取；`go test github.com/vatnode/eu-vat-rates-data-go/... -count=1` → ok 0.538s；探针源码/输出见 .trae/reports/oss/probes/R169-vatnode-eu-vat-rates-data-go/。",
+          "license_check": "回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2026 Iurii Rogulia；README 徽章标注 License: MIT；模块仅含 LICENSE/README/CHANGELOG/go.mod/数据 JSON/2 个 Go 源文件与 2 个测试文件/workflows。",
+          "observed": "DataVersion 2026-12-17 source European Commission TEDB rates 45 EU 27 keys AD..XK; FI 25.5 [10 13.5] eu true; DE 19 [7]; FR 20 [0.9 1.05 5.5 8.5 10 13] super 2.1; GB 20 eu false GBP; NO 25; CH 8.1; HU 27; LU 17 super 3 parking 14; GR 24; US/XX/empty/' de ' not found; anomalies badstd 0 reduced_gt_std 0 emptyReduced 3. GetAllRates mutated Reduced[0]=99.99 leaked true; map entry replace leaked false; RawDataset map mutation leaked true (FI TamperedRaw, IsEUMember false thereafter); normal FI eu true before tamper. ValidateFormat: ATU12345678/DE123456789/FI12345678/lower/EL123456789/GB9/GB12/CHE.../NO...MVA/TR/UA/RS/ME/IS/AL true; GR123456789 false; DE000000000 true; trailing newline/leading space/false; empty/A/INVALID/XX/DE12/ATU1234567/DE1234567890/space false. GetAllRates map tamper FI entry did not leak; RawDataset map tamper did. GetFlag FI/Gb ok empty/F1 empty; XX flag non-empty. GetStandardRate DE 19 true XX 0 false fi 25.5 true.",
+          "note": "R169 T-B：真实回源 v1.23.0 缓存 + 上游测试 0.538s + 探针覆盖 45 国税率/27 EU/成员与格式校验/浅拷贝与 RawDataset 泄漏，MIT 已核对。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "mschunke-gonfe",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R168：按轮次将候选 github.com/mschunke/gonfe 从 T-A 升级为 T-B；依据 v0.5.0 的 go.mod/LICENSE/README/源码、go1.27.5 探针（chave 访问键与非法字段、CPF/CNPJ/IE、Decimal 与 ParseDecimalBR 误读、NF-e 示例构造/XML/Ler/错误聚合/批处理/协议、NFC-e QR 哈希与 Conferir、DANFE/Gerar PDF）与 18 包测试结果整理。",
