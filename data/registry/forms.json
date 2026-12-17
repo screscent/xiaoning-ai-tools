@@ -27411,8 +27411,15 @@
    "compose": "{dir}\n{value}",
    "example": "auto\napp.name=小凝\napp.port=3000\ndebug=true\n# 注释",
    "submitLabel": "转换",
-   "hint": "properties 和 JSON 互转；方向可自动或指定，输出为纯格式，坏行会给出行号。",
+   "hint": "properties 和 JSON 互转；方向可自动或指定。含 # / ! 注释、点号键与键值账本，可复制键名与导出 TSV。",
    "empty": "粘贴 .properties 或 JSON，再点击「转换」",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^[A-Za-z_{]",
+    "title": "转换结果",
+    "tag": "properties ↔ JSON · 键值账本"
+   },
    "presets": [
     {
      "label": "转 JSON",
@@ -27441,8 +27448,27 @@
       "dir": "auto",
       "value": ""
      }
+    },
+    {
+     "label": "混合场景",
+     "values": {
+      "dir": "toprops",
+      "value": "{\"app\":{\"name\":\"小凝\",\"port\":3000,\"tags\":[\"a\",\"b\"]},\"debug\":true,\"ratio\":1.50}"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "props-json-bidirectional-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "props-json-bidirectional-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonyaml::toml": {
    "toolset": "jsonyaml",

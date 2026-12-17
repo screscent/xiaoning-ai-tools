@@ -4680,32 +4680,205 @@ function jsonSchemaCheck(s){
   return errs.length?'校验未通过 '+errs.length+' 项：\n- '+errs.slice(0,20).join('\n- '):'✓ 校验通过（type/required/enum 子集）';
 }
 function propsJx(s){
-  const raw=String(s);let dir='auto',body=raw;
-  const nl=raw.indexOf('\n');
-  if(nl>0){const m=raw.slice(0,nl).trim().match(/^(auto|tojson|toprops)$/i);if(m){dir=m[1].toLowerCase();body=raw.slice(nl+1);}}
-  const t=body.trim();
-  if(!t)return '请输入 .properties（key=value）或 JSON 对象';
-  const tojson=dir==='tojson'||(dir==='auto'&&!t.startsWith('{'));
-  if(!tojson){
-    const r=jsonTryParse(t);
-    if(!r.ok)return r.err;
-    const o=r.val;
-    if(o===null||typeof o!=='object'||Array.isArray(o))return '请输入 JSON 对象（不支持数组或标量根）';
-    const lines=[];
-    const walk=(v,p)=>{if(v&&typeof v==='object'&&!Array.isArray(v)){Object.keys(v).forEach(k=>walk(v[k],p?p+'.'+k:k))}else lines.push((p||'key')+'='+String(v))};
-    walk(o,'');
-    return lines.join('\n');
+  const INPUT_LIMIT=1000000,LINE_LIMIT=100000,LINES_LIMIT=25000,VARS_LIMIT=20000,OUTPUT_LIMIT=800000;
+  const NODE_LIMIT=40000,DEPTH_LIMIT=256,ARRAY_LIMIT=20000;
+  const EMPTY='粘贴 .properties（key=value）或 JSON 对象';
+  const NON_OBJECT='请输入 JSON 对象（不支持数组或标量根）';
+  const EMPTY_OBJECT='格式：对象为空，没有可导出的属性';
+  const NO_PROPS='未解析到键值项（格式：key=value）';
+  const SYNTAX='JSON 解析失败：JSON 语法不正确，请检查括号、引号和逗号';
+  const DUP='JSON 成员重复：同一对象不能出现重复成员';
+  const MSG={input:'输入过大：最多支持 1000000 个 UTF-16 码元',lineLength:'单行过长：最多支持 100000 个字符',lines:'行数过多：最多支持 25000 行',vars:'变量过多：最多支持 20000 个变量',output:'输出过大：最多支持 800000 个输出字符',depth:'JSON 嵌套过深：最多支持 256 层，根节点计 1 层',nodes:'JSON 节点过多：最多支持 40000 个',arrayElements:'数组元素过多：合计最多支持 20000 个'};
+  function fail(msg){const e=new String(msg);e.__xnError=1;e.__xnField='value';return e;}
+  function throwFail(msg){throw {__failMsg:msg};}
+  function trimA(t){return t.replace(/^[ \t\r]+|[ \t\r]+$/g,'');}
+  function quote(str){
+    const short={'"':'\\"','\\':'\\\\','\b':'\\b','\f':'\\f','\n':'\\n','\r':'\\r','\t':'\\t'};
+    let out='"';
+    for(let z=0;z<str.length;z++){
+      const ch=str[z],code=str.charCodeAt(z);
+      if(Object.prototype.hasOwnProperty.call(short,ch)){out+=short[ch];continue;}
+      if(code<0x20){out+='\\u'+code.toString(16).padStart(4,'0');continue;}
+      if(code>=0xD800&&code<=0xDBFF){
+        const next=z+1<str.length?str.charCodeAt(z+1):0;
+        if(next>=0xDC00&&next<=0xDFFF){out+=ch+str[z+1];z++;continue;}
+        out+='\\u'+code.toString(16).padStart(4,'0');continue;
+      }
+      if(code>=0xDC00&&code<=0xDFFF){out+='\\u'+code.toString(16).padStart(4,'0');continue;}
+      out+=ch;
+    }
+    return out+'"';
   }
-  const out={},rows=t.split(/\r?\n/);
-  for(let idx=0;idx<rows.length;idx++){
-    const l=rows[idx].trim();
-    if(!l||l.startsWith('#')||l.startsWith('!'))continue;
-    const i=l.search(/[=:]/);
-    if(i<0)return '请输入有效 .properties：第 '+(idx+1)+' 行缺少 = 或 :（'+l+'）';
-    const k=l.slice(0,i).trim(),v=l.slice(i+1).trim();
-    out[k]=/^(true|false)$/i.test(v)?v.toLowerCase()==='true':(/^-?\d+(\.\d+)?$/.test(v)?Number(v):v);
+  function lexicalDepth(t){
+    let depth=0,inStr=false,esc=false;
+    for(let j=0;j<t.length;j++){
+      const c=t[j];
+      if(inStr){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inStr=false;continue;}
+      if(c==='"')inStr=true;
+      else if(c==='{'||c==='['){if(++depth>DEPTH_LIMIT)throwFail(MSG.depth);}
+      else if(c==='}'||c===']')depth--;
+    }
   }
-  return JSON.stringify(out,null,2);
+  function makeParser(t){
+    const n=t.length,escMap={'"':'"','\\':'\\','/':'/','b':'\b','f':'\f','n':'\n','r':'\r','t':'\t'};
+    const numberRe=/-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;
+    let i=0;
+    const syntax=()=>throwFail(SYNTAX);
+    const ws=()=>{while(i<n&&(t[i]===' '||t[i]==='\t'||t[i]==='\r'||t[i]==='\n'))i++;};
+    function parseString(){
+      i++;let out='';
+      while(i<n){
+        const ch=t[i],code=t.charCodeAt(i);
+        if(ch==='"'){i++;return out;}
+        if(code<0x20)syntax();
+        if(ch!=='\\'){out+=ch;i++;continue;}
+        i++;
+        if(i>=n)syntax();
+        const e=t[i];i++;
+        if(Object.prototype.hasOwnProperty.call(escMap,e)){out+=escMap[e];continue;}
+        if(e!=='u')syntax();
+        if(i+4>n||!/^[0-9a-fA-F]{4}$/.test(t.slice(i,i+4)))syntax();
+        out+=String.fromCharCode(parseInt(t.slice(i,i+4),16));
+        i+=4;
+      }
+      syntax();
+    }
+    function parseValue(){
+      ws();if(i>=n)syntax();
+      const ch=t[i];
+      if(ch==='{'){i++;const pairs=[];ws();if(t[i]==='}'){i++;return {kind:'object',pairs:pairs};}
+        while(true){ws();if(i>=n||t[i]!=='"')syntax();const key=parseString();ws();if(t[i]!==':')syntax();i++;const val=parseValue();pairs.push([key,val]);ws();
+          if(t[i]==='}'){i++;return {kind:'object',pairs:pairs};}if(t[i]!==',')syntax();i++;ws();if(t[i]==='}')syntax();}}
+      if(ch==='['){i++;const items=[];ws();if(t[i]===']'){i++;return {kind:'array',items:items};}
+        while(true){items.push(parseValue());ws();if(t[i]===']'){i++;return {kind:'array',items:items};}if(t[i]!==',')syntax();i++;ws();if(t[i]===']')syntax();}}
+      if(ch==='"')return {kind:'string',value:parseString()};
+      if(t.startsWith('true',i)){i+=4;return {kind:'boolean',value:true};}
+      if(t.startsWith('false',i)){i+=5;return {kind:'boolean',value:false};}
+      if(t.startsWith('null',i)){i+=4;return {kind:'null',value:null};}
+      numberRe.lastIndex=i;const m=numberRe.exec(t);
+      if(m){const raw=m[0];i=numberRe.lastIndex;return {kind:'number',raw:raw};}
+      syntax();
+    }
+    ws();const root=parseValue();ws();if(i!==n)syntax();
+    return root;
+  }
+  function scan(v,depth,counter){
+    counter.nodes++;
+    if(counter.nodes>NODE_LIMIT)throwFail(MSG.nodes);
+    if(depth>DEPTH_LIMIT)throwFail(MSG.depth);
+    if(v.kind==='object'){
+      const seen=new Set();
+      for(const pair of v.pairs){
+        if(seen.has(pair[0]))throwFail(DUP);
+        seen.add(pair[0]);
+        scan(pair[1],depth+1,counter);
+      }
+    }else if(v.kind==='array'){
+      counter.arrayElements+=v.items.length;
+      if(counter.arrayElements>ARRAY_LIMIT)throwFail(MSG.arrayElements);
+      for(const child of v.items)scan(child,depth+1,counter);
+    }
+  }
+  try{
+    const source=s==null?'':String(s),inputChars=source.length;
+    if(inputChars>INPUT_LIMIT)return fail(MSG.input);
+    const text=source.charCodeAt(0)===0xFEFF?source.slice(1):source;
+    if(/^[ \t\r\n]*$/.test(text))return fail(EMPTY);
+    const rawLines=text.split('\n');
+    if(rawLines.length>LINES_LIMIT)return fail(MSG.lines);
+    for(let li=0;li<rawLines.length;li++){
+      let ln=rawLines[li];if(ln.charCodeAt(ln.length-1)===13)ln=ln.slice(0,-1);
+      if(ln.length>LINE_LIMIT)return fail(MSG.lineLength);
+    }
+    let dirRaw='auto',body=text;
+    const nl=text.indexOf('\n');
+    if(nl>=1){
+      const first=trimA(text.slice(0,nl)).toLowerCase();
+      if(first==='auto'||first==='tojson'||first==='toprops'){dirRaw=first;body=text.slice(nl+1);}
+    }else if(trimA(text).toLowerCase()==='auto'||trimA(text).toLowerCase()==='tojson'||trimA(text).toLowerCase()==='toprops'){
+      return fail(EMPTY);
+    }
+    if(/^[ \t\r\n]*$/.test(body))return fail(EMPTY);
+    const direction=(dirRaw==='toprops'||(dirRaw==='auto'&&body.trim().startsWith('{'))) ? 'toprops' : 'tojson';
+    if(direction==='tojson'){
+      const bad=[],keyEmpty=[];let dup=null;const seen=new Map(),items=[];
+      const rows=body.split('\n');
+      for(let li=0;li<rows.length;li++){
+        let ln=rows[li];if(ln.charCodeAt(ln.length-1)===13)ln=ln.slice(0,-1);
+        const l=trimA(ln);if(!l||l.charAt(0)==='#'||l.charAt(0)==='!')continue;
+        const eq=l.indexOf('='),col=l.indexOf(':');
+        let pos=-1;
+        if(eq>=0&&col>=0)pos=Math.min(eq,col);else if(eq>=0)pos=eq;else if(col>=0)pos=col;
+        if(pos<0){bad.push(li+1);continue;}
+        const key=trimA(l.slice(0,pos)),val=trimA(l.slice(pos+1));
+        if(key===''){keyEmpty.push(li+1);continue;}
+        if(seen.has(key)){if(!dup)dup={key:key,l1:seen.get(key),l2:li+1};continue;}
+        seen.set(key,li+1);
+        let type,lit;
+        if(/^(true|false)$/i.test(val)){type='boolean';lit=val.toLowerCase()==='true'?'true':'false';}
+        else if(/^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$/.test(val)){type='number';lit=val;}
+        else {type='string';lit=quote(val);}
+        items.push({key:key,type:type,lit:lit,val:val,line:li+1});
+      }
+      if(bad.length)return fail('失败：第 '+bad.slice(0,5).join('、')+' 行缺少 = 或 :');
+      if(keyEmpty.length)return fail('失败：第 '+keyEmpty.slice(0,5).join('、')+' 行键名为空');
+      if(dup)return fail('失败：键名重复：'+dup.key+'（第 '+dup.l1+' 行与第 '+dup.l2+' 行）');
+      if(items.length>VARS_LIMIT)return fail(MSG.vars);
+      if(!items.length)return fail(NO_PROPS);
+      const out=['{'];let numbers=0,booleans=0,strings=0;
+      for(let idx=0;idx<items.length;idx++){
+        const it=items[idx];
+        out.push('  '+quote(it.key)+': '+it.lit+(idx<items.length-1?',':''));
+        if(it.type==='number')numbers++;else if(it.type==='boolean')booleans++;else strings++;
+      }
+      out.push('}');
+      const raw=out.join('\n')+'\n\n共 '+items.length+' 项';
+      if(raw.length>OUTPUT_LIMIT)return fail(MSG.output);
+      const rowsOut=[];
+      for(let idx=0;idx<items.length;idx++){
+        const it=items[idx];
+        rowsOut.push({rowId:'R'+String(idx+1).padStart(5,'0'),key:it.key,type:it.type,value:it.lit,line:it.line});
+      }
+      const stats={status:'ok',direction:'tojson',lines:raw.split('\n').length,items:items.length,numbers:numbers,booleans:booleans,strings:strings,nulls:0,objects:1,arrays:0,inputChars:inputChars,outputChars:raw.length,limits:{input:INPUT_LIMIT,lineLength:LINE_LIMIT,lines:LINES_LIMIT,vars:VARS_LIMIT,output:OUTPUT_LIMIT,depth:DEPTH_LIMIT,nodes:NODE_LIMIT,arrayElements:ARRAY_LIMIT}};
+      const result=new String(raw);result.__xnProps={stats:stats,rows:rowsOut};return result;
+    }
+    lexicalDepth(body);
+    const root=makeParser(body);
+    const counter={nodes:0,arrayElements:0};
+    scan(root,1,counter);
+    if(root.kind!=='object')return fail(NON_OBJECT);
+    const counts={objects:0,arrays:0,numbers:0,booleans:0,strings:0,nulls:0};
+    const leaves=[];
+    function walk(v,fp){
+      if(v.kind==='object'){
+        counts.objects++;
+        for(const pair of v.pairs){const k=pair[0];walk(pair[1],fp===''?k:fp+'.'+k);}
+      }else if(v.kind==='array'){
+        counts.arrays++;
+        for(let idx=0;idx<v.items.length;idx++){const i=idx;walk(v.items[idx],fp===''?String(i):fp+'.'+String(i));}
+      }else if(v.kind==='number'){counts.numbers++;leaves.push([fp,'number',v.raw]);}
+      else if(v.kind==='boolean'){counts.booleans++;leaves.push([fp,'boolean',v.value?'true':'false']);}
+      else if(v.kind==='null'){counts.nulls++;leaves.push([fp,'null','null']);}
+      else {counts.strings++;leaves.push([fp,'string',v.value]);}
+    }
+    walk(root,'');
+    if(!leaves.length)return fail(EMPTY_OBJECT);
+    if(leaves.length>VARS_LIMIT)return fail(MSG.vars);
+    const out=[],rowsOut=[];
+    for(let idx=0;idx<leaves.length;idx++){
+      const fp=leaves[idx][0],type=leaves[idx][1],val=leaves[idx][2];
+      const key=fp===''?'key':fp;
+      out.push(key+'='+val);
+      rowsOut.push({rowId:'R'+String(idx+1).padStart(5,'0'),key:key,type:type,value:val,line:idx+1});
+    }
+    const raw=out.join('\n')+'\n\n共 '+rowsOut.length+' 项';
+    if(raw.length>OUTPUT_LIMIT)return fail(MSG.output);
+    const stats={status:'ok',direction:'toprops',lines:raw.split('\n').length,items:rowsOut.length,numbers:counts.numbers,booleans:counts.booleans,strings:counts.strings,nulls:counts.nulls,objects:counts.objects,arrays:counts.arrays,inputChars:inputChars,outputChars:raw.length,limits:{input:INPUT_LIMIT,lineLength:LINE_LIMIT,lines:LINES_LIMIT,vars:VARS_LIMIT,output:OUTPUT_LIMIT,depth:DEPTH_LIMIT,nodes:NODE_LIMIT,arrayElements:ARRAY_LIMIT}};
+    const result=new String(raw);result.__xnProps={stats:stats,rows:rowsOut};return result;
+  }catch(e){
+    if(e&&e.__failMsg)return fail(e.__failMsg);
+    return fail(SYNTAX);
+  }
 }
 function jsonStats(s){
   const raw=String(s);
