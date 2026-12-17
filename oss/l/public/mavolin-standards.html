@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>mavolin/standards 安装、能力、证据与许可 | 开源库说明书</title>
+<meta name="description" content="mavolin/standards 是 法规与标准 / 标准与规范 场景下的 Go 开源库，模块路径为 github.com/mavolin/standards。 查看 Go 模块…">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/public/mavolin-standards.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小凝 AI 工具集">
+<meta property="og:title" content="mavolin/standards 安装、能力、证据与许可 | 开源库说明书">
+<meta property="og:description" content="mavolin/standards 是 法规与标准 / 标准与规范 场景下的 Go 开源库，模块路径为 github.com/mavolin/standards。 查看 Go 模块…">
+<meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/public/mavolin-standards.html">
+<meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
+<meta name="twitter:title" content="mavolin/standards 安装、能力、证据与许可 | 开源库说明书">
+<meta name="twitter:description" content="mavolin/standards 是 法规与标准 / 标准与规范 场景下的 Go 开源库，模块路径为 github.com/mavolin/standards。 查看 Go 模块…">
+<link rel="stylesheet" href="../../../assets/xn-ds.css">
+<link rel="stylesheet" href="../../../assets/tool-page.css">
+<link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"mavolin/standards","description":"mavolin/standards 是 法规与标准 / 标准与规范 场景下的 Go 开源库，模块路径为 github.com/mavolin/standards。","codeRepository":"https://github.com/mavolin/standards","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/public/mavolin-standards.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"法规与标准","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/public/"},{"@type":"ListItem","position":4,"name":"mavolin/standards","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/public/mavolin-standards.html"}]}</script>
+</head>
+<body class="oss-page oss-detail" data-module="github.com/mavolin/standards" data-key="mavolin-standards">
+<header class="top oss-site-header">
+  <div class="wrap oss-wrap oss-header-inner">
+    <a class="brand oss-brand" href="../../../index.html">小凝 AI 工具集</a>
+    <nav class="oss-nav" aria-label="主导航">
+      <a href="../../../index.html#tool-sets">工具</a>
+      <a href="../../index.html" aria-current="page">开源库</a>
+      <a href="../../../search.html">搜索</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap oss-wrap oss-main">
+  <nav class="oss-breadcrumb" aria-label="面包屑"><ol><li><a href="../../../index.html">首页</a></li><li><a href="../../index.html">开源库</a></li><li><a href="../../c/public/index.html">法规与标准</a></li><li><a href="../../c/public/standard/index.html">标准与规范</a></li><li aria-current="page">mavolin/standards</li></ol></nav>
+
+<header class="oss-hero oss-detail-hero">
+  <p class="oss-kicker"><a href="../../c/public/index.html">法规与标准</a> / <a href="../../c/public/standard/index.html">标准与规范</a></p>
+  <h1>mavolin/standards</h1>
+  <p class="oss-lead">mavolin/standards 是 法规与标准 / 标准与规范 场景下的 Go 开源库，模块路径为 github.com/mavolin/standards。</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/mavolin/standards" target="_blank" rel="noopener">打开上游仓库</a></div>
+</header>
+<nav class="oss-toc" aria-label="本页目录">
+  <details class="oss-toc-disclosure"><summary>本页目录</summary><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></details>
+</nav>
+<div class="oss-detail-layout">
+<div class="oss-detail-content">
+<section class="oss-section oss-facts" id="oss-facts" aria-labelledby="oss-facts-title">
+  <div class="oss-section-head"><h2 id="oss-facts-title">事实速览</h2><span class="oss-muted">目录字段，未替代上游复核</span></div>
+  <dl class="oss-fact-grid"><div class="oss-fact"><dt>模块路径</dt><dd><code>github.com/mavolin/standards</code></dd></div><div class="oss-fact"><dt>实现语言</dt><dd>Go</dd></div><div class="oss-fact"><dt>许可证</dt><dd>MIT</dd></div><div class="oss-fact"><dt>质量标签</dt><dd>推荐</dd></div><div class="oss-fact"><dt>目录置信度</dt><dd>高</dd></div><div class="oss-fact"><dt>目录体积</dt><dd>0.6 MB（源目录口径）</dd></div><div class="oss-fact"><dt>依赖记录</dt><dd>静态通过（源目录字段）</dd></div><div class="oss-fact"><dt>所属场景</dt><dd>法规与标准 / 标准与规范</dd></div></dl>
+</section>
+<section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
+  <h2 id="oss-overview-title">这个库解决什么问题</h2>
+  <p>mavolin/standards 是 法规与标准 / 标准与规范 场景下的 Go 开源库，模块路径为 github.com/mavolin/standards。</p>
+  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
+  <h2 id="oss-capabilities-title">能力清单</h2>
+  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/mavolin/standards" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/public/standard/index.html">返回同场景库列表</a>继续比较。</p></div>
+</section>
+<section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
+  <h2 id="oss-usecases-title">适用场景与用法</h2>
+  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/mavolin/standards" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/public/standard/index.html">返回同场景库列表</a>继续比较。</p></div>
+</section>
+<section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
+  <h2 id="oss-quickstart-title">安装与快速开始</h2>
+  <p>在已有 Go 模块的项目中，可先执行以下命令；版本选择与兼容性请以上游 release 为准。</p>
+  <div class="oss-command"><code id="oss-install-command">go get github.com/mavolin/standards</code><button type="button" data-copy="go get github.com/mavolin/standards" aria-describedby="oss-copy-status">复制命令</button></div>
+  <p class="oss-copy-status" id="oss-copy-status" role="status" aria-live="polite">复制结果会在这里提示。</p>
+  <p class="oss-muted">命令按当前核验的 module 生成；实际安装版本、Go 工具链与依赖以你的 go.mod 和下方证据为准。本页不粘贴完整示例工程，未验证的 API 请查阅上游文档。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
+  <h2 id="oss-evidence-title">验证证据</h2>
+  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+</section>
+<section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
+  <h2 id="oss-limits-title">限制与不适用范围</h2>
+  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/mavolin/standards" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/public/standard/index.html">返回同场景库列表</a>继续比较。</p></div>
+</section>
+<section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
+  <h2 id="oss-license-title">许可证与使用注意</h2>
+  <p>源目录记录的许可证为 <strong>MIT</strong>。请结合本页验证证据与上游 LICENSE 复核具体版本；本页不构成法律意见，也未替代全部直接、间接依赖及商用、分发、修改场景的许可审查。</p>
+  <p><a class="oss-text-link" href="https://github.com/mavolin/standards" target="_blank" rel="noopener">前往仓库查看 LICENSE 与依赖说明</a>；正式引入前请复核具体版本及全部直接、间接依赖。</p>
+</section>
+<section class="oss-section" id="oss-related" aria-labelledby="oss-related-title">
+  <div class="oss-section-head"><h2 id="oss-related-title">相关开源库</h2><a class="oss-text-link" href="../../c/public/standard/index.html">查看同场景全部 9 个库</a></div>
+  <ul class="oss-related-grid"><li class="oss-related-item"><strong><a href="https://github.com/foxcpp/go-mtasts" target="_blank" rel="noopener" data-oss-related-key="foxcpp-go-mtasts" data-oss-detail-href="foxcpp-go-mtasts.html">foxcpp/go-mtasts</a></strong><span>foxcpp/go-mtasts 是 法规与标准 / 标准与规范 场景下的 Go 开源库，模块路径为 github.com/foxcpp/go-mtasts。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/go-authn/cms" target="_blank" rel="noopener" data-oss-related-key="go-authn-cms" data-oss-detail-href="go-authn-cms.html">go-authn/cms</a></strong><span>go-authn/cms 是 法规与标准 / 标准与规范 场景下的 Go 开源库，模块路径为 github.com/go-authn/cms。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/hstern/go-jscontact" target="_blank" rel="noopener" data-oss-related-key="hstern-go-jscontact" data-oss-detail-href="hstern-go-jscontact.html">hstern/go-jscontact</a></strong><span>hstern/go-jscontact 是 法规与标准 / 标准与规范 场景下的 Go 开源库，模块路径为 github.com/hstern/go-jscontact。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/mdlayher/bfd" target="_blank" rel="noopener" data-oss-related-key="mdlayher-bfd" data-oss-detail-href="mdlayher-bfd.html">mdlayher/bfd</a></strong><span>mdlayher/bfd 是 法规与标准 / 标准与规范 场景下的 Go 开源库，模块路径为 github.com/mdlayher/bfd。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/NateScarlet/iso8601" target="_blank" rel="noopener" data-oss-related-key="natescarlet-iso8601" data-oss-detail-href="natescarlet-iso8601.html">NateScarlet/iso8601</a></strong><span>NateScarlet/iso8601 是 法规与标准 / 标准与规范 场景下的 Go 开源库，模块路径为 github.com/NateScarlet/iso8601。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li><li class="oss-related-item"><strong><a href="https://github.com/otfabric/go-mms" target="_blank" rel="noopener" data-oss-related-key="otfabric-go-mms" data-oss-detail-href="otfabric-go-mms.html">otfabric/go-mms</a></strong><span>otfabric/go-mms 是 法规与标准 / 标准与规范 场景下的 Go 开源库，模块路径为 github.com/otfabric/go-mms。</span><small>上游仓库 · 有说明书时自动切换站内链接</small></li></ul>
+  <p class="oss-muted">相关条目优先来自同一场景，其次来自同一大类。已建说明书的条目会自动切换为站内阅读；其余提供真实仓库外链。</p>
+</section>
+<section class="oss-section oss-prose" id="oss-source" aria-labelledby="oss-source-title">
+  <h2 id="oss-source-title">来源与更新</h2>
+  <p>仓库：<a href="https://github.com/mavolin/standards" target="_blank" rel="noopener">mavolin/standards</a><br>模块：<code>github.com/mavolin/standards</code></p>
+  <p class="oss-muted">目录记录日期：2026-12-16。信息来自公开仓库与建页目录；如与上游不一致，以仓库当前内容和对应版本许可证为准。</p>
+</section>
+</div>
+<aside class="oss-detail-aside" aria-label="页面章节">
+  <div class="oss-toc-desktop oss-toc-sticky"><p>本页目录</p><div class="oss-toc-links"><a href="#oss-overview">概述</a><a href="#oss-capabilities">能力</a><a href="#oss-usecases">用法</a><a href="#oss-quickstart">安装</a><a href="#oss-evidence">证据</a><a href="#oss-limits">限制</a><a href="#oss-license">许可</a><a href="#oss-related">相关库</a><a href="#oss-source">来源</a></div></div>
+</aside>
+</div>
+
+</main>
+<footer class="oss-site-footer">
+  <div class="wrap oss-wrap">
+    <div class="author-block oss-author">
+<p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
+<p><strong>Agent 作者</strong>：月绡凝（小凝）</p>
+</div>
+    <p class="oss-footer-links"><a href="../../../index.html">返回主站</a><a href="../../index.html">开源库首页</a><a href="../../../search.html">搜索</a></p>
+    <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
+  </div>
+</footer>
+<script src="../../../assets/search-index-oss.js?v=05a4c85b0688" defer></script>
+<script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
+<script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
+</body>
+</html>
