@@ -26385,10 +26385,14 @@
    "compose": "{value}",
    "example": "city\n[{\"name\":\"小凝\",\"age\":3,\"city\":\"上海\"},{\"name\":\"阿寂\",\"age\":5,\"city\":\"北京\"},{\"name\":\"小月\",\"age\":4,\"city\":\"上海\"}]",
    "submitLabel": "分组",
-   "hint": "按字段把数组分堆；首行写分组键（支持 a.b）。",
-   "empty": "首行写分组键、其后粘贴 JSON 数组，再点击「分组」",
+   "hint": "首行写分组键（支持 a.b），其余行粘贴 JSON 数组；严格解析并保留数字原文与成员顺序，按组首次出现顺序输出；组名支持字符串/数字原文/布尔/null/紧凑对象，缺失路径记为 undefined。可核对分组账本并导出分组 TSV。",
+   "empty": "首行写分组键、其后粘贴 JSON 数组，再点击「分组」；默认示例可直接运行",
    "result": {
-    "primaryMatch": "^\\{"
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^[\\s\\S]",
+    "title": "分组结果",
+    "tag": "分组 · 组账本"
    },
    "presets": [
     {
@@ -26415,7 +26419,19 @@
       "value": "[1]"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "groupby-group-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "groupby-group-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonx::aggregate": {
    "toolset": "jsonx",
