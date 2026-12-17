@@ -26507,18 +26507,22 @@
      "type": "text",
      "multiline": true,
      "rows": 12,
-     "label": "左 JSON + --- + 右 JSON",
+     "label": "左 JSON + --- + 右 JSON（或原 JSON + --- patch --- + 补丁数组）",
      "default": "{\"a\":1,\"b\":[1,2]}\n---\n{\"a\":2,\"b\":[1,3],\"c\":true}",
-     "placeholder": "左版 JSON、单独一行 ---、右版 JSON"
+     "placeholder": "左版 JSON、单独一行 ---、右版 JSON；或 原 JSON、--- patch ---、补丁数组"
     }
    ],
    "compose": "{value}",
    "example": "{\"a\":1,\"b\":[1,2]}\n---\n{\"a\":2,\"b\":[1,3],\"c\":true}",
-   "submitLabel": "生成补丁",
-   "hint": "两版 JSON 找差异；两份之间用单独一行 --- 分隔。",
-   "empty": "左版 JSON + 单独一行 --- + 右版 JSON，再点击「生成补丁」",
+   "submitLabel": "生成 / 应用",
+   "hint": "两版 JSON 找差异：单独一行 --- 分隔生成补丁（数组按位置逐项比较）；或写 原 JSON、单独一行 --- patch ---、补丁数组 来应用补丁，支持 add/remove/replace/move/copy/test，全部成功才输出，失败不保留半成品。严格解析保留数字原文与成员顺序，可核对补丁账本并导出操作 TSV。",
+   "empty": "左版 JSON + 单独一行 --- + 右版 JSON，再点击「生成 / 应用」；应用补丁用 原 JSON + --- patch --- + 补丁数组",
    "result": {
-    "primaryMatch": "^\\["
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^[\\s\\S]",
+    "title": "补丁结果",
+    "tag": "补丁 · 操作账本"
    },
    "presets": [
     {
@@ -26544,8 +26548,26 @@
      "values": {
       "value": "[1]"
      }
+    },
+    {
+     "label": "应用补丁",
+     "values": {
+      "value": "{\"a\":1,\"b\":[1,2]}\n--- patch ---\n[{\"op\":\"test\",\"path\":\"/a\",\"value\":1},{\"op\":\"replace\",\"path\":\"/a\",\"value\":2},{\"op\":\"add\",\"path\":\"/b/-\",\"value\":3}]"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "jsonpatch-ops-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "jsonpatch-ops-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonx::jsonc": {
    "toolset": "jsonx",

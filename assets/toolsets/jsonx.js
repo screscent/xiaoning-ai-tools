@@ -9223,25 +9223,488 @@ function jxAggregate(s){
   const result=new String(raw);result.__xnAggregate={stats:stats,rows:rows};return result;
 }
 function jxPatch(s){
-  const parts=String(s).split(/\r?\n---\r?\n/);
-  if(parts.length<2)return '两份 JSON 之间用单独一行 --- 分隔';
-  let a,b;try{a=JSON.parse(parts[0])}catch(e){return '左侧 JSON 解析失败：'+e.message}
-  try{b=JSON.parse(parts.slice(1).join('\n---\n'))}catch(e){return '右侧 JSON 解析失败：'+e.message}
-  const ops=[],esc=p=>p.replace(/~/g,'~0').replace(/\//g,'~1');
-  const walk=(x,y,p)=>{
-    if(x===undefined){ops.push({op:'add',path:p,value:y});return;}
-    if(y===undefined){ops.push({op:'remove',path:p});return;}
-    const ax=Array.isArray(x),ay=Array.isArray(y);
-    if(ax&&ay){const n=Math.max(x.length,y.length);for(let i=0;i<n;i++)walk(x[i],y[i],p+'/'+i);return;}
-    if(x&&typeof x==='object'&&!ax&&y&&typeof y==='object'&&!ay){
-      const keys=new Set([...Object.keys(x),...Object.keys(y)]);
-      for(const k of keys)walk(x[k],y[k],p+'/'+esc(k));
+  const INPUT_LIMIT=1000000,NODE_LIMIT=40000,DEPTH_LIMIT=256,ARRAY_LIMIT=20000,OUTPUT_LIMIT=800000;
+  const SPLIT='两份 JSON 之间用单独一行 --- 分隔';
+  const SEP_MULTI='只能出现一个单独一行 --- 分隔';
+  const LEFT_EMPTY='左侧 JSON 为空：请填写左侧 JSON';
+  const RIGHT_EMPTY='右侧 JSON 为空：请填写右侧 JSON';
+  const PATCH_EMPTY='补丁为空：请填写 JSON Patch 操作数组';
+  const INPUT_MSG='输入过大：最多支持 1000000 个 UTF-16 码元';
+  const SYNTAX={left:'左侧 JSON 解析失败：语法不正确，请检查双引号和括号',right:'右侧 JSON 解析失败：语法不正确，请检查双引号和括号',patch:'补丁 JSON 解析失败：语法不正确，请检查双引号和括号'};
+  const DUP={left:'左侧 JSON 成员重复：同一对象不能出现重复成员',right:'右侧 JSON 成员重复：同一对象不能出现重复成员',patch:'补丁 JSON 成员重复：同一对象不能出现重复成员'};
+  const DEPTH_MSG='JSON 嵌套过深：最多支持 256 层，根节点计 1 层';
+  const NODES_MSG='JSON 节点过多：最多支持 40000 个';
+  const ARRAY_MSG='数组元素过多：合计最多支持 20000 个';
+  const OUTPUT_MSG='输出过大：最多支持 800000 个输出字符';
+  const PATCH_NOT_ARRAY='补丁必须是一个 JSON 数组';
+  const OPS6=['add','remove','replace','move','copy','test'];
+  const msgElem=n=>'补丁第 '+n+' 条操作无效：每条操作必须是 JSON 对象';
+  const msgOp=n=>'补丁第 '+n+' 条操作无效：op 必须是 add、remove、replace、move、copy、test';
+  const msgPath=n=>'补丁第 '+n+' 条操作无效：path 必须是 JSON Pointer 字符串';
+  const msgPathSyntax=n=>'补丁第 '+n+' 条操作无效：path 不是合法 JSON Pointer';
+  const msgFrom=(n,op)=>'补丁第 '+n+' 条操作无效：'+op+' 需要 from 字符串 JSON Pointer';
+  const msgFromSyntax=n=>'补丁第 '+n+' 条操作无效：from 不是合法 JSON Pointer';
+  const msgValue=(n,op)=>'补丁第 '+n+' 条操作无效：'+op+' 需要 value 成员';
+  const msgParent=n=>'补丁第 '+n+' 条操作失败：路径的父级不存在';
+  const msgIndex=n=>'补丁第 '+n+' 条操作失败：路径命中数组的非法下标';
+  const msgRange=n=>'补丁第 '+n+' 条操作失败：数组下标越界';
+  const msgMissing=n=>'补丁第 '+n+' 条操作失败：目标成员不存在';
+  const msgRemoveRoot=n=>'补丁第 '+n+' 条操作失败：不能移除整个文档';
+  const msgFromParent=n=>'补丁第 '+n+' 条操作失败：from 的父级不存在';
+  const msgFromIndex=n=>'补丁第 '+n+' 条操作失败：from 路径命中数组的非法下标';
+  const msgFromRange=n=>'补丁第 '+n+' 条操作失败：from 数组下标越界';
+  const msgFromMissing=n=>'补丁第 '+n+' 条操作失败：from 目标成员不存在';
+  const msgMovePrefix=n=>'补丁第 '+n+' 条操作失败：不能把值移动到它自己的子路径下';
+  const msgTest=n=>'补丁第 '+n+' 条操作失败：test 值不相等';
+  const fail=message=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};
+  const stop=message=>{const e=new Error('xnfail');e.__fail=message;throw e};
+  if(s==null)s='';else if(typeof s!=='string')s=String(s);
+  const inputChars=s.length;
+  if(inputChars>INPUT_LIMIT)return fail(INPUT_MSG);
+  function lexicalDepth(t){
+    let depth=0,inStr=false,esc=false;
+    for(let j=0;j<t.length;j++){
+      const c=t[j];
+      if(inStr){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inStr=false;continue;}
+      if(c==='"')inStr=true;
+      else if(c==='{'||c==='['){if(++depth>DEPTH_LIMIT){const e=new Error('depth');e.__code='depth';throw e;}}
+      else if(c==='}'||c===']')depth--;
+    }
+  }
+  function makeParser(t){
+    const n=t.length,escMap={'"':'"','\\':'\\','/':'/','b':'\b','f':'\f','n':'\n','r':'\r','t':'\t'};
+    const numberRe=/-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;
+    let i=0;
+    const syntax=()=>{const e=new Error('syntax');e.__code='syntax';throw e};
+    const ws=()=>{while(i<n&&(t[i]===' '||t[i]==='\t'||t[i]==='\r'||t[i]==='\n'))i++};
+    function parseString(){
+      i++;let out='';
+      while(i<n){
+        const ch=t[i],code=t.charCodeAt(i);
+        if(ch==='"'){i++;return out;}
+        if(code<0x20)syntax();
+        if(ch!=='\\'){out+=ch;i++;continue;}
+        i++;
+        if(i>=n)syntax();
+        const e=t[i];i++;
+        if(Object.prototype.hasOwnProperty.call(escMap,e)){out+=escMap[e];continue;}
+        if(e!=='u')syntax();
+        if(i+4>n||!/^[0-9a-fA-F]{4}$/.test(t.slice(i,i+4)))syntax();
+        out+=String.fromCharCode(parseInt(t.slice(i,i+4),16));
+        i+=4;
+      }
+      syntax();
+    }
+    function parseValue(){
+      ws();
+      if(i>=n)syntax();
+      const ch=t[i];
+      if(ch==='{'){
+        i++;const pairs=[];ws();
+        if(t[i]==='}'){i++;return {kind:'object',pairs};}
+        while(true){
+          ws();if(i>=n||t[i]!=='"')syntax();
+          const key=parseString();
+          ws();if(t[i]!==':')syntax();i++;
+          const val=parseValue();
+          pairs.push([key,val]);
+          ws();
+          if(t[i]==='}'){i++;return {kind:'object',pairs};}
+          if(t[i]!==',')syntax();i++;
+          ws();if(t[i]==='}')syntax();
+        }
+      }
+      if(ch==='['){
+        i++;const items=[];ws();
+        if(t[i]===']'){i++;return {kind:'array',items};}
+        while(true){
+          items.push(parseValue());
+          ws();
+          if(t[i]===']'){i++;return {kind:'array',items};}
+          if(t[i]!==',')syntax();i++;
+          ws();if(t[i]===']')syntax();
+        }
+      }
+      if(ch==='"')return {kind:'string',value:parseString()};
+      if(t.startsWith('true',i)){i+=4;return {kind:'boolean',value:true};}
+      if(t.startsWith('false',i)){i+=5;return {kind:'boolean',value:false};}
+      if(t.startsWith('null',i)){i+=4;return {kind:'null',value:null};}
+      numberRe.lastIndex=i;const m=numberRe.exec(t);
+      if(m){const raw=m[0];i=numberRe.lastIndex;return {kind:'number',raw};}
+      syntax();
+    }
+    ws();const root=parseValue();ws();if(i!==n)syntax();
+    return root;
+  }
+  function scan(v,depth,counter){
+    counter.nodes++;
+    if(counter.nodes>NODE_LIMIT){const e=new Error('nodes');e.__code='nodes';throw e;}
+    if(depth>DEPTH_LIMIT){const e=new Error('depth');e.__code='depth';throw e;}
+    if(v.kind==='object'){
+      const seen=new Set();
+      for(const pair of v.pairs){
+        if(seen.has(pair[0])){const e=new Error('duplicate');e.__code='duplicate';throw e;}
+        seen.add(pair[0]);
+        scan(pair[1],depth+1,counter);
+      }
+    }else if(v.kind==='array'){
+      counter.arrayElements+=v.items.length;
+      if(counter.arrayElements>ARRAY_LIMIT){const e=new Error('arrayElements');e.__code='arrayElements';throw e;}
+      for(const child of v.items)scan(child,depth+1,counter);
+    }
+  }
+  function quote(str){
+    const short={'"':'\\"','\\':'\\\\','\b':'\\b','\f':'\\f','\n':'\\n','\r':'\\r','\t':'\\t'};
+    let out='"';
+    for(let i=0;i<str.length;i++){
+      const ch=str[i],code=str.charCodeAt(i);
+      if(Object.prototype.hasOwnProperty.call(short,ch)){out+=short[ch];continue;}
+      if(code<0x20){out+='\\u'+code.toString(16).padStart(4,'0');continue;}
+      if(code>=0xD800&&code<=0xDBFF){
+        const next=i+1<str.length?str.charCodeAt(i+1):0;
+        if(next>=0xDC00&&next<=0xDFFF){out+=ch+str[i+1];i++;continue;}
+        out+='\\u'+code.toString(16).padStart(4,'0');continue;
+      }
+      if(code>=0xDC00&&code<=0xDFFF){out+='\\u'+code.toString(16).padStart(4,'0');continue;}
+      out+=ch;
+    }
+    return out+'"';
+  }
+  function compact(node){
+    if(node.kind==='null')return 'null';
+    if(node.kind==='boolean')return node.value?'true':'false';
+    if(node.kind==='number')return node.raw;
+    if(node.kind==='string')return quote(node.value);
+    if(node.kind==='array')return '['+node.items.map(compact).join(',')+']';
+    return '{'+node.pairs.map(p=>quote(p[0])+':'+compact(p[1])).join(',')+'}';
+  }
+  function pretty(node,indent){
+    if(node.kind==='object'){
+      if(!node.pairs.length)return '{}';
+      const pad=' '.repeat(indent+2);
+      return '{\n'+node.pairs.map(p=>pad+quote(p[0])+': '+pretty(p[1],indent+2)).join(',\n')+'\n'+' '.repeat(indent)+'}';
+    }
+    if(node.kind==='array'){
+      if(!node.items.length)return '[]';
+      const pad=' '.repeat(indent+2);
+      return '[\n'+node.items.map(x=>pad+pretty(x,indent+2)).join(',\n')+'\n'+' '.repeat(indent)+']';
+    }
+    return compact(node);
+  }
+  function clone(node){
+    if(node.kind==='object')return {kind:'object',pairs:node.pairs.map(p=>[p[0],clone(p[1])])};
+    if(node.kind==='array')return {kind:'array',items:node.items.map(clone)};
+    if(node.kind==='number')return {kind:'number',raw:node.raw};
+    if(node.kind==='string')return {kind:'string',value:node.value};
+    if(node.kind==='boolean')return {kind:'boolean',value:node.value};
+    return {kind:'null',value:null};
+  }
+  function numFloat(raw){const x=Number(raw);return Number.isFinite(x)?x:Infinity;}
+  function scalarEqual(a,b){
+    if(a.kind==='number'&&b.kind==='number'){
+      const fa=numFloat(a.raw),fb=numFloat(b.raw);
+      if(Number.isFinite(fa)&&Number.isFinite(fb))return fa===fb;
+      if(!Number.isFinite(fa)&&!Number.isFinite(fb))return a.raw===b.raw;
+      return false;
+    }
+    if(a.kind!==b.kind)return false;
+    if(a.kind==='null')return true;
+    if(a.kind==='boolean')return a.value===b.value;
+    if(a.kind==='string')return a.value===b.value;
+    return false;
+  }
+  function deepEqual(a,b){
+    if(a.kind==='object'&&b.kind==='object'){
+      if(a.pairs.length!==b.pairs.length)return false;
+      const map=new Map();
+      for(const p of b.pairs)map.set(p[0],p[1]);
+      if(map.size!==a.pairs.length)return false;
+      for(const p of a.pairs){if(!map.has(p[0]))return false;if(!deepEqual(p[1],map.get(p[0])))return false;}
+      return true;
+    }
+    if(a.kind==='array'&&b.kind==='array'){
+      if(a.items.length!==b.items.length)return false;
+      for(let i=0;i<a.items.length;i++)if(!deepEqual(a.items[i],b.items[i]))return false;
+      return true;
+    }
+    if(a.kind==='object'||b.kind==='object'||a.kind==='array'||b.kind==='array')return false;
+    return scalarEqual(a,b);
+  }
+  function escKey(k){return k.replace(/~/g,'~0').replace(/\//g,'~1');}
+  function walkDiff(a,b,path,ops){
+    if(a.kind==='object'&&b.kind==='object'){
+      const amap=new Map(),bmap=new Map(),keys=[],seen=new Set();
+      for(const p of a.pairs){amap.set(p[0],p[1]);keys.push(p[0]);seen.add(p[0]);}
+      for(const p of b.pairs){bmap.set(p[0],p[1]);if(!seen.has(p[0])){keys.push(p[0]);seen.add(p[0]);}}
+      for(const k of keys){
+        const child=path+'/'+escKey(k);
+        if(!amap.has(k))ops.push({op:'add',path:child,value:clone(bmap.get(k))});
+        else if(!bmap.has(k))ops.push({op:'remove',path:child,value:null});
+        else walkDiff(amap.get(k),bmap.get(k),child,ops);
+      }
       return;
     }
-    if(JSON.stringify(x)!==JSON.stringify(y))ops.push({op:'replace',path:p,value:y});
-  };
-  walk(a,b,'');
-  return JSON.stringify(ops,null,2)+'\n\n共 '+ops.length+' 个操作';
+    if(a.kind==='array'&&b.kind==='array'){
+      const n=Math.max(a.items.length,b.items.length);
+      for(let i=0;i<n;i++){
+        const child=path+'/'+i;
+        if(i>=a.items.length)ops.push({op:'add',path:child,value:clone(b.items[i])});
+        else if(i>=b.items.length)ops.push({op:'remove',path:child,value:null});
+        else walkDiff(a.items[i],b.items[i],child,ops);
+      }
+      return;
+    }
+    if(a.kind==='object'||b.kind==='object'||a.kind==='array'||b.kind==='array'){
+      ops.push({op:'replace',path:path,value:clone(b)});
+      return;
+    }
+    if(!scalarEqual(a,b))ops.push({op:'replace',path:path,value:clone(b)});
+  }
+  function opsToNode(ops){
+    const items=ops.map(o=>{
+      const pairs=[['op',{kind:'string',value:o.op}],['path',{kind:'string',value:o.path}]];
+      if(o.op==='add'||o.op==='replace')pairs.push(['value',o.value]);
+      return {kind:'object',pairs:pairs};
+    });
+    return {kind:'array',items:items};
+  }
+  function parsePointer(str){
+    if(str==='')return [];
+    if(str[0]!=='/')return null;
+    const rawTokens=str.slice(1).split('/'),tokens=[];
+    for(const tok of rawTokens){
+      let out='',i=0;
+      while(i<tok.length){
+        const c=tok[i];
+        if(c==='~'){
+          if(i+1>=tok.length||(tok[i+1]!=='0'&&tok[i+1]!=='1'))return null;
+          out+=tok[i+1]==='0'?'~':'/';i+=2;
+        }else{out+=c;i++;}
+      }
+      tokens.push(out);
+    }
+    return tokens;
+  }
+  const isIndex=tok=>/^(?:0|[1-9][0-9]*)$/.test(tok);
+  function validatePatch(root){
+    if(root.kind!=='array')stop(PATCH_NOT_ARRAY);
+    const result=[];
+    for(let idx=0;idx<root.items.length;idx++){
+      const n=idx+1,item=root.items[idx];
+      if(item.kind!=='object')stop(msgElem(n));
+      const members=new Map();
+      for(const p of item.pairs)members.set(p[0],p[1]);
+      const opNode=members.get('op');
+      const op=opNode&&opNode.kind==='string'?opNode.value:null;
+      if(op===null||OPS6.indexOf(op)<0)stop(msgOp(n));
+      const pathNode=members.get('path');
+      if(!pathNode||pathNode.kind!=='string')stop(msgPath(n));
+      const path=pathNode.value,pathTokens=parsePointer(path);
+      if(pathTokens===null)stop(msgPathSyntax(n));
+      const entry={op:op,path:path,pathTokens:pathTokens,from:'',fromTokens:null,value:null};
+      if(op==='move'||op==='copy'){
+        const fromNode=members.get('from');
+        if(!fromNode||fromNode.kind!=='string')stop(msgFrom(n,op));
+        const from=fromNode.value,fromTokens=parsePointer(from);
+        if(fromTokens===null)stop(msgFromSyntax(n));
+        entry.from=from;entry.fromTokens=fromTokens;
+      }
+      if(op==='add'||op==='replace'||op==='test'){
+        if(!members.has('value'))stop(msgValue(n,op));
+        entry.value=members.get('value');
+      }
+      result.push(entry);
+    }
+    return result;
+  }
+  function getMember(obj,key){
+    for(let i=0;i<obj.pairs.length;i++)if(obj.pairs[i][0]===key)return i;
+    return -1;
+  }
+  const isCont=c=>c.kind==='object'||c.kind==='array';
+  function resolveParent(root,tokens,n,fromSide){
+    let parent=root;
+    for(let i=0;i<tokens.length-1;i++){
+      const tok=tokens[i];
+      if(parent.kind==='object'){
+        const idx=getMember(parent,tok);
+        if(idx<0)stop(fromSide?msgFromParent(n):msgParent(n));
+        parent=parent.pairs[idx][1];
+      }else if(parent.kind==='array'){
+        if(!isIndex(tok))stop(fromSide?msgFromIndex(n):msgIndex(n));
+        const idx=Number(tok);
+        if(idx>=parent.items.length)stop(fromSide?msgFromRange(n):msgRange(n));
+        parent=parent.items[idx];
+      }else stop(fromSide?msgFromParent(n):msgParent(n));
+    }
+    if(!isCont(parent))stop(fromSide?msgFromParent(n):msgParent(n));
+    return {parent:parent,last:tokens[tokens.length-1]};
+  }
+  function getTarget(root,tokens,n,fromSide){
+    if(!tokens.length)return root;
+    const loc=resolveParent(root,tokens,n,fromSide),parent=loc.parent,last=loc.last;
+    if(parent.kind==='object'){
+      const idx=getMember(parent,last);
+      if(idx<0)stop(fromSide?msgFromMissing(n):msgMissing(n));
+      return parent.pairs[idx][1];
+    }
+    if(!isIndex(last))stop(fromSide?msgFromIndex(n):msgIndex(n));
+    const i=Number(last);
+    if(i>=parent.items.length)stop(fromSide?msgFromRange(n):msgRange(n));
+    return parent.items[i];
+  }
+  function addNode(root,tokens,value,n){
+    if(!tokens.length)return clone(value);
+    const loc=resolveParent(root,tokens,n,false),parent=loc.parent,last=loc.last;
+    if(parent.kind==='object'){
+      const idx=getMember(parent,last);
+      if(idx>=0)parent.pairs[idx]=[last,clone(value)];
+      else parent.pairs.push([last,clone(value)]);
+      return root;
+    }
+    if(last==='-'){parent.items.push(clone(value));return root;}
+    if(!isIndex(last))stop(msgIndex(n));
+    const i=Number(last);
+    if(i>parent.items.length)stop(msgRange(n));
+    parent.items.splice(i,0,clone(value));
+    return root;
+  }
+  function replaceNode(root,tokens,value,n){
+    if(!tokens.length)return clone(value);
+    const loc=resolveParent(root,tokens,n,false),parent=loc.parent,last=loc.last;
+    if(parent.kind==='object'){
+      const idx=getMember(parent,last);
+      if(idx<0)stop(msgMissing(n));
+      parent.pairs[idx]=[last,clone(value)];
+      return root;
+    }
+    if(!isIndex(last))stop(msgIndex(n));
+    const i=Number(last);
+    if(i>=parent.items.length)stop(msgRange(n));
+    parent.items[i]=clone(value);
+    return root;
+  }
+  function removeNode(root,tokens,n,fromSide){
+    if(!tokens.length)stop(msgRemoveRoot(n));
+    const loc=resolveParent(root,tokens,n,fromSide),parent=loc.parent,last=loc.last;
+    if(parent.kind==='object'){
+      const idx=getMember(parent,last);
+      if(idx<0)stop(fromSide?msgFromMissing(n):msgMissing(n));
+      parent.pairs.splice(idx,1);
+      return root;
+    }
+    if(!isIndex(last))stop(fromSide?msgFromIndex(n):msgIndex(n));
+    const i=Number(last);
+    if(i>=parent.items.length)stop(fromSide?msgFromRange(n):msgRange(n));
+    parent.items.splice(i,1);
+    return root;
+  }
+  function tokensEqual(a,b){
+    if(a.length!==b.length)return false;
+    for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;
+    return true;
+  }
+  function strictPrefix(prefix,full){
+    if(prefix.length>=full.length)return false;
+    for(let i=0;i<prefix.length;i++)if(prefix[i]!==full[i])return false;
+    return true;
+  }
+  function moveNode(root,fromTokens,pathTokens,n){
+    if(tokensEqual(fromTokens,pathTokens)){getTarget(root,fromTokens,n,true);return root;}
+    if(strictPrefix(fromTokens,pathTokens))stop(msgMovePrefix(n));
+    const source=getTarget(root,fromTokens,n,true);
+    if(!fromTokens.length)stop(msgMovePrefix(n));
+    root=removeNode(root,fromTokens,n,true);
+    return addNode(root,pathTokens,source,n);
+  }
+  function copyNode(root,fromTokens,pathTokens,n){
+    const source=getTarget(root,fromTokens,n,true);
+    return addNode(root,pathTokens,source,n);
+  }
+  function testNode(root,pathTokens,value,n){
+    const target=getTarget(root,pathTokens,n,false);
+    if(!deepEqual(target,value))stop(msgTest(n));
+    return root;
+  }
+  function applyPatch(root,patchOps){
+    root=clone(root);
+    for(let i=0;i<patchOps.length;i++){
+      const n=i+1,e=patchOps[i];
+      if(e.op==='add')root=addNode(root,e.pathTokens,e.value,n);
+      else if(e.op==='remove')root=removeNode(root,e.pathTokens,n,false);
+      else if(e.op==='replace')root=replaceNode(root,e.pathTokens,e.value,n);
+      else if(e.op==='move')root=moveNode(root,e.fromTokens,e.pathTokens,n);
+      else if(e.op==='copy')root=copyNode(root,e.fromTokens,e.pathTokens,n);
+      else root=testNode(root,e.pathTokens,e.value,n);
+    }
+    return root;
+  }
+  try{
+    const text=s.charCodeAt(0)===0xFEFF?s.slice(1):s;
+    const lines=text.split('\n'),seps=[];
+    for(let i=0;i<lines.length;i++){
+      let line=lines[i];
+      if(line.endsWith('\r'))line=line.slice(0,-1);
+      if(line==='---')seps.push([i,'diff']);
+      else if(line==='--- patch ---')seps.push([i,'apply']);
+    }
+    if(!seps.length)return fail(SPLIT);
+    if(seps.length>1)return fail(SEP_MULTI);
+    const sepIdx=seps[0][0],mode=seps[0][1];
+    const leftText=lines.slice(0,sepIdx).join('\n');
+    const rightText=lines.slice(sepIdx+1).join('\n');
+    const blank=t=>/^[ \t\r\n]*$/.test(t);
+    if(blank(leftText))return fail(LEFT_EMPTY);
+    if(mode==='diff'){if(blank(rightText))return fail(RIGHT_EMPTY);}
+    else{if(blank(rightText))return fail(PATCH_EMPTY);}
+    const counter={nodes:0,objects:0,arrayElements:0,unsafeNumbers:0,overflowNumbers:0};
+    function parseSection(t,side){
+      let root;
+      try{lexicalDepth(t);root=makeParser(t);}
+      catch(e){if(e&&e.__code==='depth')stop(DEPTH_MSG);stop(SYNTAX[side]);}
+      try{scan(root,1,counter);}
+      catch(e){
+        if(e&&e.__code==='duplicate')stop(DUP[side]);
+        if(e&&e.__code==='depth')stop(DEPTH_MSG);
+        if(e&&e.__code==='nodes')stop(NODES_MSG);
+        if(e&&e.__code==='arrayElements')stop(ARRAY_MSG);
+        stop(SYNTAX[side]);
+      }
+      return root;
+    }
+    const left=parseSection(leftText,'left');
+    const leftNodes=counter.nodes;
+    const rightSide=mode==='apply'?'patch':'right';
+    const right=parseSection(rightText,rightSide);
+    const totalNodes=counter.nodes,rightNodes=totalNodes-leftNodes;
+    const baseStats={status:'ok',mode:mode,ops:0,add:0,remove:0,replace:0,move:0,copy:0,test:0,nodes:totalNodes,leftNodes:leftNodes,rightNodes:rightNodes,inputChars:inputChars,outputChars:0,limits:{input:INPUT_LIMIT,nodes:NODE_LIMIT,depth:DEPTH_LIMIT,arrayElements:ARRAY_LIMIT,output:OUTPUT_LIMIT}};
+    let raw,rows=[],counts={add:0,remove:0,replace:0,move:0,copy:0,test:0};
+    if(mode==='diff'){
+      const ops=[];walkDiff(left,right,'',ops);
+      raw=pretty(opsToNode(ops),0)+'\n\n共 '+ops.length+' 个操作';
+      if(raw.length>OUTPUT_LIMIT)stop(OUTPUT_MSG);
+      for(let i=0;i<ops.length;i++){
+        const o=ops[i];counts[o.op]++;
+        rows.push({rowId:'O'+String(i+1).padStart(5,'0'),op:o.op,path:o.path,from:'',value:(o.op==='add'||o.op==='replace')?compact(o.value):'',status:'生成'});
+      }
+      baseStats.ops=ops.length;
+    }else{
+      const patchOps=validatePatch(right);
+      const out=applyPatch(left,patchOps);
+      raw=pretty(out,0)+'\n\n已应用 '+patchOps.length+' 条操作';
+      if(raw.length>OUTPUT_LIMIT)stop(OUTPUT_MSG);
+      for(let i=0;i<patchOps.length;i++){
+        const e=patchOps[i];counts[e.op]++;
+        rows.push({rowId:'O'+String(i+1).padStart(5,'0'),op:e.op,path:e.path,from:e.from,value:(e.op==='add'||e.op==='replace'||e.op==='test')?compact(e.value):'',status:'成功'});
+      }
+      baseStats.ops=patchOps.length;
+    }
+    const stats=Object.assign({},baseStats,{add:counts.add,remove:counts.remove,replace:counts.replace,move:counts.move,copy:counts.copy,test:counts.test,outputChars:raw.length});
+    const result=new String(raw);result.__xnJsonPatch={stats:stats,rows:rows};return result;
+  }catch(e){
+    if(e&&e.__fail!==undefined)return fail(e.__fail);
+    throw e;
+  }
 }
 function jxJsonc(s){
   const t=String(s);let out='',q=false;
