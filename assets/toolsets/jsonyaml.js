@@ -4285,42 +4285,136 @@ function jxEnv(s){
   return out.join('\n');
 }
 function envJx(s){
-  const raw=String(s);let mode='auto',body=raw;
-  const nl=raw.indexOf('\n');
-  if(nl>0){const m=raw.slice(0,nl).trim().match(/^(auto|string)$/i);if(m){mode=m[1].toLowerCase();body=raw.slice(nl+1);}}
-  else if(/^(auto|string)$/i.test(raw.trim()))return '请输入 .env 内容（KEY=VALUE，# 注释）';
-  if(!body.trim())return '请输入 .env 内容（KEY=VALUE，# 注释）';
-  const closeAt=(str,q)=>{let esc=false;for(let j=1;j<str.length;j++){const c=str.charAt(j);if(esc){esc=false;continue}if(c==='\\'&&q==='"'){esc=true;continue}if(c===q)return j}return -1};
-  const out=Object.create(null),seen=new Map(),badLines=[],quoteLines=[],dups=[];
-  body.split(/\r?\n/).forEach((line,idx)=>{
-    const ln=idx+1;
-    let t=line.trim();
-    if(!t||t.charAt(0)==='#')return;
-    if(/^export\s+/i.test(t))t=t.replace(/^export\s+/i,'');
-    const i=t.indexOf('=');
-    if(i<1){badLines.push(ln);return}
-    const k=t.slice(0,i).trim();
-    if(!k){badLines.push(ln);return}
-    let v=t.slice(i+1).trim();
-    if(v.charAt(0)==='"'||v.charAt(0)==="'"){
-      const q=v.charAt(0),end=closeAt(v,q);
-      if(end<0){quoteLines.push(ln);return}
-      const rest=v.slice(end+1).trim();
-      if(rest&&rest.charAt(0)!=='#'){badLines.push(ln);return}
-      v=v.slice(1,end);
-      if(q==='"')v=v.replace(/\\([nrt"\\])/g,(m,c)=>c==='n'?'\n':c==='r'?'\r':c==='t'?'\t':c);
-    }else{
-      const h=v.search(/\s#/);if(h>=0)v=v.slice(0,h).trim();
+  const INPUT_LIMIT=1000000,LINE_LIMIT=100000,LINES_LIMIT=25000,VARS_LIMIT=20000,OUTPUT_LIMIT=800000;
+  const EMPTY='请输入 .env 内容（KEY=VALUE，# 注释）';
+  const NO_VARS='未解析到变量（格式：KEY=VALUE）';
+  const MSG={input:'输入过大：最多支持 1000000 个 UTF-16 码元',lineLength:'单行过长：最多支持 100000 个字符',lines:'行数过多：最多支持 25000 行',vars:'变量过多：最多支持 20000 个变量',output:'输出过大：最多支持 800000 个输出字符'};
+  function fail(msg){const e=new String(msg);e.__xnError=1;e.__xnField='value';return e;}
+  function throwFail(msg){throw {__failMsg:msg};}
+  function quote(str){
+    const short={'"':'\\"','\\':'\\\\','\b':'\\b','\f':'\\f','\n':'\\n','\r':'\\r','\t':'\\t'};
+    let out='"';
+    for(let z=0;z<str.length;z++){
+      const ch=str[z],code=str.charCodeAt(z);
+      if(Object.prototype.hasOwnProperty.call(short,ch)){out+=short[ch];continue;}
+      if(code<0x20){out+='\\u'+code.toString(16).padStart(4,'0');continue;}
+      if(code>=0xD800&&code<=0xDBFF){
+        const next=z+1<str.length?str.charCodeAt(z+1):0;
+        if(next>=0xDC00&&next<=0xDFFF){out+=ch+str[z+1];z++;continue;}
+        out+='\\u'+code.toString(16).padStart(4,'0');continue;
+      }
+      if(code>=0xDC00&&code<=0xDFFF){out+='\\u'+code.toString(16).padStart(4,'0');continue;}
+      out+=ch;
     }
-    if(seen.has(k)){dups.push([k,seen.get(k),ln]);return}
-    seen.set(k,ln);
-    out[k]=mode==='string'?v:(v==='true'?true:v==='false'?false:(/^-?(0|[1-9]\d*)(\.\d+)?$/.test(v)&&String(Number(v))===v?Number(v):v));
-  });
-  if(badLines.length)return '失败：第 '+badLines.slice(0,5).join('、')+' 行不是 KEY=VALUE（应形如 KEY=VALUE）';
-  if(quoteLines.length)return '失败：第 '+quoteLines.slice(0,5).join('、')+' 行引号未闭合';
-  if(dups.length){const d=dups[0];return '失败：键名重复：'+d[0]+'（第 '+d[1]+' 行与第 '+d[2]+' 行）'}
-  if(!Object.keys(out).length)return '请输入至少一个 KEY=VALUE 变量（# 注释与空行会被忽略）';
-  return JSON.stringify(out,null,2);
+    return out+'"';
+  }
+  function trimA(t){return t.replace(/^[ \t\r]+|[ \t\r]+$/g,'');}
+  function canonDecimal(v){
+    const neg=v.startsWith('-');const body=neg?v.slice(1):v;const parts=body.split('.');
+    let frac=(parts[1]||'').replace(/0+$/,'');const int=parts[0];
+    if(!frac)return '0';
+    return (neg?'-':'')+int+'.'+frac;
+  }
+  function inferValue(v,mode){
+    if(mode==='string')return {kind:'string',value:v};
+    if(v==='true')return {kind:'boolean',value:true};
+    if(v==='false')return {kind:'boolean',value:false};
+    if(/^-?(?:0|[1-9]\d*)$/.test(v)){
+      if(v==='-0')return {kind:'string',value:v};
+      try{const b=BigInt(v);if(b<=9007199254740991n&&b>=-9007199254740991n)return {kind:'number',raw:v};}catch(e){}
+      return {kind:'string',value:v};
+    }
+    if(/^-?(?:0|[1-9]\d*)\.\d+$/.test(v)){
+      const canon=canonDecimal(v);
+      const digits=canon.replace(/^-/,'').replace('.','').replace(/^0+/,'').length;
+      if(canon===v&&digits<=15)return {kind:'number',raw:v};
+    }
+    return {kind:'string',value:v};
+  }
+  function scalarJson(node){
+    if(node.kind==='string')return quote(node.value);
+    if(node.kind==='number')return node.raw;
+    return node.value?'true':'false';
+  }
+  function serialize(entries){
+    const pad='  ';
+    return '{\n'+entries.map(e=>pad+quote(e.key)+': '+scalarJson(e.node)).join(',\n')+'\n}';
+  }
+  try{
+    const source=s==null?'':String(s),inputChars=source.length;
+    if(inputChars>INPUT_LIMIT)return fail(MSG.input);
+    const text=source.charCodeAt(0)===0xFEFF?source.slice(1):source;
+    let infer='auto',body=text;
+    const nl=text.indexOf('\n');
+    if(nl>0){
+      const cand=trimA(text.slice(0,nl)).toLowerCase();
+      if(cand==='auto'||cand==='string'){infer=cand;body=text.slice(nl+1);}
+    }else if(/^[ \t\r]*(?:auto|string)[ \t\r]*$/i.test(text))return fail(EMPTY);
+    if(/^[ \t\r\n]*$/.test(body))return fail(EMPTY);
+    const lines=body.split('\n').map(ln=>ln.endsWith('\r')?ln.slice(0,-1):ln);
+    if(lines.length>LINES_LIMIT)return fail(MSG.lines);
+    for(const ln of lines){if(ln.length>LINE_LIMIT)return fail(MSG.lineLength);}
+    const entries=[],seen=new Map(),bad=[],quotes=[],dups=[];
+    let comments=0,exportLines=0,numbers=0,booleans=0,strings=0;
+    for(let idx=0;idx<lines.length;idx++){
+      const ln=idx+1;let t=trimA(lines[idx]);
+      if(t==='')continue;
+      if(t[0]==='#'){comments++;continue;}
+      if(/^export[ \t]+/i.test(t)){t=t.replace(/^export[ \t]+/i,'');exportLines++;}
+      const eq=t.indexOf('=');
+      if(eq<1){bad.push(ln);continue;}
+      const key=trimA(t.slice(0,eq));
+      if(!key){bad.push(ln);continue;}
+      let val=trimA(t.slice(eq+1));
+      if(val[0]==='"'||val[0]==="'"){
+        const q=val[0];let j=1,close=-1;
+        while(j<val.length){
+          const c=val[j];
+          if(q==='"'&&c==='\\'){j+=2;continue;}
+          if(c===q){close=j;break;}
+          j++;
+        }
+        if(close<0){quotes.push(ln);continue;}
+        const rest=trimA(val.slice(close+1));
+        if(rest&&rest[0]!=='#'){bad.push(ln);continue;}
+        let inner=val.slice(1,close);
+        if(q==='"'){
+          let out='',z=0;const esc={n:'\n',r:'\r',t:'\t','"':'"','\\':'\\'};
+          while(z<inner.length){
+            const c=inner[z];
+            if(c==='\\'&&z+1<inner.length){
+              const e=inner[z+1];
+              if(Object.prototype.hasOwnProperty.call(esc,e)){out+=esc[e];z+=2;continue;}
+              out+='\\'+e;z+=2;continue;
+            }
+            out+=c;z++;
+          }
+          val=out;
+        }else val=inner;
+      }else{
+        const m=/\s#/.exec(val);
+        if(m)val=trimA(val.slice(0,m.index));
+      }
+      if(seen.has(key)){dups.push([key,seen.get(key),ln]);continue;}
+      seen.set(key,ln);
+      const node=inferValue(val,infer);
+      if(node.kind==='number')numbers++;else if(node.kind==='boolean')booleans++;else strings++;
+      entries.push({key:key,node:node,line:ln});
+    }
+    if(bad.length)return fail('失败：第 '+bad.slice(0,5).join('、')+' 行不是 KEY=VALUE（应形如 KEY=VALUE）');
+    if(quotes.length)return fail('失败：第 '+quotes.slice(0,5).join('、')+' 行引号未闭合');
+    if(dups.length){const d=dups[0];return fail('失败：键名重复：'+d[0]+'（第 '+d[1]+' 行与第 '+d[2]+' 行）');}
+    if(entries.length>VARS_LIMIT)return fail(MSG.vars);
+    if(!entries.length)return fail(NO_VARS);
+    const raw=serialize(entries)+'\n\n共 '+entries.length+' 个变量';
+    if(raw.length>OUTPUT_LIMIT)return fail(MSG.output);
+    const stats={status:'ok',infer:infer,lines:raw.split('\n').length,vars:entries.length,numbers:numbers,booleans:booleans,strings:strings,exportLines:exportLines,comments:comments,inputChars:inputChars,outputChars:raw.length,limits:{input:INPUT_LIMIT,lineLength:LINE_LIMIT,lines:LINES_LIMIT,vars:VARS_LIMIT,output:OUTPUT_LIMIT}};
+    const rows=entries.map((e,i)=>({rowId:'V'+String(i+1).padStart(5,'0'),key:e.key,jsonType:e.node.kind,value:scalarJson(e.node),line:e.line}));
+    const result=new String(raw);result.__xnFromenv={stats:stats,rows:rows};return result;
+  }catch(e){
+    if(e&&e.__failMsg)return fail(e.__failMsg);
+    return fail(EMPTY);
+  }
 }
 function yamlDocs(s){
   const raw=String(s);let mode='summary',body=raw;
