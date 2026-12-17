@@ -8148,17 +8148,202 @@ function jxPointer(s){
   }
 }
 function jxPickKeys(s){
-  const i=String(s).indexOf('\n'); if(i<0)return '首行写要保留的键（逗号分隔），其后 JSON';
-  const keys=String(s).slice(0,i).split(/[,，]/).map(x=>x.trim()).filter(Boolean);
-  if(!keys.length)return '请填写要保留的键';
-  let o;try{o=JSON.parse(String(s).slice(i+1))}catch(e){return 'JSON 解析失败：'+e.message}
-  const keep=new Set(keys);
-  const walk=v=>{
-    if(Array.isArray(v))return v.map(walk);
-    if(v&&typeof v==='object'){const out={};for(const k of Object.keys(v))if(keep.has(k))out[k]=walk(v[k]);return out;}
-    return v;
-  };
-  return JSON.stringify(walk(o),null,2);
+  const INPUT_LIMIT=2000000,NODE_LIMIT=40000,DEPTH_LIMIT=256,ARRAY_LIMIT=20000,OUTPUT_LIMIT=2000000;
+  const HEAD='首行写要保留的键（逗号分隔），其后 JSON';
+  const KEYS_EMPTY='请填写要保留的键';
+  const SYNTAX='JSON 解析失败：语法不正确，请检查双引号和括号；例如 {"name":"小凝","age":3}';
+  const DUP='JSON 成员重复：同一对象不能出现重复成员';
+  const DEPTH='JSON 嵌套过深：最多支持 256 层，根节点计 1 层';
+  const NODES='JSON 节点过多：最多支持 40000 个';
+  const ARR='数组元素过多：合计最多支持 20000 个';
+  const OUTPUT='裁剪结果过大：最多支持 2000000 个输出字符';
+  const fail=message=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};
+  if(typeof s!=='string')s=String(s==null?'':s);
+  const inputChars=s.length;
+  if(s.length>INPUT_LIMIT)return fail('JSON 输入过大：最多支持 2000000 个 UTF-16 码元');
+  const text=s.charCodeAt(0)===0xFEFF?s.slice(1):s;
+  const nl=text.indexOf('\n');
+  if(nl<0)return fail(HEAD);
+  let keyLine=text.slice(0,nl);
+  if(keyLine.endsWith('\r'))keyLine=keyLine.slice(0,-1);
+  keyLine=keyLine.replace(/^[ \t\r]+|[ \t\r]+$/g,'');
+  const keys=[];const keySeen=new Set();
+  for(const part of keyLine.split(/[,，]/)){
+    const k=part.replace(/^[ \t\r]+|[ \t\r]+$/g,'');
+    if(k&&!keySeen.has(k)){keySeen.add(k);keys.push(k);}
+  }
+  if(!keys.length)return fail(KEYS_EMPTY);
+  const jsonText=text.slice(nl+1);
+  function lexicalDepth(t){
+    let depth=0,inStr=false,esc=false;
+    for(let j=0;j<t.length;j++){
+      const c=t[j];
+      if(inStr){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')inStr=false;continue;}
+      if(c==='"')inStr=true;
+      else if(c==='{'||c==='['){if(++depth>DEPTH_LIMIT){const e=new Error('depth');e.__code='depth';throw e;}}
+      else if(c==='}'||c===']')depth--;
+    }
+  }
+  function makeParser(t){
+    const n=t.length,escMap={'"':'"','\\':'\\','/':'/','b':'\b','f':'\f','n':'\n','r':'\r','t':'\t'};
+    const numberRe=/-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;
+    let i=0;
+    const syntax=()=>{const e=new Error('syntax');e.__code='syntax';throw e};
+    const ws=()=>{while(i<n&&(t[i]===' '||t[i]==='\t'||t[i]==='\r'||t[i]==='\n'))i++};
+    function parseString(){
+      i++;let out='';
+      while(i<n){
+        const ch=t[i],code=t.charCodeAt(i);
+        if(ch==='"'){i++;return out;}
+        if(code<0x20)syntax();
+        if(ch!=='\\'){out+=ch;i++;continue;}
+        i++;
+        if(i>=n)syntax();
+        const e=t[i];i++;
+        if(Object.prototype.hasOwnProperty.call(escMap,e)){out+=escMap[e];continue;}
+        if(e!=='u')syntax();
+        if(i+4>n||!/^[0-9a-fA-F]{4}$/.test(t.slice(i,i+4)))syntax();
+        out+=String.fromCharCode(parseInt(t.slice(i,i+4),16));
+        i+=4;
+      }
+      syntax();
+    }
+    function parseValue(){
+      ws();
+      if(i>=n)syntax();
+      const ch=t[i];
+      if(ch==='{'){
+        i++;const pairs=[];ws();
+        if(t[i]==='}'){i++;return {kind:'object',pairs};}
+        while(true){
+          ws();if(i>=n||t[i]!=='"')syntax();
+          const key=parseString();
+          ws();if(t[i]!==':')syntax();i++;
+          const val=parseValue();
+          pairs.push([key,val]);
+          ws();
+          if(t[i]==='}'){i++;return {kind:'object',pairs};}
+          if(t[i]!==',')syntax();i++;
+          ws();if(t[i]==='}')syntax();
+        }
+      }
+      if(ch==='['){
+        i++;const items=[];ws();
+        if(t[i]===']'){i++;return {kind:'array',items};}
+        while(true){
+          items.push(parseValue());
+          ws();
+          if(t[i]===']'){i++;return {kind:'array',items};}
+          if(t[i]!==',')syntax();i++;
+          ws();if(t[i]===']')syntax();
+        }
+      }
+      if(ch==='"')return {kind:'string',value:parseString()};
+      if(t.startsWith('true',i)){i+=4;return {kind:'boolean',value:true};}
+      if(t.startsWith('false',i)){i+=5;return {kind:'boolean',value:false};}
+      if(t.startsWith('null',i)){i+=4;return {kind:'null',value:null};}
+      numberRe.lastIndex=i;const m=numberRe.exec(t);
+      if(m){const raw=m[0];i=numberRe.lastIndex;return {kind:'number',raw};}
+      syntax();
+    }
+    ws();const root=parseValue();ws();if(i!==n)syntax();
+    return root;
+  }
+  function scan(v,depth,counter){
+    counter.nodes++;
+    if(counter.nodes>NODE_LIMIT){const e=new Error('nodes');e.__code='nodes';throw e;}
+    if(depth>DEPTH_LIMIT){const e=new Error('depth');e.__code='depth';throw e;}
+    if(v.kind==='object'){
+      counter.objects++;
+      const seen=new Set();
+      for(const pair of v.pairs){
+        if(seen.has(pair[0])){const e=new Error('duplicate');e.__code='duplicate';throw e;}
+        seen.add(pair[0]);
+        scan(pair[1],depth+1,counter);
+      }
+    }else if(v.kind==='array'){
+      counter.arrays++;
+      counter.arrayElements+=v.items.length;
+      if(counter.arrayElements>ARRAY_LIMIT){const e=new Error('arrayElements');e.__code='arrayElements';throw e;}
+      for(const child of v.items)scan(child,depth+1,counter);
+    }else if(v.kind==='number'){
+      const num=Number(v.raw),finite=Number.isFinite(num);
+      const unsafe=!finite||(Number.isInteger(num)&&Math.abs(num)>Number.MAX_SAFE_INTEGER);
+      if(unsafe){counter.unsafeNumbers++;if(!finite)counter.overflowNumbers++;}
+    }
+  }
+  function compact(node){
+    if(node.kind==='null')return 'null';
+    if(node.kind==='boolean')return node.value?'true':'false';
+    if(node.kind==='number')return node.raw;
+    if(node.kind==='string')return JSON.stringify(node.value);
+    if(node.kind==='array')return '['+node.items.map(compact).join(',')+']';
+    return '{'+node.pairs.map(p=>JSON.stringify(p[0])+':'+compact(p[1])).join(',')+'}';
+  }
+  function pretty(node,level){
+    const pad='  '.repeat(level),inner='  '.repeat(level+1);
+    if(node.kind==='null')return 'null';
+    if(node.kind==='boolean')return node.value?'true':'false';
+    if(node.kind==='number')return node.raw;
+    if(node.kind==='string')return JSON.stringify(node.value);
+    if(node.kind==='array'){
+      if(!node.items.length)return '[]';
+      return '[\n'+node.items.map(x=>inner+pretty(x,level+1)).join(',\n')+'\n'+pad+']';
+    }
+    if(!node.pairs.length)return '{}';
+    return '{\n'+node.pairs.map(p=>inner+JSON.stringify(p[0])+': '+pretty(p[1],level+1)).join(',\n')+'\n'+pad+'}';
+  }
+  function utf16Slice(str,max){
+    if(str.length<=max)return str;
+    const budget=max-1;let out='',units=0;
+    for(const ch of str){const u=ch.length;if(units+u>budget)break;out+=ch;units+=u;}
+    return out+'…';
+  }
+  let root;
+  try{lexicalDepth(jsonText);root=makeParser(jsonText);}
+  catch(e){if(e&&e.__code==='depth')return fail(DEPTH);return fail(SYNTAX);}
+  const counter={nodes:0,objects:0,arrays:0,arrayElements:0,unsafeNumbers:0,overflowNumbers:0};
+  try{scan(root,1,counter);}
+  catch(e){
+    if(e&&e.__code==='duplicate')return fail(DUP);
+    if(e&&e.__code==='depth')return fail(DEPTH);
+    if(e&&e.__code==='nodes')return fail(NODES);
+    if(e&&e.__code==='arrayElements')return fail(ARR);
+    return fail(SYNTAX);
+  }
+  try{
+    const keep=new Set(keys),rows=[];let kept=0,dropped=0;
+    function escKey(k){return k.replace(/~/g,'~0').replace(/\//g,'~1');}
+    function record(path,key,action,val){
+      const c=compact(val);
+      rows.push({rowId:'K'+String(rows.length+1).padStart(5,'0'),path:path,key:key,action:action,kind:val.kind,chars:c.length,preview:utf16Slice(c,80)});
+      if(action==='keep')kept++;else dropped++;
+    }
+    function walk(v,path){
+      if(v.kind==='array')return {kind:'array',items:v.items.map((x,i)=>walk(x,path+'/'+i))};
+      if(v.kind==='object'){
+        const pairs=[];
+        for(const pair of v.pairs){
+          const childPath=path+'/'+escKey(pair[0]);
+          if(keep.has(pair[0])){
+            record(childPath,pair[0],'keep',pair[1]);
+            pairs.push([pair[0],walk(pair[1],childPath)]);
+          }else{
+            record(childPath,pair[0],'drop',pair[1]);
+          }
+        }
+        return {kind:'object',pairs};
+      }
+      return v;
+    }
+    const out=walk(root,'');
+    const raw=pretty(out,0);
+    if(raw.length>OUTPUT_LIMIT)return fail(OUTPUT);
+    const stats={status:'ok',keyCount:keys.length,kept:kept,dropped:dropped,nodes:counter.nodes,objects:counter.objects,arrays:counter.arrays,arrayElements:counter.arrayElements,unsafeNumbers:counter.unsafeNumbers,overflowNumbers:counter.overflowNumbers,inputChars:inputChars,jsonChars:jsonText.length,outputChars:raw.length,duplicateMembers:0,truncated:false,limits:{input:INPUT_LIMIT,nodes:NODE_LIMIT,depth:DEPTH_LIMIT,arrayElements:ARRAY_LIMIT,output:OUTPUT_LIMIT}};
+    const result=new String(raw);result.__xnPickKeys={stats:stats,rows:rows};return result;
+  }catch(e){
+    return fail('裁剪失败：当前输入超出浏览器处理能力，请减少嵌套、节点或记录数后重试');
+  }
 }
 function jxDropKeys(s){
   const i=String(s).indexOf('\n'); if(i<0)return '首行写要删除的键（逗号分隔），其后 JSON';
