@@ -1,6 +1,41 @@
 {
   "items": [
     {
+      "id": "zeebo-bencode",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R106：原候选 cidverse-cid-cobertura 模块过大且取回超时，S1 换页为 zeebo-bencode；依据 v1.0.0 go.mod/LICENSE、go1.27.5 编解码/错误探针与根包测试整理并升级 T-B。",
+      "date": "2026-12-18",
+      "fields": {
+        "summary": "Go 的 Bencode 编解码库：提供 EncodeBytes/EncodeString、DecodeBytes/DecodeString 与流式 Encoder/Decoder，支持结构体 bencode 标签、RAW 消息、自定义编解码接口与 tracer；API 类似 encoding/json，适合 BitTorrent 等 bencode 协议场景，但仓库多年未更新且错误输入可能留下部分解码结果。",
+        "capabilities": [
+          "API 类似标准库 JSON：EncodeBytes/EncodeString、DecodeBytes/DecodeString、NewEncoder/NewDecoder，另有 RawMessage、Marshaler/Unmarshaler 接口与 tracer；结构体用 `bencode:\"name\"` 标签映射。",
+          "本站 go1.27.5 探针：Data{Name:trae, Count:3, Items:[a b]} 经 EncodeBytes 得 39 字节 `d5:counti3e5:itemsl1:a1:be4:name4:traee`（键按字典序）；DecodeBytes 往返 DeepEqual=true；合法混合字典 `d3:bar3:baz3:fooi42ee` 解为 map bar=baz、foo=42；字符串 `13:hello bencode` 解码为 hello bencode。",
+          "错误路径：非法输入 `l` 返回非 nil 错误；畸形字典 `d3:foo3:bari42ee` 返回 EOF 错误但同时部分写入 foo=bar，提示解码失败时目标对象可能已被部分填充。",
+          "版本 v1.0.0（go.mod 仅声明 module，无外部依赖），`go test github.com/zeebo/bencode -count=1` 通过（0.582s）。"
+        ],
+        "use_cases": [
+          "BitTorrent 相关的 torrent 文件、tracker 响应等 bencode 数据编解码。",
+          "在 Go 服务中把 bencode 字典/列表解码为结构体或 map，并按需使用 bencode 标签映射字段。",
+          "需要流式读写 bencode 数据时使用 Encoder/Decoder，或通过 RawMessage 延迟解析子字段。"
+        ],
+        "boundaries": [
+          "仓库最近推送 2018-08-19、v1.0.0 之后无新版本；功能稳定但维护活跃度低，新协议/安全修复需自行评估。",
+          "探针显示畸形字典输入会返回 EOF 等错误但仍可能部分写入目标 map；生产解码错误后不应复用/信任已部分填充的对象，需丢弃或重建。",
+          "本站只验证结构体编码往返、字符串/整数/混合 map 与 2 个错误样本；未验证字节切片、指针/嵌套结构体、自定义 Marshaler/Unmarshaler、RawMessage、流式多值、深度递归/超大输入与并发安全。",
+          "库不提供协议层语义（如 torrent info hash、piece 校验、大小限制）；不可信网络输入需限制大小/深度并防资源耗尽。",
+          "版本 v1.0.0，LICENSE 为 MIT 风格文本（Copyright (c) 2013 The Authors (see AUTHORS)）；GitHub API license=mit，archived=false；分发前核对 AUTHORS/许可与无依赖声明。"
+        ],
+        "evidence": {
+          "build": "使用 github.com/zeebo/bencode v1.0.0（仓库 zeebo/bencode，master 最新标签）；go.mod 仅声明 module，无外部依赖；本站 go1.27.5 darwin/arm64 经模块代理获取，`go test github.com/zeebo/bencode -count=1` 通过（0.582s）。",
+          "license_check": "回读 v1.0.0 LICENSE 为 MIT 风格文本（Copyright (c) 2013 The Authors (see AUTHORS)）；GitHub API license=mit；仓库 archived=false，最近推送 2018-08-19。",
+          "observed": "EncodeBytes 得 39 字节 `d5:counti3e5:itemsl1:a1:be4:name4:traee` err=nil；DecodeBytes 往返 equal=true；混合 map `d3:bar3:baz3:fooi42ee` err=nil 得 bar=baz、foo=42；非法 `l` 返回非 nil 错误；畸形字典 `d3:foo3:bari42ee` 返回 EOF 但 map foo=bar 已部分写入。",
+          "note": "结果仅证明 v1.0.0 在 go1.27.5 下上述编解码样本与根包测试；不代表大输入/并发/协议层或错误恢复保证。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "github-com-lerenn-asyncapi-codegen",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R105：原候选 kitlerua-bbparser 重定向到 justakit/bbparser 且无 tag/proxy 版本，S1 换页为 asyncapi-codegen；依据 v0.65.1 go.mod/README/LICENSE、最小 AsyncAPI 2.6.0 规格生成/编译探针与 pkg/asyncapi 单测整理并升级 T-B。",
