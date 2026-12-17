@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>joeirimpan/go-frappe-client 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="joeirimpan/go-frappe-client 是 企业与办公 / ERP/CRM/HR 场景下的 Go 开源库，模块路径为 github.com/joeirimpan/go-frappe-client。 查看 Go 模块…">
+<meta name="description" content="Go 的 Frappe/ERPNext HTTP 客户端：支持 LoginAuth/BasicAuth/TokenAuth 认证与 cookie jar 会话，提供 Do/DoRaw/DoJSON 调用… 查看 Go 模块…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/enterprise/joeirimpan-go-frappe-client.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="joeirimpan/go-frappe-client 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="joeirimpan/go-frappe-client 是 企业与办公 / ERP/CRM/HR 场景下的 Go 开源库，模块路径为 github.com/joeirimpan/go-frappe-client。 查看 Go 模块…">
+<meta property="og:description" content="Go 的 Frappe/ERPNext HTTP 客户端：支持 LoginAuth/BasicAuth/TokenAuth 认证与 cookie jar 会话，提供 Do/DoRaw/DoJSON 调用… 查看 Go 模块…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/enterprise/joeirimpan-go-frappe-client.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="joeirimpan/go-frappe-client 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="joeirimpan/go-frappe-client 是 企业与办公 / ERP/CRM/HR 场景下的 Go 开源库，模块路径为 github.com/joeirimpan/go-frappe-client。 查看 Go 模块…">
+<meta name="twitter:description" content="Go 的 Frappe/ERPNext HTTP 客户端：支持 LoginAuth/BasicAuth/TokenAuth 认证与 cookie jar 会话，提供 Do/DoRaw/DoJSON 调用… 查看 Go 模块…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"joeirimpan/go-frappe-client","description":"joeirimpan/go-frappe-client 是 企业与办公 / ERP/CRM/HR 场景下的 Go 开源库，模块路径为 github.com/joeirimpan/go-frappe-client。","codeRepository":"https://github.com/joeirimpan/go-frappe-client","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/enterprise/joeirimpan-go-frappe-client.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"joeirimpan/go-frappe-client","description":"Go 的 Frappe/ERPNext HTTP 客户端：支持 LoginAuth/BasicAuth/TokenAuth 认证与 cookie jar 会话，提供 Do/DoRaw/DoJSON 调用…","codeRepository":"https://github.com/joeirimpan/go-frappe-client","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/enterprise/joeirimpan-go-frappe-client.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"企业与办公","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/enterprise/"},{"@type":"ListItem","position":4,"name":"joeirimpan/go-frappe-client","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/enterprise/joeirimpan-go-frappe-client.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/joeirimpan/go-frappe-client" data-key="joeirimpan-go-frappe-client">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/enterprise/index.html">企业与办公</a> / <a href="../../c/enterprise/erp/index.html">ERP/CRM/HR</a></p>
   <h1>joeirimpan/go-frappe-client</h1>
-  <p class="oss-lead">joeirimpan/go-frappe-client 是 企业与办公 / ERP/CRM/HR 场景下的 Go 开源库，模块路径为 github.com/joeirimpan/go-frappe-client。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">Go 的 Frappe/ERPNext HTTP 客户端：支持 LoginAuth/BasicAuth/TokenAuth 认证与 cookie jar 会话，提供 Do/DoRaw/DoJSON 调用…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：高</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/joeirimpan/go-frappe-client" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>joeirimpan/go-frappe-client 是 企业与办公 / ERP/CRM/HR 场景下的 Go 开源库，模块路径为 github.com/joeirimpan/go-frappe-client。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>Go 的 Frappe/ERPNext HTTP 客户端：支持 LoginAuth/BasicAuth/TokenAuth 认证与 cookie jar 会话，提供 Do/DoRaw/DoJSON 调用 /api/method/&lt;method&gt;（POST 表单、GET/DELETE 查询串、PUT 原始 body、DoJSON 反序列化；适合轻量调用 ERPNext 方法，但不检查 HTTP 状态码、无重试且上游用例依赖本地服务</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/joeirimpan/go-frappe-client" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/enterprise/erp/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>包名 frappe；导出 New(baseURI string, auth Auth, debug bool) (*Client,error)、LoginAuth{UserName,Password}、BasicAuth{APIKey,APISecret}、TokenAuth{APIKey,APISecret}（Auth 为 interface{}）；(*Client).Login()/SetHTTPClient(*http.Client)/Do/DoRaw/DoJSON；HTTPClient 接口（Do/DoRaw/DoJSON/GetClient）、NewHTTPClient(*http.Client,*log.Logger,bool) 与 HTTPResponse{Body []byte, Response *http.Response}；go.mod 仅 module 行无第三方依赖，运行仅标准库。</li><li>httptest 抓包探针：BasicAuth POST `erpnext.api.ping` 得路径 /api/method/erpnext.api.ping、body `a=1`、Authorization `Basic a2V5OnNlYw==`、Content-Type application/x-www-form-urlencoded、Accept application/json；GET 同 params 转 query `a=1`；DoRaw PUT 发送原始 JSON body 并保留 Content-Type application/json；DoRaw DELETE 将 raw bytes 直接作为 RawQuery（`a=1&amp;b=2`）；DoJSON 把 `{&quot;message&quot;:&quot;pong&quot;}` 解到 struct Message=&quot;pong&quot;。</li><li>认证/会话探针：TokenAuth 发送 `token tkey:tsec`；LoginAuth 的 New 先 POST baseURI 表单 `cmd=login&amp;pwd=pwd&amp;usr=usr`（无 Authorization），服务端 Set-Cookie `sid=abc123` 后，后续 Do GET 带 Cookie `sid=abc123`；未知 auth 类型 struct{}{} 静默不带认证头；调用方传入 headers 会被原地写入 Accept 与 Authorization（探针 hdr 事后含两值）；BasicAuth 客户端调用 Login() 因 c.auth.(*LoginAuth) 类型断言 panic（recover 捕获）。</li><li>错误/边界探针：DoJSON 对非 JSON 响应返回 `error parsing response` 并在默认 std log 打印 invalid character；500 响应 Do 返回 err=nil、status=500（不报错需自查 StatusCode）；`New(&quot;://bad&quot;,...)` 本身 err=nil，Do 返回 `request preparation failed`；baseURI 缺尾斜杠拼成 http://host:portapi/method/x 触发 invalid port 与 `request preparation failed`。上游 `go test github.com/joeirimpan/go-frappe-client -count=1` 离线 FAIL（exit=1）：唯一 TestFrappeClient 依赖真实 http://localhost:5001/、忽略 New 返回 nil/err 后对 nil client 调 Do 触发 nil pointer panic，且无断言只打印；探针通过 httptest 覆盖实际客户端行为。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/joeirimpan/go-frappe-client" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/enterprise/erp/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>Go 服务中轻量调用 Frappe/ERPNext 的自定义白名单方法（/api/method/module.api.method）：用 BasicAuth/TokenAuth 或 LoginAuth 登录并复用 cookie jar 会话。</li><li>ERPNext 后台脚本/运维工具做登录、读取或写入单据方法（如 ping、自定义 RPC）并反序列化 JSON 响应到结构体。</li><li>需要 raw body（DoRaw PUT JSON）或直接拼 query 的 REST 风格调用与简单集成测试（可注入自定义 *http.Client，go-frappe 探针即用 httptest 验证请求形状）。</li><li>作为旧项目/内部原型里的小型 Frappe HTTP 封装参考实现，学习表单登录 + cookie 认证/Header 认证两种路径。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>使用 github.com/joeirimpan/go-frappe-client 伪版本 v0.0.0-20200924054038-f74868b1629a（仓库 joeirimpan/go-frappe-client，无 tag，最后推送 2020-09-24）；go.mod 仅 module 行、无第三方依赖；本站 go1.27.5 darwin/arm64 经 goproxy.cn 获取；上游 `go test github.com/joeirimpan/go-frappe-client -count=1` 离线 FAIL（exit=1，仅 TestFrappeClient 依赖 localhost:5001 并 nil pointer panic，无断言）；本页探针用 httptest 在本机完成 12 个请求抓包与错误/panic 边界验证，源码/输出见 .trae/reports/oss/probes/R146-joeirimpan-go-frappe-client/。</dd></div><div><dt>license_check</dt><dd>回读模块缓存 LICENSE 为 MIT License，Copyright (c) 2018 Joe Paul；GitHub API license=mit；仓库 archived=false，默认分支 master，最近推送 2020-09-24。</dd></div><div><dt>observed</dt><dd>httptest capture: Basic POST /api/method/erpnext.api.ping body a=1 Authorization Basic a2V5OnNlYw== CT form-urlencoded Accept application/json; GET query a=1; PUT raw JSON body; DELETE raw query a=1&amp;b=2; DoJSON -&gt; message pong; Token auth token tkey:tsec; LoginAuth New POST / form cmd=login&amp;pwd=pwd&amp;usr=usr then Cookie sid=abc123 on next GET; unknown auth no header; caller headers mutated with Accept+Authorization; DoJSON non-json -&gt; error parsing response with stdout log; 500 -&gt; err=nil status=500; bad baseURI New err=nil then Do request preparation failed; missing trailing slash invalid port; Login on BasicAuth panics type assertion; upstream test offline only localhost:5001, nil pointer panic, no assertions, exit 1.</dd></div><div><dt>note</dt><dd>结果证明伪版本客户端在 httptest 下的请求形状/认证/错误边界；未对真实 Frappe/ERPNext 实例联调；上游测试离线不可用已如实记录。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/joeirimpan/go-frappe-client" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/enterprise/erp/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>上游测试非 hermetic 且离线失败：仅一个 TestFrappeClient，写死 http://localhost:5001/、忽略 New 返回错误、对 nil client 调用 Do 触发 nil pointer panic（go test 离线 exit=1、约 0.2-0.5s），且没有断言只 fmt.Println；不能以 go test 通过作为正确性证据，需像本页探针用 httptest 自行覆盖。</li><li>不检查 HTTP 状态与业务错误：Do/DoRaw/DoJSON 对 4xx/5xx 正常返回 HTTPResponse 与 body，err 仅在网络/请求构造/读取/JSON 解析失败时非 nil（500 探针 err=nil status=500）；调用方必须自行检查 Response.StatusCode 与 Frappe 响应体（如 exc/message）。</li><li>DoJSON 会吞掉非 JSON 响应并返回泛化错误 `error parsing response`：探针响应 not-json 时 err 非 nil、status=200、body 原样；同时默认 hLog 指向 os.Stdout，错误/请求失败即使 debug=false 也会打印 `base.HTTP:` 日志；错误消息只有固定文本（request preparation failed/request failed/error reading response/error parsing response），无原始错误包装。</li><li>baseURI 不校验且必须带尾斜杠：New 不做 URL 校验；`http://host:port`（缺 /）会拼成 `http://host:portapi/method/x` 导致 invalid port；`://bad` 在 New 也 err=nil，到 Do 才失败 `request preparation failed`；Login 也 POST 到 c.baseURI 本身，baseURI 为空或路径不同会导致登录地址异常。</li><li>认证 API 与 README 不一致：实际结构体字段为导出的大写 `UserName/Password`、`APIKey/APISecret`，README 示例用未导出小写 `userName/password`、`apiKey/apiSecret` 无法编译；Auth 是空接口 interface{}，传入未知/auth 为 nil 时 New 不报错且静默无认证头；BasicAuth 的 Base64 为 `fmt.Sprintf(&quot;%s:%s&quot;, key, secret)`。</li><li>Login/会话边界：New 在 LoginAuth 下自动先 Login()，失败返回 (nil, err)；Login() 内部硬类型断言 c.auth.(*LoginAuth)，对 BasicAuth/TokenAuth 客户端调用会 panic（探针捕获 type assertion 错误）；Login 不检查 HTTP 响应状态（服务端 401 仍可能被当作登录成功）；cookie jar 随 *http.Client 保留；TokenAuth 头格式 `token key:secret`。</li><li>请求细节与入参副作用：Do 对 POST/PUT 发送 params.Encode() 表单 body，DoRaw 对 GET/DELETE 将 reqBody 直接作为 RawQuery 字符串（需调用方自行编码，否则特殊字符可能非法）；req.Header=headers 后 Add Accept/Authorization 会原地修改调用方传入的 header map（探针 hdr 出现 Accept 与 Authorization）；默认 Content-Type 只在 POST/PUT 设为 application/x-www-form-urlencoded；默认 client 超时 7000ms。</li><li>自定义/扩展接口脆弱：HTTPClient.GetClient() 返回未导出类型 *httpClient，外部包难以直接引用/实现；SetHTTPClient 只接受 *http.Client，无法注入实现了 HTTPClient 的自定义传输；无 context.Context、无重试/退避、无分页/批量/CSRF token 处理、无并发限制；默认日志器绑定 stdout，debug 模式会打印请求 URI/状态/头（可能泄露 Authorization 头到日志）。</li><li>旧库维护状态：伪版本 v0.0.0-20200924054038-f74868b1629a（2020-09-24 最后推送，仓库 archived=false、master，无 tag）；go.mod 只有 module 行、无 go 指令与依赖锁定；2020 年后无更新，Frappe/ERPNext 新版本 API 变化（CSRF、Site 头、Token 前缀、分页/错误体结构）可能不兼容；import 包名为 frappe。</li><li>版本与许可：仓库 joeirimpan/go-frappe-client，LICENSE 为 MIT License（Copyright (c) 2018 Joe Paul），GitHub API license=mit；本次探针用本地 httptest 覆盖 12 个请求记录与错误/panic 边界，上游测试在 go1.27.5 darwin/arm64 离线 panic；未对真实 ERPNext 实例做端到端联调，也不验证登录密码安全/HTTPS/凭证存储。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=59f07b8957b8" defer></script>
+<script src="../../../assets/search-index-oss.js?v=5e7caa5d1bb8" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
