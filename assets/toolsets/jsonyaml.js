@@ -8993,26 +8993,42 @@ function mdList(s){
 
 
 function yamlDocsJson(s){
-  let t=String(s), mode='array';
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=msg=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYYdocs2json=meta;return out};
+  const src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(src.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  let t=src, mode='array';
   const mm=t.match(/^(array|ndjson)\r?\n/);
   if(mm){mode=mm[1];t=t.slice(mm[0].length)}
-  if(!t.trim())return '请输入 YAML（多文档用 --- 分隔）';
+  if(!t.trim())return fail('请输入 YAML（多文档用 --- 分隔）');
   const docs=t.split(/^[ \t]*---[ \t]*\r?$/m).map(x=>x.trim()).filter(Boolean);
-  if(!docs.length)return '请输入 YAML（多文档用 --- 分隔）';
+  if(!docs.length)return fail('请输入 YAML（多文档用 --- 分隔）');
   const arr=[];
   for(let k=0;k<docs.length;k++){
     const label='第 '+(k+1)+' 个文档';
     const bad=yamlPreflight(docs[k]);
     if(bad){
-      if(bad.startsWith('请输入有效 YAML：'))return '请输入有效 YAML（'+label+'）：'+bad.slice('请输入有效 YAML：'.length);
-      if(bad.startsWith('格式：'))return '格式：'+label+' '+bad.slice(3);
-      if(bad.startsWith('请输入 YAML（'))return '请输入 YAML（'+label+'没有有效内容）';
-      return bad;
+      if(bad.startsWith('请输入有效 YAML：'))return fail('请输入有效 YAML（'+label+'）：'+bad.slice('请输入有效 YAML：'.length));
+      if(bad.startsWith('格式：'))return fail('格式：'+label+' '+bad.slice(3));
+      if(bad.startsWith('请输入 YAML（'))return fail('请输入 YAML（'+label+'没有有效内容）');
+      return fail(bad);
     }
-    try{arr.push(yamlParse(docs[k]))}catch(e){return '请输入有效 YAML（'+label+'）：'+e.message}
+    try{arr.push(yamlParse(docs[k]))}catch(e){return fail('请输入有效 YAML（'+label+'）：'+e.message)}
   }
-  if(mode==='ndjson')return arr.map(x=>JSON.stringify(x)).join('\n');
-  return JSON.stringify(arr,null,2);
+  const raw=mode==='ndjson'?arr.map(x=>JSON.stringify(x)).join('\n'):JSON.stringify(arr,null,2);
+  if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const typeOf=x=>x===null?'null':Array.isArray(x)?'array':typeof x==='object'?'object':typeof x==='boolean'?'boolean':typeof x==='number'?'number':'string';
+  const rows=[];let overflow=false;
+  for(let k=0;k<arr.length;k++){
+    if(rows.length<50)rows.push({rowId:'Y'+String(rows.length+1).padStart(5,'0'),key:'文档 '+(k+1),type:typeOf(arr[k]),value:JSON.stringify(arr[k])});
+    else overflow=true;
+  }
+  if(overflow)rows.push({rowId:'Y'+String(rows.length+1).padStart(5,'0'),key:'…',type:'overflow',value:'—'});
+  const st={status:'ok',mode,docs:arr.length,items:rows.length,outputLines:raw.split('\n').length,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(raw,{stats:st,rows});
 }
 function schemaToTs(s){
   const str=String(s);

@@ -29061,7 +29061,7 @@
    "compose": "{mode}\n{value}",
    "example": "array\nname: 小凝\nage: 3\n---\nname: 小云\nage: 5",
    "submitLabel": "转换",
-   "hint": "多文档 YAML → JSON 数组或 NDJSON；坏文档会给序号与行号。",
+   "hint": "多文档 YAML 一次转成 JSON 数组或 NDJSON；坏文档会给序号与行号。含文档账本、统计与 TSV 导出，可复制文档。",
    "empty": "粘贴多文档 YAML，再点击「转换」",
    "presets": [
     {
@@ -29091,8 +29091,34 @@
       "mode": "array",
       "value": ""
      }
+    },
+    {
+     "label": "边界写法",
+     "values": {
+      "mode": "array",
+      "value": "a: 1\n---   \nb: 2\n---"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^(\\[|\\{|\\\"|true|false|null|-?[0-9])",
+    "title": "转换结果",
+    "tag": "YAML 多文档 → JSON · 文档账本"
+   },
+   "shape": "yaml-ydocs2json-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "yaml-ydocs2json-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonyaml::keysort": {
    "toolset": "jsonyaml",
