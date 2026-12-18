@@ -6049,23 +6049,77 @@ function jsonPtr(s){
   return emit(raw,{pointer:ptr,resultKind:KIND_OF(cur),steps:segs.length},rows);
 }
 function jsonKeysort(s){
-  let t=String(s), dir=1;
-  if(!t.trim())return '请输入 JSON 内容';
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=msg=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYKeysort=meta;return out};
+  const src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(src.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  let t=src, dir=1, mode='asc';
+  if(!t.trim())return fail('请输入 JSON 内容');
   const nl=t.indexOf('\n');
   if(nl>=0){
     const head=t.slice(0,nl).trim().toLowerCase();
-    if(head==='asc'||head==='desc'){if(head==='desc')dir=-1;t=t.slice(nl+1)}
-    else if(/^[a-z]+$/.test(head))return '格式：首行只能写 asc 或 desc（也可省略）';
-  }else if(/^(asc|desc)$/i.test(t.trim()))return '请输入 JSON 内容';
-  if(!t.trim())return '请输入 JSON 内容';
-  const r=jsonTryParse(t);
-  if(!r.ok)return r.err;
-  const sort=v=>{
-    if(Array.isArray(v))return v.map(sort);
-    if(v&&typeof v==='object'){const out=Object.create(null);const ks=Object.keys(v).sort();if(dir<0)ks.reverse();ks.forEach(k=>{out[k]=sort(v[k])});return out}
+    if(head==='asc'||head==='desc'){if(head==='desc'){dir=-1;mode='desc'}t=t.slice(nl+1)}
+    else if(/^[a-z]+$/.test(head))return fail('格式：首行只能写 asc 或 desc（也可省略）');
+  }else if(/^(asc|desc)$/i.test(t.trim()))return fail('请输入 JSON 内容');
+  if(!t.trim())return fail('请输入 JSON 内容');
+  function jsonErrPos(text){
+    let i=0;const n=text.length;
+    const mk=()=>{const before=text.slice(0,i);const ln=before.split('\n').length;const col=i-before.lastIndexOf('\n');return {ln,col}};
+    const isDigit=c=>c>='0'&&c<='9';
+    const ws=()=>{while(i<n&&/\s/.test(text[i]))i++};
+    const str=()=>{i++;while(i<n){const ch=text[i];if(ch==='\\'){i+=2;continue}if(ch==='"'){i++;return}if(ch==='\n'||ch==='\r')throw mk();i++}throw mk()};
+    const num=()=>{if(text[i]==='-')i++;if(i>=n)throw mk();if(text[i]==='0'){i++}else if(isDigit(text[i])){i++;while(i<n&&isDigit(text[i]))i++}else throw mk();if(text[i]==='.'){i++;if(!(i<n&&isDigit(text[i])))throw mk();while(i<n&&isDigit(text[i]))i++}if(text[i]==='e'||text[i]==='E'){i++;if(text[i]==='+'||text[i]==='-')i++;if(!(i<n&&isDigit(text[i])))throw mk();while(i<n&&isDigit(text[i]))i++}};
+    const val=()=>{
+      ws();if(i>=n)throw mk();const c=text[i];
+      if(c==='{'){i++;ws();if(text[i]==='}'){i++;return}while(true){ws();if(text[i]!=='"')throw mk();str();ws();if(text[i]!==':')throw mk();i++;val();ws();if(text[i]===','){i++;ws();if(text[i]==='}')throw mk();continue}if(text[i]==='}'){i++;return}throw mk()}}
+      if(c==='['){i++;ws();if(text[i]===']'){i++;return}while(true){val();ws();if(text[i]===','){i++;ws();if(text[i]===']')throw mk();continue}if(text[i]===']'){i++;return}throw mk()}}
+      if(c==='"'){str();return}
+      if(c==='-'||isDigit(c)){num();return}
+      if(text.startsWith('true',i)){i+=4;return}
+      if(text.startsWith('false',i)){i+=5;return}
+      if(text.startsWith('null',i)){i+=4;return}
+      throw mk();
+    };
+    try{val();ws();if(i<n)throw mk();return {ln:1,col:1}}catch(e){return e&&e.ln?e:{ln:1,col:1}}
+  }
+  let val;
+  try{val=JSON.parse(t)}catch(e){
+    const pos=jsonErrPos(t);
+    return fail('请输入有效 JSON：第 '+pos.ln+' 行第 '+pos.col+' 列，JSON 语法不正确，请检查括号、引号和逗号');
+  }
+  const rowsAll=[];let objects=0;
+  const IDENT=/^[A-Za-z_$][A-Za-z0-9_$]*$/;
+  const keyText=k=>IDENT.test(k)?k:'['+JSON.stringify(k)+']';
+  const childPath=(parent,k)=>{const part=keyText(k);return parent===''?part:(part.charAt(0)==='['?parent+part:parent+'.'+part)};
+  function sortVal(v,path){
+    if(Array.isArray(v))return v.map((x,idx)=>sortVal(x,(path||'')+'['+idx+']'));
+    if(v&&typeof v==='object'){
+      const before=Object.keys(v);
+      if(!before.length)return Object.create(null);
+      objects++;
+      const after=before.slice().sort();
+      if(dir<0)after.reverse();
+      rowsAll.push({path:path===''?'(root)':path,before:before.join(', '),after:after.join(', ')});
+      const out=Object.create(null);
+      for(let k=0;k<after.length;k++){const key=after[k];out[key]=sortVal(v[key],childPath(path,key))}
+      return out;
+    }
     return v;
-  };
-  return JSON.stringify(sort(r.val),null,2);
+  }
+  const sorted=sortVal(val,'');
+  const raw=JSON.stringify(sorted,null,2);
+  if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const rows=[];let overflow=false;
+  for(let i=0;i<rowsAll.length;i++){
+    if(rows.length<50){const r=rowsAll[i];rows.push({rowId:'K'+String(rows.length+1).padStart(5,'0'),path:r.path,before:r.before,after:r.after})}
+    else overflow=true;
+  }
+  if(overflow)rows.push({rowId:'K'+String(rows.length+1).padStart(5,'0'),path:'…',before:'—',after:'—'});
+  const st={status:'ok',mode,objects,items:rows.length,outputLines:raw.split('\n').length,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(raw,{stats:st,rows});
 }
 
 // ===== 开发速查（HTTP / MIME / Cron / Git / 端口）=====

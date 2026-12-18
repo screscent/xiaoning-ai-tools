@@ -29153,7 +29153,7 @@
    "compose": "{mode}\n{value}",
    "example": "asc\n{\n  \"z\": 1,\n  \"a\": { \"y\": 2, \"b\": 3 },\n  \"m\": [ { \"d\": 4, \"c\": 5 } ]\n}",
    "submitLabel": "排序",
-   "hint": "键名递归按码点升/降序；首行 asc/desc 可省略，特殊键不丢失。",
+   "hint": "键名按字母排序（升序、降序可选，数组元素递归）；特殊键不丢失。含键序账本、统计与 TSV 导出，可复制键序。",
    "empty": "粘贴 JSON，再点击「排序」",
    "presets": [
     {
@@ -29183,8 +29183,34 @@
       "mode": "asc",
       "value": ""
      }
+    },
+    {
+     "label": "边界写法",
+     "values": {
+      "mode": "asc",
+      "value": "{\"__proto__\":{\"x\":1},\"a\":2}"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^(\\[|\\{|\\\"|true|false|null|-?[0-9])",
+    "title": "排序结果",
+    "tag": "JSON 键排序 · 键序账本"
+   },
+   "shape": "yaml-keysort-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "yaml-keysort-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonyaml::mergepatch": {
    "toolset": "jsonyaml",
