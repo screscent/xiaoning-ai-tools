@@ -4326,12 +4326,34 @@ function ovenTemp(s){
   return fail(ERR);
 }
 function choreSchedule(s){
-  const p=s.split(/[\s,，]+/);if(p.length<3)return '请输入起始日、间隔天数与次数，如 2026-01-01,7,5';
-  const d=new Date(p[0]+'T00:00:00Z');const step=+p[1],n=Math.min(+p[2],20);
-  if(isNaN(d.getTime())||!step||!n)return '请输入有效日期（YYYY-MM-DD）、间隔天数（1–365）与次数（1–20）';
-  const out=['起始 '+p[0]+' ｜ 间隔 '+step+' 天 ｜ 共 '+n+' 次'];
-  for(let i=1;i<=n;i++){const x=new Date(d.getTime()+i*step*86400000);out.push(i+'. '+x.toISOString().slice(0,10)+'（周'+'日一二三四五六'[x.getUTCDay()]+'）')}
-  return out.join('\n')
+  const LIMITS={input:1000,output:10000};
+  const MISS='请输入起始日、间隔天数与次数，如 2026-01-01,7,5',ERR='请输入有效日期（YYYY-MM-DD）、间隔天数（1–365）与次数（1–20）';
+  const WD='日一二三四五六';
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'start';return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','start');
+  const toks=raw.trim()?raw.trim().split(/[\s,，]+/).filter(Boolean):[];
+  if(toks.length<3)return fail(MISS,'start');
+  const start=toks[0];
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(start))return fail(ERR,'start');
+  const d=new Date(start+'T00:00:00Z');
+  if(isNaN(d.getTime())||d.toISOString().slice(0,10)!==start)return fail(ERR,'start');
+  if(!/^\d+$/.test(toks[1]))return fail(ERR,'step');
+  const step=Number(toks[1]);
+  if(step<1||step>365)return fail(ERR,'step');
+  if(!/^\d+$/.test(toks[2]))return fail(ERR,'n');
+  const n=Number(toks[2]);
+  if(n<1||n>20)return fail(ERR,'n');
+  const rows=[];
+  for(let i=1;i<=n;i++){
+    const x=new Date(d.getTime()+i*step*86400000);
+    rows.push({rowId:'D'+String(i).padStart(5,'0'),seq:i,date:x.toISOString().slice(0,10),weekday:'周'+WD[x.getUTCDay()],days:i*step});
+  }
+  const lines=['起始 '+start+' ｜ 间隔 '+step+' 天 ｜ 共 '+n+' 次'];
+  rows.forEach(function(r){lines.push(r.seq+'. '+r.date+'（'+r.weekday+'）')});
+  const rawOut=lines.join('\n');
+  const stats={status:'ok',start:start,step:step,n:n,end:rows[n-1].date,outputChars:rawOut.length,outputLines:n+1,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYChore={stats:stats,rows:rows};return out;
 }
 function volumeConv(s){
   const t=s.trim();
