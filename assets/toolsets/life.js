@@ -4421,14 +4421,32 @@ function caffeine(s){
     '提示：个体差异大，仅作参考；每日总量建议 ≤400 mg';
 }
 function powerBill(s){
-  const raw=String(s).trim();
-  const toks=(raw.includes(',')||raw.includes('，'))?raw.split(/[,，]/).map(x=>x.trim()):raw.split(/\s+/);
-  if(toks.length<3||toks.some(x=>x===''||isNaN(Number(x))))return '请输入功率、每日小时、电价与天数，如 1000 5 0.6 30';
+  const LIMITS={input:1000,output:10000};
+  const ERR_MISS='请输入功率、每日小时、电价与天数，如 1000 5 0.6 30',ERR_RANGE='请输入有效参数：功率/小时/电价/天数需为正（小时 ≤24）';
+  const FIELDS=['w','hd','price','days'];
+  const REFS=[['空调',1500,8],['热水器',2000,2],['冰箱',100,24],['风扇',60,10]];
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'w';return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','w');
+  const tr=raw.trim();
+  const toks=(tr.includes(',')||tr.includes('，'))?tr.split(/[,，]/).map(x=>x.trim()):tr.split(/\s+/);
+  if(toks.length<3)return fail(ERR_MISS,'w');
+  for(let i=0;i<toks.length;i++){if(toks[i]===''||isNaN(Number(toks[i])))return fail(ERR_MISS,FIELDS[i]||'w')}
   const p=toks.map(Number);
   const w=p[0],hd=p[1],price=p[2],days=p.length>3?p[3]:30;
-  if(w<=0||hd<=0||hd>24||price<=0||days<=0)return '请输入有效参数：功率/小时/电价/天数需为正（小时 ≤24）';
-  const kwh=w*hd*days/1000, fee=kwh*price;
-  return '功率 '+w+' W ｜ 每天 '+hd+' 小时 ｜ '+days+' 天\n耗电 '+kwh.toFixed(2)+' 度（kWh）\n电费约 '+fee.toFixed(2)+' 元（'+price+' 元/度）\n日均 '+(fee/days).toFixed(2)+' 元 ｜ 每小时 '+(w*price/1000).toFixed(2)+' 元';
+  if(!(isFinite(w)&&w>0))return fail(ERR_RANGE,'w');
+  if(!(isFinite(hd)&&hd>0&&hd<=24))return fail(ERR_RANGE,'hd');
+  if(!(isFinite(price)&&price>0))return fail(ERR_RANGE,'price');
+  if(!(isFinite(days)&&days>0))return fail(ERR_RANGE,'days');
+  const kwh=w*hd*days/1000,fee=kwh*price,perHour=w*price/1000;
+  if(!(isFinite(kwh)&&isFinite(fee)&&isFinite(fee/days)&&isFinite(perHour)))return fail(ERR_RANGE,'w');
+  const kwhText=kwh.toFixed(2),feeText=fee.toFixed(2),pdText=(fee/days).toFixed(2),phText=perHour.toFixed(2);
+  const rawOut='功率 '+w+' W ｜ 每天 '+hd+' 小时 ｜ '+days+' 天\n耗电 '+kwhText+' 度（kWh）\n电费约 '+feeText+' 元（'+price+' 元/度）\n日均 '+pdText+' 元 ｜ 每小时 '+phText+' 元';
+  const calc=REFS.map(function(r){const rkRaw=r[1]*r[2]*days/1000,rfRaw=rkRaw*price;return {name:r[0],w:r[1],hd:r[2],kwh:Number(rkRaw.toFixed(2)),fee:Number(rfRaw.toFixed(2))}});
+  const maxFee=Math.max.apply(null,calc.map(x=>x.fee))||1;
+  const rows=calc.map(function(x,i){return {rowId:'C'+String(i+1).padStart(5,'0'),name:x.name,w:x.w,hd:x.hd,kwh:x.kwh,fee:x.fee,pct:Math.round(x.fee/maxFee*100),current:w===x.w&&hd===x.hd}});
+  const stats={status:'ok',w:w,hd:hd,price:price,days:days,kwh:Number(kwhText),kwhText:kwhText,fee:Number(feeText),feeText:feeText,perDayText:pdText,perHourText:phText,outputChars:rawOut.length,outputLines:4,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYBill={stats:stats,rows:rows};return out;
 }
 function alcohol(s){
   const LIMITS={input:1000,output:10000};
