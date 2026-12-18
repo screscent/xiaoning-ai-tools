@@ -4295,20 +4295,35 @@ function ingredient(s){
   return ok(rawOut,{stats:st,rows:rows});
 }
 function ovenTemp(s){
-  const str=String(s),m=str.match(/^(detail|brief|fan)\r?\n/);
-  let mode='detail',t=str;if(m){mode=m[1];t=str.slice(m[0].length)}
+  const LIMITS={input:1000,output:10000};
+  const ERR='请输入烤箱温度，如 180C 或 350F';
+  const BANDS=[['低温烘干',100],['低温慢烤',120],['中低温',150],['中温',160],['常用中温',180],['中高温',200],['高温',220],['超高温',240]];
+  const fail=(msg)=>{const out=new String(msg);out.__xnError=1;out.__xnField='n';return out};
+  const ok=(rawOut,mode,cOut,fOut,fanOut,unit)=>{const rows=BANDS.map(function(b,i){const bc=b[1],bf=Math.round(bc*9/5+32),bfan=Math.round(bc-20);return {rowId:'T'+String(i+1).padStart(5,'0'),name:b[0],celsius:bc,fahrenheit:bf,fan:bfan,current:cOut===bc}});const st={status:'ok',mode:mode,inputValue:unit==='C'?cOut:fOut,inputUnit:unit,celsius:cOut,fahrenheit:fOut,fan:fanOut,outputChars:rawOut.length,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};const out=new String(rawOut);out.__xnYOven={stats:st,rows:rows};return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符');
+  const m=raw.match(/^(detail|brief|fan)\r?\n/);
+  let mode='detail',t=raw;if(m){mode=m[1];t=raw.slice(m[0].length)}
   const u=t.trim().toUpperCase();
   let mm=u.match(/^([\d.]+)\s*C$/);
-  if(mm){const c=+mm[1],f=Math.round(c*9/5+32),fan=Math.round(c-20);
-    if(mode==='brief')return c+'°C = '+f+'°F';
-    if(mode==='fan')return '风炉参考 '+fan+'°C';
-    return '摄氏 '+c+'°C = 华氏 '+f+'°F\n风炉参考 '+fan+'°C\n平炉建议 上下火 '+c+'°C'}
+  if(mm){
+    const c=Number(mm[1]);if(!isFinite(c))return fail(ERR);
+    const f=Math.round(c*9/5+32),fan=Math.round(c-20);let rawOut;
+    if(mode==='brief')rawOut=c+'°C = '+f+'°F';
+    else if(mode==='fan')rawOut='风炉参考 '+fan+'°C';
+    else rawOut='摄氏 '+c+'°C = 华氏 '+f+'°F\n风炉参考 '+fan+'°C\n平炉建议 上下火 '+c+'°C';
+    return ok(rawOut,mode,c,f,fan,'C');
+  }
   mm=u.match(/^([\d.]+)\s*F$/);
-  if(mm){const f=+mm[1],c=Math.round((f-32)*5/9),fan=Math.round((f-32)*5/9-20);
-    if(mode==='brief')return f+'°F = '+c+'°C';
-    if(mode==='fan')return '风炉参考 '+fan+'°C';
-    return '华氏 '+f+'°F = 摄氏 '+c+'°C\n风炉参考 '+fan+'°C\n平炉建议 上下火 '+c+'°C'}
-  return '请输入烤箱温度，如 180C 或 350F'
+  if(mm){
+    const f=Number(mm[1]);if(!isFinite(f))return fail(ERR);
+    const c=Math.round((f-32)*5/9),fan=Math.round((f-32)*5/9-20);let rawOut;
+    if(mode==='brief')rawOut=f+'°F = '+c+'°C';
+    else if(mode==='fan')rawOut='风炉参考 '+fan+'°C';
+    else rawOut='华氏 '+f+'°F = 摄氏 '+c+'°C\n风炉参考 '+fan+'°C\n平炉建议 上下火 '+c+'°C';
+    return ok(rawOut,mode,c,f,fan,'F');
+  }
+  return fail(ERR);
 }
 function choreSchedule(s){
   const p=s.split(/[\s,，]+/);if(p.length<3)return '请输入起始日、间隔天数与次数，如 2026-01-01,7,5';

@@ -32,92 +32,26 @@
   "oven": {
    "toolset": "life",
    "fields": [
-    {
-     "id": "format",
-     "type": "segment",
-     "label": "输出格式",
-     "default": "detail",
-     "options": [
-      {
-       "value": "detail",
-       "label": "详情"
-      },
-      {
-       "value": "brief",
-       "label": "简版"
-      },
-      {
-       "value": "fan",
-       "label": "风炉"
-      }
-     ]
-    },
-    {
-     "id": "n",
-     "type": "number",
-     "label": "温度",
-     "default": "180",
-     "min": 0,
-     "step": 1,
-     "placeholder": "例如 180"
-    },
-    {
-     "id": "unit",
-     "type": "segment",
-     "label": "单位",
-     "default": "C",
-     "options": [
-      {
-       "value": "C",
-       "label": "°C"
-      },
-      {
-       "value": "F",
-       "label": "°F"
-      }
-     ]
-    }
+    { "id": "format", "type": "segment", "label": "输出格式", "default": "detail", "options": [ { "value": "detail", "label": "详情" }, { "value": "brief", "label": "简版" }, { "value": "fan", "label": "风炉" } ] },
+    { "id": "n", "type": "number", "label": "温度", "default": "180", "min": 0, "step": 1, "placeholder": "例如 180" },
+    { "id": "unit", "type": "segment", "label": "单位", "default": "C", "options": [ { "value": "C", "label": "°C" }, { "value": "F", "label": "°F" } ] }
    ],
    "compose": "{format}\n{n}{unit}",
    "example": "detail\n180C",
    "submitLabel": "换算",
-   "hint": "输入温度并选单位，一次给出摄氏/华氏、风炉参考与平炉建议。",
+   "hint": "输入温度并选单位，一次给出摄氏/华氏、风炉参考与平炉建议；档位快查账本对照 8 个常用档位；空内容给提示；带档位 TSV。",
    "empty": "输入温度与单位，点击「换算」查看结果",
+   "copyLabel": "复制结果",
    "presets": [
-    {
-     "label": "180°C",
-     "values": {
-      "format": "detail",
-      "n": "180",
-      "unit": "C"
-     }
-    },
-    {
-     "label": "200°C",
-     "values": {
-      "format": "detail",
-      "n": "200",
-      "unit": "C"
-     }
-    },
-    {
-     "label": "350°F",
-     "values": {
-      "format": "detail",
-      "n": "350",
-      "unit": "F"
-     }
-    },
-    {
-     "label": "160°C 风炉",
-     "values": {
-      "format": "fan",
-      "n": "160",
-      "unit": "C"
-     }
-    }
+    { "label": "180°C", "values": { "format": "detail", "n": "180", "unit": "C" } },
+    { "label": "200°C", "values": { "format": "detail", "n": "200", "unit": "C" } },
+    { "label": "350°F", "values": { "format": "detail", "n": "350", "unit": "F" } },
+    { "label": "160°C 风炉", "values": { "format": "fan", "n": "160", "unit": "C" } }
    ],
-   "composeMode": "raw"
+   "composeMode": "raw",
+   "result": { "view": "rv06", "title": "换算结果", "tag": "温度档位 · 参考账本" },
+   "shape": "life-oven-band-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "life-oven-band-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   },
   "water": {
    "toolset": "life",
