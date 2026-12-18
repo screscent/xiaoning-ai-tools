@@ -9512,24 +9512,57 @@ function jsonKeyCase(s){
   }
 }
 function jsonSizeMap(s){
-  const raw=String(s);
-  if(!raw.trim())return '请输入 JSON';
-  const r=jsonTryParse(raw);
-  if(!r.ok)return r.err;
-  const o=r.val;
-  if(o===null||typeof o!=='object')return '请输入 JSON 对象或数组（不支持标量根）';
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYSizemap=meta;return out};
+  const src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(src.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  if(!src.trim())return fail('请输入 JSON');
+  function jsonErrPos(text){
+    let i=0;const n=text.length;
+    const mk=()=>{const before=text.slice(0,i);const ln=before.split('\n').length;const col=i-before.lastIndexOf('\n');return {ln,col}};
+    const isDigit=c=>c>='0'&&c<='9';
+    const ws=()=>{while(i<n&&/\s/.test(text[i]))i++};
+    const str=()=>{i++;while(i<n){const ch=text[i];if(ch==='\\'){i+=2;continue}if(ch==='"'){i++;return}if(ch==='\n'||ch==='\r')throw mk();i++}throw mk()};
+    const num=()=>{if(text[i]==='-')i++;if(i>=n)throw mk();if(text[i]==='0'){i++}else if(isDigit(text[i])){i++;while(i<n&&isDigit(text[i]))i++}else throw mk();if(text[i]==='.'){i++;if(!(i<n&&isDigit(text[i])))throw mk();while(i<n&&isDigit(text[i]))i++}if(text[i]==='e'||text[i]==='E'){i++;if(text[i]==='+'||text[i]==='-')i++;if(!(i<n&&isDigit(text[i])))throw mk();while(i<n&&isDigit(text[i]))i++}};
+    const val=()=>{
+      ws();if(i>=n)throw mk();const c=text[i];
+      if(c==='{'){i++;ws();if(text[i]==='}'){i++;return}while(true){ws();if(text[i]!=='"')throw mk();str();ws();if(text[i]!==':')throw mk();i++;val();ws();if(text[i]===','){i++;ws();if(text[i]==='}')throw mk();continue}if(text[i]==='}'){i++;return}throw mk()}}
+      if(c==='['){i++;ws();if(text[i]===']'){i++;return}while(true){val();ws();if(text[i]===','){i++;ws();if(text[i]===']')throw mk();continue}if(text[i]===']'){i++;return}throw mk()}}
+      if(c==='"'){str();return}
+      if(c==='-'||isDigit(c)){num();return}
+      if(text.startsWith('true',i)){i+=4;return}
+      if(text.startsWith('false',i)){i+=5;return}
+      if(text.startsWith('null',i)){i+=4;return}
+      throw mk();
+    };
+    try{val();ws();if(i<n)throw mk();return {ln:1,col:1}}catch(e){return e&&e.ln?e:{ln:1,col:1}}
+  }
+  let o;
+  try{o=JSON.parse(src)}catch(e){const pos=jsonErrPos(src);return fail('请输入有效 JSON：第 '+pos.ln+' 行第 '+pos.col+' 列，JSON 语法不正确，请检查括号、引号和逗号');}
+  if(o===null||typeof o!=='object')return fail('请输入 JSON 对象或数组（不支持标量根）');
   const enc=x=>new TextEncoder().encode(JSON.stringify(x)).length;
-  const total=enc(o),rows=[];
-  if(Array.isArray(o))o.forEach((v,k)=>rows.push({k:'['+k+']',b:enc(v)}));
-  else Object.keys(o).forEach(k=>rows.push({k:k,b:enc(k)+1+enc(o[k])}));
-  if(!rows.length)return '请输入至少一个键或元素的 JSON';
-  rows.sort((a,b)=>b.b-a.b);
-  const sum=rows.reduce((x,y)=>x+y.b,0);
+  const total=enc(o),rawRows=[];
+  if(Array.isArray(o))o.forEach((v,k)=>rawRows.push({field:'['+k+']',bytes:enc(v)}));
+  else Object.keys(o).forEach(k=>rawRows.push({field:k,bytes:enc(k)+1+enc(o[k])}));
+  if(!rawRows.length)return fail('请输入至少一个键或元素的 JSON');
+  rawRows.sort((a,b)=>b.bytes-a.bytes);
+  const sum=rawRows.reduce((x,y)=>x+y.bytes,0);
   const pct=n=>total?(n/total*100).toFixed(1)+'%':'0.0%';
-  const rest=total-sum;
-  return '总体积 '+total+' 字节｜顶层 '+rows.length+' 项｜覆盖 '+pct(sum)+'\n'+
-    rows.map(r=>r.k+': '+r.b+' B（'+pct(r.b)+'）').join('\n')+'\n'+
-    '键名与结构: '+rest+' B（'+pct(rest)+'）';
+  const rest=total-sum,coverage=pct(sum),sp=pct(rest);
+  const lines=['总体积 '+total+' 字节｜顶层 '+rawRows.length+' 项｜覆盖 '+coverage];
+  const entries=rawRows.map(r=>{const p=pct(r.bytes),line=r.field+': '+r.bytes+' B（'+p+'）';lines.push(line);return {field:r.field,bytes:r.bytes,percent:p,line};});
+  const structLine='键名与结构: '+rest+' B（'+sp+'）';
+  lines.push(structLine);
+  const raw=lines.join('\n');
+  if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  entries.push({field:'键名与结构',bytes:rest,percent:sp,line:structLine});
+  const ledger=entries.length>50?entries.slice(0,50).concat([{field:'…',bytes:'—',percent:'—',line:'—'}]):entries;
+  const rows=ledger.map((e,i)=>({rowId:'S'+String(i+1).padStart(5,'0'),field:e.field,bytes:e.bytes,percent:e.percent,line:e.line}));
+  const st={status:'ok',topType:Array.isArray(o)?'array':'object',totalBytes:total,topItems:rawRows.length,items:rows.length,structureBytes:rest,coverage,structurePercent:sp,outputLines:raw.split('\n').length,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(raw,{stats:st,rows});
 }
 function jsonMergePatch(s){
   const LIMITS={input:1000000,lines:25000,output:100000};

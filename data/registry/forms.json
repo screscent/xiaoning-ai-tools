@@ -29752,7 +29752,7 @@
    "compose": "{value}",
    "example": "{\n  \"id\": 1,\n  \"name\": \"小凝\",\n  \"bio\": \"这是一段比较长的个人简介文本，用来占据更多体积。\",\n  \"tags\": [\"ai\", \"tool\"]\n}",
    "submitLabel": "分析",
-   "hint": "按顶层字段算字节与占比；含结构开销；坏 JSON 给行列。",
+   "hint": "看看 JSON 里谁最占体积；按顶层字段算字节与占比，含结构开销；坏 JSON 给行列；带分析账本与 TSV。",
    "empty": "粘贴 JSON，再点击「分析」",
    "presets": [
     {
@@ -29778,8 +29778,33 @@
      "values": {
       "value": ""
      }
+    },
+    {
+     "label": "边界写法",
+     "values": {
+      "value": "{\"中文\":\"体积\",\"emoji\":\"😀\",\"empty\":[]}"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^总体积 ",
+    "title": "体积分析",
+    "tag": "JSON 体积 · 占比账本"
+   },
+   "shape": "yaml-sizemap-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "yaml-sizemap-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "codec::b64e": {
    "toolset": "codec",
