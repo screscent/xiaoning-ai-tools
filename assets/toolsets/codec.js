@@ -109,15 +109,29 @@ function binD(s){
   return ok(rawOut,{stats:st,rows});
 }
 function rot13(s){
-  const str=String(s), m=str.match(/^(r13|r5|r18)\r?\n/);
-  let mode='r13', t=str;
-  if(m){mode=m[1];t=str.slice(m[0].length)}
-  if(!t.trim())return '请输入要位移的文本';
-  const letters=v=>v.replace(/[a-zA-Z]/g,c=>String.fromCharCode((c<='Z'?90:122)>=(c=c.charCodeAt(0)+13)?c:c-26));
-  const digits=v=>v.replace(/[0-9]/g,c=>String.fromCharCode((c.charCodeAt(0)-48+5)%10+48));
-  if(mode==='r5')return digits(t);
-  if(mode==='r18')return digits(letters(t));
-  return letters(t);
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=(msg)=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYRot13=meta;return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(raw.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  const m=raw.match(/^(r13|r5|r18)\r?\n/);let mode='r13',t=raw;
+  if(m){mode=m[1];t=raw.slice(m[0].length);}
+  if(!t.trim())return fail('请输入要位移的文本');
+  const rows=[];const cps=Array.from(t);let rawOut='',letters=0,digits=0;
+  for(let i=0;i<cps.length;i++){
+    const ch=cps[i],o=ch.codePointAt(0);let rch=ch,rule='不变';
+    if((mode==='r13'||mode==='r18')&&((o>=65&&o<=90)||(o>=97&&o<=122))){const base=o<=90?65:97;rch=String.fromCharCode(base+(o-base+13)%26);rule='字母 ROT13';letters++;}
+    else if((mode==='r5'||mode==='r18')&&o>=48&&o<=57){rch=String.fromCharCode(48+(o-48+5)%10);rule='数字 ROT5';digits++;}
+    else if((o>=65&&o<=90)||(o>=97&&o<=122))letters++;
+    else if(o>=48&&o<=57)digits++;
+    rawOut+=rch;
+    if(rows.length<50)rows.push({rowId:'I'+String(rows.length+1).padStart(5,'0'),original:ch,codepoint:'U+'+o.toString(16).toUpperCase().padStart(4,'0'),rule,result:rch});
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  if(cps.length>50&&rows.length===50)rows.push({rowId:'I00051',original:'\u2026',codepoint:'\u2026',rule:'\u2026',result:'\u2026'});
+  const st={status:'ok',inputChars:raw.length,chars:cps.length,letters,digits,outputChars:rawOut.length,outputLines:rawOut.split(/\r?\n/).length,items:rows.length,mode,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(rawOut,{stats:st,rows});
 }
 function caesar(s){
   const str=String(s);
