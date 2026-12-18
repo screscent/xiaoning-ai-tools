@@ -28660,7 +28660,7 @@
    "compose": "{mode}\n{value}",
    "example": "encode\n{\"a\":1,\"b\":{\"c\":2}}",
    "submitLabel": "转查询串",
-   "hint": "扁平化为 k=v 查询串（可切换不编码）；解析失败会给出行列。",
+   "hint": "扁平化后变查询串；可切换不编码。含严格解析、参数账本与 TSV 导出，可复制参数。",
    "empty": "粘贴 JSON，再点击「转查询串」",
    "presets": [
     {
@@ -28690,8 +28690,34 @@
       "mode": "encode",
       "value": "{bad}"
      }
+    },
+    {
+     "label": "数组与空值",
+     "values": {
+      "mode": "encode",
+      "value": "{\"a\":[1,2],\"b\":null,\"c\":{}}"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^.+$",
+    "title": "查询串结果",
+    "tag": "JSON 查询串 · 参数账本"
+   },
+   "shape": "yaml-query-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "yaml-query-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonyaml::toini": {
    "toolset": "jsonyaml",

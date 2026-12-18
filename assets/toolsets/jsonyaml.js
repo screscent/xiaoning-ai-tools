@@ -5022,14 +5022,23 @@ function json5Conv(s){
   return JSON.stringify(v,null,2);
 }
 function jsonQuery(s){
-  const raw=String(s);let mode='encode',body=raw;
-  const nl=raw.indexOf('\n');
-  if(nl>0){const m=raw.slice(0,nl).trim().match(/^(encode|raw)$/i);if(m){mode=m[1].toLowerCase();body=raw.slice(nl+1);}}
-  if(!body.trim())return '请输入 JSON 对象（如 {"a":1,"b":2}）';
+  const LIMITS={input:1000000,depth:64,output:100000};
+  const fail=msg=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,stats,rows)=>{const out=new String(raw);out.__xnYQuery={stats,rows};return out};
+  const src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  let mode='encode',body=src;
+  const nl=src.indexOf('\n');
+  if(nl>0){const m=src.slice(0,nl).trim().match(/^(encode|raw)$/i);if(m){mode=m[1].toLowerCase();body=src.slice(nl+1)}}
+  else if(/^(encode|raw)$/i.test(src.trim()))return fail('粘贴 JSON，转成查询串');
+  if(!body.trim())return fail('粘贴 JSON，转成查询串');
   const r=jsonTryParse(body);
-  if(!r.ok)return r.err;
+  if(!r.ok)return fail('JSON 解析失败：JSON 语法不正确，请检查括号、引号和逗号');
   const data=r.val;
-  if(data===null||typeof data!=='object'||Array.isArray(data))return '请输入 JSON 对象（不支持数组或标量根）';
+  if(data===null||typeof data!=='object'||Array.isArray(data))return fail('请输入 JSON 对象（不支持数组或标量根）');
+  const maxDepth=(v,d)=>{if(Array.isArray(v)){if(!v.length)return d;let m=d;for(const x of v){const z=maxDepth(x,d+1);if(z>m)m=z}return m}if(v&&typeof v==='object'){const ks=Object.keys(v);if(!ks.length)return d;let m=d;for(const k of ks){const z=maxDepth(v[k],d+1);if(z>m)m=z}return m}return d};
+  if(maxDepth(data,1)>LIMITS.depth)return fail('JSON 嵌套过深：最多支持 64 层');
   const flat=(v,pre,out)=>{
     if(v&&typeof v==='object'&&!Array.isArray(v)){
       const ks=Object.keys(v);
@@ -5038,11 +5047,25 @@ function jsonQuery(s){
     }else out[pre||'(root)']=Array.isArray(v)?JSON.stringify(v):v;
     return out;
   };
-  const f=flat(data,'',{});
+  const f=flat(data,'',Object.create(null));
   const keys=Object.keys(f);
-  if(!keys.length)return '请输入至少一个键的 JSON 对象';
-  const enc=v=>mode==='raw'?String(v):encodeURIComponent(v);
-  return keys.map(k=>enc(k)+'='+enc(f[k]===null?'':String(f[k]))).join('&');
+  if(!keys.length)return fail('请输入至少一个键的 JSON 对象');
+  const enc=v=>mode==='raw'?String(v):encodeURIComponent(String(v));
+  const entries=[],parts=[];
+  for(const k of keys){
+    const v=f[k];
+    const rawDisp=v===null?'null':String(v);
+    const outKey=enc(k),outVal=enc(v===null?'':rawDisp);
+    parts.push(outKey+'='+outVal);
+    entries.push({key:k,rawValue:rawDisp,outKey,outValue:outVal});
+  }
+  const rows=[];
+  for(const e of entries.slice(0,50))rows.push({rowId:'Q'+String(rows.length+1).padStart(5,'0'),key:e.key,rawValue:e.rawValue,outKey:e.outKey,outValue:e.outValue});
+  if(entries.length>50)rows.push({rowId:'Q'+String(rows.length+1).padStart(5,'0'),key:'…',rawValue:'—',outKey:'—',outValue:'—'});
+  const raw=parts.join('&');
+  if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const st={status:'ok',mode,params:keys.length,items:rows.length,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,depth:LIMITS.depth,output:LIMITS.output}};
+  return ok(raw,st,rows);
 }
 function yamlCheck(s){
   const INPUT_LIMIT=1000000,LINE_LIMIT=100000,LINES_LIMIT=25000,OUTPUT_LIMIT=800000;
