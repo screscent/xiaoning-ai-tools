@@ -9396,45 +9396,102 @@ function jsonSizeMap(s){
     '键名与结构: '+rest+' B（'+pct(rest)+'）';
 }
 function jsonMergePatch(s){
-  const t=String(s);
-  if(!t.trim())return '请输入两份 JSON（用单独一行 --- 分隔）';
-  const parts=t.split(/^[ \t]*---[ \t]*\r?$/m);
-  if(parts.length<2)return '格式：两份 JSON 之间用单独一行 --- 分隔';
-  const l=parts[0], r=parts.slice(1).join('\n---\n');
-  if(!l.trim()&&!r.trim())return '请输入两份 JSON（用单独一行 --- 分隔）';
-  if(!l.trim())return '请输入左侧 JSON（原对象）';
-  if(!r.trim())return '请输入右侧 JSON（目标对象）';
-  const rl=jsonTryParse(l);
-  if(!rl.ok)return rl.err.replace(/^请输入有效 JSON：/,'请输入有效 JSON（左侧）：');
-  const rr=jsonTryParse(r);
-  if(!rr.ok)return rr.err.replace(/^请输入有效 JSON：/,'请输入有效 JSON（右侧）：');
-  const a=rl.val,b=rr.val;
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'left';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYMergePatch=meta;return out};
+  const src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(src.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  if(!src.trim())return fail('请输入两份 JSON（用单独一行 --- 分隔）');
+  const parts=src.split(/^[ \t]*---[ \t]*\r?$/m);
+  if(parts.length<2)return fail('格式：两份 JSON 之间用单独一行 --- 分隔');
+  const left=parts[0], right=parts.slice(1).join('\n---\n');
+  if(!left.trim()&&!right.trim())return fail('请输入两份 JSON（用单独一行 --- 分隔）');
+  if(!left.trim())return fail('请输入左侧 JSON（原对象）','left');
+  if(!right.trim())return fail('请输入右侧 JSON（目标对象）','right');
+  function jsonErrPos(text){
+    let i=0;const n=text.length;
+    const mk=()=>{const before=text.slice(0,i);const ln=before.split('\n').length;const col=i-before.lastIndexOf('\n');return {ln,col}};
+    const isDigit=c=>c>='0'&&c<='9';
+    const ws=()=>{while(i<n&&/\s/.test(text[i]))i++};
+    const str=()=>{i++;while(i<n){const ch=text[i];if(ch==='\\'){i+=2;continue}if(ch==='"'){i++;return}if(ch==='\n'||ch==='\r')throw mk();i++}throw mk()};
+    const num=()=>{if(text[i]==='-')i++;if(i>=n)throw mk();if(text[i]==='0'){i++}else if(isDigit(text[i])){i++;while(i<n&&isDigit(text[i]))i++}else throw mk();if(text[i]==='.'){i++;if(!(i<n&&isDigit(text[i])))throw mk();while(i<n&&isDigit(text[i]))i++}if(text[i]==='e'||text[i]==='E'){i++;if(text[i]==='+'||text[i]==='-')i++;if(!(i<n&&isDigit(text[i])))throw mk();while(i<n&&isDigit(text[i]))i++}};
+    const val=()=>{
+      ws();if(i>=n)throw mk();const c=text[i];
+      if(c==='{'){i++;ws();if(text[i]==='}'){i++;return}while(true){ws();if(text[i]!=='"')throw mk();str();ws();if(text[i]!==':')throw mk();i++;val();ws();if(text[i]===','){i++;ws();if(text[i]==='}')throw mk();continue}if(text[i]==='}'){i++;return}throw mk()}}
+      if(c==='['){i++;ws();if(text[i]===']'){i++;return}while(true){val();ws();if(text[i]===','){i++;ws();if(text[i]===']')throw mk();continue}if(text[i]===']'){i++;return}throw mk()}}
+      if(c==='"'){str();return}
+      if(c==='-'||isDigit(c)){num();return}
+      if(text.startsWith('true',i)){i+=4;return}
+      if(text.startsWith('false',i)){i+=5;return}
+      if(text.startsWith('null',i)){i+=4;return}
+      throw mk();
+    };
+    try{val();ws();if(i<n)throw mk();return {ln:1,col:1}}catch(e){return e&&e.ln?e:{ln:1,col:1}}
+  }
+  function parseJson(body,side,field){
+    try{return {ok:true,val:JSON.parse(body)}}
+    catch(e){const pos=jsonErrPos(body);return {ok:false,msg:'请输入有效 JSON（'+side+'）：第 '+pos.ln+' 行第 '+pos.col+' 列，JSON 语法不正确，请检查括号、引号和逗号',field}}
+  }
+  const pl=parseJson(left,'左侧','left');if(!pl.ok)return fail(pl.msg,pl.field);
+  const pr=parseJson(right,'右侧','right');if(!pr.ok)return fail(pr.msg,pr.field);
+  const a=pl.val,b=pr.val;
   const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+  const hasOwn=(o,k)=>!!o&&Object.prototype.hasOwnProperty.call(o,k);
   const same=(x,y)=>{
     if(x===y)return true;
+    if(x===null||y===null)return false;
     if(typeof x!==typeof y)return false;
-    if(x&&y&&typeof x==='object'){
-      if(Array.isArray(x)!==Array.isArray(y))return false;
-      if(Array.isArray(x))return x.length===y.length&&x.every((v,i)=>same(v,y[i]));
-      const kx=Object.keys(x),ky=Object.keys(y);
-      if(kx.length!==ky.length)return false;
-      return kx.every(k=>k in y&&same(x[k],y[k]));
-    }
-    return false;
+    if(typeof x!=='object')return false;
+    if(Array.isArray(x)!==Array.isArray(y))return false;
+    if(Array.isArray(x))return x.length===y.length&&x.every((v,idx)=>same(v,y[idx]));
+    const kx=Object.keys(x),ky=Object.keys(y);
+    if(kx.length!==ky.length)return false;
+    return kx.every(k=>hasOwn(y,k)&&same(x[k],y[k]));
   };
   const patch=(x,y)=>{
     if(!isObj(y))return y;
     if(!isObj(x))x={};
-    const out={};
-    for(const k of Object.keys(x))if(!(k in y))out[k]=null;
+    const out=Object.create(null);
+    for(const k of Object.keys(x))if(!hasOwn(y,k))out[k]=null;
     for(const k of Object.keys(y)){
-      if(!(k in x))out[k]=y[k];
+      if(!hasOwn(x,k))out[k]=y[k];
       else if(isObj(x[k])&&isObj(y[k])){const p=patch(x[k],y[k]);if(Object.keys(p).length)out[k]=p;}
       else if(!same(x[k],y[k]))out[k]=y[k];
     }
     return out;
   };
-  return JSON.stringify(patch(a,b),null,2);
+  const patched=patch(a,b);
+  const raw=JSON.stringify(patched,null,2);
+  if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const IDENT=/^[A-Za-z_$][A-Za-z0-9_$]*$/;
+  const keyText=k=>IDENT.test(k)?k:'['+JSON.stringify(k)+']';
+  const childPath=(parent,k)=>{const part=keyText(k);return parent===''?part:(part.charAt(0)==='['?parent+part:parent+'.'+part)};
+  const compact=v=>JSON.stringify(v);
+  const rowsAll=[];
+  const collect=(pv,x,path)=>{
+    if(!isObj(pv))return;
+    for(const k of Object.keys(pv)){
+      const v=pv[k], np=childPath(path,k), has=isObj(x)&&hasOwn(x,k);
+      if(v===null)rowsAll.push({path:np,action:'删除',value:'null'});
+      else if(isObj(v)){
+        if(!Object.keys(v).length)rowsAll.push({path:np,action:has?'替换':'新增',value:'{}'});
+        else collect(v,has?x[k]:{},np);
+      } else rowsAll.push({path:np,action:has?'替换':'新增',value:compact(v)});
+    }
+  };
+  if(isObj(patched))collect(patched,isObj(a)?a:{},'');else rowsAll.push({path:'(root)',action:'替换',value:compact(patched)});
+  let added=0,removed=0,replaced=0;
+  for(const r of rowsAll){if(r.action==='新增')added++;else if(r.action==='删除')removed++;else replaced++;}
+  const rows=[];let overflow=false;
+  for(let i=0;i<rowsAll.length;i++){
+    if(rows.length<50){const r=rowsAll[i];rows.push({rowId:'M'+String(rows.length+1).padStart(5,'0'),path:r.path,action:r.action,value:r.value})}
+    else overflow=true;
+  }
+  if(overflow)rows.push({rowId:'M'+String(rows.length+1).padStart(5,'0'),path:'…',action:'overflow',value:'—'});
+  const st={status:'ok',ops:rowsAll.length,added,removed,replaced,items:rows.length,outputLines:raw.split('\n').length,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(raw,{stats:st,rows});
 }
 function jsonPatchApply(s){
   const str=String(s);
