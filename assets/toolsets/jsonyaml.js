@@ -4380,34 +4380,50 @@ function json2ini(s){
   return ok(raw,st,rows);
 }
 function ini2json(s){
-  const raw=String(s);
-  if(!raw.trim())return '请输入 INI 文本（如 [server] 与 port=8080）';
-  const out={};let cur=null,seen=false;
-  const lines=raw.split(/\r?\n/);
-  for(let n=0;n<lines.length;n++){
-    const l=lines[n].trim();
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=msg=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,stats,rows)=>{const out=new String(raw);out.__xnYFromIni={stats,rows};return out};
+  const src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  const lines=src.split(/\r?\n/);
+  if(lines.length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  const hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+  const define=(o,k,v)=>Object.defineProperty(o,k,{value:v,enumerable:true,writable:true,configurable:true});
+  const out=Object.create(null);let cur=null,curSection=null;const sectionNames=new Set();
+  const rows=[];let overflow=false,assignments=0;
+  const addRow=(section,key,raw,val)=>{assignments++;if(rows.length<50)rows.push({rowId:'C'+String(rows.length+1).padStart(5,'0'),section,key,rawValue:raw,value:val});else overflow=true};
+  for(let idx=0;idx<lines.length;idx++){
+    const n=idx+1;
+    const l=lines[idx].trim();
     if(!l||l.startsWith(';')||l.startsWith('#'))continue;
     const m=l.match(/^\[(.*)\]$/);
     if(m){
       const name=m[1].trim();
-      if(!name)return '格式：第 '+(n+1)+' 行节名为空';
-      if(out[name]!==undefined&&(out[name]===null||typeof out[name]!=='object'||Array.isArray(out[name])))
-        return '格式：第 '+(n+1)+' 行节 ['+name+'] 与顶层键冲突';
-      out[name]=out[name]||{};cur=out[name];seen=true;continue;
+      if(!name)return fail('格式：第 '+n+' 行节名为空');
+      if(hasOwn(out,name)&&(out[name]===null||typeof out[name]!=='object'||Array.isArray(out[name])))return fail('格式：第 '+n+' 行节 ['+name+'] 与顶层键冲突');
+      if(!hasOwn(out,name))define(out,name,Object.create(null));
+      sectionNames.add(name);cur=out[name];curSection=name;continue;
     }
-    if(l.startsWith('['))return '格式：第 '+(n+1)+' 行节名写法应为 [名称]';
+    if(l.startsWith('['))return fail('格式：第 '+n+' 行节名写法应为 [名称]');
     const i=l.indexOf('=');
-    if(i<1)return '格式：第 '+(n+1)+' 行缺少 = 或 [节]';
+    if(i<1)return fail('格式：第 '+n+' 行缺少 = 或 [节]');
     const k=l.slice(0,i).trim();
-    if(!k)return '格式：第 '+(n+1)+' 行键名为空';
-    let raw2=l.slice(i+1).trim();
-    if(/^".*"$/.test(raw2)||/^'.*'$/.test(raw2))raw2=raw2.slice(1,-1);
-    const v=/^-?\d+$/.test(raw2)?Number(raw2):/^-?\d+\.\d+$/.test(raw2)?Number(raw2):raw2==='true'?true:raw2==='false'?false:raw2;
-    if(cur)cur[k]=v;else out[k]=v;
-    seen=true;
+    if(!k)return fail('格式：第 '+n+' 行键名为空');
+    const raw=l.slice(i+1).trim();
+    const target=cur!==null?cur:out;
+    if(hasOwn(target,k))return fail('格式：第 '+n+' 行键 ['+k+'] 重复');
+    let s2=raw;
+    if(/^".*"$/.test(s2)||/^'.*'$/.test(s2))s2=s2.slice(1,-1);
+    const v=/^-?\d+$/.test(s2)?Number(s2):/^-?\d+\.\d+$/.test(s2)?Number(s2):s2==='true'?true:s2==='false'?false:s2;
+    define(target,k,v);
+    addRow(cur===null?'(顶层)':curSection,k,raw,JSON.stringify(v));
   }
-  if(!seen)return '请输入 INI 文本（如 [server] 与 port=8080）';
-  return JSON.stringify(out,null,2);
+  if(overflow)rows.push({rowId:'C'+String(rows.length+1).padStart(5,'0'),section:'…',key:'…',rawValue:'—',value:'—'});
+  const raw=JSON.stringify(out,null,2);
+  if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const st={status:'ok',sections:sectionNames.size,assignments,items:rows.length,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(raw,st,rows);
 }
 function json2md(s){
   const INPUT_LIMIT=1000000,LINE_LIMIT=100000,LINES_LIMIT=25000,OUTPUT_LIMIT=800000;
