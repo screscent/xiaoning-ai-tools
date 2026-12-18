@@ -30412,60 +30412,40 @@
    "toolset": "codec",
    "composeMode": "raw",
    "fields": [
-    {
-     "id": "shift",
-     "type": "stepper",
-     "label": "位移量",
-     "default": "3",
-     "min": 1,
-     "max": 25,
-     "step": 1
-    },
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 12,
-     "label": "文本",
-     "default": "Hello",
-     "placeholder": "粘贴要位移的文本"
-    }
+    { "id": "shift", "type": "stepper", "label": "位移量", "default": "3", "min": 1, "max": 25, "step": 1 },
+    { "id": "value", "type": "text", "multiline": true, "rows": 12, "label": "文本", "default": "Hello", "placeholder": "粘贴要位移的文本" }
    ],
    "compose": "{shift}\n{value}",
    "example": "3\nHello",
    "submitLabel": "位移",
-   "hint": "凯撒位移；位移量 1–25 可选。",
+   "hint": "凯撒位移；位移量 1–25 可选。逐个字符给出原字符、位移规则与结果账本；空内容给提示；带片段 TSV。",
    "empty": "填写位移量并粘贴文本，再点击「位移」",
+   "copyLabel": "复制结果",
    "presets": [
     {
      "label": "位移 3",
-     "values": {
-      "shift": "3",
-      "value": "Hello"
-     }
+     "values": { "shift": "3", "value": "Hello" }
     },
     {
      "label": "位移 13",
-     "values": {
-      "shift": "13",
-      "value": "Hello"
-     }
+     "values": { "shift": "13", "value": "Hello" }
     },
     {
      "label": "位移 25",
-     "values": {
-      "shift": "25",
-      "value": "Ab"
-     }
+     "values": { "shift": "25", "value": "Ab" }
     },
     {
      "label": "空内容",
-     "values": {
-      "shift": "3",
-      "value": ""
-     }
+     "values": { "shift": "3", "value": "" }
+    },
+    {
+     "label": "边界回绕",
+     "values": { "shift": "7", "value": "ZzAa" }
     }
-   ]
+   ],
+   "result": { "view": "rv07", "allowPlainOutput": true, "title": "位移结果", "tag": "凯撒位移 · 映射账本" },
+   "shape": "codec-caesar-ledger",
+   "workspace": { "model": "W-05+W-12", "relation": "R4", "layout": "codec-caesar-ledger", "result": "rv07", "initialRun": true, "presetToggle": true, "copyRaw": true, "live": false }
   },
   "codec::morse": {
    "toolset": "codec",

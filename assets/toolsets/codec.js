@@ -134,13 +134,28 @@ function rot13(s){
   return ok(rawOut,{stats:st,rows});
 }
 function caesar(s){
-  const str=String(s);
-  if(!str.trim())return '请输入要位移的文本';
-  let t=str, shift=3;
-  const m=str.match(/^([0-9]{1,2})\r?\n/);
-  if(m){const n=parseInt(m[1],10);if(n>=1&&n<=25){shift=n;t=str.slice(m[0].length);}}
-  if(!t.trim())return '请输入要位移的文本';
-  return t.replace(/[a-zA-Z]/g,c=>{const b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-b+shift)%26+b)});
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=(msg)=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYCaesar=meta;return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(raw.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  if(!raw.trim())return fail('请输入要位移的文本');
+  let shift=3,t=raw;const m=raw.match(/^([0-9]{1,2})\r?\n/);
+  if(m){const n=parseInt(m[1],10);if(n>=1&&n<=25){shift=n;t=raw.slice(m[0].length);}}
+  if(!t.trim())return fail('请输入要位移的文本');
+  const rows=[];const cps=Array.from(t);let rawOut='',letters=0;
+  for(let i=0;i<cps.length;i++){
+    const ch=cps[i],o=ch.codePointAt(0);let rch=ch,rule='不变';
+    if(o>=65&&o<=90){rch=String.fromCharCode((o-65+shift)%26+65);rule='字母 +'+shift;letters++;}
+    else if(o>=97&&o<=122){rch=String.fromCharCode((o-97+shift)%26+97);rule='字母 +'+shift;letters++;}
+    rawOut+=rch;
+    if(rows.length<50)rows.push({rowId:'I'+String(rows.length+1).padStart(5,'0'),original:ch,codepoint:'U+'+o.toString(16).toUpperCase().padStart(4,'0'),rule,result:rch});
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  if(cps.length>50&&rows.length===50)rows.push({rowId:'I00051',original:'\u2026',codepoint:'\u2026',rule:'\u2026',result:'\u2026'});
+  const st={status:'ok',inputChars:raw.length,chars:cps.length,letters,shift,outputChars:rawOut.length,outputLines:rawOut.split(/\r?\n/).length,items:rows.length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(rawOut,{stats:st,rows});
 }
 const MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
 function morseE(s){
