@@ -3490,65 +3490,24 @@
   "brew": {
    "toolset": "life",
    "fields": [
-    {
-     "id": "g",
-     "type": "number",
-     "label": "咖啡粉（g）",
-     "default": "15",
-     "min": 5,
-     "max": 60,
-     "step": 0.5,
-     "placeholder": "例如 15"
-    },
-    {
-     "id": "r",
-     "type": "number",
-     "label": "粉水比（1:r）",
-     "default": "15",
-     "min": 8,
-     "max": 20,
-     "step": 0.5,
-     "placeholder": "例如 15"
-    }
+    { "id": "g", "type": "number", "label": "咖啡粉（g）", "default": "15", "min": 5, "max": 60, "step": 0.5, "placeholder": "例如 15" },
+    { "id": "r", "type": "number", "label": "粉水比（1:r）", "default": "15", "min": 8, "max": 20, "step": 0.5, "placeholder": "例如 15" }
    ],
    "compose": "{g},{r}",
    "example": "15,15",
    "submitLabel": "计算",
-   "hint": "填写粉量与粉水比，一次给出注水量、闷蒸与两段注水节点，以及水温与研磨建议。",
+   "hint": "填粉量与粉水比，一次给出注水量、闷蒸与两段注水节点、水温与研磨建议；分段账本用占比条对照三段水量；空内容给提示；带分段 TSV。",
    "empty": "填写粉量与粉水比后点击「计算」",
-   "result": {
-    "primaryIndex": 1
-   },
+   "copyLabel": "复制结果",
    "presets": [
-    {
-     "label": "15g 1:15",
-     "values": {
-      "g": "15",
-      "r": "15"
-     }
-    },
-    {
-     "label": "15g 1:12",
-     "values": {
-      "g": "15",
-      "r": "12"
-     }
-    },
-    {
-     "label": "20g 1:16",
-     "values": {
-      "g": "20",
-      "r": "16"
-     }
-    },
-    {
-     "label": "30g 1:15",
-     "values": {
-      "g": "30",
-      "r": "15"
-     }
-    }
-   ]
+    { "label": "15g 1:15", "values": { "g": "15", "r": "15" } },
+    { "label": "15g 1:12", "values": { "g": "15", "r": "12" } },
+    { "label": "20g 1:16", "values": { "g": "20", "r": "16" } },
+    { "label": "30g 1:15", "values": { "g": "30", "r": "15" } }
+   ],
+   "result": { "view": "rv06", "title": "估算结果", "tag": "分段注水 · 注水账本", "primaryIndex": 1 },
+   "shape": "life-brew-pour-plan",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "life-brew-pour-plan", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   },
   "health::water": {
    "toolset": "health",

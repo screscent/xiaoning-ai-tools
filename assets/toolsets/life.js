@@ -6875,21 +6875,27 @@ function fridgeCalc(s){
     '提示：四周留 5 cm 风道；冷冻室别塞满，保持冷气循环';
 }
 function brewCalc(s){
-  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const LIMITS={input:1000,output:10000};
+  const ERR_MISS='请输入咖啡粉量（5~60 g），如 15',ERR_G='请输入咖啡粉量：5~60 g',ERR_R='请输入粉水比：1:8~1:20';
+  const STAGES=['闷蒸','第一段','第二段'];
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'g';return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','g');
+  const parts=raw.split(/[,，]/).map(x=>x.trim());
   const gRaw=parts[0]||'';
-  if(gRaw==='')return '请输入咖啡粉量（5~60 g），如 15';
+  if(gRaw==='')return fail(ERR_MISS,'g');
   const g=Number(gRaw);
-  if(!Number.isFinite(g)||g<5||g>60)return '请输入咖啡粉量：5~60 g';
+  if(!Number.isFinite(g)||g<5||g>60)return fail(ERR_G,'g');
   const rRaw=(parts[1]||'').trim();
   const r=rRaw===''?15:Number(rRaw);
-  if(!Number.isFinite(r)||r<8||r>20)return '请输入粉水比：1:8~1:20';
-  const total=Math.round(g*r), bloom=Math.round(g*2), half=Math.round(total/2);
-  const time=total<=200?'2:00':total<=350?'2:30':'3:00';
-  return g+' g ｜ 粉水比 1:'+r+'\n'+
-    '注水 '+total+' ml（含闷蒸 '+bloom+' ml）\n'+
-    '分段：闷蒸 '+bloom+' ml 30s → 至 '+half+' ml → 补至 '+total+' ml\n'+
-    '水温 92℃ ｜ 总时长约 '+time+' ｜ 研磨中细\n'+
-    '提示：闷蒸后轻摇粉层；最后一段中心注水，避免通道效应';
+  if(!Number.isFinite(r)||r<8||r>20)return fail(ERR_R,'r');
+  const total=Math.round(g*r),bloom=Math.round(g*2),half=Math.round(total/2);
+  const time=total<=200?'2:00':(total<=350?'2:30':'3:00');
+  const rawOut=g+' g ｜ 粉水比 1:'+r+'\n注水 '+total+' ml（含闷蒸 '+bloom+' ml）\n分段：闷蒸 '+bloom+' ml 30s → 至 '+half+' ml → 补至 '+total+' ml\n水温 92℃ ｜ 总时长约 '+time+' ｜ 研磨中细\n提示：闷蒸后轻摇粉层；最后一段中心注水，避免通道效应';
+  const vols=[bloom,half-bloom,total-half],cums=[bloom,half,total];
+  const rows=STAGES.map(function(st,i){return {rowId:'W'+String(i+1).padStart(5,'0'),stage:st,stageVol:vols[i],cumulative:cums[i],pct:Math.round(vols[i]/total*100)}});
+  const stats={status:'ok',g:g,r:r,total:total,bloom:bloom,half:half,time:time,outputChars:rawOut.length,outputLines:5,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYBrew={stats:stats,rows:rows};return out;
 }
 
 const GEN={ ing:ingredient,oven:ovenTemp,chore:choreSchedule,vol:volumeConv,dil:dilution,food:lifeFood,sleep:lifeSleep,water:lifeWater,caffeine:caffeine,bill:powerBill,alcohol:alcohol,pet:petAge,ac:acSize,sugar:sugar,volweight:volWeight,coin:coinChange,tipsplit:tipSplit,paint:paintCalc,rice:riceCook,box:boxEstimate,wash:washCalc,petfood:petFood,emwater:emWater,fridge:fridgeCalc,brew:brewCalc};
