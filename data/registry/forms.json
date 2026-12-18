@@ -29321,7 +29321,7 @@
    "compose": "{paths}\n{json}",
    "example": "user.name,user.age,meta.tags,items.0.name\n{\n  \"user\": { \"name\": \"小凝\", \"age\": 3 },\n  \"meta\": { \"tags\": [\"ai\", \"tool\"] },\n  \"items\": [ { \"name\": \"a\" }, { \"name\": \"b\" } ]\n}",
    "submitLabel": "取值",
-   "hint": "一次查多个字段；点号/Pointer，缺失显示（缺失），坏 JSON 给行列。",
+   "hint": "一次查多个字段的值；支持点号与 JSON Pointer，缺失显示（缺失），坏 JSON 给行列。含取值账本、统计与 TSV 导出，可复制取值。",
    "empty": "填写路径并粘贴 JSON，再点击「取值」",
    "presets": [
     {
@@ -29351,8 +29351,34 @@
       "paths": "user.name,user.missing,user.age",
       "json": "{\n  \"user\": { \"name\": \"小凝\", \"age\": 3 },\n  \"meta\": { \"tags\": [\"ai\", \"tool\"] },\n  \"items\": [ { \"name\": \"a\" }, { \"name\": \"b\" } ]\n}"
      }
+    },
+    {
+     "label": "边界写法",
+     "values": {
+      "paths": "/a~1b,/c~0d,/",
+      "json": "{\"a/b\":1,\"c~d\":2}"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^.+ = ",
+    "title": "取值结果",
+    "tag": "多路径取值 · 取值账本"
+   },
+   "shape": "yaml-multipath-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "yaml-multipath-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonyaml::patchapply": {
    "toolset": "jsonyaml",

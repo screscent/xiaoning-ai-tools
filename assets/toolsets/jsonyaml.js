@@ -9169,15 +9169,44 @@ function schemaToMd(s){
   return '| 字段 | 类型 | 必填 | 说明 |\n|---|---|---|---|\n'+rows.join('\n');
 }
 function jsonMultiPath(s){
-  const str=String(s);
-  if(!str.trim())return '请输入路径与 JSON';
-  const i=str.indexOf('\n');
-  if(i<0)return '格式：第 1 行写路径（逗号分隔，支持 a.b 或 /a/b），其后粘贴 JSON';
-  const paths=str.slice(0,i).split(/[,，]/).map(x=>x.trim()).filter(Boolean);
-  if(!paths.length)return '请输入至少一个路径（逗号分隔）';
-  const r=jsonTryParse(str.slice(i+1));
-  if(!r.ok)return r.err;
-  const o=r.val;
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'paths';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYMultiPath=meta;return out};
+  const src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(src.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  if(!src.trim())return fail('请输入路径与 JSON');
+  const i=src.indexOf('\n');
+  if(i<0)return fail('格式：第 1 行写路径（逗号分隔，支持 a.b 或 /a/b），其后粘贴 JSON');
+  const paths=src.slice(0,i).split(/[,，]/).map(x=>x.trim()).filter(Boolean);
+  if(!paths.length)return fail('请输入至少一个路径（逗号分隔）');
+  const body=src.slice(i+1);
+  function jsonErrPos(text){
+    let i=0;const n=text.length;
+    const mk=()=>{const before=text.slice(0,i);const ln=before.split('\n').length;const col=i-before.lastIndexOf('\n');return {ln,col}};
+    const isDigit=c=>c>='0'&&c<='9';
+    const ws=()=>{while(i<n&&/\s/.test(text[i]))i++};
+    const str=()=>{i++;while(i<n){const ch=text[i];if(ch==='\\'){i+=2;continue}if(ch==='"'){i++;return}if(ch==='\n'||ch==='\r')throw mk();i++}throw mk()};
+    const num=()=>{if(text[i]==='-')i++;if(i>=n)throw mk();if(text[i]==='0'){i++}else if(isDigit(text[i])){i++;while(i<n&&isDigit(text[i]))i++}else throw mk();if(text[i]==='.'){i++;if(!(i<n&&isDigit(text[i])))throw mk();while(i<n&&isDigit(text[i]))i++}if(text[i]==='e'||text[i]==='E'){i++;if(text[i]==='+'||text[i]==='-')i++;if(!(i<n&&isDigit(text[i])))throw mk();while(i<n&&isDigit(text[i]))i++}};
+    const val=()=>{
+      ws();if(i>=n)throw mk();const c=text[i];
+      if(c==='{'){i++;ws();if(text[i]==='}'){i++;return}while(true){ws();if(text[i]!=='"')throw mk();str();ws();if(text[i]!==':')throw mk();i++;val();ws();if(text[i]===','){i++;ws();if(text[i]==='}')throw mk();continue}if(text[i]==='}'){i++;return}throw mk()}}
+      if(c==='['){i++;ws();if(text[i]===']'){i++;return}while(true){val();ws();if(text[i]===','){i++;ws();if(text[i]===']')throw mk();continue}if(text[i]===']'){i++;return}throw mk()}}
+      if(c==='"'){str();return}
+      if(c==='-'||isDigit(c)){num();return}
+      if(text.startsWith('true',i)){i+=4;return}
+      if(text.startsWith('false',i)){i+=5;return}
+      if(text.startsWith('null',i)){i+=4;return}
+      throw mk();
+    };
+    try{val();ws();if(i<n)throw mk();return {ln:1,col:1}}catch(e){return e&&e.ln?e:{ln:1,col:1}}
+  }
+  let o;
+  try{o=JSON.parse(body)}catch(e){
+    const pos=jsonErrPos(body);
+    return fail('请输入有效 JSON：第 '+pos.ln+' 行第 '+pos.col+' 列，JSON 语法不正确，请检查括号、引号和逗号','json');
+  }
   const segsOf=p=>{
     if(p==='/')return [];
     if(p.startsWith('/'))return p.slice(1).split('/').map(x=>x.replace(/~1/g,'/').replace(/~0/g,'~'));
@@ -9185,14 +9214,31 @@ function jsonMultiPath(s){
   };
   for(const p of paths){
     const segs=segsOf(p);
-    if(p!=='/'&&segs.some(x=>x===''))return '格式：路径「'+p+'」含空段';
+    if(p!=='/'&&segs.some(x=>x===''))return fail('格式：路径「'+p+'」含空段','paths');
   }
+  const own=(obj,k)=>!!obj&&Object.prototype.hasOwnProperty.call(obj,k);
   const get=p=>{
     let cur=o;
-    for(const seg of segsOf(p)){if(cur==null)return undefined;cur=cur[seg];}
+    for(const seg of segsOf(p)){
+      if(cur===null||cur===undefined)return undefined;
+      if(typeof cur!=='object')return undefined;
+      if(!own(cur,seg))return undefined;
+      cur=cur[seg];
+    }
     return cur;
   };
-  return paths.map(p=>{const v=get(p);return p+' = '+(v===undefined?'(缺失)':JSON.stringify(v));}).join('\n');
+  const entries=paths.map(p=>{const v=get(p);const miss=v===undefined;return {path:p,status:miss?'缺失':'命中',value:miss?'(缺失)':JSON.stringify(v)}});
+  const raw=entries.map(e=>e.path+' = '+e.value).join('\n');
+  if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const rows=[];let overflow=false;
+  for(const e of entries){
+    if(rows.length<50)rows.push({rowId:'P'+String(rows.length+1).padStart(5,'0'),path:e.path,status:e.status,value:e.value});
+    else overflow=true;
+  }
+  if(overflow)rows.push({rowId:'P'+String(rows.length+1).padStart(5,'0'),path:'…',status:'overflow',value:'—'});
+  let found=0,missing=0;for(const e of entries){if(e.status==='命中')found++;else missing++;}
+  const st={status:'ok',paths:entries.length,found,missing,items:rows.length,outputLines:raw.split('\n').length,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(raw,{stats:st,rows});
 }
 function jsonKeyCase(s){
   const INPUT_LIMIT=1000000,NODE_LIMIT=40000,DEPTH_LIMIT=256,ARRAY_LIMIT=20000,OUTPUT_LIMIT=800000;
