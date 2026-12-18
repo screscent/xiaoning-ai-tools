@@ -29598,7 +29598,7 @@
    "compose": "{value}",
    "example": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"name\": { \"type\": \"string\", \"description\": \"名称\" },\n    \"meta\": { \"type\": \"object\", \"properties\": { \"active\": { \"type\": \"boolean\", \"description\": \"是否启用\" } } }\n  },\n  \"required\": [\"name\"]\n}",
    "submitLabel": "转换",
-   "hint": "Schema 变字段表；嵌套/数组/枚举展开；说明中的 | 会转义。",
+   "hint": "把 JSON Schema 变成字段说明表；嵌套/数组/枚举展开；说明中的 | 会转义；带字段账本与 TSV。",
    "empty": "粘贴 JSON Schema，再点击「转换」",
    "presets": [
     {
@@ -29624,8 +29624,33 @@
      "values": {
       "value": ""
      }
+    },
+    {
+     "label": "边界写法",
+     "values": {
+      "value": "{\"type\":\"object\",\"properties\":{\"a\":{\"type\":\"string\",\"description\":\"x|y\\nz\"}},\"required\":[\"a\"]}"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^\\|",
+    "title": "字段说明表",
+    "tag": "JSON Schema · 字段账本"
+   },
+   "shape": "yaml-schema2md-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "yaml-schema2md-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonyaml::schema2ts": {
    "toolset": "jsonyaml",

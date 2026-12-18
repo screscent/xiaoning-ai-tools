@@ -9138,13 +9138,41 @@ function schemaToTs(s){
   return ifs.join('\n\n');
 }
 function schemaToMd(s){
-  if(!String(s).trim())return '请输入 JSON Schema';
-  const r=jsonTryParse(String(s));
-  if(!r.ok)return r.err;
-  const o=r.val;
-  if(o===null||typeof o!=='object'||Array.isArray(o)||!o.properties||typeof o.properties!=='object')return '请输入包含 properties 的 JSON Schema';
-  const keys=Object.keys(o.properties);
-  if(!keys.length)return '请输入至少一个字段的 Schema';
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=msg=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYSchema2md=meta;return out};
+  const src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(src.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  if(!src.trim())return fail('请输入 JSON Schema');
+  function jsonErrPos(text){
+    let i=0;const n=text.length;
+    const mk=()=>{const before=text.slice(0,i);const ln=before.split('\n').length;const col=i-before.lastIndexOf('\n');return {ln,col}};
+    const isDigit=c=>c>='0'&&c<='9';
+    const ws=()=>{while(i<n&&/\s/.test(text[i]))i++};
+    const str=()=>{i++;while(i<n){const ch=text[i];if(ch==='\\'){i+=2;continue}if(ch==='"'){i++;return}if(ch==='\n'||ch==='\r')throw mk();i++}throw mk()};
+    const num=()=>{if(text[i]==='-')i++;if(i>=n)throw mk();if(text[i]==='0'){i++}else if(isDigit(text[i])){i++;while(i<n&&isDigit(text[i]))i++}else throw mk();if(text[i]==='.'){i++;if(!(i<n&&isDigit(text[i])))throw mk();while(i<n&&isDigit(text[i]))i++}if(text[i]==='e'||text[i]==='E'){i++;if(text[i]==='+'||text[i]==='-')i++;if(!(i<n&&isDigit(text[i])))throw mk();while(i<n&&isDigit(text[i]))i++}};
+    const val=()=>{
+      ws();if(i>=n)throw mk();const c=text[i];
+      if(c==='{'){i++;ws();if(text[i]==='}'){i++;return}while(true){ws();if(text[i]!=='"')throw mk();str();ws();if(text[i]!==':')throw mk();i++;val();ws();if(text[i]===','){i++;ws();if(text[i]==='}')throw mk();continue}if(text[i]==='}'){i++;return}throw mk()}}
+      if(c==='['){i++;ws();if(text[i]===']'){i++;return}while(true){val();ws();if(text[i]===','){i++;ws();if(text[i]===']')throw mk();continue}if(text[i]===']'){i++;return}throw mk()}}
+      if(c==='"'){str();return}
+      if(c==='-'||isDigit(c)){num();return}
+      if(text.startsWith('true',i)){i+=4;return}
+      if(text.startsWith('false',i)){i+=5;return}
+      if(text.startsWith('null',i)){i+=4;return}
+      throw mk();
+    };
+    try{val();ws();if(i<n)throw mk();return {ln:1,col:1}}catch(e){return e&&e.ln?e:{ln:1,col:1}}
+  }
+  let o;
+  try{o=JSON.parse(src)}catch(e){const pos=jsonErrPos(src);return fail('请输入有效 JSON：第 '+pos.ln+' 行第 '+pos.col+' 列，JSON 语法不正确，请检查括号、引号和逗号');}
+  const isPlain=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+  if(!isPlain(o)||!isPlain(o.properties))return fail('请输入包含 properties 的 JSON Schema');
+  const props=o.properties;
+  const keys=Object.keys(props);
+  if(!keys.length)return fail('请输入至少一个字段的 Schema');
   const esc=x=>String(x).replace(/\|/g,'\\|').replace(/\r?\n/g,' ');
   const typeOf=v=>{
     if(!v||typeof v!=='object')return 'unknown';
@@ -9156,17 +9184,33 @@ function schemaToMd(s){
     if(v.type==='array'||v.items)return 'array<'+(v.items?typeOf(v.items):'unknown')+'>';
     return v.type||(v.properties?'object':'unknown');
   };
-  const rows=[];
-  const walk=(props,prefix,req)=>{
-    for(const k of Object.keys(props)){
-      const v=props[k]||{},name=prefix?prefix+'.'+k:k;
-      rows.push('| '+esc(name)+' | '+esc(typeOf(v))+' | '+(req.has(k)?'是':'否')+' | '+esc(v.description||'')+' |');
-      if(v.properties)walk(v.properties,name,new Set(v.required||[]));
-      if(v.items&&v.items.properties)walk(v.items.properties,name+'[]',new Set(v.items.required||[]));
+  const rowsAll=[];
+  let nestedCount=0;
+  const walk=(pdict,prefix,req)=>{
+    const reqSet=req instanceof Set?req:new Set(Array.isArray(req)?req:[]);
+    for(const k of Object.keys(pdict)){
+      const v0=pdict[k],v=isPlain(v0)?v0:{};
+      const name=prefix?prefix+'.'+k:k;
+      const fEsc=esc(name),tEsc=esc(typeOf(v)),isReq=reqSet.has(k)?'是':'否';
+      if(name.indexOf('.')>=0||name.indexOf('[]')>=0)nestedCount++;
+      rowsAll.push({field:fEsc,type:tEsc,required:isReq,desc:esc(v.description||'')});
+      if(isPlain(v.properties))walk(v.properties,name,new Set(Array.isArray(v.required)?v.required:[]));
+      if(isPlain(v.items)&&isPlain(v.items.properties))walk(v.items.properties,name+'[]',new Set(Array.isArray(v.items.required)?v.items.required:[]));
     }
   };
-  walk(o.properties,'',new Set(o.required||[]));
-  return '| 字段 | 类型 | 必填 | 说明 |\n|---|---|---|---|\n'+rows.join('\n');
+  walk(props,'',new Set(Array.isArray(o.required)?o.required:[]));
+  const raw='| 字段 | 类型 | 必填 | 说明 |\n|---|---|---|---|\n'+rowsAll.map(r=>'| '+r.field+' | '+r.type+' | '+r.required+' | '+r.desc+' |').join('\n');
+  if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const rows=[];let overflow=false;
+  for(let i=0;i<rowsAll.length;i++){
+    if(rows.length<50){const r=rowsAll[i];rows.push({rowId:'F'+String(rows.length+1).padStart(5,'0'),field:r.field,type:r.type,required:r.required,desc:r.desc});}
+    else overflow=true;
+  }
+  if(overflow)rows.push({rowId:'F'+String(rows.length+1).padStart(5,'0'),field:'…',type:'overflow',required:'—',desc:'—'});
+  let reqCount=0,optCount=0;
+  for(const r of rowsAll){if(r.required==='是')reqCount++;else optCount++;}
+  const st={status:'ok',fields:rowsAll.length,required:reqCount,optional:optCount,nested:nestedCount,items:rows.length,outputLines:raw.split('\n').length,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(raw,{stats:st,rows});
 }
 function jsonMultiPath(s){
   const LIMITS={input:1000000,lines:25000,output:100000};
