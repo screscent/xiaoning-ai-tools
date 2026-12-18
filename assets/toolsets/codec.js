@@ -128,11 +128,46 @@ function adler32(s){const str=String(s),m=str.match(/^(hex|dec|detail)\r?\n/);le
 function utf8dump(s){const str=String(s),m=str.match(/^(table|tsv|json)\r?\n/);let mode='table',t=str;if(m){mode=m[1];t=str.slice(m[0].length)}if(!t)return '请输入要查看的文本';const b=[...new TextEncoder().encode(t)];const rows=[...t].map(c=>{const cp=c.codePointAt(0);const bs=[...new TextEncoder().encode(c)].map(x=>x.toString(16).padStart(2,'0').toUpperCase()).join(' ');return {cp:'U+'+cp.toString(16).toUpperCase().padStart(4,'0'),bs,ch:c}});if(mode==='tsv')return rows.map(r=>r.cp+'\t'+r.bs+'\t'+r.ch).join('\n');if(mode==='json')return JSON.stringify(rows.map(r=>({cp:r.cp,hex:r.bs,char:r.ch})));return '字符 '+rows.length+' 个，字节 '+b.length+' 个\n'+rows.map(r=>r.cp+'  '+r.bs+'  '+(r.ch==='\n'?'\\n':r.ch)).join('\n')}
 // ===== 编码基础补充（自动识别 / Base64 体积反算 / Hex 美化）=====
 function urlE(s){
-  const str=String(s), m=str.match(/^(comp|full)\r?\n/);
-  let mode='comp', t=str;
-  if(m){mode=m[1];t=str.slice(m[0].length)}
-  if(!t.trim())return '请输入要编码的文本';
-  return mode==='full'?encodeURI(t):encodeURIComponent(t);
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=(msg)=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYUrlE=meta;return out};
+  const src=String(s==null?'':s);
+  const sourceChars=src.length;
+  if(sourceChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(src.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  const m=src.match(/^(comp|full)\r?\n/);
+  const mode=m?m[1]:'comp';
+  const text=m?src.slice(m[0].length):src;
+  if(!text.trim())return fail('请输入要编码的文本');
+  const COMMON='-_.!~*\'()';
+  const FULL_ONLY=';/?:@&=+$,#';
+  const rows=[];let raw='',codepoints=0,preserved=0,utf8Bytes=0,overflow=false;
+  for(const ch of text){
+    const code=ch.codePointAt(0);
+    if(code>=0xD800&&code<=0xDFFF)return fail('文本包含无效的 Unicode 代理项');
+    codepoints++;
+    const bytes=[];
+    if(code<0x80)bytes.push(code);
+    else if(code<0x800){bytes.push(0xC0|(code>>6),0x80|(code&63));}
+    else if(code<0x10000){bytes.push(0xE0|(code>>12),0x80|((code>>6)&63),0x80|(code&63));}
+    else{bytes.push(0xF0|(code>>18),0x80|((code>>12)&63),0x80|((code>>6)&63),0x80|(code&63));}
+    utf8Bytes+=bytes.length;
+    let frag='';
+    if(code<0x80&&(((code>=48&&code<=57)||(code>=65&&code<=90)||(code>=97&&code<=122))||COMMON.indexOf(ch)>=0||(mode==='full'&&FULL_ONLY.indexOf(ch)>=0))){
+      frag=ch;preserved++;
+    }else{
+      for(const b of bytes)frag+='%'+b.toString(16).toUpperCase().padStart(2,'0');
+    }
+    raw+=frag;
+    if(rows.length<50){
+      let hex='';for(const b of bytes)hex+=(hex?' ':'')+b.toString(16).toUpperCase().padStart(2,'0');
+      rows.push({rowId:'U'+String(codepoints).padStart(5,'0'),codepoint:'U+'+code.toString(16).toUpperCase().padStart(4,'0'),char:ch,hex,count:bytes.length,fragment:frag});
+    }else overflow=true;
+  }
+  if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  if(overflow)rows.push({rowId:'U00051',codepoint:'\u2026',char:'\u2026',hex:'\u2014',count:'\u2014',fragment:'\u2014'});
+  const st={status:'ok',mode,modeLabel:mode==='full'?'整条 URL':'组件',inputChars:text.length,sourceChars,utf8Bytes,outputChars:raw.length,codepoints,preserved,items:rows.length,outputLines:1,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(raw,{stats:st,rows});
 }
 function urlD(s){
   const fail=(message)=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};

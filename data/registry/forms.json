@@ -29937,7 +29937,7 @@
    "fields": [
     {
      "id": "mode",
-     "type": "select",
+     "type": "segment",
      "label": "编码范围",
      "default": "comp",
      "options": [
@@ -29964,8 +29964,9 @@
    "compose": "{mode}\n{value}",
    "example": "comp\n小凝 AI 工具集",
    "submitLabel": "编码",
-   "hint": "URL 编码文本或整条链接；范围可选。",
+   "hint": "URL 编码文本或整条链接；范围可选。逐个码点给出 UTF-8 字节与编码片段账本；空内容给提示；带片段 TSV。",
    "empty": "粘贴文本，再点击「编码」",
+   "copyLabel": "复制结果",
    "presets": [
     {
      "label": "中文参数",
@@ -29994,8 +29995,18 @@
       "mode": "comp",
       "value": ""
      }
+    },
+    {
+     "label": "保留字符",
+     "values": {
+      "mode": "full",
+      "value": "a/b?x=1&y=中#段"
+     }
     }
-   ]
+   ],
+   "result": { "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^[^\\s]+$", "title": "URL 编码", "tag": "URL 编码 · 片段账本" },
+   "shape": "codec-urle-ledger",
+   "workspace": { "model": "W-05+W-12", "relation": "R4", "layout": "codec-urle-ledger", "result": "rv07", "initialRun": true, "presetToggle": true, "copyRaw": true, "live": false}
   },
   "codec::urld": {
    "toolset": "codec",
