@@ -4401,24 +4401,29 @@ function lifeWater(s){
     '\n\n注：运动/高温/哺乳期需额外补充；心肾功能异常遵医嘱';
 }
 function caffeine(s){
-  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const LIMITS={input:1000,output:10000};
+  const MISS_MG='请输入摄入量（1~2000 mg），如 200',ERR_MG='请输入摄入量：1~2000 mg',MISS_H='请输入经过小时（0~24），如 6',ERR_H='请输入经过小时：0~24';
+  const MILESTONES=[['刚摄入',0],['5 小时',5],['10 小时',10],['15 小时',15]];
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'mg';return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','mg');
+  const parts=raw.split(/[,，]/).map(x=>x.trim());
   const mgRaw=parts[0]||'';
-  if(mgRaw==='')return '请输入摄入量（1~2000 mg），如 200';
+  if(mgRaw==='')return fail(MISS_MG,'mg');
   const mg=Number(mgRaw);
-  if(!Number.isFinite(mg)||mg<1||mg>2000)return '请输入摄入量：1~2000 mg';
+  if(!Number.isFinite(mg)||mg<1||mg>2000)return fail(ERR_MG,'mg');
   const hRaw=(parts[1]||'').trim();
-  if(hRaw==='')return '请输入经过小时（0~24），如 6';
+  if(hRaw==='')return fail(MISS_H,'h');
   const h=Number(hRaw);
-  if(!Number.isFinite(h)||h<0||h>24)return '请输入经过小时：0~24';
+  if(!Number.isFinite(h)||h<0||h>24)return fail(ERR_H,'h');
   const left=mg*Math.pow(0.5,h/5);
   const safe=(Math.log(mg/50)/Math.log(2))*5;
-  const leftTxt=left<1?'已基本代谢（<1 mg）':'剩余约 '+left.toFixed(1)+' mg';
-  const safeTxt=mg<=50?'摄入量已在 50 mg 以下，无需再等':'降至 50 mg 约需 '+safe.toFixed(1)+' 小时（从摄入起算）';
-  return mg+' mg × '+h+' h ｜ 半衰期约 5 h\n'+
-    leftTxt+'\n'+
-    safeTxt+'\n'+
-    '睡前建议：距入睡至少 4 小时；敏感人群 8 小时以上\n'+
-    '提示：个体差异大，仅作参考；每日总量建议 ≤400 mg';
+  const leftText=left<1?'已基本代谢（<1 mg）':'剩余约 '+left.toFixed(1)+' mg';
+  const safeText=mg<=50?'摄入量已在 50 mg 以下，无需再等':'降至 50 mg 约需 '+safe.toFixed(1)+' 小时（从摄入起算）';
+  const rawOut=mg+' mg × '+h+' h ｜ 半衰期约 5 h\n'+leftText+'\n'+safeText+'\n睡前建议：距入睡至少 4 小时；敏感人群 8 小时以上\n提示：个体差异大，仅作参考；每日总量建议 ≤400 mg';
+  const rows=MILESTONES.map(function(m,i){const lv=mg*Math.pow(0.5,m[1]/5);return {rowId:'C'+String(i+1).padStart(5,'0'),label:m[0],hours:m[1],left:Number(lv.toFixed(1)),pct:Math.round(lv/mg*100)}});
+  const stats={status:'ok',mg:mg,h:h,left:Number(left.toFixed(1)),leftText:left.toFixed(1),low:left<1,safeHours:mg<=50?null:Number(safe.toFixed(1)),safeText:mg<=50?'已低于 50 mg':safe.toFixed(1),outputChars:rawOut.length,outputLines:5,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYCaffeine={stats:stats,rows:rows};return out;
 }
 function powerBill(s){
   const LIMITS={input:1000,output:10000};

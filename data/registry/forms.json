@@ -256,65 +256,24 @@
   "caffeine": {
    "toolset": "life",
    "fields": [
-    {
-     "id": "mg",
-     "type": "number",
-     "label": "摄入量（mg）",
-     "default": "200",
-     "min": 1,
-     "max": 2000,
-     "step": 10,
-     "placeholder": "例如 200"
-    },
-    {
-     "id": "h",
-     "type": "number",
-     "label": "经过（小时）",
-     "default": "6",
-     "min": 0,
-     "max": 24,
-     "step": 0.5,
-     "placeholder": "例如 6"
-    }
+    { "id": "mg", "type": "number", "label": "摄入量（mg）", "default": "200", "min": 1, "max": 2000, "step": 10, "placeholder": "例如 200" },
+    { "id": "h", "type": "number", "label": "经过（小时）", "default": "6", "min": 0, "max": 24, "step": 0.5, "placeholder": "例如 6" }
    ],
    "compose": "{mg},{h}",
    "example": "200,6",
    "submitLabel": "计算",
-   "hint": "填写摄入量与经过小时，一次给出体内剩余量、降至 50 mg 所需时间与睡前建议。",
+   "hint": "填摄入量与经过小时，一次给出体内剩余量、降至 50 mg 所需时间、睡前建议与 4 个半衰期节点；节点账本用占比条对照衰减轨迹；空内容给提示；带节点 TSV。",
    "empty": "填写摄入量与小时数后点击「计算」查看剩余量",
-   "result": {
-    "primaryIndex": 1
-   },
+   "copyLabel": "复制结果",
    "presets": [
-    {
-     "label": "200mg / 6h",
-     "values": {
-      "mg": "200",
-      "h": "6"
-     }
-    },
-    {
-     "label": "100mg / 3h",
-     "values": {
-      "mg": "100",
-      "h": "3"
-     }
-    },
-    {
-     "label": "300mg / 8h",
-     "values": {
-      "mg": "300",
-      "h": "8"
-     }
-    },
-    {
-     "label": "80mg / 2h",
-     "values": {
-      "mg": "80",
-      "h": "2"
-     }
-    }
-   ]
+    { "label": "200mg / 6h", "values": { "mg": "200", "h": "6" } },
+    { "label": "100mg / 3h", "values": { "mg": "100", "h": "3" } },
+    { "label": "300mg / 8h", "values": { "mg": "300", "h": "8" } },
+    { "label": "80mg / 2h", "values": { "mg": "80", "h": "2" } }
+   ],
+   "result": { "view": "rv06", "title": "估算结果", "tag": "咖啡因衰减 · 节点账本", "primaryIndex": 1 },
+   "shape": "life-caffeine-decay-scale",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "life-caffeine-decay-scale", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   },
   "bmr": {
    "toolset": "health",
