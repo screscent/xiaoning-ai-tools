@@ -4571,21 +4571,31 @@ function volWeight(s){
     '提示：计费以承运方抛比为准';
 }
 function coinChange(s){
-  const raw=String(s).trim();
-  if(!raw)return '请输入找零金额（元），如 87.6';
-  const n=Math.round(Number(raw)*100);
-  if(!isFinite(n))return '请输入找零金额（元），如 87.6';
-  if(n<0)return '请输入有效金额：需 ≥0';
-  const coins=[10000,5000,2000,1000,500,100,50,10,5,1];
-  const names={10000:'100 元',5000:'50 元',2000:'20 元',1000:'10 元',500:'5 元',
-    100:'1 元',50:'5 角',10:'1 角',5:'5 分',1:'1 分'};
-  let left=n,count=0,notes=0,coinN=0;const out=[];
-  for(const c of coins){
-    const k=Math.floor(left/c);
-    if(k){out.push(names[c]+' ×'+k);left-=k*c;count+=k;if(c>=100)notes+=k;else coinN+=k}
-  }
-  return '金额 '+(n/100).toFixed(2)+' 元 ｜ 共 '+count+' 张/枚\n'+(out.length?out.join('\n'):'(无需找零)')+
-    '\n纸币 '+notes+' 张 ｜ 硬币 '+coinN+' 枚\n提示：按人民币面额贪心组合，张数最少';
+  const LIMITS={input:1000,output:10000};
+  const MISS='请输入找零金额（元），如 87.6',NEG='请输入有效金额：需 ≥0',BIG='请输入有效金额：需 ≤10000';
+  const COINS=[[10000,'100 元'],[5000,'50 元'],[2000,'20 元'],[1000,'10 元'],[500,'5 元'],[100,'1 元'],[50,'5 角'],[10,'1 角'],[5,'5 分'],[1,'1 分']];
+  const fail=(msg)=>{const out=new String(msg);out.__xnError=1;out.__xnField='amount';return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符');
+  const tr=raw.trim();
+  if(!tr)return fail(MISS);
+  const n=Math.round(Number(tr)*100);
+  if(!isFinite(n))return fail(MISS);
+  if(n<0)return fail(NEG);
+  if(n>1000000)return fail(BIG);
+  let left=n,total=0,notes=0,coinN=0;const out=[],rows=[];
+  COINS.forEach(function(cp){
+    const c=cp[0],name=cp[1],k=Math.floor(left/c);
+    if(k){
+      out.push(name+' ×'+k);left-=k*c;total+=k;
+      const kind=c>=100?'纸币':'硬币';if(c>=100)notes+=k;else coinN+=k;
+      rows.push({rowId:'N'+String(rows.length+1).padStart(5,'0'),name:name,kind:kind,qty:k,subtotal:Number((c*k/100).toFixed(2))});
+    }
+  });
+  const amountText=(n/100).toFixed(2);
+  const rawOut='金额 '+amountText+' 元 ｜ 共 '+total+' 张/枚\n'+(out.length?out.join('\n'):'(无需找零)')+'\n纸币 '+notes+' 张 ｜ 硬币 '+coinN+' 枚\n提示：按人民币面额贪心组合，张数最少';
+  const stats={status:'ok',amount:Number(amountText),amountText:amountText,total:total,notes:notes,coins:coinN,outputChars:rawOut.length,outputLines:3+Math.max(rows.length,1),items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const res=new String(rawOut);res.__xnYCoin={stats:stats,rows:rows};return res;
 }
 function tipSplit(s){
   const raw=String(s).trim();
