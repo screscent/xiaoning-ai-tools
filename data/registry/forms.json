@@ -30917,71 +30917,40 @@
    "toolset": "codec",
    "composeMode": "raw",
    "fields": [
-    {
-     "id": "format",
-     "type": "select",
-     "label": "输出格式",
-     "default": "hex",
-     "options": [
-      {
-       "value": "hex",
-       "label": "十六进制"
-      },
-      {
-       "value": "dec",
-       "label": "十进制"
-      },
-      {
-       "value": "detail",
-       "label": "含中间值"
-      }
-     ]
-    },
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 12,
-     "label": "文本",
-     "default": "小凝",
-     "placeholder": "粘贴要计算校验的文本"
-    }
+    { "id": "format", "type": "segment", "label": "输出格式", "default": "hex", "options": [ { "value": "hex", "label": "十六进制" }, { "value": "dec", "label": "十进制" }, { "value": "detail", "label": "含中间值" } ] },
+    { "id": "value", "type": "text", "multiline": true, "rows": 12, "label": "文本", "default": "小凝", "placeholder": "粘贴要计算校验的文本" }
    ],
    "compose": "{format}\n{value}",
    "example": "hex\n小凝",
    "submitLabel": "计算",
-   "hint": "文本转 Adler-32；输出格式可选。",
+   "hint": "文本转 Adler-32；输出格式可选。逐个字符给出原字符、码点与 UTF-8 字节账本；空内容给提示；带片段 TSV。",
    "empty": "粘贴文本，再点击「计算」",
+   "copyLabel": "复制结果",
    "presets": [
     {
      "label": "小凝",
-     "values": {
-      "format": "hex",
-      "value": "小凝"
-     }
+     "values": { "format": "hex", "value": "小凝" }
     },
     {
      "label": "Hello",
-     "values": {
-      "format": "hex",
-      "value": "Hello"
-     }
+     "values": { "format": "hex", "value": "Hello" }
     },
     {
      "label": "含中间值",
-     "values": {
-      "format": "detail",
-      "value": "小凝"
-     }
+     "values": { "format": "detail", "value": "小凝" }
     },
     {
      "label": "空内容",
-     "values": {
-      "format": "hex",
-      "value": ""
-     }
+     "values": { "format": "hex", "value": "" }
+    },
+    {
+     "label": "十进制 小凝",
+     "values": { "format": "dec", "value": "小凝" }
     }
-   ]
+   ],
+   "result": { "view": "rv07", "allowPlainOutput": true, "title": "校验结果", "tag": "Adler-32 · 字节账本" },
+   "shape": "codec-adler32-ledger",
+   "workspace": { "model": "W-05+W-12", "relation": "R4", "layout": "codec-adler32-ledger", "result": "rv07", "initialRun": true, "presetToggle": true, "copyRaw": true, "live": false }
   },
   "codec::utf8dump": {
    "toolset": "codec",

@@ -389,7 +389,30 @@ function base58d(s){
   const st={status:'ok',mode,inputChars:raw.length,base58Chars:t.length,leadingZeros:z,outputChars:decoded.length,outputLines:decoded.split(/\r?\n/).length,items:rows.length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
   return ok(decoded,{stats:st,rows});
 }
-function adler32(s){const str=String(s),m=str.match(/^(hex|dec|detail)\r?\n/);let mode='hex',t=str;if(m){mode=m[1];t=str.slice(m[0].length)}if(!t)return '请输入要计算校验的文本';const b=new TextEncoder().encode(t);let a=1,d=0;for(const x of b){a=(a+x)%65521;d=(d+a)%65521}const hx=((d<<16)|a).toString(16).padStart(8,'0');if(mode==='dec')return String((d<<16|a)>>>0);if(mode==='detail')return 'adler32: '+hx+'\ns1='+a+' s2='+d;return hx}
+function adler32(s){
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=(msg)=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYAdler=meta;return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(raw.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  const m=raw.match(/^(hex|dec|detail)\r?\n/);let mode='hex',t=raw;
+  if(m){mode=m[1];t=raw.slice(m[0].length);}
+  if(t.length===0)return fail('请输入要计算校验的文本');
+  const bs=[...new TextEncoder().encode(t)];let a=1,d=0;
+  for(const x of bs){a=(a+x)%65521;d=(d+a)%65521;}
+  const hx=(((d<<16)|a)>>>0).toString(16).padStart(8,'0'),dec=String((d<<16|a)>>>0);
+  let rawOut;if(mode==='dec')rawOut=dec;else if(mode==='detail')rawOut='adler32: '+hx+'\ns1='+a+' s2='+d;else rawOut=hx;
+  if(rawOut.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const cps=Array.from(t),rows=[];
+  for(let i=0;i<cps.length;i++){
+    const ch=cps[i],o=ch.codePointAt(0),ub=[...new TextEncoder().encode(ch)];
+    if(rows.length<50)rows.push({rowId:'B'+String(rows.length+1).padStart(5,'0'),char:ch,codepoint:'U+'+o.toString(16).toUpperCase().padStart(4,'0'),hex:ub.map(x=>x.toString(16).toUpperCase().padStart(2,'0')).join(' '),count:ub.length});
+  }
+  if(cps.length>50&&rows.length===50)rows.push({rowId:'B00051',char:'\u2026',codepoint:'\u2026',hex:'\u2014',count:'\u2014'});
+  const st={status:'ok',mode,inputChars:raw.length,chars:cps.length,utf8Bytes:bs.length,s1:a,s2:d,hex:hx,dec,outputChars:rawOut.length,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(rawOut,{stats:st,rows});
+}
 function utf8dump(s){const str=String(s),m=str.match(/^(table|tsv|json)\r?\n/);let mode='table',t=str;if(m){mode=m[1];t=str.slice(m[0].length)}if(!t)return '请输入要查看的文本';const b=[...new TextEncoder().encode(t)];const rows=[...t].map(c=>{const cp=c.codePointAt(0);const bs=[...new TextEncoder().encode(c)].map(x=>x.toString(16).padStart(2,'0').toUpperCase()).join(' ');return {cp:'U+'+cp.toString(16).toUpperCase().padStart(4,'0'),bs,ch:c}});if(mode==='tsv')return rows.map(r=>r.cp+'\t'+r.bs+'\t'+r.ch).join('\n');if(mode==='json')return JSON.stringify(rows.map(r=>({cp:r.cp,hex:r.bs,char:r.ch})));return '字符 '+rows.length+' 个，字节 '+b.length+' 个\n'+rows.map(r=>r.cp+'  '+r.bs+'  '+(r.ch==='\n'?'\\n':r.ch)).join('\n')}
 // ===== 编码基础补充（自动识别 / Base64 体积反算 / Hex 美化）=====
 function urlE(s){
