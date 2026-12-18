@@ -30179,9 +30179,9 @@
    "compose": "{value}",
    "example": "e5 b0 8f e5 87 9d",
    "submitLabel": "解码",
-   "hint": "十六进制还原为 UTF-8 文本；自动清理 0x 与常见分隔符；非法 HEX、奇数位或无效 UTF-8 字节会明确报错。",
+   "hint": "十六进制还原为 UTF-8 文本；自动清理 0x 与常见分隔符；非法 HEX、奇数位或无效 UTF-8 字节会明确报错。逐个字符给出字节来源与解码片段账本；空内容给提示；带片段 TSV。",
    "empty": "粘贴十六进制串，再点击「解码」",
-   "result": {"title": "解码结果", "tag": "UTF-8", "view": "rv07", "allowPlainOutput": true},
+   "copyLabel": "复制结果",
    "presets": [
     {
      "label": "中文",
@@ -30206,9 +30206,17 @@
      "values": {
       "value": ""
      }
+    },
+    {
+     "label": "混合写法",
+     "values": {
+      "value": "0xe5,0xb0;0x8f:e5_87-9d"
+     }
     }
    ],
-   "workspace": {"model": "W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}
+   "result": { "title": "解码结果", "tag": "UTF-8 · 片段账本", "view": "rv07", "allowPlainOutput": true},
+   "shape": "codec-hexd-ledger",
+   "workspace": { "model": "W-05+W-12", "relation": "R4", "layout": "codec-hexd-ledger", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}
   },
   "codec::bine": {
    "toolset": "codec",

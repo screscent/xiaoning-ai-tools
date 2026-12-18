@@ -2,15 +2,37 @@
 const TOOLS=[{"key": "b64e", "name": "Base64 编码", "desc": "文本 → Base64（UTF-8 安全）", "impl": "b64e"}, {"key": "b64d", "name": "Base64 解码", "desc": "Base64 → 文本", "impl": "b64d"}, {"key": "urle", "name": "URL 编码", "desc": "文本 → encodeURIComponent", "impl": "urlE"}, {"key": "urld", "name": "URL 解码", "desc": "编码串 → 文本", "impl": "urlD"}, {"key": "hexe", "name": "十六进制编码", "desc": "文本 → hex（UTF-8）", "impl": "hexE"}, {"key": "hexd", "name": "十六进制解码", "desc": "hex → 文本", "impl": "hexD"}, {"key": "bine", "name": "二进制编码", "desc": "文本 → 8 位二进制串", "impl": "binE"}, {"key": "bind", "name": "二进制解码", "desc": "二进制串 → 文本", "impl": "binD"}, {"key": "rot13", "name": "ROT13", "desc": "字母位移 13 位", "impl": "rot13"}, {"key": "caesar", "name": "凯撒位移 +3", "desc": "字母位移 3 位", "impl": "caesar"}, {"key": "morse", "name": "摩斯编码", "desc": "文本 → 摩斯电码", "impl": "morseE"}, {"key": "roman", "name": "罗马数字", "desc": "1~3999 数字 → 罗马数字", "impl": "romanE"}, {"key": "base32e", "name": "Base32 编码", "desc": "文本 → Base32（RFC 4648）", "impl": "base32e"}, {"key": "base32d", "name": "Base32 解码", "desc": "Base32 → 文本", "impl": "base32d"}, {"key": "uniEscape", "name": "Unicode 转义", "desc": "文本 → \\uXXXX 转义序列", "impl": "uniEscape"}, {"key": "uniUnescape", "name": "Unicode 还原", "desc": "\\uXXXX 转义 → 文本", "impl": "uniUnescape"}, {"key": "qpe", "name": "QP 编码", "desc": "文本 → Quoted-Printable", "impl": "qpe"}, {"key": "qpd", "name": "QP 解码", "desc": "Quoted-Printable → 文本", "impl": "qpd"}, {"key": "base58e", "name": "Base58 编码", "desc": "文本 → Base58（比特币字母表）", "impl": "base58e"}, {"key": "base58d", "name": "Base58 解码", "desc": "Base58 → 文本", "impl": "base58d"}, {"key": "adler32", "name": "Adler-32 校验", "desc": "文本 → 8 位十六进制校验值", "impl": "adler32"}, {"key": "utf8dump", "name": "UTF-8 字节表", "desc": "逐字符列出码点与 UTF-8 字节", "impl": "utf8dump"}];
 
 function hexD(s){
-  const fail=(message)=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};
-  const raw=String(s);
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const BAD='UTF-8 解码失败：字节不是有效 UTF-8 文本（非法字节或多字节字符被截断）';
+  const fail=(msg)=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYHexD=meta;return out};
+  const raw=String(s==null?'':s);
+  const inputChars=raw.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(raw.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
   if(!raw.trim())return fail('请输入十六进制字符串');
   const t=raw.replace(/0x/gi,'').replace(/[\s,;:_-]+/g,'');
   if(/[^0-9a-fA-F]/.test(t))return fail('格式：含非法十六进制字符');
   if(t.length%2)return fail('格式：十六进制位数为奇数');
-  const a=t.match(/.{1,2}/g)||[];
-  const bytes=new Uint8Array(a.map(h=>parseInt(h,16)));
-  try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes)}catch(e){return fail('UTF-8 解码失败：字节不是有效 UTF-8 文本（非法字节或多字节字符被截断）')}
+  const bytes=[];for(let i=0;i<t.length;i+=2)bytes.push(parseInt(t.slice(i,i+2),16));
+  let k=0;if(bytes.length>=3&&bytes[0]===0xEF&&bytes[1]===0xBB&&bytes[2]===0xBF)k=3;
+  const rows=[];let rawOut='',codepoints=0;
+  const bytesHex=(a)=>a.map(b=>b.toString(16).padStart(2,'0')).join(' ');
+  while(k<bytes.length){
+    const b0=bytes[k];let cp,blen;
+    if(b0<=0x7F){cp=b0;blen=1;}
+    else if(b0>=0xC2&&b0<=0xDF){if(k+1>=bytes.length||(bytes[k+1]&0xC0)!==0x80)return fail(BAD);cp=((b0&0x1F)<<6)|(bytes[k+1]&0x3F);blen=2;}
+    else if(b0>=0xE0&&b0<=0xEF){if(k+2>=bytes.length||(bytes[k+1]&0xC0)!==0x80||(bytes[k+2]&0xC0)!==0x80)return fail(BAD);if(b0===0xE0&&bytes[k+1]<0xA0)return fail(BAD);if(b0===0xED&&bytes[k+1]>0x9F)return fail(BAD);cp=((b0&0x0F)<<12)|((bytes[k+1]&0x3F)<<6)|(bytes[k+2]&0x3F);blen=3;}
+    else if(b0>=0xF0&&b0<=0xF4){if(k+3>=bytes.length||(bytes[k+1]&0xC0)!==0x80||(bytes[k+2]&0xC0)!==0x80||(bytes[k+3]&0xC0)!==0x80)return fail(BAD);if(b0===0xF0&&bytes[k+1]<0x90)return fail(BAD);if(b0===0xF4&&bytes[k+1]>0x8F)return fail(BAD);cp=((b0&0x07)<<18)|((bytes[k+1]&0x3F)<<12)|((bytes[k+2]&0x3F)<<6)|(bytes[k+3]&0x3F);if(cp>0x10FFFF)return fail(BAD);blen=4;}
+    else return fail(BAD);
+    const chunk=bytes.slice(k,k+blen);const ch=String.fromCodePoint(cp);rawOut+=ch;codepoints++;
+    if(rows.length<50)rows.push({rowId:'H'+String(rows.length+1).padStart(5,'0'),source:bytesHex(chunk),count:blen,codepoint:'U+'+cp.toString(16).toUpperCase().padStart(4,'0'),char:ch});
+    k+=blen;
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  if(codepoints>50&&rows.length===50)rows.push({rowId:'H00051',source:'\u2026',count:'\u2014',codepoint:'\u2026',char:'\u2026'});
+  const st={status:'ok',inputChars,byteCount:bytes.length,outputChars:rawOut.length,codepoints,items:rows.length,outputLines:rawOut.split(/\r?\n/).length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(rawOut,{stats:st,rows});
 }
 function binE(s){
   const str=String(s), m=str.match(/^(space|plain)\r?\n/);
