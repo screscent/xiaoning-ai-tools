@@ -170,13 +170,75 @@ function urlE(s){
   return ok(raw,{stats:st,rows});
 }
 function urlD(s){
-  const fail=(message)=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};
-  const str=String(s), m=str.match(/^(std|form)\r?\n/);
-  let mode='std', t=str;
-  if(m){mode=m[1];t=str.slice(m[0].length)}
-  if(!t.trim())return fail('请输入要解码的文本');
-  if(mode==='form')t=t.replace(/\+/g,' ');
-  try{return decodeURIComponent(t)}catch(e){return fail('URL 解码失败：'+e.message)}
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=(msg)=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYUrlD=meta;return out};
+  const src=String(s==null?'':s);
+  const sourceChars=src.length;
+  if(sourceChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(src.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  const m=src.match(/^(std|form)\r?\n/);
+  const mode=m?m[1]:'std';
+  const text=m?src.slice(m[0].length):src;
+  if(!text.trim())return fail('请输入要解码的文本');
+  const BAD='URL 解码失败：URI malformed';
+  const rows=[];let out='',utf8Bytes=0,codepoints=0,literals=0,escapes=0,pluses=0;
+  const hex2=(b)=>b.toString(16).toUpperCase().padStart(2,'0');
+  function pushRow(source,kind,bytes,result){
+    if(rows.length<50){
+      let hex='';if(bytes){for(const b of bytes)hex+=(hex?' ':'')+hex2(b);}
+      rows.push({rowId:'D'+String(rows.length+1).padStart(5,'0'),source,kind,hex:bytes?hex:'\u2014',count:bytes?bytes.length:0,result});
+    }
+  }
+  const HEX=/^[0-9a-fA-F]$/;
+  let i=0;const n=text.length;
+  while(i<n){
+    if(text[i]==='%'){
+      const rawBytes=[],sources=[];
+      let j=i;
+      while(j<n&&text[j]==='%'){
+        if(j+2>=n||!HEX.test(text[j+1])||!HEX.test(text[j+2]))return fail(BAD);
+        rawBytes.push(parseInt(text.slice(j+1,j+3),16));sources.push(text.slice(j,j+3));j+=3;
+      }
+      let k=0;
+      while(k<rawBytes.length){
+        const b0=rawBytes[k];let cp,blen;
+        if(b0<=0x7F){cp=b0;blen=1;}
+        else if(b0>=0xC2&&b0<=0xDF){if(k+1>=rawBytes.length||(rawBytes[k+1]&0xC0)!==0x80)return fail(BAD);cp=((b0&0x1F)<<6)|(rawBytes[k+1]&0x3F);blen=2;}
+        else if(b0>=0xE0&&b0<=0xEF){if(k+2>=rawBytes.length||(rawBytes[k+1]&0xC0)!==0x80||(rawBytes[k+2]&0xC0)!==0x80)return fail(BAD);if(b0===0xE0&&rawBytes[k+1]<0xA0)return fail(BAD);if(b0===0xED&&rawBytes[k+1]>0x9F)return fail(BAD);cp=((b0&0x0F)<<12)|((rawBytes[k+1]&0x3F)<<6)|(rawBytes[k+2]&0x3F);blen=3;}
+        else if(b0>=0xF0&&b0<=0xF4){if(k+3>=rawBytes.length||(rawBytes[k+1]&0xC0)!==0x80||(rawBytes[k+2]&0xC0)!==0x80||(rawBytes[k+3]&0xC0)!==0x80)return fail(BAD);if(b0===0xF0&&rawBytes[k+1]<0x90)return fail(BAD);if(b0===0xF4&&rawBytes[k+1]>0x8F)return fail(BAD);cp=((b0&0x07)<<18)|((rawBytes[k+1]&0x3F)<<12)|((rawBytes[k+2]&0x3F)<<6)|(rawBytes[k+3]&0x3F);if(cp>0x10FFFF)return fail(BAD);blen=4;}
+        else return fail(BAD);
+        const bytes=rawBytes.slice(k,k+blen);const srcTok=sources.slice(k,k+blen).join('');const result=String.fromCodePoint(cp);
+        out+=result;utf8Bytes+=blen;codepoints++;escapes++;
+        pushRow(srcTok,'转义',bytes,result);
+        k+=blen;
+      }
+      i=j;
+    }else{
+      const code=text.codePointAt(i),ch=String.fromCodePoint(code);
+      if(mode==='form'&&ch==='+'){
+        out+=' ';utf8Bytes+=1;codepoints++;pluses++;
+        pushRow('+','加号',[0x20],' ');
+      }else{
+        let bytes=null;
+        if(!(code>=0xD800&&code<=0xDFFF)){
+          const arr=[];
+          if(code<0x80)arr.push(code);
+          else if(code<0x800)arr.push(0xC0|(code>>6),0x80|(code&63));
+          else if(code<0x10000)arr.push(0xE0|(code>>12),0x80|((code>>6)&63),0x80|(code&63));
+          else arr.push(0xF0|(code>>18),0x80|((code>>12)&63),0x80|((code>>6)&63),0x80|(code&63));
+          bytes=arr;utf8Bytes+=arr.length;
+        }
+        out+=ch;codepoints++;literals++;
+        pushRow(ch,'字面',bytes,ch);
+      }
+      i+=ch.length;
+    }
+  }
+  if(out.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  if(codepoints>50&&rows.length===50)rows.push({rowId:'D00051',source:'\u2026',kind:'\u2026',hex:'\u2014',count:'\u2014',result:'\u2014'});
+  const st={status:'ok',mode,modeLabel:mode==='form'?'表单':'标准',inputChars:text.length,sourceChars,utf8Bytes,outputChars:out.length,codepoints,literals,escapes,pluses,items:rows.length,outputLines:out.split(/\r?\n/).length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(out,{stats:st,rows});
 }
 function hexE(s){
   const str=String(s), m=str.match(/^(space|plain)\r?\n/);

@@ -30041,9 +30041,9 @@
    "compose": "{mode}\n{value}",
    "example": "std\n%E5%B0%8F%E5%87%9D%20AI%20%E5%B7%A5%E5%85%B7%E9%9B%86",
    "submitLabel": "解码",
-   "hint": "URL 解码还原原文；标准模式保留 +，表单模式将 + 转为空格；非法百分号序列或无效 UTF-8 会明确报错。",
+   "hint": "URL 解码还原原文；标准模式保留 +，表单模式将 + 转为空格；非法百分号序列或无效 UTF-8 会明确报错。逐个片段给出 UTF-8 字节与解码账本；空内容给提示；带片段 TSV。",
    "empty": "粘贴编码串，再点击「解码」",
-   "result": {"title": "解码结果", "tag": "URL", "view": "rv07", "allowPlainOutput": true},
+   "copyLabel": "复制结果",
    "presets": [
     {
      "label": "中文参数",
@@ -30072,9 +30072,18 @@
       "mode": "std",
       "value": ""
      }
+    },
+    {
+     "label": "加号边界",
+     "values": {
+      "mode": "form",
+      "value": "a+b%2Bc%20d"
+     }
     }
    ],
-   "workspace": {"model": "W-01", "relation": "R1", "layout": "stack-separated", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}
+   "result": { "view": "rv07", "allowPlainOutput": true, "title": "解码结果", "tag": "URL 解码 · 片段账本" },
+   "shape": "codec-urld-ledger",
+   "workspace": { "model": "W-05+W-12", "relation": "R4", "layout": "codec-urld-ledger", "result": "rv07", "initialRun": true, "presetToggle": true, "copyRaw": true, "live": false}
   },
   "codec::hexe": {
    "toolset": "codec",
