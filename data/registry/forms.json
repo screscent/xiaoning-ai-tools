@@ -2721,65 +2721,24 @@
   "alcohol": {
    "toolset": "life",
    "fields": [
-    {
-     "id": "kg",
-     "type": "stepper",
-     "label": "体重（kg）",
-     "default": "70",
-     "min": 20,
-     "max": 200,
-     "step": 1,
-     "placeholder": "20–200"
-    },
-    {
-     "id": "cups",
-     "type": "number",
-     "label": "标准杯数",
-     "default": "3",
-     "min": 0,
-     "max": 20,
-     "step": 0.5,
-     "placeholder": "例如 3"
-    }
+    { "id": "kg", "type": "stepper", "label": "体重（kg）", "default": "70", "min": 20, "max": 200, "step": 1, "placeholder": "20–200" },
+    { "id": "cups", "type": "number", "label": "标准杯数", "default": "3", "min": 0, "max": 20, "step": 0.5, "placeholder": "例如 3" }
    ],
    "compose": "{kg},{cups}",
    "example": "70,3",
    "submitLabel": "计算",
-   "hint": "调体重与标准杯数，一次给出纯酒精克数、血液酒精、代谢时长与降至 0.2‰ 参考时间。",
+   "hint": "调体重与标准杯数，一次给出纯酒精克数、血液酒精、代谢时长与降至 0.2‰ 参考时间；参考区间账本对照 5 档区间与当前状态；空内容给提示；带档位 TSV。",
    "empty": "调整体重与标准杯数后点击「计算」查看估算结果",
-   "result": {
-    "primaryIndex": 1
-   },
+   "copyLabel": "复制结果",
    "presets": [
-    {
-     "label": "70kg 啤酒 2 杯",
-     "values": {
-      "kg": "70",
-      "cups": "2"
-     }
-    },
-    {
-     "label": "70kg 红酒 3 杯",
-     "values": {
-      "kg": "70",
-      "cups": "3"
-     }
-    },
-    {
-     "label": "80kg 白酒 4 杯",
-     "values": {
-      "kg": "80",
-      "cups": "4"
-     }
-    },
-    {
-     "label": "60kg 清醒 0 杯",
-     "values": {
-      "kg": "60",
-      "cups": "0"
-     }
-    }
-   ]
+    { "label": "70kg 啤酒 2 杯", "values": { "kg": "70", "cups": "2" } },
+    { "label": "70kg 红酒 3 杯", "values": { "kg": "70", "cups": "3" } },
+    { "label": "80kg 白酒 4 杯", "values": { "kg": "80", "cups": "4" } },
+    { "label": "60kg 清醒 0 杯", "values": { "kg": "60", "cups": "0" } }
+   ],
+   "result": { "view": "rv06", "title": "估算结果", "tag": "酒精参考 · 区间账本" },
+   "shape": "life-alcohol-bac-gauge",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "life-alcohol-bac-gauge", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   },
   "ac": {
    "toolset": "life",

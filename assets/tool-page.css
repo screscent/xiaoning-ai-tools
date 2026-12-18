@@ -4223,3 +4223,26 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 @media (max-width:800px){.tool-workspace[data-form="ac"] .ws-controls{order:1}.tool-workspace[data-form="ac"] .ws-preview{order:2}.ws-xnac-raw .result-code{max-height:none}.ws-xnac .ws-xnpaths-tablewrap{max-height:none}.ws-xnac-cell{min-height:44px}.ws-xnac .ws-xnpaths-tools button,.ws-xnac .ws-xnpaths-actions button,.tool-workspace[data-form="ac"] #presets .preset-chip,.tool-workspace[data-form="ac"] #formRun,.tool-workspace[data-form="ac"] #formReset,.tool-workspace[data-form="ac"] #formCopy,.tool-workspace[data-form="ac"] #ff_area,.tool-workspace[data-form="ac"] #ff_h{min-height:44px}}
 @media (max-width:760px){.ws-xnac-table{min-width:0}.ws-xnac-table thead{display:none}.ws-xnac-table caption{position:static}.ws-xnac-table tbody,.ws-xnac-row,.ws-xnac-table td{display:block;width:100%}.ws-xnac-row{padding:8px 9px;border-top:1px solid var(--line-200)}.ws-xnac-table td::before{content:attr(data-label);display:block;margin-bottom:2px;color:var(--ink-500);font-size:12px}.ws-xnac-raw .result-code{white-space:pre-wrap;overflow-wrap:anywhere}.tool-workspace[data-form="ac"] .result-card.is-error{min-width:0;max-width:100%;overflow-wrap:anywhere}.tool-workspace[data-form="ac"] .result-error{overflow-wrap:anywhere;word-break:break-word}.tool-workspace[data-form="ac"] .ws-xnpaths-tools{min-width:0;max-width:100%;flex-wrap:wrap}}
 .tool-workspace[data-form="ac"] ~ .advanced-input .muted{overflow-wrap:anywhere;word-break:break-word}
+.ws-xnalc-raw{display:grid;gap:6px;min-width:0}.ws-xnalc-raw h4{margin:0;font-size:14px;line-height:1.3;color:var(--ink-900)}.ws-xnalc-raw .result-code{max-height:480px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.ws-xnalc .ws-xnpaths-tools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;min-width:0}
+.ws-xnalc .ws-xnpaths-tablewrap{max-width:100%;overflow:auto}
+.ws-xnalc-table{width:100%}
+.ws-xnalc-rowid,.ws-xnalc-range{font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--ink-700);white-space:nowrap}
+.ws-xnalc-label,.ws-xnalc-state{font-weight:600;color:var(--ink-900)}
+.ws-xnalc-row.is-current{background:var(--blue-050)}
+.ws-xnalc-row.is-current .ws-xnalc-label,.ws-xnalc-row.is-current .ws-xnalc-state{color:var(--blue-700)}
+.ws-xnalc-gaugebox{display:grid;gap:6px;min-width:0}
+.ws-xnalc-gauge{position:relative;height:14px;border-radius:999px;background:var(--line-200);overflow:hidden}
+.ws-xnalc-fill{display:block;height:100%;border-radius:999px;background:var(--blue-700)}
+.ws-xnalc-mark{position:absolute;top:0;width:2px;height:100%;background:var(--card)}
+.ws-xnalc-scale{display:flex;justify-content:space-between;font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--ink-500)}
+.ws-xnalc-gauge-label{margin:0;font-size:12px;line-height:1.5;color:var(--ink-500)}
+.ws-xnalc .ws-xnpaths-tools button,.ws-xnalc .ws-xnpaths-actions button{min-height:36px}
+.ws-xnalc .ws-xnpaths-tools button:focus-visible,.ws-xnalc .ws-xnpaths-actions button:focus-visible,.tool-workspace[data-form="alcohol"] .result-error:focus-visible{outline:2px solid var(--blue-700);outline-offset:2px}
+.tool-workspace[data-form="alcohol"] .ws-controls,.tool-workspace[data-form="alcohol"] .ws-preview,.tool-workspace[data-form="alcohol"] .form-field,.tool-workspace[data-form="alcohol"] .form-grid{min-width:0}
+.tool-workspace[data-form="alcohol"] .compose-preview{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tool-workspace[data-form="alcohol"] .compose-preview code{white-space:nowrap;overflow-wrap:normal}
+.tool-workspace[data-form="alcohol"] #ff_cups{min-height:36px}
+@media (max-width:800px){.tool-workspace[data-form="alcohol"] .ws-controls{order:1}.tool-workspace[data-form="alcohol"] .ws-preview{order:2}.ws-xnalc-raw .result-code{max-height:none}.ws-xnalc .ws-xnpaths-tablewrap{max-height:none}.ws-xnalc .ws-xnpaths-tools button,.ws-xnalc .ws-xnpaths-actions button,.tool-workspace[data-form="alcohol"] #presets .preset-chip,.tool-workspace[data-form="alcohol"] #formRun,.tool-workspace[data-form="alcohol"] #formReset,.tool-workspace[data-form="alcohol"] #formCopy,.tool-workspace[data-form="alcohol"] #ff_cups,.tool-workspace[data-form="alcohol"] .stepper .step-btn,.tool-workspace[data-form="alcohol"] .stepper input{min-height:44px}}
+@media (max-width:760px){.ws-xnalc-table{min-width:0}.ws-xnalc-table thead{display:none}.ws-xnalc-table caption{position:static}.ws-xnalc-table tbody,.ws-xnalc-row,.ws-xnalc-table td{display:block;width:100%}.ws-xnalc-row{padding:8px 9px;border-top:1px solid var(--line-200)}.ws-xnalc-table td::before{content:attr(data-label);display:block;margin-bottom:2px;color:var(--ink-500);font-size:12px}.ws-xnalc-raw .result-code{white-space:pre-wrap;overflow-wrap:anywhere}.tool-workspace[data-form="alcohol"] .result-card.is-error{min-width:0;max-width:100%;overflow-wrap:anywhere}.tool-workspace[data-form="alcohol"] .result-error{overflow-wrap:anywhere;word-break:break-word}.tool-workspace[data-form="alcohol"] .ws-xnpaths-tools{min-width:0;max-width:100%;flex-wrap:wrap}}
+.tool-workspace[data-form="alcohol"] ~ .advanced-input .muted{overflow-wrap:anywhere;word-break:break-word}

@@ -4431,21 +4431,34 @@ function powerBill(s){
   return '功率 '+w+' W ｜ 每天 '+hd+' 小时 ｜ '+days+' 天\n耗电 '+kwh.toFixed(2)+' 度（kWh）\n电费约 '+fee.toFixed(2)+' 元（'+price+' 元/度）\n日均 '+(fee/days).toFixed(2)+' 元 ｜ 每小时 '+(w*price/1000).toFixed(2)+' 元';
 }
 function alcohol(s){
-  const raw=String(s).trim();
-  const toks=(raw.includes(',')||raw.includes('，'))?raw.split(/[,，]/).map(x=>x.trim()):raw.split(/\s+/);
-  if(toks.length<2||toks.some(x=>x===''||isNaN(Number(x))))return '请输入体重与标准杯数，如 70 3';
+  const LIMITS={input:1000,output:10000};
+  const ERR_MISS='请输入体重与标准杯数，如 70 3',ERR_RANGE='请输入有效参数：体重 20–300 kg，杯数 ≥0';
+  const TIERS=[['清醒','0.00–0.19‰','未达参考限',0.2],['参考限','0.20–0.49‰','达到 0.2‰ 参考',0.5],['明显饮酒','0.50–0.79‰','反应与判断受影响',0.8],['醉酒参考','0.80–1.49‰','步态与反应明显下降',1.5],['高风险','1.50‰ 以上','尽快停止饮酒并求助',null]];
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'kg';return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','kg');
+  const tr=raw.trim();
+  const toks=(tr.includes(',')||tr.includes('，'))?tr.split(/[,，]/).map(x=>x.trim()):tr.split(/\s+/);
+  if(toks.length<2||toks.some(x=>x===''||isNaN(Number(x))))return fail(ERR_MISS,'kg');
   const p=toks.map(Number);
   const kg=p[0],cups=p[1],abv=p[2],ml=p[3];
-  if(kg<=0||kg>300||cups<0)return '请输入有效参数：体重 20–300 kg，杯数 ≥0';
+  if(!(kg>=20&&kg<=300))return fail(ERR_RANGE,'kg');
+  if(!(cups>=0))return fail(ERR_RANGE,'cups');
   const grams=(abv&&ml)?ml*(abv/100)*0.789:cups*14;
   const bac=grams/(kg*0.68);
-  const to02=bac>0.2?((bac-0.2)/0.15).toFixed(1)+' 小时后可降至 0.2‰ 以下（参考）':'已低于 0.2‰（参考）';
-  return '体重 '+kg+' kg ｜ 标准杯 '+cups+' ｜ 估算 '+grams.toFixed(1)+' g 纯酒精\n'+
-    '血液酒精约 '+bac.toFixed(2)+'‰（Widmark 粗略）\n'+
-    '代谢约需 '+(grams/10).toFixed(1)+' 小时（按 10 g/h）\n'+
+  const gramsText=grams.toFixed(1),bacText=bac.toFixed(2),hoursText=(grams/10).toFixed(1);
+  const to02Text=bac>0.2?((bac-0.2)/0.15).toFixed(1):'已低于 0.2‰';
+  const to02=bac>0.2?(to02Text+' 小时后可降至 0.2‰ 以下（参考）'):'已低于 0.2‰（参考）';
+  const rawOut='体重 '+kg+' kg ｜ 标准杯 '+cups+' ｜ 估算 '+gramsText+' g 纯酒精\n'+
+    '血液酒精约 '+bacText+'‰（Widmark 粗略）\n'+
+    '代谢约需 '+hoursText+' 小时（按 10 g/h）\n'+
     to02+'\n提示：仅供了解，切勿据此驾车；各国法定限值不同';
+  const bacNum=Number(bacText);let curIdx=TIERS.length-1;
+  for(let i=0;i<TIERS.length;i++){const mx=TIERS[i][3];if(mx===null||bacNum<mx){curIdx=i;break}}
+  const rows=TIERS.map(function(t,i){return {rowId:'A'+String(i+1).padStart(5,'0'),label:t[0],range:t[1],desc:t[2],max:t[3],current:i===curIdx}});
+  const stats={status:'ok',kg:kg,cups:cups,grams:Number(gramsText),gramsText:gramsText,bac:bacNum,bacText:bacText,hours:Number(hoursText),hoursText:hoursText,to02Text:to02Text,outputChars:rawOut.length,outputLines:5,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYAlcohol={stats:stats,rows:rows};return out;
 }
-
 // ===== 生活补充（宠物年龄 / 空调匹数 / 含糖量）=====
 function petAge(s){
   const m=String(s).trim().match(/^(猫|cat|狗|dog|大型犬|小型犬)\s*[,，]?\s*([\d.]+)$/i);
