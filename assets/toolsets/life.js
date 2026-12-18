@@ -4370,13 +4370,25 @@ function volumeConv(s){
   return '请输入长、宽、高（cm），如 60,40,30'
 }
 function dilution(s){
-  const p=s.split(/[\s,，]+/).map(Number);
-  if(p.length<3)return '请输入原液浓度、目标浓度与目标体积，如 5,0.05,500';
-  const [c0,c1,v]=p;
-  if(!(c0>0&&c1>0&&c1<=c0&&v>0))return '请输入有效参数：目标浓度需 ≤ 原液浓度，体积 > 0';
-  const stock=v*c1/c0, water=v-stock;
+  const LIMITS={input:1000,output:10000};
+  const MISS='请输入原液浓度、目标浓度与目标体积，如 5,0.05,500',ERR='请输入有效参数：目标浓度需 ≤ 原液浓度，体积 > 0';
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'c0';return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','c0');
+  const p=raw.split(/[\s,，]+/).map(Number);
+  if(p.length<3)return fail(MISS,'c0');
+  const c0=p[0],c1=p[1],v=p[2];
+  if(!Number.isFinite(c0)||!(c0>0))return fail(ERR,'c0');
+  if(!Number.isFinite(c1)||!(c1>0)||!(c1<=c0))return fail(ERR,'c1');
+  if(!Number.isFinite(v)||!(v>0))return fail(ERR,'v');
+  const stock=v*c1/c0,water=v-stock;
   const ratio=stock>0?(+((water/stock).toFixed(2))):0;
-  return '原液 '+(+stock.toFixed(2))+' ml + 水 '+(+water.toFixed(2))+' ml\n总量 '+v+' ml ｜ 稀释倍数 '+(c0/c1).toFixed(0)+' 倍\n配比 1:'+ratio+'（原液:水）'
+  const stockText=String(+stock.toFixed(2)),waterText=String(+water.toFixed(2));
+  const multiple=(c0/c1).toFixed(0);
+  const rawOut='原液 '+stockText+' ml + 水 '+waterText+' ml\n总量 '+v+' ml ｜ 稀释倍数 '+multiple+' 倍\n配比 1:'+ratio+'（原液:水）';
+  const rows=[{rowId:'L00001',name:'原液',vol:Number(stockText),pct:Math.round(Number(stockText)/v*100)},{rowId:'L00002',name:'水',vol:Number(waterText),pct:Math.round(Number(waterText)/v*100)}];
+  const stats={status:'ok',c0:c0,c1:c1,v:v,stock:Number(stockText),stockText:stockText,water:Number(waterText),waterText:waterText,multiple:multiple,ratio:ratio,ratioText:String(ratio),outputChars:rawOut.length,outputLines:3,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYDil={stats:stats,rows:rows};return out;
 }
 const FOOD_KCAL={米饭:116,面条:110,馒头:223,鸡蛋:144,鸡胸肉:133,牛肉:125,猪肉:395,鱼:104,牛奶:54,酸奶:72,苹果:53,香蕉:93,西兰花:34,土豆:81,豆腐:84,面包:313,花生:567,可乐:43,啤酒:43,巧克力:546};
 function lifeFood(s){
