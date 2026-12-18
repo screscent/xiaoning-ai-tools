@@ -71205,15 +71205,37 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 机器学习评估指标库（仅标准库）：Accuracy、混淆矩阵多指标、LogLoss、回归误差/R²，支持权重、在线累计、Reset 与并发读写锁；Apache-2.0。不足：libs 误记 network/obs（属 AI/ML）；Column(-1) panic、F1 可 NaN、NaN/Inf 处理有限；无离线评分/入参校验；go 1.14 旧模块、logloss.go 未 gofmt、README 与 CI 徽章有误。",
     "source_seq": 2388,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "模块 github.com/bsm/mlmetrics v0.3.0（goproxy.cn @latest Time 2021-07-20T08:35:35Z；版本 v0.1.0/v0.1.1/v0.2.0/v0.3.0）；zip 18,268 字节（与 libs size_mb 0.018 一致）；Apache-2.0（LICENSE），libs 记录 Apache-2.0 与上游一致；go.mod `go 1.14`，require 仅测试依赖 github.com/bsm/ginkgo v1.16.4 与 github.com/bsm/gomega v1.14.0（库本身仅 import math 与 sync，无运行时第三方依赖，go.sum 存在）；源码 5 文件 619 行（mlmetrics.go 15 校验辅助、accuracy.go 77、logloss.go 83、confusion.go 281、regression.go 163）+ 测试 5 文件 554 行（Ginkgo v1 套件 + 3 Example + 3 Benchmark）；Ginkgo 32 Specs；CI .github/workflows/test.yml 矩阵 Go 1.15.x/1.16.x（ubuntu-latest），Makefile test/bench/lint/doc 与 README.md.tpl（becca 生成）；`gofmt -l .` 报 logloss.go（旧版注释缩进未格式化，现代 gofmt 差异在注释）。",
+      "分类指标（Accuracy/LogLoss/ConfusionMatrix，均带 sync.RWMutex 并发安全、在线累计、Reset）：`Accuracy`：Observe/ObserveWeight 累计总权重与正确权重，TotalWeight/CorrectWeight/Rate（空为 0）；`LogLoss`（logistic/cross-entropy）：Observe/ObserveWeight 只收概率 [0,1] 与正权重，prob=0 加 epsilon（默认 1e-15，可用 NewLogLossWithEpsilon 指定，<=0 回落默认），Score=-logsum/weight，空或全失败时为 -log(epsilon)=34.539；`ConfusionMatrix`：新矩阵动态扩容（resizableMatrix，Order 为最大类别+1），Observe/ObserveWeight 存 actual 行 × predicted 列；Row/Column 返回副本（越界正索引 nil），Order/TotalWeight，Accuracy=对角/总和，Precision(x)=TP/ColSum(x)（预测为 x 中正确比例），Sensitivity(x)=TP/RowSum(x)（实际为 x 中召回），F1=2*P*R/(P+R)（某个 ∧ 为 0 提前返回 0），Kappa=Cohen's Kappa（sum-exp 为 0 返回 1.0），Matthews=多分类 MCC（分母 0 返回 0）；可按权重累计、Reset 清空，空矩阵所有指标 0。",
+      "回归指标（Regression）：Observe/ObserveWeight 在线累计（含 Welford 型加权 totSum2 计算 R²）；TotalWeight、MaxError、Mean、MAE、MSE、RMSE、MSLE（log1p 残差平方均值，对负值 actual/pred 可产生 NaN）、RMSLE、R2（totSum2<=0 返回 0）；支持负值与权重、Reset 清空；空状态各指标返回 0；Observe/Weight 对 NaN actual/pred 与权重<=0/NaN 直接忽略；并发安全与 Accuracy/LogLoss/ConfusionMatrix 一致。",
+      "校验/测试/文档与生态：输入校验辅助 isValidCategory(x>=0)、isValidWeight(w>0，NaN 比较为 false 被忽略但 +Inf 通过)、isValidProbability(0<=p<=1，NaN 拒绝)、isValidNumeric(!IsNaN，+Inf 通过)；测试 Ginkgo v1 32 Specs（accuracy 2、confusion 20、logloss 5、regression 5）、3 Example（ConfusionMatrix/LogLoss/Regression）、3 Benchmark（Kappa 9.969ns/Matthews 10.05ns/LogLoss 3.620ns，全 0 allocs/op），覆盖率 93.0%；README 列支持指标（分类 Accuracy/ConfusionMatrix/F1/Kappa/Matthews/LogLoss/Precision/Sensitivity，回归 MAE/MSE/RMSE/MSE/R²，其中 Mean Squared Error 重复且未列 MSLE/RMSLE）与示例；目标 Fast/Thread-safe/在线评估；无 CLI/HTTP/服务端，仅库；tiny 模块（18KB zip）导出少量 API。"
+    ],
+    "use_cases": [
+      "在线模型监控与评估：在 Go 推理/训练服务中流式调用 Accuracy/ConfusionMatrix/LogLoss（分类）或 Regression（回归）累计指标，支持样本权重与 Reset，按批/按窗口输出 Rate、F1、Kappa、Matthews、MAE/MSE/RMSE/MSLE/R²，开销为纳秒级且 0 分配。",
+      "多分类/二分类阈值与分类质量评估：用 ConfusionMatrix 的 Precision/Sensitivity/F1 按类别查看误报漏报，用 Kappa/Matthews 处理类别不平衡，用 Accuracy 看总体正确率；权重字段适合样本加权评估。",
+      "轻量嵌入与并发使用：库仅依赖 math/sync，可直接嵌入任意 Go 服务或边缘程序，内部 RWMutex 支持并发 Observe 与读取；适合无需 Prometheus/外部依赖的小型评估模块或基准测试脚本中做快速质量统计。"
+    ],
+    "boundaries": [
+      "**分类与模块边界**：libs 把该库记为 network/obs **明显误配**——实际是通用机器学习评估指标库（分类/回归），应归 AI/ML 或 math/stats，与网络/可观测性无关；库仅提供内存在线指标累计，不含数据加载、训练/推理、阈值选择、离线评分 API、报告/图表/HTTP/Prometheus 导出或 CLI；module/license/size 与上游一致无需修正；仓库版本停留在 2021 年 v0.3.0，go 1.14 与旧 Go/Ginkgo 生态（测试用 bsm/ginkgo、bsm/gomega 分叉，模块本身无运行时第三方依赖）。",
+      "**输入校验/数值边界**：isValidWeight 只检查 w>0，**NaN 会被跳过但 +Inf 被接受**，导致 Accuracy total/correct=+Inf、Rate=NaN；Regression 接受 +Inf 预测导致 MaxError/MAE/MSE=+Inf；isValidNumeric 仅排除 NaN；LogLoss 对 prob=0 加 epsilon，但 **NewLogLossWithEpsilon(NaN) 不被拒绝**（NaN<=0 为假），Score 与 Observe(0) 得 NaN；非法类别（负数）被静默忽略而不报错；不校验概率之和/类别范围上限（只需 ≥0）；所有忽略均无错误返回，调用方无法感知脏数据。",
+      "**ConfusionMatrix 边界/缺陷**：**Column(-1) 会 panic（runtime error: index out of range [-1]）**，因 Column 只检查 x>=size 未检查负数并调用 At(i,-1)；Row(-1) 不 panic 但返回长度 Order 的全零切片而非 nil（与正越界 nil 不一致）；Precision(-1)/F1(-1) 因 ColSum(-1) 返回 0 而返回 0，Sensitivity(-1) 返回 0，负数索引行为不统一；**无真正例但对应行/列和均非 0 时 F1 计算 0/0 得 NaN**；单类全对时 Kappa 分母 sum-exp=0 返回 1.0、Matthews 返回 0（非常规 0/0 处理）；mat 只增不减，Reset 重新分配，最大类别很大时 n² 内存增长；Row/Column 返回副本但矩阵本身无快照 API；无宏/微平均 F1、ROC/AUC、混淆矩阵概率阈值。",
+      "**LogLoss/Regression 边界**：LogLoss 只接受单个真实类概率，不做多标签/多样本归一化、标签平滑或概率裁剪；epsilon 默认 1e-15 导致 0 概率惩罚约 34.539，空指标同值；权重与概率校验静默忽略；Regression MSLE/RMSLE 用 log1p，对 actual 或 predicted <= -1 产生 NaN/Inf 不处理（上游测试明确期望负值时 MSLE=NaN）；R² 使用在线加权 totSum2 近似，权重/样本顺序与极端值下数值稳定性未验证；Mean/MaxError/MAE/MSE 空或全非法观测返回 0；不支持分位数/RMSPE/样本方差等。",
+      "**并发/性能边界**：四类指标用 RWMutex 保护累计与读取，探针 8×1000 并发混合 Observe+读取经 -race 无告警且计数精确；但每个 Observe 独立加锁、无批量/分片并行优化，高并发下锁竞争未压测；只提供 3 个 Benchmark（Kappa/Matthews/LogLoss 约 10/10/3.6 ns/op 0 allocs），Accuracy/Regression/F1/Observe 无基准；resizableMatrix 每次扩容复制 O(n²)，类别数大时 Set 可能频繁扩容内存抖动；指标读取多次调用非原子快照（分开读 Rate/Total 可能跨并发更新不一致）。",
+      "**测试/工程/文档边界**：Ginkgo v1 32 Specs（包装为单个 TestSuite）+ 3 Example + 3 Benchmark 全过，覆盖率 93.0%，race 1.262s；无 Fuzz/集成/真实大样本测试；`gofmt -l .` 报 logloss.go（旧注释缩进与新版 gofmt 不一致，非逻辑失败）；go.mod go 1.14、CI 仅 Go 1.15/1.16 旧矩阵且 ubuntu-latest，未覆盖现代 Go 版本/平台；README 指标表重复 Mean Squared Error（未列 MSLE/RMSLE 名称）、CI 徽章链接指错仓库 bsm/openmetrics；README 由 becca 模板生成（README.md.tpl 含 `{{ \"ExampleConfusionMatrix\" | code }}` 模板占位，README.md 已渲染）；无 docs/CHANGELOG；2021 年后无更新（上游停滞）。",
+      "**实际使用/许可边界**：Apache-2.0 需保留 LICENSE/NOTICE（无 NOTICE 文件）与版权声明；测试依赖 bsm/ginkgo/gomega 分叉版本（仅开发时）；库 API 极小且稳定但缺少上下文/错误返回，误用静默；适用单进程内存指标，不适合分布式聚合/持久化（可自行导出 TotalWeight/CorrectWeight 等但无序列化）；线程安全仅限单进程；与网络/obs 分类不符会影响门户检索归类；跨轮遗留：R075 公网浏览器复验不完整；T-A 2,245 页待升级；`/oss/**` noindex；general/misc 504 待复核；分类误配/混入（R173/R182/R196/R198/R199/R202/R204/R207/R216/R222）。"
+    ],
+    "evidence": {
+      "build": "回源模块 github.com/bsm/mlmetrics v0.3.0（@latest Time 2021-07-20T08:35:35Z）；zip 18,268 字节；LICENSE Apache-2.0；go.mod go 1.14，require 仅测试依赖 bsm/ginkgo v1.16.4、bsm/gomega v1.14.0（库运行时仅 math/sync 标准库）；源码 5 文件 619 行 + 测试 5 文件 554 行；Ginkgo 32 Specs + 3 Example + 3 Benchmark。复制 /tmp/r227src 后 go vet ./... 与 go build ./... exit0；gofmt -l . 输出 logloss.go（注释格式）；go test ./... -count=1 ok 0.200s（Ran 32 of 32 Specs、3 Example PASS）；go test -race ./... ok 1.262s；覆盖率 93.0%；Benchmark Kappa 9.969ns/Matthews 10.05ns/LogLoss 3.620ns 全部 0 allocs/op。探针以 go run -race 运行，源码与输出见 .trae/reports/oss/probes/R227-bsm-mlmetrics/。",
+      "license_check": "LICENSE 为 Apache License Version 2.0 全文；libs 记录 Apache-2.0 与上游一致；库无第三方运行时依赖；测试依赖 bsm/ginkgo v1.16.4、bsm/gomega v1.14.0（BSD/MIT 类分叉，go.sum 锁定），仅测试构建使用。",
+      "observed": "probe -race: Accuracy empty total0 correct0 rate0; weighted total12 correct9 rate0.75; invalid category/zero/negative/NaN weight ignored (still 12/9); +Inf weight accepted -> total+Inf correct+Inf rateNaN true; Reset zeros. ConfusionMatrix README example order3 total6 row0[2 0 0] row1[0 0 1] row2[1 0 2] row3 nil col0[2 0 1] col1[0 0 0] col2[0 1 2] col3 nil; acc .6667 prec [.667 0 .667 0] sens [1 0 .667 0] f1 [.8 0 .667]; 2x2 order2 total8 row0[3 1] row1[2 2] acc .625 kappa .25 matthews .2582; weighted 40/5/5/50 acc .9 kappa .798 matthews .798 f1_0 .8889; reset order0 total0 zero metrics; empty row/col nil metrics0; single class perfect kappa1 matthews0; zeroTP F1(0) NaN true precision0 0 sensitivity0 0; Row(-1) len2 nonNil [0 0]; Sensitivity(-1)0 Precision(99)0 Sensitivity(99)0; Column(-1) PANIC index out of range [-1]; Precision(-1) no-panic 0; F1(-1) no-panic 0. LogLoss empty 34.539; sequence score 1.882; invalids ignored still 1.882; Observe(0) 34.539; Reset 34.539; custom eps .01 score 4.605 defaultNonPosEps 34.539; NaN epsilon scoreNaN true. Regression fixture total11 maxErr5 mean24.818 mae2.273 mse7 rmse2.646 msle.012 rmsle.110 r2.394; after more total13 r2.478; invalid NaN/weights ignored; negative -> MSLE/RMSLE NaN; reset all0; inf pred accepted maxErr/mae/mse +Inf. race concurrency 8x1000: Accuracy 8000/8000/1; CM order2 total8000 acc1; LogLoss .6931; Regression MAE0 total8000; no race warnings.",
+      "note": "R227 T-B：真实回源 v0.3.0（Apache-2.0，go 1.14 旧模块，运行时仅标准库）+ go1.27.5 Ginkgo 32 Specs/3 Example/3 Benchmark、race/vet/build/93.0% 覆盖与 0 allocs 基准 + 探针（Accuracy 权重与 +Inf、ConfusionMatrix 全指标/NaN F1/负数索引 panic/Row(-1) 不一致、LogLoss epsilon/NaN、Regression 夹具/负值 NaN/Inf、8×1000 并发 -race）发现并登记 libs network/obs 分类误配与 Column(-1) panic 等边界。"
+    },
     "updated_at": "2026-12-16"
   },
   {
