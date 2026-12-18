@@ -253,7 +253,34 @@ function b64d(s){
 }
 // ===== R1620 编码扩充：Base32 / Unicode 转义 / Quoted-Printable / Base58 / Adler-32 / UTF-8 字节表 =====
 const B32='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
-function base32e(s){const str=String(s),m=str.match(/^(pad|nopad|group8)\r?\n/);let mode='pad',t=str;if(m){mode=m[1];t=str.slice(m[0].length)}if(t.length===0)return '请输入要编码的文本';const b=[...new TextEncoder().encode(t)];let bits=0,v=0,out='';for(const x of b){v=(v<<8)|x;bits+=8;while(bits>=5){out+=B32[(v>>>(bits-5))&31];bits-=5}}if(bits>0)out+=B32[(v<<(5-bits))&31];while(out.length%8)out+='=';if(mode==='nopad')return out.replace(/=+$/,'');if(mode==='group8')return out.match(/.{1,8}/g).join(' ');return out}
+function base32e(s){
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=(msg)=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYB32e=meta;return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(raw.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  const m=raw.match(/^(pad|nopad|group8)\r?\n/);let mode='pad',t=raw;
+  if(m){mode=m[1];t=raw.slice(m[0].length);}
+  if(t.length===0)return fail('请输入要编码的文本');
+  const bytes=[...new TextEncoder().encode(t)];
+  const rows=[];const frags=[];
+  for(let i=0;i<bytes.length;i+=5){
+    const chunk=bytes.slice(i,i+5);let bits=0,v=0,frag8='';
+    for(const x of chunk){v=(v<<8)|x;bits+=8;while(bits>=5){frag8+=B32[(v>>>(bits-5))&31];bits-=5;}}
+    if(bits>0)frag8+=B32[(v<<(5-bits))&31];
+    while(frag8.length<8)frag8+='=';
+    const frag=(mode==='nopad'&&i+5>=bytes.length)?frag8.replace(/=+$/,''):frag8;
+    frags.push(frag);
+    if(rows.length<50)rows.push({rowId:'S'+String(rows.length+1).padStart(5,'0'),segment:(i+1)+'\u2013'+(i+chunk.length),hex:chunk.map(b=>b.toString(16).toUpperCase().padStart(2,'0')).join(' '),count:chunk.length,fragment:frag});
+  }
+  const rawOut=mode==='group8'?frags.join(' '):frags.join('');
+  if(rawOut.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const quantums=frags.length;
+  if(quantums>50&&rows.length===50)rows.push({rowId:'S00051',segment:'\u2026',hex:'\u2014',count:'\u2014',fragment:'\u2014'});
+  const st={status:'ok',mode,inputChars:raw.length,chars:Array.from(t).length,utf8Bytes:bytes.length,outputChars:rawOut.length,quantums,items:rows.length,outputLines:1,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(rawOut,{stats:st,rows});
+}
 function base32d(s){const raw=String(s);if(!raw.trim())return '请输入 Base32 字符串';const t=raw.replace(/\s+/g,'').replace(/=+$/,'').toUpperCase();if(!t)return '请输入 Base32 字符串';let bits=0,v=0,out=[];for(let k=0;k<t.length;k++){const c=t[k],i=B32.indexOf(c);if(i<0)return '格式：第 '+(k+1)+' 位含非法字符 '+c;v=((v<<5)|i)>>>0;bits+=5;if(bits>=8){out.push((v>>>(bits-8))&255);bits-=8}}if(bits>=5)return '格式：Base32 长度非法';try{return new TextDecoder().decode(new Uint8Array(out))}catch(e){return 'Base32 解码失败'}}
 function uniEscape(s){const str=String(s),m=str.match(/^(js|uplus|html)\r?\n/);let mode='js',t=str;if(m){mode=m[1];t=str.slice(m[0].length)}if(!t)return '请输入要转义的文本';return [...t].map(c=>{const cp=c.codePointAt(0);if(mode==='uplus')return 'U+'+cp.toString(16).toUpperCase().padStart(cp>0xffff?5:4,'0');if(mode==='html')return '&#x'+cp.toString(16).toUpperCase()+';';return cp>0xffff?'\\u{'+cp.toString(16).toUpperCase()+'}':'\\u'+cp.toString(16).toUpperCase().padStart(4,'0')}).join(mode==='uplus'?' ':'')}
 function uniUnescape(s){const raw=String(s);if(!raw.trim())return '请输入转义串';const norm=raw.replace(/(U\+[0-9A-Fa-f]{4,6})\s+(?=U\+)/g,'$1');let hit=0;const out=norm.replace(/\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})|U\+([0-9a-fA-F]{4,6})|&#x([0-9a-fA-F]+);|&#(\d+);/g,function(m,a,b,c,d,e){hit++;const cp=(a!==undefined||b!==undefined||c!==undefined||d!==undefined)?parseInt(a||b||c||d,16):parseInt(e,10);try{return String.fromCodePoint(cp)}catch(err){return m}});if(!hit)return '格式：未识别到转义序列';return out}

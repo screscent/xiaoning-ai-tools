@@ -30528,73 +30528,40 @@
    "toolset": "codec",
    "composeMode": "raw",
    "fields": [
-    {
-     "id": "variant",
-     "type": "segment",
-     "label": "输出变体",
-     "default": "pad",
-     "options": [
-      {
-       "value": "pad",
-       "label": "标准"
-      },
-      {
-       "value": "nopad",
-       "label": "无填充"
-      },
-      {
-       "value": "group8",
-       "label": "8 字符分组"
-      }
-     ]
-    },
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 12,
-     "label": "文本",
-     "default": "小凝 AI",
-     "placeholder": "粘贴要编码的文本（UTF-8）"
-    }
+    { "id": "variant", "type": "segment", "label": "输出变体", "default": "pad", "options": [ { "value": "pad", "label": "标准" }, { "value": "nopad", "label": "无填充" }, { "value": "group8", "label": "8 字符分组" } ] },
+    { "id": "value", "type": "text", "multiline": true, "rows": 12, "label": "文本", "default": "小凝 AI", "placeholder": "粘贴要编码的文本（UTF-8）" }
    ],
    "compose": "{variant}\n{value}",
    "example": "pad\n小凝 AI",
    "submitLabel": "编码",
-   "hint": "文本转 Base32；输出变体可选。",
+   "hint": "文本转 Base32；输出变体可选。逐个字节段给出 UTF-8 字节与 Base32 片段账本；空内容给提示；带片段 TSV。",
    "empty": "粘贴文本，再点击「编码」",
+   "copyLabel": "复制结果",
    "presets": [
     {
      "label": "中文短句",
-     "values": {
-      "variant": "pad",
-      "value": "小凝 AI"
-     }
+     "values": { "variant": "pad", "value": "小凝 AI" }
     },
     {
      "label": "Hello",
-     "values": {
-      "variant": "pad",
-      "value": "Hello"
-     }
+     "values": { "variant": "pad", "value": "Hello" }
     },
     {
      "label": "空内容",
-     "values": {
-      "variant": "pad",
-      "value": ""
-     }
+     "values": { "variant": "pad", "value": "" }
     },
     {
      "label": "长文本",
-     "values": {
-      "variant": "pad",
-      "value": "The quick brown fox jumps over the lazy dog 0123456789"
-     }
+     "values": { "variant": "pad", "value": "The quick brown fox jumps over the lazy dog 0123456789" }
+    },
+    {
+     "label": "表情 😀",
+     "values": { "variant": "pad", "value": "😀" }
     }
    ],
-   "workspace": {"model": "W-01", "relation": "R1", "layout": "stack-separated", "result": "rv01", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true},
-   "result": {"title": "换算结果", "tag": "RFC 4648", "view": "rv01"}
+   "result": { "view": "rv07", "allowPlainOutput": true, "title": "换算结果", "tag": "Base32 · 片段账本" },
+   "shape": "codec-base32e-ledger",
+   "workspace": { "model": "W-05+W-12", "relation": "R4", "layout": "codec-base32e-ledger", "result": "rv07", "initialRun": true, "presetToggle": true, "copyRaw": true, "live": false }
   },
   "codec::base32d": {
    "toolset": "codec",
