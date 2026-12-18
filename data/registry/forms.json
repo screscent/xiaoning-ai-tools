@@ -30490,47 +30490,39 @@
    "toolset": "codec",
    "composeMode": "raw",
    "fields": [
-    {
-     "id": "number",
-     "type": "stepper",
-     "label": "数字",
-     "default": "1969",
-     "min": 1,
-     "max": 3999,
-     "step": 1
-    }
+    { "id": "number", "type": "stepper", "label": "数字", "default": "1969", "min": 1, "max": 3999, "step": 1 }
    ],
    "compose": "{number}",
    "example": "1969",
    "submitLabel": "转换",
-   "hint": "数字转罗马数字；1–3999。",
+   "hint": "数字转罗马数字；1–3999。逐个符号给出数值、符号、类型与累计分解账本；越界给提示；带片段 TSV。",
    "empty": "选择或输入数字，再点击「转换」",
+   "copyLabel": "复制结果",
    "presets": [
     {
      "label": "最小 1",
-     "values": {
-      "number": "1"
-     }
+     "values": { "number": "1" }
     },
     {
      "label": "年份 1969",
-     "values": {
-      "number": "1969"
-     }
+     "values": { "number": "1969" }
     },
     {
      "label": "最大 3999",
-     "values": {
-      "number": "3999"
-     }
+     "values": { "number": "3999" }
     },
     {
      "label": "越界 5000",
-     "values": {
-      "number": "5000"
-     }
+     "values": { "number": "5000" }
+    },
+    {
+     "label": "减法组合 444",
+     "values": { "number": "444" }
     }
-   ]
+   ],
+   "result": { "view": "rv07", "allowPlainOutput": true, "title": "转换结果", "tag": "罗马数字 · 分解账本" },
+   "shape": "codec-roman-ledger",
+   "workspace": { "model": "W-05+W-12", "relation": "R4", "layout": "codec-roman-ledger", "result": "rv07", "initialRun": true, "presetToggle": true, "copyRaw": true, "live": false }
   },
   "codec::base32e": {
    "toolset": "codec",

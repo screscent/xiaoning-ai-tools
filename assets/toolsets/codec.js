@@ -183,7 +183,31 @@ function morseE(s){
   const st={status:'ok',inputChars:raw.length,chars:Array.from(t).length,encoded,tokens:tokens.length,outputChars:rawOut.length,outputLines:1,items:rows.length,sep,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
   return ok(rawOut,{stats:st,rows});
 }
-function romanE(s){const t=String(s).trim();if(!t||!/^\d+$/.test(t))return '请输入 1~3999 的整数';const n=Number(t);if(n<1||n>3999)return '请输入 1~3999 的整数';const m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let x=n,r='';for(const [v,sym] of m){while(x>=v){r+=sym;x-=v}}return r}
+function romanE(s){
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=(msg)=>{const out=new String(msg);out.__xnError=1;out.__xnField='number';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYRoman=meta;return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(raw.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  const t=raw.trim();
+  if(!t||!/^\d+$/.test(t))return fail('请输入 1~3999 的整数');
+  const n=Number(t);
+  if(n<1||n>3999)return fail('请输入 1~3999 的整数');
+  const m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+  let x=n,r='';const rows=[];
+  for(let i=0;i<m.length;i++){
+    const v=m[i][0],sym=m[i][1];
+    while(x>=v){
+      r+=sym;
+      if(rows.length<50)rows.push({rowId:'I'+String(rows.length+1).padStart(5,'0'),value:v,symbol:sym,kind:sym.length===2?'减法组合':'加法',cumulative:n-(x-v)});
+      x-=v;
+    }
+  }
+  if(r.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const st={status:'ok',inputChars:raw.length,number:n,digits:t.length,tokens:rows.length,outputChars:r.length,outputLines:1,items:rows.length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(r,{stats:st,rows});
+}
 function b64e(s){
   const LIMITS={input:1000000,lines:25000,output:100000};
   const fail=(msg)=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
