@@ -30224,7 +30224,7 @@
    "fields": [
     {
      "id": "mode",
-     "type": "select",
+     "type": "segment",
      "label": "输出格式",
      "default": "space",
      "options": [
@@ -30251,8 +30251,9 @@
    "compose": "{mode}\n{value}",
    "example": "space\nHi",
    "submitLabel": "编码",
-   "hint": "文本转 8 位二进制；空格可选。",
+   "hint": "文本转 8 位二进制；空格可选。逐个字符给出 UTF-8 字节与二进制片段账本；空内容给提示；带片段 TSV。",
    "empty": "粘贴文本，再点击「编码」",
+   "copyLabel": "复制结果",
    "presets": [
     {
      "label": "英文",
@@ -30281,8 +30282,18 @@
       "mode": "space",
       "value": ""
      }
+    },
+    {
+     "label": "边界写法",
+     "values": {
+      "mode": "space",
+      "value": "👋 小凝 ✅a"
+     }
     }
-   ]
+   ],
+   "result": { "view": "rv07", "allowPlainOutput": true, "primaryMatch": "^[01 ]+$", "title": "二进制编码", "tag": "二进制 · 片段账本" },
+   "shape": "codec-bine-ledger",
+   "workspace": { "model": "W-05+W-12", "relation": "R4", "layout": "codec-bine-ledger", "result": "rv07", "initialRun": true, "presetToggle": true, "copyRaw": true, "live": false}
   },
   "codec::bind": {
    "toolset": "codec",
