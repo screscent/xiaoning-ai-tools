@@ -30451,67 +30451,40 @@
    "toolset": "codec",
    "composeMode": "raw",
    "fields": [
-    {
-     "id": "sep",
-     "type": "select",
-     "label": "单词分隔符",
-     "default": "slash",
-     "options": [
-      {
-       "value": "slash",
-       "label": "/"
-      },
-      {
-       "value": "pipe",
-       "label": "|"
-      }
-     ]
-    },
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 12,
-     "label": "文本",
-     "default": "SOS",
-     "placeholder": "粘贴字母/数字文本"
-    }
+    { "id": "sep", "type": "segment", "label": "单词分隔符", "default": "slash", "options": [ { "value": "slash", "label": "/" }, { "value": "pipe", "label": "|" } ] },
+    { "id": "value", "type": "text", "multiline": true, "rows": 12, "label": "文本", "default": "SOS", "placeholder": "粘贴字母/数字文本" }
    ],
    "compose": "{sep}\n{value}",
    "example": "slash\nSOS",
    "submitLabel": "编码",
-   "hint": "文本转摩斯电码；分隔符可选。",
+   "hint": "文本转摩斯电码；分隔符可选。逐个字符给出原字符、类型与摩斯码账本；空内容给提示；带片段 TSV。",
    "empty": "粘贴文本，再点击「编码」",
+   "copyLabel": "复制结果",
    "presets": [
     {
      "label": "SOS",
-     "values": {
-      "sep": "slash",
-      "value": "SOS"
-     }
+     "values": { "sep": "slash", "value": "SOS" }
     },
     {
      "label": "英文短句",
-     "values": {
-      "sep": "slash",
-      "value": "hi there"
-     }
+     "values": { "sep": "slash", "value": "hi there" }
     },
     {
      "label": "数字",
-     "values": {
-      "sep": "slash",
-      "value": "123"
-     }
+     "values": { "sep": "slash", "value": "123" }
     },
     {
      "label": "空内容",
-     "values": {
-      "sep": "slash",
-      "value": ""
-     }
+     "values": { "sep": "slash", "value": "" }
+    },
+    {
+     "label": "竖线分隔",
+     "values": { "sep": "pipe", "value": "hi there" }
     }
-   ]
+   ],
+   "result": { "view": "rv07", "allowPlainOutput": true, "title": "编码结果", "tag": "摩斯电码 · 符号账本" },
+   "shape": "codec-morse-ledger",
+   "workspace": { "model": "W-05+W-12", "relation": "R4", "layout": "codec-morse-ledger", "result": "rv07", "initialRun": true, "presetToggle": true, "copyRaw": true, "live": false }
   },
   "codec::roman": {
    "toolset": "codec",

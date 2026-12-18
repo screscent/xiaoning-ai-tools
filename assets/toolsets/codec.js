@@ -159,11 +159,29 @@ function caesar(s){
 }
 const MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
 function morseE(s){
-  const str=String(s), m=str.match(/^(slash|pipe)\r?\n/);
-  let sep='/', t=str;
-  if(m){sep=m[1]==='pipe'?'|':'/';t=str.slice(m[0].length)}
-  if(!t.trim())return '请输入要编码的文本';
-  return t.toUpperCase().split('').map(c=>c===' '?sep:(MORSE[c]||'')).filter(Boolean).join(' ');
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=(msg)=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYMorse=meta;return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(raw.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  const m=raw.match(/^(slash|pipe)\r?\n/);let sep='/',t=raw;
+  if(m){sep=m[1]==='pipe'?'|':'/';t=raw.slice(m[0].length);}
+  if(!t.trim())return fail('请输入要编码的文本');
+  const tokens=[];const up=t.toUpperCase().split('');
+  for(let i=0;i<up.length;i++){
+    const c=up[i];
+    if(c===' ')tokens.push({original:' ',codepoint:'U+0020',type:'空格',symbol:sep});
+    else if(Object.prototype.hasOwnProperty.call(MORSE,c))tokens.push({original:c,codepoint:'U+'+c.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0'),type:(c>='0'&&c<='9')?'数字':'字母',symbol:MORSE[c]});
+  }
+  const rawOut=tokens.map(x=>x.symbol).join(' ');
+  if(rawOut.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const rows=[];const capped=Math.min(tokens.length,50);
+  for(let i=0;i<capped;i++)rows.push({rowId:'I'+String(i+1).padStart(5,'0'),original:tokens[i].original,codepoint:tokens[i].codepoint,type:tokens[i].type,symbol:tokens[i].symbol});
+  if(tokens.length>50&&rows.length===50)rows.push({rowId:'I00051',original:'\u2026',codepoint:'\u2026',type:'\u2026',symbol:'\u2026'});
+  let encoded=0;for(let i=0;i<tokens.length;i++)if(tokens[i].type!=='空格')encoded++;
+  const st={status:'ok',inputChars:raw.length,chars:Array.from(t).length,encoded,tokens:tokens.length,outputChars:rawOut.length,outputLines:1,items:rows.length,sep,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(rawOut,{stats:st,rows});
 }
 function romanE(s){const t=String(s).trim();if(!t||!/^\d+$/.test(t))return '请输入 1~3999 的整数';const n=Number(t);if(n<1||n>3999)return '请输入 1~3999 的整数';const m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let x=n,r='';for(const [v,sym] of m){while(x>=v){r+=sym;x-=v}}return r}
 function b64e(s){
