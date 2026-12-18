@@ -59,13 +59,37 @@ function morseE(s){
 }
 function romanE(s){const t=String(s).trim();if(!t||!/^\d+$/.test(t))return '请输入 1~3999 的整数';const n=Number(t);if(n<1||n>3999)return '请输入 1~3999 的整数';const m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let x=n,r='';for(const [v,sym] of m){while(x>=v){r+=sym;x-=v}}return r}
 function b64e(s){
-  const str=String(s), m=str.match(/^(std|url)\r?\n/);
-  let mode='std', t=str;
-  if(m){mode=m[1];t=str.slice(m[0].length)}
-  if(!t.trim())return '请输入要编码的文本';
-  const out=btoa(String.fromCharCode(...new TextEncoder().encode(t)));
-  if(mode==='url')return out.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  return out;
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=(msg)=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYB64e=meta;return out};
+  const src=String(s==null?'':s);
+  const sourceChars=src.length;
+  if(sourceChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(src.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  const m=src.match(/^(std|url)\r?\n/);
+  const mode=m?m[1]:'std';
+  const text=m?src.slice(m[0].length):src;
+  if(!text.trim())return fail('请输入要编码的文本');
+  const bytes=new TextEncoder().encode(text);
+  if(bytes.length>75000)return fail('输出过大：最多支持 100000 个输出字符');
+  const ALPHA='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  const rawRows=[];
+  let raw='';
+  for(let i=0;i<bytes.length;i+=3){
+    const b0=bytes[i],b1=i+1<bytes.length?bytes[i+1]:0,b2=i+2<bytes.length?bytes[i+2]:0;
+    const n=(b0<<16)|(b1<<8)|b2;
+    let frag=ALPHA[(n>>18)&63]+ALPHA[(n>>12)&63]+(i+1<bytes.length?ALPHA[(n>>6)&63]:'=')+(i+2<bytes.length?ALPHA[n&63]:'=');
+    if(mode==='url')frag=frag.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    raw+=frag;
+    const chunk=[b0];if(i+1<bytes.length)chunk.push(b1);if(i+2<bytes.length)chunk.push(b2);
+    rawRows.push({segment:(i+1)+'\u2013'+(i+chunk.length),hex:chunk.map(b=>b.toString(16).toUpperCase().padStart(2,'0')).join(' '),count:chunk.length,fragment:frag});
+  }
+  if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const quantums=rawRows.length;
+  const ledger=quantums>50?rawRows.slice(0,50).concat([{segment:'\u2026',hex:'\u2014',count:'\u2014',fragment:'\u2014'}]):rawRows;
+  const rows=ledger.map((r,i)=>({rowId:'S'+String(i+1).padStart(5,'0'),segment:r.segment,hex:r.hex,count:r.count,fragment:r.fragment}));
+  const st={status:'ok',mode,modeLabel:mode==='url'?'URL-safe':'标准',inputChars:text.length,sourceChars,utf8Bytes:bytes.length,outputChars:raw.length,quantums,items:rows.length,outputLines:1,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(raw,{stats:st,rows});
 }
 function b64d(s){
   const fail=(message)=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};

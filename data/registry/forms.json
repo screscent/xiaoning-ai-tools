@@ -29839,7 +29839,7 @@
    "compose": "{mode}\n{value}",
    "example": "std\n小凝 AI 工具集",
    "submitLabel": "编码",
-   "hint": "文本转 Base64；支持 URL-safe。",
+   "hint": "文本转 Base64；支持 URL-safe。按 3 字节分段给片段账本；空内容给提示；带片段 TSV。",
    "empty": "粘贴文本，再点击「编码」",
    "presets": [
     {
@@ -29869,8 +29869,19 @@
       "mode": "std",
       "value": ""
      }
+    },
+    {
+     "label": "边界写法",
+     "values": {
+      "mode": "std",
+      "value": "👋 小凝 ✅a"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "result": {"view": "rv07", "allowPlainOutput": true, "primaryMatch": "^[A-Za-z0-9+/=_-]+$", "title": "Base64 编码", "tag": "Base64 · 片段账本"},
+   "shape": "codec-b64e-ledger",
+   "workspace": {"model": "W-05+W-12", "relation": "R4", "layout": "codec-b64e-ledger", "result": "rv07", "initialRun": true, "presetToggle": true, "copyRaw": true, "live": false}
   },
   "codec::b64d": {
    "toolset": "codec",
