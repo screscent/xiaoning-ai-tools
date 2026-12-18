@@ -29406,7 +29406,7 @@
    "compose": "{doc}\n---\n{patch}",
    "example": "{\n  \"name\": \"小凝\",\n  \"age\": 3,\n  \"tags\": [\"ai\", \"tool\"],\n  \"meta\": { \"active\": true }\n}\n---\n[{\"op\":\"replace\",\"path\":\"/name\",\"value\":\"小云\"},{\"op\":\"add\",\"path\":\"/city\",\"value\":\"厦门\"},{\"op\":\"remove\",\"path\":\"/age\"}]",
    "submitLabel": "应用",
-   "hint": "RFC 6902（replace/add/remove）应用补丁；纯 JSON；坏文档/Patch 给行列。",
+   "hint": "把 RFC 6902 补丁应用到 JSON（replace/add/remove），输出纯 JSON；坏文档/Patch 给行列，带操作账本与 TSV。",
    "empty": "粘贴 JSON 文档与 Patch 数组，再点击「应用」",
    "presets": [
     {
@@ -29436,8 +29436,34 @@
       "doc": "{\n  \"name\": \"小凝\",\n  \"age\": 3,\n  \"tags\": [\"ai\", \"tool\"],\n  \"meta\": { \"active\": true }\n}",
       "patch": "[{\"op\":\"replace\",\"path\":\"/name\",\"value\":\"小云\"},{\"op\":\"add\",\"path\":\"/city\",\"value\":\"厦门\"},{\"op\":\"remove\",\"path\":\"/age\"}]"
      }
+    },
+    {
+     "label": "边界写法",
+     "values": {
+      "doc": "{\"old\":1}",
+      "patch": "[{\"op\":\"replace\",\"path\":\"\",\"value\":{\"a/b\":1}},{\"op\":\"add\",\"path\":\"/c~0d\",\"value\":2}]"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^(\\[|\\{|\\\"|true|false|null|-?[0-9])",
+    "title": "应用结果",
+    "tag": "JSON Patch · 操作账本"
+   },
+   "shape": "yaml-patchapply-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "yaml-patchapply-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonyaml::ptrset": {
    "toolset": "jsonyaml",

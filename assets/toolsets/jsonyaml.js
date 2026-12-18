@@ -9540,22 +9540,51 @@ function jsonMergePatch(s){
   return ok(raw,{stats:st,rows});
 }
 function jsonPatchApply(s){
-  const str=String(s);
-  if(!str.trim())return '请输入 JSON 文档与 Patch 数组';
-  const parts=str.split(/^[ \t]*---[ \t]*\r?$/m);
-  if(parts.length<2)return '格式：第一段 JSON、第二段 Patch 数组，用单独一行 --- 分隔';
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'doc';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYPatchApply=meta;return out};
+  const src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(src.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  if(!src.trim())return fail('请输入 JSON 文档与 Patch 数组');
+  const parts=src.split(/^[ \t]*---[ \t]*\r?$/m);
+  if(parts.length<2)return fail('格式：第一段 JSON、第二段 Patch 数组，用单独一行 --- 分隔');
   const left=parts[0], right=parts.slice(1).join('\n---\n');
-  if(!left.trim()&&!right.trim())return '请输入 JSON 文档与 Patch 数组';
-  if(!left.trim())return '请输入 JSON 文档（左侧）';
-  if(!right.trim())return '请输入 Patch 数组（右侧）';
-  const rl=jsonTryParse(left);
-  if(!rl.ok)return rl.err.replace(/^请输入有效 JSON：/,'请输入有效 JSON（文档）：');
-  const rr=jsonTryParse(right);
-  if(!rr.ok)return rr.err.replace(/^请输入有效 JSON：/,'请输入有效 JSON（Patch）：');
+  if(!left.trim()&&!right.trim())return fail('请输入 JSON 文档与 Patch 数组');
+  if(!left.trim())return fail('请输入 JSON 文档（左侧）','doc');
+  if(!right.trim())return fail('请输入 Patch 数组（右侧）','patch');
+  function jsonErrPos(text){
+    let i=0;const n=text.length;
+    const mk=()=>{const before=text.slice(0,i);const ln=before.split('\n').length;const col=i-before.lastIndexOf('\n');return {ln,col}};
+    const isDigit=c=>c>='0'&&c<='9';
+    const ws=()=>{while(i<n&&/\s/.test(text[i]))i++};
+    const str=()=>{i++;while(i<n){const ch=text[i];if(ch==='\\'){i+=2;continue}if(ch==='"'){i++;return}if(ch==='\n'||ch==='\r')throw mk();i++}throw mk()};
+    const num=()=>{if(text[i]==='-')i++;if(i>=n)throw mk();if(text[i]==='0'){i++}else if(isDigit(text[i])){i++;while(i<n&&isDigit(text[i]))i++}else throw mk();if(text[i]==='.'){i++;if(!(i<n&&isDigit(text[i])))throw mk();while(i<n&&isDigit(text[i]))i++}if(text[i]==='e'||text[i]==='E'){i++;if(text[i]==='+'||text[i]==='-')i++;if(!(i<n&&isDigit(text[i])))throw mk();while(i<n&&isDigit(text[i]))i++}};
+    const val=()=>{
+      ws();if(i>=n)throw mk();const c=text[i];
+      if(c==='{'){i++;ws();if(text[i]==='}'){i++;return}while(true){ws();if(text[i]!=='"')throw mk();str();ws();if(text[i]!==':')throw mk();i++;val();ws();if(text[i]===','){i++;ws();if(text[i]==='}')throw mk();continue}if(text[i]==='}'){i++;return}throw mk()}}
+      if(c==='['){i++;ws();if(text[i]===']'){i++;return}while(true){val();ws();if(text[i]===','){i++;ws();if(text[i]===']')throw mk();continue}if(text[i]===']'){i++;return}throw mk()}}
+      if(c==='"'){str();return}
+      if(c==='-'||isDigit(c)){num();return}
+      if(text.startsWith('true',i)){i+=4;return}
+      if(text.startsWith('false',i)){i+=5;return}
+      if(text.startsWith('null',i)){i+=4;return}
+      throw mk();
+    };
+    try{val();ws();if(i<n)throw mk();return {ln:1,col:1}}catch(e){return e&&e.ln?e:{ln:1,col:1}}
+  }
+  function parseJson(body,label,field){
+    try{return {ok:true,val:JSON.parse(body)}}
+    catch(e){const pos=jsonErrPos(body);return {ok:false,msg:'请输入有效 JSON（'+label+'）：第 '+pos.ln+' 行第 '+pos.col+' 列，JSON 语法不正确，请检查括号、引号和逗号',field}}
+  }
+  const rl=parseJson(left,'文档','doc'); if(!rl.ok)return fail(rl.msg,'doc');
+  const rr=parseJson(right,'Patch','patch'); if(!rr.ok)return fail(rr.msg,'patch');
   let doc=rl.val;
   const patch=rr.val;
-  if(!Array.isArray(patch))return '格式：Patch 需为数组（[{op,path,value}]）';
+  if(!Array.isArray(patch))return fail('格式：Patch 需为数组（[{op,path,value}]）','patch');
   const clone=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
+  const hasOwn=(o,k)=>!!o&&Object.prototype.hasOwnProperty.call(o,k);
   const decode=p=>{
     if(p==='')return [];
     if(!p.startsWith('/'))throw new Error('path 需以 / 开头');
@@ -9567,38 +9596,54 @@ function jsonPatchApply(s){
     let cur=doc;
     for(let i=0;i<segs.length-1;i++){
       const seg=segs[i];
-      if(cur==null)throw new Error('路径不存在');
-      cur=Array.isArray(cur)&&/^\d+$/.test(seg)?cur[+seg]:cur[seg];
+      if(cur===null||cur===undefined)throw new Error('路径不存在');
+      if(Array.isArray(cur)){
+        if(/^(0|[1-9]\d*)$/.test(seg)&&+seg<cur.length)cur=cur[+seg]; else cur=undefined;
+      }else if(cur&&typeof cur==='object'){
+        cur=hasOwn(cur,seg)?cur[seg]:undefined;
+      }else cur=undefined;
     }
-    if(cur===null||typeof cur!=='object')throw new Error('父路径不是对象');
+    if(cur===null||cur===undefined||typeof cur!=='object')throw new Error('父路径不是对象');
     return [cur,last];
   };
-  let n=0;
+  const setOwn=(obj,k,val)=>{Object.defineProperty(obj,k,{value:val,writable:true,enumerable:true,configurable:true})};
+  const compact=v=>{const txt=JSON.stringify(v);return txt===undefined?'undefined':txt};
+  const rowsAll=[];
+  let replaceCount=0,addCount=0,removeCount=0;
   try{
     for(let idx=0;idx<patch.length;idx++){
       const op=patch[idx],no=idx+1;
       if(!op||typeof op!=='object'||Array.isArray(op))throw new Error('第 '+no+' 个操作需为对象');
-      if(op.op!=='replace'&&op.op!=='add'&&op.op!=='remove')throw new Error('第 '+no+' 个操作不支持 op「'+op.op+'」');
+      if(op.op!=='replace'&&op.op!=='add'&&op.op!=='remove')throw new Error('第 '+no+' 个操作不支持 op「'+String(op.op)+'」');
       if(typeof op.path!=='string')throw new Error('第 '+no+' 个操作缺少 path');
       const segs=decode(op.path);
+      let result='';
       if(op.op==='replace'){
-        if(!segs.length){doc=clone(op.value);n++;continue}
-        const [par,k]=parentOf(segs);
-        if(Array.isArray(par)){
-          if(!/^\d+$/.test(k)||+k>=par.length)throw new Error('第 '+no+' 个操作 replace 路径不存在');
-          par[+k]=clone(op.value);
-        }else{
-          if(!(k in par))throw new Error('第 '+no+' 个操作 replace 路径不存在');
-          par[k]=clone(op.value);
+        if(!segs.length)doc=clone(op.value);
+        else{
+          const [par,k]=parentOf(segs);
+          if(Array.isArray(par)){
+            if(!/^\d+$/.test(k)||+k>=par.length)throw new Error('第 '+no+' 个操作 replace 路径不存在');
+            par[+k]=clone(op.value);
+          }else{
+            if(!hasOwn(par,k))throw new Error('第 '+no+' 个操作 replace 路径不存在');
+            setOwn(par,k,clone(op.value));
+          }
         }
+        replaceCount++;
+        result='替换为 '+compact(op.value);
       }else if(op.op==='add'){
-        if(!segs.length){doc=clone(op.value);n++;continue}
-        const [par,k]=parentOf(segs);
-        if(Array.isArray(par)){
-          if(k==='-')par.push(clone(op.value));
-          else if(/^\d+$/.test(k)&&+k<=par.length)par.splice(+k,0,clone(op.value));
-          else throw new Error('第 '+no+' 个操作 add 下标越界');
-        }else par[k]=clone(op.value);
+        if(!segs.length)doc=clone(op.value);
+        else{
+          const [par,k]=parentOf(segs);
+          if(Array.isArray(par)){
+            if(k==='-')par.push(clone(op.value));
+            else if(/^\d+$/.test(k)&&+k<=par.length)par.splice(+k,0,clone(op.value));
+            else throw new Error('第 '+no+' 个操作 add 下标越界');
+          }else setOwn(par,k,clone(op.value));
+        }
+        addCount++;
+        result='新增 '+compact(op.value);
       }else{
         if(!segs.length)throw new Error('第 '+no+' 个操作不能删除根');
         const [par,k]=parentOf(segs);
@@ -9606,14 +9651,25 @@ function jsonPatchApply(s){
           if(!/^\d+$/.test(k)||+k>=par.length)throw new Error('第 '+no+' 个操作 remove 路径不存在');
           par.splice(+k,1);
         }else{
-          if(!(k in par))throw new Error('第 '+no+' 个操作 remove 路径不存在');
+          if(!hasOwn(par,k))throw new Error('第 '+no+' 个操作 remove 路径不存在');
           delete par[k];
         }
+        removeCount++;
+        result='删除';
       }
-      n++;
+      rowsAll.push({op:op.op,path:op.path===''?'(root)':op.path,result});
     }
-  }catch(e){return '失败：'+e.message}
-  return JSON.stringify(doc,null,2);
+  }catch(e){return fail('失败：'+e.message,'patch');}
+  const raw=JSON.stringify(doc,null,2);
+  if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const rows=[];let overflow=false;
+  for(let i=0;i<rowsAll.length;i++){
+    if(rows.length<50){const r=rowsAll[i];rows.push({rowId:'O'+String(rows.length+1).padStart(5,'0'),op:r.op,path:r.path,result:r.result});}
+    else overflow=true;
+  }
+  if(overflow)rows.push({rowId:'O'+String(rows.length+1).padStart(5,'0'),op:'overflow',path:'…',result:'—'});
+  const st={status:'ok',ops:patch.length,replace:replaceCount,add:addCount,remove:removeCount,items:rows.length,outputLines:raw.split('\n').length,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(raw,{stats:st,rows});
 }
 function jsonToTable(s){
   const INPUT_LIMIT=1000000,LINE_LIMIT=100000,LINES_LIMIT=25000,COL_LIMIT=2000,OUTPUT_LIMIT=800000;
