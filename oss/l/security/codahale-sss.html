@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>codahale/sss 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="codahale/sss 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/codahale/sss。 查看 Go 模块 github.com/codahale/sss…">
+<meta name="description" content="GF(256) 上的秘密共享（SSS）Go 包：Split/Combine 将任意字节秘密拆成 N 份、K 份重组，GF(256) 多项式与拉格朗日插值，MIT；不足：仓库已归档且无 go.mod/tag、Split(255,k)……">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/security/codahale-sss.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="codahale/sss 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="codahale/sss 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/codahale/sss。 查看 Go 模块 github.com/codahale/sss…">
+<meta property="og:description" content="GF(256) 上的秘密共享（SSS）Go 包：Split/Combine 将任意字节秘密拆成 N 份、K 份重组，GF(256) 多项式与拉格朗日插值，MIT；不足：仓库已归档且无 go.mod/tag、Split(255,k)……">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/security/codahale-sss.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="codahale/sss 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="codahale/sss 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/codahale/sss。 查看 Go 模块 github.com/codahale/sss…">
+<meta name="twitter:description" content="GF(256) 上的秘密共享（SSS）Go 包：Split/Combine 将任意字节秘密拆成 N 份、K 份重组，GF(256) 多项式与拉格朗日插值，MIT；不足：仓库已归档且无 go.mod/tag、Split(255,k)……">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"codahale/sss","description":"codahale/sss 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/codahale/sss。","codeRepository":"https://github.com/codahale/sss","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/security/codahale-sss.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"codahale/sss","description":"GF(256) 上的秘密共享（SSS）Go 包：Split/Combine 将任意字节秘密拆成 N 份、K 份重组，GF(256) 多项式与拉格朗日插值，MIT；不足：仓库已归档且无 go.mod/tag、Split(255,k)…","codeRepository":"https://github.com/codahale/sss","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/security/codahale-sss.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/MIT.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"安全与隐私","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/security/"},{"@type":"ListItem","position":4,"name":"codahale/sss","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/security/codahale-sss.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/codahale/sss" data-key="codahale-sss">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/security/index.html">安全与隐私</a> / <a href="../../c/security/crypto/index.html">密码学与哈希</a></p>
   <h1>codahale/sss</h1>
-  <p class="oss-lead">codahale/sss 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/codahale/sss。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">GF(256) 上的秘密共享（SSS）Go 包：Split/Combine 将任意字节秘密拆成 N 份、K 份重组，GF(256) 多项式与拉格朗日插值，MIT；不足：仓库已归档且无 go.mod/tag、Split(255,k)…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">MIT</span><span class="oss-badge oss-badge-quality">推荐·待完善</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/codahale/sss" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>codahale/sss 是 安全与隐私 / 密码学与哈希 场景下的 Go 开源库，模块路径为 github.com/codahale/sss。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>GF(256) 上的秘密共享（SSS）Go 包：Split/Combine 将任意字节秘密拆成 N 份、K 份重组，GF(256) 多项式与拉格朗日插值，MIT；不足：仓库已归档且无 go.mod/tag、Split(255,k) 死循环、Combine 混用长度会 panic 或截断、x=0 份额可绕过门限、未审计</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/codahale/sss" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/security/crypto/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>模块 github.com/codahale/sss，版本 v0.0.0-20160501174526-0cb9f6d3f7f1（无 tag，pseudo-version，HEAD 0cb9f6d，2016-05-01），上游无 go.mod，模块代理合成 go.mod；git 共 48 提交、2013-11-27 创建、2016-05-01 最后推送；GitHub API archived=true、license=mit、stars=104、forks=19、open_issues=1、default_branch master、size 41KB、description A pure Go implementation of Shamir&#x27;s Secret Sharing algorithm over GF(256)；MIT License（Copyright (c) 2014 Coda Hale）；6 个 Go 文件 406 行（非测试 250：gf256.go 81、polynomial.go 67、sss.go 102；测试 156：gf256_test 35、polynomial_test 89、sss_test 32），12 个 Test/Example 函数；`.travis.yml` 仅 Go 1.3.3；README 简短；包文档声明未经安全专业审计；zipball 7,026 字节（与 libs size_mb 0.008 相符）；`gofmt -l .` 仅 sss.go；`go vet ./...` 干净。</li><li>Shamir 秘密共享核心：Split(n, k byte, secret []byte) (map[byte][]byte, error) 把秘密按字节拆成 n 份（ID 1..n），每字节生成 k-1 次随机多项式（常数项为秘密字节、最高次非零），返回 n 个等长份额；Combine(shares map[byte][]byte) []byte 用拉格朗日插值在 GF(2^8) 上逐字节求 f(0) 还原秘密；参数校验 k&lt;=1 返回 ErrInvalidThreshold、n&lt;k 返回 ErrInvalidCount；支持任意长度字节秘密、空秘密、k=2..254、n=k 与 n&gt;k；示例 Example 用 30 份取 2 份还原 &quot;well hello there!&quot;。</li><li>GF(2^8) 与多项式实现：gf256.go 内置 256 项 exp/log 表（0x11b 本原多项式、生成元 0x03），提供 mul/div（除零 panic &quot;div by zero&quot;）、fieldSize=256；polynomial.go 提供 degree/eval（Horner 求值）/generate（生成指定次数随机多项式，最高项非零）/interpolate（拉格朗日插值）；crypto/rand.Reader 提供密码学安全随机数；全部代码无外部依赖、纯 Go 实现、跨平台可用。</li><li>工程质量与限制：3 个测试文件 12 个 Test/Example，覆盖 95.2% 语句，`go test -race` PASS，`go vet` 干净（仅 sss.go gofmt 有注释缩进差异）；测试覆盖 mul/div/div-zero/eval/generate/EOF/interpolate/Example；无 go.mod 与 tag，需要 pseudo-version 或直接 `go get github.com/codahale/sss`；仓库已归档（archived=true），最后提交 2016-05-01；无 benchmarks/fuzz/CI 现代工作流；包文档明确 &quot;has not been audited by cryptography or security professionals&quot;。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/codahale/sss" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/security/crypto/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>密钥/助记词分片保管：用 Split(n, k, secret) 把主密钥、恢复码或配置文件字节拆成 n 份交给不同保管方/设备，任意 k 份 Combine 还原；适合多签备份、离线恢复、团队密钥托管原型，注意份额 ID 需可信（校验 1..255 且数量不少于 k）。</li><li>协议与算法教学/验证：阅读 250 行非测试代码理解 GF(2^8) 查表乘法除法、Horner 多项式求值、随机多项式生成与拉格朗日插值复原秘密；可复用作为教学示例或与其它 SSS 实现做互操作测试（份额格式为 1 字节 ID + 与秘密等长的字节）。</li><li>Go 小工具的轻量依赖：作为零依赖纯 Go 库嵌入命令行或服务端做秘密拆分/恢复；因仓库已归档且无 go.mod/tag，建议 vendor 或锁定 pseudo-version v0.0.0-20160501174526-0cb9f6d3f7f1，并在生产前自行审计与补充边界校验。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>回源：`go list -m -json github.com/codahale/sss@latest` 报 no matching versions for query latest（无 tag 无 go.mod）；按 HEAD 提交哈希解析得 v0.0.0-20160501174526-0cb9f6d3f7f1（Time 2016-05-01T17:45:26Z，代理合成 go.mod）；consumer `go get github.com/codahale/sss` 自动加入该 pseudo-version 并构建通过；git clone 48 提交、无 tag，HEAD 0cb9f6d3f7f14abe7801e400be78df63f17db52d（2016-05-01T10:45:26-07:00）；GitHub API archived=true、license=mit、stars=104、forks=19、open_issues=1、created 2013-11-27、pushed 2016-05-01、default_branch master、size 41KB、description A pure Go implementation of Shamir&#x27;s Secret Sharing algorithm over GF(256)；LICENSE MIT（Copyright (c) 2014 Coda Hale）；10 跟踪文件、6 Go 文件 406 行（非测试 250、测试 156）、12 Test/Example；.travis.yml 仅 Go 1.3.3；zipball 7,026 字节；gofmt -l 仅 sss.go；vet 干净；go test -cover 95.2%；go test -race PASS（1.413s）；探针 go run -race EXIT 0（另 n255 子进程 2 秒超时），输出见 .trae/reports/oss/probes/R237-codahale-sss/。</dd></div><div><dt>license_check</dt><dd>LICENSE 为 MIT License（Copyright (c) 2014 Coda Hale）；GitHub API license=mit、archived=true、stars=104、forks=19、open_issues=1；libs 记录 MIT 与上游一致；module github.com/codahale/sss 与 import/代理合成 go.mod 一致；纯 Go 零外部依赖；仓库已归档停更但许可为宽松 MIT。</dd></div><div><dt>observed</dt><dd>probe -race EXIT=0: Split(3,2) err nil n3 len17; combine pairs and all3 match; single share wrong len17; x=0 single share match true; mismatched lengths 30 runs panic 3 shortLen 27 longLen 0; empty secret err nil shares0 combineNil; Split(1,2) N must be &gt;= K; Split(2,1) K must be &gt; 1; Split(0,2) N must be &gt;= K; Split(0,0) K must be &gt; 1; Split(2,2) ok; Split(254,2) ok 254; Split(200,100) ok combine match; Split(254,254) ok; randomness differs true; corrupted share recMatch false len17; n255 compiled binary killed after 2s timeout (infinite loop proven). go test -race PASS coverage 95.2%.</dd></div><div><dt>note</dt><dd>R237 T-B：真实回源 codahale/sss pseudo-version v0.0.0-20160501174526-0cb9f6d3f7f1（MIT、archived、无 go.mod/tag、6 Go 文件 406 行、12 Test/Example 覆盖 95.2%、race PASS）+ 探针（Split(255) 死循环、x=0 份额绕过门限、不等长份额 panic/截断、基础 Split/Combine 与参数错误、200/100 门限、rand 随机性）整理。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/codahale/sss" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/security/crypto/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>**分类与许可边界**：libs security/crypto 归类合理（Shamir Secret Sharing over GF(2^8)，属密码学/密钥管理）；module `github.com/codahale/sss`（上游无 go.mod，由 import 路径与代理合成）；MIT License（Copyright (c) 2014 Coda Hale）需保留声明；**仓库已归档 archived=true**，2013-11-27 创建、**2016-05-01 最后推送**，48 提交、**无 tag、无 go.mod**，104 star/19 fork/1 open issue；`go list -m @latest` 报 no matching versions，但 consumer `go get github.com/codahale/sss` 可解析到 pseudo-version v0.0.0-20160501174526-0cb9f6d3f7f1；`.travis.yml` 仅 Go 1.3.3。</li><li>**Split 参数与死循环边界**：**Split(255, k, secret) 死循环**——`for x := byte(1); x &lt;= n; x++` 在 n=255 时 byte 自增回绕 0 永不终止（编译探针二进制带 n255 参数 2 秒超时证明）；n=254 及以下正常；`k &lt;= 1` 返回 ErrInvalidThreshold、`n &lt; k` 返回 ErrInvalidCount；空秘密返回 0 份 nil error、Combine 返回 nil；每次 Split 每字节都调用 crypto/rand，长度大时调用次数多但无并发问题；不检查 secret 长度上限与 n 的业务上限。</li><li>**Combine 门限与份额校验边界**：**`Combine` 接受 ID=0 的份额可单独直接还原秘密**（插值时 x=0 份额即 f(0)；探针 `Combine({0: secret})` 匹配），若接受外部份额须校验 ID 范围 1..255 与份额数量 ≥K；**混用不同长度份额行为不确定**——秘密长度取决于随机 map 遍历首元素，30 次探针出现 3 次越界 panic、27 次静默截断为短长度；少于 K 份或损坏份额仍返回等长错误结果且无错误提示（SSS 固有但调用方需自行校验/认证）；没有份额格式编码/Checksum/版本与 K 值校验（调用方需自行传递并保存 n,k 与 ID）。</li><li>**算法/安全性边界**：包文档明确声明未经密码学或安全专业审计；GF(2^8) 每字节独立生成随机多项式（等价于 q=256 的逐字节 SSS），无法共享超过 255 份、不支持多字节字段/加权门限/可验证秘密共享（无 Feldman/Pedersen 校验，损坏份额无法检测）；div 除零 panic；仅依赖 crypto/rand 作为随机源；无恒定时间保证（表查运算，侧信道未评估）；GF(256) 上秘密长度 1 字节时信息论安全，但重复使用或同 ID 滥用需调用方避免；无密钥派生/加密集成。</li><li>**测试/工程边界**：3 个测试文件 12 个 Test/Example，覆盖 95.2%，`go test -race` PASS，`go vet` 干净；`gofmt -l .` 报 sss.go（文档注释缩进）；无 go.mod/tag（需 pseudo-version），无现代 CI、无 Fuzz/Benchmark、无示例程序（仅 Example 输出）；TestGenerate 测试使用 bytes.Reader 注入随机源较完整；未覆盖 n=255 死循环、x=0 份额与不等长份额等边界；仓库归档后无维护修复。</li><li>**功能范围/运维/跨轮**：只提供 Split/Combine 与内部 gf256/多项式函数，不含份额序列化/编码/分发/存储/权限管理/审计；不校验份额完整性；不提供 CLI/HTTP；无并发共享状态（非测试函数无全局可变状态）；生产使用需锁定 pseudo-version、审计并封装 ID/K 校验与份额格式；跨轮遗留：R075 公网浏览器复验不完整；T-A 2,237 页待升级；`/oss/**` noindex；general/misc 504 待复核。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=f570a6d69672" defer></script>
+<script src="../../../assets/search-index-oss.js?v=c16f7f4089a1" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
