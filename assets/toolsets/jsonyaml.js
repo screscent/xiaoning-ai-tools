@@ -4930,56 +4930,84 @@ function tomlConv(s){
 }
 
 function frontMatter(s){
-  const raw=String(s);let mode='auto',body=raw;
-  const nl=raw.indexOf('\n');
-  if(nl>0){const m=raw.slice(0,nl).trim().match(/^(auto|extract|generate)$/i);if(m){mode=m[1].toLowerCase();body=raw.slice(nl+1);}}
-  const t=body;
-  if(!t.trim())return '请输入 Markdown（带 --- 头）或 JSON 对象';
-  const fm=mode!=='generate'?t.match(/^---[ \t]*\r?\n([\s\S]*?)(?:\r?\n)?---[ \t]*(?:\r?\n|$)([\s\S]*)$/):null;
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=msg=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYFrontMatter=meta;return out};
+  const src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(src.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  let mode='auto',body=src;
+  const nl=src.indexOf('\n');
+  if(nl>0){const m=src.slice(0,nl).trim().match(/^(auto|extract|generate)$/i);if(m){mode=m[1].toLowerCase();body=src.slice(nl+1)}}
+  else if(/^(auto|extract|generate)$/i.test(src.trim()))return fail('请输入 Markdown（带 --- 头）或 JSON 对象');
+  if(!body.trim())return fail('请输入 Markdown（带 --- 头）或 JSON 对象');
+  const fm=mode!=='generate'?body.match(/^---[ \t]*\r?\n([\s\S]*?)(?:\r?\n)?---[ \t]*(?:\r?\n|$)([\s\S]*)$/):null;
+  let kind='',obj=null,bodyLines=0;
   if(fm){
     const y=fm[1];
-    if(!y.trim())return '请输入 front matter 内容（--- 之间至少一个键）';
+    if(!y.trim())return fail('请输入 front matter 内容（--- 之间至少一个键）');
     const bad=yamlPreflight(y);
-    if(bad)return bad;
-    let obj;
-    try{obj=yamlParse(y)}catch(e){return '请输入有效 YAML：'+e.message}
-    if(obj===null||typeof obj!=='object'||Array.isArray(obj))return '请输入 YAML 映射（front matter 需键值对）';
-    return JSON.stringify(obj,null,2);
+    if(bad)return fail(bad);
+    try{obj=yamlParse(y)}catch(e){return fail('YAML 解析失败：YAML 语法不正确，请检查缩进、冒号和引号')}
+    if(obj===null||typeof obj!=='object'||Array.isArray(obj))return fail('请输入 YAML 映射（front matter 需键值对）');
+    const btext=fm[2];
+    if(btext.trim()){const stripped=btext.replace(/\r?\n$/,'');bodyLines=stripped.split(/\r?\n/).length}
+    else bodyLines=0;
+    kind='extract';
+  }else if(mode==='extract'){
+    return fail('未检测到 front matter（需 --- 包裹的 YAML 头）');
+  }else if(mode==='auto'&&!/^\s*\{/.test(body)){
+    return fail('未检测到 front matter（需 --- 包裹的 YAML 头）');
+  }else{
+    const r=jsonTryParse(body);
+    if(!r.ok)return fail('JSON 解析失败：JSON 语法不正确，请检查括号、引号和逗号');
+    obj=r.val;
+    if(obj===null||typeof obj!=='object'||Array.isArray(obj))return fail('请输入 JSON 对象（不支持数组或标量根）');
+    if(!Object.keys(obj).length)return fail('请输入至少一个键的 JSON 对象');
+    kind='generate';bodyLines=0;
   }
-  if(mode==='extract')return '请输入带 --- 包裹 YAML 头的 Markdown（未检测到 front matter）';
-  if(mode==='auto'&&!/^\s*\{/.test(t))return '请输入带 --- 头的 Markdown，或粘贴 JSON 对象生成';
-  const r=jsonTryParse(t);
-  if(!r.ok)return r.err;
-  const o=r.val;
-  if(o===null||typeof o!=='object'||Array.isArray(o))return '请输入 JSON 对象（不支持数组或标量根）';
-  const keys=Object.keys(o);
-  if(!keys.length)return '请输入至少一个键的 JSON 对象';
-  const yq=v=>{
-    if(typeof v==='number'){return isFinite(v)?String(v):'null'}
-    if(typeof v==='boolean')return String(v);
-    if(v===null)return 'null';
-    const str=String(v);
-    if(str===''||/^\s|\s$/.test(str)||/[:#\n\r\t]/.test(str)||/^[-?]/.test(str))return '"'+str.replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n').replace(/\r/g,'\\r').replace(/\t/g,'\\t')+'"';
-    return str;
-  };
-  const emit=(obj,ind)=>{
-    const pad=' '.repeat(ind),lines=[];
-    for(const k of Object.keys(obj)){
-      const key=yq(k),v=obj[k];
-      if(Array.isArray(v)){
-        if(!v.length){lines.push(pad+key+': []');continue}
-        if(v.every(x=>x===null||typeof x!=='object')){lines.push(pad+key+': ['+v.map(yq).join(', ')+']');continue}
-        lines.push(pad+key+':');
-        for(const x of v)lines.push(pad+'  - '+JSON.stringify(x));
-      }else if(v&&typeof v==='object'){
-        lines.push(pad+key+':');lines.push(...emit(v,ind+2));
-      }else{
-        lines.push(pad+key+': '+yq(v));
+  const typeOf=v=>v===null?'null':Array.isArray(v)?'array':typeof v==='object'?'object':typeof v==='boolean'?'boolean':typeof v==='number'?'number':'string';
+  const keys=Object.keys(obj),rows=[];let overflow=false;
+  for(const k of keys){
+    if(rows.length<50)rows.push({rowId:'M'+String(rows.length+1).padStart(5,'0'),key:k,type:typeOf(obj[k]),value:JSON.stringify(obj[k])});
+    else overflow=true;
+  }
+  if(overflow)rows.push({rowId:'M'+String(rows.length+1).padStart(5,'0'),key:'…',type:'overflow',value:'—'});
+  let raw='';
+  if(kind==='extract'){
+    raw=JSON.stringify(obj,null,2);
+  }else{
+    const yq=v=>{
+      if(typeof v==='number'){return isFinite(v)?String(v):'null'}
+      if(typeof v==='boolean')return String(v);
+      if(v===null)return 'null';
+      const str=String(v);
+      if(str===''||/^\s|\s$/.test(str)||/[:#\n\r\t]/.test(str)||/^[-?]/.test(str))return '"'+str.replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n').replace(/\r/g,'\\r').replace(/\t/g,'\\t')+'"';
+      return str;
+    };
+    const emit=(o,ind)=>{
+      const pad=' '.repeat(ind),lines=[];
+      for(const k of Object.keys(o)){
+        const key=yq(k),v=o[k];
+        if(Array.isArray(v)){
+          if(!v.length){lines.push(pad+key+': []');continue}
+          if(v.every(x=>x===null||typeof x!=='object')){lines.push(pad+key+': ['+v.map(yq).join(', ')+']');continue}
+          lines.push(pad+key+':');
+          for(const x of v)lines.push(pad+'  - '+JSON.stringify(x));
+        }else if(v&&typeof v==='object'){
+          lines.push(pad+key+':');lines.push(...emit(v,ind+2));
+        }else{
+          lines.push(pad+key+': '+yq(v));
+        }
       }
-    }
-    return lines;
-  };
-  return '---\n'+emit(o,0).join('\n')+'\n---';
+      return lines;
+    };
+    raw='---\n'+emit(obj,0).join('\n')+'\n---';
+  }
+  if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const st={status:'ok',kind,fields:keys.length,items:rows.length,bodyLines,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(raw,{stats:st,rows});
 }
 function json5Conv(s){
   const t=String(s);

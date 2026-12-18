@@ -28898,7 +28898,7 @@
    "compose": "{mode}\n{value}",
    "example": "auto\n---\ntitle: 你好\ndraft: false\n---\n正文第一行\n正文第二行",
    "submitLabel": "处理",
-   "hint": "提取 YAML 头或由 JSON 生成；空/坏 YAML 会给出行号。",
+   "hint": "front matter 提取与生成；方向可指定。含 YAML 校验、字段账本与 TSV 导出，可复制字段。",
    "empty": "粘贴 Markdown 或 JSON，再点击「处理」",
    "presets": [
     {
@@ -28928,8 +28928,34 @@
       "mode": "generate",
       "value": "[1,2]"
      }
+    },
+    {
+     "label": "嵌套字段",
+     "values": {
+      "mode": "extract",
+      "value": "---\ntitle: 你好\ntags:\n  - a\n  - b\nauthor:\n  name: 小凝\n---\nBody"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^(\\{|---)",
+    "title": "Front Matter 结果",
+    "tag": "Front Matter · 字段账本"
+   },
+   "shape": "yaml-frontmatter-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "yaml-frontmatter-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonyaml::json5": {
    "toolset": "jsonyaml",
