@@ -71651,15 +71651,37 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "内容寻址存储（CAS）Go 工具与库：Blob/Ref/Schema/Pin 模型、内存/本地/HTTP/GCS 存储、流式分块、索引与命令行 cas；Apache-2.0。不足：macOS/Windows 本地存储提交报错（先改名后硬链接）、HTTP 客户端 Pin URL 拼错 400、测试覆盖低（总 11.5%）、Expect 已存在跳过校验。",
     "source_seq": 2397,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "模块 github.com/dennwc/cas，版本 v0.0.0-20240318153351-c9fddc1e2fb5（无 tag，pseudo-version，Time 2024-03-18T15:33:51Z，等于 main HEAD c9fddc1）；git 共 73 提交；GitHub API archived=false、license=apache-2.0、stars=56、forks=3、open_issues=4、created 2018-09-01、pushed 2024-03-18、default_branch master、size 153KB、description Content Addressible Storage；Apache License 2.0；go.mod `go 1.21`，直接依赖云存储/ioctl/xattr/cobra/testify 等多项第三方库；93 个跟踪文件、66 个 Go 文件（60 非测试 + 6 测试）共 7,819 行（非测试 7,596、测试 223）、仅 8 个 Test 函数；docs 含 concepts/quickstart/comparison；README 声明仅维护、新功能转向 CAS2、Windows/OSX 支持仍在计划；无 CI；`gofmt -l .` 报 6 个文件；`go vet` 干净；zipball 93,451 字节（与 libs size_mb 0.097 同量级）。",
+      "内容寻址模型：types.Ref（sha256 哈希名+32 字节摘要，BytesRef/StringRef/ParseRef/MustParseRef/MakeRef/IsRef、String/MarshalText/UnmarshalText/Zero/Empty/Hash/WithHash，可比较可作 map 键）；SizedRef/SchemaRef/Pin；schema 包定义 CAS schema 魔数前缀 `{\\n \"@type\":` 的 JSON 对象（DirEntry、InlineList、List、Compressed、Pin、SizedRef 等），Encode/Decode/DecodeType/IsSchema/RegisterName；object.go 定义 Concat 多段对象；types.Hash 计算流式 SizedRef；storage 包定义 Storage/BlobStorage/BlobSource/BlobIndexer/BlobWriter/PinStorage 接口与 ErrNotFound/ErrInvalidRef/ErrReadOnly/ErrRefMissmatch/ErrSizeMissmatch/ErrBlobDiscarded/ErrBlobCompleted 错误；storage.Hash 提供纯哈希 BlobWriter。",
+      "存储后端与 cas 高层 API：内存存储 NewInMemory（线程安全 map、Blobs/Pins 迭代）；HTTP 服务端 NewServer（只读 GET/HEAD，支持 /blobs、/blobs/<ref>、/pins、/pins/<name> 与 URL 前缀）与客户端 NewClient（StatBlob/FetchBlob/IterateBlobs/GetPin/SetPin 返回只读）；本地目录存储 local.New/OpenStorage（blobs/pins/tmp/indexes/unindexed 目录、Linux 用 O_TMPFILE+linkat、xattr 缓存 hash）；GCS 存储；cas.Init/Open/New 组合 Storage+BlobIndexer；StoreBlob（Expect 校验、IndexOnly、SplitConfig 按 Splitter/Min/Max/PerLevel 流式分块）、StoreSchema/StoreAsFile/StoreFilePath/StoreDir、Checkout 还原文件/目录（Hash 校验与 xattr 写回）、FetchSchema/IterateSchema/ReindexSchema；cas.Hash 文件哈希+xattr 缓存；pipeline 包提供可接 stdin/stdout 的 BlobWriter 管线；cmd/cas、cas-pipe-gunzip、cas-pipe-lines 三个 CLI。",
+      "测试与工程质量：6 个测试文件 223 行 8 个 Test 函数覆盖 types.Ref、内存存储通用套件（storage/test 100%）、HTTP 存储、schema Encode、schema filter、本地目录存储；schema 27.4%、filter 51.5%、http 46.7%、types 44.4%、总覆盖 11.5%；根 cas/cmd/config/http/pipeline/storage/gcs/xattr 无测试；`go test -race` 其余包通过；README 与 docs 描述概念、安装 `go install github.com/dennwc/cas/cmd/cas@latest`、hash/init/fetch/blob get 快速上手与 CAS vs Git/Perkeep 对比；`go vet` 干净。"
+    ],
+    "use_cases": [
+      "内容寻址存储与去重归档：用 cas.Init 初始化本地 CAS、cas fetch/StoreBlob 存入文件或流数据、按 sha256 Ref 取回并 Checkout 还原；支持 TB 级大文件/海量目录与 schema 树、Pin 可变引用，适合备份归档与内容寻址文件仓库。",
+      "数据管线与增量处理缓存：借助 StoreBlob 的 SplitConfig 流式分块、IndexOnly 只计算引用、schema.Compressed 等元数据与 cmd/cas-pipe-* 管线，把外部处理结果按内容哈希缓存，避免重复计算；内存与 HTTP 只读存储便于测试与分发。",
+      "Go 服务集成与协议学习：阅读 7,596 行非测试代码了解 Blob/Ref/Schema/Pin 模型、自定义 schema 编码、流式 BlobWriter 生命周期与非 Linux 路径差异；在 Linux 下使用本地存储或改用内存/HTTP 后端，macOS/Windows 本地存储需先规避硬链接顺序缺陷。"
+    ],
+    "boundaries": [
+      "**分类与许可边界**：libs data/encoding 归类合理（内容寻址存储 CAS、Blob/Ref/Schema/Pin 模型与 schema 编码，属数据编码/存储）；module `github.com/dennwc/cas` 与 go.mod 一致；Apache-2.0 需保留许可声明；无 tag，pseudo-version v0.0.0-20240318153351-c9fddc1e2fb5（2024-03-18，HEAD c9fddc1），73 提交，56 star/3 fork/4 open issue，2018-09-01 创建、2024-03-18 最后推送；README 声明项目进入仅维护状态、新功能转向 CAS2、Windows/OSX 支持仍为计划项；go.mod go 1.21 依赖云存储/ioctl/xattr/cobra/testify 等较多第三方库。",
+      "**本地存储/平台边界**：**非 Linux 平台本地存储 Commit 必现失败**——`genTmpFile.Commit` 先 `os.Rename(tmp, blobs/ref)` 再 `addNotIndexed` 用旧 tmp 路径 `os.Link`，源文件已不存在返回 ENOENT；探针显示失败后 blob 文件实际已落到 blobs 目录（StatBlob 可读）但 unindexed 链接缺失（索引不完整、错误被返回）；macOS 上游 TestLocalDir simple/overwrite 因此 FAIL（go test ./... 与 -race 整体 FAIL）；README 把 Windows/OSX 支持列为 CAS2 计划；Linux 专用 O_TMPFILE/linkat/FICLONE 路径未被本机探针覆盖。",
+      "**HTTP 存储边界**：HTTP 客户端 `pinsURL()` 用 `blobsURL()+'/pins/'` 拼出 `/blobs//pins/`，与服务器 `/pins/` 路由不符，**GetPin 与 IteratePins 均返回 400 Bad Request**；服务器只读（非 GET/HEAD 返回 405），客户端 SetPin/DeletePin/BeginBlob 直接返回 ErrReadOnly；服务器 serveIter 在开始流式输出后无法再改变状态码（源码 TODO）；StatBlob 在 404 返回 ErrNotFound，其他状态报 unexpected status；无认证/TLS/ETag/If-None-Match（源码 TODO）。",
+      "**StoreBlob/Expect 语义边界**：**Expect.Ref 指向已存在 blob 时 StoreBlob 直接返回已有大小，不读取/校验传入 reader（源码 TODO 注明）**；未存储 ref 的 Expect 不匹配返回 ErrRefMissmatch、Size 不匹配返回 ErrSizeMissmatch；空输入 StoreBlob 返回零 Ref（非 sha256 空内容 ref）、Size 0；IndexOnly 返回 ref/size 但不落盘；Split 模式返回 schema ref 且 Size 取原内容大小（源码 TODO 说可能有问题）；Checkout 目标已存在返回「path already exists」；completeBlob 忽略空 blob（无法通过 StoreBlob 存空 blob）。",
+      "**Ref/类型与错误边界**：`ParseRef('')` 返回零 Ref 且 nil error（不视为错误）；`NewRef().Empty()` 为 false（NewRef 仅设算法名，摘要为零）而 `BytesRef(nil).Empty()` 为 true；错误结构体与文案存在拼写 missmatch（ErrRefMissmatch/ErrSizeMissmatch）；types.Ref.Hash 对未知算法名 panic；schema 最大 16MB（maxSize）仅用于 Decode 校验；Pin 名称里禁止 `/ ? &`；无多算法支持（仅 sha256）。",
+      "**测试/文档/工程边界**：6 个测试文件 223 行仅 8 个 Test，总语句覆盖 11.5%（schema 27.4%、filter 51.5%、http 46.7%、types 44.4%、local 16.5% 且本机失败），根 cas/cmd/config/http/pipeline/storage/gcs/xattr 无测试；`gofmt -l .` 报 6 个文件（storage/http/client.go、local/localdir_gen.go、local/stat_gen.go、local/stat_linux.go、storage/storage.go、types/ref.go）；`go vet` 干净、`go build ./...` 通过；无 CI workflow；README 与 docs 三个文件较完整但未提非 Linux 本地存储缺陷与 Pin 客户端 400。",
+      "**功能范围/运维/跨轮**：面向内容寻址存储与文件归档，不含加密/压缩管线内置实现（gzip 仅 Compressed 元数据与 cas-pipe-gunzip 示例）、分布式一致性/复制/垃圾回收/配额；GCS 后端需云端凭证未实测；本地存储仅 Linux 可用；HTTP 只读且 Pin 客户端缺陷；macOS 上 xattr 缓存可用；未连真实 TB 级数据与生产负载；跨轮遗留：R075 公网浏览器复验不完整；T-A 2,238 页待升级；`/oss/**` noindex；general/misc 504 待复核。"
+    ],
+    "evidence": {
+      "build": "回源 goproxy.cn @latest github.com/dennwc/cas -> v0.0.0-20240318153351-c9fddc1e2fb5（Time 2024-03-18T15:33:51Z，GoVersion 1.21）；git clone 73 提交、无 tag，HEAD c9fddc1e2fb53875d13b166412ece926d2fed0d9（2024-03-18T17:33:51+02:00）；GitHub API archived=false、license=apache-2.0、stars=56、forks=3、open_issues=4、created 2018-09-01、pushed 2024-03-18、default_branch master、size 153KB、description Content Addressible Storage；LICENSE Apache-2.0；go.mod go 1.21 依赖 cloud.google.com/go/storage v1.39.1、google.golang.org/api v0.167.0、dennwc/ioctl v1.0.0、dustin/go-humanize v1.0.1、pkg/xattr v0.4.9、spf13/cobra v1.8.0、stretchr/testify v1.9.0、golang.org/x/sys v0.18.0 等；93 跟踪文件、66 Go 文件（60 非测试+6 测试）7,819 行（非测试 7,596、测试 223）、8 Test；docs 3 篇；无 CI；zipball 93,451 字节；gofmt 6 文件；vet 干净；build ./... ok；go test ./... FAIL storage/local TestLocalDir（macOS link ENOENT），schema 27.4%、filter 51.5%、http 46.7%、storage/test 100%、types 44.4%、总覆盖 11.5%；go test -race 同样仅 local FAIL；探针 go run -race EXIT 0，源码与输出见 .trae/reports/oss/probes/R236-dennwc-cas/。",
+      "license_check": "LICENSE 为 Apache License 2.0；GitHub API license=apache-2.0、archived=false、stars=56、forks=3、open_issues=4；libs 记录 Apache-2.0 与上游一致；module github.com/dennwc/cas 与 go.mod 一致；直接/间接依赖较多（云存储/ioctl/xattr/cobra/testify 等）需随用审查许可与维护状态。",
+      "observed": "probe -race EXIT=0: BytesRef useful data sha256:01ace672...; ParseRef roundtrip ok, empty->zero nil, errors abc/sha1/zz/1234; NewRef empty false, BytesRef(nil) empty true; StoreBlob memory ok stat/fetch ok; IndexOnly fresh stored=false refEq=true; empty input zero ref size0 nil; Expect unstored mismatch hash missmatch; size mismatch size missmatch; Expect existing stored ref different reader returns success size11 (reader ignored); writer lifecycle errors ErrBlobCompleted/ErrBlobDiscarded; split newline PerLevel2 schema ref size12 checkout content match; second checkout path already exists; cas.Hash ref ok xattr StatFile ref recovered modified ref changed; local macOS Commit err link tmp->unindexed ENOENT statAfterCommit nil blobFileExists true unindexedLinkExists false; cas.Init/Open ok StoreBlob same err; HTTP Stat/Fetch/IterateBlobs ok GetPin 400 Bad Request IteratePins 400; SetPin/BeginBlob ErrReadOnly; schema.Encode IsSchema true. go test -race storage/local FAIL TestLocalDir simple/overwrite link ENOENT.",
+      "note": "R236 T-B：真实回源 v0.0.0-20240318153351-c9fddc1e2fb5（Apache-2.0、go 1.21、66 Go 文件 7,819 行、仅 8 Test 总覆盖 11.5%、无 CI、6 文件未 gofmt）+ 探针（非 Linux 本地存储 rename-before-link 失败、HTTP Pin URL 400、Expect 已存在跳过校验、空输入零 Ref、ParseRef 空串非错、NewRef Empty 语义、xattr 缓存与 Checkout 正常）整理。"
+    },
     "updated_at": "2026-12-16"
   },
   {
