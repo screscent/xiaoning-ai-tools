@@ -281,7 +281,41 @@ function base32e(s){
   const st={status:'ok',mode,inputChars:raw.length,chars:Array.from(t).length,utf8Bytes:bytes.length,outputChars:rawOut.length,quantums,items:rows.length,outputLines:1,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
   return ok(rawOut,{stats:st,rows});
 }
-function base32d(s){const raw=String(s);if(!raw.trim())return '请输入 Base32 字符串';const t=raw.replace(/\s+/g,'').replace(/=+$/,'').toUpperCase();if(!t)return '请输入 Base32 字符串';let bits=0,v=0,out=[];for(let k=0;k<t.length;k++){const c=t[k],i=B32.indexOf(c);if(i<0)return '格式：第 '+(k+1)+' 位含非法字符 '+c;v=((v<<5)|i)>>>0;bits+=5;if(bits>=8){out.push((v>>>(bits-8))&255);bits-=8}}if(bits>=5)return '格式：Base32 长度非法';try{return new TextDecoder().decode(new Uint8Array(out))}catch(e){return 'Base32 解码失败'}}
+function base32d(s){
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=(msg)=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYB32d=meta;return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(raw.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  if(!raw.trim())return fail('请输入 Base32 字符串');
+  const t=raw.replace(/\s+/g,'').replace(/=+$/,'').toUpperCase();
+  if(!t)return fail('请输入 Base32 字符串');
+  let bits=0,v=0;const out=[];
+  for(let k=0;k<t.length;k++){
+    const c=t[k],i=B32.indexOf(c);
+    if(i<0)return fail('格式：第 '+(k+1)+' 位含非法字符 '+c);
+    v=((v<<5)|i)>>>0;bits+=5;
+    if(bits>=8){out.push((v>>>(bits-8))&255);bits-=8;}
+  }
+  if(bits>=5)return fail('格式：Base32 长度非法');
+  const decoded=new TextDecoder().decode(new Uint8Array(out));
+  if(decoded.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const pad=(8-(t.length%8))%8,tp=t+'='.repeat(pad),rows=[];
+  for(let i=0;i<tp.length;i+=8){
+    const blk=tp.slice(i,i+8);let bb=0,bbits=0,bv=0;const bytes=[];
+    for(let j=0;j<blk.length;j++){
+      if(blk[j]==='=')continue;
+      const idx=B32.indexOf(blk[j]);bv=((bv<<5)|idx)>>>0;bbits+=5;
+      if(bbits>=8){bytes.push((bv>>>(bbits-8))&255);bbits-=8;}
+    }
+    if(rows.length<50)rows.push({rowId:'B'+String(rows.length+1).padStart(5,'0'),segment:(i+1)+'\u2013'+(i+8),fragment:blk,count:bytes.length,hex:bytes.map(b=>b.toString(16).toUpperCase().padStart(2,'0')).join(' ')});
+  }
+  const quantums=tp.length/8;
+  if(quantums>50&&rows.length===50)rows.push({rowId:'B00051',segment:'\u2026',fragment:'\u2026',count:'\u2014',hex:'\u2014'});
+  const st={status:'ok',inputChars:raw.length,base32Chars:t.length,quantums,bytes:out.length,outputChars:decoded.length,outputLines:decoded.split(/\r?\n/).length,items:rows.length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(decoded,{stats:st,rows});
+}
 function uniEscape(s){const str=String(s),m=str.match(/^(js|uplus|html)\r?\n/);let mode='js',t=str;if(m){mode=m[1];t=str.slice(m[0].length)}if(!t)return '请输入要转义的文本';return [...t].map(c=>{const cp=c.codePointAt(0);if(mode==='uplus')return 'U+'+cp.toString(16).toUpperCase().padStart(cp>0xffff?5:4,'0');if(mode==='html')return '&#x'+cp.toString(16).toUpperCase()+';';return cp>0xffff?'\\u{'+cp.toString(16).toUpperCase()+'}':'\\u'+cp.toString(16).toUpperCase().padStart(4,'0')}).join(mode==='uplus'?' ':'')}
 function uniUnescape(s){const raw=String(s);if(!raw.trim())return '请输入转义串';const norm=raw.replace(/(U\+[0-9A-Fa-f]{4,6})\s+(?=U\+)/g,'$1');let hit=0;const out=norm.replace(/\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})|U\+([0-9a-fA-F]{4,6})|&#x([0-9a-fA-F]+);|&#(\d+);/g,function(m,a,b,c,d,e){hit++;const cp=(a!==undefined||b!==undefined||c!==undefined||d!==undefined)?parseInt(a||b||c||d,16):parseInt(e,10);try{return String.fromCodePoint(cp)}catch(err){return m}});if(!hit)return '格式：未识别到转义序列';return out}
 function qpe(s){const str=String(s),m=str.match(/^(wrap76|wrap40|nowrap)\r?\n/);let mode='wrap76',t=str;if(m){mode=m[1];t=str.slice(m[0].length)}if(!t)return '请输入要编码的文本';const b=new TextEncoder().encode(t);const limit=mode==='wrap40'?39:(mode==='nowrap'?0:75);let out='',cur='';for(const x of b){const tok=(x>=33&&x<=60)||(x>=62&&x<=126)?String.fromCharCode(x):'='+x.toString(16).toUpperCase().padStart(2,'0');if(limit&&cur.length+tok.length>limit){out+=cur+'=\r\n';cur=''}cur+=tok}return out+cur}

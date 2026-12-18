@@ -30567,49 +30567,39 @@
    "toolset": "codec",
    "composeMode": "raw",
    "fields": [
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 12,
-     "label": "Base32 字符串",
-     "default": "JBSWY3DP",
-     "placeholder": "粘贴 Base32（可含空格/分组/小写）"
-    }
+    { "id": "value", "type": "text", "multiline": true, "rows": 12, "label": "Base32 字符串", "default": "JBSWY3DP", "placeholder": "粘贴 Base32（可含空格/分组/小写）" }
    ],
    "compose": "{value}",
    "example": "JBSWY3DP",
    "submitLabel": "解码",
-   "hint": "粘贴 Base32 字符串；自动忽略空格与大小写。",
+   "hint": "粘贴 Base32 字符串；自动忽略空格与大小写。逐个片段给出 Base32 块与字节账本；空内容给提示；带片段 TSV。",
    "empty": "粘贴 Base32 字符串，再点击「解码」",
+   "copyLabel": "复制结果",
    "presets": [
     {
      "label": "Hello",
-     "values": {
-      "value": "JBSWY3DP"
-     }
+     "values": { "value": "JBSWY3DP" }
     },
     {
      "label": "分组粘贴",
-     "values": {
-      "value": "MZXW 6==="
-     }
+     "values": { "value": "MZXW 6===" }
     },
     {
      "label": "小写",
-     "values": {
-      "value": "jbswy3dp"
-     }
+     "values": { "value": "jbswy3dp" }
     },
     {
      "label": "空内容",
-     "values": {
-      "value": ""
-     }
+     "values": { "value": "" }
+    },
+    {
+     "label": "中文还原",
+     "values": { "value": "4WYI7ZMHTUQECSI=" }
     }
    ],
-   "workspace": {"model": "W-01", "relation": "R1", "layout": "stack-separated", "result": "rv01", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true},
-   "result": {"title": "换算结果", "tag": "RFC 4648", "view": "rv01"}
+   "result": { "view": "rv07", "allowPlainOutput": true, "title": "换算结果", "tag": "Base32 解码 · 字节账本" },
+   "shape": "codec-base32d-ledger",
+   "workspace": { "model": "W-05+W-12", "relation": "R4", "layout": "codec-base32d-ledger", "result": "rv07", "initialRun": true, "presetToggle": true, "copyRaw": true, "live": false }
   },
   "codec::uniEscape": {
    "toolset": "codec",
