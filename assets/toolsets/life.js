@@ -4461,20 +4461,29 @@ function petAge(s){
   return m[1]+' '+y+' 岁 ≈ 人类 '+human.toFixed(1)+' 岁\n生命阶段 '+stage+'（参考）\n'+note+'\n\n注：经验折算，个体差异大';
 }
 function acSize(s){
-  const m=String(s).trim().match(/^([\d.]+)(?:\s*[,，]\s*([\d.]+))?$/);
-  if(!m)return '请输入房间面积（㎡），可选层高，如 20 或 20,2.8';
+  const LIMITS={input:1000,output:10000};
+  const ERR_MISS='请输入房间面积（㎡），可选层高，如 20 或 20,2.8',ERR_AREA='请输入有效面积：5~200 ㎡',ERR_H='请输入有效层高：1.8~6 m';
+  const STDS=[[1,2500],[1.5,3500],[2,5000],[2.5,6000],[3,7200]];
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'area';return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','area');
+  const m=raw.trim().match(/^([\d.]+)(?:\s*[,，]\s*([\d.]+))?$/);
+  if(!m)return fail(ERR_MISS,'area');
   const area=+m[1],h=+(m[2]||2.8);
-  if(!(area>=5&&area<=200))return '请输入有效面积：5~200 ㎡';
-  if(!(h>=1.8&&h<=6))return '请输入有效层高：1.8~6 m';
+  if(!(area>=5&&area<=200))return fail(ERR_AREA,'area');
+  if(!(h>=1.8&&h<=6))return fail(ERR_H,'h');
   const base=area*150*(h>3?1.15:1);
-  const stds=[[1,2500],[1.5,3500],[2,5000],[2.5,6000],[3,7200]];
-  const pick=stds.find(x=>x[1]>=base)||stds[stds.length-1];
-  return '面积 '+area+' ㎡ ｜ 层高 '+h+' m\n'+
+  const pick=STDS.find(x=>x[1]>=base)||STDS[STDS.length-1];
+  const rawOut='面积 '+area+' ㎡ ｜ 层高 '+h+' m\n'+
     '冷负荷估算 '+Math.round(base)+' W（150 W/㎡'+(h>3?'，层高>3 加 15%':'')+'）\n'+
     '约合 '+(base/2500).toFixed(2)+' 匹（1 匹≈2500W）\n'+
     '建议选购 '+pick[0]+' 匹（'+pick[1]+'W 级）\n'+
     'BTU/h '+Math.round(base*3.412)+'\n'+
     '提示：西晒/顶楼再加 10~20%';
+  const load=Math.round(base),btu=Math.round(base*3.412),match=(base/2500).toFixed(2);
+  const rows=STDS.map(function(st,i){const cap=st[1],margin=cap-load;const verdict=cap===pick[1]?'推荐':(cap<base?'偏小':'偏大');return {rowId:'T'+String(i+1).padStart(5,'0'),label:st[0]+' 匹',capacity:cap,margin:margin,verdict:verdict,current:cap===pick[1]}});
+  const stats={status:'ok',area:area,height:h,load:load,match:match,pick:pick[0]+' 匹',pickCapacity:pick[1],btu:btu,outputChars:rawOut.length,outputLines:6,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYAc={stats:stats,rows:rows};return out;
 }
 function sugar(s){
   const m=String(s).trim().match(/^([\d.]+)\s*(?:[,，]\s*([\d.]+))?$/);
