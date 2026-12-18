@@ -71503,15 +71503,36 @@
     "language": "Go",
     "availability": "可建页",
     "alternative_of": "",
-    "summary": "",
+    "summary": "Go 部标 HJ 212 环保数据传输协议库：帧编解码、CRC16 校验、QN/ST/CN/MN 报文头、大气监测因子 CP 解析、TCP 服务端与 Session 回调；Apache-2.0。不足：无 go.mod/README，example 无法编译，测试近乎空壳；Flag 往返不对称、[]byte CRC 有误、畸形报文 panic。",
     "source_seq": 2394,
-    "content_tier": "T-A",
+    "content_tier": "T-B",
     "built": true,
     "related": [],
-    "capabilities": [],
-    "use_cases": [],
-    "boundaries": [],
-    "evidence": {},
+    "capabilities": [
+      "模块 github.com/flash520/hj212，版本 v0.0.6（tag 指向提交 cb8b5ec，Time 2023-03-14T15:18:00Z；goproxy.cn @latest 返回该版本）；git 共 15 提交、6 个 tag，main HEAD a6c72ae（2023-03-15，v0.0.6 后 2 个提交为测试/示例调整与 server.go 1 行回滚）；GitHub API archived=false、license=apache-2.0、stars=11、forks=4、open_issues=0、created 2023-03-07、pushed 2023-03-15、default_branch main、size 49KB、description 学习golang开发部标HJ212协议服务器；Apache License 2.0（LICENSE）；**仓库无 go.mod/go.sum**，隐式依赖 flash520/link 与 sirupsen/logrus（示例另用 x-cray/logrus-prefixed-formatter）；22 个跟踪文件、20 个 Go 文件（1,522 行、非测试 1,358 行）；zipball v0.0.6 23,960 字节（libs size_mb 0.023 相符）；无 README、无 CI；gofmt 干净，核心包 go build/vet 通过但 example 编译失败。",
+      "HJ 212 报文编解码：PrefixID=`##`、SuffixID=`\\r\\n`；帧格式 `##` + 4 位十进制长度 + QN/ST/CN/PW/MN/Flag/CP 报文 + 4 位十六进制 CRC + CRLF；CRCCheckout 为 CRC16（初值 0xFFFF、多项式 0xA001）校验（字符串输入与示例帧 D641 一致）；ProtocolCodec.Receive 逐字节读入缓冲、校验前缀/长度/后缀/CRC 后调用 protocol.Message.Decode；Message.Encode 生成帧头+包体+CRC+结束符；支持粘包缓冲与 sync.Pool（128 字节缓冲）。",
+      "报文头与大气监测因子：Header 含 QN(time.Time)/ST/CN(CNTyp 常量)/PW/MN/Flag/Packet（PNUM/PNO），提供 Encode/Decode/GetID/GetQN/GetST/GetCN/GetMN/GetPW/GetFlag/NeedAck/HasPacket（Flag 位 0 确认、位 1 分包）；protocol/consts.go 定义 CN 指令常量（设置超时、校时、实时/日/分钟/小时历史数据、校准/采样/清洗控制、设备信息、交互应答、9017/9018 配置等）与 ST 系统编码、执行结果码、请求返回码、DataTag 18 项；MonitorAtmospheric 以 map[string]DataPoint（Cou/Min/Avg/Max/Flag）解析 `CP=&&DataTime=...;因子-Avg=...,因子-Flag=...&&` 大气因子数据，内置 entityMapper 注册 ST=22 并支持 RegisterEntity/RemoveEntity。",
+      "服务端与示例：Server（NewServer Option：ListenAddress/SendChanSize/Keepalive/CloseHandler/Protocol）基于 github.com/flash520/link 提供 TCP 会话循环、Session 映射、AddHandler(st, MessageHandler) 按 ST 分发协程、CloseHandler、GetSession/SessionCount/Stop；sessionHandler 为每个连接维护 deviceID 并调用 Receive→dispatchMessage；Session 提供 ID/Send(entity)；example/server.go 监听 0.0.0.0:8005 注册 ST=22 处理并回发；example/client/client.go 每 2ms 发送示例 HJ 212 帧。"
+    ],
+    "use_cases": [
+      "环保/污染源在线监测数据接入：用 Go 接收现场机（数采仪）按 HJ 212 上传的大气监测因子 CP 数据，按 ST 系统编码分发到业务处理器，或作为上位机/网关解析实时、分钟、小时等命令报文，适合环保平台与物联网数据采集原型。",
+      "HJ 212 报文解析与协议学习：阅读约 1,500 行实现了解 `##`+长度+QN/ST/CN/PW/MN/Flag+CP+CRC16 的报文结构与大气因子编码方式，复用 Header/Message/CRCCheckout/DataTag 等类型；生产使用前需补 go.mod、修复 Flag/CRC/越界与并发问题并接入真实设备测试。",
+      "本地 TCP 联调原型：直接运行 example 服务端或 NewServer 监听端口，用 example/client 或脚本发送样例帧验证收发链路；注意示例代码引用 protocol.Body 结构体字段已与当前 map 定义不符，需先修正或参考探针写法自行构造 Handler。"
+    ],
+    "boundaries": [
+      "**分类与许可边界**：libs industry/industrial 归类合理（HJ 212 污染物在线监控数据传输标准，用于环保监测设备与监控中心通信）；module `github.com/flash520/hj212` 与 import 路径一致；Apache-2.0（LICENSE + GitHub API apache-2.0）需保留许可声明；**仓库完全没有 go.mod/go.sum**，`go get` 时由 Go 自动发现并补充依赖（实测 consumer 端自动加入 flash520/link v0.0.3、sirupsen/logrus v1.10.2、golang.org/x/sys），本地复现还需 `go mod tidy` 解析 x-cray/logrus-prefixed-formatter v0.5.2 及 8 个间接依赖；最新 tag v0.0.6（2023-03-14/15）后 main 还有 2 个提交（仅测试/示例与 server.go 回滚，无核心协议修复）；11 star/4 fork/0 issue，2023-03-07 创建、2023-03-15 停更。",
+      "**CRC/报文头边界**：`CRCCheckout([]byte)` 的结果错误（`for bb := range []byte` 使用下标 0..n-1 而非字节值，探针 []byte 得 8A80，string/[]rune 得正确 D641）；**Header Flag 编解码不对称**：Encode 用 `%v` 把 byte 输出为十进制数字（Flag=4），Decode 存 `items[1][0]` 即 ASCII 码 52（'4'），重编码得到 `Flag=52` 且长度/CRC 变化，往返不一致（NeedAck/HasPacket 因 ASCII 数字低位恰好一致而碰巧可用）；QN 编码保留毫秒（17 位）、解码按 14+3 位解析，但短于 14 位直接切片 panic；**Header.Decode 对畸形输入多处 panic**（短 QN 切片 [:14]、缺 `=` 取 [1]、空 Flag 取 [0]），出现 PNUM/PNO 时 `header.Packet` 未初始化导致空指针 panic（且 PNO 分支误写入 PNUM）；ST/CN 解析失败返回错误。",
+      "**业务实体与消息边界**：MonitorAtmospheric.Encode **仅编码 Avg 与 Flag，丢弃 Cou/Min/Max**（结构体字段支持但编码未用），map 遍历顺序不确定导致输出字节序/CRC 不稳定（探针 50 次出现 2 种结果）；DataPoint.Flag 按 byte 保存为 ASCII 码（'N'=78）；Decode 对 `abc=1` 取 keys[1] panic、对空 `-Flag=` 取 kv[1][0] panic、无 `CP` 仅告警并返回 nil error 且 noTime=false、坏 DataTime 返回 time.Parse 错误；空 Body 编码为 `CP=&&DataTime=...&&`；**Message.Decode 不校验帧头/长度/CRC，遇到不含 `CP` 的正文时 `dataStr[6:-1]` 切片 panic**；Message.Encode 用 `len(header)+len(body)` 十进制 4 位长度，超 9999 字节会破坏帧格式。",
+      "**编解码器/服务端边界**：ProtocolCodec.Receive 使用 io.ReadAtLeast 逐次读取 1 字节以上入缓冲，合法单帧与背靠背双帧可正确解码；**坏前缀与坏 CRC 时缓冲区不清理直接返回错误，后续 Receive 永远重复同一错误（粘滞）**；坏后缀错误但会前进消费、非数字长度返回 ErrInvalidMessage、负长度返回 ErrInvalidSuffixID；**CRC/后缀合法但正文缺 `CP` 的帧会穿过 codec 在 Message.Decode panic**（服务端 goroutine 无 recover）；Server.Run 端口监听失败直接 log.Panic；Option.Keepalive 赋值后未使用；dispatchMessage 每个消息起 goroutine 且 handler 无 recover；Session.Send 生成空 Header（QN=00010101000000000;ST=0;CN=0;PW=;MN=;Flag=0;），对端解码报 not found entity（ST=0 未注册）；RemoveHandler(st, cn) 按 st+cn 删除而 AddHandler 仅按 st 存储，调用无法按 cn 精确移除；SessionCount 读 sessions 无锁存在竞态风险。",
+      "**示例/测试/文档边界**：`go build ./...` 与 `go test ./...` 均因 **example/server.go:91 引用 `atmospheric.Body.A01002` 失败**（Body 已是 map[string]DataPoint 且无 A01002 字段）；核心包 `go build . ./protocol ./consts ./errors` 与 `go vet` 通过、`gofmt -l .` 空；3 个测试文件 164 行：TestParse 是返回 nil,nil,nil 的桩、TestHeader 仅打印位掩码、sync_test.go 只有 BenchmarkPool，root 覆盖 1.4%、protocol 0.0%、总 0.6%；`go test -race` 核心包通过但无并发用例；无 README/无 CI/无 Fuzz；根包使用 `github.com/flash520/link` 与 logrus，日志字段与注释为中文。",
+      "**功能范围/运维/跨轮**：仅面向 HJ 212 大气监测（ST=22 MonitorAtmospheric）单一实体与基础 TCP 服务端，未内置其他 ST 实体（地表水/噪声/油烟等需 RegisterEntity 自定义），未实现分包 PNUM/PNO 重组、Flag 加密/响应语义、QN 去重、超时重发、命令应答状态机、认证与审计；依赖 flash520/link v0.0.3 与 logrus 未在仓库声明版本；未连真实数采仪/设备测试；生产使用需补齐 go.mod、修复 CRC/Flag/panic/会话回包/并发与测试；跨轮遗留：R075 公网浏览器复验不完整；T-A 2,241 页待升级；`/oss/**` noindex；general/misc 504 待复核。"
+    ],
+    "evidence": {
+      "build": "回源 goproxy.cn @latest github.com/flash520/hj212 -> v0.0.6（Time 2023-03-14T15:18:00Z），git clone 得 15 提交、v0.0.1..v0.0.6，tag v0.0.6=cb8b5ece001f82e1fb51e05050c3f87b2253174a，main HEAD a6c72ae（2023-03-15，后 2 提交仅测试/示例与 server.go 回滚）；GitHub API archived=false、license=apache-2.0、stars=11、forks=4、open_issues=0、created 2023-03-07、pushed 2023-03-15、size 49KB、description 学习golang开发部标HJ212协议服务器；LICENSE Apache-2.0；无 go.mod/go.sum（本地 go mod init + tidy 解析 link v0.0.3、logrus v1.10.2、x-cray formatter v0.5.2）；22 个跟踪文件、20 个 Go 文件 1,522 行（非测试 1,358 行）；3 个测试文件 164 行；无 README/CI；zipball v0.0.6 23,960 字节；gofmt 空；核心包 build/vet 通过；go build ./... 与 go test ./... 因 example/server.go Body.A01002 编译失败；go test -cover root 1.4%、protocol 0.0%、总 0.6%；探针 go run -race EXIT 0，源码与输出见 .trae/reports/oss/probes/R233-flash520-hj212/。",
+      "license_check": "LICENSE 为 Apache License 2.0；GitHub API license=apache-2.0、archived=false、stars=11、forks=4、open_issues=0；libs 记录 Apache-2.0 与上游一致；module github.com/flash520/hj212 与 import 路径一致；仓库无 go.mod，依赖 flash520/link v0.0.3、sirupsen/logrus v1.10.2（示例 x-cray/logrus-prefixed-formatter v0.5.2）由 go 自动补全，需随用审查其许可与维护状态。",
+      "observed": "probe -race EXIT=0: CRC string=D641 rune=D641 byte=8A80; Header Flag enc=4 dec=52 reencodeFlag=52 roundtrip false; malformed header panics QN=2022/ST/Flag=/PW/PNUM/PNO; MonitorAtmospheric encode only Avg+Flag (Cou/Min/Max dropped), unique 2/50, Flag ASCII 78, sample decode 11 points time 20220513162600, reencode len 424 vs 423; Message.Decode nocp PANIC slice bounds [:-1]; body badtoken/emptyflag panics, noCP nil err noTime false; codec valid single/two frames ok, badprefix sticky true, badcrc sticky true, badsuffix ErrInvalidSuffixID, badlen ErrInvalidMessage, neglen ErrInvalidSuffixID, nocp valid-crc frame PANIC slice bounds [:-1]; server e2e handler got MN/ST22/CN2051/Flag52/11 points, Session.Send reply header empty QN=00010101000000000 ST=0 CN=0 Flag=0 decode not found entity; RemoveHandler(st,cn) deletes st+cn.",
+      "note": "R233 T-B：真实回源 v0.0.6（tag cb8b5ec，Apache-2.0，无 go.mod/README，20 个 Go 文件 1,522 行，3 个近乎空壳测试，example 编译失败）+ go1.27.5 gofmt/build/vet/test/race + 探针（CRC []byte 错误、Flag 往返不对称、畸形头部/正文 panic、Cou/Min/Max 丢失、map 顺序不定、codec 粘滞错误与缺 CP panic、服务端 e2e 与空 Header 回包）整理。"
+    },
     "updated_at": "2026-12-16"
   },
   {
