@@ -9879,70 +9879,107 @@ function jsonToTable(s){
 }
 
 function jsonPtrSet(s){
-  const str=String(s);
-  if(!str.trim())return '请输入操作、路径与 JSON';
-  const i=str.indexOf('\n');
-  if(i<0)return '格式：第 1 行写 set,/路径,值 或 remove,/路径，其后粘贴 JSON';
-  const cfg=str.slice(0,i).split(',').map(x=>x.trim());
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'path';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYPtrSet=meta;return out};
+  const src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符','path');
+  if(src.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行','path');
+  if(!src.trim())return fail('请输入操作、路径与 JSON','path');
+  const i=src.indexOf('\n');
+  if(i<0)return fail('格式：第 1 行写 set,/路径,值 或 remove,/路径，其后粘贴 JSON','path');
+  const cfg=src.slice(0,i).split(',').map(x=>x.trim());
   const op=(cfg[0]||'').toLowerCase(), ptr=(cfg[1]||'').trim(), val=cfg.slice(2).join(',');
-  if(op!=='set'&&op!=='remove')return '格式：第 1 行写 set,/路径,值 或 remove,/路径';
-  if(!ptr){const err=new String('请输入路径（以 / 开头；/ 表示根文档）');err.__xnError='1';err.__xnField='path';return err;}
-  if(ptr.charAt(0)!=='/')return '格式：路径需以 / 开头（如 /user/age）';
-  if(/~(?![01])/.test(ptr))return '格式：路径「'+ptr+'」含非法转义（仅支持 ~0 / ~1）';
-  const body=str.slice(i+1);
-  if(!body.trim())return '请输入 JSON 文本';
-  const r=jsonTryParse(body);
-  if(!r.ok)return r.err;
-  const doc=r.val;
+  if(op!=='set'&&op!=='remove')return fail('格式：第 1 行写 set,/路径,值 或 remove,/路径','op');
+  if(!ptr)return fail('请输入路径（以 / 开头；/ 表示根文档）','path');
+  if(ptr.charAt(0)!=='/')return fail('格式：路径需以 / 开头（如 /user/age）','path');
+  if(/~(?![01])/.test(ptr))return fail('格式：路径「'+ptr+'」含非法转义（仅支持 ~0 / ~1）','path');
+  const body=src.slice(i+1);
+  if(!body.trim())return fail('请输入 JSON 文本','json');
+  function jsonErrPos(text){
+    let i=0;const n=text.length;
+    const mk=()=>{const before=text.slice(0,i);const ln=before.split('\n').length;const col=i-before.lastIndexOf('\n');return {ln,col}};
+    const isDigit=c=>c>='0'&&c<='9';
+    const ws=()=>{while(i<n&&/\s/.test(text[i]))i++};
+    const str=()=>{i++;while(i<n){const ch=text[i];if(ch==='\\'){i+=2;continue}if(ch==='"'){i++;return}if(ch==='\n'||ch==='\r')throw mk();i++}throw mk()};
+    const num=()=>{if(text[i]==='-')i++;if(i>=n)throw mk();if(text[i]==='0'){i++}else if(isDigit(text[i])){i++;while(i<n&&isDigit(text[i]))i++}else throw mk();if(text[i]==='.'){i++;if(!(i<n&&isDigit(text[i])))throw mk();while(i<n&&isDigit(text[i]))i++}if(text[i]==='e'||text[i]==='E'){i++;if(text[i]==='+'||text[i]==='-')i++;if(!(i<n&&isDigit(text[i])))throw mk();while(i<n&&isDigit(text[i]))i++}};
+    const val=()=>{
+      ws();if(i>=n)throw mk();const c=text[i];
+      if(c==='{'){i++;ws();if(text[i]==='}'){i++;return}while(true){ws();if(text[i]!=='"')throw mk();str();ws();if(text[i]!==':')throw mk();i++;val();ws();if(text[i]===','){i++;ws();if(text[i]==='}')throw mk();continue}if(text[i]==='}'){i++;return}throw mk()}}
+      if(c==='['){i++;ws();if(text[i]===']'){i++;return}while(true){val();ws();if(text[i]===','){i++;ws();if(text[i]===']')throw mk();continue}if(text[i]===']'){i++;return}throw mk()}}
+      if(c==='"'){str();return}
+      if(c==='-'||isDigit(c)){num();return}
+      if(text.startsWith('true',i)){i+=4;return}
+      if(text.startsWith('false',i)){i+=5;return}
+      if(text.startsWith('null',i)){i+=4;return}
+      throw mk();
+    };
+    try{val();ws();if(i<n)throw mk();return {ln:1,col:1}}catch(e){return e&&e.ln?e:{ln:1,col:1}}
+  }
+  let doc;
+  try{doc=JSON.parse(body)}catch(e){const pos=jsonErrPos(body);return fail('请输入有效 JSON：第 '+pos.ln+' 行第 '+pos.col+' 列，JSON 语法不正确，请检查括号、引号和逗号','json');}
+  const hasOwn=(obj,k)=>!!obj&&Object.prototype.hasOwnProperty.call(obj,k);
+  const setOwn=(obj,k,v)=>{Object.defineProperty(obj,k,{value:v,writable:true,enumerable:true,configurable:true})};
+  const compact=v=>{const txt=JSON.stringify(v);return txt===undefined?'undefined':txt};
+  const parseVal=()=>{try{return JSON.parse(val)}catch(e){return val}};
+  const finish=(outDoc,opLabel,valCompact)=>{
+    const raw=JSON.stringify(outDoc,null,2);
+    if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符','path');
+    const rows=[{rowId:'O00001',op:opLabel,path:ptr,value:valCompact}];
+    const st={status:'ok',op:op,path:ptr,items:1,outputLines:raw.split('\n').length,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+    return ok(raw,{stats:st,rows});
+  };
   if(ptr==='/'){
-    if(op==='remove')return '失败：根文档不可删除；如需清空请把 JSON 改成 {}';
-    if(!val.trim()){const err=new String('请输入要设置的值（可直接写文本，或 JSON 字面量）');err.__xnError='1';err.__xnField='value';return err;}
-    let nv=val;try{nv=JSON.parse(val)}catch(e){}
-    return JSON.stringify(nv,null,2);
+    if(op==='remove')return fail('失败：根文档不可删除；如需清空请把 JSON 改成 {}','path');
+    if(!val.trim())return fail('请输入要设置的值（可直接写文本，或 JSON 字面量）','value');
+    const nv=parseVal();
+    return finish(nv,'设置',compact(nv));
   }
   const segs=ptr.slice(1).split('/').map(x=>x.replace(/~1/g,'/').replace(/~0/g,'~'));
-  if(segs.some(x=>x===''))return '格式：路径「'+ptr+'」含空段（如 /a//b）';
-  const last=segs.pop();let cur=doc;
+  if(segs.some(x=>x===''))return fail('格式：路径「'+ptr+'」含空段（如 /a//b）','path');
+  const last=segs.pop();
+  let cur=doc;
   for(let k=0;k<segs.length;k++){
     const seg=segs[k];
-    if(cur===null||cur===undefined)return '失败：路径不存在：'+ptr+'（「'+seg+'」之前为空）';
+    if(cur===null||cur===undefined)return fail('失败：路径不存在：'+ptr+'（「'+seg+'」之前为空）','path');
     if(Array.isArray(cur)){
-      if(!/^\d+$/.test(seg))return '失败：路径「'+ptr+'」第 '+(k+1)+' 段需为数组下标';
-      if(+seg>=cur.length)return '失败：数组下标越界：'+ptr+'（长度 '+cur.length+'）';
+      if(!/^\d+$/.test(seg))return fail('失败：路径「'+ptr+'」第 '+(k+1)+' 段需为数组下标','path');
+      if(+seg>=cur.length)return fail('失败：数组下标越界：'+ptr+'（长度 '+cur.length+'）','path');
       cur=cur[+seg];
-    }else if(typeof cur==='object'){
-      if(!(seg in cur))return '失败：父路径不存在：'+ptr+'（缺少「'+seg+'」）';
+    }else if(cur&&typeof cur==='object'){
+      if(!hasOwn(cur,seg))return fail('失败：父路径不存在：'+ptr+'（缺少「'+seg+'」）','path');
       cur=cur[seg];
     }else{
-      return '失败：路径「'+ptr+'」在「'+seg+'」处无法继续（父级不是对象或数组）';
+      return fail('失败：路径「'+ptr+'」在「'+seg+'」处无法继续（父级不是对象或数组）','path');
     }
   }
   if(Array.isArray(cur)){
     if(op==='remove'){
-      if(last==='-')return '格式：删除数组元素请用下标，不支持 -';
-      if(!/^\d+$/.test(last))return '格式：数组下标需为非负整数';
-      if(+last>=cur.length)return '失败：数组下标越界：'+ptr+'（长度 '+cur.length+'）';
-      cur.splice(+last,1);
-      return JSON.stringify(doc,null,2);
+      if(last==='-')return fail('格式：删除数组元素请用下标，不支持 -','path');
+      if(!/^\d+$/.test(last))return fail('格式：数组下标需为非负整数','path');
+      if(+last>=cur.length)return fail('失败：数组下标越界：'+ptr+'（长度 '+cur.length+'）','path');
+      const old=cur.splice(+last,1)[0];
+      return finish(doc,'删除',compact(old));
     }
-    if(!val.trim()){const err=new String('请输入要设置的值（可直接写文本，或 JSON 字面量）');err.__xnError='1';err.__xnField='value';return err;}
-    let nv=val;try{nv=JSON.parse(val)}catch(e){}
-    if(last==='-'){cur.push(nv);return JSON.stringify(doc,null,2);}
-    if(!/^\d+$/.test(last))return '格式：数组下标需为非负整数，或用 - 追加';
-    if(+last>cur.length)return '失败：数组下标越界：'+ptr+'（长度 '+cur.length+'，可用 - 追加）';
+    if(!val.trim())return fail('请输入要设置的值（可直接写文本，或 JSON 字面量）','value');
+    const nv=parseVal();
+    if(last==='-'){cur.push(nv);return finish(doc,'设置',compact(nv));}
+    if(!/^\d+$/.test(last))return fail('格式：数组下标需为非负整数，或用 - 追加','path');
+    if(+last>cur.length)return fail('失败：数组下标越界：'+ptr+'（长度 '+cur.length+'，可用 - 追加）','path');
     if(+last===cur.length)cur.push(nv);else cur[+last]=nv;
-    return JSON.stringify(doc,null,2);
+    return finish(doc,'设置',compact(nv));
   }
-  if(typeof cur!=='object'||cur===null)return '失败：路径「'+ptr+'」的父级不是对象或数组';
+  if(typeof cur!=='object'||cur===null)return fail('失败：路径「'+ptr+'」的父级不是对象或数组','path');
   if(op==='remove'){
-    if(!(last in cur))return '失败：要删除的键不存在：'+ptr;
-    delete cur[last];
-    return JSON.stringify(doc,null,2);
+    if(!hasOwn(cur,last))return fail('失败：要删除的键不存在：'+ptr,'path');
+    const old=cur[last];delete cur[last];
+    return finish(doc,'删除',compact(old));
   }
-  if(!val.trim()){const err=new String('请输入要设置的值（可直接写文本，或 JSON 字面量）');err.__xnError='1';err.__xnField='value';return err;}
-  let nv=val;try{nv=JSON.parse(val)}catch(e){}
-  cur[last]=nv;
-  return JSON.stringify(doc,null,2);
+  if(!val.trim())return fail('请输入要设置的值（可直接写文本，或 JSON 字面量）','value');
+  const nv=parseVal();
+  setOwn(cur,last,nv);
+  return finish(doc,'设置',compact(nv));
 }
 const GEN={ y2j:yaml2json,j2y:json2yaml,fmt:yamlFmt,flat:jsonFlat,unflat:jsonUnflat,ycheck:yamlCheck,ptr:jsonPtr,keysort:jsonKeysort,toenv:jxEnv,fromenv:envJx,docs:yamlDocs,schema:jsonSchemaCheck,props:propsJx,stats:jsonStats,merge:jsonMerge,diff:jsonDiff,query:jsonQuery,toini:json2ini,fromini:ini2json,tomd:json2md,toml:tomlConv,frontmatter:frontMatter,json5:json5Conv,ydocs2json:yamlDocsJson,schema2ts:schemaToTs,schema2md:schemaToMd,multipath:jsonMultiPath,keycase:jsonKeyCase,sizemap:jsonSizeMap,mergepatch:jsonMergePatch,patchapply:jsonPatchApply,json2table:jsonToTable,ptrset:jsonPtrSet };
 

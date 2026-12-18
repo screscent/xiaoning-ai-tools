@@ -29512,7 +29512,7 @@
    "compose": "{op},{path},{value}\n{json}",
    "example": "set,/user/age,4\n{\n  \"user\": { \"name\": \"小凝\", \"age\": 3 },\n  \"tags\": [\"ai\", \"tool\"]\n}",
    "submitLabel": "执行",
-   "hint": "按 JSON Pointer 设置/删除；支持数组下标与 - 追加、~1 转义，输出纯 JSON。",
+   "hint": "按 JSON Pointer 改单个字段；支持数组下标与 - 追加、~1 转义，输出纯 JSON；带修改账本与 TSV。",
    "empty": "选择操作并填写路径与 JSON，再点击「执行」",
    "presets": [
     {
@@ -29550,8 +29550,36 @@
       "value": "ux",
       "json": "{\n  \"user\": { \"name\": \"小凝\", \"age\": 3 },\n  \"tags\": [\"ai\", \"tool\"]\n}"
      }
+    },
+    {
+     "label": "边界写法",
+     "values": {
+      "op": "set",
+      "path": "/",
+      "value": "{\"a/b\":1}",
+      "json": "{\"old\":true}"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^(\\[|\\{|\\\"|true|false|null|-?[0-9])",
+    "title": "修改结果",
+    "tag": "JSON Pointer · 修改账本"
+   },
+   "shape": "yaml-ptrset-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "yaml-ptrset-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonyaml::schema2md": {
    "toolset": "jsonyaml",
