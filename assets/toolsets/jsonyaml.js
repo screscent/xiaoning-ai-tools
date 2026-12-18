@@ -4286,17 +4286,26 @@ function jsonMerge(s){
   return ok(raw,st,rows);
 }
 function jsonDiff(s){
-  const raw=String(s);
-  if(!raw.trim())return '请输入两份 JSON（用单独一行 --- 分隔）';
-  const p=raw.split(/\r?\n---\r?\n/);
-  if(p.length<2)return '请输入两份 JSON：未找到单独一行 --- 分隔（前者旧、后者新）';
+  const LIMITS={input:1000000,depth:64,output:100000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'old';return out};
+  const ok=(raw,stats,rows)=>{const out=new String(raw);out.__xnYDiff={stats,rows};return out};
+  const src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(!src.trim())return fail('请输入两份 JSON（用单独一行 --- 分隔）');
+  const p=src.split(/\r?\n---\r?\n/);
+  if(p.length<2)return fail('请输入两份 JSON：未找到单独一行 --- 分隔（前者旧、后者新）');
   const leftRaw=p[0],rightRaw=p.slice(1).join('\n---\n');
-  if(!leftRaw.trim()&&!rightRaw.trim())return '请输入两份 JSON（用单独一行 --- 分隔）';
+  if(!leftRaw.trim()&&!rightRaw.trim())return fail('请输入两份 JSON（用单独一行 --- 分隔）');
+  if(!leftRaw.trim())return fail('请输入左侧 JSON（旧）','old');
+  if(!rightRaw.trim())return fail('请输入右侧 JSON（新）','new');
   const l=jsonTryParse(leftRaw);
-  if(!l.ok)return l.err.replace('请输入有效 JSON：','请输入有效 JSON（旧/左侧）：');
+  if(!l.ok)return fail('JSON 解析失败（旧/左侧）：JSON 语法不正确，请检查括号、引号和逗号','old');
   const r=jsonTryParse(rightRaw);
-  if(!r.ok)return r.err.replace('请输入有效 JSON：','请输入有效 JSON（新/右侧）：');
+  if(!r.ok)return fail('JSON 解析失败（新/右侧）：JSON 语法不正确，请检查括号、引号和逗号','new');
   const a=l.val,b=r.val;
+  const maxDepth=(v,d)=>{if(Array.isArray(v)){if(!v.length)return d;let m=d;for(const x of v){const z=maxDepth(x,d+1);if(z>m)m=z}return m}if(v&&typeof v==='object'){const ks=Object.keys(v);if(!ks.length)return d;let m=d;for(const k of ks){const z=maxDepth(v[k],d+1);if(z>m)m=z}return m}return d};
+  if(maxDepth(a,1)>LIMITS.depth||maxDepth(b,1)>LIMITS.depth)return fail('JSON 嵌套过深：最多支持 64 层');
   const flat=(v,pre,out)=>{
     if(v&&typeof v==='object'&&!Array.isArray(v)){
       const ks=Object.keys(v);
@@ -4305,19 +4314,29 @@ function jsonDiff(s){
     }else out[pre||'(root)']=Array.isArray(v)?JSON.stringify(v):v;
     return out;
   };
-  const A=flat(a,'',{}),B=flat(b,'',{});
-  const keys=[...new Set([...Object.keys(A),...Object.keys(B)])].sort();
+  const A=flat(a,'',Object.create(null)),B=flat(b,'',Object.create(null));
+  const keys=Array.from(new Set([...Object.keys(A),...Object.keys(B)])).sort();
   const add=[],del=[],chg=[];
   for(const k of keys){
     const ha=Object.prototype.hasOwnProperty.call(A,k),hb=Object.prototype.hasOwnProperty.call(B,k);
-    if(!ha)add.push(k+' = '+JSON.stringify(B[k]));
-    else if(!hb)del.push(k+' (旧 '+JSON.stringify(A[k])+')');
-    else if(JSON.stringify(A[k])!==JSON.stringify(B[k]))chg.push(k+': '+JSON.stringify(A[k])+' → '+JSON.stringify(B[k]));
+    if(!ha)add.push([k,B[k]]);
+    else if(!hb)del.push([k,A[k]]);
+    else if(JSON.stringify(A[k])!==JSON.stringify(B[k]))chg.push([k,A[k],B[k]]);
   }
-  const show=(t,arr)=>arr.length?'\n--- '+t+' ('+arr.length+') ---\n'+arr.slice(0,20).join('\n')+(arr.length>20?'\n…':''):'';
-  return '新增 '+add.length+'｜删除 '+del.length+'｜变更 '+chg.length+show('新增',add)+show('删除',del)+show('变更',chg);
+  const jval=v=>JSON.stringify(v);
+  const addLines=[],delLines=[],chgLines=[],entries=[];
+  for(const [k,v] of add){const nv=jval(v),text=k+' = '+nv;addLines.push(text);entries.push({kind:'add',path:k,oldValue:'—',newValue:nv,text})}
+  for(const [k,v] of del){const ov=jval(v),text=k+' (旧 '+ov+')';delLines.push(text);entries.push({kind:'del',path:k,oldValue:ov,newValue:'—',text})}
+  for(const [k,ov,nv] of chg){const os=jval(ov),ns=jval(nv),text=k+': '+os+' → '+ns;chgLines.push(text);entries.push({kind:'chg',path:k,oldValue:os,newValue:ns,text})}
+  const rows=[];
+  for(const e of entries.slice(0,50))rows.push({rowId:'F'+String(rows.length+1).padStart(5,'0'),kind:e.kind,path:e.path,oldValue:e.oldValue,newValue:e.newValue,text:e.text});
+  if(entries.length>50)rows.push({rowId:'F'+String(rows.length+1).padStart(5,'0'),kind:'overflow',path:'…',oldValue:'—',newValue:'—',text:'其余 '+(entries.length-50)+' 项省略'});
+  const section=(title,lines)=>lines.length?'\n--- '+title+' ('+lines.length+') ---\n'+lines.slice(0,20).join('\n')+(lines.length>20?'\n… 其余 '+(lines.length-20)+' 项省略':''):'';
+  const raw='新增 '+addLines.length+'｜删除 '+delLines.length+'｜变更 '+chgLines.length+section('新增',addLines)+section('删除',delLines)+section('变更',chgLines);
+  if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const st={status:'ok',adds:addLines.length,dels:delLines.length,chgs:chgLines.length,total:entries.length,items:rows.length,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,depth:LIMITS.depth,output:LIMITS.output}};
+  return ok(raw,st,rows);
 }
-// ===== JSON/YAML 再补充（INI 互转 / Markdown 大纲）=====
 function json2ini(s){
   const raw=String(s);
   if(!raw.trim())return '请输入 JSON 对象（如 {"server":{"port":8080},"debug":true}）';
