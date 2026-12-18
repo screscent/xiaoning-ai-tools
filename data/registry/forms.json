@@ -30878,71 +30878,40 @@
    "toolset": "codec",
    "composeMode": "raw",
    "fields": [
-    {
-     "id": "alphabet",
-     "type": "segment",
-     "label": "字母表",
-     "default": "btc",
-     "options": [
-      {
-       "value": "btc",
-       "label": "Bitcoin"
-      },
-      {
-       "value": "flickr",
-       "label": "Flickr"
-      },
-      {
-       "value": "ripple",
-       "label": "Ripple"
-      }
-     ]
-    },
-    {
-     "id": "value",
-     "type": "text",
-     "multiline": true,
-     "rows": 12,
-     "label": "Base58 串",
-     "default": "2yNy9d3un",
-     "placeholder": "粘贴 Base58（注意字母表匹配）"
-    }
+    { "id": "alphabet", "type": "segment", "label": "字母表", "default": "btc", "options": [ { "value": "btc", "label": "Bitcoin" }, { "value": "flickr", "label": "Flickr" }, { "value": "ripple", "label": "Ripple" } ] },
+    { "id": "value", "type": "text", "multiline": true, "rows": 12, "label": "Base58 串", "default": "2yNy9d3un", "placeholder": "粘贴 Base58（注意字母表匹配）" }
    ],
    "compose": "{alphabet}\n{value}",
    "example": "btc\n2yNy9d3un",
    "submitLabel": "解码",
-   "hint": "粘贴 Base58；字母表可选。",
+   "hint": "粘贴 Base58；字母表可选。逐个字符给出原字符、码点与 UTF-8 字节账本；空内容给提示；带片段 TSV。",
    "empty": "粘贴 Base58 串，再点击「解码」",
+   "copyLabel": "复制结果",
    "presets": [
     {
      "label": "BTC 小凝",
-     "values": {
-      "alphabet": "btc",
-      "value": "2yNy9d3un"
-     }
+     "values": { "alphabet": "btc", "value": "2yNy9d3un" }
     },
     {
      "label": "Flickr 小凝",
-     "values": {
-      "alphabet": "flickr",
-      "value": "2YnY9C3UM"
-     }
+     "values": { "alphabet": "flickr", "value": "2YnY9C3UM" }
     },
     {
      "label": "Hello",
-     "values": {
-      "alphabet": "btc",
-      "value": "9Ajdvzr"
-     }
+     "values": { "alphabet": "btc", "value": "9Ajdvzr" }
     },
     {
      "label": "空内容",
-     "values": {
-      "alphabet": "btc",
-      "value": ""
-     }
+     "values": { "alphabet": "btc", "value": "" }
+    },
+    {
+     "label": "Ripple 小凝",
+     "values": { "alphabet": "ripple", "value": "py4y9dsu8" }
     }
-   ]
+   ],
+   "result": { "view": "rv07", "allowPlainOutput": true, "title": "换算结果", "tag": "Base58 解码 · 字符账本" },
+   "shape": "codec-base58d-ledger",
+   "workspace": { "model": "W-05+W-12", "relation": "R4", "layout": "codec-base58d-ledger", "result": "rv07", "initialRun": true, "presetToggle": true, "copyRaw": true, "live": false }
   },
   "codec::adler32": {
    "toolset": "codec",
