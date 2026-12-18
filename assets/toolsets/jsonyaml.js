@@ -4338,28 +4338,46 @@ function jsonDiff(s){
   return ok(raw,st,rows);
 }
 function json2ini(s){
-  const raw=String(s);
-  if(!raw.trim())return '请输入 JSON 对象（如 {"server":{"port":8080},"debug":true}）';
-  const r=jsonTryParse(raw);
-  if(!r.ok)return r.err;
+  const LIMITS={input:1000000,depth:64,output:100000};
+  const fail=msg=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,stats,rows)=>{const out=new String(raw);out.__xnYToIni={stats,rows};return out};
+  const src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(!src.trim())return fail('粘贴 JSON，转成 INI');
+  const r=jsonTryParse(src);
+  if(!r.ok)return fail('JSON 解析失败：JSON 语法不正确，请检查括号、引号和逗号');
   const o=r.val;
-  if(o===null||typeof o!=='object'||Array.isArray(o))return '请输入 JSON 对象（不支持数组或标量根）';
+  if(o===null||typeof o!=='object'||Array.isArray(o))return fail('请输入 JSON 对象（不支持数组或标量根）');
+  const keys=Object.keys(o);
+  if(!keys.length)return fail('请输入至少一个键的 JSON 对象');
+  const maxDepth=(v,d)=>{if(Array.isArray(v)){if(!v.length)return d;let m=d;for(const x of v){const z=maxDepth(x,d+1);if(z>m)m=z}return m}if(v&&typeof v==='object'){const ks=Object.keys(v);if(!ks.length)return d;let m=d;for(const k of ks){const z=maxDepth(v[k],d+1);if(z>m)m=z}return m}return d};
+  if(maxDepth(o,1)>LIMITS.depth)return fail('JSON 嵌套过深：最多支持 64 层');
   const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
   const val=v=>v===null?'':(typeof v==='object'?JSON.stringify(v):String(v));
-  const lines=[],roots=[];
-  for(const k of Object.keys(o)){
-    if(isObj(o[k])){
-      lines.push('['+k+']');
-      for(const kk of Object.keys(o[k]))lines.push(kk+'='+val(o[k][kk]));
-      lines.push('');
-    }else roots.push(k);
+  const rawDisp=v=>v===null?'null':(typeof v==='object'?JSON.stringify(v):String(v));
+  const rows=[];let overflow=false,assignments=0;
+  const addRow=(section,key,v)=>{assignments++;const rd=rawDisp(v),ov=val(v);if(rows.length<50)rows.push({rowId:'I'+String(rows.length+1).padStart(5,'0'),section,key,rawValue:rd,value:ov});else overflow=true;return ov};
+  const parts=[];const roots=[];let sections=0;
+  for(const k of keys){
+    const v=o[k];
+    if(isObj(v)){
+      sections++;const lines=['['+k+']'];
+      for(const kk of Object.keys(v))lines.push(kk+'='+addRow(k,kk,v[kk]));
+      lines.push('');parts.push(...lines);
+    }else roots.push([k,v]);
   }
   if(roots.length){
-    lines.push('[default]');
-    roots.forEach(k=>lines.push(k+'='+val(o[k])));
+    sections++;const lines=['[default]'];
+    for(const [k,v] of roots)lines.push(k+'='+addRow('default',k,v));
+    lines.push('');parts.push(...lines);
   }
-  const out=lines.join('\n').trim();
-  return out||'请输入至少一个键的 JSON 对象';
+  if(overflow)rows.push({rowId:'I'+String(rows.length+1).padStart(5,'0'),section:'…',key:'…',rawValue:'—',value:'—'});
+  parts.push('节 '+sections+' 个');
+  const raw=parts.join('\n');
+  if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const st={status:'ok',sections,assignments,items:rows.length,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,depth:LIMITS.depth,output:LIMITS.output}};
+  return ok(raw,st,rows);
 }
 function ini2json(s){
   const raw=String(s);

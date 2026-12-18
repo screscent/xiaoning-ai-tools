@@ -28736,7 +28736,7 @@
    "compose": "{value}",
    "example": "{\"server\":{\"host\":\"localhost\",\"port\":8080},\"debug\":true}",
    "submitLabel": "转 INI",
-   "hint": "顶层对象变节；标量归 [default]；解析失败会给出行列。",
+   "hint": "顶层对象变节；标量归 [default]。含严格解析、配置账本与 TSV 导出，可复制配置。",
    "empty": "粘贴 JSON 对象，再点击「转 INI」",
    "presets": [
     {
@@ -28762,8 +28762,33 @@
      "values": {
       "value": "{bad}"
      }
+    },
+    {
+     "label": "数组与深层",
+     "values": {
+      "value": "{\"cfg\":{\"items\":[1,2],\"nested\":{\"deep\":true},\"empty\":null}}"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^\\[",
+    "title": "INI 结果",
+    "tag": "INI 分区 · 配置账本"
+   },
+   "shape": "yaml-toini-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "yaml-toini-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonyaml::fromini": {
    "toolset": "jsonyaml",
