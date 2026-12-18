@@ -5010,11 +5010,17 @@ function frontMatter(s){
   return ok(raw,{stats:st,rows});
 }
 function json5Conv(s){
-  const t=String(s);
-  if(!t.trim())return '请输入 JSON5 / 宽松 JSON 内容';
-  let out='',i=0;
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=msg=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYJson5=meta;return out};
+  const src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(src.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  if(!src.trim())return fail('请输入 JSON5 / 宽松 JSON 内容');
+  const t=src;let out='',i=0;
   while(i<t.length){
-    const c=t[i],n=t[i+1];
+    const c=t[i],n=t[i+1]||'';
     if(c==='"'||c==="'"){
       const q=c;let str='';i++;let closed=false;
       while(i<t.length){
@@ -5027,19 +5033,16 @@ function json5Conv(s){
         }
         if(ch===q){i++;closed=true;break}
         if(q==="'"&&ch==='"'){str+='\\"';i++;continue}
-        if(q==="'"&&(ch==='\n'||ch==='\r'))return '失败：第 '+(t.slice(0,i).split('\n').length)+' 行单引号字符串未闭合';
+        if(q==="'"&&(ch==='\n'||ch==='\r'))return fail('失败：第 '+(t.slice(0,i).split('\n').length)+' 行单引号字符串未闭合');
         str+=ch;i++;
       }
-      if(!closed)return '失败：第 '+(t.slice(0,i).split('\n').length)+' 行字符串未闭合';
+      if(!closed)return fail('失败：第 '+(t.slice(0,i).split('\n').length)+' 行字符串未闭合');
       out+='"'+str+'"';continue;
     }
-    if(c==='/'&&n==='/'){
-      while(i<t.length&&t[i]!=='\n')i++;
-      continue;
-    }
+    if(c==='/'&&n==='/'){while(i<t.length&&t[i]!=='\n')i++;continue}
     if(c==='/'&&n==='*'){
       const end=t.indexOf('*/',i+2);
-      if(end<0)return '失败：第 '+(t.slice(0,i).split('\n').length)+' 行块注释未闭合';
+      if(end<0)return fail('失败：第 '+(t.slice(0,i).split('\n').length)+' 行块注释未闭合');
       i=end+2;continue;
     }
     out+=c;i++;
@@ -5050,12 +5053,12 @@ function json5Conv(s){
     const m=/^[A-Za-z_$][\w$]*/.exec(out.slice(k));
     if(!m)return false;
     let p=k+m[0].length;
-    while(p<out.length&&/[ \t]/.test(out[p]))p++;
+    while(p<out.length&&(out[p]===' '||out[p]==='\t'))p++;
     if(out[p]!==':')return false;
     res+=out.slice(j,k)+'"'+m[0]+'"';j=p;return true;
   };
   while(j<out.length){
-    const c=out[j],n=out[j+1];
+    const c=out[j],n=out[j+1]||'';
     if(c==='"'||c==="'"){
       const q=c;res+=c;j++;
       while(j<out.length){
@@ -5080,8 +5083,28 @@ function json5Conv(s){
     res+=c;j++;
   }
   let v;
-  try{v=JSON.parse(res)}catch(e){return '失败：转换后仍非法（'+e.message+'）'}
-  return JSON.stringify(v,null,2);
+  try{v=JSON.parse(res)}catch(e){return fail('失败：转换后仍非法（JSON 语法不正确，请检查括号、引号和逗号）')}
+  const raw=JSON.stringify(v,null,2);
+  if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const typeOf=x=>x===null?'null':Array.isArray(x)?'array':typeof x==='object'?'object':typeof x==='boolean'?'boolean':typeof x==='number'?'number':'string';
+  let rootType='scalar',entries=[];
+  if(v!==null&&typeof v==='object'&&!Array.isArray(v)){
+    rootType='object';
+    for(const k of Object.keys(v))entries.push([k,v[k]]);
+  }else if(Array.isArray(v)){
+    rootType='array';
+    for(let idx=0;idx<v.length;idx++)entries.push([String(idx),v[idx]]);
+  }else{
+    entries.push(['(root)',v]);
+  }
+  const rows=[];let overflow=false;
+  for(const [k,val] of entries){
+    if(rows.length<50)rows.push({rowId:'J'+String(rows.length+1).padStart(5,'0'),key:k,type:typeOf(val),value:JSON.stringify(val)});
+    else overflow=true;
+  }
+  if(overflow)rows.push({rowId:'J'+String(rows.length+1).padStart(5,'0'),key:'…',type:'overflow',value:'—'});
+  const st={status:'ok',rootType,fields:entries.length,items:rows.length,outputLines:raw.split('\n').length,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(raw,{stats:st,rows});
 }
 function jsonQuery(s){
   const LIMITS={input:1000000,depth:64,output:100000};

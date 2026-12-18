@@ -28974,7 +28974,7 @@
    "compose": "{value}",
    "example": "{\n  // 名称\n  name: '小凝',\n  tags: ['ai', 'tool',], /* 行尾注释 */\n}",
    "submitLabel": "转换",
-   "hint": "注释/尾逗号/单引号/无引号键一次清掉；输出纯 JSON；错误会给行号。",
+   "hint": "注释与单引号一次清掉（含尾逗号/无引号键）；输出即标准 JSON；错误会给行号。含字段账本与 TSV 导出，可复制字段。",
    "empty": "粘贴 JSON5 内容，再点击「转换」",
    "presets": [
     {
@@ -29000,8 +29000,33 @@
      "values": {
       "value": ""
      }
+    },
+    {
+     "label": "边界写法",
+     "values": {
+      "value": "{\"u\": \"http://x/y\", \"s\": \"x 'y' z\", n: 0x1F,}"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^(\\{|\\[|\\\"|true|false|null|-?[0-9])",
+    "title": "标准 JSON 结果",
+    "tag": "JSON5 → JSON · 转换账本"
+   },
+   "shape": "yaml-json5-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "yaml-json5-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonyaml::ydocs2json": {
    "toolset": "jsonyaml",
