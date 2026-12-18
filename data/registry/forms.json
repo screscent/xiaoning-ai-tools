@@ -30312,8 +30312,9 @@
    "compose": "{value}",
    "example": "0100100001101001",
    "submitLabel": "解码",
-   "hint": "8 位二进制还原文本；空格可选。",
+   "hint": "8 位二进制还原文本；空格可选。逐个字符给出来源位与解码片段账本；空内容给提示；带片段 TSV。",
    "empty": "粘贴二进制串，再点击「解码」",
+   "copyLabel": "复制结果",
    "presets": [
     {
      "label": "连写",
@@ -30338,8 +30339,17 @@
      "values": {
       "value": ""
      }
+    },
+    {
+     "label": "混合写法",
+     "values": {
+      "value": "01001000\t01101001\n11100101 10110000 10001111"
+     }
     }
-   ]
+   ],
+   "result": { "title": "解码结果", "tag": "二进制 · 片段账本", "view": "rv07", "allowPlainOutput": true},
+   "shape": "codec-bind-ledger",
+   "workspace": { "model": "W-05+W-12", "relation": "R4", "layout": "codec-bind-ledger", "result": "rv07", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}
   },
   "codec::rot13": {
    "toolset": "codec",

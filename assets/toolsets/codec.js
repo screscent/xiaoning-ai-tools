@@ -65,13 +65,48 @@ function binE(s){
   return ok(raw,{stats:st,rows});
 }
 function binD(s){
-  const raw=String(s);
-  if(!raw.trim())return '请输入二进制字符串';
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=(msg)=>{const out=new String(msg);out.__xnError=1;out.__xnField='value';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYBinD=meta;return out};
+  const raw=String(s==null?'':s);
+  const inputChars=raw.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(raw.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行');
+  if(!raw.trim())return fail('请输入二进制字符串');
   const t=raw.replace(/\s+/g,'');
-  if(/[^01]/.test(t))return '格式：含非法二进制字符';
-  if(t.length%8)return '格式：二进制位数不是 8 的倍数';
-  const a=t.match(/.{8}/g)||[];
-  return new TextDecoder().decode(new Uint8Array(a.map(b=>parseInt(b,2))));
+  if(/[^01]/.test(t))return fail('格式：含非法二进制字符');
+  if(t.length%8)return fail('格式：二进制位数不是 8 的倍数');
+  const bytes=[];for(let i=0;i<t.length;i+=8)bytes.push(parseInt(t.slice(i,i+8),2));
+  let start=0;if(bytes.length>=3&&bytes[0]===0xEF&&bytes[1]===0xBB&&bytes[2]===0xBF)start=3;
+  const rows=[];let rawOut='',codepoints=0;
+  const bitsOf=(arr)=>arr.map(b=>b.toString(2).padStart(8,'0')).join(' ');
+  let i=start;const n=bytes.length;
+  while(i<n){
+    const b0=bytes[i];let cp,blen;
+    if(b0<=0x7F){cp=b0;blen=1;}
+    else if(b0>=0xC2&&b0<=0xDF){if(i+1<n&&(bytes[i+1]&0xC0)===0x80){cp=((b0&0x1F)<<6)|(bytes[i+1]&0x3F);blen=2;}else{cp=0xFFFD;blen=1;}}
+    else if(b0>=0xE0&&b0<=0xEF){
+      if(i+1>=n){cp=0xFFFD;blen=1;}
+      else{const b1=bytes[i+1];const valid2=(b1&0xC0)===0x80&&!(b0===0xE0&&b1<0xA0)&&!(b0===0xED&&b1>0x9F);
+        if(!valid2){cp=0xFFFD;blen=1;}
+        else if(i+2>=n||(bytes[i+2]&0xC0)!==0x80){cp=0xFFFD;blen=2;}
+        else{cp=((b0&0x0F)<<12)|((b1&0x3F)<<6)|(bytes[i+2]&0x3F);blen=3;}}
+    } else if(b0>=0xF0&&b0<=0xF4){
+      if(i+1>=n){cp=0xFFFD;blen=1;}
+      else{const b1=bytes[i+1];const valid2=(b1&0xC0)===0x80&&!(b0===0xF0&&b1<0x90)&&!(b0===0xF4&&b1>0x8F);
+        if(!valid2){cp=0xFFFD;blen=1;}
+        else if(i+2>=n||(bytes[i+2]&0xC0)!==0x80){cp=0xFFFD;blen=2;}
+        else if(i+3>=n||(bytes[i+3]&0xC0)!==0x80){cp=0xFFFD;blen=3;}
+        else{cp=((b0&0x07)<<18)|((b1&0x3F)<<12)|((bytes[i+2]&0x3F)<<6)|(bytes[i+3]&0x3F);blen=4;}}
+    } else {cp=0xFFFD;blen=1;}
+    const chunk=bytes.slice(i,i+blen);const ch=String.fromCodePoint(cp);rawOut+=ch;codepoints++;
+    if(rows.length<50)rows.push({rowId:'I'+String(rows.length+1).padStart(5,'0'),source:bitsOf(chunk),count:blen,codepoint:'U+'+cp.toString(16).toUpperCase().padStart(4,'0'),char:ch});
+    i+=blen;
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  if(codepoints>50&&rows.length===50)rows.push({rowId:'I00051',source:'\u2026',count:'\u2014',codepoint:'\u2026',char:'\u2026'});
+  const st={status:'ok',inputChars,byteCount:bytes.length,outputChars:rawOut.length,codepoints,items:rows.length,outputLines:rawOut.split(/\r?\n/).length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(rawOut,{stats:st,rows});
 }
 function rot13(s){
   const str=String(s), m=str.match(/^(r13|r5|r18)\r?\n/);
