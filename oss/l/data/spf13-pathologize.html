@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>spf13/pathologize 安装、能力、证据与许可 | 开源库说明书</title>
-<meta name="description" content="spf13/pathologize 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/spf13/pathologize。 查看 Go 模块…">
+<meta name="description" content="跨平台路径清洗 Go 库：Clean/IsClean 单名净化（非法字符、保留设备名、UTF-8、255 字节）、CleanPath 全路径规范化（盘符/UNC 保留）、Join 防穿越、Cleaner 可配置替换/长度/默认名… 查看…">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/spf13-pathologize.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="小凝 AI 工具集">
 <meta property="og:title" content="spf13/pathologize 安装、能力、证据与许可 | 开源库说明书">
-<meta property="og:description" content="spf13/pathologize 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/spf13/pathologize。 查看 Go 模块…">
+<meta property="og:description" content="跨平台路径清洗 Go 库：Clean/IsClean 单名净化（非法字符、保留设备名、UTF-8、255 字节）、CleanPath 全路径规范化（盘符/UNC 保留）、Join 防穿越、Cleaner 可配置替换/长度/默认名… 查看…">
 <meta property="og:url" content="https://screscent.github.io/xiaoning-ai-tools/oss/l/data/spf13-pathologize.html">
 <meta property="og:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://screscent.github.io/xiaoning-ai-tools/legacy/assets/og-cover.jpg">
 <meta name="twitter:title" content="spf13/pathologize 安装、能力、证据与许可 | 开源库说明书">
-<meta name="twitter:description" content="spf13/pathologize 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/spf13/pathologize。 查看 Go 模块…">
+<meta name="twitter:description" content="跨平台路径清洗 Go 库：Clean/IsClean 单名净化（非法字符、保留设备名、UTF-8、255 字节）、CleanPath 全路径规范化（盘符/UNC 保留）、Join 防穿越、Cleaner 可配置替换/长度/默认名… 查看…">
 <link rel="stylesheet" href="../../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../../assets/tool-page.css">
 <link rel="stylesheet" href="../../../assets/oss.css?v=cde96a65792e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"spf13/pathologize","description":"spf13/pathologize 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/spf13/pathologize。","codeRepository":"https://github.com/spf13/pathologize","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/spf13-pathologize.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"spf13/pathologize","description":"跨平台路径清洗 Go 库：Clean/IsClean 单名净化（非法字符、保留设备名、UTF-8、255 字节）、CleanPath 全路径规范化（盘符/UNC 保留）、Join 防穿越、Cleaner 可配置替换/长度/默认名…","codeRepository":"https://github.com/spf13/pathologize","programmingLanguage":"Go","url":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/spf13-pathologize.html","inLanguage":"zh-CN","dateModified":"2026-12-16","isPartOf":{"@type":"CollectionPage","name":"开源代码工具说明书","url":"https://screscent.github.io/xiaoning-ai-tools/oss/"},"license":"https://spdx.org/licenses/Apache-2.0.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"小凝 AI 工具集","item":"https://screscent.github.io/xiaoning-ai-tools/"},{"@type":"ListItem","position":2,"name":"开源库","item":"https://screscent.github.io/xiaoning-ai-tools/oss/"},{"@type":"ListItem","position":3,"name":"数据与格式","item":"https://screscent.github.io/xiaoning-ai-tools/oss/c/data/"},{"@type":"ListItem","position":4,"name":"spf13/pathologize","item":"https://screscent.github.io/xiaoning-ai-tools/oss/l/data/spf13-pathologize.html"}]}</script>
 </head>
 <body class="oss-page oss-detail" data-module="github.com/spf13/pathologize" data-key="spf13-pathologize">
@@ -44,8 +44,8 @@
 <header class="oss-hero oss-detail-hero">
   <p class="oss-kicker"><a href="../../c/data/index.html">数据与格式</a> / <a href="../../c/data/format/index.html">序列化与格式</a></p>
   <h1>spf13/pathologize</h1>
-  <p class="oss-lead">spf13/pathologize 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/spf13/pathologize。</p>
-  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-A</span></div>
+  <p class="oss-lead">跨平台路径清洗 Go 库：Clean/IsClean 单名净化（非法字符、保留设备名、UTF-8、255 字节）、CleanPath 全路径规范化（盘符/UNC 保留）、Join 防穿越、Cleaner 可配置替换/长度/默认名…</p>
+  <div class="oss-badges"><span class="oss-badge oss-badge-license">Apache-2.0</span><span class="oss-badge oss-badge-quality">推荐</span><span class="oss-badge oss-badge-muted">置信度：中</span><span class="oss-badge oss-badge-muted">内容级别：T-B</span></div>
   <div class="oss-hero-actions"><a class="oss-button oss-button-primary" href="#oss-quickstart">查看安装命令</a><a class="oss-button" href="https://github.com/spf13/pathologize" target="_blank" rel="noopener">打开上游仓库</a></div>
 </header>
 <nav class="oss-toc" aria-label="本页目录">
@@ -59,16 +59,16 @@
 </section>
 <section class="oss-section oss-prose" id="oss-overview" aria-labelledby="oss-overview-title">
   <h2 id="oss-overview-title">这个库解决什么问题</h2>
-  <p>spf13/pathologize 是 数据与格式 / 序列化与格式 场景下的 Go 开源库，模块路径为 github.com/spf13/pathologize。</p>
-  <p class="oss-muted">当前仅整理到目录元数据，尚未核验其具体 API 与适用边界。下一步可核对上游 README、模块文档和版本发布记录。</p>
+  <p>跨平台路径清洗 Go 库：Clean/IsClean 单名净化（非法字符、保留设备名、UTF-8、255 字节）、CleanPath 全路径规范化（盘符/UNC 保留）、Join 防穿越、Cleaner 可配置替换/长度/默认名；Apache-2.0</p>
+  <p class="oss-muted">以上为源目录中的用途描述，本站未独立复测；具体 API、版本与维护状态仍需回源核对。</p>
 </section>
 <section class="oss-section oss-prose" id="oss-capabilities" aria-labelledby="oss-capabilities-title">
   <h2 id="oss-capabilities-title">能力清单</h2>
-  <div class="oss-empty-inline"><p><strong>能力清单尚未逐仓核验。</strong> 当前没有可公开的已验证能力条目，不根据仓库名称推断功能。</p><p><a href="https://github.com/spf13/pathologize" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/format/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>模块 github.com/spf13/pathologize，版本 v1.2.0（annotated tag 对象 2a0157af 指向提交 2bfcd47，Time 2026-12-17T13:59:29Z，等于 main HEAD）；git 共 32 提交、4 个 tag（v1.0.0/v1.1.0/v1.1.1/v1.2.0），2024-11-28 创建、2026-12-17 最后推送；GitHub API archived=false、license=apache-2.0、stars=81、forks=3、open_issues=0、default_branch main、size 143KB、description Clean paths to ensure safe to use on all modern FS/OSs；Apache License 2.0（LICENSE.txt）；go.mod `go 1.19`、零外部依赖；15 个跟踪文件，6 个 Go 文件共 2,736 行（非测试 pathological.go 1,057；测试 1,679：bench 106、cleaner_test 461、example 37、fuzz 670、pathological_test 405）；37 个 Test/Example/Fuzz/Benchmark（20 Test、4 Example、7 Fuzz、6 Benchmark）含 fuzz 语料；README 完整（官网 pathologize.spf13.com、兼容性矩阵、API 文档）；CI workflow；近期提交含性能优化 127bd51 与安全加固 78f9d55；zipball v1.2.0 37,746 字节（libs size_mb 0.029 与其约 0.038 MB 有 0.009 差异）；`gofmt`/`go vet` 干净。</li><li>核心 API：Clean(filename) 清洗单个文件名/目录名，剥离非法字符（控制字符、ASCII DEL 0x7F、\ / : * ? &quot; &lt; &gt; |）、把非法 UTF-8 替换为 U+FFFD、裁剪首尾空白与尾随点、按 255 字节上限在 rune 边界截断、对保留设备名追加下划线解除；IsClean(filename) 不修改地判断是否已安全（与 Clean 判定一致）；CleanPath(path) 按 path.Clean 语义规范化全路径（折叠 //、解析 . 与内部 ..、去尾分隔符），同时清洗每个分量，接受 / 与 \ 并统一输出 /，保留 Windows 盘符 C: 与 UNC //host/share 结构；Join(root, parts...) 把可信 root 原样拼接并把每个不可信 part 按 / 与 \ 拆段、丢弃空段/./..、逐段 Clean，保证结果不逃逸 root；Cleaner 结构体（MaxLength、Replacement、DefaultName、PreserveCase）可配置字节上限、非法字符替换串、兜底名与保留大小写，零值等价包级函数。</li><li>跨平台安全规则：取现代 OS/文件系统限制的并集——非法 ASCII 与控制字符、非法 UTF-8、保留设备名 CON/PRN/AUX/NUL/CONIN$/CONOUT$/CLOCK$/CONFIG$/SCREEN$/$IDLE$/COM0-COM9/LPT0-LPT9/上标 COM¹-COM³ 与 LPT¹-LPT³、NTFS 元数据 $Mft/$MftMirr/$LogFile/$Volume/$AttrDef/$Bitmap/$Boot/$BadClus/$Secure/$Upcase/$Extend/$Quota/$ObjId/$Reparse（大小写不敏感，支持 CON.txt 与 CON .txt 基名形式，支持 K/k、S/s 的 Unicode 折叠如 Kelvin 符号与长 s）；首尾 Unicode 空白与尾随点裁剪；保留 .gitignore 等前导点文件；不做 DOS 8.3 等过时限制；Clean 幂等且结果非空、UTF-8 有效、≤255 字节；保留名解除超长时压缩词干保证下划线仍能放下。</li><li>工程与测试：单一实现文件 1,057 行（无外部依赖），提供 O(1) invalidASCII 查表、零值 Cleaner 缓存配置、热路径优化（127bd51）与安全加固（78f9d55 覆盖 CONIN$/CONOUT$、UNC traversal）；20 Test + 4 Example + 7 Fuzz + 6 Benchmark，语句覆盖 98.6%，`go test -race` PASS 1.333s，fuzz 语料 testdata/fuzz/FuzzCleanPath/a49b41e1ed888661，CI test.yml；探针按 README 示例、36 保留名×4 变体、10 Cleaner 配置×9 输入、15+ CleanPath/Join 边界与 50,000 随机字符串 + 20,000 随机 Cleaner 配置核对幂等/一致性/根内约束全部 0 失败。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-usecases" aria-labelledby="oss-usecases-title">
   <h2 id="oss-usecases-title">适用场景与用法</h2>
-  <div class="oss-empty-inline"><p><strong>用法与示例尚未整理。</strong> 可先从上游文档的安装、示例和 API 说明开始，并用最小程序验证关键路径。</p><p><a href="https://github.com/spf13/pathologize" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/format/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>跨平台文件同步/云存储/上传落盘：用户上传文件名、网盘同步、S3/对象存储 key、归档解压条目等来自不可信输入的路径，用 Clean 清洗文件名或 Join(root, part) 拼到可信根目录下，避免 Windows 保留名（CON/NUL/COM1）、非法字符、尾随点空格、超长名和 ../ 穿越在不同 OS 间失效或冲突。</li><li>路径校验与用户提示：在表单/API 入口用 IsClean 判断名称是否已跨平台安全，不直接改写而是提示用户；需要清洗时用 CleanPath 规范化已有可信任相对/绝对路径（统一 /、保留盘符与 UNC、清洗每段），或用 Cleaner 定制 MaxLength、Replacement、DefaultName 与 PreserveCase 以满足业务命名规则。</li><li>Go 应用与安全加固参考：零依赖纯 Go 库适合嵌入 CLI、Web 后端、同步工具；源码 1,057 行可作为跨平台路径安全、Fuzz 测试（7 个 Fuzz + 语料）与安全加固实践（CONIN$/CONOUT$/UNC traversal）的参考实现；不受信场景勿直接用 CleanPath，需配合 Join 或自行做符号链接/真实路径校验。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-quickstart" aria-labelledby="oss-quickstart-title">
   <h2 id="oss-quickstart-title">安装与快速开始</h2>
@@ -79,11 +79,11 @@
 </section>
 <section class="oss-section oss-prose" id="oss-evidence" aria-labelledby="oss-evidence-title">
   <h2 id="oss-evidence-title">验证证据</h2>
-  <div class="oss-empty-inline"><p><strong>未记录实测；当前仅有目录元数据。</strong>不能据此声明性能、兼容性、安全性或生产可用性。</p><p>下一步可核对上游 README、测试与 release 记录，再在自己的 Go 版本和目标平台做最小验证。</p></div>
+  <dl class="oss-evidence-list"><div><dt>build</dt><dd>回源 goproxy.cn @latest github.com/spf13/pathologize -&gt; v1.2.0（Time 2026-12-17T13:59:29Z，GoVersion 1.19）；git clone 32 提交、4 tag v1.0.0..v1.2.0，annotated tag v1.2.0 对象 2a0157af8b64411850794c24089e80b7fe3b1306 -&gt; 提交 2bfcd47befdf604b32e3144b691d41cab4a41ae7（2026-12-17T08:59:29-05:00）= main HEAD；GitHub API archived=false、license=apache-2.0、stars=81、forks=3、open_issues=0、created 2024-11-28、pushed 2026-12-17、default_branch main、size 143KB、description Clean paths to ensure safe to use on all modern FS/OSs；LICENSE.txt Apache-2.0；go.mod go 1.19 零依赖；15 跟踪文件、6 Go 文件 2,736 行（非测试 1,057、测试 1,679）、37 Test/Example/Fuzz/Benchmark；CI test.yml、fuzz 语料、README/官网完整；近期提交 127bd51 性能优化、78f9d55 安全加固；zipball v1.2.0 37,746 字节（libs size_mb 0.029 有 0.009 差）；gofmt clean；vet clean；go test 0.679s 覆盖 98.6%；race PASS 1.333s；探针 go run -race EXIT 0，输出见 .trae/reports/oss/probes/R239-spf13-pathologize/。</dd></div><div><dt>license_check</dt><dd>LICENSE.txt 为 Apache License 2.0；GitHub API license=apache-2.0、archived=false、stars=81、forks=3、open_issues=0；libs 记录 Apache-2.0 与上游一致；module github.com/spf13/pathologize 与 go.mod 一致；go.mod go 1.19、零外部依赖（无传递依赖许可风险）。</dd></div><div><dt>observed</dt><dd>probe -race EXIT=0: README examples reportfinal.txt/CON_.txt/notes/C:/Users/directory/CON_//srv/uploads/etc/passwd/IsClean true; reserved 36 names x4 variants 144 checked 0 failures; unicode fold CLOCK$-&gt;CLOCK$_, ſCREEN$-&gt;SCREEN$_, COM¹.txt-&gt;COM¹_.txt; NUL/0x1f/DEL stripped; :/\*?&quot;&lt;&gt;| stripped; invalid UTF8 -&gt; U+FFFD; NBSP/ideographic trimmed; &#x27;   &#x27;/&#x27;...&#x27; -&gt; file; .gitignore preserved; CON..txt -&gt; CON_..txt; 300 byte -&gt; 255; 10 Cleaner configs x9 inputs all pass; con_preserve=con_.txt con_default=con_ CONFIG$-&gt;CONFIG$_.log; CleanPath &#x27;&#x27;-&gt;&#x27;.&#x27; &#x27;..&#x27;-&gt;&#x27;..&#x27; &#x27;/&#x27;-&gt;&#x27;/&#x27; &#x27;//a&#x27;-&gt;&#x27;/a&#x27; &#x27;a\b\c&#x27;-&gt;&#x27;a/b/c&#x27; C:-&gt;C: &#x27;C:/&#x27;-&gt;&#x27;C:/&#x27; C:/Users/../../etc/passwd -&gt; C:/etc/passwd C:a\b -&gt; C:a/b \\server\share -&gt; //server/share \\server\share\ -&gt; //server/share/ (trailing slash kept idempotent) \\server\share\..\..\etc -&gt; //server/share/etc \\ser:ver\sha*re\f -&gt; //server/share/f \\?\C:\foo -&gt; /file/C/foo \\.\device -&gt; /device \\..\share\x -&gt; /share/x; Join root &#x27;&#x27; -&gt; etc/passwd, / -&gt; /etc/passwd, /srv/ -&gt; /srv/etc/passwd, part .. -&gt; /srv/file, /abs/path -&gt; /srv/abs/path, a\..\b -&gt; /srv/a/b, /// -&gt; /srv/file, CON.txt -&gt; /srv/CON_.txt, root C:\root -&gt; C:\root/x, no parts root, multi ok; random 50000 failClean 0 failPath 0 failJoin 0; random Cleaner 20000 fail 0.</dd></div><div><dt>note</dt><dd>R239 T-B：真实回源 v1.2.0（Apache-2.0、go 1.19 零依赖、6 Go 文件 2,736 行、37 Test/Example/Fuzz/Benchmark、覆盖 98.6%、race PASS、CI/fuzz 语料/完整 README），探针核对 README 样例、144 保留名组合、Cleaner 配置、CleanPath/Join 边界与 7 万随机性质全部 0 失败，并登记 CleanPath 非安全/UNC 尾斜杠/设备前缀不识别/无总长度上限/未做 Unicode 归一化与体积口径差异等边界。</dd></div></dl>
 </section>
 <section class="oss-section oss-prose" id="oss-limits" aria-labelledby="oss-limits-title">
   <h2 id="oss-limits-title">限制与不适用范围</h2>
-  <div class="oss-empty-inline"><p><strong>尚未记录项目特定边界。</strong> 已知通用限制：未在本页运行示例、未核验最新版本、未覆盖所有 Go 版本与平台；不要把目录标签当作安全或可用性结论。</p><p><a href="https://github.com/spf13/pathologize" target="_blank" rel="noopener">到上游仓库核对 README</a>，或<a href="../../c/data/format/index.html">返回同场景库列表</a>继续比较。</p></div>
+  <ul><li>**分类与许可边界**：libs data/format 归类合理（文件名/路径清洗与规范化库，属数据格式化/处理）；module `github.com/spf13/pathologize` 与 go.mod 一致；Apache-2.0（LICENSE.txt）需保留许可与 NOTICE；GitHub API archived=false、stars=81、forks=3、open_issues=0、created 2024-11-28、pushed 2026-12-17、size 143KB；32 提交、4 tag v1.0.0..v1.2.0，最新 v1.2.0=HEAD（2026-12-17，新增可配置 Cleaner 与 DEL 剥离），最新提交活跃维护；zipball v1.2.0 37,746 字节（约 0.038 MB），libs size_mb 0.029 存在 0.009 差异（如实登记，不改库）；go.mod go 1.19 零外部依赖。</li><li>**CleanPath 安全边界**：CleanPath 只保证路径合法，不保证安全——保留前导 `..` 与绝对路径，不阻止 `../../etc/passwd` 逃逸（文档明确警告勿用于不可信输入），需安全拼接时用 Join；不限制总路径长度（Windows 260 字符默认限制由调用方负责，文档已说明）；**UNC 根保留尾分隔符**：`\\server\share\` 与 `//server/share/` 输出 `//server/share/`（幂等但与“去尾分隔符”表述有细微差异）；**Windows 扩展/设备前缀不识别**：`\\?\C:\foo` -&gt; `/file/C/foo`、`\\.\device` -&gt; `/device`、`\\..\share\x` -&gt; `/share/x`（会清成普通路径，调用方需自行处理此类前缀）；不做符号链接/真实路径/大小写冲突/Unicode 规范化（NFC/NFD）处理。</li><li>**Join 信任边界**：root 原样保留、绝不清洗（含反斜杠混合、盘符、尾斜杠，如 `C:\root` + part -&gt; `C:\root/x`），必须来自可信配置；仅对 parts 做清洗与结构段丢弃；空 part/全分隔符/全点段回落默认名 file，保证每 part 恰贡献一段；不可传入 URL/含协议路径替代；root 为空且 part 含 `..` 时输出相对路径（如 `etc/passwd`），调用方需自行确保 root 可信且非空；Join 不防御符号链接/硬链接、不处理文件名大小写不敏感冲突与 Unicode 等价名。</li><li>**保留名/字符边界**：采用现代 OS 限制并集且故意偏严——含 COM0/LPT0、CLOCK$/CONFIG$/SCREEN$/$IDLE$、NTFS 元数据 `$Mft` 等（超出 Windows 默认列表）；“CON..txt” -&gt; CON_..txt（仅检查首点前基名）；前导点文件如 .gitignore 放行；不拒绝内部连续点或扩展名中的保留词；不把 C1 控制字符 U+0080–U+009F 视为非法；Unicode 折叠仅覆盖 K/k 与 S/s 的特殊等价字符及上标 COM/LPT，不做全量 Unicode 归一化/同形字防护；大小写冲突需调用方处理；Clean 只对单个分量，输入中的 / 与 \ 会被剥离而非分路径。</li><li>**Cleaner/长度边界**：MaxLength &lt;=0 或 &gt;255 均回落 255；超长按 UTF-8 rune 边界截断，保留名解除后超长时压缩词干保下划线；Replacement 会先被清洗（非法字符去除、非法 UTF-8 -&gt; U+FFFD、按 MaxLength 截断，放不下首 rune 时退化为剥离）；DefaultName 本身也会走完整清洗与截断，空/全非法时兜底 file；零值 Cleaner 与包级函数一致；Replacement 可含空格/点/多字节，不会引入路径分隔符或保留名逃逸；无字段可关闭某些清洗规则（如允许尾随点）或设置总路径长度上限；Cleaner 每次非零值调用都重新 resolve 配置，有少量额外开销。</li><li>**测试/工程边界**：6 个 Go 文件 2,736 行（非测试 1,057，测试 1,679），37 个 Test/Example/Fuzz/Benchmark（20 Test、4 Example、7 Fuzz、6 Benchmark），覆盖率 98.6%，`go test -race` PASS，`gofmt`/`go vet` 干净，7 个 Fuzz + 语料 + CI test.yml；探针验证 README 样例、144 保留名组合、10×9 Cleaner 与 20,000 随机 Cleaner、50,000 随机字符串性质全部 0 失败；README 完整含官网与兼容性矩阵，文档未提 libs 体积口径差异；仓库无 CLI/HTTP/服务端，无 Changelog/SECURITY.md 声明（未见）；依赖为 0 是显著优势。</li><li>**功能范围/运维/跨轮**：只做文件/路径名的跨平台清洗与拼接，不做文件系统 I/O、符号链接解析、真实路径校验、访问控制、URL 编码、压缩包安全解压封装、Unicode 归一化、大小写冲突检测；不能替代沙箱/权限/杀毒/上传内容校验；Windows 260 路径上限、`\\?\` 长路径前缀与网络路径语义由调用方自行处理；跨轮遗留：R075 公网浏览器复验不完整；T-A 2,235 页待升级；`/oss/**` noindex；general/misc 504 待复核。</li></ul>
 </section>
 <section class="oss-section oss-prose" id="oss-license" aria-labelledby="oss-license-title">
   <h2 id="oss-license-title">许可证与使用注意</h2>
@@ -117,7 +117,7 @@
     <p class="oss-muted">静态页面，无账号、无统计脚本，不收集搜索词；仓库外链将前往第三方网站。内容持续核验中，暂不参与搜索引擎索引。</p>
   </div>
 </footer>
-<script src="../../../assets/search-index-oss.js?v=3636a638bdfc" defer></script>
+<script src="../../../assets/search-index-oss.js?v=a086d6a909bf" defer></script>
 <script src="../../../assets/oss-search.js?v=c449bc151ece" defer></script>
 <script src="../../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </body>
