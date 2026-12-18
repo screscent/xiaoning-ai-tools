@@ -9085,44 +9085,70 @@ function yamlDocsJson(s){
   return ok(raw,{stats:st,rows});
 }
 function schemaToTs(s){
-  const str=String(s);
-  if(!str.trim())return '请输入根类型名与 JSON Schema';
-  let t=str, rootName='Root';
-  const nl=str.indexOf('\n');
+  const LIMITS={input:1000000,lines:25000,output:100000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYSchema2ts=meta;return out};
+  const src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符','value');
+  if(src.split(/\r?\n/).length>LIMITS.lines)return fail('行数过多：最多支持 25000 行','value');
+  if(!src.trim())return fail('请输入根类型名与 JSON Schema','value');
+  let t=src,rootName='Root';
+  const nl=src.indexOf('\n');
   if(nl>0){
-    const first=str.slice(0,nl).trim();
-    if(/^[A-Za-z_$][\w$]*$/.test(first)){rootName=first;t=str.slice(nl+1);}
-    else if(first)return '格式：根类型名需为合法标识符（字母/数字/_/$，不以数字开头）';
+    const first=src.slice(0,nl).trim();
+    if(/^[A-Za-z_$][\w$]*$/.test(first)){rootName=first;t=src.slice(nl+1);}
+    else if(first)return fail('格式：根类型名需为合法标识符（字母/数字/_/$，不以数字开头）','name');
   }
-  if(!t.trim())return '请输入 JSON Schema';
-  const r=jsonTryParse(t);
-  if(!r.ok)return r.err;
-  const o=r.val;
-  if(o===null||typeof o!=='object'||Array.isArray(o))return '请输入 JSON Schema 对象（不支持数组或标量根）';
+  if(!t.trim())return fail('请输入 JSON Schema','value');
+  function jsonErrPos(text){
+    let i=0;const n=text.length;
+    const mk=()=>{const before=text.slice(0,i);const ln=before.split('\n').length;const col=i-before.lastIndexOf('\n');return {ln,col}};
+    const isDigit=c=>c>='0'&&c<='9';
+    const ws=()=>{while(i<n&&/\s/.test(text[i]))i++};
+    const str=()=>{i++;while(i<n){const ch=text[i];if(ch==='\\'){i+=2;continue}if(ch==='"'){i++;return}if(ch==='\n'||ch==='\r')throw mk();i++}throw mk()};
+    const num=()=>{if(text[i]==='-')i++;if(i>=n)throw mk();if(text[i]==='0'){i++}else if(isDigit(text[i])){i++;while(i<n&&isDigit(text[i]))i++}else throw mk();if(text[i]==='.'){i++;if(!(i<n&&isDigit(text[i])))throw mk();while(i<n&&isDigit(text[i]))i++}if(text[i]==='e'||text[i]==='E'){i++;if(text[i]==='+'||text[i]==='-')i++;if(!(i<n&&isDigit(text[i])))throw mk();while(i<n&&isDigit(text[i]))i++}};
+    const val=()=>{
+      ws();if(i>=n)throw mk();const c=text[i];
+      if(c==='{'){i++;ws();if(text[i]==='}'){i++;return}while(true){ws();if(text[i]!=='"')throw mk();str();ws();if(text[i]!==':')throw mk();i++;val();ws();if(text[i]===','){i++;ws();if(text[i]==='}')throw mk();continue}if(text[i]==='}'){i++;return}throw mk()}}
+      if(c==='['){i++;ws();if(text[i]===']'){i++;return}while(true){val();ws();if(text[i]===','){i++;ws();if(text[i]===']')throw mk();continue}if(text[i]===']'){i++;return}throw mk()}}
+      if(c==='"'){str();return}
+      if(c==='-'||isDigit(c)){num();return}
+      if(text.startsWith('true',i)){i+=4;return}
+      if(text.startsWith('false',i)){i+=5;return}
+      if(text.startsWith('null',i)){i+=4;return}
+      throw mk();
+    };
+    try{val();ws();if(i<n)throw mk();return {ln:1,col:1}}catch(e){return e&&e.ln?e:{ln:1,col:1}}
+  }
+  let o;
+  try{o=JSON.parse(t)}catch(e){const pos=jsonErrPos(t);return fail('请输入有效 JSON：第 '+pos.ln+' 行第 '+pos.col+' 列，JSON 语法不正确，请检查括号、引号和逗号','value');}
+  const isPlain=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+  if(!isPlain(o))return fail('请输入 JSON Schema 对象（不支持数组或标量根）','value');
   const cap=k=>{const x=String(k).replace(/[^A-Za-z0-9]+(.)?/g,(m,c)=>c?c.toUpperCase():'').replace(/^./,c=>c.toUpperCase());return x||'Type';};
-  const ifs=[],used=new Set([rootName]),bySchema=new Map();
-  const nameFor=(k,sc)=>{
-    const key=JSON.stringify(sc);
-    if(bySchema.has(key))return bySchema.get(key);
-    const base=cap(k);let name=base,n=2;
-    while(used.has(name))name=base+(n++);
-    used.add(name);bySchema.set(key,name);return name;
-  };
+  const decls=[],used=new Set([rootName]),bySchema=new Map();
+  const nameFor=(k,sc)=>{const base=cap(k);let name=base,n=2;while(used.has(name))name=base+(n++);used.add(name);bySchema.set(JSON.stringify(sc),name);return name;};
   const refName=r=>cap(String(r).split('/').pop()||'Ref');
   const typeOf=(sc,k,force)=>{
-    if(!sc||typeof sc!=='object')return 'unknown';
+    if(!isPlain(sc))return 'unknown';
     if(sc.$ref)return refName(sc.$ref);
-    if(sc.enum)return sc.enum.map(v=>JSON.stringify(v)).join(' | ');
+    if(Array.isArray(sc.enum))return sc.enum.map(v=>JSON.stringify(v)).join(' | ');
     if(sc.const!==undefined)return JSON.stringify(sc.const);
-    if(sc.anyOf||sc.oneOf)return '('+(sc.anyOf||sc.oneOf).map(x=>typeOf(x,k)).join(' | ')+')';
+    if(Array.isArray(sc.anyOf)||Array.isArray(sc.oneOf))return '('+(sc.anyOf||sc.oneOf).map(x=>typeOf(x,k)).join(' | ')+')';
     if(Array.isArray(sc.type))return sc.type.map(ty=>typeOf(Object.assign({},sc,{type:ty}),k)).join(' | ');
     if(sc.type==='array'||sc.items)return typeOf(sc.items,k)+'[]';
     if(sc.type==='object'||sc.properties||sc.additionalProperties){
-      const iname=force||nameFor(k,sc),props=sc.properties||{},req=new Set(sc.required||[]);
-      const rows=Object.keys(props).map(p=>'  '+(/^[A-Za-z_$][\w$]*$/.test(p)?p:JSON.stringify(p))+(req.has(p)?'':'?')+': '+typeOf(props[p],p)+';');
-      if(sc.additionalProperties&&typeof sc.additionalProperties==='object')rows.push('  [key: string]: '+typeOf(sc.additionalProperties,'Value')+';');
-      else if(sc.additionalProperties===true)rows.push('  [key: string]: unknown;');
-      ifs.push('export interface '+iname+(rows.length?' {\n'+rows.join('\n')+'\n}':' {}'));
+      let iname;
+      if(force)iname=force;
+      else{const skey=JSON.stringify(sc);if(bySchema.has(skey))return bySchema.get(skey);iname=nameFor(k,sc);}
+      const props=isPlain(sc.properties)?sc.properties:{};
+      const reqSet=new Set(Array.isArray(sc.required)?sc.required:[]);
+      const rows=Object.keys(props).map(p=>'  '+(/^[A-Za-z_$][\w$]*$/.test(p)?p:JSON.stringify(p))+(reqSet.has(p)?'':'?')+': '+typeOf(props[p],p)+';');
+      const ap=sc.additionalProperties;
+      if(isPlain(ap))rows.push('  [key: string]: '+typeOf(ap,'Value')+';');
+      else if(ap===true)rows.push('  [key: string]: unknown;');
+      const decl='export interface '+iname+(rows.length?' {\n'+rows.join('\n')+'\n}':' {}');
+      decls.push({name:iname,kind:'interface',fields:rows.length,declaration:decl});
       return iname;
     }
     if(sc.type==='integer'||sc.type==='number')return 'number';
@@ -9131,11 +9157,31 @@ function schemaToTs(s){
     if(sc.type==='null')return 'null';
     return 'unknown';
   };
-  const defs=o.$defs||o.definitions||{};
+  const defs=isPlain(o.$defs)?o.$defs:(isPlain(o.definitions)?o.definitions:{});
   for(const k of Object.keys(defs))typeOf(defs[k],k);
-  if(o.type==='object'||o.properties||o.additionalProperties)typeOf(o,rootName,rootName);
-  else return 'export type '+rootName+' = '+typeOf(o,rootName)+';';
-  return ifs.join('\n\n');
+  let raw,declsOut;
+  if(o.type==='object'||o.properties||o.additionalProperties){
+    typeOf(o,rootName,rootName);
+    raw=decls.map(d=>d.declaration).join('\n\n');
+    declsOut=decls.slice();
+  }else{
+    const typ=typeOf(o,rootName);
+    const decl='export type '+rootName+' = '+typ+';';
+    raw=decl;
+    declsOut=[{name:rootName,kind:'type',fields:'—',declaration:decl}];
+  }
+  if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符','value');
+  const rows=[];let overflow=false;
+  for(let i=0;i<declsOut.length;i++){
+    const d=declsOut[i];
+    if(rows.length<50)rows.push({rowId:'D'+String(rows.length+1).padStart(5,'0'),name:d.name,kind:d.kind,fields:d.fields,declaration:d.declaration});
+    else overflow=true;
+  }
+  if(overflow)rows.push({rowId:'D'+String(rows.length+1).padStart(5,'0'),name:'…',kind:'overflow',fields:'—',declaration:'—'});
+  let ic=0,tc=0,fieldsSum=0;
+  for(const d of declsOut){if(d.kind==='interface'){ic++;fieldsSum+=d.fields;}else tc++;}
+  const st={status:'ok',declarations:declsOut.length,interfaces:ic,types:tc,fields:fieldsSum,items:rows.length,outputLines:raw.split('\n').length,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,lines:LIMITS.lines,output:LIMITS.output}};
+  return ok(raw,{stats:st,rows});
 }
 function schemaToMd(s){
   const LIMITS={input:1000000,lines:25000,output:100000};

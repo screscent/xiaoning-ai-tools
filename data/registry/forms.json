@@ -29676,7 +29676,7 @@
    "compose": "{name}\n{value}",
    "example": "User\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"name\": { \"type\": \"string\" },\n    \"meta\": { \"type\": \"object\", \"properties\": { \"active\": { \"type\": \"boolean\" } } }\n  },\n  \"required\": [\"name\"]\n}",
    "submitLabel": "生成",
-   "hint": "Schema 变 TS 接口；支持嵌套/枚举/联合/引用；坏 Schema 会给行列。",
+   "hint": "把 JSON Schema 变成 TS 接口；根类型名可改，支持嵌套/枚举/联合/引用；坏 Schema 会给行列；带声明账本与 TSV。",
    "empty": "填写根类型名并粘贴 JSON Schema，再点击「生成」",
    "presets": [
     {
@@ -29706,8 +29706,34 @@
       "name": "User",
       "value": ""
      }
+    },
+    {
+     "label": "边界写法",
+     "values": {
+      "name": "User",
+      "value": "{\"type\":\"object\",\"properties\":{\"value\":{\"type\":[\"string\",\"number\"]}},\"additionalProperties\":true}"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^export ",
+    "title": "生成代码",
+    "tag": "JSON Schema · 声明账本"
+   },
+   "shape": "yaml-schema2ts-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "yaml-schema2ts-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonyaml::sizemap": {
    "toolset": "jsonyaml",
