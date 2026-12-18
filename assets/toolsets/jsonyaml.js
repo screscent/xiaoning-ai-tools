@@ -4232,27 +4232,58 @@ function jsonUnflat(s){
   }
 }
 function jsonMerge(s){
-  const raw=String(s);
-  if(!raw.trim())return '请输入两份 JSON（用单独一行 --- 分隔）';
-  const p=raw.split(/\r?\n---\r?\n/);
-  if(p.length<2)return '请输入两份 JSON：未找到单独一行 --- 分隔';
-  const leftRaw=p[0], rightRaw=p.slice(1).join('\n---\n');
-  if(!leftRaw.trim()&&!rightRaw.trim())return '请输入两份 JSON（用单独一行 --- 分隔）';
+  const LIMITS={input:1000000,depth:64,output:100000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'base';return out};
+  const ok=(raw,stats,rows)=>{const out=new String(raw);out.__xnYMerge={stats,rows};return out};
+  const src=String(s==null?'':s);
+  const inputChars=src.length;
+  if(inputChars>LIMITS.input)return fail('输入过长：最多支持 1000000 个输入字符');
+  if(!src.trim())return fail('请输入两份 JSON（用单独一行 --- 分隔）');
+  const p=src.split(/\r?\n---\r?\n/);
+  if(p.length<2)return fail('请输入两份 JSON：未找到单独一行 --- 分隔');
+  const leftRaw=p[0],rightRaw=p.slice(1).join('\n---\n');
+  if(!leftRaw.trim()&&!rightRaw.trim())return fail('请输入两份 JSON（用单独一行 --- 分隔）');
+  if(!leftRaw.trim())return fail('请输入左侧 JSON（基础）','base');
+  if(!rightRaw.trim())return fail('请输入右侧 JSON（覆盖）','overlay');
   const l=jsonTryParse(leftRaw);
-  if(!l.ok)return l.err.replace('请输入有效 JSON：','请输入有效 JSON（左侧）：');
-  const r=jsonTryParse(p.slice(1).join('\n---\n'));
-  if(!r.ok)return r.err.replace('请输入有效 JSON：','请输入有效 JSON（右侧）：');
+  if(!l.ok)return fail('JSON 解析失败（左侧）：JSON 语法不正确，请检查括号、引号和逗号','base');
+  const r=jsonTryParse(rightRaw);
+  if(!r.ok)return fail('JSON 解析失败（右侧）：JSON 语法不正确，请检查括号、引号和逗号','overlay');
   const a=l.val,b=r.val;
-  const deep=(x,y)=>{
-    if(Array.isArray(x)&&Array.isArray(y))return [...x,...y];
-    if(x&&typeof x==='object'&&y&&typeof y==='object'&&!Array.isArray(x)&&!Array.isArray(y)){
-      const o={...x};
-      for(const k of Object.keys(y))o[k]=k in o?deep(o[k],y[k]):y[k];
+  const tname=v=>v===null?'null':Array.isArray(v)?'array':typeof v;
+  const hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+  const maxDepth=(v,d)=>{if(Array.isArray(v)){if(!v.length)return d;let m=d;for(const x of v){const z=maxDepth(x,d+1);if(z>m)m=z}return m}if(v&&typeof v==='object'){const ks=Object.keys(v);if(!ks.length)return d;let m=d;for(const k of ks){const z=maxDepth(v[k],d+1);if(z>m)m=z}return m}return d};
+  if(maxDepth(a,1)>LIMITS.depth||maxDepth(b,1)>LIMITS.depth)return fail('JSON 嵌套过深：最多支持 64 层');
+  const counts={deep:0,concat:0,replace:0,add:0,keep:0};let ops=0,overflow=false;const rows=[];
+  const record=(path,action,bt,ot,rt)=>{counts[action]++;ops++;if(rows.length<50)rows.push({rowId:'M'+String(rows.length+1).padStart(5,'0'),path,action,baseType:bt,overlayType:ot,resultType:rt});else overflow=true};
+  const merge=(x,y,path,bex,yex)=>{
+    if(!yex){record(path,'keep',tname(x),'missing',tname(x));return x}
+    if(!bex){record(path,'add','missing',tname(y),tname(y));return y}
+    if(Array.isArray(x)&&Array.isArray(y)){record(path,'concat','array','array','array');return x.concat(y)}
+    if(x&&y&&typeof x==='object'&&typeof y==='object'&&!Array.isArray(x)&&!Array.isArray(y)){
+      record(path,'deep','object','object','object');
+      const o={};
+      const xk=Object.keys(x),yk=Object.keys(y);
+      for(const k of xk){
+        const child=merge(x[k],hasOwn(y,k)?y[k]:undefined,path?path+'.'+k:k,true,hasOwn(y,k));
+        Object.defineProperty(o,k,{value:child,enumerable:true,writable:true,configurable:true});
+      }
+      for(const k of yk){
+        if(!hasOwn(x,k)){
+          const child=merge(undefined,y[k],path?path+'.'+k:k,false,true);
+          Object.defineProperty(o,k,{value:child,enumerable:true,writable:true,configurable:true});
+        }
+      }
       return o;
     }
-    return y;
+    record(path,'replace',tname(x),tname(y),tname(y));return y;
   };
-  return JSON.stringify(deep(a,b),null,2);
+  const res=merge(a,b,'$',true,true);
+  if(overflow)rows.push({rowId:'M'+String(rows.length+1).padStart(5,'0'),path:'…',action:'overflow',baseType:'—',overlayType:'—',resultType:'—'});
+  const raw=JSON.stringify(res,null,2);
+  if(raw.length>LIMITS.output)return fail('输出过大：最多支持 100000 个输出字符');
+  const st={status:'ok',baseType:tname(a),overlayType:tname(b),resultType:tname(res),ops,deep:counts.deep,concat:counts.concat,replace:counts.replace,add:counts.add,keep:counts.keep,items:rows.length,inputChars,outputChars:raw.length,limits:{input:LIMITS.input,depth:LIMITS.depth,output:LIMITS.output}};
+  return ok(raw,st,rows);
 }
 function jsonDiff(s){
   const raw=String(s);

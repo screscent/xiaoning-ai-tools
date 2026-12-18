@@ -28483,7 +28483,7 @@
    "compose": "{base}\n---\n{overlay}",
    "example": "{\"a\":{\"x\":1},\"list\":[1]}\n---\n{\"a\":{\"y\":2},\"list\":[2]}",
    "submitLabel": "合并",
-   "hint": "后者覆盖前者，数组拼接；输出纯 JSON，解析失败会标明左右侧与行列。",
+   "hint": "后者覆盖前者，数组拼接；分隔行自动补上。含严格解析、合并账本与 TSV 导出，可复制路径。",
    "empty": "填两段 JSON，再点击「合并」",
    "presets": [
     {
@@ -28513,8 +28513,34 @@
       "base": "{bad}",
       "overlay": "{}"
      }
+    },
+    {
+     "label": "嵌套合并",
+     "values": {
+      "base": "{\"cfg\":{\"host\":\"a\",\"ports\":[80],\"opts\":{\"debug\":false}}}",
+      "overlay": "{\"cfg\":{\"ports\":[443],\"opts\":{\"mode\":\"prod\"}}}"
+     }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "result": {
+    "view": "rv07",
+    "allowPlainOutput": true,
+    "primaryMatch": "^(\\{|\\[|-?\\d|true|false|null|\")",
+    "title": "合并结果",
+    "tag": "JSON 深合并 · 合并账本"
+   },
+   "shape": "yaml-merge-ledger",
+   "workspace": {
+    "model": "W-05+W-12",
+    "relation": "R4",
+    "layout": "yaml-merge-ledger",
+    "result": "rv07",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true,
+    "live": false
+   }
   },
   "jsonyaml::diff": {
    "toolset": "jsonyaml",
