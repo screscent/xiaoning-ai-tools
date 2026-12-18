@@ -1,6 +1,42 @@
 {
   "items": [
     {
+      "id": "restic-chunker",
+      "editor": "小凝（月绡凝）",
+      "reason": "OSS-R235：按轮次将候选 restic-chunker 从 T-A 升级为 T-B；依据 v0.5.0（tag 2e8f53f=HEAD，BSD-2-Clause，零依赖）的 LICENSE/go.mod/README 与 7 个 Go 文件 1,638 行、go1.27.5 gofmt（仅 doc.go）/vet/test/race（覆盖 85.1%，race PASS）、探针（分块拼接与确定性、小缓冲/分段喂入一致、MinSize<64 下溢不切分、max<min 忽略 max、Pol(0/1) 误判不可约、pol0/度数>53 panic、Mul 溢出/除零 panic、缓冲复用与 Reset 选项丢失）整理；登记边界参数校验缺口与全局缓存回收边界。",
+      "date": "2026-12-20",
+      "fields": {
+        "summary": "Go 内容定义分块库（CDC，滚动 Rabin 指纹）：Chunker/BaseChunker 流式分块、可配多项式/平均位/最小最大块与自定义缓冲，restic 备份同源；BSD-2-Clause。不足：无 Min/Max 参数校验（小于 64 下溢、max<min 被忽略）、Pol(0/1) 误判不可约、pol 0 或度数>53 panic、全局表缓存不回收。",
+        "capabilities": [
+          "模块 github.com/restic/chunker，版本 v0.5.0（tag 指向提交 2e8f53f，Time 2026-06-20T17:13:32Z，等于 main HEAD）；git 共 151 提交、5 个 tag（v0.1.0..v0.5.0）；GitHub API archived=false、license=bsd-2-clause、stars=366、forks=57、open_issues=3、created 2015-07-08、pushed 2026-06-27、default_branch master、size 103KB、description Implementation of Content Defined Chunking (CDC) in Go；BSD-2-Clause（Copyright (c) 2014 Alexander Neumann）；go.mod `go 1.9`、零外部依赖；7 个 Go 文件共 1,638 行（非测试 783：chunker.go 393、polynomials.go 269、doc.go 82、options.go 39；测试 855：chunker_test 380、polynomials_test 427、example_test 48）；17 个 Test + ExampleChunker + 9 个 Benchmark；含 CI workflow 与 README；zipball v0.5.0 19,488 字节（与 libs size_mb 0.019 相符）；`gofmt -l .` 仅报 doc.go，`go vet` 干净。",
+          "CDC 分块器：Chunker 组合 BaseChunker 与 512KiB 读缓冲，Next([]byte) (Chunk, error) 以调用方切片返回 Chunk{Start,Length,Cut,Data}，io.EOF 结束；BaseChunker 支持 NextSplitPoint(buf) 逐块扫描（状态化，返回切分点索引或 -1）与 Reset(pol)；New(rd, pol, opts...) 支持 WithAverageBits(averageBits 默认 20 约 1MiB)、WithBoundaries(min,max 默认 MinSize=512KiB/MaxSize=8MiB)、WithBuffer(buf) 自定义缓冲；BaseChunker 对应 WithBaseAverageBits/WithBaseBoundaries；提供 Reset(rd, pol, opts...) 复用缓冲与弃用别名 NewWithBoundaries/ResetWithBoundaries/SetAverageBits；NewWithBoundaries 与 SetAverageBits 标注 Deprecated。",
+          "Rabin 指纹与多项式运算：Pol 类型（F2[X] 多项式 uint64）提供 Add/Mul/MulMod/Div/DivMod/Mod/Deg/Expand/String/GCD/Irreducible，溢出/除零 panic；RandomPolynomial()/DerivePolynomial(io.Reader) 生成 53 次不可约多项式（最高位与常数项置 1，最多 100 万次尝试）；预计算滑动窗口 out/mod 查表与全局 cache（按多项式缓存并加互斥锁）；内置文档说明 53 度选取原因、用 GAP 校验不可约性的脚本与 Rabin/Broder/Gao-Panario/Kadatch-Jenkins 参考文献；示例用 0x3DA3358B4DC173 切分 32MiB 数据输出 5 块长度与 SHA-256。",
+          "测试与工程质量：chunker_test 覆盖默认/自定义平均位/Reset/Options/RandomPolynomial/WithoutHash（含 SHA-256 校验与不同缓冲大小）等；polynomials_test 覆盖 Add/Mul 溢出/Div/Deg/Mod/Expand/RandomPolynomial/Irreducible/GCD/MulMod 与基准；example_test 带 Output 校验；CI 工作流 tests.yml；gofmt 仅 doc.go 注释标题格式差异；go test -cover 85.1%、go test -race PASS；被 restic 备份程序采用（README 说明）。"
+        ],
+        "use_cases": [
+          "去重备份与增量存储：把文件流按内容定义边界切成可变块（默认 512KiB–8MiB、平均约 1MiB），用块哈希做去重索引与增量上传，适合 restic 类备份、对象存储分块、同步工具与内容寻址存储。",
+          "大数据去重/分块预处理：通过 WithBoundaries/WithAverageBits 调整块粒度与吞吐，或使用 BaseChunker.NextSplitPoint 在已有缓冲协议中复用滚动 Rabin 状态；固定多项式（如 0x3DA3358B4DC173）可保证跨进程/跨机器切分结果一致。",
+          "Rabin 指纹与多项式算法学习：阅读 783 行核心实现了解 GF(2) 多项式运算、不可约判定（Ben-Or 测试）、滑动窗口查表优化与流式分块状态机；复用 Pol/RandomPolynomial 做内容指纹或校验实验，注意有效参数与 panic 边界。"
+        ],
+        "boundaries": [
+          "**分类与许可边界**：libs data/encoding 归类合理（内容定义分块 CDC / Rabin 指纹算法库，属数据编码与存储）；module `github.com/restic/chunker` 与 go.mod 一致；BSD-2-Clause（Copyright (c) 2014 Alexander Neumann）需保留版权与免责声明；v0.5.0（2026-06-20）为最新 tag 且等于 main HEAD，仓库 2015-07-08 创建、2026-06-27 最后推送，366 star/57 fork/3 open issue，成熟活跃；go.mod `go 1.9` 且零外部依赖；zipball 19,488 字节与 libs size_mb 0.019 相符；`gofmt -l .` 仅 doc.go（文档标题语法差异），`go vet` 干净。",
+          "**边界参数校验边界**：WithBoundaries/WithBaseBoundaries 不做任何校验：**MinSize < windowSize(64) 时 reset 中 `pre = MinSize - 64` 发生 uint 下溢**，探针 WithBoundaries(10,100) 与 (0,100) 对 2000 字节数据只返回 1 个未切分的 2000 字节块（AverageBits 与 MaxSize 失效）；**MaxSize < MinSize 时 max 被忽略**，探针 (100,50) 返回 20 个恰好 100 字节块；AverageBits 非正/过大未校验（-1 等效最大掩码，0 使每字节命中但受 MinSize 限制）；最后一块可小于 MinSize（EOF 截断，正常语义）。",
+          "**多项式/并发边界**：**Pol(0).Irreducible() 与 Pol(1).Irreducible() 误返回 true**（0 可约、1 为单位）；Mul 溢出 panic、Div/Mod 除零 panic、MulMod 对 g=0 会经 Mod 除零 panic；**New/NewBase 传入 pol=0 时 fillTables 直接返回未初始化，调用 Next/NextSplitPoint panic（tables not initialized）**；**多项式度数 >53 在 Next 中 panic（degree less than or equal 53）**；DerivePolynomial 在源 EOF 时返回 EOF 错误；全局 `cache.entries` 按多项式永久缓存预计算表且无上限/淘汰，大量随机多项式会持续占用内存；BaseChunker/Chunker 单实例非并发安全（无锁保护状态），仅全局表缓存有互斥锁。",
+          "**分块语义/缓冲边界**：Chunk.Data 写入调用方传入的 data 切片（Next 内 data[:0] + append），**复用同一缓冲会覆盖前一块数据**，需要保留块时必须自行拷贝；Chunk.Cut 对 EOF 尾块仅为当前 digest（非切分点，代码注释自述 somewhat meaningless）；Chunker.Reset 只自动保留内部读缓冲（WithBuffer(c.buf)），**不会保留之前传入的 WithBoundaries/WithAverageBits 等选项**，重置后需重新传参；自定义 Reader 在读取中途返回非 EOF 错误时 Next 返回该错误并丢弃已累积块（文档明确错误后状态未定义）；BaseChunker.NextSplitPoint 不处理 EOF 尾块；读缓冲默认 512KiB，WithBuffer 传入极小缓冲仍可工作但每块会多次 ReadFull。",
+          "**测试/文档/工程边界**：17 Test + ExampleChunker + 9 Benchmark，语句覆盖 85.1%，`go test -race` PASS（7.3s），含 CI workflow（tests.yml）与 32MiB 示例输出断言；`gofmt -l .` 报 doc.go（注释标题未使用 `#`）；Pol(0)/Pol(1) 不可约与边界参数下溢/反转未被现有测试覆盖；无 Fuzz 测试；README 简短（仅链接 godoc、restic 博客与 GitHub badge），详细说明集中在 doc.go 注释；无版本迁移指南/变更日志。",
+          "**功能范围/运维/跨轮**：只提供内容定义分块与多项式运算，不包含哈希/去重索引/加密/压缩/上传重试/持久化，需配合 restic 其他组件或自建；不校验切分结果分布（平均块大小仅统计期望，随输入内容波动）；未提供上下文取消/超时（依赖 Reader 自身超时）；无 HTTP/CLI 工具；未连真实大文件/生产备份负载基准（仅探针 700KiB 与上游 32MiB 示例）；生产使用需校验 Min/Max 参数与多项式来源并评估全局缓存内存；跨轮遗留：R075 公网浏览器复验不完整；T-A 2,239 页待升级；`/oss/**` noindex；general/misc 504 待复核。"
+        ],
+        "evidence": {
+          "build": "回源 goproxy.cn @latest github.com/restic/chunker -> v0.5.0（Time 2026-06-20T17:13:32Z，GoVersion 1.9），git clone 151 提交、tag v0.5.0=2e8f53f1dad5dbdcf8aca1dbf1bee7d1fc9d8ce8=main HEAD（2026-06-20T19:13:32+02:00）；GitHub API archived=false、license=bsd-2-clause、stars=366、forks=57、open_issues=3、created 2015-07-08、pushed 2026-06-27、default_branch master、size 103KB、description Implementation of Content Defined Chunking (CDC) in Go；LICENSE BSD-2-Clause；go.mod go 1.9，零外部依赖；10 跟踪文件、7 Go 文件 1,638 行（非测试 783，测试 855）、17 Test + ExampleChunker + 9 Benchmark；含 CI workflow、README；zipball v0.5.0 19,488 字节；gofmt -l 仅 doc.go；go vet 干净；go test -cover 85.1%；go test -race PASS；探针 go run -race EXIT 0，源码与输出见 .trae/reports/oss/probes/R235-restic-chunker/。",
+          "license_check": "LICENSE 为 BSD 2-Clause（Copyright (c) 2014 Alexander Neumann）；GitHub API license=bsd-2-clause、archived=false、stars=366、forks=57、open_issues=3；libs 记录 BSD-2-Clause 与上游一致；module github.com/restic/chunker 与 go.mod 一致；零外部依赖。",
+          "observed": "probe -race EXIT=0: MinSize 524288 MaxSize 8388608; Deg 0=-1 1=0 2=1 pol=53; Expand 0/1/2/4 ok; Irreducible 0=true 1=true 2=true 3=true pol=true; Add/Mul/Div/Mod/GCD ok; Mul overflow PANIC; Div(0)/Mod(0) PANIC division by zero; JSON roundtrip ok bad json error; DerivePolynomial 8zero EOF; RandomPolynomial deg53 irred true; 700KiB random data custom 16K..64K avg13 -> 30 chunks total 716800 concatOK sha matches repeat deterministic smallbuf8 identical chunks; empty EOF; tiny 5 bytes one chunk then EOF; Base NextSplitPoint starts [30456 47820 64683]; WithBoundaries(10,100) and (0,100) -> one 2000-byte chunk no split (uint underflow pre); (100,50) max<min -> 20 chunks exactly 100; (64,64) avg0 -> 16 chunks min40 max64; pol0 PANIC tables not initialized; degree54 PANIC; avg-1 -> 4 chunks 232..256; reader error -> chunkLen0 err boom; Reset same result.",
+          "note": "R235 T-B：真实回源 v0.5.0（BSD-2-Clause、go 1.9 零依赖、7 Go 文件 1,638 行、17 Test+Example+9 Bench、覆盖 85.1%、race PASS、CI 存在）+ 探针（MinSize<64 下溢不切分、max<min 忽略 max、Pol(0/1) 不可约误判、pol0/度数>53 panic、Mul 溢出/除零 panic、全局缓存无淘汰、缓冲复用与 Reset 选项丢失）整理。"
+        },
+        "content_tier": "T-B",
+        "related": []
+      }
+    },
+    {
       "id": "darkinno-tech-gb32960-go-sdk",
       "editor": "小凝（月绡凝）",
       "reason": "OSS-R234：按轮次将候选 darkinno-tech-gb32960-go-sdk 从 T-A 升级为 T-B；依据 v1.1.0（tag 9607f74）的 LICENSE/go.mod/README 与 37 个 Go 文件 5,046 行、go1.27.5 gofmt/vet/test/race（root 52.7% auth 100% codec 89.4% 总 46.8%，race root FAIL）、探针（温度字段丢弃、报警字段偏移错误、畸形报文静默、登录/参数 count 不匹配、EncodeLoginResponse nil panic、EncodeParamString 长度回绕、AES IV 复用/无完整性/弱填充）整理；登记 9 文件未格式化、5 个异常 AGENTS 文件、README 与 go.mod 不一致等边界。",
