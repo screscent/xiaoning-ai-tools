@@ -4266,17 +4266,33 @@ function utf8Check(s){
 // ===== 生活计算（食材换算 / 烤箱温度 / 家务排期 / 容量 / 消毒配比）=====
 const DENSITY={面粉:120,白砂糖:200,大米:180,水:240,牛奶:245,食用油:224,蜂蜜:340,盐:288,可可粉:85,燕麦:90};
 function ingredient(s){
-  const m=String(s).trim().match(/^([^,，]*)[,，]\s*(-?[\d.]+)\s*(g|克|ml|毫升|杯|cup)?$/i);
-  if(!m||!m[1].trim())return '请输入食材与数量（例如 面粉,2 杯）';
-  const name=m[1].trim(),n=Number(m[2]),unit=(m[3]||'杯').toLowerCase();
-  const d=DENSITY[name];if(!d)return '未收录食材：'+name+'（可用：'+Object.keys(DENSITY).join('/')+'）';
-  if(!(n>0))return '参数无效：数量需大于 0';
+  const LIMITS={input:1000,output:10000};
+  const MSG={missing:'请输入食材与数量（例如 面粉,2 杯）',positive:'参数无效：数量需大于 0',max:'参数无效：数量不能超过 2000',inputOver:'输入过长：最多支持 1000 个输入字符'};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'name';return out};
+  const ok=(raw,meta)=>{const out=new String(raw);out.__xnYIng=meta;return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail(MSG.inputOver,'name');
+  const m=raw.trim().match(/^([^,，]*)[,，]\s*(-?[\d.]+)\s*(g|克|ml|毫升|杯|cup)?$/i);
+  if(!m||!m[1].trim())return fail(MSG.missing,'name');
+  const name=m[1].trim(),n=Number(m[2]);
+  if(!isFinite(n))return fail(MSG.missing,'name');
+  const d=DENSITY[name];if(!d)return fail('未收录食材：'+name+'（可用：'+Object.keys(DENSITY).join('/')+'）','name');
+  if(n>2000)return fail(MSG.max,'n');
+  if(!(n>0))return fail(MSG.positive,'n');
+  const unitRaw=(m[3]||'杯').toLowerCase();
+  const uk=(unitRaw==='g'||unitRaw==='克')?'g':((unitRaw==='ml'||unitRaw==='毫升')?'ml':'cup');
   const f1=x=>String(Math.round(x*10)/10),f2=x=>String(Math.round(x*100)/100);
   let cups,grams,mls;
-  if(unit==='g'||unit==='克'){grams=n;cups=n/d;mls=cups*240}
-  else if(unit==='ml'||unit==='毫升'){mls=n;cups=n/240;grams=cups*d}
+  if(uk==='g'){grams=n;cups=n/d;mls=cups*240}
+  else if(uk==='ml'){mls=n;cups=n/240;grams=cups*d}
   else{cups=n;grams=cups*d;mls=cups*240}
-  return `约 ${f1(grams)} g\n${f2(cups)} 杯 ｜ ${f1(mls)} 毫升\n份量 ${f2(cups)} 杯（1 杯 = ${d} g / 240 ml）`;
+  const gramsText=f1(grams),cupsText=f2(cups),mlsText=f1(mls);
+  const rawOut='约 '+gramsText+' g\n'+cupsText+' 杯 ｜ '+mlsText+' 毫升\n份量 '+cupsText+' 杯（1 杯 = '+d+' g / 240 ml）';
+  const items=Object.keys(DENSITY).map(function(nm){const dd=DENSITY[nm];return {nm:nm,dd:dd,gs:Number(f1(cups*dd)),ms:Number(f1(cups*240))}});
+  const maxG=Math.max.apply(null,items.map(function(x){return x.gs}))||1;
+  const rows=items.map(function(x,i){return {rowId:'I'+String(i+1).padStart(5,'0'),name:x.nm,density:x.dd,grams:x.gs,cups:Number(cupsText),mls:x.ms,ratio:Math.round(x.gs/maxG*100),current:x.nm===name}});
+  const st={status:'ok',ingredient:name,density:d,inputValue:n,inputUnit:uk==='cup'?'杯':uk,cups:Number(cupsText),grams:Number(gramsText),mls:Number(mlsText),outputChars:rawOut.length,outputLines:3,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  return ok(rawOut,{stats:st,rows:rows});
 }
 function ovenTemp(s){
   const str=String(s),m=str.match(/^(detail|brief|fan)\r?\n/);

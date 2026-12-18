@@ -5,113 +5,29 @@
   "ing": {
    "toolset": "life",
    "fields": [
-    {
-     "id": "name",
-     "type": "select",
-     "label": "食材",
-     "default": "面粉",
-     "options": [
-      "面粉",
-      "白砂糖",
-      "大米",
-      "水",
-      "牛奶",
-      "食用油",
-      "蜂蜜",
-      "盐",
-      "可可粉",
-      "燕麦"
-     ]
-    },
-    {
-     "id": "n",
-     "type": "stepper",
-     "label": "数量",
-     "default": "2",
-     "min": 0,
-     "max": 2000,
-     "step": 0.5
-    },
-    {
-     "id": "unit",
-     "type": "segment",
-     "label": "单位",
-     "default": "杯",
-     "options": [
-      {
-       "value": "杯",
-       "label": "杯"
-      },
-      {
-       "value": "g",
-       "label": "克"
-      },
-      {
-       "value": "ml",
-       "label": "毫升"
-      }
-     ]
-    }
+    { "id": "name", "type": "select", "label": "食材", "default": "面粉", "options": ["面粉", "白砂糖", "大米", "水", "牛奶", "食用油", "蜂蜜", "盐", "可可粉", "燕麦"] },
+    { "id": "n", "type": "stepper", "label": "数量", "default": "2", "min": 0, "max": 2000, "step": 0.5 },
+    { "id": "unit", "type": "segment", "label": "单位", "default": "杯", "options": [ { "value": "杯", "label": "杯" }, { "value": "g", "label": "克" }, { "value": "ml", "label": "毫升" } ] }
    ],
    "compose": "{name},{n} {unit}",
    "example": "面粉,2 杯",
    "submitLabel": "换算",
-   "hint": "选食材、数量与单位，一次给出克 / 杯 / 毫升，并显示份量条。",
+   "hint": "选食材、数量与单位，一次给出克 / 杯 / 毫升；密度对照账本比较 10 种食材同份量克数；空内容给提示；带密度 TSV。",
    "empty": "选择食材与数量，点击「换算」查看结果",
+   "copyLabel": "复制结果",
    "presets": [
-    {
-     "label": "面粉 2 杯",
-     "values": {
-      "name": "面粉",
-      "n": "2",
-      "unit": "杯"
-     }
-    },
-    {
-     "label": "面粉 1 杯",
-     "values": {
-      "name": "面粉",
-      "n": "1",
-      "unit": "杯"
-     }
-    },
-    {
-     "label": "牛奶 250 ml",
-     "values": {
-      "name": "牛奶",
-      "n": "250",
-      "unit": "ml"
-     }
-    },
-    {
-     "label": "大米 1 杯",
-     "values": {
-      "name": "大米",
-      "n": "1",
-      "unit": "杯"
-     }
-    },
-    {
-     "label": "白砂糖 100 g",
-     "values": {
-      "name": "白砂糖",
-      "n": "100",
-      "unit": "g"
-     }
-    },
-    {
-     "label": "蜂蜜 2 杯",
-     "values": {
-      "name": "蜂蜜",
-      "n": "2",
-      "unit": "杯"
-     }
-    }
+    { "label": "面粉 2 杯", "values": { "name": "面粉", "n": "2", "unit": "杯" } },
+    { "label": "面粉 1 杯", "values": { "name": "面粉", "n": "1", "unit": "杯" } },
+    { "label": "牛奶 250 ml", "values": { "name": "牛奶", "n": "250", "unit": "ml" } },
+    { "label": "大米 1 杯", "values": { "name": "大米", "n": "1", "unit": "杯" } },
+    { "label": "白砂糖 100 g", "values": { "name": "白砂糖", "n": "100", "unit": "g" } },
+    { "label": "蜂蜜 2 杯", "values": { "name": "蜂蜜", "n": "2", "unit": "杯" } }
    ],
    "viz": "meter",
-   "meter": {
-    "max": 4
-   }
+   "meter": { "max": 4 },
+   "result": { "view": "rv06", "title": "换算结果", "tag": "份量计量 · 密度账本" },
+   "shape": "life-ing-density-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "life-ing-density-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true, "viz": "meter" }
   },
   "oven": {
    "toolset": "life",
