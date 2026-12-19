@@ -2609,7 +2609,24 @@ function mdTasks(s){
 
 // ===== R1629 Agent 工具扩充：工具定义 / 评测集 / JSONL 校验 / Prompt 差异 / 输出护栏 / 任务拆解 / 能力卡 / 路由表 / JSON 修复 / 对话裁剪 =====
 function agSplitPair(s){const i=s.indexOf('\n===\n');if(i<0)return null;return [s.slice(0,i),s.slice(i+5)]}
-function agToolDef(s){const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length)return '请输入首行「名称|描述」，其后每行「参数名:类型[:required]」';const head=lines[0].split('|').map(x=>x.trim());const name=head[0]||'tool_name',desc=head[1]||'';const props={},req=[];for(const l of lines.slice(1)){const p=l.split(':').map(x=>x.trim());if(!p[0])continue;const type=['string','number','boolean','array','object'].includes(p[1])?p[1]:'string';props[p[0]]={type:type};if(/^(1|true|y|yes|required|必填)$/i.test(p[2]||''))req.push(p[0])}return '工具 '+name+'｜参数 '+Object.keys(props).length+' 个｜必填 '+req.length+' 个\n'+JSON.stringify({name:name,description:desc,parameters:{type:'object',properties:props,required:req}},null,2)}
+function agToolDef(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const lines=rawAll.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length)return fail('请输入首行「名称|描述」，其后每行「参数名:类型[:required]」','value');
+  const head=lines[0].split('|').map(x=>x.trim());const name=head[0]||'tool_name',desc=head[1]||'';
+  const props={},req=[];const TYPES=['string','number','boolean','array','object'];
+  for(const l of lines.slice(1)){const p=l.split(':').map(x=>x.trim());if(!p[0])continue;const type=TYPES.includes(p[1])?p[1]:'string';props[p[0]]={type:type};if(/^(1|true|y|yes|required|必填)$/i.test(p[2]||''))req.push(p[0])}
+  const params=Object.keys(props).length,rq=req.length,opt=Math.max(0,params-rq);
+  const rawOut='工具 '+name+'｜参数 '+params+' 个｜必填 '+rq+' 个\n'+JSON.stringify({name:name,description:desc,parameters:{type:'object',properties:props,required:req}},null,2);
+  const items=[['参数个数',params],['必填参数',rq],['可选参数',opt]];
+  const mx=Math.max.apply(null,items.map(x=>x[1]));
+  const rows=items.map(function(it,k){return {rowId:'Q'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,name:name,params:params,requiredCount:rq,optionalCount:opt,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTooldef={stats:stats,rows:rows};return outObj;
+}
 function agEvalset(s){
   const LIMITS={input:1000,output:10000};
   const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};

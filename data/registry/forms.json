@@ -18410,9 +18410,12 @@
    "compose": "{value}",
    "example": "search|搜索文档\nquery:string\nlimit:number:required",
    "submitLabel": "计算",
-   "hint": "首行「名称|描述」，其后每行「参数名:类型[:required]」；点击「计算」查看参数明细与 function JSON。",
+   "hint": "首行「名称|描述」，其后每行「参数名:类型[:required]」；点击「计算」查看参数明细与 function JSON 并给出参数分类账本；带定义 TSV。",
    "empty": "粘贴名称与参数后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "工具定义生成结果",
+    "tag": "工具/定义 · 参数分类账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -18440,7 +18443,18 @@
       "value": "batch|批量处理\nitems:array:required\nmode:string"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-tooldef-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-tooldef-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::evalset": {
    "toolset": "agent",
