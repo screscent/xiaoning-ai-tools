@@ -3087,21 +3087,32 @@ function cronField(v,field,lo,hi){
   return {text:texts.join('、')};
 }
 function cronExplain(s){
-  let t=String(s).trim();
-  if(!t)return '请输入 Cron 表达式（如 */5 * * * *）';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'query';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','query');
+  let t=rawAll.trim();
+  if(!t)return fail('请输入 Cron 表达式（如 */5 * * * *）','query');
   if(CRON_ALIAS[t.toLowerCase()])t=CRON_ALIAS[t.toLowerCase()];
   const p=t.split(/\s+/);
-  if(p.length!==5&&p.length!==6)return '格式：需要 5 段（分 时 日 月 周）或 6 段（秒 分 时 日 月 周），如 */15 9-18 * * 1-5';
+  if(p.length!==5&&p.length!==6)return fail('格式：需要 5 段（分 时 日 月 周）或 6 段（秒 分 时 日 月 周），如 */15 9-18 * * 1-5','query');
   const labels=p.length===6?['秒','分','时','日','月','周']:['分','时','日','月','周'];
   const ranges=[[0,59],[0,59],[0,23],[1,31],[1,12],[0,7]];
   const off=p.length===6?0:1;
   const out=[];
   for(let i=0;i<p.length;i++){
     const r=cronField(p[i],labels[i],ranges[i+off][0],ranges[i+off][1]);
-    if(r.err)return '失败：'+labels[i]+'字段'+r.err;
+    if(r.err)return fail('失败：'+labels[i]+'字段'+r.err,'query');
     out.push(labels[i]+'：'+r.text);
   }
-  return out.join('\n')+'\n提示：周字段 0/7 均为周日；支持 */n、a-b、列表与 @daily 别名';
+  const rawOut=out.join('\n')+'\n提示：周字段 0/7 均为周日；支持 */n、a-b、列表与 @daily 别名';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','query');
+  const linesArr=rawOut.split('\n');const outLines=linesArr.length;const segments=p.length;const outChars=rawOut.length;
+  const vals=[['字段段数',segments],['输出行数',outLines],['输出字符数',outChars]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:outChars,outputLines:outLines,segments:segments,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYCronLedger={stats:stats,rows:rows};return outObj;
 }
 const GIT_MAP={撤销:['git restore <file>  # 丢弃工作区修改','git restore --staged <file>  # 取消暂存','git revert <commit>  # 反向提交（安全）','git reset --hard <commit>  # 丢弃改动（危险）','git clean -fd  # 清理未跟踪文件（危险）'],回滚:['git revert <commit>','git reset --soft <commit>  # 保留改动','git reset --hard <commit>  # 丢弃改动（危险）','git reflog  # 找回误删提交'],分支:['git switch -c <name>','git branch -a','git switch <name>','git branch -d <name>'],合并:['git merge <branch>','git rebase <branch>','git merge --abort','git cherry-pick <commit>'],查看:['git log --oneline --graph','git status -sb','git diff --stat','git blame <file>'],标签:['git tag v1.0.0','git push origin --tags','git tag -d v1.0.0','git push origin :refs/tags/v1.0.0'],暂存:['git stash push -m "msg"','git stash list','git stash pop','git stash drop'],远程:['git remote -v','git fetch --prune','git pull --rebase','git push -u origin <branch>'],冲突:['git status  # 查看冲突文件','git diff --name-only --diff-filter=U','git add <file>  # 标记已解决','git rebase --continue  # 或 git merge --abort'],配置:['git config --global user.name "name"','git config --global user.email "mail"','git config --list','git config --global core.editor vim']};
 function gitHelp(s){
