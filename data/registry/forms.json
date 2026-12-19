@@ -16762,10 +16762,13 @@
    "example": "key\nhello",
    "submitLabel": "计算",
    "composeMode": "raw",
-   "hint": "首行写密钥，其后为消息；下方即时显示 HMAC-SHA1 签名、密钥长度与消息长度。",
+   "hint": "首行写密钥，其后为消息；下方即时显示 HMAC-SHA1 签名、密钥长度与消息长度，并给出签名长度账本与 HMAC-SHA1 TSV。",
    "empty": "输入密钥与消息，查看 HMAC-SHA1 签名",
    "result": {
-    "view": "rv05"
+    "view": "rv06",
+    "title": "HMAC-SHA1 签名结果",
+    "tag": "HMAC-SHA1 · 长度统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -16793,12 +16796,16 @@
      }
     }
    ],
+   "copyLabel": "复制结果",
+   "shape": "hash-hmacsha1-ledger",
    "workspace": {
-    "model": "W-03",
-    "relation": "R3",
-    "layout": "hmac-sha1-sign",
-    "result": "rv05",
-    "live": true
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "hash-hmacsha1-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    }
   },
   "hmacsha512": {
