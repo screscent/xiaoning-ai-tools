@@ -510,7 +510,11 @@ function agentJwt(s){
   return out.join('\n')
 }
 function agentJ2Yaml(s){
-  let o;try{o=JSON.parse(s)}catch(e){return '失败：解析失败（'+e.message+'）'}
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  let o;try{o=JSON.parse(rawAll)}catch(e){return fail('失败：解析失败（'+e.message+'）','value')}
   const q=v=>{
     if(v===null)return 'null';
     if(typeof v==='number'||typeof v==='boolean')return String(v);
@@ -523,7 +527,15 @@ function agentJ2Yaml(s){
     if(v&&typeof v==='object'){const ks=Object.keys(v);if(!ks.length)return '{}';return ks.map(k=>{const val=v[k];if(val&&typeof val==='object')return p+k+':\n'+walk(val,ind+1);return p+k+': '+q(val)}).join('\n')}
     return p+q(v);
   };
-  return walk(o,0)
+  const rawOut=walk(o,0);
+  const acc={keys:0,arrays:0,scalars:0};
+  const count=function(v){if(Array.isArray(v)){acc.arrays+=v.length;v.forEach(count)}else if(v&&typeof v==='object'){const ks=Object.keys(v);acc.keys+=ks.length;ks.forEach(function(k){count(v[k])})}else acc.scalars++};
+  count(o);
+  const vals=[['对象键',acc.keys],['数组元素',acc.arrays],['标量值',acc.scalars]];
+  const mx=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'Y'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,keys:acc.keys,arrays:acc.arrays,scalars:acc.scalars,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYJ2yaml={stats:stats,rows:rows};return outObj;
 }
 function agentRing(s){
   const LIMITS={input:1000,output:10000};
