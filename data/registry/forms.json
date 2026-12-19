@@ -34563,8 +34563,14 @@
    "compose": "{query}",
    "example": "Node",
    "submitLabel": "查询",
-   "hint": "关键词大小写无关，可带 gitignore 前缀；输出分类、可直接粘贴的规则与注意点。",
+   "hint": "关键词大小写无关，可带 gitignore 前缀；输出分类、可直接粘贴的规则与注意点；并给出 gitignore 字段账本与 gitignore TSV。",
    "empty": "输入关键词（如 Node / Python / 构建产物），点击「查询」查看模板",
+   "result": {
+    "view": "rv06",
+    "title": "gitignore 结果",
+    "tag": "gitignore · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "Node",
@@ -34590,7 +34596,17 @@
       "query": "xyz"
      }
     }
-   ]
+   ],
+   "shape": "devref-gitignore-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-gitignore-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::httpcache": {
    "toolset": "devref",
