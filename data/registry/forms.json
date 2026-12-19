@@ -2777,10 +2777,13 @@
    "compose": "{amount}{unit}",
    "example": "150g",
    "submitLabel": "计算",
-   "hint": "填生米量并选单位，一次给出熟饭克数/碗数、加水量与软硬参考。",
-   "empty": "填写生米量与单位后点击「计算」",
+   "hint": "填生米量并选单位，一次给出熟饭克数/碗数、加水量、软硬参考与米水比账本；带加水 TSV。",
+   "empty": "填写生米量与单位后点击「计算」查看加水",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "米饭水量估算结果",
+    "tag": "加水方案 · 米水比账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -2811,7 +2814,18 @@
       "unit": "碗"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "life-rice-water-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "life-rice-water-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "box": {
    "toolset": "life",

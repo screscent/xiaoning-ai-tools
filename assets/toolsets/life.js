@@ -4686,18 +4686,32 @@ function paintCalc(s){
   const out=new String(rawOut);out.__xnYPaint={stats:stats,rows:rows};return out;
 }
 function riceCook(s){
-  const rawStr=String(s).trim();
-  const m=rawStr.match(/^([\d.]+)\s*(g|克|碗|杯)?$/);
-  if(!m)return '请输入生米量（g/碗/杯），如 150 或 1碗';
-  const n=Number(m[1]);
-  if(!(n>0))return '请输入有效数量：需大于 0';
-  const unit=m[2]||'g';
+  const LIMITS={input:1000,output:10000};
+  const MISS='请输入生米量（g/碗/杯），如 150 或 1碗',POS='请输入有效数量：需大于 0',RANGE='请输入有效数量：0.1~5000';
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'amount';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','amount');
+  const m=rawAll.trim().match(/^([\d.]+)\s*(g|克|碗|杯)?$/i);
+  if(!m)return fail(MISS,'amount');
+  const numTxt=m[1], unit=m[2]||'g';
+  if(!/^\d+(?:\.\d+)?$/.test(numTxt))return fail(RANGE,'amount');
+  const n=Number(numTxt);
+  if(!Number.isFinite(n))return fail(RANGE,'amount');
+  if(!(n>0))return fail(POS,'amount');
+  if(n<0.1||n>5000)return fail(RANGE,'amount');
   const raw=unit==='碗'?n*150:unit==='杯'?n*180:n;
   const cooked=raw*2.3;
-  return '生米 '+(+raw.toFixed(1))+' g ｜ '+(raw/150).toFixed(2)+' 碗\n'+
-    '熟饭约 '+(+cooked.toFixed(0))+' g ≈ '+(cooked/230).toFixed(2)+' 碗（230g/碗）\n'+
-    '加水约 '+(+(raw*1.2).toFixed(0))+' ml（米水比 1:1.2）\n'+
+  const rawS=+(raw.toFixed(1)), cookedS=+(cooked.toFixed(0)), waterS=+(raw*1.2).toFixed(0);
+  const rawOut='生米 '+rawS+' g ｜ '+(raw/150).toFixed(2)+' 碗\n'+
+    '熟饭约 '+cookedS+' g ≈ '+(cooked/230).toFixed(2)+' 碗（230g/碗）\n'+
+    '加水约 '+waterS+' ml（米水比 1:1.2）\n'+
     '提示：软饭可到 1:1.4，硬饭 1:1.1';
+  const plans=[['硬饭 1:1.1',1.1],['标准 1:1.2',1.2],['软饭 1:1.4',1.4]];
+  const vals=plans.map(x=>+(raw*x[1]).toFixed(0));
+  const mx=Math.max.apply(null,vals);
+  const rows=plans.map((x,i)=>({rowId:'W'+String(i+1).padStart(5,'0'),name:x[0],vol:String(vals[i]),pct:mx>0?Math.round(vals[i]/mx*100):0}));
+  const stats={status:'ok',amount:n,unit:unit,raw:rawS,rawText:String(rawS),cooked:cookedS,cookedText:String(cookedS),water:waterS,waterText:String(waterS),bowls:(raw/150).toFixed(2),cookedBowls:(cooked/230).toFixed(2),outputChars:rawOut.length,outputLines:4,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYRice={stats:stats,rows:rows};return out;
 }
 function boxEstimate(s){
   const LIMITS={input:1000,output:10000};
