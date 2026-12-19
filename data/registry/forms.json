@@ -17991,9 +17991,12 @@
    "compose": "{value}",
    "example": "create_user\nname:string:用户名称 @必填\nage:number:年龄\ntags:array:标签列表",
    "submitLabel": "计算",
-   "hint": "按行填写工具名与参数；点击「计算」查看参数统计与 JSON Schema。",
+   "hint": "按行填写工具名与参数；点击「计算」查看参数统计与 JSON Schema；并给出参数统计账本与参数 TSV。",
    "empty": "粘贴工具定义后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "工具描述生成结果",
+    "tag": "工具/参数 · 参数统计账本",
     "primaryIndex": "last"
    },
    "presets": [
@@ -18021,7 +18024,18 @@
       "value": "batch_translate\ntexts:array:待翻译文本 @必填\nlang:string:目标语言 @必填\nstrict:boolean:是否严格模式"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-tooldesc-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-tooldesc-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::ragchunk": {
    "toolset": "agent",

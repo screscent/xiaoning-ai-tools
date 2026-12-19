@@ -578,8 +578,12 @@ function agentTokenBudget(s){
   return out.join('\n');
 }
 function agentToolDesc(s){
-  const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!lines.length)return '请输入工具名，其后每行「参数:类型:说明」，可选行尾 @必填';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const lines=rawAll.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length)return fail('请输入工具名，其后每行「参数:类型:说明」，可选行尾 @必填','value');
   const fn=lines.shift().replace(/[^\w\-.]/g,'_');
   const props={},required=[];
   for(const ln of lines){
@@ -593,7 +597,13 @@ function agentToolDesc(s){
     if(req)required.push(m[1]);
   }
   const obj={name:fn||'tool_name',description:'（在此填写工具用途）',parameters:{type:'object',properties:props,required}};
-  return JSON.stringify({type:'function',function:obj},null,2)+'\n\n参数 '+Object.keys(props).length+' 个｜必填 '+required.length+' 个';
+  const rawOut=JSON.stringify({type:'function',function:obj},null,2)+'\n\n参数 '+Object.keys(props).length+' 个｜必填 '+required.length+' 个';
+  const params=Object.keys(props).length,arr=Object.keys(props).filter(k=>props[k].type==='array').length;
+  const vals=[['参数总数',params],['必填参数',required.length],['数组参数',arr]];
+  const mx=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'T'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,name:fn||'tool_name',params:params,requiredCount:required.length,arrayCount:arr,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTooldesc={stats:stats,rows:rows};return outObj;
 }
 function agentRagChunk(s){
   const LIMITS={input:1000,output:10000};
