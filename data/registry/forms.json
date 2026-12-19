@@ -34026,8 +34026,15 @@
    "compose": "{query}",
    "example": "feat(api): add pagination",
    "submitLabel": "校验",
-   "hint": "校验首行是否符合 Conventional Commits；输出类型含义、scope、主题长度与正文行数。",
+   "hint": "校验首行是否符合 Conventional Commits；输出类型含义、scope、主题长度与正文行数；并给出提交信息字段账本与提交信息 TSV。",
    "empty": "输入提交信息首行，点击「校验」查看结果",
+   "result": {
+    "view": "rv06",
+    "title": "提交信息校验结果",
+    "tag": "提交信息 · 诊断账本",
+    "primaryMatch": "^✓ 符合 Conventional Commits",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "正常",
@@ -34053,7 +34060,17 @@
       "query": "更新登录逻辑"
      }
     }
-   ]
+   ],
+   "shape": "devref-commit-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-commit-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::method": {
    "toolset": "devref",

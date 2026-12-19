@@ -3230,18 +3230,22 @@ function hdrDetail(x){
 }
 const CC_TYPES={feat:'新功能',fix:'修复',docs:'文档',style:'格式',refactor:'重构',perf:'性能',test:'测试',build:'构建',ci:'持续集成',chore:'杂务',revert:'回滚'};
 function ccCheck(s){
-  const raw=String(s).trim();
-  if(!raw)return '请输入提交信息首行（如 feat(api): add pagination）';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'query';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','query');
+  const raw=rawAll.trim();
+  if(!raw)return fail('请输入提交信息首行（如 feat(api): add pagination）','query');
   const lines=raw.split('\n');
   const t=lines[0].trim();
-  if(!t)return '请输入提交信息首行（如 feat(api): add pagination）';
+  if(!t)return fail('请输入提交信息首行（如 feat(api): add pagination）','query');
   const m=t.match(/^([A-Za-z]+)(?:\(([^)]*)\))?(!)?:\s*(.*)$/);
-  if(!m)return '失败：不符合 Conventional Commits，格式 <type>(scope): <subject>，如 fix(auth): 修复 token 过期判断';
-  if(m[2]==='')return '失败：scope 不能为空，可省略括号或填入模块名';
+  if(!m)return fail('失败：不符合 Conventional Commits，格式 <type>(scope): <subject>，如 fix(auth): 修复 token 过期判断','query');
+  if(m[2]==='')return fail('失败：scope 不能为空，可省略括号或填入模块名','query');
   const subj=(m[4]||'').trim();
-  if(!subj)return '失败：主题不能为空，格式 <type>(scope): <subject>';
-  if(!(m[1] in CC_TYPES))return '失败：type「'+m[1]+'」不在规范列表（'+Object.keys(CC_TYPES).join(' / ')+'）';
-  if(subj.length>72)return '失败：主题超过 72 字符（当前 '+subj.length+'），请精简';
+  if(!subj)return fail('失败：主题不能为空，格式 <type>(scope): <subject>','query');
+  if(!(m[1] in CC_TYPES))return fail('失败：type「'+m[1]+'」不在规范列表（'+Object.keys(CC_TYPES).join(' / ')+'）','query');
+  if(subj.length>72)return fail('失败：主题超过 72 字符（当前 '+subj.length+'），请精简','query');
   const bodyLines=lines.slice(1).filter(x=>x.trim()).length;
   let breaking='否';
   if(m[3]==='!')breaking='是（! 标记）';
@@ -3254,7 +3258,15 @@ function ccCheck(s){
     '正文：'+bodyLines+' 行',
     '提示：主题建议 ≤72 字符；破坏性变更请在正文写 BREAKING CHANGE'];
   if(/[。.]$/.test(subj))out.push('建议：主题末尾不要句号');
-  return out.join('\n');
+  const rawOut=out.join('\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','query');
+  const linesArr=rawOut.split('\n');
+  const outLines=linesArr.length;
+  const vals=[['主题字符数',subj.length],['正文行数',bodyLines],['输出行数',outLines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:outLines,subjectChars:subj.length,bodyLines:bodyLines,type:m[1],breaking:breaking,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYCommitLedger={stats:stats,rows:rows};return outObj;
 }
 
 // ===== 开发速查补充（HTTP 方法 / SemVer / Docker 命令）=====
