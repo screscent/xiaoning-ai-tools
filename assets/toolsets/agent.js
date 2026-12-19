@@ -596,18 +596,28 @@ function agentToolDesc(s){
   return JSON.stringify({type:'function',function:obj},null,2)+'\n\n参数 '+Object.keys(props).length+' 个｜必填 '+required.length+' 个';
 }
 function agentRagChunk(s){
-  const lines=String(s).split(/\r?\n/);
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const lines=rawAll.split(/\r?\n/);
   const m=(lines[0]||'').trim().match(/^(\d+)\s*[,，\s]\s*(\d+)$/);
-  if(!m)return '请输入首行「块大小,重叠」，其后为正文；如 300,50';
+  if(!m)return fail('请输入首行「块大小,重叠」，其后为正文；如 300,50','value');
   const size=Math.min(Math.max(+m[1],50),4000),overlap=Math.min(Math.max(+m[2],0),Math.floor(size/2));
   const text=lines.slice(1).join('\n').trim();
-  if(!text)return '请输入正文（首行后粘贴）';
+  if(!text)return fail('请输入正文（首行后粘贴）','value');
   const step=Math.max(1,size-overlap);const chunks=[];
   for(let i=0;i<text.length;i+=step){chunks.push(text.slice(i,i+size));if(i+size>=text.length)break}
   const out=['分块 '+chunks.length+' 个｜块大小 '+size+'｜重叠 '+overlap+'｜正文 '+text.length+' 字'];
   chunks.slice(0,8).forEach((c,i)=>out.push('#'+(i+1)+' ['+c.length+' 字] '+c.replace(/\s+/g,' ').slice(0,40)+(c.length>40?'…':'')));
   if(chunks.length>8)out.push('… 其余 '+(chunks.length-8)+' 块省略');
-  return out.join('\n');
+  const rawOut=out.join('\n');
+  const shown=Math.min(chunks.length,8),omitted=Math.max(0,chunks.length-8);
+  const vals=[['已展示块',shown],['省略块',omitted],['合计块',chunks.length]];
+  const mx=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'K'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,size:size,overlap:overlap,textChars:text.length,chunks:chunks.length,shown:shown,omitted:omitted,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYRagchunk={stats:stats,rows:rows};return outObj;
 }
 function agentJsonSchema(s){
   const LIMITS={input:1000,output:10000};
