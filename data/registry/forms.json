@@ -18602,9 +18602,12 @@
    "compose": "{value}",
    "example": "这是一段正常的回答，没有代码块、链接或敏感信息。",
    "submitLabel": "计算",
-   "hint": "粘贴模型输出；点击「计算」查看复核项与统计。",
+   "hint": "粘贴模型输出；点击「计算」查看复核项与统计并给出风险项账本；带护栏 TSV。",
    "empty": "粘贴待检查的输出文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "输出护栏检查结果",
+    "tag": "护栏/复核 · 风险项账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -18632,7 +18635,18 @@
       "value": "TODO: 补充说明\nhttps://a.com/1 https://a.com/2 https://a.com/3 https://a.com/4 https://a.com/5 https://a.com/6"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-guardrail-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-guardrail-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::taskplan": {
    "toolset": "agent",
