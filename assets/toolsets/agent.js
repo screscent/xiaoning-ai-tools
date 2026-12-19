@@ -2616,7 +2616,23 @@ function agPromptDiff(s){const p=agSplitPair(s);if(!p)return '请输入两个 Pr
 function agGuardrail(s){const t=String(s);if(!t.trim())return '请输入待检查的输出文本';const issues=[];const fences=(t.match(/```/g)||[]).length;if(fences%2)issues.push('代码块 ``` 数量为奇数（'+fences+'）');const links=t.match(/https?:\/\/[^\s)]+/g)||[];if(links.length>5)issues.push('包含 '+links.length+' 个链接，建议人工复核');if(/(password|secret|api[_-]?key|token)\s*[:=]\s*\S+/i.test(t))issues.push('疑似包含密钥/口令明文');if(/\bTODO\b|待补充|TBD/i.test(t))issues.push('包含 TODO/TBD');if(t.length>20000)issues.push('长度 '+t.length+' 字符，可能超出上下文预算');return (issues.length?'需复核 '+issues.length+' 项：\n- '+issues.join('\n- '):'护栏检查通过')+'\n\n字符数 '+t.length+'｜代码块 '+Math.floor(fences/2)+' 对｜链接 '+links.length}
 function agTaskPlan(s){const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length)return '请输入首行目标，其后每行一个子任务';const goal=lines[0],tasks=lines.slice(1);if(!tasks.length)return '请输入子任务（首行后每行一个）';return '目标：'+goal+'\n\n'+tasks.map((t,i)=>(i+1)+'. '+t+'\n   - 输入：\n   - 产出：\n   - 验收：').join('\n')+'\n\n共 '+tasks.length+' 步'}
 function agCard(s){const p=String(s).split('|').map(x=>x.trim());if(p.length<2)return '格式：名称|用途|输入|输出|限制';return ['# '+p[0],'','- 用途：'+(p[1]||''),'- 输入：'+(p[2]||''),'- 输出：'+(p[3]||''),'- 限制：'+(p[4]||'无')].join('\n')}
-function agRouterTable(s){const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!rows.length)return '格式：每行 工具名:关键词1,关键词2';const out=rows.map(r=>{const i=r.indexOf(':');const name=i>0?r.slice(0,i).trim():r;const kws=i>0?r.slice(i+1).trim():'';return '| '+name+' | '+(kws||'—')+' |'}).join('\n');return '| 工具 | 触发词 |\n|---|---|\n'+out+'\n\n共 '+rows.length+' 个工具'}
+function agRouterTable(s){
+  const LIMITS={input:1000,output:10000};
+  const MISS='格式：每行 工具名:关键词1,关键词2';
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const rowsIn=rawAll.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!rowsIn.length)return fail(MISS,'value');
+  let kwTotal=0,noKw=0;
+  const outRows=rowsIn.map(function(r){const i=r.indexOf(':');const name=i>0?r.slice(0,i).trim():r;const kws=i>0?r.slice(i+1).trim():'';if(kws==='')noKw++;else kwTotal+=kws.split(/[,，]/).map(x=>x.trim()).filter(Boolean).length;return '| '+name+' | '+(kws||'—')+' |'});
+  const rawOut='| 工具 | 触发词 |\n|---|---|\n'+outRows.join('\n')+'\n\n共 '+rowsIn.length+' 个工具';
+  const items=[['工具总数',rowsIn.length],['关键词总数',kwTotal],['无触发词工具',noKw]];
+  const mx=Math.max.apply(null,items.map(x=>x[1]));
+  const rows=items.map(function(it,i){return {rowId:'T'+String(i+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,tools:rowsIn.length,keywords:kwTotal,noKeywordTools:noKw,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYRoutertable={stats:stats,rows:rows};return out;
+}
 function agJsonRepair(s){
   const LIMITS={input:1000,output:10000};
   const E_EMPTY='失败：仍无法解析（内容为空）—— 已尝试去注释、尾逗号、零宽字符；单引号需手动替换';

@@ -18746,9 +18746,12 @@
    "compose": "{value}",
    "example": "search:搜索,查找\ntranslate:翻译,译",
    "submitLabel": "计算",
-   "hint": "每行「工具名:触发词」；点击「计算」生成路由表。",
+   "hint": "每行「工具名:触发词」；点击「计算」生成路由表并给出路由统计账本；带路由 TSV。",
    "empty": "填写工具与触发词后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "工具路由表生成结果",
+    "tag": "路由/触发词 · 统计账本",
     "primaryIndex": "last"
    },
    "presets": [
@@ -18776,7 +18779,18 @@
       "value": "image:图,照片,截图,封面"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-routertable-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-routertable-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::jsonrepair": {
    "toolset": "agent",
