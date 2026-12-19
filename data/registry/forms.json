@@ -18279,9 +18279,12 @@
    "compose": "{value}",
    "example": "^\\w+@\\w+\\.\\w+$",
    "submitLabel": "计算",
-   "hint": "粘贴正则表达式；点击「计算」查看逐段含义与语法检查。",
+   "hint": "粘贴正则表达式；点击「计算」查看逐段含义与语法检查；并给出片段统计账本与片段 TSV。",
    "empty": "粘贴正则表达式后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "正则表达式解释结果",
+    "tag": "正则/逐段 · 片段统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -18309,7 +18312,18 @@
       "value": "^abc$"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-regexexplain-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-regexexplain-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::costcalc": {
    "toolset": "agent",

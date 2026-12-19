@@ -671,8 +671,12 @@ function agentFewShot(s){
   return JSON.stringify(arr,null,2)+'\n\n样例 '+arr.length+' 条｜输入 '+arr.reduce((a,b)=>a+b.input.length,0)+' 字｜输出 '+arr.reduce((a,b)=>a+b.output.length,0)+' 字'+(bad.length?'\n忽略无 => 的行：'+bad.join(','):'');
 }
 function agentRegexExplain(s){
-  const src=String(s).trim().replace(/^\/|\/[gimsuy]*$/g,'');
-  if(!src)return '请输入正则表达式，如 ^\\d{3}-[a-z]+$';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const src=rawAll.trim().replace(/^\/|\/[gimsuy]*$/g,'');
+  if(!src)return fail('请输入正则表达式，如 ^\\d{3}-[a-z]+$','value');
   const map=[['^','匹配开头'],['$','匹配结尾'],['\\d','数字 0-9'],['\\w','字母/数字/下划线'],['\\s','空白字符'],['.','任意单字符（换行除外）'],['*','前一项 0 次或多次'],['+','前一项 1 次或多次'],['?','前一项 0 或 1 次'],['|','或'],['[]','字符集合']];
   const toks=[];let i=0;
   while(i<src.length){
@@ -690,8 +694,17 @@ function agentRegexExplain(s){
   }
   const out=['正则解释（'+toks.length+' 段）'];
   toks.forEach(t=>out.push(t[0]+' → '+t[1]));
-  try{new RegExp(src)}catch(e){out.push('\n语法错误：'+e.message)}
-  return out.join('\n');
+  let syntaxErr=false;
+  try{new RegExp(src)}catch(e){syntaxErr=true;out.push('\n语法错误：'+e.message)}
+  const rawOut=out.join('\n');
+  const anchors=toks.filter(t=>t[0]==='^'||t[0]==='$').length;
+  const literals=toks.filter(t=>t[1].indexOf('字面量 ')==0).length;
+  const metas=toks.length-anchors-literals;
+  const items=[['锚点',anchors],['元字符',metas],['字面量',literals]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rows=items.map(function(it,k){return {rowId:'S'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,segments:toks.length,anchors:anchors,metas:metas,literals:literals,outputLines:rawOut.split('\n').length,items:rows.length,valid:!syntaxErr,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYRegexexplain={stats:stats,rows:rows};return outObj;
 }
 function agentCostCalc(s){
   const LIMITS={input:1000,output:10000};

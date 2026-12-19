@@ -5,12 +5,12 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../assets/tool-page.css">
-<link rel="stylesheet" href="../../assets/oss.css">
-<script>window.OSS_PORTAL_CONFIG={"schema": "oss-portal-release@1", "release_state": "public", "public_nav": true, "public_search": true, "indexing": false, "sitemap": false, "llms": false, "indexnow": false, "preview_query": "oss_preview=1", "updated_at": "2026-12-17", "owner": "小凝（月绡凝）", "reason": "R076：主人指示打通主门户到开源代码工具副门户的公开导航与三区排版；索引、sitemap/llms、IndexNow 暂保持关闭，后续单独评估。"};</script>
-<script src="../../assets/oss-portal-entry.js" defer></script>
+<link rel="stylesheet" href="../../assets/oss.css?v=cde96a65792e">
+<script>window.OSS_PORTAL_CONFIG={"release_state": "public", "public_nav": true, "public_search": true, "indexing": false, "sitemap": false, "llms": false, "schema": "oss-portal-release@1", "indexnow": false, "preview_query": "oss_preview=1", "updated_at": "2026-12-17", "owner": "小凝（月绡凝）", "reason": "R076：主人指示打通主门户到开源代码工具副门户的公开导航与三区排版；索引、sitemap/llms、IndexNow 暂保持关闭，后续单独评估。"};</script>
+<script src="../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </head><body data-xn-ux data-xn-portal>
 <header class="top"><div class="wrap"><a class="brand" href="../../index.html">小凝 AI 工具集</a>
-<nav aria-label="主导航"><a href="../../index.html#tool-sets" aria-current="page">工具</a><a href="../../oss/index.html" data-oss-preview-only="nav" data-oss-preview-link hidden>开源库</a><a href="../../search.html">搜索</a></nav></div></header>
+<nav aria-label="主导航"><a href="../../index.html#tool-sets" aria-current="page">工具</a><a href="../../oss/index.html">开源库</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/agent/index.html">Agent 与 AI</a> / <a href="../../tools/agent/index.html">Agent 工具集（36 个工具）</a> / 正则表达式解释</div>
 
@@ -21,21 +21,24 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="agent::regexexplain">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">粘贴正则表达式；点击「计算」查看逐段含义与语法检查。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">计算</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
+<section class="panel tool-workspace" data-form="agent::regexexplain" data-shape="agent-regexexplain-ledger" data-workspace="W-05" data-relation="R4">
+  <div class="ws-grid">
+    <div class="ws-preview">
+      <div id="resultCard" class="result-card is-empty" data-result-view="rv06" aria-live="polite"><p class="result-empty">粘贴正则表达式后点击「计算」</p></div>
+    </div>
+    <div class="ws-controls">
+      <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">粘贴正则表达式；点击「计算」查看逐段含义与语法检查；并给出片段统计账本与片段 TSV。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+      <div id="toolFormFields" class="form-grid"></div>
+      <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+      <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+      <div class="actions form-actions">
+        <button id="formRun" class="primary" type="button">计算</button>
+        <button id="formReset" class="ghost" type="button">重置</button>
+        <button id="formCopy" class="ghost" type="button">复制结果</button>
+        <span id="formMsg" class="msg" aria-live="polite"></span>
+      </div>
+    </div>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">粘贴正则表达式后点击「计算」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/agent/outline.html">Markdown 标题大纲</a><a class="chip" href="../../tools/agent/md2html.html">Markdown 转 HTML</a><a class="chip" href="../../tools/agent/keyword.html">关键词提取</a><a class="chip" href="../../tools/agent/linechart.html">SVG 折线图生成</a></div></section>
 <details class="advanced-input">
@@ -46,7 +49,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "regexexplain"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 4, "label": "正则表达式", "default": "^\\w+@\\w+\\.\\w+$", "placeholder": "如 ^\\d{3}-[a-z]+$（可含首尾 /…/）"}], "compose": "{value}", "example": "^\\w+@\\w+\\.\\w+$", "submitLabel": "计算", "hint": "粘贴正则表达式；点击「计算」查看逐段含义与语法检查。", "empty": "粘贴正则表达式后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "邮箱", "values": {"value": "^\\w+@\\w+\\.\\w+$"}}, {"label": "日期", "values": {"value": "^\\d{4}-\\d{2}-\\d{2}$"}}, {"label": "手机号", "values": {"value": "^1[3-9]\\d{9}$"}}, {"label": "简单字面量", "values": {"value": "^abc$"}}], "key": "regexexplain"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "value", "type": "text", "multiline": true, "rows": 4, "label": "正则表达式", "default": "^\\w+@\\w+\\.\\w+$", "placeholder": "如 ^\\d{3}-[a-z]+$（可含首尾 /…/）"}], "compose": "{value}", "example": "^\\w+@\\w+\\.\\w+$", "submitLabel": "计算", "hint": "粘贴正则表达式；点击「计算」查看逐段含义与语法检查；并给出片段统计账本与片段 TSV。", "empty": "粘贴正则表达式后点击「计算」", "result": {"view": "rv06", "title": "正则表达式解释结果", "tag": "正则/逐段 · 片段统计账本", "primaryIndex": 0}, "presets": [{"label": "邮箱", "values": {"value": "^\\w+@\\w+\\.\\w+$"}}, {"label": "日期", "values": {"value": "^\\d{4}-\\d{2}-\\d{2}$"}}, {"label": "手机号", "values": {"value": "^1[3-9]\\d{9}$"}}, {"label": "简单字面量", "values": {"value": "^abc$"}}], "copyLabel": "复制结果", "shape": "agent-regexexplain-ledger", "workspace": {"model": "W-05", "relation": "R4", "layout": "agent-regexexplain-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true}, "key": "regexexplain"};</script>
 <script src="../../assets/toolsets/agent.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
