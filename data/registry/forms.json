@@ -2700,10 +2700,13 @@
    "compose": "{total},{n},{tip},{disc}",
    "example": "480,4,10,0",
    "submitLabel": "计算",
-   "hint": "填总额与人数，可选小费/折扣，一次给出优惠后、小费、合计与每人应付。",
-   "empty": "填写总额与人数（可选小费/折扣）后点击「计算」",
+   "hint": "填总额与人数，可选小费/折扣，一次给出优惠后、小费、合计、每人应付与分项账本；带分项 TSV。",
+   "empty": "填写总额与人数（可选小费/折扣）后点击「计算」查看分项",
    "result": {
-    "primaryIndex": 4
+    "view": "rv06",
+    "title": "小费/AA 分摊结果",
+    "tag": "账单分项 · 分摊账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -2742,7 +2745,18 @@
       "disc": "0"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "life-tipsplit-split-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "life-tipsplit-split-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "paint": {
    "toolset": "life",

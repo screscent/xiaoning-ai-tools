@@ -4662,23 +4662,30 @@ function coinChange(s){
   const res=new String(rawOut);res.__xnYCoin={stats:stats,rows:rows};return res;
 }
 function tipSplit(s){
-  const raw=String(s).trim();
+  const LIMITS={input:1000,output:10000};
+  const MISS='请输入总额与人数，可选小费/折扣，如 480,4,10',POS='请输入有效人数：需大于 0',P_RANGE='请输入有效参数：金额/小费需 ≥0，折扣 0–100%',N_ERR='请输入有效人数：需为 1~100 的整数',UPPER='请输入有效参数：超过上限（金额≤100000，人数≤100，小费≤50，折扣≤90）';
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'total';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','total');
+  const raw=rawAll.trim();
   const parts=(raw.includes(',')||raw.includes('，'))?raw.split(/[,，]/):raw.split(/\s+/);
-  if(!parts.length||parts[0].trim()==='')return '请输入总额与人数，可选小费/折扣，如 480,4,10';
-  const p=parts.map(x=>{const t=x.trim();return t===''?0:Number(t)});
-  if(p.length<2||p.some(x=>!isFinite(x)))return '请输入总额与人数，可选小费/折扣，如 480,4,10';
+  if(!parts.length||parts[0].trim()==='')return fail(MISS,'total');
+  const p=parts.map(x=>{const tt=x.trim();return tt===''?0:Number(tt)});
+  if(p.length<2||p.length>4||p.some(x=>!isFinite(x)))return fail(MISS,'total');
   const [total,n,tip=0,disc=0]=p;
-  if(!(n>0))return '请输入有效人数：需大于 0';
-  if(total<0||tip<0||disc<0||disc>100)return '请输入有效参数：金额/小费需 ≥0，折扣 0–100%';
-  const base=total*(1-disc/100);
-  const tipAmt=base*tip/100;
-  const sum=base+tipAmt;
-  return '总额 '+total.toFixed(2)+' 元 ｜ '+n+' 人 ｜ 折扣 '+disc+'% ｜ 小费 '+tip+'%\n'+
-    '优惠后 '+base.toFixed(2)+' 元\n'+
-    '小费 '+tipAmt.toFixed(2)+' 元\n'+
-    '合计 '+sum.toFixed(2)+' 元\n'+
-    '每人 '+(sum/n).toFixed(2)+' 元（'+n+' 人）\n'+
-    '提示：按人数均摊；如需按消费差异分摊请先各自结算';
+  if(!(n>0))return fail(POS,'n');
+  if(!Number.isInteger(n)||n>100)return fail(N_ERR,'n');
+  if(total<0||tip<0||disc<0||disc>100){const fd=(disc<0||disc>100)?'disc':(total<0?'total':'tip');return fail(P_RANGE,fd);}
+  if(total>100000)return fail(UPPER,'total');
+  if(tip>50)return fail(UPPER,'tip');
+  if(disc>90)return fail(UPPER,'disc');
+  const base=total*(1-disc/100), tipAmt=base*tip/100, sum=base+tipAmt, per=sum/n;
+  const baseText=base.toFixed(2), tipText=tipAmt.toFixed(2), sumText=sum.toFixed(2), perText=per.toFixed(2);
+  const rawOut='总额 '+total.toFixed(2)+' 元 ｜ '+n+' 人 ｜ 折扣 '+disc+'% ｜ 小费 '+tip+'%\n优惠后 '+baseText+' 元\n小费 '+tipText+' 元\n合计 '+sumText+' 元\n每人 '+perText+' 元（'+n+' 人）\n提示：按人数均摊；如需按消费差异分摊请先各自结算';
+  const defs=[['B00001','优惠后',base,baseText],['B00002','小费',tipAmt,tipText],['B00003','合计',sum,sumText]];
+  const rows=defs.map(d=>({rowId:d[0],name:d[1],vol:d[3],pct:sum>0?Math.round(d[2]/sum*100):0}));
+  const stats={status:'ok',total:total,n:n,tip:tip,disc:disc,base:Number(baseText),baseText:baseText,tipAmt:Number(tipText),tipAmtText:tipText,sum:Number(sumText),sumText:sumText,per:Number(perText),perText:perText,outputChars:rawOut.length,outputLines:6,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYTipsplit={stats:stats,rows:rows};return out;
 }
 // ===== 生活补充（涂料用量 / 米量换算 / 搬家纸箱）=====
 function paintCalc(s){
