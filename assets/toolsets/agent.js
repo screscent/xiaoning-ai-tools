@@ -468,8 +468,12 @@ function agentZod(s){
   return 'import { z } from "zod";\n\nexport const schema = '+zod(o,0)+';\n\n// 推断类型\nexport type Data = z.infer<typeof schema>;'
 }
 function agentStructDiff(s){
-  const i=s.indexOf('\n===\n');if(i<0)return '格式：用一行 === 分隔两段 JSON';
-  let a,b;try{a=JSON.parse(s.slice(0,i));b=JSON.parse(s.slice(i+5))}catch(e){return '失败：JSON 解析失败（'+e.message+'）'}
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const i=rawAll.indexOf('\n===\n');if(i<0)return fail('格式：用一行 === 分隔两段 JSON','value');
+  let a,b;try{a=JSON.parse(rawAll.slice(0,i));b=JSON.parse(rawAll.slice(i+5))}catch(e){return fail('失败：JSON 解析失败（'+e.message+'）','value')}
   const out=[];
   const walk=(x,y,p)=>{
     if(typeof x!==typeof y||Array.isArray(x)!==Array.isArray(y)||(x===null)!==(y===null)){out.push('~ '+p+'：类型变化');return}
@@ -483,7 +487,14 @@ function agentStructDiff(s){
     if(x!==y)out.push('~ '+p+'：'+JSON.stringify(x)+' → '+JSON.stringify(y));
   };
   walk(a,b,'$');
-  return out.length?'差异 '+out.length+' 处：\n'+out.join('\n'):'两段 JSON 结构一致'
+  const rawOut=out.length?'差异 '+out.length+' 处：\n'+out.join('\n'):'两段 JSON 结构一致';
+  let added=0,removed=0,changed=0;
+  for(const line of out){if(line.indexOf('+ ')===0)added++;else if(line.indexOf('- ')===0)removed++;else if(line.indexOf('~ ')===0)changed++;}
+  const vals=[['新增',added],['删除',removed],['变更',changed]];
+  const mx=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'S'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,diffCount:out.length,added:added,removed:removed,changed:changed,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYStructdiff={stats:stats,rows:rows};return outObj;
 }
 async function agentHmac(s){
   const LIMITS={input:1000,output:10000};

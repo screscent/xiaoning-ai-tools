@@ -17611,9 +17611,12 @@
    "compose": "{value}",
    "example": "{\"a\":1,\"b\":2}\n===\n{\"a\":1,\"b\":3}",
    "submitLabel": "计算",
-   "hint": "上方 JSON A，下方 JSON B，中间一行 === 分隔；点击「计算」列出差异。",
+   "hint": "上方 JSON A，下方 JSON B，中间一行 === 分隔；点击「计算」列出差异；并给出结构差异账本与差异 TSV。",
    "empty": "粘贴两段 JSON（中间 ===）后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "双 JSON 结构差异结果",
+    "tag": "JSON/差异 · 三类差异账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -17641,7 +17644,18 @@
       "value": "{\"a\":1}\n===\n{\"a\":1}"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-structdiff-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-structdiff-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::hmac": {
    "toolset": "agent",
