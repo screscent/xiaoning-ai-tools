@@ -16914,10 +16914,13 @@
    "example": "dns|example.com",
    "submitLabel": "计算",
    "composeMode": "raw",
-   "hint": "输入「命名空间|名称」，命名空间可用 dns/url/oid/x500 或标准 UUID；下方即时生成 UUID v3。",
+   "hint": "输入「命名空间|名称」，命名空间可用 dns/url/oid/x500 或标准 UUID；下方即时生成 UUID v3；并给出 UUID 结构账本与 UUID TSV。",
    "empty": "输入「命名空间|名称」，查看 UUID v3",
    "result": {
-    "view": "rv05"
+    "view": "rv06",
+    "title": "UUID v3 生成结果",
+    "tag": "UUID · 长度统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -16945,12 +16948,16 @@
      }
     }
    ],
+   "copyLabel": "复制结果",
+   "shape": "hash-uuidv3-ledger",
    "workspace": {
-    "model": "W-03",
-    "relation": "R3",
-    "layout": "uuid-name-card",
-    "result": "rv05",
-    "live": true
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "hash-uuidv3-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    }
   },
   "uuidv5": {
