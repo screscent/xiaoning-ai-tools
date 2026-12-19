@@ -21707,10 +21707,14 @@
    "compose": "{value}",
    "example": "{\"name\":\"Tom\",\"age\":3}",
    "submitLabel": "生成",
-   "hint": "粘贴 JSON，生成 GORM 结构体（gorm/json 标签）；嵌套对象自动转 map；点击「生成」。",
+   "hint": "粘贴 JSON，生成 GORM 结构体（gorm/json 标签）；嵌套对象自动转 map；点击「生成」；并给出 GORM 字段账本与 GORM TSV。",
    "empty": "粘贴 JSON 后点击「生成」",
    "result": {
-    "primaryMatch": "^type Root"
+    "view": "rv06",
+    "title": "GORM 结构体结果",
+    "tag": "GORM · 字段账本",
+    "primaryMatch": "^type Root",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -21737,7 +21741,18 @@
       "value": "{bad}"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "shape": "codegen-gorm-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "codegen-gorm-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "codegen::sqlalchemy": {
    "toolset": "codegen",
