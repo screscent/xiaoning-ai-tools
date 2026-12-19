@@ -34427,8 +34427,14 @@
    "compose": "{query}",
    "example": "ISO",
    "submitLabel": "查询",
-   "hint": "关键词大小写无关，可带 datefmt 前缀；输出分类、示例与可直接对照的格式说明。",
+   "hint": "关键词大小写无关，可带 datefmt 前缀；输出分类、示例与可直接对照的格式说明；并给出 datefmt 字段账本与 datefmt TSV。",
    "empty": "输入关键词（如 ISO / 时间戳 / 占位符），点击「查询」查看格式",
+   "result": {
+    "view": "rv06",
+    "title": "datefmt 结果",
+    "tag": "datefmt · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "ISO",
@@ -34454,7 +34460,17 @@
       "query": "xyz"
      }
     }
-   ]
+   ],
+   "shape": "devref-datefmt-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-datefmt-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::naming": {
    "toolset": "devref",
