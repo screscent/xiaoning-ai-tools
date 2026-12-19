@@ -1357,7 +1357,23 @@ async function hmacSha1(s){
   const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,keyLen:key.length,msgLen:msg.length,sigLen:hex.length,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
   const outObj=new String(rawOut);outObj.__xnYHSha1Sig={stats:stats,rows:rows};return outObj;
 }
-async function hmacSha512(s){const lines=String(s).split(/\r?\n/);if(lines.length<2)return '首行写密钥，其后为消息，如\nkey\nhello';const key=lines[0],msg=lines.slice(1).join('\n');return '算法 HMAC-SHA512\n密钥长度 '+key.length+'｜消息长度 '+msg.length+'\n'+await hmacAlgo('SHA-512',key,msg)}
+async function hmacSha512(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const lines=rawAll.split(/\r?\n/);
+  if(lines.length<2)return fail('首行写密钥，其后为消息，如\nkey\nhello','value');
+  const key=lines[0],msg=lines.slice(1).join('\n');
+  const hex=await hmacAlgo('SHA-512',key,msg);
+  const rawOut='算法 HMAC-SHA512\n密钥长度 '+key.length+'｜消息长度 '+msg.length+'\n'+hex;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const vals=[['密钥长度',key.length],['消息长度',msg.length],['签名长度',hex.length]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,keyLen:key.length,msgLen:msg.length,sigLen:hex.length,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYHSha512Sig={stats:stats,rows:rows};return outObj;
+}
 async function pbkdf2Gen(s){
   const LIMITS={input:1000,output:10000};
   const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
