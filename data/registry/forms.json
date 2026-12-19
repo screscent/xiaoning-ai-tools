@@ -34571,8 +34571,14 @@
    "compose": "{query}",
    "example": "简单请求",
    "submitLabel": "查询",
-   "hint": "关键词大小写无关；输出分类、示例与排查时先看 Network 的注意点。",
+   "hint": "关键词大小写无关；输出分类、示例与排查时先看 Network 的注意点；并给出 CORS 字段账本与 CORS TSV。",
    "empty": "输入关键词（如 预检 / Allow-Origin / 凭证），点击「查询」查看 CORS 头",
+   "result": {
+    "view": "rv06",
+    "title": "CORS 结果",
+    "tag": "CORS · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "简单请求",
@@ -34598,7 +34604,17 @@
       "query": "xyz"
      }
     }
-   ]
+   ],
+   "shape": "devref-cors-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-cors-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::dockerfile": {
    "toolset": "devref",
