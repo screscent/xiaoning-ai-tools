@@ -21341,10 +21341,14 @@
    "compose": "{value}",
    "example": "{\"name\":\"Tom\",\"age\":3}",
    "submitLabel": "生成",
-   "hint": "粘贴 JSON，生成 Dart class（含 fromJson）；嵌套对象自动拆 class；点击「生成」。",
+   "hint": "粘贴 JSON，生成 Dart class（含 fromJson）；嵌套对象自动拆 class；点击「生成」；并给出 Dart 类账本与 Dart TSV。",
    "empty": "粘贴 JSON 后点击「生成」",
    "result": {
-    "primaryMatch": "^class Root"
+    "view": "rv06",
+    "title": "Dart 类结果",
+    "tag": "Dart · 类/字段账本",
+    "primaryMatch": "^class Root",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -21371,7 +21375,18 @@
       "value": "{bad}"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "shape": "codegen-dart-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "codegen-dart-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "codegen::php": {
    "toolset": "codegen",
