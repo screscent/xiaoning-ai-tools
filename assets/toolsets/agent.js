@@ -648,19 +648,29 @@ function agentSysPrompt(s){
   return '系统提示 '+(out.length-1)+' 节｜待补全 '+miss.length+' 项\n'+out.join('\n\n')+(miss.length?'\n\n待补全：'+miss.join('、'):'');
 }
 function agentCiteFormat(s){
-  const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!lines.length)return '请输入链接或「标题|链接」，每行一项';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const lines=rawAll.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length)return fail('请输入链接或「标题|链接」，每行一项','value');
   const items=lines.map((ln,i)=>{
-    const p=ln.split('|');
+    const p=ln.split('|');const has=!!p[1];
     const url=(p[1]||p[0]).trim();
-    const title=(p[1]?p[0]:'').trim()||url.replace(/^https?:\/\//,'').split('/')[0];
-    return {n:i+1,title,url};
+    const title=((p[1]?p[0]:'').trim())||url.replace(/^https?:\/\//,'').split('/')[0];
+    return {n:i+1,title:title,url:url,has:has};
   });
   const out=['引用清单（'+items.length+' 条）'];
   items.forEach(it=>out.push('['+it.n+'] '+it.title+' — '+it.url));
   out.push('\nMarkdown 脚注');
   items.forEach(it=>out.push('['+it.n+']: '+it.title+'. '+it.url));
-  return out.join('\n');
+  const rawOut=out.join('\n');
+  const titled=items.filter(it=>it.has).length;const plain=items.length-titled;
+  const vals=[['有标题引用',titled],['纯链接引用',plain],['合计引用',items.length]];
+  const mx=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'L'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,refs:items.length,titled:titled,plain:plain,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYCiteformat={stats:stats,rows:rows};return outObj;
 }
 function agentFewShot(s){
   const LIMITS={input:1000,output:10000};

@@ -18183,9 +18183,12 @@
    "compose": "{value}",
    "example": "https://example.com/a\nhttps://example.com/b",
    "submitLabel": "计算",
-   "hint": "每行一个链接或「标题|链接」；点击「计算」生成编号引用与脚注。",
+   "hint": "每行一个链接或「标题|链接」；点击「计算」生成编号引用与脚注；并给出引用统计账本与引用 TSV。",
    "empty": "粘贴链接列表后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "引用清单生成结果",
+    "tag": "引用/脚注 · 引用统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -18213,7 +18216,18 @@
       "value": "小凝 AI 工具集|https://screscent.github.io/xiaoning-ai-tools/"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-citeformat-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-citeformat-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::fewshot": {
    "toolset": "agent",
