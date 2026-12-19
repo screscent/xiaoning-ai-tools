@@ -16489,10 +16489,13 @@
    "composeMode": "raw",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "输入文本，下方即时显示 SHA-384 的 384 位摘要（96 位十六进制）；标准样本 123456789 → eb455d56…。",
+   "hint": "输入文本，下方即时显示 SHA-384 的 384 位摘要（96 位十六进制）；标准样本 123456789 → eb455d56…；并给出 SHA-384 长度账本与 SHA-384 TSV。",
    "empty": "输入文本，查看 SHA-384 摘要",
    "result": {
-    "view": "rv05"
+    "view": "rv06",
+    "title": "SHA-384 摘要结果",
+    "tag": "SHA-384 · 长度统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -16520,12 +16523,16 @@
      }
     }
    ],
+   "copyLabel": "复制结果",
+   "shape": "hash-sha384-ledger",
    "workspace": {
-    "model": "W-03",
-    "relation": "R3",
-    "layout": "sha384-seal",
-    "result": "rv05",
-    "live": true
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "hash-sha384-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    }
   },
   "sha512": {
