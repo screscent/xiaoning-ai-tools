@@ -18350,10 +18350,13 @@
    "compose": "{inTok},{outTok},{inPrice},{outPrice}",
    "example": "1000,500,2,8",
    "submitLabel": "计算",
-   "hint": "填写 tokens 与单价（元/百万 token）；点击「计算」查看输入/输出/合计费用。",
+   "hint": "填写 tokens 与单价（元/百万 token）；点击「计算」查看输入/输出/合计费用并给出费用账本；带费用 TSV。",
    "empty": "填写 tokens 与单价后点击「计算」",
    "result": {
-    "primaryMatch": "^合计 "
+    "view": "rv06",
+    "title": "模型成本估算结果",
+    "tag": "成本/估算 · 费用账本",
+    "primaryIndex": 2
    },
    "presets": [
     {
@@ -18392,7 +18395,18 @@
       "outPrice": "300"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-costcalc-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-costcalc-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::tooldef": {
    "toolset": "agent",

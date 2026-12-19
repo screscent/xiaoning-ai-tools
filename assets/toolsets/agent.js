@@ -694,11 +694,23 @@ function agentRegexExplain(s){
   return out.join('\n');
 }
 function agentCostCalc(s){
-  const p=String(s).split(/[,，\s]+/).map(Number).filter(x=>isFinite(x));
-  if(p.length<4)return '格式：输入token,输出token,输入单价,输出单价（元/百万token）';
-  const [inTok,outTok,inPrice,outPrice]=p;
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'inTok';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','inTok');
+  const toks=rawAll.split(/[,，\s]+/).filter(function(x){return x!==''});
+  if(toks.length!==4)return fail('格式：输入token,输出token,输入单价,输出单价（元/百万token）','inTok');
+  const ids=['inTok','outTok','inPrice','outPrice'];const nums=toks.map(Number);
+  for(let i=0;i<4;i++){if(!isFinite(nums[i])||nums[i]<0)return fail('请输入有效参数：四个字段需为非负有限数字',ids[i]);}
+  const inTok=nums[0],outTok=nums[1],inPrice=nums[2],outPrice=nums[3];
   const cin=inTok/1e6*inPrice,cout=outTok/1e6*outPrice;
-  return '输入 '+inTok+' tokens → '+cin.toFixed(4)+' 元\n输出 '+outTok+' tokens → '+cout.toFixed(4)+' 元\n合计 '+(cin+cout).toFixed(4)+' 元\n总 tokens '+(inTok+outTok)
+  const inS=cin.toFixed(4),outS=cout.toFixed(4),totS=(cin+cout).toFixed(4);
+  const rawOut='输入 '+inTok+' tokens → '+inS+' 元\n输出 '+outTok+' tokens → '+outS+' 元\n合计 '+totS+' 元\n总 tokens '+(inTok+outTok);
+  const items=[['输入费用',cin,inS],['输出费用',cout,outS],['合计费用',cin+cout,totS]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rows=items.map(function(it,k){return {rowId:'C'+String(k+1).padStart(5,'0'),name:it[0],vol:it[2],pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,inTok:inTok,outTok:outTok,inPrice:inPrice,outPrice:outPrice,totalTokens:inTok+outTok,inputCost:inS,outputCost:outS,totalCost:totS,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYCostcalc={stats:stats,rows:rows};return outObj;
 }
 
 // ===== 号码与单据校验（身份证 / 银行卡 / 信用代码 / IMEI / 批量联系方式）=====
