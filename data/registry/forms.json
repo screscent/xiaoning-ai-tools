@@ -21182,10 +21182,14 @@
    "compose": "{value}",
    "example": "{\"name\":\"Tom\",\"age\":3}",
    "submitLabel": "生成",
-   "hint": "粘贴 JSON，生成 C# 类（自动属性）；嵌套对象自动拆类；点击「生成」。",
+   "hint": "粘贴 JSON，生成 C# 类（自动属性）；嵌套对象自动拆类；点击「生成」；并给出 C# 类账本与 C# TSV。",
    "empty": "粘贴 JSON 后点击「生成」",
    "result": {
-    "primaryMatch": "^public class Root"
+    "view": "rv06",
+    "title": "C# 类结果",
+    "tag": "C# · 类/属性账本",
+    "primaryMatch": "^public class Root",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -21212,7 +21216,18 @@
       "value": "{bad}"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "shape": "codegen-csharp-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "codegen-csharp-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "codegen::kotlin": {
    "toolset": "codegen",
