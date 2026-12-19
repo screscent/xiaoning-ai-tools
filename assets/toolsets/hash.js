@@ -1273,18 +1273,29 @@ async function hashAll(s){
     '\nMD5: '+md5(t)+'\nSHA-1: '+a+'\nSHA-256: '+b+'\nSHA-512: '+c+'\nCRC32: '+crc32(t);
 }
 async function hashVerify(s){
-  const i=String(s).indexOf('\n');
-  if(i<0)return '首行写期望哈希，其后为原文文本';
-  const want=String(s).slice(0,i).trim().toLowerCase();
-  const text=String(s).slice(i+1).replace(/\n$/,'');
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const i=rawAll.indexOf('\n');
+  if(i<0)return fail('首行写期望哈希，其后为原文文本','value');
+  const want=rawAll.slice(0,i).trim().toLowerCase();
+  const text=rawAll.slice(i+1).replace(/\n$/,'');
   const lens={32:'MD5',40:'SHA-1',64:'SHA-256',96:'SHA-384',128:'SHA-512',8:'CRC32'};
   const algo=lens[want.length];
-  if(!algo)return '哈希长度 '+want.length+' 无法识别（应为 8/32/40/64/96/128）';
+  if(!algo)return fail('哈希长度 '+want.length+' 无法识别（应为 8/32/40/64/96/128）','value');
   let got;
   if(algo==='MD5')got=md5(text);
   else if(algo==='CRC32')got=crc32(text);
   else got=await shaHex(algo,text);
-  return (got===want?'✓ 匹配':'✗ 不匹配')+'｜算法 '+algo+'\n期望: '+want+'\n实际: '+got;
+  const matched=got===want;
+  const rawOut=(matched?'✓ 匹配':'✗ 不匹配')+'｜算法 '+algo+'\n期望: '+want+'\n实际: '+got;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const vals=[['期望长度',want.length],['原文长度',text.length],['输出行数',rawOut.split('\n').length]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'V'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,wantLen:want.length,textLen:text.length,gotLen:got.length,algo:algo,matched:matched,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYVerify={stats:stats,rows:rows};return outObj;
 }
 function fnv1a(s){
   const bytes=new TextEncoder().encode(String(s));

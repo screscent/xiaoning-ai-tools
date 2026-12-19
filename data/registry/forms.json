@@ -17024,10 +17024,13 @@
    "example": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\nhello",
    "submitLabel": "计算",
    "composeMode": "raw",
-   "hint": "首行粘贴期望哈希，其后为原文文本；下方即时按长度识别算法并给出匹配/不匹配判定。",
+   "hint": "首行粘贴期望哈希，其后为原文文本；下方即时按长度识别算法并给出匹配/不匹配判定；并给出校验结构账本与校验 TSV。",
    "empty": "输入期望哈希与原文，查看比对结果",
    "result": {
-    "view": "rv05"
+    "view": "rv06",
+    "title": "哈希比对校验结果",
+    "tag": "哈希 · 校验统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -17055,12 +17058,16 @@
      }
     }
    ],
+   "copyLabel": "复制结果",
+   "shape": "hash-verify-ledger",
    "workspace": {
-    "model": "W-03",
-    "relation": "R3",
-    "layout": "verify-verdict",
-    "result": "rv05",
-    "live": true
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "hash-verify-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    }
   },
   "format": {
