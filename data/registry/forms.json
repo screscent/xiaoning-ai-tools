@@ -21719,10 +21719,14 @@
    "compose": "{value}",
    "example": "{\"name\":\"Tom\",\"age\":3}",
    "submitLabel": "生成",
-   "hint": "粘贴 JSON，生成 Mongoose Schema 与 model 导出；嵌套对象自动内联子 Schema；点击「生成」。",
+   "hint": "粘贴 JSON，生成 Mongoose Schema 与 model 导出；嵌套对象自动内联子 Schema；点击「生成」；并给出 Mongoose 字段账本与 Mongoose TSV。",
    "empty": "粘贴 JSON 后点击「生成」",
    "result": {
-    "primaryMatch": "^const RootSchema"
+    "view": "rv06",
+    "title": "Mongoose 结果",
+    "tag": "Mongoose · 字段账本",
+    "primaryMatch": "^const RootSchema",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -21749,7 +21753,18 @@
       "value": "{bad}"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "shape": "codegen-mongoose-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "codegen-mongoose-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "codegen::gorm": {
    "toolset": "codegen",

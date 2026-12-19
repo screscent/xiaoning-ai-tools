@@ -7284,9 +7284,15 @@ function cgJsonSchema(s){
   const outObj=new String(rawOut);outObj.__xnYJsonSchemaLedger={stats:stats,rows:rows};return outObj;
 }
 function cgMongoose(s){
-  const r=cgRoot(s);if(r.err)return r.err;
-  const root=cgInfer(r.v);const node=root.t==='array'?root.of:root;
-  if(node.t!=='object')return '// 顶层需为对象或对象数组';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  let v;
+  try{ v=JSON.parse(rawAll); }catch(e){ return fail('JSON 解析失败：'+e.message,'value'); }
+  if(v===null||typeof v!=='object')return fail('请输入 JSON 对象或对象数组','value');
+  const root=cgInfer(v);const node=root.t==='array'?root.of:root;
+  if(node.t!=='object')return fail('请输入 JSON 对象或对象数组','value');
   const field=n=>{
     if(n.t==='string')return 'String';
     if(n.t==='number')return 'Number';
@@ -7295,7 +7301,23 @@ function cgMongoose(s){
     if(n.t==='object')return 'new mongoose.Schema({'+Object.keys(n.f).map(k=>k+': '+field(n.f[k])).join(', ')+'}, {_id:false})';
     return 'mongoose.Schema.Types.Mixed';
   };
-  return 'const mongoose = require("mongoose");\n\nconst RootSchema = new mongoose.Schema({\n'+Object.keys(node.f).map(k=>'  '+k+': '+field(node.f[k])).join(',\n')+'\n}, {timestamps: true});\n\nmodule.exports = mongoose.model("Root", RootSchema);';
+  const rawOut='const mongoose = require("mongoose");\n\nconst RootSchema = new mongoose.Schema({\n'+Object.keys(node.f).map(k=>'  '+k+': '+field(node.f[k])).join(',\n')+'\n}, {timestamps: true});\n\nmodule.exports = mongoose.model("Root", RootSchema);';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  let fields=0,nested=0,depth=0;
+  const walk=(n,d)=>{
+    if(d>depth)depth=d;
+    const keys=Object.keys(n.f);
+    fields+=keys.length;
+    keys.forEach(k=>{const c=n.f[k];if(c.t==='object'){nested++;walk(c,d+1);}else if(c.t==='array'&&c.of.t==='object'){nested++;walk(c.of,d+1);}});
+  };
+  walk(node,1);
+  const lines=rawOut.split('\n').length;
+  const rootKind=root.t==='array'?'array':'object';
+  const vals=[['字段总数',fields],['嵌套 Schema',nested],['输出行数',lines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:lines,fields:fields,nested:nested,depth:depth,rootKind:rootKind,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYMongooseLedger={stats:stats,rows:rows};return outObj;
 }
 function cgGorm(s){
   const LIMITS={input:1000,output:10000};
