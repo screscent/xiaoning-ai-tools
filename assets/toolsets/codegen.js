@@ -7490,14 +7490,31 @@ function cgEsMapping(s){
   const outObj=new String(rawOut);outObj.__xnYEsmapLedger={stats:stats,rows:rows};return outObj;
 }
 function cgPrisma(s){
-  const r=cgRoot(s);if(r.err)return r.err;
-  const root=cgInfer(r.v);const node=root.t==='array'?root.of:root;
-  if(node.t!=='object')return '// 顶层需为对象或对象数组';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  let v;
+  try{ v=JSON.parse(rawAll); }catch(e){ return fail('JSON 解析失败：'+e.message,'value'); }
+  if(v===null||typeof v!=='object')return fail('请输入 JSON 对象或对象数组','value');
+  const root=cgInfer(v);const node=root.t==='array'?root.of:root;
+  if(node.t!=='object')return fail('请输入 JSON 对象或对象数组','value');
   const map=n=>n.t==='string'?'String':n.t==='number'?'Float':n.t==='boolean'?'Boolean':n.t==='array'?'String[]':'Json';
   const keys=Object.keys(node.f),hasId=keys.indexOf('id')>=0;
   const idLine=hasId?('  id '+(node.f.id.t==='number'?'Int':'String')+' @id'):'  id Int @id @default(autoincrement())';
   const body=keys.filter(k=>!(hasId&&k==='id')).map(k=>'  '+cgName(k,'camel')+' '+map(node.f[k]));
-  return 'model Root {\n'+idLine+(body.length?'\n'+body.join('\n'):'')+'\n}';
+  const rawOut='model Root {\n'+idLine+(body.length?'\n'+body.join('\n'):'')+'\n}';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const linesArr=rawOut.split('\n');
+  const fields=linesArr.filter(l=>l.indexOf('  ')===0).length;
+  const jsonFields=linesArr.filter(l=>/ Json$/.test(l)).length;
+  const outLines=linesArr.length;
+  const rootKind=root.t==='array'?'array':'object';
+  const vals=[['字段总数',fields],['Json 字段',jsonFields],['输出行数',outLines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:outLines,fields:fields,jsonFields:jsonFields,rootKind:rootKind,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPrismaLedger={stats:stats,rows:rows};return outObj;
 }
 function cgTypeorm(s){
   const r=cgRoot(s);if(r.err)return r.err;

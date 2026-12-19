@@ -22097,10 +22097,14 @@
    "compose": "{value}",
    "example": "{\"name\":\"Tom\",\"age\":3}",
    "submitLabel": "生成",
-   "hint": "粘贴 JSON，生成 Prisma model（@id 主键）；嵌套对象自动转 Json 字段；点击「生成」。",
+   "hint": "粘贴 JSON，生成 Prisma model（@id 主键）；嵌套对象自动转 Json 字段；点击「生成」；并给出 Prisma 字段账本与 Prisma TSV。",
    "empty": "粘贴 JSON 后点击「生成」",
    "result": {
-    "primaryMatch": "^model Root"
+    "view": "rv06",
+    "title": "Prisma 结果",
+    "tag": "Prisma · 字段账本",
+    "primaryMatch": "^model Root",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -22127,7 +22131,18 @@
       "value": "{bad}"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "shape": "codegen-prisma-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "codegen-prisma-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "codegen::typeorm": {
    "toolset": "codegen",
