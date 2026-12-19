@@ -18842,9 +18842,12 @@
    "compose": "{value}",
    "example": "8000\nuser:你好\nassistant:你好，我是小凝，有什么可以帮你\nuser:帮我写一份周报\nassistant:好的，请先给我本周完成的事项",
    "submitLabel": "计算",
-   "hint": "首行写预算 tokens，其后每行「角色:内容」；点击「计算」保留最近对话。",
+   "hint": "首行写预算 tokens，其后每行「角色:内容」；点击「计算」保留最近对话并给出预算构成账本；带对话 TSV。",
    "empty": "填写预算与对话后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "对话裁剪估算结果",
+    "tag": "预算/裁剪 · 对话账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -18872,7 +18875,18 @@
       "value": "8000\nsystem:你是小凝，回答简洁\nuser:你好\nassistant:你好"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-msgtrim-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-msgtrim-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::trim": {
    "toolset": "clean",

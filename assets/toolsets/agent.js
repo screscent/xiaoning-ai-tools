@@ -2618,7 +2618,31 @@ function agTaskPlan(s){const lines=String(s).split(/\r?\n/).map(x=>x.trim()).fil
 function agCard(s){const p=String(s).split('|').map(x=>x.trim());if(p.length<2)return '格式：名称|用途|输入|输出|限制';return ['# '+p[0],'','- 用途：'+(p[1]||''),'- 输入：'+(p[2]||''),'- 输出：'+(p[3]||''),'- 限制：'+(p[4]||'无')].join('\n')}
 function agRouterTable(s){const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!rows.length)return '格式：每行 工具名:关键词1,关键词2';const out=rows.map(r=>{const i=r.indexOf(':');const name=i>0?r.slice(0,i).trim():r;const kws=i>0?r.slice(i+1).trim():'';return '| '+name+' | '+(kws||'—')+' |'}).join('\n');return '| 工具 | 触发词 |\n|---|---|\n'+out+'\n\n共 '+rows.length+' 个工具'}
 function agJsonRepair(s){let t=String(s).trim();t=t.replace(/^\uFEFF/,'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/(^|[^:])\/\/.*$/gm,'$1').replace(/[\u200B-\u200D\uFEFF]/g,'').replace(/,\s*([}\]])/g,'$1');try{const o=JSON.stringify(JSON.parse(t),null,2);return o+'\n\n共 '+o.split('\n').length+' 行 · JSON 合法'}catch(e){return '失败：仍无法解析（'+String(e.message).replace(/\s+/g,' ')+'）—— 已尝试去注释、尾逗号、零宽字符；单引号需手动替换'}}
-function agMsgTrim(s){const lines=String(s).split(/\r?\n/);const budget=Math.max(20,Number(String(lines.shift()||'').replace(/[^\d]/g,''))||8000);const msgs=lines.filter(x=>x.trim());if(!msgs.length)return '格式：首行预算 tokens，其后每行 角色:内容';const est=t=>Math.ceil(t.length/2);let sys='',keep=[],used=0;for(let i=msgs.length-1;i>=0;i--){const m=msgs[i],e=est(m);if(/^system\s*:/i.test(m)){sys=m;continue}if(used+e<=budget){keep.unshift(m);used+=e}}const out=(sys?[sys]:[]).concat(keep);return '预算 '+budget+' tokens（估算）\n保留 '+out.length+' / '+msgs.length+' 条，约 '+(used+(sys?est(sys):0))+' tokens\n\n'+out.join('\n')}
+function agMsgTrim(s){
+  const LIMITS={input:1000,output:10000};
+  const MISS='格式：首行预算 tokens，其后每行 角色:内容';
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const lines=rawAll.split(/\r?\n/);
+  const budget=Math.max(20,Number(String(lines.shift()||'').replace(/[^\d]/g,''))||8000);
+  const msgs=lines.filter(x=>x.trim());
+  if(!msgs.length)return fail(MISS,'value');
+  const est=t=>Math.ceil(t.length/2);
+  let sys='',keep=[],used=0;
+  for(let i=msgs.length-1;i>=0;i--){const m=msgs[i],e=est(m);if(/^system\s*:/i.test(m)){sys=m;continue}if(used+e<=budget){keep.unshift(m);used+=e}}
+  const keptOut=(sys?[sys]:[]).concat(keep);
+  const usedTotal=used+(sys?est(sys):0);
+  const rawOut='预算 '+budget+' tokens（估算）\n保留 '+keptOut.length+' / '+msgs.length+' 条，约 '+usedTotal+' tokens\n\n'+keptOut.join('\n');
+  const userTokens=keep.filter(m=>/^user\s*:/i.test(m)).reduce((a,m)=>a+est(m),0);
+  const sysTokens=sys?est(sys):0;
+  const asstTokens=keep.filter(m=>!/^user\s*:/i.test(m)).reduce((a,m)=>a+est(m),0);
+  const items=[['用户消息',userTokens],['助手消息',asstTokens],['系统消息',sysTokens]];
+  const mx=Math.max.apply(null,items.map(x=>x[1]));
+  const rows=items.map(function(it,i){return {rowId:'M'+String(i+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',budget:budget,total:msgs.length,kept:keptOut.length,dropped:msgs.length-keptOut.length,used:usedTotal,remain:Math.max(0,budget-usedTotal),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYMsgtrim={stats:stats,rows:rows};return out;
+}
 
 const GEN={ outline:agentOutline,md2html:agentMd2Html,keyword:agentKeywords,linechart:agentLineChart,chart:agentSvgChart,batchlist:agentBatchTrim,casestyle:agentNameCase,recovery:agentRecovery,headers:agentHeaders,zod:agentZod,structdiff:agentStructDiff,hmac:agentHmac,jwt:agentJwt,j2yaml:agentJ2Yaml,ring:agentRing,table2json:agentTable2Json,promptcheck:agentPromptCheck,tokenbudget:agentTokenBudget,tooldesc:agentToolDesc,ragchunk:agentRagChunk,jsonschema:agentJsonSchema,sysprompt:agentSysPrompt,citeformat:agentCiteFormat,fewshot:agentFewShot,regexexplain:agentRegexExplain,costcalc:agentCostCalc,tooldef:agToolDef,evalset:agEvalset,jsonlcheck:agJsonlCheck,promptdiff:agPromptDiff,guardrail:agGuardrail,taskplan:agTaskPlan,agentcard:agCard,routertable:agRouterTable,jsonrepair:agJsonRepair,msgtrim:agMsgTrim };
 
