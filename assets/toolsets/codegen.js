@@ -7655,15 +7655,32 @@ function cgPrisma(s){
   const outObj=new String(rawOut);outObj.__xnYPrismaLedger={stats:stats,rows:rows};return outObj;
 }
 function cgTypeorm(s){
-  const r=cgRoot(s);if(r.err)return r.err;
-  const root=cgInfer(r.v);const node=root.t==='array'?root.of:root;
-  if(node.t!=='object')return '// 顶层需为对象或对象数组';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  let v;
+  try{ v=JSON.parse(rawAll); }catch(e){ return fail('JSON 解析失败：'+e.message,'value'); }
+  if(v===null||typeof v!=='object')return fail('请输入 JSON 对象或对象数组','value');
+  const root=cgInfer(v);const node=root.t==='array'?root.of:root;
+  if(node.t!=='object')return fail('请输入 JSON 对象或对象数组','value');
   const ts=n=>n.t==='string'?'string':n.t==='number'?'number':n.t==='boolean'?'boolean':n.t==='array'?'any[]':'Record<string, any>';
   const col=n=>n.t==='string'?'varchar':n.t==='number'?'double precision':n.t==='boolean'?'boolean':(n.t==='array'||n.t==='object')?'jsonb':'text';
   const keys=Object.keys(node.f),hasId=keys.indexOf('id')>=0;
   const idBlock=hasId?('  @PrimaryColumn()\n  id: '+ts(node.f.id)+';'):'  @PrimaryGeneratedColumn()\n  id: number;';
   const body=keys.filter(k=>!(hasId&&k==='id')).map(k=>'  @Column({ type: "'+col(node.f[k])+'" })\n  '+cgName(k,'camel')+': '+ts(node.f[k])+';');
-  return 'import { Entity, PrimaryGeneratedColumn, PrimaryColumn, Column } from "typeorm";\n\n@Entity()\nexport class Root {\n'+idBlock+(body.length?'\n\n'+body.join('\n\n'):'')+'\n}';
+  const rawOut='import { Entity, PrimaryGeneratedColumn, PrimaryColumn, Column } from "typeorm";\n\n@Entity()\nexport class Root {\n'+idBlock+(body.length?'\n\n'+body.join('\n\n'):'')+'\n}';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const linesArr=rawOut.split('\n');
+  const fields=linesArr.filter(l=>l.indexOf('  ')===0&&l.endsWith(';')).length;
+  const columns=linesArr.filter(l=>l.indexOf('  @Column(')===0).length;
+  const outLines=linesArr.length;
+  const primaryKey=hasId?'PrimaryColumn':'PrimaryGeneratedColumn';
+  const vals=[['字段总数',fields],['列装饰器',columns],['输出行数',outLines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:outLines,fields:fields,columns:columns,primaryKey:primaryKey,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTypeormLedger={stats:stats,rows:rows};return outObj;
 }
 
 const GEN={ ts:cgTs,go:cgGo,py:cgPy,java:cgJava,sql:cgSql,rust:cgRust,zod:cgZod,csharp:cgCsharp,kotlin:cgKotlin,swift:cgSwift,dart:cgDart,php:cgPhp,pydantic:cgPyd,proto:cgProto,graphql:cgGraphql,jsonschemagen:cgJsonSchema,mongoose:cgMongoose,gorm:cgGorm,sqlalchemy:cgSqlAlchemy,openapi:cgOpenapi,avro:cgAvro,esmapping:cgEsMapping,prisma:cgPrisma,typeorm:cgTypeorm };
