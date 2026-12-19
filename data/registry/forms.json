@@ -17229,9 +17229,12 @@
    "compose": "{value}",
    "example": "缓存 缓存 缓存 优化 优化 性能",
    "submitLabel": "计算",
-   "hint": "粘贴中文或英文段落；点击「计算」输出 Top10 关键词与词频权重。",
+   "hint": "粘贴中文或英文段落；点击「计算」输出 Top10 关键词与词频权重；并给出关键词结构账本与关键词 TSV。",
    "empty": "粘贴段落文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "关键词提取结果",
+    "tag": "关键词 · 词频统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -17259,7 +17262,18 @@
       "value": "报告 报告 报告"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-keyword-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-keyword-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "linechart": {
    "toolset": "agent",
