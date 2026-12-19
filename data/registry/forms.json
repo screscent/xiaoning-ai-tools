@@ -17371,9 +17371,12 @@
    "compose": "{value}",
    "example": "设计稿\n开发\n测试\n上线",
    "submitLabel": "计算",
-   "hint": "每行一个条目（文件名/任务）；点击「计算」生成带检查点与进度的清单。",
+   "hint": "每行一个条目（文件名/任务）；点击「计算」生成带检查点与进度的清单；并给出清单结构账本与清单 TSV。",
    "empty": "输入至少一行条目后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "批量裁剪清单结果",
+    "tag": "清单 · 进度统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -17401,7 +17404,18 @@
       "value": "一\n二\n三\n四\n五\n六"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-batchlist-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-batchlist-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "casestyle": {
    "toolset": "agent",

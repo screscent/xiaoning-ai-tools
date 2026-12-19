@@ -416,10 +416,22 @@ function agentSvgChart(s){
   return '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><rect width="100%" height="100%" fill="#fff"/>'+bars+'</svg>\n\n共 '+rows.length+' 项｜最大绝对值 '+mx
 }
 function agentBatchTrim(s){
-  const items=s.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!items.length)return '请输入条目（每行一个文件名/任务）';
-  const out=items.map((x,i)=>'- ['+(i===0?'x':' ')+'] '+x+'  ('+(i+1)+'/'+items.length+')');
-  return '共 '+items.length+' 项｜已完成 1｜进度 '+Math.round(1/items.length*100)+'%\n'+out.join('\n')+'\n\n进度条：'+'█'.repeat(Math.max(1,Math.round(1/items.length*20))).padEnd(20,'░')
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const items=rawAll.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!items.length)return fail('请输入条目（每行一个文件名/任务）','value');
+  const n=items.length;
+  const out=items.map((x,i)=>'- ['+(i===0?'x':' ')+'] '+x+'  ('+(i+1)+'/'+n+')');
+  const rawOut='共 '+n+' 项｜已完成 1｜进度 '+Math.round(1/n*100)+'%\n'+out.join('\n')+'\n\n进度条：'+'█'.repeat(Math.max(1,Math.round(1/n*20))).padEnd(20,'░');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const pct=Math.round(1/n*100),filled=Math.max(1,Math.round(1/n*20));
+  const vals=[['条目数',n],['已完成',1],['待办',n-1]];
+  const mx=n;
+  const rows=vals.map(function(it,k){return {rowId:'B'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,entries:n,completed:1,pending:n-1,progressPct:pct,barFilled:filled,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYBatchTrim={stats:stats,rows:rows};return outObj;
 }
 function agentNameCase(s){
   const LIMITS={input:1000,output:10000};
