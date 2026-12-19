@@ -16615,10 +16615,13 @@
    "composeMode": "raw",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "输入文本，下方即时显示 MD4 的 128 位摘要（32 位十六进制）；已不安全，仅用于兼容；标准样本 123456789 → 2ae52378…。",
+   "hint": "输入文本，下方即时显示 MD4 的 128 位摘要（32 位十六进制）；已不安全，仅用于兼容；标准样本 123456789 → 2ae52378…；并给出 MD4 长度账本与 MD4 TSV。",
    "empty": "输入文本，查看 MD4 摘要",
    "result": {
-    "view": "rv05"
+    "view": "rv06",
+    "title": "MD4 摘要结果",
+    "tag": "MD4 · 长度统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -16646,12 +16649,16 @@
      }
     }
    ],
+   "copyLabel": "复制结果",
+   "shape": "hash-md4-ledger",
    "workspace": {
-    "model": "W-03",
-    "relation": "R3",
-    "layout": "md4-seal",
-    "result": "rv05",
-    "live": true
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "hash-md4-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    }
   },
   "hmac": {

@@ -1545,7 +1545,21 @@ function md4Bytes(bytes){
   }
   return [h0,h1,h2,h3].map(w=>{const x=w>>>0;let o='';for(let i=0;i<4;i++)o+=((x>>>(i*8))&0xff).toString(16).padStart(2,'0');return o}).join('');
 }
-function md4(s){return 'MD4 '+md4Bytes(new TextEncoder().encode(String(s)))+'\n长度 32 位（128 bit）'}
+function md4(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const bytes=new TextEncoder().encode(rawAll);
+  const hex=md4Bytes(bytes);
+  const rawOut='MD4 '+hex+'\n长度 32 位（128 bit）';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const vals=[['字符长度',rawAll.length],['字节长度',bytes.length],['摘要长度',hex.length]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:bytes.length,outputChars:rawOut.length,digestLen:hex.length,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYMd4Ledger={stats:stats,rows:rows};return outObj;
+}
 function hmacMd5(s){
   const LIMITS={input:1000,output:10000};
   const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
