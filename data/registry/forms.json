@@ -16171,10 +16171,13 @@
    "composeMode": "raw",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "输入文本，下方即时显示 MurmurHash3 x86_32 哈希值与十进制；32 位、seed 0、非加密散列，标准样本 123456789 → b4fef382。",
+   "hint": "输入文本，下方即时显示 MurmurHash3 x86_32 哈希值与十进制；32 位、seed 0、非加密散列，标准样本 123456789 → b4fef382；并给出 Murmur3 长度账本与 Murmur3 TSV。",
    "empty": "输入文本，查看 MurmurHash3 x86_32 哈希值",
    "result": {
-    "view": "rv05"
+    "view": "rv06",
+    "title": "MurmurHash3 x86_32 结果",
+    "tag": "Murmur3 · 长度统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -16202,12 +16205,15 @@
      }
     }
    ],
+   "shape": "hash-murmur3-ledger",
    "workspace": {
-    "model": "W-03",
-    "relation": "R3",
-    "layout": "murmur3-mix",
-    "result": "rv05",
-    "live": true
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "hash-murmur3-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    }
   },
   "xxhash32": {
