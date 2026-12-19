@@ -17417,9 +17417,12 @@
    "compose": "{value}",
    "example": "user profile id",
    "submitLabel": "计算",
-   "hint": "输入英文词组或变量名；点击「计算」生成 camel/Pascal/snake/kebab/CONST 五种风格。",
+   "hint": "输入英文词组或变量名；点击「计算」生成 camel/Pascal/snake/kebab/CONST 五种风格；并给出命名结构账本与命名 TSV。",
    "empty": "输入英文词组后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "命名风格转换结果",
+    "tag": "命名风格 · 结构统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -17447,7 +17450,18 @@
       "value": "id"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-casestyle-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-casestyle-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "recovery": {
    "toolset": "agent",
