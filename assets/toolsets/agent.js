@@ -2615,7 +2615,24 @@ function agJsonlCheck(s){const lines=String(s).split(/\r?\n/);const rows=[];let 
 function agPromptDiff(s){const p=agSplitPair(s);if(!p)return '请输入两个 Prompt，用一行 === 分隔';const A=p[0].split('\n'),B=p[1].split('\n');const n=A.length,m=B.length;const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=A[i]===B[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);const out=[];let i=0,j=0;while(i<n&&j<m){if(A[i]===B[j]){out.push('  '+A[i]);i++;j++}else if(dp[i+1][j]>=dp[i][j+1]){out.push('- '+A[i]);i++}else{out.push('+ '+B[j]);j++}}while(i<n)out.push('- '+A[i++]);while(j<m)out.push('+ '+B[j++]);const add=out.filter(x=>x.startsWith('+ ')).length,del=out.filter(x=>x.startsWith('- ')).length;return '新增 '+add+' 行，删除 '+del+' 行\n'+out.join('\n')}
 function agGuardrail(s){const t=String(s);if(!t.trim())return '请输入待检查的输出文本';const issues=[];const fences=(t.match(/```/g)||[]).length;if(fences%2)issues.push('代码块 ``` 数量为奇数（'+fences+'）');const links=t.match(/https?:\/\/[^\s)]+/g)||[];if(links.length>5)issues.push('包含 '+links.length+' 个链接，建议人工复核');if(/(password|secret|api[_-]?key|token)\s*[:=]\s*\S+/i.test(t))issues.push('疑似包含密钥/口令明文');if(/\bTODO\b|待补充|TBD/i.test(t))issues.push('包含 TODO/TBD');if(t.length>20000)issues.push('长度 '+t.length+' 字符，可能超出上下文预算');return (issues.length?'需复核 '+issues.length+' 项：\n- '+issues.join('\n- '):'护栏检查通过')+'\n\n字符数 '+t.length+'｜代码块 '+Math.floor(fences/2)+' 对｜链接 '+links.length}
 function agTaskPlan(s){const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length)return '请输入首行目标，其后每行一个子任务';const goal=lines[0],tasks=lines.slice(1);if(!tasks.length)return '请输入子任务（首行后每行一个）';return '目标：'+goal+'\n\n'+tasks.map((t,i)=>(i+1)+'. '+t+'\n   - 输入：\n   - 产出：\n   - 验收：').join('\n')+'\n\n共 '+tasks.length+' 步'}
-function agCard(s){const p=String(s).split('|').map(x=>x.trim());if(p.length<2)return '格式：名称|用途|输入|输出|限制';return ['# '+p[0],'','- 用途：'+(p[1]||''),'- 输入：'+(p[2]||''),'- 输出：'+(p[3]||''),'- 限制：'+(p[4]||'无')].join('\n')}
+function agCard(s){
+  const LIMITS={input:1000,output:10000};
+  const MISS='格式：名称|用途|输入|输出|限制';
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const p=rawAll.split('|').map(x=>x.trim());
+  if(p.length<2)return fail(MISS,'value');
+  const name=p[0],purpose=p[1]||'',inp=p[2]||'',outp=p[3]||'',limRaw=p[4]||'',lim=limRaw||'无';
+  const rawOut=['# '+name,'','- 用途：'+purpose,'- 输入：'+inp,'- 输出：'+outp,'- 限制：'+lim].join('\n');
+  const filled=[name,purpose,inp,outp,limRaw].filter(x=>x!=='').length;
+  const missing=5-filled,defaulted=limRaw===''?1:0;
+  const items=[['已填字段',filled],['缺省字段',missing],['默认补全',defaulted]];
+  const mx=Math.max.apply(null,items.map(x=>x[1]));
+  const rows=items.map(function(it,i){return {rowId:'C'+String(i+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,fields:5,filled:filled,missing:missing,defaulted:defaulted,outputLines:6,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYAgentcard={stats:stats,rows:rows};return out;
+}
 function agRouterTable(s){
   const LIMITS={input:1000,output:10000};
   const MISS='格式：每行 工具名:关键词1,关键词2';

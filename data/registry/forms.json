@@ -18698,9 +18698,12 @@
    "compose": "{value}",
    "example": "插件市场|管理小凝插件安装与更新|插件名与版本|安装状态与可用能力|仅支持官方源",
    "submitLabel": "计算",
-   "hint": "五项用竖线分隔，缺限制默认「无」；点击「计算」生成能力卡。",
+   "hint": "五项用竖线分隔，缺限制默认「无」；点击「计算」生成能力卡并给出字段统计账本；带字段 TSV。",
    "empty": "填写能力卡五项后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "能力卡生成结果",
+    "tag": "能力卡/五项 · 字段统计账本",
     "primaryMatch": "^- 用途："
    },
    "presets": [
@@ -18728,7 +18731,18 @@
       "value": "代码审计|对一个中等规模前端仓库做安全与质量审计并给出按风险的修复顺序建议|仓库地址与分支|风险清单与修复建议|仅静态分析，不执行代码"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-agentcard-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-agentcard-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::routertable": {
    "toolset": "agent",
