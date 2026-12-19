@@ -2617,7 +2617,33 @@ function agGuardrail(s){const t=String(s);if(!t.trim())return '请输入待检�
 function agTaskPlan(s){const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length)return '请输入首行目标，其后每行一个子任务';const goal=lines[0],tasks=lines.slice(1);if(!tasks.length)return '请输入子任务（首行后每行一个）';return '目标：'+goal+'\n\n'+tasks.map((t,i)=>(i+1)+'. '+t+'\n   - 输入：\n   - 产出：\n   - 验收：').join('\n')+'\n\n共 '+tasks.length+' 步'}
 function agCard(s){const p=String(s).split('|').map(x=>x.trim());if(p.length<2)return '格式：名称|用途|输入|输出|限制';return ['# '+p[0],'','- 用途：'+(p[1]||''),'- 输入：'+(p[2]||''),'- 输出：'+(p[3]||''),'- 限制：'+(p[4]||'无')].join('\n')}
 function agRouterTable(s){const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!rows.length)return '格式：每行 工具名:关键词1,关键词2';const out=rows.map(r=>{const i=r.indexOf(':');const name=i>0?r.slice(0,i).trim():r;const kws=i>0?r.slice(i+1).trim():'';return '| '+name+' | '+(kws||'—')+' |'}).join('\n');return '| 工具 | 触发词 |\n|---|---|\n'+out+'\n\n共 '+rows.length+' 个工具'}
-function agJsonRepair(s){let t=String(s).trim();t=t.replace(/^\uFEFF/,'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/(^|[^:])\/\/.*$/gm,'$1').replace(/[\u200B-\u200D\uFEFF]/g,'').replace(/,\s*([}\]])/g,'$1');try{const o=JSON.stringify(JSON.parse(t),null,2);return o+'\n\n共 '+o.split('\n').length+' 行 · JSON 合法'}catch(e){return '失败：仍无法解析（'+String(e.message).replace(/\s+/g,' ')+'）—— 已尝试去注释、尾逗号、零宽字符；单引号需手动替换'}}
+function agJsonRepair(s){
+  const LIMITS={input:1000,output:10000};
+  const E_EMPTY='失败：仍无法解析（内容为空）—— 已尝试去注释、尾逗号、零宽字符；单引号需手动替换';
+  const E_PARSE='失败：仍无法解析（JSON 语法错误或含未支持语法）—— 已尝试去注释、尾逗号、零宽字符；单引号需手动替换';
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  let t=rawAll.trim().replace(/^\uFEFF/,'');
+  let comments=0,zeroWidth=0,trailing=0;
+  t=t.replace(/\/\*[\s\S]*?\*\//g,function(){comments++;return ''});
+  t=t.replace(/(^|[^:])\/\/.*$/gm,function(m,p1){comments++;return p1});
+  t=t.replace(/[\u200B-\u200D\uFEFF]/g,function(){zeroWidth++;return ''});
+  t=t.replace(/,\s*([}\]])/g,function(m,p1){trailing++;return p1});
+  if(t.trim()==='')return fail(E_EMPTY,'value');
+  let obj;
+  try{obj=JSON.parse(t)}catch(e){return fail(E_PARSE,'value')}
+  const formatted=JSON.stringify(obj,null,2);
+  const lines=formatted.split('\n').length;
+  const rawOut=formatted+'\n\n共 '+lines+' 行 · JSON 合法';
+  const topType=Array.isArray(obj)?'array':(obj!==null&&typeof obj==='object'?'object':'scalar');
+  const items=[['注释清理',comments],['尾逗号清理',trailing],['零宽字符清理',zeroWidth]];
+  const mx=Math.max.apply(null,items.map(x=>x[1]));
+  const rows=items.map(function(it,i){return {rowId:'J'+String(i+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const fixes=comments+trailing+zeroWidth;
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,lines:lines,outputLines:rawOut.split('\n').length,topType:topType,commentsRemoved:comments,trailingRemoved:trailing,zeroWidthRemoved:zeroWidth,fixes:fixes,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYJsonrepair={stats:stats,rows:rows};return out;
+}
 function agMsgTrim(s){
   const LIMITS={input:1000,output:10000};
   const MISS='格式：首行预算 tokens，其后每行 角色:内容';
