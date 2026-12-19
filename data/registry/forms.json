@@ -3203,10 +3203,24 @@
    "compose": "{p},{d}",
    "example": "3,3",
    "submitLabel": "计算",
-   "hint": "填写人数与应急天数，一次给出饮用/卫生/合计水量，以及 5L 桶与 500ml 瓶装数量。",
-   "empty": "填写人数与天数后点击「计算」",
+   "hint": "填人数与应急天数，一次给出饮用/卫生/合计水量、5L 桶与 500ml 瓶装数量、用量账本与占比；人数 1~20、天数 1~30；空内容给提示；带用量 TSV。",
+   "empty": "填写人数与天数后点击「计算」查看用量",
+   "copyLabel": "复制结果",
    "result": {
-    "primaryIndex": 2
+    "view": "rv06",
+    "title": "饮用水估算结果",
+    "tag": "饮用/卫生 · 用量账本",
+    "primaryIndex": 0
+   },
+   "shape": "life-emwater-ration-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "life-emwater-ration-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {

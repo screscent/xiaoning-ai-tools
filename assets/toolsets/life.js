@@ -6893,20 +6893,32 @@ function petFood(s){
     '注意：换粮请 7 天过渡；每周称重，按 ±10% 微调';
 }
 function emWater(s){
-  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const LIMITS={input:1000,output:10000};
+  const MISS_P='请输入人数（1~20），如 3',ERR_P='请输入整数人数：1~20',MISS_D='请输入应急天数（1~30），如 3',ERR_D='请输入整数天数：1~30';
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'p';return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','p');
+  const parts=raw.split(/[,，]/).map(x=>x.trim());
   const pRaw=parts[0]||'';
-  if(pRaw==='')return '请输入人数（1~20），如 3';
+  if(pRaw==='')return fail(MISS_P,'p');
+  if(!/^\d+$/.test(pRaw))return fail(ERR_P,'p');
   const p=Number(pRaw);
-  if(!Number.isInteger(p)||p<1||p>20)return '请输入整数人数：1~20';
+  if(!Number.isInteger(p)||p<1||p>20)return fail(ERR_P,'p');
   const dRaw=(parts[1]||'').trim();
-  if(dRaw==='')return '请输入应急天数（1~30），如 3';
+  if(dRaw==='')return fail(MISS_D,'d');
+  if(!/^\d+$/.test(dRaw))return fail(ERR_D,'d');
   const d=Number(dRaw);
-  if(!Number.isInteger(d)||d<1||d>30)return '请输入整数天数：1~30';
+  if(!Number.isInteger(d)||d<1||d>30)return fail(ERR_D,'d');
   const drink=p*3*d, hyg=p*2*d, total=drink+hyg;
-  return p+' 人 × '+d+' 天 ｜ 每人每天 5 L（饮 3 + 卫生 2）\n'+
+  const buckets=Math.ceil(total/5), bottles=Math.ceil(total*2);
+  const rawOut=p+' 人 × '+d+' 天 ｜ 每人每天 5 L（饮 3 + 卫生 2）\n'+
     '饮用 '+drink+' L｜卫生 '+hyg+' L\n'+
-    '合计 '+total+' L ≈ '+Math.ceil(total/5)+' 桶 5L ｜ '+Math.ceil(total*2)+' 瓶 500ml\n'+
+    '合计 '+total+' L ≈ '+buckets+' 桶 5L ｜ '+bottles+' 瓶 500ml\n'+
     '存放：阴凉避光，每 6 个月轮换；断水时优先保障饮用';
+  const pct1=Math.round(drink/total*100), pct2=Math.round(hyg/total*100);
+  const rows=[{rowId:'E00001',name:'饮用',vol:drink,pct:pct1},{rowId:'E00002',name:'卫生',vol:hyg,pct:pct2}];
+  const stats={status:'ok',p:p,d:d,drink:drink,hyg:hyg,total:total,buckets:buckets,bottles:bottles,perPersonDay:5,outputChars:rawOut.length,outputLines:4,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYEmwater={stats:stats,rows:rows};return out;
 }
 function fridgeCalc(s){
   const parts=String(s).split(/[,，]/).map(x=>x.trim());
