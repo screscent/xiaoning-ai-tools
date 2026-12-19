@@ -16860,10 +16860,13 @@
    "example": "salt,100000\npassword",
    "submitLabel": "计算",
    "composeMode": "raw",
-   "hint": "首行写「盐,迭代次数」，其后为密码；下方即时显示 PBKDF2-HMAC-SHA256 派生密钥、盐与迭代。",
+   "hint": "首行写「盐,迭代次数」，其后为密码；下方即时显示 PBKDF2-HMAC-SHA256 派生密钥、盐与迭代，并给出派生参数账本与 PBKDF2 TSV。",
    "empty": "输入盐与密码，查看派生密钥",
    "result": {
-    "view": "rv05"
+    "view": "rv06",
+    "title": "PBKDF2 派生结果",
+    "tag": "PBKDF2 · 派生参数账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -16891,12 +16894,16 @@
      }
     }
    ],
+   "copyLabel": "复制结果",
+   "shape": "hash-pbkdf2-ledger",
    "workspace": {
-    "model": "W-03",
-    "relation": "R3",
-    "layout": "pbkdf2-derive",
-    "result": "rv05",
-    "live": true
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "hash-pbkdf2-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    }
   },
   "uuidv3": {

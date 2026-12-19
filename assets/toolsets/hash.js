@@ -1332,7 +1332,27 @@ function hexBytes(h){return Uint8Array.from(String(h).match(/.{2}/g).map(x=>pars
 async function hmacAlgo(algo,key,msg){const enc=new TextEncoder();const k=await crypto.subtle.importKey('raw',enc.encode(key),{name:'HMAC',hash:algo},false,['sign']);const sig=await crypto.subtle.sign('HMAC',k,enc.encode(msg));return [...new Uint8Array(sig)].map(b=>b.toString(16).padStart(2,'0')).join('')}
 async function hmacSha1(s){const lines=String(s).split(/\r?\n/);if(lines.length<2)return '首行写密钥，其后为消息，如\nkey\nhello';const key=lines[0],msg=lines.slice(1).join('\n');return '算法 HMAC-SHA1\n密钥长度 '+key.length+'｜消息长度 '+msg.length+'\n'+await hmacAlgo('SHA-1',key,msg)}
 async function hmacSha512(s){const lines=String(s).split(/\r?\n/);if(lines.length<2)return '首行写密钥，其后为消息，如\nkey\nhello';const key=lines[0],msg=lines.slice(1).join('\n');return '算法 HMAC-SHA512\n密钥长度 '+key.length+'｜消息长度 '+msg.length+'\n'+await hmacAlgo('SHA-512',key,msg)}
-async function pbkdf2Gen(s){const lines=String(s).split(/\r?\n/);if(lines.length<2)return '首行写 盐,迭代次数，其后为密码，如\nsalt,100000\npassword';const parts=lines[0].split(/[,，]/).map(x=>x.trim());const salt=parts[0]||'salt';const iter=Math.max(1000,Math.min(1000000,Number(parts[1])||100000));const pwd=lines.slice(1).join('\n');const enc=new TextEncoder();const base=await crypto.subtle.importKey('raw',enc.encode(pwd),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:iter,hash:'SHA-256'},base,256);const hex=[...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,'0')).join('');return '算法 PBKDF2-HMAC-SHA256\n盐 '+salt+'｜迭代 '+iter+'｜长度 256 位\n'+hex}
+async function pbkdf2Gen(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const lines=rawAll.split(/\r?\n/);
+  if(lines.length<2)return fail('首行写 盐,迭代次数，其后为密码，如\nsalt,100000\npassword','value');
+  const parts=lines[0].split(/[,，]/).map(x=>x.trim());
+  const salt=parts[0]||'salt';
+  const iter=Math.max(1000,Math.min(1000000,Number(parts[1])||100000));
+  const pwd=lines.slice(1).join('\n');
+  const enc=new TextEncoder();const base=await crypto.subtle.importKey('raw',enc.encode(pwd),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:iter,hash:'SHA-256'},base,256);
+  const hex=[...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const rawOut='算法 PBKDF2-HMAC-SHA256\n盐 '+salt+'｜迭代 '+iter+'｜长度 256 位\n'+hex;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const vals=[['盐长度',salt.length],['密码长度',pwd.length],['密钥长度',hex.length]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,saltLen:salt.length,pwdLen:pwd.length,keyLen:hex.length,iter:iter,salt:salt,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPbkdf2={stats:stats,rows:rows};return outObj;
+}
 const NS_UUID={dns:'6ba7b810-9dad-11d1-80b4-00c04fd430c8',url:'6ba7b811-9dad-11d1-80b4-00c04fd430c8',oid:'6ba7b812-9dad-11d1-80b4-00c04fd430c8',x500:'6ba7b814-9dad-11d1-80b4-00c04fd430c8'};
 function uuidFmt(bytes,ver){const b=[...bytes].slice(0,16);b[6]=(b[6]&0x0f)|(ver<<4);b[8]=(b[8]&0x3f)|0x80;const h=b.map(x=>x.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)}
 function nsBytes(ns){const u=NS_UUID[String(ns).toLowerCase()]||String(ns);if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(u))return null;return hexBytes(u.replace(/-/g,''))}
