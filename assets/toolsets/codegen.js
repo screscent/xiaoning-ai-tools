@@ -7191,7 +7191,13 @@ function cgOpenapi(s){
   return 'openapi: 3.0.3\ninfo:\n  title: API\n  version: 1.0.0\npaths: {}\ncomponents:\n  schemas:\n    Root:\n'+lines(cgInfer(r.v),6).join('\n');
 }
 function cgAvro(s){
-  const r=cgRoot(s);if(r.err)return r.err;
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  let v;
+  try{ v=JSON.parse(rawAll); }catch(e){ return fail('JSON 解析失败：'+e.message,'value'); }
+  if(v===null||typeof v!=='object')return fail('请输入 JSON 对象或对象数组','value');
   const av=(n,nm)=>{
     if(n.t==='string')return 'string';
     if(n.t==='number')return 'double';
@@ -7201,8 +7207,23 @@ function cgAvro(s){
     if(n.t==='array')return {type:'array',items:av(n.of,nm+'Item')};
     return {type:'record',name:nm,fields:Object.keys(n.f).map(k=>({name:k,type:av(n.f[k],cgName(k,''))}))};
   };
-  const root=cgInfer(r.v);
-  return JSON.stringify(root.t==='array'?{type:'array',items:av(root.of,'Item')}:av(root,'Root'),null,2);
+  const root=cgInfer(v);
+  const schema=root.t==='array'?{type:'array',items:av(root.of,'Item')}:av(root,'Root');
+  const rawOut=JSON.stringify(schema,null,2);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  let totalFields=0,records=0,topFields=0;
+  (function walk(n,isRoot){
+    if(!n||typeof n!=='object')return;
+    if(n.type==='record'){records++;const fl=n.fields||[];totalFields+=fl.length;if(isRoot)topFields+=fl.length;fl.forEach(function(f){walk(f.type,false);});}
+    else if(n.type==='array'){walk(n.items,isRoot);}
+  })(schema,true);
+  const nestedRecords=Math.max(0,records-1);
+  const lines=rawOut.split('\n').length;
+  const vals=[['字段总数',totalFields],['嵌套 record',nestedRecords],['输出行数',lines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:lines,topFields:topFields,totalFields:totalFields,records:records,nestedRecords:nestedRecords,rootType:schema.type||'record',items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYAvroLedger={stats:stats,rows:rows};return outObj;
 }
 function cgEsMapping(s){
   const r=cgRoot(s);if(r.err)return r.err;
