@@ -630,8 +630,12 @@ function agentJsonSchema(s){
   return errs.length?'校验未通过，'+errs.length+' 处问题：\n'+errs.join('\n'):'校验通过：数据符合 schema';
 }
 function agentSysPrompt(s){
-  const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!lines.length)return '请输入「角色:…」「任务:…」「约束:…」「输出:…」，每行一项';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const lines=rawAll.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length)return fail('请输入「角色:…」「任务:…」「约束:…」「输出:…」，每行一项','value');
   const g={};
   for(const ln of lines){
     const m=ln.match(/^(角色|任务|约束|输出|风格|role|task|rule|output)\s*[:：]\s*(.+)$/i);
@@ -645,7 +649,13 @@ function agentSysPrompt(s){
   out.push('## 约束\n'+(sec('约束')||'- 不编造事实\n- 不确定时说明'));
   out.push('## 输出格式\n'+(sec('输出')||'（待补充：JSON/Markdown/表格）'));
   const miss=['角色','任务','输出'].filter(k=>!g[k]);
-  return '系统提示 '+(out.length-1)+' 节｜待补全 '+miss.length+' 项\n'+out.join('\n\n')+(miss.length?'\n\n待补全：'+miss.join('、'):'');
+  const rawOut='系统提示 '+(out.length-1)+' 节｜待补全 '+miss.length+' 项\n'+out.join('\n\n')+(miss.length?'\n\n待补全：'+miss.join('、'):'');
+  const filled=Object.keys(g).length,defaulted=g['约束']?0:1,missing=miss.length,sections=out.length-1;
+  const vals=[['已填写节',filled],['默认补全节',defaulted],['待补全节',missing]];
+  const mx=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,sections:sections,filled:filled,defaulted:defaulted,missing:missing,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSysprompt={stats:stats,rows:rows};return outObj;
 }
 function agentCiteFormat(s){
   const LIMITS={input:1000,output:10000};

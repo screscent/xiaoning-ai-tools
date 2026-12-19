@@ -18135,9 +18135,12 @@
    "compose": "{value}",
    "example": "角色:资深产品文案\n任务:把功能点改写成 3 条卖点\n约束:每条不超过 20 字，禁止夸大\n输出:Markdown 列表",
    "submitLabel": "计算",
-   "hint": "每行「角色:…」「任务:…」等标签；点击「计算」查看节数与待补全项。",
+   "hint": "每行「角色:…」「任务:…」等标签；点击「计算」查看节数与待补全项；并给出小节统计账本与小节 TSV。",
    "empty": "粘贴角色/任务/约束/输出后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "System Prompt 生成结果",
+    "tag": "系统提示/小节 · 小节统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -18165,7 +18168,18 @@
       "value": "任务:帮我总结这段文字"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-sysprompt-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-sysprompt-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::citeformat": {
    "toolset": "agent",
