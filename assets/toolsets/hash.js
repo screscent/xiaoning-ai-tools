@@ -1291,7 +1291,21 @@ async function sha1(s){
   const stats={status:'ok',inputChars:rawAll.length,inputBytes:bytes.length,outputChars:rawOut.length,digestLen:hex.length,outputLines:1,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
   const outObj=new String(rawOut);outObj.__xnYSha1Ledger={stats:stats,rows:rows};return outObj;
 }
-function sha256(s){return shaHex('SHA-256',s)}
+async function sha256(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const bytes=new TextEncoder().encode(rawAll);
+  const hex=await shaHex('SHA-256',rawAll);
+  const rawOut=hex;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const vals=[['字符长度',rawAll.length],['字节长度',bytes.length],['摘要长度',hex.length]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:bytes.length,outputChars:rawOut.length,digestLen:hex.length,outputLines:1,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSha256Ledger={stats:stats,rows:rows};return outObj;
+}
 function sha512(s){return shaHex('SHA-512',s)}
 function sha384(s){return shaHex('SHA-384',s)}
 async function hashAll(s){
