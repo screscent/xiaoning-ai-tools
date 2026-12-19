@@ -34323,8 +34323,14 @@
    "compose": "{query}",
    "example": "GET",
    "submitLabel": "查询",
-   "hint": "关键词大小写无关，可带 curl 前缀；输出分类、命令与可直接复制的参数示例。",
+   "hint": "关键词大小写无关，可带 curl 前缀；输出分类、命令与可直接复制的参数示例；并给出 curl 字段账本与 curl TSV。",
    "empty": "输入关键词（如 GET / POST JSON / 头部），点击「查询」查看命令",
+   "result": {
+    "view": "rv06",
+    "title": "curl 结果",
+    "tag": "curl · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "GET",
@@ -34350,7 +34356,17 @@
       "query": "xyz"
      }
     }
-   ]
+   ],
+   "shape": "devref-curl-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-curl-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::regex": {
    "toolset": "devref",

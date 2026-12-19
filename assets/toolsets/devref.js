@@ -3575,40 +3575,53 @@ function curlDetail([k,c,d,cat,tip]){
   return [k+' — '+d,'分类：'+cat,'命令：'+c,'说明：'+d,'提示：'+tip].join('\n');
 }
 function curlRef(s){
-  const raw=String(s).trim();
-  if(!raw)return '请输入关键词（如 GET / POST JSON / 头部）';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'query';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','query');
+  const raw=rawAll.trim();
+  if(!raw)return fail('请输入关键词（如 GET / POST JSON / 头部）','query');
   const toks=raw.toLowerCase().split(/[\s,，、/]+/).filter(t=>t&&t!=='curl');
-  if(!toks.length)return '请输入关键词（如 GET / POST JSON / 头部）';
+  if(!toks.length)return fail('请输入关键词（如 GET / POST JSON / 头部）','query');
   const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   const has=(hay,t)=>/^[a-z0-9._-]+$/.test(t)
     ?new RegExp('(^|[^a-z0-9])'+esc(t)+'([^a-z0-9]|$)').test(hay)
     :hay.includes(t);
-  const exact=CURL_REF.find(x=>x[0].toLowerCase()===raw.toLowerCase());
-  if(exact)return curlDetail(exact);
-  if(toks.length===1){
-    const one=CURL_REF.find(x=>x[0].toLowerCase()===toks[0]);
-    if(one)return curlDetail(one);
-  }
-  let hit=CURL_REF.filter(([k,c,d,cat,tip])=>{
-    const hay=[k,d,cat,tip].join(' ').toLowerCase();
-    return toks.every(t=>t.length>=2&&has(hay,t));
-  });
-  if(!hit.length){
-    hit=CURL_REF.filter(([k,c])=>{
-      const hay=[k,c].join(' ').toLowerCase();
-      return toks.every(t=>t.length>=2&&has(hay,t));
-    });
-  }
-  if(hit.length===1)return curlDetail(hit[0]);
-  if(hit.length>1){
-    const groups=[];
-    for(const cat of CURL_CAT_ORDER){
-      const rows=hit.filter(x=>x[3]===cat);
-      if(rows.length)groups.push('['+cat+']\n'+rows.map(([k,c,d])=>k+'：'+c+'\n '+d).join('\n'));
+  const exact=CURL_REF.find(row=>row[0].toLowerCase()===raw.toLowerCase());
+  let rawOut='',hits=0;
+  if(exact){rawOut=curlDetail(exact);hits=1;}
+  else{
+    const one=toks.length===1?CURL_REF.find(row=>row[0].toLowerCase()===toks[0]):null;
+    if(one){rawOut=curlDetail(one);hits=1;}
+    else{
+      let hit=CURL_REF.filter(row=>{
+        const hay=[row[0],row[2],row[3],row[4]].join(' ').toLowerCase();
+        return toks.every(t=>t.length>=2&&has(hay,t));
+      });
+      if(!hit.length){hit=CURL_REF.filter(row=>{
+        const hay=[row[0],row[1]].join(' ').toLowerCase();
+        return toks.every(t=>t.length>=2&&has(hay,t));
+      });}
+      if(hit.length===1){rawOut=curlDetail(hit[0]);hits=1;}
+      else if(hit.length>1){
+        const groups=[];
+        for(const cat of CURL_CAT_ORDER){
+          const rows=hit.filter(x=>x[3]===cat);
+          if(rows.length)groups.push('['+cat+']\n'+rows.map(x=>x[0]+'：'+x[1]+'\n '+x[2]).join('\n'));
+        }
+        rawOut='匹配 '+hit.length+' 条：\n'+groups.join('\n');hits=hit.length;
+      }else{
+        return fail('失败：未找到「'+raw+'」，可试 GET / POST JSON / 头部','query');
+      }
     }
-    return '匹配 '+hit.length+' 条：\n'+groups.join('\n');
   }
-  return '失败：未找到「'+raw+'」，可试 GET / POST JSON / 头部';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','query');
+  const linesArr=rawOut.split('\n');const outLines=linesArr.length;const tokens=toks.length;
+  const vals=[['命中条数',hits],['关键词数',tokens],['输出行数',outLines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:outLines,hits:hits,tokens:tokens,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYCurlLedger={stats:stats,rows:rows};return outObj;
 }
 
 // ===== 日期批处理（时间戳 / 工作日 / 批量加减 / 时区 / 格式化）=====
