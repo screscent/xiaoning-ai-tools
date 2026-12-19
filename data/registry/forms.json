@@ -21083,9 +21083,12 @@
    "compose": "{value}",
    "example": "{\"name\":\"Tom\",\"age\":3}",
    "submitLabel": "生成",
-   "hint": "粘贴 JSON，生成 SQL 建表语句；嵌套对象存为 JSONB；点击「生成」。",
+   "hint": "粘贴 JSON，生成 SQL 建表语句；嵌套对象存为 JSONB；点击「生成」；并给出 SQL 字段账本与 SQL TSV。",
    "empty": "粘贴 JSON 后点击「生成」",
    "result": {
+    "view": "rv06",
+    "title": "SQL 结果",
+    "tag": "SQL · 字段账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -21113,7 +21116,18 @@
       "value": "{bad}"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "shape": "codegen-sql-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "codegen-sql-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "codegen::rust": {
    "toolset": "codegen",

@@ -6331,14 +6331,32 @@ function cgJava(s){
   const outObj=new String(rawOut);outObj.__xnYJavaLedger={stats:stats,rows:rows};return outObj;
 }
 function cgSql(s){
-  const r=cgRoot(s);if(r.err)return r.err;
-  const v=Array.isArray(r.v)?r.v:[r.v];
-  const tree=cgInfer(v);
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  let v;
+  try{ v=JSON.parse(rawAll); }catch(e){ return fail('JSON 解析失败：'+e.message,'value'); }
+  if(v===null||typeof v!=='object')return fail('请输入 JSON 对象或对象数组','value');
+  const arr=Array.isArray(v)?v:[v];
+  const tree=cgInfer(arr);
   const f=tree.t==='object'?tree.f:(tree.of&&tree.of.t==='object'?tree.of.f:null);
-  if(!f||!Object.keys(f).length)return '请输入对象数组，如 [{"id":1,"name":"a"}]';
+  if(!f)return fail('请输入 JSON 对象或对象数组','value');
+  if(!Object.keys(f).length)return fail('请输入对象数组，如 [{"id":1,"name":"a"}]','value');
   const col=n=>n.t==='number'?'DOUBLE PRECISION':n.t==='boolean'?'BOOLEAN':n.t==='object'||n.t==='array'?'JSONB':'TEXT';
   const lines=Object.keys(f).map(k=>'  '+cgName(k,'snake')+' '+col(f[k])+(k==='id'?' PRIMARY KEY':''));
-  return 'CREATE TABLE data_table (\n'+lines.join(',\n')+'\n);';
+  const rawOut='CREATE TABLE data_table (\n'+lines.join(',\n')+'\n);';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const linesArr=rawOut.split('\n');
+  const fields=linesArr.filter(l=>l.indexOf('  ')===0).length;
+  const jsonb=linesArr.filter(l=>/ JSONB,?$/.test(l)).length;
+  const outLines=linesArr.length;
+  const rootKind=Array.isArray(v)?'array':'object';
+  const vals=[['字段总数',fields],['JSONB 列',jsonb],['输出行数',outLines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:outLines,fields:fields,jsonb:jsonb,rootKind:rootKind,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSqlLedger={stats:stats,rows:rows};return outObj;
 }
 
 // ===== 代码生成补充（Rust / Zod / C#）=====
