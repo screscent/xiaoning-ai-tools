@@ -34655,8 +34655,14 @@
    "compose": "{query}",
    "example": "Cache-Control",
    "submitLabel": "查询",
-   "hint": "指令名大小写无关；输出分类、示例与多个指令用逗号分隔的写法。",
+   "hint": "指令名大小写无关；输出分类、示例与多个指令用逗号分隔的写法；并给出 httpcache 字段账本与 httpcache TSV。",
    "empty": "输入关键词（如 Cache-Control / ETag / no-store），点击「查询」查看指令",
+   "result": {
+    "view": "rv06",
+    "title": "httpcache 结果",
+    "tag": "httpcache · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "Cache-Control",
@@ -34682,7 +34688,17 @@
       "query": "xyz"
      }
     }
-   ]
+   ],
+   "shape": "devref-httpcache-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-httpcache-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::cors": {
    "toolset": "devref",
