@@ -532,12 +532,24 @@ function agentRing(s){
   return '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="#e5e7eb" stroke-width="'+w+'"/><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 '+size/2+' '+size/2+')"/><text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" font-size="'+(size/5)+'" fill="#1f2937">'+pct+'%</text></svg>\n\n进度 '+pct+'%｜周长 '+c.toFixed(1)+'｜偏移 '+off.toFixed(1)
 }
 function agentTable2Json(s){
-  const rows=s.split(/\r?\n/).map(x=>x.trim()).filter(x=>x.startsWith('|'));
-  if(rows.length<2)return '请输入 Markdown 表格（| 开头，第二行分隔）';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const rows=rawAll.split(/\r?\n/).map(x=>x.trim()).filter(x=>x.startsWith('|'));
+  if(rows.length<2)return fail('请输入 Markdown 表格（| 开头，第二行分隔）','value');
   const cells=r=>r.replace(/^\||\|$/g,'').split('|').map(x=>x.trim());
   const head=cells(rows[0]);
-  const arr=rows.slice(2).map(cells).map(r=>{const o={};head.forEach((h,i)=>o[h]=r[i]??'');return o});
-  return '表格 '+arr.length+' 行 × '+head.length+' 列\n'+JSON.stringify(arr,null,2)
+  let empty=0;
+  const arr=rows.slice(2).map(cells).map(r=>{const o={};head.forEach((h,i)=>{const v=r[i]??'';o[h]=v;if(v==='')empty++});return o});
+  const json=JSON.stringify(arr,null,2);
+  const rawOut='表格 '+arr.length+' 行 × '+head.length+' 列\n'+json;
+  const dataCells=arr.length*head.length;
+  const vals=[['表头单元格',head.length],['数据单元格',dataCells],['空值单元格',empty]];
+  const mx=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rws=vals.map(function(it,k){return {rowId:'D'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,rows:arr.length,cols:head.length,emptyCells:empty,outputLines:rawOut.split('\n').length,items:rws.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTable2json={stats:stats,rows:rws};return outObj;
 }
 
 // ===== R1605 Agent 扩展（Prompt / 上下文 / RAG / 引用 / 成本）=====

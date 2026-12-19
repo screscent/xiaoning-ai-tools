@@ -17847,9 +17847,12 @@
    "compose": "{value}",
    "example": "| 名称 | 数量 |\n| --- | --- |\n| 小凝 | 2 |\n| 代码 | 3 |",
    "submitLabel": "计算",
-   "hint": "粘贴 Markdown 表格（| 开头）；点击「计算」生成 JSON 数组。",
+   "hint": "粘贴 Markdown 表格（| 开头）；点击「计算」生成 JSON 数组；并给出表格统计账本与表格 TSV。",
    "empty": "粘贴 Markdown 表格后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "Markdown 表格转 JSON 结果",
+    "tag": "表格/JSON · 表格统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -17877,7 +17880,18 @@
       "value": "| 名称 | 备注 |\n| --- | --- |\n| 小凝 |  |"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-table2json-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-table2json-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::promptcheck": {
    "toolset": "agent",
