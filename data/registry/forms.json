@@ -17657,9 +17657,12 @@
    "compose": "{value}",
    "example": "key,hello",
    "submitLabel": "计算",
-   "hint": "输入「密钥,消息」（首个逗号分隔）；点击「计算」查看 HMAC-SHA256 与加盐哈希。",
+   "hint": "输入「密钥,消息」（首个逗号分隔）；点击「计算」查看 HMAC-SHA256 与加盐哈希；并给出 HMAC 统计账本与 HMAC TSV。",
    "empty": "输入「密钥,消息」后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "HMAC 与加盐哈希结果",
+    "tag": "HMAC/哈希 · 字节统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -17687,7 +17690,18 @@
       "value": "key,a,b"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-hmac-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-hmac-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::jwt": {
    "toolset": "agent",

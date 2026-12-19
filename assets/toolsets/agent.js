@@ -486,8 +486,12 @@ function agentStructDiff(s){
   return out.length?'差异 '+out.length+' 处：\n'+out.join('\n'):'两段 JSON 结构一致'
 }
 async function agentHmac(s){
-  const i=s.indexOf(',');if(i<0)return '格式：密钥,消息';
-  const key=s.slice(0,i).trim(),msg=s.slice(i+1);
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const i=rawAll.indexOf(',');if(i<0)return fail('格式：密钥,消息','value');
+  const key=rawAll.slice(0,i).trim(),msg=rawAll.slice(i+1);
   try{
     const enc=new TextEncoder();
     const k=await crypto.subtle.importKey('raw',enc.encode(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);
@@ -495,8 +499,14 @@ async function agentHmac(s){
     const hex=[...new Uint8Array(sig)].map(b=>b.toString(16).padStart(2,'0')).join('');
     const salted=await crypto.subtle.digest('SHA-256',enc.encode(key+':'+msg));
     const shex=[...new Uint8Array(salted)].map(b=>b.toString(16).padStart(2,'0')).join('');
-    return 'HMAC-SHA256: '+hex+'\n加盐 SHA-256(key:msg): '+shex+'\n密钥长度 '+key.length+'｜消息长度 '+msg.length
-  }catch(e){return '失败：计算失败（'+e.message+'）'}
+    const rawOut='HMAC-SHA256: '+hex+'\n加盐 SHA-256(key:msg): '+shex+'\n密钥长度 '+key.length+'｜消息长度 '+msg.length;
+    const kb=enc.encode(key).length,mb=enc.encode(msg).length,digestBytes=64;
+    const vals=[['密钥字节',kb],['消息字节',mb],['摘要字节',digestBytes]];
+    const mx=Math.max.apply(null,vals.map(function(x){return x[1]}));
+    const rows=vals.map(function(it,k2){return {rowId:'H'+String(k2+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+    const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,keyChars:key.length,msgChars:msg.length,keyBytes:kb,msgBytes:mb,hmacBytes:32,digestBytes:digestBytes,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+    const outObj=new String(rawOut);outObj.__xnYHmac={stats:stats,rows:rows};return outObj;
+  }catch(e){return fail('失败：计算失败（'+e.message+'）','value')}
 }
 function agentJwt(s){
   const LIMITS={input:1000,output:10000};
