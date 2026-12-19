@@ -16300,10 +16300,13 @@
    "composeMode": "raw",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "输入文本，下方即时显示 MD5 的 128 位摘要（32 位十六进制）；已不安全，仅用于兼容；标准样本 123456789 → 25f9e794…。",
+   "hint": "输入文本，下方即时显示 MD5 的 128 位摘要（32 位十六进制）；已不安全，仅用于兼容；标准样本 123456789 → 25f9e794…；并给出 MD5 长度账本与 MD5 TSV。",
    "empty": "输入文本，查看 MD5 摘要",
    "result": {
-    "view": "rv05"
+    "view": "rv06",
+    "title": "MD5 摘要结果",
+    "tag": "MD5 · 长度统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -16331,12 +16334,16 @@
      }
     }
    ],
+   "copyLabel": "复制结果",
+   "shape": "hash-md5-ledger",
    "workspace": {
-    "model": "W-03",
-    "relation": "R3",
-    "layout": "md5-seal",
-    "result": "rv05",
-    "live": true
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "hash-md5-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    }
   },
   "sha1": {
