@@ -15752,10 +15752,13 @@
    "compose": "{value}",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "粘贴文本，下方即时生成 CRC32C（Castagnoli）8 位十六进制校验值与十进制；标准样本 123456789 → e3069283。",
+   "hint": "粘贴文本，下方即时生成 CRC32C（Castagnoli）8 位十六进制校验值与十进制；标准样本 123456789 → e3069283；并给出 CRC32C 长度账本与 CRC32C TSV。",
    "empty": "输入文本，查看 CRC32C 校验和",
    "result": {
-    "view": "rv05"
+    "view": "rv06",
+    "title": "CRC32C 校验和结果",
+    "tag": "CRC32C · 长度统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -15784,12 +15787,15 @@
     }
    ],
    "composeMode": "raw",
+   "shape": "hash-crc32c-ledger",
    "workspace": {
-    "model": "W-03",
-    "relation": "R3",
-    "layout": "crc32c-seal",
-    "result": "rv05",
-    "live": true
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "hash-crc32c-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    }
   },
   "djb2": {
