@@ -33862,8 +33862,14 @@
    "compose": "{query}",
    "example": "撤销",
    "submitLabel": "查询",
-   "hint": "输入关键词（撤销/回滚/分支/合并/查看/标签/暂存/远程/冲突/配置），也支持命令片段如 revert。",
+   "hint": "输入关键词（撤销/回滚/分支/合并/查看/标签/暂存/远程/冲突/配置），也支持命令片段如 revert；并给出 git 字段账本与 git TSV。",
    "empty": "输入关键词，再点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "git 结果",
+    "tag": "git · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "撤销",
@@ -33889,7 +33895,17 @@
       "query": "xxx"
      }
     }
-   ]
+   ],
+   "shape": "devref-git-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-git-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::port": {
    "toolset": "devref",

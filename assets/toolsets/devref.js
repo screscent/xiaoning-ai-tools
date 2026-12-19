@@ -3116,14 +3116,26 @@ function cronExplain(s){
 }
 const GIT_MAP={撤销:['git restore <file>  # 丢弃工作区修改','git restore --staged <file>  # 取消暂存','git revert <commit>  # 反向提交（安全）','git reset --hard <commit>  # 丢弃改动（危险）','git clean -fd  # 清理未跟踪文件（危险）'],回滚:['git revert <commit>','git reset --soft <commit>  # 保留改动','git reset --hard <commit>  # 丢弃改动（危险）','git reflog  # 找回误删提交'],分支:['git switch -c <name>','git branch -a','git switch <name>','git branch -d <name>'],合并:['git merge <branch>','git rebase <branch>','git merge --abort','git cherry-pick <commit>'],查看:['git log --oneline --graph','git status -sb','git diff --stat','git blame <file>'],标签:['git tag v1.0.0','git push origin --tags','git tag -d v1.0.0','git push origin :refs/tags/v1.0.0'],暂存:['git stash push -m "msg"','git stash list','git stash pop','git stash drop'],远程:['git remote -v','git fetch --prune','git pull --rebase','git push -u origin <branch>'],冲突:['git status  # 查看冲突文件','git diff --name-only --diff-filter=U','git add <file>  # 标记已解决','git rebase --continue  # 或 git merge --abort'],配置:['git config --global user.name "name"','git config --global user.email "mail"','git config --list','git config --global core.editor vim']};
 function gitHelp(s){
-  const raw=String(s).trim();
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'query';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','query');
+  const raw=rawAll.trim();
   const keys=Object.keys(GIT_MAP);
-  if(!raw)return '请输入关键词（'+keys.join(' / ')+'），也支持命令片段如 revert';
+  const emptyMsg='请输入关键词（'+keys.join(' / ')+'），也支持命令片段如 revert';
+  if(!raw)return fail(emptyMsg,'query');
   const toks=raw.split(/[\s,，、/]+/).filter(t=>t&&t.toLowerCase()!=='git');
-  if(!toks.length)return '请输入关键词（'+keys.join(' / ')+'），也支持命令片段如 revert';
+  if(!toks.length)return fail(emptyMsg,'query');
   const hits=keys.filter(k=>toks.some(t=>{const q=t.toLowerCase();return k.indexOf(t)>=0||GIT_MAP[k].some(c=>c.toLowerCase().indexOf(q)>=0)}));
-  if(!hits.length)return '失败：未收录「'+raw+'」，可试 '+keys.join(' / ');
-  return hits.map(k=>k+'：\n'+GIT_MAP[k].map(c=>'- '+c).join('\n')).join('\n\n');
+  if(!hits.length)return fail('失败：未收录「'+raw+'」，可试 '+keys.join(' / '),'query');
+  const rawOut=hits.map(k=>k+'：\n'+GIT_MAP[k].map(c=>'- '+c).join('\n')).join('\n\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','query');
+  const linesArr=rawOut.split('\n');const outLines=linesArr.length;const tokens=toks.length;
+  const vals=[['命中条数',hits.length],['关键词数',tokens],['输出行数',outLines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:outLines,hits:hits.length,tokens:tokens,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYGitLedger={stats:stats,rows:rows};return outObj;
 }
 const PORTS={20:'FTP 数据',21:'FTP 控制',22:'SSH',23:'Telnet',25:'SMTP',53:'DNS',67:'DHCP',68:'DHCP 客户端',69:'TFTP',80:'HTTP',110:'POP3',123:'NTP',135:'RPC',137:'NetBIOS 名称',138:'NetBIOS 数据报',139:'NetBIOS 会话',143:'IMAP',161:'SNMP',162:'SNMP Trap',389:'LDAP',443:'HTTPS',445:'SMB',465:'SMTPS',514:'Syslog',587:'SMTP 提交',636:'LDAPS',873:'rsync',993:'IMAPS',995:'POP3S',1080:'SOCKS',1433:'SQL Server',1521:'Oracle',2049:'NFS',2181:'ZooKeeper',2375:'Docker',2376:'Docker TLS',3000:'Node 开发',3306:'MySQL',3389:'RDP',5432:'PostgreSQL',5601:'Kibana',5672:'AMQP',6379:'Redis',6443:'Kubernetes API',8080:'HTTP 备用',8443:'HTTPS 备用',8888:'Jupyter',9000:'PHP-FPM',9092:'Kafka',9200:'Elasticsearch',9300:'Elasticsearch 集群',11211:'Memcached',27017:'MongoDB'};
 function portLookup(s){
