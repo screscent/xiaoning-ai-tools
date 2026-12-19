@@ -17323,9 +17323,12 @@
    "compose": "{value}",
    "example": "一月:12\n二月:18\n三月:9\n四月:24",
    "submitLabel": "计算",
-   "hint": "每行一个「标签:数值」；点击「计算」生成 SVG 柱状图与最大绝对值。",
+   "hint": "每行一个「标签:数值」；点击「计算」生成 SVG 柱状图与最大绝对值；并给出图表结构账本与图表 TSV。",
    "empty": "输入至少一行「标签:数值」后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "SVG 柱状图生成结果",
+    "tag": "图表 · 信号统计账本",
     "primaryIndex": 2
    },
    "presets": [
@@ -17353,7 +17356,18 @@
       "value": "毛利率:3.5\n净利率:1.2"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-chart-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-chart-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "batchlist": {
    "toolset": "agent",
