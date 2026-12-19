@@ -6980,22 +6980,38 @@ function mdTableSort(s){
 
 
 function washCalc(s){
-  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const LIMITS={input:1000,output:10000};
+  const MISS='请输入衣物重量（1~20 kg），如 5',RANGE='请输入衣物重量：1~20 kg',D_ERR='请选择脏污程度：1 轻度 / 2 中度 / 3 重度';
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'kg';return out};
+  const NUM=/^\d+(?:\.\d+)?$/;
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','kg');
+  const parts=rawAll.split(/[,，]/).map(x=>x.trim());
+  if(parts.length>2)return fail(MISS,'kg');
   const kgRaw=parts[0]||'';
-  if(kgRaw==='')return '请输入衣物重量（1~20 kg），如 5';
+  if(kgRaw==='')return fail(MISS,'kg');
+  if(!NUM.test(kgRaw))return fail(RANGE,'kg');
   const kg=Number(kgRaw);
-  if(!Number.isFinite(kg)||kg<1||kg>20)return '请输入衣物重量：1~20 kg';
+  if(!Number.isFinite(kg)||kg<1||kg>20)return fail(RANGE,'kg');
   const dRaw=(parts[1]||'').trim();
-  const d=dRaw===''?2:Number(dRaw);
+  let d=2;
+  if(dRaw!==''){
+    const dv=Number(dRaw);
+    if(!Number.isFinite(dv)||!Number.isInteger(dv)||![1,2,3].includes(dv))return fail(D_ERR,'d');
+    d=dv;
+  }
   const names={1:'轻度',2:'中度',3:'重度'};
-  if(!names[d])return '请选择脏污程度：1 轻度 / 2 中度 / 3 重度';
-  const water=Math.round(kg*12+d*3);
+  const base=Math.round(kg*12), extra=d*3, water=base+extra;
   const soap=Math.round(kg*7+d*5);
   const rinse=d+1, soak=[0,10,15,20][d];
-  return kg+' kg × '+names[d]+'（'+d+'/3）\n'+
+  const rawOut=kg+' kg × '+names[d]+'（'+d+'/3）\n'+
     '用水约 '+water+' L｜洗涤剂约 '+soap+' ml\n'+
     '漂洗 '+rinse+' 次｜浸泡 '+soak+' 分钟\n'+
     '提示：重度污渍先局部预处理；机洗选标准程序，水温 ≤40℃';
+  const items=[['基础用水',base],['脏污附加',extra],['合计用水',water]];
+  const rows=items.map(function(it,i){return {rowId:'W'+String(i+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:Math.round(it[1]/water*100)};});
+  const stats={status:'ok',kg:kg,d:d,dirty:names[d],water:water,waterBase:base,waterExtra:extra,soap:soap,rinse:rinse,soak:soak,outputChars:rawOut.length,outputLines:4,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYWash={stats:stats,rows:rows};return out;
 }
 function petFood(s){
   const LIMITS={input:1000,output:10000};

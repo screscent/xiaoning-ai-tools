@@ -2955,10 +2955,13 @@
    "compose": "{kg},{d}",
    "example": "5,2",
    "submitLabel": "计算",
-   "hint": "填写衣物重量并选择脏污程度，一次给出用水量、洗涤剂、漂洗次数与浸泡建议。",
+   "hint": "填衣物重量并选脏污程度，一次给出用水量、洗涤剂、漂洗次数、浸泡建议与用水账本；带用水 TSV。",
    "empty": "填写衣物重量与脏污程度后点击「计算」",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "洗衣机用量估算结果",
+    "tag": "用水/洗涤 · 用水账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -2989,7 +2992,18 @@
       "d": "3"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "life-wash-water-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "life-wash-water-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "petfood": {
    "toolset": "life",
