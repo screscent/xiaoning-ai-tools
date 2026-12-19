@@ -1338,7 +1338,29 @@ function uuidFmt(bytes,ver){const b=[...bytes].slice(0,16);b[6]=(b[6]&0x0f)|(ver
 function nsBytes(ns){const u=NS_UUID[String(ns).toLowerCase()]||String(ns);if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(u))return null;return hexBytes(u.replace(/-/g,''))}
 async function uuidNamed(s,ver){const t=String(s);const i=t.indexOf('|');if(i<0)return '格式：命名空间|名称，命名空间可用 dns/url/oid/x500 或 UUID';const ns=nsBytes(t.slice(0,i).trim());if(!ns)return '命名空间无效，可用 dns/url/oid/x500 或标准 UUID';const name=new TextEncoder().encode(t.slice(i+1));const buf=new Uint8Array(ns.length+name.length);buf.set(ns);buf.set(name,ns.length);const dig=ver===3?hexBytes(md5Bytes(buf)):new Uint8Array(await crypto.subtle.digest('SHA-1',buf));return 'UUID v'+ver+'：'+uuidFmt(dig,ver)+'\n命名空间 '+t.slice(0,i).trim()+'｜名称 '+t.slice(i+1)}
 function uuidV3(s){return uuidNamed(s,3)}
-function uuidV5(s){return uuidNamed(s,5)}
+async function uuidV5(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const i=rawAll.indexOf('|');
+  if(i<0)return fail('格式：命名空间|名称，命名空间可用 dns/url/oid/x500 或 UUID','value');
+  const nsToken=rawAll.slice(0,i).trim();
+  const nsMap={dns:'6ba7b810-9dad-11d1-80b4-00c04fd430c8',url:'6ba7b811-9dad-11d1-80b4-00c04fd430c8',oid:'6ba7b812-9dad-11d1-80b4-00c04fd430c8',x500:'6ba7b814-9dad-11d1-80b4-00c04fd430c8'};
+  const nsUuid=nsMap[nsToken.toLowerCase()]||nsToken;
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(nsUuid))return fail('命名空间无效，可用 dns/url/oid/x500 或标准 UUID','value');
+  const nsHex=nsUuid.replace(/-/g,'').toLowerCase();const ns=new Uint8Array(16);for(let k=0;k<16;k++)ns[k]=parseInt(nsHex.slice(k*2,k*2+2),16);
+  const name=rawAll.slice(i+1);const nameBytes=new TextEncoder().encode(name);const buf=new Uint8Array(16+nameBytes.length);buf.set(ns);buf.set(nameBytes,16);
+  const dig=new Uint8Array(await crypto.subtle.digest('SHA-1',buf));
+  const uuid=uuidFmt(dig,5);
+  const rawOut='UUID v5：'+uuid+'\n命名空间 '+nsToken+'｜名称 '+name;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const vals=[['命名空间长度',nsToken.length],['名称长度',name.length],['UUID 长度',uuid.length]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'U'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,nsLen:nsToken.length,nameLen:name.length,uuidLen:uuid.length,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYUuid={stats:stats,rows:rows};return outObj;
+}
 function crc32c(s){const bytes=new TextEncoder().encode(String(s));let c=0xFFFFFFFF;for(const b of bytes){c^=b;for(let i=0;i<8;i++)c=(c&1)?((c>>>1)^0x82F63B78):(c>>>1)}const v=(c^0xFFFFFFFF)>>>0;return 'CRC32C (Castagnoli) '+v.toString(16).padStart(8,'0')+'\n十进制 '+v}
 function crc16ccitt(s){const bytes=new TextEncoder().encode(String(s));let c=0xFFFF;for(const b of bytes){c^=b<<8;for(let i=0;i<8;i++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}return 'CRC16/CCITT-FALSE '+c.toString(16).toUpperCase().padStart(4,'0')+'\n十进制 '+c}
 function murmur3(s){const b=new TextEncoder().encode(String(s));let h=0;const c1=0xcc9e2d51,c2=0x1b873593;for(let i=0;i+4<=b.length;i+=4){let k=b[i]|(b[i+1]<<8)|(b[i+2]<<16)|(b[i+3]<<24);k=Math.imul(k,c1);k=(k<<15)|(k>>>17);k=Math.imul(k,c2);h^=k;h=(h<<13)|(h>>>19);h=(Math.imul(h,5)+0xe6546b64)|0}const rem=b.length&3;if(rem){let k=0;for(let i=0;i<rem;i++)k|=b[b.length-rem+i]<<(8*i);k=Math.imul(k,c1);k=(k<<15)|(k>>>17);k=Math.imul(k,c2);h^=k}h^=b.length;h^=h>>>16;h=Math.imul(h,0x85ebca6b);h^=h>>>13;h=Math.imul(h,0xc2b2ae35);h^=h>>>16;h>>>=0;return 'MurmurHash3 x86_32 '+h.toString(16).padStart(8,'0')+'\n十进制 '+h}
