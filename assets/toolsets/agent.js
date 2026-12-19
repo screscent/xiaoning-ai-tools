@@ -433,12 +433,22 @@ function agentNameCase(s){
     '\nCONSTANT_CASE: '+words.join('_').toUpperCase()
 }
 function agentRecovery(s){
-  const m=s.trim().match(/^(\d+)\s*[x×,\s]\s*(\d+)$/);if(!m)return '格式：10,4（组数,每组字符数）';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const m=rawAll.trim().match(/^(\d+)\s*[x×,\s]\s*(\d+)$/);if(!m)return fail('格式：10,4（组数,每组字符数）','value');
   const groups=Math.min(Math.max(+m[1],1),200),len=Math.min(Math.max(+m[2],4),12);
   const cs='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const buf=new Uint32Array(groups*len);
   (crypto.getRandomValues?crypto.getRandomValues(buf):buf.forEach((_,i)=>buf[i]=Math.random()*4294967296));
   const codes=[];for(let g=0;g<groups;g++){let c='';for(let i=0;i<len;i++)c+=cs[buf[g*len+i]%cs.length];codes.push(c.slice(0,Math.ceil(len/2))+'-'+c.slice(Math.ceil(len/2)))}
-  return '恢复码 '+groups+' 组 × '+len+' 位（去除易混 0O1I）\n'+codes.join('\n')
+  const rawOut='恢复码 '+groups+' 组 × '+len+' 位（去除易混 0O1I）\n'+codes.join('\n');
+  const chars=groups*len;
+  const vals=[['组数',groups],['位长',len],['字符数',chars]];
+  const mx=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'R'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,groups:groups,len:len,chars:chars,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYRecovery={stats:stats,rows:rows};return outObj;
 }
 function agentHeaders(s){
   const LIMITS={input:1000,output:10000};

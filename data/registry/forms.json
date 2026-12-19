@@ -17463,9 +17463,12 @@
    "compose": "{value}",
    "example": "10,4",
    "submitLabel": "计算",
-   "hint": "输入「组数,位长」（如 10,4）；点击「计算」生成恢复码（去除易混字符）。",
+   "hint": "输入「组数,位长」（如 10,4）；点击「计算」生成恢复码（去除易混字符）；并给出参数账本与恢复码 TSV。",
    "empty": "输入「组数,位长」后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "恢复码生成结果",
+    "tag": "恢复码/参数 · 三类参数账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -17493,7 +17496,18 @@
       "value": "5x10"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-recovery-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-recovery-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "headers": {
    "toolset": "agent",
