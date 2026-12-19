@@ -441,16 +441,30 @@ function agentRecovery(s){
   return '恢复码 '+groups+' 组 × '+len+' 位（去除易混 0O1I）\n'+codes.join('\n')
 }
 function agentHeaders(s){
-  const t=String(s||'').trim();
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'topic';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','topic');
+  const t=rawAll.trim();
   const status='HTTP 状态码速查\n200 OK｜201 Created｜204 No Content\n301 永久重定向｜302 临时重定向｜304 Not Modified\n400 参数错误｜401 未认证｜403 无权限｜404 不存在｜409 冲突｜422 语义错误｜429 限流\n500 服务端错误｜502 网关错误｜503 不可用｜504 网关超时';
   const req='常用请求头\nAccept｜Accept-Encoding｜Authorization｜Content-Type｜Cookie｜Origin｜Referer｜User-Agent｜X-Request-Id';
   const res='常用响应头\nCache-Control｜Content-Type｜ETag｜Location｜Set-Cookie｜Strict-Transport-Security｜X-Content-Type-Options';
   const chk='排查顺序：确认状态码 → 看 X-Request-Id 关联日志 → 核 Request/Response 头 → 复现请求';
-  if(t==='状态码')return status;
-  if(t==='请求头')return req;
-  if(t==='响应头')return res;
-  if(t==='排查顺序')return chk;
-  return status+'\n\n'+req+'\n\n'+res+'\n\n'+chk;
+  let rawOut,topic;
+  if(t==='状态码'){rawOut=status;topic='状态码'}
+  else if(t==='请求头'){rawOut=req;topic='请求头'}
+  else if(t==='响应头'){rawOut=res;topic='响应头'}
+  else if(t==='排查顺序'){rawOut=chk;topic='排查顺序'}
+  else {rawOut=status+'\n\n'+req+'\n\n'+res+'\n\n'+chk;topic='全部'}
+  const codes=rawOut.match(/\b\d{3}\b/g);const statusCodes=codes?codes.length:0;
+  const lines=rawOut.split('\n');
+  const nextCount=function(title){const idx=lines.indexOf(title);return idx>=0&&lines[idx+1]?lines[idx+1].split('｜').length:0};
+  const reqHeaders=nextCount('常用请求头'),resHeaders=nextCount('常用响应头');
+  const vals=[['状态码',statusCodes],['请求头',reqHeaders],['响应头',resHeaders]];
+  const mx=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'T'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,topic:topic,statusCodes:statusCodes,reqHeaders:reqHeaders,resHeaders:resHeaders,outputLines:lines.length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYHeaders={stats:stats,rows:rows};return outObj;
 }
 function agentZod(s){
   const LIMITS={input:1000,output:10000};

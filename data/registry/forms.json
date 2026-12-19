@@ -17515,9 +17515,12 @@
    "compose": "{topic}",
    "example": "全部",
    "submitLabel": "计算",
-   "hint": "选择速查主题；点击「计算」查看状态码/请求头/响应头与排查顺序。",
+   "hint": "选择速查主题；点击「计算」查看状态码/请求头/响应头与排查顺序；并给出速查项账本与 Headers TSV。",
    "empty": "选择速查主题后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "HTTP 速查结果",
+    "tag": "HTTP/速查 · 三类速查项账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -17545,7 +17548,18 @@
       "topic": "响应头"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-headers-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-headers-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "zod": {
    "toolset": "agent",
