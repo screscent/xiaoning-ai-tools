@@ -542,8 +542,12 @@ function agentTable2Json(s){
 
 // ===== R1605 Agent 扩展（Prompt / 上下文 / RAG / 引用 / 成本）=====
 function agentPromptCheck(s){
-  const t=String(s);
-  if(!t.trim())return '请输入 Prompt 文本，检查结构完整度';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const t=rawAll;
+  if(!t.trim())return fail('请输入 Prompt 文本，检查结构完整度','value');
   const has=(re)=>re.test(t);
   const items=[
     ['角色设定',has(/(你是|您是一位|作为一个|扮演|You are|Act as)/i),'补充「你是一名…」的角色设定'],
@@ -552,11 +556,16 @@ function agentPromptCheck(s){
     ['输出格式',has(/(输出格式|格式为|返回|JSON|Markdown|表格|列表|format|output)/i),'说明期望输出结构（如 JSON/表格）'],
     ['示例',has(/(示例|例如|比如|样例|example|e\.g\.)/i),'给 1 个输入→输出示例'],
   ];
-  const score=items.filter(x=>x[1]).length*20;
-  const miss=items.filter(x=>!x[1]);
-  return 'Prompt 结构得分 '+score+'/100（'+items.filter(x=>x[1]).length+'/5 项）\n'+
+  const passed=items.filter(x=>x[1]).length;const score=passed*20;const miss=items.filter(x=>!x[1]);
+  const rawOut='Prompt 结构得分 '+score+'/100（'+passed+'/5 项）\n'+
     items.map(([n,ok])=>(ok?'✓ ':'✗ ')+n).join('\n')+
-    (miss.length?'\n\n建议补全：\n'+miss.map(x=>'- '+x[0]+'：'+x[2]).join('\n'):'\n\n结构完整，可直接使用')
+    (miss.length?'\n\n建议补全：\n'+miss.map(x=>'- '+x[0]+'：'+x[2]).join('\n'):'\n\n结构完整，可直接使用');
+  const g1=(items[0][1]?1:0)+(items[1][1]?1:0),g2=(items[2][1]?1:0)+(items[3][1]?1:0),g3=items[4][1]?1:0;
+  const vals=[['角色/任务',g1],['约束/格式',g2],['示例',g3]];
+  const mx=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'H'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,score:score,passed:passed,missing:miss.length,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPromptcheck={stats:stats,rows:rows};return outObj;
 }
 function agentTokenBudget(s){
   const LIMITS={input:1000,output:10000};

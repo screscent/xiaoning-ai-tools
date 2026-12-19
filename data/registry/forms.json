@@ -17895,9 +17895,12 @@
    "compose": "{value}",
    "example": "你是一名资深产品文案。\n任务：把功能点改写成 3 条卖点。\n约束：每条不超过 20 字，禁止夸大。\n输出格式：Markdown 列表。\n示例：输入「导出」→ 输出「一键导出，报告随取随用」。",
    "submitLabel": "计算",
-   "hint": "粘贴 Prompt；点击「计算」查看结构得分与补全建议。",
+   "hint": "粘贴 Prompt；点击「计算」查看结构得分与补全建议；并给出结构统计账本与结构 TSV。",
    "empty": "粘贴 Prompt 后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "Prompt 结构检查结果",
+    "tag": "Prompt/结构 · 结构统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -17925,7 +17928,18 @@
       "value": "帮我总结这段文字"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-promptcheck-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-promptcheck-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::tokenbudget": {
    "toolset": "agent",
