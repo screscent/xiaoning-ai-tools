@@ -3412,10 +3412,14 @@ const DOCKER_CMDS=[
 ];
 const DOCKER_CAT_ORDER=['镜像','容器','日志','文件','网络','存储','编排','清理','调试'];
 function dockerHelp(s){
-  const raw=String(s).trim();
-  if(!raw)return '请输入关键词（如 构建 / 运行 / 日志 / 清理）';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'query';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','query');
+  const raw=rawAll.trim();
+  if(!raw)return fail('请输入关键词（如 构建 / 运行 / 日志 / 清理）','query');
   const toks=raw.toLowerCase().split(/[\s,，、/]+/).filter(t=>t&&t!=='docker');
-  if(!toks.length)return '请输入关键词（如 构建 / 运行 / 日志 / 清理）';
+  if(!toks.length)return fail('请输入关键词（如 构建 / 运行 / 日志 / 清理）','query');
   const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   const has=(hay,t)=>/^[a-z0-9._-]+$/.test(t)
     ?new RegExp('(^|[^a-z0-9])'+esc(t)+'([^a-z0-9]|$)').test(hay)
@@ -3424,41 +3428,28 @@ function dockerHelp(s){
     const hay=[k,c,d,cat,tip].join(' ').toLowerCase();
     return toks.every(t=>t.length>=2&&has(hay,t));
   });
+  let rawOut='',hits=0;
   if(hit.length===1){
     const [k,c,d,cat,tip]=hit[0];
-    return [k+' — '+d,'分类：'+cat,'命令：'+c,'说明：'+d,'提示：'+tip].join('\n');
-  }
-  if(hit.length>1){
+    rawOut=[k+' — '+d,'分类：'+cat,'命令：'+c,'说明：'+d,'提示：'+tip].join('\n');hits=1;
+  }else if(hit.length>1){
     const groups=[];
     for(const cat of DOCKER_CAT_ORDER){
       const rows=hit.filter(x=>x[3]===cat);
       if(rows.length)groups.push('['+cat+']\n'+rows.map(([k,c,d])=>k+'：'+c+'\n '+d).join('\n'));
     }
-    return '匹配 '+hit.length+' 条命令：\n'+groups.join('\n');
+    rawOut='匹配 '+hit.length+' 条命令：\n'+groups.join('\n');hits=hit.length;
+  }else{
+    return fail('失败：未找到「'+raw+'」，可试 构建 / 运行 / 日志 / 清理','query');
   }
-  return '失败：未找到「'+raw+'」，可试 构建 / 运行 / 日志 / 清理';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','query');
+  const linesArr=rawOut.split('\n');const outLines=linesArr.length;const tokens=toks.length;
+  const vals=[['命中条数',hits],['关键词数',tokens],['输出行数',outLines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:outLines,hits:hits,tokens:tokens,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDockerLedger={stats:stats,rows:rows};return outObj;
 }
-
-// ===== 开发速查再补充（SQL / SSH / curl）=====
-const SQL_REF=[
- ['SELECT','SELECT id, name FROM users WHERE age >= 18 ORDER BY id DESC LIMIT 20;','查询字段与过滤排序','查询','LIMIT 限制行数；避免 SELECT *'],
- ['JOIN','SELECT o.id, u.name FROM orders o LEFT JOIN users u ON u.id = o.user_id;','左连接两表','查询','LEFT JOIN 保留左表；ON 指定连接条件'],
- ['GROUP BY','SELECT city, COUNT(*) AS cnt FROM users GROUP BY city HAVING cnt > 10;','分组聚合','查询','HAVING 过滤聚合结果'],
- ['子查询','SELECT * FROM t WHERE id IN (SELECT user_id FROM orders WHERE amount > 100);','子查询过滤','查询','IN 子查询；大结果集改用 JOIN'],
- ['去重','SELECT DISTINCT city FROM users;','结果去重','查询','DISTINCT 作用于整行'],
- ['分页','SELECT * FROM t ORDER BY id LIMIT 20 OFFSET 40; -- 第 3 页','分页查询','查询','OFFSET=(页-1)*每页；深分页用游标'],
- ['窗口函数','SELECT id, ROW_NUMBER() OVER (PARTITION BY city ORDER BY id) AS rn FROM users;','窗口函数编号','查询','PARTITION BY 分组，不减少行数'],
- ['INSERT','INSERT INTO users (name, age) VALUES (?, ?), (?, ?);','插入多行','写入','占位符 ? 防注入；批量插入更快'],
- ['UPDATE','UPDATE users SET name = ? WHERE id = ?;','更新一行','写入','务必带 WHERE，否则全表更新'],
- ['DELETE','DELETE FROM users WHERE id = ?;','删除一行','写入','务必带 WHERE；先 SELECT 验证'],
- ['UPSERT','INSERT INTO t (id, v) VALUES (?, ?) ON CONFLICT (id) DO UPDATE SET v = EXCLUDED.v;','冲突时更新','写入','PostgreSQL 语法；MySQL 用 ON DUPLICATE KEY'],
- ['建表','CREATE TABLE users (id BIGINT PRIMARY KEY, name TEXT NOT NULL, created_at TIMESTAMP DEFAULT now());','创建表','结构','主键 + NOT NULL + 默认值'],
- ['索引','CREATE INDEX idx_users_city ON users(city);','创建索引','结构','高选择性列建索引；写多表慎建'],
- ['ALTER','ALTER TABLE users ADD COLUMN email TEXT;','修改表结构','结构','大表加列注意锁与默认值'],
- ['事务','BEGIN; UPDATE accounts SET balance = balance - 100 WHERE id = 1; COMMIT;','事务提交','事务','异常时 ROLLBACK；保持事务短小'],
- ['EXPLAIN','EXPLAIN ANALYZE SELECT * FROM users WHERE city = \'SH\';','查看执行计划','调试','关注 Seq Scan / Index Scan 与耗时']
-];
-const SQL_CAT_ORDER=['查询','写入','结构','事务','调试'];
 function sqlDetail([k,c,d,cat,tip]){
   return [k+' — '+d,'分类：'+cat,'示例：'+c,'说明：'+d,'提示：'+tip].join('\n');
 }

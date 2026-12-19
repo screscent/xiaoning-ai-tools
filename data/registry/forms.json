@@ -34191,8 +34191,14 @@
    "compose": "{query}",
    "example": "构建",
    "submitLabel": "查询",
-   "hint": "大小写无关，可带 docker 前缀；输出分类、命令与常用参数提示。",
+   "hint": "大小写无关，可带 docker 前缀；输出分类、命令与常用参数提示；并给出 docker 字段账本与 docker TSV。",
    "empty": "输入关键词（如 构建 / 运行 / 日志），点击「查询」查看命令",
+   "result": {
+    "view": "rv06",
+    "title": "docker 结果",
+    "tag": "docker · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "构建",
@@ -34218,7 +34224,17 @@
       "query": "xyz"
      }
     }
-   ]
+   ],
+   "shape": "devref-docker-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-docker-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::sql": {
    "toolset": "devref",
