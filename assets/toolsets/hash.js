@@ -1276,7 +1276,21 @@ function md5(s){
 }
 function crc32(s){const b=new TextEncoder().encode(s);const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}let crc=0xFFFFFFFF;for(const x of b)crc=t[(crc^x)&0xff]^(crc>>>8);return ((crc^0xFFFFFFFF)>>>0).toString(16).padStart(8,'0')}
 async function shaHex(algo,s){const buf=await crypto.subtle.digest(algo,new TextEncoder().encode(s));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}
-function sha1(s){return shaHex('SHA-1',s)}
+async function sha1(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const bytes=new TextEncoder().encode(rawAll);
+  const hex=await shaHex('SHA-1',rawAll);
+  const rawOut=hex;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const vals=[['字符长度',rawAll.length],['字节长度',bytes.length],['摘要长度',hex.length]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:bytes.length,outputChars:rawOut.length,digestLen:hex.length,outputLines:1,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSha1Ledger={stats:stats,rows:rows};return outObj;
+}
 function sha256(s){return shaHex('SHA-256',s)}
 function sha512(s){return shaHex('SHA-512',s)}
 function sha384(s){return shaHex('SHA-384',s)}

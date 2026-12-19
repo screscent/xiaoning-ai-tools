@@ -16363,10 +16363,13 @@
    "composeMode": "raw",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "输入文本，下方即时显示 SHA-1 的 160 位摘要（40 位十六进制）；已不推荐用于安全场景；标准样本 123456789 → f7c3bc1d…。",
+   "hint": "输入文本，下方即时显示 SHA-1 的 160 位摘要（40 位十六进制）；已不推荐用于安全场景；标准样本 123456789 → f7c3bc1d…；并给出 SHA-1 长度账本与 SHA-1 TSV。",
    "empty": "输入文本，查看 SHA-1 摘要",
    "result": {
-    "view": "rv05"
+    "view": "rv06",
+    "title": "SHA-1 摘要结果",
+    "tag": "SHA-1 · 长度统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -16394,12 +16397,16 @@
      }
     }
    ],
+   "copyLabel": "复制结果",
+   "shape": "hash-sha1-ledger",
    "workspace": {
-    "model": "W-03",
-    "relation": "R3",
-    "layout": "sha1-seal",
-    "result": "rv05",
-    "live": true
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "hash-sha1-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    }
   },
   "sha256": {
