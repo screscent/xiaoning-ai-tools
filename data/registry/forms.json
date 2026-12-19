@@ -17133,9 +17133,12 @@
    "compose": "{value}",
    "example": "# 项目周报\n## 本周进展\n### 前端\n## 下周计划",
    "submitLabel": "计算",
-   "hint": "粘贴 Markdown 文本，自动提取 # 标题层级；点击「计算」输出缩进大纲与各级数量。",
+   "hint": "粘贴 Markdown 文本，自动提取 # 标题层级；点击「计算」输出缩进大纲与各级数量；并给出大纲结构账本与大纲 TSV。",
    "empty": "粘贴 Markdown 后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "Markdown 标题大纲结果",
+    "tag": "大纲 · 层级统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -17163,7 +17166,18 @@
       "value": "# 只有一级"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-outline-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-outline-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "md2html": {
    "toolset": "agent",

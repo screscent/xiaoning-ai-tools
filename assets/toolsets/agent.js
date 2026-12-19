@@ -363,11 +363,22 @@ function inflation(s){const p=parseNums(s);if(p.length<3)return '格式：100000
 
 // ===== Agent 工具集（迁移自 WeaveFox，供 agent 调用；纯前端本地处理）=====
 function agentOutline(s){
-  if(!s.trim())return '请输入 Markdown 文本';
-  const lines=s.split(/\r?\n/);const out=[];const cnt={1:0,2:0,3:0,4:0,5:0,6:0};
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  if(!rawAll.trim())return fail('请输入 Markdown 文本','value');
+  const lines=rawAll.split(/\r?\n/);const out=[];const cnt={1:0,2:0,3:0,4:0,5:0,6:0};
   for(const ln of lines){const m=ln.match(/^(#{1,6})\s+(.*)$/);if(!m)continue;const lv=m[1].length;cnt[lv]++;out.push('  '.repeat(lv-1)+'- '+m[2].trim()+'  [H'+lv+']')}
-  if(!out.length)return '格式：未找到 Markdown 标题（以 # 开头）';
-  return '标题 '+out.length+' 个\n'+out.join('\n')+'\n\n各级数量：'+[1,2,3,4,5,6].map(l=>'H'+l+' '+cnt[l]).join('｜')
+  if(!out.length)return fail('格式：未找到 Markdown 标题（以 # 开头）','value');
+  const rawOut='标题 '+out.length+' 个\n'+out.join('\n')+'\n\n各级数量：'+[1,2,3,4,5,6].map(l=>'H'+l+' '+cnt[l]).join('｜');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const h1=cnt[1],h2=cnt[2],h3p=cnt[3]+cnt[4]+cnt[5]+cnt[6];
+  const vals=[['一级标题',h1],['二级标题',h2],['三级及以下',h3p]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'O'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,headings:out.length,h1:h1,h2:h2,h3plus:h3p,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYOutline={stats:stats,rows:rows};return outObj;
 }
 function agentMd2Html(s){
   const LIMITS={input:1000,output:10000};
