@@ -559,23 +559,34 @@ function agentPromptCheck(s){
     (miss.length?'\n\n建议补全：\n'+miss.map(x=>'- '+x[0]+'：'+x[2]).join('\n'):'\n\n结构完整，可直接使用')
 }
 function agentTokenBudget(s){
-  const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!lines.length)return '请输入分段文本，首行可写「预算:8000」，其后每行「标签:文本」';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const lines=rawAll.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length)return fail('请输入分段文本，首行可写「预算:8000」，其后每行「标签:文本」','value');
   let budget=0;
   const m0=lines[0].match(/^(预算|budget)\s*[:：]\s*(\d+)$/i);
   if(m0){budget=+m0[2];lines.shift()}
-  const est=x=>{const cjk=(x.match(/[\u4e00-\u9fa5]/g)||[]).length;const words=(x.replace(/[\u4e00-\u9fa5]/g,' ').match(/[A-Za-z0-9_]+/g)||[]).length;return cjk+Math.ceil(words*1.3)};
-  let total=0;const rows=[];
+  let total=0,cjkTotal=0,wordTotal=0;const segs=[];
   for(const ln of lines){
     const i=ln.search(/[:：]/);
-    const label=i>0?ln.slice(0,i):('段'+(rows.length+1));
+    const label=i>0?ln.slice(0,i):('段'+(segs.length+1));
     const text=i>0?ln.slice(i+1):ln;
-    const n=est(text);total+=n;rows.push([label,n]);
+    const cjk=(text.match(/[\u4e00-\u9fa5]/g)||[]).length;
+    const words=(text.replace(/[\u4e00-\u9fa5]/g,' ').match(/[A-Za-z0-9_]+/g)||[]).length;
+    const wt=Math.ceil(words*1.3);const n=cjk+wt;
+    total+=n;cjkTotal+=cjk;wordTotal+=wt;segs.push([label,n]);
   }
-  const out=['估算 Token（中文按 1 字≈1 token，英文按 1 词≈1.3 token）','总计 '+total+' tokens｜'+rows.length+' 段'];
-  rows.forEach(([l,n])=>out.push('- '+l+'：'+n+' tokens（占比 '+(total?Math.round(n/total*100):0)+'%）'));
+  const out=['估算 Token（中文按 1 字≈1 token，英文按 1 词≈1.3 token）','总计 '+total+' tokens｜'+segs.length+' 段'];
+  segs.forEach(([l,n])=>out.push('- '+l+'：'+n+' tokens（占比 '+(total?Math.round(n/total*100):0)+'%）'));
   if(budget)out.push('\n预算 '+budget+'｜'+(total<=budget?'剩余 '+(budget-total):'超出 '+(total-budget))+' tokens');
-  return out.join('\n');
+  const rawOut=out.join('\n');
+  const vals=[['中文估算',cjkTotal],['英文词估算',wordTotal],['合计估算',total]];
+  const mx=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'B'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,budget:budget,cjkTokens:cjkTotal,wordTokens:wordTotal,totalTokens:total,segments:segs.length,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTokenbudget={stats:stats,rows:rows};return outObj;
 }
 function agentToolDesc(s){
   const LIMITS={input:1000,output:10000};

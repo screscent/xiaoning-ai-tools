@@ -17943,9 +17943,12 @@
    "compose": "{value}",
    "example": "预算:8000\n系统提示:你是一名资深产品文案，负责把功能点改写成卖点。\n用户输入:把「一键导出」改写成 3 条卖点，每条不超过 20 字。",
    "submitLabel": "计算",
-   "hint": "按行分段，首行可写「预算:8000」；点击「计算」查看各段 token 与余量。",
+   "hint": "按行分段，首行可写「预算:8000」；点击「计算」查看各段 token 与余量；并给出 Token 估算账本与估算 TSV。",
    "empty": "粘贴分段文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "Token 预算估算结果",
+    "tag": "Token/预算 · 估算统计账本",
     "primaryIndex": 1
    },
    "presets": [
@@ -17973,7 +17976,18 @@
       "value": "预算:20\n系统提示:你是一名资深产品文案，负责把功能点改写成吸引人的卖点，并保持品牌语气一致。\n用户输入:把「一键导出」改写成 3 条卖点，每条不超过 20 字，禁止夸大，必须包含使用场景。"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-tokenbudget-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-tokenbudget-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::tooldesc": {
    "toolset": "agent",
