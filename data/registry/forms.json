@@ -633,11 +633,13 @@
    "compose": "{l},{w},{h}",
    "example": "60,40,30",
    "submitLabel": "计算",
-   "hint": "填写内胆长、宽、高（cm），一次给出升数、加仑、立方米与 250ml 盒数。",
-   "empty": "填写长宽高后点击「计算」查看体积",
+   "hint": "填内胆长、宽、高（cm），一次给出升数、加仑、立方米、250ml 盒数与容量账本；带容量 TSV。",
+   "empty": "填写长宽高后点击「计算」查看体积与容量",
    "result": {
-    "primaryIndex": 0,
-    "primarySplit": "｜"
+    "view": "rv06",
+    "title": "体积/容量换算结果",
+    "tag": "体积/盒数 · 容量账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -672,7 +674,18 @@
       "h": "150"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "life-vol-cap-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "life-vol-cap-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "dil": {
    "toolset": "life",

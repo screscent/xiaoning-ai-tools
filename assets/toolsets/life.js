@@ -4356,18 +4356,49 @@ function choreSchedule(s){
   const out=new String(rawOut);out.__xnYChore={stats:stats,rows:rows};return out;
 }
 function volumeConv(s){
-  const t=s.trim();
+  const LIMITS={input:1000,output:10000};
+  const MISS='请输入长、宽、高（cm），如 60,40,30',DIM_ERR='请输入有效尺寸：长宽高需大于 0（cm）';
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'l';return out};
+  const NUM=/^\d+(?:\.\d+)?$/;
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','l');
+  const t=rawAll.trim();
   let m=t.match(/^([\d.]+),([\d.]+),([\d.]+)$/);
-  if(m){const l=(+m[1])*(+m[2])*(+m[3])/1000;
-    return '体积 '+l.toFixed(2)+' L ｜ '+(l*0.2642).toFixed(2)+' 美制加仑 ｜ '+(l/1000).toFixed(3)+' 立方米'+
-      '\n尺寸 '+m[1]+'×'+m[2]+'×'+m[3]+' cm'+
-      '\n可装 '+(l*4).toFixed(0)+' 个 250ml 盒'}
+  let l,w,h,source,rawOut;
+  if(m){
+    const toks=[m[1],m[2],m[3]], names=['l','w','h'], vals=[];
+    for(let i=0;i<3;i++){
+      if(!NUM.test(toks[i]))return fail(DIM_ERR,names[i]);
+      const v=Number(toks[i]);
+      if(!Number.isFinite(v)||!(v>0))return fail(DIM_ERR,names[i]);
+      vals.push(v);
+    }
+    l=vals[0];w=vals[1];h=vals[2];
+    const liters=l*w*h/1000;
+    source='dims';
+    rawOut='体积 '+liters.toFixed(2)+' L ｜ '+(liters*0.2642).toFixed(2)+' 美制加仑 ｜ '+(liters/1000).toFixed(3)+' 立方米\n尺寸 '+toks[0]+'×'+toks[1]+'×'+toks[2]+' cm\n可装 '+(liters*4).toFixed(0)+' 个 250ml 盒';
+    const lt=liters.toFixed(2),gt=(liters*0.2642).toFixed(2),ct=(liters/1000).toFixed(3),bt=(liters*4).toFixed(0);
+    const defs=[['V00001','250ml',4],['V00002','500ml',2],['V00003','1L',1],['V00004','2L',0.5]];
+    const vs=defs.map(d=>+(liters*d[2]).toFixed(0));
+    const mx=Math.max.apply(null,vs);
+    const rows=defs.map((d,i)=>({rowId:d[0],name:d[1],vol:String(vs[i]),pct:mx>0?Math.round(vs[i]/mx*100):0}));
+    const stats={status:'ok',source:source,l:l,w:w,h:h,liters:Number(lt),litersText:lt,gallons:Number(gt),gallonsText:gt,cubic:Number(ct),cubicText:ct,boxes:bt,outputChars:rawOut.length,outputLines:3,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+    const out=new String(rawOut);out.__xnYVol={stats:stats,rows:rows};return out;
+  }
   m=t.match(/^([\d.]+)\s*L$/i);
-  if(m){const l=+m[1];
-    return '体积 '+l+' L = '+(l*1000).toFixed(0)+' ml'+
-      '\n约 '+(l*0.2642).toFixed(2)+' 美制加仑'+
-      '\n可装 '+(l*4).toFixed(0)+' 个 250ml 盒'}
-  return '请输入长、宽、高（cm），如 60,40,30'
+  if(!m)return fail(MISS,'l');
+  if(!NUM.test(m[1]))return fail(DIM_ERR,'l');
+  let liters=Number(m[1]);
+  if(!Number.isFinite(liters)||!(liters>0))return fail(DIM_ERR,'l');
+  source='liters';
+  const lt=liters.toFixed(2),gt=(liters*0.2642).toFixed(2),ct=(liters/1000).toFixed(3),bt=(liters*4).toFixed(0);
+  rawOut='体积 '+liters+' L = '+(liters*1000).toFixed(0)+' ml\n约 '+(liters*0.2642).toFixed(2)+' 美制加仑\n可装 '+(liters*4).toFixed(0)+' 个 250ml 盒';
+  const defs=[['V00001','250ml',4],['V00002','500ml',2],['V00003','1L',1],['V00004','2L',0.5]];
+  const vs=defs.map(d=>+(liters*d[2]).toFixed(0));
+  const mx=Math.max.apply(null,vs);
+  const rows=defs.map((d,i)=>({rowId:d[0],name:d[1],vol:String(vs[i]),pct:mx>0?Math.round(vs[i]/mx*100):0}));
+  const stats={status:'ok',source:source,l:null,w:null,h:null,liters:Number(lt),litersText:lt,gallons:Number(gt),gallonsText:gt,cubic:Number(ct),cubicText:ct,boxes:bt,outputChars:rawOut.length,outputLines:3,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYVol={stats:stats,rows:rows};return out;
 }
 function dilution(s){
   const LIMITS={input:1000,output:10000};
