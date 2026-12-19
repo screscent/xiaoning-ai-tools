@@ -34695,8 +34695,14 @@
    "compose": "{query}",
    "example": "FROM",
    "submitLabel": "查询",
-   "hint": "指令名大小写无关；输出分类、示例与先拷依赖清单的缓存注意点。",
+   "hint": "指令名大小写无关；输出分类、示例与先拷依赖清单的缓存注意点；并给出 dockerfile 字段账本与 dockerfile TSV。",
    "empty": "输入关键词（如 FROM / RUN / COPY），点击「查询」查看指令",
+   "result": {
+    "view": "rv06",
+    "title": "dockerfile 结果",
+    "tag": "dockerfile · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "FROM",
@@ -34722,7 +34728,17 @@
       "query": "xyz"
      }
     }
-   ]
+   ],
+   "shape": "devref-dockerfile-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-dockerfile-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::k8s": {
    "toolset": "devref",
