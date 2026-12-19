@@ -1445,10 +1445,15 @@ function md4Bytes(bytes){
 }
 function md4(s){return 'MD4 '+md4Bytes(new TextEncoder().encode(String(s)))+'\n长度 32 位（128 bit）'}
 function hmacMd5(s){
-  const lines=String(s).split(/\r?\n/);
-  if(lines.length<2)return '首行写密钥，其后为消息，如\nkey\nhello';
-  const key0=new TextEncoder().encode(lines[0]);
-  const msg=new TextEncoder().encode(lines.slice(1).join('\n'));
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const lines=rawAll.split(/\r?\n/);
+  if(lines.length<2)return fail('首行写密钥，其后为消息，如\nkey\nhello','value');
+  const keyStr=lines[0],msgStr=lines.slice(1).join('\n');
+  const key0=new TextEncoder().encode(keyStr);
+  const msg=new TextEncoder().encode(msgStr);
   const key=key0.length>64?hexBytes(md5Bytes(key0)):key0;
   const k=new Uint8Array(64);k.set(key);
   const ip=new Uint8Array(64+msg.length);
@@ -1458,7 +1463,14 @@ function hmacMd5(s){
   const op=new Uint8Array(64+16);
   for(let i=0;i<64;i++)op[i]=k[i]^0x5c;
   op.set(inner,64);
-  return '算法 HMAC-MD5\n密钥长度 '+lines[0].length+'｜消息长度 '+lines.slice(1).join('\n').length+'\n'+md5Bytes(op);
+  const hex=md5Bytes(op);
+  const rawOut='算法 HMAC-MD5\n密钥长度 '+keyStr.length+'｜消息长度 '+msgStr.length+'\n'+hex;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const vals=[['密钥长度',keyStr.length],['消息长度',msgStr.length],['签名长度',hex.length]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,keyLen:keyStr.length,msgLen:msgStr.length,sigLen:hex.length,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYHmd5Sig={stats:stats,rows:rows};return outObj;
 }
 function crc8(s){
   const bytes=new TextEncoder().encode(String(s));
