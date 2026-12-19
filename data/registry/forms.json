@@ -18650,9 +18650,12 @@
    "compose": "{value}",
    "example": "上线小凝工具箱\n补全页面\n回归测试",
    "submitLabel": "计算",
-   "hint": "首行目标，其后每行一个子任务；点击「计算」查看步骤与验收字段。",
+   "hint": "首行目标，其后每行一个子任务；点击「计算」查看步骤与验收字段并给出模板槽位账本；带计划 TSV。",
    "empty": "粘贴目标与子任务后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "任务计划生成结果",
+    "tag": "任务/步骤 · 模板槽位账本",
     "primaryIndex": "last"
    },
    "presets": [
@@ -18680,7 +18683,18 @@
       "value": "上线小凝工具箱\n\n补全页面\n\n回归测试"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-taskplan-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-taskplan-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::agentcard": {
    "toolset": "agent",
