@@ -6416,7 +6416,13 @@ function cgRust(s){
   const outObj=new String(rawOut);outObj.__xnYRustLedger={stats:stats,rows:rows};return outObj;
 }
 function cgZod(s){
-  const r=cgRoot(s);if(r.err)return r.err;
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  let v;
+  try{ v=JSON.parse(rawAll); }catch(e){ return fail('JSON 解析失败：'+e.message,'value'); }
+  if(v===null||typeof v!=='object')return fail('请输入 JSON 对象或对象数组','value');
   const out=[];const uniq=cgUniq();
   const ty=(node,nm)=>{
     if(node.t==='string')return 'z.string()';
@@ -6430,9 +6436,20 @@ function cgZod(s){
     out.push('const '+u+' = z.object({\n'+fields.join(',\n')+'\n});');
     return u;
   };
-  const t=ty(cgInfer(r.v),'Root');
-  if(!out.length)return '// 顶层：'+t;
-  return "import { z } from 'zod';\n\n"+out.join('\n\n')+'\n\nexport type Root = z.infer<typeof '+t+'>;';
+  const t=ty(cgInfer(v),'Root');
+  if(!out.length)return fail('请输入 JSON 对象或对象数组','value');
+  const rawOut="import { z } from 'zod';\n\n"+out.join('\n\n')+'\n\nexport type Root = z.infer<typeof '+t+'>;';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const linesArr=rawOut.split('\n');
+  const schemas=linesArr.filter(l=>/^const \w+ = z\.object\(\{$/.test(l)).length;
+  const fields=linesArr.filter(l=>l.indexOf('  "')===0).length;
+  const outLines=linesArr.length;
+  const rootKind=Array.isArray(v)?'array':'object';
+  const vals=[['schema 总数',schemas],['字段总数',fields],['输出行数',outLines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:outLines,schemas:schemas,fields:fields,rootKind:rootKind,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYZodLedger={stats:stats,rows:rows};return outObj;
 }
 function cgCsharp(s){
   const LIMITS={input:1000,output:10000};
