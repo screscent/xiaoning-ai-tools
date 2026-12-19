@@ -34012,8 +34012,14 @@
    "compose": "{query}",
    "example": "content-type",
    "submitLabel": "查询",
-   "hint": "头名大小写无关；也支持关键词（缓存 / CORS / 认证）与整行头（Content-Type: application/json）。",
+   "hint": "头名大小写无关；也支持关键词（缓存 / CORS / 认证）与整行头（Content-Type: application/json）；并给出 header 字段账本与 header TSV。",
    "empty": "输入头名或关键词，点击「查询」查看结果",
+   "result": {
+    "view": "rv06",
+    "title": "header 结果",
+    "tag": "header · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "content-type",
@@ -34039,7 +34045,17 @@
       "query": "zzz"
      }
     }
-   ]
+   ],
+   "shape": "devref-header-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-header-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::commit": {
    "toolset": "devref",

@@ -3225,28 +3225,45 @@ const HDR_DB=[
 const HDR_CAT_ORDER=['内容协商','缓存','认证','安全','CORS','Cookie','代理','追踪','重定向','连接','通用'];
 const HDR_CAT_ALIAS={'内容协商':['accept','media','媒体'],'缓存':['cache','缓存'],'认证':['auth','认证','bearer','token'],'安全':['security','安全'],'CORS':['cors','cross','跨域','预检'],'Cookie':['cookie'],'代理':['proxy','forward','代理','xff'],'追踪':['trace','追踪'],'重定向':['redirect','重定向','location'],'连接':['connection','连接'],'通用':['general','通用']};
 function httpHeader(s){
-  const raw=String(s).trim();
-  if(!raw)return '请输入 HTTP 头名或关键词（如 content-type / cache-control / authorization）';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'query';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','query');
+  const raw=rawAll.trim();
+  const emptyMsg='请输入 HTTP 头名或关键词（如 content-type / cache-control / authorization）';
+  if(!raw)return fail(emptyMsg,'query');
   const q=raw.replace(/[:：]\s*[\s\S]*$/,'').trim().toLowerCase();
-  if(!q)return '请输入 HTTP 头名或关键词（如 content-type / cache-control / authorization）';
+  if(!q)return fail(emptyMsg,'query');
+  let rawOut='',hits=0;
   const exact=HDR_DB.find(x=>x.n===q);
-  if(exact)return hdrDetail(exact);
-  const toks=q.split(/[\s,，、/]+/).filter(Boolean);
-  const hit=HDR_DB.filter(x=>toks.every(t=>t.length>=2&&(
-    x.n.includes(t)||x.c.toLowerCase().includes(t)||x.m.includes(t)||x.d.includes(t)||
-    x.a.some(y=>y.toLowerCase().includes(t))||
-    x.cat.toLowerCase().includes(t)||(HDR_CAT_ALIAS[x.cat]||[]).some(y=>y.toLowerCase().includes(t))
-  )));
-  if(hit.length===1)return hdrDetail(hit[0]);
-  if(hit.length>1){
-    const groups=[];
-    for(const cat of HDR_CAT_ORDER){
-      const rows=hit.filter(x=>x.cat===cat);
-      if(rows.length)groups.push('['+cat+']\n'+rows.map(x=>x.n+' — '+x.m).join('\n'));
+  if(exact){rawOut=hdrDetail(exact);hits=1;}
+  else{
+    const toks=q.split(/[\s,，、/]+/).filter(Boolean);
+    const hit=HDR_DB.filter(x=>toks.every(t=>t.length>=2&&(
+      x.n.includes(t)||x.c.toLowerCase().includes(t)||x.m.includes(t)||x.d.includes(t)||
+      x.a.some(y=>y.toLowerCase().includes(t))||
+      x.cat.toLowerCase().includes(t)||(HDR_CAT_ALIAS[x.cat]||[]).some(y=>y.toLowerCase().includes(t))
+    )));
+    if(hit.length===1){rawOut=hdrDetail(hit[0]);hits=1;}
+    else if(hit.length>1){
+      const groups=[];
+      for(const cat of HDR_CAT_ORDER){
+        const rows=hit.filter(x=>x.cat===cat);
+        if(rows.length)groups.push('['+cat+']\n'+rows.map(x=>x.n+' — '+x.m).join('\n'));
+      }
+      rawOut='匹配 '+hit.length+' 个头：\n'+groups.join('\n');hits=hit.length;
+    }else{
+      return fail('失败：未收录「'+raw+'」，可试 content-type / cache-control / authorization / cors','query');
     }
-    return '匹配 '+hit.length+' 个头：\n'+groups.join('\n');
   }
-  return '失败：未收录「'+raw+'」，可试 content-type / cache-control / authorization / cors';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','query');
+  const linesArr=rawOut.split('\n');const outLines=linesArr.length;
+  const tokens=q.split(/[\s,，、/]+/).filter(Boolean).length;
+  const vals=[['命中条数',hits],['关键词数',tokens],['输出行数',outLines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:outLines,hits:hits,tokens:tokens,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYHdrLedger={stats:stats,rows:rows};return outObj;
 }
 function hdrDetail(x){
   return x.n+' — '+x.m+'\n方向：'+x.dir+'\n分类：'+x.cat+'\n常见值：'+x.v+'\n说明：'+x.d+'\n用法：'+x.c+': '+x.v;
