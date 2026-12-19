@@ -18506,9 +18506,12 @@
    "compose": "{value}",
    "example": "{\"a\":1}\n{\"b\":2}",
    "submitLabel": "计算",
-   "hint": "每行一个 JSON；点击「计算」查看逐行结果与错误行。",
+   "hint": "每行一个 JSON；点击「计算」查看逐行结果与错误行并给出行分类账本；带校验 TSV。",
    "empty": "粘贴 JSONL 内容后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "JSONL 校验结果",
+    "tag": "JSONL/逐行 · 行分类账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -18536,7 +18539,18 @@
       "value": "[1,2]\n\"str\""
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-jsonlcheck-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-jsonlcheck-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::promptdiff": {
    "toolset": "agent",
