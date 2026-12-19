@@ -6410,7 +6410,13 @@ function cgCsharp(s){
 
 // ===== 代码生成再补充（Kotlin / Swift / Dart）=====
 function cgKotlin(s){
-  const r=cgRoot(s);if(r.err)return r.err;
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  let v;
+  try{ v=JSON.parse(rawAll); }catch(e){ return fail('JSON 解析失败：'+e.message,'value'); }
+  if(v===null||typeof v!=='object')return fail('请输入 JSON 对象或对象数组','value');
   const out=[];const uniq=cgUniq();
   const scalar=n=>n.t==='string'?'String':n.t==='number'?'Double':n.t==='boolean'?'Boolean':n.t==='array'?'List<'+scalar(n.of)+'>':'Any?';
   const cls=(node,nm)=>{
@@ -6418,15 +6424,28 @@ function cgKotlin(s){
     const fields=Object.keys(node.f).map(k=>{
       const c=node.f[k];
       const t=c.t==='object'?cls(c,cgName(k,'')):c.t==='array'&&c.of.t==='object'?'List<'+cls(c.of,cgName(k,''))+'>':scalar(c);
-      return '    val '+cgName(k,'camel')+': '+t+'? = null';
+      const ft=t.charAt(t.length-1)==='?'?t:t+'?';
+      return '    val '+cgName(k,'camel')+': '+ft+' = null';
     });
     out.push('data class '+u+'(\n'+fields.join(',\n')+'\n)');
     return u;
   };
-  const tree=cgInfer(r.v);
-  if(tree.t==='object')cls(tree,'Root');
-  else return '根节点需为 JSON 对象';
-  return out.join('\n\n');
+  const tree=cgInfer(v);
+  if(tree.t!=='object')return fail('根节点需为 JSON 对象','value');
+  cls(tree,'Root');
+  const rawOut=out.join('\n\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const linesArr=rawOut.split('\n');
+  const lines=linesArr.length;
+  const classes=(rawOut.match(/^data class \w+\(/gm)||[]).length;
+  const fields=linesArr.filter(l=>l.indexOf('    val ')===0).length;
+  const nestedClasses=Math.max(0,classes-1);
+  const listFields=linesArr.filter(l=>l.indexOf('    val ')===0&&l.indexOf('List<')>=0).length;
+  const vals=[['类总数',classes],['字段总数',fields],['输出行数',lines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:lines,classes:classes,fields:fields,nestedClasses:nestedClasses,listFields:listFields,rootKind:'object',items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYKotlinLedger={stats:stats,rows:rows};return outObj;
 }
 function cgSwift(s){
   const r=cgRoot(s);if(r.err)return r.err;

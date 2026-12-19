@@ -21275,10 +21275,14 @@
    "compose": "{value}",
    "example": "{\"name\":\"Tom\",\"age\":3}",
    "submitLabel": "生成",
-   "hint": "粘贴 JSON，生成 Kotlin data class（可空字段）；嵌套对象自动拆 data class；点击「生成」。",
+   "hint": "粘贴 JSON，生成 Kotlin data class（可空字段）；嵌套对象自动拆 data class；点击「生成」；并给出 Kotlin 类字段账本与 Kotlin TSV。",
    "empty": "粘贴 JSON 后点击「生成」",
    "result": {
-    "primaryMatch": "^data class Root"
+    "view": "rv06",
+    "title": "Kotlin 结果",
+    "tag": "Kotlin · 类字段账本",
+    "primaryMatch": "^data class Root",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -21305,7 +21309,18 @@
       "value": "{bad}"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "shape": "codegen-kotlin-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "codegen-kotlin-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "codegen::swift": {
    "toolset": "codegen",
