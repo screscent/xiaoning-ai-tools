@@ -15690,10 +15690,13 @@
    "compose": "{value}",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "粘贴文本，下方即时生成 CRC32 8 位十六进制校验和；标准样本 123456789 → cbf43926。",
+   "hint": "粘贴文本，下方即时生成 CRC32 8 位十六进制校验和；标准样本 123456789 → cbf43926；并给出 CRC32 长度账本与 CRC32 TSV。",
    "empty": "输入文本，查看 CRC32 校验和",
    "result": {
-    "view": "rv05"
+    "view": "rv06",
+    "title": "CRC32 校验和结果",
+    "tag": "CRC32 · 长度统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -15722,12 +15725,15 @@
     }
    ],
    "composeMode": "raw",
+   "shape": "hash-crc32-ledger",
    "workspace": {
-    "model": "W-03",
-    "relation": "R3",
-    "layout": "crc32-seal",
-    "result": "rv05",
-    "live": true
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "hash-crc32-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    }
   },
   "crc32c": {
