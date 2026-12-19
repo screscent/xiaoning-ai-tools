@@ -1552,7 +1552,20 @@ function crc32c(s){
   const stats={status:'ok',inputChars:rawAll.length,inputBytes:bytes.length,outputChars:rawOut.length,digestLen:8,outputLines:2,standard:rawAll==='123456789',items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
   const outObj=new String(rawOut);outObj.__xnYCrc32cLedger={stats:stats,rows:rows};return outObj;
 }
-function crc16ccitt(s){const bytes=new TextEncoder().encode(String(s));let c=0xFFFF;for(const b of bytes){c^=b<<8;for(let i=0;i<8;i++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}return 'CRC16/CCITT-FALSE '+c.toString(16).toUpperCase().padStart(4,'0')+'\n十进制 '+c}
+function crc16ccitt(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const bytes=new TextEncoder().encode(rawAll);let c=0xFFFF;for(const b of bytes){c^=b<<8;for(let i=0;i<8;i++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}
+  const rawOut='CRC16/CCITT-FALSE '+c.toString(16).toUpperCase().padStart(4,'0')+'\n十进制 '+c;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const vals=[['字符长度',rawAll.length],['字节长度',bytes.length],['输出长度',rawOut.length]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:bytes.length,outputChars:rawOut.length,digestLen:4,outputLines:2,standard:rawAll==='123456789',items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYCcittLedger={stats:stats,rows:rows};return outObj;
+}
 function murmur3(s){const b=new TextEncoder().encode(String(s));let h=0;const c1=0xcc9e2d51,c2=0x1b873593;for(let i=0;i+4<=b.length;i+=4){let k=b[i]|(b[i+1]<<8)|(b[i+2]<<16)|(b[i+3]<<24);k=Math.imul(k,c1);k=(k<<15)|(k>>>17);k=Math.imul(k,c2);h^=k;h=(h<<13)|(h>>>19);h=(Math.imul(h,5)+0xe6546b64)|0}const rem=b.length&3;if(rem){let k=0;for(let i=0;i<rem;i++)k|=b[b.length-rem+i]<<(8*i);k=Math.imul(k,c1);k=(k<<15)|(k>>>17);k=Math.imul(k,c2);h^=k}h^=b.length;h^=h>>>16;h=Math.imul(h,0x85ebca6b);h^=h>>>13;h=Math.imul(h,0xc2b2ae35);h^=h>>>16;h>>>=0;return 'MurmurHash3 x86_32 '+h.toString(16).padStart(8,'0')+'\n十进制 '+h}
 function xxhash32(s){const b=new TextEncoder().encode(String(s));const P1=0x9E3779B1,P2=0x85EBCA77,P3=0xC2B2AE3D,P4=0x27D4EB2F,P5=0x165667B1;const rotl=(x,r)=>(x<<r)|(x>>>(32-r));const u32=o=>b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24);let i=0,h;const len=b.length;if(len>=16){let v1=(P1+P2)|0,v2=P2,v3=0,v4=(-P1)|0;const round=(acc,inp)=>{acc=(acc+Math.imul(inp,P2))|0;acc=rotl(acc,13);return Math.imul(acc,P1)};const lim=len-16;while(i<=lim){v1=round(v1,u32(i));v2=round(v2,u32(i+4));v3=round(v3,u32(i+8));v4=round(v4,u32(i+12));i+=16}h=(rotl(v1,1)+rotl(v2,7)+rotl(v3,12)+rotl(v4,18))|0}else h=(P5+len)|0;h=(h+len)|0;while(i+4<=len){h=(h+Math.imul(u32(i),P3))|0;h=Math.imul(rotl(h,17),P4);i+=4}while(i<len){h=(h+Math.imul(b[i],P5))|0;h=Math.imul(rotl(h,11),P1);i++}h^=h>>>15;h=Math.imul(h,P2);h^=h>>>13;h=Math.imul(h,P3);h^=h>>>16;h>>>=0;return 'xxHash32 '+h.toString(16).padStart(8,'0')+'\n十进制 '+h}
 async function gitBlob(s){const bytes=new TextEncoder().encode(String(s));const header=new TextEncoder().encode('blob '+bytes.length+'\0');const all=new Uint8Array(header.length+bytes.length);all.set(header);all.set(bytes,header.length);const dig=await crypto.subtle.digest('SHA-1',all);const hex=[...new Uint8Array(dig)].map(b=>b.toString(16).padStart(2,'0')).join('');return 'Git Blob SHA-1\n'+hex+'\n说明：与 git hash-object 一致（blob <长度>\\0<内容>）'}

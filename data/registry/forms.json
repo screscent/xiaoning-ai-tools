@@ -15579,10 +15579,13 @@
    "composeMode": "raw",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "输入文本，下方即时显示 CRC-16/CCITT-FALSE 校验值与十进制；init FFFF、poly 1021、无反射，标准样本 123456789 → 29B1。",
+   "hint": "输入文本，下方即时显示 CRC-16/CCITT-FALSE 校验值与十进制；init FFFF、poly 1021、无反射，标准样本 123456789 → 29B1；并给出 CCITT 长度账本与 CCITT TSV。",
    "empty": "输入文本，查看 CRC-16/CCITT-FALSE 校验值",
    "result": {
-    "view": "rv05"
+    "view": "rv06",
+    "title": "CRC-16/CCITT-FALSE 校验结果",
+    "tag": "CCITT-FALSE · 长度统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -15610,12 +15613,15 @@
      }
     }
    ],
+   "shape": "hash-crc16ccitt-ledger",
    "workspace": {
-    "model": "W-03",
-    "relation": "R3",
-    "layout": "ccitt-params",
-    "result": "rv05",
-    "live": true
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "hash-crc16ccitt-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    }
   },
   "crc16xmodem": {
