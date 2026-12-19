@@ -18554,9 +18554,12 @@
    "compose": "{value}",
    "example": "你是产品文案。\n输出 3 条卖点。\n===\n你是产品文案。\n输出 3 条卖点，每条 20 字。",
    "submitLabel": "计算",
-   "hint": "上下两段 Prompt，中间一行 ===；点击「计算」查看新增/删除行数与差异。",
+   "hint": "上下两段 Prompt，中间一行 ===；点击「计算」查看新增/删除行数与差异并给出差异账本；带差异 TSV。",
    "empty": "粘贴两个 Prompt 后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "Prompt 差异对比结果",
+    "tag": "提示词/差异 · 行数账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -18584,7 +18587,18 @@
       "value": "你是产品文案。\n保持简洁。\n===\n你是产品文案。\n保持简洁。"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-promptdiff-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-promptdiff-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::guardrail": {
    "toolset": "agent",

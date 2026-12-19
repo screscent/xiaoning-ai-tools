@@ -2612,7 +2612,28 @@ function agSplitPair(s){const i=s.indexOf('\n===\n');if(i<0)return null;return [
 function agToolDef(s){const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length)return '请输入首行「名称|描述」，其后每行「参数名:类型[:required]」';const head=lines[0].split('|').map(x=>x.trim());const name=head[0]||'tool_name',desc=head[1]||'';const props={},req=[];for(const l of lines.slice(1)){const p=l.split(':').map(x=>x.trim());if(!p[0])continue;const type=['string','number','boolean','array','object'].includes(p[1])?p[1]:'string';props[p[0]]={type:type};if(/^(1|true|y|yes|required|必填)$/i.test(p[2]||''))req.push(p[0])}return '工具 '+name+'｜参数 '+Object.keys(props).length+' 个｜必填 '+req.length+' 个\n'+JSON.stringify({name:name,description:desc,parameters:{type:'object',properties:props,required:req}},null,2)}
 function agEvalset(s){const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!rows.length)return '请输入每行「输入|期望输出」';return rows.map((r,i)=>{const p=r.split('|');return JSON.stringify({id:i+1,input:(p[0]||'').trim(),expected:(p[1]||'').trim()})}).join('\n')+'\n\n共 '+rows.length+' 条（JSONL）'}
 function agJsonlCheck(s){const lines=String(s).split(/\r?\n/);const rows=[];let bad=0;lines.forEach((l,i)=>{if(!l.trim())return;try{JSON.parse(l);rows.push('第 '+(i+1)+' 行 OK')}catch(e){bad++;rows.push('第 '+(i+1)+' 行 错误：'+e.message)}});if(!rows.length)return '请输入 JSONL 内容（每行一个 JSON 对象）';return (bad?'发现 '+bad+' 行错误':'全部合法')+'\n'+rows.slice(0,50).join('\n')+(rows.length>50?'\n…':'')}
-function agPromptDiff(s){const p=agSplitPair(s);if(!p)return '请输入两个 Prompt，用一行 === 分隔';const A=p[0].split('\n'),B=p[1].split('\n');const n=A.length,m=B.length;const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=A[i]===B[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);const out=[];let i=0,j=0;while(i<n&&j<m){if(A[i]===B[j]){out.push('  '+A[i]);i++;j++}else if(dp[i+1][j]>=dp[i][j+1]){out.push('- '+A[i]);i++}else{out.push('+ '+B[j]);j++}}while(i<n)out.push('- '+A[i++]);while(j<m)out.push('+ '+B[j++]);const add=out.filter(x=>x.startsWith('+ ')).length,del=out.filter(x=>x.startsWith('- ')).length;return '新增 '+add+' 行，删除 '+del+' 行\n'+out.join('\n')}
+function agPromptDiff(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const p=agSplitPair(rawAll);
+  if(!p)return fail('请输入两个 Prompt，用一行 === 分隔','value');
+  const A=p[0].split('\n'),B=p[1].split('\n'),n=A.length,m=B.length;
+  const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=A[i]===B[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  const out=[];let i=0,j=0;
+  while(i<n&&j<m){if(A[i]===B[j]){out.push('  '+A[i]);i++;j++}else if(dp[i+1][j]>=dp[i][j+1]){out.push('- '+A[i]);i++}else{out.push('+ '+B[j]);j++}}
+  while(i<n)out.push('- '+A[i++]);
+  while(j<m)out.push('+ '+B[j++]);
+  const adds=out.filter(x=>x.startsWith('+ ')).length,dels=out.filter(x=>x.startsWith('- ')).length,sames=out.filter(x=>x.startsWith('  ')).length;
+  const rawOut='新增 '+adds+' 行，删除 '+dels+' 行\n'+out.join('\n');
+  const items=[['新增行',adds],['删除行',dels],['相同行',sames]];
+  const mx=Math.max.apply(null,items.map(x=>x[1]));
+  const rows=items.map(function(it,k){return {rowId:'D'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,adds:adds,dels:dels,sames:sames,diffLines:adds+dels,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPromptdiff={stats:stats,rows:rows};return outObj;
+}
 function agGuardrail(s){
   const LIMITS={input:1000,output:10000};
   const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
