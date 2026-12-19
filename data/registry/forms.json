@@ -21527,10 +21527,14 @@
    "compose": "{value}",
    "example": "{\"name\":\"Tom\",\"age\":3}",
    "submitLabel": "生成",
-   "hint": "粘贴 JSON，生成 Pydantic 模型（字段转 snake_case）；嵌套对象自动拆模型；点击「生成」。",
+   "hint": "粘贴 JSON，生成 Pydantic 模型（字段转 snake_case）；嵌套对象自动拆模型；点击「生成」；并给出 Pydantic 字段账本与 Pydantic TSV。",
    "empty": "粘贴 JSON 后点击「生成」",
    "result": {
-    "primaryMatch": "^class Root"
+    "view": "rv06",
+    "title": "Pydantic 结果",
+    "tag": "Pydantic · 字段账本",
+    "primaryMatch": "^class Root",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -21557,7 +21561,18 @@
       "value": "{bad}"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "shape": "codegen-pydantic-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "codegen-pydantic-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "codegen::proto": {
    "toolset": "codegen",
