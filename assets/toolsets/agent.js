@@ -499,15 +499,26 @@ async function agentHmac(s){
   }catch(e){return '失败：计算失败（'+e.message+'）'}
 }
 function agentJwt(s){
-  const t=s.trim();const parts=t.split('.');if(parts.length<2)return '请输入 JWT（header.payload.signature）';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const t=rawAll.trim();const parts=t.split('.');if(parts.length<2)return fail('请输入 JWT（header.payload.signature）','value');
   const dec=(x)=>{try{return JSON.parse(decodeURIComponent(escape(atob(x.replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return null}};
   const h=dec(parts[0]),p=dec(parts[1]);
-  if(!h&&!p)return '失败：无法解码（不是有效的 base64url JWT）';
-  const out=['JWT 解析｜header '+Object.keys(h||{}).length+' 键｜payload '+Object.keys(p||{}).length+' 键｜签名 '+(parts[2]?'已提供':'缺失'),'header: '+JSON.stringify(h,null,2),'payload: '+JSON.stringify(p,null,2)];
+  if(!h&&!p)return fail('失败：无法解码（不是有效的 base64url JWT）','value');
+  const hk=Object.keys(h||{}).length,pk=Object.keys(p||{}).length;
+  const out=['JWT 解析｜header '+hk+' 键｜payload '+pk+' 键｜签名 '+(parts[2]?'已提供':'缺失'),'header: '+JSON.stringify(h,null,2),'payload: '+JSON.stringify(p,null,2)];
   if(p&&p.exp){const d=new Date(p.exp*1000);out.push('exp: '+d.toISOString()+'（'+(d>new Date()?'未过期':'已过期')+'）')}
   if(p&&p.iat)out.push('iat: '+new Date(p.iat*1000).toISOString());
   out.push('signature: '+(parts[2]?'已提供（长度 '+parts[2].length+'）':'缺失'));
-  return out.join('\n')
+  const rawOut=out.join('\n');
+  const total=hk+pk;
+  const vals=[['header 键',hk],['payload 键',pk],['键总数',total]];
+  const mx=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'J'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,headerKeys:hk,payloadKeys:pk,totalKeys:total,hasSignature:!!parts[2],signatureLength:parts[2]?parts[2].length:0,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYJwt={stats:stats,rows:rows};return outObj;
 }
 function agentJ2Yaml(s){
   const LIMITS={input:1000,output:10000};

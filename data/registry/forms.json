@@ -17705,9 +17705,12 @@
    "compose": "{value}",
    "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IuWwj-WHnSIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxOTAwMDAwMDAwfQ.sig",
    "submitLabel": "计算",
-   "hint": "粘贴 JWT；点击「计算」查看 header/payload 与过期时间。",
+   "hint": "粘贴 JWT；点击「计算」查看 header/payload 与过期时间；并给出 JWT 统计账本与 JWT TSV。",
    "empty": "粘贴 JWT 后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "JWT 解码结果",
+    "tag": "JWT/结构 · 统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -17735,7 +17738,18 @@
       "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ4aWFvbmluZyIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTkwMDAwMDAwMH0.sig"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-jwt-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-jwt-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::j2yaml": {
    "toolset": "agent",
