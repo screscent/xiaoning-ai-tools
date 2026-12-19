@@ -2610,7 +2610,23 @@ function mdTasks(s){
 // ===== R1629 Agent 工具扩充：工具定义 / 评测集 / JSONL 校验 / Prompt 差异 / 输出护栏 / 任务拆解 / 能力卡 / 路由表 / JSON 修复 / 对话裁剪 =====
 function agSplitPair(s){const i=s.indexOf('\n===\n');if(i<0)return null;return [s.slice(0,i),s.slice(i+5)]}
 function agToolDef(s){const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length)return '请输入首行「名称|描述」，其后每行「参数名:类型[:required]」';const head=lines[0].split('|').map(x=>x.trim());const name=head[0]||'tool_name',desc=head[1]||'';const props={},req=[];for(const l of lines.slice(1)){const p=l.split(':').map(x=>x.trim());if(!p[0])continue;const type=['string','number','boolean','array','object'].includes(p[1])?p[1]:'string';props[p[0]]={type:type};if(/^(1|true|y|yes|required|必填)$/i.test(p[2]||''))req.push(p[0])}return '工具 '+name+'｜参数 '+Object.keys(props).length+' 个｜必填 '+req.length+' 个\n'+JSON.stringify({name:name,description:desc,parameters:{type:'object',properties:props,required:req}},null,2)}
-function agEvalset(s){const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!rows.length)return '请输入每行「输入|期望输出」';return rows.map((r,i)=>{const p=r.split('|');return JSON.stringify({id:i+1,input:(p[0]||'').trim(),expected:(p[1]||'').trim()})}).join('\n')+'\n\n共 '+rows.length+' 条（JSONL）'}
+function agEvalset(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const rowsIn=rawAll.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!rowsIn.length)return fail('请输入每行「输入|期望输出」','value');
+  let withExpected=0;
+  const js=rowsIn.map(function(r,i){const p=r.split('|');const inp=(p[0]||'').trim();const exp=(p[1]||'').trim();if(exp!=='')withExpected++;return JSON.stringify({id:i+1,input:inp,expected:exp})});
+  const n=rowsIn.length,emptyExpected=n-withExpected;
+  const rawOut=js.join('\n')+'\n\n共 '+n+' 条（JSONL）';
+  const items=[['用例总数',n],['有期望输出',withExpected],['期望为空',emptyExpected]];
+  const mx=Math.max.apply(null,items.map(x=>x[1]));
+  const rows=items.map(function(it,k){return {rowId:'E'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,cases:n,withExpected:withExpected,emptyExpected:emptyExpected,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYEvalset={stats:stats,rows:rows};return out;
+}
 function agJsonlCheck(s){
   const LIMITS={input:1000,output:10000};
   const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};

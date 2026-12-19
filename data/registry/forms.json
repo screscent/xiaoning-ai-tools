@@ -18458,9 +18458,12 @@
    "compose": "{value}",
    "example": "北京天气|晴\n1+1|2",
    "submitLabel": "计算",
-   "hint": "每行「输入|期望输出」；点击「计算」查看用例条数与 JSONL。",
+   "hint": "每行「输入|期望输出」；点击「计算」查看用例条数与 JSONL 并给出用例统计账本；带用例 TSV。",
    "empty": "粘贴「输入|期望输出」行后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "评测集生成结果",
+    "tag": "评测/用例 · 用例统计账本",
     "primaryIndex": "last"
    },
    "presets": [
@@ -18488,7 +18491,18 @@
       "value": "只有输入"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-evalset-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-evalset-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::jsonlcheck": {
    "toolset": "agent",
