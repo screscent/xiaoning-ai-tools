@@ -20894,10 +20894,14 @@
    "compose": "{value}",
    "example": "{\"name\":\"Tom\",\"age\":3}",
    "submitLabel": "生成",
-   "hint": "粘贴 JSON，生成 Go struct（带 json tag）；嵌套对象自动拆 struct；点击「生成」。",
+   "hint": "粘贴 JSON，生成 Go struct（带 json tag）；嵌套对象自动拆 struct；点击「生成」；并给出 Go 结构体字段账本与 Go TSV。",
    "empty": "粘贴 JSON 后点击「生成」",
    "result": {
-    "primaryMatch": "^type "
+    "view": "rv06",
+    "title": "Go 结构体结果",
+    "tag": "Go · 结构字段账本",
+    "primaryMatch": "^type ",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -20924,7 +20928,18 @@
       "value": "{bad}"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "shape": "codegen-go-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "codegen-go-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "codegen::py": {
    "toolset": "codegen",
