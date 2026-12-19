@@ -370,22 +370,32 @@ function agentOutline(s){
   return '标题 '+out.length+' 个\n'+out.join('\n')+'\n\n各级数量：'+[1,2,3,4,5,6].map(l=>'H'+l+' '+cnt[l]).join('｜')
 }
 function agentMd2Html(s){
-  if(!s.trim())return '请输入 Markdown 文本';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  if(!rawAll.trim())return fail('请输入 Markdown 文本','value');
   const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const inline=x=>esc(x).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');
-  const out=[];let list=false;
-  for(const raw of s.split(/\r?\n/)){
+  const out=[];let list=false;let headings=0,listItems=0,paragraphs=0;
+  for(const raw of rawAll.split(/\r?\n/)){
     const ln=raw.trimEnd();
     const h=ln.match(/^(#{1,6})\s+(.*)$/);
-    if(h){if(list){out.push('</ul>');list=false}out.push('<h'+h[1].length+'>'+inline(h[2])+'</h'+h[1].length+'>');continue}
+    if(h){if(list){out.push('</ul>');list=false}out.push('<h'+h[1].length+'>'+inline(h[2])+'</h'+h[1].length+'>');headings++;continue}
     const li=ln.match(/^\s*[-*]\s+(.*)$/);
-    if(li){if(!list){out.push('<ul>');list=true}out.push('<li>'+inline(li[1])+'</li>');continue}
+    if(li){if(!list){out.push('<ul>');list=true}out.push('<li>'+inline(li[1])+'</li>');listItems++;continue}
     if(list){out.push('</ul>');list=false}
     if(!ln.trim()){continue}
-    out.push('<p>'+inline(ln)+'</p>');
+    out.push('<p>'+inline(ln)+'</p>');paragraphs++;
   }
   if(list)out.push('</ul>');
-  return out.join('\n')
+  const rawOut=out.join('\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const vals=[['标题块',headings],['列表项',listItems],['段落块',paragraphs]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'M'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,headings:headings,listItems:listItems,paragraphs:paragraphs,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYMd={stats:stats,rows:rows};return outObj;
 }
 function agentKeywords(s){
   const LIMITS={input:1000,output:10000};

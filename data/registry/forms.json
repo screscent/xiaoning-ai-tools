@@ -17181,9 +17181,12 @@
    "compose": "{value}",
    "example": "# 项目周报\n\n## 本周进展\n完成 **登录** 模块\n\n- 修复 `超时`\n- 补充测试",
    "submitLabel": "计算",
-   "hint": "粘贴 Markdown 文本；点击「计算」生成可嵌入的 HTML 片段（标题/列表/加粗/代码）。",
+   "hint": "粘贴 Markdown 文本；点击「计算」生成可嵌入的 HTML 片段（标题/列表/加粗/代码）；并给出 Markdown 结构账本与结构 TSV。",
    "empty": "粘贴 Markdown 后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "Markdown 转 HTML 结果",
+    "tag": "Markdown · 结构统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -17211,7 +17214,18 @@
       "value": "**加粗** 与 `代码` 和 <标签>"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-md2html-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-md2html-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "keyword": {
    "toolset": "agent",
