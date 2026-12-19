@@ -16233,10 +16233,13 @@
    "composeMode": "raw",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "输入文本，下方即时显示 xxHash32 哈希值与十进制；32 位、seed 0、非加密散列，标准样本 123456789 → 5f2c40b3。",
+   "hint": "输入文本，下方即时显示 xxHash32 哈希值与十进制；32 位、seed 0、非加密散列，标准样本 123456789 → 5f2c40b3；并给出 xxHash32 长度账本与 xxHash32 TSV。",
    "empty": "输入文本，查看 xxHash32 哈希值",
    "result": {
-    "view": "rv05"
+    "view": "rv06",
+    "title": "xxHash32 结果",
+    "tag": "xxHash32 · 长度统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -16264,12 +16267,15 @@
      }
     }
    ],
+   "shape": "hash-xxhash32-ledger",
    "workspace": {
-    "model": "W-03",
-    "relation": "R3",
-    "layout": "xxhash32-block",
-    "result": "rv05",
-    "live": true
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "hash-xxhash32-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    }
   },
   "gitblob": {

@@ -1580,7 +1580,20 @@ function murmur3(s){
   const stats={status:'ok',inputChars:rawAll.length,inputBytes:b.length,outputChars:rawOut.length,digestLen:8,outputLines:2,standard:rawAll==='123456789',items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
   const outObj=new String(rawOut);outObj.__xnYMurmur3Ledger={stats:stats,rows:rows};return outObj;
 }
-function xxhash32(s){const b=new TextEncoder().encode(String(s));const P1=0x9E3779B1,P2=0x85EBCA77,P3=0xC2B2AE3D,P4=0x27D4EB2F,P5=0x165667B1;const rotl=(x,r)=>(x<<r)|(x>>>(32-r));const u32=o=>b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24);let i=0,h;const len=b.length;if(len>=16){let v1=(P1+P2)|0,v2=P2,v3=0,v4=(-P1)|0;const round=(acc,inp)=>{acc=(acc+Math.imul(inp,P2))|0;acc=rotl(acc,13);return Math.imul(acc,P1)};const lim=len-16;while(i<=lim){v1=round(v1,u32(i));v2=round(v2,u32(i+4));v3=round(v3,u32(i+8));v4=round(v4,u32(i+12));i+=16}h=(rotl(v1,1)+rotl(v2,7)+rotl(v3,12)+rotl(v4,18))|0}else h=(P5+len)|0;h=(h+len)|0;while(i+4<=len){h=(h+Math.imul(u32(i),P3))|0;h=Math.imul(rotl(h,17),P4);i+=4}while(i<len){h=(h+Math.imul(b[i],P5))|0;h=Math.imul(rotl(h,11),P1);i++}h^=h>>>15;h=Math.imul(h,P2);h^=h>>>13;h=Math.imul(h,P3);h^=h>>>16;h>>>=0;return 'xxHash32 '+h.toString(16).padStart(8,'0')+'\n十进制 '+h}
+function xxhash32(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const b=new TextEncoder().encode(rawAll);const P1=0x9E3779B1,P2=0x85EBCA77,P3=0xC2B2AE3D,P4=0x27D4EB2F,P5=0x165667B1;const rotl=(x,r)=>(x<<r)|(x>>>(32-r));const u32=o=>b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24);let i=0,h;const len=b.length;if(len>=16){let v1=(P1+P2)|0,v2=P2,v3=0,v4=(-P1)|0;const round=(acc,inp)=>{acc=(acc+Math.imul(inp,P2))|0;acc=rotl(acc,13);return Math.imul(acc,P1)};const lim=len-16;while(i<=lim){v1=round(v1,u32(i));v2=round(v2,u32(i+4));v3=round(v3,u32(i+8));v4=round(v4,u32(i+12));i+=16}h=(rotl(v1,1)+rotl(v2,7)+rotl(v3,12)+rotl(v4,18))|0}else h=(P5+len)|0;h=(h+len)|0;while(i+4<=len){h=(h+Math.imul(u32(i),P3))|0;h=Math.imul(rotl(h,17),P4);i+=4}while(i<len){h=(h+Math.imul(b[i],P5))|0;h=Math.imul(rotl(h,11),P1);i++}h^=h>>>15;h=Math.imul(h,P2);h^=h>>>13;h=Math.imul(h,P3);h^=h>>>16;h>>>=0;
+  const rawOut='xxHash32 '+h.toString(16).padStart(8,'0')+'\n十进制 '+h;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const vals=[['字符长度',rawAll.length],['字节长度',b.length],['输出长度',rawOut.length]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:b.length,outputChars:rawOut.length,digestLen:8,outputLines:2,standard:rawAll==='123456789',items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYXxh32Ledger={stats:stats,rows:rows};return outObj;
+}
 async function gitBlob(s){const bytes=new TextEncoder().encode(String(s));const header=new TextEncoder().encode('blob '+bytes.length+'\0');const all=new Uint8Array(header.length+bytes.length);all.set(header);all.set(bytes,header.length);const dig=await crypto.subtle.digest('SHA-1',all);const hex=[...new Uint8Array(dig)].map(b=>b.toString(16).padStart(2,'0')).join('');return 'Git Blob SHA-1\n'+hex+'\n说明：与 git hash-object 一致（blob <长度>\\0<内容>）'}
 
 // ===== R1631 哈希二次加深：MD4 / HMAC-MD5 / CRC-8 / CRC-16 变体 / 字符串哈希 / 字节校验 =====
