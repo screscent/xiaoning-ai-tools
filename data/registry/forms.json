@@ -21005,10 +21005,14 @@
    "compose": "{value}",
    "example": "{\"name\":\"Tom\",\"age\":3}",
    "submitLabel": "生成",
-   "hint": "粘贴 JSON，生成 Java 类；嵌套对象为静态内部类；点击「生成」。",
+   "hint": "粘贴 JSON，生成 Java 类；嵌套对象为静态内部类；点击「生成」；并给出 Java 类字段账本与 Java TSV。",
    "empty": "粘贴 JSON 后点击「生成」",
    "result": {
-    "primaryMatch": "^\\s*public static class "
+    "view": "rv06",
+    "title": "Java 类结果",
+    "tag": "Java · 类字段账本",
+    "primaryMatch": "^\\s*public static class ",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -21035,7 +21039,18 @@
       "value": "{bad}"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "shape": "codegen-java-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "codegen-java-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "codegen::sql": {
    "toolset": "codegen",
