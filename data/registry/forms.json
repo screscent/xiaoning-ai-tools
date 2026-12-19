@@ -21893,10 +21893,14 @@
    "compose": "{value}",
    "example": "{\"name\":\"Tom\",\"age\":3}",
    "submitLabel": "生成",
-   "hint": "粘贴 JSON，生成 OpenAPI 3 components.schemas（YAML）；嵌套对象自动展开 properties；点击「生成」。",
+   "hint": "粘贴 JSON，生成 OpenAPI 3 components.schemas（YAML）；嵌套对象自动展开 properties；点击「生成」；并给出 OpenAPI 字段账本与 OpenAPI TSV。",
    "empty": "粘贴 JSON 后点击「生成」",
    "result": {
-    "primaryMatch": "^\\s*Root:"
+    "view": "rv06",
+    "title": "OpenAPI 结果",
+    "tag": "OpenAPI · 字段账本",
+    "primaryMatch": "^\\s*Root:",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -21923,7 +21927,18 @@
       "value": "{bad}"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "shape": "codegen-openapi-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "codegen-openapi-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "codegen::avro": {
    "toolset": "codegen",
