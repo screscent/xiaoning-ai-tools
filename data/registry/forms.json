@@ -16083,10 +16083,13 @@
    "composeMode": "raw",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "输入文本，下方即时显示 XOR8 校验值（逐字节异或）、十进制与字节数；标准样本 123456789 → 31（49）。",
+   "hint": "输入文本，下方即时显示 XOR8 校验值（逐字节异或）、十进制与字节数；标准样本 123456789 → 31（49）；并给出 XOR8 长度账本与 XOR8 TSV。",
    "empty": "输入文本，查看 XOR8 校验值",
    "result": {
-    "view": "rv05"
+    "view": "rv06",
+    "title": "XOR8 异或校验结果",
+    "tag": "XOR8 · 长度统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -16114,12 +16117,16 @@
      }
     }
    ],
+   "copyLabel": "复制结果",
+   "shape": "hash-xor8-ledger",
    "workspace": {
-    "model": "W-03",
-    "relation": "R3",
-    "layout": "xor8-fold",
-    "result": "rv05",
-    "live": true
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "hash-xor8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    }
   },
   "murmur3": {

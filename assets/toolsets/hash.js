@@ -1637,9 +1637,19 @@ function sum8(s){
   const outObj=new String(rawOut);outObj.__xnYSum8Ledger={stats:stats,rows:rows};return outObj;
 }
 function xor8(s){
-  const b=new TextEncoder().encode(String(s));let v=0;
-  for(const x of b)v^=x;
-  return 'XOR8 '+v.toString(16).toUpperCase().padStart(2,'0')+'\n十进制 '+v+'\n字节数 '+b.length;
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const b=new TextEncoder().encode(rawAll);let v=0;
+  for(const x of b)v=(v^x)&0xff;
+  const rawOut='XOR8 '+v.toString(16).toUpperCase().padStart(2,'0')+'\n十进制 '+v+'\n字节数 '+b.length;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const vals=[['字符长度',rawAll.length],['字节长度',b.length],['输出长度',rawOut.length]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:b.length,outputChars:rawOut.length,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYXor8Ledger={stats:stats,rows:rows};return outObj;
 }
 
 // ===== 哈希补充（CRC16 / 批量哈希 / 哈希格式化）=====
