@@ -2601,10 +2601,13 @@
    "compose": "{l},{w},{h},{real}",
    "example": "40,30,20,3",
    "submitLabel": "计算",
-   "hint": "填长宽高与实重（选填），一次给出体积重、计费重与 ÷5000/÷8000 参考。",
-   "empty": "填写长宽高（可选实重）后点击「计算」",
+   "hint": "填长宽高与实重（选填），一次给出体积重、计费重、÷5000/÷8000 参考与重量账本；带重量 TSV。",
+   "empty": "填写长宽高（可选实重）后点击「计算」查看重量",
    "result": {
-    "primaryMatch": "^计费重"
+    "view": "rv06",
+    "title": "快递体积重估算结果",
+    "tag": "体积重/计费重 · 重量账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -2643,7 +2646,18 @@
       "real": "2"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "life-volweight-weight-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "life-volweight-weight-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "coin": {
    "toolset": "life",

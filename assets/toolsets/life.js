@@ -4650,20 +4650,35 @@ function sugar(s){
 }
 // ===== 生活再补充（快递体积重 / 找零组合 / AA 分摊）=====
 function volWeight(s){
-  const raw=String(s).trim();
+  const LIMITS={input:1000,output:10000};
+  const MISS='请输入长、宽、高（cm），可选实重，如 40,30,20,3',DIM_ERR='请输入有效尺寸：长宽高需为正数（cm）',PARAM='请输入有效参数：尺寸 1~200 cm，实重 0~100 kg';
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'l';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','l');
+  const raw=rawAll.trim();
   const toks=(raw.includes(',')||raw.includes('，'))?raw.split(/[,，]/).map(x=>x.trim()):raw.split(/\s+/);
-  if(toks.length<3||toks.slice(0,3).some(x=>x===''||isNaN(Number(x)))||(toks[3]!==undefined&&toks[3]!==''&&isNaN(Number(toks[3]))))return '请输入长、宽、高（cm），可选实重，如 40,30,20,3';
+  if(toks.length<3||toks.length>4||toks.slice(0,3).some(x=>x===''||isNaN(Number(x)))||(toks[3]!==undefined&&toks[3]!==''&&isNaN(Number(toks[3]))))return fail(MISS,'l');
   const p=toks.map(Number);
-  const l=p[0],w=p[1],h=p[2],real=toks[3]===''?undefined:p[3];
-  if(!(l>0&&w>0&&h>0))return '请输入有效尺寸：长宽高需为正数（cm）';
-  const vol=l*w*h/6000;
-  const bill=real!==undefined&&real>0?Math.max(vol,real):vol;
-  return '尺寸 '+l+'×'+w+'×'+h+' cm ｜ 体积 '+(l*w*h)+' cm³\n'+
-    '体积重 '+vol.toFixed(2)+' kg（÷6000）\n'+
+  const l=p[0],w=p[1],h=p[2],real=(toks[3]===undefined||toks[3]==='')?undefined:p[3];
+  if(!(l>0&&w>0&&h>0)){const fd=!(l>0)?'l':(!(w>0)?'w':'h');return fail(DIM_ERR,fd);}
+  const dims=[['l',l],['w',w],['h',h]];
+  for(const [fd,v] of dims){if(!Number.isFinite(v)||v<1||v>200)return fail(PARAM,fd);}
+  if(real!==undefined&&(!Number.isFinite(real)||real<0||real>100))return fail(PARAM,'real');
+  const prod=l*w*h;
+  const vol=prod/6000;
+  const bill=(real!==undefined&&real>0)?Math.max(vol,real):vol;
+  const volText=vol.toFixed(2),billText=bill.toFixed(2),ref5=(prod/5000).toFixed(2),ref8=(prod/8000).toFixed(2);
+  const rawOut='尺寸 '+l+'×'+w+'×'+h+' cm ｜ 体积 '+prod+' cm³\n'+
+    '体积重 '+volText+' kg（÷6000）\n'+
     (real!==undefined?'实重 '+real+' kg\n':'')+
-    '计费重 '+bill.toFixed(2)+' kg（'+(real!==undefined?'取大者':'仅体积重')+'）\n'+
-    '按 ÷5000 '+(l*w*h/5000).toFixed(2)+' kg ｜ ÷8000 '+(l*w*h/8000).toFixed(2)+' kg（参考）\n'+
+    '计费重 '+billText+' kg（'+(real!==undefined?'取大者':'仅体积重')+'）\n'+
+    '按 ÷5000 '+ref5+' kg ｜ ÷8000 '+ref8+' kg（参考）\n'+
     '提示：计费以承运方抛比为准';
+  const items=[['体积重 ÷6000',vol,volText],['计费重',bill,billText],['参考 ÷5000',prod/5000,ref5],['参考 ÷8000',prod/8000,ref8]];
+  const mx=Math.max.apply(null,items.map(x=>x[1]));
+  const rows=items.map((x,i)=>({rowId:'K'+String(i+1).padStart(5,'0'),name:x[0],vol:x[2],pct:mx>0?Math.round(x[1]/mx*100):0}));
+  const stats={status:'ok',l:l,w:w,h:h,real:real===undefined?null:real,volume:prod,volWeight:Number(volText),volWeightText:volText,bill:Number(billText),billText:billText,mode:real!==undefined?'取大者':'仅体积重',ref5000:Number(ref5),ref5000Text:ref5,ref8000:Number(ref8),ref8000Text:ref8,outputChars:rawOut.length,outputLines:real!==undefined?6:5,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYVolweight={stats:stats,rows:rows};return out;
 }
 function coinChange(s){
   const LIMITS={input:1000,output:10000};
