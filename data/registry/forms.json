@@ -21382,10 +21382,14 @@
    "compose": "{value}",
    "example": "{\"name\":\"Tom\",\"age\":3}",
    "submitLabel": "生成",
-   "hint": "粘贴 JSON，生成 Swift Codable struct（可选字段）；嵌套对象自动拆 struct；点击「生成」。",
+   "hint": "粘贴 JSON，生成 Swift Codable struct（可选字段）；嵌套对象自动拆 struct；点击「生成」；并给出 Swift 字段账本与 Swift TSV。",
    "empty": "粘贴 JSON 后点击「生成」",
    "result": {
-    "primaryMatch": "^struct Root: Codable"
+    "view": "rv06",
+    "title": "Swift 结果",
+    "tag": "Swift · 字段账本",
+    "primaryMatch": "^struct Root: Codable",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -21412,7 +21416,18 @@
       "value": "{bad}"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "shape": "codegen-swift-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "codegen-swift-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "codegen::dart": {
    "toolset": "codegen",
