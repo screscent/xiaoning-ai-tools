@@ -1317,15 +1317,25 @@ function adler32(s){
     '\n十进制: '+v+'\n提示：zlib 校验用，短文本弱于 CRC32';
 }
 async function hmacGen(s){
-  const lines=String(s).split(/\r?\n/);
-  if(lines.length<2)return '首行写密钥，其后为消息，如\nkey\nhello';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const lines=rawAll.split(/\r?\n/);
+  if(lines.length<2)return fail('首行写密钥，其后为消息，如\nkey\nhello','value');
   if(!globalThis.crypto||!crypto.subtle)return '当前环境不支持 WebCrypto';
   const key=lines[0],msg=lines.slice(1).join('\n');
   const enc=new TextEncoder();
   const k=await crypto.subtle.importKey('raw',enc.encode(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);
   const sig=await crypto.subtle.sign('HMAC',k,enc.encode(msg));
   const hex=[...new Uint8Array(sig)].map(b=>b.toString(16).padStart(2,'0')).join('');
-  return '算法 HMAC-SHA256\n密钥长度 '+key.length+'｜消息长度 '+msg.length+'\n'+hex;
+  const rawOut='算法 HMAC-SHA256\n密钥长度 '+key.length+'｜消息长度 '+msg.length+'\n'+hex;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const vals=[['密钥长度',key.length],['消息长度',msg.length],['签名长度',hex.length]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,keyLen:key.length,msgLen:msg.length,sigLen:hex.length,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYHSig={stats:stats,rows:rows};return outObj;
 }
 // ===== R1622 哈希扩充：HMAC 变体 / PBKDF2 / 命名 UUID / CRC32C / CRC16-CCITT / Murmur3 / xxHash32 / Git Blob =====
 function hexBytes(h){return Uint8Array.from(String(h).match(/.{2}/g).map(x=>parseInt(x,16)))}
