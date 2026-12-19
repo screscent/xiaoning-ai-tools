@@ -17092,10 +17092,13 @@
    "example": "2CF24DBA-5FB0A30E-26E83B2A-C5B9E29E-1B161E5C-1FA7425E-73043362-938B9824",
    "submitLabel": "计算",
    "composeMode": "raw",
-   "hint": "粘贴任意格式的哈希（可含空格/短横/冒号），下方即时输出去分隔符后的小写、大写、每 8 位分组与长度。",
+   "hint": "粘贴任意格式的哈希（可含空格/短横/冒号），下方即时输出去分隔符后的小写、大写、每 8 位分组与长度；并给出格式化结构账本与格式化 TSV。",
    "empty": "输入哈希值，查看规范化结果",
    "result": {
-    "view": "rv05"
+    "view": "rv06",
+    "title": "哈希格式化结果",
+    "tag": "哈希 · 格式化统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -17123,12 +17126,16 @@
      }
     }
    ],
+   "copyLabel": "复制结果",
+   "shape": "hash-format-ledger",
    "workspace": {
-    "model": "W-03",
-    "relation": "R3",
-    "layout": "format-strip",
-    "result": "rv05",
-    "live": true
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "hash-format-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    }
   },
   "outline": {

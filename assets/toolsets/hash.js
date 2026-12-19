@@ -1477,12 +1477,22 @@ async function hashBatch(s){
   return rows.join('\n')+'\n\n共 '+rows.length+' 条（显示前 12 位）';
 }
 function hashFormat(s){
-  const t=String(s).trim();
-  if(!t)return '请输入哈希值';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const t=rawAll.trim();
+  if(!t)return fail('请输入哈希值','value');
   const raw=t.replace(/[^0-9a-fA-F]/g,'');
-  if(raw.length<8)return '格式：未识别到足够长度的十六进制哈希（至少 8 位）';
-  return '小写 '+raw.toLowerCase()+'\n大写 '+raw.toUpperCase()+
-    '\n每 8 位 '+raw.match(/.{1,8}/g).join(' ')+'\n长度 '+raw.length+' 位';
+  if(raw.length<8)return fail('格式：未识别到足够长度的十六进制哈希（至少 8 位）','value');
+  const groups=raw.match(/.{1,8}/g);
+  const rawOut='小写 '+raw.toLowerCase()+'\n大写 '+raw.toUpperCase()+'\n每 8 位 '+groups.join(' ')+'\n长度 '+raw.length+' 位';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const vals=[['原始输入长度',t.length],['纯十六进制长度',raw.length],['每 8 位组数',groups.length]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'F'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,trimLen:t.length,rawLen:raw.length,groupCount:groups.length,outputLines:4,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYHfmt={stats:stats,rows:rows};return out;
 }
 function baseConv(s){const p=s.trim().split(/\s+/);if(p.length<3)return '格式：值 源进制 目标进制，如 ff 16 10';const from=+p[1],to=+p[2];if(!(from>=2&&from<=36)||!(to>=2&&to<=36))return '进制范围 2~36';const n=parseInt(p[0],from);if(isNaN(n))return '值无法按 '+from+' 进制解析';return p[0]+' ('+from+') = '+n.toString(to)+' ('+to+')'}
 function baseAll(s){const t=s.trim().toLowerCase();let n;if(/^-?0x/.test(t))n=parseInt(t,16);else if(/^-?0b/.test(t))n=parseInt(t.replace('0b',''),2);else if(/^-?0o/.test(t))n=parseInt(t.replace('0o',''),8);else n=parseInt(t,10);if(isNaN(n))return '格式：255 / 0xff / 0b1111 / 0o377';const sign=n<0?'-':'';const a=Math.abs(n);return 'DEC: '+n+'\nHEX: '+sign+a.toString(16)+'\nBIN: '+sign+a.toString(2)+'\nOCT: '+sign+a.toString(8)}
