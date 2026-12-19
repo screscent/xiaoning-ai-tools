@@ -17799,9 +17799,12 @@
    "compose": "{value}",
    "example": "65,120,12,#4338ca",
    "submitLabel": "计算",
-   "hint": "输入「百分比,尺寸,线宽,颜色」；点击「计算」生成 SVG 环形进度。",
+   "hint": "输入「百分比,尺寸,线宽,颜色」；点击「计算」生成 SVG 环形进度；并给出环形统计账本与环形 TSV。",
    "empty": "输入百分比与尺寸后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "SVG 环形进度生成结果",
+    "tag": "环形/几何 · 环形统计账本",
     "primaryIndex": 2
    },
    "presets": [
@@ -17829,7 +17832,18 @@
       "value": "0,120,12,#4338ca"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-ring-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-ring-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::table2json": {
    "toolset": "agent",

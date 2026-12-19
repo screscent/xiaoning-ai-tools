@@ -526,10 +526,22 @@ function agentJ2Yaml(s){
   return walk(o,0)
 }
 function agentRing(s){
-  const p=s.trim().split(/[\s,]+/);if(p.length<1)return '格式：65,120,12,#4338ca（百分比,尺寸,线宽,颜色）';
-  const pct=Math.max(0,Math.min(100,Number(p[0])||0)),size=Math.max(60,Math.min(400,Number(p[1])||120)),w=Math.max(4,Math.min(30,Number(p[2])||12)),color=p[3]||'#4338ca';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const p=rawAll.trim().split(/[\s,]+/);
+  const pct=Math.max(0,Math.min(100,Number(p[0])||0)),size=Math.max(60,Math.min(400,Number(p[1])||120)),w=Math.max(4,Math.min(30,Number(p[2])||12));
+  const colorRaw=p[3]||'#4338ca';
+  const color=/^#[0-9a-fA-F]{3,8}$/.test(colorRaw)||/^[a-zA-Z]{1,20}$/.test(colorRaw)?colorRaw:'#4338ca';
   const r=(size-w)/2,c=2*Math.PI*r,off=c*(1-pct/100);
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="#e5e7eb" stroke-width="'+w+'"/><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 '+size/2+' '+size/2+')"/><text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" font-size="'+(size/5)+'" fill="#1f2937">'+pct+'%</text></svg>\n\n进度 '+pct+'%｜周长 '+c.toFixed(1)+'｜偏移 '+off.toFixed(1)
+  const rawOut='<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="#e5e7eb" stroke-width="'+w+'"/><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 '+size/2+' '+size/2+')"/><text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" font-size="'+(size/5)+'" fill="#1f2937">'+pct+'%</text></svg>\n\n进度 '+pct+'%｜周长 '+c.toFixed(1)+'｜偏移 '+off.toFixed(1);
+  const cR=+c.toFixed(1),offR=+off.toFixed(1),arcR=+(cR-offR).toFixed(1);
+  const vals=[['周长',cR,c.toFixed(1)],['偏移',offR,off.toFixed(1)],['已绘制弧',arcR,arcR.toFixed(1)]];
+  const mx=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'G'+String(k+1).padStart(5,'0'),name:it[0],vol:it[2],pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,pct:pct,size:size,strokeWidth:w,color:color,circumference:cR,offset:offR,arc:arcR,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYRing={stats:stats,rows:rows};return outObj;
 }
 function agentTable2Json(s){
   const LIMITS={input:1000,output:10000};
