@@ -3024,10 +3024,13 @@
    "compose": "{w},{food},{f},{meals}",
    "example": "4.5,380,1.4,2",
    "submitLabel": "计算",
-   "hint": "选食品自动带热量，填体重与活动量，一次给出每日 kcal、喂食克数、每餐份量与湿粮罐数。",
-   "empty": "选食品、调体重与活动量，点击「计算」",
+   "hint": "选食品自动带热量，填体重与活动量，一次给出每日 kcal、喂食克数、每餐份量、湿粮罐数与餐次对照账本；带对照 TSV。",
+   "empty": "选食品、调体重与活动量，点击「计算」查看喂食量",
    "result": {
-    "primaryIndex": 2
+    "view": "rv06",
+    "title": "宠物喂食量估算结果",
+    "tag": "每日喂食 · 餐次对照",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -3066,7 +3069,18 @@
       "meals": "3"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "life-petfood-meal-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "life-petfood-meal-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "emwater": {
    "toolset": "life",

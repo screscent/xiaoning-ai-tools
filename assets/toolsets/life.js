@@ -6906,30 +6906,56 @@ function washCalc(s){
     '提示：重度污渍先局部预处理；机洗选标准程序，水温 ≤40℃';
 }
 function petFood(s){
-  const parts=String(s).split(/[,，]/).map(x=>x.trim());
-  const wRaw=parts[0]||'';
-  if(wRaw==='')return '请输入体重（0.5~100 kg），如 4.5';
+  const LIMITS={input:1000,output:10000};
+  const M_W='请输入体重（0.5~100 kg），如 4.5',E_W='请输入体重：0.5~100 kg',M_FOOD='请选择食品类型（自动带热量）',E_FOOD='请输入食品热量：50~800 kcal/100g',E_F='请选择活动量：1~3',E_MEALS='请选择餐次：1~3 餐';
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'w';return out};
+  const NUM=/^\d+(?:\.\d+)?$/;
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','w');
+  const parts=rawAll.split(/[,，]/).map(x=>x.trim());
+  const tok=i=>parts[i]===undefined?'':parts[i];
+  const wRaw=tok(0);
+  if(wRaw==='')return fail(M_W,'w');
+  if(!NUM.test(wRaw))return fail(E_W,'w');
   const w=Number(wRaw);
-  if(!Number.isFinite(w)||w<0.5||w>100)return '请输入体重：0.5~100 kg';
-  const kcalRaw=(parts[1]||'').trim();
-  if(kcalRaw==='')return '请选择食品类型（自动带热量）';
+  if(!Number.isFinite(w)||w<0.5||w>100)return fail(E_W,'w');
+  const kcalRaw=tok(1);
+  if(kcalRaw==='')return fail(M_FOOD,'food');
+  if(!NUM.test(kcalRaw))return fail(E_FOOD,'food');
   const kcal=Number(kcalRaw);
-  if(!Number.isFinite(kcal)||kcal<50||kcal>800)return '请输入食品热量：50~800 kcal/100g';
-  const fRaw=(parts[2]||'').trim(), f=fRaw===''?1.4:Number(fRaw);
-  if(!Number.isFinite(f)||f<1||f>3)return '请选择活动量：1~3';
-  const mRaw=(parts[3]||'').trim(), m=mRaw===''?2:Number(mRaw);
-  if(![1,2,3].includes(m))return '请选择餐次：1~3 餐';
+  if(!Number.isFinite(kcal)||kcal<50||kcal>800)return fail(E_FOOD,'food');
+  const fRaw=tok(2);
+  let f=1.4;
+  if(fRaw!==''){
+    if(!NUM.test(fRaw))return fail(E_F,'f');
+    f=Number(fRaw);
+  }
+  if(!Number.isFinite(f)||f<1||f>3)return fail(E_F,'f');
+  const mRaw=tok(3);
+  let m=2;
+  if(mRaw!==''){
+    if(!NUM.test(mRaw))return fail(E_MEALS,'meals');
+    const mv=Number(mRaw);
+    if(!Number.isFinite(mv)||!Number.isInteger(mv))return fail(E_MEALS,'meals');
+    m=mv;
+  }
+  if(![1,2,3].includes(m))return fail(E_MEALS,'meals');
   const rer=70*Math.pow(w,0.75);
   const need=rer*f;
   const g=need/(kcal/100);
   const per=g/m;
   const wet=need/0.9;
-  return w+' kg × 系数 '+f+' ｜ 食品 '+kcal+' kcal/100g\n'+
+  const rawOut=w+' kg × 系数 '+f+' ｜ 食品 '+kcal+' kcal/100g\n'+
     '每日需求 '+Math.round(need)+' kcal（RER '+Math.round(rer)+' × '+f+'）\n'+
     '每日喂食 '+Math.round(g)+' g（分 '+m+' 餐，每餐 '+Math.round(per)+' g）\n'+
     '换湿粮（90 kcal/100g）约 '+Math.round(wet)+' g ≈ '+Math.round(wet/85)+' 罐（85g/罐）\n'+
     '依据：70×体重^0.75×活动系数，再按食品热量折算克数\n'+
     '注意：换粮请 7 天过渡；每周称重，按 ±10% 微调';
+  const g1=Math.round(g),g2=Math.round(g/2),g3=Math.round(g/3);
+  const mx=Math.max(g1,g2,g3);
+  const rows=[{rowId:'M00001',name:'1 餐',vol:String(g1),pct:mx>0?Math.round(g1/mx*100):0},{rowId:'M00002',name:'2 餐',vol:String(g2),pct:mx>0?Math.round(g2/mx*100):0},{rowId:'M00003',name:'3 餐',vol:String(g3),pct:mx>0?Math.round(g3/mx*100):0}];
+  const stats={status:'ok',w:w,food:kcal,f:f,meals:m,rer:Math.round(rer),need:Math.round(need),grams:Math.round(g),perMeal:Math.round(per),wet:Math.round(wet),cans:Math.round(wet/85),outputChars:rawOut.length,outputLines:6,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYPetfood={stats:stats,rows:rows};return out;
 }
 function emWater(s){
   const LIMITS={input:1000,output:10000};

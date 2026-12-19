@@ -5,12 +5,12 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../assets/tool-page.css">
-<link rel="stylesheet" href="../../assets/oss.css">
-<script>window.OSS_PORTAL_CONFIG={"schema": "oss-portal-release@1", "release_state": "public", "public_nav": true, "public_search": true, "indexing": false, "sitemap": false, "llms": false, "indexnow": false, "preview_query": "oss_preview=1", "updated_at": "2026-12-17", "owner": "小凝（月绡凝）", "reason": "R076：主人指示打通主门户到开源代码工具副门户的公开导航与三区排版；索引、sitemap/llms、IndexNow 暂保持关闭，后续单独评估。"};</script>
-<script src="../../assets/oss-portal-entry.js" defer></script>
+<link rel="stylesheet" href="../../assets/oss.css?v=cde96a65792e">
+<script>window.OSS_PORTAL_CONFIG={"release_state": "public", "public_nav": true, "public_search": true, "indexing": false, "sitemap": false, "llms": false, "schema": "oss-portal-release@1", "indexnow": false, "preview_query": "oss_preview=1", "updated_at": "2026-12-17", "owner": "小凝（月绡凝）", "reason": "R076：主人指示打通主门户到开源代码工具副门户的公开导航与三区排版；索引、sitemap/llms、IndexNow 暂保持关闭，后续单独评估。"};</script>
+<script src="../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </head><body data-xn-ux data-xn-portal>
 <header class="top"><div class="wrap"><a class="brand" href="../../index.html">小凝 AI 工具集</a>
-<nav aria-label="主导航"><a href="../../index.html#tool-sets" aria-current="page">工具</a><a href="../../oss/index.html" data-oss-preview-only="nav" data-oss-preview-link hidden>开源库</a><a href="../../search.html">搜索</a></nav></div></header>
+<nav aria-label="主导航"><a href="../../index.html#tool-sets" aria-current="page">工具</a><a href="../../oss/index.html">开源库</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/life/index.html">健康与生活</a> / <a href="../../tools/life/index.html">生活计算</a> / 宠物每日喂食量</div>
 
@@ -21,21 +21,24 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="petfood">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选食品自动带热量，填体重与活动量，一次给出每日 kcal、喂食克数、每餐份量与湿粮罐数。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">计算</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
+<section class="panel tool-workspace" data-form="petfood" data-shape="life-petfood-meal-ledger" data-workspace="W-05" data-relation="R4">
+  <div class="ws-grid">
+    <div class="ws-preview">
+      <div id="resultCard" class="result-card is-empty" data-result-view="rv06" aria-live="polite"><p class="result-empty">选食品、调体重与活动量，点击「计算」查看喂食量</p></div>
+    </div>
+    <div class="ws-controls">
+      <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">选食品自动带热量，填体重与活动量，一次给出每日 kcal、喂食克数、每餐份量、湿粮罐数与餐次对照账本；带对照 TSV。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+      <div id="toolFormFields" class="form-grid"></div>
+      <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+      <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+      <div class="actions form-actions">
+        <button id="formRun" class="primary" type="button">计算</button>
+        <button id="formReset" class="ghost" type="button">重置</button>
+        <button id="formCopy" class="ghost" type="button">复制结果</button>
+        <span id="formMsg" class="msg" aria-live="polite"></span>
+      </div>
+    </div>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">选食品、调体重与活动量，点击「计算」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/life/ing.html">食材单位换算</a><a class="chip" href="../../tools/life/oven.html">烤箱温度换算</a><a class="chip" href="../../tools/life/chore.html">家务周期排期</a><a class="chip" href="../../tools/life/vol.html">收纳容量换算</a></div></section>
 <details class="advanced-input">
@@ -46,7 +49,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "petfood"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "food", "type": "select", "label": "食品类型（自动带热量）", "default": "380", "options": [{"value": "380", "label": "猫干粮 · 380 kcal/100g"}, {"value": "420", "label": "幼猫粮 · 420"}, {"value": "90", "label": "猫湿粮/罐头 · 90"}, {"value": "350", "label": "犬干粮 · 350"}, {"value": "340", "label": "大型犬粮 · 340"}, {"value": "100", "label": "犬湿粮/罐头 · 100"}, {"value": "330", "label": "处方粮 · 330"}, {"value": "450", "label": "冻干 · 450"}, {"value": "165", "label": "自制鸡胸肉 · 165"}, {"value": "208", "label": "三文鱼 · 208"}, {"value": "250", "label": "牛肉 · 250"}, {"value": "116", "label": "米饭 · 116"}]}, {"id": "w", "type": "stepper", "label": "体重（kg）", "default": "4.5", "min": 0.5, "max": 100, "step": 0.1}, {"id": "f", "type": "select", "label": "活动量", "default": "1.4", "options": [{"value": "1.2", "label": "室内少动 · 1.2"}, {"value": "1.4", "label": "普通 · 1.4"}, {"value": "1.6", "label": "活跃 · 1.6"}, {"value": "2.0", "label": "高运动/工作犬 · 2.0"}]}, {"id": "meals", "type": "segment", "label": "每天几餐", "default": "2", "options": [{"value": "1", "label": "1 餐"}, {"value": "2", "label": "2 餐"}, {"value": "3", "label": "3 餐"}]}], "compose": "{w},{food},{f},{meals}", "example": "4.5,380,1.4,2", "submitLabel": "计算", "hint": "选食品自动带热量，填体重与活动量，一次给出每日 kcal、喂食克数、每餐份量与湿粮罐数。", "empty": "选食品、调体重与活动量，点击「计算」", "result": {"primaryIndex": 2}, "presets": [{"label": "猫干粮 4.5kg", "values": {"w": "4.5", "food": "380", "f": "1.2", "meals": "2"}}, {"label": "猫湿粮 4kg", "values": {"w": "4", "food": "90", "f": "1.2", "meals": "2"}}, {"label": "小型犬 8kg", "values": {"w": "8", "food": "350", "f": "1.6", "meals": "2"}}, {"label": "大型犬 30kg", "values": {"w": "30", "food": "340", "f": "1.6", "meals": "3"}}], "key": "petfood"};</script>
+<script>window.TOOL_FORM={"fields": [{"id": "food", "type": "select", "label": "食品类型（自动带热量）", "default": "380", "options": [{"value": "380", "label": "猫干粮 · 380 kcal/100g"}, {"value": "420", "label": "幼猫粮 · 420"}, {"value": "90", "label": "猫湿粮/罐头 · 90"}, {"value": "350", "label": "犬干粮 · 350"}, {"value": "340", "label": "大型犬粮 · 340"}, {"value": "100", "label": "犬湿粮/罐头 · 100"}, {"value": "330", "label": "处方粮 · 330"}, {"value": "450", "label": "冻干 · 450"}, {"value": "165", "label": "自制鸡胸肉 · 165"}, {"value": "208", "label": "三文鱼 · 208"}, {"value": "250", "label": "牛肉 · 250"}, {"value": "116", "label": "米饭 · 116"}]}, {"id": "w", "type": "stepper", "label": "体重（kg）", "default": "4.5", "min": 0.5, "max": 100, "step": 0.1}, {"id": "f", "type": "select", "label": "活动量", "default": "1.4", "options": [{"value": "1.2", "label": "室内少动 · 1.2"}, {"value": "1.4", "label": "普通 · 1.4"}, {"value": "1.6", "label": "活跃 · 1.6"}, {"value": "2.0", "label": "高运动/工作犬 · 2.0"}]}, {"id": "meals", "type": "segment", "label": "每天几餐", "default": "2", "options": [{"value": "1", "label": "1 餐"}, {"value": "2", "label": "2 餐"}, {"value": "3", "label": "3 餐"}]}], "compose": "{w},{food},{f},{meals}", "example": "4.5,380,1.4,2", "submitLabel": "计算", "hint": "选食品自动带热量，填体重与活动量，一次给出每日 kcal、喂食克数、每餐份量、湿粮罐数与餐次对照账本；带对照 TSV。", "empty": "选食品、调体重与活动量，点击「计算」查看喂食量", "result": {"view": "rv06", "title": "宠物喂食量估算结果", "tag": "每日喂食 · 餐次对照", "primaryIndex": 0}, "presets": [{"label": "猫干粮 4.5kg", "values": {"w": "4.5", "food": "380", "f": "1.2", "meals": "2"}}, {"label": "猫湿粮 4kg", "values": {"w": "4", "food": "90", "f": "1.2", "meals": "2"}}, {"label": "小型犬 8kg", "values": {"w": "8", "food": "350", "f": "1.6", "meals": "2"}}, {"label": "大型犬 30kg", "values": {"w": "30", "food": "340", "f": "1.6", "meals": "3"}}], "copyLabel": "复制结果", "shape": "life-petfood-meal-ledger", "workspace": {"model": "W-05", "relation": "R4", "layout": "life-petfood-meal-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true}, "key": "petfood"};</script>
 <script src="../../assets/toolsets/life.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>

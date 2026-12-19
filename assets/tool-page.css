@@ -4445,3 +4445,21 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .tool-workspace[data-form="pet"] .segment{display:flex;flex-wrap:wrap;min-width:0;max-width:100%}
 .tool-workspace[data-form="pet"] .segment .segment-btn{flex:1 1 auto;min-width:0;min-height:36px}
 @media (max-width:800px){.tool-workspace[data-form="pet"] .segment .segment-btn{min-height:44px}}
+
+.ws-xnpetfood-raw{display:grid;gap:6px;min-width:0}.ws-xnpetfood-raw h4{margin:0;font-size:14px;line-height:1.3;color:var(--ink-900)}.ws-xnpetfood-raw .result-code{max-height:480px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.ws-xnpetfood .ws-xnpaths-tools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;min-width:0}
+.ws-xnpetfood .ws-xnpaths-tablewrap{max-width:100%;overflow:auto}.ws-xnpetfood-table{width:100%}
+.ws-xnpetfood-rowid,.ws-xnpetfood-vol,.ws-xnpetfood-pct{font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--ink-700);white-space:nowrap}
+.ws-xnpetfood-name{font-weight:600;color:var(--ink-900)}
+.ws-xnpetfood-bar-cell{min-width:120px}.ws-xnpetfood-bar{display:inline-block;width:96px;height:8px;border-radius:999px;background:var(--line-200);vertical-align:middle;overflow:hidden}.ws-xnpetfood-bar i{display:block;height:100%;border-radius:999px;background:var(--blue-700)}
+.ws-xnpetfood .ws-xnpaths-tools button,.ws-xnpetfood .ws-xnpaths-actions button{min-height:36px}
+.ws-xnpetfood .ws-xnpaths-tools button:focus-visible,.ws-xnpetfood .ws-xnpaths-actions button:focus-visible,.tool-workspace[data-form="petfood"] .result-error:focus-visible{outline:2px solid var(--blue-700);outline-offset:2px}
+.tool-workspace[data-form="petfood"] .ws-controls,.tool-workspace[data-form="petfood"] .ws-preview,.tool-workspace[data-form="petfood"] .form-field,.tool-workspace[data-form="petfood"] .form-grid{min-width:0}
+.tool-workspace[data-form="petfood"] .compose-preview{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tool-workspace[data-form="petfood"] .compose-preview code{white-space:nowrap;overflow-wrap:normal}
+.tool-workspace[data-form="petfood"] #ff_w{min-height:36px}
+.tool-workspace[data-form="petfood"] .segment{display:flex;flex-wrap:wrap;min-width:0;max-width:100%}
+.tool-workspace[data-form="petfood"] .segment .segment-btn{flex:1 1 auto;min-width:0;min-height:36px}
+@media (max-width:800px){.tool-workspace[data-form="petfood"] .ws-controls{order:1}.tool-workspace[data-form="petfood"] .ws-preview{order:2}.ws-xnpetfood-raw .result-code{max-height:none}.ws-xnpetfood .ws-xnpaths-tablewrap{max-height:none}.ws-xnpetfood .ws-xnpaths-tools button,.ws-xnpetfood .ws-xnpaths-actions button,.tool-workspace[data-form="petfood"] #presets .preset-chip,.tool-workspace[data-form="petfood"] #formRun,.tool-workspace[data-form="petfood"] #formReset,.tool-workspace[data-form="petfood"] #formCopy,.tool-workspace[data-form="petfood"] #ff_w,.tool-workspace[data-form="petfood"] #ff_food,.tool-workspace[data-form="petfood"] #ff_f,.tool-workspace[data-form="petfood"] .segment .segment-btn,.tool-workspace[data-form="petfood"] .stepper button{min-height:44px}}
+@media (max-width:760px){.ws-xnpetfood-table{min-width:0}.ws-xnpetfood-table thead{display:none}.ws-xnpetfood-table caption{position:static}.ws-xnpetfood-table tbody,.ws-xnpetfood-row,.ws-xnpetfood-table td{display:block;width:100%}.ws-xnpetfood-row{padding:8px 9px;border-top:1px solid var(--line-200)}.ws-xnpetfood-table td::before{content:attr(data-label);display:block;margin-bottom:2px;color:var(--ink-500);font-size:12px}.ws-xnpetfood-raw .result-code{white-space:pre-wrap;overflow-wrap:anywhere}.tool-workspace[data-form="petfood"] .result-card.is-error{min-width:0;max-width:100%;overflow-wrap:anywhere}.tool-workspace[data-form="petfood"] .result-error{overflow-wrap:anywhere;word-break:break-word}.tool-workspace[data-form="petfood"] .ws-xnpaths-tools{min-width:0;max-width:100%;flex-wrap:wrap}}
+.tool-workspace[data-form="petfood"] ~ .advanced-input .muted{overflow-wrap:anywhere;word-break:break-word}
