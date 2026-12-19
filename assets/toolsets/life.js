@@ -4478,14 +4478,24 @@ function lifeSleep(s){
   const out=new String(rawOut);out.__xnYSleep={stats:stats,rows:rows};return out;
 }
 function lifeWater(s){
-  const m=String(s).trim().match(/^(\d+(?:\.\d+)?)\s*(kg|公斤)?$/i);
-  if(!m)return '请输入体重 kg，如 60';
+  const LIMITS={input:1000,output:10000};
+  const MISS='请输入体重 kg，如 60',RANGE='请输入 20–250 之间的体重（kg）';
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'kg';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','kg');
+  const m=rawAll.trim().match(/^(\d+(?:\.\d+)?)\s*(kg|公斤)?$/i);
+  if(!m)return fail(MISS,'kg');
   const w=Number(m[1]);
-  if(!(w>=20&&w<=250))return '请输入 20–250 之间的体重（kg）';
+  if(!Number.isFinite(w)||!(w>=20&&w<=250))return fail(RANGE,'kg');
   const low=Math.round(w*30),mid=Math.round(w*35),high=Math.round(w*40);
-  return '体重 '+w+' kg\n每日建议饮水: '+mid+' ml（'+ (mid/1000).toFixed(1) +' L）\n区间: '+low+'–'+high+' ml'+
-    '\n份量 '+Math.round(mid/250)+' 杯（250ml）'+
+  const cups=Math.round(mid/250),liters=(mid/1000).toFixed(1);
+  const rawOut='体重 '+w+' kg\n每日建议饮水: '+mid+' ml（'+liters+' L）\n区间: '+low+'–'+high+' ml'+
+    '\n份量 '+cups+' 杯（250ml）'+
     '\n\n注：运动/高温/哺乳期需额外补充；心肾功能异常遵医嘱';
+  const items=[['下限参考',low],['建议饮水',mid],['上限参考',high]];
+  const rows=items.map(function(it,i){return {rowId:'D'+String(i+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:Math.round(it[1]/high*100)};});
+  const stats={status:'ok',kg:w,low:low,mid:mid,high:high,liters:liters,cups:cups,outputChars:rawOut.length,outputLines:6,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYWater={stats:stats,rows:rows};return out;
 }
 function caffeine(s){
   const LIMITS={input:1000,output:10000};
