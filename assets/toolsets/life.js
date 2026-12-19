@@ -6933,19 +6933,32 @@ function emWater(s){
   const out=new String(rawOut);out.__xnYEmwater={stats:stats,rows:rows};return out;
 }
 function fridgeCalc(s){
-  const parts=String(s).split(/[,，]/).map(x=>x.trim());
+  const LIMITS={input:1000,output:10000};
+  const MISS='请输入长宽高（10~200 cm），如 50,50,100',RANGE='请输入 10~200 cm 的长宽高';
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'L';return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','L');
+  const parts=raw.split(/[,，]/).map(x=>x.trim());
   const vals=[parts[0],parts[1],parts[2]].map(v=>v==null?'':v);
-  if(vals.some(v=>v===''))return '请输入长宽高（10~200 cm），如 50,50,100';
-  const nums=vals.map(Number);
-  if(!nums.every(v=>Number.isFinite(v)&&v>=10&&v<=200))return '请输入 10~200 cm 的长宽高';
+  const fields=['L','W','H'];
+  for(let i=0;i<3;i++){if(vals[i]==='')return fail(MISS,fields[i]);}
+  const nums=[];
+  for(let i=0;i<3;i++){
+    if(!/^\d+(?:\.\d+)?$/.test(vals[i]))return fail(RANGE,fields[i]);
+    const n=Number(vals[i]);
+    if(!Number.isFinite(n)||n<10||n>200)return fail(RANGE,fields[i]);
+    nums.push(n);
+  }
   const [L,W,H]=nums;
-  const liter=(L*W*H)/1000;
-  const use=liter*0.8;
-  const portions=Math.round(use/10);
-  return L+'×'+W+'×'+H+' cm\n'+
+  const liter=(L*W*H)/1000,use=liter*0.8,portions=Math.round(use/10);
+  const rawOut=L+'×'+W+'×'+H+' cm\n'+
     '内胆容积 '+liter.toFixed(0)+' L ｜ 可用约 '+use.toFixed(0)+' L（80%）\n'+
     (portions<1?'收纳份数：不足 1 份（每份 10 L）':'收纳份数：约 '+portions+' 份（每份 10 L）')+'\n'+
     '提示：四周留 5 cm 风道；冷冻室别塞满，保持冷气循环';
+  const num1=x=>Number(x.toFixed(1));
+  const rows=[{rowId:'R00001',name:'可用空间',vol:num1(liter*0.8),pct:80},{rowId:'R00002',name:'预留空间',vol:num1(liter*0.2),pct:20}];
+  const stats={status:'ok',L:L,W:W,H:H,liter:Number(liter.toFixed(0)),use:Number(use.toFixed(0)),portions:portions,size:L+'×'+W+'×'+H+' cm',outputChars:rawOut.length,outputLines:4,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYFridge={stats:stats,rows:rows};return out;
 }
 function brewCalc(s){
   const LIMITS={input:1000,output:10000};

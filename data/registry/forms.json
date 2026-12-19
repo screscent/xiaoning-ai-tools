@@ -3304,10 +3304,24 @@
    "compose": "{L},{W},{H}",
    "example": "50,50,100",
    "submitLabel": "计算",
-   "hint": "填写内胆长宽高，一次给出容积、可用 80% 与收纳份数，并提示预留风道。",
-   "empty": "填写内胆长宽高后点击「计算」",
+   "hint": "填内胆长宽高，一次给出容积、可用 80% 与收纳份数、容积账本与占比；预留 5 cm 风道；空内容给提示；带容积 TSV。",
+   "empty": "填写内胆长宽高后点击「计算」查看容积",
+   "copyLabel": "复制结果",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "冰箱容积估算结果",
+    "tag": "容积分配 · 容积账本",
+    "primaryIndex": 0
+   },
+   "shape": "life-fridge-cavity-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "life-fridge-cavity-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
