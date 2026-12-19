@@ -21131,10 +21131,14 @@
    "compose": "{value}",
    "example": "{\"name\":\"Tom\",\"age\":3}",
    "submitLabel": "生成",
-   "hint": "粘贴 JSON，生成 Rust struct（serde 标注）；嵌套对象自动拆 struct；点击「生成」。",
+   "hint": "粘贴 JSON，生成 Rust struct（serde 标注）；嵌套对象自动拆 struct；点击「生成」；并给出 Rust 字段账本与 Rust TSV。",
    "empty": "粘贴 JSON 后点击「生成」",
    "result": {
-    "primaryMatch": "^pub struct "
+    "view": "rv06",
+    "title": "Rust 结果",
+    "tag": "Rust · 字段账本",
+    "primaryMatch": "^pub struct ",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -21161,7 +21165,18 @@
       "value": "{bad}"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "shape": "codegen-rust-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "codegen-rust-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "codegen::zod": {
    "toolset": "codegen",
