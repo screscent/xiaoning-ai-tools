@@ -771,78 +771,23 @@
   "pet": {
    "toolset": "life",
    "fields": [
-    {
-     "id": "type",
-     "type": "segment",
-     "label": "宠物类型",
-     "default": "猫",
-     "options": [
-      {
-       "value": "猫",
-       "label": "猫"
-      },
-      {
-       "value": "狗",
-       "label": "狗"
-      },
-      {
-       "value": "大型犬",
-       "label": "大型犬"
-      },
-      {
-       "value": "小型犬",
-       "label": "小型犬"
-      }
-     ]
-    },
-    {
-     "id": "y",
-     "type": "number",
-     "label": "年龄（岁）",
-     "default": "3",
-     "min": 0.1,
-     "max": 40,
-     "step": 0.5,
-     "placeholder": "例如 3"
-    }
+    {"id":"type","type":"segment","label":"宠物类型","default":"猫","options":[{"value":"猫","label":"猫"},{"value":"狗","label":"狗"},{"value":"大型犬","label":"大型犬"},{"value":"小型犬","label":"小型犬"}]},
+    {"id":"y","type":"number","label":"年龄（岁）","default":"3","min":0.1,"max":40,"step":0.5,"placeholder":"例如 3"}
    ],
    "compose": "{type},{y}",
    "example": "猫,3",
    "submitLabel": "换算",
-   "hint": "选宠物类型并填年龄，一次给出人类年龄与生命阶段（幼年/青年/中年/老年）。",
-   "empty": "选择宠物类型并填写年龄后点击「换算」",
-   "result": {
-    "primaryIndex": 0
-   },
+   "hint": "选宠物类型并填年龄，一次给出人类年龄、生命阶段（幼年/青年/中年/老年）与四类型对照账本；空内容给提示；带对照 TSV。",
+   "empty": "选择宠物类型并填写年龄后点击「换算」查看结果",
+   "copyLabel": "复制结果",
+   "result": {"view":"rv06","title":"宠物年龄换算结果","tag":"猫/狗 · 年龄对照","primaryIndex":0},
+   "shape": "life-pet-age-ledger",
+   "workspace": {"model":"W-05","relation":"R4","layout":"life-pet-age-ledger","result":"rv06","initialRun":true,"presetToggle":true,"copyRaw":true},
    "presets": [
-    {
-     "label": "猫 3 岁",
-     "values": {
-      "type": "猫",
-      "y": "3"
-     }
-    },
-    {
-     "label": "狗 5 岁",
-     "values": {
-      "type": "狗",
-      "y": "5"
-     }
-    },
-    {
-     "label": "大型犬 4 岁",
-     "values": {
-      "type": "大型犬",
-      "y": "4"
-     }
-    },
-    {
-     "label": "小型犬 4 岁",
-     "values": {
-      "type": "小型犬",
-      "y": "4"
-     }
-    }
+    {"label":"猫 3 岁","values":{"type":"猫","y":"3"}},
+    {"label":"狗 5 岁","values":{"type":"狗","y":"5"}},
+    {"label":"大型犬 4 岁","values":{"type":"大型犬","y":"4"}},
+    {"label":"小型犬 4 岁","values":{"type":"小型犬","y":"4"}}
    ]
   },
   "protein": {

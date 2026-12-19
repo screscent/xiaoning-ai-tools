@@ -4530,17 +4530,32 @@ function alcohol(s){
 }
 // ===== 生活补充（宠物年龄 / 空调匹数 / 含糖量）=====
 function petAge(s){
-  const m=String(s).trim().match(/^(猫|cat|狗|dog|大型犬|小型犬)\s*[,，]?\s*([\d.]+)$/i);
-  if(!m)return '请输入宠物类型与年龄，如 猫,3 / 狗,5 / 大型犬,4';
-  const k=m[1].toLowerCase(),y=+m[2];
-  if(!(y>0))return '请输入有效年龄：需大于 0（岁）';
+  const LIMITS={input:1000,output:10000};
+  const MISS='请输入宠物类型与年龄，如 猫,3 / 狗,5 / 大型犬,4',AGE_POS='请输入有效年龄：需大于 0（岁）',AGE_RANGE='请输入有效年龄：0.1~40 岁';
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'y';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','y');
+  const m=rawAll.trim().match(/^(猫|cat|狗|dog|大型犬|小型犬)\s*[,，]?\s*([\d.]+)$/i);
+  if(!m)return fail(MISS,'y');
+  const tok=m[1],k=tok.toLowerCase(),y=Number(m[2]);
+  if(!Number.isFinite(y))return fail(AGE_RANGE,'y');
+  if(!(y>0))return fail(AGE_POS,'y');
+  if(y<0.1||y>40)return fail(AGE_RANGE,'y');
+  const calc=(kind,age)=>{if(kind==='大型犬')return age<=1?12:(age<=2?22:22+(age-2)*5.5);if(kind==='小型犬')return age<=1?15:(age<=2?24:24+(age-2)*3.5);return age<=1?15:(age<=2?24:24+(age-2)*4)};
   let human,note;
-  if(k==='猫'||k==='cat'){human=y<=1?15:(y<=2?24:24+(y-2)*4);note='猫：前两年折 24 岁，此后每年约 4 岁'}
-  else if(k==='大型犬'){human=y<=1?12:(y<=2?22:22+(y-2)*5.5);note='大型犬衰老更快（前两年 22 岁，此后每年约 5.5 岁）'}
-  else if(k==='小型犬'){human=y<=1?15:(y<=2?24:24+(y-2)*3.5);note='小型犬衰老较慢（前两年 24 岁，此后每年约 3.5 岁）'}
-  else {human=y<=1?15:(y<=2?24:24+(y-2)*4);note='狗：按中型犬通用折算（前两年 24 岁，此后每年约 4 岁）'}
+  if(k==='猫'||k==='cat'){human=calc('猫',y);note='猫：前两年折 24 岁，此后每年约 4 岁'}
+  else if(k==='大型犬'){human=calc('大型犬',y);note='大型犬衰老更快（前两年 22 岁，此后每年约 5.5 岁）'}
+  else if(k==='小型犬'){human=calc('小型犬',y);note='小型犬衰老较慢（前两年 24 岁，此后每年约 3.5 岁）'}
+  else {human=calc('狗',y);note='狗：按中型犬通用折算（前两年 24 岁，此后每年约 4 岁）'}
   const stage=human<18?'幼年':human<41?'青年':human<61?'中年':'老年';
-  return m[1]+' '+y+' 岁 ≈ 人类 '+human.toFixed(1)+' 岁\n生命阶段 '+stage+'（参考）\n'+note+'\n\n注：经验折算，个体差异大';
+  const rawOut=tok+' '+y+' 岁 ≈ 人类 '+human.toFixed(1)+' 岁\n生命阶段 '+stage+'（参考）\n'+note+'\n\n注：经验折算，个体差异大';
+  const kinds=[['猫','T00001'],['狗','T00002'],['大型犬','T00003'],['小型犬','T00004']];
+  const ages=kinds.map(x=>calc(x[0],y));
+  const mx=Math.max.apply(null,ages);
+  const rows=kinds.map((x,i)=>({rowId:x[1],name:x[0],vol:ages[i].toFixed(1),pct:mx>0?Math.round(ages[i]/mx*100):0}));
+  const humanText=human.toFixed(1);
+  const stats={status:'ok',type:tok,y:y,human:Number(humanText),humanText:humanText,stage:stage,note:note,outputChars:rawOut.length,outputLines:5,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYPet={stats:stats,rows:rows};return out;
 }
 function acSize(s){
   const LIMITS={input:1000,output:10000};
