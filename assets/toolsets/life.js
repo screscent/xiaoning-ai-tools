@@ -4392,21 +4392,33 @@ function dilution(s){
 }
 const FOOD_KCAL={米饭:116,面条:110,馒头:223,鸡蛋:144,鸡胸肉:133,牛肉:125,猪肉:395,鱼:104,牛奶:54,酸奶:72,苹果:53,香蕉:93,西兰花:34,土豆:81,豆腐:84,面包:313,花生:567,可乐:43,啤酒:43,巧克力:546};
 function lifeFood(s){
-  const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!lines.length)return '请输入食物清单：每行「食物名 份量g」，如 米饭 200';
-  const rows=[];let total=0,bad=0;
+  const LIMITS={input:1000,output:10000};
+  const MISS='请输入食物清单：每行「食物名 份量g」，如 米饭 200';
+  const UNKNOWN='未收录食物：可用食物 '+Object.keys(FOOD_KCAL).join(' / ');
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'v';return out};
+  const raw=String(s==null?'':s);
+  if(raw.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','v');
+  const lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length)return fail(MISS,'v');
+  const rowsOut=[]; const rows=[]; const rawKcals=[]; let total=0,unknown=0,bad=0,idx=0;
   lines.forEach(line=>{
     const m=line.match(/^([^\s,，]+)[\s,，]+(\d+(?:\.\d+)?)\s*(g|克|ml|毫升)?$/i);
     if(!m){bad++;return}
     const name=m[1],g=Number(m[2]),per=FOOD_KCAL[name];
-    if(!per){rows.push(name+' → (未收录)');return}
+    if(!per){unknown++;rowsOut.push(name+' → (未收录)');return}
     const kcal=per*g/100;
     total+=kcal;
-    rows.push(name+' '+g+' g ≈ '+Math.round(kcal)+' kcal（'+per+' kcal/100g）');
+    rowsOut.push(name+' '+m[2]+' g ≈ '+Math.round(kcal)+' kcal（'+per+' kcal/100g）');
+    idx++;
+    rawKcals.push(kcal);
+    rows.push({rowId:'F'+String(idx).padStart(5,'0'),name:name,grams:g,kcal:Math.round(kcal),pct:0});
   });
-  if(!rows.length)return '未收录食物：可用食物 '+Object.keys(FOOD_KCAL).join(' / ');
-  return rows.join('\n')+'\n\n合计 '+Math.round(total)+' kcal ｜ 占 2000 kcal 参考 '+Math.round(total/2000*100)+'%'+(bad?'\n忽略 '+bad+' 行格式错误':'')+
-    '\n\n注：按常见做法估算，实际随烹饪用油与品牌浮动';
+  if(!rowsOut.length)return fail(UNKNOWN,'v');
+  const totalR=Math.round(total), pct=Math.round(total/2000*100);
+  rows.forEach((r,i)=>{r.pct=total>0?Math.round(rawKcals[i]/total*100):0;});
+  const rawOut=rowsOut.join('\n')+'\n\n合计 '+totalR+' kcal ｜ 占 2000 kcal 参考 '+pct+'%'+(bad?'\n忽略 '+bad+' 行格式错误':'')+'\n\n注：按常见做法估算，实际随烹饪用油与品牌浮动';
+  const stats={status:'ok',total:totalR,pct:pct,ref:2000,items:rows.length,unknown:unknown,bad:bad,outputChars:rawOut.length,outputLines:rawOut.split('\n').length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYFood={stats:stats,rows:rows};return out;
 }
 function lifeSleep(s){
   const t=String(s).trim();

@@ -2478,10 +2478,24 @@
    "compose": "{v}",
    "example": "米饭 200\n鸡胸肉 150\n西兰花 200",
    "submitLabel": "计算",
-   "hint": "每行输入「食物名 份量g」，逐项换算热量，并给出合计与占 2000 kcal 参考比例。",
-   "empty": "每行输入食物名与份量后点击「计算」",
+   "hint": "填食物清单（每行「食物名 份量g」），一次给出逐行热量、合计与占 2000 kcal 参考比例、热量账本与占比；空内容或未收录给提示；带热量 TSV。",
+   "empty": "每行输入食物名与份量后点击「计算」查看热量",
+   "copyLabel": "复制结果",
    "result": {
-    "primaryMatch": "^合计"
+    "view": "rv06",
+    "title": "饮食热量估算结果",
+    "tag": "食物 · 热量账本",
+    "primaryIndex": 0
+   },
+   "shape": "life-food-kcal-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "life-food-kcal-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
