@@ -1337,10 +1337,19 @@ async function sha384(s){
   const outObj=new String(rawOut);outObj.__xnYSha384Ledger={stats:stats,rows:rows};return outObj;
 }
 async function hashAll(s){
-  const t=String(s);
-  const [a,b,c]=await Promise.all([sha1(t),sha256(t),sha512(t)]);
-  return '文本: '+t+'\nUTF-8 字节: '+new TextEncoder().encode(t).length+
-    '\nMD5: '+md5(t)+'\nSHA-1: '+a+'\nSHA-256: '+b+'\nSHA-512: '+c+'\nCRC32: '+crc32(t);
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const bytes=new TextEncoder().encode(rawAll);
+  const [a,b,c]=await Promise.all([sha1(rawAll),sha256(rawAll),sha512(rawAll)]);
+  const d=md5(rawAll),e=crc32(rawAll);
+  const rawOut='文本: '+rawAll+'\nUTF-8 字节: '+bytes.length+'\nMD5: '+d+'\nSHA-1: '+a+'\nSHA-256: '+b+'\nSHA-512: '+c+'\nCRC32: '+e;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const vals=[['MD5',128],['SHA-1',160],['SHA-256',256],['SHA-512',512],['CRC32',32]];
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:Math.round(it[1]/512*100)};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:bytes.length,outputChars:rawOut.length,outputLines:rawOut.split('\n').length,algoCount:5,totalBits:1088,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYAllLedger={stats:stats,rows:rows};return outObj;
 }
 async function hashVerify(s){
   const LIMITS={input:1000,output:10000};
