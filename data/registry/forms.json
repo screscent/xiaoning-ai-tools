@@ -553,10 +553,13 @@
    "compose": "{wake}",
    "example": "07:00",
    "submitLabel": "倒推",
-   "hint": "选起床时间，一次给出 6/5/4/3 个周期对应的入睡建议；主值显示 6 周期（含跨午夜换算）。",
+   "hint": "选起床时间，一次给出 6/5/4/3 个周期对应的入睡建议、周期账本与跨午夜换算；带入睡 TSV。",
    "empty": "选择起床时间后点击「倒推」查看入睡建议",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "睡眠周期倒推结果",
+    "tag": "睡眠周期 · 入睡账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -583,7 +586,18 @@
       "wake": "09:00"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "life-sleep-cycle-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "life-sleep-cycle-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "vol": {
    "toolset": "life",

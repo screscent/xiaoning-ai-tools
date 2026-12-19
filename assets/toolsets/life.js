@@ -4421,20 +4421,30 @@ function lifeFood(s){
   const out=new String(rawOut);out.__xnYFood={stats:stats,rows:rows};return out;
 }
 function lifeSleep(s){
-  const t=String(s).trim();
-  const m=t.match(/^(\d{1,2}):(\d{2})$/);
-  if(!m)return '请输入起床时间（HH:MM），如 07:00';
-  const h=+m[1],mi=+m[2];
-  if(h>23||mi>59)return '请输入 00:00–23:59 之间的时间';
+  const LIMITS={input:1000,output:10000};
+  const MISS='请输入起床时间（HH:MM），如 07:00',RANGE='请输入 00:00–23:59 之间的时间';
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'wake';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','wake');
+  const t=rawAll.trim();
+  const m=t.match(/^(\d{2}):(\d{2})$/);
+  if(!m)return fail(MISS,'wake');
+  const h=Number(m[1]),mi=Number(m[2]);
+  if(h>23||mi>59)return fail(RANGE,'wake');
   const fmt=total=>{const mins=((total%1440)+1440)%1440;const hh=Math.floor(mins/60),mm=mins%60;return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')};
   const wake=h*60+mi;
-  const rows=[];
-  [6,5,4,3].forEach(c=>{
-    const bed=wake-15-c*90;
-    rows.push(c+' 周期（'+(c*1.5).toFixed(1)+' 小时）→ 建议 '+fmt(bed)+' 入睡');
+  const cycles=[6,5,4,3];
+  const rowsOut=[],rows=[],beds={};
+  cycles.forEach((c,i)=>{
+    const bed=fmt(wake-15-c*90);
+    beds[c]=bed;
+    rowsOut.push(c+' 周期（'+(c*1.5).toFixed(1)+' 小时）→ 建议 '+bed+' 入睡');
+    rows.push({rowId:'C'+String(i+1).padStart(5,'0'),name:c+' 周期（'+(c*1.5).toFixed(1)+' 小时）',bedtime:bed,pct:Math.round(c/6*100)});
   });
-  return '起床 '+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')+' ｜ 周期 90 分钟 + 入睡 15 分钟\n'+
-    rows.join('\n')+'\n\n注：以起床时间为准倒推，按自己实际入睡耗时微调';
+  const wakeText=String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0');
+  const rawOut='起床 '+wakeText+' ｜ 周期 90 分钟 + 入睡 15 分钟\n'+rowsOut.join('\n')+'\n\n注：以起床时间为准倒推，按自己实际入睡耗时微调';
+  const stats={status:'ok',wake:wakeText,wakeMinutes:wake,b6:beds[6],b5:beds[5],b4:beds[4],b3:beds[3],outputChars:rawOut.length,outputLines:7,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYSleep={stats:stats,rows:rows};return out;
 }
 function lifeWater(s){
   const m=String(s).trim().match(/^(\d+(?:\.\d+)?)\s*(kg|公斤)?$/i);
