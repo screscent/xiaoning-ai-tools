@@ -21563,10 +21563,14 @@
    "compose": "{value}",
    "example": "{\"name\":\"Tom\",\"age\":3}",
    "submitLabel": "生成",
-   "hint": "粘贴 JSON，生成 GraphQL type；嵌套对象自动拆 type；点击「生成」。",
+   "hint": "粘贴 JSON，生成 GraphQL type；嵌套对象自动拆 type；点击「生成」；并给出 GraphQL 类型字段账本与 GraphQL TSV。",
    "empty": "粘贴 JSON 后点击「生成」",
    "result": {
-    "primaryMatch": "^type Root"
+    "view": "rv06",
+    "title": "GraphQL 结果",
+    "tag": "GraphQL · 类型字段账本",
+    "primaryMatch": "^type Root",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -21593,7 +21597,18 @@
       "value": "{bad}"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "shape": "codegen-graphql-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "codegen-graphql-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "codegen::jsonschemagen": {
    "toolset": "codegen",

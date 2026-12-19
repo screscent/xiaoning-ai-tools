@@ -7172,7 +7172,14 @@ function mdTableSort(s){
 
 // ===== R1616 代码生成补充（GraphQL / JSON Schema / ORM / OpenAPI / Avro / ES）=====
 function cgGraphql(s){
-  const r=cgRoot(s);if(r.err)return r.err;
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  let v;
+  try{ v=JSON.parse(rawAll); }catch(e){ return fail('JSON 解析失败：'+e.message,'value'); }
+  if(v===null||typeof v!=='object')return fail('请输入 JSON 对象或对象数组','value');
+  const root=cgInfer(v);
   const out=[];const uniq=cgUniq();
   const ty=(node,nm)=>{
     if(node.t==='string')return 'String';
@@ -7184,8 +7191,22 @@ function cgGraphql(s){
     out.push('type '+u+' {\n'+Object.keys(node.f).map(k=>'  '+k+': '+ty(node.f[k],cgName(k,''))).join('\n')+'\n}');
     return u;
   };
-  const t=ty(cgInfer(r.v),'Root');
-  return out.length?out.join('\n\n')+(t==='Root'?'':'\n\n# 顶层类型：'+t):'# 顶层类型：'+t;
+  const t=ty(root,'Root');
+  if(!out.length)return fail('请输入 JSON 对象或对象数组','value');
+  const rawOut=out.join('\n\n')+(t==='Root'?'':'\n\n# 顶层类型：'+t);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const linesArr=rawOut.split('\n');
+  const lines=linesArr.length;
+  const types=(rawOut.match(/^type \w+ \{/gm)||[]).length;
+  const fields=linesArr.filter(l=>l.slice(0,2)==='  ').length;
+  const nestedTypes=Math.max(0,types-1);
+  const listFields=linesArr.filter(l=>l.slice(0,2)==='  '&&/^  \S+: \[/.test(l)).length;
+  const rootKind=root.t==='array'?'array':'object';
+  const vals=[['类型总数',types],['字段总数',fields],['输出行数',lines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:lines,types:types,fields:fields,nestedTypes:nestedTypes,listFields:listFields,rootKind:rootKind,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYGraphqlLedger={stats:stats,rows:rows};return outObj;
 }
 function cgJsonSchema(s){
   const r=cgRoot(s);if(r.err)return r.err;
