@@ -6192,7 +6192,13 @@ function cgUniq(){
   return base=>{let n=base||'Item',i=2;while(used[n])n=(base||'Item')+i++;used[n]=1;return n};
 }
 function cgTs(s){
-  const r=cgRoot(s);if(r.err)return r.err;
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  let v;
+  try{ v=JSON.parse(rawAll); }catch(e){ return fail('JSON 解析失败：'+e.message,'value'); }
+  if(v===null||typeof v!=='object')return fail('请输入 JSON 对象或对象数组','value');
   const out=[];const uniq=cgUniq();
   const ty=(node,nm)=>{
     if(node.t==='string')return 'string';
@@ -6210,9 +6216,21 @@ function cgTs(s){
     out.push('export interface '+u+' {\n'+body.join('\n')+'\n}');
     return u;
   };
-  const t=ty(cgInfer(r.v),'Root');
-  if(!out.length)return '// 顶层类型：'+t;
-  return out.join('\n\n')+(t==='Root'?'':'\n\n// 顶层类型：'+t);
+  const tree=cgInfer(v);
+  const t=ty(tree,'Root');
+  if(!out.length)return fail('请输入 JSON 对象或对象数组','value');
+  const rawOut=out.join('\n\n')+(t==='Root'?'':'\n\n// 顶层类型：'+t);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const linesArr=rawOut.split('\n');
+  const interfaces=linesArr.filter(l=>/^export interface \w+ \{$/.test(l)).length;
+  const fields=linesArr.filter(l=>l.indexOf('  ')===0&&l.endsWith(';')).length;
+  const outLines=linesArr.length;
+  const rootKind=Array.isArray(v)?'array':'object';
+  const vals=[['接口总数',interfaces],['字段总数',fields],['输出行数',outLines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:outLines,interfaces:interfaces,fields:fields,rootKind:rootKind,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTsLedger={stats:stats,rows:rows};return outObj;
 }
 function cgGo(s){
   const LIMITS={input:1000,output:10000};
