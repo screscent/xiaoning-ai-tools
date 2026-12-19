@@ -17563,9 +17563,12 @@
    "compose": "{value}",
    "example": "{\"id\":1,\"name\":\"小凝\",\"active\":true}",
    "submitLabel": "计算",
-   "hint": "粘贴 JSON；点击「计算」生成 Zod Schema 与 TypeScript 类型。",
+   "hint": "粘贴 JSON；点击「计算」生成 Zod Schema 与 TypeScript 类型；并给出结构账本与 Zod TSV。",
    "empty": "粘贴 JSON 后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "JSON 转 Zod Schema 结果",
+    "tag": "JSON/Zod · 结构统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -17593,7 +17596,18 @@
       "value": "\"hello\""
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-zod-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-zod-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "structdiff": {
    "toolset": "agent",
