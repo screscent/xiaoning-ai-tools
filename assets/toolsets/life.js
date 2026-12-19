@@ -4593,15 +4593,30 @@ function acSize(s){
   const out=new String(rawOut);out.__xnYAc={stats:stats,rows:rows};return out;
 }
 function sugar(s){
-  const m=String(s).trim().match(/^([\d.]+)\s*(?:[,，]\s*([\d.]+))?$/);
-  if(!m||m[2]===undefined)return '请输入饮料量与每 100ml 糖克数，如 500,10.6';
-  const ml=+m[1],per=+m[2];
-  if(!(ml>0))return '请输入有效体积：需大于 0（ml）';
+  const LIMITS={input:1000,output:10000};
+  const MISS='请输入饮料量与每 100ml 糖克数，如 500,10.6',POS='请输入有效体积：需大于 0（ml）',PER_ERR='请输入有效糖量：每 100ml 需 ≥ 0（g）';
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'ml';return out};
+  const NUM=/^\d+(?:\.\d+)?$/;
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','ml');
+  const m=rawAll.trim().match(/^([\d.]+)\s*(?:[,，]\s*([\d.]+))?$/);
+  if(!m||m[2]===undefined)return fail(MISS,'ml');
+  if(!NUM.test(m[1]))return fail(POS,'ml');
+  const ml=Number(m[1]);
+  if(!Number.isFinite(ml)||!(ml>0))return fail(POS,'ml');
+  if(!NUM.test(m[2]))return fail(PER_ERR,'per');
+  const per=Number(m[2]);
+  if(!Number.isFinite(per)||per<0)return fail(PER_ERR,'per');
   const total=ml/100*per;
-  return ml+' ml ｜ 每 100ml 含糖 '+per+' g\n总糖 '+total.toFixed(1)+' g\n≈ 方糖 '+(total/4).toFixed(1)+
-    ' 块（1 块≈4g）\n≈ WHO 每日建议上限（50g）的 '+(total/50*100).toFixed(0)+'%\n注：添加糖建议低于每日能量 10%，最好 5%';
+  const totalText=total.toFixed(1), cubes=total/4, who=total/50*100;
+  const rawOut=ml+' ml ｜ 每 100ml 含糖 '+per+' g\n总糖 '+totalText+' g\n≈ 方糖 '+cubes.toFixed(1)+' 块（1 块≈4g）\n≈ WHO 每日建议上限（50g）的 '+who.toFixed(0)+'%\n注：添加糖建议低于每日能量 10%，最好 5%';
+  const caps=[250,330,500,750];
+  const vals=caps.map(c=>c/100*per);
+  const mx=Math.max.apply(null,vals);
+  const rows=caps.map((c,i)=>({rowId:'S'+String(i+1).padStart(5,'0'),name:c+' ml',vol:vals[i].toFixed(1),pct:mx>0?Math.round(vals[i]/mx*100):0}));
+  const stats={status:'ok',ml:ml,per:per,total:Number(totalText),totalText:totalText,cubes:cubes.toFixed(1),who:who.toFixed(0),outputChars:rawOut.length,outputLines:5,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYSugar={stats:stats,rows:rows};return out;
 }
-
 // ===== 生活再补充（快递体积重 / 找零组合 / AA 分摊）=====
 function volWeight(s){
   const raw=String(s).trim();

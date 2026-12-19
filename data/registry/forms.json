@@ -722,10 +722,13 @@
    "compose": "{ml},{per}",
    "example": "500,10.6",
    "submitLabel": "计算",
-   "hint": "填饮料量与每 100ml 糖克数，一次给出总糖、方糖数与 WHO 每日上限占比。",
-   "empty": "填写饮料量与含糖浓度后点击「计算」",
+   "hint": "填饮料量与每 100ml 糖克数，一次给出总糖、方糖数、WHO 上限占比与容量对照账本；带糖量 TSV。",
+   "empty": "填写饮料量与含糖浓度后点击「计算」查看糖量",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "饮料含糖估算结果",
+    "tag": "总糖/方糖 · 容量账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -756,7 +759,18 @@
       "per": "0"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "life-sugar-cap-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "life-sugar-cap-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "bill": {
    "toolset": "life",
