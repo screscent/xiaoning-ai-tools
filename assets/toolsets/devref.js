@@ -3005,19 +3005,33 @@ function jsonKeysort(s){
 // ===== 开发速查（HTTP / MIME / Cron / Git / 端口）=====
 const HTTP_CODES={100:'Continue',101:'Switching Protocols',103:'Early Hints',200:'OK',201:'Created',202:'Accepted',204:'No Content',206:'Partial Content',300:'Multiple Choices',301:'Moved Permanently',302:'Found',303:'See Other',304:'Not Modified',307:'Temporary Redirect',308:'Permanent Redirect',400:'Bad Request',401:'Unauthorized',402:'Payment Required',403:'Forbidden',404:'Not Found',405:'Method Not Allowed',406:'Not Acceptable',407:'Proxy Authentication Required',408:'Request Timeout',409:'Conflict',410:'Gone',411:'Length Required',412:'Precondition Failed',413:'Payload Too Large',414:'URI Too Long',415:'Unsupported Media Type',416:'Range Not Satisfiable',418:'I\'m a Teapot',422:'Unprocessable Entity',426:'Upgrade Required',428:'Precondition Required',429:'Too Many Requests',431:'Request Header Fields Too Large',451:'Unavailable For Legal Reasons',500:'Internal Server Error',501:'Not Implemented',502:'Bad Gateway',503:'Service Unavailable',504:'Gateway Timeout',505:'HTTP Version Not Supported',511:'Network Authentication Required'};
 function httpStatus(s){
-  const t=String(s).trim();
-  if(!t)return '请输入状态码或关键词（如 404 / not found）';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'query';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','query');
+  const t=rawAll.trim();
+  if(!t)return fail('请输入状态码或关键词（如 404 / not found）','query');
+  let rawOut='',hits=0;
   if(/^\d+$/.test(t)){
-    if(t.length!==3)return '格式：状态码需为 3 位数字（如 404）；查关键词请直接输入英文，如 not found';
+    if(t.length!==3)return fail('格式：状态码需为 3 位数字（如 404）；查关键词请直接输入英文，如 not found','query');
     const n=+t;
     const cat=n>=100&&n<200?'信息':n>=200&&n<300?'成功':n>=300&&n<400?'重定向':n>=400&&n<500?'客户端错误':n>=500&&n<600?'服务端错误':'未知类别';
-    return t+' '+(HTTP_CODES[t]||'（未收录）')+'｜'+cat;
+    rawOut=t+' '+(HTTP_CODES[t]||'（未收录）')+'｜'+cat;hits=1;
+  }else{
+    const q=t.toLowerCase();
+    const hit=Object.keys(HTTP_CODES).filter(k=>HTTP_CODES[k].toLowerCase().indexOf(q)>=0);
+    if(!hit.length)return fail('失败：未收录「'+t+'」，可试 404 / timeout / unauthorized','query');
+    const lines=hit.map(k=>k+' '+HTTP_CODES[k]);
+    rawOut=lines.length>20?lines.slice(0,20).join('\n')+'\n…共 '+lines.length+' 个匹配':lines.join('\n');hits=hit.length;
   }
-  const q=t.toLowerCase();
-  const hit=Object.keys(HTTP_CODES).filter(k=>HTTP_CODES[k].toLowerCase().indexOf(q)>=0);
-  if(!hit.length)return '失败：未收录「'+t+'」，可试 404 / timeout / unauthorized';
-  const lines=hit.map(k=>k+' '+HTTP_CODES[k]);
-  return lines.length>20?lines.slice(0,20).join('\n')+'\n…共 '+lines.length+' 个匹配':lines.join('\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','query');
+  const linesArr=rawOut.split('\n');const outLines=linesArr.length;
+  const tokens=t.split(/[\s,，、/]+/).filter(Boolean).length;
+  const vals=[['命中条数',hits],['关键词数',tokens],['输出行数',outLines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:outLines,hits:hits,tokens:tokens,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYHttpLedger={stats:stats,rows:rows};return outObj;
 }
 const MIME_MAP={json:'application/json',js:'text/javascript',mjs:'text/javascript',ts:'text/typescript',html:'text/html',htm:'text/html',css:'text/css',txt:'text/plain',md:'text/markdown',markdown:'text/markdown',csv:'text/csv',xml:'application/xml',yaml:'application/yaml',yml:'application/yaml',pdf:'application/pdf',zip:'application/zip',gz:'application/gzip',tar:'application/x-tar',png:'image/png',apng:'image/apng',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',avif:'image/avif',heic:'image/heic',bmp:'image/bmp',tif:'image/tiff',tiff:'image/tiff',svg:'image/svg+xml',ico:'image/x-icon',mp3:'audio/mpeg',wav:'audio/wav',m4a:'audio/mp4',ogg:'audio/ogg',oga:'audio/ogg',mp4:'video/mp4',webm:'video/webm',mov:'video/quicktime',avi:'video/x-msvideo',mkv:'video/x-matroska',woff:'font/woff',woff2:'font/woff2',ttf:'font/ttf',otf:'font/otf',eot:'application/vnd.ms-fontobject',wasm:'application/wasm',exe:'application/octet-stream','7z':'application/x-7z-compressed',rar:'application/vnd.rar',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',ppt:'application/vnd.ms-powerpoint',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',epub:'application/epub+zip',apk:'application/vnd.android.package-archive',ics:'text/calendar',vcf:'text/vcard',webmanifest:'application/manifest+json',jsonld:'application/ld+json',map:'application/json'};
 function mimeType(s){
