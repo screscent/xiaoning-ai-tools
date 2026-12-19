@@ -4642,21 +4642,33 @@ function tipSplit(s){
 }
 // ===== 生活补充（涂料用量 / 米量换算 / 搬家纸箱）=====
 function paintCalc(s){
-  const raw=String(s).trim();
-  if(!raw||raw.startsWith(',')||raw.startsWith('，'))return '请输入房间长、宽、高（m），可选遍数，如 5,4,3,2';
+  const LIMITS={input:1000,output:10000};
+  const MISS='请输入房间长、宽、高（m），可选遍数，如 5,4,3,2',RANGE='请输入有效尺寸：长宽高需大于 0',COATS_ERR='请输入整数遍数：1~5';
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'L';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','L');
+  const raw=rawAll.trim();
+  if(!raw||raw.startsWith(',')||raw.startsWith('，'))return fail(MISS,'L');
   const p=raw.split(/[,，\s]+/).map(Number).filter(x=>!isNaN(x));
-  if(p.length<3)return '请输入房间长、宽、高（m），可选遍数，如 5,4,3,2';
-  const L=p[0], W=p[1], H=p[2], coats=p[3]||2;
-  if(!(L>0&&W>0&&H>0))return '请输入有效尺寸：长宽高需大于 0';
+  if(p.length<3)return fail(MISS,'L');
+  const L=p[0],W=p[1],H=p[2],coats=p.length>=4?p[3]:2;
+  const dims=[['L',L],['W',W],['H',H]];
+  for(const [fd,v] of dims){if(!Number.isFinite(v)||!(v>0))return fail(RANGE,fd);}
+  if(!Number.isFinite(coats)||!Number.isInteger(coats)||coats<1||coats>5)return fail(COATS_ERR,'coats');
   const wall=2*(L+W)*H, ceil=L*W, area=wall+ceil;
   const liters=area*coats/10;
   const buckets=Math.ceil(liters*1.1/5);
-  return '房间 '+L+'×'+W+'×'+H+' m ｜ '+coats+' 遍\n'+
+  const rawOut='房间 '+L+'×'+W+'×'+H+' m ｜ '+coats+' 遍\n'+
     '墙面 '+wall.toFixed(1)+' ㎡ ｜ 顶面 '+ceil.toFixed(1)+' ㎡\n'+
     '总涂刷面积 '+area.toFixed(1)+' ㎡\n'+
     '需要涂料约 '+liters.toFixed(1)+' L（按 10 ㎡/L·遍）\n'+
     '建议买 5L 装 '+buckets+' 桶（含 10% 损耗）\n'+
     '提示：门窗可另扣减；深色/粗糙墙面适当加量';
+  const wallText=wall.toFixed(1),ceilText=ceil.toFixed(1),areaText=area.toFixed(1),litersText=liters.toFixed(1);
+  const wallPct=Math.round(wall/area*100),ceilPct=Math.round(ceil/area*100);
+  const rows=[{rowId:'P00001',name:'墙面',vol:wallText,pct:wallPct},{rowId:'P00002',name:'顶面',vol:ceilText,pct:ceilPct}];
+  const stats={status:'ok',L:L,W:W,H:H,coats:coats,wall:Number(wallText),ceil:Number(ceilText),area:Number(areaText),liters:Number(litersText),buckets:buckets,wallText:wallText,ceilText:ceilText,areaText:areaText,litersText:litersText,outputChars:rawOut.length,outputLines:6,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const out=new String(rawOut);out.__xnYPaint={stats:stats,rows:rows};return out;
 }
 function riceCook(s){
   const rawStr=String(s).trim();

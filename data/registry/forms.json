@@ -2774,92 +2774,25 @@
   "paint": {
    "toolset": "life",
    "fields": [
-    {
-     "id": "L",
-     "type": "number",
-     "label": "长（m）",
-     "default": "5",
-     "min": 1,
-     "max": 50,
-     "step": 0.1,
-     "placeholder": "例如 5"
-    },
-    {
-     "id": "W",
-     "type": "number",
-     "label": "宽（m）",
-     "default": "4",
-     "min": 1,
-     "max": 50,
-     "step": 0.1,
-     "placeholder": "例如 4"
-    },
-    {
-     "id": "H",
-     "type": "number",
-     "label": "高（m）",
-     "default": "3",
-     "min": 1,
-     "max": 10,
-     "step": 0.1,
-     "placeholder": "例如 3"
-    },
-    {
-     "id": "coats",
-     "type": "number",
-     "label": "涂刷遍数",
-     "default": "2",
-     "min": 1,
-     "max": 5,
-     "step": 1,
-     "placeholder": "例如 2"
-    }
+    {"id":"L","type":"number","label":"长（m）","default":"5","min":1,"max":50,"step":0.1,"placeholder":"例如 5"},
+    {"id":"W","type":"number","label":"宽（m）","default":"4","min":1,"max":50,"step":0.1,"placeholder":"例如 4"},
+    {"id":"H","type":"number","label":"高（m）","default":"3","min":1,"max":10,"step":0.1,"placeholder":"例如 3"},
+    {"id":"coats","type":"number","label":"涂刷遍数","default":"2","min":1,"max":5,"step":1,"placeholder":"例如 2"}
    ],
    "compose": "{L},{W},{H},{coats}",
    "example": "5,4,3,2",
    "submitLabel": "计算",
-   "hint": "填房间长宽高与遍数，一次给出墙面/顶面、涂料升数与 5L 桶数建议（含 10% 损耗）。",
-   "empty": "填写房间长宽高与遍数后点击「计算」",
-   "result": {
-    "primaryIndex": 3
-   },
+   "hint": "填房间长宽高与遍数，一次给出墙面/顶面、涂料升数、5L 桶数与用料账本；空内容给提示；带用料 TSV。",
+   "empty": "填写房间长宽高与遍数后点击「计算」查看用料",
+   "copyLabel": "复制结果",
+   "result": {"view":"rv06","title":"墙面涂料估算结果","tag":"墙面/顶面 · 用料账本","primaryIndex":0},
+   "shape": "life-paint-coat-ledger",
+   "workspace": {"model":"W-05","relation":"R4","layout":"life-paint-coat-ledger","result":"rv06","initialRun":true,"presetToggle":true,"copyRaw":true},
    "presets": [
-    {
-     "label": "卧室 4×3.5×2.8",
-     "values": {
-      "L": "4",
-      "W": "3.5",
-      "H": "2.8",
-      "coats": "2"
-     }
-    },
-    {
-     "label": "客厅 6×4×2.8",
-     "values": {
-      "L": "6",
-      "W": "4",
-      "H": "2.8",
-      "coats": "2"
-     }
-    },
-    {
-     "label": "一居 8×5×2.8",
-     "values": {
-      "L": "8",
-      "W": "5",
-      "H": "2.8",
-      "coats": "2"
-     }
-    },
-    {
-     "label": "3.2m 高 3 遍",
-     "values": {
-      "L": "5",
-      "W": "4",
-      "H": "3.2",
-      "coats": "3"
-     }
-    }
+    {"label":"卧室 4×3.5×2.8","values":{"L":"4","W":"3.5","H":"2.8","coats":"2"}},
+    {"label":"客厅 6×4×2.8","values":{"L":"6","W":"4","H":"2.8","coats":"2"}},
+    {"label":"一居 8×5×2.8","values":{"L":"8","W":"5","H":"2.8","coats":"2"}},
+    {"label":"3.2m 高 3 遍","values":{"L":"5","W":"4","H":"3.2","coats":"3"}}
    ]
   },
   "rice": {
