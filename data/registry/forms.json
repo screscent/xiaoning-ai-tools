@@ -17275,9 +17275,12 @@
    "compose": "{value}",
    "example": "12,18,9,24",
    "submitLabel": "计算",
-   "hint": "粘贴一组数值（逗号/空格分隔）；点击「计算」生成 SVG 折线图与最大最小值。",
+   "hint": "粘贴一组数值（逗号/空格分隔）；点击「计算」生成 SVG 折线图与最大最小值；并给出趋势结构账本与趋势 TSV。",
    "empty": "输入至少 2 个数值后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "SVG 折线图生成结果",
+    "tag": "趋势 · 斜率统计账本",
     "primaryIndex": 2
    },
    "presets": [
@@ -17305,7 +17308,18 @@
       "value": "0,100"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-linechart-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-linechart-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "chart": {
    "toolset": "agent",

@@ -400,13 +400,26 @@ function agentKeywords(s){
   return 'Top '+top.length+' 关键词（权重=词频/最高词频）\n'+top.map(([k,v],i)=>String(i+1).padStart(2)+'. '+k+'  ×'+v+'  权重 '+(v/max).toFixed(2)).join('\n')
 }
 function agentLineChart(s){
-  const nums=s.split(/[,，\s]+/).map(Number).filter(x=>isFinite(x));
-  if(nums.length<2)return '格式：12,18,9,24（逗号分隔数值，至少 2 个）';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  if(!rawAll.trim())return fail('格式：12,18,9,24（逗号分隔数值，至少 2 个）','value');
+  const nums=rawAll.split(/[,，\s]+/).map(Number).filter(x=>isFinite(x));
+  if(nums.length<2)return fail('格式：12,18,9,24（逗号分隔数值，至少 2 个）','value');
   const W=640,H=220,P=30;const mn=Math.min(...nums),mx=Math.max(...nums);const span=(mx-mn)||1;
   const pts=nums.map((v,i)=>[P+i*(W-2*P)/(nums.length-1), H-P-(v-mn)/span*(H-2*P)]);
   const poly=pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
   const dots=pts.map(p=>'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3" fill="#4338ca"/>').join('');
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><rect width="100%" height="100%" fill="#fff"/><line x1="'+P+'" y1="'+(H-P)+'" x2="'+(W-P)+'" y2="'+(H-P)+'" stroke="#cbd5e1"/><line x1="'+P+'" y1="'+P+'" x2="'+P+'" y2="'+(H-P)+'" stroke="#cbd5e1"/><polyline fill="none" stroke="#4338ca" stroke-width="2" points="'+poly+'"/>'+dots+'</svg>\n\n最大值 '+mx+'｜最小值 '+mn+'｜个数 '+nums.length+'｜末值 '+nums[nums.length-1]
+  const rawOut='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><rect width="100%" height="100%" fill="#fff"/><line x1="'+P+'" y1="'+(H-P)+'" x2="'+(W-P)+'" y2="'+(H-P)+'" stroke="#cbd5e1"/><line x1="'+P+'" y1="'+P+'" x2="'+P+'" y2="'+(H-P)+'" stroke="#cbd5e1"/><polyline fill="none" stroke="#4338ca" stroke-width="2" points="'+poly+'"/>'+dots+'</svg>\n\n最大值 '+mx+'｜最小值 '+mn+'｜个数 '+nums.length+'｜末值 '+nums[nums.length-1];
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  let up=0,down=0,flat=0;
+  for(let i=1;i<nums.length;i++){const d=nums[i]-nums[i-1];if(d>0)up++;else if(d<0)down++;else flat++;}
+  const vals=[['上升段',up],['下降段',down],['持平段',flat]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const outRows=vals.map(function(it,k){return {rowId:'L'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,points:nums.length,mn:mn,mx:mx,last:nums[nums.length-1],up:up,down:down,flat:flat,outputLines:rawOut.split('\n').length,items:outRows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYLine={stats:stats,rows:outRows};return outObj;
 }
 function agentSvgChart(s){
   const LIMITS={input:1000,output:10000};
