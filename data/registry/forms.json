@@ -18231,9 +18231,12 @@
    "compose": "{value}",
    "example": "把 3 加 5=>8\n把 10 减 4=>6",
    "submitLabel": "计算",
-   "hint": "每行「输入=>输出」；点击「计算」查看样例条数与字数。",
+   "hint": "每行「输入=>输出」；点击「计算」查看样例条数与字数；并给出字数统计账本与样例 TSV。",
    "empty": "粘贴「输入=>输出」行后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "Few-shot 样例生成结果",
+    "tag": "Few-shot/字数 · 样例统计账本",
     "primaryMatch": "^样例 "
    },
    "presets": [
@@ -18261,7 +18264,18 @@
       "value": "把 3 加 5=>8\n这行没有箭头\n把 10 减 4=>6"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-fewshot-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-fewshot-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::regexexplain": {
    "toolset": "agent",

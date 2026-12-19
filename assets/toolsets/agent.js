@@ -663,12 +663,22 @@ function agentCiteFormat(s){
   return out.join('\n');
 }
 function agentFewShot(s){
-  const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!lines.length)return '请输入「输入=>输出」行，生成 few-shot JSON 数组';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const lines=rawAll.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length)return fail('请输入「输入=>输出」行，生成 few-shot JSON 数组','value');
   const arr=[];const bad=[];
   lines.forEach((ln,i)=>{const j=ln.indexOf('=>');if(j<0){bad.push(i+1);return}arr.push({input:ln.slice(0,j).trim(),output:ln.slice(j+2).trim()})});
-  if(!arr.length)return '格式：未找到「=>」分隔（示例：把 3 加 5=>8）';
-  return JSON.stringify(arr,null,2)+'\n\n样例 '+arr.length+' 条｜输入 '+arr.reduce((a,b)=>a+b.input.length,0)+' 字｜输出 '+arr.reduce((a,b)=>a+b.output.length,0)+' 字'+(bad.length?'\n忽略无 => 的行：'+bad.join(','):'');
+  if(!arr.length)return fail('格式：未找到「=>」分隔（示例：把 3 加 5=>8）','value');
+  const tin=arr.reduce((a,b)=>a+b.input.length,0),tout=arr.reduce((a,b)=>a+b.output.length,0),total=tin+tout;
+  const rawOut=JSON.stringify(arr,null,2)+'\n\n样例 '+arr.length+' 条｜输入 '+tin+' 字｜输出 '+tout+' 字'+(bad.length?'\n忽略无 => 的行：'+bad.join(','):'');
+  const items=[['输入字数',tin],['输出字数',tout],['合计字数',total]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rows=items.map(function(it,k){return {rowId:'F'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,samples:arr.length,badCount:bad.length,totalInputChars:tin,totalOutputChars:tout,totalChars:total,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYFewshot={stats:stats,rows:rows};return outObj;
 }
 function agentRegexExplain(s){
   const LIMITS={input:1000,output:10000};
