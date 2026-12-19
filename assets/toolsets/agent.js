@@ -610,24 +610,34 @@ function agentRagChunk(s){
   return out.join('\n');
 }
 function agentJsonSchema(s){
-  const i=s.indexOf('\n===\n');if(i<0)return '请输入 schema 与数据，用一行 === 分隔';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const i=rawAll.indexOf('\n===\n');if(i<0)return fail('请输入 schema 与数据，用一行 === 分隔','value');
   let schema,data;
-  try{schema=JSON.parse(s.slice(0,i))}catch(e){return '格式：Schema 不是有效 JSON（'+e.message+'）'}
-  try{data=JSON.parse(s.slice(i+5))}catch(e){return '格式：数据不是有效 JSON（'+e.message+'）'}
+  try{schema=JSON.parse(rawAll.slice(0,i))}catch(e){return fail('格式：Schema 不是有效 JSON（'+e.message+'）','value')}
+  try{data=JSON.parse(rawAll.slice(i+5))}catch(e){return fail('格式：数据不是有效 JSON（'+e.message+'）','value')}
   const errs=[];
   const typeOf=v=>v===null?'null':Array.isArray(v)?'array':typeof v;
   const check=(sc,v,p)=>{
     if(!sc||typeof sc!=='object')return;
-    if(sc.type){const t=typeOf(v);const ok=t===sc.type||(sc.type==='integer'&&t==='number'&&Number.isInteger(v));if(!ok){errs.push(p+'：期望 '+sc.type+'，实际 '+t);return}}
-    if(sc.enum&&!sc.enum.some(x=>JSON.stringify(x)===JSON.stringify(v)))errs.push(p+'：不在枚举值内');
+    if(sc.type){const t=typeOf(v);const ok=t===sc.type||(sc.type==='integer'&&t==='number'&&Number.isInteger(v));if(!ok){errs.push({kind:'type',text:p+'：期望 '+sc.type+'，实际 '+t});return}}
+    if(sc.enum&&!sc.enum.some(x=>JSON.stringify(x)===JSON.stringify(v)))errs.push({kind:'enum',text:p+'：不在枚举值内'});
     if(sc.type==='object'&&v&&typeof v==='object'){
-      for(const r of (sc.required||[]))if(!(r in v))errs.push(p+'.'+r+'：缺少必填字段');
+      for(const r of (sc.required||[]))if(!(r in v))errs.push({kind:'missing',text:p+'.'+r+'：缺少必填字段'});
       for(const [k,sub] of Object.entries(sc.properties||{}))if(k in v)check(sub,v[k],p+'.'+k);
     }
     if(sc.type==='array'&&Array.isArray(v)&&sc.items)v.forEach((x,idx)=>check(sc.items,x,p+'['+idx+']'));
   };
   check(schema,data,'$');
-  return errs.length?'校验未通过，'+errs.length+' 处问题：\n'+errs.join('\n'):'校验通过：数据符合 schema';
+  const rawOut=errs.length?('校验未通过，'+errs.length+' 处问题：\n'+errs.map(e=>e.text).join('\n')):'校验通过：数据符合 schema';
+  const missing=errs.filter(e=>e.kind==='missing').length,typeE=errs.filter(e=>e.kind==='type').length,enumE=errs.filter(e=>e.kind==='enum').length;
+  const vals=[['必填缺失',missing],['类型不符',typeE],['枚举不符',enumE]];
+  const mx=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'J'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,outputChars:rawOut.length,passed:errs.length===0,errors:errs.length,missing:missing,typeErrors:typeE,enumErrors:enumE,outputLines:rawOut.split('\n').length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYJsonschema={stats:stats,rows:rows};return outObj;
 }
 function agentSysPrompt(s){
   const LIMITS={input:1000,output:10000};

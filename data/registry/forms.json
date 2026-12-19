@@ -18087,9 +18087,12 @@
    "compose": "{value}",
    "example": "{\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"age\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\"\n    },\n    \"age\": {\n      \"type\": \"integer\"\n    },\n    \"role\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"admin\",\n        \"user\"\n      ]\n    }\n  }\n}\n===\n{\n  \"name\": \"小凝\",\n  \"age\": 3,\n  \"role\": \"admin\"\n}",
    "submitLabel": "计算",
-   "hint": "上段 schema、下段数据，中间用一行 === 分隔；点击「计算」查看类型/必填/枚举校验。",
+   "hint": "上段 schema、下段数据，中间用一行 === 分隔；点击「计算」查看类型/必填/枚举校验；并给出校验统计账本与校验 TSV。",
    "empty": "粘贴 schema 与数据后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "JSON Schema 校验结果",
+    "tag": "Schema/校验 · 校验统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -18117,7 +18120,18 @@
       "value": "{\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"age\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\"\n    },\n    \"age\": {\n      \"type\": \"integer\"\n    },\n    \"role\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"admin\",\n        \"user\"\n      ]\n    }\n  }\n}\n===\n{\n  \"name\": \"小凝\",\n  \"age\": 3,\n  \"role\": \"guest\"\n}"
      }
     }
-   ]
+   ],
+   "copyLabel": "复制结果",
+   "shape": "agent-jsonschema-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "agent-jsonschema-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "agent::sysprompt": {
    "toolset": "agent",
