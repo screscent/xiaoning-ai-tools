@@ -16020,10 +16020,13 @@
    "composeMode": "raw",
    "example": "123456789",
    "submitLabel": "计算",
-   "hint": "输入文本，下方即时显示 SUM8 校验和（字节求和 mod 256）、十进制与字节数；标准样本 123456789 → DD（221）。",
+   "hint": "输入文本，下方即时显示 SUM8 校验和（字节求和 mod 256）、十进制与字节数；标准样本 123456789 → DD（221）；并给出 SUM8 长度账本与 SUM8 TSV。",
    "empty": "输入文本，查看 SUM8 校验和",
    "result": {
-    "view": "rv05"
+    "view": "rv06",
+    "title": "SUM8 校验和结果",
+    "tag": "SUM8 · 长度统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -16051,12 +16054,16 @@
      }
     }
    ],
+   "copyLabel": "复制结果",
+   "shape": "hash-sum8-ledger",
    "workspace": {
-    "model": "W-03",
-    "relation": "R3",
-    "layout": "sum8-fold",
-    "result": "rv05",
-    "live": true
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "hash-sum8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    }
   },
   "xor8": {
