@@ -6519,7 +6519,13 @@ function cgDart(s){
 
 // ===== 代码生成三补充（PHP / Pydantic / Protobuf）=====
 function cgPhp(s){
-  const r=cgRoot(s);if(r.err)return r.err;
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  let v;
+  try{ v=JSON.parse(rawAll); }catch(e){ return fail('JSON 解析失败：'+e.message,'value'); }
+  if(v===null||typeof v!=='object')return fail('请输入 JSON 对象或对象数组','value');
   const out=[];const uniq=cgUniq();
   const cls=(node,nm)=>{
     const u=uniq(nm);
@@ -6535,11 +6541,23 @@ function cgPhp(s){
     out.push('class '+u+' {\n'+fields.join('\n')+'\n}');
     return u;
   };
-  const tree=cgInfer(r.v);
+  const tree=cgInfer(v);
   if(tree.t==='object')cls(tree,'Root');
   else if(tree.t==='array'&&tree.of.t==='object')out.push('// 顶层为 '+cls(tree.of,'Item')+' 列表');
-  else return '根节点需为对象或对象数组';
-  return '<?php\n\n'+out.join('\n\n');
+  else return fail('请输入 JSON 对象或对象数组','value');
+  const rawOut='<?php\n\n'+out.join('\n\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const linesArr=rawOut.split('\n');
+  const classes=linesArr.filter(l=>/^class \w+ \{/.test(l)).length;
+  const fields=linesArr.filter(l=>l.indexOf('    public ')===0).length;
+  const nestedClasses=Math.max(0,classes-1);
+  const outLines=linesArr.length;
+  const rootKind=tree.t==='array'?'array':'object';
+  const vals=[['类总数',classes],['字段总数',fields],['输出行数',outLines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:outLines,classes:classes,fields:fields,nestedClasses:nestedClasses,rootKind:rootKind,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPhpLedger={stats:stats,rows:rows};return outObj;
 }
 function cgPyd(s){
   const r=cgRoot(s);if(r.err)return r.err;

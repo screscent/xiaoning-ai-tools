@@ -21449,10 +21449,14 @@
    "compose": "{value}",
    "example": "{\"name\":\"Tom\",\"age\":3}",
    "submitLabel": "生成",
-   "hint": "粘贴 JSON，生成 PHP 类（强类型属性）；嵌套对象自动拆子类；点击「生成」。",
+   "hint": "粘贴 JSON，生成 PHP 类（强类型属性）；嵌套对象自动拆子类；点击「生成」；并给出 PHP 字段账本与 PHP TSV。",
    "empty": "粘贴 JSON 后点击「生成」",
    "result": {
-    "primaryMatch": "^class Root"
+    "view": "rv06",
+    "title": "PHP 结果",
+    "tag": "PHP · 字段账本",
+    "primaryMatch": "^class Root",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -21479,7 +21483,18 @@
       "value": "{bad}"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "shape": "codegen-php-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "codegen-php-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "codegen::pydantic": {
    "toolset": "codegen",

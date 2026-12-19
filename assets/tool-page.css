@@ -5563,6 +5563,33 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .tool-workspace[data-form="codegen::openapi"] #ff_value{min-height:36px}
 @media (max-width:800px){.tool-workspace[data-form="codegen::openapi"] .ws-controls{order:1}.tool-workspace[data-form="codegen::openapi"] .ws-preview{order:2}.ws-xnopenapi-raw .result-code{max-height:none}.ws-xnopenapi .ws-xnpaths-tablewrap{max-height:none}.ws-xnopenapi .ws-xnpaths-tools button,.ws-xnopenapi .ws-xnpaths-actions button,.tool-workspace[data-form="codegen::openapi"] #presets .preset-chip,.tool-workspace[data-form="codegen::openapi"] #formRun,.tool-workspace[data-form="codegen::openapi"] #formReset,.tool-workspace[data-form="codegen::openapi"] #formCopy,.tool-workspace[data-form="codegen::openapi"] #ff_value{min-height:44px}}
 @media (max-width:760px){.ws-openapi-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-xnopenapi-table{min-width:0}.ws-xnopenapi-table thead{display:none}.ws-xnopenapi-table caption{position:static}.ws-xnopenapi-table tbody,.ws-xnopenapi-row,.ws-xnopenapi-table td{display:block;width:100%}.ws-xnopenapi-row{padding:8px 9px;border-top:1px solid var(--line-200)}.ws-xnopenapi-table td::before{content:attr(data-label);display:block;margin-bottom:2px;color:var(--ink-500);font-size:12px}.ws-xnopenapi-raw .result-code{white-space:pre-wrap;overflow-wrap:anywhere}.tool-workspace[data-form="codegen::openapi"] .result-card.is-error{min-width:0;max-width:100%;overflow-wrap:anywhere}.tool-workspace[data-form="codegen::openapi"] .result-error{overflow-wrap:anywhere;word-break:break-word}.tool-workspace[data-form="codegen::openapi"] .ws-xnpaths-tools{min-width:0;max-width:100%;flex-wrap:wrap}}
+.ws-php{display:grid;gap:10px;min-width:0;padding:12px 14px;border:1px solid var(--line-200);border-radius:12px;background:var(--surface-050)}
+.ws-php-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ws-php-head>span{font:13px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-500);letter-spacing:.03em}
+.ws-php-head em{font-style:normal;font-size:12px;line-height:1.4;padding:3px 8px;border-radius:999px;color:var(--blue-700);background:var(--blue-050);border:1px solid var(--line-blue)}
+.ws-php-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin:0}
+.ws-php-main code{font:16px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--blue-700);letter-spacing:.01em;overflow-wrap:anywhere;word-break:break-word}
+.ws-php-main span{font-size:13px;color:var(--ink-500);font-variant-numeric:tabular-nums}
+.ws-php-main b{font:16px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
+.ws-php-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+.ws-php-facts>span{display:grid;gap:2px;min-width:0;padding:7px 9px;border:1px solid var(--line-200);border-radius:10px;background:var(--surface-000)}
+.ws-php-facts small{font-size:12px;line-height:1.3;color:var(--ink-500)}
+.ws-php-facts b{font:13px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900);overflow-wrap:anywhere}
+.ws-php-note{margin:0;font-size:12px;line-height:1.6;color:var(--ink-500)}
+.ws-xnphp-raw{display:grid;gap:6px;min-width:0}.ws-xnphp-raw h4{margin:0;font-size:14px;line-height:1.3;color:var(--ink-900)}.ws-xnphp-raw .result-code{max-height:480px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.ws-xnphp .ws-xnpaths-tools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;min-width:0}
+.ws-xnphp .ws-xnpaths-tablewrap{max-width:100%;overflow:auto}.ws-xnphp-table{width:100%}
+.ws-xnphp-rowid,.ws-xnphp-vol,.ws-xnphp-pct{font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--ink-700);white-space:nowrap}
+.ws-xnphp-name{font-weight:600;color:var(--ink-900)}
+.ws-xnphp-bar-cell{min-width:120px}.ws-xnphp-bar{display:inline-block;width:96px;height:8px;border-radius:999px;background:var(--line-200);vertical-align:middle;overflow:hidden}.ws-xnphp-bar i{display:block;height:100%;border-radius:999px;background:var(--blue-700)}
+.ws-xnphp .ws-xnpaths-tools button,.ws-xnphp .ws-xnpaths-actions button{min-height:36px}
+.ws-xnphp .ws-xnpaths-tools button:focus-visible,.ws-xnphp .ws-xnpaths-actions button:focus-visible,.tool-workspace[data-form="codegen::php"] .result-error:focus-visible,.tool-workspace[data-form="codegen::php"] #ff_value:focus-visible{outline:2px solid var(--blue-700);outline-offset:2px}
+.tool-workspace[data-form="codegen::php"] .ws-controls,.tool-workspace[data-form="codegen::php"] .ws-preview,.tool-workspace[data-form="codegen::php"] .form-field,.tool-workspace[data-form="codegen::php"] .form-grid{min-width:0}
+.tool-workspace[data-form="codegen::php"] .compose-preview{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tool-workspace[data-form="codegen::php"] .compose-preview code{white-space:nowrap;overflow-wrap:normal}
+.tool-workspace[data-form="codegen::php"] #ff_value{min-height:36px}
+@media (max-width:800px){.tool-workspace[data-form="codegen::php"] .ws-controls{order:1}.tool-workspace[data-form="codegen::php"] .ws-preview{order:2}.ws-xnphp-raw .result-code{max-height:none}.ws-xnphp .ws-xnpaths-tablewrap{max-height:none}.ws-xnphp .ws-xnpaths-tools button,.ws-xnphp .ws-xnpaths-actions button,.tool-workspace[data-form="codegen::php"] #presets .preset-chip,.tool-workspace[data-form="codegen::php"] #formRun,.tool-workspace[data-form="codegen::php"] #formReset,.tool-workspace[data-form="codegen::php"] #formCopy,.tool-workspace[data-form="codegen::php"] #ff_value{min-height:44px}}
+@media (max-width:760px){.ws-php-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-xnphp-table{min-width:0}.ws-xnphp-table thead{display:none}.ws-xnphp-table caption{position:static}.ws-xnphp-table tbody,.ws-xnphp-row,.ws-xnphp-table td{display:block;width:100%}.ws-xnphp-row{padding:8px 9px;border-top:1px solid var(--line-200)}.ws-xnphp-table td::before{content:attr(data-label);display:block;margin-bottom:2px;color:var(--ink-500);font-size:12px}.ws-xnphp-raw .result-code{white-space:pre-wrap;overflow-wrap:anywhere}.tool-workspace[data-form="codegen::php"] .result-card.is-error{min-width:0;max-width:100%;overflow-wrap:anywhere}.tool-workspace[data-form="codegen::php"] .result-error{overflow-wrap:anywhere;word-break:break-word}.tool-workspace[data-form="codegen::php"] .ws-xnpaths-tools{min-width:0;max-width:100%;flex-wrap:wrap}}
 .ws-kotlin{display:grid;gap:10px;min-width:0;padding:12px 14px;border:1px solid var(--line-200);border-radius:12px;background:var(--surface-050)}
 .ws-kotlin-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .ws-kotlin-head>span{font:13px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-500);letter-spacing:.03em}
