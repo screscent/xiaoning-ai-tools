@@ -154,13 +154,26 @@ function roundN(s){const a=String(s).split(/[,，]/).map(x=>x.trim());if(a.lengt
 function thousand(s){const t=s.trim();if(!t)return '请输入数字，如 1234567.89';const neg=t.startsWith('-');const x=neg?t.slice(1):t;const p=x.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return (neg?'-':'')+p.join('.')}
 // ===== 数字补充（变化率 / 极差统计 / 标准差）=====
 function numChange(s){
-  const p=String(s).trim().split(/[\s,，]+/).map(Number);
-  if(p.length<2||p.some(x=>isNaN(x)))return '格式：原值,新值，如 100,120';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'a';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入原值与新值（逗号或空格分隔，如 100,120）','a');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','a');
+  const t=sval.trim();
+  if(!t)return fail('请输入原值与新值（逗号或空格分隔，如 100,120）','a');
+  const p=t.split(/[\s,，]+/).map(Number);
+  if(p.length<2||p.some(x=>isNaN(x)))return fail('格式错误：请输入原值与新值（逗号或空格分隔，如 100,120）','a');
   const a=p[0],b=p[1];
-  if(a===0)return '参数无效：原值为 0，无法计算变化率';
+  if(a===0)return fail('请输入有效原值：原值为 0，无法计算变化率','a');
   const ch=(b-a)/Math.abs(a)*100;
-  return '原值 '+a+' → 新值 '+b+'\n变化量 '+(b-a)+'\n变化率 '+(ch>=0?'+':'')+ch.toFixed(2)+'%\n'+
-    (ch>0?'增长':ch<0?'下降':'持平');
+  const rawOut='原值 '+a+' → 新值 '+b+'\n变化量 '+(b-a)+'\n变化率 '+(ch>=0?'+':'')+ch.toFixed(2)+'%\n'+(ch>0?'增长':ch<0?'下降':'持平');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','a');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'CG'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYChgLedger={stats:stats,rows:rowsOut};return outObj;
 }
 // ===== 数字补充（gcd/lcm / 质因数 / 比例）=====
 function numGcdLcm(s){

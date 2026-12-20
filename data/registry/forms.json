@@ -11991,6 +11991,7 @@
   },
   "change": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "a",
@@ -12010,41 +12011,17 @@
    "compose": "{a},{b}",
    "example": "100,120",
    "submitLabel": "计算",
-   "hint": "输入原值与新值，点击「计算」得到变化率计算结果。",
+   "hint": "输入原值与新值，点击「计算」得到变化量与变化率（增长/下降/持平）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 change 统计 TSV。",
    "empty": "输入原值与新值后点击「计算」",
-   "result": {
-    "primaryIndex": 0
-   },
+   "result": { "view": "rv06", "title": "增减幅计算 结果", "tag": "change · 变化率账本", "primaryIndex": 0 },
    "presets": [
-    {
-     "label": "增长",
-     "values": {
-      "a": "100",
-      "b": "120"
-     }
-    },
-    {
-     "label": "下降",
-     "values": {
-      "a": "200",
-      "b": "150"
-     }
-    },
-    {
-     "label": "持平",
-     "values": {
-      "a": "50",
-      "b": "50"
-     }
-    },
-    {
-     "label": "零原值",
-     "values": {
-      "a": "0",
-      "b": "80"
-     }
-    }
-   ]
+    { "label": "增长", "values": { "a": "100", "b": "120" } },
+    { "label": "下降", "values": { "a": "200", "b": "150" } },
+    { "label": "持平", "values": { "a": "50", "b": "50" } },
+    { "label": "零原值", "values": { "a": "0", "b": "80" } }
+   ],
+   "shape": "num-change-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "change-rate-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   },
   "ranges": {
    "toolset": "num",
