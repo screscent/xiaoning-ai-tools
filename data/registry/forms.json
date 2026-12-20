@@ -34167,8 +34167,14 @@
    "compose": "{query}",
    "example": "GET",
    "submitLabel": "查询",
-   "hint": "方法名大小写无关；输出安全 / 幂等 / 请求体 / 缓存 / 常见状态码与用途。",
+   "hint": "方法名大小写无关；输出安全 / 幂等 / 请求体 / 缓存 / 常见状态码与用途；并给出 method 字段账本与 method TSV。",
    "empty": "输入 HTTP 方法（如 GET / POST），点击「查询」查看语义",
+   "result": {
+    "view": "rv06",
+    "title": "method 结果",
+    "tag": "method · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "GET",
@@ -34194,7 +34200,17 @@
       "query": "FOO"
      }
     }
-   ]
+   ],
+   "shape": "devref-method-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-method-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::semver": {
    "toolset": "devref",
