@@ -361,7 +361,25 @@ function reTest(s){const [p,t]=s.split('@@');if(t===undefined)return '格式：p
 function reExtract(s){const [p,t]=s.split('@@');if(t===undefined)return '格式：pattern@@text';try{return (t.match(new RegExp(p,'g'))||[]).join('\n')||'(无匹配)'}catch(e){return '正则无效：'+e.message}}
 function reReplace(s){const a=s.split('@@');if(a.length<3)return '格式：pattern@@替换@@文本';try{return a[2].replace(new RegExp(a[0],'g'),a[1])}catch(e){return '正则无效：'+e.message}}
 function reEsc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
-function reCount(s){const [p,t]=s.split('@@');if(t===undefined)return '格式：pattern@@text';try{const m=t.match(new RegExp(p,'g'));return '匹配 '+(m?m.length:0)+' 次｜文本长度 '+t.length}catch(e){return '正则无效：'+e.message}}
+function reCount(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const a=rawAll.split('@@');
+  if(a.length<2)return fail('格式：pattern@@text','source');
+  const p=a[0],t=a[1];
+  let m;try{m=t.match(new RegExp(p,'g'))}catch(e){return fail('正则无效：'+e.message,'source')}
+  const n=m?m.length:0;
+  const tl=t.length;
+  const rawOut='匹配 '+n+' 次｜文本长度 '+tl;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const items=[['匹配次数',n],['文本长度',tl],['输入字符',rawAll.length]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rows=items.map(function(it,k){return {rowId:'Q'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:n?'ok':'warn',inputChars:rawAll.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(rawAll).length:rawAll.length),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,matches:n,textLength:tl,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYCntLedger={stats:stats,rows:rows};return outObj;
+}
 function reGroups(s){
   const i=s.indexOf('@@');
   if(i<0)return '格式：pattern@@text（可带捕获组 / 命名组）';

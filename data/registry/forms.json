@@ -41131,6 +41131,27 @@
    ],
    "shape": "regex-classbuild-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-classbuild-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::cnt": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 2, "label": "正则@@文本", "default": "\\w+@@hello world 123", "placeholder": "如 \\w+@@hello world 123（pattern@@text）" }
+   ],
+   "compose": "{source}",
+   "example": "\\w+@@hello world 123",
+   "submitLabel": "计数",
+   "hint": "粘贴或输入 pattern@@text；统计全局匹配次数与文本长度（历史 reCount 原文）；并给出匹配统计账本与 TSV。",
+   "empty": "输入 pattern@@text，点击「计数」查看匹配次数与文本长度",
+   "result": { "view": "rv06", "title": "匹配计数结果", "tag": "cnt · 计数账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "单词", "values": { "source": "\\w+@@hello world 123" } },
+    { "label": "数字", "values": { "source": "\\d+@@a1 b22 c333" } },
+    { "label": "邮箱", "values": { "source": "[\\w.]+@[\\w.]+@@a@b.com x@y.org" } },
+    { "label": "无匹配", "values": { "source": "z+@@hello" } }
+   ],
+   "shape": "regex-cnt-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-cnt-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
