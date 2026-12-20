@@ -12545,6 +12545,7 @@
   },
   "weighted": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "rows",
@@ -12557,9 +12558,12 @@
    "compose": "{rows}",
    "example": "80,2;90,3",
    "submitLabel": "计算",
-   "hint": "输入多行「值,权重」（用分号或换行分隔），点击「计算」得到加权平均计算结果。",
-   "empty": "输入多行 值,权重 后点击「计算」",
+   "hint": "输入多行「值,权重」（用分号或换行分隔），点击「计算」得到加权平均（加权平均、权重合计与项数）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 weighted 统计 TSV。",
+   "empty": "输入至少 1 行「值,权重」后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "加权平均 结果",
+    "tag": "weighted · 统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12587,7 +12591,17 @@
       "rows": "90,0"
      }
     }
-   ]
+   ],
+   "shape": "num-weighted-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "weighted-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "sigfig": {
    "toolset": "num",

@@ -442,18 +442,35 @@ function numPctile(s){
   const outObj=new String(rawOut);outObj.__xnYPctileLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function numWeighted(s){
-  const rows=String(s).split(/[;\n；]+/).map(x=>x.trim()).filter(Boolean);
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'rows';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入记录：至少输入 1 行「值,权重」（如 80,2;90,3）','rows');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','rows');
+  const t=sval.trim();
+  if(!t)return fail('请输入记录：至少输入 1 行「值,权重」（如 80,2;90,3）','rows');
+  const rows=sval.split(/[;\n；]+/).map(x=>x.trim()).filter(Boolean);
+  if(!rows.length)return fail('格式错误：每行需为 值,权重（如 80,2;90,3）','rows');
   const pairs=[];
   for(const row of rows){
     const m=row.split(/[,，:：\s]+/).map(Number);
-    if(m.length<2||m.some(x=>isNaN(x)))return '格式：值,权重;值,权重，如 80,2;90,3';
+    if(m.length<2||m.some(x=>isNaN(x)))return fail('格式错误：每行需为 值,权重（如 80,2;90,3）','rows');
+    if(!Number.isFinite(m[0])||!Number.isFinite(m[1]))return fail('格式错误：值或权重需为有效有限数字（如 80,2;90,3）','rows');
     pairs.push([m[0],m[1]]);
   }
-  if(!pairs.length)return '格式：值,权重;值,权重，如 80,2;90,3';
   const sw=pairs.reduce((t,x)=>t+x[1],0);
-  if(!sw)return '参数无效：权重合计为 0，无法计算';
+  if(!sw)return fail('请输入有效数值：权重合计为 0，无法计算（请至少给一行非零权重）','rows');
   const sx=pairs.reduce((t,x)=>t+x[0]*x[1],0);
-  return '加权平均 '+(sx/sw).toFixed(2)+'\n权重合计 '+sw+'\n项数 '+pairs.length;
+  const mean=sx/sw;
+  if(!Number.isFinite(sw)||!Number.isFinite(sx)||!Number.isFinite(mean))return fail('数值过大：加权平均计算结果溢出（数值过大）','rows');
+  const rawOut='加权平均 '+mean.toFixed(2)+'\n权重合计 '+sw+'\n项数 '+pairs.length;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','rows');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'WD'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYWeightedLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function rnd(n){const a=new Uint32Array(n);crypto.getRandomValues(a);return a}
 function pwGen(s){const n=Math.max(4,Math.min(64,Number(s)||16));const cs='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*';return [...rnd(n)].map(x=>cs[x%cs.length]).join('')}
