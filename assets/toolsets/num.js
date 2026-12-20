@@ -7432,7 +7432,33 @@ function numScinot(s){
   const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
   const outObj=new String(rawOut);outObj.__xnYScinotLedger={stats:stats,rows:rowsOut};return outObj;
 }
-function numZscore(s){const a=String(s).split(/[,，\s]+/).map(Number).filter(x=>!isNaN(x));if(a.length<2)return '请输入至少 2 个数字，逗号分隔';const m=a.reduce((x,y)=>x+y,0)/a.length;const sd=Math.sqrt(a.reduce((t,x)=>t+(x-m)*(x-m),0)/a.length);if(!sd)return '参数无效：所有数值相同，标准差为 0';return '均值 '+m.toFixed(4)+'\n标准差 '+sd.toFixed(4)+'\n'+a.map((x,i)=>'x'+(i+1)+' Z='+((x-m)/sd).toFixed(4)).join('\n')}
+function numZscore(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'nums';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入数字：至少输入 2 个数字（如 1,2,3）','nums');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','nums');
+  const t=sval.trim();
+  if(!t)return fail('请输入数字：至少输入 2 个数字（如 1,2,3）','nums');
+  const a=t.split(/[,，\s]+/).map(Number).filter(x=>!isNaN(x));
+  if(a.some(x=>!Number.isFinite(x)))return fail('格式错误：数值需为有效有限数字（如 1,2,3）','nums');
+  if(a.length<2)return fail('格式错误：至少需要 2 个数字（如 1,2,3）','nums');
+  const n=a.length,sm=a.reduce((x,y)=>x+y,0),m=sm/n;
+  const vss=a.reduce((t,x)=>t+(x-m)*(x-m),0);
+  const sd=Math.sqrt(vss/n);
+  if(sd===0)return fail('请输入有效数值：所有数值相同，标准差为 0（请至少给两个不同的数字）','nums');
+  if(!Number.isFinite(m)||!Number.isFinite(sd))return fail('数值过大：标准分计算结果溢出（数值过大）','nums');
+  const lines=['均值 '+m.toFixed(4),'标准差 '+sd.toFixed(4)];
+  for(let i=0;i<n;i++)lines.push('x'+(i+1)+' Z='+((a[i]-m)/sd).toFixed(4));
+  const rawOut=lines.join('\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','nums');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'ZS'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYZscoreLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function numLinreg(s){
   const LIMITS={input:1000,output:10000,maxAbs:1e100};
   const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'rows';return out};

@@ -12736,6 +12736,7 @@
   },
   "zscore": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "nums",
@@ -12748,9 +12749,12 @@
    "compose": "{nums}",
    "example": "1,2,3",
    "submitLabel": "计算",
-   "hint": "输入一组数字（逗号或空格分隔），点击「计算」得到标准分计算结果。",
+   "hint": "输入一组数字（逗号或空格分隔），点击「计算」得到标准分 Z（均值、标准差与逐项 Z 值）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 zscore 统计 TSV。",
    "empty": "输入至少 2 个数字后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "标准分 Z 结果",
+    "tag": "zscore · 统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12778,7 +12782,17 @@
       "nums": "0,10"
      }
     }
-   ]
+   ],
+   "shape": "num-zscore-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "zscore-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "linreg": {
    "toolset": "num",
