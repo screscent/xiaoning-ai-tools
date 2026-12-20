@@ -358,7 +358,27 @@ function jxSchema(s){
 }
 
 function reTest(s){const [p,t]=s.split('@@');if(t===undefined)return '格式：pattern@@text';try{const m=t.match(new RegExp(p,'g'));return m?'匹配 '+m.length+' 次：'+m.join(', '):'无匹配'}catch(e){return '正则无效：'+e.message}}
-function reExtract(s){const [p,t]=s.split('@@');if(t===undefined)return '格式：pattern@@text';try{return (t.match(new RegExp(p,'g'))||[]).join('\n')||'(无匹配)'}catch(e){return '正则无效：'+e.message}}
+function reExtract(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  if(rawAll==='')return fail('请输入要提取的文本','source');
+  const a=rawAll.split('@@');
+  if(a.length<2)return fail('格式：pattern@@text','source');
+  const p=a[0],t=a[1];
+  let m;try{m=t.match(new RegExp(p,'g'))}catch(e){return fail('正则无效：'+e.message,'source')}
+  const n=m?m.length:0;
+  let rawOut=m?m.join('\n'):'';
+  if(rawOut===''&&n>0)rawOut='(空匹配 ×'+n+')';
+  if(rawOut==='')rawOut='(无匹配)';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const items=[['匹配次数',n],['输入字符',rawAll.length],['输出字符',rawOut.length]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rows=items.map(function(it,k){return {rowId:'X'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:n?'ok':'warn',inputChars:rawAll.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(rawAll).length:rawAll.length),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,matches:n,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYExLedger={stats:stats,rows:rows};return outObj;
+}
 function reReplace(s){const a=s.split('@@');if(a.length<3)return '格式：pattern@@替换@@文本';try{return a[2].replace(new RegExp(a[0],'g'),a[1])}catch(e){return '正则无效：'+e.message}}
 function reEsc(s){
   const LIMITS={input:1000,output:10000};

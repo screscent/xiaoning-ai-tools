@@ -41173,6 +41173,27 @@
    ],
    "shape": "regex-esc-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-esc-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::ex": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 3, "label": "正则与文本", "default": "\\d+@@a1 b22 c333", "placeholder": "如 \\d+@@a1 b22 c333 / \\w+@@hello world / (\\d+)@@a1 b22" }
+   ],
+   "compose": "{source}",
+   "example": "\\d+@@a1 b22 c333",
+   "submitLabel": "提取",
+   "hint": "粘贴 pattern@@text；按正则在文本中逐段提取，每行一个匹配；并给出提取统计账本与 TSV。",
+   "empty": "输入 pattern@@text，点击「提取」查看每行一个匹配",
+   "result": { "view": "rv06", "title": "提取匹配结果", "tag": "ex · 提取账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "数字", "values": { "source": "\\d+@@a1 b22 c333" } },
+    { "label": "单词", "values": { "source": "\\w+@@hello world" } },
+    { "label": "分组", "values": { "source": "(\\d+)@@a1 b22" } },
+    { "label": "无匹配", "values": { "source": "z+@@hello" } }
+   ],
+   "shape": "regex-ex-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-ex-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
