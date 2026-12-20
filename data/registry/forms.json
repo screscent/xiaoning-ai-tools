@@ -42691,6 +42691,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::doctype": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "XML 文档",
+     "default": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE catalog SYSTEM \"catalog.dtd\">\n<catalog xmlns=\"urn:books\" xmlns:ns=\"urn:ns\"><book/></catalog>",
+     "placeholder": "粘贴 XML 文档，含 XML 声明 / DOCTYPE / 根元素 / xmlns 命名空间"
+    }
+   ],
+   "compose": "{source}",
+   "example": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE catalog SYSTEM \"catalog.dtd\">\n<catalog xmlns=\"urn:books\" xmlns:ns=\"urn:ns\"><book/></catalog>",
+   "submitLabel": "解析",
+   "hint": "粘贴 XML 文档后点击「解析」得到 XML 声明、DOCTYPE、根元素与命名空间；并给出识别项数/命名空间数/输出行数统计账本与 TSV。",
+   "empty": "粘贴 XML 文档后点击「解析」，查看声明 / DOCTYPE / 根元素 / 命名空间",
+   "result": {
+    "view": "rv06",
+    "title": "文档信息解析结果",
+    "tag": "doctype · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "source": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE catalog SYSTEM \"catalog.dtd\">\n<catalog xmlns=\"urn:books\" xmlns:ns=\"urn:ns\"><book/></catalog>"
+     }
+    },
+    {
+     "label": "仅根元素",
+     "values": {
+      "source": "<root><child/></root>"
+     }
+    },
+    {
+     "label": "命名空间",
+     "values": {
+      "source": "<ns:a xmlns:ns=\"urn:a\" xmlns:b=\"urn:b\"><ns:b/></ns:a>"
+     }
+    },
+    {
+     "label": "无声明",
+     "values": {
+      "source": "<doc/>"
+     }
+    }
+   ],
+   "shape": "xml-doctype-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "doctype-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
