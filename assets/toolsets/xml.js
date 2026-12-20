@@ -2198,40 +2198,63 @@ function xmlStats(s){
   return '元素 '+count+' 个\n最大深度 '+maxD+' 层\n属性 '+attrs+' 个\n文本长度 '+text+' 字符\n根元素 '+roots.map(r=>r.name).join(', ')
 }
 function xmlPath(s){
-  const i=String(s).indexOf('\n');
-  if(i<0)return '首行写路径（如 /catalog/book[0]/title 或 /catalog/book/@id），其后为 XML';
-  const path=s.slice(0,i).trim();
-  const roots=xmlParse(s.slice(i+1));
-  if(!roots.length)return '未解析到元素';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入路径与 XML：首行写简化路径（如 /catalog/book[0]/title），第二行起粘贴 XML 后点击「查询」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const i=sval.indexOf('\n');
+  if(i<0)return fail('缺少换行：首行写简化路径（如 /catalog/book[0]/title 或 /catalog/book/@id），第二行起粘贴 XML','source');
+  const path=sval.slice(0,i).trim();
+  const roots=xmlParse(sval.slice(i+1));
+  if(!roots.length)return fail('未解析到元素：请检查换行后的 XML 是否包含完整标签','source');
   const segs=path.replace(/^\/+/,'').split('/').filter(Boolean);
-  if(!segs.length)return '根元素: '+roots.map(r=>r.name).join(', ');
-  let cur=roots.slice();
-  let attr=null;
-  for(let k=0;k<segs.length;k++){
-    let seg=segs[k];
-    if(seg.startsWith('@')){attr=seg.slice(1);break}
-    const m=seg.match(/^([^\[]+)(?:\[(\d+)\])?$/);
-    if(!m)return '路径段无效：'+seg;
-    const name=m[1],idx=m[2]!==undefined?+m[2]:null;
-    const next=[];
-    if(k===0){
-      for(const r of cur)if(r.name===name)next.push(r);
-      if(!next.length)for(const r of cur)for(const c of r.children)if(c.name===name)next.push(c);
-    }else{
-      for(const n of cur)for(const c of n.children)if(c.name===name)next.push(c);
+  let rawOut='';
+  let segmentCount=0,matchCount=0;
+  if(!segs.length){
+    rawOut='根元素: '+roots.map(r=>r.name).join(', ');
+    matchCount=roots.length;
+  }else{
+    let cur=roots.slice();
+    let attr=null;
+    for(let k=0;k<segs.length;k++){
+      let seg=segs[k];
+      if(seg.startsWith('@')){attr=seg.slice(1);break}
+      const m=seg.match(/^([^\[]+)(?:\[(\d+)\])?$/);
+      if(!m)return fail('路径段无效：'+seg+'（段格式应为 名称 或 名称[序号]）','source');
+      const name=m[1],idx=m[2]!==undefined?+m[2]:null;
+      const next=[];
+      if(k===0){
+        for(const r of cur)if(r.name===name)next.push(r);
+        if(!next.length)for(const r of cur)for(const c of r.children)if(c.name===name)next.push(c);
+      }else{
+        for(const n of cur)for(const c of n.children)if(c.name===name)next.push(c);
+      }
+      cur=idx===null?next:(next[idx]?[next[idx]]:[]);
+      segmentCount++;
+      if(!cur.length)return fail('未命中：路径 '+path+' 未匹配到任何元素（检查元素名、序号或 XML 层级）','source');
     }
-    cur=idx===null?next:(next[idx]?[next[idx]]:[]);
-    if(!cur.length)return '未命中：'+path;
+    if(attr){
+      const vals=cur.map(n=>n.attrs[attr]).filter(v=>v!==undefined);
+      if(!vals.length)return fail('未找到属性 @'+attr+'：匹配元素上不存在该属性','source');
+      rawOut=vals.join('\n');
+      matchCount=vals.length;
+    }else if(cur.length===1){
+      const n=cur[0];
+      rawOut=(n.text.trim()||JSON.stringify(n.attrs))+(Object.keys(n.attrs).length?'\n属性: '+Object.keys(n.attrs).map(k=>k+'='+n.attrs[k]).join(', '):'');
+      matchCount=1;
+    }else{
+      rawOut=cur.map(n=>n.text.trim()||('(元素 '+n.name+')')).join('\n')+'\n\n共 '+cur.length+' 个匹配';
+      matchCount=cur.length;
+    }
   }
-  if(attr){
-    const vals=cur.map(n=>n.attrs[attr]).filter(v=>v!==undefined);
-    return vals.length?vals.join('\n'):'未找到属性 @'+attr;
-  }
-  if(cur.length===1){
-    const n=cur[0];
-    return (n.text.trim()||JSON.stringify(n.attrs))+(Object.keys(n.attrs).length?'\n属性: '+Object.keys(n.attrs).map(k=>k+'='+n.attrs[k]).join(', '):'');
-  }
-  return cur.map(n=>n.text.trim()||('(元素 '+n.name+')')).join('\n')+'\n\n共 '+cur.length+' 个匹配';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['路径段数',segmentCount],['匹配数',matchCount],['输出行数',outputLines]];
+  const maxVol=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'XL'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'path',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,segmentCount:segmentCount,matchCount:matchCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPathQueryLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function xmlAttrs(s){
   const LIMITS={input:1000,output:10000};

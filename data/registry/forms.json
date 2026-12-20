@@ -43063,6 +43063,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::path": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "路径与 XML",
+     "default": "/catalog/book[0]/title\n<catalog>\n  <book id=\"1\"><title>XML 入门</title><price>39</price></book>\n  <book id=\"2\"><title>路径查询</title><price>49</price></book>\n</catalog>",
+     "placeholder": "首行写简化路径，如 /catalog/book[0]/title 或 /catalog/book/@id，第二行起粘贴 XML"
+    }
+   ],
+   "compose": "{source}",
+   "example": "/catalog/book[0]/title\n<catalog>\n  <book id=\"1\"><title>XML 入门</title><price>39</price></book>\n  <book id=\"2\"><title>路径查询</title><price>49</price></book>\n</catalog>",
+   "submitLabel": "查询",
+   "hint": "首行写简化路径，第二行起粘贴 XML 后点击「查询」；并给出路径段数/匹配数/输出行数统计账本与 TSV。",
+   "empty": "首行写简化路径，第二行起粘贴 XML 后点击「查询」，查看匹配结果与统计账本",
+   "result": {
+    "view": "rv06",
+    "title": "简化路径查询结果",
+    "tag": "path · 查询账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "source": "/catalog/book[0]/title\n<catalog>\n  <book id=\"1\"><title>XML 入门</title><price>39</price></book>\n  <book id=\"2\"><title>路径查询</title><price>49</price></book>\n</catalog>"
+     }
+    },
+    {
+     "label": "属性",
+     "values": {
+      "source": "/catalog/book/@id\n<catalog><book id=\"1\"/><book id=\"2\"/></catalog>"
+     }
+    },
+    {
+     "label": "多匹配",
+     "values": {
+      "source": "/catalog/book/title\n<catalog><book><title>A</title></book><book><title>B</title></book></catalog>"
+     }
+    },
+    {
+     "label": "空路径",
+     "values": {
+      "source": "\n<catalog/>"
+     }
+    }
+   ],
+   "shape": "xml-path-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "path-query-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
