@@ -12053,6 +12053,7 @@
   },
   "ranges": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "nums",
@@ -12065,9 +12066,12 @@
    "compose": "{nums}",
    "example": "1,2,3",
    "submitLabel": "计算",
-   "hint": "输入一组数字（逗号或空格分隔），点击「计算」得到极差计算结果。",
-   "empty": "输入一组数字后点击「计算」",
+   "hint": "输入一组数字（逗号或空格分隔），点击「计算」得到极差统计（最小/最大/极差/合计/平均）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 ranges 统计 TSV。",
+   "empty": "输入至少 1 个数字后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "极差统计 结果",
+    "tag": "ranges · 统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12095,7 +12099,17 @@
       "nums": "42"
      }
     }
-   ]
+   ],
+   "shape": "num-ranges-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "ranges-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "std": {
    "toolset": "num",
