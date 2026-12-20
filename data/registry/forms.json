@@ -11747,6 +11747,7 @@
   },
   "pct": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "a",
@@ -11766,9 +11767,12 @@
    "compose": "{a}/{b}",
    "example": "25/200",
    "submitLabel": "计算",
-   "hint": "输入部分与总量，点击「计算」得到百分比，百分比计算结果即时展示。",
+   "hint": "输入部分 a 与总量 b，点击「计算」得到百分比（a/b）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 pct 统计 TSV。",
    "empty": "输入 a 与 b 后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "百分比 结果",
+    "tag": "pct · 统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -11800,7 +11804,17 @@
       "b": "100"
      }
     }
-   ]
+   ],
+   "shape": "num-pct-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "pct-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "disc": {
    "toolset": "num",

@@ -126,7 +126,29 @@ function html2text(s){
   t=t.replace(/&#x([0-9a-fA-F]+);/g,(m,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g,(m,d)=>String.fromCodePoint(+d));
   return t.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim()||'(空)';
 }
-function pctOf(s){const a=s.split('/').map(x=>Number(x.trim()));if(a.length<2||!a[1]||isNaN(a[0])||isNaN(a[1]))return '请输入 a/b，如 25/200';return (a[0]/a[1]*100).toFixed(2)+'%'}
+function pctOf(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'a';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入 a 与 b（a/b，如 25/200）','a');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','a');
+  if(!sval.trim())return fail('请输入 a 与 b（a/b，如 25/200）','a');
+  const parts=sval.split('/');
+  if(parts.length<2)return fail('格式错误：请输入数字 a/b（如 25/200）','a');
+  const a=Number(parts[0].trim()),b=Number(parts[1].trim());
+  if(isNaN(a)||isNaN(b)||!isFinite(a)||!isFinite(b))return fail('格式错误：请输入数字 a/b（如 25/200）','a');
+  if(b===0)return fail('请输入有效数值：分母 b 不能为 0（如 25/200）','a');
+  const pct=a/b*100;
+  if(!Number.isFinite(pct))return fail('数值过大：计算结果溢出（a/b 过大）','a');
+  const rawOut=pct.toFixed(2)+'%';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','a');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'PC'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPctLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function discPrice(s){
   const LIMITS={input:1000,output:10000};
   const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'price';return out};
