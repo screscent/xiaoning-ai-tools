@@ -6287,38 +6287,58 @@ function regexDetail([key,name,p,d,cat,tip]){
   return [name+' — '+d,'分类：'+cat,'正则：'+p,'说明：'+d,'提示：'+tip].join('\n');
 }
 function regexRef(s){
-  const raw=String(s).trim();
-  if(!raw)return '请输入关键词（如 邮箱 / 手机号 / 网址 / UUID）';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'query';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','query');
+  const raw=rawAll.trim();
+  const emptyMsg='请输入关键词（如 邮箱 / 手机号 / 网址 / UUID）';
+  if(!raw)return fail(emptyMsg,'query');
   const toks=raw.toLowerCase().split(/[\s,，、/]+/).filter(t=>t&&t!=='regex'&&t!=='正则');
-  if(!toks.length)return '请输入关键词（如 邮箱 / 手机号 / 网址 / UUID）';
+  if(!toks.length)return fail(emptyMsg,'query');
   const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   const has=(hay,t)=>/^[a-z0-9._-]+$/.test(t)
     ?new RegExp('(^|[^a-z0-9])'+esc(t)+'([^a-z0-9]|$)').test(hay)
     :hay.includes(t);
   const q=raw.toLowerCase();
+  let rawOut='';
+  let hits=0;
   const exact=REGEX_REF.find(x=>x[0].toLowerCase()===q||x[1].toLowerCase()===q);
-  if(exact)return regexDetail(exact);
-  if(toks.length===1){
-    const one=REGEX_REF.find(x=>x[0].toLowerCase()===toks[0]||x[1].toLowerCase()===toks[0]);
-    if(one)return regexDetail(one);
-  }
-  let hit=REGEX_REF.filter(([key,name,p,d,cat,tip,aliases])=>{
-    const hay=[key,name,d,cat,tip].concat(aliases||[]).join(' ').toLowerCase();
-    return toks.every(t=>t.length>=2&&has(hay,t));
-  });
-  if(!hit.length){
-    hit=REGEX_REF.filter(([key,name,p])=>toks.every(t=>t.length>=2&&p.toLowerCase().includes(t)));
-  }
-  if(hit.length===1)return regexDetail(hit[0]);
-  if(hit.length>1){
-    const groups=[];
-    for(const cat of REGEX_CAT_ORDER){
-      const rows=hit.filter(x=>x[4]===cat);
-      if(rows.length)groups.push('['+cat+']\n'+rows.map(([key,name,p,d])=>name+'：'+p+'\n '+d).join('\n'));
+  if(exact){rawOut=regexDetail(exact);hits=1;}
+  else{
+    let one=null;
+    if(toks.length===1){
+      one=REGEX_REF.find(x=>x[0].toLowerCase()===toks[0]||x[1].toLowerCase()===toks[0]);
     }
-    return '匹配 '+hit.length+' 条：\n'+groups.join('\n');
+    if(one){rawOut=regexDetail(one);hits=1;}
+    else{
+      let hit=REGEX_REF.filter(([key,name,p,d,cat,tip,aliases])=>{
+        const hay=[key,name,d,cat,tip].concat(aliases||[]).join(' ').toLowerCase();
+        return toks.every(t=>t.length>=2&&has(hay,t));
+      });
+      if(!hit.length){
+        hit=REGEX_REF.filter(([key,name,p])=>toks.every(t=>t.length>=2&&p.toLowerCase().includes(t)));
+      }
+      if(hit.length===1){rawOut=regexDetail(hit[0]);hits=1;}
+      else if(hit.length>1){
+        const groups=[];
+        for(const cat of REGEX_CAT_ORDER){
+          const rows=hit.filter(x=>x[4]===cat);
+          if(rows.length)groups.push('['+cat+']\n'+rows.map(([key,name,p,d])=>name+'：'+p+'\n '+d).join('\n'));
+        }
+        rawOut='匹配 '+hit.length+' 条：\n'+groups.join('\n');hits=hit.length;
+      }else{
+        return fail('失败：未找到「'+raw+'」，可试 邮箱 / 手机号 / 网址 / UUID','query');
+      }
+    }
   }
-  return '失败：未找到「'+raw+'」，可试 邮箱 / 手机号 / 网址 / UUID';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','query');
+  const linesArr=rawOut.split('\n');const outLines=linesArr.length;const tokens=toks.length;
+  const vals=[['命中条数',hits],['关键词数',tokens],['输出行数',outLines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:outLines,hits:hits,tokens:tokens,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYRegexLedger={stats:stats,rows:rows};return outObj;
 }
 const DATE_REF=[
  ['iso8601','ISO 8601 日期时间','2026-12-04T09:30:00+08:00','带时区偏移的完整时间','标准','T 分隔日期与时间；偏移表示时区',['iso']],

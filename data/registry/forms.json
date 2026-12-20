@@ -34511,8 +34511,14 @@
    "compose": "{query}",
    "example": "邮箱",
    "submitLabel": "查询",
-   "hint": "关键词大小写无关，可带 regex 前缀；输出分类、可直接用在表单校验的正则与注意点。",
+   "hint": "关键词大小写无关，可带 regex 前缀；输出分类、可直接用在表单校验的正则与注意点；并给出 regex 字段账本与 regex TSV。",
    "empty": "输入关键词（如 邮箱 / 手机号 / 网址），点击「查询」查看正则",
+   "result": {
+    "view": "rv06",
+    "title": "regex 结果",
+    "tag": "regex · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "邮箱",
@@ -34538,7 +34544,17 @@
       "query": "xyz"
      }
     }
-   ]
+   ],
+   "shape": "devref-regex-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-regex-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::datefmt": {
    "toolset": "devref",
