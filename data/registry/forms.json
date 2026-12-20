@@ -43125,6 +43125,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::rss": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "RSS 条目",
+     "default": "小凝工具集发布|https://example.com/tools|工具集更新\nXML 压缩上线|https://example.com/minify|新增压缩账本",
+     "placeholder": "每行一条：标题|链接|描述（链接与描述可留空）"
+    }
+   ],
+   "compose": "{source}",
+   "example": "小凝工具集发布|https://example.com/tools|工具集更新\nXML 压缩上线|https://example.com/minify|新增压缩账本",
+   "submitLabel": "生成",
+   "hint": "每行一条「标题|链接|描述」点击「生成」输出 RSS XML；并给出条目数/带链接/带描述统计账本与 TSV。",
+   "empty": "每行按 标题|链接|描述 填写后点击「生成」，查看 RSS 2.0 输出与统计账本",
+   "result": {
+    "view": "rv06",
+    "title": "RSS 生成结果",
+    "tag": "rss · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "source": "小凝工具集发布|https://example.com/tools|工具集更新\nXML 压缩上线|https://example.com/minify|新增压缩账本"
+     }
+    },
+    {
+     "label": "单条",
+     "values": {
+      "source": "单条标题|https://example.com/a|单条描述"
+     }
+    },
+    {
+     "label": "无链接",
+     "values": {
+      "source": "标题B||只有描述"
+     }
+    },
+    {
+     "label": "转义",
+     "values": {
+      "source": "<a&b>|x&y<z>|d&<>"
+     }
+    }
+   ],
+   "shape": "xml-rss-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "rss-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
