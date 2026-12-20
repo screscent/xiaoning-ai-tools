@@ -41887,6 +41887,27 @@
    ],
    "shape": "encoding-crc-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "crc-checksum-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::datauri": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "Data URI 字符串", "default": "data:text/plain;base64,SGVsbG8=", "placeholder": "粘贴 Data URI，如 data:image/png;base64,xxxx" }
+   ],
+   "compose": "{source}",
+   "example": "data:text/plain;base64,SGVsbG8=",
+   "submitLabel": "解析",
+   "hint": "解析 data:MIME[;参数],数据 形式的 Data URI：识别 MIME（缺省 text/plain）与编码（;base64 → base64，否则 urlencoded），统计数据字符数、解码字节与体积（KB）；base64 非法时显示 (base64 非法)；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 Data URI TSV。",
+   "empty": "粘贴 Data URI 后点击「解析」",
+   "result": { "view": "rv06", "title": "Data URI 解析结果", "tag": "datauri · 解析账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例 Base64", "values": { "source": "data:text/plain;base64,SGVsbG8=" } },
+    { "label": "PNG 图片", "values": { "source": "data:image/png;base64,iVBORw0KGgo=" } },
+    { "label": "URL 编码", "values": { "source": "data:text/plain;charset=utf-8,Hello%20World" } },
+    { "label": "非法格式", "values": { "source": "not a data uri" } }
+   ],
+   "shape": "encoding-datauri-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "datauri-parse-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

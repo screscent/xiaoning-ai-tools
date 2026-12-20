@@ -4250,23 +4250,35 @@ function crc32Info(s){
   const outObj=new String(rawOut);outObj.__xnYCrcLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function dataUriInfo(s){
-  const t=String(s).trim();
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：至少输入 1 个字符','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const t=sval.trim();
   const m=t.match(/^data:([^;,]*)((?:;[^;,]*)*),(.*)$/s);
-  if(!m)return '格式：data:image/png;base64,xxxx';
-  const mime=m[1]||'text/plain';
-  const isB64=/;base64/i.test(m[2]);
-  let bytes=0,ok=true;
-  if(isB64){
-    try{bytes=atob(m[3].replace(/\s+/g,'')).length}catch(e){ok=false}
+  let rawOut;
+  if(!m){
+    rawOut='格式：data:image/png;base64,xxxx';
   }else{
-    try{bytes=new TextEncoder().encode(decodeURIComponent(m[3])).length}
-    catch(e){bytes=new TextEncoder().encode(m[3]).length}
+    const mime=m[1]||'text/plain';
+    const isB64=/;base64/i.test(m[2]);
+    let bytes=0,ok=true;
+    if(isB64){
+      try{bytes=atob(m[3].replace(/\s+/g,'')).length}catch(e){ok=false}
+    }else{
+      try{bytes=new TextEncoder().encode(decodeURIComponent(m[3])).length}
+      catch(e){bytes=new TextEncoder().encode(m[3]).length}
+    }
+    rawOut='MIME: '+mime+'\n编码: '+(isB64?'base64':'urlencoded')+'\n数据字符数: '+m[3].length+'\n解码字节: '+(ok?bytes:'(base64 非法)')+(ok?'\n体积: '+(bytes/1024).toFixed(2)+' KB':'');
   }
-  return 'MIME: '+mime+
-    '\n编码: '+(isB64?'base64':'urlencoded')+
-    '\n数据字符数: '+m[3].length+
-    '\n解码字节: '+(ok?bytes:'(base64 非法)')+
-    (ok?'\n体积: '+(bytes/1024).toFixed(2)+' KB':'');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=(typeof TextEncoder!=='undefined'?new TextEncoder().encode(sval).length:sval.length),outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'DU'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:'parse',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDataUriLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function byteViews(s){
   const LIMITS={input:1000,output:100000};
