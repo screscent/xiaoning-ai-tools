@@ -7940,6 +7940,33 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .tool-workspace[data-form="encoding::xesc"] #ff_source{min-height:36px}
 @media (max-width:800px){.tool-workspace[data-form="encoding::xesc"] .ws-controls{order:1}.tool-workspace[data-form="encoding::xesc"] .ws-preview{order:2}.ws-xnxesc-raw .result-code{max-height:none}.ws-xnxesc .ws-xnpaths-tablewrap{max-height:none}.ws-xnxesc .ws-xnpaths-tools button,.ws-xnxesc .ws-xnpaths-actions button,.tool-workspace[data-form="encoding::xesc"] #presets .preset-chip,.tool-workspace[data-form="encoding::xesc"] #formRun,.tool-workspace[data-form="encoding::xesc"] #formReset,.tool-workspace[data-form="encoding::xesc"] #formCopy,.tool-workspace[data-form="encoding::xesc"] #ff_source{min-height:44px}}
 @media (max-width:760px){.ws-xnxescs-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-xnxesc-table{min-width:0}.ws-xnxesc-table thead{display:none}.ws-xnxesc-table caption{position:static}.ws-xnxesc-table tbody,.ws-xnxesc-row,.ws-xnxesc-table td{display:block;width:100%}.ws-xnxesc-row{padding:8px 9px;border-top:1px solid var(--line-200)}.ws-xnxesc-table td::before{content:attr(data-label);display:block;margin-bottom:2px;color:var(--ink-500);font-size:12px}.ws-xnxesc-raw .result-code{white-space:pre-wrap;overflow-wrap:anywhere}.tool-workspace[data-form="encoding::xesc"] .result-card.is-error{min-width:0;max-width:100%;overflow-wrap:anywhere}.tool-workspace[data-form="encoding::xesc"] .result-error{overflow-wrap:anywhere;word-break:break-word}.tool-workspace[data-form="encoding::xesc"] .ws-xnpaths-tools{min-width:0;max-width:100%;flex-wrap:wrap}}
+.ws-xnavgs{display:grid;gap:10px;min-width:0;padding:12px 14px;border:1px solid var(--line-200);border-radius:12px;background:var(--surface-050)}
+.ws-xnavgs-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ws-xnavgs-head>span{font:13px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-500);letter-spacing:.03em}
+.ws-xnavgs-head em{font-style:normal;font-size:12px;line-height:1.4;padding:3px 8px;border-radius:999px;color:var(--blue-700);background:var(--blue-050);border:1px solid var(--line-blue)}
+.ws-xnavgs-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin:0}
+.ws-xnavgs-main code{font:16px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--blue-700);letter-spacing:.01em;overflow-wrap:anywhere;word-break:break-word}
+.ws-xnavgs-main span{font-size:13px;color:var(--ink-500);font-variant-numeric:tabular-nums}
+.ws-xnavgs-main b{font:16px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
+.ws-xnavgs-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.ws-xnavgs-facts>span{display:grid;gap:2px;min-width:0;padding:7px 9px;border:1px solid var(--line-200);border-radius:10px;background:var(--surface-000)}
+.ws-xnavgs-facts small{font-size:12px;line-height:1.3;color:var(--ink-500)}
+.ws-xnavgs-facts b{font:13px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900);overflow-wrap:anywhere}
+.ws-xnavgs-note{margin:0;font-size:12px;line-height:1.6;color:var(--ink-500);overflow-wrap:anywhere;word-break:break-word}
+.ws-xnavg-raw{display:grid;gap:6px;min-width:0}.ws-xnavg-raw h4{margin:0;font-size:14px;line-height:1.3;color:var(--ink-900)}.ws-xnavg-raw .result-code{max-height:480px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.ws-xnavg .ws-xnpaths-tools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;min-width:0}
+.ws-xnavg .ws-xnpaths-tablewrap{max-width:100%;overflow:auto}.ws-xnavg-table{width:100%}
+.ws-xnavg-rowid,.ws-xnavg-vol,.ws-xnavg-pct{font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--ink-700);white-space:nowrap}
+.ws-xnavg-name{font-weight:600;color:var(--ink-900)}
+.ws-xnavg-bar-cell{min-width:120px}.ws-xnavg-bar{display:inline-block;width:96px;height:8px;border-radius:999px;background:var(--line-200);vertical-align:middle;overflow:hidden}.ws-xnavg-bar i{display:block;height:100%;border-radius:999px;background:var(--blue-700)}
+.ws-xnavg .ws-xnpaths-tools button,.ws-xnavg .ws-xnpaths-actions button{min-height:36px}
+.ws-xnavg .ws-xnpaths-tools button:focus-visible,.ws-xnavg .ws-xnpaths-actions button:focus-visible,.tool-workspace[data-form="avg"] .result-error:focus-visible,.tool-workspace[data-form="avg"] #ff_nums:focus-visible{outline:2px solid var(--blue-700);outline-offset:2px}
+.tool-workspace[data-form="avg"] .ws-controls,.tool-workspace[data-form="avg"] .ws-preview,.tool-workspace[data-form="avg"] .form-field,.tool-workspace[data-form="avg"] .form-grid{min-width:0}
+.tool-workspace[data-form="avg"] .compose-preview{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tool-workspace[data-form="avg"] .compose-preview code{white-space:nowrap;overflow-wrap:normal}
+.tool-workspace[data-form="avg"] #ff_source{min-height:36px}
+@media (max-width:800px){.tool-workspace[data-form="avg"] .ws-controls{order:1}.tool-workspace[data-form="avg"] .ws-preview{order:2}.ws-xnavg-raw .result-code{max-height:none}.ws-xnavg .ws-xnpaths-tablewrap{max-height:none}.ws-xnavg .ws-xnpaths-tools button,.ws-xnavg .ws-xnpaths-actions button,.tool-workspace[data-form="avg"] #presets .preset-chip,.tool-workspace[data-form="avg"] #formRun,.tool-workspace[data-form="avg"] #formReset,.tool-workspace[data-form="avg"] #formCopy,.tool-workspace[data-form="avg"] #ff_source{min-height:44px}}
+@media (max-width:760px){.ws-xnavgs-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-xnavg-table{min-width:0}.ws-xnavg-table thead{display:none}.ws-xnavg-table caption{position:static}.ws-xnavg-table tbody,.ws-xnavg-row,.ws-xnavg-table td{display:block;width:100%}.ws-xnavg-row{padding:8px 9px;border-top:1px solid var(--line-200)}.ws-xnavg-table td::before{content:attr(data-label);display:block;margin-bottom:2px;color:var(--ink-500);font-size:12px}.ws-xnavg-raw .result-code{white-space:pre-wrap;overflow-wrap:anywhere}.tool-workspace[data-form="avg"] .result-card.is-error{min-width:0;max-width:100%;overflow-wrap:anywhere}.tool-workspace[data-form="avg"] .result-error{overflow-wrap:anywhere;word-break:break-word}.tool-workspace[data-form="avg"] .ws-xnpaths-tools{min-width:0;max-width:100%;flex-wrap:wrap}}
 .ws-xnets{display:grid;gap:10px;min-width:0;padding:12px 14px;border:1px solid var(--line-200);border-radius:12px;background:var(--surface-050)}
 .ws-xnets-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .ws-xnets-head>span{font:13px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-500);letter-spacing:.03em}

@@ -128,7 +128,28 @@ function html2text(s){
 }
 function pctOf(s){const a=s.split('/').map(x=>Number(x.trim()));if(a.length<2||!a[1]||isNaN(a[0])||isNaN(a[1]))return '请输入 a/b，如 25/200';return (a[0]/a[1]*100).toFixed(2)+'%'}
 function discPrice(s){const a=s.split(/[,，]/).map(x=>Number(x.trim()));if(a.length<2||isNaN(a[0])||isNaN(a[1]))return '请输入 原价,折扣，如 200,8';const pay=a[0]*a[1]/10;return '折后 '+pay.toFixed(2)+'（省 '+(a[0]-pay).toFixed(2)+'）'}
-function avgMed(s){const t=String(s).trim();if(!t)return '请输入数字，逗号分隔';const a=t.split(/[,，\s]+/).map(Number).filter(x=>!isNaN(x));if(!a.length)return '请输入数字，逗号分隔';const avg=a.reduce((x,y)=>x+y,0)/a.length;const b=[...a].sort((x,y)=>x-y);const m=b.length%2?b[(b.length-1)/2]:(b[b.length/2-1]+b[b.length/2])/2;return '平均 '+avg+'｜中位数 '+m+'｜个数 '+a.length}
+function avgMed(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'nums';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入数字：至少输入 1 个数字（逗号或空格分隔）','nums');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','nums');
+  const t=sval.trim();
+  if(!t)return fail('请输入数字：至少输入 1 个数字（逗号或空格分隔）','nums');
+  const a=t.split(/[,，\s]+/).map(Number).filter(x=>!isNaN(x));
+  if(!a.length)return fail('请输入数字：未识别到有效数字（逗号或空格分隔，如 1,2,3）','nums');
+  const avg=a.reduce((x,y)=>x+y,0)/a.length;
+  const b=[...a].sort((x,y)=>x-y);
+  const m=b.length%2?b[(b.length-1)/2]:(b[b.length/2-1]+b[b.length/2])/2;
+  const rawOut='平均 '+avg+'｜中位数 '+m+'｜个数 '+a.length;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','nums');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'AV'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYAvgLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function roundN(s){const a=String(s).split(/[,，]/).map(x=>x.trim());if(a.length<2||!a[0]||!a[1])return '请输入 数字,位数，如 3.14159,2';const n=Number(a[0]),d=Number(a[1]);if(isNaN(n)||isNaN(d))return '请输入 数字,位数，如 3.14159,2';return n.toFixed(Math.max(0,Math.min(10,d)))}
 function thousand(s){const t=s.trim();if(!t)return '请输入数字，如 1234567.89';const neg=t.startsWith('-');const x=neg?t.slice(1):t;const p=x.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return (neg?'-':'')+p.join('.')}
 // ===== 数字补充（变化率 / 极差统计 / 标准差）=====

@@ -11861,6 +11861,7 @@
   },
   "avg": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "nums",
@@ -11873,37 +11874,17 @@
    "compose": "{nums}",
    "example": "1,2,3",
    "submitLabel": "计算",
-   "hint": "输入一组数字（逗号或空格分隔），点击「计算」得到平均值计算结果。",
+   "hint": "输入一组数字（逗号或空格分隔），点击「计算」得到平均值与中位数；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 avg 统计 TSV。",
    "empty": "输入一组数字后点击「计算」",
-   "result": {
-    "primaryIndex": 0
-   },
+   "result": { "view": "rv06", "title": "平均与中位数 结果", "tag": "avg · 统计账本", "primaryIndex": 0 },
    "presets": [
-    {
-     "label": "1,2,3",
-     "values": {
-      "nums": "1,2,3"
-     }
-    },
-    {
-     "label": "10,20,30,40",
-     "values": {
-      "nums": "10,20,30,40"
-     }
-    },
-    {
-     "label": "5,1,9,3",
-     "values": {
-      "nums": "5,1,9,3"
-     }
-    },
-    {
-     "label": "单值 42",
-     "values": {
-      "nums": "42"
-     }
-    }
-   ]
+    { "label": "1,2,3", "values": { "nums": "1,2,3" } },
+    { "label": "10,20,30,40", "values": { "nums": "10,20,30,40" } },
+    { "label": "5,1,9,3", "values": { "nums": "5,1,9,3" } },
+    { "label": "单值 42", "values": { "nums": "42" } }
+   ],
+   "shape": "num-avg-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "avg-median-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   },
   "round": {
    "toolset": "num",
