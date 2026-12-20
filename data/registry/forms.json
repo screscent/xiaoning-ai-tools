@@ -41215,6 +41215,27 @@
    ],
    "shape": "regex-explain-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-explain-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::flags": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "label": "标志或关键词", "default": "gi", "placeholder": "如 gi / m / 多行 / unicode（留空列出全部 6 个标志）" }
+   ],
+   "compose": "{source}",
+   "example": "gi",
+   "submitLabel": "解释",
+   "hint": "输入标志组合（如 gi）或关键词（如 多行 / 全局 / unicode）；留空列出全部 6 个标志；并给出标志统计账本与 TSV。",
+   "empty": "输入标志组合或关键词，点击「解释」查看含义（留空列出全部）",
+   "result": { "view": "rv06", "title": "标志位说明结果", "tag": "flags · 标志账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "组合", "values": { "source": "gi" } },
+    { "label": "全局", "values": { "source": "g" } },
+    { "label": "多行", "values": { "source": "多行" } },
+    { "label": "全部", "values": { "source": "" } }
+   ],
+   "shape": "regex-flags-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-flags-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

@@ -488,15 +488,33 @@ function reRisk(s){
   return (risks.length?'⚠ 风险 '+risks.length+' 项：\n- '+risks.join('\n- '):'✓ 未发现常见回溯风险')+'\n\n长度 '+p.length+'｜提示：最终请在目标文本上实测耗时';
 }
 function reFlags(s){
-  const t=String(s).trim().toLowerCase();
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const trimmed=rawAll.trim();const t=trimmed.toLowerCase();
   const F={g:'全局匹配（找全部）',i:'忽略大小写',m:'多行：^ $ 匹配每行',s:'dotAll：. 匹配换行',u:'Unicode 模式',y:'粘性匹配（从 lastIndex 起）'};
-  if(!t)return Object.keys(F).map(k=>k+' — '+F[k]).join('\n');
-  if(/^[a-z]+$/.test(t)&&t.length<=6&&[...t].some(c=>F[c])){
-    const unknown=[...new Set(t)].filter(c=>!F[c]);
-    return [...new Set(t)].filter(c=>F[c]).map(c=>c+' — '+F[c]).join('\n')+(unknown.length?'\n未知标志：'+unknown.join(''):'');
+  const keys=Object.keys(F);
+  let lines=[];let flags=0;let unknown='';
+  if(!t){
+    lines=keys.map(k=>k+' — '+F[k]);flags=keys.length;
+  } else if(/^[a-z]+$/.test(t)&&t.length<=6&&[...t].some(c=>F[c])){
+    const seen=[...new Set(t)];
+    const known=seen.filter(c=>F[c]);const unk=seen.filter(c=>!F[c]);
+    lines=known.map(c=>c+' — '+F[c]);flags=known.length;
+    if(unk.length){unknown=unk.join('');lines.push('未知标志：'+unknown);}
+  } else {
+    const hit=keys.filter(k=>F[k].toLowerCase().includes(t));
+    if(!hit.length)return fail('输入标志组合（如 gi）或关键词（如 unicode / 多行）','source');
+    lines=hit.map(k=>k+' — '+F[k]);flags=hit.length;
   }
-  const hit=Object.keys(F).filter(k=>F[k].includes(t));
-  return hit.length?hit.map(k=>k+' — '+F[k]).join('\n'):'输入标志组合（如 gi）或关键词（如 unicode / 多行）';
+  const rawOut=lines.join('\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const items=[['标志数',flags],['输入字符',trimmed.length],['输出字符',rawOut.length]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rows=items.map(function(it,k){return {rowId:'F'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:unknown?'warn':'ok',inputChars:trimmed.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(trimmed).length:trimmed.length),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,flags:flags,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYFlagsLedger={stats:stats,rows:rows};return outObj;
 }
 function reExplain(s){
   const LIMITS={input:1000,output:10000};
