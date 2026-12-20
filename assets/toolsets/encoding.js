@@ -3980,8 +3980,14 @@ function xEsc(s){
   return '转义: '+[...new TextEncoder().encode(s)].map(b=>'\\x'+b.toString(16).padStart(2,'0')).join('');
 }
 function a85(s){
-  const t=String(s).trim();
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const t=sval.trim();
+  let rawOut,mode;
   if(t.startsWith('<~')){
+    mode='decode';
     const body=t.replace(/^<~|~>$/g,'').replace(/\s+/g,'');
     const out=[];let i=0;
     while(i<body.length){
@@ -3992,17 +3998,26 @@ function a85(s){
       const bytes=[(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255];
       out.push(...bytes.slice(0,chunk.length===5?4:chunk.length-1));
     }
-    try{return '解码: '+new TextDecoder().decode(new Uint8Array(out))}catch(e){return '解码失败'}
+    try{rawOut='解码: '+new TextDecoder().decode(new Uint8Array(out))}catch(e){rawOut='解码失败'}
+  }else{
+    mode='encode';
+    const bytes=new TextEncoder().encode(sval),out=[];
+    for(let i=0;i<bytes.length;i+=4){
+      const chunk=bytes.slice(i,i+4);let n=0;
+      for(let k=0;k<4;k++)n=n*256+(chunk[k]||0);
+      let enc='';
+      for(let k=0;k<5;k++){enc=String.fromCharCode(33+n%85)+enc;n=Math.floor(n/85)}
+      out.push(enc.slice(0,chunk.length+1));
+    }
+    rawOut='Ascii85: <~'+out.join('')+'~>';
   }
-  const bytes=new TextEncoder().encode(s),out=[];
-  for(let i=0;i<bytes.length;i+=4){
-    const chunk=bytes.slice(i,i+4);let n=0;
-    for(let k=0;k<4;k++)n=n*256+(chunk[k]||0);
-    let enc='';
-    for(let k=0;k<5;k++){enc=String.fromCharCode(33+n%85)+enc;n=Math.floor(n/85)}
-    out.push(enc.slice(0,chunk.length+1));
-  }
-  return 'Ascii85: <~'+out.join('')+'~>';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=(typeof TextEncoder!=='undefined'?new TextEncoder().encode(sval).length:sval.length),outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['输出字符',outputChars],['输出行数',outputLines]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'AS'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:rawOut==='解码失败'?'warn':'ok',mode:mode,inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYA85Ledger={stats:stats,rows:rowsOut};return outObj;
 }
 function uriCompare(s){
   if(!s)return '输入含特殊字符的 URL 或文本';
