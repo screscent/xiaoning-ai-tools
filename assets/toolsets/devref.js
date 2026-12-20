@@ -6812,38 +6812,54 @@ function makeDetail([key,name,code,desc,cat,tip]){
   return [name+' — '+desc,'分类：'+cat,'示例：\n'+code,'说明：'+desc,'提示：'+tip].join('\n');
 }
 function makeRef(s){
-  const raw=String(s).trim();
-  if(!raw)return '请输入关键词（如 变量 / 目标依赖 / 伪目标 / 函数）';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'query';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','query');
+  const raw=rawAll.trim();
+  const emptyMsg='请输入关键词（如 变量 / 目标依赖 / 伪目标 / 函数）';
+  if(!raw)return fail(emptyMsg,'query');
   const toks=raw.toLowerCase().split(/[\s,，、/]+/).filter(t=>t&&t!=='make'&&t!=='makefile');
-  if(!toks.length)return '请输入关键词（如 变量 / 目标依赖 / 伪目标 / 函数）';
+  if(!toks.length)return fail(emptyMsg,'query');
   const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   const has=(hay,t)=>/^[a-z0-9._-]+$/.test(t)
     ?new RegExp('(^|[^a-z0-9])'+esc(t)+'([^a-z0-9]|$)').test(hay)
     :hay.includes(t);
   const q=raw.toLowerCase();
   const exact=MAKE_REF.find(([key,name,,, , ,aliases])=>key===q||name.toLowerCase()===q||(aliases||[]).some(x=>x.toLowerCase()===q));
-  if(exact)return makeDetail(exact);
-  if(toks.length===1){
-    const one=MAKE_REF.find(([key,name,,, , ,aliases])=>key===toks[0]||name.toLowerCase()===toks[0]||(aliases||[]).some(x=>x.toLowerCase()===toks[0]));
-    if(one)return makeDetail(one);
-  }
-  let hit=MAKE_REF.filter(([key,name,code,desc,cat,tip,aliases])=>{
-    const hay=[key,name,desc,cat,tip].concat(aliases||[]).join(' ').toLowerCase();
-    return toks.every(t=>t.length>=2&&has(hay,t));
-  });
-  if(!hit.length){
-    hit=MAKE_REF.filter(([key,name,code])=>toks.every(t=>t.length>=2&&code.toLowerCase().includes(t)));
-  }
-  if(hit.length===1)return makeDetail(hit[0]);
-  if(hit.length>1){
-    const groups=[];
-    for(const cat of MAKE_CAT_ORDER){
-      const rows=hit.filter(x=>x[4]===cat);
-      if(rows.length)groups.push('['+cat+']\n'+rows.map(([key,name,code,desc])=>name+' — '+desc).join('\n'));
+  let rawOut='',hits=0;
+  if(exact){rawOut=makeDetail(exact);hits=1;}
+  else{
+    const one=toks.length===1?MAKE_REF.find(([key,name,,, , ,aliases])=>key===toks[0]||name.toLowerCase()===toks[0]||(aliases||[]).some(x=>x.toLowerCase()===toks[0])):null;
+    if(one){rawOut=makeDetail(one);hits=1;}
+    else{
+      let hit=MAKE_REF.filter(([key,name,code,desc,cat,tip,aliases])=>{
+        const hay=[key,name,desc,cat,tip].concat(aliases||[]).join(' ').toLowerCase();
+        return toks.every(t=>t.length>=2&&has(hay,t));
+      });
+      if(!hit.length){
+        hit=MAKE_REF.filter(([key,name,code])=>toks.every(t=>t.length>=2&&code.toLowerCase().includes(t)));
+      }
+      if(hit.length===1){rawOut=makeDetail(hit[0]);hits=1;}
+      else if(hit.length>1){
+        const groups=[];
+        for(const cat of MAKE_CAT_ORDER){
+          const rows=hit.filter(x=>x[4]===cat);
+          if(rows.length)groups.push('['+cat+']\n'+rows.map(([key,name,code,desc])=>name+' — '+desc).join('\n'));
+        }
+        rawOut='匹配 '+hit.length+' 条：\n'+groups.join('\n');hits=hit.length;
+      }else{
+        return fail('失败：未找到「'+raw+'」，可试 变量 / 目标依赖 / 伪目标 / 函数','query');
+      }
     }
-    return '匹配 '+hit.length+' 条：\n'+groups.join('\n');
   }
-  return '失败：未找到「'+raw+'」，可试 变量 / 目标依赖 / 伪目标 / 函数';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','query');
+  const linesArr=rawOut.split('\n');const outLines=linesArr.length;const tokens=toks.length;
+  const vals=[['命中条数',hits],['关键词数',tokens],['输出行数',outLines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:outLines,hits:hits,tokens:tokens,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYMakeLedger={stats:stats,rows:rows};return outObj;
 }
 
 const GEN={ http:httpStatus,mime:mimeType,cron:cronExplain,git:gitHelp,port:portLookup,jwt:jwtDecode,header:httpHeader,commit:ccCheck,method:httpMethod,semver:semverCheck,docker:dockerHelp,sql:sqlRef,ssh:sshRef,curl:curlRef,regex:regexRef,datefmt:dateFmt,naming:namingRef,gitignore:gitignoreRef,httpcache:httpCacheRef,cors:corsRef,dockerfile:dockerfileRef,k8s:k8sRef,nginx:nginxRef,make:makeRef };

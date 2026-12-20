@@ -34943,9 +34943,6 @@
   "devref::make": {
    "toolset": "devref",
    "composeMode": "raw",
-   "layout": "split",
-   "shape": "AP-11",
-   "resultView": "RV-07",
    "fields": [
     {
      "id": "query",
@@ -34958,8 +34955,14 @@
    "compose": "{query}",
    "example": "变量",
    "submitLabel": "查询",
-   "hint": "关键词大小写无关；左侧查询、右侧直接给可复制的 Makefile 片段，改完先 make -n 干跑。",
+   "hint": "关键词大小写无关；左侧查询、右侧直接给可复制的 Makefile 片段，改完先 make -n 干跑；并给出 make 字段账本与 make TSV。",
    "empty": "输入关键词（如 变量 / 目标依赖 / 伪目标），点击「查询」查看 Makefile 片段",
+   "result": {
+    "view": "rv06",
+    "title": "make 结果",
+    "tag": "make · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "变量",
@@ -34985,7 +34988,17 @@
       "query": "xyz"
      }
     }
-   ]
+   ],
+   "shape": "devref-make-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-make-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "aspectfit": {
    "toolset": "image",
