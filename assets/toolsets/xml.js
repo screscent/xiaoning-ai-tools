@@ -2372,12 +2372,23 @@ function xmlBalance(s){
 
 // ===== XML 再补充（命名空间 / 叶子节点 / 注释与 CDATA）=====
 function xmlNs(s){
-  const t=String(s);
-  const rows=[];let m;
-  const re=/\sxmlns(?::([\w.-]+))?\s*=\s*["']([^"']*)["']/g;
-  while((m=re.exec(t)))rows.push([m[1]||'(默认)',m[2]]);
-  if(!rows.length)return '未发现命名空间声明（xmlns / xmlns:前缀）';
-  return '命名空间 '+rows.length+' 个\n'+rows.map(([p,u])=>p+' → '+u).join('\n');
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 XML：粘贴含 xmlns 命名空间声明的 XML 后点击「统计」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const rows=[];let m;const re=/\sxmlns(?::([\w.-]+))?\s*=\s*["']([^"']*)["']/g;
+  while((m=re.exec(sval)))rows.push([m[1]||'(默认)',m[2]]);
+  if(!rows.length)return fail('未发现命名空间声明：请检查 XML 是否包含 xmlns 或 xmlns:前缀 属性','source');
+  const rawOut='命名空间 '+rows.length+' 个\n'+rows.map(function(r){return r[0]+' → '+r[1]}).join('\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const defaultCount=rows.filter(function(r){return r[0]==='(默认)'}).length,prefixedCount=rows.length-defaultCount;
+  const items=[['声明总数',rows.length],['默认命名',defaultCount],['带前缀命名',prefixedCount]];
+  const maxVol=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'XK'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'ns',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,declCount:rows.length,defaultCount:defaultCount,prefixedCount:prefixedCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYNsStatsLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function xmlLeaf(s){
   const LIMITS={input:1000,output:10000};

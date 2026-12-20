@@ -43001,6 +43001,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::ns": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "XML 文本",
+     "default": "<root xmlns=\"http://ex.com/ns\" xmlns:a=\"http://ex.com/a\">\n  <a:item>1</a:item>\n</root>",
+     "placeholder": "粘贴 XML 后点击「统计」，收集 xmlns 与 xmlns:前缀 声明及 URI"
+    }
+   ],
+   "compose": "{source}",
+   "example": "<root xmlns=\"http://ex.com/ns\" xmlns:a=\"http://ex.com/a\">\n  <a:item>1</a:item>\n</root>",
+   "submitLabel": "统计",
+   "hint": "粘贴 XML 后点击「统计」收集 xmlns 与 xmlns:前缀 声明及 URI；并给出声明总数/默认命名/带前缀命名统计账本与 TSV。",
+   "empty": "粘贴 XML 后点击「统计」，查看 xmlns 与 xmlns:前缀 命名空间声明及 URI",
+   "result": {
+    "view": "rv06",
+    "title": "命名空间统计结果",
+    "tag": "ns · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "source": "<root xmlns=\"http://ex.com/ns\" xmlns:a=\"http://ex.com/a\">\n  <a:item>1</a:item>\n</root>"
+     }
+    },
+    {
+     "label": "仅默认",
+     "values": {
+      "source": "<doc xmlns=\"urn:doc\"><x>1</x></doc>"
+     }
+    },
+    {
+     "label": "带前缀",
+     "values": {
+      "source": "<r xmlns:a=\"urn:a\" xmlns:b=\"urn:b\"><a:x/></r>"
+     }
+    },
+    {
+     "label": "单引号",
+     "values": {
+      "source": "<r xmlns='urn:q'><x/></r>"
+     }
+    }
+   ],
+   "shape": "xml-ns-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "ns-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }

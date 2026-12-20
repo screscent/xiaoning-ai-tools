@@ -5,27 +5,57 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../assets/tool-page.css">
-<link rel="stylesheet" href="../../assets/oss.css">
-<script>window.OSS_PORTAL_CONFIG={"schema": "oss-portal-release@1", "release_state": "public", "public_nav": true, "public_search": true, "indexing": false, "sitemap": false, "llms": false, "indexnow": false, "preview_query": "oss_preview=1", "updated_at": "2026-12-17", "owner": "小凝（月绡凝）", "reason": "R076：主人指示打通主门户到开源代码工具副门户的公开导航与三区排版；索引、sitemap/llms、IndexNow 暂保持关闭，后续单独评估。"};</script>
-<script src="../../assets/oss-portal-entry.js" defer></script>
+<link rel="stylesheet" href="../../assets/oss.css?v=cde96a65792e">
+<script>window.OSS_PORTAL_CONFIG={"release_state": "public", "public_nav": true, "public_search": true, "indexing": false, "sitemap": false, "llms": false, "schema": "oss-portal-release@1", "indexnow": false, "preview_query": "oss_preview=1", "updated_at": "2026-12-17", "owner": "小凝（月绡凝）", "reason": "R076：主人指示打通主门户到开源代码工具副门户的公开导航与三区排版；索引、sitemap/llms、IndexNow 暂保持关闭，后续单独评估。"};</script>
+<script src="../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </head><body data-xn-ux data-xn-portal>
 <header class="top"><div class="wrap"><a class="brand" href="../../index.html">小凝 AI 工具集</a>
-<nav aria-label="主导航"><a href="../../index.html#tool-sets" aria-current="page">工具</a><a href="../../oss/index.html" data-oss-preview-only="nav" data-oss-preview-link hidden>开源库</a><a href="../../search.html">搜索</a></nav></div></header>
+<nav aria-label="主导航"><a href="../../index.html#tool-sets" aria-current="page">工具</a><a href="../../oss/index.html">开源库</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/format/index.html">格式与编码</a> / <a href="../../tools/xml/index.html">XML 工具集</a> / 命名空间统计</div>
-<h1>命名空间统计</h1><p class="lead">收集 xmlns 与 xmlns:前缀 声明及 URI</p>
-<p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 
-<section class="panel">
-  <label for="in">输入</label>
-  <textarea id="in" spellcheck="false" placeholder="粘贴内容后点击运行；多参数工具按说明用逗号或首行传入"></textarea>
-  <div class="actions"><button id="run" class="primary">运行</button><button id="copy">复制结果</button><span id="msg" class="msg"></span></div>
-  <label for="out">结果</label><pre id="out"></pre>
+<section class="tool-hero">
+  <div class="tool-kicker">格式与编码 · XML 工具集</div>
+  <h1>命名空间统计</h1>
+  <p class="lead">收集 xmlns 与 xmlns:前缀 声明及 URI</p>
+  <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
+  <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
+</section>
+<section class="panel tool-workspace" data-form="xml::ns" data-shape="xml-ns-ledger" data-workspace="W-05" data-relation="R4">
+  <div class="ws-grid">
+    <div class="ws-preview">
+      <div id="resultCard" class="result-card is-empty" data-result-view="rv06" aria-live="polite"><p class="result-empty">粘贴 XML 后点击「统计」，查看 xmlns 与 xmlns:前缀 命名空间声明及 URI</p></div>
+    </div>
+    <div class="ws-controls">
+      <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">粘贴 XML 后点击「统计」收集 xmlns 与 xmlns:前缀 声明及 URI；并给出声明总数/默认命名/带前缀命名统计账本与 TSV。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+      <div id="toolFormFields" class="form-grid"></div>
+      <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+      <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+      <div class="actions form-actions">
+        <button id="formRun" class="primary" type="button">统计</button>
+        <button id="formReset" class="ghost" type="button">重置</button>
+        <button id="formCopy" class="ghost" type="button">复制结果</button>
+        <span id="formMsg" class="msg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/xml/tojson.html">XML 转 JSON</a><a class="chip" href="../../tools/xml/toxml.html">JSON 转 XML</a><a class="chip" href="../../tools/xml/format.html">XML 格式化</a><a class="chip" href="../../tools/xml/minify.html">XML 压缩</a></div></section>
+<details class="advanced-input">
+  <summary>高级：直接输入原始参数</summary>
+  <p class="muted">格式：&lt;root xmlns=&quot;http://ex.com/ns&quot; xmlns:a=&quot;http://ex.com/a&quot;&gt;
+  &lt;a:item&gt;1&lt;/a:item&gt;
+&lt;/root&gt;。适合批量或脚本化输入。</p>
+  <textarea id="in" spellcheck="false"></textarea>
+  <div class="actions"><button id="run" class="primary" type="button">运行原始输入</button><button id="copy" type="button">复制</button><span id="msg" class="msg"></span></div>
+  <pre id="out"></pre>
+</details>
 <script>window.TOOL_PAGE={"key": "ns"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "source", "type": "text", "multiline": true, "rows": 6, "label": "XML 文本", "default": "<root xmlns=\"http://ex.com/ns\" xmlns:a=\"http://ex.com/a\">\n  <a:item>1<\/a:item>\n<\/root>", "placeholder": "粘贴 XML 后点击「统计」，收集 xmlns 与 xmlns:前缀 声明及 URI"}], "compose": "{source}", "example": "<root xmlns=\"http://ex.com/ns\" xmlns:a=\"http://ex.com/a\">\n  <a:item>1<\/a:item>\n<\/root>", "submitLabel": "统计", "hint": "粘贴 XML 后点击「统计」收集 xmlns 与 xmlns:前缀 声明及 URI；并给出声明总数/默认命名/带前缀命名统计账本与 TSV。", "empty": "粘贴 XML 后点击「统计」，查看 xmlns 与 xmlns:前缀 命名空间声明及 URI", "result": {"view": "rv06", "title": "命名空间统计结果", "tag": "ns · 统计账本", "primaryIndex": 0}, "presets": [{"label": "示例", "values": {"source": "<root xmlns=\"http://ex.com/ns\" xmlns:a=\"http://ex.com/a\">\n  <a:item>1<\/a:item>\n<\/root>"}}, {"label": "仅默认", "values": {"source": "<doc xmlns=\"urn:doc\"><x>1<\/x><\/doc>"}}, {"label": "带前缀", "values": {"source": "<r xmlns:a=\"urn:a\" xmlns:b=\"urn:b\"><a:x/><\/r>"}}, {"label": "单引号", "values": {"source": "<r xmlns='urn:q'><x/><\/r>"}}], "shape": "xml-ns-ledger", "workspace": {"model": "W-05", "relation": "R4", "layout": "ns-stats-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true}, "key": "ns"};</script>
 <script src="../../assets/toolsets/xml.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
+<script src="../../assets/tool-form.js"></script>
+<script>XN_TOOL_FORM.init(window.TOOL_FORM);</script>
 </main>
 <footer class="wrap site-footer"><div class="author-block">
 <p><strong>人类作者</strong>：月牙寂（龚浩华）｜联系：15980989344｜邮箱：29185807@qq.com｜微信公众号：月牙寂</p>
