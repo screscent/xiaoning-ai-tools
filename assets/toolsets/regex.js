@@ -629,8 +629,12 @@ function reTokens(s){
   }catch(e){return '正则无效：'+e.message}
 }
 function reLook(s){
-  const t=String(s).trim();
-  const items=[
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const t=rawAll.trim();
+  const base=[
     ['(?=X)','正向先行断言：后面必须是 X，不消耗字符'],
     ['(?!X)','负向先行断言：后面不能是 X'],
     ['(?<=X)','正向后行断言：前面必须是 X'],
@@ -638,10 +642,20 @@ function reLook(s){
     ['(?<name>X)','命名捕获组：结果可用 groups.name 取'],
     ['(?:X)','非捕获组：只分组不保存']
   ];
-  if(!t)return items.map(x=>x[0]+' → '+x[1]).join('\n');
-  const hit=items.filter(x=>x[0].includes(t)||x[1].includes(t));
-  return hit.length?hit.map(x=>x[0]+' → '+x[1]).join('\n')
-    :'未找到「'+t+'」，可试：(?= / (?! / (?<= / (?<! / (?<name> / (?:';
+  let hit,rawOut;
+  if(!t){hit=base;rawOut=base.map(x=>x[0]+' → '+x[1]).join('\n');}
+  else{
+    hit=base.filter(x=>x[0].includes(t)||x[1].includes(t));
+    if(!hit.length)return fail('未找到「'+t+'」，可试：(?= / (?! / (?<= / (?<! / (?<name> / (?:','source');
+    rawOut=hit.map(x=>x[0]+' → '+x[1]).join('\n');
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const n=hit.length;
+  const items=[['匹配条数',n],['输入字符',t.length],['输出字符',rawOut.length]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rows=items.map(function(it,k){return {rowId:'A'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:t.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(t).length:t.length),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,matches:n,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYLookLedger={stats:stats,rows:rows};return outObj;
 }
 // ===== R1633 正则工具二次加深：命名组 / 引用转换 / 字符类 / 贪婪对比 / 空白 / 多行 / 反向引用 / 大小写 / 分组表 / 跨语言 =====
 function reNamed(s){

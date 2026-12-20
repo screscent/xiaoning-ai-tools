@@ -41341,6 +41341,27 @@
    ],
    "shape": "regex-lib-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-lib-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::look": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "label": "断言或分组关键词", "default": "", "placeholder": "如 断言 / 先行 / 后行 / 命名 / 捕获 / 分组（留空列出全部 6 条）" }
+   ],
+   "compose": "{source}",
+   "example": "断言",
+   "submitLabel": "速查",
+   "hint": "输入断言或分组关键词（如 断言 / 先行 / 后行 / 命名 / 捕获 / 分组）；匹配条目名称或说明并列出速查表；留空列出全部 6 条；并给出速查统计账本与 TSV。",
+   "empty": "输入断言或分组关键词，点击「速查」查看速查表（留空列出全部 6 条）",
+   "result": { "view": "rv06", "title": "断言与分组速查结果", "tag": "look · 速查账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "全部", "values": { "source": "" } },
+    { "label": "断言", "values": { "source": "断言" } },
+    { "label": "后行", "values": { "source": "后行" } },
+    { "label": "捕获", "values": { "source": "捕获" } }
+   ],
+   "shape": "regex-look-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-look-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
