@@ -2172,7 +2172,23 @@ function xmlFmt(s){
   const outObj=new String(rawOut);outObj.__xnYFormatLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function xmlMin(s){
-  return s.replace(/<!--[\s\S]*?-->/g,'').replace(/>\s+</g,'><').replace(/\s{2,}/g,' ').trim()
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 XML：粘贴要压缩的 XML 后点击「压缩」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const comments=sval.match(/<!--[\s\S]*?-->/g);
+  const commentCount=comments?comments.length:0;
+  const rawOut=sval.replace(/<!--[\s\S]*?-->/g,'').replace(/>\s+</g,'><').replace(/\s{2,}/g,' ').trim();
+  if(!rawOut)return fail('压缩后为空：请检查 XML 是否只有注释或空白','source');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const savedChars=inputChars-outputChars;
+  const items=[['输入字符',inputChars],['输出字符',outputChars],['输出行数',outputLines]];
+  const maxVol=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'XJ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'minify',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,commentCount:commentCount,savedChars:savedChars,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYMinifyLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function xmlStats(s){
   const roots=xmlParse(s);if(!roots.length)return '未解析到元素';

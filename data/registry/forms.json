@@ -42939,6 +42939,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::minify": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "XML 文本",
+     "default": "<catalog>\n  <!-- 注释 -->\n  <book id=\"1\">\n    <title>A</title>\n    <price>10</price>\n  </book>\n</catalog>",
+     "placeholder": "粘贴 XML 后点击「压缩」，移除注释与标签间空白并尽量压成单行"
+    }
+   ],
+   "compose": "{source}",
+   "example": "<catalog>\n  <!-- 注释 -->\n  <book id=\"1\">\n    <title>A</title>\n    <price>10</price>\n  </book>\n</catalog>",
+   "submitLabel": "压缩",
+   "hint": "粘贴 XML 后点击「压缩」得到去除注释与标签间空白的单行结果；并给出输入字符/输出字符/输出行数统计账本与 TSV。",
+   "empty": "粘贴 XML 后点击「压缩」，查看移除注释与标签间空白后的单行结果",
+   "result": {
+    "view": "rv06",
+    "title": "XML 压缩结果",
+    "tag": "minify · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "source": "<catalog>\n  <!-- 注释 -->\n  <book id=\"1\">\n    <title>A</title>\n    <price>10</price>\n  </book>\n</catalog>"
+     }
+    },
+    {
+     "label": "含注释",
+     "values": {
+      "source": "<a><!-- c -->1</a>"
+     }
+    },
+    {
+     "label": "多行",
+     "values": {
+      "source": "<a>\n  <b>\n    <c>1</c>\n  </b>\n</a>"
+     }
+    },
+    {
+     "label": "文本空格",
+     "values": {
+      "source": "<a>a   b</a>"
+     }
+    }
+   ],
+   "shape": "xml-minify-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "minify-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
