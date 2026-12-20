@@ -11987,21 +11987,25 @@
   },
   "thousand": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "nums",
      "type": "text",
      "label": "数字",
      "default": "1234567.89",
-     "placeholder": "例如 1234567.89 或 -98765.4321"
+     "placeholder": "例如 1234567.89"
     }
    ],
    "compose": "{nums}",
    "example": "1234567.89",
    "submitLabel": "计算",
-   "hint": "输入数字，点击「计算」得到千分位计算结果。",
+   "hint": "输入一个数字（可带小数与正负号），点击「计算」得到千分位分隔结果；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 thousand 统计 TSV。",
    "empty": "输入数字后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "千分位 结果",
+    "tag": "thousand · 统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12029,7 +12033,17 @@
       "nums": "42"
      }
     }
-   ]
+   ],
+   "shape": "num-thousand-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "thousand-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "change": {
    "toolset": "num",
