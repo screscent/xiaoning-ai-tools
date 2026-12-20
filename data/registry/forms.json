@@ -41761,6 +41761,27 @@
    ],
    "shape": "encoding-b58-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "base58-codec-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::b64lines": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 8, "label": "批量文本（首行 e 编码 / d 解码）", "default": "e\nHello, 小凝!\nhello\n世界", "placeholder": "首行 e 编码 / d 解码，其后每行一条" }
+   ],
+   "compose": "{source}",
+   "example": "e\nHello, 小凝!\nhello\n世界",
+   "submitLabel": "执行",
+   "hint": "首行写 e（编码）或 d（解码），其后每行一条（逐行 trim 去空行）；e 模式逐行 UTF-8→标准 Base64（带填充），d 模式逐行解码（失败保留「(解码失败) 原行」）；输出每行结果并汇总「共 N 行」；下方编码账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 Base64 TSV。",
+   "empty": "输入批量文本（首行 e/d）后点击「执行」",
+   "result": { "view": "rv06", "title": "批量 Base64 编解码结果", "tag": "b64lines · 编码账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "批量编码", "values": { "source": "e\nHello, 小凝!\nhello\n世界" } },
+    { "label": "批量解码", "values": { "source": "d\nZm9v\nYmFy" } },
+    { "label": "混合文本", "values": { "source": "e\n中文 English 123\nfoo@bar.com" } },
+    { "label": "解码失败", "values": { "source": "d\n!!!notbase64\nZm9v" } }
+   ],
+   "shape": "encoding-b64lines-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "base64-batch-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

@@ -4128,19 +4128,39 @@ function entBulk(s){
   return out.join('\n')+'\n\n共 '+rows.length+' 行';
 }
 function b64Bulk(s){
-  const lines=String(s).split(/\r?\n/);
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：至少输入 1 个字符','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const lines=sval.split(/\r?\n/);
   const mode=(lines.shift()||'').trim().toLowerCase();
-  if(mode!=='e'&&mode!=='d')return '首行写 e（编码）或 d（解码），其后每行一条';
-  const rows=lines.map(x=>x.trim()).filter(Boolean);
-  if(!rows.length)return '方向后每行一条文本或 Base64';
-  const out=rows.map(x=>{
-    if(mode==='e'){
-      const b=new TextEncoder().encode(x);let bin='';for(const c of b)bin+=String.fromCharCode(c);
-      return btoa(bin);
+  let modeNorm='encode',rawOut=null;
+  if(mode!=='e'&&mode!=='d'){
+    rawOut='首行写 e（编码）或 d（解码），其后每行一条';
+  }else{
+    const rows=lines.map(x=>x.trim()).filter(Boolean);
+    if(!rows.length){
+      rawOut='方向后每行一条文本或 Base64';
+    }else{
+      modeNorm=mode==='e'?'encode':'decode';
+      const out=rows.map(x=>{
+        if(mode==='e'){
+          const b=new TextEncoder().encode(x);let bin='';for(const c of b)bin+=String.fromCharCode(c);
+          return btoa(bin);
+        }
+        try{return new TextDecoder().decode(Uint8Array.from(atob(x),c=>c.charCodeAt(0)))}catch(e){return '(解码失败) '+x}
+      });
+      rawOut=out.join('\n')+'\n\n共 '+rows.length+' 行';
     }
-    try{return new TextDecoder().decode(Uint8Array.from(atob(x),c=>c.charCodeAt(0)))}catch(e){return '(解码失败) '+x}
-  });
-  return out.join('\n')+'\n\n共 '+rows.length+' 行';
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=(typeof TextEncoder!=='undefined'?new TextEncoder().encode(sval).length:sval.length),outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'BR'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:modeNorm,inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYB64LinesLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function cookieJson(s){
   const t=String(s).trim();
