@@ -12786,6 +12786,7 @@
   },
   "seqsum": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "a1",
@@ -12812,9 +12813,12 @@
    "compose": "{a1},{d},{n}",
    "example": "2,3,10",
    "submitLabel": "计算",
-   "hint": "输入首项、公差与项数，点击「计算」得到等差数列计算结果。",
+   "hint": "输入首项、公差与项数，点击「计算」得到等差数列求和（末项、和、项数、公差）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 seqsum 统计 TSV。",
    "empty": "输入首项、公差与项数后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "等差数列求和 结果",
+    "tag": "seqsum · 统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12850,7 +12854,17 @@
       "n": "3"
      }
     }
-   ]
+   ],
+   "shape": "num-seqsum-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "seqsum-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "unitprice": {
    "toolset": "num",
