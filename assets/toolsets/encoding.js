@@ -4179,8 +4179,22 @@ function a85(s){
   const outObj=new String(rawOut);outObj.__xnYA85Ledger={stats:stats,rows:rowsOut};return outObj;
 }
 function uriCompare(s){
-  if(!s)return '输入含特殊字符的 URL 或文本';
-  return 'encodeURI:\n'+encodeURI(s)+'\n\nencodeURIComponent:\n'+encodeURIComponent(s)+'\n\n差异：encodeURI 保留 : / ? # [ ] @ ! $ & \' ( ) * + , ; =';
+  const LIMITS={input:1000,output:60000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：至少输入 1 个字符','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  let rawOut='';
+  try{
+    rawOut='encodeURI:\n'+encodeURI(sval)+'\n\nencodeURIComponent:\n'+encodeURIComponent(sval)+'\n\n差异：encodeURI 保留 : / ? # [ ] @ ! $ & \' ( ) * + , ; =';
+  }catch(e){return fail('编码失败：输入包含无法编码的字符（如孤立代理项）','source')}
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 60000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'UR'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:'compare',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYUriLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function entropyCalc(s){
   const LIMITS={input:1000,output:10000};

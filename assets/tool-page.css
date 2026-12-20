@@ -7859,6 +7859,33 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .tool-workspace[data-form="encoding::uni"] #ff_source{min-height:36px}
 @media (max-width:800px){.tool-workspace[data-form="encoding::uni"] .ws-controls{order:1}.tool-workspace[data-form="encoding::uni"] .ws-preview{order:2}.ws-xnuesc-raw .result-code{max-height:none}.ws-xnuesc .ws-xnpaths-tablewrap{max-height:none}.ws-xnuesc .ws-xnpaths-tools button,.ws-xnuesc .ws-xnpaths-actions button,.tool-workspace[data-form="encoding::uni"] #presets .preset-chip,.tool-workspace[data-form="encoding::uni"] #formRun,.tool-workspace[data-form="encoding::uni"] #formReset,.tool-workspace[data-form="encoding::uni"] #formCopy,.tool-workspace[data-form="encoding::uni"] #ff_source{min-height:44px}}
 @media (max-width:760px){.ws-xnuescs-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-xnuesc-table{min-width:0}.ws-xnuesc-table thead{display:none}.ws-xnuesc-table caption{position:static}.ws-xnuesc-table tbody,.ws-xnuesc-row,.ws-xnuesc-table td{display:block;width:100%}.ws-xnuesc-row{padding:8px 9px;border-top:1px solid var(--line-200)}.ws-xnuesc-table td::before{content:attr(data-label);display:block;margin-bottom:2px;color:var(--ink-500);font-size:12px}.ws-xnuesc-raw .result-code{white-space:pre-wrap;overflow-wrap:anywhere}.tool-workspace[data-form="encoding::uni"] .result-card.is-error{min-width:0;max-width:100%;overflow-wrap:anywhere}.tool-workspace[data-form="encoding::uni"] .result-error{overflow-wrap:anywhere;word-break:break-word}.tool-workspace[data-form="encoding::uni"] .ws-xnpaths-tools{min-width:0;max-width:100%;flex-wrap:wrap}}
+.ws-xnuris{display:grid;gap:10px;min-width:0;padding:12px 14px;border:1px solid var(--line-200);border-radius:12px;background:var(--surface-050)}
+.ws-xnuris-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ws-xnuris-head>span{font:13px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-500);letter-spacing:.03em}
+.ws-xnuris-head em{font-style:normal;font-size:12px;line-height:1.4;padding:3px 8px;border-radius:999px;color:var(--blue-700);background:var(--blue-050);border:1px solid var(--line-blue)}
+.ws-xnuris-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin:0}
+.ws-xnuris-main code{font:16px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--blue-700);letter-spacing:.01em;overflow-wrap:anywhere;word-break:break-word}
+.ws-xnuris-main span{font-size:13px;color:var(--ink-500);font-variant-numeric:tabular-nums}
+.ws-xnuris-main b{font:16px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
+.ws-xnuris-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.ws-xnuris-facts>span{display:grid;gap:2px;min-width:0;padding:7px 9px;border:1px solid var(--line-200);border-radius:10px;background:var(--surface-000)}
+.ws-xnuris-facts small{font-size:12px;line-height:1.3;color:var(--ink-500)}
+.ws-xnuris-facts b{font:13px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900);overflow-wrap:anywhere}
+.ws-xnuris-note{margin:0;font-size:12px;line-height:1.6;color:var(--ink-500);overflow-wrap:anywhere;word-break:break-word}
+.ws-xnuri-raw{display:grid;gap:6px;min-width:0}.ws-xnuri-raw h4{margin:0;font-size:14px;line-height:1.3;color:var(--ink-900)}.ws-xnuri-raw .result-code{max-height:480px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.ws-xnuri .ws-xnpaths-tools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;min-width:0}
+.ws-xnuri .ws-xnpaths-tablewrap{max-width:100%;overflow:auto}.ws-xnuri-table{width:100%}
+.ws-xnuri-rowid,.ws-xnuri-vol,.ws-xnuri-pct{font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--ink-700);white-space:nowrap}
+.ws-xnuri-name{font-weight:600;color:var(--ink-900)}
+.ws-xnuri-bar-cell{min-width:120px}.ws-xnuri-bar{display:inline-block;width:96px;height:8px;border-radius:999px;background:var(--line-200);vertical-align:middle;overflow:hidden}.ws-xnuri-bar i{display:block;height:100%;border-radius:999px;background:var(--blue-700)}
+.ws-xnuri .ws-xnpaths-tools button,.ws-xnuri .ws-xnpaths-actions button{min-height:36px}
+.ws-xnuri .ws-xnpaths-tools button:focus-visible,.ws-xnuri .ws-xnpaths-actions button:focus-visible,.tool-workspace[data-form="encoding::uri"] .result-error:focus-visible,.tool-workspace[data-form="encoding::uri"] #ff_source:focus-visible{outline:2px solid var(--blue-700);outline-offset:2px}
+.tool-workspace[data-form="encoding::uri"] .ws-controls,.tool-workspace[data-form="encoding::uri"] .ws-preview,.tool-workspace[data-form="encoding::uri"] .form-field,.tool-workspace[data-form="encoding::uri"] .form-grid{min-width:0}
+.tool-workspace[data-form="encoding::uri"] .compose-preview{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tool-workspace[data-form="encoding::uri"] .compose-preview code{white-space:nowrap;overflow-wrap:normal}
+.tool-workspace[data-form="encoding::uri"] #ff_source{min-height:36px}
+@media (max-width:800px){.tool-workspace[data-form="encoding::uri"] .ws-controls{order:1}.tool-workspace[data-form="encoding::uri"] .ws-preview{order:2}.ws-xnuri-raw .result-code{max-height:none}.ws-xnuri .ws-xnpaths-tablewrap{max-height:none}.ws-xnuri .ws-xnpaths-tools button,.ws-xnuri .ws-xnpaths-actions button,.tool-workspace[data-form="encoding::uri"] #presets .preset-chip,.tool-workspace[data-form="encoding::uri"] #formRun,.tool-workspace[data-form="encoding::uri"] #formReset,.tool-workspace[data-form="encoding::uri"] #formCopy,.tool-workspace[data-form="encoding::uri"] #ff_source{min-height:44px}}
+@media (max-width:760px){.ws-xnuris-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-xnuri-table{min-width:0}.ws-xnuri-table thead{display:none}.ws-xnuri-table caption{position:static}.ws-xnuri-table tbody,.ws-xnuri-row,.ws-xnuri-table td{display:block;width:100%}.ws-xnuri-row{padding:8px 9px;border-top:1px solid var(--line-200)}.ws-xnuri-table td::before{content:attr(data-label);display:block;margin-bottom:2px;color:var(--ink-500);font-size:12px}.ws-xnuri-raw .result-code{white-space:pre-wrap;overflow-wrap:anywhere}.tool-workspace[data-form="encoding::uri"] .result-card.is-error{min-width:0;max-width:100%;overflow-wrap:anywhere}.tool-workspace[data-form="encoding::uri"] .result-error{overflow-wrap:anywhere;word-break:break-word}.tool-workspace[data-form="encoding::uri"] .ws-xnpaths-tools{min-width:0;max-width:100%;flex-wrap:wrap}}
 .ws-xnets{display:grid;gap:10px;min-width:0;padding:12px 14px;border:1px solid var(--line-200);border-radius:12px;background:var(--surface-050)}
 .ws-xnets-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .ws-xnets-head>span{font:13px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-500);letter-spacing:.03em}

@@ -42118,6 +42118,27 @@
    ],
    "shape": "encoding-uni-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "uni-escape-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::uri": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "输入内容（URL 或任意文本）", "default": "Hello, 小凝!", "placeholder": "输入 URL 或文本，对照 encodeURI 与 encodeURIComponent 结果" }
+   ],
+   "compose": "{source}",
+   "example": "Hello, 小凝!",
+   "submitLabel": "转换",
+   "hint": "同时输出 encodeURI 与 encodeURIComponent 两行对照及差异说明（encodeURI 保留 : / ? # [ ] @ ! $ & ' ( ) * + , ; =）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 URI 对比 TSV。",
+   "empty": "输入 URL 或文本后点击「转换」",
+   "result": { "view": "rv06", "title": "URI 编码对比 结果", "tag": "uri · 对比账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例文本", "values": { "source": "Hello, 小凝!" } },
+    { "label": "查询串", "values": { "source": "a b?x=1&y=2" } },
+    { "label": "URL", "values": { "source": "https://a.b/c?d=1" } },
+    { "label": "长句", "values": { "source": "The quick brown fox jumps over the lazy dog" } }
+   ],
+   "shape": "encoding-uri-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "uri-compare-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
