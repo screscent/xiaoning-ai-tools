@@ -12801,6 +12801,7 @@
   },
   "fraction": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "n",
@@ -12813,9 +12814,12 @@
    "compose": "{n}",
    "example": "0.75",
    "submitLabel": "计算",
-   "hint": "输入一个小数，点击「计算」得到小数转分数计算结果。",
+   "hint": "输入一个小数，点击「计算」得到小数转分数（最简分数近似）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 fraction 统计 TSV。",
    "empty": "输入小数后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "小数转分数 结果",
+    "tag": "fraction · 统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12843,7 +12847,17 @@
       "n": "2"
      }
     }
-   ]
+   ],
+   "shape": "num-fraction-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "fraction-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "gmean": {
    "toolset": "num",

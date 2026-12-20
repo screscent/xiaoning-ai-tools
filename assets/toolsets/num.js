@@ -7243,7 +7243,36 @@ function numCeilfloor(s){
   const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
   const outObj=new String(rawOut);outObj.__xnYCeilLedger={stats:stats,rows:rowsOut};return outObj;
 }
-function numFraction(s){const t=String(s).trim();if(!t)return '请输入小数，如 0.75';const x=Number(t);if(isNaN(x))return '请输入小数，如 0.75';if(Number.isInteger(x))return x+'/1';const sign=x<0?-1:1;const v=Math.abs(x);let h1=1,h0=0,k1=0,k0=1,b=v;for(let i=0;i<32;i++){const a=Math.floor(b);const h2=a*h1+h0,k2=a*k1+k0;h0=h1;h1=h2;k0=k1;k1=k2;if(k1>1000000)break;if(Math.abs(v-h1/k1)<1e-12)break;const nb=1/(b-a);if(!isFinite(nb))break;b=nb}return (sign*h1)+'/'+k1+' ≈ '+(sign*h1/k1).toFixed(9)}
+function numFraction(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'n';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入小数：输入一个数字（如 0.75）','n');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','n');
+  const t=sval.trim();
+  if(!t)return fail('请输入小数：输入一个数字（如 0.75）','n');
+  const x=Number(t);
+  if(isNaN(x)||!isFinite(x))return fail('格式错误：请输入小数（如 0.75）','n');
+  let rawOut;
+  if(Number.isInteger(x))rawOut=x+'/1';
+  else{
+    const sign=x<0?-1:1;const v=Math.abs(x);let h1=1,h0=0,k1=0,k0=1,b=v;
+    for(let i=0;i<32;i++){
+      const a=Math.floor(b);const h2=a*h1+h0,k2=a*k1+k0;h0=h1;h1=h2;k0=k1;k1=k2;
+      if(k1>1000000)break;
+      if(Math.abs(v-h1/k1)<1e-12)break;
+      const nb=1/(b-a);if(!isFinite(nb))break;b=nb;
+    }
+    rawOut=(sign*h1)+'/'+k1+' ≈ '+(sign*h1/k1).toFixed(9);
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','n');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'FR'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYFractionLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function numGmean(s){const t=String(s).trim();if(!t)return '请输入正数，逗号分隔';const a=t.split(/[,，\s]+/).map(Number).filter(x=>!isNaN(x));if(!a.length)return '请输入正数，逗号分隔';if(a.some(x=>x<=0))return '参数无效：几何平均要求全部为正数';const p=a.reduce((t,x)=>t+Math.log(x),0);return '几何平均 '+Math.exp(p/a.length).toFixed(6)+'\n项数 '+a.length}
 function numCv(s){
   const LIMITS={input:1000,output:10000};
