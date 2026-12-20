@@ -41425,6 +41425,27 @@
    ],
    "shape": "regex-preview-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-preview-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::refconv": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 3, "label": "正则与替换串", "default": "(\\d+)@@$1", "placeholder": "正则@@替换串，如 (\\d+)@@$1；支持 $1/${name} 与 \\g<name>" }
+   ],
+   "compose": "{source}",
+   "example": "(\\d+)@@$1",
+   "submitLabel": "转换",
+   "hint": "输入 正则@@替换串（如 (\\d+)@@$1）；把 $1/${name} 引用与 \\g<name> 引用格式互转；并给出引用统计与引用账本及 TSV。",
+   "empty": "输入 正则@@替换串 后点击「转换」（如 (\\d+)@@$1）",
+   "result": { "view": "rv06", "title": "引用格式转换结果", "tag": "refconv · 引用账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "数字", "values": { "source": "(\\d+)@@$1" } },
+    { "label": "命名", "values": { "source": "(?<name>\\w+)@@${name}" } },
+    { "label": "Python命名", "values": { "source": "(?<year>\\d{4})@@\\g<year>" } },
+    { "label": "混合", "values": { "source": "(\\d+)@@$1-\\g<1>" } }
+   ],
+   "shape": "regex-refconv-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-refconv-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

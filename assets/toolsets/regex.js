@@ -701,16 +701,32 @@ function reNamed(s){
   const outObj=new String(rawOut);outObj.__xnYNamedLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function reRefConv(s){
-  const i=String(s).indexOf('@@');
-  const pat=i<0?String(s):s.slice(0,i);
-  const rep=i<0?'':s.slice(i+2);
-  if(!rep)return '用 @@ 分隔正则与替换串，如 (\\d+)@@$1';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const trimmed=rawAll.trim();
+  if(trimmed==='')return fail('请输入用 @@ 分隔正则与替换串（如 (\\d+)@@$1）','source');
+  const i=rawAll.indexOf('@@');
+  const pat=i<0?rawAll:rawAll.slice(0,i);
+  const rep=i<0?'':rawAll.slice(i+2);
+  if(!rep)return fail('用 @@ 分隔正则与替换串，如 (\\d+)@@$1','source');
   const toPy=rep.replace(/\$\{([A-Za-z_]\w*)\}/g,'\\g<$1>').replace(/\$(\d+)/g,'\\g<$1>');
   const toJs=rep.replace(/\\g<([A-Za-z_]\w*|\d+)>/g,(m,k)=>/\d+/.test(k)?'$'+k:'${'+k+'}');
   const hasJs=/\$(\d+|\{[A-Za-z_]\w*\})/.test(rep);
   const hasPy=/\\g<[^>]+>/.test(rep);
-  if(!hasJs&&!hasPy)return '未发现 $1 / ${name} / \\g<...> 引用形式\n原文：'+rep;
-  return '引用转换\nJS / PHP：'+(hasJs?rep:toJs)+'\nPython / PCRE：'+(hasPy?rep:toPy)+'\n正则：'+pat;
+  if(!hasJs&&!hasPy)return fail('未发现 $1 / ${name} / \\g<...> 引用形式\n原文：'+rep,'source');
+  const jsText=hasJs?rep:toJs;
+  const pyText=hasPy?rep:toPy;
+  const rawOut='引用转换\nJS / PHP：'+jsText+'\nPython / PCRE：'+pyText+'\n正则：'+pat;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const jsRefs=(jsText.match(/\$(\d+|\{[A-Za-z_]\w*\})/g)||[]).length;
+  const pyRefs=(pyText.match(/\\g<([A-Za-z_]\w*|\d+)>/g)||[]).length;
+  const items=[['JS 引用',jsRefs],['Python 引用',pyRefs],['输出字符',rawOut.length]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'R'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:trimmed.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(trimmed).length:trimmed.length),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,jsRefs:jsRefs,pyRefs:pyRefs,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYRefconvLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function reClassBuild(s){
   const LIMITS={input:1000,output:10000};
