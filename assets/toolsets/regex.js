@@ -653,10 +653,23 @@ function reExplain(s){
 }
 const RE_UNICODE={'\\p{L}':'字母（任意语言）','\\p{N}':'数字','\\p{P}':'标点','\\p{S}':'符号 / emoji','\\p{Z}':'分隔符（空白）','\\p{Lu}':'大写字母','\\p{Ll}':'小写字母','\\p{Han}':'汉字','\\p{Hiragana}':'平假名','\\p{Katakana}':'片假名','\\p{Emoji}':'Emoji（部分引擎支持）'};
 function reUnicode(s){
-  const t=String(s).trim();
-  if(!t)return Object.keys(RE_UNICODE).map(k=>k+' — '+RE_UNICODE[k]).join('\n');
-  const hit=Object.keys(RE_UNICODE).filter(k=>k.includes(t)||RE_UNICODE[k].includes(t));
-  return hit.length?hit.map(k=>k+' — '+RE_UNICODE[k]).join('\n'):'未找到「'+t+'」，可试：字母 / 汉字 / 数字 / 标点';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const t=rawAll.trim();
+  const keys=Object.keys(RE_UNICODE);
+  let hits;
+  if(!t)hits=keys.slice();
+  else hits=keys.filter(k=>k.indexOf(t)>=0||String(RE_UNICODE[k]).indexOf(t)>=0);
+  const rawOut=hits.length?hits.map(k=>k+' — '+RE_UNICODE[k]).join('\n'):('未找到「'+t+'」，可试：字母 / 汉字 / 数字 / 标点');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const n=hits.length,inputChars=t.length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['命中属性',n],['输入字符',inputChars],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'I'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:n?'ok':'warn',inputChars:inputChars,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(t).length:t.length),outputChars:outputChars,outputLines:outputLines,hits:n,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYUnicodeLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function reReplaceRules(s){
   const LIMITS={input:1000,output:10000};

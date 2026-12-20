@@ -41572,6 +41572,27 @@
    ],
    "shape": "regex-tokens-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-tokens-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::unicode": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "label": "属性或关键词", "default": "", "placeholder": "\\p{L} / 汉字 / 标点 / 大写" }
+   ],
+   "compose": "{source}",
+   "example": "字母",
+   "submitLabel": "执行",
+   "hint": "输入属性或关键词（如 \\p{L} / 汉字 / 标点 / 大写）；匹配属性与说明并给出命中统计与属性账本及 TSV。",
+   "empty": "输入属性或关键词后点击「执行」（留空返回全部 11 项）",
+   "result": { "view": "rv06", "title": "Unicode 属性速查结果", "tag": "unicode · 属性账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "字母", "values": { "source": "字母" } },
+    { "label": "汉字", "values": { "source": "汉字" } },
+    { "label": "标点", "values": { "source": "标点" } },
+    { "label": "未找到", "values": { "source": "不存在" } }
+   ],
+   "shape": "regex-unicode-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-unicode-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
