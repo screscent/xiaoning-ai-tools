@@ -41740,6 +41740,27 @@
    ],
    "shape": "encoding-b45-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "base45-codec-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::b58": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "待转换文本", "default": "Hello, 小凝!", "placeholder": "输入文本自动编码为 Base58（比特币字母表）" }
+   ],
+   "compose": "{source}",
+   "example": "Hello, 小凝!",
+   "submitLabel": "执行",
+   "hint": "输入文本按 UTF-8 字节大端 BigInt 转为 Base58（比特币字母表 1-9A-HJ-NP-Za-km-z，无填充、不含 0OIl）；每个前导 0x00 字节补一个开头 1；下方编码账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 Base58 TSV。",
+   "empty": "输入文本后点击「执行」，自动编码为 Base58",
+   "result": { "view": "rv06", "title": "Base58 编码结果", "tag": "b58 · 编码账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例文本", "values": { "source": "Hello, 小凝!" } },
+    { "label": "经典文本", "values": { "source": "Hello World" } },
+    { "label": "中文短句", "values": { "source": "你好，小凝" } },
+    { "label": "Emoji", "values": { "source": "😀" } }
+   ],
+   "shape": "encoding-b58-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "base58-codec-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
