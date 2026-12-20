@@ -490,12 +490,24 @@ function rePreview(s){
   const outObj=new String(rawOut);outObj.__xnYPreviewLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function reSplit(s){
-  const i=s.indexOf('@@');
-  if(i<0)return '格式：pattern@@text';
-  const p=s.slice(0,i),t=s.slice(i+2);
-  let parts;try{parts=t.split(new RegExp(p))}catch(e){return '正则无效：'+e.message}
-  const rows=parts.map(x=>x.trim()).filter(Boolean);
-  return rows.length?rows.join('\n')+'\n\n共 '+rows.length+' 段':'(无内容)';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const trimmed=rawAll.trim();
+  if(trimmed==='')return fail('请输入正则与文本（pattern@@text，按正则切分）','source');
+  const i=rawAll.indexOf('@@');
+  if(i<0)return fail('格式：pattern@@text','source');
+  const p=rawAll.slice(0,i),t=rawAll.slice(i+2);
+  let parts;try{parts=t.split(new RegExp(p))}catch(e){return fail('正则无效：'+e.message,'source')}
+  const rows=parts.map(x=>String(x==null?'':x).trim()).filter(Boolean);
+  const rawOut=rows.length?rows.join('\n')+'\n\n共 '+rows.length+' 段':'(无内容)';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const items=[['分段数',parts.length],['非空段',rows.length],['输出字符',rawOut.length]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'S'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:rows.length?'ok':'warn',inputChars:trimmed.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(trimmed).length:trimmed.length),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,parts:parts.length,segments:rows.length,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSplitLedger={stats:stats,rows:rowsOut};return outObj;
 }
 const RE_LIB={
  '邮箱':'^[\\w.%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$',

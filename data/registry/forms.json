@@ -41509,6 +41509,27 @@
    ],
    "shape": "regex-rules-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-rules-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::split": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "正则与文本", "default": ",@@a,b,c", "placeholder": "pattern@@text，按正则切分并逐行输出" }
+   ],
+   "compose": "{source}",
+   "example": ",@@a,b,c",
+   "submitLabel": "执行",
+   "hint": "pattern@@text：pattern 为正则，text 为待切分文本；按正则切分并逐行输出去除首尾空白后的非空段；并给出分段统计与分段账本及 TSV。",
+   "empty": "输入正则与文本后点击「执行」（格式 pattern@@text，按正则切分）",
+   "result": { "view": "rv06", "title": "正则分割结果", "tag": "split · 分段账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "逗号分隔", "values": { "source": ",@@a,b,c" } },
+    { "label": "抓取分组", "values": { "source": "(\\d)@@a1b2c" } },
+    { "label": "空白切分", "values": { "source": "\\s+@@a  b\tc" } },
+    { "label": "全空段", "values": { "source": ",@@,,," } }
+   ],
+   "shape": "regex-split-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-split-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
