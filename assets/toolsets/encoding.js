@@ -2861,26 +2861,40 @@ function b45Conv(s){
   const outObj=new String(rawOut);outObj.__xnYB45Ledger={stats:stats,rows:rowsOut};return outObj;
 }
 function hexB64Conv(s){
-  const i=String(s).indexOf('\n');
-  if(i<0)return '首行写 h2b 或 b2h，其后为内容';
-  const mode=String(s).slice(0,i).trim().toLowerCase();
-  const body=String(s).slice(i+1).trim();
-  if(!body)return '请输入内容';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：至少输入 1 个字符','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const i=sval.indexOf('\n');
+  if(i<0)return fail('格式错误：首行需写 h2b 或 b2h，其后为待转换内容','source');
+  const mode=sval.slice(0,i).trim().toLowerCase();
+  const body=sval.slice(i+1).trim();
+  if(!body)return fail('请输入内容：首行之后至少输入 1 个字符','source');
+  let rawOut='',stMode='';
   if(mode==='h2b'){
     const h=body.replace(/\s+/g,'');
-    if(!/^[0-9a-fA-F]+$/.test(h)||h.length%2)return '十六进制格式错误';
+    if(!/^[0-9a-fA-F]+$/.test(h)||h.length%2)return fail('十六进制格式错误：请输入偶数位十六进制字符（0-9a-f）','source');
     let bin='';
     for(let k=0;k<h.length;k+=2)bin+=String.fromCharCode(parseInt(h.slice(k,k+2),16));
-    return 'Base64\n'+btoa(bin);
-  }
-  if(mode==='b2h'){
+    rawOut='Base64\n'+btoa(bin);
+    stMode='encode';
+  }else if(mode==='b2h'){
     let bin;
-    try{bin=atob(body.replace(/\s+/g,''))}catch(e){return 'Base64 解码失败：'+e.message}
-    return '十六进制\n'+[...bin].map(c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join('');
+    try{bin=atob(body.replace(/\s+/g,''))}catch(e){return fail('Base64 解码失败：请检查字符是否属于标准 Base64 字母表','source')}
+    rawOut='十六进制\n'+[...bin].map(c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join('');
+    stMode='decode';
+  }else{
+    return fail('格式错误：首行只支持 h2b 或 b2h','source');
   }
-  return '首行只支持 h2b 或 b2h';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'HX'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:stMode,inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYHexB64Ledger={stats:stats,rows:rowsOut};return outObj;
 }
-
 function bodyfatCalc(s){
   const p=s.split(/[\s,，]+/);const sex=(p[0]||'').toLowerCase();
   const n=p.slice(1).map(Number);

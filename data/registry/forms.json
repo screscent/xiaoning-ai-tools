@@ -41950,6 +41950,27 @@
    ],
    "shape": "encoding-hex-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "hex-dump-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::hexb64": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "输入内容（首行方向 + 正文）", "default": "h2b\n48656c6c6f2c20e5b08fe5879d21", "placeholder": "首行写 h2b 或 b2h，其后粘贴十六进制或 Base64 内容" }
+   ],
+   "compose": "{source}",
+   "example": "h2b\n48656c6c6f2c20e5b08fe5879d21",
+   "submitLabel": "转换",
+   "hint": "首行写 h2b 把十六进制转成 Base64，或写 b2h 把 Base64 转成十六进制（忽略空白、可省略填充）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 Hex ↔ Base64 TSV。",
+   "empty": "输入 h2b 或 b2h 与内容后点击「转换」",
+   "result": { "view": "rv06", "title": "Hex ↔ Base64 结果", "tag": "hexb64 · 转换账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例 Hex→Base64", "values": { "source": "h2b\n48656c6c6f2c20e5b08fe5879d21" } },
+    { "label": "反向 Base64→Hex", "values": { "source": "b2h\nSGVsbG8sIOWwj+WHnSE=" } },
+    { "label": "中文 你好", "values": { "source": "h2b\ne4bda0e5a5bd" } },
+    { "label": "长句", "values": { "source": "h2b\n54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920646f67" } }
+   ],
+   "shape": "encoding-hexb64-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "hexb64-conv-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
