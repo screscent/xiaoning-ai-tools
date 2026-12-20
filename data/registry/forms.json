@@ -42034,6 +42034,27 @@
    ],
    "shape": "encoding-puny-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "puny-domain-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::qp": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "输入内容（文本或 QP 编码）", "default": "Hello, 小凝!", "placeholder": "输入文本自动 QP 编码；含 =XX 且无汉字时自动 QP 解码" }
+   ],
+   "compose": "{source}",
+   "example": "Hello, 小凝!",
+   "submitLabel": "转换",
+   "hint": "含 =XX 且不含汉字时自动按 QP 解码（去软换行、UTF-8 还原），否则按 QP 编码（UTF-8 字节、75 列软换行）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 Quoted-Printable TSV。",
+   "empty": "输入文本后点击「转换」",
+   "result": { "view": "rv06", "title": "Quoted-Printable 结果", "tag": "qp · 编解码账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例文本", "values": { "source": "Hello, 小凝!" } },
+    { "label": "反向解码", "values": { "source": "=E4=BD=A0=E5=A5=BD" } },
+    { "label": "等号转义", "values": { "source": "a=b" } },
+    { "label": "长文本", "values": { "source": "The quick brown fox jumps over the lazy dog" } }
+   ],
+   "shape": "encoding-qp-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "qp-mail-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
