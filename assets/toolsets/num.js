@@ -7473,7 +7473,36 @@ function numSeqsum(s){
   const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
   const outObj=new String(rawOut);outObj.__xnYSeqsumLedger={stats:stats,rows:rowsOut};return outObj;
 }
-function numUnitprice(s){const rows=String(s).split(/[;\n；]+/).map(x=>x.trim()).filter(Boolean);const out=[];for(const row of rows){const m=row.split(/[,，\s]+/);if(m.length<3)return '格式：名称,价格,数量;…，如 A,10,2;B,18,3';const price=Number(m[1]),qty=Number(m[2]);if(isNaN(price)||isNaN(qty)||!qty)return '参数无效：价格或数量无效：'+row;out.push([m[0],price,qty,price/qty])}if(!out.length)return '格式：名称,价格,数量;…，如 A,10,2;B,18,3';out.sort((x,y)=>x[3]-y[3]);return out.map(x=>x[0]+'：'+x[3].toFixed(4)+' / 单位（'+x[1]+' ÷ '+x[2]+'）').join('\n')+'\n\n最划算：'+out[0][0]}
+function numUnitprice(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'rows';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入商品：至少输入 1 行商品（如 A,10,2;B,18,3）','rows');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','rows');
+  const t=sval.trim();
+  if(!t)return fail('请输入商品：至少输入 1 行商品（如 A,10,2;B,18,3）','rows');
+  const rows=sval.split(/[;\n；]+/).map(x=>x.trim()).filter(Boolean);
+  if(!rows.length)return fail('格式错误：每行需为 名称,价格,数量（如 A,10,2;B,18,3）','rows');
+  const out=[];
+  for(const row of rows){
+    const m=row.split(/[,，\s]+/);
+    if(m.length<3)return fail('格式错误：每行需为 名称,价格,数量（如 A,10,2;B,18,3）','rows');
+    const price=Number(m[1]),qty=Number(m[2]);
+    if(isNaN(price)||isNaN(qty)||!qty||!Number.isFinite(price)||!Number.isFinite(qty))return fail('请输入有效数值：价格或数量无效：'+row+'（价格与数量需为非零有限数字）','rows');
+    const q=price/qty;
+    if(!Number.isFinite(q))return fail('数值过大：单价计算结果溢出（数值过大）','rows');
+    out.push([m[0],price,qty,q]);
+  }
+  out.sort((x,y)=>x[3]-y[3]);
+  const rawOut=out.map(x=>x[0]+'：'+x[3].toFixed(4)+' / 单位（'+x[1]+' ÷ '+x[2]+'）').join('\n')+'\n\n最划算：'+out[0][0];
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','rows');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'UP'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYUnitpriceLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function numCeilfloor(s){
   const LIMITS={input:1000,output:10000};
   const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'n';return out};
