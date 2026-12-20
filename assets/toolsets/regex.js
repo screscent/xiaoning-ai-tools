@@ -635,10 +635,22 @@ function reBackref(s){
   const outObj=new String(rawOut);outObj.__xnYBackrefLedger={stats:stats,rows:rows};return outObj;
 }
 function reCaseConv(s){
-  const a=String(s).split('@@');
-  if(a.length<3)return '用 @@ 分隔 正则@@替换@@文本，如 ([a-z]+)@@\\U$1\\E@@hello';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const a=rawAll.split('@@');
+  if(a.length<3)return fail('用 @@ 分隔 正则@@替换@@文本，如 ([a-z]+)@@\\U$1\\E@@hello','source');
   const [p,rep,t]=a;
-  let re;try{re=new RegExp(p,'g')}catch(e){return '正则无效：'+e.message}
+  let re;try{re=new RegExp(p,'g')}catch(e){return fail('正则无效：'+e.message,'source')}
+  let directives=0;
+  for(let i=0;i<rep.length;i++){
+    if(rep[i]==='\\'){
+      const nx=rep[i+1];
+      if(nx==='U'||nx==='L'||nx==='E'){directives++;i++;}
+      else if(nx==='u'||nx==='l'){directives++;i+=2;}
+    }
+  }
   let n=0;
   const out=t.replace(re,(...args)=>{
     n++;
@@ -656,7 +668,14 @@ function reCaseConv(s){
     }
     return str;
   });
-  return '替换 '+n+' 处\n'+out;
+  const rawOut='替换 '+n+' 处\n'+out;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const olines=rawOut.split('\n').length;
+  const items=[['替换处数',n],['模式指令',directives],['输出行数',olines]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rows=items.map(function(it,k){return {rowId:'C'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:n?'ok':'warn',inputChars:rawAll.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(rawAll).length:rawAll.length),outputChars:rawOut.length,outputLines:olines,matches:n,directives:directives,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYCaseconvLedger={stats:stats,rows:rows};return outObj;
 }
 function reGroupMap(s){
   const p=String(s).trim();

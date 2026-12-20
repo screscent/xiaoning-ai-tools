@@ -41089,6 +41089,27 @@
    ],
    "shape": "regex-backref-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-backref-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::caseconv": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 2, "label": "正则@@替换@@文本", "default": "([a-z]+)@@\\U$1\\E@@hello world", "placeholder": "如 ([a-z]+)@@\\U$1\\E@@hello（正则@@替换@@文本）" }
+   ],
+   "compose": "{source}",
+   "example": "([a-z]+)@@\\U$1\\E@@hello world",
+   "submitLabel": "转换",
+   "hint": "粘贴或输入 正则@@替换@@文本；执行替换串大小写转换（\\U 大写 / \\L 小写 / \\u \\l 单字符 / \\E 复位）；并给出大小写转换统计账本与 TSV。",
+   "empty": "输入 正则@@替换@@文本，点击「转换」查看大小写转换结果",
+   "result": { "view": "rv06", "title": "替换大小写转换结果", "tag": "caseconv · 大小写账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "全大写", "values": { "source": "([a-z]+)@@\\U$1\\E@@hello world" } },
+    { "label": "全小写", "values": { "source": "([A-Z]+)@@\\L$1\\E@@HELLO WORLD" } },
+    { "label": "首字母大写", "values": { "source": "([a-z])([a-z]*)@@\\U$1\\L$2\\E@@hello world" } },
+    { "label": "整段大写", "values": { "source": ".+@@\\U$&\\E@@mixed Case Text" } }
+   ],
+   "shape": "regex-caseconv-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-caseconv-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
