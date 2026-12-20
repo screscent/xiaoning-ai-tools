@@ -628,17 +628,29 @@ function reUnicode(s){
   return hit.length?hit.map(k=>k+' — '+RE_UNICODE[k]).join('\n'):'未找到「'+t+'」，可试：字母 / 汉字 / 数字 / 标点';
 }
 function reReplaceRules(s){
-  const parts=String(s).split(/\r?\n---\r?\n/);
-  if(parts.length<2)return '第一段写规则（每行 模式=>替换），单独一行 --- 后接文本';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const trimmed=rawAll.trim();
+  if(trimmed==='')return fail('请输入规则与文本（第一段每行 模式=>替换，单独一行 --- 后接文本）','source');
+  const parts=rawAll.split(/\r?\n---\r?\n/);
+  if(parts.length<2)return fail('第一段写规则（每行 模式=>替换），单独一行 --- 后接文本','source');
   const rules=parts[0].split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!rules.length)return '至少写一条规则（模式=>替换）';
+  if(!rules.length)return fail('至少写一条规则（模式=>替换）','source');
   let text=parts.slice(1).join('\n---\n'),n=0;
   for(const r of rules){
     const i=r.indexOf('=>');if(i<1)continue;
     const pat=r.slice(0,i),rep=r.slice(i+2);
-    try{const before=text;text=text.replace(new RegExp(pat,'g'),rep);if(text!==before)n++}catch(e){return '规则无效：'+pat+'（'+e.message+'）'}
+    try{const before=text;text=text.replace(new RegExp(pat,'g'),rep);if(text!==before)n++}catch(e){return fail('规则无效：'+pat+'（'+e.message+'）','source')}
   }
-  return text+'\n\n规则 '+rules.length+' 条｜生效 '+n+' 条';
+  const rawOut=text+'\n\n规则 '+rules.length+' 条｜生效 '+n+' 条';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const items=[['规则数',rules.length],['生效规则',n],['输出字符',rawOut.length]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'L'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:trimmed.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(trimmed).length:trimmed.length),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,rules:rules.length,effective:n,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYRulesLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function reUnique(s){
   const i=s.indexOf('@@');

@@ -41488,6 +41488,27 @@
    ],
    "shape": "regex-risk-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-risk-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::rules": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "规则与文本", "default": "\\d+=>[N]\n[a-z]+=>X\n---\na1 b22", "placeholder": "第一段每行 模式=>替换，单独一行 --- 后接文本" }
+   ],
+   "compose": "{source}",
+   "example": "\\d+=>[N]\n[a-z]+=>X\n---\na1 b22",
+   "submitLabel": "执行",
+   "hint": "第一段每行写 模式=>替换，单独一行 --- 后接文本；按顺序应用每条规则；并给出规则统计与规则账本及 TSV。",
+   "empty": "输入规则与文本后点击「执行」（第一段每行 模式=>替换，--- 后接文本）",
+   "result": { "view": "rv06", "title": "多规则批量替换结果", "tag": "rules · 规则账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "双规则", "values": { "source": "\\d+=>[N]\n[a-z]+=>X\n---\na1 b22" } },
+    { "label": "顺序覆盖", "values": { "source": "foo=>bar\nbar=>baz\n---\nfoo bar" } },
+    { "label": "跳过无效", "values": { "source": "abc=>X\ninvalid\n=>Y\n123=>4\n---\nabc 123" } },
+    { "label": "无变化", "values": { "source": "xyz=>Z\n---\nabc def" } }
+   ],
+   "shape": "regex-rules-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-rules-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
