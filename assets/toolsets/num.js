@@ -280,13 +280,30 @@ function numStd(s){
 }
 // ===== 数字补充（等额本息 / 百分位数 / 加权平均）=====
 function numLoan(s){
-  const p=String(s).split(/[,，\s]+/).map(Number).filter(x=>!isNaN(x));
-  if(p.length<3||p[0]<=0||p[1]<0||p[2]<=0)return '格式：本金,年利率%,期数(月)，如 100000,4.9,360';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'principal';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入本金、年利率与期数（逗号分隔，如 100000,4.9,360）','principal');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','principal');
+  if(!sval.trim())return fail('请输入本金、年利率与期数（逗号分隔，如 100000,4.9,360）','principal');
+  if(sval.replace(/[,，\s]/g,'')==='')return fail('请输入本金、年利率与期数（逗号分隔，如 100000,4.9,360）','principal');
+  const p=sval.split(/[,，\s]+/).map(Number).filter(x=>!isNaN(x));
+  if(p.some(x=>!Number.isFinite(x)))return fail('格式错误：请输入数字 本金,年利率,期数（如 100000,4.9,360）','principal');
+  if(p.length<3)return fail('格式错误：至少输入 本金,年利率,期数 三项数字（逗号分隔，如 100000,4.9,360）','principal');
+  if(p[0]<=0||p[1]<0||p[2]<=0)return fail('请输入有效数值：本金>0、年利率≥0、期数>0（如 100000,4.9,360）','principal');
   const P=p[0],apr=p[1],n=p[2],r=apr/100/12;
   const pay=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
   const total=pay*n;
-  return '等额本息月供 '+pay.toFixed(2)+'\n总还款 '+total.toFixed(2)+
-    '\n总利息 '+(total-P).toFixed(2)+'\n月利率 '+(r*100).toFixed(4)+'%';
+  const interest=total-P;
+  if(!Number.isFinite(pay)||!Number.isFinite(total)||!Number.isFinite(interest))return fail('数值过大：期数或利率过大导致计算结果溢出','principal');
+  const rawOut='等额本息月供 '+pay.toFixed(2)+'\n总还款 '+total.toFixed(2)+'\n总利息 '+interest.toFixed(2)+'\n月利率 '+(r*100).toFixed(4)+'%';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','principal');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'LN'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYLoanLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function numPctile(s){
   const t=String(s).trim();

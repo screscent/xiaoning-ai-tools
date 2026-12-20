@@ -12319,6 +12319,7 @@
   },
   "loan": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "principal",
@@ -12345,9 +12346,12 @@
    "compose": "{principal},{rate},{months}",
    "example": "100000,4.9,360",
    "submitLabel": "计算",
-   "hint": "输入本金、年利率与期数（月），点击「计算」得到等额本息计算结果。",
+   "hint": "输入本金、年利率与期数（月），点击「计算」得到等额本息月供（月供/总还款/总利息/月利率）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 loan 统计 TSV。",
    "empty": "输入本金、年利率与期数后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "等额本息月供 结果",
+    "tag": "loan · 统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12383,7 +12387,17 @@
       "months": "36"
      }
     }
-   ]
+   ],
+   "shape": "num-loan-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "loan-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "pctile": {
    "toolset": "num",

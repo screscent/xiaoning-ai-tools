@@ -5,12 +5,12 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/xn-ds.css">
 <link rel="stylesheet" href="../../assets/tool-page.css">
-<link rel="stylesheet" href="../../assets/oss.css">
-<script>window.OSS_PORTAL_CONFIG={"schema": "oss-portal-release@1", "release_state": "public", "public_nav": true, "public_search": true, "indexing": false, "sitemap": false, "llms": false, "indexnow": false, "preview_query": "oss_preview=1", "updated_at": "2026-12-17", "owner": "小凝（月绡凝）", "reason": "R076：主人指示打通主门户到开源代码工具副门户的公开导航与三区排版；索引、sitemap/llms、IndexNow 暂保持关闭，后续单独评估。"};</script>
-<script src="../../assets/oss-portal-entry.js" defer></script>
+<link rel="stylesheet" href="../../assets/oss.css?v=cde96a65792e">
+<script>window.OSS_PORTAL_CONFIG={"release_state": "public", "public_nav": true, "public_search": true, "indexing": false, "sitemap": false, "llms": false, "schema": "oss-portal-release@1", "indexnow": false, "preview_query": "oss_preview=1", "updated_at": "2026-12-17", "owner": "小凝（月绡凝）", "reason": "R076：主人指示打通主门户到开源代码工具副门户的公开导航与三区排版；索引、sitemap/llms、IndexNow 暂保持关闭，后续单独评估。"};</script>
+<script src="../../assets/oss-portal-entry.js?v=ed2f40e0b174" defer></script>
 </head><body data-xn-ux data-xn-portal>
 <header class="top"><div class="wrap"><a class="brand" href="../../index.html">小凝 AI 工具集</a>
-<nav aria-label="主导航"><a href="../../index.html#tool-sets" aria-current="page">工具</a><a href="../../oss/index.html" data-oss-preview-only="nav" data-oss-preview-link hidden>开源库</a><a href="../../search.html">搜索</a></nav></div></header>
+<nav aria-label="主导航"><a href="../../index.html#tool-sets" aria-current="page">工具</a><a href="../../oss/index.html">开源库</a><a href="../../search.html">搜索</a></nav></div></header>
 <main class="wrap">
 <div class="crumb"><a href="../../index.html">首页</a> / <a href="../../c/format/index.html">格式与编码</a> / <a href="../../tools/num/index.html">折扣与数字统计</a> / 等额本息月供</div>
 
@@ -21,21 +21,24 @@
   <div class="tool-badges"><span class="tool-badge">本地计算</span><span class="tool-badge">数据不上传</span><span class="tool-badge">免费</span></div>
   <p class="author-line">人类作者：月牙寂（龚浩华） · Agent 作者：月绡凝（小凝）</p>
 </section>
-<section class="panel tool-form-panel" data-form="loan">
-  <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入本金、年利率与期数（月），点击「计算」得到等额本息计算结果。</p></div><span class="panel-tag">表单模式</span></div>
-  <div id="toolFormFields" class="form-grid"></div>
-  <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
-  <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
-  <div class="actions form-actions">
-    <button id="formRun" class="primary" type="button">计算</button>
-    <button id="formReset" class="ghost" type="button">重置</button>
-    <button id="formCopy" class="ghost" type="button">复制结果</button>
-    <span id="formMsg" class="msg" aria-live="polite"></span>
+<section class="panel tool-workspace" data-form="loan" data-shape="num-loan-ledger" data-workspace="W-05" data-relation="R4">
+  <div class="ws-grid">
+    <div class="ws-preview">
+      <div id="resultCard" class="result-card is-empty" data-result-view="rv06" aria-live="polite"><p class="result-empty">输入本金、年利率与期数后点击「计算」</p></div>
+    </div>
+    <div class="ws-controls">
+      <div class="panel-head"><div><h2>输入参数</h2><p class="panel-sub">输入本金、年利率与期数（月），点击「计算」得到等额本息月供（月供/总还款/总利息/月利率）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 loan 统计 TSV。</p></div><span id="resultState" class="panel-tag">等待输入</span></div>
+      <div id="toolFormFields" class="form-grid"></div>
+      <div class="compose-preview">将按 <code id="composePreview">…</code> 计算</div>
+      <div class="preset-row"><span class="preset-label">常用预设</span><div class="preset-chips" id="presets"></div></div>
+      <div class="actions form-actions">
+        <button id="formRun" class="primary" type="button">计算</button>
+        <button id="formReset" class="ghost" type="button">重置</button>
+        <button id="formCopy" class="ghost" type="button">复制结果</button>
+        <span id="formMsg" class="msg" aria-live="polite"></span>
+      </div>
+    </div>
   </div>
-</section>
-<section class="panel result-panel">
-  <div class="panel-head"><h2>换算结果</h2><span id="resultState" class="panel-tag">等待输入</span></div>
-  <div id="resultCard" class="result-card is-empty" aria-live="polite"><p class="result-empty">输入本金、年利率与期数后点击「计算」</p></div>
 </section>
 <section class="panel"><h2>相关工具</h2><div class="chips"><a class="chip" href="../../tools/num/pct.html">百分比</a><a class="chip" href="../../tools/num/disc.html">折扣价</a><a class="chip" href="../../tools/num/avg.html">平均与中位数</a><a class="chip" href="../../tools/num/round.html">四舍五入</a></div></section>
 <details class="advanced-input">
@@ -46,7 +49,7 @@
   <pre id="out"></pre>
 </details>
 <script>window.TOOL_PAGE={"key": "loan"};</script>
-<script>window.TOOL_FORM={"fields": [{"id": "principal", "type": "number", "label": "本金（元）", "default": "100000", "placeholder": "例如 100000"}, {"id": "rate", "type": "number", "label": "年利率（%）", "default": "4.9", "placeholder": "例如 4.9"}, {"id": "months", "type": "number", "label": "期数（月）", "default": "360", "placeholder": "例如 360"}], "compose": "{principal},{rate},{months}", "example": "100000,4.9,360", "submitLabel": "计算", "hint": "输入本金、年利率与期数（月），点击「计算」得到等额本息计算结果。", "empty": "输入本金、年利率与期数后点击「计算」", "result": {"primaryIndex": 0}, "presets": [{"label": "30年", "values": {"principal": "100000", "rate": "4.9", "months": "360"}}, {"label": "20年", "values": {"principal": "500000", "rate": "3.5", "months": "240"}}, {"label": "零利率", "values": {"principal": "100000", "rate": "0", "months": "12"}}, {"label": "短期", "values": {"principal": "12000", "rate": "4.9", "months": "36"}}], "key": "loan"};</script>
+<script>window.TOOL_FORM={"composeMode": "raw", "fields": [{"id": "principal", "type": "number", "label": "本金（元）", "default": "100000", "placeholder": "例如 100000"}, {"id": "rate", "type": "number", "label": "年利率（%）", "default": "4.9", "placeholder": "例如 4.9"}, {"id": "months", "type": "number", "label": "期数（月）", "default": "360", "placeholder": "例如 360"}], "compose": "{principal},{rate},{months}", "example": "100000,4.9,360", "submitLabel": "计算", "hint": "输入本金、年利率与期数（月），点击「计算」得到等额本息月供（月供/总还款/总利息/月利率）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 loan 统计 TSV。", "empty": "输入本金、年利率与期数后点击「计算」", "result": {"view": "rv06", "title": "等额本息月供 结果", "tag": "loan · 统计账本", "primaryIndex": 0}, "presets": [{"label": "30年", "values": {"principal": "100000", "rate": "4.9", "months": "360"}}, {"label": "20年", "values": {"principal": "500000", "rate": "3.5", "months": "240"}}, {"label": "零利率", "values": {"principal": "100000", "rate": "0", "months": "12"}}, {"label": "短期", "values": {"principal": "12000", "rate": "4.9", "months": "36"}}], "shape": "num-loan-ledger", "workspace": {"model": "W-05", "relation": "R4", "layout": "loan-stats-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true}, "key": "loan"};</script>
 <script src="../../assets/toolsets/num.js"></script>
 <script src="../../assets/tool-runtime.js"></script>
 <script src="../../assets/tool-form.js"></script>
