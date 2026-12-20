@@ -11804,6 +11804,7 @@
   },
   "disc": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "price",
@@ -11823,9 +11824,12 @@
    "compose": "{price},{discount}",
    "example": "200,8",
    "submitLabel": "计算",
-   "hint": "输入原价与折扣（单位：折，如 8.5），点击「计算」得到折扣价计算结果。",
+   "hint": "输入原价与折扣（单位：折，如 8.5），点击「计算」得到折扣价（折后价与省额）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 disc 统计 TSV。",
    "empty": "输入原价与折扣后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "折扣价 结果",
+    "tag": "disc · 统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -11857,7 +11861,17 @@
       "discount": "8"
      }
     }
-   ]
+   ],
+   "shape": "num-disc-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "disc-price-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "avg": {
    "toolset": "num",
