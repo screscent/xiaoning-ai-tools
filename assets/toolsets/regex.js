@@ -605,8 +605,12 @@ function reMultiline(s){
   return '无 m：匹配 '+a.length+' 次｜'+fmt(a)+'\n有 m：匹配 '+b.length+' 次｜'+fmt(b)+'\n提示：m 让 ^ $ 匹配每行首尾';
 }
 function reBackref(s){
-  const p=String(s).trim();
-  if(!p)return '输入正则，检查反向引用是否超出捕获组数量';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'pattern';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','pattern');
+  const p=rawAll.trim();
+  if(!p)return fail('输入正则，检查反向引用是否超出捕获组数量','pattern');
   let groups=0,esc=false,cls=false;
   for(let i=0;i<p.length;i++){
     const ch=p[i];
@@ -622,7 +626,13 @@ function reBackref(s){
   const refs=[...p.matchAll(/\\([1-9])/g)].map(m=>Number(m[1]));
   const uniq=[...new Set(refs)];
   const bad=[...new Set(refs.filter(n=>n>groups))].sort();
-  return '捕获组 '+groups+' 个'+(uniq.length?'｜反向引用 '+uniq.map(n=>'\\'+n).join(', '):'｜无反向引用')+'\n'+(bad.length?'✗ 超出范围：'+bad.map(n=>'\\'+n).join(', '):'✓ 引用均在捕获组范围内');
+  const rawOut='捕获组 '+groups+' 个'+(uniq.length?'｜反向引用 '+uniq.map(n=>'\\'+n).join(', '):'｜无反向引用')+'\n'+(bad.length?'✗ 超出范围：'+bad.map(n=>'\\'+n).join(', '):'✓ 引用均在捕获组范围内');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','pattern');
+  const items=[['捕获组',groups],['反向引用',uniq.length],['超范围',bad.length]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rows=items.map(function(it,k){return {rowId:'B'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:bad.length?'warn':'ok',inputChars:rawAll.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(rawAll).length:rawAll.length),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,groups:groups,refs:uniq.length,bad:bad.length,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYBackrefLedger={stats:stats,rows:rows};return outObj;
 }
 function reCaseConv(s){
   const a=String(s).split('@@');

@@ -41068,6 +41068,27 @@
     {"label": "空行与根路径", "values": {"paths": "\n/\n///\n"}}
    ],
    "workspace": {"model": "W-01", "relation": "R1", "layout": "path-level-bars", "result": "rv06", "live": false, "initialRun": true, "copyRaw": true, "presetToggle": true}
+  },
+  "regex::backref": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "pattern", "type": "text", "multiline": true, "rows": 2, "label": "正则表达式", "default": "(\\w+)\\s+\\1", "placeholder": "如 (\\w+)\\s+\\1 或 (a)\\2" }
+   ],
+   "compose": "{pattern}",
+   "example": "(\\w+)\\s+\\1",
+   "submitLabel": "检查",
+   "hint": "粘贴或输入正则表达式；检查 \\1..\\9 是否超出捕获组数量；并给出反向引用统计账本与 TSV。",
+   "empty": "输入正则表达式，点击「检查」检查反向引用是否超出捕获组数量",
+   "result": { "view": "rv06", "title": "反向引用检查结果", "tag": "backref · 范围账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "重复单词", "values": { "pattern": "(\\w+)\\s+\\1" } },
+    { "label": "超出范围", "values": { "pattern": "(a)\\2" } },
+    { "label": "无引用", "values": { "pattern": "\\d{4}-\\d{2}-\\d{2}" } },
+    { "label": "引用 9", "values": { "pattern": "(a)(b)\\9" } }
+   ],
+   "shape": "regex-backref-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-backref-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
