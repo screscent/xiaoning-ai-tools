@@ -41593,6 +41593,27 @@
    ],
    "shape": "regex-unicode-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-unicode-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::unique": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "正则与文本", "default": "\\w+@@apple banana apple cherry banana apple", "placeholder": "pattern@@text，按出现次数排序列出不同匹配" }
+   ],
+   "compose": "{source}",
+   "example": "\\w+@@apple banana apple cherry banana apple",
+   "submitLabel": "执行",
+   "hint": "pattern@@text：以第一个 @@ 分隔正则与文本，全局匹配后按出现次数从高到低排序去重列出不同匹配（前 20 种）；并给出频次统计与去重账本及 TSV。",
+   "empty": "输入正则与文本后点击「执行」（格式 pattern@@text，按出现次数去重）",
+   "result": { "view": "rv06", "title": "匹配去重统计结果", "tag": "unique · 去重账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "默认统计", "values": { "source": "\\w+@@apple banana apple cherry banana apple" } },
+    { "label": "并列排序", "values": { "source": "[a-z]@@b a c a b" } },
+    { "label": "超20种", "values": { "source": "[a-z]@@abcdefghijklmnopqrstuvwxyz" } },
+    { "label": "空匹配", "values": { "source": "a*@@bbb" } }
+   ],
+   "shape": "regex-unique-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-unique-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

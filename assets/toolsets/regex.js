@@ -697,18 +697,31 @@ function reReplaceRules(s){
   const outObj=new String(rawOut);outObj.__xnYRulesLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function reUnique(s){
-  const i=s.indexOf('@@');
-  if(i<0)return '格式：pattern@@text';
-  const p=s.slice(0,i),t=s.slice(i+2);
-  try{
-    const m=t.match(new RegExp(p,'g'));
-    if(!m||!m.length)return '无匹配';
-    const cnt=new Map();
-    m.forEach(x=>cnt.set(x,(cnt.get(x)||0)+1));
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const trimmed=rawAll.trim();
+  if(trimmed==='')return fail('请输入正则与文本（pattern@@text，按出现次数去重）','source');
+  const i=rawAll.indexOf('@@');
+  if(i<0)return fail('格式：pattern@@text','source');
+  const p=rawAll.slice(0,i),t=rawAll.slice(i+2);
+  let m;try{m=t.match(new RegExp(p,'g'))}catch(e){return fail('正则无效：'+e.message,'source')}
+  let rawOut,n,kinds;
+  if(!m||!m.length){n=0;kinds=0;rawOut='无匹配';}
+  else{
+    const cnt=new Map();m.forEach(x=>cnt.set(x,(cnt.get(x)||0)+1));
     const rows=[...cnt.entries()].sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(String(b[0])));
-    return '匹配 '+m.length+' 次｜去重 '+rows.length+' 种\n'+
-      rows.slice(0,20).map(([k,v])=>k+' ×'+v).join('\n')+(rows.length>20?'\n…共 '+rows.length+' 种':'');
-  }catch(e){return '正则无效：'+e.message}
+    n=m.length;kinds=rows.length;
+    rawOut='匹配 '+n+' 次｜去重 '+kinds+' 种\n'+rows.slice(0,20).map(([k,v])=>k+' ×'+v).join('\n')+(kinds>20?'\n…共 '+kinds+' 种':'');
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=trimmed.length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['匹配次数',n],['去重种数',kinds],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'O'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:n?'ok':'warn',inputChars:inputChars,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(trimmed).length:trimmed.length),outputChars:outputChars,outputLines:outputLines,matches:n,uniqueKinds:kinds,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYUniqueLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function reTokens(s){
   const LIMITS={input:1000,output:10000};
