@@ -33774,8 +33774,14 @@
    "compose": "{query}",
    "example": "json",
    "submitLabel": "查询",
-   "hint": "输入扩展名（json / .png）或 MIME（可带 ; 参数），双向查询。",
+   "hint": "输入扩展名（json / .png）或 MIME（可带 ; 参数），双向查询；并给出 mime 字段账本与 mime TSV。",
    "empty": "输入扩展名或 MIME，再点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "mime 结果",
+    "tag": "mime · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "json",
@@ -33801,7 +33807,17 @@
       "query": "xyz"
      }
     }
-   ]
+   ],
+   "shape": "devref-mime-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-mime-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::cron": {
    "toolset": "devref",

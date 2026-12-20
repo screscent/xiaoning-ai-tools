@@ -3035,19 +3035,35 @@ function httpStatus(s){
 }
 const MIME_MAP={json:'application/json',js:'text/javascript',mjs:'text/javascript',ts:'text/typescript',html:'text/html',htm:'text/html',css:'text/css',txt:'text/plain',md:'text/markdown',markdown:'text/markdown',csv:'text/csv',xml:'application/xml',yaml:'application/yaml',yml:'application/yaml',pdf:'application/pdf',zip:'application/zip',gz:'application/gzip',tar:'application/x-tar',png:'image/png',apng:'image/apng',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',avif:'image/avif',heic:'image/heic',bmp:'image/bmp',tif:'image/tiff',tiff:'image/tiff',svg:'image/svg+xml',ico:'image/x-icon',mp3:'audio/mpeg',wav:'audio/wav',m4a:'audio/mp4',ogg:'audio/ogg',oga:'audio/ogg',mp4:'video/mp4',webm:'video/webm',mov:'video/quicktime',avi:'video/x-msvideo',mkv:'video/x-matroska',woff:'font/woff',woff2:'font/woff2',ttf:'font/ttf',otf:'font/otf',eot:'application/vnd.ms-fontobject',wasm:'application/wasm',exe:'application/octet-stream','7z':'application/x-7z-compressed',rar:'application/vnd.rar',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',ppt:'application/vnd.ms-powerpoint',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',epub:'application/epub+zip',apk:'application/vnd.android.package-archive',ics:'text/calendar',vcf:'text/vcard',webmanifest:'application/manifest+json',jsonld:'application/ld+json',map:'application/json'};
 function mimeType(s){
-  const raw=String(s).trim();
-  if(!raw)return '请输入扩展名或 MIME（如 json / application/json）';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'query';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','query');
+  const raw=rawAll.trim();
+  if(!raw)return fail('请输入扩展名或 MIME（如 json / application/json）','query');
   const t=raw.toLowerCase().replace(/^\.+/,'');
-  if(!t)return '格式：请输入扩展名（如 json）或 MIME（如 application/json）';
+  if(!t)return fail('格式：请输入扩展名（如 json）或 MIME（如 application/json）','query');
+  let rawOut='';
   if(t.indexOf('/')>=0){
     const mime=t.split(';')[0].trim();
-    if(!mime||mime.indexOf('/')<0)return '格式：MIME 需形如 type/subtype（如 application/json）';
-    if(mime.indexOf('*')>=0)return '失败：不支持通配符 MIME「'+mime+'」，请给出具体类型';
+    if(!mime||mime.indexOf('/')<0)return fail('格式：MIME 需形如 type/subtype（如 application/json）','query');
+    if(mime.indexOf('*')>=0)return fail('失败：不支持通配符 MIME「'+mime+'」，请给出具体类型','query');
     const hit=Object.keys(MIME_MAP).filter(k=>MIME_MAP[k]===mime);
-    return hit.length?mime+' → '+hit.map(x=>'.'+x).join(' / '):'失败：未收录该 MIME「'+mime+'」，可试 application/json / text/html';
+    if(!hit.length)return fail('失败：未收录该 MIME「'+mime+'」，可试 application/json / text/html','query');
+    rawOut=mime+' → '+hit.map(x=>'.'+x).join(' / ');
+  }else{
+    if(/[\s;]/.test(t))return fail('格式：扩展名不能含空格或分号（如 json）','query');
+    if(!MIME_MAP[t])return fail('失败：未收录该扩展名「'+t+'」，可试 json / png / html','query');
+    rawOut='.'+t+' → '+MIME_MAP[t];
   }
-  if(/[\s;]/.test(t))return '格式：扩展名不能含空格或分号（如 json）';
-  return MIME_MAP[t]?'.'+t+' → '+MIME_MAP[t]:'失败：未收录该扩展名「'+t+'」，可试 json / png / html';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','query');
+  const linesArr=rawOut.split('\n');const outLines=linesArr.length;
+  const tokens=t.split(/\s+/).filter(Boolean).length;
+  const vals=[['命中条数',1],['关键词数',tokens],['输出行数',outLines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:outLines,hits:1,tokens:tokens,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYMimeLedger={stats:stats,rows:rows};return outObj;
 }
 const CRON_ALIAS={'@yearly':'0 0 1 1 *','@annually':'0 0 1 1 *','@monthly':'0 0 1 * *','@weekly':'0 0 * * 0','@hourly':'0 * * * *','@daily':'0 0 * * *','@midnight':'0 0 * * *'};
 const CRON_MONTHS={JAN:1,FEB:2,MAR:3,APR:4,MAY:5,JUN:6,JUL:7,AUG:8,SEP:9,OCT:10,NOV:11,DEC:12};
