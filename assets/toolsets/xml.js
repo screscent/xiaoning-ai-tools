@@ -5560,7 +5560,22 @@ function mdTableTranspose(s){
 // ===== R1624 XML 扩充：Sitemap / RSS / CDATA / 属性排序 / 去命名空间 / 良构校验 / 文档信息 / 标签频次 / 去注释 =====
 function xmlSitemap(s){const urls=String(s).split(/\r?\n/).map(x=>x.trim()).filter(x=>/^https?:\/\/\S+$/.test(x));if(!urls.length)return '请输入每行一个 http(s) 网址';const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'  <url>\n    <loc>'+esc(u)+'</loc>\n  </url>').join('\n')+'\n</urlset>'}
 function xmlRss(s){const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const items=[];for(const r of rows){const p=r.split('|').map(x=>x.trim());if(!p[0])continue;items.push({t:p[0],l:p[1]||'',d:p[2]||''})}if(!items.length)return '请输入每行：标题|链接|描述';const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');return '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>小凝 RSS</title>\n'+items.map(i=>'    <item>\n      <title>'+esc(i.t)+'</title>'+(i.l?'\n      <link>'+esc(i.l)+'</link>':'')+(i.d?'\n      <description>'+esc(i.d)+'</description>':'')+'\n    </item>').join('\n')+'\n  </channel>\n</rss>'}
-function xmlCdata(s){return '<![CDATA['+String(s).replace(/]]>/g,']]]]><![CDATA[>')+']]>'}
+function xmlCdata(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：粘贴要包裹为 CDATA 的文本后点击「包裹」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const closeCount=(sval.match(/]]>/g)||[]).length;
+  const rawOut='<![CDATA['+sval.replace(/]]>/g,']]]]><![CDATA[>')+']]>';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['替换处数',closeCount],['输入字符',inputChars],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'XC'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'encode',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,closeCount:closeCount,sectionCount:closeCount+1,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYCdataLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function xmlUncdata(s){const re=/<!\[CDATA\[([\s\S]*?)\]\]>/g;const out=[];let m;while((m=re.exec(String(s))))out.push(m[1]);return out.length?out.join('\n'):'未发现 CDATA 段'}
 function xmlSortAttrs(s){const d=new DOMParser().parseFromString(String(s),'application/xml');if(d.querySelector('parsererror'))return 'XML 解析失败，请检查标签闭合';d.querySelectorAll('*').forEach(el=>{const attrs=[...el.attributes].sort((a,b)=>a.name.localeCompare(b.name));attrs.forEach(a=>el.removeAttribute(a.name));attrs.forEach(a=>el.setAttribute(a.name,a.value))});return new XMLSerializer().serializeToString(d)}
 function xmlStripNs(s){return String(s).replace(/(<\/?)[A-Za-z_][\w.-]*:/g,'$1').replace(/\s(?!xmlns:)[A-Za-z_][\w.-]*:([A-Za-z_][\w.-]*)=/g,' $1=')}
