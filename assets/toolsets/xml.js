@@ -2247,11 +2247,16 @@ function xmlText(s){
 
 // ===== XML 补充（记录转 CSV / 转义 / 闭合检查）=====
 function xml2csv(s){
-  const i=String(s).indexOf('\n');
-  if(i<0)return '首行写记录标签名（如 book），其后为 XML';
-  const tag=String(s).slice(0,i).trim();
-  const xml=String(s).slice(i+1);
-  if(!/^[\w:-]+$/.test(tag))return '标签名只能是字母/数字/:/-';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入两段内容：首行写记录标签名（如 book），换行后粘贴 XML','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const i=sval.indexOf('\n');
+  if(i<0)return fail('请输入两段内容：首行写记录标签名（如 book），换行后粘贴 XML','source');
+  const tag=sval.slice(0,i).trim();
+  const xml=sval.slice(i+1);
+  if(!/^[\w:-]+$/.test(tag))return fail('标签名不合法：只能是字母、数字、冒号、下划线或连字符（如 book）','source');
   const re=new RegExp('<'+tag+'(?=[\\s/>])([^>]*)>([\\s\\S]*?)</'+tag+'>','g');
   const rows=[];let m;
   while((m=re.exec(xml))){
@@ -2264,12 +2269,19 @@ function xml2csv(s){
     while((k=kre.exec(m[2])))kids[k[1]]=k[2].trim();
     rows.push({attrs,kids});
   }
-  if(!rows.length)return '未找到 <'+tag+'> 记录';
+  if(!rows.length)return fail('未找到 <'+tag+'> 记录：请检查首行标签名与 XML 中的记录标签是否一致','source');
   const head=[...new Set(rows.flatMap(r=>[...Object.keys(r.attrs),...Object.keys(r.kids)]))];
   const esc=v=>/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
-  return [head.join(',')].concat(rows.map(r=>head.map(h=>
+  const rawOut=[head.join(',')].concat(rows.map(r=>head.map(h=>
     esc(r.attrs[h]!==undefined?r.attrs[h]:(r.kids[h]||''))).join(','))).join('\n')+
     '\n\n共 '+rows.length+' 条记录 / '+head.length+' 列';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['记录数',rows.length],['列数',head.length],['输出行数',outputLines]];
+  const maxVol=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'XE'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'table',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,rowCount:rows.length,colCount:head.length,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYCsvLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function xmlEscTool(s){
   const lines=String(s).split(/\r?\n/);
