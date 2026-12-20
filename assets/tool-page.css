@@ -8804,6 +8804,33 @@ button.ghost:hover{border-color:var(--line-blue-hover);background:var(--blue-050
 .tool-workspace[data-form="xml::format"] #ff_source{min-height:36px}
 @media (max-width:800px){.tool-workspace[data-form="xml::format"] .ws-controls{order:1}.tool-workspace[data-form="xml::format"] .ws-preview{order:2}.ws-xnformat-raw .result-code{max-height:none}.ws-xnformat .ws-xnpaths-tablewrap{max-height:none}.ws-xnformat .ws-xnpaths-tools button,.ws-xnformat .ws-xnpaths-actions button,.tool-workspace[data-form="xml::format"] #presets .preset-chip,.tool-workspace[data-form="xml::format"] #formRun,.tool-workspace[data-form="xml::format"] #formReset,.tool-workspace[data-form="xml::format"] #formCopy,.tool-workspace[data-form="xml::format"] #ff_source{min-height:44px}}
 @media (max-width:760px){.ws-xnformats-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-xnformat-table{min-width:0}.ws-xnformat-table thead{display:none}.ws-xnformat-table caption{position:static}.ws-xnformat-table tbody,.ws-xnformat-row,.ws-xnformat-table td{display:block;width:100%}.ws-xnformat-row{padding:8px 9px;border-top:1px solid var(--line-200)}.ws-xnformat-table td::before{content:attr(data-label);display:block;margin-bottom:2px;color:var(--ink-500);font-size:12px}.ws-xnformat-raw .result-code{white-space:pre-wrap;overflow-wrap:anywhere}.tool-workspace[data-form="xml::format"] .result-card.is-error{min-width:0;max-width:100%;overflow-wrap:anywhere}.tool-workspace[data-form="xml::format"] .result-error{overflow-wrap:anywhere;word-break:break-word}.tool-workspace[data-form="xml::format"] .ws-xnpaths-tools{min-width:0;max-width:100%;flex-wrap:wrap}}
+.ws-xnleafs{display:grid;gap:10px;min-width:0;padding:12px 14px;border:1px solid var(--line-200);border-radius:12px;background:var(--surface-050)}
+.ws-xnleafs-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ws-xnleafs-head>span{font:13px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-500);letter-spacing:.03em}
+.ws-xnleafs-head em{font-style:normal;font-size:12px;line-height:1.4;padding:3px 8px;border-radius:999px;color:var(--blue-700);background:var(--blue-050);border:1px solid var(--line-blue)}
+.ws-xnleafs-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin:0}
+.ws-xnleafs-main code{font:16px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--blue-700);letter-spacing:.01em;overflow-wrap:anywhere;word-break:break-word}
+.ws-xnleafs-main span{font-size:13px;color:var(--ink-500);font-variant-numeric:tabular-nums}
+.ws-xnleafs-main b{font:16px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900)}
+.ws-xnleafs-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.ws-xnleafs-facts>span{display:grid;gap:2px;min-width:0;padding:7px 9px;border:1px solid var(--line-200);border-radius:10px;background:var(--surface-000)}
+.ws-xnleafs-facts small{font-size:12px;line-height:1.3;color:var(--ink-500)}
+.ws-xnleafs-facts b{font:13px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-900);overflow-wrap:anywhere}
+.ws-xnleafs-note{margin:0;font-size:12px;line-height:1.6;color:var(--ink-500);overflow-wrap:anywhere;word-break:break-word}
+.ws-xnleaf-raw{display:grid;gap:6px;min-width:0}.ws-xnleaf-raw h4{margin:0;font-size:14px;line-height:1.3;color:var(--ink-900)}.ws-xnleaf-raw .result-code{max-height:480px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.ws-xnleaf .ws-xnpaths-tools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;min-width:0}
+.ws-xnleaf .ws-xnpaths-tablewrap{max-width:100%;overflow:auto}.ws-xnleaf-table{width:100%}
+.ws-xnleaf-rowid,.ws-xnleaf-vol,.ws-xnleaf-pct{font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--ink-700);white-space:nowrap}
+.ws-xnleaf-name{font-weight:600;color:var(--ink-900)}
+.ws-xnleaf-bar-cell{min-width:120px}.ws-xnleaf-bar{display:inline-block;width:96px;height:8px;border-radius:999px;background:var(--line-200);vertical-align:middle;overflow:hidden}.ws-xnleaf-bar i{display:block;height:100%;border-radius:999px;background:var(--blue-700)}
+.ws-xnleaf .ws-xnpaths-tools button,.ws-xnleaf .ws-xnpaths-actions button{min-height:36px}
+.ws-xnleaf .ws-xnpaths-tools button:focus-visible,.ws-xnleaf .ws-xnpaths-actions button:focus-visible,.tool-workspace[data-form="xml::leaf"] .result-error:focus-visible,.tool-workspace[data-form="xml::leaf"] #ff_source:focus-visible{outline:2px solid var(--blue-700);outline-offset:2px}
+.tool-workspace[data-form="xml::leaf"] .ws-controls,.tool-workspace[data-form="xml::leaf"] .ws-preview,.tool-workspace[data-form="xml::leaf"] .form-field,.tool-workspace[data-form="xml::leaf"] .form-grid{min-width:0}
+.tool-workspace[data-form="xml::leaf"] .compose-preview{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tool-workspace[data-form="xml::leaf"] .compose-preview code{white-space:nowrap;overflow-wrap:normal}
+.tool-workspace[data-form="xml::leaf"] #ff_source{min-height:36px}
+@media (max-width:800px){.tool-workspace[data-form="xml::leaf"] .ws-controls{order:1}.tool-workspace[data-form="xml::leaf"] .ws-preview{order:2}.ws-xnleaf-raw .result-code{max-height:none}.ws-xnleaf .ws-xnpaths-tablewrap{max-height:none}.ws-xnleaf .ws-xnpaths-tools button,.ws-xnleaf .ws-xnpaths-actions button,.tool-workspace[data-form="xml::leaf"] #presets .preset-chip,.tool-workspace[data-form="xml::leaf"] #formRun,.tool-workspace[data-form="xml::leaf"] #formReset,.tool-workspace[data-form="xml::leaf"] #formCopy,.tool-workspace[data-form="xml::leaf"] #ff_source{min-height:44px}}
+@media (max-width:760px){.ws-xnleafs-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-xnleaf-table{min-width:0}.ws-xnleaf-table thead{display:none}.ws-xnleaf-table caption{position:static}.ws-xnleaf-table tbody,.ws-xnleaf-row,.ws-xnleaf-table td{display:block;width:100%}.ws-xnleaf-row{padding:8px 9px;border-top:1px solid var(--line-200)}.ws-xnleaf-table td::before{content:attr(data-label);display:block;margin-bottom:2px;color:var(--ink-500);font-size:12px}.ws-xnleaf-raw .result-code{white-space:pre-wrap;overflow-wrap:anywhere}.tool-workspace[data-form="xml::leaf"] .result-card.is-error{min-width:0;max-width:100%;overflow-wrap:anywhere}.tool-workspace[data-form="xml::leaf"] .result-error{overflow-wrap:anywhere;word-break:break-word}.tool-workspace[data-form="xml::leaf"] .ws-xnpaths-tools{min-width:0;max-width:100%;flex-wrap:wrap}}
 .ws-xnets{display:grid;gap:10px;min-width:0;padding:12px 14px;border:1px solid var(--line-200);border-radius:12px;background:var(--surface-050)}
 .ws-xnets-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .ws-xnets-head>span{font:13px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink-500);letter-spacing:.03em}

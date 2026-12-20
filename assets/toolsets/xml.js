@@ -2364,15 +2364,24 @@ function xmlNs(s){
   return '命名空间 '+rows.length+' 个\n'+rows.map(([p,u])=>p+' → '+u).join('\n');
 }
 function xmlLeaf(s){
-  const t=String(s);
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 XML：粘贴含文本叶子元素的 XML 后点击「提取」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
   const re=/<([\w:.-]+)(?:\s[^>]*)?>([^<]*)<\/\1>/g;
-  const out=[];let m;
-  while((m=re.exec(t))){
-    const v=m[2].trim();
-    if(v)out.push(m[1]+', '+v);
-  }
-  if(!out.length)return '未发现含文本的叶子节点';
-  return '叶子节点 '+out.length+' 个\n'+out.slice(0,20).join('\n')+(out.length>20?'\n…':'');
+  const leaves=[];let m;
+  while((m=re.exec(sval))){const v=m[2].trim();if(v)leaves.push(m[1]+', '+v);}
+  if(!leaves.length)return fail('未发现含文本的叶子节点：请检查 XML 是否含带文本的元素','source');
+  const listed=leaves.slice(0,20);
+  const rawOut='叶子节点 '+leaves.length+' 个\n'+listed.join('\n')+(leaves.length>20?'\n…':'');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['叶子节点数',leaves.length],['列出条数',listed.length],['输出行数',outputLines]];
+  const maxVol=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'XI'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'list',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,leafCount:leaves.length,listedCount:listed.length,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYLeafLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function xmlComment(s){
   const LIMITS={input:1000,output:10000};

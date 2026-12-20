@@ -42877,6 +42877,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::leaf": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "XML 文本",
+     "default": "<catalog><book id=\"1\"><title>A</title><price>10</price></book><book id=\"2\"><title>B</title></book></catalog>",
+     "placeholder": "粘贴 XML 后点击「提取」，列出含文本的叶子元素名称与值"
+    }
+   ],
+   "compose": "{source}",
+   "example": "<catalog><book id=\"1\"><title>A</title><price>10</price></book><book id=\"2\"><title>B</title></book></catalog>",
+   "submitLabel": "提取",
+   "hint": "粘贴 XML 后点击「提取」得到含文本叶子元素清单（最多列前 20 条）；并给出叶子节点数/列出条数/输出行数统计账本与 TSV。",
+   "empty": "粘贴 XML 后点击「提取」，查看含文本的叶子元素名称与值",
+   "result": {
+    "view": "rv06",
+    "title": "叶子节点清单结果",
+    "tag": "leaf · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "source": "<catalog><book id=\"1\"><title>A</title><price>10</price></book><book id=\"2\"><title>B</title></book></catalog>"
+     }
+    },
+    {
+     "label": "仅叶子",
+     "values": {
+      "source": "<root><item id=\"1\">A</item><item id=\"2\">B</item></root>"
+     }
+    },
+    {
+     "label": "含属性",
+     "values": {
+      "source": "<a><b x=\"1\">1</b><c>hi</c></a>"
+     }
+    },
+    {
+     "label": "多叶子",
+     "values": {
+      "source": "<r><a>1</a><b>2</b><c>3</c></r>"
+     }
+    }
+   ],
+   "shape": "xml-leaf-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "leaf-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
