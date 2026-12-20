@@ -41299,6 +41299,27 @@
    ],
    "shape": "regex-groups-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-groups-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::langport": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 3, "label": "正则", "default": "(?<name>\\d+)", "placeholder": "如 (?<name>\\d+) / \\A(?i)(a)++ / (?<=x)y" }
+   ],
+   "compose": "{source}",
+   "example": "(?<name>\\d+)",
+   "submitLabel": "检查",
+   "hint": "粘贴或输入正则；检查 JS / Python / PCRE 跨语言差异（命名组、\\A/\\Z、内联标志、占有量词、Unicode 属性、后行断言、原子组）；并给出差异统计账本与 TSV。",
+   "empty": "输入正则，点击「检查」查看跨语言差异提示",
+   "result": { "view": "rv06", "title": "跨语言移植提示结果", "tag": "langport · 差异账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "命名组", "values": { "source": "(?<name>\\d+)" } },
+    { "label": "内联标志", "values": { "source": "(?i)abc" } },
+    { "label": "混合移植", "values": { "source": "\\A(?i)(a)++\\p{L}(?<=x)(?>y)" } },
+    { "label": "无差异", "values": { "source": "abc\\d+" } }
+   ],
+   "shape": "regex-langport-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-langport-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

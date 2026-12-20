@@ -835,8 +835,12 @@ function reGroupMap(s){
   const outObj=new String(rawOut);outObj.__xnYGroupmapLedger={stats:stats,rows:rows};return outObj;
 }
 function reLangPort(s){
-  const p=String(s).trim();
-  if(!p)return '输入正则，检查 JS / Python / PCRE 差异';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const p=rawAll.trim();
+  if(p==='')return fail('请输入要检查的正则（如 (?<name>\\d+)）','source');
   const notes=[];
   if(/\(\?</.test(p))notes.push('命名组 (?<name>)：Python 用 (?P<name>)，PCRE 支持 (?<name>)');
   if(/\\A|\\Z/.test(p))notes.push('\\A / \\Z：JS 不识别，改用 ^ / $ 或后行断言');
@@ -845,8 +849,16 @@ function reLangPort(s){
   if(/\\p\{[^}]+\}/.test(p))notes.push('Unicode 属性 \\p{...}：JS 需 u 标志，Python 需 regex 模块');
   if(/\(\?<=|\(\?<!/.test(p))notes.push('后行断言：JS 需较新引擎，Python 要求定长');
   if(/\(\?>/.test(p))notes.push('原子组 (?>...)：JS / Python re 不支持');
-  if(!notes.length)return '未发现常见跨语言差异\n正则 '+p+'\n建议：JS 用 RegExp，Python 用 re，PCRE 基本兼容';
-  return '跨语言差异 '+notes.length+' 项\n- '+notes.join('\n- ');
+  let rawOut;
+  if(!notes.length)rawOut='未发现常见跨语言差异\n正则 '+p+'\n建议：JS 用 RegExp，Python 用 re，PCRE 基本兼容';
+  else rawOut='跨语言差异 '+notes.length+' 项\n- '+notes.join('\n- ');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const n=notes.length;
+  const items=[['差异项数',n],['输入字符',p.length],['输出字符',rawOut.length]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rows=items.map(function(it,k){return {rowId:'D'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:p.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(p).length:p.length),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,notes:n,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYLangportLedger={stats:stats,rows:rows};return outObj;
 }
 function cleanTrim(s){return s.split('\n').map(x=>x.trim()).join('\n')}
 function dropEmpty(s){return s.split('\n').filter(x=>x.trim()).join('\n')}
