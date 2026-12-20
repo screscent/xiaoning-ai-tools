@@ -41278,6 +41278,27 @@
    ],
    "shape": "regex-groupmap-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-groupmap-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::groups": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 3, "label": "正则与文本", "default": "(?<k>\\w+)=(?<v>\\w+)@@a=1 b=2", "placeholder": "如 (?<k>\\w+)=(?<v>\\w+)@@a=1 b=2 / (\\w+)@(\\w+)\\.\\w+@@me@example.com" }
+   ],
+   "compose": "{source}",
+   "example": "(?<k>\\w+)=(?<v>\\w+)@@a=1 b=2",
+   "submitLabel": "提取",
+   "hint": "粘贴 pattern@@text；逐处列出匹配与捕获组（命名组显示名称，未参与组留空，最多 50 处）；并给出分组统计账本与 TSV。",
+   "empty": "输入 pattern@@text，点击「提取」查看每处匹配与捕获组",
+   "result": { "view": "rv06", "title": "分组提取结果", "tag": "groups · 分组账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "命名组", "values": { "source": "(?<k>\\w+)=(?<v>\\w+)@@a=1 b=2" } },
+    { "label": "邮箱", "values": { "source": "(\\w+)@(\\w+)\\.\\w+@@me@example.com" } },
+    { "label": "数字区间", "values": { "source": "(\\d+)-(\\d+)@@12-34 56-78" } },
+    { "label": "无匹配", "values": { "source": "abc@@xyz" } }
+   ],
+   "shape": "regex-groups-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-groups-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

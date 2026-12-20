@@ -415,19 +415,31 @@ function reCount(s){
   const outObj=new String(rawOut);outObj.__xnYCntLedger={stats:stats,rows:rows};return outObj;
 }
 function reGroups(s){
-  const i=s.indexOf('@@');
-  if(i<0)return '格式：pattern@@text（可带捕获组 / 命名组）';
-  const p=s.slice(0,i),t=s.slice(i+2);
-  let re;try{re=new RegExp(p,'g')}catch(e){return '正则无效：'+e.message}
-  const rows=[];let n=0;
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const trimmed=rawAll.trim();
+  if(trimmed==='')return fail('请输入 pattern@@text（如 (?<k>\\w+)=(?<v>\\w+)@@a=1 b=2）','source');
+  const i=rawAll.indexOf('@@');
+  if(i<0)return fail('格式：pattern@@text（可带捕获组 / 命名组）','source');
+  const p=rawAll.slice(0,i),t=rawAll.slice(i+2);
+  let re;try{re=new RegExp(p,'g')}catch(e){return fail('正则无效：'+e.message,'source')}
+  const rows=[];let n=0,matched=0;
   for(const m of t.matchAll(re)){
-    n++;
+    n++;matched+=m[0].length;
     rows.push('#'+n+' 匹配: '+m[0]);
     if(m.groups)Object.keys(m.groups).forEach(k=>rows.push('  '+k+': '+(m.groups[k]??'')));
     m.slice(1).forEach((g,k)=>rows.push('  g'+(k+1)+': '+(g??'')));
     if(n>=50)break;
   }
-  return rows.length?rows.join('\n')+'\n\n共 '+n+' 处':'(无匹配)';
+  const rawOut=rows.length?rows.join('\n')+'\n\n共 '+n+' 处':'(无匹配)';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const items=[['匹配处数',n],['匹配字符',matched],['输出字符',rawOut.length]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const lrows=items.map(function(it,k){return {rowId:'Y'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:n>0?'ok':'warn',inputChars:trimmed.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(trimmed).length:trimmed.length),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,matches:n,matchedChars:matched,items:lrows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYGroupsLedger={stats:stats,rows:lrows};return outObj;
 }
 function rePreview(s){
   const a=s.split('@@');
