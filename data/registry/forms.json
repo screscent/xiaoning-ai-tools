@@ -41320,6 +41320,27 @@
    ],
    "shape": "regex-langport-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-langport-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::lib": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "label": "关键词或模式片段", "default": "", "placeholder": "如 邮箱 / 手机 / 日期 / 颜色 / @ / \\d（留空列出全部 12 条）" }
+   ],
+   "compose": "{source}",
+   "example": "邮箱",
+   "submitLabel": "查找",
+   "hint": "输入关键词或模式片段（如 邮箱 / 手机 / 日期 / 颜色 / @ / \\d）；匹配名称或正则片段并列出常用模式；留空列出全部 12 条；并给出模式统计账本与 TSV。",
+   "empty": "输入关键词或模式片段，点击「查找」查看现成模式（留空列出全部 12 条）",
+   "result": { "view": "rv06", "title": "常用模式库结果", "tag": "lib · 模式账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "全部", "values": { "source": "" } },
+    { "label": "邮箱", "values": { "source": "邮箱" } },
+    { "label": "日期", "values": { "source": "日期" } },
+    { "label": "颜色", "values": { "source": "十六进制颜色" } }
+   ],
+   "shape": "regex-lib-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-lib-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

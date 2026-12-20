@@ -482,10 +482,25 @@ const RE_LIB={
  '空白行':'^\\s*$'
 };
 function reLib(s){
-  const t=String(s).trim(),keys=Object.keys(RE_LIB);
-  if(!t)return keys.map(k=>k+'：'+RE_LIB[k]).join('\n');
-  const hit=keys.filter(k=>k.includes(t)||RE_LIB[k].includes(t));
-  return hit.length?hit.map(k=>k+'：'+RE_LIB[k]).join('\n'):'未找到「'+t+'」，可试：邮箱 / 手机 / 日期 / 密码 / 颜色';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const t=rawAll.trim(),keys=Object.keys(RE_LIB);
+  let hit,rawOut;
+  if(!t){hit=keys;rawOut=keys.map(k=>k+'：'+RE_LIB[k]).join('\n');}
+  else{
+    hit=keys.filter(k=>k.includes(t)||RE_LIB[k].includes(t));
+    if(!hit.length)return fail('未找到「'+t+'」，可试：邮箱 / 手机 / 日期 / 密码 / 颜色','source');
+    rawOut=hit.map(k=>k+'：'+RE_LIB[k]).join('\n');
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const n=hit.length;
+  const items=[['匹配条数',n],['输入字符',t.length],['输出字符',rawOut.length]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rows=items.map(function(it,k){return {rowId:'H'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:t.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(t).length:t.length),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,matches:n,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYLibLedger={stats:stats,rows:rows};return outObj;
 }
 function reRisk(s){
   const p=String(s).trim();
