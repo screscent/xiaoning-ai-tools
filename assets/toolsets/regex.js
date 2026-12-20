@@ -744,14 +744,26 @@ function reWsClass(s){
   return '发现 '+keys.length+' 类空白字符\n'+keys.map(c=>WS_NAMES[c]+' × '+cnt[c]).join('\n')+'\n总字符 '+t.length;
 }
 function reMultiline(s){
-  const i=String(s).indexOf('@@');
-  if(i<0)return '用 @@ 分隔正则与文本，如 ^a.*$@@a1\\na2';
-  const p=s.slice(0,i),t=s.slice(i+2);
-  const run=(f)=>{try{return (t.match(new RegExp(p,'g'+f))||[])}catch(e){return null}};
-  const a=run(''),b=run('m');
-  if(!a||!b)return '正则无效';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const trimmed=rawAll.trim();
+  if(trimmed==='')return fail('请输入用 @@ 分隔的正则与文本（如 ^a.*$@@a1\\na2）','source');
+  const i=rawAll.indexOf('@@');
+  if(i<0)return fail('用 @@ 分隔正则与文本，如 ^a.*$@@a1\\na2','source');
+  const p=rawAll.slice(0,i),t=rawAll.slice(i+2);
+  let a,b;
+  try{a=t.match(new RegExp(p,'g'))||[];b=t.match(new RegExp(p,'gm'))||[]}catch(e){return fail('正则无效：'+e.message,'source')}
   const fmt=x=>x.length?x.slice(0,3).join(' | '):'(无匹配)';
-  return '无 m：匹配 '+a.length+' 次｜'+fmt(a)+'\n有 m：匹配 '+b.length+' 次｜'+fmt(b)+'\n提示：m 让 ^ $ 匹配每行首尾';
+  const rawOut='无 m：匹配 '+a.length+' 次｜'+fmt(a)+'\n有 m：匹配 '+b.length+' 次｜'+fmt(b)+'\n提示：m 让 ^ $ 匹配每行首尾';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const noM=a.length,withM=b.length,textLines=t.split('\n').length,delta=withM-noM;
+  const items=[['无 m 匹配',noM],['有 m 匹配',withM],['文本行数',textLines]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rows=items.map(function(it,k){return {rowId:'M'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:trimmed.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(trimmed).length:trimmed.length),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,noM:noM,withM:withM,delta:delta,textLines:textLines,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYMultilineLedger={stats:stats,rows:rows};return outObj;
 }
 function reBackref(s){
   const LIMITS={input:1000,output:10000};

@@ -41362,6 +41362,27 @@
    ],
    "shape": "regex-look-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-look-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::multiline": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 3, "label": "正则与文本", "default": "^a.*$@@a1\na2", "placeholder": "pattern@@text，如 ^a.*$@@a1\\na2；文本可多行" }
+   ],
+   "compose": "{source}",
+   "example": "^a.*$@@a1\na2",
+   "submitLabel": "对比",
+   "hint": "输入 pattern@@text（如 ^a.*$@@a1 换行 a2）；对比无 m 与有 m 时 ^ $ 的匹配次数与前 3 个匹配；并给出多行差异账本与 TSV。",
+   "empty": "输入 pattern@@text 后点击「对比」（如 ^a.*$@@a1 换行 a2）",
+   "result": { "view": "rv06", "title": "多行标志对比结果", "tag": "multiline · 差异账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "行首", "values": { "source": "^a.*$@@a1\na2" } },
+    { "label": "井号行", "values": { "source": "^#.*$@@#a\n#b" } },
+    { "label": "数字行", "values": { "source": "^\\d+.*$@@12x\nab\n345y" } },
+    { "label": "无差异", "values": { "source": "[0-9]+@@a1\nb22" } }
+   ],
+   "shape": "regex-multiline-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-multiline-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
