@@ -4142,15 +4142,27 @@ function b64url(s){
   const outObj=new String(rawOut);outObj.__xnYB64UrlLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function hexDump(s){
-  const b=new TextEncoder().encode(s);if(!b.length)return '输入文本以查看十六进制转储';
+  const LIMITS={input:1000,output:100000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：至少输入 1 个字符','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const b=[...new TextEncoder().encode(sval)];
   const lines=[];
   for(let i=0;i<b.length;i+=16){
-    const chunk=[...b.slice(i,i+16)];
+    const chunk=b.slice(i,i+16);
     const hex=chunk.map(x=>x.toString(16).padStart(2,'0')).join(' ');
     const asc=chunk.map(x=>x>=32&&x<127?String.fromCharCode(x):'.').join('');
     lines.push(i.toString(16).padStart(8,'0')+'  '+hex.padEnd(47,' ')+'  |'+asc+'|');
   }
-  return lines.join('\n')+'\n\n字节数 '+b.length
+  const rawOut=lines.join('\n')+'\n\n字节数 '+b.length;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 100000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=b.length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'HD'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:'dump',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYHexDumpLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function entBulk(s){
   const lines=String(s).split(/\r?\n/);

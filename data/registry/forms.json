@@ -41929,6 +41929,27 @@
    ],
    "shape": "encoding-entropy-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "entropy-estimate-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::hex": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "输入文本", "default": "Hello, 小凝!", "placeholder": "粘贴文本，输出 16 字节一行的十六进制转储" }
+   ],
+   "compose": "{source}",
+   "example": "Hello, 小凝!",
+   "submitLabel": "转储",
+   "hint": "输入文本按 UTF-8 编码，每 16 字节一行输出：8 位小写偏移、十六进制字节（2 位小写空格分隔，47 列对齐）与 ASCII 预览（32–126 可打印，其余为 .），末尾显示字节数；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 Hex Dump TSV。",
+   "empty": "输入文本后点击「转储」，查看十六进制转储",
+   "result": { "view": "rv06", "title": "Hex Dump 结果", "tag": "hex · 转储账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例文本", "values": { "source": "Hello, 小凝!" } },
+    { "label": "经典文本", "values": { "source": "abc" } },
+    { "label": "16 字节", "values": { "source": "0123456789abcdef" } },
+    { "label": "长句", "values": { "source": "The quick brown fox jumps over the lazy dog" } }
+   ],
+   "shape": "encoding-hex-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "hex-dump-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
