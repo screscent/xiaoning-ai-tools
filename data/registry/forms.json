@@ -41194,6 +41194,27 @@
    ],
    "shape": "regex-ex-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-ex-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::explain": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 3, "label": "正则主体", "default": "^\\d{3}-\\d{4}$", "placeholder": "如 ^\\d{3}-\\d{4}$ / [a-z]+ / (\\d+)-(\\w+)" }
+   ],
+   "compose": "{source}",
+   "example": "^\\d{3}-\\d{4}$",
+   "submitLabel": "解释",
+   "hint": "粘贴或输入正则主体（无需文本）；逐段拆解字符类/量词/分组/锚点含义；并给出解释统计账本与 TSV。",
+   "empty": "输入正则主体，点击「解释」查看逐段含义",
+   "result": { "view": "rv06", "title": "正则解释结果", "tag": "explain · 解释账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "电话", "values": { "source": "^1[3-9]\\d{9}$" } },
+    { "label": "邮箱", "values": { "source": "[\\w.]+@[\\w.]+\\.\\w+" } },
+    { "label": "日期", "values": { "source": "\\d{4}-\\d{2}-\\d{2}" } },
+    { "label": "分组", "values": { "source": "(\\d+)-(\\w+)" } }
+   ],
+   "shape": "regex-explain-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-explain-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

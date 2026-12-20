@@ -499,8 +499,12 @@ function reFlags(s){
   return hit.length?hit.map(k=>k+' — '+F[k]).join('\n'):'输入标志组合（如 gi）或关键词（如 unicode / 多行）';
 }
 function reExplain(s){
-  const p=String(s).trim();
-  if(!p)return '输入正则主体，逐段解释';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const p=rawAll.trim();
+  if(p==='')return fail('请输入需要解释的正则主体','source');
   const out=[];let i=0;
   const named=[[/^\\d/,'数字 [0-9]'],[/^\\D/,'非数字'],[/^\\w/,'单词字符 [A-Za-z0-9_]'],[/^\\W/,'非单词字符'],[/^\\s/,'空白字符'],[/^\\S/,'非空白'],[/^\\b/,'单词边界'],[/^\\B/,'非单词边界']];
   while(i<p.length){
@@ -519,9 +523,17 @@ function reExplain(s){
     if(c==='|'){out.push('| → 或');i++;continue}
     if(c==='*'||c==='+'||c==='?'){out.push(c+' → 量词'+(c==='*'?'（0+）':c==='+'?'（1+）':'（可选）'));i++;continue}
     if(c==='{'){const m=rest.match(/^\{\d+(,\d*)?\}/);if(m){out.push(m[0]+' → 次数量词');i+=m[0].length;continue}}
-    out.push(c+' → 字面量');i++;
+    const cp=p.codePointAt(i);const w=cp>0xFFFF?2:1;
+    out.push(p.slice(i,i+w)+' → 字面量');i+=w;
   }
-  return out.join('\n')+'\n\n共 '+out.length+' 个单元';
+  const n=out.length;
+  const rawOut=out.join('\n')+'\n\n共 '+n+' 个单元';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const items=[['单元数',n],['输入字符',p.length],['输出字符',rawOut.length]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rows=items.map(function(it,k){return {rowId:'N'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:p.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(p).length:p.length),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,units:n,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYExplainLedger={stats:stats,rows:rows};return outObj;
 }
 const RE_UNICODE={'\\p{L}':'字母（任意语言）','\\p{N}':'数字','\\p{P}':'标点','\\p{S}':'符号 / emoji','\\p{Z}':'分隔符（空白）','\\p{Lu}':'大写字母','\\p{Ll}':'小写字母','\\p{Han}':'汉字','\\p{Hiragana}':'平假名','\\p{Katakana}':'片假名','\\p{Emoji}':'Emoji（部分引擎支持）'};
 function reUnicode(s){
