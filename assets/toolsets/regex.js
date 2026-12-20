@@ -379,7 +379,25 @@ function reExtract(s){
   const stats={status:n?'ok':'warn',inputChars:rawAll.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(rawAll).length:rawAll.length),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,matches:n,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
   const outObj=new String(rawOut);outObj.__xnYExLedger={stats:stats,rows:rows};return outObj;
 }
-function reReplace(s){const a=s.split('@@');if(a.length<3)return '格式：pattern@@替换@@文本';try{return a[2].replace(new RegExp(a[0],'g'),a[1])}catch(e){return '正则无效：'+e.message}}
+function reReplace(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const trimmed=rawAll.trim();
+  if(trimmed==='')return fail('请输入 pattern@@替换@@text（如 (\\d+)@@[N]@@a1 b22）','source');
+  const a=rawAll.split('@@');
+  if(a.length<3)return fail('格式：pattern@@替换@@文本','source');
+  let re;try{re=new RegExp(a[0],'g')}catch(e){return fail('正则无效：'+e.message,'source')}
+  const rawOut=a[2].replace(re,a[1]);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const hits=(a[2].match(new RegExp(a[0],'g'))||[]).length;
+  const items=[['匹配处',hits],['输入字符',trimmed.length],['输出字符',rawOut.length]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'T'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:trimmed.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(trimmed).length:trimmed.length),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,hits:hits,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYRepLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function reEsc(s){
   const LIMITS={input:1000,output:10000};
   const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
