@@ -34379,8 +34379,14 @@
    "compose": "{query}",
    "example": "SELECT",
    "submitLabel": "查询",
-   "hint": "关键词大小写无关，可带 sql 前缀；输出分类、可直接套用的示例与注意点。",
+   "hint": "关键词大小写无关，可带 sql 前缀；输出分类、可直接套用的示例与注意点；并给出 sql 字段账本与 sql TSV。",
    "empty": "输入关键词（如 SELECT / JOIN / 索引），点击「查询」查看示例",
+   "result": {
+    "view": "rv06",
+    "title": "sql 结果",
+    "tag": "sql · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "SELECT",
@@ -34406,7 +34412,17 @@
       "query": "xyz"
      }
     }
-   ]
+   ],
+   "shape": "devref-sql-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-sql-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::ssh": {
    "toolset": "devref",
