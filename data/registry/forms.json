@@ -41866,6 +41866,27 @@
    ],
    "shape": "encoding-cookie-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "cookie-json-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::crc": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "输入文本", "default": "123456789", "placeholder": "粘贴文本，计算 CRC32 校验值与字节数" }
+   ],
+   "compose": "{source}",
+   "example": "123456789",
+   "submitLabel": "计算",
+   "hint": "输入文本按 UTF-8 字节计算 CRC-32（IEEE，8 位大写十六进制）与十进制值、字节数；用途为文件/字符串完整性快速校验（不可用于安全签名）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 CRC32 TSV。",
+   "empty": "输入文本后点击「计算」，查看 CRC32 与字节数",
+   "result": { "view": "rv06", "title": "CRC32 校验与体积结果", "tag": "crc · 校验账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "标准校验值", "values": { "source": "123456789" } },
+    { "label": "经典文本", "values": { "source": "abc" } },
+    { "label": "中文短句", "values": { "source": "你好，小凝" } },
+    { "label": "Emoji", "values": { "source": "😀" } }
+   ],
+   "shape": "encoding-crc-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "crc-checksum-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
