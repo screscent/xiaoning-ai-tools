@@ -41824,6 +41824,27 @@
    ],
    "shape": "encoding-b64var-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "base64-variant-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::bytes": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "输入文本", "default": "Hello, 小凝!", "placeholder": "粘贴内容后点击「运行」；输出 UTF-8 字节的十/十六/八/二进制视图" }
+   ],
+   "compose": "{source}",
+   "example": "Hello, 小凝!",
+   "submitLabel": "运行",
+   "hint": "输入文本按 UTF-8 编码为字节序列，输出十进制、两位十六进制、无填充八进制、8 位二进制与字节数五行视图；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出字节视图 TSV。",
+   "empty": "输入文本后点击「运行」，查看 UTF-8 字节的多进制视图",
+   "result": { "view": "rv06", "title": "字节多进制视图结果", "tag": "bytes · 视图账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例文本", "values": { "source": "Hello, 小凝!" } },
+    { "label": "经典文本", "values": { "source": "abc" } },
+    { "label": "中文短句", "values": { "source": "你好，小凝" } },
+    { "label": "Emoji", "values": { "source": "😀" } }
+   ],
+   "shape": "encoding-bytes-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "bytes-multiradix-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

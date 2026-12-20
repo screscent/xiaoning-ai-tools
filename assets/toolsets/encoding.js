@@ -4239,16 +4239,21 @@ function dataUriInfo(s){
     (ok?'\n体积: '+(bytes/1024).toFixed(2)+' KB':'');
 }
 function byteViews(s){
-  const b=new TextEncoder().encode(String(s));
-  if(!b.length)return '输入文本，输出 UTF-8 字节的多进制视图';
-  const hex=[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ');
-  return '十进制: '+[...b].join(' ')+
-    '\n十六进制: '+hex+
-    '\n八进制: '+[...b].map(x=>x.toString(8)).join(' ')+
-    '\n二进制: '+[...b].map(x=>x.toString(2).padStart(8,'0')).join(' ')+
-    '\n字节数: '+b.length;
+  const LIMITS={input:1000,output:100000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：至少输入 1 个字符','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const b=new TextEncoder().encode(sval);
+  const rawOut='十进制: '+[...b].join(' ')+'\n十六进制: '+[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ')+'\n八进制: '+[...b].map(x=>x.toString(8)).join(' ')+'\n二进制: '+[...b].map(x=>x.toString(2).padStart(8,'0')).join(' ')+'\n字节数: '+b.length;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 100000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=b.length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'BW'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:'view',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYByteViewsLedger={stats:stats,rows:rowsOut};return outObj;
 }
-
 // ===== 编码再补充（国际化域名 / UTF-8 合法性）=====
 function punycodeConv(s){
   const t=String(s).trim();
