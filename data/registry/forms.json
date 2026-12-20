@@ -41803,6 +41803,27 @@
    ],
    "shape": "encoding-b64url-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "base64url-codec-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::b64var": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "待判定 Base64 字符串", "default": "Zm9vYmFy", "placeholder": "粘贴 Base64 字符串，判定变体并预览解码" }
+   ],
+   "compose": "{source}",
+   "example": "Zm9vYmFy",
+   "submitLabel": "判定",
+   "hint": "粘贴 Base64 字符串，判定是否含填充（=）、标准变体（+ /）、URL 安全变体（- _）或混合，并给出解码预览（自动兼容 -_ 与 +/、去填充、忽略 ASCII 空白；失败显示 (解码失败)）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 Base64 变体 TSV。",
+   "empty": "粘贴 Base64 字符串后点击「判定」",
+   "result": { "view": "rv06", "title": "Base64 变体判定结果", "tag": "b64var · 判定账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "标准无填充", "values": { "source": "Zm9vYmFy" } },
+    { "label": "标准带填充", "values": { "source": "SGVsbG8=" } },
+    { "label": "URL 安全", "values": { "source": "SGVsbG8sIOWwj-WHnSE" } },
+    { "label": "混合符号", "values": { "source": "a+b/c-d_e" } }
+   ],
+   "shape": "encoding-b64var-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "base64-variant-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

@@ -2761,17 +2761,32 @@ function b64SafeDecode(t){
   }catch(e){return ''}
 }
 function b64Variant(s){
-  const t=String(s).trim();
-  if(!t)return '输入 Base64 字符串，判断变体';
-  const urlsafe=/[-_]/.test(t),std=/[+\/]/.test(t),pad=/=+$/.test(t);
-  let note;
-  if(urlsafe&&std)note='同时含 +/ 与 -_，可能混合编码';
-  else if(urlsafe)note='URL 安全变体（- _）';
-  else if(std)note='标准变体（+ /）';
-  else note='无 +/ -_ 字符，两种变体等价';
-  const dec=b64SafeDecode(t);
-  return '长度 '+t.length+'｜含填充 '+(pad?'是':'否')+'\n判定 '+note+
-    '\n解码预览 '+(dec||'(解码失败)');
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：至少输入 1 个字符','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const t=sval.trim();
+  let rawOut=null;
+  if(!t){
+    rawOut='输入 Base64 字符串，判断变体';
+  }else{
+    const urlsafe=/[-_]/.test(t),std=/[+\/]/.test(t),pad=/=+$/.test(t);
+    let note;
+    if(urlsafe&&std)note='同时含 +/ 与 -_，可能混合编码';
+    else if(urlsafe)note='URL 安全变体（- _）';
+    else if(std)note='标准变体（+ /）';
+    else note='无 +/ -_ 字符，两种变体等价';
+    const dec=b64SafeDecode(t);
+    rawOut='长度 '+t.length+'｜含填充 '+(pad?'是':'否')+'\n判定 '+note+'\n解码预览 '+(dec||'(解码失败)');
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=(typeof TextEncoder!=='undefined'?new TextEncoder().encode(sval).length:sval.length),outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'BV'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:'analyze',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYB64VarLedger={stats:stats,rows:rowsOut};return outObj;
 }
 // ===== 编码补充（Quoted-Printable / Base45 / Hex↔Base64）=====
 function qpConv(s){
