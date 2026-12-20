@@ -34959,8 +34959,14 @@
    "compose": "{query}",
    "example": "反向代理",
    "submitLabel": "查询",
-   "hint": "关键词大小写无关；输出分类、可直接粘贴的配置与改完先 nginx -t 的注意点。",
+   "hint": "关键词大小写无关；输出分类、可直接粘贴的配置与改完先 nginx -t 的注意点；并给出 nginx 字段账本与 nginx TSV。",
    "empty": "输入关键词（如 反向代理 / HTTPS / 限流），点击「查询」查看配置",
+   "result": {
+    "view": "rv06",
+    "title": "nginx 结果",
+    "tag": "nginx · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "反向代理",
@@ -34986,7 +34992,17 @@
       "query": "xyz"
      }
     }
-   ]
+   ],
+   "shape": "devref-nginx-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-nginx-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::make": {
    "toolset": "devref",
