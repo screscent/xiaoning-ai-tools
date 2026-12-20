@@ -42076,6 +42076,27 @@
    ],
    "shape": "encoding-rot47-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "rot47-cipher-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::u16": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "输入内容（文本或 \\uXXXX 序列）", "default": "Hello, 小凝!", "placeholder": "输入文本自动转 \\uXXXX；或粘贴 \\uXXXX 序列解码" }
+   ],
+   "compose": "{source}",
+   "example": "Hello, 小凝!",
+   "submitLabel": "转换",
+   "hint": "整串为 \\uXXXX 序列（可含代理对）时按解码还原文本，否则按 UTF-16 码元逐个转 \\uXXXX（原串不 trim，含代理对）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 UTF-16 TSV。",
+   "empty": "输入文本或 \\uXXXX 序列后点击「转换」",
+   "result": { "view": "rv06", "title": "UTF-16 码元转换 结果", "tag": "u16 · 码元账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例文本", "values": { "source": "Hello, 小凝!" } },
+    { "label": "转义解码", "values": { "source": "\\u0048\\u0065\\u006c\\u006c\\u006f" } },
+    { "label": "中文解码", "values": { "source": "\\u4f60\\u597d" } },
+    { "label": "长句", "values": { "source": "The quick brown fox jumps over the lazy dog" } }
+   ],
+   "shape": "encoding-u16-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "u16-codeunit-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
