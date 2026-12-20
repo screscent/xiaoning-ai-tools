@@ -12177,6 +12177,7 @@
   },
   "factor": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "n",
@@ -12189,9 +12190,12 @@
    "compose": "{n}",
    "example": "60",
    "submitLabel": "计算",
-   "hint": "输入一个 ≥2 的整数，点击「计算」得到质因数分解结果。",
+   "hint": "输入一个 ≥2 的整数，点击「计算」得到质因数分解结果；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 factor 统计 TSV。",
    "empty": "输入 ≥2 的整数后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "质因数分解 结果",
+    "tag": "factor · 统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12219,7 +12223,17 @@
       "n": "2"
      }
     }
-   ]
+   ],
+   "shape": "num-factor-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "factor-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "ratio": {
    "toolset": "num",

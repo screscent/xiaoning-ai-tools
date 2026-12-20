@@ -208,8 +208,16 @@ function numGcdLcm(s){
   return '数字 '+a.join(' / ')+'\ngcd '+gcd+'\nlcm '+lcm;
 }
 function numFactor(s){
-  const n=Number(String(s).trim());
-  if(!Number.isInteger(n)||n<2)return '请输入 ≥2 的整数';
+  const LIMITS={input:1000,output:10000,maxValue:1000000000000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'n';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入整数：输入一个 ≥2 的整数（如 60）','n');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','n');
+  const t=sval.trim();
+  if(!t)return fail('请输入整数：输入一个 ≥2 的整数（如 60）','n');
+  const n=Number(t);
+  if(!Number.isInteger(n)||n<2)return fail('格式错误：请输入 ≥2 的整数（如 60）','n');
+  if(n>LIMITS.maxValue)return fail('输入过大：最多支持 1000000000000 以内的整数','n');
   let x=n;
   const out=[];
   for(let p=2;p*p<=x;p++){
@@ -218,7 +226,14 @@ function numFactor(s){
     if(c)out.push(c>1?p+'^'+c:String(p));
   }
   if(x>1)out.push(String(x));
-  return n+' = '+out.join(' × ');
+  const rawOut=n+' = '+out.join(' × ');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','n');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'FA'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYFactorLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function numRatio(s){
   const p=String(s).split(/[,，:：=\s]+/).map(Number).filter(x=>!isNaN(x));
