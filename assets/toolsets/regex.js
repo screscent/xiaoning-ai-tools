@@ -357,7 +357,26 @@ function jxSchema(s){
   return JSON.stringify(sch,null,2)+'\n\n提示：由单条样例推断，字段可选性/格式需人工补充';
 }
 
-function reTest(s){const [p,t]=s.split('@@');if(t===undefined)return '格式：pattern@@text';try{const m=t.match(new RegExp(p,'g'));return m?'匹配 '+m.length+' 次：'+m.join(', '):'无匹配'}catch(e){return '正则无效：'+e.message}}
+function reTest(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const trimmed=rawAll.trim();
+  if(trimmed==='')return fail('请输入正则与文本（pattern@@text，返回匹配次数）','source');
+  const a=rawAll.split('@@');
+  if(a.length<2)return fail('格式：pattern@@text','source');
+  const p=a[0],t=a[1];
+  let m;try{m=t.match(new RegExp(p,'g'))}catch(e){return fail('正则无效：'+e.message,'source')}
+  const rawOut=m?('匹配 '+m.length+' 次：'+m.join(', ')):'无匹配';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const n=m?m.length:0, inputChars=trimmed.length, outputChars=rawOut.length, outputLines=rawOut.split('\n').length;
+  const items=[['匹配次数',n],['输入字符',inputChars],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'E'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:n?'ok':'warn',inputChars:inputChars,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(trimmed).length:trimmed.length),outputChars:outputChars,outputLines:outputLines,matches:n,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTestLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function reExtract(s){
   const LIMITS={input:1000,output:10000};
   const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
