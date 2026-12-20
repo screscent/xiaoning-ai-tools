@@ -2280,19 +2280,34 @@ function xmlEscTool(s){
   return body.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
 }
 function xmlBalance(s){
-  const t=String(s).replace(/<!--[\s\S]*?-->/g,'').replace(/<\?[\s\S]*?\?>/g,'').replace(/<!\[CDATA\[[\s\S]*?\]\]>/g,'');
-  const stack=[],errs=[];
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入 XML：粘贴含标签的 XML 后点击「检查」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const t=sval.replace(/<!--[\s\S]*?-->/g,'').replace(/<\?[\s\S]*?\?>/g,'').replace(/<!\[CDATA\[[\s\S]*?\]\]>/g,'');
+  const stack=[],errs=[];let tagCount=0,openCount=0,closeCount=0,selfCloseCount=0;
   const re=/<(\/?)([\w:-]+)([^>]*?)(\/?)>/g;let m;
   while((m=re.exec(t))){
-    if(m[4])continue;
+    tagCount++;
+    if(m[4]){selfCloseCount++;continue;}
     const name=m[2];
     if(m[1]){
-      const top=stack.pop();
+      closeCount++;const top=stack.pop();
       if(top!==name)errs.push('闭合不匹配：</'+name+'>（栈顶 '+(top||'空')+'）');
-    }else stack.push(name);
+    }else{openCount++;stack.push(name);}
   }
+  if(tagCount===0)return fail('请输入 XML：粘贴含标签的 XML 后点击「检查」','source');
   stack.forEach(n=>errs.push('未闭合：<'+n+'>'));
-  return errs.length?'✗ 发现 '+errs.length+' 处问题：\n- '+errs.slice(0,20).join('\n- '):'✓ 标签闭合检查通过';
+  const errorCount=errs.length;
+  const rawOut=errorCount?'✗ 发现 '+errorCount+' 处问题：\n- '+errs.slice(0,20).join('\n- '):'✓ 标签闭合检查通过';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['标签数',tagCount],['问题数',errorCount],['输出行数',outputLines]];
+  const maxVol=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'XB'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:errorCount>0?'warn':'ok',mode:'check',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,tagCount:tagCount,openCount:openCount,closeCount:closeCount,selfCloseCount:selfCloseCount,errorCount:errorCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYBalanceLedger={stats:stats,rows:rowsOut};return outObj;
 }
 
 // ===== XML 再补充（命名空间 / 叶子节点 / 注释与 CDATA）=====

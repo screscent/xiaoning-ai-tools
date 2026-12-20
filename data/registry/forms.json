@@ -42443,6 +42443,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::balance": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "XML 内容",
+     "default": "<catalog><book id=\"1\"><title>A</title></book><book id=\"2\"><title>B</title></book></catalog>",
+     "placeholder": "粘贴 XML，如 <book><title>A</title></book>"
+    }
+   ],
+   "compose": "{source}",
+   "example": "<catalog><book id=\"1\"><title>A</title></book><book id=\"2\"><title>B</title></book></catalog>",
+   "submitLabel": "检查",
+   "hint": "粘贴 XML 后点击「检查」得到标签闭合结果（✓ 通过或 ✗ 问题清单）；并给出标签数/问题数/输出行数统计账本与 TSV。",
+   "empty": "粘贴 XML 后点击「检查」，查看标签闭合结果",
+   "result": {
+    "view": "rv06",
+    "title": "标签闭合检查结果",
+    "tag": "balance · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "书目",
+     "values": {
+      "source": "<catalog><book id=\"1\"><title>A</title></book><book id=\"2\"><title>B</title></book></catalog>"
+     }
+    },
+    {
+     "label": "错序",
+     "values": {
+      "source": "<a><b></a></b>"
+     }
+    },
+    {
+     "label": "未闭合",
+     "values": {
+      "source": "<a><b>"
+     }
+    },
+    {
+     "label": "多余闭合",
+     "values": {
+      "source": "</a>"
+     }
+    }
+   ],
+   "shape": "xml-balance-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "balance-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
