@@ -41257,6 +41257,27 @@
    ],
    "shape": "regex-greedy-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-greedy-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::groupmap": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 3, "label": "正则", "default": "(?<year>\\d{4})-(?<month>\\d{2})", "placeholder": "如 (?<year>\\d{4})-(?<month>\\d{2}) / (a)(b)(c) / ((a)(b))" }
+   ],
+   "compose": "{source}",
+   "example": "(?<year>\\d{4})-(?<month>\\d{2})",
+   "submitLabel": "分析",
+   "hint": "粘贴或输入正则；按编号列出捕获组及其正则片段（命名组显示名称）；并给出捕获组统计账本与 TSV。",
+   "empty": "输入正则，点击「分析」查看捕获组编号表",
+   "result": { "view": "rv06", "title": "分组编号表结果", "tag": "groupmap · 捕获组账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "命名组", "values": { "source": "(?<year>\\d{4})-(?<month>\\d{2})" } },
+    { "label": "编号组", "values": { "source": "(a)(b)(c)" } },
+    { "label": "嵌套", "values": { "source": "((a)(b))" } },
+    { "label": "混合", "values": { "source": "(\\d+)-(\\w+)" } }
+   ],
+   "shape": "regex-groupmap-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-groupmap-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

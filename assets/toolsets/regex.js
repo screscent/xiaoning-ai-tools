@@ -786,8 +786,12 @@ function reCaseConv(s){
   const outObj=new String(rawOut);outObj.__xnYCaseconvLedger={stats:stats,rows:rows};return outObj;
 }
 function reGroupMap(s){
-  const p=String(s).trim();
-  if(!p)return '输入正则，列出捕获组编号与片段';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const p=rawAll.trim();
+  if(p==='')return fail('请输入要分析的正则（如 (a)(?<year>\\d{4})）','source');
   const list=[],stack=[];let esc=false,cls=false;
   for(let i=0;i<p.length;i++){
     const ch=p[i];
@@ -807,8 +811,16 @@ function reGroupMap(s){
       if(k>=0)list[k].end=i;
     }
   }
-  if(!list.length)return '该正则没有捕获组';
-  return '捕获组 '+list.length+' 个\n'+list.map(g=>'g'+g.idx+(g.name?' ('+g.name+')':'')+'：'+(g.end>0?p.slice(g.start,g.end+1):p.slice(g.start))).join('\n');
+  if(!list.length)return fail('该正则没有捕获组','source');
+  const lines=list.map(function(g){return 'g'+g.idx+(g.name?' ('+g.name+')':'')+'：'+(g.end>0?p.slice(g.start,g.end+1):p.slice(g.start));});
+  const rawOut='捕获组 '+list.length+' 个\n'+lines.join('\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const n=list.length;
+  const items=[['捕获组',n],['输入字符',p.length],['输出字符',rawOut.length]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rows=items.map(function(it,k){return {rowId:'U'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:p.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(p).length:p.length),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,groups:n,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYGroupmapLedger={stats:stats,rows:rows};return outObj;
 }
 function reLangPort(s){
   const p=String(s).trim();
