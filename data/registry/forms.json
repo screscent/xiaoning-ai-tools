@@ -12769,6 +12769,7 @@
   },
   "ceilfloor": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "n",
@@ -12781,37 +12782,17 @@
    "compose": "{n}",
    "example": "3.7",
    "submitLabel": "计算",
-   "hint": "输入一个数字，点击「计算」得到取整对比计算结果。",
+   "hint": "输入一个数字，点击「计算」得到向下/向上/四舍五入/截断取整对比；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 ceilfloor 统计 TSV。",
    "empty": "输入数字后点击「计算」",
-   "result": {
-    "primaryIndex": 0
-   },
+   "result": { "view": "rv06", "title": "取整方式对比 结果", "tag": "ceilfloor · 取整账本", "primaryIndex": 0 },
    "presets": [
-    {
-     "label": "正小数",
-     "values": {
-      "n": "3.7"
-     }
-    },
-    {
-     "label": "负小数",
-     "values": {
-      "n": "-3.7"
-     }
-    },
-    {
-     "label": "半值",
-     "values": {
-      "n": "2.5"
-     }
-    },
-    {
-     "label": "整数",
-     "values": {
-      "n": "2"
-     }
-    }
-   ]
+    { "label": "正小数", "values": { "n": "3.7" } },
+    { "label": "负小数", "values": { "n": "-3.7" } },
+    { "label": "半值", "values": { "n": "2.5" } },
+    { "label": "整数", "values": { "n": "2" } }
+   ],
+   "shape": "num-ceilfloor-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "ceilfloor-modes-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   },
   "fraction": {
    "toolset": "num",
