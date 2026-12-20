@@ -272,13 +272,30 @@ function numFactor(s){
   const outObj=new String(rawOut);outObj.__xnYFactorLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function numRatio(s){
-  const p=String(s).split(/[,，:：=\s]+/).map(Number).filter(x=>!isNaN(x));
-  if(p.length<3)return '格式：2,3,4（表示 a:b = c:?）';
-  const [a,b,c]=p;
-  if(!a||!b)return '参数无效：a 与 b 不能为 0';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'a';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入数字：至少输入 3 个数字（逗号或空格分隔）','a');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','a');
+  const t=sval.trim();
+  if(!t)return fail('请输入数字：至少输入 3 个数字（逗号或空格分隔）','a');
+  const p=t.split(/[,，:：=\s]+/).map(Number).filter(x=>!isNaN(x));
+  if(p.some(x=>!Number.isFinite(x)))return fail('格式错误：请输入数字（逗号或空格分隔）','a');
+  if(p.length<3)return fail('格式错误：至少需要 3 个数字 a、b、c（如 2,3,4）','a');
+  const a=p[0],b=p[1],c=p[2];
+  if(!a||!b)return fail('请输入有效数值：a 与 b 不能为 0（如 2,3,4）','a');
   const x=b*c/a;
-  return '比例 '+a+':'+b+' = '+c+':'+(+x.toFixed(4))+
-    '\n交叉相乘：'+b+'×'+c+' ÷ '+a+' = '+(+x.toFixed(4));
+  if(!Number.isFinite(x))return fail('数值过大：比例计算溢出（b×c/a 过大）','a');
+  const xv=+x.toFixed(4);
+  if(!Number.isFinite(xv))return fail('数值过大：比例计算溢出（b×c/a 过大）','a');
+  const rawOut='比例 '+a+':'+b+' = '+c+':'+xv+'\n交叉相乘：'+b+'×'+c+' ÷ '+a+' = '+xv;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','a');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'RT'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYRatioLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function numRangeStat(s){
   const LIMITS={input:1000,output:10000};

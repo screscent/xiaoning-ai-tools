@@ -12279,6 +12279,7 @@
   },
   "ratio": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "a",
@@ -12305,9 +12306,12 @@
    "compose": "{a},{b},{c}",
    "example": "2,3,4",
    "submitLabel": "计算",
-   "hint": "输入 a、b、c 三个数值（a:b = c:?），点击「计算」得到比例计算结果。",
+   "hint": "输入 a、b、c 三个数值（a:b = c:?），点击「计算」得到比例换算（未知项与交叉相乘过程）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 ratio 统计 TSV。",
    "empty": "输入 a、b、c 后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "比例换算 结果",
+    "tag": "ratio · 统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12343,7 +12347,17 @@
       "c": "4"
      }
     }
-   ]
+   ],
+   "shape": "num-ratio-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "ratio-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "loan": {
    "toolset": "num",
