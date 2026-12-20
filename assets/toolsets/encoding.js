@@ -4194,25 +4194,43 @@ function b64Bulk(s){
   const outObj=new String(rawOut);outObj.__xnYB64LinesLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function cookieJson(s){
-  const t=String(s).trim();
-  if(!t)return '粘贴 Cookie 字符串（a=1; b=2）或 JSON 对象';
-  if(t.startsWith('{')){
-    let o;try{o=JSON.parse(t)}catch(e){return 'JSON 解析失败：'+e.message}
-    if(!o||typeof o!=='object'||Array.isArray(o))return '需要 JSON 对象';
-    return Object.keys(o).map(k=>k+'='+encodeURIComponent(o[k])).join('; ');
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：至少输入 1 个字符','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const t=sval.trim();
+  let rawOut=null,mode='decode';
+  if(!t){
+    rawOut='粘贴 Cookie 字符串（a=1; b=2）或 JSON 对象';
+  }else if(t.startsWith('{')){
+    mode='encode';
+    let o;try{o=JSON.parse(t)}catch(e){rawOut='JSON 解析失败：'+e.message}
+    if(rawOut===null){
+      if(!o||typeof o!=='object'||Array.isArray(o))rawOut='需要 JSON 对象';
+      else rawOut=Object.keys(o).map(k=>k+'='+encodeURIComponent(o[k])).join('; ');
+    }
+  }else{
+    mode='decode';
+    const out={};
+    t.split(';').forEach(part=>{
+      const i=part.indexOf('=');
+      if(i<0)return;
+      const k=part.slice(0,i).trim(),v=part.slice(i+1).trim();
+      if(!k)return;
+      let dv=v;try{dv=decodeURIComponent(v)}catch(e){}
+      out[k]=dv;
+    });
+    rawOut=JSON.stringify(out,null,2);
   }
-  const out={};
-  t.split(';').forEach(part=>{
-    const i=part.indexOf('=');
-    if(i<0)return;
-    const k=part.slice(0,i).trim(),v=part.slice(i+1).trim();
-    if(!k)return;
-    let dv=v;try{dv=decodeURIComponent(v)}catch(e){}
-    out[k]=dv;
-  });
-  return JSON.stringify(out,null,2);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=(typeof TextEncoder!=='undefined'?new TextEncoder().encode(sval).length:sval.length),outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'CJ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:mode,inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYCookieJsonLedger={stats:stats,rows:rowsOut};return outObj;
 }
-
 // ===== 编码补充（CRC32 / Data URI / 字节多进制视图）=====
 function crc32Info(s){
   const b=new TextEncoder().encode(String(s));

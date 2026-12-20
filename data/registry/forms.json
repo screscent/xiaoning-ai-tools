@@ -41845,6 +41845,27 @@
    ],
    "shape": "encoding-bytes-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "bytes-multiradix-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::cookie": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "Cookie 或 JSON 对象", "default": "a=1; b=2", "placeholder": "粘贴 Cookie 字符串（a=1; b=2）或 JSON 对象（以 { 开头）" }
+   ],
+   "compose": "{source}",
+   "example": "a=1; b=2",
+   "submitLabel": "转换",
+   "hint": "以 { 开头按 JSON→Cookie（对象键值 encodeURIComponent，分号空格连接）；否则按 Cookie→JSON（分号分隔，key=value 去空白，decodeURIComponent 解码失败保留原值，输出 2 空格美化 JSON）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 Cookie/JSON TSV。",
+   "empty": "粘贴 Cookie 字符串或 JSON 对象后点击「转换」",
+   "result": { "view": "rv06", "title": "Cookie 与 JSON 互转结果", "tag": "cookie · 转换账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "Cookie→JSON", "values": { "source": "a=1; b=2" } },
+    { "label": "JSON→Cookie", "values": { "source": "{\"a\":\"1\",\"b\":\"2\"}" } },
+    { "label": "编码 Cookie", "values": { "source": "q=%E4%BD%A0%E5%A5%BD; e=%F0%9F%98%80" } },
+    { "label": "中文值", "values": { "source": "name=小凝; city=上海" } }
+   ],
+   "shape": "encoding-cookie-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "cookie-json-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
