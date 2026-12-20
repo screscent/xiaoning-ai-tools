@@ -41110,6 +41110,27 @@
    ],
    "shape": "regex-caseconv-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-caseconv-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::classbuild": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 2, "label": "字符类片段", "default": "a-z,0-9", "placeholder": "如 a-z,0-9,_（逗号 / 中文逗号 / 空格分隔）" }
+   ],
+   "compose": "{source}",
+   "example": "a-z,0-9",
+   "submitLabel": "生成",
+   "hint": "粘贴或输入字符类片段（逗号/中文逗号/空格分隔，如 a-z / 0-9 / _）；生成正则字符类并统计片段、范围与单字符；并给出字符类统计账本与 TSV。",
+   "empty": "输入字符类片段，点击「生成」查看正则字符类",
+   "result": { "view": "rv06", "title": "字符类生成结果", "tag": "classbuild · 字符类账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "范围", "values": { "source": "a-z,0-9" } },
+    { "label": "标识符", "values": { "source": "a-z,A-Z,0-9,_" } },
+    { "label": "需转义", "values": { "source": "a-z,]" } },
+    { "label": "无范围", "values": { "source": "^,_" } }
+   ],
+   "shape": "regex-classbuild-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-classbuild-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

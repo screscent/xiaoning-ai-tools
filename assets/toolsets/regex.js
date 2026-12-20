@@ -565,13 +565,25 @@ function reRefConv(s){
   return '引用转换\nJS / PHP：'+(hasJs?rep:toJs)+'\nPython / PCRE：'+(hasPy?rep:toPy)+'\n正则：'+pat;
 }
 function reClassBuild(s){
-  const raw=String(s).trim();
-  if(!raw)return '输入字符类片段，支持 a-z / 0-9 / _ ，逗号分隔';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const raw=rawAll.trim();
+  if(!raw)return fail('输入字符类片段，支持 a-z / 0-9 / _ ，逗号分隔','source');
   const parts=raw.split(/[,，\s]+/).filter(Boolean);
   const esc=x=>x.replace(/\\/g,'\\\\').replace(/\]/g,'\\]').replace(/^\^/,'\\^');
   const body=parts.map(esc).join('');
   const ranges=parts.filter(x=>/^.\-.$/.test(x)).length;
-  return '正则字符类 ['+body+']\n片段 '+parts.length+'｜范围 '+ranges+'｜单字符 '+(parts.length-ranges)+'\n用法：new RegExp("['+body+']+") 匹配连续字符';
+  const singles=parts.length-ranges;
+  const rawOut='正则字符类 ['+body+']\n片段 '+parts.length+'｜范围 '+ranges+'｜单字符 '+singles+'\n用法：new RegExp("['+body+']+") 匹配连续字符';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const olines=rawOut.split('\n').length;
+  const items=[['片段数',parts.length],['范围数',ranges],['单字符数',singles]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rows=items.map(function(it,k){return {rowId:'K'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:ranges?'ok':'warn',inputChars:rawAll.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(rawAll).length:rawAll.length),outputChars:rawOut.length,outputLines:olines,fragments:parts.length,ranges:ranges,singles:singles,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYClassbuildLedger={stats:stats,rows:rows};return outObj;
 }
 function reGreedy(s){
   const i=String(s).indexOf('@@');
