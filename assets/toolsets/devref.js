@@ -6390,38 +6390,54 @@ function namingDetail([key,name,rule,example,scene,cat,tip]){
   return [name+' — '+rule,'分类：'+cat,'规则：'+rule,'示例：'+example,'场景：'+scene,'提示：'+tip].join('\n');
 }
 function namingRef(s){
-  const raw=String(s).trim();
-  if(!raw)return '请输入关键词（如 驼峰 / 下划线 / 常量 / 环境变量）';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'query';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','query');
+  const raw=rawAll.trim();
+  const emptyMsg='请输入关键词（如 驼峰 / 下划线 / 常量 / 环境变量）';
+  if(!raw)return fail(emptyMsg,'query');
   const toks=raw.toLowerCase().split(/[\s,，、/]+/).filter(t=>t&&t!=='naming'&&t!=='命名');
-  if(!toks.length)return '请输入关键词（如 驼峰 / 下划线 / 常量 / 环境变量）';
+  if(!toks.length)return fail(emptyMsg,'query');
   const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   const has=(hay,t)=>/^[a-z0-9._-]+$/.test(t)
     ?new RegExp('(^|[^a-z0-9])'+esc(t)+'([^a-z0-9]|$)').test(hay)
     :hay.includes(t);
   const q=raw.toLowerCase();
+  let rawOut='';
+  let hits=0;
   const exact=NAMING_REF.find(([key,name,,, , , ,aliases])=>key===q||name.toLowerCase()===q||(aliases||[]).some(x=>x.toLowerCase()===q));
-  if(exact)return namingDetail(exact);
-  if(toks.length===1){
+  if(exact){rawOut=namingDetail(exact);hits=1;}
+  else if(toks.length===1&&NAMING_REF.find(([key,name,,, , , ,aliases])=>key===toks[0]||name.toLowerCase()===toks[0]||(aliases||[]).some(x=>x.toLowerCase()===toks[0]))){
     const one=NAMING_REF.find(([key,name,,, , , ,aliases])=>key===toks[0]||name.toLowerCase()===toks[0]||(aliases||[]).some(x=>x.toLowerCase()===toks[0]));
-    if(one)return namingDetail(one);
-  }
-  let hit=NAMING_REF.filter(([key,name,rule,example,scene,cat,tip,aliases])=>{
-    const hay=[key,name,rule,scene,cat,tip].concat(aliases||[]).join(' ').toLowerCase();
-    return toks.every(t=>t.length>=2&&has(hay,t));
-  });
-  if(!hit.length){
-    hit=NAMING_REF.filter(([key,name,rule,example])=>toks.every(t=>t.length>=2&&example.toLowerCase().includes(t)));
-  }
-  if(hit.length===1)return namingDetail(hit[0]);
-  if(hit.length>1){
-    const groups=[];
-    for(const cat of NAMING_CAT_ORDER){
-      const rows=hit.filter(x=>x[5]===cat);
-      if(rows.length)groups.push('['+cat+']\n'+rows.map(([key,name,rule,example])=>name+'：'+example+'\n '+rule).join('\n'));
+    rawOut=namingDetail(one);hits=1;
+  }else{
+    let hit=NAMING_REF.filter(([key,name,rule,example,scene,cat,tip,aliases])=>{
+      const hay=[key,name,rule,scene,cat,tip].concat(aliases||[]).join(' ').toLowerCase();
+      return toks.every(t=>t.length>=2&&has(hay,t));
+    });
+    if(!hit.length){
+      hit=NAMING_REF.filter(([key,name,rule,example])=>toks.every(t=>t.length>=2&&example.toLowerCase().includes(t)));
     }
-    return '匹配 '+hit.length+' 条：\n'+groups.join('\n');
+    if(hit.length===1){rawOut=namingDetail(hit[0]);hits=1;}
+    else if(hit.length>1){
+      const groups=[];
+      for(const cat of NAMING_CAT_ORDER){
+        const rows=hit.filter(x=>x[5]===cat);
+        if(rows.length)groups.push('['+cat+']\n'+rows.map(([key,name,rule,example])=>name+'：'+example+'\n '+rule).join('\n'));
+      }
+      rawOut='匹配 '+hit.length+' 条：\n'+groups.join('\n');hits=hit.length;
+    }else{
+      return fail('失败：未找到「'+raw+'」，可试 驼峰 / 下划线 / 常量 / 环境变量','query');
+    }
   }
-  return '失败：未找到「'+raw+'」，可试 驼峰 / 下划线 / 常量 / 环境变量';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','query');
+  const linesArr=rawOut.split('\n');const outLines=linesArr.length;const tokens=toks.length;
+  const vals=[['命中条数',hits],['关键词数',tokens],['输出行数',outLines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:outLines,hits:hits,tokens:tokens,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYNamingLedger={stats:stats,rows:rows};return outObj;
 }
 const GITIGNORE_REF=[
  ['node','Node.js / 前端','node_modules/\ndist/\nbuild/\ncoverage/','依赖与缓存目录','前端','保留 .env.example 供他人参考',['npm','前端']],

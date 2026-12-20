@@ -34599,8 +34599,14 @@
    "compose": "{query}",
    "example": "驼峰",
    "submitLabel": "查询",
-   "hint": "关键词大小写无关，可带 naming 前缀；输出规则、示例、场景与注意点。",
+   "hint": "关键词大小写无关，可带 naming 前缀；输出规则、示例、场景与注意点；并给出 naming 字段账本与 naming TSV。",
    "empty": "输入关键词（如 驼峰 / 下划线 / 常量），点击「查询」查看约定",
+   "result": {
+    "view": "rv06",
+    "title": "naming 结果",
+    "tag": "naming · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "驼峰",
@@ -34626,7 +34632,17 @@
       "query": "xyz"
      }
     }
-   ]
+   ],
+   "shape": "devref-naming-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-naming-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::gitignore": {
    "toolset": "devref",
