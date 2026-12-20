@@ -41992,6 +41992,27 @@
    ],
    "shape": "encoding-htmlent-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "htmlent-esc-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::jwt": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "输入内容（JWT 或 Bearer JWT）", "default": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IuWwj-WHnSIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjo0MTAyNDQ0ODAwfQ.sig", "placeholder": "粘贴 JWT（header.payload.signature）或 Bearer 令牌" }
+   ],
+   "compose": "{source}",
+   "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IuWwj-WHnSIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjo0MTAyNDQ0ODAwfQ.sig",
+   "submitLabel": "解码",
+   "hint": "粘贴 JWT（header.payload.signature，可带 Bearer 前缀）：解码 header 与 payload，显示 exp/iat/nbf 与过期状态（不验签）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 JWT 解码 TSV。",
+   "empty": "粘贴 JWT 后点击「解码」",
+   "result": { "view": "rv06", "title": "JWT 解码查看 结果", "tag": "jwt · 解码账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例令牌", "values": { "source": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IuWwj-WHnSIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjo0MTAyNDQ0ODAwfQ.sig" } },
+    { "label": "已过期", "values": { "source": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1MSIsImV4cCI6MTAwMDAwMDAwMH0.sig" } },
+    { "label": "无时间声明", "values": { "source": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1MSIsInJvbGUiOiJhZG1pbiJ9.sig" } },
+    { "label": "Bearer 前缀", "values": { "source": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1MSJ9.sig" } }
+   ],
+   "shape": "encoding-jwt-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "jwt-decode-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

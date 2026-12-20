@@ -3486,22 +3486,34 @@ function portLookup(s){
   return hit.length?hit.map(k=>k+' → '+PORTS[k]).join('\n'):'未收录该服务'
 }
 function jwtDecode(s){
-  const t=String(s).trim().replace(/^Bearer\s+/i,'');
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：至少输入 1 个字符','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const t=sval.trim().replace(/^Bearer\s+/i,'');
   const parts=t.split('.');
-  if(parts.length!==3)return '格式：JWT 三段（header.payload.signature）';
+  if(parts.length!==3)return fail('格式错误：JWT 三段（header.payload.signature）','source');
   const dec=x=>{
     const b=x.replace(/-/g,'+').replace(/_/g,'/');
     const pad=b+'='.repeat((4-b.length%4)%4);
     try{return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(pad),c=>c.charCodeAt(0))))}catch(e){return null}
   };
   const h=dec(parts[0]),p=dec(parts[1]);
-  if(!h||!p)return '✗ 无法解码（需为合法 Base64URL JSON）';
+  if(!h||!p)return fail('解码失败：无法解码（需为合法 Base64URL JSON）','source');
   const out=['Header: '+JSON.stringify(h),'Payload: '+JSON.stringify(p,null,2)];
   if(p.exp)out.push('exp: '+new Date(p.exp*1000).toISOString()+'（'+(Date.now()>p.exp*1000?'已过期':'未过期')+'）');
   if(p.iat)out.push('iat: '+new Date(p.iat*1000).toISOString());
   if(p.nbf)out.push('nbf: '+new Date(p.nbf*1000).toISOString());
   out.push('提示：仅解码不校验签名，勿粘贴生产令牌');
-  return out.join('\n');
+  const rawOut=out.join('\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'JW'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:'decode',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYJwtDecodeLedger={stats:stats,rows:rowsOut};return outObj;
 }
 const HDR={
  'content-type':'资源媒体类型（如 application/json）',
