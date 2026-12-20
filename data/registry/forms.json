@@ -33984,8 +33984,14 @@
    "compose": "{query}",
    "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IuWwj-WHnSIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjo0MTAyNDQ0ODAwfQ.sig",
    "submitLabel": "解码",
-   "hint": "粘贴 JWT（Bearer 可省略）；仅解码 header/payload 与时间状态，不校验签名。",
+   "hint": "粘贴 JWT（Bearer 可省略）；仅解码 header/payload 与时间状态，不校验签名；并给出 jwt 字段账本与 jwt TSV。",
    "empty": "粘贴 JWT，再点击「解码」",
+   "result": {
+    "view": "rv06",
+    "title": "jwt 结果",
+    "tag": "jwt · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "正常",
@@ -34011,7 +34017,17 @@
       "query": "!!!.@@@.###"
      }
     }
-   ]
+   ],
+   "shape": "devref-jwt-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-jwt-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::header": {
    "toolset": "devref",

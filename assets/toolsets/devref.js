@@ -3166,10 +3166,14 @@ function portLookup(s){
   return hit.map(k=>k+' → '+PORTS[k]).join('\n');
 }
 function jwtDecode(s){
-  const raw=String(s).trim().replace(/^Bearer\s+/i,'').trim();
-  if(!raw)return '请输入 JWT（Bearer 可省略）';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'query';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','query');
+  const raw=rawAll.trim().replace(/^Bearer\s+/i,'').trim();
+  if(!raw)return fail('请输入 JWT（Bearer 可省略）','query');
   const parts=raw.split('.');
-  if(parts.length!==3)return '格式：JWT 需三段（header.payload.signature），当前 '+parts.length+' 段';
+  if(parts.length!==3)return fail('格式：JWT 需三段（header.payload.signature），当前 '+parts.length+' 段','query');
   const dec=(x,label)=>{
     if(!x)return {err:'失败：'+label+' 段为空'};
     const b=x.replace(/-/g,'+').replace(/_/g,'/');
@@ -3181,13 +3185,13 @@ function jwtDecode(s){
     }catch(e){return {err:'失败：无法解码 '+label+' 段（需为 Base64URL JSON）'}}
   };
   const h=dec(parts[0],'Header'),p=dec(parts[1],'Payload');
-  if(h.err)return h.err;if(p.err)return p.err;
+  if(h.err)return fail(h.err,'query');if(p.err)return fail(p.err,'query');
   const out=['Header: '+JSON.stringify(h.val),'Payload: '+JSON.stringify(p.val,null,2)];
   const now=Date.now();
   for(const k of ['exp','iat','nbf']){
     if(!(k in p.val))continue;
     const v=p.val[k];
-    if(typeof v!=='number'||!isFinite(v))return '失败：'+k+' 需为秒级时间戳';
+    if(typeof v!=='number'||!isFinite(v))return fail('失败：'+k+' 需为秒级时间戳','query');
     const iso=new Date(v*1000).toISOString();
     let state='';
     if(k==='exp')state=now>v*1000?'（已过期）':'（未过期）';
@@ -3196,7 +3200,15 @@ function jwtDecode(s){
   }
   out.push('Signature: '+parts[2].length+' 字符（仅解码，不校验签名）');
   out.push('提示：勿粘贴生产令牌');
-  return out.join('\n');
+  const rawOut=out.join('\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','query');
+  const linesArr=rawOut.split('\n');const outLines=linesArr.length;
+  const tokens=raw.split(/\s+/).filter(Boolean).length;
+  const vals=[['命中条数',1],['关键词数',tokens],['输出行数',outLines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:outLines,hits:1,tokens:tokens,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYJwtrefLedger={stats:stats,rows:rows};return outObj;
 }
 const HDR_DB=[
  {n:'content-type',c:'Content-Type',m:'资源媒体类型',dir:'响应（请求体也可用）',cat:'内容协商',a:['type','mime','媒体类型'],v:'application/json; charset=utf-8',d:'声明报文体的媒体类型与字符集'},
