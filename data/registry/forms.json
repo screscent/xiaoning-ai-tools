@@ -43187,6 +43187,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::sitemap": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "网址列表",
+     "default": "https://example.com/tools\nhttps://example.com/minify",
+     "placeholder": "每行一个 http(s) 网址（无效行自动跳过）"
+    }
+   ],
+   "compose": "{source}",
+   "example": "https://example.com/tools\nhttps://example.com/minify",
+   "submitLabel": "生成",
+   "hint": "每行一个 http(s) 网址点击「生成」输出 sitemap XML；并给出网址数/HTTPS 数/不同域名统计账本与 TSV。",
+   "empty": "每行一个 http(s) 网址后点击「生成」，查看 sitemap.xml 输出与统计账本",
+   "result": {
+    "view": "rv06",
+    "title": "Sitemap 生成结果",
+    "tag": "sitemap · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "source": "https://example.com/tools\nhttps://example.com/minify"
+     }
+    },
+    {
+     "label": "单条",
+     "values": {
+      "source": "https://example.com/a"
+     }
+    },
+    {
+     "label": "含无效行",
+     "values": {
+      "source": "https://example.com/a\nnot a url\nftp://example.com/x\nhttp://example.com/b"
+     }
+    },
+    {
+     "label": "转义",
+     "values": {
+      "source": "https://example.com/a&b<c>d"
+     }
+    }
+   ],
+   "shape": "xml-sitemap-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sitemap-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
