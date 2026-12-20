@@ -42097,6 +42097,27 @@
    ],
    "shape": "encoding-u16-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "u16-codeunit-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::uni": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "输入内容（文本或 \\uXXXX 序列）", "default": "Hello, 小凝!", "placeholder": "输入文本自动 \\uXXXX 转义；含 \\uXXXX 的纯 ASCII 自动反转义" }
+   ],
+   "compose": "{source}",
+   "example": "Hello, 小凝!",
+   "submitLabel": "转换",
+   "hint": "含 \\uXXXX 的纯 ASCII 输入自动反转义（支持 \\u{hex} 与代理对），否则按码点转义（BMP → \\uXXXX，astral → \\u{hex}，原串不 trim）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 Unicode 转义 TSV。",
+   "empty": "输入文本或 \\uXXXX 序列后点击「转换」",
+   "result": { "view": "rv06", "title": "Unicode 转义 结果", "tag": "uni · 转义账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例文本", "values": { "source": "Hello, 小凝!" } },
+    { "label": "转义解码", "values": { "source": "\\u0048\\u0065\\u006c\\u006c\\u006f" } },
+    { "label": "中文解码", "values": { "source": "\\u4f60\\u597d" } },
+    { "label": "长句", "values": { "source": "The quick brown fox jumps over the lazy dog" } }
+   ],
+   "shape": "encoding-uni-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "uni-escape-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

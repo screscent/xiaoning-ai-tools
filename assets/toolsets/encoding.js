@@ -4069,11 +4069,26 @@ function b58Decode(s){
   try{return new TextDecoder().decode(new Uint8Array(bytes))}catch(e){return '解码失败'}
 }
 function uniEsc(s){
-  if(!s)return '输入文本，转为 \\uXXXX；以 \\u 开头的输入会反转义';
-  if(/\\u[0-9a-fA-F]{4}/.test(s)&&!/[^\x00-\x7f]/.test(s)){
-    return s.replace(/\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})/g,(m,a,b)=>String.fromCodePoint(parseInt(a||b,16)))
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：至少输入 1 个字符','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  let rawOut='',stMode='';
+  if(/\\u[0-9a-fA-F]{4}/.test(sval)&&!/[^\x00-\x7f]/.test(sval)){
+    try{rawOut=sval.replace(/\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})/g,(m,a,b)=>String.fromCodePoint(parseInt(a||b,16)));stMode='decode'}
+    catch(e){return fail('解码失败：请输入合法的 \\uXXXX 序列','source')}
+  }else{
+    rawOut=[...sval].map(c=>{const cp=c.codePointAt(0);return cp>0xffff?'\\u{'+cp.toString(16)+'}':'\\u'+cp.toString(16).padStart(4,'0')}).join('');
+    stMode='encode';
   }
-  return [...s].map(c=>{const cp=c.codePointAt(0);return cp>0xffff?`\\u{${cp.toString(16)}}`:`\\u${cp.toString(16).padStart(4,'0')}`}).join('')
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'UE'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:stMode,inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYUescLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function encAll(s){
   const LIMITS={input:1000,output:60000};
