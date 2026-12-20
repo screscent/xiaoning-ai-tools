@@ -34851,8 +34851,14 @@
    "compose": "{query}",
    "example": "Pod",
    "submitLabel": "查询",
-   "hint": "资源名大小写无关；输出分类、可直接 kubectl apply 的 YAML 与注意点。",
+   "hint": "资源名大小写无关；输出分类、可直接 kubectl apply 的 YAML 与注意点；并给出 k8s 字段账本与 k8s TSV。",
    "empty": "输入关键词（如 Pod / Deployment / Service），点击「查询」查看 YAML",
+   "result": {
+    "view": "rv06",
+    "title": "k8s 结果",
+    "tag": "k8s · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "Pod",
@@ -34878,7 +34884,17 @@
       "query": "xyz"
      }
     }
-   ]
+   ],
+   "shape": "devref-k8s-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-k8s-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::nginx": {
    "toolset": "devref",
