@@ -15228,6 +15228,7 @@
   },
   "cv": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "nums",
@@ -15240,37 +15241,17 @@
    "compose": "{nums}",
    "example": "1,2,3",
    "submitLabel": "计算",
-   "hint": "输入一组数字（逗号或空格分隔），点击「计算」得到变异系数计算结果。",
+   "hint": "输入一组数字（逗号或空格分隔），点击「计算」得到均值、标准差与变异系数；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 cv 统计 TSV。",
    "empty": "输入至少 2 个数字后点击「计算」",
-   "result": {
-    "primaryIndex": 0
-   },
+   "result": { "view": "rv06", "title": "变异系数 结果", "tag": "cv · 统计账本", "primaryIndex": 0 },
    "presets": [
-    {
-     "label": "常规",
-     "values": {
-      "nums": "1,2,3"
-     }
-    },
-    {
-     "label": "四数",
-     "values": {
-      "nums": "10,12,14,16"
-     }
-    },
-    {
-     "label": "零方差",
-     "values": {
-      "nums": "5,5,5"
-     }
-    },
-    {
-     "label": "均值为零",
-     "values": {
-      "nums": "-1,1"
-     }
-    }
-   ]
+    { "label": "常规", "values": { "nums": "1,2,3" } },
+    { "label": "四数", "values": { "nums": "10,12,14,16" } },
+    { "label": "零方差", "values": { "nums": "5,5,5" } },
+    { "label": "均值为零", "values": { "nums": "-1,1" } }
+   ],
+   "shape": "num-cv-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "cv-stats-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   },
   "adler": {
    "toolset": "hash",
