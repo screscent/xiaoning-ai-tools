@@ -12127,6 +12127,7 @@
   },
   "std": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "nums",
@@ -12139,9 +12140,12 @@
    "compose": "{nums}",
    "example": "1,2,3",
    "submitLabel": "计算",
-   "hint": "输入一组数字（逗号或空格分隔），点击「计算」得到标准差计算结果。",
+   "hint": "输入一组数字（逗号或空格分隔），点击「计算」得到标准差（平均、总体/样本标准差与方差）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 std 统计 TSV。",
    "empty": "输入至少 2 个数字后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "标准差 结果",
+    "tag": "std · 统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12169,7 +12173,17 @@
       "nums": "42"
      }
     }
-   ]
+   ],
+   "shape": "num-std-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "std-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "gcd": {
    "toolset": "num",

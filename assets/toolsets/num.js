@@ -346,14 +346,28 @@ function numRangeStat(s){
   const outObj=new String(rawOut);outObj.__xnYRangesLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function numStd(s){
-  const t=String(s).trim();
-  if(!t)return '参数无效：至少需要 2 个数字';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'nums';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入数字：至少输入 2 个数字（如 1,2,3）','nums');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','nums');
+  const t=sval.trim();
+  if(!t)return fail('请输入数字：至少输入 2 个数字（如 1,2,3）','nums');
   const a=t.split(/[\s,，]+/).map(Number).filter(x=>!isNaN(x));
-  if(a.length<2)return '参数无效：至少需要 2 个数字';
+  if(a.some(x=>!Number.isFinite(x)))return fail('格式错误：请输入数字（逗号或空格分隔）','nums');
+  if(a.length<2)return fail('格式错误：至少需要 2 个数字（如 1,2,3）','nums');
   const n=a.length,mean=a.reduce((x,y)=>x+y,0)/n;
   const v=a.reduce((x,y)=>x+(y-mean)**2,0);
-  return '个数 '+n+'｜平均 '+mean.toFixed(4)+'\n总体标准差 '+Math.sqrt(v/n).toFixed(4)+
-    '\n样本标准差 '+Math.sqrt(v/(n-1)).toFixed(4)+'\n方差（总体）'+(v/n).toFixed(4);
+  const popvar=v/n,samvar=v/(n-1),popstd=Math.sqrt(popvar),samstd=Math.sqrt(samvar);
+  if(![mean,popvar,samvar,popstd,samstd].every(Number.isFinite))return fail('数值过大：计算结果溢出（数值过大）','nums');
+  const rawOut='个数 '+n+'｜平均 '+mean.toFixed(4)+'\n总体标准差 '+popstd.toFixed(4)+'\n样本标准差 '+samstd.toFixed(4)+'\n方差（总体）'+popvar.toFixed(4);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','nums');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'SD'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYStdLedger={stats:stats,rows:rowsOut};return outObj;
 }
 // ===== 数字补充（等额本息 / 百分位数 / 加权平均）=====
 function numLoan(s){
