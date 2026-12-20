@@ -2284,12 +2284,29 @@ function xml2csv(s){
   const outObj=new String(rawOut);outObj.__xnYCsvLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function xmlEscTool(s){
-  const lines=String(s).split(/\r?\n/);
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：粘贴要转义或反转义的文本后点击「转换」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const lines=sval.split(/\r?\n/);
   let mode='e';
   if(/^[ed]$/i.test((lines[0]||'').trim()))mode=lines.shift().trim().toLowerCase();
   const body=lines.join('\n');
-  if(mode==='d')return body.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
-  return body.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+  if(body.length===0)return fail('请输入文本：粘贴要转义或反转义的文本后点击「转换」','source');
+  let rawOut=body,replaceCount=0;
+  if(mode==='d'){
+    rawOut=rawOut.replace(/&lt;/g,function(){replaceCount++;return '<';}).replace(/&gt;/g,function(){replaceCount++;return '>';}).replace(/&quot;/g,function(){replaceCount++;return '"';}).replace(/&apos;/g,function(){replaceCount++;return "'";}).replace(/&amp;/g,function(){replaceCount++;return '&';});
+  }else{
+    rawOut=rawOut.replace(/&/g,function(){replaceCount++;return '&amp;';}).replace(/</g,function(){replaceCount++;return '&lt;';}).replace(/>/g,function(){replaceCount++;return '&gt;';}).replace(/"/g,function(){replaceCount++;return '&quot;';}).replace(/'/g,function(){replaceCount++;return '&apos;';});
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length,bodyChars=body.length;
+  const items=[['替换处数',replaceCount],['输入字符',inputChars],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'XG'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:mode==='d'?'unescape':'escape',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,bodyChars:bodyChars,replaceCount:replaceCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYEscapeLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function xmlBalance(s){
   const LIMITS={input:1000,output:10000};

@@ -42753,6 +42753,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::escape": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "文本（可选首行方向 e/d）",
+     "default": "<a href=\"x\">Tom & Jerry's</a>",
+     "placeholder": "直接粘贴文本转义；首行写 d 再换行粘贴可反转义"
+    }
+   ],
+   "compose": "{source}",
+   "example": "<a href=\"x\">Tom & Jerry's</a>",
+   "submitLabel": "转换",
+   "hint": "直接粘贴文本后点击「转换」转义；首行写 d 再换行粘贴可反转义（首行 e 显式转义）；并给出替换处数/输入字符/输出字符统计账本与 TSV。",
+   "empty": "粘贴文本后点击「转换」，或首行写 d 再换行粘贴以反转义",
+   "result": {
+    "view": "rv06",
+    "title": "XML 转义与反转义结果",
+    "tag": "escape · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "source": "<a href=\"x\">Tom & Jerry's</a>"
+     }
+    },
+    {
+     "label": "含引号",
+     "values": {
+      "source": "He said \"hi\" & 'bye'"
+     }
+    },
+    {
+     "label": "反转义",
+     "values": {
+      "source": "d\n&lt;a href=&quot;x&quot;&gt;Tom &amp; Jerry&apos;s&lt;/a&gt;"
+     }
+    },
+    {
+     "label": "已是实体",
+     "values": {
+      "source": "&lt;x&gt;"
+     }
+    }
+   ],
+   "shape": "xml-escape-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "escape-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
