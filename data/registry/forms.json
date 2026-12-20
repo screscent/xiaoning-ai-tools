@@ -41467,6 +41467,27 @@
    ],
    "shape": "regex-rep-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-rep-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::risk": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 3, "label": "正则主体", "default": "(a+)+$", "placeholder": "正则主体（不含首尾斜杠），如 (a+)+$" }
+   ],
+   "compose": "{source}",
+   "example": "(a+)+$",
+   "submitLabel": "扫描",
+   "hint": "输入正则主体（不含首尾斜杠）；检测嵌套量词、(.*)+、未转义 .*、多分支、字符类量词与缺锚点等回溯风险；并给出风险统计与风险账本及 TSV。",
+   "empty": "输入正则主体后点击「扫描」（如 (a+)+$）",
+   "result": { "view": "rv06", "title": "回溯风险扫描结果", "tag": "risk · 风险账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "嵌套量词", "values": { "source": "(a+)+$" } },
+    { "label": "点星", "values": { "source": "(.*)+a" } },
+    { "label": "字符类", "values": { "source": "^[a+z]$" } },
+    { "label": "安全", "values": { "source": "^\\d{3}-\\d{4}$" } }
+   ],
+   "shape": "regex-risk-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-risk-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

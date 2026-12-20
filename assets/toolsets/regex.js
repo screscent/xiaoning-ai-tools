@@ -533,8 +533,12 @@ function reLib(s){
   const outObj=new String(rawOut);outObj.__xnYLibLedger={stats:stats,rows:rows};return outObj;
 }
 function reRisk(s){
-  const p=String(s).trim();
-  if(!p)return '输入正则主体（不含首尾斜杠），检测回溯风险';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const p=rawAll.trim();
+  if(!p)return fail('输入正则主体（不含首尾斜杠），检测回溯风险','source');
   const risks=[];
   if(/\([^)]*[+*]\)[+*]/.test(p))risks.push('嵌套量词（如 (a+)+）易灾难性回溯');
   if(/\(\.\*\)[+*]/.test(p))risks.push('(.*)+ 形式易灾难性回溯');
@@ -542,7 +546,13 @@ function reRisk(s){
   if(/\|.*\|/.test(p))risks.push('多分支交替，建议加锚点或改用字符类');
   if(/\[[^\]]*[+*][^\]]*\]/.test(p))risks.push('字符类内出现 +/*（多为字面量，可能非本意）');
   if(!/[\^$]/.test(p))risks.push('未使用 ^ 或 $ 锚点，匹配范围可能过大');
-  return (risks.length?'⚠ 风险 '+risks.length+' 项：\n- '+risks.join('\n- '):'✓ 未发现常见回溯风险')+'\n\n长度 '+p.length+'｜提示：最终请在目标文本上实测耗时';
+  const rawOut=(risks.length?'⚠ 风险 '+risks.length+' 项：\n- '+risks.join('\n- '):'✓ 未发现常见回溯风险')+'\n\n长度 '+p.length+'｜提示：最终请在目标文本上实测耗时';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const items=[['风险项',risks.length],['输入字符',p.length],['输出字符',rawOut.length]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'V'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:p.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(p).length:p.length),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,risks:risks.length,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYRiskLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function reFlags(s){
   const LIMITS={input:1000,output:10000};
