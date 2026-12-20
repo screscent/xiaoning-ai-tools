@@ -3169,17 +3169,34 @@ function gitHelp(s){
 }
 const PORTS={20:'FTP 数据',21:'FTP 控制',22:'SSH',23:'Telnet',25:'SMTP',53:'DNS',67:'DHCP',68:'DHCP 客户端',69:'TFTP',80:'HTTP',110:'POP3',123:'NTP',135:'RPC',137:'NetBIOS 名称',138:'NetBIOS 数据报',139:'NetBIOS 会话',143:'IMAP',161:'SNMP',162:'SNMP Trap',389:'LDAP',443:'HTTPS',445:'SMB',465:'SMTPS',514:'Syslog',587:'SMTP 提交',636:'LDAPS',873:'rsync',993:'IMAPS',995:'POP3S',1080:'SOCKS',1433:'SQL Server',1521:'Oracle',2049:'NFS',2181:'ZooKeeper',2375:'Docker',2376:'Docker TLS',3000:'Node 开发',3306:'MySQL',3389:'RDP',5432:'PostgreSQL',5601:'Kibana',5672:'AMQP',6379:'Redis',6443:'Kubernetes API',8080:'HTTP 备用',8443:'HTTPS 备用',8888:'Jupyter',9000:'PHP-FPM',9092:'Kafka',9200:'Elasticsearch',9300:'Elasticsearch 集群',11211:'Memcached',27017:'MongoDB'};
 function portLookup(s){
-  const raw=String(s).trim();
-  if(!raw)return '请输入端口号（1–65535）或服务名（如 redis / mysql）';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'query';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','query');
+  const raw=rawAll.trim();
+  const emptyMsg='请输入端口号（1–65535）或服务名（如 redis / mysql）';
+  if(!raw)return fail(emptyMsg,'query');
+  let rawOut='';
+  let hits=0;
   if(/^\d+$/.test(raw)){
     const n=+raw;
-    if(n<1||n>65535)return '格式：端口号需在 1–65535（如 443）';
-    return PORTS[n]?n+' → '+PORTS[n]:'失败：未收录端口 '+n+'，可试 443 / 3306 / 6379';
+    if(n<1||n>65535)return fail('格式：端口号需在 1–65535（如 443）','query');
+    if(!PORTS[n])return fail('失败：未收录端口 '+n+'，可试 443 / 3306 / 6379','query');
+    rawOut=n+' → '+PORTS[n];hits=1;
+  }else{
+    const q=raw.toLowerCase();
+    const hit=Object.keys(PORTS).filter(k=>PORTS[k].toLowerCase().indexOf(q)>=0);
+    if(!hit.length)return fail('失败：未收录服务「'+raw+'」，可试 http / ssh / mysql','query');
+    rawOut=hit.map(k=>k+' → '+PORTS[k]).join('\n');hits=hit.length;
   }
-  const q=raw.toLowerCase();
-  const hit=Object.keys(PORTS).filter(k=>PORTS[k].toLowerCase().indexOf(q)>=0);
-  if(!hit.length)return '失败：未收录服务「'+raw+'」，可试 http / ssh / mysql';
-  return hit.map(k=>k+' → '+PORTS[k]).join('\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','query');
+  const linesArr=rawOut.split('\n');const outLines=linesArr.length;
+  const tokens=raw.split(/\s+/).filter(Boolean).length;
+  const vals=[['命中条数',hits],['关键词数',tokens],['输出行数',outLines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:outLines,hits:hits,tokens:tokens,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPortLedger={stats:stats,rows:rows};return outObj;
 }
 function jwtDecode(s){
   const LIMITS={input:1000,output:10000};

@@ -33954,8 +33954,14 @@
    "compose": "{query}",
    "example": "443",
    "submitLabel": "查询",
-   "hint": "输入端口号（1–65535）或服务名（如 redis / mysql），双向查询。",
+   "hint": "输入端口号（1–65535）或服务名（如 redis / mysql），双向查询；并给出 port 字段账本与 port TSV。",
    "empty": "输入端口号或服务名，再点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "port 结果",
+    "tag": "port · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "443",
@@ -33981,7 +33987,17 @@
       "query": "9999"
      }
     }
-   ]
+   ],
+   "shape": "devref-port-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-port-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::jwt": {
    "toolset": "devref",
