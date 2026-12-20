@@ -41614,6 +41614,27 @@
    ],
    "shape": "regex-unique-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-unique-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::wsclass": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "文本", "default": "a b\tc\nd e　f", "placeholder": "粘贴文本，识别空格 / TAB / 换行 / 全角空格等不可见字符" }
+   ],
+   "compose": "{source}",
+   "example": "a b\tc\nd e　f",
+   "submitLabel": "执行",
+   "hint": "粘贴任意文本，识别空格 / TAB / 换行 / CR / NBSP / 全角空格 / 零宽字符 / BOM 等不可见字符；并给出空白统计与空白账本及 TSV。",
+   "empty": "粘贴文本，识别不可见空白字符",
+   "result": { "view": "rv06", "title": "空白字符识别结果", "tag": "wsclass · 空白账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "混合不可见", "values": { "source": "a b\tc\nd e　f" } },
+    { "label": "TAB与换行", "values": { "source": "a\tb\nc" } },
+    { "label": "全角空格", "values": { "source": "甲　乙" } },
+    { "label": "无空白", "values": { "source": "abcdef" } }
+   ],
+   "shape": "regex-wsclass-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-wsclass-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

@@ -887,13 +887,28 @@ function reGreedy(s){
 }
 const WS_NAMES={9:'TAB \\t',10:'LF \\n',13:'CR \\r',32:'SPACE',0xA0:'NBSP U+00A0',0x3000:'全角空格 U+3000',0x200B:'零宽空格 U+200B',0x200C:'ZWNJ U+200C',0x200D:'ZWJ U+200D',0xFEFF:'BOM U+FEFF'};
 function reWsClass(s){
-  const t=String(s);
-  if(!t)return '粘贴文本，识别不可见空白字符';
-  const cnt={};
-  for(const ch of t){const c=ch.codePointAt(0);if(WS_NAMES[c])cnt[c]=(cnt[c]||0)+1}
-  const keys=Object.keys(cnt).map(Number).sort((a,b)=>a-b);
-  if(!keys.length)return '未发现常见空白/不可见字符\n字符数 '+t.length;
-  return '发现 '+keys.length+' 类空白字符\n'+keys.map(c=>WS_NAMES[c]+' × '+cnt[c]).join('\n')+'\n总字符 '+t.length;
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const t=String(s==null?'':s);
+  if(t.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const totalChars=t.length;
+  let rawOut,kinds=0,wsCount=0;
+  if(!t){rawOut='粘贴文本，识别不可见空白字符';}
+  else{
+    const cnt={};
+    for(const ch of t){const c=ch.codePointAt(0);if(WS_NAMES[c]){cnt[c]=(cnt[c]||0)+1;wsCount++;}}
+    const keys=Object.keys(cnt).map(Number).sort((a,b)=>a-b);
+    kinds=keys.length;
+    if(!keys.length)rawOut='未发现常见空白/不可见字符\n字符数 '+totalChars;
+    else rawOut='发现 '+kinds+' 类空白字符\n'+keys.map(c=>WS_NAMES[c]+' × '+cnt[c]).join('\n')+'\n总字符 '+totalChars;
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=totalChars,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['空白种类',kinds],['空白总数',wsCount],['总字符',totalChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'WS'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:kinds?'ok':'warn',inputChars:inputChars,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(t).length:t.length),outputChars:outputChars,outputLines:outputLines,kinds:kinds,wsCount:wsCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYWsclassLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function reMultiline(s){
   const LIMITS={input:1000,output:10000};
