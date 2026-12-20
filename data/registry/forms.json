@@ -12620,6 +12620,7 @@
   },
   "scinot": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "n",
@@ -12632,9 +12633,12 @@
    "compose": "{n}",
    "example": "0.000123",
    "submitLabel": "计算",
-   "hint": "输入一个数字，点击「计算」得到科学计数计算结果。",
+   "hint": "输入一个数字，点击「计算」得到科学计数法结果（科学计数与普通写法）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 scinot 统计 TSV。",
    "empty": "输入数字后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "科学计数法 结果",
+    "tag": "scinot · 统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12662,7 +12666,17 @@
       "n": "0"
      }
     }
-   ]
+   ],
+   "shape": "num-scinot-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "scinot-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "zscore": {
    "toolset": "num",
