@@ -2795,35 +2795,55 @@ function qpConv(s){
 }
 const B45A='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
 function b45Conv(s){
-  const t=String(s).trim();
-  if(!t)return '输入文本或 Base45 字符串';
-  const looks=/^[0-9A-Z $%*+\-./:]+$/.test(t)&&!/[\u4e00-\u9fa5]/.test(t)&&t.length>=2;
-  if(looks){
-    const bytes=[];
-    try{
-      for(let i=0;i<t.length;){
-        const n=Math.min(3,t.length-i);
-        if(n===1)throw new Error('长度非法');
-        const c=[...t.slice(i,i+n)].map(ch=>{const v=B45A.indexOf(ch);if(v<0)throw new Error('非法字符 '+ch);return v});
-        const val=n===3?c[0]+c[1]*45+c[2]*2025:c[0]+c[1]*45;
-        bytes.push((val>>8)&255);
-        if(n===3)bytes.push(val&255);
-        i+=n;
-      }
-    }catch(e){return 'Base45 解码失败：'+e.message}
-    return 'Base45 解码\n'+new TextDecoder().decode(Uint8Array.from(bytes));
-  }
-  const bytes=new TextEncoder().encode(t);
-  let out='';
-  for(let i=0;i<bytes.length;i+=2){
-    if(i+1<bytes.length){
-      const v=bytes[i]*256+bytes[i+1];
-      out+=B45A[v%45]+B45A[Math.floor(v/45)%45]+B45A[Math.floor(v/2025)];
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：至少输入 1 个字符','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const t=sval.trim();
+  let rawOut=null,mode='encode';
+  if(!t){
+    rawOut='输入文本或 Base45 字符串';
+  }else{
+    const looks=/^[0-9A-Z $%*+\-./:]+$/.test(t)&&!/[\u4e00-\u9fa5]/.test(t)&&t.length>=2;
+    if(looks){
+      mode='decode';
+      const bytes=[];
+      let err=null;
+      try{
+        for(let i=0;i<t.length;){
+          const n=Math.min(3,t.length-i);
+          if(n===1)throw new Error('长度非法');
+          const c=[...t.slice(i,i+n)].map(ch=>{const v=B45A.indexOf(ch);if(v<0)throw new Error('非法字符 '+ch);return v});
+          const val=n===3?c[0]+c[1]*45+c[2]*2025:c[0]+c[1]*45;
+          bytes.push((val>>8)&255);
+          if(n===3)bytes.push(val&255);
+          i+=n;
+        }
+      }catch(e){err=e&&e.message?e.message:String(e)}
+      if(err!==null)rawOut='Base45 解码失败：'+err;
+      else rawOut='Base45 解码\n'+new TextDecoder().decode(Uint8Array.from(bytes));
     }else{
-      out+=B45A[bytes[i]%45]+B45A[Math.floor(bytes[i]/45)];
+      const bytes=new TextEncoder().encode(t);
+      let out='';
+      for(let i=0;i<bytes.length;i+=2){
+        if(i+1<bytes.length){
+          const v=bytes[i]*256+bytes[i+1];
+          out+=B45A[v%45]+B45A[Math.floor(v/45)%45]+B45A[Math.floor(v/2025)];
+        }else{
+          out+=B45A[bytes[i]%45]+B45A[Math.floor(bytes[i]/45)];
+        }
+      }
+      rawOut='Base45 编码（'+bytes.length+' 字节）\n'+out;
     }
   }
-  return 'Base45 编码（'+bytes.length+' 字节）\n'+out;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=(typeof TextEncoder!=='undefined'?new TextEncoder().encode(sval).length:sval.length),outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'BE'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:mode,inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYB45Ledger={stats:stats,rows:rowsOut};return outObj;
 }
 function hexB64Conv(s){
   const i=String(s).indexOf('\n');

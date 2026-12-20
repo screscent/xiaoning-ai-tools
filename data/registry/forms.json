@@ -41719,6 +41719,27 @@
    ],
    "shape": "encoding-b32hex-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "base32hex-codec-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::b45": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "待转换文本", "default": "Hello, 小凝!", "placeholder": "输入文本自动编码；全为 Base45 字符且长度 ≥2 自动解码" }
+   ],
+   "compose": "{source}",
+   "example": "Hello, 小凝!",
+   "submitLabel": "执行",
+   "hint": "输入文本自动按 RFC 9285（Base45 字母表 0-9A-Z 与 $%*+-./:，UTF-8 字节）编码：每 2 字节→3 字符、末尾 1 字节→2 字符；去除首尾空白后全部为 Base45 字符且长度 ≥2 时自动解码；下方编解码账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 Base45 TSV。",
+   "empty": "输入文本后点击「执行」，自动编码或识别解码",
+   "result": { "view": "rv06", "title": "Base45 编解码结果", "tag": "b45 · 编解码账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例文本", "values": { "source": "Hello, 小凝!" } },
+    { "label": "解码示例", "values": { "source": "X.CT3EGEC" } },
+    { "label": "中文短句", "values": { "source": "你好，小凝" } },
+    { "label": "Emoji", "values": { "source": "😀" } }
+   ],
+   "shape": "encoding-b45-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "base45-codec-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
