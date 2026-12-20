@@ -41971,6 +41971,27 @@
    ],
    "shape": "encoding-hexb64-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "hexb64-conv-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::htmlent": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "输入内容（首行方向 + 每行一条）", "default": "e\n<b>Hello</b> & \"小凝\"", "placeholder": "首行写 e 或 d，其后每行一条文本" }
+   ],
+   "compose": "{source}",
+   "example": "e\n<b>Hello</b> & \"小凝\"",
+   "submitLabel": "转义",
+   "hint": "首行写 e 把 & < > \" ' 转义为 HTML 实体，或写 d 把命名/数字实体反转义为文本（空行忽略）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 HTML 实体 TSV。",
+   "empty": "输入 e 或 d 与每行文本后点击「转义」",
+   "result": { "view": "rv06", "title": "HTML 实体批量转义 结果", "tag": "htmlent · 转义账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例转义", "values": { "source": "e\n<b>Hello</b> & \"小凝\"" } },
+    { "label": "反向反转义", "values": { "source": "d\n&lt;b&gt; &amp; &quot;x&quot; &#39;y&#39;" } },
+    { "label": "中文标签", "values": { "source": "e\n你好，<小凝>" } },
+    { "label": "长句", "values": { "source": "e\nThe quick brown fox jumps over the lazy dog" } }
+   ],
+   "shape": "encoding-htmlent-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "htmlent-esc-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

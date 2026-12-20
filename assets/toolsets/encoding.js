@@ -4179,11 +4179,16 @@ function hexDump(s){
   const outObj=new String(rawOut);outObj.__xnYHexDumpLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function entBulk(s){
-  const lines=String(s).split(/\r?\n/);
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：至少输入 1 个字符','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const lines=sval.split(/\r?\n/);
   const mode=(lines.shift()||'').trim().toLowerCase();
-  if(mode!=='e'&&mode!=='d')return '首行写 e（转义）或 d（反转义），其后每行一条';
-  const rows=lines.filter(x=>x!=='' );
-  if(!rows.length)return '方向后每行一条文本';
+  if(mode!=='e'&&mode!=='d')return fail('格式错误：首行写 e（转义）或 d（反转义），其后每行一条','source');
+  const rows=lines.filter(x=>x!=='');
+  if(!rows.length)return fail('请输入内容：方向后每行一条文本','source');
   const named={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
   const rev={'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'",'&apos;':"'",'&nbsp;':' '};
   const out=rows.map(x=>mode==='e'
@@ -4193,7 +4198,14 @@ function entBulk(s){
         if(k[0]==='#'){const cp=k[1]==='x'||k[1]==='X'?parseInt(k.slice(2),16):parseInt(k.slice(1),10);return isFinite(cp)?String.fromCodePoint(cp):m}
         return m;
       }));
-  return out.join('\n')+'\n\n共 '+rows.length+' 行';
+  const rawOut=out.join('\n')+'\n\n共 '+rows.length+' 行';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'HE'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:mode==='e'?'encode':'decode',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYHtmlEntLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function b64Bulk(s){
   const LIMITS={input:1000,output:10000};
