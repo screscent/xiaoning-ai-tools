@@ -4359,14 +4359,29 @@ function byteViews(s){
 }
 // ===== 编码再补充（国际化域名 / UTF-8 合法性）=====
 function punycodeConv(s){
-  const t=String(s).trim();
-  if(!t)return '格式：中文.com 或 xn--fiq228c.com';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：至少输入 1 个字符','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const t=sval.trim();
+  if(!t)return fail('请输入文本：至少输入 1 个字符','source');
+  let hostname,isPuny;
   try{
-    const isPuny=/^xn--/i.test(t)||/\.xn--/i.test(t);
+    isPuny=/^xn--/i.test(t)||/\.xn--/i.test(t);
     const u=new URL('https://'+t);
-    if(isPuny)return 'Punycode: '+t+'\nUnicode: '+u.hostname+'\n提示：浏览器地址栏通常显示 Unicode 形式';
-    return 'Unicode: '+t+'\nPunycode: '+u.hostname+'\n提示：DNS 注册与证书使用 Punycode 形式';
-  }catch(e){return '域名无效：'+e.message}
+    hostname=u.hostname;
+  }catch(e){return fail('域名无效：请输入合法域名（如 中文.com 或 xn--fiq228c.com）','source')}
+  const rawOut=isPuny
+    ? 'Punycode: '+t+'\nUnicode: '+hostname+'\n提示：浏览器地址栏通常显示 Unicode 形式'
+    : 'Unicode: '+t+'\nPunycode: '+hostname+'\n提示：DNS 注册与证书使用 Punycode 形式';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'PY'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:isPuny?'decode':'encode',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPunyLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function utf8Check(s){
   const t=String(s).trim().replace(/^0x/i,'');

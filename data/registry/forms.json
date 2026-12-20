@@ -42013,6 +42013,27 @@
    ],
    "shape": "encoding-jwt-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "jwt-decode-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::puny": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "输入域名（中文域名或 xn-- Punycode）", "default": "中文.com", "placeholder": "输入中文域名或 xn-- Punycode 域名" }
+   ],
+   "compose": "{source}",
+   "example": "中文.com",
+   "submitLabel": "转换",
+   "hint": "输入中文域名转 Punycode，或输入 xn-- 域名按 Punycode 查看（含 .中国 等 IDN 顶级域）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出国际化域名 TSV。",
+   "empty": "输入域名后点击「转换」",
+   "result": { "view": "rv06", "title": "国际化域名转换 结果", "tag": "puny · 域名账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例中文域名", "values": { "source": "中文.com" } },
+    { "label": "Punycode 反向", "values": { "source": "xn--fiq228c.com" } },
+    { "label": "中文顶级域", "values": { "source": "中文.中国" } },
+    { "label": "长域名", "values": { "source": "中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文中文.com" } }
+   ],
+   "shape": "encoding-puny-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "puny-domain-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
