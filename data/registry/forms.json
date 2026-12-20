@@ -41383,6 +41383,27 @@
    ],
    "shape": "regex-multiline-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-multiline-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::named": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 3, "label": "正则与文本", "default": "(?<year>\\d{4})@@2026", "placeholder": "pattern@@text，如 (?<year>\\d{4})@@2026；文本可多行" }
+   ],
+   "compose": "{source}",
+   "example": "(?<year>\\d{4})@@2026",
+   "submitLabel": "提取",
+   "hint": "输入 pattern@@text（如 (?<year>\\d{4})@@2026）；只提取命名组并逐条列出名称与值；无命名组时提示 (?<name>...) 用法；并给出命名分组账本与 TSV。",
+   "empty": "输入 pattern@@text 后点击「提取」（如 (?<year>\\d{4})@@2026）",
+   "result": { "view": "rv06", "title": "命名分组提取结果", "tag": "named · 命名账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "年份", "values": { "source": "(?<year>\\d{4})@@2026" } },
+    { "label": "日期", "values": { "source": "(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})@@2026-12-20" } },
+    { "label": "无命名", "values": { "source": "(\\d+)@@a1 b22" } },
+    { "label": "无匹配", "values": { "source": "(?<x>\\d+)@@abc" } }
+   ],
+   "shape": "regex-named-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-named-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

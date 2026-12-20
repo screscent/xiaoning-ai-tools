@@ -659,21 +659,34 @@ function reLook(s){
 }
 // ===== R1633 正则工具二次加深：命名组 / 引用转换 / 字符类 / 贪婪对比 / 空白 / 多行 / 反向引用 / 大小写 / 分组表 / 跨语言 =====
 function reNamed(s){
-  const i=String(s).indexOf('@@');
-  if(i<0)return '用 @@ 分隔正则与文本，如 (?<year>\\d{4})@@2026';
-  const p=s.slice(0,i),t=s.slice(i+2);
-  let re;try{re=new RegExp(p,'g')}catch(e){return '正则无效：'+e.message}
-  let n=0,rows=[],anyName=false;
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const trimmed=rawAll.trim();
+  if(trimmed==='')return fail('请输入用 @@ 分隔的正则与文本（如 (?<year>\\d{4})@@2026）','source');
+  const i=rawAll.indexOf('@@');
+  if(i<0)return fail('用 @@ 分隔正则与文本，如 (?<year>\\d{4})@@2026','source');
+  const p=rawAll.slice(0,i),t=rawAll.slice(i+2);
+  let re;try{re=new RegExp(p,'g')}catch(e){return fail('正则无效：'+e.message,'source')}
+  let n=0,rows=[],anyName=false,namedValues=0;
   for(const m of t.matchAll(re)){
     n++;
     const g=m.groups||{},keys=Object.keys(g);
     rows.push('#'+n+' 匹配: '+m[0]);
-    if(keys.length){anyName=true;keys.forEach(k=>rows.push('  '+k+'='+(g[k]??'')))}
+    if(keys.length){anyName=true;keys.forEach(k=>{rows.push('  '+k+'='+(g[k]??''));namedValues++})}
     else rows.push('  （无命名组）');
     if(n>=50)break;
   }
-  if(!n)return '(无匹配)';
-  return rows.join('\n')+'\n\n共 '+n+' 处'+(anyName?'':'｜该正则没有命名组，可用 (?<name>...) 定义');
+  let rawOut;
+  if(!n)rawOut='(无匹配)';
+  else rawOut=rows.join('\n')+'\n\n共 '+n+' 处'+(anyName?'':'｜该正则没有命名组，可用 (?<name>...) 定义');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const items=[['匹配数',n],['命名组值',namedValues],['输出字符',rawOut.length]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'G'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',inputChars:trimmed.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(trimmed).length:trimmed.length),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,matches:n,namedGroups:namedValues,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYNamedLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function reRefConv(s){
   const i=String(s).indexOf('@@');
