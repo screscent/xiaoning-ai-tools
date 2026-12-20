@@ -7235,7 +7235,39 @@ function mdTableSort(s){
 function numSigfig(s){const a=String(s).split(/[,，]/).map(x=>x.trim());if(a.length<2||!a[0]||!a[1])return '请输入 数字,有效位数，如 12.3456,3';const n=Number(a[0]),d=Math.max(1,Math.min(15,Number(a[1])));if(isNaN(n)||isNaN(d))return '请输入 数字,有效位数，如 12.3456,3';return '保留 '+d+' 位有效数字：'+n.toPrecision(d)}
 function numScinot(s){const t=String(s).trim();if(!t)return '请输入数字，如 0.000123';const n=Number(t);if(isNaN(n))return '请输入数字，如 0.000123';if(n===0)return '科学计数：0\n普通：0';return '科学计数：'+n.toExponential()+'\n普通：'+n.toString()}
 function numZscore(s){const a=String(s).split(/[,，\s]+/).map(Number).filter(x=>!isNaN(x));if(a.length<2)return '请输入至少 2 个数字，逗号分隔';const m=a.reduce((x,y)=>x+y,0)/a.length;const sd=Math.sqrt(a.reduce((t,x)=>t+(x-m)*(x-m),0)/a.length);if(!sd)return '参数无效：所有数值相同，标准差为 0';return '均值 '+m.toFixed(4)+'\n标准差 '+sd.toFixed(4)+'\n'+a.map((x,i)=>'x'+(i+1)+' Z='+((x-m)/sd).toFixed(4)).join('\n')}
-function numLinreg(s){const rows=String(s).split(/[;\n；]+/).map(x=>x.trim()).filter(Boolean);const pts=[];for(const row of rows){const m=row.split(/[,，\s]+/).map(Number);if(m.length<2||m.some(x=>isNaN(x)))return '格式：x,y;x,y，如 1,2;2,4;3,5';pts.push([m[0],m[1]])}if(pts.length<2)return '参数无效：至少需要 2 组 x,y';const n=pts.length,sx=pts.reduce((t,p)=>t+p[0],0),sy=pts.reduce((t,p)=>t+p[1],0),sxy=pts.reduce((t,p)=>t+p[0]*p[1],0),sxx=pts.reduce((t,p)=>t+p[0]*p[0],0),syy=pts.reduce((t,p)=>t+p[1]*p[1],0);const d=n*sxx-sx*sx;if(!d)return '参数无效：x 值完全相同，无法拟合';const b=(n*sxy-sx*sy)/d,a0=(sy-b*sx)/n;const r=(n*sxy-sx*sy)/Math.sqrt((n*sxx-sx*sx)*(n*syy-sy*sy));return '拟合：y = '+b.toFixed(4)+'x + '+a0.toFixed(4)+'\n斜率 '+b.toFixed(4)+'\n截距 '+a0.toFixed(4)+'\n相关系数 r '+r.toFixed(4)+'\n样本 '+n+' 组'}
+function numLinreg(s){
+  const LIMITS={input:1000,output:10000,maxAbs:1e100};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'rows';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入数据：至少输入 2 组 x,y（分号或换行分隔）','rows');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','rows');
+  const rows=sval.split(/[;\n；]+/).map(x=>x.trim()).filter(Boolean);
+  if(rows.length===0)return fail('请输入数据：至少输入 2 组 x,y（分号或换行分隔）','rows');
+  const pts=[];
+  for(const row of rows){
+    const m=row.split(/[,，\s]+/).map(Number);
+    if(m.length<2||m.some(x=>isNaN(x)||!isFinite(x)))return fail('格式错误：请输入数字 x,y（分号分隔，如 1,2;2,4;3,5）','rows');
+    if(Math.abs(m[0])>LIMITS.maxAbs||Math.abs(m[1])>LIMITS.maxAbs)return fail('数值过大：数据绝对值过大（最多支持 1e100）','rows');
+    pts.push([m[0],m[1]]);
+  }
+  if(pts.length<2)return fail('格式错误：至少需要 2 组 x,y（分号分隔，如 1,2;2,4;3,5）','rows');
+  const n=pts.length,sx=pts.reduce((t,p)=>t+p[0],0),sy=pts.reduce((t,p)=>t+p[1],0),sxy=pts.reduce((t,p)=>t+p[0]*p[1],0),sxx=pts.reduce((t,p)=>t+p[0]*p[0],0),syy=pts.reduce((t,p)=>t+p[1]*p[1],0);
+  const d=n*sxx-sx*sx;
+  if(!d)return fail('参数无效：x 值完全相同，无法拟合（至少两个不同 x）','rows');
+  const b=(n*sxy-sx*sy)/d,a0=(sy-b*sx)/n;
+  const denom=(n*sxx-sx*sx)*(n*syy-sy*sy);
+  if(!(denom>0)||!Number.isFinite(denom))return fail('参数无效：y 值完全相同，相关系数无定义','rows');
+  const r=(n*sxy-sx*sy)/Math.sqrt(denom);
+  if(!Number.isFinite(r))return fail('参数无效：y 值完全相同，相关系数无定义','rows');
+  const rawOut='拟合：y = '+b.toFixed(4)+'x + '+a0.toFixed(4)+'\n斜率 '+b.toFixed(4)+'\n截距 '+a0.toFixed(4)+'\n相关系数 r '+r.toFixed(4)+'\n样本 '+n+' 组';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','rows');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'LR'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYLinregLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function numSeqsum(s){const a=String(s).split(/[,，]/).map(x=>Number(x.trim()));if(a.length<3||a.some(x=>isNaN(x)))return '请输入 首项,公差,项数，如 2,3,10';const a1=a[0],d=a[1],n=Math.floor(a[2]);if(n<1||n>100000)return '参数无效：项数需在 1~100000';const last=a1+(n-1)*d;const sum=n*(a1+last)/2;return '末项 '+last+'\n和 '+sum+'\n项数 '+n+'\n公差 '+d}
 function numUnitprice(s){const rows=String(s).split(/[;\n；]+/).map(x=>x.trim()).filter(Boolean);const out=[];for(const row of rows){const m=row.split(/[,，\s]+/);if(m.length<3)return '格式：名称,价格,数量;…，如 A,10,2;B,18,3';const price=Number(m[1]),qty=Number(m[2]);if(isNaN(price)||isNaN(qty)||!qty)return '参数无效：价格或数量无效：'+row;out.push([m[0],price,qty,price/qty])}if(!out.length)return '格式：名称,价格,数量;…，如 A,10,2;B,18,3';out.sort((x,y)=>x[3]-y[3]);return out.map(x=>x[0]+'：'+x[3].toFixed(4)+' / 单位（'+x[1]+' ÷ '+x[2]+'）').join('\n')+'\n\n最划算：'+out[0][0]}
 function numCeilfloor(s){
