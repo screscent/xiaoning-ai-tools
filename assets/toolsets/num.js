@@ -328,15 +328,28 @@ function numLoan(s){
   const outObj=new String(rawOut);outObj.__xnYLoanLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function numPctile(s){
-  const t=String(s).trim();
-  if(!t)return '参数无效：至少需要 2 个数字';
-  const a=t.split(/[\s,，]+/).map(Number).filter(x=>!isNaN(x)).sort((x,y)=>x-y);
-  if(a.length<2)return '参数无效：至少需要 2 个数字';
-  const at=q=>{
-    const pos=(a.length-1)*q,lo=Math.floor(pos),hi=Math.ceil(pos);
-    return String(lo===hi?a[lo]:+(a[lo]+(a[hi]-a[lo])*(pos-lo)).toFixed(4));
-  };
-  return '个数 '+a.length+'\nP25 '+at(.25)+'\nP50 '+at(.5)+'\nP75 '+at(.75)+'\nP90 '+at(.9)+'\n最大 '+a[a.length-1];
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'nums';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入数字：至少输入 2 个数字（逗号或空格分隔）','nums');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','nums');
+  const t=sval.trim();
+  if(!t)return fail('请输入数字：至少输入 2 个数字（逗号或空格分隔）','nums');
+  const a=t.split(/[\s,，]+/).map(Number).filter(x=>!isNaN(x));
+  if(a.some(x=>!Number.isFinite(x)))return fail('格式错误：请输入数字（逗号或空格分隔）','nums');
+  if(a.length<2)return fail('格式错误：至少需要 2 个数字（逗号或空格分隔，如 1,2,3,4,5）','nums');
+  a.sort((x,y)=>x-y);
+  const at=q=>{const pos=(a.length-1)*q,lo=Math.floor(pos),hi=Math.ceil(pos);return lo===hi?a[lo]:+(a[lo]+(a[hi]-a[lo])*(pos-lo)).toFixed(4)};
+  const p25=at(.25),p50=at(.5),p75=at(.75),p90=at(.9),mx=a[a.length-1];
+  if(!Number.isFinite(p25)||!Number.isFinite(p50)||!Number.isFinite(p75)||!Number.isFinite(p90)||!Number.isFinite(mx))return fail('数值过大：分位数计算溢出（数值过大）','nums');
+  const rawOut='个数 '+a.length+'\nP25 '+String(p25)+'\nP50 '+String(p50)+'\nP75 '+String(p75)+'\nP90 '+String(p90)+'\n最大 '+String(mx);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','nums');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'PL'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPctileLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function numWeighted(s){
   const rows=String(s).split(/[;\n；]+/).map(x=>x.trim()).filter(Boolean);

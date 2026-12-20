@@ -12415,6 +12415,7 @@
   },
   "pctile": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "nums",
@@ -12427,9 +12428,12 @@
    "compose": "{nums}",
    "example": "1,2,3,4,5",
    "submitLabel": "计算",
-   "hint": "输入一组数字（逗号或空格分隔），点击「计算」得到分位数计算结果。",
+   "hint": "输入一组数字（逗号或空格分隔），点击「计算」得到百分位数（P25/P50/P75/P90 与最大值）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 pctile 统计 TSV。",
    "empty": "输入至少 2 个数字后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "百分位数 结果",
+    "tag": "pctile · 统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12457,7 +12461,17 @@
       "nums": "42"
      }
     }
-   ]
+   ],
+   "shape": "num-pctile-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "pctile-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "weighted": {
    "toolset": "num",
