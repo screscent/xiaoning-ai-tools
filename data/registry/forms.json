@@ -11916,6 +11916,7 @@
   },
   "round": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "n",
@@ -11935,9 +11936,12 @@
    "compose": "{n},{digits}",
    "example": "3.14159,2",
    "submitLabel": "计算",
-   "hint": "输入数字与要保留的小数位（0-10），点击「计算」得到四舍五入计算结果。",
+   "hint": "输入数字与要保留的小数位（0-10），点击「计算」得到四舍五入结果；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 round 统计 TSV。",
    "empty": "输入数字与小数位后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "四舍五入 结果",
+    "tag": "round · 统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -11969,7 +11973,17 @@
       "digits": "2"
      }
     }
-   ]
+   ],
+   "shape": "num-round-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "round-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "thousand": {
    "toolset": "num",

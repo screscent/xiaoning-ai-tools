@@ -194,7 +194,31 @@ function avgMed(s){
   const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
   const outObj=new String(rawOut);outObj.__xnYAvgLedger={stats:stats,rows:rowsOut};return outObj;
 }
-function roundN(s){const a=String(s).split(/[,，]/).map(x=>x.trim());if(a.length<2||!a[0]||!a[1])return '请输入 数字,位数，如 3.14159,2';const n=Number(a[0]),d=Number(a[1]);if(isNaN(n)||isNaN(d))return '请输入 数字,位数，如 3.14159,2';return n.toFixed(Math.max(0,Math.min(10,d)))}
+function roundN(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'n';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入数字与位数（如 3.14159,2）','n');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','n');
+  const t=sval.trim();
+  if(!t)return fail('请输入数字与位数（如 3.14159,2）','n');
+  const a=t.split(/[,，]/).map(x=>x.trim());
+  if(a.length<2||!a[0]||!a[1])return fail('格式错误：至少需要 数字与位数 两个数字（如 3.14159,2）','n');
+  const n=Number(a[0]),d=Number(a[1]);
+  if(isNaN(n)||isNaN(d))return fail('格式错误：请输入数字与位数（如 3.14159,2）','n');
+  if(!Number.isFinite(n))return fail('格式错误：请输入数字与位数（如 3.14159,2）','n');
+  let eff;
+  if(!Number.isFinite(d))eff=d>0?10:0;
+  else eff=Math.trunc(Math.max(0,Math.min(10,d)));
+  const rawOut=n.toFixed(eff);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','n');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'RD'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYRoundLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function thousand(s){const t=s.trim();if(!t)return '请输入数字，如 1234567.89';const neg=t.startsWith('-');const x=neg?t.slice(1):t;const p=x.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return (neg?'-':'')+p.join('.')}
 // ===== 数字补充（变化率 / 极差统计 / 标准差）=====
 function numChange(s){
