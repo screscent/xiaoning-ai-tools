@@ -3928,10 +3928,21 @@ function dateZoneGrid(s){
 // ===== 编码增强（Base32 / Base58 / Unicode 转义 / Base64URL / Hex Dump）=====
 const B32A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 function b32Encode(s){
-  const b=new TextEncoder().encode(s);let bits=0,val=0,out='';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：至少输入 1 个字符','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const b=new TextEncoder().encode(sval);let bits=0,val=0,out='';
   for(const x of b){val=(val<<8)|x;bits+=8;while(bits>=5){out+=B32A[(val>>>(bits-5))&31];bits-=5}}
   if(bits>0)out+=B32A[(val<<(5-bits))&31];
-  return out
+  if(out.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=b.length,outputChars=out.length,outputLines=out.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['Base32 字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'BA'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:'encode',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(out);outObj.__xnYBase32Ledger={stats:stats,rows:rowsOut};return outObj;
 }
 function b32Decode(s){
   const t=s.toUpperCase().replace(/=+$/,'').replace(/\s+/g,'');let bits=0,val=0;const out=[];

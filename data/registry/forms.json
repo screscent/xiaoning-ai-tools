@@ -41677,6 +41677,27 @@
    ],
    "shape": "encoding-all-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "encall-six-view-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::b32": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "待编码文本", "default": "Hello, 小凝!", "placeholder": "输入文本，按 RFC 4648 编码为无填充 Base32" }
+   ],
+   "compose": "{source}",
+   "example": "Hello, 小凝!",
+   "submitLabel": "执行",
+   "hint": "输入文本后按 RFC 4648（A–Z2–7，UTF-8 字节）编码为无填充 Base32；下方编码账本比较输入字符、UTF-8 字节与 Base32 字符数（占比条），可复制单行或导出 Base32 TSV。",
+   "empty": "输入文本后点击「执行」，生成无填充 Base32",
+   "result": { "view": "rv06", "title": "Base32 编码结果", "tag": "b32 · 编码账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例文本", "values": { "source": "Hello, 小凝!" } },
+    { "label": "经典 foobar", "values": { "source": "foobar" } },
+    { "label": "中文短句", "values": { "source": "你好，小凝" } },
+    { "label": "Emoji", "values": { "source": "😀" } }
+   ],
+   "shape": "encoding-b32-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "base32-codec-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
