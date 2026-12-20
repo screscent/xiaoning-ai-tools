@@ -41551,6 +41551,27 @@
    ],
    "shape": "regex-test-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-test-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::tokens": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "正则与文本", "default": "\\d+@@a1 b22", "placeholder": "pattern@@text，输出次数/平均/最短/最长匹配" }
+   ],
+   "compose": "{source}",
+   "example": "\\d+@@a1 b22",
+   "submitLabel": "执行",
+   "hint": "pattern@@text：以第一个 @@ 分隔正则与文本，全局匹配统计次数、总字符、平均、最短与最长匹配；并给出长度统计与长度账本及 TSV。",
+   "empty": "输入正则与文本后点击「执行」（格式 pattern@@text，统计匹配长度）",
+   "result": { "view": "rv06", "title": "匹配长度统计结果", "tag": "tokens · 长度账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "默认匹配", "values": { "source": "\\d+@@a1 b22" } },
+    { "label": "英文单词", "values": { "source": "[a-z]+@@abc 123 def" } },
+    { "label": "无匹配", "values": { "source": "xyz@@abc" } },
+    { "label": "空匹配", "values": { "source": "a*@@bbb" } }
+   ],
+   "shape": "regex-tokens-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-tokens-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

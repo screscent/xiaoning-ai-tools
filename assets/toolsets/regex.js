@@ -698,18 +698,32 @@ function reUnique(s){
   }catch(e){return '正则无效：'+e.message}
 }
 function reTokens(s){
-  const i=s.indexOf('@@');
-  if(i<0)return '格式：pattern@@text';
-  const p=s.slice(0,i),t=s.slice(i+2);
-  try{
-    const m=t.match(new RegExp(p,'g'));
-    if(!m||!m.length)return '无匹配';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const trimmed=rawAll.trim();
+  if(trimmed==='')return fail('请输入正则与文本（pattern@@text，统计匹配长度）','source');
+  const i=rawAll.indexOf('@@');
+  if(i<0)return fail('格式：pattern@@text','source');
+  const p=rawAll.slice(0,i),t=rawAll.slice(i+2);
+  let m;try{m=t.match(new RegExp(p,'g'))}catch(e){return fail('正则无效：'+e.message,'source')}
+  let rawOut,n,total,minLen,maxLen,avgText;
+  if(!m||!m.length){n=0;total=0;minLen=0;maxLen=0;avgText='0.00';rawOut='无匹配';}
+  else{
     const lens=m.map(x=>x.length);
-    const total=lens.reduce((a,b)=>a+b,0);
-    const max=Math.max(...lens),min=Math.min(...lens);
-    return '匹配 '+m.length+' 次\n总字符 '+total+'｜平均 '+(total/m.length).toFixed(2)+
-      '\n最短 '+min+'｜最长 '+max+'\n最长匹配：'+m[lens.indexOf(max)];
-  }catch(e){return '正则无效：'+e.message}
+    total=lens.reduce((a,b)=>a+b,0);
+    maxLen=Math.max.apply(null,lens);minLen=Math.min.apply(null,lens);
+    n=m.length;avgText=(total/n).toFixed(2);
+    rawOut='匹配 '+n+' 次\n总字符 '+total+'｜平均 '+avgText+'\n最短 '+minLen+'｜最长 '+maxLen+'\n最长匹配：'+m[lens.indexOf(maxLen)];
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=trimmed.length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['匹配次数',n],['总字符',total],['最长匹配',maxLen]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'J'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:n?'ok':'warn',inputChars:inputChars,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(trimmed).length:trimmed.length),outputChars:outputChars,outputLines:outputLines,matches:n,totalChars:total,minLength:minLen,maxLength:maxLen,avgText:avgText,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTokensLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function reLook(s){
   const LIMITS={input:1000,output:10000};
