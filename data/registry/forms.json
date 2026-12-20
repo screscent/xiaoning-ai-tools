@@ -41908,6 +41908,27 @@
    ],
    "shape": "encoding-datauri-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "datauri-parse-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::entropy": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "输入文本", "default": "Hello, 小凝!", "placeholder": "粘贴文本，估算 UTF-8 字节信息熵（bit/byte）" }
+   ],
+   "compose": "{source}",
+   "example": "Hello, 小凝!",
+   "submitLabel": "估算",
+   "hint": "输入文本按 UTF-8 字节统计频率并计算 Shannon 信息熵（bit/byte，三位小数），给出字节数、不同字节数与判断（>7.5 接近随机/加密压缩、>6 较高、>4 中等、否则较低）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出熵估算 TSV。",
+   "empty": "输入文本后点击「估算」，查看字节信息熵",
+   "result": { "view": "rv06", "title": "信息熵估算结果", "tag": "entropy · 估算账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例文本", "values": { "source": "Hello, 小凝!" } },
+    { "label": "经典文本", "values": { "source": "abc" } },
+    { "label": "英文长句", "values": { "source": "The quick brown fox jumps over the lazy dog" } },
+    { "label": "重复文本", "values": { "source": "aaaa" } }
+   ],
+   "shape": "encoding-entropy-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "entropy-estimate-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
