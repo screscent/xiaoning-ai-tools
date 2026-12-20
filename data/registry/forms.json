@@ -42160,6 +42160,27 @@
    ],
    "shape": "encoding-utf8-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "utf8-validate-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::xesc": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "输入内容（文本或 \\xNN 序列）", "default": "你好", "placeholder": "输入文本自动转 \\xNN；整串 \\xNN 自动按字节解码" }
+   ],
+   "compose": "{source}",
+   "example": "你好",
+   "submitLabel": "转换",
+   "hint": "trim 后整串为 \\xNN 序列时按字节解码（逐字节 fromCharCode，不按 UTF-8 解码）；否则按 UTF-8 字节转 \\xNN 小写（原串不 trim）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 \\x 字节转义 TSV。",
+   "empty": "输入文本或 \\xNN 序列后点击「转换」",
+   "result": { "view": "rv06", "title": "\\x 字节转义 结果", "tag": "xesc · 转义账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例中文", "values": { "source": "你好" } },
+    { "label": "Hello", "values": { "source": "Hello" } },
+    { "label": "字节解码", "values": { "source": "\\x48\\x65\\x6c\\x6c\\x6f" } },
+    { "label": "中文字节", "values": { "source": "\\xe4\\xbd\\xa0\\xe5\\xa5\\xbd" } }
+   ],
+   "shape": "encoding-xesc-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "xesc-byte-escape-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

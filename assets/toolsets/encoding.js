@@ -4132,11 +4132,27 @@ function u16Conv(s){
   const outObj=new String(rawOut);outObj.__xnYU16Ledger={stats:stats,rows:rowsOut};return outObj;
 }
 function xEsc(s){
-  const t=String(s).trim();
+  const LIMITS={input:1000,output:60000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：至少输入 1 个字符','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const t=sval.trim();
+  let rawOut='',stMode='';
   if(/^(?:\\x[0-9a-fA-F]{2})+$/.test(t)){
-    return '解码: '+t.replace(/\\x([0-9a-fA-F]{2})/g,(m,h)=>String.fromCharCode(parseInt(h,16)));
+    rawOut='解码: '+t.replace(/\\x([0-9a-fA-F]{2})/g,(m,h)=>String.fromCharCode(parseInt(h,16)));
+    stMode='decode';
+  }else{
+    rawOut='转义: '+[...new TextEncoder().encode(sval)].map(b=>'\\x'+b.toString(16).padStart(2,'0')).join('');
+    stMode='encode';
   }
-  return '转义: '+[...new TextEncoder().encode(s)].map(b=>'\\x'+b.toString(16).padStart(2,'0')).join('');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 60000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'XE'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:stMode,inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYXescLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function a85(s){
   const LIMITS={input:1000,output:10000};
