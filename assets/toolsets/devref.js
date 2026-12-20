@@ -3460,11 +3460,17 @@ function semverDiff(a,b){
   return '预发布相同';
 }
 function semverCheck(s){
-  const toks=String(s).trim().split(/[\s,，]+/).filter(Boolean);
-  if(!toks.length)return '请输入版本号（如 1.2.3 或 1.2.3,1.3.0）';
-  if(toks.length>2)return '失败：一次最多比较两个版本（当前 '+toks.length+' 个）';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'query';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','query');
+  const toks=rawAll.trim().split(/[\s,，]+/).filter(Boolean);
+  if(!toks.length)return fail('请输入版本号（如 1.2.3 或 1.2.3,1.3.0）','query');
+  if(toks.length>2)return fail('失败：一次最多比较两个版本（当前 '+toks.length+' 个）','query');
   const a=semverParse(toks[0]);
-  if(a.err)return semverErr(toks[0],a.err);
+  if(a.err)return fail(semverErr(toks[0],a.err),'query');
+  let rawOut='';
+  let hits=1;
   if(toks.length===1){
     const out=[toks[0]+' 合法（SemVer 2.0.0）',
       '主版本：'+a.major,
@@ -3474,21 +3480,30 @@ function semverCheck(s){
       '构建元数据：'+(a.build||'（无）'),
       '提示：预发布小于同号正式版；构建元数据不参与比较'];
     if(a.v)out.push('说明：已忽略前缀 v');
-    return out.join('\n');
+    rawOut=out.join('\n');
+  }else{
+    const b=semverParse(toks[1]);
+    if(b.err)return fail(semverErr(toks[1],b.err),'query');
+    let c;
+    if(a.major!==b.major)c=a.major<b.major?-1:1;
+    else if(a.minor!==b.minor)c=a.minor<b.minor?-1:1;
+    else if(a.patch!==b.patch)c=a.patch<b.patch?-1:1;
+    else c=semverCmpPre(a.pre,b.pre);
+    rawOut=[toks[0]+' vs '+toks[1],
+      '结果：'+(c<0?'小于':c>0?'大于':'等于'),
+      '差异：'+semverDiff(a,b),
+      '左：'+toks[0],
+      '右：'+toks[1],
+      '规则：按 SemVer 2.0.0 逐段比较；预发布 < 同号正式版；构建元数据不参与比较'].join('\n');
+    hits=2;
   }
-  const b=semverParse(toks[1]);
-  if(b.err)return semverErr(toks[1],b.err);
-  let c;
-  if(a.major!==b.major)c=a.major<b.major?-1:1;
-  else if(a.minor!==b.minor)c=a.minor<b.minor?-1:1;
-  else if(a.patch!==b.patch)c=a.patch<b.patch?-1:1;
-  else c=semverCmpPre(a.pre,b.pre);
-  return [toks[0]+' vs '+toks[1],
-    '结果：'+(c<0?'小于':c>0?'大于':'等于'),
-    '差异：'+semverDiff(a,b),
-    '左：'+toks[0],
-    '右：'+toks[1],
-    '规则：按 SemVer 2.0.0 逐段比较；预发布 < 同号正式版；构建元数据不参与比较'].join('\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','query');
+  const linesArr=rawOut.split('\n');const outLines=linesArr.length;const tokens=toks.length;
+  const vals=[['命中条数',hits],['关键词数',tokens],['输出行数',outLines]];
+  const mxc=Math.max.apply(null,vals.map(function(x){return x[1]}));
+  const rows=vals.map(function(it,k){return {rowId:'P'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mxc>0?Math.round(it[1]/mxc*100):0};});
+  const stats={status:'ok',inputChars:rawAll.length,inputBytes:new TextEncoder().encode(rawAll).length,outputChars:rawOut.length,outputLines:outLines,hits:hits,tokens:tokens,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSemverLedger={stats:stats,rows:rows};return outObj;
 }
 const DOCKER_CMDS=[
  ['构建','docker build -t app:1.0 .','按 Dockerfile 构建镜像','镜像','-t 名称:标签；. 为构建上下文'],

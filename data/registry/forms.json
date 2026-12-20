@@ -34259,8 +34259,14 @@
    "compose": "{query}",
    "example": "1.2.3",
    "submitLabel": "校验",
-   "hint": "支持 v 前缀、预发布与构建元数据；输出三段、差异段与 SemVer 优先级。",
+   "hint": "支持 v 前缀、预发布与构建元数据；输出三段、差异段与 SemVer 优先级；并给出 semver 字段账本与 semver TSV。",
    "empty": "输入版本号，点击「校验」查看结果",
+   "result": {
+    "view": "rv06",
+    "title": "semver 结果",
+    "tag": "semver · 诊断账本",
+    "primaryIndex": 0
+   },
    "presets": [
     {
      "label": "单版",
@@ -34286,7 +34292,17 @@
       "query": "1.2"
      }
     }
-   ]
+   ],
+   "shape": "devref-semver-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "devref-semver-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "devref::docker": {
    "toolset": "devref",
