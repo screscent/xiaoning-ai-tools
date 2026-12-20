@@ -3960,8 +3960,20 @@ function uniEsc(s){
   return [...s].map(c=>{const cp=c.codePointAt(0);return cp>0xffff?`\\u{${cp.toString(16)}}`:`\\u${cp.toString(16).padStart(4,'0')}`}).join('')
 }
 function encAll(s){
-  if(!s)return '输入文本，一次查看多种编码结果';
-  return '原文: '+s+'\nBase64: '+b64e(s)+'\nHex: '+hexE(s)+'\nURL: '+urlE(s)+'\nBinary: '+binE(s)+'\nUnicode: '+uniEsc(s);
+  const LIMITS={input:1000,output:60000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：至少输入 1 个字符','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const views=[['原文',sval],['Base64',b64e(sval)],['Hex',hexE(sval)],['URL',urlE(sval)],['Binary',binE(sval)],['Unicode',uniEsc(sval)]];
+  const raw=views.map(function(v){return v[0]+': '+v[1];}).join('\n');
+  if(raw.length>LIMITS.output)return fail('输出过长：最多支持 60000 个输出字符','source');
+  const vols=views.map(function(v){return v[1].length;});
+  const mx=Math.max.apply(null,vols);
+  const rowsOut=views.map(function(v,k){return {rowId:'EN'+String(k+1).padStart(5,'0'),name:v[0],vol:String(vols[k]),pct:mx>0?Math.round(vols[k]/mx*100):0};});
+  const inputBytes=(typeof TextEncoder!=='undefined'?new TextEncoder().encode(sval).length:sval.length);
+  const stats={status:'ok',mode:'overview',inputChars:sval.length,inputBytes:inputBytes,views:views.length,outputChars:raw.length,outputLines:raw.split('\n').length,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(raw);outObj.__xnYEncAllLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function u16Conv(s){
   const t=String(s).trim();

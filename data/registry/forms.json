@@ -41656,6 +41656,27 @@
    ],
    "shape": "encoding-a85-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "encoding-a85-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::all": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "待转换文本", "default": "Hello, 小凝!", "placeholder": "输入文本，一次输出原文/Base64/Hex/URL/Binary/Unicode 六视图" }
+   ],
+   "compose": "{source}",
+   "example": "Hello, 小凝!",
+   "submitLabel": "执行",
+   "hint": "输入文本后即时输出原文、Base64、Hex、URL、Binary、Unicode 六视图；下方编码总览账本比较六视图字符数（占比条），可复制单行或导出视图 TSV。",
+   "empty": "输入文本后点击「执行」，一次查看六视图编码总览",
+   "result": { "view": "rv06", "title": "编码总览结果", "tag": "all · 六视图账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例文本", "values": { "source": "Hello, 小凝!" } },
+    { "label": "网址参数", "values": { "source": "a/b?c&d=e" } },
+    { "label": "中文短句", "values": { "source": "你好，小凝" } },
+    { "label": "Emoji", "values": { "source": "😀" } }
+   ],
+   "shape": "encoding-all-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "encall-six-view-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
