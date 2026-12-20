@@ -41404,6 +41404,27 @@
    ],
    "shape": "regex-named-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-named-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::preview": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 3, "label": "正则、替换与文本", "default": "\\d+@@[N]@@a1 b22", "placeholder": "pattern@@替换@@text，如 \\d+@@[N]@@a1 b22；文本可多行" }
+   ],
+   "compose": "{source}",
+   "example": "\\d+@@[N]@@a1 b22",
+   "submitLabel": "预览",
+   "hint": "输入 pattern@@替换@@text（如 \\d+@@[N]@@a1 b22）；逐行展示改前改后与前 8 行命中行；并给出影响统计与替换账本及 TSV。",
+   "empty": "输入 pattern@@替换@@text 后点击「预览」（如 \\d+@@[N]@@a1 b22）",
+   "result": { "view": "rv06", "title": "替换预览结果", "tag": "preview · 替换账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "数字", "values": { "source": "\\d+@@[N]@@a1 b22" } },
+    { "label": "字母", "values": { "source": "[a-z]+@@X@@foo bar" } },
+    { "label": "交换", "values": { "source": "(\\w+)=(\\w+)@@$2=$1@@a=1 b=2" } },
+    { "label": "无命中", "values": { "source": "xyz@@Z@@abc def" } }
+   ],
+   "shape": "regex-preview-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-preview-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
