@@ -41152,6 +41152,27 @@
    ],
    "shape": "regex-cnt-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-cnt-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::esc": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 2, "label": "需要转义的文本", "default": "a.b*c", "placeholder": "如 a.b*c / [a-z]+(x) / C:\\temp" }
+   ],
+   "compose": "{source}",
+   "example": "a.b*c",
+   "submitLabel": "转义",
+   "hint": "粘贴或输入文本；在 14 个正则元字符前加反斜杠（/ 不转义）；并给出转义统计账本与 TSV。",
+   "empty": "输入需要转义的文本，点击「转义」查看安全正则字面量",
+   "result": { "view": "rv06", "title": "正则转义结果", "tag": "esc · 转义账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "元字符", "values": { "source": "a.b*c" } },
+    { "label": "括号字符类", "values": { "source": "[a-z]+(x)" } },
+    { "label": "反斜杠", "values": { "source": "C:\\temp" } },
+    { "label": "纯文本", "values": { "source": "hello world" } }
+   ],
+   "shape": "regex-esc-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-esc-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
