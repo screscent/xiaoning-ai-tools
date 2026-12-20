@@ -42381,6 +42381,68 @@
    ],
    "shape": "encoding-xesc-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "xesc-byte-escape-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "xml::attrs": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "XML 内容",
+     "default": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<catalog>\n  <book id=\"bk101\"><author>Gambardella</author><title>XML Guide</title></book>\n  <book id=\"bk102\"><author>Ralls</author><title>Midnight</title></book>\n</catalog>",
+     "placeholder": "粘贴 XML，如 <book id=\"1\"><title>A</title></book>"
+    }
+   ],
+   "compose": "{source}",
+   "example": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<catalog>\n  <book id=\"bk101\"><author>Gambardella</author><title>XML Guide</title></book>\n  <book id=\"bk102\"><author>Ralls</author><title>Midnight</title></book>\n</catalog>",
+   "submitLabel": "统计",
+   "hint": "粘贴 XML 后点击「统计」得到元素与属性 Top 12；并给出元素种类/属性种类/元素总数统计账本与 TSV。",
+   "empty": "粘贴 XML 后点击「统计」，查看元素与属性 Top 12",
+   "result": {
+    "view": "rv06",
+    "title": "元素与属性统计结果",
+    "tag": "attrs · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "书目",
+     "values": {
+      "source": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<catalog>\n  <book id=\"bk101\"><author>Gambardella</author><title>XML Guide</title></book>\n  <book id=\"bk102\"><author>Ralls</author><title>Midnight</title></book>\n</catalog>"
+     }
+    },
+    {
+     "label": "简单嵌套",
+     "values": {
+      "source": "<a x=\"1\"><b y=\"2\"/></a>"
+     }
+    },
+    {
+     "label": "重复项",
+     "values": {
+      "source": "<root><item id=\"1\"/><item id=\"2\"/><item name=\"n\"/><other/></root>"
+     }
+    },
+    {
+     "label": "无属性",
+     "values": {
+      "source": "<book><title>Hi</title><title>Yo</title></book>"
+     }
+    }
+   ],
+   "shape": "xml-attrs-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "attrs-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }

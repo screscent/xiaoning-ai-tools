@@ -2203,10 +2203,16 @@ function xmlPath(s){
   return cur.map(n=>n.text.trim()||('(元素 '+n.name+')')).join('\n')+'\n\n共 '+cur.length+' 个匹配';
 }
 function xmlAttrs(s){
-  const roots=xmlParse(s);
-  if(!roots.length)return '粘贴 XML，统计元素与属性';
-  const tags=new Map(),attrs=new Map();
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入 XML：粘贴含标签的 XML 后点击「统计」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const roots=xmlParse(sval);
+  if(!roots.length)return fail('请输入 XML：粘贴含标签的 XML 后点击「统计」','source');
+  const tags=new Map(),attrs=new Map();let elementCount=0;
   const walk=n=>{
+    elementCount++;
     tags.set(n.name,(tags.get(n.name)||0)+1);
     Object.keys(n.attrs).forEach(k=>attrs.set(k,(attrs.get(k)||0)+1));
     n.children.forEach(walk);
@@ -2214,8 +2220,16 @@ function xmlAttrs(s){
   roots.forEach(walk);
   const tagRows=[...tags.entries()].sort((a,b)=>b[1]-a[1]).slice(0,12).map(([k,v])=>k+' ×'+v);
   const attrRows=[...attrs.entries()].sort((a,b)=>b[1]-a[1]).slice(0,12).map(([k,v])=>k+' ×'+v);
-  return '元素种类 '+tags.size+'｜属性种类 '+attrs.size+'\n元素 Top:\n'+tagRows.join('\n')+
+  const rawOut='元素种类 '+tags.size+'｜属性种类 '+attrs.size+'\n元素 Top:\n'+tagRows.join('\n')+
     '\n属性 Top:\n'+(attrRows.length?attrRows.join('\n'):'(无属性)');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const tagKinds=tags.size,attrKinds=attrs.size;
+  const items=[['元素种类',tagKinds],['属性种类',attrKinds],['元素总数',elementCount]];
+  const maxVol=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'XA'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,tagKinds:tagKinds,attrKinds:attrKinds,elementCount:elementCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYAttrsLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function xmlText(s){
   const roots=xmlParse(s);
