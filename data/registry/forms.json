@@ -42567,6 +42567,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::comment": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "XML 内容",
+     "default": "<root><!-- 配置说明 --><a/><?pi test?></root>",
+     "placeholder": "粘贴 XML，如 <!-- 注释 --><root/>"
+    }
+   ],
+   "compose": "{source}",
+   "example": "<root><!-- 配置说明 --><a/><?pi test?></root>",
+   "submitLabel": "统计",
+   "hint": "粘贴 XML 后点击「统计」得到注释/CDATA/处理指令数量与前 10 条注释内容；并给出注释数/CDATA 段数/处理指令数统计账本与 TSV。",
+   "empty": "粘贴 XML 后点击「统计」，查看注释与 CDATA 统计",
+   "result": {
+    "view": "rv06",
+    "title": "注释与 CDATA 统计结果",
+    "tag": "comment · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "source": "<root><!-- 配置说明 --><a/><?pi test?></root>"
+     }
+    },
+    {
+     "label": "仅注释",
+     "values": {
+      "source": "<!-- note --><a/>"
+     }
+    },
+    {
+     "label": "CDATA",
+     "values": {
+      "source": "<root><![CDATA[<raw>]]></root>"
+     }
+    },
+    {
+     "label": "无注释",
+     "values": {
+      "source": "<a><b/></a>"
+     }
+    }
+   ],
+   "shape": "xml-comment-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "comment-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }

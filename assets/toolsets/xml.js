@@ -2331,12 +2331,24 @@ function xmlLeaf(s){
   return '叶子节点 '+out.length+' 个\n'+out.slice(0,20).join('\n')+(out.length>20?'\n…':'');
 }
 function xmlComment(s){
-  const t=String(s);
-  const comments=t.match(/<!--[\s\S]*?-->/g)||[];
-  const cdata=t.match(/<!\[CDATA\[[\s\S]*?\]\]>/g)||[];
-  const decl=t.match(/<\?[\s\S]*?\?>/g)||[];
-  return '注释 '+comments.length+' 处｜CDATA '+cdata.length+' 段｜处理指令 '+decl.length+' 个\n'+
-    (comments.length?'注释内容：\n'+comments.slice(0,10).map(x=>'  '+x.replace(/^<!--|-->$/g,'').trim()).join('\n'):'(无注释)');
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 XML：粘贴含注释、CDATA 或处理指令的 XML 后点击「统计」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const comments=sval.match(/<!--[\s\S]*?-->/g)||[];
+  const cdata=sval.match(/<!\[CDATA\[[\s\S]*?\]\]>/g)||[];
+  const decl=sval.match(/<\?[\s\S]*?\?>/g)||[];
+  const listed=comments.slice(0,10);
+  const rawOut='注释 '+comments.length+' 处｜CDATA '+cdata.length+' 段｜处理指令 '+decl.length+' 个\n'+
+    (comments.length?'注释内容：\n'+listed.map(x=>'  '+x.replace(/^<!--|-->$/g,'').trim()).join('\n'):'(无注释)');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['注释数',comments.length],['CDATA 段数',cdata.length],['处理指令数',decl.length]];
+  const maxVol=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'XD'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,commentCount:comments.length,cdataCount:cdata.length,declCount:decl.length,listedCount:listed.length,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYCommentLedger={stats:stats,rows:rowsOut};return outObj;
 }
 
 // ===== CSV 增强（去重 / 排序 / 取列 / 改名 / 过滤）=====
