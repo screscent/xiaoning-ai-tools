@@ -7339,7 +7339,28 @@ function mdTableSort(s){
 
 
 // ===== R1621 数值扩充：有效数字 / 科学计数 / 标准分 / 线性回归 / 等差 / 单价 / 取整 / 分数 / 几何平均 / 变异系数 =====
-function numSigfig(s){const a=String(s).split(/[,，]/).map(x=>x.trim());if(a.length<2||!a[0]||!a[1])return '请输入 数字,有效位数，如 12.3456,3';const n=Number(a[0]),d=Math.max(1,Math.min(15,Number(a[1])));if(isNaN(n)||isNaN(d))return '请输入 数字,有效位数，如 12.3456,3';return '保留 '+d+' 位有效数字：'+n.toPrecision(d)}
+function numSigfig(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'n';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入数字：至少输入 2 个数字（如 12.3456,3）','n');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','n');
+  const t=sval.trim();
+  if(!t)return fail('请输入数字：至少输入 2 个数字（如 12.3456,3）','n');
+  const a=t.split(/[,，]/).map(x=>x.trim());
+  if(a.length<2||!a[0]||!a[1])return fail('格式错误：至少需要 数字与有效位数 两个数字（如 12.3456,3）','n');
+  const n=Number(a[0]),d=Math.max(1,Math.min(15,Number(a[1])));
+  if(isNaN(n)||isNaN(d)||!Number.isFinite(n))return fail('格式错误：请输入数字（如 12.3456,3）','n');
+  const eff=Math.trunc(d);
+  const rawOut='保留 '+d+' 位有效数字：'+n.toPrecision(eff);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','n');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'SG'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSigfigLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function numScinot(s){
   const LIMITS={input:1000,output:10000};
   const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'n';return out};
