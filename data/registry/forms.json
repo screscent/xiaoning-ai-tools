@@ -41698,6 +41698,27 @@
    ],
    "shape": "encoding-b32-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "base32-codec-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::b32hex": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "待转换文本", "default": "Hello, 小凝!", "placeholder": "输入文本自动编码；≥8 位合法 0-9A-V 自动解码" }
+   ],
+   "compose": "{source}",
+   "example": "Hello, 小凝!",
+   "submitLabel": "执行",
+   "hint": "输入文本自动按 RFC 4648 §7（0–9A–V，UTF-8 字节）编码为无填充 Base32hex；去除空白/填充后 ≥8 位合法 0-9A-V 且可读时自动解码；下方编解码账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 Base32hex TSV。",
+   "empty": "输入文本后点击「执行」，自动编码或识别解码",
+   "result": { "view": "rv06", "title": "Base32hex 编解码结果", "tag": "b32hex · 编解码账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例文本", "values": { "source": "Hello, 小凝!" } },
+    { "label": "解码示例", "values": { "source": "CPNMUOJ1E8======" } },
+    { "label": "中文短句", "values": { "source": "你好，小凝" } },
+    { "label": "Emoji", "values": { "source": "😀" } }
+   ],
+   "shape": "encoding-b32hex-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "base32hex-codec-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

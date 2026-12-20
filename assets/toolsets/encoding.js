@@ -2732,23 +2732,26 @@ function b32hexEncode(s){
   return out;
 }
 function b32hex(s){
-  const t=String(s).trim().toUpperCase().replace(/=+$/,'').replace(/\s+/g,'');
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：至少输入 1 个字符','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const t=sval.trim().toUpperCase().replace(/=+$/,'').replace(/\s+/g,'');
+  let rawOut=null,mode='encode';
   if(/^[0-9A-V]+$/.test(t)&&t.length>=8){
     let bits=0,val=0,bad=false;const out=[];
-    for(const c of t){
-      const k=B32H.indexOf(c);
-      if(k<0){bad=true;break}
-      val=(val<<5)|k;bits+=5;
-      if(bits>=8){out.push((val>>>(bits-8))&255);bits-=8}
-    }
-    if(!bad){
-      try{
-        const txt=new TextDecoder().decode(new Uint8Array(out));
-        if(/^[\x20-\x7E\u4e00-\u9fa5\s]*$/.test(txt))return '解码: '+txt;
-      }catch(e){}
-    }
+    for(const c of t){const k=B32H.indexOf(c);if(k<0){bad=true;break}val=(val<<5)|k;bits+=5;if(bits>=8){out.push((val>>>(bits-8))&255);bits-=8}}
+    if(!bad){try{const txt=new TextDecoder().decode(new Uint8Array(out));if(/^[\x20-\x7E\u4e00-\u9fa5\s]*$/.test(txt)){rawOut='解码: '+txt;mode='decode';}}catch(e){}}
   }
-  return 'Base32hex 编码: '+b32hexEncode(String(s));
+  if(rawOut===null)rawOut='Base32hex 编码: '+b32hexEncode(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=(typeof TextEncoder!=='undefined'?new TextEncoder().encode(sval).length:sval.length),outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'BH'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:mode,inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYB32HexLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function b64SafeDecode(t){
   try{
