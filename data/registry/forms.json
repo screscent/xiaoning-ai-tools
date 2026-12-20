@@ -41236,6 +41236,27 @@
    ],
    "shape": "regex-flags-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-flags-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "regex::greedy": {
+   "toolset": "regex",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 3, "label": "正则与文本", "default": "a.*b@@aXbYb", "placeholder": "如 a.*b@@aXbYb / <.*>@@<a><b> / a{2,}@@aaaa" }
+   ],
+   "compose": "{source}",
+   "example": "a.*b@@aXbYb",
+   "submitLabel": "对比",
+   "hint": "粘贴 pattern@@text；自动把 * + {n,m} 量词改成懒惰版，对比贪婪与懒惰的首次匹配；并给出对比统计账本与 TSV。",
+   "empty": "输入 pattern@@text，点击「对比」查看贪婪与懒惰的首次匹配",
+   "result": { "view": "rv06", "title": "贪婪与懒惰对比结果", "tag": "greedy · 对比账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "通配", "values": { "source": "a.*b@@aXbYb" } },
+    { "label": "标签", "values": { "source": "<.*>@@<a><b>" } },
+    { "label": "大括号", "values": { "source": "a{2,}@@aaaa" } },
+    { "label": "无匹配", "values": { "source": "a.*b@@aaa" } }
+   ],
+   "shape": "regex-greedy-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "regex-greedy-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

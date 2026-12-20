@@ -668,15 +668,29 @@ function reClassBuild(s){
   const outObj=new String(rawOut);outObj.__xnYClassbuildLedger={stats:stats,rows:rows};return outObj;
 }
 function reGreedy(s){
-  const i=String(s).indexOf('@@');
-  if(i<0)return '用 @@ 分隔正则与文本，如 a.*b@@aXbYb';
-  const p=s.slice(0,i),t=s.slice(i+2);
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const rawAll=String(s==null?'':s);
+  if(rawAll.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const trimmed=rawAll.trim();
+  if(trimmed==='')return fail('请输入用 @@ 分隔的正则与文本（如 a.*b@@aXbYb）','source');
+  const i=rawAll.indexOf('@@');
+  if(i<0)return fail('用 @@ 分隔正则与文本，如 a.*b@@aXbYb','source');
+  const p=rawAll.slice(0,i),t=rawAll.slice(i+2);
   const lazy=p.replace(/([*+])(?!\?)/g,'$1?').replace(/(\{\d+,?\d*\})(?!\?)/g,'$1?');
-  if(lazy===p)return '该正则不含可变量词（* + {n,m}），贪婪/懒惰无差异';
+  if(lazy===p)return fail('该正则不含可变量词（* + {n,m}），贪婪/懒惰无差异','source');
   let g,l;
-  try{g=new RegExp(p).exec(t);l=new RegExp(lazy).exec(t)}catch(e){return '正则无效：'+e.message}
+  try{g=new RegExp(p).exec(t);l=new RegExp(lazy).exec(t)}catch(e){return fail('正则无效：'+e.message,'source')}
   const fmt=m=>m?m[0]:'(无匹配)';
-  return '贪婪 '+p+' → '+fmt(g)+'\n懒惰 '+lazy+' → '+fmt(l)+'\n文本 '+t;
+  const gs=g?g[0]:null,ls=l?l[0]:null;
+  const rawOut='贪婪 '+p+' → '+fmt(g)+'\n懒惰 '+lazy+' → '+fmt(l)+'\n文本 '+t;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const gc=gs===null?0:gs.length,lc=ls===null?0:ls.length,tc=t.length;
+  const items=[['贪婪匹配',gc],['懒惰匹配',lc],['文本长度',tc]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rows=items.map(function(it,k){return {rowId:'Z'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:(g&&l)?'ok':'warn',inputChars:trimmed.length,inputBytes:(typeof TextEncoder!=='undefined'?new TextEncoder().encode(trimmed).length:trimmed.length),outputChars:rawOut.length,outputLines:rawOut.split('\n').length,greedyChars:gc,lazyChars:lc,textChars:tc,items:rows.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYGreedyLedger={stats:stats,rows:rows};return outObj;
 }
 const WS_NAMES={9:'TAB \\t',10:'LF \\n',13:'CR \\r',32:'SPACE',0xA0:'NBSP U+00A0',0x3000:'全角空格 U+3000',0x200B:'零宽空格 U+200B',0x200C:'ZWNJ U+200C',0x200D:'ZWJ U+200D',0xFEFF:'BOM U+FEFF'};
 function reWsClass(s){
