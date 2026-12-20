@@ -7287,7 +7287,28 @@ function numFraction(s){
   const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
   const outObj=new String(rawOut);outObj.__xnYFractionLedger={stats:stats,rows:rowsOut};return outObj;
 }
-function numGmean(s){const t=String(s).trim();if(!t)return '请输入正数，逗号分隔';const a=t.split(/[,，\s]+/).map(Number).filter(x=>!isNaN(x));if(!a.length)return '请输入正数，逗号分隔';if(a.some(x=>x<=0))return '参数无效：几何平均要求全部为正数';const p=a.reduce((t,x)=>t+Math.log(x),0);return '几何平均 '+Math.exp(p/a.length).toFixed(6)+'\n项数 '+a.length}
+function numGmean(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'nums';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入正数：至少输入 1 个正数（逗号或空格分隔）','nums');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','nums');
+  const t=sval.trim();
+  if(!t)return fail('请输入正数：至少输入 1 个正数（逗号或空格分隔）','nums');
+  const a=t.split(/[,，\s]+/).map(Number).filter(x=>!isNaN(x));
+  if(!a.length)return fail('格式错误：请输入正数（逗号或空格分隔，如 1,4,9,16）','nums');
+  if(a.some(x=>!Number.isFinite(x)))return fail('格式错误：请输入正数（逗号或空格分隔，如 1,4,9,16）','nums');
+  if(a.some(x=>x<=0))return fail('请输入正数：几何平均要求全部为正数','nums');
+  const p=a.reduce((t,x)=>t+Math.log(x),0);
+  const rawOut='几何平均 '+Math.exp(p/a.length).toFixed(6)+'\n项数 '+a.length;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','nums');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'GM'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYGmeanLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function numCv(s){
   const LIMITS={input:1000,output:10000};
   const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'nums';return out};

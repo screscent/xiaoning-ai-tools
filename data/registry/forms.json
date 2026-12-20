@@ -12875,6 +12875,7 @@
   },
   "gmean": {
    "toolset": "num",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "nums",
@@ -12887,9 +12888,12 @@
    "compose": "{nums}",
    "example": "1,4,9,16",
    "submitLabel": "计算",
-   "hint": "输入一组正数（逗号或空格分隔），点击「计算」得到几何平均计算结果。",
+   "hint": "输入一组正数（逗号或空格分隔），点击「计算」得到几何平均；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 gmean 统计 TSV。",
    "empty": "输入一组正数后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "几何平均 结果",
+    "tag": "gmean · 统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12917,7 +12921,17 @@
       "nums": "0,5"
      }
     }
-   ]
+   ],
+   "shape": "num-gmean-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "gmean-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "expr": {
    "toolset": "base",
