@@ -4092,12 +4092,28 @@ function entropyCalc(s){
   return '字节数 '+bytes.length+'｜不同字节 '+freq.size+'\n信息熵 '+H.toFixed(3)+' bit/byte\n判断：'+hint;
 }
 function b64url(s){
-  const t=s.trim();
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：至少输入 1 个字符','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const t=sval.trim();
+  let rawOut=null,mode='encode';
   if(/^[A-Za-z0-9_-]+$/.test(t)&&!/[^\x00-\x7f]/.test(t)&&t.length%4!==1){
-    try{const b=t.replace(/-/g,'+').replace(/_/g,'/');const pad=b+'='.repeat((4-b.length%4)%4);return new TextDecoder().decode(Uint8Array.from(atob(pad),c=>c.charCodeAt(0)))}catch(e){}
+    try{const b=t.replace(/-/g,'+').replace(/_/g,'/');const pad=b+'='.repeat((4-b.length%4)%4);rawOut=new TextDecoder().decode(Uint8Array.from(atob(pad),c=>c.charCodeAt(0)));mode='decode';}catch(e){rawOut=null}
   }
-  const bytes=new TextEncoder().encode(s);let bin='';for(const b of bytes)bin+=String.fromCharCode(b);
-  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+  if(rawOut===null){
+    const bytes=new TextEncoder().encode(sval);let bin='';for(const b of bytes)bin+=String.fromCharCode(b);
+    rawOut=btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    mode='encode';
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=(typeof TextEncoder!=='undefined'?new TextEncoder().encode(sval).length:sval.length),outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'BU'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:'ok',mode:mode,inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYB64UrlLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function hexDump(s){
   const b=new TextEncoder().encode(s);if(!b.length)return '输入文本以查看十六进制转储';

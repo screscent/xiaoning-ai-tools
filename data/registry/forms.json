@@ -41782,6 +41782,27 @@
    ],
    "shape": "encoding-b64lines-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "base64-batch-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::b64url": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "待转换文本", "default": "Hello, 小凝!", "placeholder": "输入文本自动编码；合法 Base64URL 字符自动解码" }
+   ],
+   "compose": "{source}",
+   "example": "Hello, 小凝!",
+   "submitLabel": "执行",
+   "hint": "输入文本自动按 UTF-8 字节编码为 URL 安全 Base64（字母表 -_，无填充）；去除首尾空白后全为 [A-Za-z0-9_-] 且长度 %4 != 1 时尝试自动解码（失败回退编码）；下方编解码账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 Base64URL TSV。",
+   "empty": "输入文本后点击「执行」，自动编码或识别解码",
+   "result": { "view": "rv06", "title": "Base64URL 编解码结果", "tag": "b64url · 编解码账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例文本", "values": { "source": "Hello, 小凝!" } },
+    { "label": "解码示例", "values": { "source": "Zm9vYmFy" } },
+    { "label": "中文短句", "values": { "source": "你好，小凝" } },
+    { "label": "Emoji", "values": { "source": "😀" } }
+   ],
+   "shape": "encoding-b64url-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "base64url-codec-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
