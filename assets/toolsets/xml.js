@@ -2146,7 +2146,12 @@ function json2xml(s){
   return Object.keys(o).map(k=>obj2xml(k,o[k],0)).join('\n')
 }
 function xmlFmt(s){
-  const roots=xmlParse(s);if(!roots.length)return '未解析到元素';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 XML：粘贴要格式化的 XML 后点击「格式化」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const roots=xmlParse(sval);if(!roots.length)return fail('未解析到元素：请检查 XML 是否包含完整的 <tag> 元素','source');
   const emit=(n,d)=>{
     const pad='  '.repeat(d);
     const a=Object.keys(n.attrs).map(k=>' '+k+'="'+escXml(n.attrs[k])+'"').join('');
@@ -2154,7 +2159,17 @@ function xmlFmt(s){
     if(!n.children.length)return pad+'<'+n.name+a+'>'+escXml(t)+'</'+n.name+'>';
     return pad+'<'+n.name+a+'>\n'+n.children.map(c=>emit(c,d+1)).join('\n')+'\n'+pad+'</'+n.name+'>'
   };
-  return roots.map(r=>emit(r,0)).join('\n')
+  const rawOut=roots.map(r=>emit(r,0)).join('\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  let elementCount=0,maxDepth=0;
+  const walk=(n,d)=>{elementCount++;if(d>maxDepth)maxDepth=d;n.children.forEach(c=>walk(c,d+1));};
+  roots.forEach(r=>walk(r,1));
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['元素数',elementCount],['最大深度',maxDepth],['输出行数',outputLines]];
+  const maxVol=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'XH'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'format',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,elementCount:elementCount,maxDepth:maxDepth,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYFormatLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function xmlMin(s){
   return s.replace(/<!--[\s\S]*?-->/g,'').replace(/>\s+</g,'><').replace(/\s{2,}/g,' ').trim()

@@ -42815,6 +42815,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::format": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "XML 文本",
+     "default": "<catalog><book id=\"1\"><title>A</title><price>10</price></book><book id=\"2\"><title>B</title></book></catalog>",
+     "placeholder": "粘贴 XML 后点击「格式化」，两空格缩进保留属性与嵌套结构"
+    }
+   ],
+   "compose": "{source}",
+   "example": "<catalog><book id=\"1\"><title>A</title><price>10</price></book><book id=\"2\"><title>B</title></book></catalog>",
+   "submitLabel": "格式化",
+   "hint": "粘贴 XML 后点击「格式化」得到两空格缩进的格式化结果；并给出元素数/最大深度/输出行数统计账本与 TSV。",
+   "empty": "粘贴 XML 后点击「格式化」，查看缩进后的结构",
+   "result": {
+    "view": "rv06",
+    "title": "XML 格式化结果",
+    "tag": "format · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "source": "<catalog><book id=\"1\"><title>A</title><price>10</price></book><book id=\"2\"><title>B</title></book></catalog>"
+     }
+    },
+    {
+     "label": "已缩进",
+     "values": {
+      "source": "<root>\n    <item id=\"1\">  hello  </item>\n    <item id=\"2\"/>\n</root>"
+     }
+    },
+    {
+     "label": "含 CDATA",
+     "values": {
+      "source": "<root><![CDATA[a < b & c]]><x>1</x></root>"
+     }
+    },
+    {
+     "label": "多根",
+     "values": {
+      "source": "<a>1</a><b>2</b>"
+     }
+    }
+   ],
+   "shape": "xml-format-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "format-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
