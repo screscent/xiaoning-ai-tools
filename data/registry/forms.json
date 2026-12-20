@@ -42139,6 +42139,27 @@
    ],
    "shape": "encoding-uri-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "uri-compare-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::utf8": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "十六进制字节串（可带 0x、空格、逗号）", "default": "e4bda0e5a5bd", "placeholder": "输入十六进制字节串，如 e4bda0e5a5bd；自动校验 UTF-8 并解码预览" }
+   ],
+   "compose": "{source}",
+   "example": "e4bda0e5a5bd",
+   "submitLabel": "转换",
+   "hint": "校验十六进制字节串是否为合法 UTF-8（逐字节首字节/续字节检查 + 严格解码），输出字节数、字符数与解码预览（截断 80 字符）；非法序列给出位置；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 UTF-8 校验 TSV。",
+   "empty": "输入十六进制字节串后点击「转换」",
+   "result": { "view": "rv06", "title": "UTF-8 合法性检查 结果", "tag": "utf8 · 校验账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例中文", "values": { "source": "e4bda0e5a5bd" } },
+    { "label": "带前缀0x", "values": { "source": "0x48656c6c6f" } },
+    { "label": "非法字节", "values": { "source": "e4bda0ff" } },
+    { "label": "截断序列", "values": { "source": "e4bda0e5" } }
+   ],
+   "shape": "encoding-utf8-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "utf8-validate-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }

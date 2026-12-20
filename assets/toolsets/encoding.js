@@ -4458,9 +4458,14 @@ function punycodeConv(s){
   const outObj=new String(rawOut);outObj.__xnYPunyLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function utf8Check(s){
-  const t=String(s).trim().replace(/^0x/i,'');
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0)return fail('请输入文本：至少输入 1 个字符','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const t=sval.trim().replace(/^0x/i,'');
   const hex=t.replace(/[\s,]/g,'');
-  if(!hex||!/^[0-9a-fA-F]+$/.test(hex)||hex.length%2)return '格式：十六进制字节串，如 e4bda0e5a5bd';
+  if(!hex||!/^[0-9a-fA-F]+$/.test(hex)||hex.length%2)return fail('格式错误：请输入偶数位十六进制字节串（0-9a-f），如 e4bda0e5a5bd','source');
   const bytes=[];
   for(let i=0;i<hex.length;i+=2)bytes.push(parseInt(hex.slice(i,i+2),16));
   let ok=true,need=0,count=0,pos=-1;
@@ -4483,10 +4488,15 @@ function utf8Check(s){
     try{text=new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(bytes))}
     catch(e){ok=false}
   }
-  return (ok?'✓ 合法 UTF-8':'✗ 非法字节序列（位置 '+(pos+1)+'）')+
-    '\n字节 '+bytes.length+'｜字符 '+count+(ok?'\n解码: '+text.slice(0,80):'');
+  const rawOut=(ok?'✓ 合法 UTF-8':'✗ 非法字节序列（位置 '+(pos+1)+'）')+'\n字节 '+bytes.length+'｜字符 '+count+(ok?'\n解码: '+text.slice(0,80):'');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const items=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const mx=Math.max.apply(null,items.map(function(x){return x[1]}));
+  const rowsOut=items.map(function(it,k){return {rowId:'UF'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:mx>0?Math.round(it[1]/mx*100):0};});
+  const stats={status:ok?'ok':'warn',mode:'validate',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYUtf8Ledger={stats:stats,rows:rowsOut};return outObj;
 }
-
 // ===== 生活计算（食材换算 / 烤箱温度 / 家务排期 / 容量 / 消毒配比）=====
 const DENSITY={面粉:120,白砂糖:200,大米:180,水:240,牛奶:245,食用油:224,蜂蜜:340,盐:288,可可粉:85,燕麦:90};
 function ingredient(s){
