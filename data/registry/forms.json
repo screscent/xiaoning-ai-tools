@@ -42055,6 +42055,27 @@
    ],
    "shape": "encoding-qp-ledger",
    "workspace": { "model": "W-05", "relation": "R4", "layout": "qp-mail-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
+  },
+  "encoding::rot47": {
+   "toolset": "encoding",
+   "composeMode": "raw",
+   "fields": [
+    { "id": "source", "type": "text", "multiline": true, "rows": 6, "label": "输入内容（文本）", "default": "Hello, 小凝!", "placeholder": "输入文本自动 ROT47 轮转（再执行一次即还原）" }
+   ],
+   "compose": "{source}",
+   "example": "Hello, 小凝!",
+   "submitLabel": "轮转",
+   "hint": "对可打印 ASCII（33–126）轮转 47，其余字符（空格/Tab/换行/中文/emoji）原样保留，再执行一次即还原；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 ROT47 TSV。",
+   "empty": "输入文本后点击「轮转」",
+   "result": { "view": "rv06", "title": "ROT47 编解码 结果", "tag": "rot47 · 轮转账本", "primaryIndex": 0 },
+   "presets": [
+    { "label": "示例文本", "values": { "source": "Hello, 小凝!" } },
+    { "label": "反向轮转", "values": { "source": "w6==@[ 小凝P" } },
+    { "label": "长句", "values": { "source": "The quick brown fox jumps over the lazy dog" } },
+    { "label": "全可打印", "values": { "source": "!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~" } }
+   ],
+   "shape": "encoding-rot47-ledger",
+   "workspace": { "model": "W-05", "relation": "R4", "layout": "rot47-cipher-ledger", "result": "rv06", "initialRun": true, "presetToggle": true, "copyRaw": true }
   }
  }
 }
