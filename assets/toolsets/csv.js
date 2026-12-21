@@ -4142,15 +4142,29 @@ function cswMerge(s){
   return csvzOut([...t.header,m[1].trim()],rows);
 }
 function cswHtml(s){
-  let {cfg,body}=csvzHead(s);
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入标题与 CSV：粘贴后点击「生成」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  let {cfg,body}=csvzHead(sval);
   if(cfg.includes(',')){body=cfg+'\n'+body;cfg=''}
-  const t=csvzParse(body);if(!t)return '首行可选标题（留空行表示无标题），其后为 CSV';
+  const t=csvzParse(body);
+  if(!t)return fail('首行可选标题（留空行表示无标题），其后为 CSV','value');
   const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const title=cfg.trim();
-  return (title?'<h2>'+esc(title)+'</h2>\n':'')+
+  const rawOut=(title?'<h2>'+esc(title)+'</h2>\n':'')+
     '<table>\n<thead><tr>'+t.header.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead>\n<tbody>\n'+
     t.rows.map(r=>'<tr>'+t.header.map((_,i)=>'<td>'+esc(r[i]===undefined?'':r[i])+'</td>').join('')+'</tr>').join('\n')+
     '\n</tbody>\n</table>';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=t.header.length,dataRowCount=t.rows.length;
+  const itemsArr=[['数据行',dataRowCount],['列数',columnCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'HM'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'html',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYHtmlLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function cswNl(s){
   const t=csvzParse(String(s));if(!t||!t.rows.length)return '粘贴带表头的 CSV';

@@ -23186,12 +23186,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "学生表\nname,age\nTom,3\nAnn,4",
    "submitLabel": "生成",
-   "hint": "首行可选标题（留空行表示无标题），其后粘贴 CSV；点击「生成」。",
+   "hint": "首行可选标题（留空行表示无标题），其后粘贴 CSV；点击「生成」；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴标题与 CSV 后点击「生成」",
    "result": {
-    "primaryMatch": "^<h2>学生表"
+    "view": "rv06",
+    "title": "CSV 转 HTML 结果",
+    "tag": "html · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -23218,7 +23222,17 @@
       "value": "  "
      }
     }
-   ]
+   ],
+   "shape": "csv-html-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "html-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::jsonl": {
    "toolset": "csv",
