@@ -23724,12 +23724,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "name=姓名,city=城市\nname,city\nTom,SH\nAnn,BJ",
    "submitLabel": "改名",
-   "hint": "首行写映射 a=id,b=name，其后粘贴 CSV；只改表头，不改数据。",
+   "hint": "首行写映射 a=id,b=name，其后粘贴 CSV；只改表头，不改数据；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴列映射与 CSV 后点击「改名」",
    "result": {
-    "primaryMatch": "^姓名"
+    "view": "rv06",
+    "title": "批量列改名结果",
+    "tag": "renameall · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -23756,7 +23760,17 @@
       "value": "abc\nname,city\nTom,SH"
      }
     }
-   ]
+   ],
+   "shape": "csv-renameall-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "renameall-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::trim": {
    "toolset": "csv",
