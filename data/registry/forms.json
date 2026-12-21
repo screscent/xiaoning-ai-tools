@@ -23412,12 +23412,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "city=未知\nname,city\nTom,SH\nAnn,\nBob,GZ",
    "submitLabel": "填充",
-   "hint": "首行写「列名=填充值」，其后粘贴 CSV；空单元格按该列填充。",
+   "hint": "首行写「列名=填充值」，其后粘贴 CSV；空单元格按该列填充；并给出填充格、列数与输出行统计账本与 TSV。",
    "empty": "粘贴列名与填充值后点击「填充」",
    "result": {
-    "primaryMatch": "^name"
+    "view": "rv06",
+    "title": "空值填充结果",
+    "tag": "fill · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -23444,7 +23448,17 @@
       "value": "x\nname,city\nTom,SH"
      }
     }
-   ]
+   ],
+   "shape": "csv-fill-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "fill-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::colmath": {
    "toolset": "csv",

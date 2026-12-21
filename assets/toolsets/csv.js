@@ -4192,24 +4192,36 @@ function csvGroupSum(s){
   return out.join('\n')+'\n\n分组 '+m.size+' 个 / 数据行 '+(rows.length-1);
 }
 function csvFill(s){
-  const i=String(s).indexOf('\n');
-  if(i<0)return '首行写「列名=填充值」，其后 CSV';
-  const m=String(s).slice(0,i).trim().match(/^(.+?)=(.+)$/);
-  if(!m)return '首行格式：列名=填充值';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入列名与填充值：粘贴后点击「填充」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const i=sval.indexOf('\n');
+  if(i<0)return fail('首行写「列名=填充值」，其后 CSV','value');
+  const m=sval.slice(0,i).trim().match(/^(.+?)=(.+)$/);
+  if(!m)return fail('首行格式：列名=填充值','value');
   const col=m[1].trim(),fill=m[2].trim();
-  const rows=parseCSV(String(s).slice(i+1)).filter(x=>x.some(v=>v!==''));
-  if(rows.length<2)return '需要表头 + 数据行';
+  const rows=parseCSV(sval.slice(i+1)).filter(x=>x.some(v=>v!==''));
+  if(rows.length<2)return fail('需要表头 + 数据行','value');
   const idx=rows[0].indexOf(col);
-  if(idx<0)return '列不存在，可选：'+rows[0].join(' / ');
+  if(idx<0)return fail('列不存在，可选：'+rows[0].join(' / '),'value');
   let n=0;
   const out=[rows[0]].concat(rows.slice(1).map(r=>{
     const c=[...r];
     if(!(c[idx]||'').trim()){c[idx]=fill;n++}
     return c;
   }));
-  return csvOut(out)+'\n\n填充 '+n+' 格（列 '+col+'）';
+  const rawOut=csvOut(out)+'\n\n填充 '+n+' 格（列 '+col+'）';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=rows[0].length,dataRowCount=rows.length-1,filledCellCount=n;
+  const itemsArr=[['填充格',filledCellCount],['列数',columnCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'FL'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'fill',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,filledCellCount:filledCellCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYFillLedger={stats:stats,rows:rowsOut};return outObj;
 }
-// ===== CSV 基础再补充（多列算术 / 首尾取样 / 批量列改名）=====
 function csvExprEval(expr,get){
   const toks=expr.match(/[A-Za-z_\u4e00-\u9fa5][\w\u4e00-\u9fa5]*|\d+(?:\.\d+)?|[+\-*/()]/g)||[];
   let i=0;
