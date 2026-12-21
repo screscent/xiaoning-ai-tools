@@ -334,7 +334,25 @@ function uniEscape(s){
   const stats={status:'ok',mode:'uniEscape',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,codePointCount:codePointCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
   const outObj=new String(rawOut);outObj.__xnYUniEscapeLedger={stats:stats,rows:rowsOut};return outObj;
 }
-function uniUnescape(s){const raw=String(s);if(!raw.trim())return '请输入转义串';const norm=raw.replace(/(U\+[0-9A-Fa-f]{4,6})\s+(?=U\+)/g,'$1');let hit=0;const out=norm.replace(/\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})|U\+([0-9a-fA-F]{4,6})|&#x([0-9a-fA-F]+);|&#(\d+);/g,function(m,a,b,c,d,e){hit++;const cp=(a!==undefined||b!==undefined||c!==undefined||d!==undefined)?parseInt(a||b||c||d,16):parseInt(e,10);try{return String.fromCodePoint(cp)}catch(err){return m}});if(!hit)return '格式：未识别到转义序列';return out}
+function uniUnescape(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 Unicode 转义串：粘贴转义文本后点击「还原」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const norm=sval.replace(/(U\+[0-9A-Fa-f]{4,6})\s+(?=U\+)/g,'$1');let hit=0;
+  const rawOut=norm.replace(/\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})|U\+([0-9a-fA-F]{4,6})|&#x([0-9a-fA-F]+);|&#(\d+);/g,function(m,a,b,c,d,e){hit++;const cp=(a!==undefined||b!==undefined||c!==undefined||d!==undefined)?parseInt(a||b||c||d,16):parseInt(e,10);try{return String.fromCodePoint(cp)}catch(err){return m}});
+  if(!hit)return fail('格式：未识别到转义序列：请粘贴包含 \\uXXXX、U+XXXX 或 &#xXXXX; 的转义文本','value');
+  const outRaw=rawOut;
+  if(outRaw.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const codePointCount=[...outRaw].length;
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=outRaw.length,outputLines=outRaw.split('\n').length;
+  const itemsArr=[['码点数',codePointCount],['命中转义',hit],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'UU'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'uniUnescape',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,codePointCount:codePointCount,hitCount:hit,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(outRaw);outObj.__xnYUniUnescapeLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function qpe(s){
   const LIMITS={input:1000,output:10000};
   const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};

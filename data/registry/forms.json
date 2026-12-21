@@ -31418,7 +31418,7 @@
    "compose": "{value}",
    "example": "\\u5C0F\\u51DD",
    "submitLabel": "还原",
-   "hint": "粘贴 Unicode 转义；多种格式自动识别。",
+   "hint": "粘贴 Unicode 转义串点击「还原」自动识别 JS/U+/HTML 实体等格式还原文本；并给出码点数、命中转义与输出字符统计账本与 TSV。",
    "empty": "粘贴转义串，再点击「还原」",
    "presets": [
     {
@@ -31445,7 +31445,23 @@
       "value": ""
      }
     }
-   ]
+   ],
+   "result": {
+    "view": "rv06",
+    "title": "Unicode 还原结果",
+    "tag": "uniUnescape · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "codec-uniUnescape-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "uniUnescape-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "codec::qpe": {
    "toolset": "codec",
