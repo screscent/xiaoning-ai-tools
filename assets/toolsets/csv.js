@@ -1049,7 +1049,26 @@ function uBase(s){
 }
 
 function parseCSV(text){const rows=[];let row=[],f='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else{if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}}if(f.length||row.length){row.push(f);rows.push(row)}return rows}
-function csv2json(s){const r=parseCSV(s.trim());if(r.length<2)return '需要表头 + 至少 1 行数据';const h=r[0];const out=r.slice(1).filter(x=>x.some(v=>v!=='')).map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]??''])));return JSON.stringify(out,null,2)}
+function csv2json(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 CSV：粘贴后点击「转换」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const r=parseCSV(sval.trim());
+  if(r.length<2)return fail('需要表头 + 至少 1 行数据','value');
+  const h=r[0];
+  const out=r.slice(1).filter(x=>x.some(v=>v!=='')).map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]??''])));
+  const rawOut=JSON.stringify(out,null,2);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const fieldCount=h.length,objectCount=out.length;
+  const itemsArr=[['字段数',fieldCount],['对象数',objectCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'CJ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'c2j',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,fieldCount:fieldCount,objectCount:objectCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYC2jLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function json2csv(s){let a;try{a=JSON.parse(s)}catch(e){return 'JSON 解析失败：'+e.message}if(!Array.isArray(a)||!a.length)return '需要 JSON 对象数组';const h=[...new Set(a.flatMap(o=>Object.keys(o||{})))];const esc=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return [h.join(',')].concat(a.map(o=>h.map(k=>esc(o[k])).join(','))).join('\n')}
 function csv2md(s){const r=parseCSV(s.trim());if(!r.length)return '空输入';const esc=v=>String(v).replace(/\|/g,'\\|');return r.map((x,i)=>'| '+x.map(esc).join(' | ')+' |'+(i===0?'\n|'+x.map(()=>' --- ').join('|')+'|':'')).join('\n')}
 function csvPick(s){const i=s.indexOf('\n');if(i<0)return '首行写列名或序号，其后为 CSV';const spec=s.slice(0,i).trim();const r=parseCSV(s.slice(i+1).trim());if(r.length<2)return '需要表头 + 数据行';const h=r[0];let idx=h.indexOf(spec);if(idx<0&&/^\d+$/.test(spec))idx=Math.min(h.length,Math.max(1,+spec))-1;if(idx<0||idx>=h.length)return '列不存在，可选：'+h.join(' / ');return r.slice(1).map(x=>x[idx]??'').join('\n')}

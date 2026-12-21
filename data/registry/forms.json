@@ -22554,12 +22554,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "name,age\nTom,3\nAnn,4",
    "submitLabel": "转换",
-   "hint": "粘贴 CSV（首行表头），转换为 JSON 对象数组；支持引号内逗号；点击「转换」。",
+   "hint": "粘贴 CSV（首行表头），转换为 JSON 对象数组；支持引号内逗号；点击「转换」；并给出字段数、对象数与输出行统计账本与 TSV。",
    "empty": "粘贴 CSV 后点击「转换」",
    "result": {
-    "primaryMatch": "^\\s*\"name\":"
+    "view": "rv06",
+    "title": "CSV 转 JSON 结果",
+    "tag": "c2j · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -22586,7 +22590,17 @@
       "value": "name,age"
      }
     }
-   ]
+   ],
+   "shape": "csv-c2j-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "c2j-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::j2c": {
    "toolset": "csv",
