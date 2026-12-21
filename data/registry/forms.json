@@ -22822,12 +22822,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "name,age\nTom,3\nAnn,4\nTom,3",
    "submitLabel": "去重",
-   "hint": "粘贴 CSV，按整行去重并显示去重数量；点击「去重」。",
+   "hint": "粘贴 CSV，按整行去重并显示去重数量；点击「去重」；并给出删除行、保留行与输出行统计账本与 TSV。",
    "empty": "粘贴 CSV 后点击「去重」",
    "result": {
-    "primaryMatch": "^去重"
+    "view": "rv06",
+    "title": "整行去重结果",
+    "tag": "dedupe · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -22854,7 +22858,17 @@
       "value": "  "
      }
     }
-   ]
+   ],
+   "shape": "csv-dedupe-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "dedupe-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::sort": {
    "toolset": "csv",

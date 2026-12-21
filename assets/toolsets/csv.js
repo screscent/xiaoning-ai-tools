@@ -2455,15 +2455,28 @@ function csvSpec(s){
   return [s.slice(0,i).trim(),s.slice(i+1).trim()]
 }
 function csvDedupe(s){
-  const r=parseCSV(s.trim()).filter(x=>x.some(v=>v!==''));
-  if(r.length<2)return '需要表头 + 至少 1 行数据';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 CSV：粘贴后点击「去重」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const r=parseCSV(sval.trim()).filter(x=>x.some(v=>v!==''));
+  if(r.length<2)return fail('需要表头 + 至少 1 行数据','value');
   const seen=new Set();const out=[r[0]];let dup=0;
   for(const row of r.slice(1)){
     const k=row.join('\u0001');
     if(seen.has(k)){dup++;continue}
     seen.add(k);out.push(row);
   }
-  return '去重 '+dup+' 行｜保留 '+(out.length-1)+' 行\n\n'+csvOut(out)
+  const rawOut='去重 '+dup+' 行｜保留 '+(out.length-1)+' 行\n\n'+csvOut(out);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=r[0].length,dataRowCount=r.length-1,removedRowCount=dup,keptRowCount=out.length-1;
+  const itemsArr=[['删除行',removedRowCount],['保留行',keptRowCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'DD'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'dedupe',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,removedRowCount:removedRowCount,keptRowCount:keptRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDedupeLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvSort(s){
   const sp=csvSpec(s);if(!sp)return '首行写 列名,asc|desc，其后为 CSV';
