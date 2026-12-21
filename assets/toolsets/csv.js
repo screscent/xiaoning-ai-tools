@@ -4225,20 +4225,25 @@ function csvExprEval(expr,get){
   return v;
 }
 function csvColMath(s){
-  const i=String(s).indexOf('\n');
-  if(i<0)return '首行写「新列=A*B-C」，其后 CSV';
-  const m=String(s).slice(0,i).trim().match(/^([^=]+)=(.+)$/);
-  if(!m)return '首行格式：新列=列A*列B-列C';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入多列算术表达式与 CSV：首行写「新列=A*B-C」，其后粘贴 CSV','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const i=sval.indexOf('\n');
+  if(i<0)return fail('首行写「新列=A*B-C」，其后 CSV','value');
+  const m=sval.slice(0,i).trim().match(/^([^=]+)=(.+)$/);
+  if(!m)return fail('首行格式：新列=列A*列B-列C','value');
   const newName=m[1].trim(),expr=m[2].trim();
-  const rows=String(s).slice(i+1).split(/\r?\n/).filter(x=>x.trim()!=='');
-  if(rows.length<2)return '需要表头 + 数据行';
+  const rows=sval.slice(i+1).split(/\r?\n/).filter(x=>x.trim()!=='');
+  if(rows.length<2)return fail('需要表头 + 数据行','value');
   const split=l=>l.split(',').map(x=>x.trim());
   const head=split(rows[0]);
   const names=[...new Set(expr.match(/[A-Za-z_\u4e00-\u9fa5][\w\u4e00-\u9fa5]*/g)||[])];
   const idx={};
   for(const n of names){
     const k=head.indexOf(n);
-    if(k<0)return '列不存在：'+n+'，可选：'+head.join(' / ');
+    if(k<0)return fail('列不存在：'+n+'，可选：'+head.join(' / '),'value');
     idx[n]=k;
   }
   const out=[[...head,newName].join(',')];
@@ -4253,7 +4258,15 @@ function csvColMath(s){
     }catch(_){v='(计算失败)';err++}
     out.push([...c,v].join(','));
   }
-  return out.join('\n')+'\n\n计算成功 '+ok+' 行'+(err?'｜失败 '+err+' 行':'');
+  const rawOut=out.join('\n')+'\n\n计算成功 '+ok+' 行'+(err?'｜失败 '+err+' 行':'');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=head.length,dataRowCount=rows.length-1,okRowCount=ok,failedRowCount=err;
+  const itemsArr=[['成功行',okRowCount],['失败行',failedRowCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'CL'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'colmath',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,okRowCount:okRowCount,failedRowCount:failedRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYClmathLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvHeadTail(s){
   const i=String(s).indexOf('\n');

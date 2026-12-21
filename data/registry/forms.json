@@ -23446,12 +23446,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "total=price*qty\nname,price,qty\nTom,10,2\nAnn,5,3",
    "submitLabel": "计算",
-   "hint": "首行写「新列=A*B-C」这类表达式，其后粘贴 CSV；支持 + - * / 与括号。",
+   "hint": "首行写「新列=A*B-C」这类表达式，其后粘贴 CSV；支持 + - * / 与括号；并给出成功行、失败行与输出行统计账本与 TSV。",
    "empty": "粘贴新列表达式与 CSV 后点击「计算」",
    "result": {
-    "primaryMatch": "^name"
+    "view": "rv06",
+    "title": "多列算术结果",
+    "tag": "clmath · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -23478,7 +23482,17 @@
       "value": "total\nname,price,qty\nTom,10,2"
      }
     }
-   ]
+   ],
+   "shape": "csv-colmath-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clmath-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::headtail": {
    "toolset": "csv",
