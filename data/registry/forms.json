@@ -22960,12 +22960,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "name,age\nname,age,city\nTom,3,SH\nAnn,4,BJ",
    "submitLabel": "选列",
-   "hint": "首行写要保留的列（逗号分隔），其后粘贴 CSV；点击「选列」。",
+   "hint": "首行写要保留的列（逗号分隔），其后粘贴 CSV；点击「选列」；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴保留列与 CSV 后点击「选列」",
    "result": {
-    "primaryMatch": "^name"
+    "view": "rv06",
+    "title": "选列结果",
+    "tag": "select · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -22992,7 +22996,17 @@
       "value": "name,age"
      }
     }
-   ]
+   ],
+   "shape": "csv-select-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "select-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::rename": {
    "toolset": "csv",
