@@ -5866,11 +5866,24 @@ function csvDropEmpty(s){
   return csvOut([r[0]].concat(kept))+'\n\n删除 '+(rows.length-kept.length)+' 行，保留 '+kept.length+' 行';
 }
 function csvAppendRow(s){
-  const i=String(s).indexOf('\n'); if(i<0)return '首行写新行各列值（逗号分隔），其后为 CSV';
-  const vals=String(s).slice(0,i).split(',').map(x=>x.trim());
-  const r=parseCSV(String(s).slice(i+1)); if(!r.length)return '需要表头';
-  if(vals.length!==r[0].length)return '新行 '+vals.length+' 列，表头 '+r[0].length+' 列，不一致';
-  return csvOut(r.concat([vals]));
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入新行值与 CSV：粘贴后点击「追加」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const i=sval.indexOf('\n'); if(i<0)return fail('首行写新行各列值（逗号分隔），其后为 CSV','value');
+  const vals=sval.slice(0,i).split(',').map(x=>x.trim());
+  const r=parseCSV(sval.slice(i+1)); if(!r.length)return fail('需要表头','value');
+  if(vals.length!==r[0].length)return fail('新行 '+vals.length+' 列，表头 '+r[0].length+' 列，不一致','value');
+  const rawOut=csvOut(r.concat([vals]));
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const columnCount=r[0].length,dataRowCount=r.length-1,outputRowCount=r.length+1;
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['列数',columnCount],['数据行',dataRowCount],['输出行',outputRowCount]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'AP'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'append',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,outputRowCount:outputRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYAppendLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvRowSum(s){
   const i=String(s).indexOf('\n'); if(i<0)return '首行写 列1,列2,新列名，其后为 CSV';

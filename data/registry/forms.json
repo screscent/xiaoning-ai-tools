@@ -23660,7 +23660,7 @@
    "compose": "{value}",
    "example": "Bob,GZ\nname,city\nTom,SH\nAnn,BJ",
    "submitLabel": "追加",
-   "hint": "首行写新行各列值（逗号分隔），其后粘贴 CSV；列数须与表头一致。",
+   "hint": "首行写新行各列值（逗号分隔），其后粘贴 CSV 点击「追加」；列数须与表头一致；并给出列数、数据行与输出行统计账本与 TSV。",
    "empty": "粘贴新行值与 CSV 后点击「追加」",
    "result": {
     "primaryMatch": "^name"
@@ -23690,7 +23690,23 @@
       "value": "Bob,GZ"
      }
     }
-   ]
+   ],
+   "result": {
+    "view": "rv06",
+    "title": "追加结果",
+    "tag": "append · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "csv-append-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "append-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::rowsum": {
    "toolset": "csv",
