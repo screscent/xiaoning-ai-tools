@@ -4153,13 +4153,26 @@ function cswSplit(s){
   return csvzOut(head,rows)+'\n\n拆分为 '+n+' 列（原 '+t.rows.length+' 行）';
 }
 function cswMerge(s){
-  const {cfg,body}=csvzHead(s);const m=cfg.match(/^([^=]+)=(.+)$/);
-  if(!m)return '首行写「新列=列A+列B」，其后为 CSV';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入合并规则与 CSV：粘贴后点击「合并」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const {cfg,body}=csvzHead(sval);const m=cfg.match(/^([^=]+)=(.+)$/);
+  if(!m)return fail('首行写「新列=列A+列B」，其后为 CSV','value');
   const cols=m[2].split('+').map(x=>x.trim()).filter(Boolean);
-  const t=csvzParse(body);if(!t)return 'CSV 为空';
-  const idx=cols.map(c=>t.header.indexOf(c));if(idx.some(i=>i<0))return '列不存在：'+cols.join('/');
+  const t=csvzParse(body);if(!t)return fail('CSV 为空','value');
+  const idx=cols.map(c=>t.header.indexOf(c));if(idx.some(i=>i<0))return fail('列不存在：'+cols.join('/'),'value');
   const rows=t.rows.map(r=>[...r,idx.map(i=>r[i]||'').join('')]);
-  return csvzOut([...t.header,m[1].trim()],rows);
+  const rawOut=csvzOut([...t.header,m[1].trim()],rows);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=t.header.length+1,dataRowCount=t.rows.length;
+  const itemsArr=[['数据行',dataRowCount],['列数',columnCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'MG'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'merge',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYMrgLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function cswHtml(s){
   const LIMITS={input:1000,output:10000};

@@ -23152,12 +23152,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "full=name+city\nname,city\nTom,SH\nAnn,BJ",
    "submitLabel": "合并",
-   "hint": "首行写「新列=列A+列B」，其后粘贴 CSV；点击「合并」。",
+   "hint": "首行写「新列=列A+列B」，其后粘贴 CSV；点击「合并」；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴合并规则与 CSV 后点击「合并」",
    "result": {
-    "primaryMatch": "^name,city,full"
+    "view": "rv06",
+    "title": "多列合并结果",
+    "tag": "merge · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -23184,7 +23188,17 @@
       "value": "  "
      }
     }
-   ]
+   ],
+   "shape": "csv-merge-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "merge-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::html": {
    "toolset": "csv",
