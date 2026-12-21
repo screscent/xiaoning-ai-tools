@@ -23008,12 +23008,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "name=姓名\nname,age\nTom,3\nAnn,4",
    "submitLabel": "重命名",
-   "hint": "首行写 旧名=新名（逗号分隔），其后粘贴 CSV；点击「重命名」。",
+   "hint": "首行写 旧名=新名（逗号分隔），其后粘贴 CSV；点击「重命名」；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴改名规则与 CSV 后点击「重命名」",
    "result": {
-    "primaryMatch": "^姓名"
+    "view": "rv06",
+    "title": "列改名结果",
+    "tag": "rename · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -23040,7 +23044,17 @@
       "value": "name=姓名"
      }
     }
-   ]
+   ],
+   "shape": "csv-rename-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "rename-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::filter": {
    "toolset": "csv",

@@ -2545,12 +2545,25 @@ function csvSelect(s){
   return csvOut([want].concat(r.slice(1).map(row=>idx.map(i=>row[i]??''))))
 }
 function csvRename(s){
-  const sp=csvSpec(s);if(!sp)return '首行写 旧名=新名，逗号分隔，其后为 CSV';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入改名规则与 CSV：粘贴后点击「重命名」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const sp=csvSpec(sval);if(!sp)return fail('首行写 旧名=新名，逗号分隔，其后为 CSV','value');
   const [spec,body]=sp;
   const map={};for(const kv of spec.split(',')){const i=kv.indexOf('=');if(i>0)map[kv.slice(0,i).trim()]=kv.slice(i+1).trim()}
   const r=parseCSV(body).filter(x=>x.some(v=>v!==''));
-  if(!r.length)return '需要表头 + 数据行';
-  return csvOut([r[0].map(h=>map[h]||h)].concat(r.slice(1)))
+  if(!r.length)return fail('需要表头 + 数据行','value');
+  const rawOut=csvOut([r[0].map(h=>map[h]||h)].concat(r.slice(1)));
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=r[0].length,dataRowCount=r.length-1;
+  const itemsArr=[['数据行',dataRowCount],['列数',columnCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RN'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'rename',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYRnLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvFilter(s){
   const LIMITS={input:1000,output:10000};
