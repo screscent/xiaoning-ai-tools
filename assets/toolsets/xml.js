@@ -5799,7 +5799,24 @@ function xmlDoctype(s){
   const outObj=new String(rawOut);outObj.__xnYDoctypeLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function xmlTagCount(s){const c={};for(const m of String(s).matchAll(/<([A-Za-z_][\w.:-]*)\b[^>]*>/g))c[m[1]]=(c[m[1]]||0)+1;const rows=Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));if(!rows.length)return '未发现元素标签';return '标签种类 '+rows.length+'，共 '+rows.reduce((t,x)=>t+x[1],0)+' 个\n'+rows.map(x=>x[0]+' × '+x[1]).join('\n')}
-function xmlStripComments(s){return String(s).replace(/<!--[\s\S]*?-->/g,'')}
+function xmlStripComments(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 XML：粘贴含注释的 XML 后点击「去除」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  let commentCount=0,removedChars=0;
+  const rawOut=sval.replace(/<!--[\s\S]*?-->/g,function(m){commentCount++;removedChars+=m.length;return '';});
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const remainingChars=outputChars;
+  const itemsArr=[['注释数',commentCount],['移除字符',removedChars],['剩余字符',remainingChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'XR'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stripcomments',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,commentCount:commentCount,removedChars:removedChars,remainingChars:remainingChars,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYXmlStripCommentsLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 
 const GEN={ tojson:xml2json,toxml:json2xml,format:xmlFmt,minify:xmlMin,stats:xmlStats,path:xmlPath,attrs:xmlAttrs,text:xmlText,csv:xml2csv,escape:xmlEscTool,balance:xmlBalance,ns:xmlNs,leaf:xmlLeaf,comment:xmlComment,sitemap:xmlSitemap,rss:xmlRss,cdata:xmlCdata,uncdata:xmlUncdata,sortattrs:xmlSortAttrs,stripns:xmlStripNs,wellformed:xmlWellFormed,doctype:xmlDoctype,tagcount:xmlTagCount,stripcomments:xmlStripComments };
 

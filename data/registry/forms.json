@@ -43373,6 +43373,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::stripcomments": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "XML 文本",
+     "default": "<!-- head --><root><!-- note --><a>1</a></root>",
+     "placeholder": "粘贴含 XML 注释的内容（全局删除全部注释）"
+    }
+   ],
+   "compose": "{source}",
+   "example": "<!-- head --><root><!-- note --><a>1</a></root>",
+   "submitLabel": "去除",
+   "hint": "粘贴 XML 点击「去除」删除全部 XML 注释输出剩余文本；并给出注释数/移除字符/剩余字符统计账本与 TSV。",
+   "empty": "粘贴含注释的 XML 后点击「去除」，查看去注释结果与账本",
+   "result": {
+    "view": "rv06",
+    "title": "去除注释结果",
+    "tag": "stripcomments · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "source": "<!-- head --><root><!-- note --><a>1</a></root>"
+     }
+    },
+    {
+     "label": "无注释",
+     "values": {
+      "source": "<root><a>1</a></root>"
+     }
+    },
+    {
+     "label": "多注释",
+     "values": {
+      "source": "<!-- a --><r><!-- b --></r><!-- c -->"
+     }
+    },
+    {
+     "label": "属性值注释",
+     "values": {
+      "source": "<r a=\"<!-- x -->\"/>"
+     }
+    }
+   ],
+   "shape": "xml-stripcomments-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "stripcomments-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
