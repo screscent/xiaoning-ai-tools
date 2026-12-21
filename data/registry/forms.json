@@ -43311,6 +43311,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::stats": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "XML 文本",
+     "default": "<?xml version=\"1.0\"?>\n<catalog><book id=\"1\"><title>XML 入门</title><price>39</price></book><book id=\"2\"><title>路径查询</title><price>49</price></book></catalog>",
+     "placeholder": "粘贴 XML（统计元素数/最大深度/属性数/文本长度）"
+    }
+   ],
+   "compose": "{source}",
+   "example": "<?xml version=\"1.0\"?>\n<catalog><book id=\"1\"><title>XML 入门</title><price>39</price></book><book id=\"2\"><title>路径查询</title><price>49</price></book></catalog>",
+   "submitLabel": "统计",
+   "hint": "粘贴 XML 点击「统计」输出元素数/最大深度/属性数/文本长度与根元素；并给出元素数/属性数/文本长度统计账本与 TSV。",
+   "empty": "粘贴含标签的 XML 后点击「统计」，查看结构统计结果与账本",
+   "result": {
+    "view": "rv06",
+    "title": "XML 结构统计结果",
+    "tag": "stats · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "source": "<?xml version=\"1.0\"?>\n<catalog><book id=\"1\"><title>XML 入门</title><price>39</price></book><book id=\"2\"><title>路径查询</title><price>49</price></book></catalog>"
+     }
+    },
+    {
+     "label": "单根",
+     "values": {
+      "source": "<root/>"
+     }
+    },
+    {
+     "label": "多根",
+     "values": {
+      "source": "<a/><b/><c/>"
+     }
+    },
+    {
+     "label": "空白文本",
+     "values": {
+      "source": "<root>   hello   </root>"
+     }
+    }
+   ],
+   "shape": "xml-stats-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "stats-summary-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }

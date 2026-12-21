@@ -2191,11 +2191,23 @@ function xmlMin(s){
   const outObj=new String(rawOut);outObj.__xnYMinifyLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function xmlStats(s){
-  const roots=xmlParse(s);if(!roots.length)return '未解析到元素';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 XML：粘贴含标签的 XML 后点击「统计」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const roots=xmlParse(sval);if(!roots.length)return fail('未解析到元素：请粘贴包含完整标签的 XML 后重试','source');
   let count=0,attrs=0,text=0,maxD=0;
   const walk=(n,d)=>{count++;attrs+=Object.keys(n.attrs).length;text+=n.text.trim().length;maxD=Math.max(maxD,d);n.children.forEach(c=>walk(c,d+1))};
   roots.forEach(r=>walk(r,1));
-  return '元素 '+count+' 个\n最大深度 '+maxD+' 层\n属性 '+attrs+' 个\n文本长度 '+text+' 字符\n根元素 '+roots.map(r=>r.name).join(', ')
+  const rawOut='元素 '+count+' 个\n最大深度 '+maxD+' 层\n属性 '+attrs+' 个\n文本长度 '+text+' 字符\n根元素 '+roots.map(r=>r.name).join(', ');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['元素数',count],['属性数',attrs],['文本长度',text]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'XQ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,elementCount:count,maxDepth:maxD,attrCount:attrs,textLength:text,rootCount:roots.length,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYXmlStatsLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function xmlPath(s){
   const LIMITS={input:1000,output:10000};
