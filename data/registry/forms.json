@@ -43745,6 +43745,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::uncdata": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "XML 文本",
+     "default": "<root><a><![CDATA[hello]]></a><b><![CDATA[world]]></b></root>",
+     "placeholder": "粘贴要提取 CDATA 的 XML（取出全部 CDATA 内容）"
+    }
+   ],
+   "compose": "{source}",
+   "example": "<root><a><![CDATA[hello]]></a><b><![CDATA[world]]></b></root>",
+   "submitLabel": "提取",
+   "hint": "粘贴 XML 点击「提取」取出全部 CDATA 内容（按出现顺序换行拼接）；并给出段数/总字符/最大段长统计账本与 TSV。",
+   "empty": "粘贴含 CDATA 的 XML 后点击「提取」，查看结果与账本",
+   "result": {
+    "view": "rv06",
+    "title": "CDATA 提取结果",
+    "tag": "uncdata · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "source": "<root><a><![CDATA[hello]]></a><b><![CDATA[world]]></b></root>"
+     }
+    },
+    {
+     "label": "单段",
+     "values": {
+      "source": "<r><![CDATA[abc]]></r>"
+     }
+    },
+    {
+     "label": "多段",
+     "values": {
+      "source": "<a><![CDATA[1]]></a><b><![CDATA[2]]></b><c><![CDATA[3]]></c>"
+     }
+    },
+    {
+     "label": "无 CDATA",
+     "values": {
+      "source": "<root><a>plain</a></root>"
+     }
+    }
+   ],
+   "shape": "xml-uncdata-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "uncdata-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
