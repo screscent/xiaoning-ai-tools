@@ -6189,10 +6189,22 @@ function csvQuoteAll(s){
   const outObj=new String(rawOut);outObj.__xnYQuoteLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvRowNum(s){
-  const [spec0,body]=csvSplitSpec(s);
-  const spec=spec0||'序号';
-  const r=parseCSV(body); if(!r.length)return '空输入';
-  return csvOut([[spec].concat(r[0])].concat(r.slice(1).map((row,k)=>[String(k+1)].concat(row))));
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入列名与 CSV：粘贴后点击「加行号」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const [spec0,body]=csvSplitSpec(sval);const spec=spec0||'序号';
+  const r=parseCSV(body);if(!r.length)return fail('空输入','value');
+  const rawOut=csvOut([[spec].concat(r[0])].concat(r.slice(1).map((row,k)=>[String(k+1)].concat(row))));
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=r[0].length+1,dataRowCount=r.length-1;
+  const itemsArr=[['数据行',dataRowCount],['列数',columnCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RW'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'rownum',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYRownumLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvUniqueCol(s){
   const i=String(s).indexOf('\n'); if(i<0)return '首行写列名，其后为 CSV';

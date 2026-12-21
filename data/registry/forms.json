@@ -24132,12 +24132,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "序号\nname,city\nTom,SH\nAnn,BJ",
    "submitLabel": "加行号",
-   "hint": "首行写行号列名（可空=序号），其后粘贴 CSV；自动编号从 1 开始。",
+   "hint": "首行写行号列名（可空=序号），其后粘贴 CSV；自动编号从 1 开始；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴列名与 CSV 后点击「加行号」",
    "result": {
-    "primaryMatch": "^序号"
+    "view": "rv06",
+    "title": "添加行号结果",
+    "tag": "rownum · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -24164,7 +24168,17 @@
       "value": ""
      }
     }
-   ]
+   ],
+   "shape": "csv-rownum-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "rownum-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::unique": {
    "toolset": "csv",
