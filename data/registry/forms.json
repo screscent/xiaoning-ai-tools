@@ -22664,12 +22664,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "name,age\nTom,3\nAnn,4",
    "submitLabel": "转换",
-   "hint": "粘贴 CSV，转换为 Markdown 表格；竖线自动转义；点击「转换」。",
+   "hint": "粘贴 CSV，转换为 Markdown 表格；竖线自动转义；点击「转换」；并给出列数、数据行与输出行统计账本与 TSV。",
    "empty": "粘贴 CSV 后点击「转换」",
    "result": {
-    "primaryMatch": "^\\| name"
+    "view": "rv06",
+    "title": "CSV 转 Markdown 结果",
+    "tag": "c2m · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -22696,7 +22700,17 @@
       "value": "  "
      }
     }
-   ]
+   ],
+   "shape": "csv-c2m-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "c2m-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::pick": {
    "toolset": "csv",
