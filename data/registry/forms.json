@@ -23262,12 +23262,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "name,age\nTom,3\nAnn,4",
    "submitLabel": "转换",
-   "hint": "粘贴带表头的 CSV，转换为 JSONL（每行一个对象）；点击「转换」。",
+   "hint": "粘贴带表头的 CSV，转换为 JSONL（每行一个对象）；点击「转换」；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴 CSV 后点击「转换」",
    "result": {
-    "primaryMatch": "^\\{\"name\":\"Tom\""
+    "view": "rv06",
+    "title": "CSV 转 JSON Lines 结果",
+    "tag": "jsonl · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -23294,7 +23298,17 @@
       "value": "  "
      }
     }
-   ]
+   ],
+   "shape": "csv-jsonl-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "jsonl-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::replace": {
    "toolset": "csv",
