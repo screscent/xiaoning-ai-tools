@@ -43249,6 +43249,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::sortattrs": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "XML 文本",
+     "default": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root b=\"2\" a=\"1\"><item z=\"1\" a=\"2\" m=\"3\">文本</item></root>",
+     "placeholder": "粘贴 XML（按属性名排序后重新序列化）"
+    }
+   ],
+   "compose": "{source}",
+   "example": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root b=\"2\" a=\"1\"><item z=\"1\" a=\"2\" m=\"3\">文本</item></root>",
+   "submitLabel": "生成",
+   "hint": "粘贴 XML 点击「生成」按属性名排序后重新序列化输出 XML；并给出元素数/属性数/重排元素统计账本与 TSV。",
+   "empty": "粘贴含标签的 XML 后点击「生成」，查看属性排序结果与统计账本",
+   "result": {
+    "view": "rv06",
+    "title": "属性排序结果",
+    "tag": "sortattrs · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "source": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root b=\"2\" a=\"1\"><item z=\"1\" a=\"2\" m=\"3\">文本</item></root>"
+     }
+    },
+    {
+     "label": "单元素",
+     "values": {
+      "source": "<a z=\"1\" a=\"2\"/>"
+     }
+    },
+    {
+     "label": "嵌套",
+     "values": {
+      "source": "<r b=\"1\" a=\"2\"><x d=\"4\" c=\"3\"/></r>"
+     }
+    },
+    {
+     "label": "命名空间",
+     "values": {
+      "source": "<r xmlns:x=\"urn:x\" x:b=\"1\" x:a=\"2\" a=\"3\"/>"
+     }
+    }
+   ],
+   "shape": "xml-sortattrs-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sortattrs-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }

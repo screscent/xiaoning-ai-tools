@@ -5737,7 +5737,33 @@ function xmlCdata(s){
   const outObj=new String(rawOut);outObj.__xnYCdataLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function xmlUncdata(s){const re=/<!\[CDATA\[([\s\S]*?)\]\]>/g;const out=[];let m;while((m=re.exec(String(s))))out.push(m[1]);return out.length?out.join('\n'):'未发现 CDATA 段'}
-function xmlSortAttrs(s){const d=new DOMParser().parseFromString(String(s),'application/xml');if(d.querySelector('parsererror'))return 'XML 解析失败，请检查标签闭合';d.querySelectorAll('*').forEach(el=>{const attrs=[...el.attributes].sort((a,b)=>a.name.localeCompare(b.name));attrs.forEach(a=>el.removeAttribute(a.name));attrs.forEach(a=>el.setAttribute(a.name,a.value))});return new XMLSerializer().serializeToString(d)}
+function xmlSortAttrs(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 XML：粘贴含标签的 XML 后点击「生成」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const d=new DOMParser().parseFromString(sval,'application/xml');
+  if(d.querySelector('parsererror'))return fail('XML 解析失败：请检查标签闭合与属性引号后重试','source');
+  let elementCount=0,attrCount=0,reorderedCount=0;
+  d.querySelectorAll('*').forEach(el=>{
+    const attrs=[...el.attributes];
+    const sorted=[...attrs].sort((a,b)=>a.name.localeCompare(b.name));
+    elementCount++;
+    attrCount+=attrs.length;
+    if(attrs.length>1&&attrs.some((a,i)=>a.name!==sorted[i].name))reorderedCount++;
+    sorted.forEach(a=>el.removeAttribute(a.name));
+    sorted.forEach(a=>el.setAttribute(a.name,a.value));
+  });
+  const rawOut=new XMLSerializer().serializeToString(d);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['元素数',elementCount],['属性数',attrCount],['重排元素',reorderedCount]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'XP'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'sortattrs',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,elementCount:elementCount,attrCount:attrCount,reorderedCount:reorderedCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSortattrsStatsLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function xmlStripNs(s){return String(s).replace(/(<\/?)[A-Za-z_][\w.-]*:/g,'$1').replace(/\s(?!xmlns:)[A-Za-z_][\w.-]*:([A-Za-z_][\w.-]*)=/g,' $1=')}
 function xmlWellFormed(s){const d=new DOMParser().parseFromString(String(s),'application/xml');const err=d.querySelector('parsererror');return err?'不良构：'+String(err.textContent||'').split('\n')[0]:'良构 XML（根元素 '+d.documentElement.tagName+'）'}
 function xmlDoctype(s){
