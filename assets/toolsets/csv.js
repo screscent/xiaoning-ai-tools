@@ -4335,19 +4335,32 @@ function csvColMath(s){
   const outObj=new String(rawOut);outObj.__xnYClmathLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvHeadTail(s){
-  const i=String(s).indexOf('\n');
-  let n=3,body=String(s);
-  if(i>0&&/^\d+$/.test(String(s).slice(0,i).trim())){
-    n=parseInt(String(s).slice(0,i).trim(),10)||3;
-    body=String(s).slice(i+1);
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入首尾行数与 CSV：粘贴后点击「取样」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const i=sval.indexOf('\n');
+  let n=3,body=sval;
+  if(i>0&&/^\d+$/.test(sval.slice(0,i).trim())){
+    n=parseInt(sval.slice(0,i).trim(),10)||3;
+    body=sval.slice(i+1);
   }
   const rows=body.split(/\r?\n/).filter(x=>x.trim()!=='');
-  if(rows.length<2)return '需要表头 + 数据行（首行可选写行数）';
+  if(rows.length<2)return fail('需要表头 + 数据行（首行可选写行数）','value');
   const head=rows[0],data=rows.slice(1);
   const k=Math.max(1,n);
-  if(data.length<=k*2)return rows.join('\n')+'\n\n共 '+data.length+' 行（未超出首尾各 '+k+' 行）';
-  return [head,...data.slice(0,k),'…',...data.slice(-k)].join('\n')+
-    '\n\n共 '+data.length+' 行｜首尾各 '+k+' 行';
+  let rawOut;
+  if(data.length<=k*2)rawOut=rows.join('\n')+'\n\n共 '+data.length+' 行（未超出首尾各 '+k+' 行）';
+  else rawOut=[head].concat(data.slice(0,k),['…'],data.slice(-k)).join('\n')+'\n\n共 '+data.length+' 行｜首尾各 '+k+' 行';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=head.split(',').length,dataRowCount=data.length,edgeRowCount=k;
+  const itemsArr=[['首尾行',edgeRowCount],['数据行',dataRowCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,idx){return {rowId:'HT'+String(idx+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'headtail',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,edgeRowCount:edgeRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYHeadtailLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvRenameBatch(s){
   const i=String(s).indexOf('\n');

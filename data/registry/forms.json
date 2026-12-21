@@ -23578,12 +23578,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "2\nname,city\nTom,SH\nAnn,BJ\nBob,GZ\nCid,CD\nDan,WH",
    "submitLabel": "取样",
-   "hint": "首行可选写行数 N（默认 3），其后粘贴 CSV；行数较少时提示「未超出首尾各 N 行」。",
+   "hint": "首行可选写行数 N（默认 3），其后粘贴 CSV；行数较少时提示「未超出首尾各 N 行」；并给出首尾行、数据行与输出行统计账本与 TSV。",
    "empty": "粘贴行数与 CSV 后点击「取样」",
    "result": {
-    "primaryMatch": "^name"
+    "view": "rv06",
+    "title": "首尾各取 N 行结果",
+    "tag": "headtail · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -23610,7 +23614,17 @@
       "value": "2\nname,city"
      }
     }
-   ]
+   ],
+   "shape": "csv-headtail-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "headtail-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::renameall": {
    "toolset": "csv",
