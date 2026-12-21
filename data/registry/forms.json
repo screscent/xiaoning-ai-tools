@@ -24234,12 +24234,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "add,amount\nname,amount\nTom,1234.5\nAnn,9876543",
    "submitLabel": "格式化",
-   "hint": "首行写 add|remove[,列名...]，其后粘贴 CSV；add 加千分位、remove 去千分位。",
+   "hint": "首行写 add|remove[,列名...]，其后粘贴 CSV；add 加千分位、remove 去千分位；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴模式与 CSV 后点击「格式化」",
    "result": {
-    "primaryMatch": "^name"
+    "view": "rv06",
+    "title": "数字千分位结果",
+    "tag": "numfmt · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -24266,7 +24270,17 @@
       "value": "add,zip\nname,amount\nTom,1234"
      }
     }
-   ]
+   ],
+   "shape": "csv-numfmt-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "numfmt-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csvx::filter": {
    "toolset": "csvx",

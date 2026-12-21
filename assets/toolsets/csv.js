@@ -6168,17 +6168,30 @@ function csvFind(s){
   const outObj=new String(rawOut);outObj.__xnYFindLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvNumFmt(s){
-  const i=String(s).indexOf('\n'); if(i<0)return '首行写 add|remove[,列名...]，其后为 CSV';
-  const spec=String(s).slice(0,i).split(',').map(x=>x.trim());
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入模式与 CSV：粘贴后点击「格式化」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const i=sval.indexOf('\n'); if(i<0)return fail('首行写 add|remove[,列名...]，其后为 CSV','value');
+  const spec=sval.slice(0,i).split(',').map(x=>x.trim());
   const mode=(spec[0]||'add').toLowerCase(),cols=spec.slice(1).filter(Boolean);
-  const r=parseCSV(String(s).slice(i+1)); if(r.length<2)return '需要表头 + 数据行';
+  const r=parseCSV(sval.slice(i+1)); if(r.length<2)return fail('需要表头 + 数据行','value');
   const idx=cols.length?cols.map(c=>r[0].indexOf(c)):r[0].map((_,k)=>k);
-  if(idx.some(x=>x<0))return '列不存在，可选：'+r[0].join(' / ');
+  if(idx.some(x=>x<0))return fail('列不存在，可选：'+r[0].join(' / '),'value');
   const add=v=>{const t=String(v).trim();if(!/^-?\d+(\.\d+)?$/.test(t))return v;const neg=t.startsWith('-');const [a,b]=t.replace('-','').split('.');const g=a.replace(/\B(?=(\d{3})+(?!\d))/g,',');return (neg?'-':'')+g+(b!==undefined?'.'+b:'');};
   const rem=v=>String(v).replace(/,/g,'');
   const f=mode==='remove'?rem:add;
   const out=r.map((row,k)=>k===0?row:row.map((v,j)=>idx.includes(j)?f(v):v));
-  return csvOut(out);
+  const rawOut=csvOut(out);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=r[0].length,dataRowCount=r.length-1;
+  const itemsArr=[['数据行',dataRowCount],['列数',columnCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'NF'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'numfmt',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYNumfmtLedger={stats:stats,rows:rowsOut};return outObj;
 }
 const GEN={ c2j:csv2json,j2c:json2csv,c2m:csv2md,pick:csvPick,stats:csvStats,dedupe:csvDedupe,sort:csvSort,select:csvSelect,rename:csvRename,filter:csvFilter,split:cswSplit,merge:cswMerge,html:cswHtml,jsonl:cswNl,replace:cswReplace,head:csvHead,groupsum:csvGroupSum,fill:csvFill,colmath:csvColMath,headtail:csvHeadTail,renameall:csvRenameBatch,trim:csvTrimCells,dropempty:csvDropEmpty,append:csvAppendRow,rowsum:csvRowSum,swapcols:csvColOrder,dquote:csvQuoteAll,rownum:csvRowNum,unique:csvUniqueCol,find:csvFind,numfmt:csvNumFmt };
 
