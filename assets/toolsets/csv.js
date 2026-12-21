@@ -1109,7 +1109,28 @@ function csv2md(s){
   const stats={status:'ok',mode:'c2m',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
   const outObj=new String(rawOut);outObj.__xnYC2mLedger={stats:stats,rows:rowsOut};return outObj;
 }
-function csvPick(s){const i=s.indexOf('\n');if(i<0)return '首行写列名或序号，其后为 CSV';const spec=s.slice(0,i).trim();const r=parseCSV(s.slice(i+1).trim());if(r.length<2)return '需要表头 + 数据行';const h=r[0];let idx=h.indexOf(spec);if(idx<0&&/^\d+$/.test(spec))idx=Math.min(h.length,Math.max(1,+spec))-1;if(idx<0||idx>=h.length)return '列不存在，可选：'+h.join(' / ');return r.slice(1).map(x=>x[idx]??'').join('\n')}
+function csvPick(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入列名与 CSV：粘贴后点击「提取」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const i=sval.indexOf('\n');if(i<0)return fail('首行写列名或序号，其后为 CSV','value');
+  const spec=sval.slice(0,i).trim();
+  const r=parseCSV(sval.slice(i+1).trim());if(r.length<2)return fail('需要表头 + 数据行','value');
+  const h=r[0];let idx=h.indexOf(spec);
+  if(idx<0&&/^\d+$/.test(spec))idx=Math.min(h.length,Math.max(1,+spec))-1;
+  if(idx<0||idx>=h.length)return fail('列不存在，可选：'+h.join(' / '),'value');
+  const rawOut=r.slice(1).map(x=>x[idx]??'').join('\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=h.length,dataRowCount=r.length-1;
+  const itemsArr=[['数据行',dataRowCount],['列数',columnCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'PK'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'pick',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPkLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function csvStats(s){const r=parseCSV(s.trim()).filter(x=>x.some(v=>v!==''));if(!r.length)return '空输入';const h=r[0],rows=r.length-1;const out=h.map((k,i)=>{const vals=r.slice(1).map(x=>(x[i]??'').trim());const empty=vals.filter(v=>!v).length;const uniq=new Set(vals.filter(Boolean)).size;const nums=vals.filter(v=>v&&!isNaN(Number(v))).map(Number);let line=k+': 非空 '+(vals.length-empty)+'｜空 '+empty+'｜唯一 '+uniq;if(nums.length&&nums.length===vals.length-empty)line+='｜均值 '+fmtNum(nums.reduce((a,b)=>a+b,0)/nums.length)+'｜最小 '+fmtNum(Math.min(...nums))+'｜最大 '+fmtNum(Math.max(...nums));return line});return '数据行 '+rows+'｜列数 '+h.length+'\n'+out.join('\n')}
 function md5Bytes(bytes){const rl=[7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];const K=[];for(let i=0;i<64;i++)K[i]=Math.floor(Math.abs(Math.sin(i+1))*4294967296);const bitLen=bytes.length*8;const d=[...bytes,0x80];while(d.length%64!==56)d.push(0);let bl=bitLen;for(let i=0;i<8;i++){d.push(bl&0xff);bl=Math.floor(bl/256)}let a0=0x67452301,b0=0xefcdab89,c0=0x98badcfe,d0=0x10325476;const rotl=(x,c)=>(x<<c)|(x>>>(32-c));for(let off=0;off<d.length;off+=64){const M=[];for(let j=0;j<16;j++)M[j]=d[off+j*4]|(d[off+j*4+1]<<8)|(d[off+j*4+2]<<16)|(d[off+j*4+3]<<24);let A=a0,B=b0,C=c0,D=d0;for(let i=0;i<64;i++){let F,g;if(i<16){F=(B&C)|(~B&D);g=i}else if(i<32){F=(D&B)|(~D&C);g=(5*i+1)%16}else if(i<48){F=B^C^D;g=(3*i+5)%16}else{F=C^(B|~D);g=(7*i)%16}const tmp=D;D=C;C=B;B=(B+rotl((A+F+K[i]+M[g])|0,rl[i]))|0;A=tmp}a0=(a0+A)|0;b0=(b0+B)|0;c0=(c0+C)|0;d0=(d0+D)|0}let hex='';for(const w of [a0,b0,c0,d0])for(let i=0;i<4;i++)hex+=((w>>>(i*8))&0xff).toString(16).padStart(2,'0');return hex}
 function md5(s){return md5Bytes(new TextEncoder().encode(s))}
