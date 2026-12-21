@@ -6045,11 +6045,27 @@ function csvUniqueCol(s){
   return csvOut([r[0]].concat(kept))+'\n\n按「'+spec+'」去重：保留 '+kept.length+' 行，删除 '+(r.length-1-kept.length)+' 行';
 }
 function csvFind(s){
-  const i=String(s).indexOf('\n'); if(i<0)return '首行写关键词，其后为 CSV';
-  const kw=String(s).slice(0,i).trim(); if(!kw)return '关键词为空';
-  const r=parseCSV(String(s).slice(i+1)); if(r.length<2)return '需要表头 + 数据行';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入关键词与 CSV：粘贴后点击「检索」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const i=sval.indexOf('\n');
+  if(i<0)return fail('首行写关键词，其后为 CSV','value');
+  const kw=sval.slice(0,i).trim();
+  if(!kw)return fail('关键词为空','value');
+  const r=parseCSV(sval.slice(i+1));
+  if(r.length<2)return fail('需要表头 + 数据行','value');
   const hit=r.slice(1).filter(row=>row.some(v=>String(v).includes(kw)));
-  return csvOut([r[0]].concat(hit))+'\n\n命中 '+hit.length+' 行（关键词：'+kw+'）';
+  const rawOut=csvOut([r[0]].concat(hit))+'\n\n命中 '+hit.length+' 行（关键词：'+kw+'）';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=r[0].length,dataRowCount=r.length-1,matchedRowCount=hit.length;
+  const itemsArr=[['命中行',matchedRowCount],['数据行',dataRowCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'FN'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'find',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,matchedRowCount:matchedRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYFindLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvNumFmt(s){
   const i=String(s).indexOf('\n'); if(i<0)return '首行写 add|remove[,列名...]，其后为 CSV';

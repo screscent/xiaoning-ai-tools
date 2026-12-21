@@ -24074,12 +24074,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "SH\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
    "submitLabel": "检索",
-   "hint": "首行写关键词，其后粘贴 CSV；任一单元格包含关键词即命中；关键词为空时提示「关键词为空」。",
+   "hint": "首行写关键词，其后粘贴 CSV；任一单元格包含关键词即命中；关键词为空时提示「关键词为空」；并给出命中行、数据行与输出行统计账本与 TSV。",
    "empty": "粘贴关键词与 CSV 后点击「检索」",
    "result": {
-    "primaryMatch": "^name"
+    "view": "rv06",
+    "title": "关键字检索结果",
+    "tag": "find · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -24106,7 +24110,17 @@
       "value": ""
      }
     }
-   ]
+   ],
+   "shape": "csv-find-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "find-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::numfmt": {
    "toolset": "csv",
