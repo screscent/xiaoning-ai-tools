@@ -31352,7 +31352,7 @@
    "compose": "{format}\n{value}",
    "example": "js\n小凝",
    "submitLabel": "转义",
-   "hint": "文本转 Unicode 转义；输出格式可选。",
+   "hint": "粘贴文本选择输出格式后点击「转义」转为 Unicode 转义（JS 转义 / U+ 码点 / HTML 实体）；并给出码点数、输入字节与输出字符统计账本与 TSV。",
    "empty": "粘贴文本，再点击「转义」",
    "presets": [
     {
@@ -31383,7 +31383,23 @@
       "value": ""
      }
     }
-   ]
+   ],
+   "result": {
+    "view": "rv06",
+    "title": "Unicode 转义结果",
+    "tag": "uniEscape · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "codec-uniEscape-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "uniEscape-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "codec::uniUnescape": {
    "toolset": "codec",
