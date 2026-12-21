@@ -43807,6 +43807,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::wellformed": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "XML 文本",
+     "default": "<root><a>1</a><b>2</b></root>",
+     "placeholder": "粘贴要校验良构的 XML（检查标签闭合与属性引号）"
+    }
+   ],
+   "compose": "{source}",
+   "example": "<root><a>1</a><b>2</b></root>",
+   "submitLabel": "校验",
+   "hint": "粘贴 XML 点击「校验」检查是否良构并报错因（良构时显示根元素）；并给出元素数/属性数/最大深度统计账本与 TSV。",
+   "empty": "粘贴要校验良构的 XML 后点击「校验」，查看结果与账本",
+   "result": {
+    "view": "rv06",
+    "title": "良构校验结果",
+    "tag": "wellformed · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "source": "<root><a>1</a><b>2</b></root>"
+     }
+    },
+    {
+     "label": "简单",
+     "values": {
+      "source": "<r/>"
+     }
+    },
+    {
+     "label": "属性",
+     "values": {
+      "source": "<r id=\"1\" name=\"x\"/>"
+     }
+    },
+    {
+     "label": "嵌套",
+     "values": {
+      "source": "<a><b><c>1</c></b></a>"
+     }
+    }
+   ],
+   "shape": "xml-wellformed-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "wellformed-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
