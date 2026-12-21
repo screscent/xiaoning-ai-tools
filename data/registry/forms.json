@@ -43497,6 +43497,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::tagcount": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "XML 文本",
+     "default": "<root><item>1</item><item>2</item></root>",
+     "placeholder": "粘贴含标签的 XML（按出现次数统计标签）"
+    }
+   ],
+   "compose": "{source}",
+   "example": "<root><item>1</item><item>2</item></root>",
+   "submitLabel": "统计",
+   "hint": "粘贴 XML 点击「统计」按出现次数统计标签，输出标签种类与频次清单；并给出标签种类/标签总数/最高频次统计账本与 TSV。",
+   "empty": "粘贴含标签的 XML 后点击「统计」，查看标签频次与账本",
+   "result": {
+    "view": "rv06",
+    "title": "标签频次结果",
+    "tag": "tagcount · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "source": "<root><item>1</item><item>2</item></root>"
+     }
+    },
+    {
+     "label": "单标签",
+     "values": {
+      "source": "<a>x</a>"
+     }
+    },
+    {
+     "label": "重复标签",
+     "values": {
+      "source": "<a>1</a><a>2</a><a>3</a>"
+     }
+    },
+    {
+     "label": "多标签",
+     "values": {
+      "source": "<a><b>1</b><c>2</c></a><b>3</b>"
+     }
+    }
+   ],
+   "shape": "xml-tagcount-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "tagcount-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
