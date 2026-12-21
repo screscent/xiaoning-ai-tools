@@ -23974,12 +23974,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "price,qty,合计\nname,price,qty\nTom,10,2\nAnn,5,3",
    "submitLabel": "求和",
-   "hint": "首行写 列1,列2,新列名，其后粘贴 CSV；对指定列逐行求和。",
+   "hint": "首行写 列1,列2,新列名，其后粘贴 CSV；对指定列逐行求和；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴列名与 CSV 后点击「求和」",
    "result": {
-    "primaryMatch": "^name"
+    "view": "rv06",
+    "title": "行求和结果",
+    "tag": "rowsum · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -24006,7 +24010,17 @@
       "value": "price\nname,price,qty\nTom,10,2"
      }
     }
-   ]
+   ],
+   "shape": "csv-rowsum-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "rowsum-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::swapcols": {
    "toolset": "csv",
