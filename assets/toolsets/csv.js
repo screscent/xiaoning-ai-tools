@@ -5920,13 +5920,26 @@ function csvTrimCells(s){
   return csvOut(r.map((row,k)=>k===0?row:row.map((v,i)=>idx.includes(i)?String(v).trim():v)));
 }
 function csvDropEmpty(s){
-  const [spec,body]=csvSplitSpec(s);
-  const r=parseCSV(body); if(r.length<2)return '需要表头 + 数据行';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入列名与 CSV：粘贴后点击「删空行」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const [spec,body]=csvSplitSpec(sval);
+  const r=parseCSV(body); if(r.length<2)return fail('需要表头 + 数据行','value');
   const idx=spec?r[0].indexOf(spec):-1;
-  if(spec&&idx<0)return '列不存在，可选：'+r[0].join(' / ');
+  if(spec&&idx<0)return fail('列不存在，可选：'+r[0].join(' / '),'value');
   const rows=r.slice(1);
   const kept=rows.filter(row=>idx>=0?String(row[idx]??'').trim()!=='':row.some(v=>String(v).trim()!==''));
-  return csvOut([r[0]].concat(kept))+'\n\n删除 '+(rows.length-kept.length)+' 行，保留 '+kept.length+' 行';
+  const rawOut=csvOut([r[0]].concat(kept))+'\n\n删除 '+(rows.length-kept.length)+' 行，保留 '+kept.length+' 行';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=r[0].length,dataRowCount=rows.length,removedRowCount=rows.length-kept.length,keptRowCount=kept.length;
+  const itemsArr=[['删除行',removedRowCount],['保留行',keptRowCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'EP'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'dropempty',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,removedRowCount:removedRowCount,keptRowCount:keptRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYEmptyLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvAppendRow(s){
   const LIMITS={input:1000,output:10000};

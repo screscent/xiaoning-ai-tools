@@ -23666,12 +23666,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "city\nname,city\nTom,SH\nAnn,\nBob,GZ",
    "submitLabel": "删空行",
-   "hint": "首行写列名（该列为空的行会被删除），其后粘贴 CSV。",
+   "hint": "首行写列名（该列为空的行会被删除），其后粘贴 CSV；并给出删除行、保留行与输出行统计账本与 TSV。",
    "empty": "粘贴列名与 CSV 后点击「删空行」",
    "result": {
-    "primaryMatch": "^name"
+    "view": "rv06",
+    "title": "删除空行结果",
+    "tag": "dropempty · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -23698,7 +23702,17 @@
       "value": "city\nname,city"
      }
     }
-   ]
+   ],
+   "shape": "csv-dropempty-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "dropempty-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::append": {
    "toolset": "csv",
