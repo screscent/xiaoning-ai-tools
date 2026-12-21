@@ -5972,11 +5972,23 @@ function csvColOrder(s){
   return csvOut(r.map(row=>idx.map(j=>row[j]??'')));
 }
 function csvQuoteAll(s){
-  const [mode0,body]=csvSplitSpec(s);
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入模式与 CSV：粘贴后点击「统一引号」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const [mode0,body]=csvSplitSpec(sval);
   const mode=(mode0||'all').toLowerCase();
-  const r=parseCSV(body); if(!r.length)return '空输入';
-  if(mode==='min'||mode==='none')return csvOut(r);
-  return r.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const r=parseCSV(body); if(!r.length)return fail('空输入','value');
+  const rawOut=(mode==='min'||mode==='none')?csvOut(r):r.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=r[0].length,dataRowCount=r.length-1;
+  const itemsArr=[['列数',columnCount],['数据行',dataRowCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'QT'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'dquote',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYQuoteLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvRowNum(s){
   const [spec0,body]=csvSplitSpec(s);

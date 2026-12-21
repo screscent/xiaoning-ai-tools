@@ -23874,12 +23874,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "all\nname,city\nTom,SH\nAnn,BJ",
    "submitLabel": "统一引号",
-   "hint": "首行写模式 all/min/none，其后粘贴 CSV；含逗号等字符的字段需要引号包裹。",
+   "hint": "首行写模式 all/min/none，其后粘贴 CSV；含逗号等字符的字段需要引号包裹；并给出列数、数据行与输出行统计账本与 TSV。",
    "empty": "粘贴模式与 CSV 后点击「统一引号」",
    "result": {
-    "primaryMatch": "^\"name\""
+    "view": "rv06",
+    "title": "引号统一结果",
+    "tag": "dquote · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -23906,7 +23910,17 @@
       "value": "none\nname,city\nTom,SH\nAnn,BJ"
      }
     }
-   ]
+   ],
+   "shape": "csv-dquote-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "dquote-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::rownum": {
    "toolset": "csv",
