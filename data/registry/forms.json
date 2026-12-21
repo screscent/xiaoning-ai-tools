@@ -43621,6 +43621,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::tojson": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "XML 文本",
+     "default": "<root id=\"1\"><item>a</item><item>b</item><note>hi</note></root>",
+     "placeholder": "粘贴要转成 JSON 的 XML（属性写 @name，文本写 #text）"
+    }
+   ],
+   "compose": "{source}",
+   "example": "<root id=\"1\"><item>a</item><item>b</item><note>hi</note></root>",
+   "submitLabel": "转换",
+   "hint": "粘贴 XML 点击「转换」转为 pretty JSON（属性 @name、文本 #text、同名子节点成数组）；并给出元素数/属性数/最大深度统计账本与 TSV。",
+   "empty": "粘贴要转成 JSON 的 XML 后点击「转换」，查看结果与账本",
+   "result": {
+    "view": "rv06",
+    "title": "XML 转 JSON 结果",
+    "tag": "tojson · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "source": "<root id=\"1\"><item>a</item><item>b</item><note>hi</note></root>"
+     }
+    },
+    {
+     "label": "简单",
+     "values": {
+      "source": "<r>hello</r>"
+     }
+    },
+    {
+     "label": "属性",
+     "values": {
+      "source": "<r id=\"1\" name=\"x\"/>"
+     }
+    },
+    {
+     "label": "嵌套",
+     "values": {
+      "source": "<a><b><c>1</c></b></a>"
+     }
+    }
+   ],
+   "shape": "xml-tojson-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "tojson-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
