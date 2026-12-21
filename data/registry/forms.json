@@ -43559,6 +43559,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::text": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "XML 文本",
+     "default": "<root><a>甲</a><b>乙</b><a>甲</a></root>",
+     "placeholder": "粘贴含文本节点的 XML（递归提取文本节点并去重）"
+    }
+   ],
+   "compose": "{source}",
+   "example": "<root><a>甲</a><b>乙</b><a>甲</a></root>",
+   "submitLabel": "提取",
+   "hint": "粘贴 XML 点击「提取」递归提取文本节点并去重，输出去重文本清单；并给出文本节点/去重后/重复节点统计账本与 TSV。",
+   "empty": "粘贴含文本节点的 XML 后点击「提取」，查看纯文本与账本",
+   "result": {
+    "view": "rv06",
+    "title": "纯文本提取结果",
+    "tag": "text · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "source": "<root><a>甲</a><b>乙</b><a>甲</a></root>"
+     }
+    },
+    {
+     "label": "单节点",
+     "values": {
+      "source": "<r>hello</r>"
+     }
+    },
+    {
+     "label": "嵌套",
+     "values": {
+      "source": "<root><a>1<b>2</b></a><c>1</c></root>"
+     }
+    },
+    {
+     "label": "属性忽略",
+     "values": {
+      "source": "<r id=\"1\">文本<span>片段</span></r>"
+     }
+    }
+   ],
+   "shape": "xml-text-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "text-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }

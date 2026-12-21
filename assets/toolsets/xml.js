@@ -2298,17 +2298,29 @@ function xmlAttrs(s){
   const outObj=new String(rawOut);outObj.__xnYAttrsLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function xmlText(s){
-  const roots=xmlParse(s);
-  if(!roots.length)return '粘贴 XML，提取纯文本';
-  const out=[];
-  const walk=n=>{
-    const t=n.text.trim();
-    if(t)out.push(t);
-    n.children.forEach(walk);
-  };
-  roots.forEach(walk);
-  const uniq=[...new Set(out)];
-  return uniq.join('\n')+'\n\n文本节点 '+out.length+' 个｜去重后 '+uniq.length+' 行';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 XML：粘贴含文本节点的 XML 后点击「提取」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const roots=xmlParse(sval);
+  let rawOut='粘贴 XML，提取纯文本',textNodes=0,uniqueTexts=0;
+  if(roots.length){
+    const out=[];
+    const walk=n=>{const t=n.text.trim();if(t)out.push(t);n.children.forEach(walk);};
+    roots.forEach(walk);
+    const uniq=[...new Set(out)];
+    rawOut=uniq.join('\n')+'\n\n文本节点 '+out.length+' 个｜去重后 '+uniq.length+' 行';
+    textNodes=out.length;uniqueTexts=uniq.length;
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const dupTexts=textNodes-uniqueTexts;
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['文本节点',textNodes],['去重后',uniqueTexts],['重复节点',dupTexts]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'TX'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'text',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,textNodes:textNodes,uniqueTexts:uniqueTexts,dupTexts:dupTexts,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYXmlTextLedger={stats:stats,rows:rowsOut};return outObj;
 }
 
 // ===== XML 补充（记录转 CSV / 转义 / 闭合检查）=====
