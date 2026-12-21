@@ -4254,15 +4254,28 @@ function cswNl(s){
   const outObj=new String(rawOut);outObj.__xnYJsnlLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function cswReplace(s){
-  const {cfg,body}=csvzHead(s);const m=cfg.match(/^([^=]+)=([\s\S]*?)=>([\s\S]*)$/);
-  if(!m)return '首行写「列名=旧值=>新值」，其后为 CSV';
-  const t=csvzParse(body);if(!t)return 'CSV 为空';
-  const i=t.header.indexOf(m[1].trim());if(i<0)return '列不存在：'+m[1];
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入替换规则与 CSV：粘贴后点击「替换」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const {cfg,body}=csvzHead(sval);const m=cfg.match(/^([^=]+)=([\s\S]*?)=>([\s\S]*)$/);
+  if(!m)return fail('首行写「列名=旧值=>新值」，其后为 CSV','value');
+  const t=csvzParse(body);if(!t)return fail('CSV 为空','value');
+  const i=t.header.indexOf(m[1].trim());if(i<0)return fail('列不存在：'+m[1],'value');
   let n=0;
   const rows=t.rows.map(r=>{
     const c=[...r];if(c[i]===m[2]){c[i]=m[3];n++}return c;
   });
-  return csvzOut(t.header,rows)+'\n\n替换 '+n+' 处';
+  const rawOut=csvzOut(t.header,rows)+'\n\n替换 '+n+' 处';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=t.header.length,dataRowCount=t.rows.length;
+  const itemsArr=[['数据行',dataRowCount],['列数',columnCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RP'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'replace',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYReplaceLedger={stats:stats,rows:rowsOut};return outObj;
 }
 
 // ===== CSV 基础补充（取前 N 行 / 分组求和 / 空值填充）=====
