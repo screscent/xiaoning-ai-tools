@@ -2156,9 +2156,30 @@ function obj2xml(name,v,ind){
   return pad+'<'+name+attrs+'>\n'+kids.map(([k,x])=>obj2xml(k,x,ind+1)).join('\n')+'\n'+pad+'</'+name+'>'
 }
 function json2xml(s){
-  let o;try{o=JSON.parse(s)}catch(e){return 'JSON 解析失败：'+e.message}
-  if(!o||typeof o!=='object'||Array.isArray(o))return '需要 JSON 对象（顶层不能是数组）';
-  return Object.keys(o).map(k=>obj2xml(k,o[k],0)).join('\n')
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 JSON：粘贴要转成 XML 的 JSON 后点击「转换」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  let o;try{o=JSON.parse(sval)}catch(e){return fail('JSON 解析失败：'+e.message,'source')}
+  if(!o||typeof o!=='object'||Array.isArray(o))return fail('需要 JSON 对象（顶层不能是数组）','source');
+  const rawOut=Object.keys(o).map(k=>obj2xml(k,o[k],0)).join('\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  let elementCount=0,attrCount=0,maxDepth=0;
+  const walk=(v,ind)=>{
+    if(Array.isArray(v)){v.forEach(x=>walk(x,ind));return;}
+    elementCount++;
+    if(ind+1>maxDepth)maxDepth=ind+1;
+    if(v===null||typeof v!=='object')return;
+    for(const k of Object.keys(v)){if(k.startsWith('@'))attrCount++;else if(k!=='#text')walk(v[k],ind+1);}
+  };
+  for(const k of Object.keys(o))walk(o[k],0);
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['元素数',elementCount],['属性数',attrCount],['最大深度',maxDepth]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'TJ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'toxml',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,elementCount:elementCount,attrCount:attrCount,maxDepth:maxDepth,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYJson2XmlLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function xmlFmt(s){
   const LIMITS={input:1000,output:10000};
