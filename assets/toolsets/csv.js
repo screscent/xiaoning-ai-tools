@@ -2512,12 +2512,20 @@ function csvRename(s){
   return csvOut([r[0].map(h=>map[h]||h)].concat(r.slice(1)))
 }
 function csvFilter(s){
-  const sp=csvSpec(s);if(!sp)return '首行写 列名,条件,值（contains/eq/gt/lt），其后为 CSV';
-  const [spec,body]=sp;const [col,op,val]=spec.split(',').map(x=>x.trim());
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入筛选规则与 CSV：粘贴后点击「筛选」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const sp=csvSpec(sval);
+  if(!sp)return fail('首行写 列名,条件,值（contains/eq/gt/lt），其后为 CSV','value');
+  const [spec,body]=sp;
+  const parts=spec.split(',').map(x=>x.trim());
+  const col=parts[0],op=parts[1],val=parts[2];
   const r=parseCSV(body).filter(x=>x.some(v=>v!==''));
-  if(r.length<2)return '需要表头 + 数据行';
+  if(r.length<2)return fail('需要表头 + 数据行','value');
   const idx=r[0].indexOf(col);
-  if(idx<0)return '列不存在，可选：'+r[0].join(' / ');
+  if(idx<0)return fail('列不存在，可选：'+r[0].join(' / '),'value');
   const test=v=>{
     v=v??'';
     if(op==='eq')return v===val;
@@ -2526,10 +2534,16 @@ function csvFilter(s){
     return v.includes(val);
   };
   const rows=r.slice(1).filter(row=>test(row[idx]));
-  return '命中 '+rows.length+' 行\n\n'+csvOut([r[0]].concat(rows))
+  const rawOut='命中 '+rows.length+' 行\n\n'+csvOut([r[0]].concat(rows));
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=r[0].length,dataRowCount=r.length-1,matchedRowCount=rows.length;
+  const itemsArr=[['命中行',matchedRowCount],['数据行',dataRowCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'FI'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'filter',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,matchedRowCount:matchedRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYFilterLedger={stats:stats,rows:rowsOut};return outObj;
 }
-
-// ===== 健康与身体计算（BMI / BMR / TDEE / 饮水 / 体脂）=====
 function bmiCalc(s){
   const p=nums4(s);if(p.length<2||p.some(x=>!isFinite(x)))return '格式：体重kg,身高cm，如 70,175';
   const [w,h]=p;if(!(w>0&&h>0))return '(体重与身高需大于 0)';

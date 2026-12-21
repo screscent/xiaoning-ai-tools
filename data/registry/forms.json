@@ -23028,12 +23028,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "age,gt,3\nname,age\nTom,3\nAnn,4\nBob,5",
    "submitLabel": "筛选",
-   "hint": "首行写 列名,条件,值（contains/eq/gt/lt），其后粘贴 CSV；点击「筛选」。",
+   "hint": "首行写 列名,条件,值（contains/eq/gt/lt），其后粘贴 CSV；点击「筛选」；并给出命中行、数据行与输出行统计账本与 TSV。",
    "empty": "粘贴筛选规则与 CSV 后点击「筛选」",
    "result": {
-    "primaryMatch": "^命中"
+    "view": "rv06",
+    "title": "按条件过滤结果",
+    "tag": "filter · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -23060,7 +23064,17 @@
       "value": "age,gt,99\nname,age\nTom,3"
      }
     }
-   ]
+   ],
+   "shape": "csv-filter-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "filter-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::split": {
    "toolset": "csv",
