@@ -2520,12 +2520,17 @@ function csvDedupe(s){
   const outObj=new String(rawOut);outObj.__xnYDedupeLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvSort(s){
-  const sp=csvSpec(s);if(!sp)return '首行写 列名,asc|desc，其后为 CSV';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入排序规则与 CSV：粘贴后点击「排序」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const sp=csvSpec(sval);if(!sp)return fail('首行写 列名,asc|desc，其后为 CSV','value');
   const [spec,body]=sp;const [col,dir]=spec.split(',').map(x=>x.trim());
   const r=parseCSV(body).filter(x=>x.some(v=>v!==''));
-  if(r.length<2)return '需要表头 + 数据行';
+  if(r.length<2)return fail('需要表头 + 数据行','value');
   const idx=r[0].indexOf(col);
-  if(idx<0)return '列不存在，可选：'+r[0].join(' / ');
+  if(idx<0)return fail('列不存在，可选：'+r[0].join(' / '),'value');
   const sign=(dir||'asc').toLowerCase()==='desc'?-1:1;
   const rows=r.slice(1).sort((a,b)=>{
     const x=a[idx]??'',y=b[idx]??'';
@@ -2533,7 +2538,15 @@ function csvSort(s){
     if(x!==''&&y!==''&&!isNaN(nx)&&!isNaN(ny))return (nx-ny)*sign;
     return String(x).localeCompare(String(y),'zh')*sign;
   });
-  return csvOut([r[0]].concat(rows))
+  const rawOut=csvOut([r[0]].concat(rows));
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=r[0].length,dataRowCount=r.length-1;
+  const itemsArr=[['数据行',dataRowCount],['列数',columnCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'SO'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'sort',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSortLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvSelect(s){
   const LIMITS={input:1000,output:10000};

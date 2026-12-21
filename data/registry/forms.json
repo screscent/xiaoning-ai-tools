@@ -22912,12 +22912,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "name\nname,age\nTom,3\nAnn,4\nBob,5",
    "submitLabel": "排序",
-   "hint": "首行写 列名,asc|desc，其后粘贴 CSV；按列排序；点击「排序」。",
+   "hint": "首行写 列名,asc|desc，其后粘贴 CSV；按列排序；点击「排序」；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴排序规则与 CSV 后点击「排序」",
    "result": {
-    "primaryMatch": "^name,"
+    "view": "rv06",
+    "title": "排序结果",
+    "tag": "sort · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -22944,7 +22948,17 @@
       "value": "x,asc\nname,age\nTom,3"
      }
     }
-   ]
+   ],
+   "shape": "csv-sort-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sort-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::select": {
    "toolset": "csv",
