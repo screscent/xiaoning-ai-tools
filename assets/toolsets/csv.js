@@ -4173,16 +4173,29 @@ function cswReplace(s){
 
 // ===== CSV 基础补充（取前 N 行 / 分组求和 / 空值填充）=====
 function csvHead(s){
-  const i=String(s).indexOf('\n');
-  if(i<0)return '首行写行数 N（0 或省略=全部），其后 CSV';
-  const first=String(s).slice(0,i).trim();
-  let n=0,body=String(s);
-  if(/^\d+$/.test(first)){n=+first;body=String(s).slice(i+1)}
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入行数与 CSV：粘贴后点击「取行」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const i=sval.indexOf('\n');
+  if(i<0)return fail('首行写行数 N（0 或省略=全部），其后 CSV','value');
+  const first=sval.slice(0,i).trim();
+  let n=0,body=sval;
+  if(/^\d+$/.test(first)){n=+first;body=sval.slice(i+1)}
   const rows=body.split(/\r?\n/).filter(x=>x.trim()!=='');
-  if(!rows.length)return '请输入 CSV';
+  if(!rows.length)return fail('请输入 CSV','value');
   const head=rows[0],data=rows.slice(1);
   const take=n>0?data.slice(0,n):data;
-  return [head].concat(take).join('\n')+'\n\n保留 '+take.length+' / '+data.length+' 行';
+  const rawOut=[head].concat(take).join('\n')+'\n\n保留 '+take.length+' / '+data.length+' 行';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=head.split(',').length,dataRowCount=data.length,keptRowCount=take.length;
+  const itemsArr=[['保留行',keptRowCount],['数据行',dataRowCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'HD'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'head',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,keptRowCount:keptRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYHeadLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvGroupSum(s){
   const LIMITS={input:1000,output:10000};

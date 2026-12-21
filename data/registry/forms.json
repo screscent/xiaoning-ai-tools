@@ -23330,12 +23330,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "2\nname,city\nTom,SH\nAnn,BJ\nBob,GZ",
    "submitLabel": "取行",
-   "hint": "首行写行数 N（0 或省略=全部），其后粘贴 CSV；表头始终保留。",
+   "hint": "首行写行数 N（0 或省略=全部），其后粘贴 CSV；表头始终保留；并给出保留行、数据行与输出行统计账本与 TSV。",
    "empty": "粘贴行数与 CSV 后点击「取行」",
    "result": {
-    "primaryMatch": "^name"
+    "view": "rv06",
+    "title": "取前 N 行结果",
+    "tag": "head · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -23362,7 +23366,17 @@
       "value": "1\nname,city"
      }
     }
-   ]
+   ],
+   "shape": "csv-head-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "head-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::groupsum": {
    "toolset": "csv",
