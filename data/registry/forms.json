@@ -22616,12 +22616,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "[{\"name\":\"Tom\",\"age\":3},{\"name\":\"Ann\",\"age\":4}]",
    "submitLabel": "转换",
-   "hint": "粘贴 JSON 对象数组，转换为 CSV；含逗号的值自动加引号；点击「转换」。",
+   "hint": "粘贴 JSON 对象数组，转换为 CSV；含逗号的值自动加引号；点击「转换」；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴 JSON 数组后点击「转换」",
    "result": {
-    "primaryMatch": "^name,"
+    "view": "rv06",
+    "title": "JSON 转 CSV 结果",
+    "tag": "j2c · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -22648,7 +22652,17 @@
       "value": "{\"a\":1}"
      }
     }
-   ]
+   ],
+   "shape": "csv-j2c-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "j2c-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::c2m": {
    "toolset": "csv",
