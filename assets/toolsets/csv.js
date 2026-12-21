@@ -4185,14 +4185,20 @@ function csvHead(s){
   return [head].concat(take).join('\n')+'\n\n保留 '+take.length+' / '+data.length+' 行';
 }
 function csvGroupSum(s){
-  const i=String(s).indexOf('\n');
-  if(i<0)return '首行写「分组列,数值列」，其后 CSV';
-  const [gcol,vcol]=String(s).slice(0,i).split(',').map(x=>x.trim());
-  if(!gcol||!vcol)return '首行格式：分组列,数值列';
-  const rows=parseCSV(String(s).slice(i+1)).filter(x=>x.some(v=>v!==''));
-  if(rows.length<2)return '需要表头 + 数据行';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入分组列与数值列：粘贴后点击「汇总」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const i=sval.indexOf('\n');
+  if(i<0)return fail('首行写「分组列,数值列」，其后 CSV','value');
+  const parts=sval.slice(0,i).split(',').map(x=>x.trim());
+  const gcol=parts[0],vcol=parts[1];
+  if(!gcol||!vcol)return fail('首行格式：分组列,数值列','value');
+  const rows=parseCSV(sval.slice(i+1)).filter(x=>x.some(v=>v!==''));
+  if(rows.length<2)return fail('需要表头 + 数据行','value');
   const gi=rows[0].indexOf(gcol),vi=rows[0].indexOf(vcol);
-  if(gi<0||vi<0)return '列不存在，可选：'+rows[0].join(' / ');
+  if(gi<0||vi<0)return fail('列不存在，可选：'+rows[0].join(' / '),'value');
   const m=new Map();
   rows.slice(1).forEach(r=>{
     const k=r[gi]||'(空)',v=Number(r[vi])||0;
@@ -4203,7 +4209,15 @@ function csvGroupSum(s){
   [...m.entries()].sort((a,b)=>b[1].sum-a[1].sum).forEach(([k,v])=>{
     out.push(k+','+v.sum.toFixed(2)+','+v.n);
   });
-  return out.join('\n')+'\n\n分组 '+m.size+' 个 / 数据行 '+(rows.length-1);
+  const rawOut=out.join('\n')+'\n\n分组 '+m.size+' 个 / 数据行 '+(rows.length-1);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=rows[0].length,dataRowCount=rows.length-1,groupCount=m.size;
+  const itemsArr=[['分组数',groupCount],['数据行',dataRowCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'GS'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'groupsum',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,groupCount:groupCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYGroupLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvFill(s){
   const LIMITS={input:1000,output:10000};
