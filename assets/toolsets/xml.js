@@ -5776,7 +5776,24 @@ function xmlSortAttrs(s){
   const stats={status:'ok',mode:'sortattrs',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,elementCount:elementCount,attrCount:attrCount,reorderedCount:reorderedCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
   const outObj=new String(rawOut);outObj.__xnYSortattrsStatsLedger={stats:stats,rows:rowsOut};return outObj;
 }
-function xmlStripNs(s){return String(s).replace(/(<\/?)[A-Za-z_][\w.-]*:/g,'$1').replace(/\s(?!xmlns:)[A-Za-z_][\w.-]*:([A-Za-z_][\w.-]*)=/g,' $1=')}
+function xmlStripNs(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 XML：粘贴含命名空间前缀的 XML 后点击「去前缀」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  let tagCount=0,attrCount=0;
+  const mid=sval.replace(/(<\/?)[A-Za-z_][\w.-]*:/g,function(m,p1){tagCount++;return p1;});
+  const rawOut=mid.replace(/\s(?!xmlns:)[A-Za-z_][\w.-]*:([A-Za-z_][\w.-]*)=/g,function(m,p1){attrCount++;return ' '+p1+'=';});
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const xmlnsCount=rawOut.split('xmlns:').length-1;
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['去前缀标签',tagCount],['去前缀属性',attrCount],['保留 xmlns',xmlnsCount]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'XS'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stripns',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,tagPrefixCount:tagCount,attrPrefixCount:attrCount,xmlnsCount:xmlnsCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYXmlStripNsLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function xmlWellFormed(s){const d=new DOMParser().parseFromString(String(s),'application/xml');const err=d.querySelector('parsererror');return err?'不良构：'+String(err.textContent||'').split('\n')[0]:'良构 XML（根元素 '+d.documentElement.tagName+'）'}
 function xmlDoctype(s){
   const LIMITS={input:1000,output:10000};

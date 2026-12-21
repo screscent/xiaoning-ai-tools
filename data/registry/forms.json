@@ -43435,6 +43435,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "xml::stripns": {
+   "toolset": "xml",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "XML 文本",
+     "default": "<ns:root xmlns:ns=\"urn:x\" ns:id=\"1\"><ns:item ns:a=\"2\">t</ns:item></ns:root>",
+     "placeholder": "粘贴含命名空间前缀的 XML（去标签与属性前缀，保留 xmlns: 声明）"
+    }
+   ],
+   "compose": "{source}",
+   "example": "<ns:root xmlns:ns=\"urn:x\" ns:id=\"1\"><ns:item ns:a=\"2\">t</ns:item></ns:root>",
+   "submitLabel": "去前缀",
+   "hint": "粘贴 XML 点击「去前缀」去掉标签与属性前缀并保留 xmlns: 声明输出 XML；并给出前缀标签/前缀属性/保留 xmlns 统计账本与 TSV。",
+   "empty": "粘贴含命名空间前缀的 XML 后点击「去前缀」，查看结果与账本",
+   "result": {
+    "view": "rv06",
+    "title": "去命名空间结果",
+    "tag": "stripns · 统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "source": "<ns:root xmlns:ns=\"urn:x\" ns:id=\"1\"><ns:item ns:a=\"2\">t</ns:item></ns:root>"
+     }
+    },
+    {
+     "label": "无前缀",
+     "values": {
+      "source": "<root><item>t</item></root>"
+     }
+    },
+    {
+     "label": "多前缀",
+     "values": {
+      "source": "<a:r xmlns:a=\"u1\" xmlns:b=\"u2\" a:x=\"1\" b:y=\"2\"/>"
+     }
+    },
+    {
+     "label": "换行属性",
+     "values": {
+      "source": "<r\nns:a=\"1\"/>"
+     }
+    }
+   ],
+   "shape": "xml-stripns-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "stripns-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
