@@ -318,7 +318,25 @@ function base32d(s){
 }
 function uniEscape(s){const str=String(s),m=str.match(/^(js|uplus|html)\r?\n/);let mode='js',t=str;if(m){mode=m[1];t=str.slice(m[0].length)}if(!t)return '请输入要转义的文本';return [...t].map(c=>{const cp=c.codePointAt(0);if(mode==='uplus')return 'U+'+cp.toString(16).toUpperCase().padStart(cp>0xffff?5:4,'0');if(mode==='html')return '&#x'+cp.toString(16).toUpperCase()+';';return cp>0xffff?'\\u{'+cp.toString(16).toUpperCase()+'}':'\\u'+cp.toString(16).toUpperCase().padStart(4,'0')}).join(mode==='uplus'?' ':'')}
 function uniUnescape(s){const raw=String(s);if(!raw.trim())return '请输入转义串';const norm=raw.replace(/(U\+[0-9A-Fa-f]{4,6})\s+(?=U\+)/g,'$1');let hit=0;const out=norm.replace(/\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})|U\+([0-9a-fA-F]{4,6})|&#x([0-9a-fA-F]+);|&#(\d+);/g,function(m,a,b,c,d,e){hit++;const cp=(a!==undefined||b!==undefined||c!==undefined||d!==undefined)?parseInt(a||b||c||d,16):parseInt(e,10);try{return String.fromCodePoint(cp)}catch(err){return m}});if(!hit)return '格式：未识别到转义序列';return out}
-function qpe(s){const str=String(s),m=str.match(/^(wrap76|wrap40|nowrap)\r?\n/);let mode='wrap76',t=str;if(m){mode=m[1];t=str.slice(m[0].length)}if(!t)return '请输入要编码的文本';const b=new TextEncoder().encode(t);const limit=mode==='wrap40'?39:(mode==='nowrap'?0:75);let out='',cur='';for(const x of b){const tok=(x>=33&&x<=60)||(x>=62&&x<=126)?String.fromCharCode(x):'='+x.toString(16).toUpperCase().padStart(2,'0');if(limit&&cur.length+tok.length>limit){out+=cur+'=\r\n';cur=''}cur+=tok}return out+cur}
+function qpe(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 QP 文本：粘贴要编码的文本后点击「编码」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const m=sval.match(/^(wrap76|wrap40|nowrap)\r?\n/);let mode='wrap76',t=sval;if(m){mode=m[1];t=sval.slice(m[0].length)}
+  if(!t)return fail('请输入要编码的文本：首行模式后请填写内容','value');
+  const b=new TextEncoder().encode(t);const limit=mode==='wrap40'?39:(mode==='nowrap'?0:75);let out='',cur='',escapeCount=0,softBreakCount=0;
+  for(const x of b){const lit=(x>=33&&x<=60)||(x>=62&&x<=126);const tok=lit?String.fromCharCode(x):'='+x.toString(16).toUpperCase().padStart(2,'0');if(!lit)escapeCount++;if(limit&&cur.length+tok.length>limit){out+=cur+'=\r\n';cur='';softBreakCount++;}cur+=tok}
+  const rawOut=out+cur;
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字节',inputBytes],['转义字节',escapeCount],['软换行',softBreakCount]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'QP'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'qpe',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,escapeCount:escapeCount,softBreakCount:softBreakCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYQpeLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function qpd(s){
   const fail=(message)=>{const e=new String(message);e.__xnError=1;e.__xnField='value';return e};
   const utf8Fail=()=>fail('QP UTF-8 解码失败：字节不是有效 UTF-8 文本（非法字节或多字节字符被截断）');

@@ -31468,7 +31468,7 @@
    "compose": "{mode}\n{value}",
    "example": "wrap76\n小凝 AI",
    "submitLabel": "编码",
-   "hint": "文本转 Quoted-Printable；软换行宽度可选。",
+   "hint": "粘贴文本选择换行宽度后点击「编码」转为 QP（Quoted-Printable，76 列/40 列/不换行）；并给出输入字节、转义字节与软换行统计账本与 TSV。",
    "empty": "粘贴文本，再点击「编码」",
    "presets": [
     {
@@ -31499,7 +31499,23 @@
       "value": ""
      }
     }
-   ]
+   ],
+   "result": {
+    "view": "rv06",
+    "title": "QP 编码结果",
+    "tag": "qpe · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "codec-qpe-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "qpe-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "codec::qpd": {
    "toolset": "codec",
