@@ -25108,12 +25108,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "name,city\nTom,SH\nAnn,BJ",
    "submitLabel": "转 HTML",
-   "hint": "粘贴 CSV 后点击「转 HTML」；输出带 thead/tbody 的表格，单元格自动转义。",
+   "hint": "粘贴 CSV 后点击「转 HTML」；输出带 thead/tbody 的表格，单元格自动转义；并给出数据行、列数、输出行统计账本与 TSV。",
    "empty": "粘贴 CSV 后点击「转 HTML」",
    "result": {
-    "primaryMatch": "^<table>"
+    "view": "rv06",
+    "title": "转换结果",
+    "tag": "tohtml · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -25140,7 +25144,17 @@
       "value": " "
      }
     }
-   ]
+   ],
+   "shape": "csvx-tohtml-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "csvxtohtml-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csvx::ndjson": {
    "toolset": "csvx",
