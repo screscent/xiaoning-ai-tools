@@ -22802,12 +22802,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "name,age\nTom,3\nAnn,4\nBob,5",
    "submitLabel": "统计",
-   "hint": "粘贴 CSV，一键统计每列非空/空/唯一与数值均值；点击「统计」。",
+   "hint": "粘贴 CSV，一键统计每列非空/空/唯一与数值均值；点击「统计」；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴 CSV 后点击「统计」",
    "result": {
-    "primaryMatch": "^数据行"
+    "view": "rv06",
+    "title": "列统计结果",
+    "tag": "stats · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -22834,7 +22838,17 @@
       "value": "  "
      }
     }
-   ]
+   ],
+   "shape": "csv-stats-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "csvstats-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::dedupe": {
    "toolset": "csv",
