@@ -23160,12 +23160,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "tags=|\ntags,age\na|b,3\nc,4",
    "submitLabel": "拆分",
-   "hint": "首行写「列名=分隔符」，如 tags=|，其后粘贴 CSV；点击「拆分」。",
+   "hint": "首行写「列名=分隔符」，如 tags=|，其后粘贴 CSV；点击「拆分」；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴拆分规则与 CSV 后点击「拆分」",
    "result": {
-    "primaryMatch": "^tags_1"
+    "view": "rv06",
+    "title": "拆分结果",
+    "tag": "split · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -23192,7 +23196,17 @@
       "value": "  "
      }
     }
-   ]
+   ],
+   "shape": "csv-split-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "split-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::merge": {
    "toolset": "csv",
