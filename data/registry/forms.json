@@ -24770,12 +24770,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "name\nname,math,eng\nTom,90,80\nAnn,70,60",
    "submitLabel": "转长表",
-   "hint": "首行写保留的 id 列名，其后粘贴 CSV；其余列折叠为「变量,值」，除 id 列外没有可折叠的列会提示。",
+   "hint": "首行写保留的 id 列名，其后粘贴 CSV；其余列折叠为「变量,值」，除 id 列外没有可折叠的列会提示；并给出数据行、原行与输出行统计账本与 TSV。",
    "empty": "粘贴 id 列与 CSV 后点击「转长表」",
    "result": {
-    "primaryMatch": "^name"
+    "view": "rv06",
+    "title": "宽表转长表结果",
+    "tag": "melt · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -24802,7 +24806,17 @@
       "value": "name\nname\nTom"
      }
     }
-   ]
+   ],
+   "shape": "csvx-melt-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "csvxmelt-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csvx::group": {
    "toolset": "csvx",

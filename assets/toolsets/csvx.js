@@ -4624,16 +4624,29 @@ function csvzPivot(s){
   return csvzOut([cols[0]].concat(colKeys),rows)+'\n\n透视结果 '+rowKeys.length+' 行 × '+colKeys.length+' 列（重复值数字求和）';
 }
 function csvzMelt(s){
-  const {cfg,body}=csvzHead(s);
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 id 列与 CSV：粘贴后点击「转长表」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const {cfg,body}=csvzHead(sval);
   const idc=cfg.trim();
-  if(!idc)return '首行写保留的 id 列名，其后为 CSV';
-  const t=csvzParse(body);if(!t)return 'CSV 为空';
-  const ii=t.header.indexOf(idc);if(ii<0)return '列不存在：'+idc;
+  if(!idc)return fail('首行写保留的 id 列名，其后为 CSV','value');
+  const t=csvzParse(body);if(!t)return fail('CSV 为空','value');
+  const ii=t.header.indexOf(idc);if(ii<0)return fail('列不存在：'+idc,'value');
   const vars=t.header.filter((_,i)=>i!==ii);
-  if(!vars.length)return '除 id 列外没有可折叠的列';
+  if(!vars.length)return fail('除 id 列外没有可折叠的列','value');
   const rows=[];
   for(const r of t.rows)for(const v of vars)rows.push([r[ii]||'',v,r[t.header.indexOf(v)]||'']);
-  return csvzOut([idc,'变量','值'],rows)+'\n\n长表 '+rows.length+' 行（原 '+t.rows.length+' 行）';
+  const rawOut=csvzOut([idc,'变量','值'],rows)+'\n\n长表 '+rows.length+' 行（原 '+t.rows.length+' 行）';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const dataRowCount=rows.length,sourceRowCount=t.rows.length;
+  const itemsArr=[['数据行',dataRowCount],['原行',sourceRowCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'MLT'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'melt',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,dataRowCount:dataRowCount,sourceRowCount:sourceRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYMltLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvzGroup(s){
   const LIMITS={input:1000,output:10000};
