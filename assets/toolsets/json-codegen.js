@@ -330,7 +330,32 @@ function jsonCodegenMdtable(s){
   const outObj=new String(rawOut);outObj.__xnYMdLedger={stats:stats,rows:rowsOut};return outObj;
 }
 
+function jsonCodegenPath(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入路径与 JSON：首行路径，第二行起为 JSON','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const nl=sval.indexOf('\n');
+  const pathRaw=nl<0?sval:sval.slice(0,nl), jsonRaw=nl<0?'':sval.slice(nl+1);
+  const path=pathRaw.trim();
+  if(!path||!jsonRaw.trim())return fail('请输入路径与 JSON：首行路径，第二行起为 JSON','value');
+  let obj;
+  try{obj=JSON.parse(jsonRaw)}catch(e){return fail('JSON 解析失败：请输入合法 JSON','value')}
+  if(obj===null||typeof obj!=='object')return fail('请输入 JSON 对象或对象数组','value');
+  const v=getPath(obj,path);
+  const rawOut=v===undefined?'(路径不存在)':JSON.stringify(v,null,2);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const pathSegments=String(path).replace(/\[(\d+)\]/g,'.$1').split('.').filter(Boolean).length;
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['路径段数',pathSegments],['输出行数',outputLines],['提取字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'PTB'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'path',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,pathSegments:pathSegments,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPthLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 const GEN={ts:genTs,go:jsonCodegenGo,java:jsonCodegenJava,python:genPy,php:genPhp,rust:genRust,kotlin:jsonCodegenKotlin,swift:genSwift,csharp:jsonCodegenCsharp,sql:genSql,schema:genSchema,yaml:genYaml,csvout:jsonCodegenCsvout,env:jsonCodegenEnv,sqlinsert:genSqlInsert,tsguard:genTsGuard,jsonpath:jsonCodegenJsonpath,mdtable:jsonCodegenMdtable,toml:genToml,xmlout:genXml,querystring:genQueryString,
- path:(o,p)=>{const v=getPath(o,p);return v===undefined?'(路径不存在)':JSON.stringify(v,null,2)}}
+ path:jsonCodegenPath}
 
 window.TOOLSET_GEN=GEN;

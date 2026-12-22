@@ -45081,6 +45081,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "json-codegen::path": {
+   "toolset": "json-codegen",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "路径与 JSON",
+     "default": "a.b[0].c\n{\"a\":{\"b\":[{\"c\":\"hit\"}]}}",
+     "placeholder": "首行路径（如 a.b[0].c 或 users[0].name），第二行起为 JSON"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "a.b[0].c\n{\"a\":{\"b\":[{\"c\":\"hit\"}]}}",
+   "submitLabel": "生成",
+   "hint": "粘贴首行路径（如 a.b[0].c）与第二行起 JSON；点击「生成」；未命中返回 (路径不存在)；并给出路径提取统计账本与 TSV。",
+   "empty": "粘贴路径与 JSON 后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "JSON Path 提取结果",
+    "tag": "json-codegen · 路径提取账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "基本对象",
+     "values": {
+      "value": "a.b[0].c\n{\"a\":{\"b\":[{\"c\":\"hit\"}]}}"
+     }
+    },
+    {
+     "label": "嵌套对象",
+     "values": {
+      "value": "user.name\n{\"user\":{\"id\":1,\"name\":\"A\"}}"
+     }
+    },
+    {
+     "label": "对象数组",
+     "values": {
+      "value": "users[0].name\n{\"users\":[{\"name\":\"小凝\"},{\"name\":\"B\"}]}"
+     }
+    },
+    {
+     "label": "无效 JSON",
+     "values": {
+      "value": "a.b\n{bad}"
+     }
+    }
+   ],
+   "shape": "json-codegen-path-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "json-codegen-path-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
