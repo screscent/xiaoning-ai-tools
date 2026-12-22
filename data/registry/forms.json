@@ -25100,12 +25100,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "name,age\nTom,20\nAnn,",
    "submitLabel": "转 NDJSON",
-   "hint": "粘贴 CSV 后点击「转 NDJSON」；数字自动转数值、空值转 null，空表头补 colN。",
+   "hint": "粘贴 CSV 后点击「转 NDJSON」；数字自动转数值、空值转 null，空表头补 colN；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴 CSV 后点击「转 NDJSON」",
    "result": {
-    "primaryMatch": "^\\{"
+    "view": "rv06",
+    "title": "NDJSON 结果",
+    "tag": "ndjson · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -25132,7 +25136,17 @@
       "value": " "
      }
     }
-   ]
+   ],
+   "shape": "csvx-ndjson-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "csvxndjson-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csvx::numfilter": {
    "toolset": "csvx",
