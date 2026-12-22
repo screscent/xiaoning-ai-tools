@@ -261,7 +261,30 @@ function jsonCodegenJava(s){
   const outObj=new String(rawOut);outObj.__xnYJvaLedger={stats:stats,rows:rowsOut};return outObj;
 }
 
-const GEN={ts:genTs,go:jsonCodegenGo,java:jsonCodegenJava,python:genPy,php:genPhp,rust:genRust,kotlin:genKotlin,swift:genSwift,csharp:jsonCodegenCsharp,sql:genSql,schema:genSchema,yaml:genYaml,csvout:jsonCodegenCsvout,env:jsonCodegenEnv,sqlinsert:genSqlInsert,tsguard:genTsGuard,jsonpath:genJsonPath,mdtable:genMdTable,toml:genToml,xmlout:genXml,querystring:genQueryString,
+function jsonCodegenJsonpath(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 JSON：粘贴后点击「生成」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  let obj;
+  try{obj=JSON.parse(sval)}catch(e){return fail('JSON 解析失败：请输入合法 JSON','value')}
+  if(obj===null||typeof obj!=='object')return fail('请输入 JSON 对象或对象数组','value');
+  const rawOut=genJsonPath(obj);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const allPaths=[];
+  const walk=function(v,p){allPaths.push(p);if(Array.isArray(v)){if(v.length)walk(v[0],p+'[0]')}else if(v&&typeof v==='object'){Object.keys(v).forEach(function(k){walk(v[k],p+'.'+k)})}};
+  walk(obj,'$');
+  const pathCount=allPaths.length,shownCount=Math.min(pathCount,30);
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['路径总数',pathCount],['展示路径数',shownCount],['输出行数',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'JPA'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'jsonpath',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,pathCount:pathCount,shownCount:shownCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYJpLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
+const GEN={ts:genTs,go:jsonCodegenGo,java:jsonCodegenJava,python:genPy,php:genPhp,rust:genRust,kotlin:genKotlin,swift:genSwift,csharp:jsonCodegenCsharp,sql:genSql,schema:genSchema,yaml:genYaml,csvout:jsonCodegenCsvout,env:jsonCodegenEnv,sqlinsert:genSqlInsert,tsguard:genTsGuard,jsonpath:jsonCodegenJsonpath,mdtable:genMdTable,toml:genToml,xmlout:genXml,querystring:genQueryString,
  path:(o,p)=>{const v=getPath(o,p);return v===undefined?'(路径不存在)':JSON.stringify(v,null,2)}}
 
 window.TOOLSET_GEN=GEN;

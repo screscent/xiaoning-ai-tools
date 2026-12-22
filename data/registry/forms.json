@@ -44892,6 +44892,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "json-codegen::jsonpath": {
+   "toolset": "json-codegen",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "JSON",
+     "default": "{\"a\":{\"b\":[{\"c\":\"hit\"}]}}",
+     "placeholder": "粘贴 JSON 对象或对象数组，如 {\"name\":\"Tom\"}"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "{\"a\":{\"b\":[{\"c\":\"hit\"}]}}",
+   "submitLabel": "生成",
+   "hint": "粘贴 JSON，生成 JSONPath 路径清单（最多展示 30 条，数组只展开首个元素）；点击「生成」；并给出路径统计账本与 TSV。",
+   "empty": "粘贴 JSON 后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "JSONPath 路径结果",
+    "tag": "json-codegen · 路径账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "基本对象",
+     "values": {
+      "value": "{\"a\":{\"b\":[{\"c\":\"hit\"}]}}"
+     }
+    },
+    {
+     "label": "嵌套对象",
+     "values": {
+      "value": "{\"user\":{\"id\":1,\"name\":\"A\"}}"
+     }
+    },
+    {
+     "label": "对象数组",
+     "values": {
+      "value": "[{\"id\":1},{\"name\":\"B\"}]"
+     }
+    },
+    {
+     "label": "无效 JSON",
+     "values": {
+      "value": "{bad}"
+     }
+    }
+   ],
+   "shape": "json-codegen-jsonpath-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "json-codegen-jsonpath-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
