@@ -4612,11 +4612,25 @@ function csvzMath(s){
   const outObj=new String(rawOut);outObj.__xnYCalcLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvzSql(s){
-  const {cfg,body}=csvzHead(s);const table=(cfg||'t').replace(/[^\w]/g,'');
-  if(!table)return '首行写表名，其后为 CSV';
-  const t=csvzParse(body);if(!t)return 'CSV 为空';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入表名与 CSV：粘贴后点击「生成 SQL」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const {cfg,body}=csvzHead(sval);
+  const table=(cfg||'t').replace(/[^\w]/g,'');
+  if(!table)return fail('首行写表名，其后为 CSV','value');
+  const t=csvzParse(body);if(!t)return fail('CSV 为空','value');
   const esc=v=>"'"+String(v).replace(/'/g,"''")+"'";
-  return t.rows.map(r=>'INSERT INTO '+table+' ('+t.header.join(', ')+') VALUES ('+r.map(esc).join(', ')+');').join('\n')
+  const rawOut=t.rows.map(r=>'INSERT INTO '+table+' ('+t.header.join(', ')+') VALUES ('+r.map(esc).join(', ')+');').join('\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const dataRowCount=t.rows.length,columnCount=t.header.length;
+  const itemsArr=[['数据行',dataRowCount],['列数',columnCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'DB'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'sql',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDbLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvzPivot(s){
   const LIMITS={input:1000,output:10000};

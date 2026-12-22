@@ -24688,12 +24688,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "users\nid,name\n1,Tom\n2,Ann",
    "submitLabel": "生成 SQL",
-   "hint": "首行写表名，其后粘贴 CSV；逐行生成 INSERT 语句，单引号自动转义。",
+   "hint": "首行写表名，其后粘贴 CSV；逐行生成 INSERT 语句，单引号自动转义；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴表名与 CSV 后点击「生成 SQL」",
    "result": {
-    "primaryMatch": "^INSERT INTO"
+    "view": "rv06",
+    "title": "生成结果",
+    "tag": "sql · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -24720,7 +24724,17 @@
       "value": "users"
      }
     }
-   ]
+   ],
+   "shape": "csvx-sql-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "csvxsql-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csvx::pivot": {
    "toolset": "csvx",
