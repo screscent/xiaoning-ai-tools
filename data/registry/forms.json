@@ -24092,12 +24092,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "city,name\nname,city\nTom,SH\nAnn,BJ",
    "submitLabel": "重排",
-   "hint": "首行写列名按新顺序（逗号分隔），其后粘贴 CSV；重复列名会提示「列名重复」。",
+   "hint": "首行写列名按新顺序（逗号分隔），其后粘贴 CSV；重复列名会提示「列名重复」；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴新列顺序与 CSV 后点击「重排」",
    "result": {
-    "primaryMatch": "^city"
+    "view": "rv06",
+    "title": "列顺序调整结果",
+    "tag": "swapcols · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -24124,7 +24128,17 @@
       "value": "zip,name\nname,city\nTom,SH"
      }
     }
-   ]
+   ],
+   "shape": "csv-swapcols-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "swapcols-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::dquote": {
    "toolset": "csv",
