@@ -24934,12 +24934,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "name\nname,age,city\nTom,20,SH",
    "submitLabel": "保留列",
-   "hint": "首行写要保留的列名（逗号分隔），其后粘贴 CSV；只输出这些列，顺序按你写的来。",
+   "hint": "首行写要保留的列名（逗号分隔），其后粘贴 CSV；只输出这些列，顺序按你写的来；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴保留列与 CSV 后点击「保留列」",
    "result": {
-    "primaryMatch": "^name"
+    "view": "rv06",
+    "title": "保留列结果",
+    "tag": "cols · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -24966,7 +24970,17 @@
       "value": " "
      }
     }
-   ]
+   ],
+   "shape": "csvx-cols-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "csvxcols-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csvx::tohtml": {
    "toolset": "csvx",
