@@ -23856,12 +23856,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "name,city\nname,city\n Tom , SH \nAnn ,BJ",
    "submitLabel": "去空格",
-   "hint": "首行写列名（可空=全部列），其后粘贴 CSV；去除所选列单元格首尾空格。",
+   "hint": "首行写列名（可空=全部列），其后粘贴 CSV；去除所选列单元格首尾空格；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴列名与 CSV 后点击「去空格」",
    "result": {
-    "primaryMatch": "^name"
+    "view": "rv06",
+    "title": "去空格结果",
+    "tag": "trim · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -23888,7 +23892,17 @@
       "value": "zip\nname,city\nTom,SH"
      }
     }
-   ]
+   ],
+   "shape": "csv-trim-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "trim-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::dropempty": {
    "toolset": "csv",
