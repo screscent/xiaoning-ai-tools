@@ -25140,12 +25140,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "age\nname,age,city\nTom,20,SH",
    "submitLabel": "删除列",
-   "hint": "首行写要删除的列（逗号分隔），其后粘贴 CSV；未找到列会在末尾给出 ⚠ 提示。",
+   "hint": "首行写要删除的列（逗号分隔），其后粘贴 CSV；未找到列会在末尾给出 ⚠ 提示；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴删除列与 CSV 后点击「删除列」",
    "result": {
-    "primaryMatch": "^name"
+    "view": "rv06",
+    "title": "删除列结果",
+    "tag": "dropcols · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -25172,7 +25176,17 @@
       "value": "zip\nname,age\nTom,20"
      }
     }
-   ]
+   ],
+   "shape": "csvx-dropcols-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "csvxdropcols-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csvx::freq": {
    "toolset": "csvx",

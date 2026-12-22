@@ -4892,15 +4892,27 @@ function csvNumFilter(s){
 
 // ===== CSV 补充（删列 / 取值频次 / 行列转置）=====
 function csvxDropCols(s){
-  const i=String(s).indexOf('\n');
-  if(i<0)return '首行写要删除的列（逗号分隔），其后为 CSV';
-  const drop=String(s).slice(0,i).split(',').map(x=>x.trim()).filter(Boolean);
-  const r=parseCSV(String(s).slice(i+1)).filter(x=>x.some(v=>v!==''));
-  if(!r.length)return '需要表头 + 数据行';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入删除列与 CSV：粘贴后点击「删除列」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const i=sval.indexOf('\n');if(i<0)return fail('首行写要删除的列（逗号分隔），其后为 CSV','value');
+  const drop=sval.slice(0,i).split(',').map(x=>x.trim()).filter(Boolean);
+  const r=parseCSV(sval.slice(i+1)).filter(x=>x.some(v=>v!==''));
+  if(!r.length)return fail('需要表头 + 数据行','value');
   const keep=r[0].map((h,k)=>k).filter(k=>!drop.includes(r[0][k]));
-  if(!keep.length)return '不能删除全部列';
+  if(!keep.length)return fail('不能删除全部列','value');
   const miss=drop.filter(d=>!r[0].includes(d));
-  return csvOut(r.map(row=>keep.map(k=>row[k]??'')))+(miss.length?'\n\n⚠ 未找到列：'+miss.join(' / '):'');
+  const rawOut=csvOut(r.map(row=>keep.map(k=>row[k]??'')))+(miss.length?'\n\n⚠ 未找到列：'+miss.join(' / '):'');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=keep.length,dataRowCount=r.length-1;
+  const itemsArr=[['数据行',dataRowCount],['列数',columnCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'DR'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'dropcols',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDrpLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvxFreq(s){
   const i=String(s).indexOf('\n');
