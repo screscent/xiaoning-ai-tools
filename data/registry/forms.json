@@ -24936,12 +24936,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "name,city\nTom,SH\nAnn,BJ",
    "submitLabel": "转 Markdown",
-   "hint": "粘贴 CSV 后点击「转 Markdown」；输出标准 Markdown 表格语法，单元格中的竖线自动转义。",
+   "hint": "粘贴 CSV 后点击「转 Markdown」；输出标准 Markdown 表格语法，单元格中的竖线自动转义；并给出数据行、列数、输出行统计账本与 TSV。",
    "empty": "粘贴 CSV 后点击「转 Markdown」",
    "result": {
-    "primaryMatch": "^\\| name"
+    "view": "rv06",
+    "title": "转换结果",
+    "tag": "tomd · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -24968,7 +24972,17 @@
       "value": "name"
      }
     }
-   ]
+   ],
+   "shape": "csvx-tomd-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "csvxtomd-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csvx::stats": {
    "toolset": "csvx",
