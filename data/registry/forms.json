@@ -25216,12 +25216,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
    "submitLabel": "统计频次",
-   "hint": "首行写列名，其后粘贴 CSV；输出按频次排序并计算占比。",
+   "hint": "首行写列名，其后粘贴 CSV；输出按频次排序并计算占比；并给出取值、数据行与输出行统计账本与 TSV。",
    "empty": "粘贴列名与 CSV 后点击「统计频次」",
    "result": {
-    "primaryMatch": "^city"
+    "view": "rv06",
+    "title": "列取值频次结果",
+    "tag": "freq · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -25248,7 +25252,17 @@
       "value": " "
      }
     }
-   ]
+   ],
+   "shape": "csvx-freq-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "csvxfreq-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csvx::transpose": {
    "toolset": "csvx",

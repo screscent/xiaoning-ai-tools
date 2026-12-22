@@ -4931,19 +4931,32 @@ function csvxDropCols(s){
   const outObj=new String(rawOut);outObj.__xnYDrpLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvxFreq(s){
-  const i=String(s).indexOf('\n');
-  if(i<0)return '首行写列名，其后为 CSV';
-  const col=String(s).slice(0,i).trim();
-  const r=parseCSV(String(s).slice(i+1)).filter(x=>x.some(v=>v!==''));
-  if(r.length<2)return '需要表头 + 数据行';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入统计列与 CSV：粘贴后点击「统计频次」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const i=sval.indexOf('\n');
+  if(i<0)return fail('首行写列名，其后为 CSV','value');
+  const col=sval.slice(0,i).trim();
+  const r=parseCSV(sval.slice(i+1)).filter(x=>x.some(v=>v!==''));
+  if(r.length<2)return fail('需要表头 + 数据行','value');
   const idx=r[0].indexOf(col);
-  if(idx<0)return '列不存在，可选：'+r[0].join(' / ');
+  if(idx<0)return fail('列不存在，可选：'+r[0].join(' / '),'value');
   const m=new Map();
   r.slice(1).forEach(row=>{const v=row[idx]??'';m.set(v,(m.get(v)||0)+1)});
   const total=r.length-1;
   const rows=[...m.entries()].sort((a,b)=>b[1]-a[1]);
-  return col+' 取值 '+rows.length+' 种 / '+total+' 行\n'+
+  const rawOut=col+' 取值 '+rows.length+' 种 / '+total+' 行\n'+
     rows.map(([v,c])=>v+' ×'+c+'（'+(c/total*100).toFixed(0)+'%）').join('\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const distinctCount=rows.length,dataRowCount=total;
+  const itemsArr=[['取值',distinctCount],['数据行',dataRowCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'FRQ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'freq',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,distinctCount:distinctCount,dataRowCount:dataRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYFrqLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvxTranspose(s){
   const r=parseCSV(String(s)).filter(x=>x.some(v=>v!==''));
