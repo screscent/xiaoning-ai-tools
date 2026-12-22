@@ -150,7 +150,29 @@ function genQueryString(o){
   return parts.join('&');
 }
 
-const GEN={ts:genTs,go:genGo,java:genJava,python:genPy,php:genPhp,rust:genRust,kotlin:genKotlin,swift:genSwift,csharp:genCs,sql:genSql,schema:genSchema,yaml:genYaml,csvout:genCsv,env:genEnv,sqlinsert:genSqlInsert,tsguard:genTsGuard,jsonpath:genJsonPath,mdtable:genMdTable,toml:genToml,xmlout:genXml,querystring:genQueryString,
+function jsonCodegenCsharp(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 JSON：粘贴后点击「生成」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  let obj;
+  try{obj=JSON.parse(sval)}catch(e){return fail('JSON 解析失败：请输入合法 JSON','value')}
+  if(obj===null||typeof obj!=='object')return fail('请输入 JSON 对象或对象数组','value');
+  const rawOut=genCs(obj,'Root');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const lines=rawOut.split('\n');
+  const classCount=lines.filter(function(x){return x.indexOf('public class ')===0}).length;
+  const propCount=lines.filter(function(x){return x.indexOf('{ get; set; }')>=0}).length;
+  const itemsArr=[['类总数',classCount],['属性总数',propCount],['输出行数',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'JCS'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'csharp',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,classCount:classCount,propCount:propCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYJcsLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
+const GEN={ts:genTs,go:genGo,java:genJava,python:genPy,php:genPhp,rust:genRust,kotlin:genKotlin,swift:genSwift,csharp:jsonCodegenCsharp,sql:genSql,schema:genSchema,yaml:genYaml,csvout:genCsv,env:genEnv,sqlinsert:genSqlInsert,tsguard:genTsGuard,jsonpath:genJsonPath,mdtable:genMdTable,toml:genToml,xmlout:genXml,querystring:genQueryString,
  path:(o,p)=>{const v=getPath(o,p);return v===undefined?'(路径不存在)':JSON.stringify(v,null,2)}}
 
 window.TOOLSET_GEN=GEN;
