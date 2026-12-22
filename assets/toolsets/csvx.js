@@ -4623,19 +4623,32 @@ function csvzMelt(s){
   return csvzOut([idc,'变量','值'],rows)+'\n\n长表 '+rows.length+' 行（原 '+t.rows.length+' 行）';
 }
 function csvzGroup(s){
-  const {cfg,body}=csvzHead(s);
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入分组列与 CSV：粘贴后点击「分组」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const {cfg,body}=csvzHead(sval);
   const col=cfg.trim();
-  if(!col)return '首行写分组列名，其后为 CSV';
-  const t=csvzParse(body);if(!t)return 'CSV 为空';
-  const i=t.header.indexOf(col);if(i<0)return '列不存在：'+col;
+  if(!col)return fail('首行写分组列名，其后为 CSV','value');
+  const t=csvzParse(body);
+  if(!t)return fail('CSV 为空','value');
+  const i=t.header.indexOf(col);
+  if(i<0)return fail('列不存在：'+col,'value');
   const order=[],map=new Map();
   for(const r of t.rows){const k=r[i]||'';if(!map.has(k)){map.set(k,[]);order.push(k)}map.get(k).push(r)}
-  if(!order.length)return '无数据行';
-  return order.map(k=>'### 组：'+(k||'(空)')+'（'+map.get(k).length+' 行）\n'+csvzOut(t.header,map.get(k))).join('\n\n')+
+  if(!order.length)return fail('无数据行','value');
+  const rawOut=order.map(k=>'### 组：'+(k||'(空)')+'（'+map.get(k).length+' 行）\n'+csvzOut(t.header,map.get(k))).join('\n\n')+
     '\n\n共 '+order.length+' 组 / '+t.rows.length+' 行';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const groupCount=order.length,dataRowCount=t.rows.length;
+  const itemsArr=[['组数',groupCount],['数据行',dataRowCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'GRP'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'group',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,groupCount:groupCount,dataRowCount:dataRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYGrpLedger={stats:stats,rows:rowsOut};return outObj;
 }
-
-// ===== CSV 再增强（列拆分 / 列合并 / HTML / JSON Lines / 列值替换）=====
 function csvzToMd(s){
   const t=csvzParse(String(s));if(!t)return 'CSV 为空';
   const esc=v=>String(v==null?'':v).replace(/\|/g,'\\|');

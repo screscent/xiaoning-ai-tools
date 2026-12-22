@@ -24804,12 +24804,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
    "submitLabel": "分组",
-   "hint": "首行写分组列名，其后粘贴 CSV；按取值拆成「### 组：X（N 行）」块，末尾附组数统计。",
+   "hint": "首行写分组列名，其后粘贴 CSV；按取值拆成「### 组：X（N 行）」块，末尾附组数统计；并给出组数、数据行与输出行统计账本与 TSV。",
    "empty": "粘贴分组列与 CSV 后点击「分组」",
    "result": {
-    "primaryMatch": "^### 组"
+    "view": "rv06",
+    "title": "分组结果",
+    "tag": "group · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -24836,7 +24840,17 @@
       "value": "city\nname,city"
      }
     }
-   ]
+   ],
+   "shape": "csvx-group-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "csvxgroup-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csvx::tomd": {
    "toolset": "csvx",
