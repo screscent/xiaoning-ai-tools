@@ -25432,12 +25432,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "name,city\nTom,SH\nAnn,BJ",
    "submitLabel": "行列互换",
-   "hint": "首行表头，其后粘贴数据行；输出按列成行（转置）。",
+   "hint": "首行表头，其后粘贴 CSV 数据行；输出按列成行（转置）；并给出数据行、列数、输出行统计账本与 TSV。",
    "empty": "粘贴 CSV 后点击「行列互换」",
    "result": {
-    "primaryMatch": "^name,"
+    "view": "rv06",
+    "title": "转换结果",
+    "tag": "transpose · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -25464,7 +25468,17 @@
       "value": " "
      }
     }
-   ]
+   ],
+   "shape": "csvx-transpose-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "csvxtranspose-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csvx::join": {
    "toolset": "csvx",

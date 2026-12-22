@@ -5102,13 +5102,26 @@ function csvxFreq(s){
   const outObj=new String(rawOut);outObj.__xnYFrqLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvxTranspose(s){
-  const r=parseCSV(String(s)).filter(x=>x.some(v=>v!==''));
-  if(!r.length)return '粘贴 CSV（首行表头），行列互换';
-  if(r.length>50||r[0].length>30)return '仅支持 ≤50 行 × ≤30 列的小表';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 CSV：粘贴后点击「行列互换」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const r=parseCSV(sval).filter(x=>x.some(v=>v!==''));
+  if(!r.length)return fail('粘贴 CSV（首行表头），行列互换','value');
+  if(r.length>50||r[0].length>30)return fail('仅支持 ≤50 行 × ≤30 列的小表','value');
   const w=Math.max(...r.map(x=>x.length));
   const rows=[];
   for(let c=0;c<w;c++)rows.push(r.map(row=>row[c]??''));
-  return csvOut(rows);
+  const rawOut=csvOut(rows);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const dataRowCount=r.length-1,columnCount=r[0].length;
+  const itemsArr=[['数据行',dataRowCount],['列数',columnCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'TRP'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'transpose',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTrpLedger={stats:stats,rows:rowsOut};return outObj;
 }
 
 // ===== CSV 再补充（表连接 / 分组 TopN / 向下填充）=====
