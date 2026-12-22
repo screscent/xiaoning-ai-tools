@@ -6312,13 +6312,26 @@ function csvRowNum(s){
   const outObj=new String(rawOut);outObj.__xnYRownumLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvUniqueCol(s){
-  const i=String(s).indexOf('\n'); if(i<0)return '首行写列名，其后为 CSV';
-  const spec=String(s).slice(0,i).trim();
-  const r=parseCSV(String(s).slice(i+1)); if(r.length<2)return '需要表头 + 数据行';
-  const idx=r[0].indexOf(spec); if(idx<0)return '列不存在，可选：'+r[0].join(' / ');
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入列名与 CSV：粘贴后点击「去重」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const i=sval.indexOf('\n');if(i<0)return fail('首行写列名，其后为 CSV','value');
+  const spec=sval.slice(0,i).trim();
+  const r=parseCSV(sval.slice(i+1));if(r.length<2)return fail('需要表头 + 数据行','value');
+  const idx=r[0].indexOf(spec);if(idx<0)return fail('列不存在，可选：'+r[0].join(' / '),'value');
   const seen=new Set(),kept=[];
   for(const row of r.slice(1)){const k=String(row[idx]??'').trim();if(seen.has(k))continue;seen.add(k);kept.push(row);}
-  return csvOut([r[0]].concat(kept))+'\n\n按「'+spec+'」去重：保留 '+kept.length+' 行，删除 '+(r.length-1-kept.length)+' 行';
+  const rawOut=csvOut([r[0]].concat(kept))+'\n\n按「'+spec+'」去重：保留 '+kept.length+' 行，删除 '+(r.length-1-kept.length)+' 行';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const columnCount=r[0].length,dataRowCount=r.length-1,keptRowCount=kept.length,removedRowCount=r.length-1-kept.length;
+  const itemsArr=[['数据行',dataRowCount],['列数',columnCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'UQ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'unique',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,keptRowCount:keptRowCount,removedRowCount:removedRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYUqLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvFind(s){
   const LIMITS={input:1000,output:10000};

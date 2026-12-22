@@ -24292,12 +24292,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "city\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
    "submitLabel": "去重",
-   "hint": "首行写列名，其后粘贴 CSV；该列重复值只保留一条（首次出现）。",
+   "hint": "首行写列名，其后粘贴 CSV；该列重复值只保留一条（首次出现）；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴列名与 CSV 后点击「去重」",
    "result": {
-    "primaryMatch": "^name"
+    "view": "rv06",
+    "title": "去重结果",
+    "tag": "unique · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -24324,7 +24328,17 @@
       "value": "city\nname,city"
      }
     }
-   ]
+   ],
+   "shape": "csv-unique-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "unique-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csv::find": {
    "toolset": "csv",
