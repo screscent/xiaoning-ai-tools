@@ -45018,6 +45018,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "json-codegen::mdtable": {
+   "toolset": "json-codegen",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "JSON",
+     "default": "[{\"id\":1,\"name\":\"x\"}]",
+     "placeholder": "粘贴 JSON 对象或对象数组，如 [{\"id\":1,\"name\":\"x\"}]"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "[{\"id\":1,\"name\":\"x\"}]",
+   "submitLabel": "生成",
+   "hint": "粘贴 JSON，生成 Markdown 表格（对象或对象数组；表头取键并集，单元格转义竖线）；点击「生成」；并给出表格统计账本与 TSV。",
+   "empty": "粘贴 JSON 后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "Markdown 表格结果",
+    "tag": "json-codegen · 表格账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "基本对象",
+     "values": {
+      "value": "[{\"id\":1,\"name\":\"x\"}]"
+     }
+    },
+    {
+     "label": "嵌套对象",
+     "values": {
+      "value": "{\"user\":{\"id\":1,\"name\":\"A\"}}"
+     }
+    },
+    {
+     "label": "对象数组",
+     "values": {
+      "value": "[{\"id\":1},{\"name\":\"B\"}]"
+     }
+    },
+    {
+     "label": "无效 JSON",
+     "values": {
+      "value": "{bad}"
+     }
+    }
+   ],
+   "shape": "json-codegen-mdtable-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "json-codegen-mdtable-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
