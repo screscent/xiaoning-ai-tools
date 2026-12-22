@@ -44640,6 +44640,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "json-codegen::csvout": {
+   "toolset": "json-codegen",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "JSON",
+     "default": "[{\"name\":\"Tom\",\"age\":3},{\"name\":\"Ann\",\"age\":4}]",
+     "placeholder": "粘贴 JSON 对象数组，如 [{\"name\":\"Tom\"}]"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "[{\"name\":\"Tom\",\"age\":3},{\"name\":\"Ann\",\"age\":4}]",
+   "submitLabel": "生成",
+   "hint": "粘贴 JSON 对象数组，生成 CSV（表头为键并集，含逗号/引号/换行自动加引号并翻倍引号）；点击「生成」；并给出 CSV 统计账本与 CSV TSV。",
+   "empty": "粘贴 JSON 后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "CSV 输出结果",
+    "tag": "json-codegen · CSV 账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "基本表格",
+     "values": {
+      "value": "[{\"name\":\"Tom\",\"age\":3},{\"name\":\"Ann\",\"age\":4}]"
+     }
+    },
+    {
+     "label": "单对象",
+     "values": {
+      "value": "{\"name\":\"Tom\",\"age\":3}"
+     }
+    },
+    {
+     "label": "键并集",
+     "values": {
+      "value": "[{\"a\":1},{\"b\":2},{\"a\":3,\"c\":4}]"
+     }
+    },
+    {
+     "label": "无效 JSON",
+     "values": {
+      "value": "{bad}"
+     }
+    }
+   ],
+   "shape": "json-codegen-csvout-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "json-codegen-csvout-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }

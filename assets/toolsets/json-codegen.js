@@ -172,7 +172,29 @@ function jsonCodegenCsharp(s){
   const outObj=new String(rawOut);outObj.__xnYJcsLedger={stats:stats,rows:rowsOut};return outObj;
 }
 
-const GEN={ts:genTs,go:genGo,java:genJava,python:genPy,php:genPhp,rust:genRust,kotlin:genKotlin,swift:genSwift,csharp:jsonCodegenCsharp,sql:genSql,schema:genSchema,yaml:genYaml,csvout:genCsv,env:genEnv,sqlinsert:genSqlInsert,tsguard:genTsGuard,jsonpath:genJsonPath,mdtable:genMdTable,toml:genToml,xmlout:genXml,querystring:genQueryString,
+function jsonCodegenCsvout(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 JSON：粘贴后点击「生成」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  let obj;
+  try{obj=JSON.parse(sval)}catch(e){return fail('JSON 解析失败：请输入合法 JSON','value')}
+  const rawOut=genCsv(obj);
+  if(rawOut==='需要对象或对象数组')return fail('需要对象或对象数组','value');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const rows=Array.isArray(obj)?obj:[obj];
+  let dataRowCount=0,columnCount=0;
+  if(rows.length){const keys=[];rows.forEach(function(r){Object.keys(r).forEach(function(k){if(keys.indexOf(k)<0)keys.push(k)})});dataRowCount=rows.length;columnCount=keys.length;}
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['数据行',dataRowCount],['列数',columnCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'JCO'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'csvout',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYJcoLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
+const GEN={ts:genTs,go:genGo,java:genJava,python:genPy,php:genPhp,rust:genRust,kotlin:genKotlin,swift:genSwift,csharp:jsonCodegenCsharp,sql:genSql,schema:genSchema,yaml:genYaml,csvout:jsonCodegenCsvout,env:genEnv,sqlinsert:genSqlInsert,tsguard:genTsGuard,jsonpath:genJsonPath,mdtable:genMdTable,toml:genToml,xmlout:genXml,querystring:genQueryString,
  path:(o,p)=>{const v=getPath(o,p);return v===undefined?'(路径不存在)':JSON.stringify(v,null,2)}}
 
 window.TOOLSET_GEN=GEN;
