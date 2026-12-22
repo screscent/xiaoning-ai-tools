@@ -4605,12 +4605,17 @@ function csvzSql(s){
   return t.rows.map(r=>'INSERT INTO '+table+' ('+t.header.join(', ')+') VALUES ('+r.map(esc).join(', ')+');').join('\n')
 }
 function csvzPivot(s){
-  const {cfg,body}=csvzHead(s);
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入透视配置与 CSV：粘贴后点击「透视」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const {cfg,body}=csvzHead(sval);
   const cols=cfg.split(/[,，]/).map(x=>x.trim()).filter(Boolean);
-  if(cols.length!==3)return '首行写「行维度列,列维度列,值列」，其后为 CSV';
-  const t=csvzParse(body);if(!t)return 'CSV 为空';
+  if(cols.length!==3)return fail('首行写「行维度列,列维度列,值列」，其后为 CSV','value');
+  const t=csvzParse(body);if(!t)return fail('CSV 为空','value');
   const ri=t.header.indexOf(cols[0]),ci=t.header.indexOf(cols[1]),vi=t.header.indexOf(cols[2]);
-  if(ri<0||ci<0||vi<0)return '列不存在：'+cols.join('/');
+  if(ri<0||ci<0||vi<0)return fail('列不存在：'+cols.join('/'),'value');
   const rowKeys=[],colKeys=[],cell=new Map();
   for(const r of t.rows){
     const rk=r[ri]||'',ck=r[ci]||'',raw=(r[vi]||'').trim();
@@ -4621,7 +4626,15 @@ function csvzPivot(s){
     else{const pn=Number(prev);cell.set(k,!isNaN(pn)&&!isNaN(num)?String(pn+num):prev)}
   }
   const rows=rowKeys.map(rk=>[rk].concat(colKeys.map(ck=>cell.get(rk+'\u0001'+ck)??'')));
-  return csvzOut([cols[0]].concat(colKeys),rows)+'\n\n透视结果 '+rowKeys.length+' 行 × '+colKeys.length+' 列（重复值数字求和）';
+  const rawOut=csvzOut([cols[0]].concat(colKeys),rows)+'\n\n透视结果 '+rowKeys.length+' 行 × '+colKeys.length+' 列（重复值数字求和）';
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const dataRowCount=rowKeys.length,colCount=colKeys.length,columnCount=colCount+1;
+  const itemsArr=[['数据行',dataRowCount],['列数',colCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'PV'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'pivot',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,colCount:colCount,dataRowCount:dataRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPvLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvzMelt(s){
   const LIMITS={input:1000,output:10000};
