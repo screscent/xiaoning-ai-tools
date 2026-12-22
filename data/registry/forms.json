@@ -25162,12 +25162,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "score>=80\nname,score\nTom,90\nAnn,70",
    "submitLabel": "筛选",
-   "hint": "首行写「列名 >= 100」，其后粘贴 CSV；命中行保留表头，末尾附「命中 N / M 行」。",
+   "hint": "首行写「列名 >= 100」，其后粘贴 CSV；命中行保留表头，末尾附「命中 N / M 行」；并给出数据行、原行与输出行统计账本与 TSV。",
    "empty": "粘贴过滤式与 CSV 后点击「筛选」",
    "result": {
-    "primaryMatch": "^name"
+    "view": "rv06",
+    "title": "筛选结果",
+    "tag": "numfilter · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -25194,7 +25198,17 @@
       "value": "score>=100\nname,score\nTom,90\nAnn,70"
      }
     }
-   ]
+   ],
+   "shape": "csvx-numfilter-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "csvxnumfilter-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csvx::dropcols": {
    "toolset": "csvx",
