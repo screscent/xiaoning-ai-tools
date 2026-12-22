@@ -24540,12 +24540,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "city,asc\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
    "submitLabel": "排序",
-   "hint": "首行写「列名,asc|desc」，其后粘贴 CSV；数字自动按数值、文本按中文排序。",
+   "hint": "首行写「列名,asc|desc」，其后粘贴 CSV；数字按数值、文本按中文拼音排序；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴「列名,asc|desc」与 CSV 后点击「排序」",
    "result": {
-    "primaryMatch": "^name"
+    "view": "rv06",
+    "title": "排序结果",
+    "tag": "sort · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -24572,7 +24576,17 @@
       "value": "zip,asc\nname,city\nTom,SH"
      }
     }
-   ]
+   ],
+   "shape": "csvx-sort-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "csvxsort-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csvx::dedup": {
    "toolset": "csvx",
