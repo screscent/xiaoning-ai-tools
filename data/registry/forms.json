@@ -24478,12 +24478,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "city=SH\nname,city\nTom,SH\nAnn,BJ\nBob,SH",
    "submitLabel": "筛选",
-   "hint": "首行写「列名=值」，其后粘贴 CSV；精确匹配该列值，保留整行。",
+   "hint": "首行写「列名=值」，其后粘贴 CSV；精确匹配该列值，保留整行；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴「列名=值」与 CSV 后点击「筛选」",
    "result": {
-    "primaryMatch": "^name"
+    "view": "rv06",
+    "title": "筛选结果",
+    "tag": "filter · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -24510,7 +24514,17 @@
       "value": "country=CN\nname,city\nTom,SH"
      }
     }
-   ]
+   ],
+   "shape": "csvx-filter-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "csvxfilter-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csvx::sort": {
    "toolset": "csvx",
