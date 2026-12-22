@@ -4725,7 +4725,12 @@ function csvzToMd(s){
   return [head,sep].concat(body).join('\n')+'\n\n共 '+t.rows.length+' 行 / '+t.header.length+' 列';
 }
 function csvzStats(s){
-  const t=csvzParse(String(s));if(!t)return 'CSV 为空';
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入 CSV：粘贴后点击「统计」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const t=csvzParse(sval);if(!t)return fail('CSV 为空','value');
   const out=t.header.map((h,i)=>{
     const vals=t.rows.map(r=>r[i]==null?'':r[i]).filter(v=>v!=='');
     const uniq=new Set(vals);
@@ -4737,7 +4742,15 @@ function csvzStats(s){
     }
     return line;
   });
-  return '行 '+t.rows.length+' / 列 '+t.header.length+'\n'+out.join('\n');
+  const rawOut='行 '+t.rows.length+' / 列 '+t.header.length+'\n'+out.join('\n');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const dataRowCount=t.rows.length,columnCount=t.header.length;
+  const itemsArr=[['数据行',dataRowCount],['列数',columnCount],['输出行',outputLines]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'CS'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,columnCount:columnCount,dataRowCount:dataRowCount,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYColstLedger={stats:stats,rows:rowsOut};return outObj;
 }
 function csvzCols(s){
   const LIMITS={input:1000,output:10000};

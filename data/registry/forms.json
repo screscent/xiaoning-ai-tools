@@ -24984,12 +24984,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "name,score\nTom,90\nAnn,70\nBob,",
    "submitLabel": "统计",
-   "hint": "粘贴 CSV 后点击「统计」；逐列统计非空与唯一值，数值列附 min/max/avg。",
+   "hint": "粘贴 CSV 后点击「统计」；逐列统计非空与唯一值，数值列附 min/max/avg；并给出数据行、列数、输出行统计账本与 TSV。",
    "empty": "粘贴 CSV 后点击「统计」",
    "result": {
-    "primaryMatch": "^行 "
+    "view": "rv06",
+    "title": "统计结果",
+    "tag": "stats · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -25016,7 +25020,17 @@
       "value": " "
      }
     }
-   ]
+   ],
+   "shape": "csvx-stats-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "csvxstats-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csvx::cols": {
    "toolset": "csvx",
