@@ -44703,6 +44703,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "json-codegen::env": {
+   "toolset": "json-codegen",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "JSON",
+     "default": "{\"name\":\"Tom\",\"age\":3}",
+     "placeholder": "粘贴 JSON，如 {\"db\":{\"host\":\"localhost\"}}"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "{\"name\":\"Tom\",\"age\":3}",
+   "submitLabel": "生成",
+   "hint": "粘贴 JSON，生成环境变量（嵌套键转大写下划线 KEY=VALUE）；点击「生成」；并给出环境变量统计账本与 TSV。",
+   "empty": "粘贴 JSON 后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "环境变量结果",
+    "tag": "json-codegen · 环境变量账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "基本对象",
+     "values": {
+      "value": "{\"name\":\"Tom\",\"age\":3}"
+     }
+    },
+    {
+     "label": "嵌套对象",
+     "values": {
+      "value": "{\"user\":{\"id\":1,\"name\":\"A\"}}"
+     }
+    },
+    {
+     "label": "数组值",
+     "values": {
+      "value": "{\"tags\":[\"a\",\"b\"],\"nums\":[1,2]}"
+     }
+    },
+    {
+     "label": "无效 JSON",
+     "values": {
+      "value": "{bad}"
+     }
+    }
+   ],
+   "shape": "json-codegen-env-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "json-codegen-env-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
