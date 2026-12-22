@@ -24612,12 +24612,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "total=price*qty\nname,price,qty\nTom,2,3\nAnn,5,0",
    "submitLabel": "计算",
-   "hint": "首行写「新列=列A+列B」，支持 + - * /，其后粘贴 CSV；新列追加到表尾，除零留空。",
+   "hint": "首行写「新列=列A+列B」，支持 + - * /，其后粘贴 CSV；新列追加到表尾，除零留空；并给出数据行、列数与输出行统计账本与 TSV。",
    "empty": "粘贴运算式与 CSV 后点击「计算」",
    "result": {
-    "primaryMatch": "^name"
+    "view": "rv06",
+    "title": "计算结果",
+    "tag": "calc · 统计账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -24644,7 +24648,17 @@
       "value": "total=price*x\nname,price,qty\nTom,2,3"
      }
     }
-   ]
+   ],
+   "shape": "csvx-calc-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "csvxmath-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "csvx::sql": {
    "toolset": "csvx",
