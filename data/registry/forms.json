@@ -44955,6 +44955,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "json-codegen::kotlin": {
+   "toolset": "json-codegen",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "JSON",
+     "default": "{\"name\":\"Tom\",\"age\":3}",
+     "placeholder": "粘贴 JSON 对象或对象数组，如 {\"name\":\"Tom\"}"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "{\"name\":\"Tom\",\"age\":3}",
+   "submitLabel": "生成",
+   "hint": "粘贴 JSON，生成 Kotlin data class（字段带类型 String/Double/Boolean/Any，可空）；点击「生成」；并给出 data class 统计账本与 TSV。",
+   "empty": "粘贴 JSON 后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "Kotlin data class 结果",
+    "tag": "json-codegen · data class 账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "基本对象",
+     "values": {
+      "value": "{\"name\":\"Tom\",\"age\":3}"
+     }
+    },
+    {
+     "label": "嵌套对象",
+     "values": {
+      "value": "{\"user\":{\"id\":1,\"name\":\"A\"}}"
+     }
+    },
+    {
+     "label": "对象数组",
+     "values": {
+      "value": "[{\"id\":1},{\"name\":\"B\"}]"
+     }
+    },
+    {
+     "label": "无效 JSON",
+     "values": {
+      "value": "{bad}"
+     }
+    }
+   ],
+   "shape": "json-codegen-kotlin-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "json-codegen-kotlin-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
