@@ -21222,11 +21222,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "5\nabcdefghij\n1234567890",
    "submitLabel": "计算",
-   "hint": "首行写宽度（默认 20，范围 1-200），其后每行按字数截断；点击「计算」。",
+   "hint": "首行写宽度（默认 20，范围 1-200），其后每行按字数截断；点击「计算」查看结果文本、四宫格与账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "按字数截断结果",
+    "tag": "clean · 按字数截断账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -21254,7 +21258,17 @@
       "value": "2\nAB\n工具"
      }
     }
-   ]
+   ],
+   "shape": "clean-truncate-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-truncate-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::pad": {
    "toolset": "clean",
