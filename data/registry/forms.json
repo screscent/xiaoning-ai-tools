@@ -20894,11 +20894,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "Apple\napple\nBanana",
    "submitLabel": "计算",
-   "hint": "忽略大小写去重：按小写比较，保留首次出现的行；点击「计算」。",
+   "hint": "粘贴文本，按小写比较忽略大小写去重并保留首次出现的行；点击「计算」；并给出去重账本与 TSV。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "忽略大小写去重结果",
+    "tag": "clean · 忽略大小写去重账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -20926,7 +20930,17 @@
       "value": "One\nTwo"
      }
     }
-   ]
+   ],
+   "shape": "clean-dedupeci-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-dedupeci-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::truncate": {
    "toolset": "clean",
