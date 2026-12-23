@@ -20324,11 +20324,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "标题\n\n\n正文",
    "submitLabel": "计算",
-   "hint": "3 个以上连续空行合并为 1 个空行；点击「计算」查看合并统计。",
+   "hint": "粘贴文本，3 个以上连续空行合并为 1 个空行；点击「计算」；并给出合并统计账本与 TSV。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "合并连续空行结果",
+    "tag": "clean · 合并空行账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -20356,7 +20360,17 @@
       "value": "A\nB"
      }
     }
-   ]
+   ],
+   "shape": "clean-blank-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-blank-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::newline": {
    "toolset": "clean",
