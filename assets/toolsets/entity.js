@@ -7140,6 +7140,22 @@ function entityEntlookWrap(s){
   const outObj=new String(rawOut);outObj.__xnYEntityEntlookLedger={stats:stats,rows:rowsOut};return outObj;
 }
 
-const GEN={ entenc:entityEntencWrap,entdec:entityEntdecWrap,numenc:numEntE,numdec:numEntD,entlook:entityEntlookWrap,sym:entSym,css:entityCssWrap,strip:html2text,emoji:entityEmojiWrap,nbsp:nbspNorm,count:entityCountWrap,shortcode:emojiShort,tagscan:tagScan,batch:entityBatchWrap,html2md:html2md,linklist:linkList,imglist:imgList,headingtree:headingTree,tablecsv:tableCsv,tagattrs:tagAttrs,metagen:metaGen,taghelp:tagHelp,attrhelp:entityAttrhelpWrap,charinfo:entityCharinfoWrap };
+function entityHeadingtreeWrap(s){
+  const LIMITS={input:12000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入文本：粘贴后点击「计算」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 12000 个输入字符','value');
+  const rawOut=headingTree(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length,removed=inputChars-outputChars;
+  const itemsArr=[['去除字符',removed],['输出行数',outputLines],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RTH'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'headingtree',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,removed:removed,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYEntityHeadingtreeLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
+const GEN={ entenc:entityEntencWrap,entdec:entityEntdecWrap,numenc:numEntE,numdec:numEntD,entlook:entityEntlookWrap,sym:entSym,css:entityCssWrap,strip:html2text,emoji:entityEmojiWrap,nbsp:nbspNorm,count:entityCountWrap,shortcode:emojiShort,tagscan:tagScan,batch:entityBatchWrap,html2md:html2md,linklist:linkList,imglist:imgList,headingtree:entityHeadingtreeWrap,tablecsv:tableCsv,tagattrs:tagAttrs,metagen:metaGen,taghelp:tagHelp,attrhelp:entityAttrhelpWrap,charinfo:entityCharinfoWrap };
 
 window.TOOLSET_GEN=GEN;
