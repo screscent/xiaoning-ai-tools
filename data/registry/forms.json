@@ -46593,6 +46593,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "entity::css": {
+   "toolset": "entity",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待转义文本",
+     "default": "A",
+     "placeholder": "粘贴字符或 CSS 转义（如 \\2713）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "A",
+   "submitLabel": "计算",
+   "hint": "字符 ↔ CSS 转义（\\2713 形式）互转：以反斜杠+1~6 位十六进制开头时解码并列出码点，否则编码并附 content 写法；空/纯空白/超长/输出超限时提示修正；点击「计算」查看结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴字符或 CSS 转义后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "CSS 转义转换结果",
+    "tag": "entity · CSS 转义转换账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "字符 A",
+     "values": {
+      "value": "A"
+     }
+    },
+    {
+     "label": "转义 \\2713",
+     "values": {
+      "value": "\\2713"
+     }
+    },
+    {
+     "label": "中文 中",
+     "values": {
+      "value": "中"
+     }
+    },
+    {
+     "label": "表情 😀",
+     "values": {
+      "value": "😀"
+     }
+    }
+   ],
+   "shape": "entity-css-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "entity-css-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
