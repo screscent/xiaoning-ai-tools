@@ -20538,11 +20538,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "使用API接口",
    "submitLabel": "计算",
-   "hint": "中文与英文/数字相邻处自动加空格（中英混排自动加空格）；中文标点不处理；点击「计算」查看插入处数。",
+   "hint": "中文与英文/数字相邻处自动加空格（中英混排自动加空格）；中文标点不处理；点击「计算」查看结果文本、插入处数与统计账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "中英文加空格结果",
+    "tag": "clean · 中英文加空格账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -20570,7 +20574,17 @@
       "value": "中文标点，无需空格"
      }
     }
-   ]
+   ],
+   "shape": "clean-pangu-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-pangu-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::suffix": {
    "toolset": "clean",
