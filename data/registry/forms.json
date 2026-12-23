@@ -19748,11 +19748,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "    第一行\n      第二行\n   第三行",
    "submitLabel": "计算",
-   "hint": "逐行去除首尾空白，保留行内与空行结构；点击「计算」。",
+   "hint": "逐行去除首尾空白，保留行内与空行结构；点击「计算」查看结果文本、四宫格与账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "去首尾空白结果",
+    "tag": "clean · 去首尾空白账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -19780,7 +19784,17 @@
       "value": "　第一行　\n　第二行　"
      }
     }
-   ]
+   ],
+   "shape": "clean-trim-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-trim-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::empty": {
    "toolset": "clean",
