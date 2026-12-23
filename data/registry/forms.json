@@ -21346,12 +21346,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "苹果 香蕉 苹果 梨",
    "submitLabel": "计算",
-   "hint": "按空白分词去重，输出去重词与「词数 N → M」；点击「计算」。",
+   "hint": "按空白分词去重，输出去重词与「词数 N → M」；点击「计算」查看结果文本、四宫格与账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
-    "primaryIndex": "last"
+    "view": "rv06",
+    "title": "词去重结果",
+    "tag": "clean · 词去重账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -21378,7 +21382,17 @@
       "value": "one two"
      }
     }
-   ]
+   ],
+   "shape": "clean-uniqwords-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-uniqwords-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "codegen::ts": {
    "toolset": "codegen",
