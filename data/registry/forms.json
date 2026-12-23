@@ -20786,11 +20786,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "你好😀世界",
    "submitLabel": "计算",
-   "hint": "去除表情与符号表情（Emoji）；保留文字与标点；点击「计算」。",
+   "hint": "去除表情与符号表情（Emoji）；保留文字与标点；点击「计算」查看结果文本、删除统计与账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "去除 Emoji 结果",
+    "tag": "clean · 去除 Emoji 账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -20818,7 +20822,17 @@
       "value": "纯文本 123"
      }
     }
-   ]
+   ],
+   "shape": "clean-removeemoji-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-removeemoji-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::removetags": {
    "toolset": "clean",
