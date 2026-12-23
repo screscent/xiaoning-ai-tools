@@ -47034,6 +47034,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "entity::imglist": {
+   "toolset": "entity",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待提取 HTML",
+     "default": "<img src=\"a.png\" alt=\"示例图\">",
+     "placeholder": "粘贴 HTML 片段，如 <img src=\"a.png\" alt=\"示例图\">"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "<img src=\"a.png\" alt=\"示例图\">",
+   "submitLabel": "计算",
+   "hint": "从 HTML 中提取带 src 的 img 图片地址，输出图片张数与每张 alt → src（无 alt 显示 (无 alt)）；无图片显示未发现图片；空/纯空白/超长/输出超限时提示修正；点击「计算」查看结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴 HTML 后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "图片地址提取结果",
+    "tag": "entity · 图片地址提取账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "<img src=\"a.png\" alt=\"示例图\">"
+     }
+    },
+    {
+     "label": "无 alt",
+     "values": {
+      "value": "<img src=x>"
+     }
+    },
+    {
+     "label": "多图",
+     "values": {
+      "value": "<img src=a alt=1><img src=b alt=2><img src=c alt=3>"
+     }
+    },
+    {
+     "label": "最大输出",
+     "values": {
+      "value": "<img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=a><img src=abc>"
+     }
+    }
+   ],
+   "shape": "entity-imglist-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "entity-imglist-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
