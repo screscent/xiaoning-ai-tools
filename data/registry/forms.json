@@ -46467,6 +46467,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "entity::charinfo": {
+   "toolset": "entity",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待查字符",
+     "default": "A",
+     "placeholder": "粘贴字符或文本（取前 40 个字符）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "A",
+   "submitLabel": "计算",
+   "hint": "逐字符列出 码点（U+）/ HTML 实体（&#x;）/ UTF-8 字节（大写十六进制），最多前 40 个字符；空/纯空白/超长时提示修正；点击「计算」查看结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴字符后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "字符信息结果",
+    "tag": "entity · 字符信息账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "单字符 A",
+     "values": {
+      "value": "A"
+     }
+    },
+    {
+     "label": "中文 中",
+     "values": {
+      "value": "中"
+     }
+    },
+    {
+     "label": "表情 😀",
+     "values": {
+      "value": "\ud83d\ude00"
+     }
+    },
+    {
+     "label": "多字符 Hi",
+     "values": {
+      "value": "Hi 中"
+     }
+    }
+   ],
+   "shape": "entity-charinfo-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "entity-charinfo-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
