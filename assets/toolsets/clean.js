@@ -836,6 +836,23 @@ function stripNumbers(s){
   });
   return (n?'去除行首编号 '+n+' 行\n\n':'未发现行首编号\n\n')+out.join('\n');
 }
+function cleanStripnumWrap(s){
+  const LIMITS={input:12000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入文本：粘贴后点击「计算」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 12000 个输入字符','value');
+  const rawOut=stripNumbers(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const lines=sval.split(/\r?\n/);let removedLines=0;
+  lines.forEach(function(l){const m=l.replace(/^\s*(?:\(?\d+[).、\]】:：]\s*|[①-⑳]\s*|[一二三四五六七八九十]+[、.]\s*)/,'');if(m!==l)removedLines++;});
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['去除编号行数',removedLines],['输出行数',outputLines],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RSN'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stripnum',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,removedLines:removedLines,totalLines:lines.length,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYCleanStripnumLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function mergeBlank(s){
   const t=String(s);
   const hits=(t.match(/\n{3,}/g)||[]).length;
@@ -6395,6 +6412,6 @@ function cleanPadWrap(s){
 }
 function uniqWords(s){const w=String(s).trim().split(/\s+/).filter(Boolean);if(!w.length)return '';const seen=new Set(),out=[];w.forEach(x=>{if(!seen.has(x)){seen.add(x);out.push(x)}});return out.join(' ')+'\n\n词数 '+w.length+' → '+out.length}
 
-const GEN={ trim:cleanTrim,empty:cleanEmptyWrap,dedupe:cleanDedupeWrap,sort:cleanSortWrap,stat:cleanStatWrap,trail:cleanTrail,squeeze:cleanSqueezeWrap,full2half:cleanFull2halfWrap,zerowidth:zeroWidthStrip,prefix:cleanPrefixWrap,split:cleanSplitWrap,stripnum:stripNumbers,blank:cleanBlank,newline:cleanNewlineWrap,tab2space:tab2space,pangu:cleanPanguWrap,suffix:suffixAdd,quotes:cleanQuotesWrap,dashes:cleanDashesWrap,removeemoji:cleanRemoveemojiWrap,removetags:cleanRemoveTagsWrap,nonascii:cleanNonasciiWrap,extractnum:cleanExtractnumWrap,dedupeci:cleanDedupeciWrap,truncate:truncateLines,pad:cleanPadWrap,uniqwords:uniqWords };
+const GEN={ trim:cleanTrim,empty:cleanEmptyWrap,dedupe:cleanDedupeWrap,sort:cleanSortWrap,stat:cleanStatWrap,trail:cleanTrail,squeeze:cleanSqueezeWrap,full2half:cleanFull2halfWrap,zerowidth:zeroWidthStrip,prefix:cleanPrefixWrap,split:cleanSplitWrap,stripnum:cleanStripnumWrap,blank:cleanBlank,newline:cleanNewlineWrap,tab2space:tab2space,pangu:cleanPanguWrap,suffix:suffixAdd,quotes:cleanQuotesWrap,dashes:cleanDashesWrap,removeemoji:cleanRemoveemojiWrap,removetags:cleanRemoveTagsWrap,nonascii:cleanNonasciiWrap,extractnum:cleanExtractnumWrap,dedupeci:cleanDedupeciWrap,truncate:truncateLines,pad:cleanPadWrap,uniqwords:uniqWords };
 
 window.TOOLSET_GEN=GEN;
