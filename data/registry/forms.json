@@ -47097,6 +47097,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "entity::linklist": {
+   "toolset": "entity",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待提取 HTML",
+     "default": "<a href=\"https://example.com\">示例</a>",
+     "placeholder": "粘贴 HTML 片段，如 <a href=\"https://example.com\">示例</a>"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "<a href=\"https://example.com\">示例</a>",
+   "submitLabel": "计算",
+   "hint": "从 HTML 中提取带 href 的 a 链接，输出链接个数与每行 文本 → 地址（文本为空显示 (无文本)）；无链接显示未发现链接；空/纯空白/超长/输出超限时提示修正；点击「计算」查看结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴 HTML 后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "链接提取结果",
+    "tag": "entity · 链接提取账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "<a href=\"https://example.com\">示例</a>"
+     }
+    },
+    {
+     "label": "无文本",
+     "values": {
+      "value": "<a href=\"x.html\"></a>"
+     }
+    },
+    {
+     "label": "多链接",
+     "values": {
+      "value": "<a href=\"a.html\">1</a><a href=\"b.html\">2</a><a href=\"c.html\">3</a>"
+     }
+    },
+    {
+     "label": "最大输出",
+     "values": {
+      "value": "<a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=x><a href=xyz>"
+     }
+    }
+   ],
+   "shape": "entity-linklist-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "entity-linklist-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
