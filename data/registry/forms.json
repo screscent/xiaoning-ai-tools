@@ -20244,11 +20244,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "A​B‌C",
    "submitLabel": "计算",
-   "hint": "移除零宽字符、BOM 与软连字符；点击「计算」查看数量与正文。",
+   "hint": "移除零宽字符、BOM 与软连字符；点击「计算」查看结果文本、数量、四宫格与账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "去不可见字符结果",
+    "tag": "clean · 去不可见字符账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -20276,7 +20280,17 @@
       "value": "Hello 小凝"
      }
     }
-   ]
+   ],
+   "shape": "clean-zerowidth-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-zerowidth-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::prefix": {
    "toolset": "clean",
