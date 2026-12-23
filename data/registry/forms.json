@@ -20078,11 +20078,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "小凝   工具箱    很  好用",
    "submitLabel": "计算",
-   "hint": "连续空格与 Tab 压缩为单空格，并去除行首尾空白；点击「计算」。",
+   "hint": "连续空格与 Tab 压缩为单空格，并去除行首尾空白；点击「计算」查看结果文本、压缩统计与账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "压缩连续空格结果",
+    "tag": "clean · 压缩连续空格账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -20110,7 +20114,17 @@
       "value": "第一行\n第二行"
      }
     }
-   ]
+   ],
+   "shape": "clean-squeeze-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-squeeze-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::full2half": {
    "toolset": "clean",
