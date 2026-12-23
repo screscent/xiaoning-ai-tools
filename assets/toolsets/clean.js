@@ -6192,6 +6192,22 @@ function mdList(s){
 
 // ===== R1626 清洗扩充：引号/破折号/Emoji/标签/非ASCII/数字提取/忽略大小写去重/截断/补齐/词去重 =====
 function cleanQuotes(s){return String(s).replace(/[“”]/g,'"').replace(/[‘’]/g,"'")}
+function cleanQuotesWrap(s){
+  const LIMITS={input:12000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入文本：粘贴后点击「计算」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 12000 个输入字符','value');
+  const rawOut=cleanQuotes(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const converted=(sval.match(/[“”‘’]/g)||[]).length;
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['转换引号',converted],['输出行数',outputLines],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'QTB'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'quotes',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,converted:converted,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYCleanQuotesLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function cleanDashes(s){return String(s).replace(/\.{3,}/g,'…').replace(/(?:—{2,}|-{3,})/g,'—')}
 function cleanDashesWrap(s){
   const LIMITS={input:12000,output:10000};
@@ -6285,6 +6301,6 @@ function cleanPadWrap(s){
 }
 function uniqWords(s){const w=String(s).trim().split(/\s+/).filter(Boolean);if(!w.length)return '';const seen=new Set(),out=[];w.forEach(x=>{if(!seen.has(x)){seen.add(x);out.push(x)}});return out.join(' ')+'\n\n词数 '+w.length+' → '+out.length}
 
-const GEN={ trim:cleanTrim,empty:cleanEmptyWrap,dedupe:cleanDedupeWrap,sort:sortLines,stat:textStat,trail:cleanTrail,squeeze:squeezeSpace,full2half:cleanFull2halfWrap,zerowidth:zeroWidthStrip,prefix:cleanPrefixWrap,split:splitToLines,stripnum:stripNumbers,blank:cleanBlank,newline:cleanNewlineWrap,tab2space:tab2space,pangu:cleanPanguWrap,suffix:suffixAdd,quotes:cleanQuotes,dashes:cleanDashesWrap,removeemoji:removeEmoji,removetags:removeTags,nonascii:cleanNonasciiWrap,extractnum:cleanExtractnumWrap,dedupeci:cleanDedupeciWrap,truncate:truncateLines,pad:cleanPadWrap,uniqwords:uniqWords };
+const GEN={ trim:cleanTrim,empty:cleanEmptyWrap,dedupe:cleanDedupeWrap,sort:sortLines,stat:textStat,trail:cleanTrail,squeeze:squeezeSpace,full2half:cleanFull2halfWrap,zerowidth:zeroWidthStrip,prefix:cleanPrefixWrap,split:splitToLines,stripnum:stripNumbers,blank:cleanBlank,newline:cleanNewlineWrap,tab2space:tab2space,pangu:cleanPanguWrap,suffix:suffixAdd,quotes:cleanQuotesWrap,dashes:cleanDashesWrap,removeemoji:removeEmoji,removetags:removeTags,nonascii:cleanNonasciiWrap,extractnum:cleanExtractnumWrap,dedupeci:cleanDedupeciWrap,truncate:truncateLines,pad:cleanPadWrap,uniqwords:uniqWords };
 
 window.TOOLSET_GEN=GEN;

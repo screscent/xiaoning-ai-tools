@@ -20662,11 +20662,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "“你好”，他说：“可以。”",
    "submitLabel": "计算",
-   "hint": "中文引号转英文（双引号“”→\"、单引号‘’→'）；已是英文引号不受影响；点击「计算」。",
+   "hint": "中文引号转英文（双引号“”→\"、单引号‘’→'）；已是英文引号不受影响；点击「计算」查看结果文本、转换统计与账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "引号统一结果",
+    "tag": "clean · 引号统一账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -20694,7 +20698,17 @@
       "value": "\"ok\" and 'yes'"
      }
     }
-   ]
+   ],
+   "shape": "clean-quotes-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-quotes-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::dashes": {
    "toolset": "clean",
