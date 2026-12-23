@@ -20684,11 +20684,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "（已校对）\n第一行\n第二行",
    "submitLabel": "计算",
-   "hint": "首行为后缀（可含符号）；其后每行行尾追加，点击「计算」查看行数统计。",
+   "hint": "首行为后缀（可含符号）；其后每行行尾追加，点击「计算」查看结果文本、四宫格与账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "行尾加后缀结果",
+    "tag": "clean · 行尾加后缀账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -20716,7 +20720,17 @@
       "value": "#\nA\nB"
      }
     }
-   ]
+   ],
+   "shape": "clean-suffix-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-suffix-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::quotes": {
    "toolset": "clean",

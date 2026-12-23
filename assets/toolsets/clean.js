@@ -944,6 +944,22 @@ function suffixAdd(s){
   const body=lines.slice(1);
   return '为 '+body.length+' 行添加后缀「'+suf+'」\n\n'+body.map(l=>l+suf).join('\n');
 }
+function cleanSuffixWrap(s){
+  const LIMITS={input:12000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入文本：粘贴后点击「计算」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 12000 个输入字符','value');
+  const rawOut=suffixAdd(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const lines=sval.split('\n');const suf=lines[0];const appended=lines.length-1;
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['追加行数',appended],['输出行数',outputLines],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RSX'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'suffix',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,appendedLines:appended,suffix:suf,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYCleanSuffixLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function b64e(s){return btoa(String.fromCharCode(...new TextEncoder().encode(s)))}
 function b64d(s){try{return new TextDecoder().decode(Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0)))}catch(e){return 'Base64 解码失败：'+e.message}}
 function urlE(s){return encodeURIComponent(s)}
@@ -6412,6 +6428,6 @@ function cleanPadWrap(s){
 }
 function uniqWords(s){const w=String(s).trim().split(/\s+/).filter(Boolean);if(!w.length)return '';const seen=new Set(),out=[];w.forEach(x=>{if(!seen.has(x)){seen.add(x);out.push(x)}});return out.join(' ')+'\n\n词数 '+w.length+' → '+out.length}
 
-const GEN={ trim:cleanTrim,empty:cleanEmptyWrap,dedupe:cleanDedupeWrap,sort:cleanSortWrap,stat:cleanStatWrap,trail:cleanTrail,squeeze:cleanSqueezeWrap,full2half:cleanFull2halfWrap,zerowidth:zeroWidthStrip,prefix:cleanPrefixWrap,split:cleanSplitWrap,stripnum:cleanStripnumWrap,blank:cleanBlank,newline:cleanNewlineWrap,tab2space:tab2space,pangu:cleanPanguWrap,suffix:suffixAdd,quotes:cleanQuotesWrap,dashes:cleanDashesWrap,removeemoji:cleanRemoveemojiWrap,removetags:cleanRemoveTagsWrap,nonascii:cleanNonasciiWrap,extractnum:cleanExtractnumWrap,dedupeci:cleanDedupeciWrap,truncate:truncateLines,pad:cleanPadWrap,uniqwords:uniqWords };
+const GEN={ trim:cleanTrim,empty:cleanEmptyWrap,dedupe:cleanDedupeWrap,sort:cleanSortWrap,stat:cleanStatWrap,trail:cleanTrail,squeeze:cleanSqueezeWrap,full2half:cleanFull2halfWrap,zerowidth:zeroWidthStrip,prefix:cleanPrefixWrap,split:cleanSplitWrap,stripnum:cleanStripnumWrap,blank:cleanBlank,newline:cleanNewlineWrap,tab2space:tab2space,pangu:cleanPanguWrap,suffix:cleanSuffixWrap,quotes:cleanQuotesWrap,dashes:cleanDashesWrap,removeemoji:cleanRemoveemojiWrap,removetags:cleanRemoveTagsWrap,nonascii:cleanNonasciiWrap,extractnum:cleanExtractnumWrap,dedupeci:cleanDedupeciWrap,truncate:truncateLines,pad:cleanPadWrap,uniqwords:uniqWords };
 
 window.TOOLSET_GEN=GEN;
