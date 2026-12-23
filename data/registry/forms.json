@@ -20428,11 +20428,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "A\\r\\nB\\r\\nC",
    "submitLabel": "计算",
-   "hint": "CRLF 与单独 CR 统一为 LF（支持 \\r\\n 转义写法）；点击「计算」查看换行统计。",
+   "hint": "粘贴文本，把 CRLF 与单独 CR 统一为 LF（支持 \\r\\n 转义写法）并统计；点击「计算」；并给出换行账本与 TSV。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "换行符统一结果",
+    "tag": "clean · 换行符统一账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -20460,7 +20464,17 @@
       "value": "A\nB"
      }
     }
-   ]
+   ],
+   "shape": "clean-newline-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-newline-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::tab2space": {
    "toolset": "clean",

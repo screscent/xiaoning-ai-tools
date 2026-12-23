@@ -785,6 +785,24 @@ function unifyNewline(s){
   return 'CRLF '+crlf+' 处｜单独 CR '+cr+' 处\n已统一为 LF，共 '+out.split('\n').length+' 行\n\n'+out;
 }
 // ===== 文本清洗补充（Tab 转空格 / 中英文加空格 / 行尾加后缀）=====
+function cleanNewlineWrap(s){
+  const LIMITS={input:12000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入文本：粘贴后点击「计算」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 12000 个输入字符','value');
+  const rawOut=unifyNewline(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  let t=sval;
+  if(t.indexOf('\\r')>=0&&t.indexOf('\r')<0)t=t.replace(/\\r\\n/g,'\r\n').replace(/\\r/g,'\r').replace(/\\n/g,'\n');
+  const crlf=(t.match(/\r\n/g)||[]).length,cr=(t.match(/\r(?!\n)/g)||[]).length;
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['CRLF 转换',crlf],['单独 CR 转换',cr],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'NLB'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'newline',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,crlf:crlf,cr:cr,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYCleanNewlineLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function tab2space(s){
   let raw=String(s);
   if(raw.indexOf('\\t')>=0&&raw.indexOf('\t')<0)raw=raw.replace(/\\t/g,'\t');
@@ -6199,6 +6217,6 @@ function truncateLines(s){const lines=String(s).split(/\r?\n/);const n=Math.max(
 function padLines(s){const lines=String(s).split(/\r?\n/);const n=Math.max(1,Math.min(200,Number((lines.shift()||'20').trim())||20));return lines.map(x=>{const c=[...x].length;return x+' '.repeat(Math.max(0,n-c))}).join('\n')}
 function uniqWords(s){const w=String(s).trim().split(/\s+/).filter(Boolean);if(!w.length)return '';const seen=new Set(),out=[];w.forEach(x=>{if(!seen.has(x)){seen.add(x);out.push(x)}});return out.join(' ')+'\n\n词数 '+w.length+' → '+out.length}
 
-const GEN={ trim:cleanTrim,empty:cleanEmptyWrap,dedupe:cleanDedupeWrap,sort:sortLines,stat:textStat,trail:cleanTrail,squeeze:squeezeSpace,full2half:cleanFull2halfWrap,zerowidth:zeroWidthStrip,prefix:stripPrefix,split:splitToLines,stripnum:stripNumbers,blank:cleanBlank,newline:unifyNewline,tab2space:tab2space,pangu:panguSpace,suffix:suffixAdd,quotes:cleanQuotes,dashes:cleanDashesWrap,removeemoji:removeEmoji,removetags:removeTags,nonascii:nonAscii,extractnum:cleanExtractnumWrap,dedupeci:cleanDedupeciWrap,truncate:truncateLines,pad:padLines,uniqwords:uniqWords };
+const GEN={ trim:cleanTrim,empty:cleanEmptyWrap,dedupe:cleanDedupeWrap,sort:sortLines,stat:textStat,trail:cleanTrail,squeeze:squeezeSpace,full2half:cleanFull2halfWrap,zerowidth:zeroWidthStrip,prefix:stripPrefix,split:splitToLines,stripnum:stripNumbers,blank:cleanBlank,newline:cleanNewlineWrap,tab2space:tab2space,pangu:panguSpace,suffix:suffixAdd,quotes:cleanQuotes,dashes:cleanDashesWrap,removeemoji:removeEmoji,removetags:removeTags,nonascii:nonAscii,extractnum:cleanExtractnumWrap,dedupeci:cleanDedupeciWrap,truncate:truncateLines,pad:padLines,uniqwords:uniqWords };
 
 window.TOOLSET_GEN=GEN;
