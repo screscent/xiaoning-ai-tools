@@ -20298,12 +20298,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "苹果,香蕉, 梨 , ",
    "submitLabel": "计算",
-   "hint": "按逗号/竖线/顿号等拆分并去空项；点击「计算」查看拆分统计。",
+   "hint": "按逗号/竖线/顿号等拆分并去空项；点击「计算」查看拆分文本、项数与字符统计与账本；账本支持 TSV 导出。",
    "empty": "填写内容后点击「计算」",
    "result": {
-    "primaryIndex": "last"
+    "view": "rv06",
+    "title": "拆分结果",
+    "tag": "clean · 拆分账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -20330,7 +20334,17 @@
       "value": "只有一项"
      }
     }
-   ]
+   ],
+   "shape": "clean-split-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-split-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::stripnum": {
    "toolset": "clean",

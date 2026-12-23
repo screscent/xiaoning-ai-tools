@@ -777,6 +777,24 @@ function splitToLines(s){
   return items.join('\n')+'\n\n拆分 '+items.length+' 项（分隔符 "'+sep+'"）';
 }
 // ===== 文本清洗再补充（去行首编号 / 合并空行 / 换行统一）=====
+function cleanSplitWrap(s){
+  const LIMITS={input:12000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入文本：粘贴后点击「计算」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 12000 个输入字符','value');
+  const rawOut=splitToLines(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const idx=sval.indexOf('\n');let sep=',';let body=sval;
+  if(idx>=0){const first=sval.slice(0,idx).trim();if(/^(,|，|\||、|;|；|\t|comma|pipe|tab)$/i.test(first)){sep=first==='comma'?',':first==='pipe'?'|':first==='tab'?'\t':first;body=sval.slice(idx+1);}}
+  const nItems=body.split(sep).map(function(x){return x.trim()}).filter(Boolean).length;
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['拆分项数',nItems],['输出行数',outputLines],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RTL'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'split',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:nItems,separator:sep,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYCleanSplitLedger={stats:stats,rows:rowsOut};return outObj;
+}
 function stripNumbers(s){
   const lines=String(s).split(/\r?\n/);
   let n=0;
@@ -6346,6 +6364,6 @@ function cleanPadWrap(s){
 }
 function uniqWords(s){const w=String(s).trim().split(/\s+/).filter(Boolean);if(!w.length)return '';const seen=new Set(),out=[];w.forEach(x=>{if(!seen.has(x)){seen.add(x);out.push(x)}});return out.join(' ')+'\n\n词数 '+w.length+' → '+out.length}
 
-const GEN={ trim:cleanTrim,empty:cleanEmptyWrap,dedupe:cleanDedupeWrap,sort:cleanSortWrap,stat:textStat,trail:cleanTrail,squeeze:squeezeSpace,full2half:cleanFull2halfWrap,zerowidth:zeroWidthStrip,prefix:cleanPrefixWrap,split:splitToLines,stripnum:stripNumbers,blank:cleanBlank,newline:cleanNewlineWrap,tab2space:tab2space,pangu:cleanPanguWrap,suffix:suffixAdd,quotes:cleanQuotesWrap,dashes:cleanDashesWrap,removeemoji:cleanRemoveemojiWrap,removetags:cleanRemoveTagsWrap,nonascii:cleanNonasciiWrap,extractnum:cleanExtractnumWrap,dedupeci:cleanDedupeciWrap,truncate:truncateLines,pad:cleanPadWrap,uniqwords:uniqWords };
+const GEN={ trim:cleanTrim,empty:cleanEmptyWrap,dedupe:cleanDedupeWrap,sort:cleanSortWrap,stat:textStat,trail:cleanTrail,squeeze:squeezeSpace,full2half:cleanFull2halfWrap,zerowidth:zeroWidthStrip,prefix:cleanPrefixWrap,split:cleanSplitWrap,stripnum:stripNumbers,blank:cleanBlank,newline:cleanNewlineWrap,tab2space:tab2space,pangu:cleanPanguWrap,suffix:suffixAdd,quotes:cleanQuotesWrap,dashes:cleanDashesWrap,removeemoji:cleanRemoveemojiWrap,removetags:cleanRemoveTagsWrap,nonascii:cleanNonasciiWrap,extractnum:cleanExtractnumWrap,dedupeci:cleanDedupeciWrap,truncate:truncateLines,pad:cleanPadWrap,uniqwords:uniqWords };
 
 window.TOOLSET_GEN=GEN;
