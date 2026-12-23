@@ -46971,6 +46971,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "entity::html2md": {
+   "toolset": "entity",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待转换 HTML",
+     "default": "<h1>标题</h1><p>正文 <strong>加粗</strong></p>",
+     "placeholder": "粘贴 HTML 片段，如 <h1>标题</h1>"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "<h1>标题</h1><p>正文 <strong>加粗</strong></p>",
+   "submitLabel": "计算",
+   "hint": "把 HTML 常见标签转换为 Markdown：h1-h6→# 标题、p→段落、li→列表、a→链接、strong/b/em/i/code→行内语法、img→图片、pre→代码块，script/style 忽略；空/纯空白/超长/输出超限时提示修正；点击「计算」查看结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴 HTML 后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "HTML 转 Markdown 结果",
+    "tag": "entity · HTML 转 Markdown 账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "标题",
+     "values": {
+      "value": "<h1>标题</h1><p>正文 <strong>加粗</strong></p>"
+     }
+    },
+    {
+     "label": "段落",
+     "values": {
+      "value": "<p>第一段</p><p>第二段</p>"
+     }
+    },
+    {
+     "label": "链接列表",
+     "values": {
+      "value": "<ul><li><a href=\"https://example.com\">示例</a></li><li><a href=\"/docs\">文档</a></li></ul>"
+     }
+    },
+    {
+     "label": "最大输出",
+     "values": {
+      "value": "<h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>a</h6><h6>bb</h6><h6>cc</h6>"
+     }
+    }
+   ],
+   "shape": "entity-html2md-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "entity-html2md-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
