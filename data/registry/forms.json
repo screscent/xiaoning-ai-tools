@@ -21074,11 +21074,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "5\nA\nB",
    "submitLabel": "计算",
-   "hint": "行尾补空格到指定宽度（首行写宽度，默认 20）；点击「计算」。",
+   "hint": "行尾补空格到指定宽度（首行写宽度，默认 20）；点击「计算」查看结果文本与统计账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "行尾补齐结果",
+    "tag": "clean · 行尾补齐账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -21106,7 +21110,17 @@
       "value": "2\nABCD\nEF"
      }
     }
-   ]
+   ],
+   "shape": "clean-pad-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-pad-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::uniqwords": {
    "toolset": "clean",
