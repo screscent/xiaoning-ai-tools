@@ -19920,11 +19920,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "香蕉\napple\n苹果\nBanana",
    "submitLabel": "计算",
-   "hint": "按中文拼音与字母顺序排序；点击「计算」。",
+   "hint": "按中文拼音与字母顺序排序；点击「计算」查看结果文本、行数与字符统计与账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "行排序结果",
+    "tag": "clean · 行排序账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -19952,7 +19956,17 @@
       "value": "apple\nbanana"
      }
     }
-   ]
+   ],
+   "shape": "clean-sort-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-sort-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::stat": {
    "toolset": "clean",
