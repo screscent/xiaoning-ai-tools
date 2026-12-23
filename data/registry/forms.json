@@ -20840,11 +20840,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "你好 Hello",
    "submitLabel": "计算",
-   "hint": "去除非 ASCII 字符（中文/全角/Emoji 均移除）；点击「计算」查看结果。",
+   "hint": "去除非 ASCII 字符（中文/全角/Emoji 均移除）；点击「计算」查看结果文本与统计账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "去非 ASCII 结果",
+    "tag": "clean · 去非 ASCII 账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -20872,7 +20876,17 @@
       "value": "Hello World 123"
      }
     }
-   ]
+   ],
+   "shape": "clean-nonascii-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-nonascii-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::extractnum": {
    "toolset": "clean",
