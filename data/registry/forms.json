@@ -46341,6 +46341,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "entity::attrhelp": {
+   "toolset": "entity",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "属性名",
+     "default": "href",
+     "placeholder": "粘贴属性名，如 href / data-* / alt"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "href",
+   "submitLabel": "计算",
+   "hint": "输入属性名查用途（大小写不敏感，支持前缀匹配，如 href / data / alt；未收录给出可试属性；空/纯空白/超长/输出超限时提示修正）；点击「计算」查看结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴属性名后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "属性速查结果",
+    "tag": "entity · 属性速查账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "精确 href",
+     "values": {
+      "value": "href"
+     }
+    },
+    {
+     "label": "前缀 data",
+     "values": {
+      "value": "data"
+     }
+    },
+    {
+     "label": "大写 HREF",
+     "values": {
+      "value": "HREF"
+     }
+    },
+    {
+     "label": "未收录 foo",
+     "values": {
+      "value": "foo"
+     }
+    }
+   ],
+   "shape": "entity-attrhelp-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "entity-attrhelp-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }

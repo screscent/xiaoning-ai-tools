@@ -6995,6 +6995,22 @@ function attrHelp(s){const t=String(s).trim().toLowerCase();const keys=Object.ke
 function charInfo(s){const cs=[...String(s)].slice(0,40);if(!cs.length)return '请输入字符';return cs.map(c=>{const cp=c.codePointAt(0);const bs=[...new TextEncoder().encode(c)].map(x=>x.toString(16).toUpperCase().padStart(2,'0')).join(' ');return c+'  U+'+cp.toString(16).toUpperCase().padStart(4,'0')+'  &#x'+cp.toString(16).toUpperCase()+';  '+bs}).join('\n')+'\n\n共 '+cs.length+' 个字符'}
 function html2md(s){const d=new DOMParser().parseFromString(String(s),'text/html');const out=[];function inline(n){let r='';n.childNodes.forEach(c=>{if(c.nodeType===3)r+=c.textContent.replace(/\s+/g,' ');else if(c.nodeType===1){const t=c.tagName.toLowerCase();if(t==='a')r+='['+c.textContent.trim()+']('+(c.getAttribute('href')||'')+')';else if(t==='strong'||t==='b')r+='**'+c.textContent.trim()+'**';else if(t==='em'||t==='i')r+='*'+c.textContent.trim()+'*';else if(t==='code')r+='`'+c.textContent+'`';else if(t==='br')r+='\n';else if(t==='img')r+='!['+(c.getAttribute('alt')||'')+']('+(c.getAttribute('src')||'')+')';else r+=inline(c)}});return r}function walk(n){for(const c of n.childNodes){if(c.nodeType===3){const t=c.textContent.replace(/\s+/g,' ');if(t.trim())out.push(t)}else if(c.nodeType===1){const tag=c.tagName.toLowerCase();if(/^h[1-6]$/.test(tag)){out.push('\n'+'#'.repeat(+tag[1])+' '+c.textContent.trim()+'\n');continue}if(tag==='p'){const t=inline(c).trim();if(t)out.push('\n'+t+'\n');continue}if(tag==='br'){out.push('\n');continue}if(tag==='li'){out.push('- '+inline(c).trim());continue}if(tag==='pre'){out.push('\n```\n'+c.textContent.replace(/\n$/,'')+'\n```\n');continue}if(tag==='script'||tag==='style')continue;walk(c)}}}walk(d.body);return out.join('\n').replace(/\n{3,}/g,'\n\n').trim()}
 
-const GEN={ entenc:htmlEsc,entdec:htmlUnesc,numenc:numEntE,numdec:numEntD,entlook:entLookup,sym:entSym,css:cssEsc,strip:html2text,emoji:emojiPanel,nbsp:nbspNorm,count:entCount,shortcode:emojiShort,tagscan:tagScan,batch:entBatch,html2md:html2md,linklist:linkList,imglist:imgList,headingtree:headingTree,tablecsv:tableCsv,tagattrs:tagAttrs,metagen:metaGen,taghelp:tagHelp,attrhelp:attrHelp,charinfo:charInfo };
+function entityAttrhelpWrap(s){
+  const LIMITS={input:12000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入文本：粘贴后点击「计算」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 12000 个输入字符','value');
+  const rawOut=attrHelp(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length,removed=inputChars-outputChars;
+  const itemsArr=[['去除字符',removed],['输出行数',outputLines],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RTY'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'attrhelp',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,removed:removed,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYEntityAttrhelpLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
+const GEN={ entenc:htmlEsc,entdec:htmlUnesc,numenc:numEntE,numdec:numEntD,entlook:entLookup,sym:entSym,css:cssEsc,strip:html2text,emoji:emojiPanel,nbsp:nbspNorm,count:entCount,shortcode:emojiShort,tagscan:tagScan,batch:entBatch,html2md:html2md,linklist:linkList,imglist:imgList,headingtree:headingTree,tablecsv:tableCsv,tagattrs:tagAttrs,metagen:metaGen,taghelp:tagHelp,attrhelp:entityAttrhelpWrap,charinfo:charInfo };
 
 window.TOOLSET_GEN=GEN;
