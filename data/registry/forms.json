@@ -20574,11 +20574,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "A\\tB\\tC",
    "submitLabel": "计算",
-   "hint": "Tab 转为空格（支持 \\t 转义写法）；首行写 1-8 可指定宽度，默认 4；点击「计算」查看统计。",
+   "hint": "Tab 转为空格（支持 \\t 转义写法）；首行写 1-8 可指定宽度，默认 4；点击「计算」查看结果文本、四宫格与账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "Tab 转空格结果",
+    "tag": "clean · Tab 转空格账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -20606,7 +20610,17 @@
       "value": "A B"
      }
     }
-   ]
+   ],
+   "shape": "clean-tab2space-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-tab2space-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::pangu": {
    "toolset": "clean",
