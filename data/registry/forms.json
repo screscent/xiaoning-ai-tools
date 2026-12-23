@@ -20626,11 +20626,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "等等...还有",
    "submitLabel": "计算",
-   "hint": "多点/多横线规范化为「…」「—」；单个省略号或破折号不变；点击「计算」。",
+   "hint": "粘贴文本，多点规范为「…」、多横线规范为「—」；点击「计算」；并给出符号归一账本与 TSV。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "省略号与破折号结果",
+    "tag": "clean · 省略号与破折号账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -20658,7 +20662,17 @@
       "value": "已…经—好"
      }
     }
-   ]
+   ],
+   "shape": "clean-dashes-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-dashes-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::removeemoji": {
    "toolset": "clean",
