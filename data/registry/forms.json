@@ -46530,6 +46530,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "entity::count": {
+   "toolset": "entity",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待统计文本",
+     "default": "&amp; &lt; &amp;",
+     "placeholder": "粘贴含 HTML 实体的文本"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "&amp; &lt; &amp;",
+   "submitLabel": "计算",
+   "hint": "统计命名/数字 HTML 实体出现次数并按次数降序排序（最多显示前 15 行），无实体显示未发现 HTML 实体；空/纯空白/超长/输出超限时提示修正；点击「计算」查看结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴含 HTML 实体的文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "实体出现统计结果",
+    "tag": "entity · 实体出现统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "命名实体",
+     "values": {
+      "value": "&amp; &lt; &amp;"
+     }
+    },
+    {
+     "label": "数字实体",
+     "values": {
+      "value": "&#65;"
+     }
+    },
+    {
+     "label": "并列顺序",
+     "values": {
+      "value": "&lt; &gt; &amp;"
+     }
+    },
+    {
+     "label": "多类混合",
+     "values": {
+      "value": "&amp;&#65;&amp;&#x41;"
+     }
+    }
+   ],
+   "shape": "entity-count-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "entity-count-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
