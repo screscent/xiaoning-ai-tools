@@ -20112,11 +20112,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "你好，世界！",
    "submitLabel": "计算",
-   "hint": "全角标点、字母、数字转半角，全角空格转半角空格；点击「计算」。",
+   "hint": "粘贴文本，把全角标点、字母、数字转半角并把全角空格转半角空格；点击「计算」；并给出转换账本与 TSV。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "全角转半角结果",
+    "tag": "clean · 全角转半角账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -20144,7 +20148,17 @@
       "value": "Hello, world!"
      }
     }
-   ]
+   ],
+   "shape": "clean-full2half-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-full2half-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::zerowidth": {
    "toolset": "clean",
