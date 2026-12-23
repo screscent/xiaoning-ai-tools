@@ -20222,12 +20222,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "1. \n1. 第一项\n1. 第二项",
    "submitLabel": "计算",
-   "hint": "首行写前缀，其后每行匹配则删除；点击「计算」查看删除统计。",
+   "hint": "首行写前缀，其后每行匹配则删除；点击「计算」查看结果文本、删除统计与账本；账本支持 TSV 导出。",
    "empty": "填写前缀与文本后点击「计算」",
    "result": {
-    "primaryIndex": "last"
+    "view": "rv06",
+    "title": "去行首前缀结果",
+    "tag": "clean · 去行首前缀账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -20254,7 +20258,17 @@
       "value": "# \n正文一\n正文二"
      }
     }
-   ]
+   ],
+   "shape": "clean-prefix-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-prefix-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::split": {
    "toolset": "clean",
