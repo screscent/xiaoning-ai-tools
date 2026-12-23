@@ -19796,11 +19796,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "第一段\n\n第二段",
    "submitLabel": "计算",
-   "hint": "删除空白行，保留内容行原样；点击「计算」。",
+   "hint": "粘贴文本，删除空白行并保留内容行原样；点击「计算」；并给出删行账本与 TSV。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "去空行结果",
+    "tag": "clean · 去空行账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -19828,7 +19832,17 @@
       "value": "第一行\n第二行"
      }
     }
-   ]
+   ],
+   "shape": "clean-empty-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-empty-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::dedupe": {
    "toolset": "clean",
