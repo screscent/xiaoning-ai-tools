@@ -19982,11 +19982,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "小凝工具箱有 1087 个页面，正在逐页优化体验。",
    "submitLabel": "计算",
-   "hint": "统计行数、字符、英文词与中文字数；点击「计算」。",
+   "hint": "统计行数、字符、英文词与中文字数；点击「计算」查看结果文本、四宫格与账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "文本统计结果",
+    "tag": "clean · 文本统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -20014,7 +20018,17 @@
       "value": "第一行\n第二行\n第三行"
      }
     }
-   ]
+   ],
+   "shape": "clean-stat-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-stat-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::trail": {
    "toolset": "clean",
