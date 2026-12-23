@@ -20860,12 +20860,16 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "订单 1280 元，优惠 200.5 元",
    "submitLabel": "计算",
-   "hint": "提取全部整数与小数（支持负数），并统计个数；点击「计算」查看结果。",
+   "hint": "粘贴文本，提取全部整数与小数（支持负数）并统计个数；点击「计算」；并给出提取账本与 TSV。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
-    "primaryIndex": "last"
+    "view": "rv06",
+    "title": "提取数字结果",
+    "tag": "clean · 提取数字账本",
+    "primaryIndex": 0
    },
    "presets": [
     {
@@ -20892,7 +20896,17 @@
       "value": "没有数字"
      }
     }
-   ]
+   ],
+   "shape": "clean-extractnum-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-extractnum-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::dedupeci": {
    "toolset": "clean",
