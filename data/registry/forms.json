@@ -19844,11 +19844,15 @@
     }
    ],
    "compose": "{value}",
+   "composeMode": "raw",
    "example": "苹果\n香蕉\n苹果\n苹果\n香蕉",
    "submitLabel": "计算",
-   "hint": "保留首次出现的行，按原顺序去重；点击「计算」。",
+   "hint": "粘贴文本，保留首次出现的行并按原顺序去重；点击「计算」；并给出去重账本与 TSV。",
    "empty": "粘贴文本后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "行去重结果",
+    "tag": "clean · 行去重账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -19876,7 +19880,17 @@
       "value": "第一行\n第二行\n第三行"
      }
     }
-   ]
+   ],
+   "shape": "clean-dedupe-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "clean-dedupe-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "clean::sort": {
    "toolset": "clean",
