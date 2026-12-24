@@ -60310,6 +60310,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::bracket": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待检查文本",
+     "default": "（小凝）说：「你好！」",
+     "placeholder": "粘贴文本（检查括号与引号配对）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "（小凝）说：「你好！」",
+   "submitLabel": "计算",
+   "hint": "粘贴文本后点击「计算」；检查全角/半角括号与中英引号配对并定位错序与未闭合；空/纯空白/超长时提示修正；点击「计算」查看配对结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "括号引号配对检查结果",
+    "tag": "textanalysis · 括号引号配对账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "（小凝）说：「你好！」"
+     }
+    },
+    {
+     "label": "未闭合",
+     "values": {
+      "value": "(abc"
+     }
+    },
+    {
+     "label": "错序",
+     "values": {
+      "value": "(]"
+     }
+    },
+    {
+     "label": "全部配对",
+     "values": {
+      "value": "()[]{}（）【】《》「」“”‘’"
+     }
+    }
+   ],
+   "shape": "textanalysis-bracket-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-bracket-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
