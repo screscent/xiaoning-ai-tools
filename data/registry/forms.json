@@ -59200,6 +59200,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "markdown::inline": {
+   "toolset": "markdown",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "Markdown 文本",
+     "default": "**加粗** 与 *斜体* 与 `代码` 与 ~~删除~~",
+     "placeholder": "粘贴含行内标记的 Markdown 文本（** / * / ` / ~~）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "**加粗** 与 *斜体* 与 `代码` 与 ~~删除~~",
+   "submitLabel": "计算",
+   "hint": "粘贴 Markdown 文本后点击「计算」；检查 ** / * / ` / ~~ 是否成对闭合，跳过围栏代码块并列出未闭合行号；空/纯空白/超长/输出超限时提示修正；点击「计算」查看检查结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴 Markdown 文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "行内标记配对检查结果",
+    "tag": "markdown · 行内标记配对检查账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "**加粗** 与 *斜体* 与 `代码` 与 ~~删除~~"
+     }
+    },
+    {
+     "label": "加粗",
+     "values": {
+      "value": "**bold"
+     }
+    },
+    {
+     "label": "围栏",
+     "values": {
+      "value": "```\n**unclosed\n```"
+     }
+    },
+    {
+     "label": "多行",
+     "values": {
+      "value": "**a\n*b\n`c\n~~d"
+     }
+    }
+   ],
+   "shape": "markdown-inline-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "markdown-inline-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
