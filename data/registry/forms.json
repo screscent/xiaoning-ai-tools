@@ -59515,6 +59515,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "markdown::list": {
+   "toolset": "markdown",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "Markdown 文本",
+     "default": "* 甲\n+ 乙\n- 丙",
+     "placeholder": "粘贴 Markdown 文本（* / + 列表项与 Tab 缩进）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "* 甲\n+ 乙\n- 丙",
+   "submitLabel": "计算",
+   "hint": "粘贴 Markdown 文本后点击「计算」；把 * / + 列表统一为 -，前导 Tab 缩进转两空格，并给出统一行数；空/纯空白/超长/输出超限时提示修正；点击「计算」查看检查结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴 Markdown 文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "列表符号规整结果",
+    "tag": "markdown · 列表符号规整账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "* 甲\n+ 乙\n- 丙"
+     }
+    },
+    {
+     "label": "制表缩进",
+     "values": {
+      "value": "\t* 制表项"
+     }
+    },
+    {
+     "label": "混排",
+     "values": {
+      "value": "\t  + 混排"
+     }
+    },
+    {
+     "label": "无列表",
+     "values": {
+      "value": "普通文本\n- 已规整"
+     }
+    }
+   ],
+   "shape": "markdown-list-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "markdown-list-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
