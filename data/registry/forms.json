@@ -60496,6 +60496,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::cnnum": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待转换文本",
+     "default": "123",
+     "placeholder": "输入阿拉伯数字（123）或中文数字（一百二十三）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "123",
+   "submitLabel": "计算",
+   "hint": "粘贴阿拉伯数字（0~99999999）或中文数字后点击「计算」；双向转换并显示结果；空/纯空白/超长/输出超限时提示修正；点击「计算」查看转换结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "中文数字转换结果",
+    "tag": "textanalysis · 中文数字账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "123"
+     }
+    },
+    {
+     "label": "中文转数",
+     "values": {
+      "value": "一百二十三"
+     }
+    },
+    {
+     "label": "负数",
+     "values": {
+      "value": "-5"
+     }
+    },
+    {
+     "label": "上限",
+     "values": {
+      "value": "99999999"
+     }
+    }
+   ],
+   "shape": "textanalysis-cnnum-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-cnnum-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
