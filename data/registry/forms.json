@@ -60434,6 +60434,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::chartop": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待统计文本",
+     "default": "人工智能改变世界，人工智能创造未来。",
+     "placeholder": "粘贴文本（首行可写 TopN 数字 1–50）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "人工智能改变世界，人工智能创造未来。",
+   "submitLabel": "计算",
+   "hint": "粘贴文本后点击「计算」；首行可填数字 N（1–50，默认 10）控制 TopN；统计非空白单字出现次数并降序输出；空/纯空白/超长时提示修正；点击「计算」查看频次结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "单字频次 TopN 结果",
+    "tag": "textanalysis · 单字频次账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "人工智能改变世界，人工智能创造未来。"
+     }
+    },
+    {
+     "label": "限5",
+     "values": {
+      "value": "5\n人工智能改变世界，人工智能创造未来。"
+     }
+    },
+    {
+     "label": "英文",
+     "values": {
+      "value": "hello world"
+     }
+    },
+    {
+     "label": "表情",
+     "values": {
+      "value": "😀a😀b😀"
+     }
+    }
+   ],
+   "shape": "textanalysis-chartop-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-chartop-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
