@@ -58822,6 +58822,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "markdown::fence": {
+   "toolset": "markdown",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "Markdown 文本",
+     "default": "```js\nconst a = 1;\nconsole.log(a);\n```",
+     "placeholder": "粘贴含围栏代码块的 Markdown（``` 或 ~~~）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "```js\nconst a = 1;\nconsole.log(a);\n```",
+   "submitLabel": "计算",
+   "hint": "粘贴 Markdown 文本后点击「计算」；检查围栏代码块配对（``` 或 ~~~）、闭合行多余内容与未闭合块；统计语言标签缺失；空/纯空白/超长/输出超限时提示修正；点击「计算」查看检查结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴 Markdown 文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "代码块闭合检查结果",
+    "tag": "markdown · 代码块闭合检查账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "```js\nconst a = 1;\nconsole.log(a);\n```"
+     }
+    },
+    {
+     "label": "多块",
+     "values": {
+      "value": "```js\na\n```\n~~~\nb\n~~~\n```\n```"
+     }
+    },
+    {
+     "label": "未闭合",
+     "values": {
+      "value": "```js\nline1\nline2"
+     }
+    },
+    {
+     "label": "警告",
+     "values": {
+      "value": "```js\nx\n``` extra"
+     }
+    }
+   ],
+   "shape": "markdown-fence-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "markdown-fence-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
