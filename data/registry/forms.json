@@ -60558,6 +60558,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::dup": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待检测文本",
+     "default": "苹果\n香蕉\n苹果\n橙子\n苹果",
+     "placeholder": "每行一条，粘贴后点击「计算」；重复行会统计次数"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "苹果\n香蕉\n苹果\n橙子\n苹果",
+   "submitLabel": "计算",
+   "hint": "每行一条粘贴文本后点击「计算」；统计总行数、唯一行、重复行数与重复占比并列出重复明细；空/纯空白/超长时提示修正；点击「计算」查看重复行检测结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "重复行检测结果",
+    "tag": "textanalysis · 重复行账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "苹果\n香蕉\n苹果\n橙子\n苹果"
+     }
+    },
+    {
+     "label": "无重复",
+     "values": {
+      "value": "一\n二\n三\n四"
+     }
+    },
+    {
+     "label": "全重复",
+     "values": {
+      "value": "同\n同\n同\n同\n同"
+     }
+    },
+    {
+     "label": "长行",
+     "values": {
+      "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     }
+    }
+   ],
+   "shape": "textanalysis-dup-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-dup-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
