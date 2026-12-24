@@ -7285,6 +7285,23 @@ function entityShortcodeWrap(s){
   const outObj=new String(rawOut);outObj.__xnYEntityShortcodeLedger={stats:stats,rows:rowsOut};return outObj;
 }
 
-const GEN={ entenc:entityEntencWrap,entdec:entityEntdecWrap,numenc:entityNumencWrap,numdec:entityNumdecWrap,entlook:entityEntlookWrap,sym:entSym,css:entityCssWrap,strip:html2text,emoji:entityEmojiWrap,nbsp:entityNbspWrap,count:entityCountWrap,shortcode:entityShortcodeWrap,tagscan:tagScan,batch:entityBatchWrap,html2md:entityHtml2mdWrap,linklist:entityLinklistWrap,imglist:entityImglistWrap,headingtree:entityHeadingtreeWrap,tablecsv:tableCsv,tagattrs:tagAttrs,metagen:entityMetagenWrap,taghelp:tagHelp,attrhelp:entityAttrhelpWrap,charinfo:entityCharinfoWrap };
+function entityStripWrap(s){
+  const LIMITS={input:12000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入文本：粘贴后点击「计算」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 12000 个输入字符','value');
+  let rawOut;
+  try{ rawOut=html2text(sval); }catch(e){ return fail('格式：数字实体超出 Unicode 范围','value'); }
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length,removed=inputChars-outputChars;
+  const itemsArr=[['去除字符',removed],['输出行数',outputLines],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RUK'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'strip',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,removed:removed,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYEntityStripLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
+const GEN={ entenc:entityEntencWrap,entdec:entityEntdecWrap,numenc:entityNumencWrap,numdec:entityNumdecWrap,entlook:entityEntlookWrap,sym:entSym,css:entityCssWrap,strip:entityStripWrap,emoji:entityEmojiWrap,nbsp:entityNbspWrap,count:entityCountWrap,shortcode:entityShortcodeWrap,tagscan:tagScan,batch:entityBatchWrap,html2md:entityHtml2mdWrap,linklist:entityLinklistWrap,imglist:entityImglistWrap,headingtree:entityHeadingtreeWrap,tablecsv:tableCsv,tagattrs:tagAttrs,metagen:entityMetagenWrap,taghelp:tagHelp,attrhelp:entityAttrhelpWrap,charinfo:entityCharinfoWrap };
 
 window.TOOLSET_GEN=GEN;
