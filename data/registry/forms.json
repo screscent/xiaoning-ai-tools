@@ -60062,6 +60062,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "markdown::text": {
+   "toolset": "markdown",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "Markdown 文本",
+     "default": "# 标题\n\n这是 **加粗** 与 [链接](https://x) 和 `code`\n\n- 项一\n- 项二\n\n> 引用\n\n```js\nlet a = 1;\n```",
+     "placeholder": "粘贴 Markdown 文本（#、**、[]()、```、列表、引用等）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "# 标题\n\n这是 **加粗** 与 [链接](https://x) 和 `code`\n\n- 项一\n- 项二\n\n> 引用\n\n```js\nlet a = 1;\n```",
+   "submitLabel": "计算",
+   "hint": "粘贴 Markdown 文本后点击「计算」；去掉标记符号，保留正文与链接文字；空/纯空白/超长/输出超限时提示修正；点击「计算」查看纯文本结果、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴 Markdown 文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "Markdown 转纯文本结果",
+    "tag": "markdown · 纯文本账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "# 标题\n\n这是 **加粗** 与 [链接](https://x) 和 `code`\n\n- 项一\n- 项二\n\n> 引用\n\n```js\nlet a = 1;\n```"
+     }
+    },
+    {
+     "label": "表格",
+     "values": {
+      "value": "| a | b |\n|---|---|\n| 1 | 2 |"
+     }
+    },
+    {
+     "label": "代码块",
+     "values": {
+      "value": "```python\nprint(1)\n```\n后文"
+     }
+    },
+    {
+     "label": "纯文本",
+     "values": {
+      "value": "纯文本没有标记"
+     }
+    }
+   ],
+   "shape": "markdown-text-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "markdown-text-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
