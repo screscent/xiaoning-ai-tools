@@ -60620,6 +60620,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::extract": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待提取文本",
+     "default": "联系 13812345678，邮箱 test@example.com，网址 https://example.com/a，金额 ¥1,234.50，日期 2024-01-02，IP 192.168.1.1",
+     "placeholder": "粘贴文本后点击「计算」；自动识别手机号/邮箱/URL/金额/日期/IP"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "联系 13812345678，邮箱 test@example.com，网址 https://example.com/a，金额 ¥1,234.50，日期 2024-01-02，IP 192.168.1.1",
+   "submitLabel": "计算",
+   "hint": "粘贴文本后点击「计算」；提取手机号、邮箱、URL、金额、日期与 IP 并去重计数；空/纯空白/超长时提示修正；点击「计算」查看信息提取结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "信息提取结果",
+    "tag": "textanalysis · 信息提取账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "联系 13812345678，邮箱 test@example.com，网址 https://example.com/a，金额 ¥1,234.50，日期 2024-01-02，IP 192.168.1.1"
+     }
+    },
+    {
+     "label": "无匹配",
+     "values": {
+      "value": "这里没有任何可提取的信息"
+     }
+    },
+    {
+     "label": "混合",
+     "values": {
+      "value": "订单 2024/3/5 金额 88元 客服 13912345678 邮箱 hi@shop.cn 站点 http://shop.cn/order 来源 10.1.2.3"
+     }
+    },
+    {
+     "label": "重复",
+     "values": {
+      "value": "13812345678 13812345678 13812345678"
+     }
+    }
+   ],
+   "shape": "textanalysis-extract-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-extract-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
