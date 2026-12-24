@@ -60744,6 +60744,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::langmix": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待统计文本",
+     "default": "Hello 你好 123，世界！",
+     "placeholder": "粘贴文本后点击「计算」；自动统计中英数字空白与符号占比"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "Hello 你好 123，世界！",
+   "submitLabel": "计算",
+   "hint": "粘贴文本后点击「计算」；统计中文、英文、数字、空白与其他符号的字符数与占比；空/纯空白/超长时提示修正；点击「计算」查看字符构成占比结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "字符构成占比结果",
+    "tag": "textanalysis · 字符构成占比账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "Hello 你好 123，世界！"
+     }
+    },
+    {
+     "label": "纯中文",
+     "values": {
+      "value": "中文测试"
+     }
+    },
+    {
+     "label": "纯英文",
+     "values": {
+      "value": "HelloWorld"
+     }
+    },
+    {
+     "label": "符号",
+     "values": {
+      "value": "，。！？@#"
+     }
+    }
+   ],
+   "shape": "textanalysis-langmix-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-langmix-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }

@@ -5789,6 +5789,22 @@ function taPunctNorm(s){
   if(!n)return '未发现需要统一的中文半角标点\n\n'+t;
   return '统一 '+n+' 处中文半角标点为全角\n\n'+fixed;
 }
+function textanalysisLangmixWrap(s){
+  const LIMITS={input:12000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入文本：粘贴后点击「计算」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 12000 个输入字符','value');
+  const rawOut=taLangMix(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length,removed=inputChars-outputChars;
+  const itemsArr=[['去除字符',removed],['输出行数',outputLines],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RXO'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'langmix',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,removed:removed,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTextanalysisLangmixLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function taLangMix(s){
   const t=String(s);
   if(!t.length)return '请输入文本';
@@ -6804,6 +6820,6 @@ function mdTableSort(s){
 }
 
 
-const GEN={ stats:taStats,top:taTop,para:taPara,punct:taPunct,dup:textanalysisDupWrap,read:taRead,sensitive:taSensitive,spacing:taSpacing,simdup:taSimdup,summary:taSummary,longsent:taLongsent,keywords:textanalysisKeywordsWrap,sentdist:taSentDist,bracket:textanalysisBracketWrap,case:textanalysisCaseWrap,cnnum:textanalysisCnnumWrap,repwords:repWords,chartop:textanalysisChartopWrap,punctnorm:taPunctNorm,langmix:taLangMix,bigram:textanalysisBigramWrap,linelen:taLineLen,merge:taParaMerge,extract:textanalysisExtractWrap,mask:textMask,repeatphrase:textRepeatPhrase };
+const GEN={ stats:taStats,top:taTop,para:taPara,punct:taPunct,dup:textanalysisDupWrap,read:taRead,sensitive:taSensitive,spacing:taSpacing,simdup:taSimdup,summary:taSummary,longsent:taLongsent,keywords:textanalysisKeywordsWrap,sentdist:taSentDist,bracket:textanalysisBracketWrap,case:textanalysisCaseWrap,cnnum:textanalysisCnnumWrap,repwords:repWords,chartop:textanalysisChartopWrap,punctnorm:taPunctNorm,langmix:textanalysisLangmixWrap,bigram:textanalysisBigramWrap,linelen:taLineLen,merge:taParaMerge,extract:textanalysisExtractWrap,mask:textMask,repeatphrase:textRepeatPhrase };
 
 window.TOOLSET_GEN=GEN;
