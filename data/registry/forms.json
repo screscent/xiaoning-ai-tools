@@ -59263,6 +59263,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "markdown::json": {
+   "toolset": "markdown",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "Markdown 文本",
+     "default": "|a|b|\n|--|--|\n|1|x|\n|true|2.5|",
+     "placeholder": "粘贴含 Markdown 表格的文本（| 表头与 -- 分隔行）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "|a|b|\n|--|--|\n|1|x|\n|true|2.5|",
+   "submitLabel": "计算",
+   "hint": "粘贴 Markdown 文本后点击「计算」；将 Markdown 表格转为 JSON（表头作键，空表头用 colN，数字/布尔自动转换）；空/纯空白/超长/输出超限时提示修正；点击「计算」查看检查结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴 Markdown 文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "表格转 JSON 结果",
+    "tag": "markdown · 表格转 JSON 账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "|a|b|\n|--|--|\n|1|x|\n|true|2.5|"
+     }
+    },
+    {
+     "label": "无分隔",
+     "values": {
+      "value": "|a|b|\n|1|2|"
+     }
+    },
+    {
+     "label": "空表头",
+     "values": {
+      "value": "||\n|--|\n|x|"
+     }
+    },
+    {
+     "label": "布尔",
+     "values": {
+      "value": "|t|f|\n|--|--|\n|true|false|"
+     }
+    }
+   ],
+   "shape": "markdown-json-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "markdown-json-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
