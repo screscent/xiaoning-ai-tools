@@ -60806,6 +60806,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::linelen": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待统计文本",
+     "default": "第一行\n第二行内容\n第三行更长一些的内容",
+     "placeholder": "粘贴多行文本后点击「计算」；自动统计最长/最短/平均行与超 40 字行数"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "第一行\n第二行内容\n第三行更长一些的内容",
+   "submitLabel": "计算",
+   "hint": "粘贴文本后点击「计算」；统计行数、最长行、最短行、平均行长与超过 40 字的行数，并预览最长行；空/纯空白/超长时提示修正；点击「计算」查看行长度分布结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "行长度分布结果",
+    "tag": "textanalysis · 行长度分布账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "第一行\n第二行内容\n第三行更长一些的内容"
+     }
+    },
+    {
+     "label": "单行",
+     "values": {
+      "value": "只有一行"
+     }
+    },
+    {
+     "label": "超长行",
+     "values": {
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     }
+    },
+    {
+     "label": "空行",
+     "values": {
+      "value": "abc\n\ndefgh"
+     }
+    }
+   ],
+   "shape": "textanalysis-linelen-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-linelen-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
