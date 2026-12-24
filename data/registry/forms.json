@@ -58823,7 +58823,6 @@
     "copyRaw": true
    }
   },
-
   "markdown::fence": {
    "toolset": "markdown",
    "fields": [
@@ -58886,7 +58885,6 @@
     "copyRaw": true
    }
   },
-
   "markdown::footnote": {
    "toolset": "markdown",
    "fields": [
@@ -58949,7 +58947,6 @@
     "copyRaw": true
    }
   },
-
   "markdown::frontmatter": {
    "toolset": "markdown",
    "fields": [
@@ -59012,7 +59009,6 @@
     "copyRaw": true
    }
   },
-
   "markdown::headmap": {
    "toolset": "markdown",
    "fields": [
@@ -59075,7 +59071,6 @@
     "copyRaw": true
    }
   },
-
   "markdown::html": {
    "toolset": "markdown",
    "fields": [
@@ -59138,7 +59133,6 @@
     "copyRaw": true
    }
   },
-
   "markdown::indent": {
    "toolset": "markdown",
    "fields": [
@@ -59201,7 +59195,6 @@
     "copyRaw": true
    }
   },
-
   "markdown::inline": {
    "toolset": "markdown",
    "fields": [
@@ -59264,7 +59257,6 @@
     "copyRaw": true
    }
   },
-
   "markdown::json": {
    "toolset": "markdown",
    "fields": [
@@ -59327,7 +59319,6 @@
     "copyRaw": true
    }
   },
-
   "markdown::linkref": {
    "toolset": "markdown",
    "fields": [
@@ -59390,7 +59381,6 @@
     "copyRaw": true
    }
   },
-
   "markdown::links": {
    "toolset": "markdown",
    "fields": [
@@ -59453,7 +59443,6 @@
     "copyRaw": true
    }
   },
-
   "markdown::lint": {
    "toolset": "markdown",
    "fields": [
@@ -59516,7 +59505,6 @@
     "copyRaw": true
    }
   },
-
   "markdown::list": {
    "toolset": "markdown",
    "fields": [
@@ -59579,7 +59567,6 @@
     "copyRaw": true
    }
   },
-
   "markdown::num": {
    "toolset": "markdown",
    "fields": [
@@ -59642,7 +59629,6 @@
     "copyRaw": true
    }
   },
-
   "markdown::outline": {
    "toolset": "markdown",
    "fields": [
@@ -59705,7 +59691,6 @@
     "copyRaw": true
    }
   },
-
   "markdown::quote": {
    "toolset": "markdown",
    "fields": [
@@ -59768,7 +59753,6 @@
     "copyRaw": true
    }
   },
-
   "markdown::quotelevel": {
    "toolset": "markdown",
    "fields": [
@@ -59831,7 +59815,6 @@
     "copyRaw": true
    }
   },
-
   "markdown::tablecol": {
    "toolset": "markdown",
    "fields": [
@@ -59888,6 +59871,68 @@
     "model": "W-05",
     "relation": "R4",
     "layout": "markdown-tablecol-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
+  },
+  "markdown::tablesort": {
+   "toolset": "markdown",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "Markdown 文本",
+     "default": "name,asc\n| name | age |\n|---|---|\n| 张三 | 30 |\n| 李四 | 25 |",
+     "placeholder": "首行写 列名,asc|desc，其后为 Markdown 表格"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "name,asc\n| name | age |\n|---|---|\n| 张三 | 30 |\n| 李四 | 25 |",
+   "submitLabel": "计算",
+   "hint": "粘贴首行 列名,asc|desc + Markdown 表格后点击「计算」；按指定列排序（数字按数值、文本按拼音/字典序），输出对齐表格与排序结论；空/纯空白/超长/输出超限时提示修正；点击「计算」查看排序结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴 Markdown 文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "Markdown 表格排序结果",
+    "tag": "markdown · 表格排序账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "name,asc\n| name | age |\n|---|---|\n| 张三 | 30 |\n| 李四 | 25 |"
+     }
+    },
+    {
+     "label": "数值降序",
+     "values": {
+      "value": "age,desc\n| name | age |\n|---|---|\n| a | 10 |\n| b | 2 |\n| c | 30 |"
+     }
+    },
+    {
+     "label": "中文排序",
+     "values": {
+      "value": "name,asc\n| name | v |\n|---|---|\n| 张 | 1 |\n| 阿 | 2 |\n| 三 | 3 |\n| 八 | 4 |\n| 中 | 5 |"
+     }
+    },
+    {
+     "label": "缺列",
+     "values": {
+      "value": "unknown,asc\n| a | b |\n|---|---|\n| 1 | 2 |"
+     }
+    }
+   ],
+   "shape": "markdown-tablesort-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "markdown-tablesort-ledger",
     "result": "rv06",
     "initialRun": true,
     "presetToggle": true,
