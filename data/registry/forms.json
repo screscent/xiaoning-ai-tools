@@ -47979,6 +47979,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "markdown::code": {
+   "toolset": "markdown",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "Markdown 文本",
+     "default": "```js\nconst a = 1;\nconsole.log(a);\n```",
+     "placeholder": "粘贴含 # 标题与 [文字](#锚点) 链接的 Markdown"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "```js\nconst a = 1;\nconsole.log(a);\n```",
+   "submitLabel": "计算",
+   "hint": "粘贴 Markdown 文本后点击「计算」；提取页内锚点链接并比对标题 slug（大小写/空白/标点归一）；列出有效与失效项；空/纯空白/超长/输出超限时提示修正；点击「计算」查看校验结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴 Markdown 文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "代码块统计结果",
+    "tag": "markdown · 代码块统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "```js\nconst a = 1;\nconsole.log(a);\n```"
+     }
+    },
+    {
+     "label": "多语言",
+     "values": {
+      "value": "```js\na\nb\n```\n```py\nc\n```"
+     }
+    },
+    {
+     "label": "无语言",
+     "values": {
+      "value": "```\ncode\n```"
+     }
+    },
+    {
+     "label": "无代码块",
+     "values": {
+      "value": "hello\nworld"
+     }
+    }
+   ],
+   "shape": "markdown-code-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "markdown-code-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
