@@ -47412,6 +47412,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "entity::shortcode": {
+   "toolset": "entity",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "查询内容",
+     "default": ":smile:",
+     "placeholder": "输入 :smile:、关键词或 emoji"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": ":smile:",
+   "submitLabel": "计算",
+   "hint": "输入 :smile:、关键词或 emoji 查看对照（共 59 个）；空/纯空白/超长时提示修正；点击「计算」查看结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "输入 :smile:、关键词或 emoji 后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "Emoji 短代码结果",
+    "tag": "entity · Emoji 短代码账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": ":smile:"
+     }
+    },
+    {
+     "label": "关键词",
+     "values": {
+      "value": "fire"
+     }
+    },
+    {
+     "label": "Emoji",
+     "values": {
+      "value": "😄"
+     }
+    },
+    {
+     "label": "最大输出",
+     "values": {
+      "value": "e"
+     }
+    }
+   ],
+   "shape": "entity-shortcode-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "entity-shortcode-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
