@@ -60682,6 +60682,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::keywords": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待提取文本",
+     "default": "人工智能改变世界，人工智能创造未来。人工智能推动进步。",
+     "placeholder": "首行可写数量 N（1–30，默认 10）；其后粘贴文本"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "人工智能改变世界，人工智能创造未来。人工智能推动进步。",
+   "submitLabel": "计算",
+   "hint": "粘贴文本后点击「计算」；首行可写数量 N（1–30，默认 10），提取 2-4 字中文短语与英文词并去重计数；空/纯空白/超长时提示修正；点击「计算」查看关键词短语结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "关键词短语结果",
+    "tag": "textanalysis · 关键词短语账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "人工智能改变世界，人工智能创造未来。人工智能推动进步。"
+     }
+    },
+    {
+     "label": "无匹配",
+     "values": {
+      "value": "一二三四五"
+     }
+    },
+    {
+     "label": "纯英文",
+     "values": {
+      "value": "alpha beta alpha gamma beta alpha"
+     }
+    },
+    {
+     "label": "混合",
+     "values": {
+      "value": "数据质量数据质量 quality quality 数据质量"
+     }
+    }
+   ],
+   "shape": "textanalysis-keywords-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-keywords-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }

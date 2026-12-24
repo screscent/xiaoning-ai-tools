@@ -5572,6 +5572,22 @@ function taLongsent(s){
     long.slice(0,10).map((x,i)=>'#'+(i+1)+' '+x.length+' 字｜'+x.slice(0,60)+(x.length>60?'…':'')).join('\n')+
     '\n建议：按逗号拆分，单句控制在 30-40 字更易读';
 }
+function textanalysisKeywordsWrap(s){
+  const LIMITS={input:12000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入文本：粘贴后点击「计算」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 12000 个输入字符','value');
+  const rawOut=taKeywords(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length,removed=inputChars-outputChars;
+  const itemsArr=[['去除字符',removed],['输出行数',outputLines],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RXN'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'keywords',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,removed:removed,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTextanalysisKeywordsLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function taKeywords(s){
   const lines=String(s).split(/\r?\n/);
   let n=10;
@@ -6788,6 +6804,6 @@ function mdTableSort(s){
 }
 
 
-const GEN={ stats:taStats,top:taTop,para:taPara,punct:taPunct,dup:textanalysisDupWrap,read:taRead,sensitive:taSensitive,spacing:taSpacing,simdup:taSimdup,summary:taSummary,longsent:taLongsent,keywords:taKeywords,sentdist:taSentDist,bracket:textanalysisBracketWrap,case:textanalysisCaseWrap,cnnum:textanalysisCnnumWrap,repwords:repWords,chartop:textanalysisChartopWrap,punctnorm:taPunctNorm,langmix:taLangMix,bigram:textanalysisBigramWrap,linelen:taLineLen,merge:taParaMerge,extract:textanalysisExtractWrap,mask:textMask,repeatphrase:textRepeatPhrase };
+const GEN={ stats:taStats,top:taTop,para:taPara,punct:taPunct,dup:textanalysisDupWrap,read:taRead,sensitive:taSensitive,spacing:taSpacing,simdup:taSimdup,summary:taSummary,longsent:taLongsent,keywords:textanalysisKeywordsWrap,sentdist:taSentDist,bracket:textanalysisBracketWrap,case:textanalysisCaseWrap,cnnum:textanalysisCnnumWrap,repwords:repWords,chartop:textanalysisChartopWrap,punctnorm:taPunctNorm,langmix:taLangMix,bigram:textanalysisBigramWrap,linelen:taLineLen,merge:taParaMerge,extract:textanalysisExtractWrap,mask:textMask,repeatphrase:textRepeatPhrase };
 
 window.TOOLSET_GEN=GEN;
