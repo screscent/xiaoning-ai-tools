@@ -47790,6 +47790,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "entity::tagscan": {
+   "toolset": "entity",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "HTML 片段",
+     "default": "<div><p>Hello</p><br></div>",
+     "placeholder": "粘贴含 HTML 标签的片段，如 <div><p>Hi</p></div>"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "<div><p>Hello</p><br></div>",
+   "submitLabel": "计算",
+   "hint": "粘贴含 HTML 标签的片段后点击「计算」；统计标签总数/类型数与自闭合/空元素数；按出现次数降序取前 12 类；无标签时提示未发现；空/纯空白/超长/输出超限时提示修正；点击「计算」查看统计结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴含 HTML 标签的片段后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "标签统计结果",
+    "tag": "entity · 标签统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "<div><p>Hello</p><br></div>"
+     }
+    },
+    {
+     "label": "列表",
+     "values": {
+      "value": "<ul><li>a</li><li>b</li></ul>"
+     }
+    },
+    {
+     "label": "自闭合",
+     "values": {
+      "value": "<br/>"
+     }
+    },
+    {
+     "label": "无标签",
+     "values": {
+      "value": "hello world"
+     }
+    }
+   ],
+   "shape": "entity-tagscan-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "entity-tagscan-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
