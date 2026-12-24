@@ -59641,6 +59641,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "markdown::outline": {
+   "toolset": "markdown",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "Markdown 文本",
+     "default": "# 标题\n## 小节\n正文\n### 细节",
+     "placeholder": "粘贴 Markdown 文本（# 标题按层级输出大纲）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "# 标题\n## 小节\n正文\n### 细节",
+   "submitLabel": "计算",
+   "hint": "粘贴 Markdown 文本后点击「计算」；按 # 层级缩进列出所有标题（H1–H6，去尾部收尾井号与空格），末尾统计标题数；空/纯空白/超长/输出超限时提示修正；点击「计算」查看检查结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴 Markdown 文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "提取标题大纲结果",
+    "tag": "markdown · 提取标题大纲账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "# 标题\n## 小节\n正文\n### 细节"
+     }
+    },
+    {
+     "label": "嵌套",
+     "values": {
+      "value": "# 一级\n## 二级\n### 三级\n#### 四级"
+     }
+    },
+    {
+     "label": "收尾井号",
+     "values": {
+      "value": "# 标题 #"
+     }
+    },
+    {
+     "label": "无标题",
+     "values": {
+      "value": "普通文本\n无标题"
+     }
+    }
+   ],
+   "shape": "markdown-outline-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "markdown-outline-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
