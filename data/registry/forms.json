@@ -60000,6 +60000,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "markdown::tasks": {
+   "toolset": "markdown",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "Markdown 文本",
+     "default": "- [ ] 写报告\n- [x] 评审\n- [ ] 部署",
+     "placeholder": "粘贴 Markdown 任务清单（- [ ] / - [x] 开头）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "- [ ] 写报告\n- [x] 评审\n- [ ] 部署",
+   "submitLabel": "计算",
+   "hint": "粘贴 Markdown 任务清单后点击「计算」；统计 - [ ] / - [x] 数量与完成率；空/纯空白/超长时提示修正；点击「计算」查看统计结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴 Markdown 任务清单后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "任务清单统计结果",
+    "tag": "markdown · 任务统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "- [ ] 写报告\n- [x] 评审\n- [ ] 部署"
+     }
+    },
+    {
+     "label": "全完成",
+     "values": {
+      "value": "- [x] 一\n- [x] 二"
+     }
+    },
+    {
+     "label": "多任务",
+     "values": {
+      "value": "- [x] 任务1\n- [ ] 任务2\n- [x] 任务3\n- [ ] 任务4\n- [x] 任务5\n- [ ] 任务6\n- [x] 任务7\n- [ ] 任务8\n- [x] 任务9\n- [ ] 任务10\n- [x] 任务11\n- [ ] 任务12\n- [x] 任务13\n- [ ] 任务14\n- [x] 任务15\n- [ ] 任务16\n- [x] 任务17\n- [ ] 任务18\n- [x] 任务19\n- [ ] 任务20\n- [x] 任务21\n- [ ] 任务22\n- [x] 任务23\n- [ ] 任务24\n- [x] 任务25\n- [ ] 任务26\n- [x] 任务27\n- [ ] 任务28\n- [x] 任务29\n- [ ] 任务30"
+     }
+    },
+    {
+     "label": "无任务",
+     "values": {
+      "value": "普通文本\n无任务"
+     }
+    }
+   ],
+   "shape": "markdown-tasks-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "markdown-tasks-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
