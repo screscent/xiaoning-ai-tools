@@ -59074,6 +59074,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "markdown::html": {
+   "toolset": "markdown",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "Markdown 文本",
+     "default": "# 标题\n\n正文 **加粗** 与 `代码`\n- 项1\n- 项2\n> 引用\n---",
+     "placeholder": "粘贴含 Markdown 语法的文本（标题/列表/引用/代码块/链接/分隔线）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "# 标题\n\n正文 **加粗** 与 `代码`\n- 项1\n- 项2\n> 引用\n---",
+   "submitLabel": "计算",
+   "hint": "粘贴 Markdown 文本后点击「计算」；将标题、列表、引用、代码块、链接、分隔线与行内标记转换为 HTML，并转义 & < >；空/纯空白/超长/输出超限时提示修正；点击「计算」查看检查结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴 Markdown 文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "Markdown 转 HTML 结果",
+    "tag": "markdown · Markdown 转 HTML 账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "# 标题\n\n正文 **加粗** 与 `代码`\n- 项1\n- 项2\n> 引用\n---"
+     }
+    },
+    {
+     "label": "列表",
+     "values": {
+      "value": "- a\n* b\n+ c"
+     }
+    },
+    {
+     "label": "代码块",
+     "values": {
+      "value": "```js\nconst a = 1;\n```"
+     }
+    },
+    {
+     "label": "转义",
+     "values": {
+      "value": "a < b & c > d"
+     }
+    }
+   ],
+   "shape": "markdown-html-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "markdown-html-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
