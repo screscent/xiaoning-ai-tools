@@ -60372,6 +60372,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::case": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待转换文本",
+     "default": "hello world",
+     "placeholder": "粘贴文本（英文词或标识符）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "hello world",
+   "submitLabel": "计算",
+   "hint": "粘贴文本后点击「计算」；转换 UPPER、lower、Title、Sentence、camel、Pascal、snake、kebab、CONSTANT 九种大小写与命名风格；空/纯空白/超长/输出超限时提示修正；点击「计算」查看风格结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "大小写与命名风格结果",
+    "tag": "textanalysis · 命名风格账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "hello world"
+     }
+    },
+    {
+     "label": "驼峰",
+     "values": {
+      "value": "helloWorld"
+     }
+    },
+    {
+     "label": "蛇形",
+     "values": {
+      "value": "hello_world_test"
+     }
+    },
+    {
+     "label": "全大写",
+     "values": {
+      "value": "HELLO WORLD"
+     }
+    }
+   ],
+   "shape": "textanalysis-case-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-case-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
