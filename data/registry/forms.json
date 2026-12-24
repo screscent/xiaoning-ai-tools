@@ -59011,6 +59011,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "markdown::headmap": {
+   "toolset": "markdown",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "Markdown 文本",
+     "default": "# 标题\n## 小节\n正文\n### 细节",
+     "placeholder": "粘贴含 Markdown 标题的文本（# 到 ######）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "# 标题\n## 小节\n正文\n### 细节",
+   "submitLabel": "计算",
+   "hint": "粘贴 Markdown 文本后点击「计算」；按层级输出标题树，标记跳级与最大深度，统计 H1~H6 层级计数；空/纯空白/超长/输出超限时提示修正；点击「计算」查看检查结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴 Markdown 文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "标题结构树结果",
+    "tag": "markdown · 标题结构树账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "# 标题\n## 小节\n正文\n### 细节"
+     }
+    },
+    {
+     "label": "跳级",
+     "values": {
+      "value": "# A\n###### F"
+     }
+    },
+    {
+     "label": "多级",
+     "values": {
+      "value": "# A\n## B\n### C\n#### D\n##### E\n###### F"
+     }
+    },
+    {
+     "label": "无标题",
+     "values": {
+      "value": "hello world"
+     }
+    }
+   ],
+   "shape": "markdown-headmap-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "markdown-headmap-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
