@@ -58885,6 +58885,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "markdown::footnote": {
+   "toolset": "markdown",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "Markdown 文本",
+     "default": "[^1]: 第一条注释\n正文引用[^1]",
+     "placeholder": "粘贴含脚注的 Markdown（[^id] 引用与 [^id]: 定义）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "[^1]: 第一条注释\n正文引用[^1]",
+   "submitLabel": "计算",
+   "hint": "粘贴 Markdown 文本后点击「计算」；比对 [^id] 引用与 [^id]: 定义，检查缺失定义、未使用定义与重复定义；空/纯空白/超长/输出超限时提示修正；点击「计算」查看检查结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴 Markdown 文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "脚注引用校验结果",
+    "tag": "markdown · 脚注引用校验账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "[^1]: 第一条注释\n正文引用[^1]"
+     }
+    },
+    {
+     "label": "缺失",
+     "values": {
+      "value": "正文[^a] 与[^b]"
+     }
+    },
+    {
+     "label": "未用",
+     "values": {
+      "value": "[^a]: 注释"
+     }
+    },
+    {
+     "label": "重复",
+     "values": {
+      "value": "[^a]: x\n[^a]: y"
+     }
+    }
+   ],
+   "shape": "markdown-footnote-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "markdown-footnote-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
