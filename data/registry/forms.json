@@ -60868,6 +60868,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::longsent": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待分析文本",
+     "default": "第一句很短。第二句也比较短！第三句稍微长一点点但是仍然没有超过阈值？第四句结束。",
+     "placeholder": "首行可写长句阈值 N（10–200，默认 40）；其后粘贴文本"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "第一句很短。第二句也比较短！第三句稍微长一点点但是仍然没有超过阈值？第四句结束。",
+   "submitLabel": "计算",
+   "hint": "粘贴文本后点击「计算」；首行可写长句阈值 N（10–200，默认 40），定位超长句并按长度排序预览前 10 条；空/纯空白/超长时提示修正；点击「计算」查看长句定位结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "长句定位结果",
+    "tag": "textanalysis · 长句定位账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "第一句很短。第二句也比较短！第三句稍微长一点点但是仍然没有超过阈值？第四句结束。"
+     }
+    },
+    {
+     "label": "无长句",
+     "values": {
+      "value": "短句一。短句二！短句三？"
+     }
+    },
+    {
+     "label": "超长句",
+     "values": {
+      "value": "丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁丁。短句。"
+     }
+    },
+    {
+     "label": "多长句",
+     "values": {
+      "value": "长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长。长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长。短。"
+     }
+    }
+   ],
+   "shape": "textanalysis-longsent-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-longsent-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
