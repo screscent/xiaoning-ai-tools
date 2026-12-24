@@ -60248,6 +60248,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::bigram": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "Markdown 文本",
+     "default": "人工智能改变世界，人工智能创造未来。",
+     "placeholder": "粘贴中文文本（相邻汉字按二元组统计）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "人工智能改变世界，人工智能创造未来。",
+   "submitLabel": "计算",
+   "hint": "粘贴中文文本后点击「计算」；统计相邻汉字二元组频次并取 Top15；空/纯空白/超长时提示修正；点击「计算」查看频次结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴中文文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "中文二元字组频次结果",
+    "tag": "textanalysis · 二元字组账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "人工智能改变世界，人工智能创造未来。"
+     }
+    },
+    {
+     "label": "同频",
+     "values": {
+      "value": "甲乙丙乙甲"
+     }
+    },
+    {
+     "label": "超15",
+     "values": {
+      "value": "甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥天地玄黄宇宙洪荒日月盈昃辰宿列张"
+     }
+    },
+    {
+     "label": "无中文",
+     "values": {
+      "value": "hello world 123"
+     }
+    }
+   ],
+   "shape": "textanalysis-bigram-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-bigram-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }

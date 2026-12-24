@@ -5715,6 +5715,22 @@ function taLangMix(s){
 }
 
 // ===== 文本分析再补充（二元字组 / 行长度 / 合并断行）=====
+function textanalysisBigramWrap(s){
+  const LIMITS={input:12000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入文本：粘贴后点击「计算」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 12000 个输入字符','value');
+  const rawOut=taBigram(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length,removed=inputChars-outputChars;
+  const itemsArr=[['去除字符',removed],['输出行数',outputLines],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RXF'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'bigram',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,removed:removed,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTextanalysisBigramLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function taBigram(s){
   const t=String(s).replace(/\s+/g,' ');
   const segs=t.match(/[\u4e00-\u9fa5]{2,}/g)||[];
@@ -6676,6 +6692,6 @@ function mdTableSort(s){
 }
 
 
-const GEN={ stats:taStats,top:taTop,para:taPara,punct:taPunct,dup:taDup,read:taRead,sensitive:taSensitive,spacing:taSpacing,simdup:taSimdup,summary:taSummary,longsent:taLongsent,keywords:taKeywords,sentdist:taSentDist,bracket:taBracket,case:tkCase,cnnum:cnNum,repwords:repWords,chartop:taCharTop,punctnorm:taPunctNorm,langmix:taLangMix,bigram:taBigram,linelen:taLineLen,merge:taParaMerge,extract:textExtract,mask:textMask,repeatphrase:textRepeatPhrase };
+const GEN={ stats:taStats,top:taTop,para:taPara,punct:taPunct,dup:taDup,read:taRead,sensitive:taSensitive,spacing:taSpacing,simdup:taSimdup,summary:taSummary,longsent:taLongsent,keywords:taKeywords,sentdist:taSentDist,bracket:taBracket,case:tkCase,cnnum:cnNum,repwords:repWords,chartop:taCharTop,punctnorm:taPunctNorm,langmix:taLangMix,bigram:textanalysisBigramWrap,linelen:taLineLen,merge:taParaMerge,extract:textExtract,mask:textMask,repeatphrase:textRepeatPhrase };
 
 window.TOOLSET_GEN=GEN;
