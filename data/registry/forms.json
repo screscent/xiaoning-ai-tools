@@ -47727,6 +47727,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "entity::taghelp": {
+   "toolset": "entity",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "标签名",
+     "default": "div",
+     "placeholder": "输入标签名，如 div / input / a"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "div",
+   "submitLabel": "计算",
+   "hint": "输入标签名后点击「计算」；先精确匹配再子串匹配（大小写不敏感、忽略首尾空白与尖括号）；未收录给出可试标签；空/纯空白/超长/输出超限时提示修正；点击「计算」查看标签说明结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "输入标签名后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "标签速查结果",
+    "tag": "entity · 标签速查账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "div"
+     }
+    },
+    {
+     "label": "标签",
+     "values": {
+      "value": "input"
+     }
+    },
+    {
+     "label": "前缀",
+     "values": {
+      "value": "in"
+     }
+    },
+    {
+     "label": "未收录",
+     "values": {
+      "value": "zzz"
+     }
+    }
+   ],
+   "shape": "entity-taghelp-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "entity-taghelp-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
