@@ -59452,6 +59452,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "markdown::lint": {
+   "toolset": "markdown",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "Markdown 文本",
+     "default": "# 标题\n## 小节\n正文\n[a]()",
+     "placeholder": "粘贴 Markdown 文本（# 标题、行尾空格、空链接等）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "# 标题\n## 小节\n正文\n[a]()",
+   "submitLabel": "计算",
+   "hint": "粘贴 Markdown 文本后点击「计算」；检查标题跳级、重复一级标题、行尾空格与空链接（最多列出前 20 条并显示总数）；空/纯空白/超长时提示修正；点击「计算」查看检查结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴 Markdown 文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "Markdown 规范检查结果",
+    "tag": "markdown · Markdown 规范检查账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "# 标题\n## 小节\n正文\n[a]()"
+     }
+    },
+    {
+     "label": "跳级",
+     "values": {
+      "value": "# H1\n### H3"
+     }
+    },
+    {
+     "label": "重复标题",
+     "values": {
+      "value": "# A\n# B"
+     }
+    },
+    {
+     "label": "多问题",
+     "values": {
+      "value": "# A\n### B  \n[c]()\n# D"
+     }
+    }
+   ],
+   "shape": "markdown-lint-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "markdown-lint-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
