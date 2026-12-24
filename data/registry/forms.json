@@ -60930,6 +60930,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::mask": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待脱敏文本",
+     "default": "联系 13812345678，邮箱 test@example.com，身份证 110101199003071234，银行卡 6222021234567890123",
+     "placeholder": "粘贴文本后点击「计算」；自动对手机号/邮箱/身份证/银行卡打码"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "联系 13812345678，邮箱 test@example.com，身份证 110101199003071234，银行卡 6222021234567890123",
+   "submitLabel": "计算",
+   "hint": "粘贴文本后点击「计算」；对手机号、邮箱、身份证与银行卡打码并统计脱敏处数；空/纯空白/超长时提示修正；点击「计算」查看文本脱敏结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "文本脱敏结果",
+    "tag": "textanalysis · 文本脱敏账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "联系 13812345678，邮箱 test@example.com，身份证 110101199003071234，银行卡 6222021234567890123"
+     }
+    },
+    {
+     "label": "无敏感",
+     "values": {
+      "value": "普通文本没有敏感信息"
+     }
+    },
+    {
+     "label": "多邮箱",
+     "values": {
+      "value": "a@b.c+@b.c+@b.c"
+     }
+    },
+    {
+     "label": "仅手机",
+     "values": {
+      "value": "13812345678 13912345678"
+     }
+    }
+   ],
+   "shape": "textanalysis-mask-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-mask-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
