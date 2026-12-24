@@ -59938,6 +59938,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "markdown::taskdetail": {
+   "toolset": "markdown",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "Markdown 文本",
+     "default": "- [ ] 写报告\n- [x] 评审\n- [ ] 部署",
+     "placeholder": "粘贴 Markdown 任务清单（- [ ] / - [x] 开头）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "- [ ] 写报告\n- [x] 评审\n- [ ] 部署",
+   "submitLabel": "计算",
+   "hint": "粘贴 Markdown 任务清单后点击「计算」；按完成/未完成分组列出任务与行号、完成率与截断提示；空/纯空白/超长/输出超限时提示修正；点击「计算」查看明细结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴 Markdown 任务清单后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "任务清单明细结果",
+    "tag": "markdown · 任务清单账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "- [ ] 写报告\n- [x] 评审\n- [ ] 部署"
+     }
+    },
+    {
+     "label": "全完成",
+     "values": {
+      "value": "- [x] 一\n- [x] 二"
+     }
+    },
+    {
+     "label": "超20条",
+     "values": {
+      "value": "- [ ] 待办1\n- [ ] 待办2\n- [ ] 待办3\n- [ ] 待办4\n- [ ] 待办5\n- [ ] 待办6\n- [ ] 待办7\n- [ ] 待办8\n- [ ] 待办9\n- [ ] 待办10\n- [ ] 待办11\n- [ ] 待办12\n- [ ] 待办13\n- [ ] 待办14\n- [ ] 待办15\n- [ ] 待办16\n- [ ] 待办17\n- [ ] 待办18\n- [ ] 待办19\n- [ ] 待办20\n- [ ] 待办21\n- [ ] 待办22"
+     }
+    },
+    {
+     "label": "无任务",
+     "values": {
+      "value": "普通文本\n无任务"
+     }
+    }
+   ],
+   "shape": "markdown-taskdetail-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "markdown-taskdetail-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
