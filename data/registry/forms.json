@@ -59704,6 +59704,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "markdown::quote": {
+   "toolset": "markdown",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "Markdown 文本",
+     "default": "> 引用一\n> 引用二\n正文",
+     "placeholder": "粘贴 Markdown 文本（> 开头的引用行）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "> 引用一\n> 引用二\n正文",
+   "submitLabel": "计算",
+   "hint": "粘贴 Markdown 文本后点击「计算」；收集 > 开头的引用行并去掉引用标记（支持多层嵌套 > > 与前导空白），并给出行数；空/纯空白/超长/输出超限时提示修正；点击「计算」查看检查结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴 Markdown 文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "引用块提取结果",
+    "tag": "markdown · 引用块提取账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "> 引用一\n> 引用二\n正文"
+     }
+    },
+    {
+     "label": "嵌套",
+     "values": {
+      "value": ">> 嵌套\n> 外层"
+     }
+    },
+    {
+     "label": "空行引用",
+     "values": {
+      "value": "> a\n>\n> b"
+     }
+    },
+    {
+     "label": "无引用",
+     "values": {
+      "value": "普通文本\n无引用"
+     }
+    }
+   ],
+   "shape": "markdown-quote-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "markdown-quote-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
