@@ -58948,6 +58948,69 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+
+  "markdown::frontmatter": {
+   "toolset": "markdown",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "Markdown 文本",
+     "default": "---\ntitle: Hello\n---",
+     "placeholder": "粘贴含 Front Matter 的 Markdown（首行 --- 与结束 ---）"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "---\ntitle: Hello\n---",
+   "submitLabel": "计算",
+   "hint": "粘贴 Markdown 文本后点击「计算」；解析 --- 头部键值并检查闭合，列出键值、格式问题与重复键；空/纯空白/超长/输出超限时提示修正；点击「计算」查看检查结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴 Markdown 文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "文档头解析结果",
+    "tag": "markdown · 文档头解析账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "---\ntitle: Hello\n---"
+     }
+    },
+    {
+     "label": "未闭合",
+     "values": {
+      "value": "---\ntitle: x"
+     }
+    },
+    {
+     "label": "重复",
+     "values": {
+      "value": "---\na: 1\na: 2\n---"
+     }
+    },
+    {
+     "label": "异常",
+     "values": {
+      "value": "---\nnot a key\ntitle: x\n---"
+     }
+    }
+   ],
+   "shape": "markdown-frontmatter-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "markdown-frontmatter-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
