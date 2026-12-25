@@ -12743,9 +12743,12 @@
    "compose": "{text}",
    "example": "<p>你好</p>",
    "submitLabel": "去标签",
-   "hint": "粘贴含 HTML 的文本，点击「去标签」删除标签与脚本并解码常见实体，文本去HTML标签结果即时展示。",
+   "hint": "粘贴文本后点击「去标签」，去掉 script/style 块、HTML 标签与常见实体并保留正文（逐行去首尾空白、3+ 连续换行折叠为 2）；空/纯空白/超长/输出超限时提示修正；给出结果文本、四宫格与去除/行数/输出字符统计账本；账本支持 TSV 导出。",
    "empty": "粘贴含 HTML 的文本后点击「去标签」",
    "result": {
+    "view": "rv06",
+    "title": "去 HTML 标签结果",
+    "tag": "文本清洗 · 去 HTML 标签账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12773,7 +12776,17 @@
       "text": "&lt;b&gt;加粗&lt;/b&gt; &amp; 符号"
      }
     }
-   ]
+   ],
+   "shape": "text-striphtml-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "text-striphtml-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "text::textstat": {
    "toolset": "text",
