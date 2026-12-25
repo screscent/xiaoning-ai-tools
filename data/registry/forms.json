@@ -62593,6 +62593,99 @@
      }
     }
    ]
+  },
+  "engunit::density": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "v",
+     "type": "number",
+     "label": "数值",
+     "default": "1000",
+     "step": "any",
+     "placeholder": "例如 1000"
+    },
+    {
+     "id": "unit",
+     "type": "select",
+     "label": "输入单位",
+     "default": "kg/m3",
+     "options": [
+      {
+       "value": "kg/m3",
+       "label": "kg/m³（千克每立方米）"
+      },
+      {
+       "value": "g/cm3",
+       "label": "g/cm³（克每立方厘米）"
+      },
+      {
+       "value": "lb/ft3",
+       "label": "lb/ft³（磅每立方英尺）"
+      },
+      {
+       "value": "lb/gal",
+       "label": "lb/gal（磅每加仑 US）"
+      },
+      {
+       "value": "t/m3",
+       "label": "t/m³（吨每立方米）"
+      }
+     ]
+    }
+   ],
+   "compose": "{v} {unit}",
+   "example": "1000 kg/m3",
+   "submitLabel": "计算",
+   "hint": "输入数值与单位后点击「计算」得到密度换算（kg/m³、g/cm³、lb/ft³、lb/gal(US)、t/m³ 五行结果）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 density 统计 TSV。",
+   "empty": "输入数值与单位后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "密度换算 结果",
+    "tag": "density · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-density-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-density-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认水 1000",
+     "values": {
+      "v": "1000",
+      "unit": "kg/m3"
+     }
+    },
+    {
+     "label": "钢 7.85",
+     "values": {
+      "v": "7850",
+      "unit": "kg/m3"
+     }
+    },
+    {
+     "label": "铜 8.96",
+     "values": {
+      "v": "8.96",
+      "unit": "g/cm3"
+     }
+    },
+    {
+     "label": "水银 13.6",
+     "values": {
+      "v": "13.6",
+      "unit": "g/cm3"
+     }
+    }
+   ]
   }
  }
 }
