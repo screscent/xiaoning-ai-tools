@@ -61674,6 +61674,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::stats": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待统计文本",
+     "default": "今天天气很好。Hello world 123，测试。\n\n第二段文字 with 2 numbers!",
+     "placeholder": "粘贴文本后点击「计算」；统计字数、标点、段落与阅读时长"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "今天天气很好。Hello world 123，测试。\n\n第二段文字 with 2 numbers!",
+   "submitLabel": "计算",
+   "hint": "粘贴文本后点击「计算」；统计总字符（不含空白）、中文字、英文词、数字、标点、非空行、段落与预计阅读时长；空/纯空白/超长时提示修正；点击「计算」查看字数与阅读时长结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "字数与阅读时长结果",
+    "tag": "textanalysis · 字数与阅读时长账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "今天天气很好。Hello world 123，测试。\n\n第二段文字 with 2 numbers!"
+     }
+    },
+    {
+     "label": "中文",
+     "values": {
+      "value": "你好世界"
+     }
+    },
+    {
+     "label": "混合",
+     "values": {
+      "value": "中文abc123，！\n\n第二段"
+     }
+    },
+    {
+     "label": "长文",
+     "values": {
+      "value": "中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a中1，a"
+     }
+    }
+   ],
+   "shape": "textanalysis-stats-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-stats-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
