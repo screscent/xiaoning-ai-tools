@@ -11786,9 +11786,12 @@
    "compose": "{text}",
    "example": "hello world\n你好 trae",
    "submitLabel": "转大写",
-   "hint": "粘贴文本，点击「转大写」把所有字母转为大写，文本转大写结果即时展示。",
+   "hint": "粘贴文本后点击「转大写」，把所有字母转为大写（中文、数字、符号不变）；空/纯空白/超长/输出超限时提示修正；给出转大写结果文本、四宫格与去除/行数/输出字符统计账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「转大写」",
    "result": {
+    "view": "rv06",
+    "title": "转大写结果",
+    "tag": "文本清洗 · 转大写账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -11816,7 +11819,18 @@
       "text": "中文 english 混合"
      }
     }
-   ]
+   ],
+   "composeMode": "raw",
+   "shape": "text-upper-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "text-upper-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "text::lower": {
    "toolset": "text",
