@@ -12421,9 +12421,12 @@
    "compose": "{text}",
    "example": "1\n2\n3",
    "submitLabel": "倒序",
-   "hint": "粘贴文本，点击「倒序」将行顺序完全颠倒，文本行倒序结果即时展示。",
+   "hint": "粘贴文本后点击「倒序」，把行顺序完全颠倒（空行与空白行保留原样）；空/纯空白/超长/输出超限时提示修正；给出行倒序结果文本、四宫格与去除/行数/输出字符统计账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「倒序」",
    "result": {
+    "view": "rv06",
+    "title": "行倒序结果",
+    "tag": "文本清洗 · 行倒序账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12451,7 +12454,17 @@
       "text": "a\n\nb"
      }
     }
-   ]
+   ],
+   "shape": "text-reverse-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "text-reverse-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "text::indent": {
    "toolset": "text",
