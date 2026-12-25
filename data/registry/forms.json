@@ -62496,6 +62496,103 @@
      }
     }
    ]
+  },
+  "engunit::chain": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "z1",
+     "type": "number",
+     "label": "主动齿数 z1",
+     "default": "21",
+     "step": "any",
+     "placeholder": "例如 21"
+    },
+    {
+     "id": "z2",
+     "type": "number",
+     "label": "从动齿数 z2",
+     "default": "42",
+     "step": "any",
+     "placeholder": "例如 42"
+    },
+    {
+     "id": "p",
+     "type": "number",
+     "label": "节距 p（mm）",
+     "default": "12.7",
+     "step": "any",
+     "placeholder": "例如 12.7"
+    },
+    {
+     "id": "n1",
+     "type": "number",
+     "label": "主动转速 n1（rpm）",
+     "default": "1000",
+     "step": "any",
+     "placeholder": "例如 1000"
+    }
+   ],
+   "compose": "{z1},{z2},{p},{n1}",
+   "example": "21,42,12.7,1000",
+   "submitLabel": "计算",
+   "hint": "输入主动齿数 z1、从动齿数 z2、节距 p(mm) 与主动转速 n1(rpm) 后点击「计算」得到链速 m/s 与传动比（v=z1·p·n1/60000，i=z2/z1）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 chain 统计 TSV。",
+   "empty": "输入 z1、z2、p、n1 后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "链传动速度 结果",
+    "tag": "chain · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-chain-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-chain-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 21/42",
+     "values": {
+      "z1": "21",
+      "z2": "42",
+      "p": "12.7",
+      "n1": "1000"
+     }
+    },
+    {
+     "label": "17/34",
+     "values": {
+      "z1": "17",
+      "z2": "34",
+      "p": "12.7",
+      "n1": "1000"
+     }
+    },
+    {
+     "label": "25/50",
+     "values": {
+      "z1": "25",
+      "z2": "50",
+      "p": "15.875",
+      "n1": "800"
+     }
+    },
+    {
+     "label": "100/200",
+     "values": {
+      "z1": "100",
+      "z2": "200",
+      "p": "25.4",
+      "n1": "1500"
+     }
+    }
+   ]
   }
  }
 }
