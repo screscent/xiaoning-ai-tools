@@ -61798,6 +61798,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::top": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待统计文本",
+     "default": "公园里的花开了，大家都来公园看花。Hello world hello world test 123。",
+     "placeholder": "首行可写 TopN（如 20），其后粘贴文本"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "公园里的花开了，大家都来公园看花。Hello world hello world test 123。",
+   "submitLabel": "计算",
+   "hint": "粘贴文本后点击「计算」；首行可写 TopN 1-50（默认 10），其后为正文；中文取 2 字 bigram、英文取 3 字符以上小写词，过滤停用词后按频次降序输出 TopN 与相对权重；空/纯空白/超长/输出超限时提示修正；点击「计算」查看词频 TopN 结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "词频 TopN 结果",
+    "tag": "textanalysis · 词频 TopN 账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "公园里的花开了，大家都来公园看花。Hello world hello world test 123。"
+     }
+    },
+    {
+     "label": "中文词频",
+     "values": {
+      "value": "公园里的花开了"
+     }
+    },
+    {
+     "label": "英文词频",
+     "values": {
+      "value": "Hello world hello WORLD test"
+     }
+    },
+    {
+     "label": "权重",
+     "values": {
+      "value": "abc abc abc def def ghi"
+     }
+    }
+   ],
+   "shape": "textanalysis-top-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-top-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
