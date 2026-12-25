@@ -11567,9 +11567,12 @@
    "compose": "{text}",
    "example": "香蕉\n苹果\n橙子",
    "submitLabel": "排序",
-   "hint": "粘贴文本，点击「排序」按中文拼音/字母升序排列，文本排序结果即时展示。",
+   "hint": "粘贴文本后点击「排序」，按中文拼音/字母升序排列（空行与空白行保留原样）；空/纯空白/超长/输出超限时提示修正；给出行排序结果文本、四宫格与去除/行数/输出字符统计账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「排序」",
    "result": {
+    "view": "rv06",
+    "title": "行排序结果",
+    "tag": "文本清洗 · 行排序账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -11597,7 +11600,17 @@
       "text": "apple\n苹果\nbanana"
      }
     }
-   ]
+   ],
+   "shape": "text-sort-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "text-sort-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "text::lineno": {
    "toolset": "text",
