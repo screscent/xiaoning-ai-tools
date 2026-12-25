@@ -61736,6 +61736,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::summary": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待摘要长文",
+     "default": "今天天气很好，我们去公园散步吧。公园里的花开了，大家都来公园看花！你觉得公园怎么样？还有更多活动等着大家。",
+     "placeholder": "首行可写摘要句数（默认 3），其后粘贴长文"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "今天天气很好，我们去公园散步吧。公园里的花开了，大家都来公园看花！你觉得公园怎么样？还有更多活动等着大家。",
+   "submitLabel": "计算",
+   "hint": "粘贴长文后点击「计算」；首行可写摘要句数 1-10（默认 3），其后为正文；按词频与位置抽取要点并给出压缩比，句数不足时直接拼接；空/纯空白/超长/输出超限时提示修正；点击「计算」查看抽取式摘要结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴长文后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "抽取式摘要结果",
+    "tag": "textanalysis · 抽取式摘要账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "今天天气很好，我们去公园散步吧。公园里的花开了，大家都来公园看花！你觉得公园怎么样？还有更多活动等着大家。"
+     }
+    },
+    {
+     "label": "无需抽取",
+     "values": {
+      "value": "今天天气很好。我们去公园散步吧。"
+     }
+    },
+    {
+     "label": "限 1 句",
+     "values": {
+      "value": "1\n今天天气很好我们去公园散步。公园里的花开了大家都来看。你觉得公园怎么样还有活动。"
+     }
+    },
+    {
+     "label": "重复词",
+     "values": {
+      "value": "摘要摘要摘要摘要摘要摘要。摘要摘要摘要摘要摘要摘要。普通句子内容。另一个普通句子。"
+     }
+    }
+   ],
+   "shape": "textanalysis-summary-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-summary-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
