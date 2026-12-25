@@ -61426,6 +61426,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::sensitive": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待扫描文案",
+     "default": "全网最低价，联系 13800138000，邮箱 test@example.com",
+     "placeholder": "粘贴文案后点击「计算」；扫描广告极限词与手机号/身份证/邮箱"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "全网最低价，联系 13800138000，邮箱 test@example.com",
+   "submitLabel": "计算",
+   "hint": "粘贴文案后点击「计算」；扫描广告极限词（最佳/最好/最低/最高/第一/唯一/首个/顶级/极致/国家级/世界级/100%/绝对/万能/永久/全网最）与手机号/身份证/邮箱命中，按极限词、手机号、身份证、邮箱顺序汇总；空/纯空白/超长时提示修正；点击「计算」查看极限词与隐私扫描结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文案后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "极限词与隐私扫描结果",
+    "tag": "textanalysis · 极限词与隐私扫描账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "全网最低价，联系 13800138000，邮箱 test@example.com"
+     }
+    },
+    {
+     "label": "全命中",
+     "values": {
+      "value": "全网最 最佳 电话 13800138000 身份证 110101199003078888 邮箱 a@b.c"
+     }
+    },
+    {
+     "label": "无命中",
+     "values": {
+      "value": "这是一段普通文案，没有敏感内容。"
+     }
+    },
+    {
+     "label": "仅手机号",
+     "values": {
+      "value": "联系电话 13800138000"
+     }
+    }
+   ],
+   "shape": "textanalysis-sensitive-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-sensitive-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
