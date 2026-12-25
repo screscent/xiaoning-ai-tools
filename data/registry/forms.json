@@ -11892,9 +11892,12 @@
    "compose": "{spaces}\n{text}",
    "example": "4\n\tA\n\t\tB",
    "submitLabel": "转换",
-   "hint": "设置每个 Tab 替换的空格数并粘贴文本，点击「转换」，文本Tab转空格结果即时展示。",
+   "hint": "设置每个 Tab 替换的空格数（1–8）并粘贴文本，点击「转换」，给出转换结果文本、四宫格与去除/行数/输出字符统计账本；空/纯空白/超长/输出超限时提示修正；账本支持 TSV 导出。",
    "empty": "设置空格数并粘贴文本后点击「转换」",
    "result": {
+    "view": "rv06",
+    "title": "Tab 转空格结果",
+    "tag": "文本清洗 · Tab 转空格账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -11926,7 +11929,17 @@
       "text": "a\tb\tc"
      }
     }
-   ]
+   ],
+   "shape": "text-tab-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "text-tab-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "text::full2half": {
    "toolset": "text",
