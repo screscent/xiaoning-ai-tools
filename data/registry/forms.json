@@ -61364,6 +61364,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::repwords": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待检测文本",
+     "default": "This is the the test.\n中文测试的的重复。",
+     "placeholder": "粘贴文本后点击「计算」；检测 the the / 中文中文 等相邻重复词"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "This is the the test.\n中文测试的的重复。",
+   "submitLabel": "计算",
+   "hint": "粘贴文本后点击「计算」；检测相邻重复的英文词（the the，忽略大小写）与中文双字叠词（如 的的的的）并最多列出 20 条；空/纯空白/超长/输出超限时提示修正；点击「计算」查看相邻重复词检测结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "相邻重复词检测结果",
+    "tag": "textanalysis · 相邻重复词检测账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "This is the the test.\n中文测试的的重复。"
+     }
+    },
+    {
+     "label": "英文",
+     "values": {
+      "value": "the the"
+     }
+    },
+    {
+     "label": "中文",
+     "values": {
+      "value": "测试测试"
+     }
+    },
+    {
+     "label": "无重复",
+     "values": {
+      "value": "hello world nothing here"
+     }
+    }
+   ],
+   "shape": "textanalysis-repwords-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-repwords-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
