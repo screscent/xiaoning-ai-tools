@@ -12195,9 +12195,12 @@
    "compose": "{width}\n{text}",
    "example": "20\n这是一段用于测试按宽度折行的中文文本",
    "submitLabel": "折行",
-   "hint": "设置每行宽度并粘贴文本，点击「折行」，文本按宽度折行结果即时展示（中文按 2 列）。",
+   "hint": "设置每行宽度并粘贴文本，点击「折行」，按显示宽度折行（中文与全角标点按 2 列，其余按 1 列）；空/纯空白/正文空/超长/输出超限时提示修正；给出折行结果文本、四宫格与去除/行数/输出字符统计账本；账本支持 TSV 导出。",
    "empty": "设置宽度并粘贴文本后点击「折行」",
    "result": {
+    "view": "rv06",
+    "title": "按宽度折行结果",
+    "tag": "文本清洗 · 按宽度折行账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12229,7 +12232,17 @@
       "text": "这是一段用于测试按宽度折行的中文文本"
      }
     }
-   ]
+   ],
+   "shape": "text-fold-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "text-fold-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "text::sortlen": {
    "toolset": "text",
