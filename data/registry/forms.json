@@ -62148,6 +62148,99 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "engunit::accel": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "v",
+     "type": "number",
+     "label": "数值",
+     "default": "9.80665",
+     "step": "any",
+     "placeholder": "例如 9.80665"
+    },
+    {
+     "id": "unit",
+     "type": "select",
+     "label": "输入单位",
+     "default": "m/s2",
+     "options": [
+      {
+       "value": "m/s2",
+       "label": "m/s²（米每二次方秒）"
+      },
+      {
+       "value": "g",
+       "label": "g（标准重力）"
+      },
+      {
+       "value": "ft/s2",
+       "label": "ft/s²（英尺每二次方秒）"
+      },
+      {
+       "value": "gal",
+       "label": "Gal（伽，cm/s²）"
+      },
+      {
+       "value": "in/s2",
+       "label": "in/s²（英寸每二次方秒）"
+      }
+     ]
+    }
+   ],
+   "compose": "{v} {unit}",
+   "example": "9.80665 m/s2",
+   "submitLabel": "计算",
+   "hint": "输入数值与单位后点击「计算」得到加速度换算（m/s2、g、ft/s2、Gal、in/s2 五行结果）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 accel 统计 TSV。",
+   "empty": "输入数值与单位后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "加速度换算 结果",
+    "tag": "accel · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-accel-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-accel-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 1g",
+     "values": {
+      "v": "9.80665",
+      "unit": "m/s2"
+     }
+    },
+    {
+     "label": "标准重力",
+     "values": {
+      "v": "1",
+      "unit": "g"
+     }
+    },
+    {
+     "label": "32.174 ft/s²",
+     "values": {
+      "v": "32.174",
+      "unit": "ft/s2"
+     }
+    },
+    {
+     "label": "0.01 Gal",
+     "values": {
+      "v": "0.01",
+      "unit": "gal"
+     }
+    }
+   ]
   }
  }
 }
