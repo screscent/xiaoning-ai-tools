@@ -11445,9 +11445,12 @@
    "compose": "{text}",
    "example": "a\n\nb",
    "submitLabel": "去空行",
-   "hint": "粘贴文本，点击「去空行」删除所有空白行，文本去空行结果即时展示。",
+   "hint": "粘贴文本后点击「去空行」，删除所有空白行（仅含空格/制表符/全角空格的行也删除，保留行原样输出）；空/纯空白/超长/输出超限时提示修正；给出去空行结果文本、四宫格与去除/行数/输出字符统计账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「去空行」",
    "result": {
+    "view": "rv06",
+    "title": "去空行结果",
+    "tag": "文本清洗 · 去空行账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -11475,7 +11478,17 @@
       "text": "a\n\nb\n\nc"
      }
     }
-   ]
+   ],
+   "shape": "text-noempty-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "text-noempty-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "text::dedupe": {
    "toolset": "text",
