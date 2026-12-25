@@ -61488,6 +61488,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::sentdist": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待统计文本",
+     "default": "今天天气很好。我们去公园散步吧！你觉得怎么样？",
+     "placeholder": "粘贴文本后点击「计算」；按句长分桶统计句数并画条形"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "今天天气很好。我们去公园散步吧！你觉得怎么样？",
+   "submitLabel": "计算",
+   "hint": "粘贴文本后点击「计算」；按 。！？!?；; 与换行切分句子，按 UTF-16 字符数分 6 桶（0-10/11-20/21-30/31-40/41-60/61+）统计句数并画占比条，给出平均句长；空/纯空白/超长时提示修正；点击「计算」查看句长分布结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "句长分布结果",
+    "tag": "textanalysis · 句长分布账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "今天天气很好。我们去公园散步吧！你觉得怎么样？"
+     }
+    },
+    {
+     "label": "分桶边界",
+     "values": {
+      "value": "aaaaaaaaaa。bbbbbbbbbbb。bbbbbbbbbbbbbbbbbbbb。ccccccccccccccccccccc。cccccccccccccccccccccccccccccc。ddddddddddddddddddddddddddddddd。dddddddddddddddddddddddddddddddddddddddd。eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee。eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee。fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+     }
+    },
+    {
+     "label": "全桶",
+     "values": {
+      "value": "aaaaa。bbbbbbbbbbbbbbb。ccccccccccccccccccccccccc。ddddddddddddddddddddddddddddddddddd。eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee。fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+     }
+    },
+    {
+     "label": "长句",
+     "values": {
+      "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     }
+    }
+   ],
+   "shape": "textanalysis-sentdist-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-sentdist-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
