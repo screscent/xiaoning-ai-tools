@@ -347,11 +347,27 @@ function textStriphtmlWrap(s){
 }
 
 function tStripHtml(s){const t=String(s);if(!t.trim())return '请输入要处理的文本';return t.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<style[\s\S]*?<\/style>/gi,'').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").split(/\r?\n/).map(x=>x.trim()).join('\n').replace(/\n{3,}/g,'\n\n')}
+function textTextstatWrap(s){
+  const LIMITS={input:12000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'text';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入文本：粘贴后点击「计算」','text');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 12000 个输入字符','text');
+  const rawOut=tTextStat(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','text');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length,removed=inputChars-outputChars;
+  const itemsArr=[['去除字符',removed],['输出行数',outputLines],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RZC'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'textstat',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,removed:removed,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTextTextstatLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function tTextStat(s){const text=String(s);if(!text.trim())return '请输入要处理的文本';const lines=text.split(/\r?\n/);return ['行数：'+lines.length,'非空行：'+lines.filter(x=>x.trim()).length,'字符数（含空白）：'+Array.from(text).length,'字符数（不含空白）：'+Array.from(text.replace(/\s/g,'')).length,'英文单词/数字串：'+(text.trim().match(/[A-Za-z0-9_]+/g)||[]).length,'中文字数：'+(text.match(/[\u4e00-\u9fa5]/g)||[]).length].join('\n')}
 
 function rgbOf(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
 function shift(h,p){let [r,g,b]=rgbOf(h);const f=v=>Math.max(0,Math.min(255,Math.round(v+255*p))).toString(16).padStart(2,'0');return '#'+f(r)+f(g)+f(b)}
 
-const GEN={ trim:tTrim,noempty:textNoEmptyWrap,dedupe:textDedupeWrap,sort:textSortWrap,lineno:textLinenoWrap,affix:textAffixWrap,upper:tUpper,lower:textLowerWrap,tab:textTabWrap,full2half:textFull2HalfWrap,squeeze:textSqueezeWrap,join:textJoinWrap,crlf:textCrlfWrap,spchars:textSpcharsWrap,fold:textFoldWrap,sortlen:textSortlenWrap,sortnum:textSortnumWrap,reverse:textReverseWrap,indent:textIndentWrap,renumber:textRenumberWrap,striphtml:textStriphtmlWrap,textstat:tTextStat };
+const GEN={ trim:tTrim,noempty:textNoEmptyWrap,dedupe:textDedupeWrap,sort:textSortWrap,lineno:textLinenoWrap,affix:textAffixWrap,upper:tUpper,lower:textLowerWrap,tab:textTabWrap,full2half:textFull2HalfWrap,squeeze:textSqueezeWrap,join:textJoinWrap,crlf:textCrlfWrap,spchars:textSpcharsWrap,fold:textFoldWrap,sortlen:textSortlenWrap,sortnum:textSortnumWrap,reverse:textReverseWrap,indent:textIndentWrap,renumber:textRenumberWrap,striphtml:textStriphtmlWrap,textstat:textTextstatWrap };
 
 window.TOOLSET_GEN=GEN;

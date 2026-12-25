@@ -12817,9 +12817,12 @@
    "compose": "{text}",
    "example": "你好 world\n第二行",
    "submitLabel": "统计",
-   "hint": "粘贴文本，点击「统计」查看行数/字符/词数/中文字数，文本统计结果即时展示。",
+   "hint": "粘贴文本后点击「统计」，给出行数、非空行、字符数（含空白/不含空白）、英文单词/数字串与中文字数的 6 行统计摘要；空/纯空白/超长时提示修正；给出四宫格与去除/行数/输出字符统计账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「统计」",
    "result": {
+    "view": "rv06",
+    "title": "文本统计结果",
+    "tag": "文本清洗 · 文本统计账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12847,7 +12850,17 @@
       "text": "abc 123 def"
      }
     }
-   ]
+   ],
+   "shape": "text-textstat-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "text-textstat-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "pct": {
    "toolset": "num",
