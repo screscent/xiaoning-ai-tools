@@ -11493,9 +11493,12 @@
    "compose": "{text}",
    "example": "a\nb\na\nb",
    "submitLabel": "去重",
-   "hint": "粘贴文本，点击「去重」删除重复行并保留首次出现，文本去重结果即时展示。",
+   "hint": "粘贴文本后点击「去重」，删除重复行并保留首次出现；空/纯空白/超长/输出超限时提示修正；给出去重结果文本、四宫格与去除/行数/输出字符统计账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「去重」",
    "result": {
+    "view": "rv06",
+    "title": "行去重结果",
+    "tag": "文本清洗 · 行去重账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -11523,7 +11526,17 @@
       "text": "x\nx\nx"
      }
     }
-   ]
+   ],
+   "shape": "text-dedupe-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "text-dedupe-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "text::sort": {
    "toolset": "text",
