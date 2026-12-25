@@ -11602,9 +11602,12 @@
    "compose": "{text}",
    "example": "苹果\n香蕉\n橙子",
    "submitLabel": "加行号",
-   "hint": "粘贴文本，点击「加行号」为每行前添加序号，文本加行号结果即时展示。",
+   "hint": "粘贴文本后点击「加行号」，为每行前添加「序号. 」前缀（序号从 1 起）；空/纯空白/超长/输出超限时提示修正；给出加行号结果文本、四宫格与去除/行数/输出字符统计账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「加行号」",
    "result": {
+    "view": "rv06",
+    "title": "加行号结果",
+    "tag": "文本清洗 · 加行号账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -11632,7 +11635,17 @@
       "text": "行1\n行2\n行3\n行4\n行5\n行6\n行7\n行8\n行9\n行10"
      }
     }
-   ]
+   ],
+   "shape": "text-lineno-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "text-lineno-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "text::affix": {
    "toolset": "text",
