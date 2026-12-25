@@ -12399,9 +12399,12 @@
    "compose": "{text}",
    "example": "10\n2\n30",
    "submitLabel": "按数值排序",
-   "hint": "粘贴文本，点击「按数值排序」提取每行首个数字按数值升序，无数字行排最后，文本按数值排序结果即时展示。",
+   "hint": "粘贴文本后点击「按数值排序」，提取每行首个数字按数值升序（无数字行排最后且稳定；等值保持原序；空行与空白行保留原样）；空/纯空白/超长/输出超限时提示修正；给出按数值排序结果文本、四宫格与去除/行数/输出字符统计账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「按数值排序」",
    "result": {
+    "view": "rv06",
+    "title": "按数值排序结果",
+    "tag": "文本清洗 · 按数值排序账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12429,7 +12432,17 @@
       "text": "1.5\n1.25\n2"
      }
     }
-   ]
+   ],
+   "shape": "text-sortnum-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "text-sortnum-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "text::reverse": {
    "toolset": "text",
