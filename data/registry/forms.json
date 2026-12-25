@@ -11892,9 +11892,12 @@
    "compose": "{text}",
    "example": "ＡＢＣ１２３\n你好，世界！",
    "submitLabel": "转半角",
-   "hint": "粘贴文本，点击「转半角」把全角字母/标点/空格转为半角，文本全角转半角结果即时展示。",
+   "hint": "粘贴文本后点击「转半角」，把全角字母/标点/空格转为半角（其余字符保持不变）；空/纯空白/超长/输出超限时提示修正；给出转换结果文本、四宫格与去除/行数/输出字符统计账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「转半角」",
    "result": {
+    "view": "rv06",
+    "title": "全角转半角结果",
+    "tag": "文本清洗 · 全角转半角账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -11922,7 +11925,17 @@
       "text": "Ｔｒａｅ　ＡＩ，你好！"
      }
     }
-   ]
+   ],
+   "shape": "text-full2half-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "text-full2half-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "text::squeeze": {
    "toolset": "text",
