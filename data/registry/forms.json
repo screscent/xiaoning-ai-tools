@@ -62326,6 +62326,91 @@
      }
     }
    ]
+  },
+  "engunit::belt": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "d1",
+     "type": "number",
+     "label": "主动轮直径 d1（mm）",
+     "default": "100",
+     "step": "any",
+     "placeholder": "例如 100"
+    },
+    {
+     "id": "d2",
+     "type": "number",
+     "label": "从动轮直径 d2（mm）",
+     "default": "250",
+     "step": "any",
+     "placeholder": "例如 250"
+    },
+    {
+     "id": "n1",
+     "type": "number",
+     "label": "主动转速 n1（rpm）",
+     "default": "1450",
+     "step": "any",
+     "placeholder": "例如 1450"
+    }
+   ],
+   "compose": "{d1},{d2},{n1}",
+   "example": "100,250,1450",
+   "submitLabel": "计算",
+   "hint": "输入主动轮直径 d1(mm)、从动轮直径 d2(mm) 与主动转速 n1(rpm) 后点击「计算」得到带传动比与从动转速（i=d2/d1）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 belt 统计 TSV。",
+   "empty": "输入 d1、d2、n1 后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "带传动比 结果",
+    "tag": "belt · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-belt-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-belt-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 100/250",
+     "values": {
+      "d1": "100",
+      "d2": "250",
+      "n1": "1450"
+     }
+    },
+    {
+     "label": "增速 50/120",
+     "values": {
+      "d1": "50",
+      "d2": "120",
+      "n1": "2900"
+     }
+    },
+    {
+     "label": "等径 1:1",
+     "values": {
+      "d1": "100",
+      "d2": "100",
+      "n1": "1450"
+     }
+    },
+    {
+     "label": "减速 200/50",
+     "values": {
+      "d1": "200",
+      "d2": "50",
+      "n1": "750"
+     }
+    }
+   ]
   }
  }
 }
