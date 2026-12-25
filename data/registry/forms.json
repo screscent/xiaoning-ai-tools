@@ -12214,9 +12214,12 @@
    "compose": "{text}",
    "example": "a b\nc　d",
    "submitLabel": "清理空白",
-   "hint": "粘贴文本，点击「清理空白」清除不间断空格、零宽字符与全角空格，文本特殊空白清理结果即时展示。",
+   "hint": "粘贴文本后点击「清理空白」，清除不间断空格、零宽字符与全角空格（NBSP/全角空格转普通空格，零宽字符删除）；空/纯空白/超长/输出超限时提示修正；给出特殊空白清理结果文本、四宫格与去除/行数/输出字符统计账本；账本支持 TSV 导出。",
    "empty": "粘贴文本后点击「清理空白」",
    "result": {
+    "view": "rv06",
+    "title": "特殊空白清理结果",
+    "tag": "文本清洗 · 特殊空白清理账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12244,7 +12247,17 @@
       "text": "姓 名​　值"
      }
     }
-   ]
+   ],
+   "shape": "text-spchars-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "text-spchars-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "text::fold": {
    "toolset": "text",

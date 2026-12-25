@@ -167,6 +167,22 @@ function textCrlfWrap(s){
 }
 
 function tCrlf(s){const t=String(s);const lines=t.split(/\r?\n/);const mode=(lines.shift()||'LF').trim().toUpperCase();const body=lines.join('\n');if(!body.trim())return '请输入要处理的文本';const eol=mode==='CRLF'?'\r\n':(mode==='CR'?'\r':'\n');return body.replace(/\n/g,eol)}
+function textSpcharsWrap(s){
+  const LIMITS={input:12000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'text';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入文本：粘贴后点击「计算」','text');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 12000 个输入字符','text');
+  const rawOut=tSpchars(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','text');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length,removed=inputChars-outputChars;
+  const itemsArr=[['去除字符',removed],['输出行数',outputLines],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RYY'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'spchars',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,removed:removed,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTextSpcharsLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function tSpchars(s){const t=String(s);if(!t.trim())return '请输入要处理的文本';return t.replace(/\u00A0/g,' ').replace(/[\u200B-\u200D\uFEFF]/g,'').replace(/\u3000/g,' ')}
 function textFoldWrap(s){
   const LIMITS={input:12000,output:10000};
@@ -285,6 +301,6 @@ function tTextStat(s){const text=String(s);if(!text.trim())return '请输入要�
 function rgbOf(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
 function shift(h,p){let [r,g,b]=rgbOf(h);const f=v=>Math.max(0,Math.min(255,Math.round(v+255*p))).toString(16).padStart(2,'0');return '#'+f(r)+f(g)+f(b)}
 
-const GEN={ trim:tTrim,noempty:textNoEmptyWrap,dedupe:textDedupeWrap,sort:textSortWrap,lineno:textLinenoWrap,affix:textAffixWrap,upper:tUpper,lower:textLowerWrap,tab:tTab,full2half:textFull2HalfWrap,squeeze:tSqueeze,join:textJoinWrap,crlf:textCrlfWrap,spchars:tSpchars,fold:textFoldWrap,sortlen:textSortlenWrap,sortnum:textSortnumWrap,reverse:textReverseWrap,indent:textIndentWrap,renumber:textRenumberWrap,striphtml:tStripHtml,textstat:tTextStat };
+const GEN={ trim:tTrim,noempty:textNoEmptyWrap,dedupe:textDedupeWrap,sort:textSortWrap,lineno:textLinenoWrap,affix:textAffixWrap,upper:tUpper,lower:textLowerWrap,tab:tTab,full2half:textFull2HalfWrap,squeeze:tSqueeze,join:textJoinWrap,crlf:textCrlfWrap,spchars:textSpcharsWrap,fold:textFoldWrap,sortlen:textSortlenWrap,sortnum:textSortnumWrap,reverse:textReverseWrap,indent:textIndentWrap,renumber:textRenumberWrap,striphtml:tStripHtml,textstat:tTextStat };
 
 window.TOOLSET_GEN=GEN;
