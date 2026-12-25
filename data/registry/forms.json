@@ -12010,9 +12010,12 @@
    "compose": "{sep}\n{text}",
    "example": ",\n苹果\n香蕉\n橙子",
    "submitLabel": "合并",
-   "hint": "填写分隔符并粘贴多行文本，点击「合并」，文本多行合并结果即时展示。",
+   "hint": "填写分隔符并粘贴多行文本，点击「合并」，把多行合并成一行（空白行自动过滤）；空/纯空白/正文空/超长/输出超限时提示修正；给出合并结果文本、四宫格与去除/行数/输出字符统计账本；账本支持 TSV 导出。",
    "empty": "填写分隔符并粘贴文本后点击「合并」",
    "result": {
+    "view": "rv06",
+    "title": "多行合并结果",
+    "tag": "文本清洗 · 多行合并账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12044,7 +12047,17 @@
       "text": "a\n\nb"
      }
     }
-   ]
+   ],
+   "shape": "text-join-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "text-join-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "text::crlf": {
    "toolset": "text",
