@@ -61116,6 +61116,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::punct": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待统计文本",
+     "default": "中文，标点。English, punct! (test)；混合“引号”…",
+     "placeholder": "粘贴文本后点击「计算」；统计中英文标点计数、标点密度与各标点频次"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "中文，标点。English, punct! (test)；混合“引号”…",
+   "submitLabel": "计算",
+   "hint": "粘贴文本后点击「计算」；统计中文标点与英文标点计数、标点密度与各标点出现次数；空/纯空白/超长时提示修正；点击「计算」查看标点统计结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "标点统计结果",
+    "tag": "textanalysis · 标点统计账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "中文，标点。English, punct! (test)；混合“引号”…"
+     }
+    },
+    {
+     "label": "纯中文",
+     "values": {
+      "value": "你好，世界。再见！"
+     }
+    },
+    {
+     "label": "纯英文",
+     "values": {
+      "value": "Hello, world! How are you? (yes)"
+     }
+    },
+    {
+     "label": "无标点",
+     "values": {
+      "value": "没有标点的一段文字"
+     }
+    }
+   ],
+   "shape": "textanalysis-punct-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-punct-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
