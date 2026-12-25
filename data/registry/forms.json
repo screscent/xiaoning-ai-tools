@@ -61178,6 +61178,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::punctnorm": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待统一文本",
+     "default": "你好,世界.这是测试!对吗?中文;冒号:结束。",
+     "placeholder": "粘贴文本后点击「计算」；中文后的半角 , . ! ? ; : 统一为全角"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "你好,世界.这是测试!对吗?中文;冒号:结束。",
+   "submitLabel": "计算",
+   "hint": "粘贴文本后点击「计算」；将中文后的半角 , . ! ? ; : 统一为全角并报告统一处数；空/纯空白/超长/输出超限时提示修正；点击「计算」查看中文标点统一结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "中文标点统一结果",
+    "tag": "textanalysis · 中文标点统一账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "你好,世界.这是测试!对吗?中文;冒号:结束。"
+     }
+    },
+    {
+     "label": "全角",
+     "values": {
+      "value": "中文，全角标点。没有半角问题"
+     }
+    },
+    {
+     "label": "英文",
+     "values": {
+      "value": "Hello, world! How are you? (yes)"
+     }
+    },
+    {
+     "label": "空格",
+     "values": {
+      "value": "中文 , 标点"
+     }
+    }
+   ],
+   "shape": "textanalysis-punctnorm-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-punctnorm-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
