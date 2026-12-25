@@ -11651,9 +11651,12 @@
    "compose": "{prefix}|{suffix}\n{text}",
    "example": "【|】\n重要\n注意\n提醒",
    "submitLabel": "包裹",
-   "hint": "填写前缀与后缀并粘贴文本，点击「包裹」逐行包裹，文本批量前后缀结果即时展示。",
+   "hint": "填写前缀与后缀并粘贴文本，点击「包裹」逐行包裹；首行以「前缀|后缀」形式包裹每一行（含空行）；正文为空时提示；空/纯空白/超长/输出超限时提示修正；给出包裹结果文本、四宫格与去除/行数/输出字符统计账本；账本支持 TSV 导出。",
    "empty": "填写前缀与后缀并粘贴文本后点击「包裹」",
    "result": {
+    "view": "rv06",
+    "title": "批量前后缀结果",
+    "tag": "文本清洗 · 批量前后缀账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -11689,7 +11692,17 @@
       "text": "a@x.com\nb@y.com"
      }
     }
-   ]
+   ],
+   "shape": "text-affix-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "text-affix-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "text::upper": {
    "toolset": "text",
