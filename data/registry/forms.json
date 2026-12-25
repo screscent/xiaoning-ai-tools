@@ -62411,6 +62411,91 @@
      }
     }
    ]
+  },
+  "engunit::bolttorque": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "T",
+     "type": "number",
+     "label": "拧紧扭矩 T（N·m）",
+     "default": "100",
+     "step": "any",
+     "placeholder": "例如 100"
+    },
+    {
+     "id": "d",
+     "type": "number",
+     "label": "螺纹公称直径 d（mm）",
+     "default": "12",
+     "step": "any",
+     "placeholder": "例如 12"
+    },
+    {
+     "id": "K",
+     "type": "number",
+     "label": "摩擦系数 K",
+     "default": "0.2",
+     "step": "any",
+     "placeholder": "例如 0.2"
+    }
+   ],
+   "compose": "{T},{d},{K}",
+   "example": "100,12,0.2",
+   "submitLabel": "计算",
+   "hint": "输入拧紧扭矩 T(N·m)、螺纹公称直径 d(mm) 与摩擦系数 K（常取 0.2）后点击「计算」得到螺栓预紧力 kN（F=T/(K×d)）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 bolttorque 统计 TSV。",
+   "empty": "输入 T、d、K 后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "螺栓预紧力矩 结果",
+    "tag": "bolttorque · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-bolttorque-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-bolttorque-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 100N·m",
+     "values": {
+      "T": "100",
+      "d": "12",
+      "K": "0.2"
+     }
+    },
+    {
+     "label": "50N·m/10mm",
+     "values": {
+      "T": "50",
+      "d": "10",
+      "K": "0.2"
+     }
+    },
+    {
+     "label": "200N·m/16mm",
+     "values": {
+      "T": "200",
+      "d": "16",
+      "K": "0.2"
+     }
+    },
+    {
+     "label": "500N·m/20mm",
+     "values": {
+      "T": "500",
+      "d": "20",
+      "K": "0.2"
+     }
+    }
+   ]
   }
  }
 }

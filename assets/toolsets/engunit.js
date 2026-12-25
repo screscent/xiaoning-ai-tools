@@ -4958,6 +4958,27 @@ function gearCalc(s){
   if(!(m>0&&z>0))return '模数与齿数需大于 0';
   return '模数 '+m+' mm｜齿数 '+z+'\n分度圆直径 '+fmtNum(m*z)+' mm\n齿顶圆 ≈ '+fmtNum(m*(z+2))+' mm\n齿根圆 ≈ '+fmtNum(m*(z-2.5))+' mm\n齿距 '+fmtNum(Math.PI*m)+' mm\n径节 DP ≈ '+fmtNum(25.4/m)+'\n\n（d = m × z）';
 }
+function engunitBoltWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'T';return out};
+  const sval=String(s==null?'':s);
+  if(!sval.trim())return fail('请输入拧紧扭矩 T、螺纹公称直径 d 与摩擦系数 K：点击「计算」','T');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','T');
+  const a=engNums(sval);
+  if(!a||a.length<2)return fail('格式：100,12[,0.2]（拧紧扭矩N·m, 螺纹公称直径mm, 摩擦系数K）','T');
+  const T=a[0],d=a[1],K=a.length>=3?a[2]:0.2;
+  if(!(d>0))return fail('直径需大于 0','d');
+  if(!(K>0))return fail('摩擦系数 K 需大于 0','K');
+  const rawOut=boltTorqueCalc(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','T');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RZJ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYBoltLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function boltTorqueCalc(s){
   const p=engNums(s,2);
   if(!p)return '格式：100,12[,0.2]（拧紧扭矩N·m, 螺纹公称直径mm, 摩擦系数K）';
@@ -5074,6 +5095,6 @@ function engSection(s){
   const b=a[0],h=a[1]; if(b<=0||h<=0)return '宽高需大于 0';
   return 'b '+b+' / h '+h+' mm\n惯性矩 I '+(b*Math.pow(h,3)/12/1e4).toFixed(2)+' cm⁴\n截面模量 W '+(b*Math.pow(h,2)/6/1e3).toFixed(2)+' cm³';
 }
-const GEN={ press:pressConv,power:powerConv,energy:energyConv,torque:torqueConv,flow:flowConv,density:densityConv,viscosity:viscosityConv,thermal:thermalConv,speed:speedConv,rpm:rpmConv,massflow:massFlowConv,accel:engunitAccelWrap,kinevis:kinevisConv,mesh:meshConv,tpn:tpnCalc,pipeflow:pipeflowCalc,heatload:heatloadCalc,fanpower:fanpowerCalc,thermalexp:thermalexpCalc,gear:gearCalc,bolttorque:boltTorqueCalc,bearing:engunitBearingWrap,spring:engSpringRate,belt:engunitBeltWrap,chain:engChainSpeed,thread:engThreadAngle,fit:engFitClearance,hardness:engHardness,pump:engPumpPower,lmtd:engLmtd,section:engSection };
+const GEN={ press:pressConv,power:powerConv,energy:energyConv,torque:torqueConv,flow:flowConv,density:densityConv,viscosity:viscosityConv,thermal:thermalConv,speed:speedConv,rpm:rpmConv,massflow:massFlowConv,accel:engunitAccelWrap,kinevis:kinevisConv,mesh:meshConv,tpn:tpnCalc,pipeflow:pipeflowCalc,heatload:heatloadCalc,fanpower:fanpowerCalc,thermalexp:thermalexpCalc,gear:gearCalc,bolttorque:engunitBoltWrap,bearing:engunitBearingWrap,spring:engSpringRate,belt:engunitBeltWrap,chain:engChainSpeed,thread:engThreadAngle,fit:engFitClearance,hardness:engHardness,pump:engPumpPower,lmtd:engLmtd,section:engSection };
 
 window.TOOLSET_GEN=GEN;
