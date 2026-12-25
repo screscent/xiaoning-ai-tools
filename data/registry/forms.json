@@ -61240,6 +61240,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::read": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待评估文本",
+     "default": "这是第一句。这是第二句！这是第三句？",
+     "placeholder": "粘贴文本后点击「计算」；按 。！？!?；; 分句评估易读/中等/偏难"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "这是第一句。这是第二句！这是第三句？",
+   "submitLabel": "计算",
+   "hint": "粘贴文本后点击「计算」；统计句子数、平均句长与长句(>40字)占比并给出易读/中等/偏难评级与建议；空/纯空白/超长时提示修正；点击「计算」查看可读性评级结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "可读性评级结果",
+    "tag": "textanalysis · 可读性评级账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "这是第一句。这是第二句！这是第三句？"
+     }
+    },
+    {
+     "label": "易读",
+     "values": {
+      "value": "你好。世界。再见。"
+     }
+    },
+    {
+     "label": "中等",
+     "values": {
+      "value": "这是一个二十个字左右的中等长度句子用于测试评级。"
+     }
+    },
+    {
+     "label": "偏难",
+     "values": {
+      "value": "这是一个明显超过三十个字的偏难长句子用来验证偏难评级逻辑是否正确。"
+     }
+    }
+   ],
+   "shape": "textanalysis-read-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-read-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
