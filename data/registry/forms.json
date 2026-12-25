@@ -61550,6 +61550,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::simdup": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待去重文本",
+     "default": "0.8\n今天天气很好\n今天天气真好\n完全不同的一行内容",
+     "placeholder": "首行可写阈值(0.5-0.99，默认0.8)，其后每行一条"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "0.8\n今天天气很好\n今天天气真好\n完全不同的一行内容",
+   "submitLabel": "计算",
+   "hint": "粘贴多行文本后点击「计算」；首行可写阈值 0.5-0.99（默认 0.8），其后每行一条；按 bigram Jaccard≥0.4 与编辑距离相似度 ≥ 阈值合并近似重复行并给出最多 8 条示例；空/纯空白/超长时提示修正；点击「计算」查看近似行去重结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴多行文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "近似行去重结果",
+    "tag": "textanalysis · 近似行去重账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "0.8\n今天天气很好\n今天天气真好\n完全不同的一行内容"
+     }
+    },
+    {
+     "label": "近似合并",
+     "values": {
+      "value": "hello world\nhello worlds"
+     }
+    },
+    {
+     "label": "精确重复",
+     "values": {
+      "value": "a\nabc\nabc"
+     }
+    },
+    {
+     "label": "高阈值",
+     "values": {
+      "value": "0.999\nabcde\nabcfd"
+     }
+    }
+   ],
+   "shape": "textanalysis-simdup-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-simdup-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
