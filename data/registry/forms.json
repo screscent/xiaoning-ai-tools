@@ -12444,9 +12444,12 @@
    "compose": "{mode}\n{n}\n{text}",
    "example": "add\n2\na\nb",
    "submitLabel": "调整缩进",
-   "hint": "选择模式与空格数并粘贴文本，点击「调整缩进」，文本缩进调整结果即时展示。",
+   "hint": "选择模式与空格数并粘贴文本，点击「调整缩进」，为每行增加或移除固定缩进；空/纯空白/正文空/超长/输出超限时提示修正；给出结果文本、四宫格与去除/行数/输出字符统计账本；账本支持 TSV 导出。",
    "empty": "选择模式与空格数并粘贴文本后点击「调整缩进」",
    "result": {
+    "view": "rv06",
+    "title": "统一缩进结果",
+    "tag": "文本清洗 · 统一缩进账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12482,7 +12485,17 @@
       "text": "\ta\n   b"
      }
     }
-   ]
+   ],
+   "shape": "text-indent-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "text-indent-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "text::renumber": {
    "toolset": "text",
