@@ -60992,6 +60992,68 @@
     "presetToggle": true,
     "copyRaw": true
    }
+  },
+  "textanalysis::merge": {
+   "toolset": "textanalysis",
+   "fields": [
+    {
+     "id": "value",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "待合并文本",
+     "default": "第一行\n第二行\n第三行\n\n第二段第一行\n第二段第二行",
+     "placeholder": "粘贴多行文本后点击「计算」；单换行合并为空格，空行保留分段"
+    }
+   ],
+   "compose": "{value}",
+   "composeMode": "raw",
+   "example": "第一行\n第二行\n第三行\n\n第二段第一行\n第二段第二行",
+   "submitLabel": "计算",
+   "hint": "粘贴文本后点击「计算」；把单换行合并为空格，空行保留分段，并报告合并处数；空/纯空白/超长时提示修正；点击「计算」查看合并断行结果文本、四宫格与账本；账本支持 TSV 导出。",
+   "empty": "粘贴文本后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "合并断行结果",
+    "tag": "textanalysis · 合并断行账本",
+    "primaryIndex": 0
+   },
+   "presets": [
+    {
+     "label": "示例",
+     "values": {
+      "value": "第一行\n第二行\n第三行\n\n第二段第一行\n第二段第二行"
+     }
+    },
+    {
+     "label": "单行",
+     "values": {
+      "value": "只有一行"
+     }
+    },
+    {
+     "label": "合并",
+     "values": {
+      "value": "a\nb\nc\nd"
+     }
+    },
+    {
+     "label": "分段",
+     "values": {
+      "value": "a\n\nb\nc\n\nd"
+     }
+    }
+   ],
+   "shape": "textanalysis-merge-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "textanalysis-merge-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   }
  }
 }
