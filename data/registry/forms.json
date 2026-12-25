@@ -12057,9 +12057,12 @@
    "compose": "{mode}\n{text}",
    "example": "LF\n第一行\n第二行",
    "submitLabel": "转换",
-   "hint": "选择目标换行符并粘贴文本，点击「转换」，文本换行符转换结果即时展示。",
+   "hint": "选择目标换行符并粘贴文本，点击「转换」，逐行统一为 LF / CRLF / CR；空/纯空白/正文空/超长/输出超限时提示修正；给出转换结果文本、四宫格与去除/行数/输出字符统计账本；账本支持 TSV 导出。",
    "empty": "选择换行符并粘贴文本后点击「转换」",
    "result": {
+    "view": "rv06",
+    "title": "换行符转换结果",
+    "tag": "文本清洗 · 换行符转换账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12091,7 +12094,17 @@
       "text": "x\ny\nz"
      }
     }
-   ]
+   ],
+   "shape": "text-crlf-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "text-crlf-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "text::spchars": {
    "toolset": "text",
