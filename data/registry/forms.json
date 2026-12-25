@@ -62241,6 +62241,91 @@
      }
     }
    ]
+  },
+  "engunit::bearing": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "C",
+     "type": "number",
+     "label": "额定动载荷 C（kN）",
+     "default": "50000",
+     "step": "any",
+     "placeholder": "例如 50000"
+    },
+    {
+     "id": "P",
+     "type": "number",
+     "label": "当量动载荷 P（kN）",
+     "default": "10000",
+     "step": "any",
+     "placeholder": "例如 10000"
+    },
+    {
+     "id": "n",
+     "type": "number",
+     "label": "转速 n（rpm）",
+     "default": "1500",
+     "step": "any",
+     "placeholder": "例如 1500"
+    }
+   ],
+   "compose": "{C},{P},{n}",
+   "example": "50000,10000,1500",
+   "submitLabel": "计算",
+   "hint": "输入额定动载荷 C(kN)、当量动载荷 P(kN) 与转速 n(rpm) 后点击「计算」得到轴承 L10 寿命（L10h=(C/P)^3×10^6/(60n) 小时）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 bearing 统计 TSV。",
+   "empty": "输入 C、P、n 后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "轴承 L10 寿命 结果",
+    "tag": "bearing · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-bearing-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-bearing-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 50kN",
+     "values": {
+      "C": "50000",
+      "P": "10000",
+      "n": "1500"
+     }
+    },
+    {
+     "label": "10kN/5kN",
+     "values": {
+      "C": "10000",
+      "P": "5000",
+      "n": "3000"
+     }
+    },
+    {
+     "label": "单位载荷",
+     "values": {
+      "C": "100",
+      "P": "100",
+      "n": "1000"
+     }
+    },
+    {
+     "label": "低速重载",
+     "values": {
+      "C": "50000",
+      "P": "20000",
+      "n": "1500"
+     }
+    }
+   ]
   }
  }
 }
