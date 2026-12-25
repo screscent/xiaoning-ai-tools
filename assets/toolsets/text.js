@@ -1,6 +1,22 @@
 
 const TOOLS=[{"key": "trim", "name": "去首尾空白", "desc": "每行 trim", "impl": "tTrim"}, {"key": "noempty", "name": "去空行", "desc": "删除空白行", "impl": "tNoEmpty"}, {"key": "dedupe", "name": "行去重", "desc": "保留首次出现的行", "impl": "tDedupe"}, {"key": "sort", "name": "行排序", "desc": "按中文/字母排序", "impl": "tSort"}, {"key": "lineno", "name": "加行号", "desc": "每行前加序号", "impl": "tLineNo"}, {"key": "affix", "name": "批量前后缀", "desc": "填写前缀与后缀，逐行包裹文本", "impl": "tAffix"}, {"key": "upper", "name": "转大写", "desc": "全部字母大写", "impl": "tUpper"}, {"key": "lower", "name": "转小写", "desc": "全部字母小写", "impl": "tLower"}, {"key": "tab", "name": "Tab 转空格", "desc": "选择每个 Tab 换成几个空格", "impl": "tTab"}, {"key": "full2half", "name": "全角转半角", "desc": "标点与字母全角转半角", "impl": "tFull2Half"}, {"key": "squeeze", "name": "合并多余空格", "desc": "连续空格/Tab 合并为一个", "impl": "tSqueeze"}, {"key": "join", "name": "多行合并", "desc": "选择行间分隔符，把多行合并成一行", "impl": "tJoin"}, {"key": "crlf", "name": "换行符转换", "desc": "LF / CRLF / CR 三种换行互换", "impl": "tCrlf"}, {"key": "spchars", "name": "特殊空白清理", "desc": "清除不间断空格、零宽字符与全角空格", "impl": "tSpchars"}, {"key": "fold", "name": "按宽度折行", "desc": "按显示宽度折行，中文按 2 列计算", "impl": "tFold"}, {"key": "sortlen", "name": "按长度排序", "desc": "每行按字符数从短到长排序", "impl": "tSortLen"}, {"key": "sortnum", "name": "按数值排序", "desc": "提取每行首个数字，按数值升序", "impl": "tSortNum"}, {"key": "reverse", "name": "行倒序", "desc": "把行顺序完全颠倒", "impl": "tReverse"}, {"key": "indent", "name": "统一缩进", "desc": "为每行增加或移除固定缩进", "impl": "tIndent"}, {"key": "renumber", "name": "重新编号", "desc": "自定义起始值与序号样式重排", "impl": "tRenumber"}, {"key": "striphtml", "name": "去 HTML 标签", "desc": "去掉标签与常见实体，保留正文", "impl": "tStripHtml"}, {"key": "textstat", "name": "文本统计", "desc": "统计行数 / 字符 / 词数 / 中文字数", "impl": "tTextStat"}];
 
+function textTrimWrap(s){
+  const LIMITS={input:12000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'text';return out};
+  const sval=String(s==null?'':s);
+  if(sval.length===0||!sval.trim())return fail('请输入文本：粘贴后点击「计算」','text');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 12000 个输入字符','text');
+  const rawOut=tTrim(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','text');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length,removed=inputChars-outputChars;
+  const itemsArr=[['去除字符',removed],['输出行数',outputLines],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RZD'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'trim',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,removed:removed,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTextTrimLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function tTrim(s){const t=String(s);if(!t.trim())return '请输入要处理的文本';return t.split(/\r?\n/).map(x=>x.trim()).join('\n')}
 function textNoEmptyWrap(s){
   const LIMITS={input:12000,output:10000};
@@ -368,6 +384,6 @@ function tTextStat(s){const text=String(s);if(!text.trim())return '请输入要�
 function rgbOf(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
 function shift(h,p){let [r,g,b]=rgbOf(h);const f=v=>Math.max(0,Math.min(255,Math.round(v+255*p))).toString(16).padStart(2,'0');return '#'+f(r)+f(g)+f(b)}
 
-const GEN={ trim:tTrim,noempty:textNoEmptyWrap,dedupe:textDedupeWrap,sort:textSortWrap,lineno:textLinenoWrap,affix:textAffixWrap,upper:tUpper,lower:textLowerWrap,tab:textTabWrap,full2half:textFull2HalfWrap,squeeze:textSqueezeWrap,join:textJoinWrap,crlf:textCrlfWrap,spchars:textSpcharsWrap,fold:textFoldWrap,sortlen:textSortlenWrap,sortnum:textSortnumWrap,reverse:textReverseWrap,indent:textIndentWrap,renumber:textRenumberWrap,striphtml:textStriphtmlWrap,textstat:textTextstatWrap };
+const GEN={ trim:textTrimWrap,noempty:textNoEmptyWrap,dedupe:textDedupeWrap,sort:textSortWrap,lineno:textLinenoWrap,affix:textAffixWrap,upper:tUpper,lower:textLowerWrap,tab:textTabWrap,full2half:textFull2HalfWrap,squeeze:textSqueezeWrap,join:textJoinWrap,crlf:textCrlfWrap,spchars:textSpcharsWrap,fold:textFoldWrap,sortlen:textSortlenWrap,sortnum:textSortnumWrap,reverse:textReverseWrap,indent:textIndentWrap,renumber:textRenumberWrap,striphtml:textStriphtmlWrap,textstat:textTextstatWrap };
 
 window.TOOLSET_GEN=GEN;
