@@ -12596,9 +12596,12 @@
    "compose": "{start}\n{style}\n{text}",
    "example": "1\n.\na\nb",
    "submitLabel": "重新编号",
-   "hint": "设置起始值与序号样式并粘贴文本，点击「重新编号」，文本重新编号结果即时展示。",
+   "hint": "设置起始值与序号样式并粘贴文本后点击「重新编号」，为每行添加序号前缀（点号/括号/顿号三种样式）；空/纯空白/正文空/超长/输出超限时提示修正；给出重新编号结果文本、四宫格与去除/行数/输出字符统计账本；账本支持 TSV 导出。",
    "empty": "设置起始值与样式并粘贴文本后点击「重新编号」",
    "result": {
+    "view": "rv06",
+    "title": "重新编号结果",
+    "tag": "文本清洗 · 重新编号账本",
     "primaryIndex": 0
    },
    "presets": [
@@ -12634,7 +12637,17 @@
       "text": "苹果\n香蕉"
      }
     }
-   ]
+   ],
+   "shape": "text-renumber-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "text-renumber-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   }
   },
   "text::striphtml": {
    "toolset": "text",
