@@ -63151,6 +63151,67 @@
      }
     }
    ]
+  },
+  "engunit::hardness": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "v",
+     "type": "number",
+     "label": "HRC 值",
+     "default": "45",
+     "step": "any",
+     "placeholder": "例如 45"
+    }
+   ],
+   "compose": "{v}",
+   "example": "45",
+   "submitLabel": "计算",
+   "hint": "输入 HRC 值后点击「计算」得到硬度换算（约 HBW，按钢的近似换算，非标准仲裁）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 hardness 统计 TSV。",
+   "empty": "输入 HRC 值后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "硬度换算 结果",
+    "tag": "hardness · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-hardness-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-hardness-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 45 HRC",
+     "values": {
+      "v": "45"
+     }
+    },
+    {
+     "label": "30 HRC",
+     "values": {
+      "v": "30"
+     }
+    },
+    {
+     "label": "40 HRC",
+     "values": {
+      "v": "40"
+     }
+    },
+    {
+     "label": "55 HRC",
+     "values": {
+      "v": "55"
+     }
+    }
+   ]
   }
  }
 }
