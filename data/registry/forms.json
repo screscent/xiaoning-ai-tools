@@ -63754,6 +63754,107 @@
      }
     }
    ]
+  },
+  "engunit::power": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "v",
+     "type": "number",
+     "label": "数值",
+     "default": "1",
+     "step": "any",
+     "placeholder": "例如 1"
+    },
+    {
+     "id": "unit",
+     "type": "select",
+     "label": "输入单位",
+     "default": "kw",
+     "options": [
+      {
+       "value": "w",
+       "label": "w（瓦）"
+      },
+      {
+       "value": "kw",
+       "label": "kw（千瓦）"
+      },
+      {
+       "value": "mw",
+       "label": "mw（兆瓦）"
+      },
+      {
+       "value": "hp",
+       "label": "hp（英制马力）"
+      },
+      {
+       "value": "ps",
+       "label": "ps（公制马力）"
+      },
+      {
+       "value": "btu_h",
+       "label": "btu_h（BTU/小时）"
+      },
+      {
+       "value": "kcal_h",
+       "label": "kcal_h（kcal/小时）"
+      }
+     ]
+    }
+   ],
+   "compose": "{v} {unit}",
+   "example": "1 kw",
+   "submitLabel": "计算",
+   "hint": "功率换算：输入数值与单位后点击「计算」得到 7 个单位换算结果（w、kw、mw、hp、ps、btu_h、kcal_h）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 power 统计 TSV。",
+   "empty": "请输入数值与单位：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "功率换算 结果",
+    "tag": "power · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-power-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-power-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 1 kw",
+     "values": {
+      "v": "1",
+      "unit": "kw"
+     }
+    },
+    {
+     "label": "1000 w",
+     "values": {
+      "v": "1000",
+      "unit": "w"
+     }
+    },
+    {
+     "label": "1 hp",
+     "values": {
+      "v": "1",
+      "unit": "hp"
+     }
+    },
+    {
+     "label": "1 ps",
+     "values": {
+      "v": "1",
+      "unit": "ps"
+     }
+    }
+   ]
   }
  }
 }
