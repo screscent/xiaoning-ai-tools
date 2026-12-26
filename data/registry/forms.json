@@ -62686,6 +62686,107 @@
      }
     }
    ]
+  },
+  "engunit::energy": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "v",
+     "type": "number",
+     "label": "数值",
+     "default": "1",
+     "step": "any",
+     "placeholder": "例如 1"
+    },
+    {
+     "id": "unit",
+     "type": "select",
+     "label": "输入单位",
+     "default": "kj",
+     "options": [
+      {
+       "value": "j",
+       "label": "J（焦耳）"
+      },
+      {
+       "value": "kj",
+       "label": "kJ（千焦）"
+      },
+      {
+       "value": "cal",
+       "label": "cal（卡）"
+      },
+      {
+       "value": "kcal",
+       "label": "kcal（千卡）"
+      },
+      {
+       "value": "wh",
+       "label": "Wh（瓦时）"
+      },
+      {
+       "value": "kwh",
+       "label": "kWh（千瓦时）"
+      },
+      {
+       "value": "btu",
+       "label": "BTU（英热单位）"
+      }
+     ]
+    }
+   ],
+   "compose": "{v} {unit}",
+   "example": "1 kJ",
+   "submitLabel": "计算",
+   "hint": "输入数值与单位后点击「计算」得到能量换算（j、kj、cal、kcal、wh、kwh、btu 七行结果）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 energy 统计 TSV。",
+   "empty": "输入数值与单位后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "能量换算 结果",
+    "tag": "energy · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-energy-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-energy-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 1 kJ",
+     "values": {
+      "v": "1",
+      "unit": "kj"
+     }
+    },
+    {
+     "label": "1 kcal",
+     "values": {
+      "v": "1",
+      "unit": "kcal"
+     }
+    },
+    {
+     "label": "2.5 kWh",
+     "values": {
+      "v": "2.5",
+      "unit": "kwh"
+     }
+    },
+    {
+     "label": "10000 BTU",
+     "values": {
+      "v": "10000",
+      "unit": "btu"
+     }
+    }
+   ]
   }
  }
 }
