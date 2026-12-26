@@ -64138,6 +64138,79 @@
      }
     }
    ]
+  },
+  "engunit::section": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "b",
+     "type": "number",
+     "label": "宽 b",
+     "default": "200",
+     "step": "any",
+     "placeholder": "例如 200"
+    },
+    {
+     "id": "h",
+     "type": "number",
+     "label": "高 h",
+     "default": "300",
+     "step": "any",
+     "placeholder": "例如 300"
+    }
+   ],
+   "compose": "{b},{h}",
+   "example": "200,300",
+   "submitLabel": "计算",
+   "hint": "矩形截面参数：输入宽与高后点击「计算」得到惯性矩 I 与截面模量 W（cm⁴/cm³）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 section 统计 TSV。",
+   "empty": "请输入宽与高：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "矩形截面参数 结果",
+    "tag": "section · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-section-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-section-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 200/300",
+     "values": {
+      "b": "200",
+      "h": "300"
+     }
+    },
+    {
+     "label": "100/200",
+     "values": {
+      "b": "100",
+      "h": "200"
+     }
+    },
+    {
+     "label": "50/100",
+     "values": {
+      "b": "50",
+      "h": "100"
+     }
+    },
+    {
+     "label": "400/600",
+     "values": {
+      "b": "400",
+      "h": "600"
+     }
+    }
+   ]
   }
  }
 }
