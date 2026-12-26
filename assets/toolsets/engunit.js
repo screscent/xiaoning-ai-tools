@@ -5031,6 +5031,41 @@ function tpnCalc(s){
   if(!(n>0))return '转速需大于 0';
   return '功率 '+kw+' kW｜转速 '+n+' rpm\n扭矩 ≈ '+fmtNum(9550*kw/n)+' N·m\n\n（T = 9550 × P / n）';
 }
+function engunitPipeflowWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'Q';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入流量与内径：点击「计算」','Q');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','Q');
+  const a=engNums(sval);
+  if(!a||a.length<2)return fail('格式：36,100[,1]（流量m³/h, 内径mm, 运动粘度cSt）','Q');
+  const Q=a[0],D=a[1],cst=a.length>=3?a[2]:undefined;
+  if(!isFinite(Q))return fail('数值超出范围：请输入有限数值','Q');
+  if(!isFinite(D))return fail('数值超出范围：请输入有限数值','D');
+  if(cst!==undefined&&!isFinite(cst))return fail('数值超出范围：请输入有限数值','cst');
+  if(!(D>0))return fail('内径需大于 0','D');
+  const rawOut=pipeflowCalc(sval);
+  if(rawOut==='内径需大于 0')return fail(rawOut,'D');
+  if(rawOut.indexOf('格式：')===0)return fail(rawOut,'Q');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0){
+    const A=Math.PI*Math.pow(D/1000,2)/4;
+    const v=A!==0?(Q/3600)/A:(Q>=0?Infinity:-Infinity);
+    let fld='D';
+    if(!isFinite(A)||A===0)fld='D';
+    else if(!isFinite(v))fld='Q';
+    else if(cst!==undefined&&cst>0&&!isFinite(v*(D/1000)/(cst*1e-6)))fld='cst';
+    return fail('数值超出范围：请输入有限数值',fld);
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','Q');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RZY'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPipeflowLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function pipeflowCalc(s){
   const p=engNums(s,2);
   if(!p)return '格式：36,100[,1]（流量m³/h, 内径mm, 运动粘度cSt）';
@@ -5347,6 +5382,6 @@ function engSection(s){
   const b=a[0],h=a[1]; if(b<=0||h<=0)return '宽高需大于 0';
   return 'b '+b+' / h '+h+' mm\n惯性矩 I '+(b*Math.pow(h,3)/12/1e4).toFixed(2)+' cm⁴\n截面模量 W '+(b*Math.pow(h,2)/6/1e3).toFixed(2)+' cm³';
 }
-const GEN={ press:pressConv,power:powerConv,energy:engunitEnergyWrap,torque:torqueConv,flow:engunitFlowWrap,density:engunitDensityWrap,viscosity:viscosityConv,thermal:thermalConv,speed:speedConv,rpm:rpmConv,massflow:engunitMassflowWrap,accel:engunitAccelWrap,kinevis:engunitKinevisWrap,mesh:engunitMeshWrap,tpn:tpnCalc,pipeflow:pipeflowCalc,heatload:engunitHeatloadWrap,fanpower:engunitFanpowerWrap,thermalexp:thermalexpCalc,gear:engunitGearWrap,bolttorque:engunitBoltWrap,bearing:engunitBearingWrap,spring:engSpringRate,belt:engunitBeltWrap,chain:engunitChainWrap,thread:engThreadAngle,fit:engunitFitWrap,hardness:engunitHardnessWrap,pump:engPumpPower,lmtd:engunitLmtdWrap,section:engSection };
+const GEN={ press:pressConv,power:powerConv,energy:engunitEnergyWrap,torque:torqueConv,flow:engunitFlowWrap,density:engunitDensityWrap,viscosity:viscosityConv,thermal:thermalConv,speed:speedConv,rpm:rpmConv,massflow:engunitMassflowWrap,accel:engunitAccelWrap,kinevis:engunitKinevisWrap,mesh:engunitMeshWrap,tpn:tpnCalc,pipeflow:engunitPipeflowWrap,heatload:engunitHeatloadWrap,fanpower:engunitFanpowerWrap,thermalexp:thermalexpCalc,gear:engunitGearWrap,bolttorque:engunitBoltWrap,bearing:engunitBearingWrap,spring:engSpringRate,belt:engunitBeltWrap,chain:engunitChainWrap,thread:engThreadAngle,fit:engunitFitWrap,hardness:engunitHardnessWrap,pump:engPumpPower,lmtd:engunitLmtdWrap,section:engSection };
 
 window.TOOLSET_GEN=GEN;

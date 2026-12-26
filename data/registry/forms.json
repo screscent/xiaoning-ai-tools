@@ -63669,6 +63669,91 @@
      }
     }
    ]
+  },
+  "engunit::pipeflow": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "Q",
+     "type": "number",
+     "label": "流量 Q",
+     "default": "36",
+     "step": "any",
+     "placeholder": "例如 36"
+    },
+    {
+     "id": "D",
+     "type": "number",
+     "label": "内径 D",
+     "default": "100",
+     "step": "any",
+     "placeholder": "例如 100"
+    },
+    {
+     "id": "cst",
+     "type": "number",
+     "label": "运动粘度 cst",
+     "default": "1",
+     "step": "any",
+     "placeholder": "例如 1"
+    }
+   ],
+   "compose": "{Q},{D},{cst}",
+   "example": "36,100,1",
+   "submitLabel": "计算",
+   "hint": "管径流量流速换算：输入流量、内径与可选运动粘度后点击「计算」得到流速、截面积与雷诺数（可选层流/过渡/湍流判定）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 pipeflow 统计 TSV。",
+   "empty": "请输入流量与内径：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "管径流量流速 结果",
+    "tag": "pipeflow · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-pipeflow-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-pipeflow-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 36/100/1",
+     "values": {
+      "Q": "36",
+      "D": "100",
+      "cst": "1"
+     }
+    },
+    {
+     "label": "10/50/1",
+     "values": {
+      "Q": "10",
+      "D": "50",
+      "cst": "1"
+     }
+    },
+    {
+     "label": "100/200/0.5",
+     "values": {
+      "Q": "100",
+      "D": "200",
+      "cst": "0.5"
+     }
+    },
+    {
+     "label": "36/100/0",
+     "values": {
+      "Q": "36",
+      "D": "100",
+      "cst": "0"
+     }
+    }
+   ]
   }
  }
 }
