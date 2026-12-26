@@ -4972,6 +4972,26 @@ function heatloadCalc(s){
   const kW=m*cp*dT;
   return '质量流量 '+m+' kg/s｜比热 '+cp+' kJ/(kg·K)｜温差 '+dT+' K\n热负荷 ≈ '+fmtNum(kW)+' kW\n≈ '+fmtNum(kW*859.845)+' kcal/h\n\n（Q = m × cp × ΔT）';
 }
+function engunitFanpowerWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'Q';return out};
+  const sval=String(s==null?'':s);
+  if(!sval.trim())return fail('请输入风量 Q、全压 pt 与效率 η：点击「计算」','Q');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','Q');
+  const a=engNums(sval);
+  if(!a||a.length<3)return fail('格式：10000,500,0.7（风量m³/h, 全压Pa, 效率）','Q');
+  const eta=a[2];
+  if(!(eta>0&&eta<=1))return fail('效率需在 0–1 之间，如 0.7','eta');
+  const rawOut=fanpowerCalc(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','Q');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RZO'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYFanpowerLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function fanpowerCalc(s){
   const p=engNums(s,3);
   if(!p)return '格式：10000,500,0.7（风量m³/h, 全压Pa, 效率）';
@@ -5150,6 +5170,6 @@ function engSection(s){
   const b=a[0],h=a[1]; if(b<=0||h<=0)return '宽高需大于 0';
   return 'b '+b+' / h '+h+' mm\n惯性矩 I '+(b*Math.pow(h,3)/12/1e4).toFixed(2)+' cm⁴\n截面模量 W '+(b*Math.pow(h,2)/6/1e3).toFixed(2)+' cm³';
 }
-const GEN={ press:pressConv,power:powerConv,energy:engunitEnergyWrap,torque:torqueConv,flow:flowConv,density:engunitDensityWrap,viscosity:viscosityConv,thermal:thermalConv,speed:speedConv,rpm:rpmConv,massflow:massFlowConv,accel:engunitAccelWrap,kinevis:kinevisConv,mesh:meshConv,tpn:tpnCalc,pipeflow:pipeflowCalc,heatload:heatloadCalc,fanpower:fanpowerCalc,thermalexp:thermalexpCalc,gear:gearCalc,bolttorque:engunitBoltWrap,bearing:engunitBearingWrap,spring:engSpringRate,belt:engunitBeltWrap,chain:engunitChainWrap,thread:engThreadAngle,fit:engFitClearance,hardness:engHardness,pump:engPumpPower,lmtd:engLmtd,section:engSection };
+const GEN={ press:pressConv,power:powerConv,energy:engunitEnergyWrap,torque:torqueConv,flow:flowConv,density:engunitDensityWrap,viscosity:viscosityConv,thermal:thermalConv,speed:speedConv,rpm:rpmConv,massflow:massFlowConv,accel:engunitAccelWrap,kinevis:kinevisConv,mesh:meshConv,tpn:tpnCalc,pipeflow:pipeflowCalc,heatload:heatloadCalc,fanpower:engunitFanpowerWrap,thermalexp:thermalexpCalc,gear:gearCalc,bolttorque:engunitBoltWrap,bearing:engunitBearingWrap,spring:engSpringRate,belt:engunitBeltWrap,chain:engunitChainWrap,thread:engThreadAngle,fit:engFitClearance,hardness:engHardness,pump:engPumpPower,lmtd:engLmtd,section:engSection };
 
 window.TOOLSET_GEN=GEN;

@@ -62787,6 +62787,91 @@
      }
     }
    ]
+  },
+  "engunit::fanpower": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "Q",
+     "type": "number",
+     "label": "风量 Q（m³/h）",
+     "default": "10000",
+     "step": "any",
+     "placeholder": "例如 10000"
+    },
+    {
+     "id": "pt",
+     "type": "number",
+     "label": "全压 pt（Pa）",
+     "default": "500",
+     "step": "any",
+     "placeholder": "例如 500"
+    },
+    {
+     "id": "eta",
+     "type": "number",
+     "label": "效率 η（0–1）",
+     "default": "0.7",
+     "step": "any",
+     "placeholder": "例如 0.7"
+    }
+   ],
+   "compose": "{Q},{pt},{eta}",
+   "example": "10000,500,0.7",
+   "submitLabel": "计算",
+   "hint": "输入风量 Q(m³/h)、全压 pt(Pa) 与效率 η（0 到 1）后点击「计算」得到风机轴功率 kW 与电机建议 kW（1.15 余量）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 fanpower 统计 TSV。",
+   "empty": "输入风量 Q、全压 pt 与效率 η 后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "风机轴功率 结果",
+    "tag": "fanpower · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-fanpower-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-fanpower-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 10000/500",
+     "values": {
+      "Q": "10000",
+      "pt": "500",
+      "eta": "0.7"
+     }
+    },
+    {
+     "label": "大风量 36000/800",
+     "values": {
+      "Q": "36000",
+      "pt": "800",
+      "eta": "0.75"
+     }
+    },
+    {
+     "label": "高压 20000/2000",
+     "values": {
+      "Q": "20000",
+      "pt": "2000",
+      "eta": "0.8"
+     }
+    },
+    {
+     "label": "小风量 5000/300",
+     "values": {
+      "Q": "5000",
+      "pt": "300",
+      "eta": "0.65"
+     }
+    }
+   ]
   }
  }
 }
