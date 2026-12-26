@@ -6816,14 +6816,13 @@
   },
   "angle": {
    "toolset": "unit",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "value",
      "type": "number",
      "label": "数值",
      "default": "180",
-     "min": -100000,
-     "max": 100000,
      "step": 0.1,
      "placeholder": "例如 180 或 -90"
     },
@@ -6855,10 +6854,23 @@
    "compose": "{value} {unit}",
    "example": "180 deg",
    "submitLabel": "计算",
-   "hint": "选择角度单位并填写数值，点击计算角度单位的互转结果。",
-   "empty": "选择单位并填写数值后点击「计算」",
+   "hint": "角度换算：输入数值与单位后点击「计算」得到度、rad、grad、圈 4 种角度单位换算结果；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 angle 统计 TSV。",
+   "empty": "请输入角度数值与单位：点击「计算」",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "角度换算 结果",
+    "tag": "angle · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "unit-angle-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "unit-angle-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
