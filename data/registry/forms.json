@@ -5887,14 +5887,13 @@
   },
   "len": {
    "toolset": "unit",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "value",
      "type": "number",
      "label": "数值",
      "default": "1",
-     "min": 0,
-     "max": 1000000000000,
      "step": 0.1,
      "placeholder": "例如 1"
     },
@@ -5942,10 +5941,23 @@
    "compose": "{value} {unit}",
    "example": "1 km",
    "submitLabel": "计算",
-   "hint": "选单位填数值，点击「计算」得到 8 个单位对照表；常用值可直接点预设。",
-   "empty": "选择单位并填写数值后点击「计算」",
+   "hint": "长度换算：输入数值并选择单位后点击「计算」得到 mm、cm、m、km、in、ft、yd、mi 八单位换算结果；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 len 统计 TSV。",
+   "empty": "请输入长度数值与单位：点击「计算」",
    "result": {
-    "view": "rv02"
+    "view": "rv06",
+    "title": "长度换算 结果",
+    "tag": "len · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "unit-len-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "unit-len-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
@@ -5976,9 +5988,7 @@
       "unit": "in"
      }
     }
-   ],
-   "shape": "AP-02",
-   "resultView": "RV-02"
+   ]
   },
   "mass": {
    "toolset": "unit",
