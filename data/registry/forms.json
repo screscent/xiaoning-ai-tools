@@ -63855,6 +63855,111 @@
      }
     }
    ]
+  },
+  "engunit::press": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "v",
+     "type": "number",
+     "label": "数值",
+     "default": "1",
+     "step": "any",
+     "placeholder": "例如 1"
+    },
+    {
+     "id": "unit",
+     "type": "select",
+     "label": "输入单位",
+     "default": "kpa",
+     "options": [
+      {
+       "value": "pa",
+       "label": "pa（帕）"
+      },
+      {
+       "value": "kpa",
+       "label": "kpa（千帕）"
+      },
+      {
+       "value": "mpa",
+       "label": "mpa（兆帕）"
+      },
+      {
+       "value": "bar",
+       "label": "bar（巴）"
+      },
+      {
+       "value": "psi",
+       "label": "psi（磅力/平方英寸）"
+      },
+      {
+       "value": "atm",
+       "label": "atm（标准大气压）"
+      },
+      {
+       "value": "mmhg",
+       "label": "mmhg（毫米汞柱）"
+      },
+      {
+       "value": "kgf_cm2",
+       "label": "kgf_cm2（公斤力/平方厘米）"
+      }
+     ]
+    }
+   ],
+   "compose": "{v} {unit}",
+   "example": "1 kpa",
+   "submitLabel": "计算",
+   "hint": "压力换算：输入数值与单位后点击「计算」得到 8 个单位换算结果（pa、kpa、mpa、bar、psi、atm、mmhg、kgf_cm2）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 press 统计 TSV。",
+   "empty": "请输入数值与单位：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "压力换算 结果",
+    "tag": "press · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-press-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-press-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 1 kpa",
+     "values": {
+      "v": "1",
+      "unit": "kpa"
+     }
+    },
+    {
+     "label": "1000 pa",
+     "values": {
+      "v": "1000",
+      "unit": "pa"
+     }
+    },
+    {
+     "label": "1 bar",
+     "values": {
+      "v": "1",
+      "unit": "bar"
+     }
+    },
+    {
+     "label": "1 atm",
+     "values": {
+      "v": "1",
+      "unit": "atm"
+     }
+    }
+   ]
   }
  }
 }
