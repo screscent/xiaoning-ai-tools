@@ -64211,6 +64211,99 @@
      }
     }
    ]
+  },
+  "engunit::speed": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "v",
+     "type": "number",
+     "label": "数值",
+     "default": "100",
+     "step": "any",
+     "placeholder": "例如 100"
+    },
+    {
+     "id": "unit",
+     "type": "select",
+     "label": "输入单位",
+     "default": "km/h",
+     "options": [
+      {
+       "value": "m/s",
+       "label": "m/s（米/秒）"
+      },
+      {
+       "value": "km/h",
+       "label": "km/h（千米/小时）"
+      },
+      {
+       "value": "mph",
+       "label": "mph（英里/小时）"
+      },
+      {
+       "value": "kn",
+       "label": "kn（节）"
+      },
+      {
+       "value": "ft/s",
+       "label": "ft/s（英尺/秒）"
+      }
+     ]
+    }
+   ],
+   "compose": "{v} {unit}",
+   "example": "100 km/h",
+   "submitLabel": "计算",
+   "hint": "速度换算：输入数值与单位后点击「计算」得到 m/s、km/h、mph、kn、ft/s 5 个单位换算结果；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 speed 统计 TSV。",
+   "empty": "请输入数值与单位：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "速度换算 结果",
+    "tag": "speed · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-speed-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-speed-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 100 km/h",
+     "values": {
+      "v": "100",
+      "unit": "km/h"
+     }
+    },
+    {
+     "label": "10 m/s",
+     "values": {
+      "v": "10",
+      "unit": "m/s"
+     }
+    },
+    {
+     "label": "60 mph",
+     "values": {
+      "v": "60",
+      "unit": "mph"
+     }
+    },
+    {
+     "label": "50 kn",
+     "values": {
+      "v": "50",
+      "unit": "kn"
+     }
+    }
+   ]
   }
  }
 }
