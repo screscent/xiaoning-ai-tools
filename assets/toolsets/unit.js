@@ -5462,6 +5462,32 @@ function mdTableTranspose(s){
 
 
 function uniNums(s){return String(s).split(/[,，;；\s]+/).map(x=>Number(x)).filter(x=>!isNaN(x));}
+function unitCoordWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'lat';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t||/^[,，;；\s]+$/.test(t))return fail('请输入纬度与经度：点击「计算」','lat');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','lat');
+  const a=String(sval).split(/[,，;；\s]+/).map(Number).filter(function(x){return !isNaN(x)});
+  if(a.length<2)return fail('输入：纬度,经度（如 39.9042,116.4074）','lat');
+  const lat=a[0],lng=a[1];
+  if(!isFinite(lat))return fail('数值超出范围：请输入有限数值','lat');
+  if(!isFinite(lng))return fail('数值超出范围：请输入有限数值','lng');
+  if(!(lat>=-90&&lat<=90))return fail('参数无效：纬度需在 -90~90，经度需在 -180~180','lat');
+  if(!(lng>=-180&&lng<=180))return fail('参数无效：纬度需在 -90~90，经度需在 -180~180','lng');
+  const rawOut=unitCoord(sval);
+  if(rawOut.indexOf('输入：')===0)return fail(rawOut,'lat');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','lat');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','lat');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RBT'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYCoordLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function unitCoord(s){
   const a=uniNums(s); if(a.length<2)return '输入：纬度,经度（如 39.9042,116.4074）';
   const dms=(v,pos,neg)=>{const sign=v<0?neg:pos,x=Math.abs(v),d=Math.floor(x),mf=(x-d)*60,m=Math.floor(mf),sec=(mf-m)*60;return d+'°'+m+'′'+sec.toFixed(1)+'″'+sign;};
@@ -5593,6 +5619,6 @@ function unitSlope(s){
   if(!(run>=1&&run<=100000)||!(rise>=-10000&&rise<=10000))return '参数无效：水平距离需在 1~100000 m，爬升需在 -10000~10000 m';
   return '水平 '+run+' m；爬升 '+rise+' m\n坡度 '+(rise/run*100).toFixed(2)+' %\n角度 '+(Math.atan2(rise,run)*180/Math.PI).toFixed(2)+'°\n（坡度=爬升÷水平）';
 }
-const GEN={ len:unitLen,mass:unitMass,temp:tempConv,area:unitAreaWrap,data:unitData,speed:unitSpeed,volume:unitVolume,shoe:unitShoe,pressure:pressureCalc,energy:energyCalc,power:powerCalc,angle:unitAngleWrap,force:forceConv,rate:rateConv,time:timeConv,fuel:fuelConv,freq:freqConv,paper:paperSize,radiation:radiationConv,lux:illuminanceConv,coord:unitCoord,ppi:unitPPI,aperture:unitApertureWrap,dbadd:unitDbAdd,altitude:unitAltitudeWrap,wind:unitWind,timecode:unitTimecode,paperweight:unitPaperWeight,mapscale:unitMapScale,slope:unitSlope };
+const GEN={ len:unitLen,mass:unitMass,temp:tempConv,area:unitAreaWrap,data:unitData,speed:unitSpeed,volume:unitVolume,shoe:unitShoe,pressure:pressureCalc,energy:energyCalc,power:powerCalc,angle:unitAngleWrap,force:forceConv,rate:rateConv,time:timeConv,fuel:fuelConv,freq:freqConv,paper:paperSize,radiation:radiationConv,lux:illuminanceConv,coord:unitCoordWrap,ppi:unitPPI,aperture:unitApertureWrap,dbadd:unitDbAdd,altitude:unitAltitudeWrap,wind:unitWind,timecode:unitTimecode,paperweight:unitPaperWeight,mapscale:unitMapScale,slope:unitSlope };
 
 window.TOOLSET_GEN=GEN;

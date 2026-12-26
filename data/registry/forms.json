@@ -7551,14 +7551,13 @@
   },
   "coord": {
    "toolset": "unit",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "lat",
      "type": "number",
      "label": "纬度",
      "default": "39.9042",
-     "min": -90,
-     "max": 90,
      "step": 0.0001,
      "placeholder": "例如 39.9042"
     },
@@ -7567,8 +7566,6 @@
      "type": "number",
      "label": "经度",
      "default": "116.4074",
-     "min": -180,
-     "max": 180,
      "step": 0.0001,
      "placeholder": "例如 116.4074"
     }
@@ -7576,10 +7573,23 @@
    "compose": "{lat}, {lng}",
    "example": "39.9042, 116.4074",
    "submitLabel": "计算",
-   "hint": "填写纬度与经度（十进制度），点击计算经纬度的度分秒结果。",
-   "empty": "填写纬度与经度后点击「计算」",
+   "hint": "经纬度转度分秒：输入纬度与经度后点击「计算」得到度分秒（N/S/E/W）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 coord 统计 TSV。",
+   "empty": "请输入纬度与经度：点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "经纬度转度分秒 结果",
+    "tag": "coord · 统计账本",
     "primaryIndex": 0
+   },
+   "shape": "unit-coord-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "unit-coord-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
