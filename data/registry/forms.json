@@ -64045,6 +64045,99 @@
      }
     }
    ]
+  },
+  "engunit::rpm": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "v",
+     "type": "number",
+     "label": "数值",
+     "default": "3000",
+     "step": "any",
+     "placeholder": "例如 3000"
+    },
+    {
+     "id": "unit",
+     "type": "select",
+     "label": "输入单位",
+     "default": "rpm",
+     "options": [
+      {
+       "value": "rpm",
+       "label": "rpm（转/分钟）"
+      },
+      {
+       "value": "r/min",
+       "label": "r/min（转/分钟）"
+      },
+      {
+       "value": "hz",
+       "label": "hz（赫兹）"
+      },
+      {
+       "value": "rad/s",
+       "label": "rad/s（弧度/秒）"
+      },
+      {
+       "value": "deg/s",
+       "label": "deg/s（度/秒）"
+      }
+     ]
+    }
+   ],
+   "compose": "{v} {unit}",
+   "example": "3000 rpm",
+   "submitLabel": "计算",
+   "hint": "转速换算：输入数值与单位后点击「计算」得到 rpm、Hz、rad/s、deg/s、deg/min 5 个单位换算结果；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 rpm 统计 TSV。",
+   "empty": "请输入数值与单位：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "转速换算 结果",
+    "tag": "rpm · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-rpm-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-rpm-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 3000 rpm",
+     "values": {
+      "v": "3000",
+      "unit": "rpm"
+     }
+    },
+    {
+     "label": "50 hz",
+     "values": {
+      "v": "50",
+      "unit": "hz"
+     }
+    },
+    {
+     "label": "1 rad/s",
+     "values": {
+      "v": "1",
+      "unit": "rad/s"
+     }
+    },
+    {
+     "label": "100 deg/s",
+     "values": {
+      "v": "100",
+      "unit": "deg/s"
+     }
+    }
+   ]
   }
  }
 }
