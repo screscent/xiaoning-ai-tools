@@ -63576,6 +63576,99 @@
      }
     }
    ]
+  },
+  "engunit::mesh": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "v",
+     "type": "number",
+     "label": "数值",
+     "default": "200",
+     "step": "any",
+     "placeholder": "例如 200"
+    },
+    {
+     "id": "unit",
+     "type": "select",
+     "label": "输入单位",
+     "default": "mesh",
+     "options": [
+      {
+       "value": "mesh",
+       "label": "mesh（目数）"
+      },
+      {
+       "value": "目",
+       "label": "目（目数）"
+      },
+      {
+       "value": "mm",
+       "label": "mm（毫米）"
+      },
+      {
+       "value": "um",
+       "label": "um（微米）"
+      },
+      {
+       "value": "µm",
+       "label": "µm（微米）"
+      }
+     ]
+    }
+   ],
+   "compose": "{v} {unit}",
+   "example": "200 mesh",
+   "submitLabel": "计算",
+   "hint": "输入数值与单位后点击「计算」得到筛目与粒径近似换算（目数 ↔ 毫米/微米 近似式）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 mesh 统计 TSV。",
+   "empty": "输入数值与单位后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "筛目与粒径 结果",
+    "tag": "mesh · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-mesh-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-mesh-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 200 mesh",
+     "values": {
+      "v": "200",
+      "unit": "mesh"
+     }
+    },
+    {
+     "label": "0.075 mm",
+     "values": {
+      "v": "0.075",
+      "unit": "mm"
+     }
+    },
+    {
+     "label": "100 目",
+     "values": {
+      "v": "100",
+      "unit": "目"
+     }
+    },
+    {
+     "label": "75 µm",
+     "values": {
+      "v": "75",
+      "unit": "µm"
+     }
+    }
+   ]
   }
  }
 }
