@@ -63960,6 +63960,91 @@
      }
     }
    ]
+  },
+  "engunit::pump": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "Q",
+     "type": "number",
+     "label": "流量 Q",
+     "default": "10",
+     "step": "any",
+     "placeholder": "例如 10"
+    },
+    {
+     "id": "H",
+     "type": "number",
+     "label": "扬程 H",
+     "default": "20",
+     "step": "any",
+     "placeholder": "例如 20"
+    },
+    {
+     "id": "eta",
+     "type": "number",
+     "label": "效率 η",
+     "default": "70",
+     "step": "any",
+     "placeholder": "例如 70"
+    }
+   ],
+   "compose": "{Q},{H},{eta}",
+   "example": "10,20,70",
+   "submitLabel": "计算",
+   "hint": "泵轴功率：输入流量、扬程与效率后点击「计算」得到水力功率与轴功率（kW）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 pump 统计 TSV。",
+   "empty": "请输入流量、扬程与效率：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "泵轴功率 结果",
+    "tag": "pump · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-pump-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-pump-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 10/20/70",
+     "values": {
+      "Q": "10",
+      "H": "20",
+      "eta": "70"
+     }
+    },
+    {
+     "label": "50/32/75",
+     "values": {
+      "Q": "50",
+      "H": "32",
+      "eta": "75"
+     }
+    },
+    {
+     "label": "100/50/80",
+     "values": {
+      "Q": "100",
+      "H": "50",
+      "eta": "80"
+     }
+    },
+    {
+     "label": "5/10/60",
+     "values": {
+      "Q": "5",
+      "H": "10",
+      "eta": "60"
+     }
+    }
+   ]
   }
  }
 }
