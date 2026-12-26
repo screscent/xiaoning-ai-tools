@@ -62981,6 +62981,103 @@
      }
     }
    ]
+  },
+  "engunit::flow": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "v",
+     "type": "number",
+     "label": "数值",
+     "default": "100",
+     "step": "any",
+     "placeholder": "例如 100"
+    },
+    {
+     "id": "unit",
+     "type": "select",
+     "label": "输入单位",
+     "default": "l_min",
+     "options": [
+      {
+       "value": "l_min",
+       "label": "L/min（升每分钟）"
+      },
+      {
+       "value": "l_s",
+       "label": "L/s（升每秒）"
+      },
+      {
+       "value": "m3_h",
+       "label": "m³/h（立方米每小时）"
+      },
+      {
+       "value": "m3_s",
+       "label": "m³/s（立方米每秒）"
+      },
+      {
+       "value": "gpm_us",
+       "label": "GPM（美制加仑每分钟）"
+      },
+      {
+       "value": "gph_us",
+       "label": "GPH（美制加仑每小时）"
+      }
+     ]
+    }
+   ],
+   "compose": "{v} {unit}",
+   "example": "100 L/min",
+   "submitLabel": "计算",
+   "hint": "输入数值与单位后点击「计算」得到流量换算（l_min、l_s、m3_h、m3_s、gpm_us、gph_us 六行结果）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 flow 统计 TSV。",
+   "empty": "输入数值与单位后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "流量换算 结果",
+    "tag": "flow · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-flow-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-flow-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 100 L/min",
+     "values": {
+      "v": "100",
+      "unit": "l_min"
+     }
+    },
+    {
+     "label": "1 L/s",
+     "values": {
+      "v": "1",
+      "unit": "l_s"
+     }
+    },
+    {
+     "label": "10 m³/h",
+     "values": {
+      "v": "10",
+      "unit": "m3_h"
+     }
+    },
+    {
+     "label": "5 GPM",
+     "values": {
+      "v": "5",
+      "unit": "gpm_us"
+     }
+    }
+   ]
   }
  }
 }
