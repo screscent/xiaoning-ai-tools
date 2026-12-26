@@ -64304,6 +64304,103 @@
      }
     }
    ]
+  },
+  "engunit::spring": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "d",
+     "type": "number",
+     "label": "线径 d",
+     "default": "2",
+     "step": "any",
+     "placeholder": "例如 2"
+    },
+    {
+     "id": "D",
+     "type": "number",
+     "label": "中径 D",
+     "default": "20",
+     "step": "any",
+     "placeholder": "例如 20"
+    },
+    {
+     "id": "n",
+     "type": "number",
+     "label": "有效圈数 n",
+     "default": "10",
+     "step": "any",
+     "placeholder": "例如 10"
+    },
+    {
+     "id": "G",
+     "type": "number",
+     "label": "切变模量 G",
+     "default": "79000",
+     "step": "any",
+     "placeholder": "例如 79000"
+    }
+   ],
+   "compose": "{d},{D},{n},{G}",
+   "example": "2,20,10,79000",
+   "submitLabel": "计算",
+   "hint": "弹簧刚度：输入线径、中径、有效圈数与切变模量后点击「计算」得到弹簧刚度 k（N/mm）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 spring 统计 TSV。",
+   "empty": "请输入线径、中径、有效圈数与 G：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "弹簧刚度 结果",
+    "tag": "spring · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-spring-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-spring-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 2/20/10/79000",
+     "values": {
+      "d": "2",
+      "D": "20",
+      "n": "10",
+      "G": "79000"
+     }
+    },
+    {
+     "label": "1/10/8/79000",
+     "values": {
+      "d": "1",
+      "D": "10",
+      "n": "8",
+      "G": "79000"
+     }
+    },
+    {
+     "label": "3/25/12/79000",
+     "values": {
+      "d": "3",
+      "D": "25",
+      "n": "12",
+      "G": "79000"
+     }
+    },
+    {
+     "label": "4/30/15/79000",
+     "values": {
+      "d": "4",
+      "D": "30",
+      "n": "15",
+      "G": "79000"
+     }
+    }
+   ]
   }
  }
 }
