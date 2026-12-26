@@ -5444,6 +5444,35 @@ function unitPPI(s){
   const ppi=Math.sqrt(w*w+h*h)/d;
   return '分辨率 '+w+'×'+h+'；对角线 '+d+' 英寸\nPPI '+ppi.toFixed(2)+'\n像素间距 '+(25.4/ppi).toFixed(3)+' mm';
 }
+function unitApertureWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'f';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入焦距、光圈与裁切系数：点击「计算」','f');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','f');
+  const a=String(sval).split(/[,，;；\s]+/).map(Number).filter(function(x){return !isNaN(x)});
+  if(a.length<3)return fail('输入：焦距mm,光圈f,裁切系数（如 50,1.8,1.5）','f');
+  const f=a[0],n=a[1],c=a[2];
+  if(!isFinite(f))return fail('数值超出范围：请输入有限数值','f');
+  if(!isFinite(n))return fail('数值超出范围：请输入有限数值','n');
+  if(!isFinite(c))return fail('数值超出范围：请输入有限数值','c');
+  if(!(f>=1&&f<=10000))return fail('参数无效：焦距 1~10000mm，光圈 0.5~100，裁切 0.1~10','f');
+  if(!(n>=0.5&&n<=100))return fail('参数无效：焦距 1~10000mm，光圈 0.5~100，裁切 0.1~10','n');
+  if(!(c>=0.1&&c<=10))return fail('参数无效：焦距 1~10000mm，光圈 0.5~100，裁切 0.1~10','c');
+  const rawOut=unitAperture(sval);
+  if(rawOut.indexOf('输入：')===0)return fail(rawOut,'f');
+  if(rawOut==='参数无效：焦距 1~10000mm，光圈 0.5~100，裁切 0.1~10')return fail(rawOut,'f');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','f');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','f');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RBQ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYApertureLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function unitAperture(s){
   const a=uniNums(s); if(a.length<3)return '输入：焦距mm,光圈f,裁切系数（如 50,1.8,1.5）';
   const f=a[0],n=a[1],c=a[2];
@@ -5534,6 +5563,6 @@ function unitSlope(s){
   if(!(run>=1&&run<=100000)||!(rise>=-10000&&rise<=10000))return '参数无效：水平距离需在 1~100000 m，爬升需在 -10000~10000 m';
   return '水平 '+run+' m；爬升 '+rise+' m\n坡度 '+(rise/run*100).toFixed(2)+' %\n角度 '+(Math.atan2(rise,run)*180/Math.PI).toFixed(2)+'°\n（坡度=爬升÷水平）';
 }
-const GEN={ len:unitLen,mass:unitMass,temp:tempConv,area:unitArea,data:unitData,speed:unitSpeed,volume:unitVolume,shoe:unitShoe,pressure:pressureCalc,energy:energyCalc,power:powerCalc,angle:unitAngleWrap,force:forceConv,rate:rateConv,time:timeConv,fuel:fuelConv,freq:freqConv,paper:paperSize,radiation:radiationConv,lux:illuminanceConv,coord:unitCoord,ppi:unitPPI,aperture:unitAperture,dbadd:unitDbAdd,altitude:unitAltitudeWrap,wind:unitWind,timecode:unitTimecode,paperweight:unitPaperWeight,mapscale:unitMapScale,slope:unitSlope };
+const GEN={ len:unitLen,mass:unitMass,temp:tempConv,area:unitArea,data:unitData,speed:unitSpeed,volume:unitVolume,shoe:unitShoe,pressure:pressureCalc,energy:energyCalc,power:powerCalc,angle:unitAngleWrap,force:forceConv,rate:rateConv,time:timeConv,fuel:fuelConv,freq:freqConv,paper:paperSize,radiation:radiationConv,lux:illuminanceConv,coord:unitCoord,ppi:unitPPI,aperture:unitApertureWrap,dbadd:unitDbAdd,altitude:unitAltitudeWrap,wind:unitWind,timecode:unitTimecode,paperweight:unitPaperWeight,mapscale:unitMapScale,slope:unitSlope };
 
 window.TOOLSET_GEN=GEN;
