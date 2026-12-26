@@ -5824,6 +5824,33 @@ function unitPaperWeight(s){
   const per=g*((w/1000)*(h/1000));
   return '克重 '+g+' g/m²；尺寸 '+w+'×'+h+' mm；'+n+' 张\n单张重 '+per.toFixed(3)+' g\n总重 '+(per*n/1000).toFixed(2)+' kg';
 }
+function mapscaleUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'cm';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t||/^[,，;；\s]+$/.test(t))return fail('请输入图上距离与比例分母：点击「计算」','cm');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','cm');
+  const a=String(sval).split(/[,，;；\s]+/).map(Number).filter(function(x){return !isNaN(x)});
+  if(a.length<2)return fail('请输入 图上距离cm,比例分母（如 5,50000）','cm');
+  const cm=a[0],scale=a[1];
+  if(!isFinite(cm))return fail('数值超出范围：请输入有限数值','cm');
+  if(!isFinite(scale))return fail('数值超出范围：请输入有限数值','scale');
+  if(!(cm>=0.1&&cm<=10000))return fail('参数无效：图上距离需在 0.1~10000 cm，比例分母需在 1~100000000','cm');
+  if(!(scale>=1&&scale<=100000000))return fail('参数无效：图上距离需在 0.1~10000 cm，比例分母需在 1~100000000','scale');
+  const rawOut=unitMapScale(sval);
+  if(rawOut.indexOf('请输入')===0)return fail(rawOut,'cm');
+  if(rawOut.indexOf('参数无效：')===0)return fail(rawOut,'cm');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','cm');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','cm');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RCM'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYMapscaleLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function unitMapScale(s){
   const a=uniNums(s); if(a.length<2)return '请输入 图上距离cm,比例分母（如 5,50000）';
   const cm=a[0],scale=a[1];
@@ -5837,6 +5864,6 @@ function unitSlope(s){
   if(!(run>=1&&run<=100000)||!(rise>=-10000&&rise<=10000))return '参数无效：水平距离需在 1~100000 m，爬升需在 -10000~10000 m';
   return '水平 '+run+' m；爬升 '+rise+' m\n坡度 '+(rise/run*100).toFixed(2)+' %\n角度 '+(Math.atan2(rise,run)*180/Math.PI).toFixed(2)+'°\n（坡度=爬升÷水平）';
 }
-const GEN={ len:lenUnitWrap,mass:unitMass,temp:tempConv,area:unitAreaWrap,data:unitDataWrap,speed:unitSpeed,volume:unitVolume,shoe:unitShoe,pressure:pressureCalc,energy:energyUnitWrap,power:powerCalc,angle:unitAngleWrap,force:forceUnitWrap,rate:rateConv,time:timeConv,fuel:fuelUnitWrap,freq:freqUnitWrap,paper:paperSize,radiation:radiationConv,lux:luxUnitWrap,coord:unitCoordWrap,ppi:unitPPI,aperture:unitApertureWrap,dbadd:unitDbAddWrap,altitude:unitAltitudeWrap,wind:unitWind,timecode:unitTimecode,paperweight:unitPaperWeight,mapscale:unitMapScale,slope:unitSlope };
+const GEN={ len:lenUnitWrap,mass:unitMass,temp:tempConv,area:unitAreaWrap,data:unitDataWrap,speed:unitSpeed,volume:unitVolume,shoe:unitShoe,pressure:pressureCalc,energy:energyUnitWrap,power:powerCalc,angle:unitAngleWrap,force:forceUnitWrap,rate:rateConv,time:timeConv,fuel:fuelUnitWrap,freq:freqUnitWrap,paper:paperSize,radiation:radiationConv,lux:luxUnitWrap,coord:unitCoordWrap,ppi:unitPPI,aperture:unitApertureWrap,dbadd:unitDbAddWrap,altitude:unitAltitudeWrap,wind:unitWind,timecode:unitTimecode,paperweight:unitPaperWeight,mapscale:mapscaleUnitWrap,slope:unitSlope };
 
 window.TOOLSET_GEN=GEN;
