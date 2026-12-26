@@ -63212,6 +63212,91 @@
      }
     }
    ]
+  },
+  "engunit::heatload": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "m",
+     "type": "number",
+     "label": "质量流量 m（kg/s）",
+     "default": "2",
+     "step": "any",
+     "placeholder": "例如 2"
+    },
+    {
+     "id": "cp",
+     "type": "number",
+     "label": "比热 cp（kJ/(kg·K)）",
+     "default": "4.18",
+     "step": "any",
+     "placeholder": "例如 4.18"
+    },
+    {
+     "id": "dT",
+     "type": "number",
+     "label": "温差 ΔT（K）",
+     "default": "20",
+     "step": "any",
+     "placeholder": "例如 20"
+    }
+   ],
+   "compose": "{m},{cp},{dT}",
+   "example": "2,4.18,20",
+   "submitLabel": "计算",
+   "hint": "输入质量流量 m(kg/s)、比热 cp(kJ/(kg·K)) 与温差 ΔT(K) 后点击「计算」得到换热量估算（热负荷 kW 与约 kcal/h）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 heatload 统计 TSV。",
+   "empty": "输入质量流量、比热与温差后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "换热量估算 结果",
+    "tag": "heatload · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-heatload-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-heatload-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 2/4.18/20",
+     "values": {
+      "m": "2",
+      "cp": "4.18",
+      "dT": "20"
+     }
+    },
+    {
+     "label": "水 1/4.18/10",
+     "values": {
+      "m": "1",
+      "cp": "4.18",
+      "dT": "10"
+     }
+    },
+    {
+     "label": "空气 1.2/1.005/15",
+     "values": {
+      "m": "1.2",
+      "cp": "1.005",
+      "dT": "15"
+     }
+    },
+    {
+     "label": "油 5/1.9/30",
+     "values": {
+      "m": "5",
+      "cp": "1.9",
+      "dT": "30"
+     }
+    }
+   ]
   }
  }
 }
