@@ -7815,8 +7815,6 @@
      "type": "number",
      "label": "声源1(dB)",
      "default": "60",
-     "min": -200,
-     "max": 400,
      "step": 0.1,
      "placeholder": "例如 60"
     },
@@ -7825,29 +7823,38 @@
      "type": "number",
      "label": "声源2(dB)",
      "default": "60",
-     "min": -200,
-     "max": 400,
      "step": 0.1,
      "placeholder": "例如 60"
     },
     {
      "id": "c",
      "type": "number",
-     "label": "声源3(可选)",
+     "label": "声源3(dB，可选)",
      "default": "",
-     "min": -200,
-     "max": 400,
      "step": 0.1,
-     "placeholder": "留空表示两个声源"
+     "placeholder": "留空表示 2 个声源"
     }
    ],
    "compose": "{a}, {b}, {c}",
    "example": "60, 60",
    "submitLabel": "计算",
-   "hint": "填写 2~3 个声源的分贝值，点击计算分贝叠加结果。",
-   "empty": "填写声源分贝后点击「计算」",
+   "hint": "分贝叠加：输入声源分贝值后点击「计算」得到能量叠加后的总 dB；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 dbadd 统计 TSV。",
+   "empty": "请输入声源分贝值：点击「计算」",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "分贝叠加 结果",
+    "tag": "dbadd · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "unit-dbadd-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "unit-dbadd-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {

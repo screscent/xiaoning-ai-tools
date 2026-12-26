@@ -5565,6 +5565,32 @@ function unitAperture(s){
   if(!(f>=1&&f<=10000&&n>=0.5&&n<=100&&c>=0.1&&c<=10))return '参数无效：焦距 1~10000mm，光圈 0.5~100，裁切 0.1~10';
   return '实际 '+f+'mm f/'+n+'；裁切系数 '+c+'\n等效焦距 '+(f*c).toFixed(1)+' mm\n等效光圈 f/'+(n*c).toFixed(1)+'\n（等效值用于跨画幅比较）';
 }
+function unitDbAddWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'a';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t||/^[,，;；\s]+$/.test(t))return fail('请输入声源分贝值：点击「计算」','a');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','a');
+  const a=String(sval).split(/[,，;；\s]+/).map(Number).filter(function(x){return !isNaN(x)});
+  if(!a.length)return fail('输入多个分贝值（如 60,60,70）','a');
+  const fld=function(i){return i===0?'a':(i===1?'b':(i===2?'c':'a'))};
+  for(let i=0;i<a.length;i++){if(!isFinite(a[i]))return fail('数值超出范围：请输入有限数值',fld(i));}
+  if(a.length>10)return fail('参数无效：请输入 1~10 个 -200~400 的 dB 值','a');
+  for(let i=0;i<a.length;i++){if(!(a[i]>=-200&&a[i]<=400))return fail('参数无效：请输入 1~10 个 -200~400 的 dB 值',fld(i));}
+  const rawOut=unitDbAdd(sval);
+  if(rawOut.indexOf('输入')===0)return fail(rawOut,'a');
+  if(rawOut==='参数无效：请输入 1~10 个 -200~400 的 dB 值')return fail(rawOut,'a');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','a');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','a');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RBV'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDbAddLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function unitDbAdd(s){
   const a=uniNums(s); if(!a.length)return '输入多个分贝值（如 60,60,70）';
   if(a.length>10||a.some(x=>!(x>=-200&&x<=400)))return '参数无效：请输入 1~10 个 -200~400 的 dB 值';
@@ -5649,6 +5675,6 @@ function unitSlope(s){
   if(!(run>=1&&run<=100000)||!(rise>=-10000&&rise<=10000))return '参数无效：水平距离需在 1~100000 m，爬升需在 -10000~10000 m';
   return '水平 '+run+' m；爬升 '+rise+' m\n坡度 '+(rise/run*100).toFixed(2)+' %\n角度 '+(Math.atan2(rise,run)*180/Math.PI).toFixed(2)+'°\n（坡度=爬升÷水平）';
 }
-const GEN={ len:unitLen,mass:unitMass,temp:tempConv,area:unitAreaWrap,data:unitDataWrap,speed:unitSpeed,volume:unitVolume,shoe:unitShoe,pressure:pressureCalc,energy:energyCalc,power:powerCalc,angle:unitAngleWrap,force:forceConv,rate:rateConv,time:timeConv,fuel:fuelConv,freq:freqConv,paper:paperSize,radiation:radiationConv,lux:illuminanceConv,coord:unitCoordWrap,ppi:unitPPI,aperture:unitApertureWrap,dbadd:unitDbAdd,altitude:unitAltitudeWrap,wind:unitWind,timecode:unitTimecode,paperweight:unitPaperWeight,mapscale:unitMapScale,slope:unitSlope };
+const GEN={ len:unitLen,mass:unitMass,temp:tempConv,area:unitAreaWrap,data:unitDataWrap,speed:unitSpeed,volume:unitVolume,shoe:unitShoe,pressure:pressureCalc,energy:energyCalc,power:powerCalc,angle:unitAngleWrap,force:forceConv,rate:rateConv,time:timeConv,fuel:fuelConv,freq:freqConv,paper:paperSize,radiation:radiationConv,lux:illuminanceConv,coord:unitCoordWrap,ppi:unitPPI,aperture:unitApertureWrap,dbadd:unitDbAddWrap,altitude:unitAltitudeWrap,wind:unitWind,timecode:unitTimecode,paperweight:unitPaperWeight,mapscale:unitMapScale,slope:unitSlope };
 
 window.TOOLSET_GEN=GEN;
