@@ -5430,6 +5430,35 @@ function unitDbAdd(s){
   const sum=a.reduce((p,x)=>p+Math.pow(10,x/10),0);
   return '分贝值 '+a.join(' + ')+'\n叠加结果 '+(10*Math.log10(sum)).toFixed(2)+' dB\n（能量相加：10·log10 Σ10^(dB/10)）';
 }
+function unitAltitudeWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'p';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入气压与海平面气压：点击「计算」','p');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','p');
+  const a=String(sval).split(/[,，;；\s]+/).map(Number).filter(function(x){return !isNaN(x)});
+  if(a.length<2)return fail('输入：气压hPa,海平面气压hPa（如 900,1013.25）','p');
+  const p=a[0],p0=a[1];
+  if(!isFinite(p))return fail('数值超出范围：请输入有限数值','p');
+  if(!isFinite(p0))return fail('数值超出范围：请输入有限数值','p0');
+  if(!(p>=1&&p<=2000))return fail('参数无效：气压需在 1~2000 hPa 之间','p');
+  if(!(p0>=1&&p0<=2000))return fail('参数无效：气压需在 1~2000 hPa 之间','p0');
+  if(p>p0)return fail('参数无效：当前气压不能高于海平面气压','p');
+  const rawOut=unitAltitude(sval);
+  if(rawOut.indexOf('输入：')===0)return fail(rawOut,'p');
+  if(rawOut==='参数无效：气压需在 1~2000 hPa 之间')return fail(rawOut,'p');
+  if(rawOut==='参数无效：当前气压不能高于海平面气压')return fail(rawOut,'p');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','p');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','p');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RBK'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYAltitudeLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function unitAltitude(s){
   const a=uniNums(s); if(a.length<2)return '输入：气压hPa,海平面气压hPa（如 900,1013.25）';
   const p=a[0],p0=a[1];
@@ -5479,6 +5508,6 @@ function unitSlope(s){
   if(!(run>=1&&run<=100000)||!(rise>=-10000&&rise<=10000))return '参数无效：水平距离需在 1~100000 m，爬升需在 -10000~10000 m';
   return '水平 '+run+' m；爬升 '+rise+' m\n坡度 '+(rise/run*100).toFixed(2)+' %\n角度 '+(Math.atan2(rise,run)*180/Math.PI).toFixed(2)+'°\n（坡度=爬升÷水平）';
 }
-const GEN={ len:unitLen,mass:unitMass,temp:tempConv,area:unitArea,data:unitData,speed:unitSpeed,volume:unitVolume,shoe:unitShoe,pressure:pressureCalc,energy:energyCalc,power:powerCalc,angle:angleConv,force:forceConv,rate:rateConv,time:timeConv,fuel:fuelConv,freq:freqConv,paper:paperSize,radiation:radiationConv,lux:illuminanceConv,coord:unitCoord,ppi:unitPPI,aperture:unitAperture,dbadd:unitDbAdd,altitude:unitAltitude,wind:unitWind,timecode:unitTimecode,paperweight:unitPaperWeight,mapscale:unitMapScale,slope:unitSlope };
+const GEN={ len:unitLen,mass:unitMass,temp:tempConv,area:unitArea,data:unitData,speed:unitSpeed,volume:unitVolume,shoe:unitShoe,pressure:pressureCalc,energy:energyCalc,power:powerCalc,angle:angleConv,force:forceConv,rate:rateConv,time:timeConv,fuel:fuelConv,freq:freqConv,paper:paperSize,radiation:radiationConv,lux:illuminanceConv,coord:unitCoord,ppi:unitPPI,aperture:unitAperture,dbadd:unitDbAdd,altitude:unitAltitudeWrap,wind:unitWind,timecode:unitTimecode,paperweight:unitPaperWeight,mapscale:unitMapScale,slope:unitSlope };
 
 window.TOOLSET_GEN=GEN;
