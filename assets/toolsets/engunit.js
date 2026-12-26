@@ -5260,6 +5260,35 @@ function fanpowerCalc(s){
   const kW=(Q/3600)*pt/1000/eta;
   return '风量 '+Q+' m³/h｜全压 '+pt+' Pa｜效率 '+eta+'\n轴功率 ≈ '+fmtNum(kW)+' kW\n电机建议 ≥ '+fmtNum(kW*1.15)+' kW（1.15 余量）\n\n（P = Q × p / 3600 / 1000 / η）';
 }
+function engunitThermalexpWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'L';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入长度、线膨胀系数与温差：点击「计算」','L');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','L');
+  const p=String(sval).split(/[,，;；\s]+/).map(Number).filter(function(x){return !isNaN(x)});
+  if(p.length<3)return fail('格式：1000,12,50（长度mm, 线膨胀系数×10⁻⁶/°C, 温差K）','L');
+  const L=p[0],alpha=p[1],dT=p[2];
+  if(!isFinite(L))return fail('数值超出范围：请输入有限数值','L');
+  if(!isFinite(alpha))return fail('数值超出范围：请输入有限数值','alpha');
+  if(!isFinite(dT))return fail('数值超出范围：请输入有限数值','dT');
+  const rawOut=thermalexpCalc(sval);
+  if(rawOut.indexOf('格式：')===0)return fail(rawOut,'L');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0){
+    const prod=L*alpha,dL=(prod*1e-6)*dT;
+    const fld=!isFinite(prod)?'L':(!isFinite(dL)?'dT':'L');
+    return fail('数值超出范围：请输入有限数值',fld);
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','L');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RBD'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYThermalexpLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function thermalexpCalc(s){
   const p=engNums(s,3);
   if(!p)return '格式：1000,12,50（长度mm, 线膨胀系数×10⁻⁶/°C, 温差K）';
@@ -5605,6 +5634,6 @@ function engSection(s){
   const b=a[0],h=a[1]; if(b<=0||h<=0)return '宽高需大于 0';
   return 'b '+b+' / h '+h+' mm\n惯性矩 I '+(b*Math.pow(h,3)/12/1e4).toFixed(2)+' cm⁴\n截面模量 W '+(b*Math.pow(h,2)/6/1e3).toFixed(2)+' cm³';
 }
-const GEN={ press:engunitPressWrap,power:engunitPowerWrap,energy:engunitEnergyWrap,torque:torqueConv,flow:engunitFlowWrap,density:engunitDensityWrap,viscosity:viscosityConv,thermal:engunitThermalWrap,speed:engunitSpeedWrap,rpm:engunitRpmWrap,massflow:engunitMassflowWrap,accel:engunitAccelWrap,kinevis:engunitKinevisWrap,mesh:engunitMeshWrap,tpn:tpnCalc,pipeflow:engunitPipeflowWrap,heatload:engunitHeatloadWrap,fanpower:engunitFanpowerWrap,thermalexp:thermalexpCalc,gear:engunitGearWrap,bolttorque:engunitBoltWrap,bearing:engunitBearingWrap,spring:engunitSpringWrap,belt:engunitBeltWrap,chain:engunitChainWrap,thread:engThreadAngle,fit:engunitFitWrap,hardness:engunitHardnessWrap,pump:engunitPumpWrap,lmtd:engunitLmtdWrap,section:engunitSectionWrap };
+const GEN={ press:engunitPressWrap,power:engunitPowerWrap,energy:engunitEnergyWrap,torque:torqueConv,flow:engunitFlowWrap,density:engunitDensityWrap,viscosity:viscosityConv,thermal:engunitThermalWrap,speed:engunitSpeedWrap,rpm:engunitRpmWrap,massflow:engunitMassflowWrap,accel:engunitAccelWrap,kinevis:engunitKinevisWrap,mesh:engunitMeshWrap,tpn:tpnCalc,pipeflow:engunitPipeflowWrap,heatload:engunitHeatloadWrap,fanpower:engunitFanpowerWrap,thermalexp:engunitThermalexpWrap,gear:engunitGearWrap,bolttorque:engunitBoltWrap,bearing:engunitBearingWrap,spring:engunitSpringWrap,belt:engunitBeltWrap,chain:engunitChainWrap,thread:engThreadAngle,fit:engunitFitWrap,hardness:engunitHardnessWrap,pump:engunitPumpWrap,lmtd:engunitLmtdWrap,section:engunitSectionWrap };
 
 window.TOOLSET_GEN=GEN;

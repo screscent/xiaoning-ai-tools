@@ -64486,6 +64486,91 @@
      }
     }
    ]
+  },
+  "engunit::thermalexp": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "L",
+     "type": "number",
+     "label": "长度 L（mm）",
+     "default": "1000",
+     "step": "any",
+     "placeholder": "例如 1000"
+    },
+    {
+     "id": "alpha",
+     "type": "number",
+     "label": "线膨胀系数 α（×10⁻⁶/°C）",
+     "default": "12",
+     "step": "any",
+     "placeholder": "例如 12"
+    },
+    {
+     "id": "dT",
+     "type": "number",
+     "label": "温差 ΔT（K）",
+     "default": "50",
+     "step": "any",
+     "placeholder": "例如 50"
+    }
+   ],
+   "compose": "{L},{alpha},{dT}",
+   "example": "1000,12,50",
+   "submitLabel": "计算",
+   "hint": "线膨胀量：输入长度、线膨胀系数与温差后点击「计算」得到伸长量与伸长后长度；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 thermalexp 统计 TSV。",
+   "empty": "请输入长度、线膨胀系数与温差：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "线膨胀量 结果",
+    "tag": "thermalexp · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-thermalexp-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-thermalexp-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 1000/12/50",
+     "values": {
+      "L": "1000",
+      "alpha": "12",
+      "dT": "50"
+     }
+    },
+    {
+     "label": "2000/12/50",
+     "values": {
+      "L": "2000",
+      "alpha": "12",
+      "dT": "50"
+     }
+    },
+    {
+     "label": "1000/23/50",
+     "values": {
+      "L": "1000",
+      "alpha": "23",
+      "dT": "50"
+     }
+    },
+    {
+     "label": "5000/10/30",
+     "values": {
+      "L": "5000",
+      "alpha": "10",
+      "dT": "30"
+     }
+    }
+   ]
   }
  }
 }
