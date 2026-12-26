@@ -64644,6 +64644,95 @@
      }
     }
    ]
+  },
+  "engunit::torque": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "v",
+     "type": "number",
+     "label": "数值",
+     "default": "1",
+     "step": "any",
+     "placeholder": "例如 1"
+    },
+    {
+     "id": "unit",
+     "type": "select",
+     "label": "输入单位",
+     "default": "nm",
+     "options": [
+      {
+       "value": "nm",
+       "label": "nm（牛·米）"
+      },
+      {
+       "value": "kgf_m",
+       "label": "kgf_m（公斤力·米）"
+      },
+      {
+       "value": "lbf_ft",
+       "label": "lbf_ft（磅力·英尺）"
+      },
+      {
+       "value": "lbf_in",
+       "label": "lbf_in（磅力·英寸）"
+      }
+     ]
+    }
+   ],
+   "compose": "{v} {unit}",
+   "example": "1 nm",
+   "submitLabel": "计算",
+   "hint": "扭矩换算：输入数值与单位后点击「计算」得到 nm、kgf_m、lbf_ft、lbf_in 4 个单位换算结果；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 torque 统计 TSV。",
+   "empty": "请输入数值与单位：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "扭矩换算 结果",
+    "tag": "torque · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-torque-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-torque-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 1 nm",
+     "values": {
+      "v": "1",
+      "unit": "nm"
+     }
+    },
+    {
+     "label": "10 kgf_m",
+     "values": {
+      "v": "10",
+      "unit": "kgf_m"
+     }
+    },
+    {
+     "label": "100 lbf_ft",
+     "values": {
+      "v": "100",
+      "unit": "lbf_ft"
+     }
+    },
+    {
+     "label": "12 lbf_in",
+     "values": {
+      "v": "12",
+      "unit": "lbf_in"
+     }
+    }
+   ]
   }
  }
 }
