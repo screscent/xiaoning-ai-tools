@@ -64571,6 +64571,79 @@
      }
     }
    ]
+  },
+  "engunit::thread": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "P",
+     "type": "number",
+     "label": "螺距 P（mm）",
+     "default": "2",
+     "step": "any",
+     "placeholder": "例如 2"
+    },
+    {
+     "id": "d2",
+     "type": "number",
+     "label": "中径 d2（mm）",
+     "default": "20",
+     "step": "any",
+     "placeholder": "例如 20"
+    }
+   ],
+   "compose": "{P},{d2}",
+   "example": "2,20",
+   "submitLabel": "计算",
+   "hint": "螺纹升角：输入螺距与中径后点击「计算」得到螺纹升角与自锁判断；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 thread 统计 TSV。",
+   "empty": "请输入螺距与中径：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "螺纹升角 结果",
+    "tag": "thread · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-thread-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-thread-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 2/20",
+     "values": {
+      "P": "2",
+      "d2": "20"
+     }
+    },
+    {
+     "label": "2.5/18",
+     "values": {
+      "P": "2.5",
+      "d2": "18"
+     }
+    },
+    {
+     "label": "3/16",
+     "values": {
+      "P": "3",
+      "d2": "16"
+     }
+    },
+    {
+     "label": "5/22",
+     "values": {
+      "P": "5",
+      "d2": "22"
+     }
+    }
+   ]
   }
  }
 }

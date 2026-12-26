@@ -5474,6 +5474,32 @@ function engChainSpeed(s){
   const z1=a[0],z2=a[1],p=a[2],n1=a[3]; if(z1<=0)return '齿数需大于 0';
   return 'z1 '+z1+' / z2 '+z2+' / p '+p+' mm / n1 '+n1+' rpm\n链速 '+(z1*p*n1/60000).toFixed(3)+' m/s\n传动比 '+(z2/z1).toFixed(3);
 }
+function engunitThreadWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'P';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入螺距与中径：点击「计算」','P');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','P');
+  const a=String(sval).split(/[,，;；\s]+/).map(Number).filter(function(x){return !isNaN(x)});
+  if(a.length<2)return fail('输入：螺距P(mm),中径d2(mm)','P');
+  const P=a[0],d2=a[1];
+  if(!isFinite(P))return fail('数值超出范围：请输入有限数值','P');
+  if(!isFinite(d2))return fail('数值超出范围：请输入有限数值','d2');
+  if(d2<=0)return fail('中径需大于 0','d2');
+  const rawOut=engThreadAngle(sval);
+  if(rawOut.indexOf('输入：')===0)return fail(rawOut,'P');
+  if(rawOut==='中径需大于 0')return fail(rawOut,'d2');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','P');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','P');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RBE'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYThreadLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function engThreadAngle(s){
   const a=engNums(s); if(a.length<2)return '输入：螺距P(mm),中径d2(mm)';
   const P=a[0],d2=a[1]; if(d2<=0)return '中径需大于 0';
@@ -5634,6 +5660,6 @@ function engSection(s){
   const b=a[0],h=a[1]; if(b<=0||h<=0)return '宽高需大于 0';
   return 'b '+b+' / h '+h+' mm\n惯性矩 I '+(b*Math.pow(h,3)/12/1e4).toFixed(2)+' cm⁴\n截面模量 W '+(b*Math.pow(h,2)/6/1e3).toFixed(2)+' cm³';
 }
-const GEN={ press:engunitPressWrap,power:engunitPowerWrap,energy:engunitEnergyWrap,torque:torqueConv,flow:engunitFlowWrap,density:engunitDensityWrap,viscosity:viscosityConv,thermal:engunitThermalWrap,speed:engunitSpeedWrap,rpm:engunitRpmWrap,massflow:engunitMassflowWrap,accel:engunitAccelWrap,kinevis:engunitKinevisWrap,mesh:engunitMeshWrap,tpn:tpnCalc,pipeflow:engunitPipeflowWrap,heatload:engunitHeatloadWrap,fanpower:engunitFanpowerWrap,thermalexp:engunitThermalexpWrap,gear:engunitGearWrap,bolttorque:engunitBoltWrap,bearing:engunitBearingWrap,spring:engunitSpringWrap,belt:engunitBeltWrap,chain:engunitChainWrap,thread:engThreadAngle,fit:engunitFitWrap,hardness:engunitHardnessWrap,pump:engunitPumpWrap,lmtd:engunitLmtdWrap,section:engunitSectionWrap };
+const GEN={ press:engunitPressWrap,power:engunitPowerWrap,energy:engunitEnergyWrap,torque:torqueConv,flow:engunitFlowWrap,density:engunitDensityWrap,viscosity:viscosityConv,thermal:engunitThermalWrap,speed:engunitSpeedWrap,rpm:engunitRpmWrap,massflow:engunitMassflowWrap,accel:engunitAccelWrap,kinevis:engunitKinevisWrap,mesh:engunitMeshWrap,tpn:tpnCalc,pipeflow:engunitPipeflowWrap,heatload:engunitHeatloadWrap,fanpower:engunitFanpowerWrap,thermalexp:engunitThermalexpWrap,gear:engunitGearWrap,bolttorque:engunitBoltWrap,bearing:engunitBearingWrap,spring:engunitSpringWrap,belt:engunitBeltWrap,chain:engunitChainWrap,thread:engunitThreadWrap,fit:engunitFitWrap,hardness:engunitHardnessWrap,pump:engunitPumpWrap,lmtd:engunitLmtdWrap,section:engunitSectionWrap };
 
 window.TOOLSET_GEN=GEN;
