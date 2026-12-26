@@ -62872,6 +62872,115 @@
      }
     }
    ]
+  },
+  "engunit::fit": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "b",
+     "type": "number",
+     "label": "基本尺寸 b（mm）",
+     "default": "50",
+     "step": "any",
+     "placeholder": "例如 50"
+    },
+    {
+     "id": "hu",
+     "type": "number",
+     "label": "孔上偏差 hu（mm）",
+     "default": "0.025",
+     "step": "any",
+     "placeholder": "例如 0.025"
+    },
+    {
+     "id": "hl",
+     "type": "number",
+     "label": "孔下偏差 hl（mm）",
+     "default": "0",
+     "step": "any",
+     "placeholder": "例如 0"
+    },
+    {
+     "id": "su",
+     "type": "number",
+     "label": "轴上偏差 su（mm）",
+     "default": "-0.009",
+     "step": "any",
+     "placeholder": "例如 -0.009"
+    },
+    {
+     "id": "sl",
+     "type": "number",
+     "label": "轴下偏差 sl（mm）",
+     "default": "-0.025",
+     "step": "any",
+     "placeholder": "例如 -0.025"
+    }
+   ],
+   "compose": "{b},{hu},{hl},{su},{sl}",
+   "example": "50,0.025,0,-0.009,-0.025",
+   "submitLabel": "计算",
+   "hint": "输入基本尺寸 b、孔上偏差 hu、孔下偏差 hl、轴上偏差 su 与轴下偏差 sl（mm）后点击「计算」得到公差配合间隙结果（孔/轴极限尺寸、最大/最小间隙与配合类型）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 fit 统计 TSV。",
+   "empty": "输入基本尺寸与孔轴偏差后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "公差配合间隙 结果",
+    "tag": "fit · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-fit-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-fit-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 H7/g6 50",
+     "values": {
+      "b": "50",
+      "hu": "0.025",
+      "hl": "0",
+      "su": "-0.009",
+      "sl": "-0.025"
+     }
+    },
+    {
+     "label": "间隙 25",
+     "values": {
+      "b": "25",
+      "hu": "0.021",
+      "hl": "0",
+      "su": "-0.007",
+      "sl": "-0.020"
+     }
+    },
+    {
+     "label": "过渡 40",
+     "values": {
+      "b": "40",
+      "hu": "0.025",
+      "hl": "0",
+      "su": "0.002",
+      "sl": "-0.018"
+     }
+    },
+    {
+     "label": "过盈 30",
+     "values": {
+      "b": "30",
+      "hu": "0.021",
+      "hl": "0",
+      "su": "0.035",
+      "sl": "0.022"
+     }
+    }
+   ]
   }
  }
 }
