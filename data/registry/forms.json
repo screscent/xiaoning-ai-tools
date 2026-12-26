@@ -64733,6 +64733,79 @@
      }
     }
    ]
+  },
+  "engunit::tpn": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "kw",
+     "type": "number",
+     "label": "功率 kw（kW）",
+     "default": "7.5",
+     "step": "any",
+     "placeholder": "例如 7.5"
+    },
+    {
+     "id": "n",
+     "type": "number",
+     "label": "转速 n（rpm）",
+     "default": "1450",
+     "step": "any",
+     "placeholder": "例如 1450"
+    }
+   ],
+   "compose": "{kw},{n}",
+   "example": "7.5,1450",
+   "submitLabel": "计算",
+   "hint": "扭矩功率转速：输入功率与转速后点击「计算」得到扭矩与公式说明；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 tpn 统计 TSV。",
+   "empty": "请输入功率与转速：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "扭矩功率转速 结果",
+    "tag": "tpn · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-tpn-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-tpn-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 7.5/1450",
+     "values": {
+      "kw": "7.5",
+      "n": "1450"
+     }
+    },
+    {
+     "label": "15/1450",
+     "values": {
+      "kw": "15",
+      "n": "1450"
+     }
+    },
+    {
+     "label": "7.5/2900",
+     "values": {
+      "kw": "7.5",
+      "n": "2900"
+     }
+    },
+    {
+     "label": "2.2/1440",
+     "values": {
+      "kw": "2.2",
+      "n": "1440"
+     }
+    }
+   ]
   }
  }
 }

@@ -5176,6 +5176,32 @@ function meshConv(s){
   const mm=15/v;
   return v+' 目 ≈ '+fmtNum(mm)+' mm（≈ '+Math.round(mm*1000)+' µm）\n\n（近似式：粒径(mm) ≈ 15 / 目数）';
 }
+function engunitTpnWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'kw';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入功率与转速：点击「计算」','kw');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','kw');
+  const a=String(sval).split(/[,，;；\s]+/).map(Number).filter(function(x){return !isNaN(x)});
+  if(a.length<2)return fail('格式：7.5,1450（功率kW, 转速rpm）','kw');
+  const kw=a[0],n=a[1];
+  if(!isFinite(kw))return fail('数值超出范围：请输入有限数值','kw');
+  if(!isFinite(n))return fail('数值超出范围：请输入有限数值','n');
+  if(!(n>0))return fail('转速需大于 0','n');
+  const rawOut=tpnCalc(sval);
+  if(rawOut.indexOf('格式：')===0)return fail(rawOut,'kw');
+  if(rawOut==='转速需大于 0')return fail(rawOut,'n');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','kw');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','kw');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RBH'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTpnLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function tpnCalc(s){
   const p=engNums(s,2);
   if(!p)return '格式：7.5,1450（功率kW, 转速rpm）';
@@ -5685,6 +5711,6 @@ function engSection(s){
   const b=a[0],h=a[1]; if(b<=0||h<=0)return '宽高需大于 0';
   return 'b '+b+' / h '+h+' mm\n惯性矩 I '+(b*Math.pow(h,3)/12/1e4).toFixed(2)+' cm⁴\n截面模量 W '+(b*Math.pow(h,2)/6/1e3).toFixed(2)+' cm³';
 }
-const GEN={ press:engunitPressWrap,power:engunitPowerWrap,energy:engunitEnergyWrap,torque:engunitTorqueWrap,flow:engunitFlowWrap,density:engunitDensityWrap,viscosity:viscosityConv,thermal:engunitThermalWrap,speed:engunitSpeedWrap,rpm:engunitRpmWrap,massflow:engunitMassflowWrap,accel:engunitAccelWrap,kinevis:engunitKinevisWrap,mesh:engunitMeshWrap,tpn:tpnCalc,pipeflow:engunitPipeflowWrap,heatload:engunitHeatloadWrap,fanpower:engunitFanpowerWrap,thermalexp:engunitThermalexpWrap,gear:engunitGearWrap,bolttorque:engunitBoltWrap,bearing:engunitBearingWrap,spring:engunitSpringWrap,belt:engunitBeltWrap,chain:engunitChainWrap,thread:engunitThreadWrap,fit:engunitFitWrap,hardness:engunitHardnessWrap,pump:engunitPumpWrap,lmtd:engunitLmtdWrap,section:engunitSectionWrap };
+const GEN={ press:engunitPressWrap,power:engunitPowerWrap,energy:engunitEnergyWrap,torque:engunitTorqueWrap,flow:engunitFlowWrap,density:engunitDensityWrap,viscosity:viscosityConv,thermal:engunitThermalWrap,speed:engunitSpeedWrap,rpm:engunitRpmWrap,massflow:engunitMassflowWrap,accel:engunitAccelWrap,kinevis:engunitKinevisWrap,mesh:engunitMeshWrap,tpn:engunitTpnWrap,pipeflow:engunitPipeflowWrap,heatload:engunitHeatloadWrap,fanpower:engunitFanpowerWrap,thermalexp:engunitThermalexpWrap,gear:engunitGearWrap,bolttorque:engunitBoltWrap,bearing:engunitBearingWrap,spring:engunitSpringWrap,belt:engunitBeltWrap,chain:engunitChainWrap,thread:engunitThreadWrap,fit:engunitFitWrap,hardness:engunitHardnessWrap,pump:engunitPumpWrap,lmtd:engunitLmtdWrap,section:engunitSectionWrap };
 
 window.TOOLSET_GEN=GEN;
