@@ -64806,6 +64806,103 @@
      }
     }
    ]
+  },
+  "engunit::viscosity": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "v",
+     "type": "number",
+     "label": "数值",
+     "default": "1",
+     "step": "any",
+     "placeholder": "例如 1"
+    },
+    {
+     "id": "unit",
+     "type": "select",
+     "label": "输入单位",
+     "default": "pas",
+     "options": [
+      {
+       "value": "pas",
+       "label": "pas（Pa·s）"
+      },
+      {
+       "value": "mpas",
+       "label": "mpas（mPa·s）"
+      },
+      {
+       "value": "cp",
+       "label": "cp（cP）"
+      },
+      {
+       "value": "p",
+       "label": "p（P）"
+      },
+      {
+       "value": "poise",
+       "label": "poise（poise）"
+      },
+      {
+       "value": "lbfs/ft2",
+       "label": "lbfs/ft2（lbf·s/ft²）"
+      }
+     ]
+    }
+   ],
+   "compose": "{v} {unit}",
+   "example": "1 pas",
+   "submitLabel": "计算",
+   "hint": "动力粘度换算：输入数值与单位后点击「计算」得到 Pa·s、mPa·s (cP)、P、lbf·s/ft² 换算结果；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 viscosity 统计 TSV。",
+   "empty": "请输入动力粘度与单位：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "动力粘度换算 结果",
+    "tag": "viscosity · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-viscosity-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-viscosity-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 1 pas",
+     "values": {
+      "v": "1",
+      "unit": "pas"
+     }
+    },
+    {
+     "label": "1000 cp",
+     "values": {
+      "v": "1000",
+      "unit": "cp"
+     }
+    },
+    {
+     "label": "10 poise",
+     "values": {
+      "v": "10",
+      "unit": "poise"
+     }
+    },
+    {
+     "label": "1 mpas",
+     "values": {
+      "v": "1",
+      "unit": "mpas"
+     }
+    }
+   ]
   }
  }
 }
