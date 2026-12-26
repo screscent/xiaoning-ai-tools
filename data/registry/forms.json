@@ -63078,6 +63078,79 @@
      }
     }
    ]
+  },
+  "engunit::gear": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "m",
+     "type": "number",
+     "label": "模数 m（mm）",
+     "default": "2",
+     "step": "any",
+     "placeholder": "例如 2"
+    },
+    {
+     "id": "z",
+     "type": "number",
+     "label": "齿数 z",
+     "default": "30",
+     "step": "any",
+     "placeholder": "例如 30"
+    }
+   ],
+   "compose": "{m},{z}",
+   "example": "2,30",
+   "submitLabel": "计算",
+   "hint": "输入模数 m(mm) 与齿数 z 后点击「计算」得到齿轮模数换算（分度圆/齿顶圆/齿根圆直径、齿距与径节 DP）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 gear 统计 TSV。",
+   "empty": "输入模数 m 与齿数 z 后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "齿轮模数换算 结果",
+    "tag": "gear · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-gear-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-gear-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 2/30",
+     "values": {
+      "m": "2",
+      "z": "30"
+     }
+    },
+    {
+     "label": "模数 3/20",
+     "values": {
+      "m": "3",
+      "z": "20"
+     }
+    },
+    {
+     "label": "模数 1/40",
+     "values": {
+      "m": "1",
+      "z": "40"
+     }
+    },
+    {
+     "label": "模数 5/16",
+     "values": {
+      "m": "5",
+      "z": "16"
+     }
+    }
+   ]
   }
  }
 }
