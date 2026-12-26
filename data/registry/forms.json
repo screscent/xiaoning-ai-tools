@@ -7269,14 +7269,13 @@
   },
   "freq": {
    "toolset": "unit",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "value",
      "type": "number",
      "label": "数值",
      "default": "100",
-     "min": 0,
-     "max": 1000000000000,
      "step": 0.1,
      "placeholder": "例如 100"
     },
@@ -7308,10 +7307,23 @@
    "compose": "{value} {unit}",
    "example": "100 mhz",
    "submitLabel": "计算",
-   "hint": "选择频率单位并填写数值，点击计算频率与周期的互转结果。",
-   "empty": "选择单位并填写数值后点击「计算」",
+   "hint": "频率与周期：输入数值并选择单位后点击「计算」得到 Hz、kHz、MHz、GHz 与周期换算结果；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 freq 统计 TSV。",
+   "empty": "请输入频率数值与单位：点击「计算」",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "频率与周期 结果",
+    "tag": "freq · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "unit-freq-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "unit-freq-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
