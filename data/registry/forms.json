@@ -63390,6 +63390,103 @@
      }
     }
    ]
+  },
+  "engunit::lmtd": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "thi",
+     "type": "number",
+     "label": "热进 thi（℃）",
+     "default": "60",
+     "step": "any",
+     "placeholder": "例如 60"
+    },
+    {
+     "id": "tho",
+     "type": "number",
+     "label": "热出 tho（℃）",
+     "default": "50",
+     "step": "any",
+     "placeholder": "例如 50"
+    },
+    {
+     "id": "tci",
+     "type": "number",
+     "label": "冷进 tci（℃）",
+     "default": "30",
+     "step": "any",
+     "placeholder": "例如 30"
+    },
+    {
+     "id": "tco",
+     "type": "number",
+     "label": "冷出 tco（℃）",
+     "default": "20",
+     "step": "any",
+     "placeholder": "例如 20"
+    }
+   ],
+   "compose": "{thi},{tho},{tci},{tco}",
+   "example": "60,50,30,20",
+   "submitLabel": "计算",
+   "hint": "输入热进 thi、热出 tho、冷进 tci、冷出 tco 温度（℃）后点击「计算」得到对数平均温差（ΔT1、ΔT2 与 LMTD）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 lmtd 统计 TSV。",
+   "empty": "输入热进、热出、冷进、冷出温度后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "对数平均温差 结果",
+    "tag": "lmtd · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-lmtd-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-lmtd-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 60/50/30/20",
+     "values": {
+      "thi": "60",
+      "tho": "50",
+      "tci": "30",
+      "tco": "20"
+     }
+    },
+    {
+     "label": "逆流 80/60/40/30",
+     "values": {
+      "thi": "80",
+      "tho": "60",
+      "tci": "40",
+      "tco": "30"
+     }
+    },
+    {
+     "label": "高温 100/90/60/50",
+     "values": {
+      "thi": "100",
+      "tho": "90",
+      "tci": "60",
+      "tco": "50"
+     }
+    },
+    {
+     "label": "等温差 50/40/30/40",
+     "values": {
+      "thi": "50",
+      "tho": "40",
+      "tci": "30",
+      "tco": "40"
+     }
+    }
+   ]
   }
  }
 }
