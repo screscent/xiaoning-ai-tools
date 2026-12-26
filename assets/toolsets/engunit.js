@@ -1778,6 +1778,31 @@ function viscosityConv(s){
   return m[1]+' '+u+' =\n  '+base.toFixed(6)+' Pa·s\n  '+(base*1000).toFixed(3)+' mPa·s (cP)\n  '+
     (base*10).toFixed(4)+' P\n  '+(base/47.880259).toFixed(6)+' lbf·s/ft²';
 }
+function engunitThermalWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'v';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入传热系数与单位：点击「计算」','v');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','v');
+  const m=t.match(/^([\d.]+)\s*(w|kcal|btu)?$/i);
+  if(!m)return fail('格式：1 kcal（传热系数；支持 w / kcal / btu）','v');
+  const v=Number(m[1]);
+  if(isNaN(v))return fail('格式：1 kcal（传热系数；支持 w / kcal / btu）','v');
+  if(!isFinite(v))return fail('数值超出范围：请输入有限数值','v');
+  const rawOut=thermalConv(sval);
+  if(rawOut.indexOf('格式：')===0)return fail(rawOut,'v');
+  if(rawOut.indexOf('单位可选：')===0)return fail(rawOut,'unit');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0)return fail('数值超出范围：请输入有限数值','v');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','v');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RBB'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYThermalLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function thermalConv(s){
   const m=String(s).trim().match(/^([\d.]+)\s*(w|kcal|btu)?$/i);
   if(!m)return '格式：1 kcal（传热系数；支持 w / kcal / btu）';
@@ -5580,6 +5605,6 @@ function engSection(s){
   const b=a[0],h=a[1]; if(b<=0||h<=0)return '宽高需大于 0';
   return 'b '+b+' / h '+h+' mm\n惯性矩 I '+(b*Math.pow(h,3)/12/1e4).toFixed(2)+' cm⁴\n截面模量 W '+(b*Math.pow(h,2)/6/1e3).toFixed(2)+' cm³';
 }
-const GEN={ press:engunitPressWrap,power:engunitPowerWrap,energy:engunitEnergyWrap,torque:torqueConv,flow:engunitFlowWrap,density:engunitDensityWrap,viscosity:viscosityConv,thermal:thermalConv,speed:engunitSpeedWrap,rpm:engunitRpmWrap,massflow:engunitMassflowWrap,accel:engunitAccelWrap,kinevis:engunitKinevisWrap,mesh:engunitMeshWrap,tpn:tpnCalc,pipeflow:engunitPipeflowWrap,heatload:engunitHeatloadWrap,fanpower:engunitFanpowerWrap,thermalexp:thermalexpCalc,gear:engunitGearWrap,bolttorque:engunitBoltWrap,bearing:engunitBearingWrap,spring:engunitSpringWrap,belt:engunitBeltWrap,chain:engunitChainWrap,thread:engThreadAngle,fit:engunitFitWrap,hardness:engunitHardnessWrap,pump:engunitPumpWrap,lmtd:engunitLmtdWrap,section:engunitSectionWrap };
+const GEN={ press:engunitPressWrap,power:engunitPowerWrap,energy:engunitEnergyWrap,torque:torqueConv,flow:engunitFlowWrap,density:engunitDensityWrap,viscosity:viscosityConv,thermal:engunitThermalWrap,speed:engunitSpeedWrap,rpm:engunitRpmWrap,massflow:engunitMassflowWrap,accel:engunitAccelWrap,kinevis:engunitKinevisWrap,mesh:engunitMeshWrap,tpn:tpnCalc,pipeflow:engunitPipeflowWrap,heatload:engunitHeatloadWrap,fanpower:engunitFanpowerWrap,thermalexp:thermalexpCalc,gear:engunitGearWrap,bolttorque:engunitBoltWrap,bearing:engunitBearingWrap,spring:engunitSpringWrap,belt:engunitBeltWrap,chain:engunitChainWrap,thread:engThreadAngle,fit:engunitFitWrap,hardness:engunitHardnessWrap,pump:engunitPumpWrap,lmtd:engunitLmtdWrap,section:engunitSectionWrap };
 
 window.TOOLSET_GEN=GEN;

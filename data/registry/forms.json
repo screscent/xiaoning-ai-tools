@@ -64401,6 +64401,91 @@
      }
     }
    ]
+  },
+  "engunit::thermal": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "v",
+     "type": "number",
+     "label": "数值",
+     "default": "100",
+     "step": "any",
+     "placeholder": "例如 100"
+    },
+    {
+     "id": "unit",
+     "type": "select",
+     "label": "输入单位",
+     "default": "w",
+     "options": [
+      {
+       "value": "w",
+       "label": "w（W/(m²·K)）"
+      },
+      {
+       "value": "kcal",
+       "label": "kcal（kcal/(h·m²·°C)）"
+      },
+      {
+       "value": "btu",
+       "label": "btu（BTU/(h·ft²·°F)）"
+      }
+     ]
+    }
+   ],
+   "compose": "{v} {unit}",
+   "example": "100 w",
+   "submitLabel": "计算",
+   "hint": "传热系数换算：输入数值与单位后点击「计算」得到 W/(m²·K)、kcal/(h·m²·°C)、BTU/(h·ft²·°F) 3 个单位换算结果；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 thermal 统计 TSV。",
+   "empty": "请输入传热系数与单位：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "传热系数换算 结果",
+    "tag": "thermal · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-thermal-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-thermal-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 100 w",
+     "values": {
+      "v": "100",
+      "unit": "w"
+     }
+    },
+    {
+     "label": "10 kcal",
+     "values": {
+      "v": "10",
+      "unit": "kcal"
+     }
+    },
+    {
+     "label": "5 btu",
+     "values": {
+      "v": "5",
+      "unit": "btu"
+     }
+    },
+    {
+     "label": "1 kcal",
+     "values": {
+      "v": "1",
+      "unit": "kcal"
+     }
+    }
+   ]
   }
  }
 }
