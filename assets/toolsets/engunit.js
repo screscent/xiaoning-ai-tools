@@ -1761,6 +1761,26 @@ function rpmConv(s){
   return '转速 '+m[1]+' '+m[2]+' =\n  '+r.toFixed(2)+' rpm\n  '+(r/60).toFixed(4)+' Hz\n  '+
     (r*Math.PI*2/60).toFixed(4)+' rad/s\n  '+(r*6).toFixed(2)+' deg/s\n  '+(r*360).toFixed(0)+' deg/min';
 }
+function engunitMassflowWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'v';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入数值与单位：点击「计算」','v');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','v');
+  const rawOut=massFlowConv(sval);
+  if(rawOut.indexOf('格式：')===0||rawOut.indexOf('不支持单位：')===0)return fail(rawOut,'v');
+  if(rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('格式：1 t/h（支持 kg/s、kg/h、lb/h）','v');
+  if(rawOut.indexOf('Infinity')>=0)return fail('数值超出范围：请输入有限数值','v');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','v');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RZW'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYMassflowLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function massFlowConv(s){
   const m=String(s).trim().match(/^(-?[\d.]+)\s*(kg\/s|kgs|kg\/h|kgh|t\/h|th|lb\/h|lbh)?$/i);
   if(!m)return '格式：1 t/h（支持 kg/s、kg/h、lb/h）';
@@ -5303,6 +5323,6 @@ function engSection(s){
   const b=a[0],h=a[1]; if(b<=0||h<=0)return '宽高需大于 0';
   return 'b '+b+' / h '+h+' mm\n惯性矩 I '+(b*Math.pow(h,3)/12/1e4).toFixed(2)+' cm⁴\n截面模量 W '+(b*Math.pow(h,2)/6/1e3).toFixed(2)+' cm³';
 }
-const GEN={ press:pressConv,power:powerConv,energy:engunitEnergyWrap,torque:torqueConv,flow:engunitFlowWrap,density:engunitDensityWrap,viscosity:viscosityConv,thermal:thermalConv,speed:speedConv,rpm:rpmConv,massflow:massFlowConv,accel:engunitAccelWrap,kinevis:engunitKinevisWrap,mesh:meshConv,tpn:tpnCalc,pipeflow:pipeflowCalc,heatload:engunitHeatloadWrap,fanpower:engunitFanpowerWrap,thermalexp:thermalexpCalc,gear:engunitGearWrap,bolttorque:engunitBoltWrap,bearing:engunitBearingWrap,spring:engSpringRate,belt:engunitBeltWrap,chain:engunitChainWrap,thread:engThreadAngle,fit:engunitFitWrap,hardness:engunitHardnessWrap,pump:engPumpPower,lmtd:engunitLmtdWrap,section:engSection };
+const GEN={ press:pressConv,power:powerConv,energy:engunitEnergyWrap,torque:torqueConv,flow:engunitFlowWrap,density:engunitDensityWrap,viscosity:viscosityConv,thermal:thermalConv,speed:speedConv,rpm:rpmConv,massflow:engunitMassflowWrap,accel:engunitAccelWrap,kinevis:engunitKinevisWrap,mesh:meshConv,tpn:tpnCalc,pipeflow:pipeflowCalc,heatload:engunitHeatloadWrap,fanpower:engunitFanpowerWrap,thermalexp:thermalexpCalc,gear:engunitGearWrap,bolttorque:engunitBoltWrap,bearing:engunitBearingWrap,spring:engSpringRate,belt:engunitBeltWrap,chain:engunitChainWrap,thread:engThreadAngle,fit:engunitFitWrap,hardness:engunitHardnessWrap,pump:engPumpPower,lmtd:engunitLmtdWrap,section:engSection };
 
 window.TOOLSET_GEN=GEN;

@@ -63487,6 +63487,95 @@
      }
     }
    ]
+  },
+  "engunit::massflow": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "v",
+     "type": "number",
+     "label": "数值",
+     "default": "1",
+     "step": "any",
+     "placeholder": "例如 1"
+    },
+    {
+     "id": "unit",
+     "type": "select",
+     "label": "输入单位",
+     "default": "kg/s",
+     "options": [
+      {
+       "value": "kg/s",
+       "label": "kg/s（千克每秒）"
+      },
+      {
+       "value": "kg/h",
+       "label": "kg/h（千克每小时）"
+      },
+      {
+       "value": "t/h",
+       "label": "t/h（吨每小时）"
+      },
+      {
+       "value": "lb/h",
+       "label": "lb/h（磅每小时）"
+      }
+     ]
+    }
+   ],
+   "compose": "{v} {unit}",
+   "example": "1 kg/s",
+   "submitLabel": "计算",
+   "hint": "输入数值与单位后点击「计算」得到质量流量换算（kg/s、kg/h、t/h、lb/h 四行结果）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 massflow 统计 TSV。",
+   "empty": "输入数值与单位后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "质量流量换算 结果",
+    "tag": "massflow · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-massflow-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-massflow-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 1 kg/s",
+     "values": {
+      "v": "1",
+      "unit": "kg/s"
+     }
+    },
+    {
+     "label": "3600 kg/h",
+     "values": {
+      "v": "3600",
+      "unit": "kg/h"
+     }
+    },
+    {
+     "label": "1 t/h",
+     "values": {
+      "v": "1",
+      "unit": "t/h"
+     }
+    },
+    {
+     "label": "10 lb/h",
+     "values": {
+      "v": "10",
+      "unit": "lb/h"
+     }
+    }
+   ]
   }
  }
 }
