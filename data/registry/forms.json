@@ -7552,14 +7552,13 @@
   },
   "lux": {
    "toolset": "unit",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "value",
      "type": "number",
      "label": "数值",
      "default": "500",
-     "min": 0,
-     "max": 1000000000000,
      "step": 0.1,
      "placeholder": "例如 500"
     },
@@ -7583,10 +7582,23 @@
    "compose": "{value} {unit}",
    "example": "500 lux",
    "submitLabel": "计算",
-   "hint": "选择光照度单位并填写数值，点击计算光照度单位的互转结果。",
-   "empty": "选择单位并填写数值后点击「计算」",
+   "hint": "光照度换算：输入数值并选择单位后点击「计算」得到 lux、fc（英尺烛光）换算结果与常见场景参考；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 lux 统计 TSV。",
+   "empty": "请输入光照度数值与单位：点击「计算」",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "光照度换算 结果",
+    "tag": "lux · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "unit-lux-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "unit-lux-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {

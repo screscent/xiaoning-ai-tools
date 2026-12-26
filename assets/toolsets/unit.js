@@ -1137,6 +1137,32 @@ function radiationConv(s){
     (g*1000).toFixed(3)+' mSv\n  '+(g*1e6).toFixed(1)+' µSv\n  '+(g*100).toFixed(3)+' rem\n'+
     '提示：Gy 为吸收剂量、Sv 为等效剂量，按权重 1 粗算，实际随射线类型不同';
 }
+function luxUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入光照度数值与单位：点击「计算」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const m=t.match(/^([\d.]+)\s*(lux|lx|fc|footcandle)?$/i);
+  if(!m||!m[2])return fail('格式：500 lux（支持 lx / fc 英尺烛光）','value');
+  const v=Number(m[1]);
+  if(isNaN(v))return fail('格式：500 lux（支持 lx / fc 英尺烛光）','value');
+  if(!isFinite(v))return fail('数值超出范围：请输入有限数值','value');
+  if(!(v>=0&&v<=1e12))return fail('参数无效：数值需在 0~1e12','value');
+  const rawOut=illuminanceConv(sval);
+  if(rawOut.indexOf('格式：')===0)return fail(rawOut,'value');
+  if(rawOut==='参数无效：数值需在 0~1e12')return fail(rawOut,'value');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','value');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RCK'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYLuxLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function illuminanceConv(s){
   const m=String(s).trim().match(/^([\d.]+)\s*(lux|lx|fc|footcandle)?$/i);
   if(!m)return '格式：500 lux（支持 lx / fc 英尺烛光）';
@@ -5811,6 +5837,6 @@ function unitSlope(s){
   if(!(run>=1&&run<=100000)||!(rise>=-10000&&rise<=10000))return '参数无效：水平距离需在 1~100000 m，爬升需在 -10000~10000 m';
   return '水平 '+run+' m；爬升 '+rise+' m\n坡度 '+(rise/run*100).toFixed(2)+' %\n角度 '+(Math.atan2(rise,run)*180/Math.PI).toFixed(2)+'°\n（坡度=爬升÷水平）';
 }
-const GEN={ len:lenUnitWrap,mass:unitMass,temp:tempConv,area:unitAreaWrap,data:unitDataWrap,speed:unitSpeed,volume:unitVolume,shoe:unitShoe,pressure:pressureCalc,energy:energyUnitWrap,power:powerCalc,angle:unitAngleWrap,force:forceUnitWrap,rate:rateConv,time:timeConv,fuel:fuelUnitWrap,freq:freqUnitWrap,paper:paperSize,radiation:radiationConv,lux:illuminanceConv,coord:unitCoordWrap,ppi:unitPPI,aperture:unitApertureWrap,dbadd:unitDbAddWrap,altitude:unitAltitudeWrap,wind:unitWind,timecode:unitTimecode,paperweight:unitPaperWeight,mapscale:unitMapScale,slope:unitSlope };
+const GEN={ len:lenUnitWrap,mass:unitMass,temp:tempConv,area:unitAreaWrap,data:unitDataWrap,speed:unitSpeed,volume:unitVolume,shoe:unitShoe,pressure:pressureCalc,energy:energyUnitWrap,power:powerCalc,angle:unitAngleWrap,force:forceUnitWrap,rate:rateConv,time:timeConv,fuel:fuelUnitWrap,freq:freqUnitWrap,paper:paperSize,radiation:radiationConv,lux:luxUnitWrap,coord:unitCoordWrap,ppi:unitPPI,aperture:unitApertureWrap,dbadd:unitDbAddWrap,altitude:unitAltitudeWrap,wind:unitWind,timecode:unitTimecode,paperweight:unitPaperWeight,mapscale:unitMapScale,slope:unitSlope };
 
 window.TOOLSET_GEN=GEN;
