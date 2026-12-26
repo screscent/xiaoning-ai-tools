@@ -63297,6 +63297,99 @@
      }
     }
    ]
+  },
+  "engunit::kinevis": {
+   "toolset": "engunit",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "v",
+     "type": "number",
+     "label": "数值",
+     "default": "1",
+     "step": "any",
+     "placeholder": "例如 1"
+    },
+    {
+     "id": "unit",
+     "type": "select",
+     "label": "输入单位",
+     "default": "cst",
+     "options": [
+      {
+       "value": "m2/s",
+       "label": "m²/s（平方米每秒）"
+      },
+      {
+       "value": "st",
+       "label": "St（斯）"
+      },
+      {
+       "value": "cst",
+       "label": "cSt（厘斯）"
+      },
+      {
+       "value": "mm2/s",
+       "label": "mm²/s（平方毫米每秒）"
+      },
+      {
+       "value": "ft2/s",
+       "label": "ft²/s（平方英尺每秒）"
+      }
+     ]
+    }
+   ],
+   "compose": "{v} {unit}",
+   "example": "1 cSt",
+   "submitLabel": "计算",
+   "hint": "输入数值与单位后点击「计算」得到运动粘度换算（m2/s、st、cst、mm2/s、ft2/s 五行结果）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 kinevis 统计 TSV。",
+   "empty": "输入数值与单位后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "运动粘度换算 结果",
+    "tag": "kinevis · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "engunit-kinevis-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "engunit-kinevis-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 1 cSt",
+     "values": {
+      "v": "1",
+      "unit": "cst"
+     }
+    },
+    {
+     "label": "1 m²/s",
+     "values": {
+      "v": "1",
+      "unit": "m2/s"
+     }
+    },
+    {
+     "label": "1 St",
+     "values": {
+      "v": "1",
+      "unit": "st"
+     }
+    },
+    {
+     "label": "2 cSt",
+     "values": {
+      "v": "2",
+      "unit": "cst"
+     }
+    }
+   ]
   }
  }
 }
