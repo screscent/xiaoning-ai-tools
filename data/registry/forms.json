@@ -6603,14 +6603,13 @@
   },
   "pressure": {
    "toolset": "unit",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "value",
      "type": "number",
      "label": "数值",
      "default": "101.3",
-     "min": 0,
-     "max": 1000000000000,
      "step": 0.1,
      "placeholder": "例如 101.3"
     },
@@ -6654,10 +6653,23 @@
    "compose": "{value} {unit}",
    "example": "101.3 kpa",
    "submitLabel": "计算",
-   "hint": "选择压力单位并填写数值，点击计算压力单位的互转结果。",
-   "empty": "选择单位并填写数值后点击「计算」",
+   "hint": "压力换算：填写压力数值并选择单位（pa/kpa/mpa/bar/psi/atm/mmhg）后点击「计算」得到 kPa/bar/psi/atm/mmHg 换算结果；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 pressure 统计 TSV。",
+   "empty": "请输入压力数值与单位：点击「计算」",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "压力换算 结果",
+    "tag": "pressure · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "unit-pressure-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "unit-pressure-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
