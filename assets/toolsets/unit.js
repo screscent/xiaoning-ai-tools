@@ -6079,12 +6079,35 @@ function unitMapScale(s){
   const real=cm*scale;
   return '图上 '+cm+' cm；比例 1:'+scale+'\n实际 '+real+' cm\n实际距离 '+(real/100000).toFixed(3)+' km';
 }
+function slopeUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'run';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入水平距离与爬升：点击「计算」','run');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','run');
+  const rawOut=unitSlope(sval);
+  if(rawOut==='请输入 水平距离m,爬升m（如 1000,80）')return fail(rawOut,'run');
+  if(rawOut==='参数无效：水平距离需在 1~100000 m，爬升需在 -10000~10000 m'){
+    const a=uniNums(sval),run=a[0];
+    return fail(rawOut,(!(run>=1&&run<=100000))?'run':'rise');
+  }
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','run');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','run');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RDC'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSlopeLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function unitSlope(s){
   const a=uniNums(s); if(a.length<2)return '请输入 水平距离m,爬升m（如 1000,80）';
   const run=a[0],rise=a[1];
   if(!(run>=1&&run<=100000)||!(rise>=-10000&&rise<=10000))return '参数无效：水平距离需在 1~100000 m，爬升需在 -10000~10000 m';
   return '水平 '+run+' m；爬升 '+rise+' m\n坡度 '+(rise/run*100).toFixed(2)+' %\n角度 '+(Math.atan2(rise,run)*180/Math.PI).toFixed(2)+'°\n（坡度=爬升÷水平）';
 }
-const GEN={ len:lenUnitWrap,mass:massUnitWrap,temp:tempConv,area:unitAreaWrap,data:unitDataWrap,speed:unitSpeed,volume:unitVolume,shoe:shoeUnitWrap,pressure:pressureUnitWrap,energy:energyUnitWrap,power:powerUnitWrap,angle:unitAngleWrap,force:forceUnitWrap,rate:rateUnitWrap,time:timeConv,fuel:fuelUnitWrap,freq:freqUnitWrap,paper:paperUnitWrap,radiation:radiationUnitWrap,lux:luxUnitWrap,coord:unitCoordWrap,ppi:unitPPI,aperture:unitApertureWrap,dbadd:unitDbAddWrap,altitude:unitAltitudeWrap,wind:unitWind,timecode:unitTimecode,paperweight:paperweightUnitWrap,mapscale:mapscaleUnitWrap,slope:unitSlope };
+const GEN={ len:lenUnitWrap,mass:massUnitWrap,temp:tempConv,area:unitAreaWrap,data:unitDataWrap,speed:unitSpeed,volume:unitVolume,shoe:shoeUnitWrap,pressure:pressureUnitWrap,energy:energyUnitWrap,power:powerUnitWrap,angle:unitAngleWrap,force:forceUnitWrap,rate:rateUnitWrap,time:timeConv,fuel:fuelUnitWrap,freq:freqUnitWrap,paper:paperUnitWrap,radiation:radiationUnitWrap,lux:luxUnitWrap,coord:unitCoordWrap,ppi:unitPPI,aperture:unitApertureWrap,dbadd:unitDbAddWrap,altitude:unitAltitudeWrap,wind:unitWind,timecode:unitTimecode,paperweight:paperweightUnitWrap,mapscale:mapscaleUnitWrap,slope:slopeUnitWrap };
 
 window.TOOLSET_GEN=GEN;

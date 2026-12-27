@@ -8401,14 +8401,13 @@
   },
   "slope": {
    "toolset": "unit",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "run",
      "type": "number",
      "label": "水平距离(m)",
      "default": "1000",
-     "min": 1,
-     "max": 100000,
      "step": 1,
      "placeholder": "例如 1000"
     },
@@ -8417,8 +8416,6 @@
      "type": "number",
      "label": "爬升(m)",
      "default": "80",
-     "min": -10000,
-     "max": 10000,
      "step": 0.1,
      "placeholder": "负值表示下坡"
     }
@@ -8426,10 +8423,23 @@
    "compose": "{run}, {rise}",
    "example": "1000, 80",
    "submitLabel": "计算",
-   "hint": "填写水平距离与爬升，点击计算坡度与角度结果。",
-   "empty": "填写水平距离与爬升后点击「计算」",
+   "hint": "坡度与角度：填写水平距离(m)与爬升(m)后点击「计算」得到坡度%与角度°；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 slope 统计 TSV。",
+   "empty": "请输入水平距离与爬升：点击「计算」",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "坡度与角度 结果",
+    "tag": "slope · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "unit-slope-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "unit-slope-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
