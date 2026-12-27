@@ -5870,6 +5870,37 @@ function unitTimecode(s){
   const total=((hh*3600+mm*60+ss)*fps)+ff;
   return '时间码 '+m[0]+' @ '+fps+' fps\n总帧数 '+total+'\n总秒数 '+(total/fps).toFixed(3)+' 秒';
 }
+function paperweightUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'g';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t||/^[,，;；\s]+$/.test(t))return fail('请输入克重、宽、高与张数：点击「计算」','g');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','g');
+  const a=String(sval).split(/[,，;；\s]+/).map(Number).filter(function(x){return !isNaN(x)});
+  if(a.length<4)return fail('请输入 克重g/m²,宽mm,高mm,张数（如 80,210,297,500）','g');
+  const g=a[0],w=a[1],h=a[2],n=a[3];
+  if(!isFinite(g))return fail('数值超出范围：请输入有限数值','g');
+  if(!isFinite(w))return fail('数值超出范围：请输入有限数值','w');
+  if(!isFinite(h))return fail('数值超出范围：请输入有限数值','h');
+  if(!isFinite(n))return fail('数值超出范围：请输入有限数值','n');
+  if(!(g>=1&&g<=500))return fail('参数无效：克重 1~500、宽高 10~3000 mm、张数 1~100000','g');
+  if(!(w>=10&&w<=3000))return fail('参数无效：克重 1~500、宽高 10~3000 mm、张数 1~100000','w');
+  if(!(h>=10&&h<=3000))return fail('参数无效：克重 1~500、宽高 10~3000 mm、张数 1~100000','h');
+  if(!(n>=1&&n<=100000))return fail('参数无效：克重 1~500、宽高 10~3000 mm、张数 1~100000','n');
+  const rawOut=unitPaperWeight(sval);
+  if(rawOut.indexOf('请输入')===0)return fail(rawOut,'g');
+  if(rawOut.indexOf('参数无效：')===0)return fail(rawOut,'g');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','g');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','g');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RCT'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPaperweightLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function unitPaperWeight(s){
   const a=uniNums(s); if(a.length<4)return '请输入 克重g/m²,宽mm,高mm,张数（如 80,210,297,500）';
   const g=a[0],w=a[1],h=a[2],n=a[3];
@@ -5917,6 +5948,6 @@ function unitSlope(s){
   if(!(run>=1&&run<=100000)||!(rise>=-10000&&rise<=10000))return '参数无效：水平距离需在 1~100000 m，爬升需在 -10000~10000 m';
   return '水平 '+run+' m；爬升 '+rise+' m\n坡度 '+(rise/run*100).toFixed(2)+' %\n角度 '+(Math.atan2(rise,run)*180/Math.PI).toFixed(2)+'°\n（坡度=爬升÷水平）';
 }
-const GEN={ len:lenUnitWrap,mass:massUnitWrap,temp:tempConv,area:unitAreaWrap,data:unitDataWrap,speed:unitSpeed,volume:unitVolume,shoe:unitShoe,pressure:pressureCalc,energy:energyUnitWrap,power:powerCalc,angle:unitAngleWrap,force:forceUnitWrap,rate:rateConv,time:timeConv,fuel:fuelUnitWrap,freq:freqUnitWrap,paper:paperUnitWrap,radiation:radiationConv,lux:luxUnitWrap,coord:unitCoordWrap,ppi:unitPPI,aperture:unitApertureWrap,dbadd:unitDbAddWrap,altitude:unitAltitudeWrap,wind:unitWind,timecode:unitTimecode,paperweight:unitPaperWeight,mapscale:mapscaleUnitWrap,slope:unitSlope };
+const GEN={ len:lenUnitWrap,mass:massUnitWrap,temp:tempConv,area:unitAreaWrap,data:unitDataWrap,speed:unitSpeed,volume:unitVolume,shoe:unitShoe,pressure:pressureCalc,energy:energyUnitWrap,power:powerCalc,angle:unitAngleWrap,force:forceUnitWrap,rate:rateConv,time:timeConv,fuel:fuelUnitWrap,freq:freqUnitWrap,paper:paperUnitWrap,radiation:radiationConv,lux:luxUnitWrap,coord:unitCoordWrap,ppi:unitPPI,aperture:unitApertureWrap,dbadd:unitDbAddWrap,altitude:unitAltitudeWrap,wind:unitWind,timecode:unitTimecode,paperweight:paperweightUnitWrap,mapscale:mapscaleUnitWrap,slope:unitSlope };
 
 window.TOOLSET_GEN=GEN;

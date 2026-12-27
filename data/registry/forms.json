@@ -8171,14 +8171,13 @@
   },
   "paperweight": {
    "toolset": "unit",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "g",
      "type": "number",
      "label": "克重(g/m²)",
      "default": "80",
-     "min": 1,
-     "max": 500,
      "step": 1,
      "placeholder": "例如 80"
     },
@@ -8187,8 +8186,6 @@
      "type": "number",
      "label": "宽(mm)",
      "default": "210",
-     "min": 10,
-     "max": 3000,
      "step": 1,
      "placeholder": "例如 210"
     },
@@ -8197,8 +8194,6 @@
      "type": "number",
      "label": "高(mm)",
      "default": "297",
-     "min": 10,
-     "max": 3000,
      "step": 1,
      "placeholder": "例如 297"
     },
@@ -8207,8 +8202,6 @@
      "type": "number",
      "label": "张数",
      "default": "500",
-     "min": 1,
-     "max": 100000,
      "step": 1,
      "placeholder": "例如 500"
     }
@@ -8216,10 +8209,23 @@
    "compose": "{g}, {w}, {h}, {n}",
    "example": "80, 210, 297, 500",
    "submitLabel": "计算",
-   "hint": "填写克重与纸张尺寸、张数，点击计算纸张总重结果。",
-   "empty": "填写克重与尺寸后点击「计算」",
+   "hint": "纸张总重：填写克重、宽、高与张数后点击「计算」得到单张重与总重结果；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 paperweight 统计 TSV。",
+   "empty": "请输入克重、宽、高与张数：点击「计算」",
    "result": {
-    "primaryIndex": 2
+    "view": "rv06",
+    "title": "纸张总重 结果",
+    "tag": "paperweight · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "unit-paperweight-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "unit-paperweight-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
