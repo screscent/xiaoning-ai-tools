@@ -6793,14 +6793,13 @@
   },
   "power": {
    "toolset": "unit",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "value",
      "type": "number",
      "label": "数值",
      "default": "1.5",
-     "min": 0,
-     "max": 1000000000000,
      "step": 0.1,
      "placeholder": "例如 1.5"
     },
@@ -6836,10 +6835,23 @@
    "compose": "{value} {unit}",
    "example": "1.5 kw",
    "submitLabel": "计算",
-   "hint": "选择功率单位并填写数值，点击计算功率单位的互转结果。",
-   "empty": "选择单位并填写数值后点击「计算」",
+   "hint": "功率换算：填写功率数值并选择单位（w/kw/mw/hp/ps）后点击「计算」得到 W/kW/HP/PS 换算结果；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 power 统计 TSV。",
+   "empty": "请输入功率数值与单位：点击「计算」",
    "result": {
-    "primaryIndex": 2
+    "view": "rv06",
+    "title": "功率换算 结果",
+    "tag": "power · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "unit-power-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "unit-power-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
