@@ -7392,6 +7392,7 @@
   },
   "paper": {
    "toolset": "unit",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "size",
@@ -7441,10 +7442,23 @@
    "compose": "{size}",
    "example": "A4",
    "submitLabel": "计算",
-   "hint": "选择纸张规格，点击查看纸张尺寸与像素结果。",
-   "empty": "选择纸张规格后点击「计算」",
+   "hint": "纸张尺寸与像素：选择纸张规格（A0/A1/A2/A3/A4/A5/A6/B5/LETTER）后点击「计算」得到毫米、厘米、@300dpi/@72dpi 像素与面积结果；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 paper 统计 TSV。",
+   "empty": "请输入纸张规格：点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "纸张尺寸与像素 结果",
+    "tag": "paper · 统计账本",
     "primaryIndex": 0
+   },
+   "shape": "unit-paper-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "unit-paper-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {

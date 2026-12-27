@@ -1144,6 +1144,29 @@ function unitShoe(s){
 }
 // ===== 单位再补充（纸张尺寸 / 辐射剂量 / 光照度）=====
 const PAPER={A0:[841,1189],A1:[594,841],A2:[420,594],A3:[297,420],A4:[210,297],A5:[148,210],A6:[105,148],B5:[176,250],LETTER:[216,279]};
+function paperUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'size';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入纸张规格：点击「计算」','size');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','size');
+  const t2=t.toUpperCase();
+  const U={A0:1,A1:1,A2:1,A3:1,A4:1,A5:1,A6:1,B5:1,LETTER:1};
+  if(!U[t2])return fail('未收录「'+t2+'」，可选：A0 / A1 / A2 / A3 / A4 / A5 / A6 / B5 / LETTER','size');
+  const rawOut=paperSize(sval);
+  if(rawOut.indexOf('可选：')===0)return fail('请输入纸张规格：点击「计算」','size');
+  if(rawOut.indexOf('未收录')===0)return fail(rawOut,'size');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','size');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','size');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RCQ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPaperLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function paperSize(s){
   const t=String(s).trim().toUpperCase();
   if(!t)return '可选：'+Object.keys(PAPER).join(' / ');
@@ -5894,6 +5917,6 @@ function unitSlope(s){
   if(!(run>=1&&run<=100000)||!(rise>=-10000&&rise<=10000))return '参数无效：水平距离需在 1~100000 m，爬升需在 -10000~10000 m';
   return '水平 '+run+' m；爬升 '+rise+' m\n坡度 '+(rise/run*100).toFixed(2)+' %\n角度 '+(Math.atan2(rise,run)*180/Math.PI).toFixed(2)+'°\n（坡度=爬升÷水平）';
 }
-const GEN={ len:lenUnitWrap,mass:massUnitWrap,temp:tempConv,area:unitAreaWrap,data:unitDataWrap,speed:unitSpeed,volume:unitVolume,shoe:unitShoe,pressure:pressureCalc,energy:energyUnitWrap,power:powerCalc,angle:unitAngleWrap,force:forceUnitWrap,rate:rateConv,time:timeConv,fuel:fuelUnitWrap,freq:freqUnitWrap,paper:paperSize,radiation:radiationConv,lux:luxUnitWrap,coord:unitCoordWrap,ppi:unitPPI,aperture:unitApertureWrap,dbadd:unitDbAddWrap,altitude:unitAltitudeWrap,wind:unitWind,timecode:unitTimecode,paperweight:unitPaperWeight,mapscale:mapscaleUnitWrap,slope:unitSlope };
+const GEN={ len:lenUnitWrap,mass:massUnitWrap,temp:tempConv,area:unitAreaWrap,data:unitDataWrap,speed:unitSpeed,volume:unitVolume,shoe:unitShoe,pressure:pressureCalc,energy:energyUnitWrap,power:powerCalc,angle:unitAngleWrap,force:forceUnitWrap,rate:rateConv,time:timeConv,fuel:fuelUnitWrap,freq:freqUnitWrap,paper:paperUnitWrap,radiation:radiationConv,lux:luxUnitWrap,coord:unitCoordWrap,ppi:unitPPI,aperture:unitApertureWrap,dbadd:unitDbAddWrap,altitude:unitAltitudeWrap,wind:unitWind,timecode:unitTimecode,paperweight:unitPaperWeight,mapscale:mapscaleUnitWrap,slope:unitSlope };
 
 window.TOOLSET_GEN=GEN;
