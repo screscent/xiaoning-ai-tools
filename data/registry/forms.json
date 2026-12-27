@@ -6534,14 +6534,13 @@
   },
   "shoe": {
    "toolset": "unit",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "value",
      "type": "number",
      "label": "数值",
      "default": "42",
-     "min": 22,
-     "max": 50,
      "step": 0.5,
      "placeholder": "例如 42 或 26"
     },
@@ -6565,10 +6564,23 @@
    "compose": "{value} {unit}",
    "example": "42",
    "submitLabel": "计算",
-   "hint": "选择输入方式并填写欧码或脚长，点击计算鞋码的互转结果。",
-   "empty": "选择输入方式并填写数值后点击「计算」",
+   "hint": "鞋码互转：填写鞋码数值并选择输入方式（欧码（EU）/ 脚长（cm））后点击「计算」得到欧码 EU、男款与女款 US/UK/日本 cm；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 shoe 统计 TSV。",
+   "empty": "请输入鞋码数值与输入方式：点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "鞋码互转 结果",
+    "tag": "shoe · 统计账本",
     "primaryIndex": 0
+   },
+   "shape": "unit-shoe-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "unit-shoe-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
