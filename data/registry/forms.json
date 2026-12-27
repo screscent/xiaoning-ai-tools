@@ -7076,14 +7076,13 @@
   },
   "rate": {
    "toolset": "unit",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "value",
      "type": "number",
      "label": "数值",
      "default": "100",
-     "min": 0,
-     "max": 1000000000000,
      "step": 0.1,
      "placeholder": "例如 100"
     },
@@ -7123,10 +7122,23 @@
    "compose": "{value} {unit}",
    "example": "100 mbps",
    "submitLabel": "计算",
-   "hint": "选择速率单位并填写数值，点击计算数据速率的互转结果。",
-   "empty": "选择单位并填写数值后点击「计算」",
+   "hint": "数据速率换算：填写数据速率数值并选择单位（mbps/gbps/kbps/mb/s/kb/s/gb/s）后点击「计算」得到 MB/s、Mbps、KB/s 换算结果；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 rate 统计 TSV。",
+   "empty": "请输入数据速率数值与单位：点击「计算」",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "数据速率换算 结果",
+    "tag": "rate · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "unit-rate-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "unit-rate-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
