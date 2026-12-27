@@ -7513,14 +7513,13 @@
   },
   "radiation": {
    "toolset": "unit",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "value",
      "type": "number",
      "label": "数值",
      "default": "1",
-     "min": 0,
-     "max": 1000000000000,
      "step": 0.1,
      "placeholder": "例如 1"
     },
@@ -7564,10 +7563,23 @@
    "compose": "{value} {unit}",
    "example": "1 msv",
    "submitLabel": "计算",
-   "hint": "选择剂量单位并填写数值，点击计算辐射剂量单位的互转结果。",
-   "empty": "选择单位并填写数值后点击「计算」",
+   "hint": "辐射剂量换算：填写辐射剂量数值并选择单位（gy/mgy/rad/sv/msv/μsv/rem）后点击「计算」得到 mGy/rad/mSv/µSv/rem 换算结果；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 radiation 统计 TSV。",
+   "empty": "请输入辐射剂量数值与单位：点击「计算」",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "辐射剂量换算 结果",
+    "tag": "radiation · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "unit-radiation-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "unit-radiation-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
