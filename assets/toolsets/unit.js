@@ -1383,6 +1383,27 @@ function illuminanceConv(s){
   return m[1]+' '+m[2]+' =\n  '+lux.toFixed(2)+' lux\n  '+(lux/10.7639).toFixed(2)+' fc\n'+
     '参考：办公室 300~500 lux｜阅读 500｜阴天室外 1000~10000｜晴天 100000+';
 }
+function tempUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'value';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入温度数值与温标：点击「计算」','value');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','value');
+  const rawOut=tempConv(sval);
+  if(rawOut==='格式：100 c（或 212 f / 300 k）')return fail(rawOut,'value');
+  if(rawOut==='参数无效：数值需在 -100000~100000')return fail(rawOut,'value');
+  if(rawOut==='单位可选：c / f / k')return fail(rawOut,'unit');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','value');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','value');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RDG'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTempLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function tempConv(s){const q=parseUnitQ(s);if(!q)return '格式：100 c（或 212 f / 300 k）';if(!(q.v>=-100000&&q.v<=100000))return '参数无效：数值需在 -100000~100000';const u=q.u;let c;if(u==='c'||u==='℃'||u==='摄氏')c=q.v;else if(u==='f'||u==='℉'||u==='华氏')c=(q.v-32)*5/9;else if(u==='k'||u==='开尔文')c=q.v-273.15;else return '单位可选：c / f / k';return '摄氏度 = '+fmtNum(c)+'\n华氏度 = '+fmtNum(c*9/5+32)+'\n开尔文 = '+fmtNum(c+273.15)}
 function urlParts(s){const t=s.trim();try{const u=new URL(t);const q=[...u.searchParams.entries()];let out='协议: '+u.protocol+'\n主机: '+u.hostname+'\n端口: '+(u.port||'(默认)')+'\n路径: '+u.pathname+'\n查询: '+(u.search||'(无)')+'\n锚点: '+(u.hash||'(无)')+'\n参数: '+q.length+' 个';if(q.length)out+='\n'+q.map(([k,v])=>'  '+k+' = '+v).join('\n');return out}catch(e){return 'URL 无效：'+e.message}}
 function qsParse(s){const t=s.trim().replace(/^\?/,'');if(!t)return '格式：a=1&b=2';const p=new URLSearchParams(t);const rows=[];for(const [k,v] of p)rows.push(k+' = '+v);return rows.length?rows.join('\n'):'(无参数)'}
@@ -6129,6 +6150,6 @@ function unitSlope(s){
   if(!(run>=1&&run<=100000)||!(rise>=-10000&&rise<=10000))return '参数无效：水平距离需在 1~100000 m，爬升需在 -10000~10000 m';
   return '水平 '+run+' m；爬升 '+rise+' m\n坡度 '+(rise/run*100).toFixed(2)+' %\n角度 '+(Math.atan2(rise,run)*180/Math.PI).toFixed(2)+'°\n（坡度=爬升÷水平）';
 }
-const GEN={ len:lenUnitWrap,mass:massUnitWrap,temp:tempConv,area:unitAreaWrap,data:unitDataWrap,speed:speedUnitWrap,volume:unitVolume,shoe:shoeUnitWrap,pressure:pressureUnitWrap,energy:energyUnitWrap,power:powerUnitWrap,angle:unitAngleWrap,force:forceUnitWrap,rate:rateUnitWrap,time:timeConv,fuel:fuelUnitWrap,freq:freqUnitWrap,paper:paperUnitWrap,radiation:radiationUnitWrap,lux:luxUnitWrap,coord:unitCoordWrap,ppi:unitPPI,aperture:unitApertureWrap,dbadd:unitDbAddWrap,altitude:unitAltitudeWrap,wind:unitWind,timecode:unitTimecode,paperweight:paperweightUnitWrap,mapscale:mapscaleUnitWrap,slope:slopeUnitWrap };
+const GEN={ len:lenUnitWrap,mass:massUnitWrap,temp:tempUnitWrap,area:unitAreaWrap,data:unitDataWrap,speed:speedUnitWrap,volume:unitVolume,shoe:shoeUnitWrap,pressure:pressureUnitWrap,energy:energyUnitWrap,power:powerUnitWrap,angle:unitAngleWrap,force:forceUnitWrap,rate:rateUnitWrap,time:timeConv,fuel:fuelUnitWrap,freq:freqUnitWrap,paper:paperUnitWrap,radiation:radiationUnitWrap,lux:luxUnitWrap,coord:unitCoordWrap,ppi:unitPPI,aperture:unitApertureWrap,dbadd:unitDbAddWrap,altitude:unitAltitudeWrap,wind:unitWind,timecode:unitTimecode,paperweight:paperweightUnitWrap,mapscale:mapscaleUnitWrap,slope:slopeUnitWrap };
 
 window.TOOLSET_GEN=GEN;

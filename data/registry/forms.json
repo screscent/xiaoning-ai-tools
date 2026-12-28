@@ -6093,14 +6093,13 @@
   },
   "temp": {
    "toolset": "unit",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "value",
      "type": "number",
      "label": "数值",
      "default": "100",
-     "min": -100000,
-     "max": 100000,
      "step": 0.1,
      "placeholder": "例如 100"
     },
@@ -6128,10 +6127,23 @@
    "compose": "{value} {unit}",
    "example": "100 c",
    "submitLabel": "计算",
-   "hint": "选择温标并填写数值，点击计算温度的三种单位结果。",
-   "empty": "选择温标并填写数值后点击「计算」",
+   "hint": "温度换算：填写温度数值并选择温标（c/f/k）后点击「计算」得到摄氏度、华氏度与开尔文；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 temp 统计 TSV。",
+   "empty": "请输入温度数值与温标：点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "温度换算 结果",
+    "tag": "temp · 统计账本",
     "primaryIndex": 0
+   },
+   "shape": "unit-temp-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "unit-temp-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
