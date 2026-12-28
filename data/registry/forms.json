@@ -66131,6 +66131,91 @@
      }
     }
    ]
+  },
+  "salary::gross": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "target",
+     "type": "number",
+     "label": "目标到手（元）",
+     "default": "8000",
+     "step": "any",
+     "placeholder": "例如 8000"
+    },
+    {
+     "id": "ins",
+     "type": "number",
+     "label": "五险一金（元）",
+     "default": "2000",
+     "step": "any",
+     "placeholder": "例如 2000"
+    },
+    {
+     "id": "special",
+     "type": "number",
+     "label": "专项附加扣除（元）",
+     "default": "1000",
+     "step": "any",
+     "placeholder": "例如 1000"
+    }
+   ],
+   "compose": "{target},{ins},{special}",
+   "example": "8000,2000,1000",
+   "submitLabel": "计算",
+   "hint": "到手反推税前：输入目标到手、五险一金与专项附加扣除后点击「计算」反推税前工资与个税；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 gross 统计 TSV。",
+   "empty": "请输入目标到手、五险一金与专项附加扣除：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "到手反推税前 结果",
+    "tag": "gross · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-gross-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-gross-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "8000 2000 1000",
+     "values": {
+      "target": "8000",
+      "ins": "2000",
+      "special": "1000"
+     }
+    },
+    {
+     "label": "5000 1000 0",
+     "values": {
+      "target": "5000",
+      "ins": "1000",
+      "special": "0"
+     }
+    },
+    {
+     "label": "12000 3000 2000",
+     "values": {
+      "target": "12000",
+      "ins": "3000",
+      "special": "2000"
+     }
+    },
+    {
+     "label": "20000 4000 3000",
+     "values": {
+      "target": "20000",
+      "ins": "4000",
+      "special": "3000"
+     }
+    }
+   ]
   }
  }
 }
