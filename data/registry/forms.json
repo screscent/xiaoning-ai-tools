@@ -5661,14 +5661,13 @@
   },
   "rentyield": {
    "toolset": "finance",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "rent",
      "type": "number",
      "label": "月租（元）",
      "default": "3000",
-     "min": 1,
-     "max": 10000000,
      "step": 100,
      "placeholder": "例如 3000"
     },
@@ -5677,8 +5676,6 @@
      "type": "number",
      "label": "总价（元）",
      "default": "1000000",
-     "min": 1000,
-     "max": 1000000000,
      "step": 10000,
      "placeholder": "例如 1000000"
     }
@@ -5686,10 +5683,23 @@
    "compose": "{rent},{price}",
    "example": "3000,1000000",
    "submitLabel": "计算",
-   "hint": "填写月租与总价，点击计算月租总价的年租售比与静态回本。",
-   "empty": "填写月租与总价后点击「计算」",
+   "hint": "租售比与回本年限：填写月租与总价后点击「计算」得到年租售比与静态回本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 rentyield 统计 TSV。",
+   "empty": "请输入月租与总价：点击「计算」",
    "result": {
-    "primaryIndex": 2
+    "view": "rv06",
+    "title": "租售比与回本年限 结果",
+    "tag": "rentyield · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "finance-rentyield-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "finance-rentyield-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {

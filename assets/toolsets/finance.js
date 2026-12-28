@@ -4823,6 +4823,33 @@ function mdTableTranspose(s){
 
 
 
+function rentyieldUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'rent';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入月租与总价：点击「计算」','rent');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','rent');
+  const rawOut=rentYield(sval);
+  if(rawOut==='格式：3000,1000000（月租,总价）'){
+    const a=String(sval).trim().split(/[\s,，]+/).map(Number);
+    const names=['rent','price'];
+    let field='rent';
+    for(let k=0;k<2;k++){if(k<a.length&&!isFinite(a[k])){field=names[k];break;}}
+    return fail(rawOut,field);
+  }
+  if(rawOut==='参数无效：月租需在 1~1000万')return fail(rawOut,'rent');
+  if(rawOut==='参数无效：总价需在 1000~10亿')return fail(rawOut,'price');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','rent');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','rent');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RHT'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYRentyieldLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function rentYield(s){
   const a=String(s).trim().split(/[\s,，]+/).map(Number);
   if(a.length<2||a.some(x=>!isFinite(x)))return '格式：3000,1000000（月租,总价）';
@@ -4948,6 +4975,6 @@ function targetInfl(s){
   return `当前支出: ${cur}/月\n通胀: ${i}%\n年数: ${n}\n未来月支出: ${Math.round(fv)} 元\n未来年支出: ${Math.round(fv*12)} 元`;
 }
 
-const GEN={ pmt:pmtUnitWrap,principal:principalUnitWrap,compound:compoundUnitWrap,sip:sip,inflation:inflationUnitWrap,simple:simpleVsCompound,early:earlyUnitWrap,prepay:prepayUnitWrap,prepayterm:prepaytermUnitWrap,apr:aprUnitWrap,compare:compareUnitWrap,irr:irrUnitWrap,npv:npvUnitWrap,roi:roiCalc,rental:rentalUnitWrap,deposit:depositUnitWrap,goal:goalUnitWrap,rentyield:rentYield,cardint:cardintUnitWrap,ladder:ladderUnitWrap,realrate:realrateUnitWrap,targetinfl:targetInfl};
+const GEN={ pmt:pmtUnitWrap,principal:principalUnitWrap,compound:compoundUnitWrap,sip:sip,inflation:inflationUnitWrap,simple:simpleVsCompound,early:earlyUnitWrap,prepay:prepayUnitWrap,prepayterm:prepaytermUnitWrap,apr:aprUnitWrap,compare:compareUnitWrap,irr:irrUnitWrap,npv:npvUnitWrap,roi:roiCalc,rental:rentalUnitWrap,deposit:depositUnitWrap,goal:goalUnitWrap,rentyield:rentyieldUnitWrap,cardint:cardintUnitWrap,ladder:ladderUnitWrap,realrate:realrateUnitWrap,targetinfl:targetInfl};
 
 window.TOOLSET_GEN=GEN;
