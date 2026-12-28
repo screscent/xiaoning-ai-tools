@@ -66896,6 +66896,79 @@
      }
     }
    ]
+  },
+  "salary::probationperiod": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "term",
+     "type": "number",
+     "label": "合同期限（月）",
+     "default": "24",
+     "step": "any",
+     "placeholder": "例如 24"
+    },
+    {
+     "id": "used",
+     "type": "number",
+     "label": "约定试用期（月）",
+     "default": "2",
+     "step": "any",
+     "placeholder": "例如 2"
+    }
+   ],
+   "compose": "{term},{used}",
+   "example": "24,2",
+   "submitLabel": "计算",
+   "hint": "试用期期限校验：输入合同期限月数与约定试用期月数后点击「计算」校验法定上限与是否超限；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 probationperiod 统计 TSV。",
+   "empty": "请输入合同期限与约定试用期：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "试用期期限校验 结果",
+    "tag": "probationperiod · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-probationperiod-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-probationperiod-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "24 2月",
+     "values": {
+      "term": "24",
+      "used": "2"
+     }
+    },
+    {
+     "label": "24 3月",
+     "values": {
+      "term": "24",
+      "used": "3"
+     }
+    },
+    {
+     "label": "36 6月",
+     "values": {
+      "term": "36",
+      "used": "6"
+     }
+    },
+    {
+     "label": "6 2月",
+     "values": {
+      "term": "6",
+      "used": "2"
+     }
+    }
+   ]
   }
  }
 }
