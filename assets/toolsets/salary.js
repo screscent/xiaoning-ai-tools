@@ -1334,6 +1334,32 @@ function probationPay(s){
 // ===== 工资补充（税率速查 / 年终奖临界点 / 社保总成本）=====
 const TAX_MONTH=[[3000,0.03,0],[12000,0.1,210],[25000,0.2,1410],[35000,0.25,2660],[55000,0.3,4410],[80000,0.35,7160],[Infinity,0.45,15160]];
 const BONUS_CUT=[36000,144000,300000,420000,660000,960000];
+function bracketUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'income';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入月度应纳税所得额：点击「计算」','income');
+  if(t.replace(/[\s,，]+/g,'')==='')return fail('请输入月度应纳税所得额：点击「计算」','income');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','income');
+  if(!/^-?[\d.]+$/.test(t))return fail('格式：请输入月度应纳税所得额，如 8000','income');
+  const x=Number(t);
+  if(isNaN(x))return fail('格式：请输入月度应纳税所得额，如 8000','income');
+  if(!isFinite(x))return fail('数值超出范围：请输入有限数值','income');
+  if(!(x>=0))return fail('金额需 ≥0','income');
+  const rawOut=taxBracket(sval);
+  if(rawOut==='输入月度应纳税所得额，如 8000')return fail('格式：请输入月度应纳税所得额，如 8000','income');
+  if(rawOut==='金额需 ≥0')return fail(rawOut,'income');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','income');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','income');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RJK'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYBracketLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function taxBracket(s){
   const m=String(s).trim().match(/^(-?[\d.]+)$/);
   if(!m)return '输入月度应纳税所得额，如 8000';
@@ -4572,6 +4598,6 @@ function taxRefund(s){
   const paid=a[0],tax=a[1],d=paid-tax;
   return '已预缴 '+paid.toFixed(2)+'；年度应纳 '+tax.toFixed(2)+'\n'+(d>0?'应退税 '+d.toFixed(2)+' 元':d<0?'应补税 '+Math.abs(d).toFixed(2)+' 元':'不退不补')+'\n（汇算清缴：预缴 - 应纳）';
 }
-const GEN={ net:salaryNet,bonus:bonusUnitWrap,overtime:overtimeUnitWrap,leave:leaveDeductUnitWrap,gross:grossFromNet,social:socialPay,fundloan:fundLoan,annual:annualUnitWrap,hourly:hourlyRate,severance:severancePay,probation:probationPay,bracket:taxBracket,bonusline:bonusLineUnitWrap,socialtotal:socialTotal,annualleave:annualleaveUnitWrap,noncompete:nonCompete,transfer:socialTransfer,overtimeswap:overtimeSwap,specialdeduct:specialDeduct,contractdouble:contractDouble,probationperiod:probationLimit,notice:noticeCheck,overtimecap:overtimeCap,socialmonths:socialMonths,socialcap:socialCap,maternitypay:maternityPay,sickpay:sickPay,minwage:minWage,taxrefund:taxRefund };
+const GEN={ net:salaryNet,bonus:bonusUnitWrap,overtime:overtimeUnitWrap,leave:leaveDeductUnitWrap,gross:grossFromNet,social:socialPay,fundloan:fundLoan,annual:annualUnitWrap,hourly:hourlyRate,severance:severancePay,probation:probationPay,bracket:bracketUnitWrap,bonusline:bonusLineUnitWrap,socialtotal:socialTotal,annualleave:annualleaveUnitWrap,noncompete:nonCompete,transfer:socialTransfer,overtimeswap:overtimeSwap,specialdeduct:specialDeduct,contractdouble:contractDouble,probationperiod:probationLimit,notice:noticeCheck,overtimecap:overtimeCap,socialmonths:socialMonths,socialcap:socialCap,maternitypay:maternityPay,sickpay:sickPay,minwage:minWage,taxrefund:taxRefund };
 
 window.TOOLSET_GEN=GEN;

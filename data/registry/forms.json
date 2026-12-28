@@ -65924,6 +65924,67 @@
      }
     }
    ]
+  },
+  "salary::bracket": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "income",
+     "type": "number",
+     "label": "月度应纳税所得额（元）",
+     "default": "8000",
+     "step": "any",
+     "placeholder": "例如 8000"
+    }
+   ],
+   "compose": "{income}",
+   "example": "8000",
+   "submitLabel": "计算",
+   "hint": "个税税率速查：输入月度应纳税所得额后点击「计算」得到税率、速算扣除、应纳税与税后；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 bracket 统计 TSV。",
+   "empty": "请输入月度应纳税所得额：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "个税税率速查 结果",
+    "tag": "bracket · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-bracket-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-bracket-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "8000 常见",
+     "values": {
+      "income": "8000"
+     }
+    },
+    {
+     "label": "0 免税",
+     "values": {
+      "income": "0"
+     }
+    },
+    {
+     "label": "3000 临界",
+     "values": {
+      "income": "3000"
+     }
+    },
+    {
+     "label": "8万 顶格",
+     "values": {
+      "income": "80000"
+     }
+    }
+   ]
   }
  }
 }
