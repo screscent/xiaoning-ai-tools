@@ -66605,6 +66605,78 @@
      }
     }
    ]
+  },
+  "salary::notice": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "type",
+     "type": "text",
+     "label": "离职类型",
+     "default": "正式",
+     "placeholder": "例如 正式 或 试用期"
+    },
+    {
+     "id": "days",
+     "type": "number",
+     "label": "提前通知天数",
+     "default": "30",
+     "step": "any",
+     "placeholder": "例如 30"
+    }
+   ],
+   "compose": "{type},{days}",
+   "example": "正式,30",
+   "submitLabel": "计算",
+   "hint": "离职通知期校验：输入离职类型（试用期/正式）与提前天数后点击「计算」校验是否满足 3/30 天法定通知期；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 notice 统计 TSV。",
+   "empty": "请输入离职类型与提前天数：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "离职通知期校验 结果",
+    "tag": "notice · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-notice-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-notice-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "正式 30",
+     "values": {
+      "type": "正式",
+      "days": "30"
+     }
+    },
+    {
+     "label": "试用期 3",
+     "values": {
+      "type": "试用期",
+      "days": "3"
+     }
+    },
+    {
+     "label": "正式 60",
+     "values": {
+      "type": "正式",
+      "days": "60"
+     }
+    },
+    {
+     "label": "试用期 1",
+     "values": {
+      "type": "试用期",
+      "days": "1"
+     }
+    }
+   ]
   }
  }
 }
