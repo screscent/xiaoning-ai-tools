@@ -1587,6 +1587,34 @@ function thermalConv(s){
 
 // ===== 贷款与信用成本（补册）=====
 function monthlyPay(P,annual,n){const r=annual/100/12;if(!(P>0)||!(n>0))return 0;return r===0?P/n:P*r/(1-Math.pow(1+r,-n))}
+function simpleUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'P';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入本金、年利率与年数：点击「计算」','P');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','P');
+  const rawOut=simpleVsCompound(sval);
+  if(rawOut==='格式：10000,5,10（本金,年利率%,年数）'){
+    const a=String(sval).trim().split(/[\s,，]+/).map(Number);
+    const names=['P','rate','years'];
+    let field='P';
+    for(let k=0;k<3;k++){if(k<a.length&&!isFinite(a[k])){field=names[k];break;}}
+    return fail(rawOut,field);
+  }
+  if(rawOut==='参数无效：本金需在 1000~1亿')return fail(rawOut,'P');
+  if(rawOut==='参数无效：年利率需在 0~30%')return fail(rawOut,'rate');
+  if(rawOut==='参数无效：年数需在 1~60')return fail(rawOut,'years');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','P');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','P');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RHV'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSimpleLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function simpleVsCompound(s){
   const p=parseNums(s);if(p.length<3||p.some(x=>!isFinite(x)))return '格式：10000,5,10（本金,年利率%,年数）';
   const [P,rate,y]=p;
@@ -5003,6 +5031,6 @@ function targetInfl(s){
   return `当前支出: ${cur}/月\n通胀: ${i}%\n年数: ${n}\n未来月支出: ${Math.round(fv)} 元\n未来年支出: ${Math.round(fv*12)} 元`;
 }
 
-const GEN={ pmt:pmtUnitWrap,principal:principalUnitWrap,compound:compoundUnitWrap,sip:sip,inflation:inflationUnitWrap,simple:simpleVsCompound,early:earlyUnitWrap,prepay:prepayUnitWrap,prepayterm:prepaytermUnitWrap,apr:aprUnitWrap,compare:compareUnitWrap,irr:irrUnitWrap,npv:npvUnitWrap,roi:roiUnitWrap,rental:rentalUnitWrap,deposit:depositUnitWrap,goal:goalUnitWrap,rentyield:rentyieldUnitWrap,cardint:cardintUnitWrap,ladder:ladderUnitWrap,realrate:realrateUnitWrap,targetinfl:targetInfl};
+const GEN={ pmt:pmtUnitWrap,principal:principalUnitWrap,compound:compoundUnitWrap,sip:sip,inflation:inflationUnitWrap,simple:simpleUnitWrap,early:earlyUnitWrap,prepay:prepayUnitWrap,prepayterm:prepaytermUnitWrap,apr:aprUnitWrap,compare:compareUnitWrap,irr:irrUnitWrap,npv:npvUnitWrap,roi:roiUnitWrap,rental:rentalUnitWrap,deposit:depositUnitWrap,goal:goalUnitWrap,rentyield:rentyieldUnitWrap,cardint:cardintUnitWrap,ladder:ladderUnitWrap,realrate:realrateUnitWrap,targetinfl:targetInfl};
 
 window.TOOLSET_GEN=GEN;

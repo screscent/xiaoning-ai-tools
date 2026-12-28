@@ -4655,14 +4655,13 @@
   },
   "simple": {
    "toolset": "finance",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "P",
      "type": "number",
      "label": "本金（元）",
      "default": "10000",
-     "min": 1000,
-     "max": 100000000,
      "step": 1000,
      "placeholder": "例如 10000"
     },
@@ -4671,8 +4670,6 @@
      "type": "number",
      "label": "年利率（%）",
      "default": "5",
-     "min": 0,
-     "max": 30,
      "step": 0.1,
      "placeholder": "例如 5"
     },
@@ -4681,8 +4678,6 @@
      "type": "number",
      "label": "年数",
      "default": "10",
-     "min": 1,
-     "max": 60,
      "step": 1,
      "placeholder": "例如 10"
     }
@@ -4690,10 +4685,23 @@
    "compose": "{P},{rate},{years}",
    "example": "10000,5,10",
    "submitLabel": "计算",
-   "hint": "填写本金、年利率与年数，点击计算对比单利与复利利息差额。",
-   "empty": "填写本金、年利率与年数后点击「计算」",
+   "hint": "单利与复利对比：填写本金、年利率与年数后点击「计算」得到单利/复利利息、差额与终值；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 simple 统计 TSV。",
+   "empty": "请输入本金、年利率与年数：点击「计算」",
    "result": {
-    "primaryIndex": 2
+    "view": "rv06",
+    "title": "单利与复利对比 结果",
+    "tag": "simple · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "finance-simple-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "finance-simple-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
