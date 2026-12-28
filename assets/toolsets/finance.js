@@ -4872,6 +4872,34 @@ function depositLadder(s){
   const parts=[0.3,0.3,0.4];
   return `总额: ${amt}\n1年期: ${Math.round(amt*parts[0])}\n2年期: ${Math.round(amt*parts[1])}\n3年期: ${Math.round(amt*parts[2])}\n（每年到期一笔，兼顾流动性与利率）`;
 }
+function realrateUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'rate';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入名义年化、手续费率与期限：点击「计算」','rate');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','rate');
+  const rawOut=realRate(sval);
+  if(rawOut==='格式：4,1,12（名义年化%,手续费%,期限月）'){
+    const a=String(sval).trim().split(/[\s,，]+/).map(Number);
+    const names=['rate','fee','n'];
+    let field='rate';
+    for(let k=0;k<3;k++){if(k<a.length&&!isFinite(a[k])){field=names[k];break;}}
+    return fail(rawOut,field);
+  }
+  if(rawOut==='参数无效：名义年化需在 0~30%')return fail(rawOut,'rate');
+  if(rawOut==='参数无效：手续费率需在 0~10%')return fail(rawOut,'fee');
+  if(rawOut==='参数无效：期限需为 1~60 的整数')return fail(rawOut,'n');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','rate');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','rate');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RHQ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYRealrateLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function realRate(s){
   const a=String(s).trim().split(/[\s,，]+/).map(Number);
   if(a.length<3||a.some(x=>!isFinite(x)))return '格式：4,1,12（名义年化%,手续费%,期限月）';
@@ -4893,6 +4921,6 @@ function targetInfl(s){
   return `当前支出: ${cur}/月\n通胀: ${i}%\n年数: ${n}\n未来月支出: ${Math.round(fv)} 元\n未来年支出: ${Math.round(fv*12)} 元`;
 }
 
-const GEN={ pmt:pmtUnitWrap,principal:principalUnitWrap,compound:compoundUnitWrap,sip:sip,inflation:inflationUnitWrap,simple:simpleVsCompound,early:earlyUnitWrap,prepay:prepayUnitWrap,prepayterm:prepaytermUnitWrap,apr:aprUnitWrap,compare:compareUnitWrap,irr:irrUnitWrap,npv:npvUnitWrap,roi:roiCalc,rental:rentalYield,deposit:depositUnitWrap,goal:goalUnitWrap,rentyield:rentYield,cardint:cardintUnitWrap,ladder:ladderUnitWrap,realrate:realRate,targetinfl:targetInfl};
+const GEN={ pmt:pmtUnitWrap,principal:principalUnitWrap,compound:compoundUnitWrap,sip:sip,inflation:inflationUnitWrap,simple:simpleVsCompound,early:earlyUnitWrap,prepay:prepayUnitWrap,prepayterm:prepaytermUnitWrap,apr:aprUnitWrap,compare:compareUnitWrap,irr:irrUnitWrap,npv:npvUnitWrap,roi:roiCalc,rental:rentalYield,deposit:depositUnitWrap,goal:goalUnitWrap,rentyield:rentYield,cardint:cardintUnitWrap,ladder:ladderUnitWrap,realrate:realrateUnitWrap,targetinfl:targetInfl};
 
 window.TOOLSET_GEN=GEN;
