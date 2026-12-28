@@ -4833,14 +4833,13 @@
   },
   "prepay": {
    "toolset": "finance",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "P",
      "type": "number",
      "label": "剩余本金（元）",
      "default": "1000000",
-     "min": 1000,
-     "max": 100000000,
      "step": 10000,
      "placeholder": "例如 1000000"
     },
@@ -4849,8 +4848,6 @@
      "type": "number",
      "label": "年利率（%）",
      "default": "4.2",
-     "min": 0,
-     "max": 10,
      "step": 0.1,
      "placeholder": "例如 4.2"
     },
@@ -4859,8 +4856,6 @@
      "type": "number",
      "label": "剩余月数",
      "default": "240",
-     "min": 1,
-     "max": 600,
      "step": 1,
      "placeholder": "例如 240"
     },
@@ -4869,8 +4864,6 @@
      "type": "number",
      "label": "提前还款额（元）",
      "default": "200000",
-     "min": 1000,
-     "max": 100000000,
      "step": 10000,
      "placeholder": "例如 200000"
     }
@@ -4878,10 +4871,23 @@
    "compose": "{P},{rate},{n},{extra},keepPayment",
    "example": "1000000,4.2,240,200000,keepPayment",
    "submitLabel": "计算",
-   "hint": "填写剩余本金、年利率、剩余期数与提前还款额，点击计算期限不变时提前还款可节省的利息。",
-   "empty": "填写剩余本金、年利率、剩余期数与提前还款额后点击「计算」",
+   "hint": "提前还款省息（降低月供）：填写剩余本金、年利率、剩余月数与提前还款额后点击「计算」得到原月供、新月供、期限与节省利息；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 prepay 统计 TSV。",
+   "empty": "请输入剩余本金、年利率、剩余月数与提前还款额：点击「计算」",
    "result": {
-    "primaryMatch": "节省利息"
+    "view": "rv06",
+    "title": "提前还款省息（降低月供） 结果",
+    "tag": "prepay · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "finance-prepay-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "finance-prepay-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
