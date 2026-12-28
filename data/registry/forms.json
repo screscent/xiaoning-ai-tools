@@ -66677,6 +66677,67 @@
      }
     }
    ]
+  },
+  "salary::overtimecap": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "hours",
+     "type": "number",
+     "label": "月加班小时",
+     "default": "42",
+     "step": "any",
+     "placeholder": "例如 42"
+    }
+   ],
+   "compose": "{hours}",
+   "example": "42",
+   "submitLabel": "计算",
+   "hint": "月加班上限校验：输入月加班小时数后点击「计算」校验是否超过 36 小时并折算工作日小时；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 overtimecap 统计 TSV。",
+   "empty": "请输入月加班小时：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "月加班上限校验 结果",
+    "tag": "overtimecap · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-overtimecap-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-overtimecap-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "42",
+     "values": {
+      "hours": "42"
+     }
+    },
+    {
+     "label": "36",
+     "values": {
+      "hours": "36"
+     }
+    },
+    {
+     "label": "10",
+     "values": {
+      "hours": "10"
+     }
+    },
+    {
+     "label": "60",
+     "values": {
+      "hours": "60"
+     }
+    }
+   ]
   }
  }
 }
