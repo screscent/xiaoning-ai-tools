@@ -65669,6 +65669,103 @@
      }
     }
    ]
+  },
+  "salary::overtime": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "salary",
+     "type": "number",
+     "label": "月薪（元）",
+     "default": "10000",
+     "step": "any",
+     "placeholder": "例如 10000"
+    },
+    {
+     "id": "wd",
+     "type": "number",
+     "label": "工作日加班小时",
+     "default": "8",
+     "step": "any",
+     "placeholder": "例如 8"
+    },
+    {
+     "id": "rest",
+     "type": "number",
+     "label": "休息日加班小时",
+     "default": "8",
+     "step": "any",
+     "placeholder": "例如 8"
+    },
+    {
+     "id": "legal",
+     "type": "number",
+     "label": "法定加班小时",
+     "default": "4",
+     "step": "any",
+     "placeholder": "例如 4"
+    }
+   ],
+   "compose": "{salary},{wd},{rest},{legal}",
+   "example": "10000,8,8,4",
+   "submitLabel": "计算",
+   "hint": "加班费计算：输入月薪、工作日加班小时、休息日加班小时与法定加班小时后点击「计算」得到小时工资与 1.5×/2×/3× 加班费；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 overtime 统计 TSV。",
+   "empty": "请输入月薪、工作日加班小时、休息日加班小时与法定加班小时：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "加班费计算 结果",
+    "tag": "overtime · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-overtime-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-overtime-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "1万 8 8 4",
+     "values": {
+      "salary": "10000",
+      "wd": "8",
+      "rest": "8",
+      "legal": "4"
+     }
+    },
+    {
+     "label": "8000 4 8 0",
+     "values": {
+      "salary": "8000",
+      "wd": "4",
+      "rest": "8",
+      "legal": "0"
+     }
+    },
+    {
+     "label": "1.5万 10 12 8",
+     "values": {
+      "salary": "15000",
+      "wd": "10",
+      "rest": "12",
+      "legal": "8"
+     }
+    },
+    {
+     "label": "2万 0 8 16",
+     "values": {
+      "salary": "20000",
+      "wd": "0",
+      "rest": "8",
+      "legal": "16"
+     }
+    }
+   ]
   }
  }
 }
