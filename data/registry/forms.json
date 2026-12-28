@@ -65863,6 +65863,67 @@
      }
     }
    ]
+  },
+  "salary::bonusline": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "bonus",
+     "type": "number",
+     "label": "年终奖金额（元）",
+     "default": "36000",
+     "step": "any",
+     "placeholder": "例如 36000"
+    }
+   ],
+   "compose": "{bonus}",
+   "example": "36000",
+   "submitLabel": "计算",
+   "hint": "年终奖临界点：输入年终奖金额后点击「计算」得到单独计税应纳税与到手、下一临界点提示；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 bonusline 统计 TSV。",
+   "empty": "请输入年终奖金额：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "年终奖临界点 结果",
+    "tag": "bonusline · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-bonusline-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-bonusline-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "3.6万 临界点",
+     "values": {
+      "bonus": "36000"
+     }
+    },
+    {
+     "label": "36001 多1元",
+     "values": {
+      "bonus": "36001"
+     }
+    },
+    {
+     "label": "14.4万 临界点",
+     "values": {
+      "bonus": "144000"
+     }
+    },
+    {
+     "label": "96万 临界点",
+     "values": {
+      "bonus": "960000"
+     }
+    }
+   ]
   }
  }
 }
