@@ -6070,6 +6070,26 @@ function unitAltitude(s){
   const h=44330*(1-Math.pow(p/p0,1/5.255));
   return '气压 '+p+' hPa；海平面 '+p0+' hPa\n估算海拔 '+h.toFixed(1)+' 米\n（国际标准大气近似）';
 }
+function windUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'v';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入风速数值：点击「判断」','v');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','v');
+  const rawOut=unitWind(sval);
+  if(rawOut==='请输入风速 m/s（如 10.8）')return fail(rawOut,'v');
+  if(rawOut==='参数无效：风速需在 0~120 m/s 之间')return fail(rawOut,'v');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','v');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','v');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RDL'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYWindLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function unitWind(s){
   const raw=String(s).trim(); if(raw==='')return '请输入风速 m/s（如 10.8）';
   const v=Number(raw); if(isNaN(v))return '请输入风速 m/s（如 10.8）';
@@ -6218,6 +6238,6 @@ function unitSlope(s){
   if(!(run>=1&&run<=100000)||!(rise>=-10000&&rise<=10000))return '参数无效：水平距离需在 1~100000 m，爬升需在 -10000~10000 m';
   return '水平 '+run+' m；爬升 '+rise+' m\n坡度 '+(rise/run*100).toFixed(2)+' %\n角度 '+(Math.atan2(rise,run)*180/Math.PI).toFixed(2)+'°\n（坡度=爬升÷水平）';
 }
-const GEN={ len:lenUnitWrap,mass:massUnitWrap,temp:tempUnitWrap,area:unitAreaWrap,data:unitDataWrap,speed:speedUnitWrap,volume:volumeUnitWrap,shoe:shoeUnitWrap,pressure:pressureUnitWrap,energy:energyUnitWrap,power:powerUnitWrap,angle:unitAngleWrap,force:forceUnitWrap,rate:rateUnitWrap,time:timeUnitWrap,fuel:fuelUnitWrap,freq:freqUnitWrap,paper:paperUnitWrap,radiation:radiationUnitWrap,lux:luxUnitWrap,coord:unitCoordWrap,ppi:unitPPI,aperture:unitApertureWrap,dbadd:unitDbAddWrap,altitude:unitAltitudeWrap,wind:unitWind,timecode:timecodeUnitWrap,paperweight:paperweightUnitWrap,mapscale:mapscaleUnitWrap,slope:slopeUnitWrap };
+const GEN={ len:lenUnitWrap,mass:massUnitWrap,temp:tempUnitWrap,area:unitAreaWrap,data:unitDataWrap,speed:speedUnitWrap,volume:volumeUnitWrap,shoe:shoeUnitWrap,pressure:pressureUnitWrap,energy:energyUnitWrap,power:powerUnitWrap,angle:unitAngleWrap,force:forceUnitWrap,rate:rateUnitWrap,time:timeUnitWrap,fuel:fuelUnitWrap,freq:freqUnitWrap,paper:paperUnitWrap,radiation:radiationUnitWrap,lux:luxUnitWrap,coord:unitCoordWrap,ppi:unitPPI,aperture:unitApertureWrap,dbadd:unitDbAddWrap,altitude:unitAltitudeWrap,wind:windUnitWrap,timecode:timecodeUnitWrap,paperweight:paperweightUnitWrap,mapscale:mapscaleUnitWrap,slope:slopeUnitWrap };
 
 window.TOOLSET_GEN=GEN;
