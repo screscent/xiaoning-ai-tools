@@ -1350,6 +1350,42 @@ function annualTax(s){
     '\n税后（未计社保）≈ '+(income-tax).toFixed(2)+
     '\n\n注：综合所得年度汇算口径，未含社保公积金与其它扣除';
 }
+function hourlyUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'monthly';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入月薪与每日工时：点击「计算」','monthly');
+  if(t.replace(/[\s,，]+/g,'')==='')return fail('请输入月薪与每日工时：点击「计算」','monthly');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','monthly');
+  const m=t.match(/^(\d+(?:\.\d+)?)\s*(?:元)?\s*[,，]?\s*(\d+(?:\.\d+)?)?$/);
+  if(!m){
+    const parts=t.split(/[\s,，]+/).filter(function(x){return x!==''});
+    let field='monthly';
+    if(parts.length>=2){
+      const p0=parts[0].replace(/元$/,'');
+      if(/^\d+(?:\.\d+)?$/.test(p0)&&!/^\d+(?:\.\d+)?$/.test(parts[1]))field='hours';
+    }
+    return fail('格式：请输入月薪与每日工时，如 15000,8',field);
+  }
+  const monthly=Number(m[1]),hours=Number(m[2]||'8');
+  if(!isFinite(monthly))return fail('数值超出范围：请输入有限数值','monthly');
+  if(!isFinite(hours))return fail('数值超出范围：请输入有限数值','hours');
+  if(monthly<=0)return fail('月薪与工时需为正（工时 ≤24）','monthly');
+  if(hours<=0||hours>24)return fail('月薪与工时需为正（工时 ≤24）','hours');
+  const rawOut=hourlyRate(t);
+  if(rawOut==='格式：15000,8（月薪,每日工时）')return fail('格式：请输入月薪与每日工时，如 15000,8','monthly');
+  if(rawOut==='月薪与工时需为正（工时 ≤24）')return fail(rawOut,'monthly');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','monthly');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','monthly');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RJO'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYHourlyLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function hourlyRate(s){
   const m=String(s).trim().match(/^(\d+(?:\.\d+)?)\s*(?:元)?\s*[,，]?\s*(\d+(?:\.\d+)?)?$/);
   if(!m)return '格式：15000,8（月薪,每日工时）';
@@ -4675,6 +4711,6 @@ function taxRefund(s){
   const paid=a[0],tax=a[1],d=paid-tax;
   return '已预缴 '+paid.toFixed(2)+'；年度应纳 '+tax.toFixed(2)+'\n'+(d>0?'应退税 '+d.toFixed(2)+' 元':d<0?'应补税 '+Math.abs(d).toFixed(2)+' 元':'不退不补')+'\n（汇算清缴：预缴 - 应纳）';
 }
-const GEN={ net:salaryNet,bonus:bonusUnitWrap,overtime:overtimeUnitWrap,leave:leaveDeductUnitWrap,gross:grossUnitWrap,social:socialPay,fundloan:fundLoanUnitWrap,annual:annualUnitWrap,hourly:hourlyRate,severance:severancePay,probation:probationPay,bracket:bracketUnitWrap,bonusline:bonusLineUnitWrap,socialtotal:socialTotal,annualleave:annualleaveUnitWrap,noncompete:nonCompete,transfer:socialTransfer,overtimeswap:overtimeSwap,specialdeduct:specialDeduct,contractdouble:contractDoubleUnitWrap,probationperiod:probationLimit,notice:noticeCheck,overtimecap:overtimeCap,socialmonths:socialMonths,socialcap:socialCap,maternitypay:maternityPay,sickpay:sickPay,minwage:minWage,taxrefund:taxRefund };
+const GEN={ net:salaryNet,bonus:bonusUnitWrap,overtime:overtimeUnitWrap,leave:leaveDeductUnitWrap,gross:grossUnitWrap,social:socialPay,fundloan:fundLoanUnitWrap,annual:annualUnitWrap,hourly:hourlyUnitWrap,severance:severancePay,probation:probationPay,bracket:bracketUnitWrap,bonusline:bonusLineUnitWrap,socialtotal:socialTotal,annualleave:annualleaveUnitWrap,noncompete:nonCompete,transfer:socialTransfer,overtimeswap:overtimeSwap,specialdeduct:specialDeduct,contractdouble:contractDoubleUnitWrap,probationperiod:probationLimit,notice:noticeCheck,overtimecap:overtimeCap,socialmonths:socialMonths,socialcap:socialCap,maternitypay:maternityPay,sickpay:sickPay,minwage:minWage,taxrefund:taxRefund };
 
 window.TOOLSET_GEN=GEN;

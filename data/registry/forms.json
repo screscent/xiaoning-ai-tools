@@ -66216,6 +66216,79 @@
      }
     }
    ]
+  },
+  "salary::hourly": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "monthly",
+     "type": "number",
+     "label": "月薪（元）",
+     "default": "15000",
+     "step": "any",
+     "placeholder": "例如 15000"
+    },
+    {
+     "id": "hours",
+     "type": "number",
+     "label": "每日工时（小时）",
+     "default": "8",
+     "step": "any",
+     "placeholder": "例如 8"
+    }
+   ],
+   "compose": "{monthly},{hours}",
+   "example": "15000,8",
+   "submitLabel": "计算",
+   "hint": "时薪换算：输入月薪与每日工时后点击「计算」得到日薪、时薪与月工时（计薪日 21.75 天）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 hourly 统计 TSV。",
+   "empty": "请输入月薪与每日工时：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "时薪换算 结果",
+    "tag": "hourly · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-hourly-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-hourly-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "15000 8",
+     "values": {
+      "monthly": "15000",
+      "hours": "8"
+     }
+    },
+    {
+     "label": "8000 8",
+     "values": {
+      "monthly": "8000",
+      "hours": "8"
+     }
+    },
+    {
+     "label": "12000 10",
+     "values": {
+      "monthly": "12000",
+      "hours": "10"
+     }
+    },
+    {
+     "label": "20000 8",
+     "values": {
+      "monthly": "20000",
+      "hours": "8"
+     }
+    }
+   ]
   }
  }
 }
