@@ -5414,14 +5414,13 @@
   },
   "deposit": {
    "toolset": "finance",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "P",
      "type": "number",
      "label": "本金（元）",
      "default": "100000",
-     "min": 1000,
-     "max": 100000000,
      "step": 1000,
      "placeholder": "例如 100000"
     },
@@ -5430,8 +5429,6 @@
      "type": "number",
      "label": "年利率（%）",
      "default": "2.1",
-     "min": 0,
-     "max": 15,
      "step": 0.1,
      "placeholder": "例如 2.1"
     },
@@ -5440,8 +5437,6 @@
      "type": "number",
      "label": "年数",
      "default": "3",
-     "min": 1,
-     "max": 50,
      "step": 1,
      "placeholder": "例如 3"
     }
@@ -5449,10 +5444,23 @@
    "compose": "{P},{rate},{y}",
    "example": "100000,2.1,3",
    "submitLabel": "计算",
-   "hint": "填写本金、年利率与年数，点击计算存款到期的单利与复利本息。",
-   "empty": "填写本金、年利率与年数后点击「计算」",
+   "hint": "存款本息计算：填写本金、年利率与年数后点击「计算」得到单利利息、到期本息与按年复利本息；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 deposit 统计 TSV。",
+   "empty": "请输入本金、年利率与年数：点击「计算」",
    "result": {
-    "primaryIndex": 2
+    "view": "rv06",
+    "title": "存款本息计算 结果",
+    "tag": "deposit · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "finance-deposit-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "finance-deposit-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
