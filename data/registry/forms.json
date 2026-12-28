@@ -5176,6 +5176,7 @@
   },
   "irr": {
    "toolset": "finance",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "v",
@@ -5190,10 +5191,23 @@
    "compose": "{v}",
    "example": "-1000\n500\n600",
    "submitLabel": "计算",
-   "hint": "逐行填写现金流（首期为负支出），点击计算现金流的内部收益率。",
-   "empty": "填写每期现金流后点击「计算」",
+   "hint": "IRR 内部收益率：逐行填写现金流（首期为负支出）后点击「计算」得到 IRR 与 NPV@IRR；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 irr 统计 TSV。",
+   "empty": "请输入现金流（每行一期）：点击「计算」",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "IRR 内部收益率 结果",
+    "tag": "irr · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "finance-irr-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "finance-irr-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
