@@ -66435,6 +66435,91 @@
      }
     }
    ]
+  },
+  "salary::net": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "gross",
+     "type": "number",
+     "label": "税前月薪（元）",
+     "default": "10000",
+     "step": "any",
+     "placeholder": "例如 10000"
+    },
+    {
+     "id": "ins",
+     "type": "number",
+     "label": "五险一金（元）",
+     "default": "2000",
+     "step": "any",
+     "placeholder": "例如 2000"
+    },
+    {
+     "id": "special",
+     "type": "number",
+     "label": "专项附加扣除（元）",
+     "default": "1000",
+     "step": "any",
+     "placeholder": "例如 1000"
+    }
+   ],
+   "compose": "{gross},{ins},{special}",
+   "example": "10000,2000,1000",
+   "submitLabel": "计算",
+   "hint": "税后工资估算：输入税前月薪、五险一金与专项附加扣除后点击「计算」得到应纳税所得额、个税与到手；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 net 统计 TSV。",
+   "empty": "请输入税前月薪、五险一金与专项附加扣除：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "税后工资估算 结果",
+    "tag": "net · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-net-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-net-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "10000 2000 1000",
+     "values": {
+      "gross": "10000",
+      "ins": "2000",
+      "special": "1000"
+     }
+    },
+    {
+     "label": "8000 1500 1000",
+     "values": {
+      "gross": "8000",
+      "ins": "1500",
+      "special": "1000"
+     }
+    },
+    {
+     "label": "15000 3000 2000",
+     "values": {
+      "gross": "15000",
+      "ins": "3000",
+      "special": "2000"
+     }
+    },
+    {
+     "label": "20000 4000 3000",
+     "values": {
+      "gross": "20000",
+      "ins": "4000",
+      "special": "3000"
+     }
+    }
+   ]
   }
  }
 }

@@ -1102,6 +1102,31 @@ const TAX_M=[[3000,0.03,0],[12000,0.10,210],[25000,0.20,1410],[35000,0.25,2660],
 const TAX_Y=[[36000,0.03,0],[144000,0.10,2520],[300000,0.20,16920],[420000,0.25,31920],[660000,0.30,52920],[960000,0.35,85920],[1e12,0.45,181920]];
 function taxBy(t,tbl){if(t<=0)return 0;for(const [cap,r,q] of tbl){if(t<=cap)return Math.max(0,t*r-q)}return 0}
 function nums4(s){return s.split(/[\s,，]+/).map(Number)}
+function salaryNetUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'gross';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入税前月薪、五险一金与专项附加扣除：点击「计算」','gross');
+  if(t.replace(/[\s,，]+/g,'')==='')return fail('请输入税前月薪、五险一金与专项附加扣除：点击「计算」','gross');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','gross');
+  const tokens=t.split(/[,，\s]+/).filter(function(x){return x!==''});
+  const names=['gross','ins','special'];
+  if(tokens.length<1)return fail('格式：请输入税前月薪、五险一金与专项附加扣除，如 10000,2000,1000','gross');
+  const n=Math.min(3,tokens.length);
+  for(let k=0;k<n;k++){const x=Number(tokens[k]);if(isNaN(x))return fail('格式：请输入税前月薪、五险一金与专项附加扣除，如 10000,2000,1000',names[k]);if(!isFinite(x))return fail('数值超出范围：请输入有限数值',names[k]);}
+  const rawOut=salaryNet(tokens.join(','));
+  if(rawOut==='格式：月薪,五险一金,专项附加扣除，如 10000,2000,1000')return fail('格式：请输入税前月薪、五险一金与专项附加扣除，如 10000,2000,1000','gross');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','gross');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','gross');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RJR'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYNetLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function salaryNet(s){
   const p=nums4(s);if(p.length<1||p.some(x=>!isFinite(x)))return '格式：月薪,五险一金,专项附加扣除，如 10000,2000,1000';
   const [gross,ins=0,special=0]=p;
@@ -4759,6 +4784,6 @@ function taxRefund(s){
   const paid=a[0],tax=a[1],d=paid-tax;
   return '已预缴 '+paid.toFixed(2)+'；年度应纳 '+tax.toFixed(2)+'\n'+(d>0?'应退税 '+d.toFixed(2)+' 元':d<0?'应补税 '+Math.abs(d).toFixed(2)+' 元':'不退不补')+'\n（汇算清缴：预缴 - 应纳）';
 }
-const GEN={ net:salaryNet,bonus:bonusUnitWrap,overtime:overtimeUnitWrap,leave:leaveDeductUnitWrap,gross:grossUnitWrap,social:socialPay,fundloan:fundLoanUnitWrap,annual:annualUnitWrap,hourly:hourlyUnitWrap,severance:severancePay,probation:probationPay,bracket:bracketUnitWrap,bonusline:bonusLineUnitWrap,socialtotal:socialTotal,annualleave:annualleaveUnitWrap,noncompete:nonCompete,transfer:socialTransfer,overtimeswap:overtimeSwap,specialdeduct:specialDeduct,contractdouble:contractDoubleUnitWrap,probationperiod:probationLimit,notice:noticeCheck,overtimecap:overtimeCap,socialmonths:socialMonths,socialcap:socialCap,maternitypay:maternityPayUnitWrap,sickpay:sickPay,minwage:minWageUnitWrap,taxrefund:taxRefund };
+const GEN={ net:salaryNetUnitWrap,bonus:bonusUnitWrap,overtime:overtimeUnitWrap,leave:leaveDeductUnitWrap,gross:grossUnitWrap,social:socialPay,fundloan:fundLoanUnitWrap,annual:annualUnitWrap,hourly:hourlyUnitWrap,severance:severancePay,probation:probationPay,bracket:bracketUnitWrap,bonusline:bonusLineUnitWrap,socialtotal:socialTotal,annualleave:annualleaveUnitWrap,noncompete:nonCompete,transfer:socialTransfer,overtimeswap:overtimeSwap,specialdeduct:specialDeduct,contractdouble:contractDoubleUnitWrap,probationperiod:probationLimit,notice:noticeCheck,overtimecap:overtimeCap,socialmonths:socialMonths,socialcap:socialCap,maternitypay:maternityPayUnitWrap,sickpay:sickPay,minwage:minWageUnitWrap,taxrefund:taxRefund };
 
 window.TOOLSET_GEN=GEN;
