@@ -1519,6 +1519,34 @@ function prepaySave(s){
   const saved=(M-M2)*n-extra;
   return '原月供 '+M.toFixed(2)+'\n新月供 '+M2.toFixed(2)+'\n期限 '+n+' 期（不变）\n节省利息 '+saved.toFixed(2)
 }
+function aprUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'P';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入分期金额、每期手续费率与期数：点击「计算」','P');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','P');
+  const rawOut=installmentApr(sval);
+  if(rawOut==='格式：12000,0.6,12（分期金额,每期手续费率%,期数）'){
+    const p=parseNums(sval);
+    const names=['P','fee','n'];
+    let field='P';
+    for(let k=0;k<3;k++){if(k<p.length&&!isFinite(p[k])){field=names[k];break;}}
+    return fail(rawOut,field);
+  }
+  if(rawOut==='参数无效：分期金额需在 100~1亿')return fail(rawOut,'P');
+  if(rawOut==='参数无效：每期手续费率需在 0~5%')return fail(rawOut,'fee');
+  if(rawOut==='参数无效：期数需为 1~60 的整数')return fail(rawOut,'n');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','P');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','P');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RDM'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYAprLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function installmentApr(s){
   const p=parseNums(s);if(p.length<3||p.some(x=>!isFinite(x)))return '格式：12000,0.6,12（分期金额,每期手续费率%,期数）';
   const [P,fee,n0]=p;
@@ -4480,6 +4508,6 @@ function targetInfl(s){
   return `当前支出: ${cur}/月\n通胀: ${i}%\n年数: ${n}\n未来月支出: ${Math.round(fv)} 元\n未来年支出: ${Math.round(fv*12)} 元`;
 }
 
-const GEN={ pmt:loanPmt,principal:loanPrincipal,compound:compound,sip:sip,inflation:inflation,simple:simpleVsCompound,early:depositEarly,prepay:prepaySave,prepayterm:prepaySave,apr:installmentApr,compare:compareLoan,irr:irrCalc,npv:npvCalc,roi:roiCalc,rental:rentalYield,deposit:depositTotal,goal:saveGoal,rentyield:rentYield,cardint:cardInterest,ladder:depositLadder,realrate:realRate,targetinfl:targetInfl};
+const GEN={ pmt:loanPmt,principal:loanPrincipal,compound:compound,sip:sip,inflation:inflation,simple:simpleVsCompound,early:depositEarly,prepay:prepaySave,prepayterm:prepaySave,apr:aprUnitWrap,compare:compareLoan,irr:irrCalc,npv:npvCalc,roi:roiCalc,rental:rentalYield,deposit:depositTotal,goal:saveGoal,rentyield:rentYield,cardint:cardInterest,ladder:depositLadder,realrate:realRate,targetinfl:targetInfl};
 
 window.TOOLSET_GEN=GEN;

@@ -4986,14 +4986,13 @@
   },
   "apr": {
    "toolset": "finance",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "P",
      "type": "number",
      "label": "分期金额（元）",
      "default": "12000",
-     "min": 100,
-     "max": 100000000,
      "step": 1000,
      "placeholder": "例如 12000"
     },
@@ -5002,8 +5001,6 @@
      "type": "number",
      "label": "每期手续费率（%）",
      "default": "0.6",
-     "min": 0,
-     "max": 5,
      "step": 0.01,
      "placeholder": "例如 0.6"
     },
@@ -5012,8 +5009,6 @@
      "type": "number",
      "label": "期数",
      "default": "12",
-     "min": 1,
-     "max": 60,
      "step": 1,
      "placeholder": "例如 12"
     }
@@ -5021,10 +5016,23 @@
    "compose": "{P},{fee},{n}",
    "example": "12000,0.6,12",
    "submitLabel": "计算",
-   "hint": "填写分期金额、每期手续费率与期数，点击计算分期手续费的真实资金成本。",
-   "empty": "填写分期金额、每期手续费率与期数后点击「计算」",
+   "hint": "信用卡分期真实年化：填写分期金额、每期手续费率与期数后点击「计算」得到每期还款、名义年化、真实年化（IRR）与总手续费；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 apr 统计 TSV。",
+   "empty": "请输入分期金额、每期手续费率与期数：点击「计算」",
    "result": {
-    "primaryIndex": 2
+    "view": "rv06",
+    "title": "信用卡分期真实年化 结果",
+    "tag": "apr · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "finance-apr-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "finance-apr-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
