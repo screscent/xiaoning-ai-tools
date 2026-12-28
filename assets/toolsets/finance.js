@@ -893,6 +893,34 @@ function compoundUnitWrap(s){
 }
 
 function compound(s){const p=parseNums(s);if(p.length<3||p.some(x=>!isFinite(x)))return '格式：10000,5,10（本金,年利率%,年数）';const P=p[0],rate=p[1],y=p[2];if(!(P>=100&&P<=100000000))return '参数无效：本金需在 100~1亿';if(!(rate>=0&&rate<=30))return '参数无效：年利率需在 0~30%';if(!(y>=1&&y<=60))return '参数无效：年数需在 1~60';const r=rate/100;return '终值 '+(P*Math.pow(1+r,y)).toFixed(2)+'\n收益 '+(P*Math.pow(1+r,y)-P).toFixed(2)}
+function sipUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'M';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入每月投入、年化与年数：点击「计算」','M');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','M');
+  const rawOut=sip(sval);
+  if(rawOut==='格式：1000,5,10（每月投入,年化%,年数）'){
+    const a=String(sval).trim().split(/[\s,，]+/).map(Number);
+    const names=['M','rate','years'];
+    let field='M';
+    for(let k=0;k<3;k++){if(k<a.length&&!isFinite(a[k])){field=names[k];break;}}
+    return fail(rawOut,field);
+  }
+  if(rawOut==='参数无效：每月投入需在 100~10万')return fail(rawOut,'M');
+  if(rawOut==='参数无效：年化需在 0~30%')return fail(rawOut,'rate');
+  if(rawOut==='参数无效：年数需在 1~50')return fail(rawOut,'years');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','M');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','M');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RHW'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSipLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function sip(s){const p=parseNums(s);if(p.length<3||p.some(x=>!isFinite(x)))return '格式：1000,5,10（每月投入,年化%,年数）';const M=p[0],rate=p[1],y=p[2];if(!(M>=100&&M<=100000))return '参数无效：每月投入需在 100~10万';if(!(rate>=0&&rate<=30))return '参数无效：年化需在 0~30%';if(!(y>=1&&y<=50))return '参数无效：年数需在 1~50';const r=rate/100/12,n=Math.round(y*12);const fv=r===0?M*n:M*(Math.pow(1+r,n)-1)/r;return '期末总值 '+fv.toFixed(2)+'\n累计投入 '+(M*n).toFixed(2)+'\n收益 '+(fv-M*n).toFixed(2)}
 function inflationUnitWrap(s){
   const LIMITS={input:1000,output:10000};
@@ -5031,6 +5059,6 @@ function targetInfl(s){
   return `当前支出: ${cur}/月\n通胀: ${i}%\n年数: ${n}\n未来月支出: ${Math.round(fv)} 元\n未来年支出: ${Math.round(fv*12)} 元`;
 }
 
-const GEN={ pmt:pmtUnitWrap,principal:principalUnitWrap,compound:compoundUnitWrap,sip:sip,inflation:inflationUnitWrap,simple:simpleUnitWrap,early:earlyUnitWrap,prepay:prepayUnitWrap,prepayterm:prepaytermUnitWrap,apr:aprUnitWrap,compare:compareUnitWrap,irr:irrUnitWrap,npv:npvUnitWrap,roi:roiUnitWrap,rental:rentalUnitWrap,deposit:depositUnitWrap,goal:goalUnitWrap,rentyield:rentyieldUnitWrap,cardint:cardintUnitWrap,ladder:ladderUnitWrap,realrate:realrateUnitWrap,targetinfl:targetInfl};
+const GEN={ pmt:pmtUnitWrap,principal:principalUnitWrap,compound:compoundUnitWrap,sip:sipUnitWrap,inflation:inflationUnitWrap,simple:simpleUnitWrap,early:earlyUnitWrap,prepay:prepayUnitWrap,prepayterm:prepaytermUnitWrap,apr:aprUnitWrap,compare:compareUnitWrap,irr:irrUnitWrap,npv:npvUnitWrap,roi:roiUnitWrap,rental:rentalUnitWrap,deposit:depositUnitWrap,goal:goalUnitWrap,rentyield:rentyieldUnitWrap,cardint:cardintUnitWrap,ladder:ladderUnitWrap,realrate:realrateUnitWrap,targetinfl:targetInfl};
 
 window.TOOLSET_GEN=GEN;
