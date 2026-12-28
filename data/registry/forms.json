@@ -65414,6 +65414,79 @@
      }
     }
    ]
+  },
+  "salary::annual": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "income",
+     "type": "number",
+     "label": "年收入（元）",
+     "default": "120000",
+     "step": "any",
+     "placeholder": "例如 120000"
+    },
+    {
+     "id": "deduct",
+     "type": "number",
+     "label": "专项扣除合计（元）",
+     "default": "24000",
+     "step": "any",
+     "placeholder": "例如 24000"
+    }
+   ],
+   "compose": "{income},{deduct}",
+   "example": "120000,24000",
+   "submitLabel": "计算",
+   "hint": "年度个税速算：输入年收入与专项扣除合计后点击「计算」得到应纳税所得额、适用税率、速算扣除、年度个税与税后收入；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 annual 统计 TSV。",
+   "empty": "请输入年收入与专项扣除：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "年度个税速算 结果",
+    "tag": "annual · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-annual-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-annual-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "12万 2.4万扣除",
+     "values": {
+      "income": "120000",
+      "deduct": "24000"
+     }
+    },
+    {
+     "label": "20万 3.6万扣除",
+     "values": {
+      "income": "200000",
+      "deduct": "36000"
+     }
+    },
+    {
+     "label": "30万 4.8万扣除",
+     "values": {
+      "income": "300000",
+      "deduct": "48000"
+     }
+    },
+    {
+     "label": "50万 6万扣除",
+     "values": {
+      "income": "500000",
+      "deduct": "60000"
+     }
+    }
+   ]
   }
  }
 }

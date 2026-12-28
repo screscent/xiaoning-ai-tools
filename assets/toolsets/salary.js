@@ -1188,6 +1188,32 @@ function fundLoan(s){
     '额度估算: '+est.toFixed(0)+'（'+reason+'）'+
     '\n\n注：各地规则差异大（缴存年限/倍数/上限不同），以公积金中心测算为准';
 }
+function annualUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'income';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入年收入与专项扣除：点击「计算」','income');
+  if(t.replace(/[\s,，]+/g,'')==='')return fail('请输入年收入与专项扣除：点击「计算」','income');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','income');
+  const rawOut=annualTax(sval);
+  if(rawOut==='格式：年收入,专项扣除合计（可选），如 120000,24000'){
+    const a=String(sval).trim().split(/[\s,，]+/).map(Number);
+    const names=['income','deduct'];
+    let field='income';
+    for(let k=0;k<2;k++){if(k<a.length&&!isFinite(a[k])){field=names[k];break;}}
+    return fail(rawOut,field);
+  }
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','income');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','income');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RHZ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYAnnualLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function annualTax(s){
   const p=nums4(s);
   if(p.length<1||p.some(x=>!isFinite(x)))return '格式：年收入,专项扣除合计（可选），如 120000,24000';
@@ -4431,6 +4457,6 @@ function taxRefund(s){
   const paid=a[0],tax=a[1],d=paid-tax;
   return '已预缴 '+paid.toFixed(2)+'；年度应纳 '+tax.toFixed(2)+'\n'+(d>0?'应退税 '+d.toFixed(2)+' 元':d<0?'应补税 '+Math.abs(d).toFixed(2)+' 元':'不退不补')+'\n（汇算清缴：预缴 - 应纳）';
 }
-const GEN={ net:salaryNet,bonus:bonusTax,overtime:overtimePay,leave:leaveDeduct,gross:grossFromNet,social:socialPay,fundloan:fundLoan,annual:annualTax,hourly:hourlyRate,severance:severancePay,probation:probationPay,bracket:taxBracket,bonusline:bonusLine,socialtotal:socialTotal,annualleave:annualLeave,noncompete:nonCompete,transfer:socialTransfer,overtimeswap:overtimeSwap,specialdeduct:specialDeduct,contractdouble:contractDouble,probationperiod:probationLimit,notice:noticeCheck,overtimecap:overtimeCap,socialmonths:socialMonths,socialcap:socialCap,maternitypay:maternityPay,sickpay:sickPay,minwage:minWage,taxrefund:taxRefund };
+const GEN={ net:salaryNet,bonus:bonusTax,overtime:overtimePay,leave:leaveDeduct,gross:grossFromNet,social:socialPay,fundloan:fundLoan,annual:annualUnitWrap,hourly:hourlyRate,severance:severancePay,probation:probationPay,bracket:taxBracket,bonusline:bonusLine,socialtotal:socialTotal,annualleave:annualLeave,noncompete:nonCompete,transfer:socialTransfer,overtimeswap:overtimeSwap,specialdeduct:specialDeduct,contractdouble:contractDouble,probationperiod:probationLimit,notice:noticeCheck,overtimecap:overtimeCap,socialmonths:socialMonths,socialcap:socialCap,maternitypay:maternityPay,sickpay:sickPay,minwage:minWage,taxrefund:taxRefund };
 
 window.TOOLSET_GEN=GEN;
