@@ -66823,6 +66823,79 @@
      }
     }
    ]
+  },
+  "salary::probation": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "salary",
+     "type": "number",
+     "label": "转正工资（元）",
+     "default": "12000",
+     "step": "any",
+     "placeholder": "例如 12000"
+    },
+    {
+     "id": "minwage",
+     "type": "number",
+     "label": "当地最低工资（元）",
+     "default": "2400",
+     "step": "any",
+     "placeholder": "例如 2400"
+    }
+   ],
+   "compose": "{salary},{minwage}",
+   "example": "12000,2400",
+   "submitLabel": "计算",
+   "hint": "试用期工资下限：输入转正工资与当地最低工资后点击「计算」得到 80% 下限与实际下限；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 probation 统计 TSV。",
+   "empty": "请输入转正工资与当地最低工资：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "试用期工资下限 结果",
+    "tag": "probation · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-probation-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-probation-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "12000 2400",
+     "values": {
+      "salary": "12000",
+      "minwage": "2400"
+     }
+    },
+    {
+     "label": "6000 2690",
+     "values": {
+      "salary": "6000",
+      "minwage": "2690"
+     }
+    },
+    {
+     "label": "15000 13000",
+     "values": {
+      "salary": "15000",
+      "minwage": "13000"
+     }
+    },
+    {
+     "label": "8000 5000",
+     "values": {
+      "salary": "8000",
+      "minwage": "5000"
+     }
+    }
+   ]
   }
  }
 }
