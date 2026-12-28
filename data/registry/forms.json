@@ -8207,14 +8207,13 @@
   },
   "timecode": {
    "toolset": "unit",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "fps",
      "type": "number",
      "label": "帧率(fps)",
      "default": "25",
-     "min": 1,
-     "max": 240,
      "step": 1,
      "placeholder": "例如 25"
     },
@@ -8229,10 +8228,23 @@
    "compose": "{fps},{tc}",
    "example": "25,00:01:30:12",
    "submitLabel": "换算",
-   "hint": "填写帧率与时间码，点击换算时间码换算结果。",
+   "hint": "时间码换算：填写帧率(fps)与时间码(时:分:秒:帧)后点击「计算」得到总帧数与总秒数；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 timecode 统计 TSV。",
    "empty": "填写帧率与时间码后点击「换算」",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "时间码换算 结果",
+    "tag": "timecode · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "unit-timecode-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "unit-timecode-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
