@@ -65985,6 +65985,79 @@
      }
     }
    ]
+  },
+  "salary::contractdouble": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "salary",
+     "type": "number",
+     "label": "月薪（元）",
+     "default": "8000",
+     "step": "any",
+     "placeholder": "例如 8000"
+    },
+    {
+     "id": "months",
+     "type": "number",
+     "label": "未签月数",
+     "default": "5",
+     "step": "any",
+     "placeholder": "例如 5"
+    }
+   ],
+   "compose": "{salary},{months}",
+   "example": "8000,5",
+   "submitLabel": "计算",
+   "hint": "未签合同二倍工资：输入月薪与未签月数后点击「计算」得到二倍工资差额（最多 11 个月）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 contractdouble 统计 TSV。",
+   "empty": "请输入月薪与未签月数：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "未签合同二倍工资 结果",
+    "tag": "contractdouble · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-contractdouble-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-contractdouble-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "8000 5月",
+     "values": {
+      "salary": "8000",
+      "months": "5"
+     }
+    },
+    {
+     "label": "6000 2月",
+     "values": {
+      "salary": "6000",
+      "months": "2"
+     }
+    },
+    {
+     "label": "12000 11月",
+     "values": {
+      "salary": "12000",
+      "months": "11"
+     }
+    },
+    {
+     "label": "10000 13月",
+     "values": {
+      "salary": "10000",
+      "months": "13"
+     }
+    }
+   ]
   }
  }
 }
