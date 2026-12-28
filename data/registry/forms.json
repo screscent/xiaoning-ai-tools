@@ -5989,14 +5989,13 @@
   },
   "targetinfl": {
    "toolset": "finance",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "cur",
      "type": "number",
      "label": "当前月支出（元）",
      "default": "5000",
-     "min": 100,
-     "max": 10000000,
      "step": 100,
      "placeholder": "例如 5000"
     },
@@ -6005,8 +6004,6 @@
      "type": "number",
      "label": "通胀率（%）",
      "default": "3",
-     "min": 0,
-     "max": 20,
      "step": 0.1,
      "placeholder": "例如 3"
     },
@@ -6015,8 +6012,6 @@
      "type": "number",
      "label": "年数",
      "default": "10",
-     "min": 1,
-     "max": 50,
      "step": 1,
      "placeholder": "例如 10"
     }
@@ -6024,10 +6019,23 @@
    "compose": "{cur},{i},{n}",
    "example": "5000,3,10",
    "submitLabel": "计算",
-   "hint": "填写当前月支出、通胀率与年数，点击计算通胀后的未来支出。",
-   "empty": "填写当前月支出、通胀率与年数后点击「计算」",
+   "hint": "通胀目标金额：填写当前月支出、通胀率与年数后点击「计算」得到按复利通胀的未来月支出与未来年支出；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 targetinfl 统计 TSV。",
+   "empty": "请输入当前月支出、通胀率与年数：点击「计算」",
    "result": {
-    "primaryIndex": 3
+    "view": "rv06",
+    "title": "通胀目标金额 结果",
+    "tag": "targetinfl · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "finance-targetinfl-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "finance-targetinfl-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
