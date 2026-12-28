@@ -5503,14 +5503,13 @@
   },
   "goal": {
    "toolset": "finance",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "F",
      "type": "number",
      "label": "目标金额（元）",
      "default": "100000",
-     "min": 1000,
-     "max": 100000000,
      "step": 1000,
      "placeholder": "例如 100000"
     },
@@ -5519,8 +5518,6 @@
      "type": "number",
      "label": "年化（%）",
      "default": "3",
-     "min": 0,
-     "max": 30,
      "step": 0.1,
      "placeholder": "例如 3"
     },
@@ -5529,8 +5526,6 @@
      "type": "number",
      "label": "年数",
      "default": "5",
-     "min": 1,
-     "max": 50,
      "step": 1,
      "placeholder": "例如 5"
     }
@@ -5538,10 +5533,23 @@
    "compose": "{F},{rate},{y}",
    "example": "100000,3,5",
    "submitLabel": "计算",
-   "hint": "填写目标金额、年化与年数，点击计算储蓄目标每月需存。",
-   "empty": "填写目标金额、年化与年数后点击「计算」",
+   "hint": "储蓄目标测算：填写目标金额、年化与年数后点击「计算」得到每月需存、合计存入与收益；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 goal 统计 TSV。",
+   "empty": "请输入目标金额、年化与年数：点击「计算」",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "储蓄目标测算 结果",
+    "tag": "goal · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "finance-goal-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "finance-goal-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
