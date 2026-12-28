@@ -5615,14 +5615,13 @@
   },
   "cardint": {
    "toolset": "finance",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "bill",
      "type": "number",
      "label": "账单金额（元）",
      "default": "5000",
-     "min": 1,
-     "max": 100000000,
      "step": 100,
      "placeholder": "例如 5000"
     },
@@ -5631,8 +5630,6 @@
      "type": "number",
      "label": "已还金额（元）",
      "default": "0",
-     "min": 0,
-     "max": 100000000,
      "step": 100,
      "placeholder": "例如 0"
     },
@@ -5641,8 +5638,6 @@
      "type": "number",
      "label": "日利率（%）",
      "default": "0.05",
-     "min": 0,
-     "max": 1,
      "step": 0.005,
      "placeholder": "例如 0.05"
     }
@@ -5650,10 +5645,23 @@
    "compose": "{bill},{paid},{rate}",
    "example": "5000,0,0.05",
    "submitLabel": "计算",
-   "hint": "填写账单、已还与日利率，点击计算未还部分的循环利息的每日成本。",
-   "empty": "填写账单、已还与日利率后点击「计算」",
+   "hint": "信用卡循环利息：填写账单、已还与日利率后点击「计算」得到计息基数、每日利息与 30 天利息；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 cardint 统计 TSV。",
+   "empty": "请输入账单、已还与日利率：点击「计算」",
    "result": {
-    "primaryIndex": 4
+    "view": "rv06",
+    "title": "信用卡循环利息 结果",
+    "tag": "cardint · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "finance-cardint-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "finance-cardint-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
