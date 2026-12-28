@@ -66289,6 +66289,79 @@
      }
     }
    ]
+  },
+  "salary::maternitypay": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "wage",
+     "type": "number",
+     "label": "单位月均工资（元）",
+     "default": "9000",
+     "step": "any",
+     "placeholder": "例如 9000"
+    },
+    {
+     "id": "days",
+     "type": "number",
+     "label": "产假天数",
+     "default": "158",
+     "step": "any",
+     "placeholder": "例如 158"
+    }
+   ],
+   "compose": "{wage},{days}",
+   "example": "9000,158",
+   "submitLabel": "计算",
+   "hint": "生育津贴估算：输入单位月均工资与产假天数后点击「计算」得到生育津贴（单位月均工资÷30×产假天数）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 maternitypay 统计 TSV。",
+   "empty": "请输入单位月均工资与产假天数：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "生育津贴估算 结果",
+    "tag": "maternitypay · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-maternitypay-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-maternitypay-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "9000 158",
+     "values": {
+      "wage": "9000",
+      "days": "158"
+     }
+    },
+    {
+     "label": "6000 128",
+     "values": {
+      "wage": "6000",
+      "days": "128"
+     }
+    },
+    {
+     "label": "12000 158",
+     "values": {
+      "wage": "12000",
+      "days": "158"
+     }
+    },
+    {
+     "label": "15000 188",
+     "values": {
+      "wage": "15000",
+      "days": "188"
+     }
+    }
+   ]
   }
  }
 }
