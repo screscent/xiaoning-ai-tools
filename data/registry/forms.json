@@ -65766,6 +65766,103 @@
      }
     }
    ]
+  },
+  "salary::leave": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "salary",
+     "type": "number",
+     "label": "月薪（元）",
+     "default": "10000",
+     "step": "any",
+     "placeholder": "例如 10000"
+    },
+    {
+     "id": "personal",
+     "type": "number",
+     "label": "事假天数",
+     "default": "2",
+     "step": "any",
+     "placeholder": "例如 2"
+    },
+    {
+     "id": "sick",
+     "type": "number",
+     "label": "病假天数",
+     "default": "1",
+     "step": "any",
+     "placeholder": "例如 1"
+    },
+    {
+     "id": "ratio",
+     "type": "number",
+     "label": "病假工资系数",
+     "default": "0.6",
+     "step": "any",
+     "placeholder": "例如 0.6"
+    }
+   ],
+   "compose": "{salary},{personal},{sick},{ratio}",
+   "example": "10000,2,1,0.6",
+   "submitLabel": "计算",
+   "hint": "请假扣款计算：输入月薪、事假天数、病假天数与病假工资系数后点击「计算」得到日工资与事假/病假扣款合计；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 leave 统计 TSV。",
+   "empty": "请输入月薪、事假天数、病假天数与病假工资系数：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "请假扣款计算 结果",
+    "tag": "leave · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-leave-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-leave-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "1万 2 1 0.6",
+     "values": {
+      "salary": "10000",
+      "personal": "2",
+      "sick": "1",
+      "ratio": "0.6"
+     }
+    },
+    {
+     "label": "8000 0 2 0.6",
+     "values": {
+      "salary": "8000",
+      "personal": "0",
+      "sick": "2",
+      "ratio": "0.6"
+     }
+    },
+    {
+     "label": "1.5万 3 2 0.8",
+     "values": {
+      "salary": "15000",
+      "personal": "3",
+      "sick": "2",
+      "ratio": "0.8"
+     }
+    },
+    {
+     "label": "2万 1 5 0.5",
+     "values": {
+      "salary": "20000",
+      "personal": "1",
+      "sick": "5",
+      "ratio": "0.5"
+     }
+    }
+   ]
   }
  }
 }

@@ -1183,6 +1183,29 @@ function overtimePay(s){
     '\n休息日加班 '+b.toFixed(2)+'（2×）'+'\n法定节假日 '+c.toFixed(2)+'（3×）'+
     '\n合计 '+(a+b+c).toFixed(2)+'\n提示：按 21.75 天/月、8 小时/天估算，休息日可优先安排调休'
 }
+function leaveDeductUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'salary';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入月薪、事假天数、病假天数与病假工资系数：点击「计算」','salary');
+  if(t.replace(/[\s,，]+/g,'')==='')return fail('请输入月薪、事假天数、病假天数与病假工资系数：点击「计算」','salary');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','salary');
+  const a=String(sval).split(/[\s,，]+/).map(Number);
+  const names=['salary','personal','sick','ratio'];
+  for(let k=0;k<4;k++){if(k<a.length){if(isNaN(a[k]))return fail('格式：月薪,事假天数,病假天数,病假工资系数（默认 0.6）',names[k]);if(!isFinite(a[k]))return fail('数值超出范围：请输入有限数值',names[k]);}}
+  const rawOut=leaveDeduct(sval);
+  if(rawOut==='格式：月薪,事假天数,病假天数,病假工资系数（默认 0.6）')return fail(rawOut,'salary');
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','salary');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','salary');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RJI'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYLeaveLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function leaveDeduct(s){
   const p=nums4(s);if(p.length<2||p.some(x=>!isFinite(x)))return '格式：月薪,事假天数,病假天数,病假工资系数（默认 0.6）';
   const [salary,personal=0,sick=0,ratio=0.6]=p;
@@ -4525,6 +4548,6 @@ function taxRefund(s){
   const paid=a[0],tax=a[1],d=paid-tax;
   return '已预缴 '+paid.toFixed(2)+'；年度应纳 '+tax.toFixed(2)+'\n'+(d>0?'应退税 '+d.toFixed(2)+' 元':d<0?'应补税 '+Math.abs(d).toFixed(2)+' 元':'不退不补')+'\n（汇算清缴：预缴 - 应纳）';
 }
-const GEN={ net:salaryNet,bonus:bonusUnitWrap,overtime:overtimeUnitWrap,leave:leaveDeduct,gross:grossFromNet,social:socialPay,fundloan:fundLoan,annual:annualUnitWrap,hourly:hourlyRate,severance:severancePay,probation:probationPay,bracket:taxBracket,bonusline:bonusLine,socialtotal:socialTotal,annualleave:annualleaveUnitWrap,noncompete:nonCompete,transfer:socialTransfer,overtimeswap:overtimeSwap,specialdeduct:specialDeduct,contractdouble:contractDouble,probationperiod:probationLimit,notice:noticeCheck,overtimecap:overtimeCap,socialmonths:socialMonths,socialcap:socialCap,maternitypay:maternityPay,sickpay:sickPay,minwage:minWage,taxrefund:taxRefund };
+const GEN={ net:salaryNet,bonus:bonusUnitWrap,overtime:overtimeUnitWrap,leave:leaveDeductUnitWrap,gross:grossFromNet,social:socialPay,fundloan:fundLoan,annual:annualUnitWrap,hourly:hourlyRate,severance:severancePay,probation:probationPay,bracket:taxBracket,bonusline:bonusLine,socialtotal:socialTotal,annualleave:annualleaveUnitWrap,noncompete:nonCompete,transfer:socialTransfer,overtimeswap:overtimeSwap,specialdeduct:specialDeduct,contractdouble:contractDouble,probationperiod:probationLimit,notice:noticeCheck,overtimecap:overtimeCap,socialmonths:socialMonths,socialcap:socialCap,maternitypay:maternityPay,sickpay:sickPay,minwage:minWage,taxrefund:taxRefund };
 
 window.TOOLSET_GEN=GEN;
