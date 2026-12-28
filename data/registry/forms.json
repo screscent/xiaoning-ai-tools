@@ -66362,6 +66362,79 @@
      }
     }
    ]
+  },
+  "salary::minwage": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "wage",
+     "type": "number",
+     "label": "月薪（元）",
+     "default": "3000",
+     "step": "any",
+     "placeholder": "例如 3000"
+    },
+    {
+     "id": "min",
+     "type": "number",
+     "label": "当地最低工资（元）",
+     "default": "2690",
+     "step": "any",
+     "placeholder": "例如 2690"
+    }
+   ],
+   "compose": "{wage},{min}",
+   "example": "3000,2690",
+   "submitLabel": "计算",
+   "hint": "最低工资校验：输入月薪与当地最低工资后点击「计算」校验达标与否并给出差额；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 minwage 统计 TSV。",
+   "empty": "请输入月薪与当地最低工资：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "最低工资校验 结果",
+    "tag": "minwage · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-minwage-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-minwage-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "3000 2690",
+     "values": {
+      "wage": "3000",
+      "min": "2690"
+     }
+    },
+    {
+     "label": "2500 2690",
+     "values": {
+      "wage": "2500",
+      "min": "2690"
+     }
+    },
+    {
+     "label": "4000 2690",
+     "values": {
+      "wage": "4000",
+      "min": "2690"
+     }
+    },
+    {
+     "label": "5000 3000",
+     "values": {
+      "wage": "5000",
+      "min": "3000"
+     }
+    }
+   ]
   }
  }
 }
