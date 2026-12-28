@@ -4389,6 +4389,28 @@ function mdTableTranspose(s){
 
 
 
+function annualleaveUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'y';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入工作年限、月薪与未休天数：点击「计算」','y');
+  if(t.replace(/[\s,，]+/g,'')==='')return fail('请输入工作年限、月薪与未休天数：点击「计算」','y');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','y');
+  const a=String(sval).split(/[,\s]+/).map(Number);
+  const names=['y','m','d'];
+  for(let k=0;k<3;k++){if(k<a.length){if(isNaN(a[k]))return fail('格式：工作年限,月薪,未休天数，如 3,10000,5',names[k]);if(!isFinite(a[k]))return fail('数值超出范围：请输入有限数值',names[k]);}}
+  const rawOut=annualLeave(sval);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','y');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','y');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RJB'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYAnnualleaveLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function annualLeave(s){const a=s.split(/[,\s]+/).map(Number);const y=a[0]||3,m=a[1]||10000,d=a[2]||5;const days=y<1?0:y<10?5:y<20?10:15;const pay=m/21.75*d*3;return `工作年限: ${y} 年\n年假: ${days} 天/年\n未休: ${d} 天\n补偿(3倍): 约 ${Math.round(pay)} 元`}
 function nonCompete(s){const a=s.split(/[,\s]+/).map(Number);const m=a[0]||10000,r=a[1]||30,n=a[2]||12;const total=m*(r/100)*n;return `月薪: ${m}\n比例: ${r}%\n月数: ${n}\n月补偿: ${Math.round(m*r/100)}\n总额: ${Math.round(total)} 元`}
 function socialTransfer(s){const a=s.split(/[,\s]+/).map(Number);const b=a[0]||8000,r=a[1]||8,n=a[2]||24;const total=b*(r/100)*n;return `缴费基数: ${b}\n个人比例: ${r}%\n月数: ${n}\n个人账户: ${Math.round(total)} 元\n（转移以两地经办机构核定为准）`}
@@ -4457,6 +4479,6 @@ function taxRefund(s){
   const paid=a[0],tax=a[1],d=paid-tax;
   return '已预缴 '+paid.toFixed(2)+'；年度应纳 '+tax.toFixed(2)+'\n'+(d>0?'应退税 '+d.toFixed(2)+' 元':d<0?'应补税 '+Math.abs(d).toFixed(2)+' 元':'不退不补')+'\n（汇算清缴：预缴 - 应纳）';
 }
-const GEN={ net:salaryNet,bonus:bonusTax,overtime:overtimePay,leave:leaveDeduct,gross:grossFromNet,social:socialPay,fundloan:fundLoan,annual:annualUnitWrap,hourly:hourlyRate,severance:severancePay,probation:probationPay,bracket:taxBracket,bonusline:bonusLine,socialtotal:socialTotal,annualleave:annualLeave,noncompete:nonCompete,transfer:socialTransfer,overtimeswap:overtimeSwap,specialdeduct:specialDeduct,contractdouble:contractDouble,probationperiod:probationLimit,notice:noticeCheck,overtimecap:overtimeCap,socialmonths:socialMonths,socialcap:socialCap,maternitypay:maternityPay,sickpay:sickPay,minwage:minWage,taxrefund:taxRefund };
+const GEN={ net:salaryNet,bonus:bonusTax,overtime:overtimePay,leave:leaveDeduct,gross:grossFromNet,social:socialPay,fundloan:fundLoan,annual:annualUnitWrap,hourly:hourlyRate,severance:severancePay,probation:probationPay,bracket:taxBracket,bonusline:bonusLine,socialtotal:socialTotal,annualleave:annualleaveUnitWrap,noncompete:nonCompete,transfer:socialTransfer,overtimeswap:overtimeSwap,specialdeduct:specialDeduct,contractdouble:contractDouble,probationperiod:probationLimit,notice:noticeCheck,overtimecap:overtimeCap,socialmonths:socialMonths,socialcap:socialCap,maternitypay:maternityPay,sickpay:sickPay,minwage:minWage,taxrefund:taxRefund };
 
 window.TOOLSET_GEN=GEN;

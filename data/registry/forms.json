@@ -65487,6 +65487,91 @@
      }
     }
    ]
+  },
+  "salary::annualleave": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "y",
+     "type": "number",
+     "label": "工作年限（年）",
+     "default": "3",
+     "step": "any",
+     "placeholder": "例如 3"
+    },
+    {
+     "id": "m",
+     "type": "number",
+     "label": "月薪（元）",
+     "default": "10000",
+     "step": "any",
+     "placeholder": "例如 10000"
+    },
+    {
+     "id": "d",
+     "type": "number",
+     "label": "未休天数（天）",
+     "default": "5",
+     "step": "any",
+     "placeholder": "例如 5"
+    }
+   ],
+   "compose": "{y},{m},{d}",
+   "example": "3,10000,5",
+   "submitLabel": "计算",
+   "hint": "年假折算与未休补偿：输入工作年限、月薪与未休天数后点击「计算」得到年假天数与未休 3 倍补偿；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 annualleave 统计 TSV。",
+   "empty": "请输入工作年限、月薪与未休天数：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "年假折算与未休补偿 结果",
+    "tag": "annualleave · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-annualleave-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-annualleave-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "3年 1万 5天",
+     "values": {
+      "y": "3",
+      "m": "10000",
+      "d": "5"
+     }
+    },
+    {
+     "label": "5年 1.2万 5天",
+     "values": {
+      "y": "5",
+      "m": "12000",
+      "d": "5"
+     }
+    },
+    {
+     "label": "10年 2万 10天",
+     "values": {
+      "y": "10",
+      "m": "20000",
+      "d": "10"
+     }
+    },
+    {
+     "label": "20年 3万 15天",
+     "values": {
+      "y": "20",
+      "m": "30000",
+      "d": "15"
+     }
+    }
+   ]
   }
  }
 }
