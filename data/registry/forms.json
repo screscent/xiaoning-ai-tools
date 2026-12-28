@@ -5341,14 +5341,13 @@
   },
   "roi": {
    "toolset": "finance",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "cost",
      "type": "number",
      "label": "投入（元）",
      "default": "10000",
-     "min": 1,
-     "max": 100000000,
      "step": 100,
      "placeholder": "例如 10000"
     },
@@ -5357,8 +5356,6 @@
      "type": "number",
      "label": "回收（元）",
      "default": "15000",
-     "min": 0,
-     "max": 100000000,
      "step": 100,
      "placeholder": "例如 15000"
     },
@@ -5367,8 +5364,6 @@
      "type": "number",
      "label": "周期（年）",
      "default": "3",
-     "min": 1,
-     "max": 50,
      "step": 1,
      "placeholder": "例如 3"
     }
@@ -5376,10 +5371,23 @@
    "compose": "{cost},{gain},{years}",
    "example": "10000,15000,3",
    "submitLabel": "计算",
-   "hint": "填写投入、回收与周期，点击计算投入回收的回报率与年化收益。",
-   "empty": "填写投入、回收与周期后点击「计算」",
+   "hint": "ROI 投资回报率：填写投入、回收与周期后点击「计算」得到 ROI、年化收益与净收益；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 roi 统计 TSV。",
+   "empty": "请输入投入、回收与周期：点击「计算」",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "ROI 投资回报率 结果",
+    "tag": "roi · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "finance-roi-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "finance-roi-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
