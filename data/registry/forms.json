@@ -66738,6 +66738,91 @@
      }
     }
    ]
+  },
+  "salary::overtimeswap": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "hours",
+     "type": "number",
+     "label": "加班小时",
+     "default": "10",
+     "step": "any",
+     "placeholder": "例如 10"
+    },
+    {
+     "id": "rate",
+     "type": "number",
+     "label": "加班倍率",
+     "default": "1.5",
+     "step": "any",
+     "placeholder": "例如 1.5"
+    },
+    {
+     "id": "salary",
+     "type": "number",
+     "label": "月薪（元）",
+     "default": "10000",
+     "step": "any",
+     "placeholder": "例如 10000"
+    }
+   ],
+   "compose": "{hours},{rate},{salary}",
+   "example": "10,1.5,10000",
+   "submitLabel": "计算",
+   "hint": "调休与加班换算：输入加班小时、倍率与月薪后点击「计算」得到调休小时与折算工资；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 overtimeswap 统计 TSV。",
+   "empty": "请输入加班小时、倍率与月薪：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "调休与加班换算 结果",
+    "tag": "overtimeswap · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-overtimeswap-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-overtimeswap-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "10 1.5 10000",
+     "values": {
+      "hours": "10",
+      "rate": "1.5",
+      "salary": "10000"
+     }
+    },
+    {
+     "label": "20 2 12000",
+     "values": {
+      "hours": "20",
+      "rate": "2",
+      "salary": "12000"
+     }
+    },
+    {
+     "label": "8 3 15000",
+     "values": {
+      "hours": "8",
+      "rate": "3",
+      "salary": "15000"
+     }
+    },
+    {
+     "label": "36 1.5 20000",
+     "values": {
+      "hours": "36",
+      "rate": "1.5",
+      "salary": "20000"
+     }
+    }
+   ]
   }
  }
 }
