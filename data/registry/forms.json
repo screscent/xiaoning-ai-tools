@@ -66520,6 +66520,91 @@
      }
     }
    ]
+  },
+  "salary::noncompete": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "monthly",
+     "type": "number",
+     "label": "月薪（元）",
+     "default": "10000",
+     "step": "any",
+     "placeholder": "例如 10000"
+    },
+    {
+     "id": "ratio",
+     "type": "number",
+     "label": "补偿比例（%）",
+     "default": "30",
+     "step": "any",
+     "placeholder": "例如 30"
+    },
+    {
+     "id": "months",
+     "type": "number",
+     "label": "限制月数",
+     "default": "12",
+     "step": "any",
+     "placeholder": "例如 12"
+    }
+   ],
+   "compose": "{monthly},{ratio},{months}",
+   "example": "10000,30,12",
+   "submitLabel": "计算",
+   "hint": "竞业限制补偿：输入月薪、补偿比例与月数后点击「计算」得到月补偿与补偿总额；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 noncompete 统计 TSV。",
+   "empty": "请输入月薪、补偿比例与月数：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "竞业限制补偿 结果",
+    "tag": "noncompete · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-noncompete-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-noncompete-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "10000 30 12",
+     "values": {
+      "monthly": "10000",
+      "ratio": "30",
+      "months": "12"
+     }
+    },
+    {
+     "label": "20000 30 12",
+     "values": {
+      "monthly": "20000",
+      "ratio": "30",
+      "months": "12"
+     }
+    },
+    {
+     "label": "15000 40 24",
+     "values": {
+      "monthly": "15000",
+      "ratio": "40",
+      "months": "24"
+     }
+    },
+    {
+     "label": "30000 50 6",
+     "values": {
+      "monthly": "30000",
+      "ratio": "50",
+      "months": "6"
+     }
+    }
+   ]
   }
  }
 }
