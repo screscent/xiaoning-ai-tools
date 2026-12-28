@@ -65572,6 +65572,103 @@
      }
     }
    ]
+  },
+  "salary::bonus": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "bonus",
+     "type": "number",
+     "label": "年终奖（元）",
+     "default": "36000",
+     "step": "any",
+     "placeholder": "例如 36000"
+    },
+    {
+     "id": "salary",
+     "type": "number",
+     "label": "月薪（元）",
+     "default": "10000",
+     "step": "any",
+     "placeholder": "例如 10000"
+    },
+    {
+     "id": "ins",
+     "type": "number",
+     "label": "五险一金（元/月）",
+     "default": "2000",
+     "step": "any",
+     "placeholder": "例如 2000"
+    },
+    {
+     "id": "special",
+     "type": "number",
+     "label": "专项附加（元/月）",
+     "default": "1000",
+     "step": "any",
+     "placeholder": "例如 1000"
+    }
+   ],
+   "compose": "{bonus},{salary},{ins},{special}",
+   "example": "36000,10000,2000,1000",
+   "submitLabel": "计算",
+   "hint": "年终奖计税对比：输入年终奖、月薪、五险一金与专项附加后点击「计算」得到单独计税与并入综合所得的更省方案；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 bonus 统计 TSV。",
+   "empty": "请输入年终奖、月薪、五险一金与专项附加：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "年终奖计税对比 结果",
+    "tag": "bonus · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-bonus-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-bonus-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "3.6万 1万 2000 1000",
+     "values": {
+      "bonus": "36000",
+      "salary": "10000",
+      "ins": "2000",
+      "special": "1000"
+     }
+    },
+    {
+     "label": "1.2万 8000 1500 1000",
+     "values": {
+      "bonus": "12000",
+      "salary": "8000",
+      "ins": "1500",
+      "special": "1000"
+     }
+    },
+    {
+     "label": "5万 2万 3000 2000",
+     "values": {
+      "bonus": "50000",
+      "salary": "20000",
+      "ins": "3000",
+      "special": "2000"
+     }
+    },
+    {
+     "label": "10万 3万 4000 2000",
+     "values": {
+      "bonus": "100000",
+      "salary": "30000",
+      "ins": "4000",
+      "special": "2000"
+     }
+    }
+   ]
   }
  }
 }
