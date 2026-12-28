@@ -5758,14 +5758,13 @@
   },
   "ladder": {
    "toolset": "finance",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "amt",
      "type": "number",
      "label": "存款总额（元）",
      "default": "30000",
-     "min": 1000,
-     "max": 100000000,
      "step": 1000,
      "placeholder": "例如 30000"
     }
@@ -5773,10 +5772,23 @@
    "compose": "{amt}",
    "example": "30000",
    "submitLabel": "计算",
-   "hint": "填写存款总额，点击计算存款阶梯的三档分配。",
-   "empty": "填写存款总额后点击「计算」",
+   "hint": "存款阶梯分配：填写存款总额后点击「计算」得到 1 年期、2 年期与 3 年期三档分配；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 ladder 统计 TSV。",
+   "empty": "请输入存款总额：点击「计算」",
    "result": {
-    "primaryIndex": 3
+    "view": "rv06",
+    "title": "存款阶梯分配 结果",
+    "tag": "ladder · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "finance-ladder-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "finance-ladder-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
