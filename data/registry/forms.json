@@ -66969,6 +66969,91 @@
      }
     }
    ]
+  },
+  "salary::severance": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "salary",
+     "type": "number",
+     "label": "月薪（元）",
+     "default": "10000",
+     "step": "any",
+     "placeholder": "例如 10000"
+    },
+    {
+     "id": "years",
+     "type": "number",
+     "label": "工作年限（年）",
+     "default": "3",
+     "step": "any",
+     "placeholder": "例如 3"
+    },
+    {
+     "id": "plus",
+     "type": "number",
+     "label": "代通知金（1 为 N+1）",
+     "default": "0",
+     "step": "any",
+     "placeholder": "0 或 1"
+    }
+   ],
+   "compose": "{salary},{years},{plus}",
+   "example": "10000,3,0",
+   "submitLabel": "计算",
+   "hint": "离职补偿金：输入月薪、工作年限与代通知金后点击「计算」得到折算 N 与补偿金额；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 severance 统计 TSV。",
+   "empty": "请输入月薪、工作年限与代通知金：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "离职补偿金 结果",
+    "tag": "severance · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-severance-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-severance-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "10000 3 0",
+     "values": {
+      "salary": "10000",
+      "years": "3",
+      "plus": "0"
+     }
+    },
+    {
+     "label": "10000 3 1",
+     "values": {
+      "salary": "10000",
+      "years": "3",
+      "plus": "1"
+     }
+    },
+    {
+     "label": "20000 10.5 0",
+     "values": {
+      "salary": "20000",
+      "years": "10.5",
+      "plus": "0"
+     }
+    },
+    {
+     "label": "8000 0.25 1",
+     "values": {
+      "salary": "8000",
+      "years": "0.25",
+      "plus": "1"
+     }
+    }
+   ]
   }
  }
 }
