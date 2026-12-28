@@ -5238,14 +5238,13 @@
   },
   "npv": {
    "toolset": "finance",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "rate",
      "type": "number",
      "label": "折现率（小数，0.1=10%）",
      "default": "0.1",
-     "min": 0,
-     "max": 1,
      "step": 0.01,
      "placeholder": "例如 0.1"
     },
@@ -5262,10 +5261,23 @@
    "compose": "{rate}\n{cf}",
    "example": "0.1\n-1000\n500\n600",
    "submitLabel": "计算",
-   "hint": "填写折现率（0.1=10%）与每期现金流，点击计算按折现率计算的净现值。",
-   "empty": "填写折现率与每期现金流后点击「计算」",
+   "hint": "NPV 净现值：填写折现率与每期现金流后点击「计算」得到折现率、期数、NPV 与可行性；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 npv 统计 TSV。",
+   "empty": "请输入折现率与现金流：点击「计算」",
    "result": {
-    "primaryIndex": 2
+    "view": "rv06",
+    "title": "NPV 净现值 结果",
+    "tag": "npv · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "finance-npv-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "finance-npv-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
