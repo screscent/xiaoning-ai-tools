@@ -66058,6 +66058,79 @@
      }
     }
    ]
+  },
+  "salary::fundloan": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "balance",
+     "type": "number",
+     "label": "账户余额（元）",
+     "default": "30000",
+     "step": "any",
+     "placeholder": "例如 30000"
+    },
+    {
+     "id": "monthly",
+     "type": "number",
+     "label": "月缴存额（元）",
+     "default": "2000",
+     "step": "any",
+     "placeholder": "例如 2000"
+    }
+   ],
+   "compose": "{balance},{monthly}",
+   "example": "30000,2000",
+   "submitLabel": "计算",
+   "hint": "公积金贷款额度估算：输入账户余额与月缴存额后点击「计算」得到余额×15、月缴存×360 与上限 60 万的额度估算；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 fundloan 统计 TSV。",
+   "empty": "请输入账户余额与月缴存额：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "公积金贷款额度估算 结果",
+    "tag": "fundloan · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-fundloan-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-fundloan-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "3万 2000",
+     "values": {
+      "balance": "30000",
+      "monthly": "2000"
+     }
+    },
+    {
+     "label": "1万 1000",
+     "values": {
+      "balance": "10000",
+      "monthly": "1000"
+     }
+    },
+    {
+     "label": "5万 3000",
+     "values": {
+      "balance": "50000",
+      "monthly": "3000"
+     }
+    },
+    {
+     "label": "8万 5000",
+     "values": {
+      "balance": "80000",
+      "monthly": "5000"
+     }
+    }
+   ]
   }
  }
 }
