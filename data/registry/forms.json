@@ -6356,14 +6356,13 @@
   },
   "speed": {
    "toolset": "unit",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "value",
      "type": "number",
      "label": "数值",
      "default": "60",
-     "min": 0,
-     "max": 1000000000000,
      "step": 0.1,
      "placeholder": "例如 60"
     },
@@ -6399,10 +6398,23 @@
    "compose": "{value} {unit}",
    "example": "60 kmh",
    "submitLabel": "计算",
-   "hint": "选择速度单位并填写数值，点击计算速度单位的互转结果。",
-   "empty": "选择单位并填写数值后点击「计算」",
+   "hint": "速度换算：填写速度数值并选择单位（ms/kmh/mph/kn/fts）后点击「计算」得到 ms、kmh、mph、kn、fts 五种单位换算；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 speed 统计 TSV。",
+   "empty": "请输入速度数值与单位：点击「计算」",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "速度换算 结果",
+    "tag": "speed · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "unit-speed-v8-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "unit-speed-v8-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
