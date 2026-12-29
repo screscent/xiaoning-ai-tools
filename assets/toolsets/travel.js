@@ -275,6 +275,35 @@ function packing(s){const p=s.trim().split(/[\s,，]+/);const days=parseInt(p[0]
 
 // ===== R1613 出行补充（退税 / 行李 / 过路费 / 现金 / 碳排 / 到达 / 预算 / 房间）=====
 function fmtT(x,d=2){return String(+Number(x).toFixed(d))}
+function taxrefundUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'amount';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写消费金额、退税率、手续费率后点击「查询」','amount');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('填写消费金额、退税率、手续费率后点击「查询」','amount');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','amount');
+  const tokens=t.split(/[,，]/).map(function(x){return x.trim()});
+  if(tokens.length!==3)return fail('格式：消费金额,退税率,手续费率（如 1000,10,5）','fee');
+  const N_RE=/^[+-]?\d+(?:\.\d+)?$/;
+  if(!N_RE.test(tokens[0]))return fail('消费金额无效：请输入数字（如 1000）','amount');
+  if(!N_RE.test(tokens[1]))return fail('退税率无效：请输入数字（如 10）','rate');
+  if(!N_RE.test(tokens[2]))return fail('手续费率无效：请输入数字（如 5）','fee');
+  if(!isFinite(Number(tokens[0]))||!isFinite(Number(tokens[1]))||!isFinite(Number(tokens[2])))return fail('数值超出范围：请输入有限数值','amount');
+  if(Number(tokens[0])<0)return fail('消费金额无效：请输入非负数字（如 1000）','amount');
+  if(!(Number(tokens[1])>0))return fail('退税率无效：请输入大于 0 的数字（如 10）','rate');
+  if(Number(tokens[2])<0)return fail('手续费率无效：请输入非负数字（如 5）','fee');
+  const rawOut=taxRefund(tokens[0]+','+tokens[1]+','+tokens[2]);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','amount');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','amount');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RNZ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTravelTaxrefundLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function taxRefund(s){
   const p=String(s).split(/[,，\s]+/).map(Number);
   if(p.length<2||p.some(x=>!isFinite(x)))return '参数：消费金额, 退税率%, 手续费%';
@@ -573,6 +602,6 @@ function roomShare(s){
   return '需要 '+rooms+' 间\n'+(left?('其中 '+left+' 间少 1 人'):'刚好住满');
 }
 
-const GEN={ tzdiff:tzDiff,flighttime:flightTimeUnitWrap,mileage:mileageUnitWrap,costperkm:costPerKmUnitWrap,splitbill:splitbillUnitWrap,luggage:luggageUnitWrap,jetlag:jetLagUnitWrap,staydays:staydaysUnitWrap,visastay:visaStay,pace:paceUnitWrap,rate:travelRateUnitWrap,packing:packingUnitWrap,taxrefund:taxRefund,baggagefee:baggageFeeUnitWrap,roadtrip:roadtripUnitWrap,cashsplit:cashSplitUnitWrap,flightcarbon:flightCarbonUnitWrap,arrival:arrivalUnitWrap,tripbudget:tripBudget,splitnights:splitnightsUnitWrap,drivetime:driveTimeUnitWrap,roomshare:roomshareUnitWrap };
+const GEN={ tzdiff:tzDiff,flighttime:flightTimeUnitWrap,mileage:mileageUnitWrap,costperkm:costPerKmUnitWrap,splitbill:splitbillUnitWrap,luggage:luggageUnitWrap,jetlag:jetLagUnitWrap,staydays:staydaysUnitWrap,visastay:visaStay,pace:paceUnitWrap,rate:travelRateUnitWrap,packing:packingUnitWrap,taxrefund:taxrefundUnitWrap,baggagefee:baggageFeeUnitWrap,roadtrip:roadtripUnitWrap,cashsplit:cashSplitUnitWrap,flightcarbon:flightCarbonUnitWrap,arrival:arrivalUnitWrap,tripbudget:tripBudget,splitnights:splitnightsUnitWrap,drivetime:driveTimeUnitWrap,roomshare:roomshareUnitWrap };
 
 window.TOOLSET_GEN=GEN;

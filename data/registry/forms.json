@@ -70054,6 +70054,91 @@
      }
     }
    ]
+  },
+  "travel::taxrefund": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "amount",
+     "type": "number",
+     "label": "消费金额（元）",
+     "default": "1000",
+     "step": "any",
+     "placeholder": "例如 1000"
+    },
+    {
+     "id": "rate",
+     "type": "number",
+     "label": "退税率（%）",
+     "default": "10",
+     "step": "any",
+     "placeholder": "例如 10"
+    },
+    {
+     "id": "fee",
+     "type": "number",
+     "label": "手续费率（%）",
+     "default": "5",
+     "step": "any",
+     "placeholder": "例如 5"
+    }
+   ],
+   "compose": "{amount},{rate},{fee}",
+   "example": "1000,10,5",
+   "submitLabel": "查询",
+   "hint": "退税金额：填写消费金额、退税率、手续费率后点击「查询」得到退税金额、手续费与实得退税；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 taxrefund 统计 TSV。",
+   "empty": "填写消费金额、退税率、手续费率后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "退税金额 结果",
+    "tag": "taxrefund · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-taxrefund-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-taxrefund-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "1000 元 10% 5%",
+     "values": {
+      "amount": "1000",
+      "rate": "10",
+      "fee": "5"
+     }
+    },
+    {
+     "label": "2000 元 12% 3%",
+     "values": {
+      "amount": "2000",
+      "rate": "12",
+      "fee": "3"
+     }
+    },
+    {
+     "label": "500 元 8% 0%",
+     "values": {
+      "amount": "500",
+      "rate": "8",
+      "fee": "0"
+     }
+    },
+    {
+     "label": "10000 元 13% 10%",
+     "values": {
+      "amount": "10000",
+      "rate": "13",
+      "fee": "10"
+     }
+    }
+   ]
   }
  }
 }
