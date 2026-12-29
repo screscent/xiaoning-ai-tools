@@ -2,6 +2,33 @@
 const TOOLS=[{"key": "tzdiff", "name": "时差换算", "desc": "城市 A 时间 → 城市 B 时间（14 城）", "impl": "tzDiff"}, {"key": "flighttime", "name": "飞行时长估算", "desc": "距离 + 巡航速度 → 空中时长与含滑行时长", "impl": "flightTime"}, {"key": "mileage", "name": "油耗与油费", "desc": "里程 + 百公里油耗 + 油价 → 耗油与油费", "impl": "mileage"}, {"key": "costperkm", "name": "每公里成本", "desc": "总花费 + 里程 → 每公里 / 每百公里", "impl": "costPerKm"}, {"key": "splitbill", "name": "多人分摊", "desc": "总额 + 人数 + 服务费 → 每人应付", "impl": "splitBill"}, {"key": "luggage", "name": "行李重量换算", "desc": "公斤 → 磅 / 斤与常见托运上限", "impl": "luggage"}, {"key": "jetlag", "name": "倒时差建议", "desc": "时差小时数 → 适应天数与四条建议", "impl": "jetlag"}, {"key": "staydays", "name": "停留天数", "desc": "入境离境日期 → 天数 / 晚数 / 含首尾", "impl": "stayDays"}, {"key": "visastay", "name": "签证停留期校验", "desc": "允许天数 + 出入境日期 → 剩余或超期", "impl": "visaStay"}, {"key": "pace", "name": "行程节奏", "desc": "景点数 + 每天可逛 → 需要天数", "impl": "pace"}, {"key": "rate", "name": "汇率换算", "desc": "外币金额 × 汇率 → 本币与反向汇率", "impl": "rate"}, {"key": "packing", "name": "出行清单", "desc": "天数 + 天气 → 按条件生成的打包清单", "impl": "packing"}, {"key": "taxrefund", "name": "退税金额", "desc": "消费额 + 退税率 + 手续费 → 实得退税", "impl": "taxRefund"}, {"key": "baggagefee", "name": "行李超重费", "desc": "超重公斤 + 每公斤费用 → 超重费", "impl": "baggageFee"}, {"key": "roadtrip", "name": "自驾过路费", "desc": "里程 + 每公里过路费 → 预估费用", "impl": "roadToll"}, {"key": "cashsplit", "name": "现金面额拆分", "desc": "金额 + 面额列表 → 各面额张数", "impl": "cashSplit"}, {"key": "flightcarbon", "name": "航班碳排放", "desc": "里程 + 舱位系数 → CO₂ 估算", "impl": "flightCarbon"}, {"key": "arrival", "name": "到达当地时间", "desc": "出发时间 + 时差 + 飞行时长 → 到达当地", "impl": "arrivalTime"}, {"key": "tripbudget", "name": "旅行预算拆分", "desc": "总预算 + 天数 + 占比 → 住宿/餐饮/其他", "impl": "tripBudget"}, {"key": "splitnights", "name": "住宿费用分摊", "desc": "住宿总价 + 晚数 + 人数 → 每人每晚", "impl": "splitNights"}, {"key": "drivetime", "name": "自驾时长估算", "desc": "里程 + 均速 + 休息 → 含休息时长", "impl": "driveTime"}, {"key": "roomshare", "name": "房间数量估算", "desc": "人数 + 每间人数 → 房间数与余量", "impl": "roomShare"}];
 
 const TZMAP={北京:8,上海:8,东京:9,首尔:9,新加坡:8,曼谷:7,迪拜:4,伦敦:0,巴黎:1,柏林:1,纽约:-5,洛杉矶:-8,悉尼:11,莫斯科:3};
+function tzdiffUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'from';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('选择出发城市、到达城市并填写出发时间后点击「查询」','from');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('选择出发城市、到达城市并填写出发时间后点击「查询」','from');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','from');
+  const tokens=t.split(/[,，]/).map(function(x){return x.trim()});
+  if(tokens.length!==3)return fail('格式：出发城市,到达城市,出发时间（如 北京,东京,10:00）','time');
+  if(!Object.prototype.hasOwnProperty.call(TZMAP,tokens[0]))return fail('出发城市未收录：请从可选城市中选择（如 北京）','from');
+  if(!Object.prototype.hasOwnProperty.call(TZMAP,tokens[1]))return fail('到达城市未收录：请从可选城市中选择（如 东京）','to');
+  const TIME_RE=/^(\d{1,2}):(\d{2})$/;
+  const tm=tokens[2].match(TIME_RE);
+  if(!tm)return fail('时间格式无效：请输入 HH:MM（如 10:00）','time');
+  if(Number(tm[1])>23||Number(tm[2])>59)return fail('时间无效：小时 0–23、分钟 0–59（如 10:00）','time');
+  const rawOut=tzDiff(tokens[0]+','+tokens[1]+','+tokens[2]);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','time');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','from');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'ROQ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTzdiffLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function tzDiff(s){const p=s.trim().split(/[,，]/).map(x=>x.trim());if(p.length<3)return '格式：北京,东京,10:00\n可选城市：'+Object.keys(TZMAP).join('/');const a=TZMAP[p[0]],b=TZMAP[p[1]];if(a===undefined||b===undefined)return '(未收录城市)'+p[0]+' / '+p[1];const m=p[2].match(/^(\d{1,2}):(\d{2})$/);if(!m)return '时间格式：10:00';const d=b-a;const t=new Date(2000,0,1,+m[1],+m[2]);t.setHours(t.getHours()+d);return `${p[0]} ${p[2]} → ${p[1]} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}\n时差 ${d>=0?'+':''}${d} 小时`}
 function flightTimeUnitWrap(s){
   const LIMITS={input:1000,output:10000};
@@ -634,6 +661,6 @@ function roomShare(s){
   return '需要 '+rooms+' 间\n'+(left?('其中 '+left+' 间少 1 人'):'刚好住满');
 }
 
-const GEN={ tzdiff:tzDiff,flighttime:flightTimeUnitWrap,mileage:mileageUnitWrap,costperkm:costPerKmUnitWrap,splitbill:splitbillUnitWrap,luggage:luggageUnitWrap,jetlag:jetLagUnitWrap,staydays:staydaysUnitWrap,visastay:visaStay,pace:paceUnitWrap,rate:travelRateUnitWrap,packing:packingUnitWrap,taxrefund:taxrefundUnitWrap,baggagefee:baggageFeeUnitWrap,roadtrip:roadtripUnitWrap,cashsplit:cashSplitUnitWrap,flightcarbon:flightCarbonUnitWrap,arrival:arrivalUnitWrap,tripbudget:tripbudgetUnitWrap,splitnights:splitnightsUnitWrap,drivetime:driveTimeUnitWrap,roomshare:roomshareUnitWrap };
+const GEN={ tzdiff:tzdiffUnitWrap,flighttime:flightTimeUnitWrap,mileage:mileageUnitWrap,costperkm:costPerKmUnitWrap,splitbill:splitbillUnitWrap,luggage:luggageUnitWrap,jetlag:jetLagUnitWrap,staydays:staydaysUnitWrap,visastay:visaStay,pace:paceUnitWrap,rate:travelRateUnitWrap,packing:packingUnitWrap,taxrefund:taxrefundUnitWrap,baggagefee:baggageFeeUnitWrap,roadtrip:roadtripUnitWrap,cashsplit:cashSplitUnitWrap,flightcarbon:flightCarbonUnitWrap,arrival:arrivalUnitWrap,tripbudget:tripbudgetUnitWrap,splitnights:splitnightsUnitWrap,drivetime:driveTimeUnitWrap,roomshare:roomshareUnitWrap };
 
 window.TOOLSET_GEN=GEN;

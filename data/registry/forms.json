@@ -70236,6 +70236,117 @@
      }
     }
    ]
+  },
+  "travel::tzdiff": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "from",
+     "type": "select",
+     "label": "出发城市",
+     "default": "北京",
+     "options": [
+      "北京",
+      "上海",
+      "东京",
+      "首尔",
+      "新加坡",
+      "曼谷",
+      "迪拜",
+      "伦敦",
+      "巴黎",
+      "柏林",
+      "纽约",
+      "洛杉矶",
+      "悉尼",
+      "莫斯科"
+     ]
+    },
+    {
+     "id": "to",
+     "type": "select",
+     "label": "到达城市",
+     "default": "东京",
+     "options": [
+      "北京",
+      "上海",
+      "东京",
+      "首尔",
+      "新加坡",
+      "曼谷",
+      "迪拜",
+      "伦敦",
+      "巴黎",
+      "柏林",
+      "纽约",
+      "洛杉矶",
+      "悉尼",
+      "莫斯科"
+     ]
+    },
+    {
+     "id": "time",
+     "type": "time",
+     "label": "出发时间",
+     "default": "10:00"
+    }
+   ],
+   "compose": "{from},{to},{time}",
+   "example": "北京,东京,10:00",
+   "submitLabel": "查询",
+   "hint": "时差换算：选择出发城市、到达城市并填写出发时间后点击「查询」得到到达当地时间与时差；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 tzdiff 统计 TSV。",
+   "empty": "选择出发城市、到达城市并填写出发时间后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "时差换算 结果",
+    "tag": "tzdiff · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-tzdiff-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-tzdiff-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "北京 → 东京 10:00",
+     "values": {
+      "from": "北京",
+      "to": "东京",
+      "time": "10:00"
+     }
+    },
+    {
+     "label": "伦敦 → 纽约 09:00",
+     "values": {
+      "from": "伦敦",
+      "to": "纽约",
+      "time": "09:00"
+     }
+    },
+    {
+     "label": "纽约 → 伦敦 18:30",
+     "values": {
+      "from": "纽约",
+      "to": "伦敦",
+      "time": "18:30"
+     }
+    },
+    {
+     "label": "悉尼 → 北京 23:00",
+     "values": {
+      "from": "悉尼",
+      "to": "北京",
+      "time": "23:00"
+     }
+    }
+   ]
   }
  }
 }
