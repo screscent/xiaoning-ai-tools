@@ -68700,6 +68700,99 @@
      }
     }
    ]
+  },
+  "travel::arrival": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "date",
+     "type": "date",
+     "label": "出发日期",
+     "default": "2026-12-04"
+    },
+    {
+     "id": "time",
+     "type": "time",
+     "label": "出发时间",
+     "default": "08:00"
+    },
+    {
+     "id": "offset",
+     "type": "number",
+     "label": "时差（小时）",
+     "default": "2",
+     "step": "any",
+     "placeholder": "例如 2 或 -5"
+    },
+    {
+     "id": "hours",
+     "type": "number",
+     "label": "飞行时长（小时）",
+     "default": "10",
+     "step": "any",
+     "placeholder": "例如 10"
+    }
+   ],
+   "compose": "{date} {time},{offset},{hours}",
+   "example": "2026-12-04 08:00,2,10",
+   "submitLabel": "查询",
+   "hint": "到达当地时间：填写出发日期、出发时间、时差与飞行时长后点击「查询」得到到达当地日期时间与星期；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 arrival 统计 TSV。",
+   "empty": "填写出发日期、时间、时差与飞行时长后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "到达当地时间 结果",
+    "tag": "arrival · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-arrival-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-arrival-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "2026-12-04 08:00 +2 10h",
+     "values": {
+      "date": "2026-12-04",
+      "time": "08:00",
+      "offset": "2",
+      "hours": "10"
+     }
+    },
+    {
+     "label": "2026-07-15 22:00 -5 6h",
+     "values": {
+      "date": "2026-07-15",
+      "time": "22:00",
+      "offset": "-5",
+      "hours": "6"
+     }
+    },
+    {
+     "label": "2026-01-01 20:00 +3 8h",
+     "values": {
+      "date": "2026-01-01",
+      "time": "20:00",
+      "offset": "3",
+      "hours": "8"
+     }
+    },
+    {
+     "label": "2026-06-30 23:30 +2 1.5h",
+     "values": {
+      "date": "2026-06-30",
+      "time": "23:30",
+      "offset": "2",
+      "hours": "1.5"
+     }
+    }
+   ]
   }
  }
 }

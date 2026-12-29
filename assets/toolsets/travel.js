@@ -52,6 +52,39 @@ function flightCarbon(s){
   const kg=km*0.115*factor;
   return '里程 '+km+' km｜系数 '+factor+'\n碳排放 ≈ '+fmtT(kg,1)+' kg CO₂\n≈ 植树 '+Math.ceil(kg/20)+' 棵（每棵约 20kg/年）';
 }
+function arrivalUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'date';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写出发日期、时间、时差与飞行时长后点击「查询」','date');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('填写出发日期、时间、时差与飞行时长后点击「查询」','date');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','date');
+  const tokens=t.split(/[,，]/).map(function(x){return x.trim()});
+  if(tokens.length!==3)return fail('格式：YYYY-MM-DD HH:MM,时差小时,飞行小时（如 2026-12-04 08:00, 2, 10）','hours');
+  const dt=tokens[0].split(/[ T]/);
+  if(dt.length!==2)return fail('出发日期无效：请输入真实日期（YYYY-MM-DD）','date');
+  const D_RE=/^(\d{4})-(\d{2})-(\d{2})$/;
+  const dim=function(y,m){return [31,((y%4===0&&y%100!==0)||y%400===0)?29:28,31,30,31,30,31,31,30,31,30,31][m-1]};
+  const dm=dt[0].match(D_RE);
+  const okD=function(){if(!dm)return false;const y=+dm[1],mo=+dm[2],d=+dm[3];return mo>=1&&mo<=12&&d>=1&&d<=dim(y,mo);};
+  if(!okD())return fail('出发日期无效：请输入真实日期（YYYY-MM-DD）','date');
+  const T_RE=/^(\d{2}):(\d{2})$/;
+  const tm=dt[1].match(T_RE);
+  if(!tm||+tm[1]>23||+tm[2]>59)return fail('出发时间无效：请输入真实时间（HH:MM）','time');
+  if(!/^[+-]?\d+(?:\.\d+)?$/.test(tokens[1]))return fail('时差无效：请输入数字（如 2 或 -5）','offset');
+  if(!/^\d+(?:\.\d+)?$/.test(tokens[2]))return fail('飞行时长无效：请输入非负数字（如 10）','hours');
+  const rawOut=arrivalTime(tokens[0]+','+tokens[1]+','+tokens[2]);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','hours');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','hours');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RMO'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYArrivalLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function arrivalTime(s){
   const m=String(s).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{2})\s*[,，]?\s*([+-]?\d+(?:\.\d+)?)\s*[,，]?\s*(\d+(?:\.\d+)?)$/);
   if(!m)return '参数：出发当地时间, 时差小时, 飞行小时（如 2026-12-04 08:00, +2, 10）';
@@ -91,6 +124,6 @@ function roomShare(s){
   return '需要 '+rooms+' 间\n'+(left?('其中 '+left+' 间少 1 人'):'刚好住满');
 }
 
-const GEN={ tzdiff:tzDiff,flighttime:flightTime,mileage:mileage,costperkm:costPerKm,splitbill:splitBill,luggage:luggage,jetlag:jetlag,staydays:stayDays,visastay:visaStay,pace:pace,rate:rate,packing:packing,taxrefund:taxRefund,baggagefee:baggageFee,roadtrip:roadToll,cashsplit:cashSplit,flightcarbon:flightCarbon,arrival:arrivalTime,tripbudget:tripBudget,splitnights:splitNights,drivetime:driveTime,roomshare:roomShare };
+const GEN={ tzdiff:tzDiff,flighttime:flightTime,mileage:mileage,costperkm:costPerKm,splitbill:splitBill,luggage:luggage,jetlag:jetlag,staydays:stayDays,visastay:visaStay,pace:pace,rate:rate,packing:packing,taxrefund:taxRefund,baggagefee:baggageFee,roadtrip:roadToll,cashsplit:cashSplit,flightcarbon:flightCarbon,arrival:arrivalUnitWrap,tripbudget:tripBudget,splitnights:splitNights,drivetime:driveTime,roomshare:roomShare };
 
 window.TOOLSET_GEN=GEN;
