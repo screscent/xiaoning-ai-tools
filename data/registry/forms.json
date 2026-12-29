@@ -70503,6 +70503,66 @@
      }
     }
    ]
+  },
+  "sec::entropy": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "password",
+     "type": "text",
+     "label": "密码或口令",
+     "default": "Abc123!",
+     "placeholder": "输入密码或口令，估算熵与破解时间"
+    }
+   ],
+   "compose": "{password}",
+   "example": "Abc123!",
+   "submitLabel": "估算",
+   "hint": "密码熵与破解时间：输入密码或口令后点击「估算」得到字符空间、熵 bits、强度与离线暴力破解耗时；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 entropy 统计 TSV。",
+   "empty": "输入密码或口令后点击「估算」",
+   "result": {
+    "view": "rv06",
+    "title": "密码熵与破解时间 结果",
+    "tag": "entropy · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-entropy-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-entropy-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "Abc123! 四类",
+     "values": {
+      "password": "Abc123!"
+     }
+    },
+    {
+     "label": "长口令（28 位）",
+     "values": {
+      "password": "correct-horse-battery-staple"
+     }
+    },
+    {
+     "label": "纯数字 8 位",
+     "values": {
+      "password": "12345678"
+     }
+    },
+    {
+     "label": "混合 11 位",
+     "values": {
+      "password": "Tr0ub4dor&3"
+     }
+    }
+   ]
   }
  }
 }
