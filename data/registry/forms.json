@@ -68793,6 +68793,79 @@
      }
     }
    ]
+  },
+  "travel::baggagefee": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "kg",
+     "type": "number",
+     "label": "超重公斤",
+     "default": "5",
+     "step": "any",
+     "placeholder": "例如 5"
+    },
+    {
+     "id": "price",
+     "type": "number",
+     "label": "每公斤费用",
+     "default": "20",
+     "step": "any",
+     "placeholder": "例如 20"
+    }
+   ],
+   "compose": "{kg},{price}",
+   "example": "5,20",
+   "submitLabel": "查询",
+   "hint": "行李超重费：填写超重公斤与每公斤费用后点击「查询」得到超重费估算；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 baggagefee 统计 TSV。",
+   "empty": "填写超重公斤与每公斤费用后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "行李超重费 结果",
+    "tag": "baggagefee · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-baggagefee-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-baggagefee-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "5kg × 20",
+     "values": {
+      "kg": "5",
+      "price": "20"
+     }
+    },
+    {
+     "label": "10kg × 35",
+     "values": {
+      "kg": "10",
+      "price": "35"
+     }
+    },
+    {
+     "label": "2.5kg × 20",
+     "values": {
+      "kg": "2.5",
+      "price": "20"
+     }
+    },
+    {
+     "label": "0.5kg × 7.5",
+     "values": {
+      "kg": "0.5",
+      "price": "7.5"
+     }
+    }
+   ]
   }
  }
 }
