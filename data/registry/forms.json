@@ -69388,6 +69388,67 @@
      }
     }
    ]
+  },
+  "travel::luggage": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "kg",
+     "type": "number",
+     "label": "行李重量（公斤）",
+     "default": "23",
+     "step": "any",
+     "placeholder": "例如 23"
+    }
+   ],
+   "compose": "{kg}",
+   "example": "23",
+   "submitLabel": "查询",
+   "hint": "行李重量换算：填写行李重量（公斤）后点击「查询」得到磅与斤换算及常见托运上限；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 luggage 统计 TSV。",
+   "empty": "填写行李重量（公斤）后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "行李重量换算 结果",
+    "tag": "luggage · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-luggage-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-luggage-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "23 kg",
+     "values": {
+      "kg": "23"
+     }
+    },
+    {
+     "label": "32 kg",
+     "values": {
+      "kg": "32"
+     }
+    },
+    {
+     "label": "20 kg",
+     "values": {
+      "kg": "20"
+     }
+    },
+    {
+     "label": "7.5 kg",
+     "values": {
+      "kg": "7.5"
+     }
+    }
+   ]
   }
  }
 }
