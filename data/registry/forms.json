@@ -67248,6 +67248,91 @@
      }
     }
    ]
+  },
+  "salary::socialcap": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "wage",
+     "type": "number",
+     "label": "工资（元）",
+     "default": "6000",
+     "step": "any",
+     "placeholder": "例如 6000"
+    },
+    {
+     "id": "lo",
+     "type": "number",
+     "label": "缴费下限（元）",
+     "default": "4000",
+     "step": "any",
+     "placeholder": "例如 4000"
+    },
+    {
+     "id": "hi",
+     "type": "number",
+     "label": "缴费上限（元）",
+     "default": "30000",
+     "step": "any",
+     "placeholder": "例如 30000"
+    }
+   ],
+   "compose": "{wage},{lo},{hi}",
+   "example": "6000,4000,30000",
+   "submitLabel": "计算",
+   "hint": "社保基数上下限：输入工资、缴费下限与缴费上限后点击「计算」得到调整后缴费基数；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 socialcap 统计 TSV。",
+   "empty": "请输入工资、缴费下限与缴费上限：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "社保基数上下限 结果",
+    "tag": "socialcap · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-socialcap-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-socialcap-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "6000 4000 30000",
+     "values": {
+      "wage": "6000",
+      "lo": "4000",
+      "hi": "30000"
+     }
+    },
+    {
+     "label": "3000 4000 30000",
+     "values": {
+      "wage": "3000",
+      "lo": "4000",
+      "hi": "30000"
+     }
+    },
+    {
+     "label": "40000 4000 30000",
+     "values": {
+      "wage": "40000",
+      "lo": "4000",
+      "hi": "30000"
+     }
+    },
+    {
+     "label": "8000 4000 30000",
+     "values": {
+      "wage": "8000",
+      "lo": "4000",
+      "hi": "30000"
+     }
+    }
+   ]
   }
  }
 }
