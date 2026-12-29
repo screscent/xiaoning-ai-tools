@@ -67489,6 +67489,103 @@
      }
     }
    ]
+  },
+  "salary::specialdeduct": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "child",
+     "type": "number",
+     "label": "子女教育人数",
+     "default": "1",
+     "step": "any",
+     "placeholder": "例如 1"
+    },
+    {
+     "id": "loan",
+     "type": "number",
+     "label": "房贷利息（1=是 0=否）",
+     "default": "1",
+     "step": "any",
+     "placeholder": "1 或 0"
+    },
+    {
+     "id": "elder",
+     "type": "number",
+     "label": "赡养老人（1=是 0=否）",
+     "default": "1",
+     "step": "any",
+     "placeholder": "1 或 0"
+    },
+    {
+     "id": "edu",
+     "type": "number",
+     "label": "继续教育（1=是 0=否）",
+     "default": "0",
+     "step": "any",
+     "placeholder": "1 或 0"
+    }
+   ],
+   "compose": "{child},{loan},{elder},{edu}",
+   "example": "1,1,1,0",
+   "submitLabel": "计算",
+   "hint": "专项附加扣除速算：输入子女教育人数、房贷利息、赡养老人与继续教育后点击「计算」得到月度扣除与年省税；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 specialdeduct 统计 TSV。",
+   "empty": "请输入子女数、房贷、赡养老人与继续教育：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "专项附加扣除速算 结果",
+    "tag": "specialdeduct · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-specialdeduct-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-specialdeduct-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "1 1 1 0",
+     "values": {
+      "child": "1",
+      "loan": "1",
+      "elder": "1",
+      "edu": "0"
+     }
+    },
+    {
+     "label": "2 1 1 1",
+     "values": {
+      "child": "2",
+      "loan": "1",
+      "elder": "1",
+      "edu": "1"
+     }
+    },
+    {
+     "label": "0 0 0 0",
+     "values": {
+      "child": "0",
+      "loan": "0",
+      "elder": "0",
+      "edu": "0"
+     }
+    },
+    {
+     "label": "1 0 1 1",
+     "values": {
+      "child": "1",
+      "loan": "0",
+      "elder": "1",
+      "edu": "1"
+     }
+    }
+   ]
   }
  }
 }
