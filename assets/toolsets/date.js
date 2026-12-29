@@ -4024,6 +4024,34 @@ function cnDate(s){
 }
 
 // ===== 日期再补充（区间重叠 / 精确年龄 / 时长格式化）=====
+function dateSpanUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'start1';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写两个区间的起止日期后点击「查询」','start1');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('填写两个区间的起止日期后点击「查询」','start1');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','start1');
+  const tokens=t.split(/[,，]/).map(function(x){return x.trim()});
+  if(tokens.length!==4)return fail('格式：起1,止1,起2,止2（如 2026-01-01,2026-01-31,2026-01-15,2026-02-10）','end2');
+  const D_RE=/^(\d{4})-(\d{2})-(\d{2})$/;
+  const dim=function(y,m){return [31,((y%4===0&&y%100!==0)||y%400===0)?29:28,31,30,31,30,31,31,30,31,30,31][m-1]};
+  const okDate=function(ds){const m=ds.match(D_RE);if(!m)return false;const y=+m[1],mo=+m[2],d=+m[3];return mo>=1&&mo<=12&&d>=1&&d<=dim(y,mo);};
+  if(!okDate(tokens[0]))return fail('区间1 起始日期无效：请输入真实日期（YYYY-MM-DD）','start1');
+  if(!okDate(tokens[1]))return fail('区间1 结束日期无效：请输入真实日期（YYYY-MM-DD）','end1');
+  if(!okDate(tokens[2]))return fail('区间2 起始日期无效：请输入真实日期（YYYY-MM-DD）','start2');
+  if(!okDate(tokens[3]))return fail('区间2 结束日期无效：请输入真实日期（YYYY-MM-DD）','end2');
+  const rawOut=dateSpan(tokens[0]+','+tokens[1]+','+tokens[2]+','+tokens[3]);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','start1');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','start1');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RMN'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDateSpanLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function dateSpan(s){
   const p=String(s).split(/[\s,，]+/).map(x=>x.trim()).filter(Boolean);
   if(p.length<4)return '格式：起1,止1,起2,止2，如 2026-01-01,2026-01-31,2026-01-15,2026-02-10';
@@ -6590,6 +6618,6 @@ function mdList(s){
 }
 
 
-const GEN={ ts:dateTs,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmtUnitWrap,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCalUnitWrap,zodiac:zodiacInfo,nthworkday:nthWorkdayUnitWrap,workdayadd:workdayShift,cndate:cnDateUnitWrap,span:dateSpan,age:ageCalcUnitWrap,duration:durationUnitWrap,monthdiff:monthDiffUnitWrap,worklist:dateWorkdayList,zones:dateZoneGrid };
+const GEN={ ts:dateTs,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmtUnitWrap,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCalUnitWrap,zodiac:zodiacInfo,nthworkday:nthWorkdayUnitWrap,workdayadd:workdayShift,cndate:cnDateUnitWrap,span:dateSpanUnitWrap,age:ageCalcUnitWrap,duration:durationUnitWrap,monthdiff:monthDiffUnitWrap,worklist:dateWorkdayList,zones:dateZoneGrid };
 
 window.TOOLSET_GEN=GEN;
