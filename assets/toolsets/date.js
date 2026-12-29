@@ -3993,6 +3993,29 @@ function ageCalc(s){
   return '年龄 '+years+' 岁 '+months+' 个月 '+days+' 天\n累计 '+totalDays+' 天\n'+
     '下次生日 '+next.toISOString().slice(0,10)+'（还有 '+toNext+' 天）';
 }
+function durationUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'seconds';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写秒数后点击「查询」','seconds');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('填写秒数后点击「查询」','seconds');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','seconds');
+  const num=Number(t);
+  if(!isFinite(num))return fail('秒数无效：请输入非负数值（如 3661）','seconds');
+  const n=Math.round(num);
+  if(!isFinite(n)||n<0)return fail('秒数无效：请输入非负数值（如 3661）','seconds');
+  const rawOut=durationFmt(t);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','seconds');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','seconds');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RMF'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDateDurationLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function durationFmt(s){
   const raw=String(s).trim();
   if(!raw)return '请输入秒数（如 3661）';
@@ -6450,6 +6473,6 @@ function mdList(s){
 }
 
 
-const GEN={ ts:dateTs,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmt,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCal,zodiac:zodiacInfo,nthworkday:nthWorkday,workdayadd:workdayShift,cndate:cnDateUnitWrap,span:dateSpan,age:ageCalcUnitWrap,duration:durationFmt,monthdiff:dateMonthDiff,worklist:dateWorkdayList,zones:dateZoneGrid };
+const GEN={ ts:dateTs,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmt,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCal,zodiac:zodiacInfo,nthworkday:nthWorkday,workdayadd:workdayShift,cndate:cnDateUnitWrap,span:dateSpan,age:ageCalcUnitWrap,duration:durationUnitWrap,monthdiff:dateMonthDiff,worklist:dateWorkdayList,zones:dateZoneGrid };
 
 window.TOOLSET_GEN=GEN;

@@ -68148,6 +68148,67 @@
      }
     }
    ]
+  },
+  "date::duration": {
+   "toolset": "date",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "seconds",
+     "type": "number",
+     "label": "秒数",
+     "default": "3661",
+     "step": "any",
+     "placeholder": "例如 3661"
+    }
+   ],
+   "compose": "{seconds}",
+   "example": "3661",
+   "submitLabel": "查询",
+   "hint": "秒数转时长：填写秒数后点击「查询」得到天/时/分/秒、时钟格式与分钟数/小时数；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 duration 统计 TSV。",
+   "empty": "填写秒数后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "秒数转时长 结果",
+    "tag": "duration · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "date-duration-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "date-duration-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "90 秒",
+     "values": {
+      "seconds": "90"
+     }
+    },
+    {
+     "label": "1 小时 1 分 1 秒",
+     "values": {
+      "seconds": "3661"
+     }
+    },
+    {
+     "label": "1 天",
+     "values": {
+      "seconds": "86400"
+     }
+    },
+    {
+     "label": "1 小时 30 分",
+     "values": {
+      "seconds": "5400"
+     }
+    }
+   ]
   }
  }
 }
