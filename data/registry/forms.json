@@ -70985,6 +70985,67 @@
      }
     }
    ]
+  },
+  "sec::phrase": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "count",
+     "type": "number",
+     "label": "词数（2–8）",
+     "default": "4",
+     "step": "1",
+     "placeholder": "例如 4"
+    }
+   ],
+   "compose": "{count}",
+   "example": "4",
+   "submitLabel": "生成",
+   "hint": "密码短语：填写词数后点击「生成」得到易记短语密码与统计账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 phrase 统计 TSV。",
+   "empty": "填写词数后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "密码短语 结果",
+    "tag": "phrase · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-phrase-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-phrase-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 4 词",
+     "values": {
+      "count": "4"
+     }
+    },
+    {
+     "label": "6 词",
+     "values": {
+      "count": "6"
+     }
+    },
+    {
+     "label": "8 词",
+     "values": {
+      "count": "8"
+     }
+    },
+    {
+     "label": "2 词",
+     "values": {
+      "count": "2"
+     }
+    }
+   ]
   }
  }
 }

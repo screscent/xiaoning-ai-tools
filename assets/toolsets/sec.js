@@ -187,6 +187,26 @@ function pwBatch(s){
   return out.join('\n')+'\n\n共 '+n+' 条｜每条 '+len+' 位';
 }
 const PW_WORDS=['amber','breeze','cobalt','daisy','ember','frost','glide','harbor','ivory','jolly','kite','lunar','maple','noble','orbit','pearl','quartz','river','spruce','tulip','ultra','vivid','willow','xenon','yonder','zephyr','anchor','bison','cedar','drift'];
+function phraseUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'count';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写词数后点击「生成」','count');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','count');
+  if(!/^[0-9]+$/.test(t))return fail('词数无效：请输入 2 到 8 的整数（如 4）','count');
+  const n=parseInt(t,10);
+  if(n<2||n>8)return fail('词数超出范围：请输入 2 到 8 的整数（如 4）','count');
+  const rawOut=pwPhrase(String(n));
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','count');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RPV'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPhraseLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function pwPhrase(s){
   const n=Math.max(2,Math.min(8,parseInt(String(s).trim())||4));
   const w=[...rnd(n)].map(x=>PW_WORDS[x%PW_WORDS.length]);
@@ -7245,7 +7265,7 @@ function mdTableSort(s){
 }
 
 
-const GEN={ pw:pwGen,pin:pinGen,uuid:uuid4,rand:randStr,score:pwScore,batch:secbatchUnitWrap,phrase:pwPhrase,weak:pwWeak,entropy:secentropyUnitWrap,policy:pwPolicy,maskall:maskallUnitWrap,uuidinfo:uuidInfo,secretscan:secretScan,token:randomToken,
+const GEN={ pw:pwGen,pin:pinGen,uuid:uuid4,rand:randStr,score:pwScore,batch:secbatchUnitWrap,phrase:phraseUnitWrap,weak:pwWeak,entropy:secentropyUnitWrap,policy:pwPolicy,maskall:maskallUnitWrap,uuidinfo:uuidInfo,secretscan:secretScan,token:randomToken,
  pwdvariant:pwdVariant,pwdpolicy:pwdPolicyGen,pinbatch:pinBatch,jsonmask:jsonmaskUnitWrap,masksecrets:masksecretsUnitWrap,fakeid:fakeidUnitWrap,fakecard:fakecardUnitWrap,totp:totpCode,otpuri:otpuriUnitWrap,strengthbatch:strengthBatch };
 
 window.TOOLSET_GEN=GEN;
