@@ -67659,6 +67659,91 @@
      }
     }
    ]
+  },
+  "salary::transfer": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "base",
+     "type": "number",
+     "label": "缴费基数",
+     "default": "8000",
+     "step": "any",
+     "placeholder": "例如 8000"
+    },
+    {
+     "id": "rate",
+     "type": "number",
+     "label": "个人比例（%）",
+     "default": "8",
+     "step": "any",
+     "placeholder": "例如 8"
+    },
+    {
+     "id": "months",
+     "type": "number",
+     "label": "月数",
+     "default": "24",
+     "step": "any",
+     "placeholder": "例如 24"
+    }
+   ],
+   "compose": "{base},{rate},{months}",
+   "example": "8000,8,24",
+   "submitLabel": "计算",
+   "hint": "异地社保转移估算：输入缴费基数、个人比例与月数后点击「计算」得到个人账户转移额估算；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 transfer 统计 TSV。",
+   "empty": "请输入缴费基数、个人比例与月数：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "异地社保转移估算 结果",
+    "tag": "transfer · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-transfer-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-transfer-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "8000 8 24",
+     "values": {
+      "base": "8000",
+      "rate": "8",
+      "months": "24"
+     }
+    },
+    {
+     "label": "12000 8 36",
+     "values": {
+      "base": "12000",
+      "rate": "8",
+      "months": "36"
+     }
+    },
+    {
+     "label": "5000 10 12",
+     "values": {
+      "base": "5000",
+      "rate": "10",
+      "months": "12"
+     }
+    },
+    {
+     "label": "15000 8 60",
+     "values": {
+      "base": "15000",
+      "rate": "8",
+      "months": "60"
+     }
+    }
+   ]
   }
  }
 }
