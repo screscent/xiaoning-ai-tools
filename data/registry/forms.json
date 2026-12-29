@@ -67744,6 +67744,77 @@
      }
     }
    ]
+  },
+  "date::add": {
+   "toolset": "date",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "start",
+     "type": "date",
+     "label": "起始日期",
+     "default": "2026-01-01"
+    },
+    {
+     "id": "days",
+     "type": "number",
+     "label": "天数(负=向前)",
+     "default": "30",
+     "step": "any",
+     "placeholder": "例如 30"
+    }
+   ],
+   "compose": "{start},{days}",
+   "example": "2026-01-01,30",
+   "submitLabel": "计算",
+   "hint": "日期加减：选择起始日期与天数后点击「计算」得到结果日期与星期；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 add 统计 TSV。",
+   "empty": "请输入起始日期与天数：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "日期加减 结果",
+    "tag": "add · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "date-add-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "date-add-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "2026-01-01 +30",
+     "values": {
+      "start": "2026-01-01",
+      "days": "30"
+     }
+    },
+    {
+     "label": "2024-02-28 +1",
+     "values": {
+      "start": "2024-02-28",
+      "days": "1"
+     }
+    },
+    {
+     "label": "2026-12-31 +1",
+     "values": {
+      "start": "2026-12-31",
+      "days": "1"
+     }
+    },
+    {
+     "label": "2026-03-01 -1",
+     "values": {
+      "start": "2026-03-01",
+      "days": "-1"
+     }
+    }
+   ]
   }
  }
 }

@@ -1420,6 +1420,38 @@ function dateAdd(s){
   d.setUTCDate(d.getUTCDate()+days);
   return m[1]+' '+(days>=0?'+ ':'- ')+Math.abs(days)+' 天\n结果日期 '+d.toISOString().slice(0,10)+'（周'+'日一二三四五六'[d.getUTCDay()]+'）';
 }
+function dateAddUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'start';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入起始日期与天数：点击「计算」','start');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('请输入起始日期与天数：点击「计算」','start');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','start');
+  const tokens=t.split(/[,\s]+/).filter(function(x){return x!==''});
+  if(tokens.length<2)return fail('格式：起始日期,天数（如 2026-01-01,30）',tokens.length===1?'days':'start');
+  if(tokens.length>2)return fail('格式：起始日期,天数（如 2026-01-01,30）','days');
+  const dm=tokens[0].match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(!dm)return fail('格式：起始日期,天数（如 2026-01-01,30）','start');
+  const yy=+dm[1],mm=+dm[2],dd=+dm[3];
+  const mdays=[31,((yy%4===0&&yy%100!==0)||yy%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];
+  if(mm<1||mm>12||dd<1||dd>mdays[mm-1])return fail('格式：起始日期,天数（如 2026-01-01,30）','start');
+  const dval=Number(tokens[1]);
+  if(isNaN(dval))return fail('格式：起始日期,天数（如 2026-01-01,30）','days');
+  if(!isFinite(dval))return fail('数值超出范围：请输入有限数值','days');
+  if(!/^[+-]?\d+$/.test(tokens[1]))return fail('格式：起始日期,天数（如 2026-01-01,30）','days');
+  if(dval<-100000||dval>100000)return fail('天数需在 -100000~100000 之间','days');
+  const rawOut=dateAdd(tokens[0]+','+tokens[1]);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','start');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','start');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RLT'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDateAddLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function workdays(s){
   const m=s.trim().match(/^(\d{4})-(\d{2})$/);
   if(!m)return '请输入 年份-月份（如 2026-11）';
@@ -6266,6 +6298,6 @@ function mdList(s){
 }
 
 
-const GEN={ ts:dateTs,diff:dateDiff2,add:dateAdd,workdays:workdays,tz:tzConv,batchts:batchTs,workrange:workdaysBetween,addbatch:dateAddBatch,tzbatch:tzBatch,fmt:dateFmt,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCal,zodiac:zodiacInfo,nthworkday:nthWorkday,workdayadd:workdayShift,cndate:cnDate,span:dateSpan,age:ageCalc,duration:durationFmt,monthdiff:dateMonthDiff,worklist:dateWorkdayList,zones:dateZoneGrid };
+const GEN={ ts:dateTs,diff:dateDiff2,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTs,workrange:workdaysBetween,addbatch:dateAddBatch,tzbatch:tzBatch,fmt:dateFmt,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCal,zodiac:zodiacInfo,nthworkday:nthWorkday,workdayadd:workdayShift,cndate:cnDate,span:dateSpan,age:ageCalc,duration:durationFmt,monthdiff:dateMonthDiff,worklist:dateWorkdayList,zones:dateZoneGrid };
 
 window.TOOLSET_GEN=GEN;
