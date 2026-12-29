@@ -67958,6 +67958,68 @@
      }
     }
    ]
+  },
+  "date::batchts": {
+   "toolset": "date",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "ts",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "时间戳/日期清单（每行一个）",
+     "default": "1767225600",
+     "placeholder": "1767225600 / 1767225600000 / 2026-01-01"
+    }
+   ],
+   "compose": "{ts}",
+   "example": "1767225600",
+   "submitLabel": "转换",
+   "hint": "批量时间戳转换：粘贴时间戳或日期清单（每行一个）后点击「转换」得到逐行 ISO 与本地时间；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 batchts 统计 TSV。",
+   "empty": "填写时间戳或日期后点击「转换」",
+   "result": {
+    "view": "rv06",
+    "title": "批量时间戳转换 结果",
+    "tag": "batchts · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "date-batchts-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "date-batchts-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "秒级时间戳",
+     "values": {
+      "ts": "1767225600"
+     }
+    },
+    {
+     "label": "毫秒级时间戳",
+     "values": {
+      "ts": "1767225600000"
+     }
+    },
+    {
+     "label": "日期字符串",
+     "values": {
+      "ts": "2026-01-01T12:00:00Z"
+     }
+    },
+    {
+     "label": "混合两条",
+     "values": {
+      "ts": "1767225600\n2026-01-02"
+     }
+    }
+   ]
   }
  }
 }

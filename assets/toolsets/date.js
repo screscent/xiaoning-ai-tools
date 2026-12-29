@@ -3553,6 +3553,51 @@ function curlRef(s){
 }
 
 // ===== 日期批处理（时间戳 / 工作日 / 批量加减 / 时区 / 格式化）=====
+function batchTsUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'ts';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写时间戳或日期后点击「转换」','ts');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('填写时间戳或日期后点击「转换」','ts');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','ts');
+  const rows=t.split(/\r?\n/).map(function(x){return x.trim()}).filter(function(x){return x!==''});
+  if(!rows.length)return fail('填写时间戳或日期后点击「转换」','ts');
+  const INT_RE=/^-?\d+$/;
+  const D_RE=/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?(Z|[+-]\d{2}:?\d{2})?)?$/;
+  const MS_MAX=8640000000000000;
+  const dim=function(y,m){return [31,((y%4===0&&y%100!==0)||y%400===0)?29:28,31,30,31,30,31,31,30,31,30,31][m-1]};
+  const FORMAT_MSG='格式：每行一个时间戳（秒或毫秒整数）或日期（如 2026-01-01）';
+  const CAL_MSG='日期无效：请输入真实日期（如 2026-01-01）';
+  for(let k=0;k<rows.length;k++){
+    const row=rows[k];
+    if(INT_RE.test(row)){
+      const n=Number(row);
+      const ms=Math.abs(n)>=1e12?n:n*1000;
+      if(!isFinite(ms)||Math.abs(ms)>MS_MAX)return fail('时间戳超出范围：请输入有效时间戳','ts');
+      continue;
+    }
+    const m=row.match(D_RE);
+    if(!m)return fail(FORMAT_MSG,'ts');
+    const y=+m[1],mo=+m[2],da=+m[3];
+    if(mo<1||mo>12||da<1||da>dim(y,mo))return fail(CAL_MSG,'ts');
+    if(m[4]!==undefined){
+      const hh=+m[4],mi=+m[5],ss=m[6]===undefined?0:+m[6];
+      if(hh>23||mi>59||ss>59)return fail(CAL_MSG,'ts');
+      if(m[8]&&m[8]!=='Z'){const z=m[8].replace(':','');if(+z.slice(1,3)>23||+z.slice(3,5)>59)return fail(CAL_MSG,'ts');}
+    }
+  }
+  const rawOut=batchTs(t);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','ts');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','ts');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RLZ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDateBatchtsLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function batchTs(s){
   const rows=s.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
   if(!rows.length)return '请输入 每行一个时间戳或日期，最多 200 行';
@@ -6354,6 +6399,6 @@ function mdList(s){
 }
 
 
-const GEN={ ts:dateTs,diff:dateDiff2,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTs,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmt,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCal,zodiac:zodiacInfo,nthworkday:nthWorkday,workdayadd:workdayShift,cndate:cnDate,span:dateSpan,age:ageCalcUnitWrap,duration:durationFmt,monthdiff:dateMonthDiff,worklist:dateWorkdayList,zones:dateZoneGrid };
+const GEN={ ts:dateTs,diff:dateDiff2,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmt,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCal,zodiac:zodiacInfo,nthworkday:nthWorkday,workdayadd:workdayShift,cndate:cnDate,span:dateSpan,age:ageCalcUnitWrap,duration:durationFmt,monthdiff:dateMonthDiff,worklist:dateWorkdayList,zones:dateZoneGrid };
 
 window.TOOLSET_GEN=GEN;
