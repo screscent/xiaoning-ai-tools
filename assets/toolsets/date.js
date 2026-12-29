@@ -3918,6 +3918,35 @@ function weekInfo(s){
 }
 
 // ===== 日期扩展（月度第 N 个工作日 / 工作日加减 / 中文大写日期）=====
+function nthWorkdayUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'year';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写年、月、N 后点击「查询」','year');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('填写年、月、N 后点击「查询」','year');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','year');
+  const m=t.match(/^(\d{4})-(\d{1,2})\s*,\s*(\d{1,2})$/);
+  if(!m)return fail('格式：YYYY-MM,N（如 2026-11,3）','year');
+  const y=+m[1],mo=+m[2],n=+m[3];
+  if(mo<1||mo>12)return fail('月份无效：请输入 1–12','month');
+  if(n<1||n>23)return fail('第 N 个工作日无效：请输入 1–23','n');
+  const ye=(y>=0&&y<=99)?1900+y:y;
+  const days=new Date(Date.UTC(ye,mo,0)).getUTCDate();
+  let total=0;
+  for(let d=1;d<=days;d++){const wd=new Date(Date.UTC(ye,mo-1,d)).getUTCDay();if(wd!==0&&wd!==6)total++;}
+  if(n>total)return fail('工作日不足：该月仅有 '+total+' 个工作日（N='+n+'）','n');
+  const rawOut=nthWorkday(t);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','year');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','year');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RMM'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDateNthworkdayLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function nthWorkday(s){
   const m=String(s).trim().match(/^(\d{4})-(\d{1,2})\s*,\s*(\d{1,2})$/);
   if(!m)return '格式：2026-11,3（年-月,第几个工作日）';
@@ -6561,6 +6590,6 @@ function mdList(s){
 }
 
 
-const GEN={ ts:dateTs,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmtUnitWrap,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCalUnitWrap,zodiac:zodiacInfo,nthworkday:nthWorkday,workdayadd:workdayShift,cndate:cnDateUnitWrap,span:dateSpan,age:ageCalcUnitWrap,duration:durationUnitWrap,monthdiff:monthDiffUnitWrap,worklist:dateWorkdayList,zones:dateZoneGrid };
+const GEN={ ts:dateTs,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmtUnitWrap,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCalUnitWrap,zodiac:zodiacInfo,nthworkday:nthWorkdayUnitWrap,workdayadd:workdayShift,cndate:cnDateUnitWrap,span:dateSpan,age:ageCalcUnitWrap,duration:durationUnitWrap,monthdiff:monthDiffUnitWrap,worklist:dateWorkdayList,zones:dateZoneGrid };
 
 window.TOOLSET_GEN=GEN;
