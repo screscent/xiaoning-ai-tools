@@ -69096,6 +69096,79 @@
      }
     }
    ]
+  },
+  "travel::flightcarbon": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "km",
+     "type": "number",
+     "label": "里程（km）",
+     "default": "1000",
+     "step": "any",
+     "placeholder": "例如 1000"
+    },
+    {
+     "id": "factor",
+     "type": "number",
+     "label": "舱位系数（经济1/商务2/头等3）",
+     "default": "1",
+     "step": "any",
+     "placeholder": "例如 1"
+    }
+   ],
+   "compose": "{km},{factor}",
+   "example": "1000,1",
+   "submitLabel": "查询",
+   "hint": "航班碳排放：填写里程与舱位系数（经济 1 / 商务 2 / 头等 3）后点击「查询」得到 CO₂ 估算与植树折算；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 flightcarbon 统计 TSV。",
+   "empty": "填写里程与舱位系数后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "航班碳排放 结果",
+    "tag": "flightcarbon · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-flightcarbon-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-flightcarbon-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "1000 km 经济 1",
+     "values": {
+      "km": "1000",
+      "factor": "1"
+     }
+    },
+    {
+     "label": "2000 km 商务 2",
+     "values": {
+      "km": "2000",
+      "factor": "2"
+     }
+    },
+    {
+     "label": "800 km 头等 3",
+     "values": {
+      "km": "800",
+      "factor": "3"
+     }
+    },
+    {
+     "label": "1200 km 系数 1.5",
+     "values": {
+      "km": "1200",
+      "factor": "1.5"
+     }
+    }
+   ]
   }
  }
 }
