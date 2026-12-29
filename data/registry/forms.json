@@ -69813,6 +69813,91 @@
      }
     }
    ]
+  },
+  "travel::splitbill": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "amount",
+     "type": "number",
+     "label": "总额（元）",
+     "default": "480",
+     "step": "any",
+     "placeholder": "例如 480"
+    },
+    {
+     "id": "people",
+     "type": "number",
+     "label": "人数",
+     "default": "4",
+     "step": "any",
+     "placeholder": "例如 4"
+    },
+    {
+     "id": "fee",
+     "type": "number",
+     "label": "服务费（%）",
+     "default": "10",
+     "step": "any",
+     "placeholder": "例如 10"
+    }
+   ],
+   "compose": "{amount},{people},{fee}",
+   "example": "480,4,10",
+   "submitLabel": "查询",
+   "hint": "多人分摊：填写总额、人数与服务费后点击「查询」得到合计与每人应付；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 splitbill 统计 TSV。",
+   "empty": "填写总额、人数与服务费后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "多人分摊 结果",
+    "tag": "splitbill · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-splitbill-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-splitbill-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "480 元 4 人 10%",
+     "values": {
+      "amount": "480",
+      "people": "4",
+      "fee": "10"
+     }
+    },
+    {
+     "label": "200 元 2 人 0%",
+     "values": {
+      "amount": "200",
+      "people": "2",
+      "fee": "0"
+     }
+    },
+    {
+     "label": "1000 元 5 人 15%",
+     "values": {
+      "amount": "1000",
+      "people": "5",
+      "fee": "15"
+     }
+    },
+    {
+     "label": "300 元 3 人 5%",
+     "values": {
+      "amount": "300",
+      "people": "3",
+      "fee": "5"
+     }
+    }
+   ]
   }
  }
 }
