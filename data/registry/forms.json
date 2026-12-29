@@ -69011,6 +69011,91 @@
      }
     }
    ]
+  },
+  "travel::drivetime": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "km",
+     "type": "number",
+     "label": "里程（km）",
+     "default": "300",
+     "step": "any",
+     "placeholder": "例如 300"
+    },
+    {
+     "id": "speed",
+     "type": "number",
+     "label": "均速（km/h）",
+     "default": "80",
+     "step": "any",
+     "placeholder": "例如 80"
+    },
+    {
+     "id": "rest",
+     "type": "number",
+     "label": "休息（分钟）",
+     "default": "20",
+     "step": "any",
+     "placeholder": "例如 20"
+    }
+   ],
+   "compose": "{km},{speed},{rest}",
+   "example": "300,80,20",
+   "submitLabel": "查询",
+   "hint": "自驾时长估算：填写里程、均速与休息分钟后点击「查询」得到纯驾驶时长与含休息时长；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 drivetime 统计 TSV。",
+   "empty": "填写里程、均速与休息分钟（可空）后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "自驾时长估算 结果",
+    "tag": "drivetime · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-drivetime-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-drivetime-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "300 km 80 km/h 20 分",
+     "values": {
+      "km": "300",
+      "speed": "80",
+      "rest": "20"
+     }
+    },
+    {
+     "label": "500 km 100 km/h 30 分",
+     "values": {
+      "km": "500",
+      "speed": "100",
+      "rest": "30"
+     }
+    },
+    {
+     "label": "120 km 60 km/h 0 分",
+     "values": {
+      "km": "120",
+      "speed": "60",
+      "rest": "0"
+     }
+    },
+    {
+     "label": "450 km 90 km/h 45 分",
+     "values": {
+      "km": "450",
+      "speed": "90",
+      "rest": "45"
+     }
+    }
+   ]
   }
  }
 }
