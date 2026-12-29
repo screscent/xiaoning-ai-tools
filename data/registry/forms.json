@@ -67586,6 +67586,79 @@
      }
     }
    ]
+  },
+  "salary::taxrefund": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "paid",
+     "type": "number",
+     "label": "已预缴税额",
+     "default": "12000",
+     "step": "any",
+     "placeholder": "例如 12000"
+    },
+    {
+     "id": "tax",
+     "type": "number",
+     "label": "年度应纳税额",
+     "default": "9600",
+     "step": "any",
+     "placeholder": "例如 9600"
+    }
+   ],
+   "compose": "{paid},{tax}",
+   "example": "12000,9600",
+   "submitLabel": "计算",
+   "hint": "汇算补退税：输入已预缴税额与年度应纳税额后点击「计算」得到应退税/应补税/不退不补结果；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 taxrefund 统计 TSV。",
+   "empty": "请输入已预缴税额与年度应纳税额：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "汇算补退税 结果",
+    "tag": "taxrefund · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-taxrefund-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-taxrefund-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "12000 9600",
+     "values": {
+      "paid": "12000",
+      "tax": "9600"
+     }
+    },
+    {
+     "label": "8000 8000",
+     "values": {
+      "paid": "8000",
+      "tax": "8000"
+     }
+    },
+    {
+     "label": "5000 6200",
+     "values": {
+      "paid": "5000",
+      "tax": "6200"
+     }
+    },
+    {
+     "label": "30000 26800",
+     "values": {
+      "paid": "30000",
+      "tax": "26800"
+     }
+    }
+   ]
   }
  }
 }
