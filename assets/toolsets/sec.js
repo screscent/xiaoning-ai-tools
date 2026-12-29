@@ -152,6 +152,33 @@ function pinGen(s){const n=Math.max(3,Math.min(12,Number(s)||6));return [...rnd(
 function uuid4(){const b=rnd(4);const h=[...b].map(x=>x.toString(16).padStart(8,'0')).join('');const y=(((parseInt(h.slice(16,20),16)&0x3fff)|0x8000).toString(16)).padStart(4,'0');return h.slice(0,8)+'-'+h.slice(8,12)+'-4'+h.slice(13,16)+'-'+y+'-'+h.slice(20,32)}
 function randStr(s){const n=Math.max(1,Math.min(64,Number(s)||10));const cs='abcdefghijklmnopqrstuvwxyz0123456789';return [...rnd(n)].map(x=>cs[x%cs.length]).join('')}
 function pwScore(s){if(!s)return '输入密码以评分';let sc=0;if(s.length>=8)sc++;if(s.length>=12)sc++;if(/[a-z]/.test(s)&&/[A-Z]/.test(s))sc++;if(/\d/.test(s))sc++;if(/[^A-Za-z0-9]/.test(s))sc++;return '长度 '+s.length+'｜得分 '+sc+'/5｜'+['很弱','弱','中','强','很强'][Math.min(sc,4)]}
+function secbatchUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'count';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写条数与位数后点击「生成」','count');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('填写条数与位数后点击「生成」','count');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','count');
+  const tokens=t.split(/[,，]/).map(function(x){return x.trim()});
+  if(tokens.length!==2)return fail('格式：条数,位数（如 5,16）','length');
+  const N_RE=/^[+-]?\d+(?:\.\d+)?$/;
+  if(!N_RE.test(tokens[0]))return fail('条数无效：请输入数字（如 5）','count');
+  if(!N_RE.test(tokens[1]))return fail('位数无效：请输入数字（如 16）','length');
+  if(!isFinite(Number(tokens[0]))||!isFinite(Number(tokens[1])))return fail('数值超出范围：请输入有限数值','count');
+  if(!Number.isInteger(Number(tokens[0]))||Number(tokens[0])<1||Number(tokens[0])>50)return fail('条数无效：请输入 1 到 50 之间的整数（如 5）','count');
+  if(!Number.isInteger(Number(tokens[1]))||Number(tokens[1])<8||Number(tokens[1])>64)return fail('位数无效：请输入 8 到 64 之间的整数（如 16）','length');
+  const rawOut=pwBatch(tokens[0]+','+tokens[1]);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','count');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','count');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RPI'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSecbatchLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function pwBatch(s){
   const p=String(s).trim().split(/[\s,，]+/);
   const n=Math.max(1,Math.min(50,+p[0]||5)),len=Math.max(8,Math.min(64,+p[1]||16));
@@ -7074,7 +7101,7 @@ function mdTableSort(s){
 }
 
 
-const GEN={ pw:pwGen,pin:pinGen,uuid:uuid4,rand:randStr,score:pwScore,batch:pwBatch,phrase:pwPhrase,weak:pwWeak,entropy:pwEntropy,policy:pwPolicy,maskall:maskAll,uuidinfo:uuidInfo,secretscan:secretScan,token:randomToken,
+const GEN={ pw:pwGen,pin:pinGen,uuid:uuid4,rand:randStr,score:pwScore,batch:secbatchUnitWrap,phrase:pwPhrase,weak:pwWeak,entropy:pwEntropy,policy:pwPolicy,maskall:maskAll,uuidinfo:uuidInfo,secretscan:secretScan,token:randomToken,
  pwdvariant:pwdVariant,pwdpolicy:pwdPolicyGen,pinbatch:pinBatch,jsonmask:jsonMask,masksecrets:maskSecrets,fakeid:fakeId,fakecard:fakeCard,totp:totpCode,otpuri:otpUri,strengthbatch:strengthBatch };
 
 window.TOOLSET_GEN=GEN;

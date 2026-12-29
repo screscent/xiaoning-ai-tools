@@ -70430,6 +70430,79 @@
      }
     }
    ]
+  },
+  "sec::batch": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "count",
+     "type": "number",
+     "label": "条数",
+     "default": "5",
+     "step": "1",
+     "placeholder": "例如 5"
+    },
+    {
+     "id": "length",
+     "type": "number",
+     "label": "位数",
+     "default": "16",
+     "step": "1",
+     "placeholder": "例如 16"
+    }
+   ],
+   "compose": "{count},{length}",
+   "example": "5,16",
+   "submitLabel": "生成",
+   "hint": "批量生成密码：填写条数与位数后点击「生成」得到多条随机密码与统计账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 batch 统计 TSV。",
+   "empty": "填写条数与位数后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "批量生成密码 结果",
+    "tag": "batch · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-batch-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-batch-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "5 条 16 位",
+     "values": {
+      "count": "5",
+      "length": "16"
+     }
+    },
+    {
+     "label": "10 条 12 位",
+     "values": {
+      "count": "10",
+      "length": "12"
+     }
+    },
+    {
+     "label": "3 条 32 位",
+     "values": {
+      "count": "3",
+      "length": "32"
+     }
+    },
+    {
+     "label": "50 条 8 位",
+     "values": {
+      "count": "50",
+      "length": "8"
+     }
+    }
+   ]
   }
  }
 }
