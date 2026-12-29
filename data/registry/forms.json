@@ -69594,6 +69594,79 @@
      }
     }
    ]
+  },
+  "travel::rate": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "amount",
+     "type": "number",
+     "label": "外币金额",
+     "default": "100",
+     "step": "any",
+     "placeholder": "例如 100"
+    },
+    {
+     "id": "fxRate",
+     "type": "number",
+     "label": "汇率（1 外币 = ? 本币）",
+     "default": "7.2",
+     "step": "any",
+     "placeholder": "例如 7.2"
+    }
+   ],
+   "compose": "{amount},{fxRate}",
+   "example": "100,7.2",
+   "submitLabel": "查询",
+   "hint": "汇率换算：填写外币金额与汇率后点击「查询」得到本币金额与反向汇率；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 rate 统计 TSV。",
+   "empty": "填写外币金额与汇率后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "汇率换算 结果",
+    "tag": "rate · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-rate-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-rate-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "100 外币 7.2",
+     "values": {
+      "amount": "100",
+      "fxRate": "7.2"
+     }
+    },
+    {
+     "label": "1000 外币 7.2",
+     "values": {
+      "amount": "1000",
+      "fxRate": "7.2"
+     }
+    },
+    {
+     "label": "500 外币 0.92",
+     "values": {
+      "amount": "500",
+      "fxRate": "0.92"
+     }
+    },
+    {
+     "label": "50 外币 0.138",
+     "values": {
+      "amount": "50",
+      "fxRate": "0.138"
+     }
+    }
+   ]
   }
  }
 }
