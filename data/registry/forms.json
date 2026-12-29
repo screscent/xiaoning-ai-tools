@@ -70779,6 +70779,68 @@
      }
     }
    ]
+  },
+  "sec::maskall": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "text",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "文本（每行一条）",
+     "default": "13800138000\nalice@example.com\n110101199001011234\n6222021234567890123\n普通文本保留",
+     "placeholder": "每行一条手机号 / 邮箱 / 身份证 / 银行卡"
+    }
+   ],
+   "compose": "{text}",
+   "example": "13800138000\nalice@example.com\n110101199001011234\n6222021234567890123\n普通文本保留",
+   "submitLabel": "脱敏",
+   "hint": "批量文本脱敏：粘贴多行文本后点击「脱敏」逐行识别手机号/邮箱/身份证/银行卡并脱敏；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 maskall 统计 TSV。",
+   "empty": "请粘贴多行文本：每行一条手机号 / 邮箱 / 身份证 / 银行卡",
+   "result": {
+    "view": "rv06",
+    "title": "批量文本脱敏 结果",
+    "tag": "maskall · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-maskall-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-maskall-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认示例",
+     "values": {
+      "text": "13800138000\nalice@example.com\n110101199001011234\n6222021234567890123\n普通文本保留"
+     }
+    },
+    {
+     "label": "手机与邮箱",
+     "values": {
+      "text": "13800138000\n13912345678\nalice@example.com\nbob@test.org"
+     }
+    },
+    {
+     "label": "证件与银行卡",
+     "values": {
+      "text": "110101199001011234\n11010119900101123X\n6222021234567890123\n4111111111111111"
+     }
+    },
+    {
+     "label": "混合与未命中",
+     "values": {
+      "text": "订单号 12345\n13800138000\nuser@example.com\n中文说明保留"
+     }
+    }
+   ]
   }
  }
 }
