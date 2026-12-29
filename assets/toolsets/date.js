@@ -3573,6 +3573,36 @@ function workdaysBetween(s){
   for(let d=new Date(lo);d<=hi;d.setDate(d.getDate()+1)){total++;const wd=d.getDay();if(wd===0||wd===6)week++}
   return '总天数 '+total+'\n工作日 '+(total-week)+'\n周末 '+week+'\n提示：未扣法定节假日'
 }
+function addBatchUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'dates';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入日期清单与偏移天数：点击「计算」','dates');
+  if(/^#\s*$/.test(t))return fail('请输入偏移天数（如 30 或 -7）：点击「计算」','days');
+  if(t.replace(/[\s,，;；#]+/g,'')==='')return fail('请输入日期清单与偏移天数：点击「计算」','dates');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','dates');
+  const rows=t.split(/\r?\n/).map(function(x){return x.trim()}).filter(function(x){return x!==''});
+  if(!rows.length)return fail('请输入日期清单与偏移天数：点击「计算」','dates');
+  const last=rows[rows.length-1];
+  if(/^#\s*$/.test(last))return fail('请输入偏移天数（如 30 或 -7）：点击「计算」','days');
+  const head=last.match(/^#\s*([+-]?\d+)$/);
+  if(!head&&last.charAt(0)==='#')return fail('偏移天数需为整数（如 #30 或 #-7）','days');
+  const isDate=function(ds){const m=ds.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return false;const y=+m[1],mo=+m[2],d=+m[3];const md=[31,((y%4===0&&y%100!==0)||y%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];return mo>=1&&mo<=12&&d>=1&&d<=md[mo-1];};
+  let offset=null,dates=rows;
+  if(head){offset=Number(head[1]);dates=rows.slice(0,-1);if(!dates.length)return fail('请输入日期清单：每行一个 YYYY-MM-DD 日期，点击「计算」','dates');if(offset<-3650||offset>3650)return fail('天数需在 -3650~3650 之间','days');for(let k=0;k<dates.length;k++){if(!isDate(dates[k]))return fail('格式：每行一个 YYYY-MM-DD 日期，末行 #偏移天数（如 #30）','dates');}}
+  else{for(let k=0;k<rows.length;k++){const mm=rows[k].match(/^(\d{4}-\d{2}-\d{2})\s*,\s*([+-]?\d+)$/);if(!mm)return fail('格式：每行「日期,天数」（如 2026-01-01,30）或末行 #偏移天数（如 #30）','dates');if(!isDate(mm[1]))return fail('格式：每行一个 YYYY-MM-DD 日期，末行 #偏移天数（如 #30）','dates');const nn=Number(mm[2]);if(nn<-3650||nn>3650)return fail('天数需在 -3650~3650 之间','days');}}
+  const rawOut=dateAddBatch(t);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','dates');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','dates');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RLU'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYAddbatchLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function dateAddBatch(s){
   const rows=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
   if(!rows.length)return '请输入日期清单（每行一个日期）和偏移天数';
@@ -6298,6 +6328,6 @@ function mdList(s){
 }
 
 
-const GEN={ ts:dateTs,diff:dateDiff2,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTs,workrange:workdaysBetween,addbatch:dateAddBatch,tzbatch:tzBatch,fmt:dateFmt,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCal,zodiac:zodiacInfo,nthworkday:nthWorkday,workdayadd:workdayShift,cndate:cnDate,span:dateSpan,age:ageCalc,duration:durationFmt,monthdiff:dateMonthDiff,worklist:dateWorkdayList,zones:dateZoneGrid };
+const GEN={ ts:dateTs,diff:dateDiff2,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTs,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmt,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCal,zodiac:zodiacInfo,nthworkday:nthWorkday,workdayadd:workdayShift,cndate:cnDate,span:dateSpan,age:ageCalc,duration:durationFmt,monthdiff:dateMonthDiff,worklist:dateWorkdayList,zones:dateZoneGrid };
 
 window.TOOLSET_GEN=GEN;
