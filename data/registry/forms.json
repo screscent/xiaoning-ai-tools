@@ -70841,6 +70841,68 @@
      }
     }
    ]
+  },
+  "sec::masksecrets": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "text",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "文本",
+     "default": "AWS=AKIAABCDEFGHIJKLMNOP\ntoken: ghp_1234567890abcdefghijklmnop\npassword=secret123\nplain text line",
+     "placeholder": "粘贴文本，例如 AKIA... 或 password=secret123"
+    }
+   ],
+   "compose": "{text}",
+   "example": "AWS=AKIAABCDEFGHIJKLMNOP\ntoken: ghp_1234567890abcdefghijklmnop\npassword=secret123\nplain text line",
+   "submitLabel": "脱敏",
+   "hint": "密钥脱敏：粘贴文本后点击「脱敏」把命中的密钥/令牌替换为掩码；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 masksecrets 统计 TSV。",
+   "empty": "粘贴文本后点击「脱敏」",
+   "result": {
+    "view": "rv06",
+    "title": "密钥脱敏 结果",
+    "tag": "masksecrets · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-masksecrets-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-masksecrets-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认示例",
+     "values": {
+      "text": "AWS=AKIAABCDEFGHIJKLMNOP\ntoken: ghp_1234567890abcdefghijklmnop\npassword=secret123\nplain text line"
+     }
+    },
+    {
+     "label": "令牌与密钥",
+     "values": {
+      "text": "AKIAABCDEFGHIJKLMNOP\nghp_1234567890abcdefghijklmnop\nsk-1234567890abcdefghijklmnop\nxoxb-1234567890-abcdef"
+     }
+    },
+    {
+     "label": "JWT 与 Google",
+     "values": {
+      "text": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abcDEF123-_\nAIzaSyA1234567890abcdefghijklmnopqrstuv"
+     }
+    },
+    {
+     "label": "私钥与未命中",
+     "values": {
+      "text": "-----BEGIN RSA PRIVATE KEY-----\nMIIEpAIBAAKCAQEA\nplain"
+     }
+    }
+   ]
   }
  }
 }

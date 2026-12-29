@@ -406,6 +406,23 @@ function jsonMask(s){
   })(data);
   return 'JSON 已脱敏 '+n+' 处\n\n'+JSON.stringify(data,null,2);
 }
+function masksecretsUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'text';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('粘贴文本后点击「脱敏」','text');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','text');
+  const rawOut=maskSecrets(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','text');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RPT'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYMasksecretsLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function maskSecrets(s){
   const t=String(s);
   const rules=[
@@ -7208,6 +7225,6 @@ function mdTableSort(s){
 
 
 const GEN={ pw:pwGen,pin:pinGen,uuid:uuid4,rand:randStr,score:pwScore,batch:secbatchUnitWrap,phrase:pwPhrase,weak:pwWeak,entropy:secentropyUnitWrap,policy:pwPolicy,maskall:maskallUnitWrap,uuidinfo:uuidInfo,secretscan:secretScan,token:randomToken,
- pwdvariant:pwdVariant,pwdpolicy:pwdPolicyGen,pinbatch:pinBatch,jsonmask:jsonmaskUnitWrap,masksecrets:maskSecrets,fakeid:fakeidUnitWrap,fakecard:fakecardUnitWrap,totp:totpCode,otpuri:otpUri,strengthbatch:strengthBatch };
+ pwdvariant:pwdVariant,pwdpolicy:pwdPolicyGen,pinbatch:pinBatch,jsonmask:jsonmaskUnitWrap,masksecrets:masksecretsUnitWrap,fakeid:fakeidUnitWrap,fakecard:fakecardUnitWrap,totp:totpCode,otpuri:otpUri,strengthbatch:strengthBatch };
 
 window.TOOLSET_GEN=GEN;
