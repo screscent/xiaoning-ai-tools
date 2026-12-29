@@ -67139,6 +67139,115 @@
      }
     }
    ]
+  },
+  "salary::social": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "base",
+     "type": "number",
+     "label": "缴费基数（元）",
+     "default": "10000",
+     "step": "any",
+     "placeholder": "例如 10000"
+    },
+    {
+     "id": "yang",
+     "type": "number",
+     "label": "养老（%）",
+     "default": "8",
+     "step": "any",
+     "placeholder": "例如 8"
+    },
+    {
+     "id": "med",
+     "type": "number",
+     "label": "医疗（%）",
+     "default": "2",
+     "step": "any",
+     "placeholder": "例如 2"
+    },
+    {
+     "id": "unemp",
+     "type": "number",
+     "label": "失业（%）",
+     "default": "0.5",
+     "step": "any",
+     "placeholder": "例如 0.5"
+    },
+    {
+     "id": "fund",
+     "type": "number",
+     "label": "公积金（%）",
+     "default": "12",
+     "step": "any",
+     "placeholder": "例如 12"
+    }
+   ],
+   "compose": "{base},{yang},{med},{unemp},{fund}",
+   "example": "10000,8,2,0.5,12",
+   "submitLabel": "计算",
+   "hint": "社保公积金个人缴纳：输入缴费基数与养老/医疗/失业/公积金比例后点击「计算」得到各项与合计；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 social 统计 TSV。",
+   "empty": "请输入缴费基数与四项比例：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "社保公积金个人缴纳 结果",
+    "tag": "social · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-social-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-social-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "10000 8 2 0.5 12",
+     "values": {
+      "base": "10000",
+      "yang": "8",
+      "med": "2",
+      "unemp": "0.5",
+      "fund": "12"
+     }
+    },
+    {
+     "label": "8000 8 2 0.5 12",
+     "values": {
+      "base": "8000",
+      "yang": "8",
+      "med": "2",
+      "unemp": "0.5",
+      "fund": "12"
+     }
+    },
+    {
+     "label": "15000 8 2 0.5 12",
+     "values": {
+      "base": "15000",
+      "yang": "8",
+      "med": "2",
+      "unemp": "0.5",
+      "fund": "12"
+     }
+    },
+    {
+     "label": "20000 8 2 0.5 12",
+     "values": {
+      "base": "20000",
+      "yang": "8",
+      "med": "2",
+      "unemp": "0.5",
+      "fund": "12"
+     }
+    }
+   ]
   }
  }
 }
