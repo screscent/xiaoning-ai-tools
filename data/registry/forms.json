@@ -69327,6 +69327,67 @@
      }
     }
    ]
+  },
+  "travel::jetlag": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "hours",
+     "type": "number",
+     "label": "时差小时数（可含负号）",
+     "default": "8",
+     "step": "any",
+     "placeholder": "例如 8"
+    }
+   ],
+   "compose": "{hours}",
+   "example": "8",
+   "submitLabel": "查询",
+   "hint": "倒时差建议：填写时差小时数（可含负号）后点击「查询」得到适应天数与四条建议；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 jetlag 统计 TSV。",
+   "empty": "填写时差小时数后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "倒时差建议 结果",
+    "tag": "jetlag · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-jetlag-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-jetlag-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "8 小时",
+     "values": {
+      "hours": "8"
+     }
+    },
+    {
+     "label": "5 小时",
+     "values": {
+      "hours": "5"
+     }
+    },
+    {
+     "label": "12 小时",
+     "values": {
+      "hours": "12"
+     }
+    },
+    {
+     "label": "-8 小时",
+     "values": {
+      "hours": "-8"
+     }
+    }
+   ]
   }
  }
 }
