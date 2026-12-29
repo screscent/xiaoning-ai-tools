@@ -70347,6 +70347,89 @@
      }
     }
    ]
+  },
+  "travel::visastay": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "allow",
+     "type": "number",
+     "label": "允许停留天数（天）",
+     "default": "90",
+     "step": "any",
+     "placeholder": "例如 90"
+    },
+    {
+     "id": "entry",
+     "type": "date",
+     "label": "入境日期",
+     "default": "2026-01-01",
+     "placeholder": "例如 2026-01-01"
+    },
+    {
+     "id": "exit",
+     "type": "date",
+     "label": "离境日期",
+     "default": "2026-03-15",
+     "placeholder": "例如 2026-03-15"
+    }
+   ],
+   "compose": "{allow},{entry},{exit}",
+   "example": "90,2026-01-01,2026-03-15",
+   "submitLabel": "查询",
+   "hint": "签证停留期校验：填写允许停留天数、入境日期与离境日期后点击「查询」得到已用天数与剩余或超期天数；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 visastay 统计 TSV。",
+   "empty": "填写允许停留天数、入境日期与离境日期后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "签证停留期校验 结果",
+    "tag": "visastay · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-visastay-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-visastay-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "90 天 01-01 → 03-15",
+     "values": {
+      "allow": "90",
+      "entry": "2026-01-01",
+      "exit": "2026-03-15"
+     }
+    },
+    {
+     "label": "30 天 02-01 → 02-20",
+     "values": {
+      "allow": "30",
+      "entry": "2026-02-01",
+      "exit": "2026-02-20"
+     }
+    },
+    {
+     "label": "14 天 05-01 → 05-20",
+     "values": {
+      "allow": "14",
+      "entry": "2026-05-01",
+      "exit": "2026-05-20"
+     }
+    },
+    {
+     "label": "180 天 01-01 → 06-30",
+     "values": {
+      "allow": "180",
+      "entry": "2026-01-01",
+      "exit": "2026-06-30"
+     }
+    }
+   ]
   }
  }
 }

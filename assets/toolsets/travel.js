@@ -216,6 +216,38 @@ function staydaysUnitWrap(s){
 }
 
 function stayDays(s){const p=s.trim().split(/[\s,，]+/);if(p.length<2)return '格式：2026-12-01,2026-12-10';const a=new Date(p[0]),b=new Date(p[1]);if(isNaN(a)||isNaN(b))return '(日期无效)';const n=Math.round((b-a)/86400000);return `${p[0]} → ${p[1]}\n相差 ${n} 天｜住宿 ${n} 晚\n含首尾共 ${n+1} 天`}
+function visastayUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'allow';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写允许停留天数、入境日期与离境日期后点击「查询」','allow');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('填写允许停留天数、入境日期与离境日期后点击「查询」','allow');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','allow');
+  const tokens=t.split(/[,，]/).map(function(x){return x.trim()});
+  if(tokens.length!==3)return fail('格式：允许停留天数,入境日期,离境日期（如 90,2026-01-01,2026-03-15）','exit');
+  const N_RE=/^[+-]?\d+(?:\.\d+)?$/;
+  if(!N_RE.test(tokens[0]))return fail('允许停留天数无效：请输入数字（如 90）','allow');
+  if(!isFinite(Number(tokens[0])))return fail('数值超出范围：请输入有限数值','allow');
+  const DATE_RE=/^\d{4}-\d{2}-\d{2}$/;
+  const validDate=function(x){if(!DATE_RE.test(x))return false;const d=new Date(x+'T00:00:00Z');return !isNaN(d)&&d.toISOString().slice(0,10)===x;};
+  if(!DATE_RE.test(tokens[1]))return fail('入境日期无效：请输入 YYYY-MM-DD 格式的有效日期（如 2026-01-01）','entry');
+  if(!DATE_RE.test(tokens[2]))return fail('离境日期无效：请输入 YYYY-MM-DD 格式的有效日期（如 2026-03-15）','exit');
+  if(!validDate(tokens[1]))return fail('入境日期无效：日期不存在（如 2026-01-01）','entry');
+  if(!validDate(tokens[2]))return fail('离境日期无效：日期不存在（如 2026-03-15）','exit');
+  if(new Date(tokens[2]+'T00:00:00Z') < new Date(tokens[1]+'T00:00:00Z'))return fail('离境日期须不早于入境日期','exit');
+  if(Number(tokens[0])<0)return fail('允许停留天数无效：请输入非负数字（如 90）','allow');
+  const rawOut=visaStay(tokens[0]+','+tokens[1]+','+tokens[2]);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','allow');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','allow');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RPA'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYVisastayLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function visaStay(s){const p=s.trim().split(/[\s,]+/);if(p.length<3)return '格式：90,2026-01-01,2026-03-15（允许天数,入境,离境）';const allow=+p[0],a=new Date(p[1]),b=new Date(p[2]);if(!isFinite(allow)||isNaN(a)||isNaN(b))return '(格式或日期无效)';const used=Math.round((b-a)/86400000);const left=allow-used;return `允许停留 ${allow} 天\n已用 ${used} 天\n${left>=0?`剩余 ${left} 天`:`⚠ 超期 ${-left} 天`}`}
 function paceUnitWrap(s){
   const LIMITS={input:1000,output:10000};
@@ -661,6 +693,6 @@ function roomShare(s){
   return '需要 '+rooms+' 间\n'+(left?('其中 '+left+' 间少 1 人'):'刚好住满');
 }
 
-const GEN={ tzdiff:tzdiffUnitWrap,flighttime:flightTimeUnitWrap,mileage:mileageUnitWrap,costperkm:costPerKmUnitWrap,splitbill:splitbillUnitWrap,luggage:luggageUnitWrap,jetlag:jetLagUnitWrap,staydays:staydaysUnitWrap,visastay:visaStay,pace:paceUnitWrap,rate:travelRateUnitWrap,packing:packingUnitWrap,taxrefund:taxrefundUnitWrap,baggagefee:baggageFeeUnitWrap,roadtrip:roadtripUnitWrap,cashsplit:cashSplitUnitWrap,flightcarbon:flightCarbonUnitWrap,arrival:arrivalUnitWrap,tripbudget:tripbudgetUnitWrap,splitnights:splitnightsUnitWrap,drivetime:driveTimeUnitWrap,roomshare:roomshareUnitWrap };
+const GEN={ tzdiff:tzdiffUnitWrap,flighttime:flightTimeUnitWrap,mileage:mileageUnitWrap,costperkm:costPerKmUnitWrap,splitbill:splitbillUnitWrap,luggage:luggageUnitWrap,jetlag:jetLagUnitWrap,staydays:staydaysUnitWrap,visastay:visastayUnitWrap,pace:paceUnitWrap,rate:travelRateUnitWrap,packing:packingUnitWrap,taxrefund:taxrefundUnitWrap,baggagefee:baggageFeeUnitWrap,roadtrip:roadtripUnitWrap,cashsplit:cashSplitUnitWrap,flightcarbon:flightCarbonUnitWrap,arrival:arrivalUnitWrap,tripbudget:tripbudgetUnitWrap,splitnights:splitnightsUnitWrap,drivetime:driveTimeUnitWrap,roomshare:roomshareUnitWrap };
 
 window.TOOLSET_GEN=GEN;
