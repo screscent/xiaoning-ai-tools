@@ -69449,6 +69449,79 @@
      }
     }
    ]
+  },
+  "travel::pace": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spots",
+     "type": "number",
+     "label": "景点数（个）",
+     "default": "5",
+     "step": "any",
+     "placeholder": "例如 5"
+    },
+    {
+     "id": "perDay",
+     "type": "number",
+     "label": "每天可逛（个）",
+     "default": "2",
+     "step": "any",
+     "placeholder": "例如 2"
+    }
+   ],
+   "compose": "{spots},{perDay}",
+   "example": "5,2",
+   "submitLabel": "查询",
+   "hint": "行程节奏：填写景点数与每天可逛后点击「查询」得到所需天数与含缓冲天数；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 pace 统计 TSV。",
+   "empty": "填写景点数与每天可逛后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "行程节奏 结果",
+    "tag": "pace · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-pace-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-pace-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "5 个 2 个/天",
+     "values": {
+      "spots": "5",
+      "perDay": "2"
+     }
+    },
+    {
+     "label": "10 个 3 个/天",
+     "values": {
+      "spots": "10",
+      "perDay": "3"
+     }
+    },
+    {
+     "label": "20 个 4 个/天",
+     "values": {
+      "spots": "20",
+      "perDay": "4"
+     }
+    },
+    {
+     "label": "7 个 1.5 个/天",
+     "values": {
+      "spots": "7",
+      "perDay": "1.5"
+     }
+    }
+   ]
   }
  }
 }
