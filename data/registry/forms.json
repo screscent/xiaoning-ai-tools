@@ -70717,6 +70717,68 @@
      }
     }
    ]
+  },
+  "sec::jsonmask": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "json",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "JSON 文本",
+     "default": "{\n  \"user\": \"alice\",\n  \"password\": \"secret123\",\n  \"token\": \"abc123456\",\n  \"phone\": 13800138000\n}",
+     "placeholder": "粘贴 JSON，例如 {\"password\":\"secret123\"}"
+    }
+   ],
+   "compose": "{json}",
+   "example": "{\n  \"user\": \"alice\",\n  \"password\": \"secret123\",\n  \"token\": \"abc123456\",\n  \"phone\": 13800138000\n}",
+   "submitLabel": "脱敏",
+   "hint": "JSON 字段脱敏：粘贴 JSON 后点击「脱敏」自动掩码密码/令牌/手机号等敏感字段；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 jsonmask 统计 TSV。",
+   "empty": "粘贴 JSON 后点击「脱敏」",
+   "result": {
+    "view": "rv06",
+    "title": "JSON 字段脱敏 结果",
+    "tag": "jsonmask · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-jsonmask-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-jsonmask-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认示例",
+     "values": {
+      "json": "{\n  \"user\": \"alice\",\n  \"password\": \"secret123\",\n  \"token\": \"abc123456\",\n  \"phone\": 13800138000\n}"
+     }
+    },
+    {
+     "label": "数组与嵌套",
+     "values": {
+      "json": "{\n  \"items\": [\n    {\n      \"email\": \"a@b.com\",\n      \"name\": \"bob\"\n    },\n    {\n      \"api_key\": \"sk-123456\"\n    }\n  ],\n  \"count\": 2\n}"
+     }
+    },
+    {
+     "label": "全字段命中",
+     "values": {
+      "json": "{\n  \"password\": \"12345678\",\n  \"token\": \"abcdefgh\",\n  \"phone\": \"13800138000\",\n  \"email\": \"user@example.com\"\n}"
+     }
+    },
+    {
+     "label": "短值掩码",
+     "values": {
+      "json": "{\n  \"pwd\": \"1234\",\n  \"secret\": \"abcd\",\n  \"token\": \"12345\",\n  \"phone\": 12345678901\n}"
+     }
+    }
+   ]
   }
  }
 }
