@@ -409,6 +409,32 @@ function luhnChk(card){
   }
   return sum%10===0;
 }
+function fakecardUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'bin';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写 BIN 与卡号长度后点击「生成」','bin');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('填写 BIN 与卡号长度后点击「生成」','bin');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','bin');
+  const tokens=t.split(/[,，]/).map(function(x){return x.trim()});
+  if(tokens.length!==2)return fail('格式：BIN,卡号长度（如 622202,19）','length');
+  if(!/^\d{6,8}$/.test(tokens[0]))return fail('BIN 无效：请输入 6 到 8 位数字（如 622202）','bin');
+  const N_RE=/^[+-]?\d+(?:\.\d+)?$/;
+  if(!N_RE.test(tokens[1]))return fail('卡号长度无效：请输入数字（如 19）','length');
+  if(!isFinite(Number(tokens[1])))return fail('数值超出范围：请输入有限数值','length');
+  if(!Number.isInteger(Number(tokens[1]))||Number(tokens[1])<=tokens[0].length||Number(tokens[1])>19)return fail('卡号长度无效：请输入大于 BIN 位数且不超过 19 的整数（如 19）','length');
+  const rawOut=fakeCard(tokens[0]+','+tokens[1]);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','length');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','bin');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RPL'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYFakecardLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function fakeCard(s){
   const p=String(s).trim().split(/[,，\s]+/);
   const bin=/^\d{6,8}$/.test(p[0]||'')?p[0]:'622202';
@@ -7120,6 +7146,6 @@ function mdTableSort(s){
 
 
 const GEN={ pw:pwGen,pin:pinGen,uuid:uuid4,rand:randStr,score:pwScore,batch:secbatchUnitWrap,phrase:pwPhrase,weak:pwWeak,entropy:secentropyUnitWrap,policy:pwPolicy,maskall:maskAll,uuidinfo:uuidInfo,secretscan:secretScan,token:randomToken,
- pwdvariant:pwdVariant,pwdpolicy:pwdPolicyGen,pinbatch:pinBatch,jsonmask:jsonMask,masksecrets:maskSecrets,fakeid:fakeId,fakecard:fakeCard,totp:totpCode,otpuri:otpUri,strengthbatch:strengthBatch };
+ pwdvariant:pwdVariant,pwdpolicy:pwdPolicyGen,pinbatch:pinBatch,jsonmask:jsonMask,masksecrets:maskSecrets,fakeid:fakeId,fakecard:fakecardUnitWrap,totp:totpCode,otpuri:otpUri,strengthbatch:strengthBatch };
 
 window.TOOLSET_GEN=GEN;

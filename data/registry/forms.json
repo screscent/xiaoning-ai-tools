@@ -70563,6 +70563,78 @@
      }
     }
    ]
+  },
+  "sec::fakecard": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "bin",
+     "type": "text",
+     "label": "BIN（6–8 位数字）",
+     "default": "622202",
+     "placeholder": "例如 622202"
+    },
+    {
+     "id": "length",
+     "type": "number",
+     "label": "卡号长度",
+     "default": "19",
+     "step": "1",
+     "placeholder": "例如 19"
+    }
+   ],
+   "compose": "{bin},{length}",
+   "example": "622202,19",
+   "submitLabel": "生成",
+   "hint": "测试银行卡：填写 BIN 与卡号长度后点击「生成」得到通过 Luhn 校验的测试卡号；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 fakecard 统计 TSV。",
+   "empty": "填写 BIN 与卡号长度后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "测试银行卡 结果",
+    "tag": "fakecard · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-fakecard-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-fakecard-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "622202 · 19 位",
+     "values": {
+      "bin": "622202",
+      "length": "19"
+     }
+    },
+    {
+     "label": "411111 · 16 位",
+     "values": {
+      "bin": "411111",
+      "length": "16"
+     }
+    },
+    {
+     "label": "520000 · 16 位",
+     "values": {
+      "bin": "520000",
+      "length": "16"
+     }
+    },
+    {
+     "label": "622202 · 12 位",
+     "values": {
+      "bin": "622202",
+      "length": "12"
+     }
+    }
+   ]
   }
  }
 }
