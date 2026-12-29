@@ -69522,6 +69522,78 @@
      }
     }
    ]
+  },
+  "travel::packing": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "days",
+     "type": "number",
+     "label": "出行天数（天）",
+     "default": "3",
+     "step": "1",
+     "placeholder": "例如 3"
+    },
+    {
+     "id": "weather",
+     "type": "text",
+     "label": "天气（如 晴/雨/冷/热）",
+     "default": "晴",
+     "placeholder": "例如 晴"
+    }
+   ],
+   "compose": "{days},{weather}",
+   "example": "3,晴",
+   "submitLabel": "查询",
+   "hint": "出行清单：填写出行天数与天气后点击「查询」得到按条件生成的打包清单；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 packing 统计 TSV。",
+   "empty": "填写出行天数与天气后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "出行清单 结果",
+    "tag": "packing · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-packing-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-packing-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "3 天 晴",
+     "values": {
+      "days": "3",
+      "weather": "晴"
+     }
+    },
+    {
+     "label": "5 天 雨",
+     "values": {
+      "days": "5",
+      "weather": "雨"
+     }
+    },
+    {
+     "label": "2 天 冷",
+     "values": {
+      "days": "2",
+      "weather": "冷"
+     }
+    },
+    {
+     "label": "7 天 热",
+     "values": {
+      "days": "7",
+      "weather": "热"
+     }
+    }
+   ]
   }
  }
 }

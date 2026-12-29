@@ -162,6 +162,31 @@ function paceUnitWrap(s){
 
 function pace(s){const p=s.trim().split(/[\s,]+/).map(Number);if(p.length<2)return '格式：5,2（景点数,每天可逛）';const [n,per]=p;if(!(per>0))return '(每天数量需大于 0)';const d=n/per;return `景点 ${n} 个｜每天 ${per} 个\n约需 ${d.toFixed(1)} 天（${Math.ceil(d)} 天含缓冲）\n建议每 3 天留半天机动`}
 function rate(s){const p=s.trim().split(/[\s,]+/).map(Number);if(p.length<2)return '格式：100,7.2（外币金额,汇率）';const [n,r]=p;return `${n} × ${r}\n= ${(n*r).toFixed(2)} 本币\n反向：1 本币 = ${(1/r).toFixed(4)} 外币`}
+function packingUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'days';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写出行天数与天气后点击「查询」','days');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('填写出行天数与天气后点击「查询」','days');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','days');
+  const tokens=t.split(/[,，]/).map(function(x){return x.trim()});
+  if(tokens.length!==2)return fail('格式：天数,天气（如 3,晴）','weather');
+  if(!/^[+-]?\d+$/.test(tokens[0]))return fail('出行天数无效：请输入正整数（如 3）','days');
+  if(!isFinite(Number(tokens[0])))return fail('数值超出范围：请输入有限数值','days');
+  if(!(Number(tokens[0])>0))return fail('出行天数无效：请输入大于 0 的整数（如 3）','days');
+  if(!/^[\u4e00-\u9fa5A-Za-z]{1,12}$/.test(tokens[1]))return fail('天气无效：请输入 1–12 位中文或英文字母（如 晴、雨、冷、热）','weather');
+  const rawOut=packing(tokens[0]+','+tokens[1]);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','days');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','days');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RNB'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPackingLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function packing(s){const p=s.trim().split(/[\s,，]+/);const days=parseInt(p[0])||3;const w=(p[1]||'').toLowerCase();const rain=/雨|rain/.test(w);const cold=/冷|cold|雪/.test(w);const hot=/热|hot|晴/.test(w);const base=['证件/身份证','手机+充电器','充电宝（≤100Wh）','现金+银行卡','常用药','洗漱包'];if(rain)base.push('折叠伞/雨衣','防水袋');if(cold)base.push('保暖外套','手套围巾');if(hot)base.push('防晒霜','遮阳帽');base.push(`换洗衣物 ×${Math.min(days,5)} 套`);return `${days} 天${w?'｜'+p[1]:''} 清单（${base.length} 项）：\n`+base.map((x,i)=>`${i+1}. ${x}`).join('\n')}
 
 // ===== R1613 出行补充（退税 / 行李 / 过路费 / 现金 / 碳排 / 到达 / 预算 / 房间）=====
@@ -381,6 +406,6 @@ function roomShare(s){
   return '需要 '+rooms+' 间\n'+(left?('其中 '+left+' 间少 1 人'):'刚好住满');
 }
 
-const GEN={ tzdiff:tzDiff,flighttime:flightTimeUnitWrap,mileage:mileageUnitWrap,costperkm:costPerKmUnitWrap,splitbill:splitBill,luggage:luggageUnitWrap,jetlag:jetLagUnitWrap,staydays:stayDays,visastay:visaStay,pace:paceUnitWrap,rate:rate,packing:packing,taxrefund:taxRefund,baggagefee:baggageFeeUnitWrap,roadtrip:roadToll,cashsplit:cashSplitUnitWrap,flightcarbon:flightCarbonUnitWrap,arrival:arrivalUnitWrap,tripbudget:tripBudget,splitnights:splitNights,drivetime:driveTimeUnitWrap,roomshare:roomShare };
+const GEN={ tzdiff:tzDiff,flighttime:flightTimeUnitWrap,mileage:mileageUnitWrap,costperkm:costPerKmUnitWrap,splitbill:splitBill,luggage:luggageUnitWrap,jetlag:jetLagUnitWrap,staydays:stayDays,visastay:visaStay,pace:paceUnitWrap,rate:rate,packing:packingUnitWrap,taxrefund:taxRefund,baggagefee:baggageFeeUnitWrap,roadtrip:roadToll,cashsplit:cashSplitUnitWrap,flightcarbon:flightCarbonUnitWrap,arrival:arrivalUnitWrap,tripbudget:tripBudget,splitnights:splitNights,drivetime:driveTimeUnitWrap,roomshare:roomShare };
 
 window.TOOLSET_GEN=GEN;
