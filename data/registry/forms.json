@@ -69740,6 +69740,79 @@
      }
     }
    ]
+  },
+  "travel::roomshare": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "people",
+     "type": "number",
+     "label": "人数",
+     "default": "5",
+     "step": "1",
+     "placeholder": "例如 5"
+    },
+    {
+     "id": "per",
+     "type": "number",
+     "label": "每间可住人数",
+     "default": "2",
+     "step": "1",
+     "placeholder": "例如 2"
+    }
+   ],
+   "compose": "{people},{per}",
+   "example": "5,2",
+   "submitLabel": "查询",
+   "hint": "房间数量估算：填写人数与每间可住人数后点击「查询」得到房间数与余量；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 roomshare 统计 TSV。",
+   "empty": "填写人数与每间可住人数后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "房间数量估算 结果",
+    "tag": "roomshare · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-roomshare-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-roomshare-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "5 人 2 人/间",
+     "values": {
+      "people": "5",
+      "per": "2"
+     }
+    },
+    {
+     "label": "4 人 2 人/间",
+     "values": {
+      "people": "4",
+      "per": "2"
+     }
+    },
+    {
+     "label": "10 人 3 人/间",
+     "values": {
+      "people": "10",
+      "per": "3"
+     }
+    },
+    {
+     "label": "6 人 4 人/间",
+     "values": {
+      "people": "6",
+      "per": "4"
+     }
+    }
+   ]
   }
  }
 }
