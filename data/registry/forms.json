@@ -71046,6 +71046,67 @@
      }
     }
    ]
+  },
+  "sec::pin": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "length",
+     "type": "number",
+     "label": "位数（3–12）",
+     "default": "6",
+     "step": "1",
+     "placeholder": "例如 6"
+    }
+   ],
+   "compose": "{length}",
+   "example": "6",
+   "submitLabel": "生成",
+   "hint": "随机 PIN：填写位数后点击「生成」得到数字 PIN 与统计账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 pin 统计 TSV。",
+   "empty": "填写位数后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "随机 PIN 结果",
+    "tag": "pin · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-pin-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-pin-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 6 位",
+     "values": {
+      "length": "6"
+     }
+    },
+    {
+     "label": "4 位",
+     "values": {
+      "length": "4"
+     }
+    },
+    {
+     "label": "8 位",
+     "values": {
+      "length": "8"
+     }
+    },
+    {
+     "label": "12 位",
+     "values": {
+      "length": "12"
+     }
+    }
+   ]
   }
  }
 }
