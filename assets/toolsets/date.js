@@ -3871,6 +3871,31 @@ function cnDayNum(n){
   const t=Math.floor(n/10),r=n%10;
   return CN_DIGIT[t]+'十'+(r?CN_DIGIT[r]:'');
 }
+function cnDateUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'date';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写日期后点击「查询」','date');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('填写日期后点击「查询」','date');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','date');
+  const m=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(!m)return fail('格式：YYYY-MM-DD（如 2026-11-14）','date');
+  const y=+m[1],mo=+m[2],d=+m[3];
+  const ye=y<100?1900+y:y;
+  const md=[31,((ye%4===0&&ye%100!==0)||ye%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];
+  if(mo<1||mo>12||d<1||d>md[mo-1])return fail('日期无效：请输入真实日期（如 2026-11-14）','date');
+  const rawOut=cnDate(t);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','date');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','date');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RMC'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDateCndateLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function cnDate(s){
   const m=String(s).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
   if(!m)return '格式：2026-11-14';
@@ -6399,6 +6424,6 @@ function mdList(s){
 }
 
 
-const GEN={ ts:dateTs,diff:dateDiff2,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmt,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCal,zodiac:zodiacInfo,nthworkday:nthWorkday,workdayadd:workdayShift,cndate:cnDate,span:dateSpan,age:ageCalcUnitWrap,duration:durationFmt,monthdiff:dateMonthDiff,worklist:dateWorkdayList,zones:dateZoneGrid };
+const GEN={ ts:dateTs,diff:dateDiff2,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmt,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCal,zodiac:zodiacInfo,nthworkday:nthWorkday,workdayadd:workdayShift,cndate:cnDateUnitWrap,span:dateSpan,age:ageCalcUnitWrap,duration:durationFmt,monthdiff:dateMonthDiff,worklist:dateWorkdayList,zones:dateZoneGrid };
 
 window.TOOLSET_GEN=GEN;

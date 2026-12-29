@@ -68020,6 +68020,65 @@
      }
     }
    ]
+  },
+  "date::cndate": {
+   "toolset": "date",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "date",
+     "type": "date",
+     "label": "日期",
+     "default": "2026-11-14"
+    }
+   ],
+   "compose": "{date}",
+   "example": "2026-11-14",
+   "submitLabel": "查询",
+   "hint": "中文大写日期：选择日期后点击「查询」得到中文大写年月日与星期；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 cndate 统计 TSV。",
+   "empty": "填写日期后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "中文大写日期 结果",
+    "tag": "cndate · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "date-cndate-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "date-cndate-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "2026-11-14 示例",
+     "values": {
+      "date": "2026-11-14"
+     }
+    },
+    {
+     "label": "2026-01-01 年初",
+     "values": {
+      "date": "2026-01-01"
+     }
+    },
+    {
+     "label": "2026-10-10 整十",
+     "values": {
+      "date": "2026-10-10"
+     }
+    },
+    {
+     "label": "2026-12-31 年末",
+     "values": {
+      "date": "2026-12-31"
+     }
+    }
+   ]
   }
  }
 }
