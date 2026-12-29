@@ -68866,6 +68866,78 @@
      }
     }
    ]
+  },
+  "travel::cashsplit": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "amt",
+     "type": "number",
+     "label": "金额",
+     "default": "888",
+     "step": "any",
+     "placeholder": "例如 888"
+    },
+    {
+     "id": "notes",
+     "type": "text",
+     "label": "面额列表（逗号分隔）",
+     "default": "100,50,20,10",
+     "placeholder": "例如 100,50,20,10"
+    }
+   ],
+   "compose": "{amt},{notes}",
+   "example": "888,100,50,20,10",
+   "submitLabel": "查询",
+   "hint": "现金面额拆分：填写金额与面额列表（逗号分隔）后点击「查询」得到各面额张数与余数；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 cashsplit 统计 TSV。",
+   "empty": "填写金额与面额列表后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "现金面额拆分 结果",
+    "tag": "cashsplit · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-cashsplit-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-cashsplit-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "888 元 100/50/20/10",
+     "values": {
+      "amt": "888",
+      "notes": "100,50,20,10"
+     }
+    },
+    {
+     "label": "500 元 100/50/20/10",
+     "values": {
+      "amt": "500",
+      "notes": "100,50,20,10"
+     }
+    },
+    {
+     "label": "5 元 10/20",
+     "values": {
+      "amt": "5",
+      "notes": "10,20"
+     }
+    },
+    {
+     "label": "120 元 50/50/20",
+     "values": {
+      "amt": "120",
+      "notes": "50,50,20"
+     }
+    }
+   ]
   }
  }
 }

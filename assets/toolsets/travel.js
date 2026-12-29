@@ -60,6 +60,34 @@ function roadToll(s){
   const [km,per]=p;
   return '里程 '+km+' km × '+per+' 元 = '+fmtT(km*per)+' 元\n（往返需 ×2）';
 }
+function cashSplitUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'amt';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写金额与面额列表后点击「查询」','amt');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('填写金额与面额列表后点击「查询」','amt');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','amt');
+  const tokens=t.split(/[,，]/).map(function(x){return x.trim()});
+  if(tokens.length<2)return fail('格式：金额,面额列表（如 888,100,50,20,10）','notes');
+  const N_RE=/^[+-]?\d+(?:\.\d+)?$/;
+  if(!N_RE.test(tokens[0]))return fail('金额无效：请输入数字（如 888）','amt');
+  if(Math.round(Number(tokens[0]))<0)return fail('金额无效：请输入非负金额（如 888）','amt');
+  for(let i=1;i<tokens.length;i++){
+    if(!N_RE.test(tokens[i]))return fail('面额无效：请输入数字（如 100,50,20,10）','notes');
+    if(Number(tokens[i])<=0)return fail('面额无效：请输入大于 0 的面额','notes');
+  }
+  const rawOut=cashSplit(tokens.join(','));
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','amt');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','amt');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RMR'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYCashsplitLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function cashSplit(s){
   const p=String(s).split(/[,，\s]+/).map(Number).filter(x=>isFinite(x));
   if(p.length<2)return '参数：金额, 面额列表（如 888,100,50,20,10）';
@@ -148,6 +176,6 @@ function roomShare(s){
   return '需要 '+rooms+' 间\n'+(left?('其中 '+left+' 间少 1 人'):'刚好住满');
 }
 
-const GEN={ tzdiff:tzDiff,flighttime:flightTime,mileage:mileage,costperkm:costPerKm,splitbill:splitBill,luggage:luggage,jetlag:jetlag,staydays:stayDays,visastay:visaStay,pace:pace,rate:rate,packing:packing,taxrefund:taxRefund,baggagefee:baggageFeeUnitWrap,roadtrip:roadToll,cashsplit:cashSplit,flightcarbon:flightCarbon,arrival:arrivalUnitWrap,tripbudget:tripBudget,splitnights:splitNights,drivetime:driveTime,roomshare:roomShare };
+const GEN={ tzdiff:tzDiff,flighttime:flightTime,mileage:mileage,costperkm:costPerKm,splitbill:splitBill,luggage:luggage,jetlag:jetlag,staydays:stayDays,visastay:visaStay,pace:pace,rate:rate,packing:packing,taxrefund:taxRefund,baggagefee:baggageFeeUnitWrap,roadtrip:roadToll,cashsplit:cashSplitUnitWrap,flightcarbon:flightCarbon,arrival:arrivalUnitWrap,tripbudget:tripBudget,splitnights:splitNights,drivetime:driveTime,roomshare:roomShare };
 
 window.TOOLSET_GEN=GEN;
