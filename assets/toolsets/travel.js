@@ -30,6 +30,34 @@ function flightTimeUnitWrap(s){
 }
 
 function flightTime(s){const p=s.trim().split(/[\s,]+/).map(Number);if(p.length<2)return '格式：2100,800（距离km,巡航km/h）';const [d,v]=p;if(!(v>0))return '(速度需大于 0)';const h=d/v+0.6;return `距离 ${d} km｜巡航 ${v} km/h\n空中 ${(d/v).toFixed(1)} h\n含起降滑行约 ${h.toFixed(1)} h（${Math.floor(h)} 小时 ${Math.round(h%1*60)} 分）`}
+function mileageUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'dist';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写里程、百公里油耗与油价后点击「查询」','dist');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('填写里程、百公里油耗与油价后点击「查询」','dist');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','dist');
+  const tokens=t.split(/[,，]/).map(function(x){return x.trim()});
+  if(tokens.length!==3)return fail('格式：里程,百公里油耗,油价（如 500,7.5,8.2）','price');
+  const N_RE=/^[+-]?\d+(?:\.\d+)?$/;
+  if(!N_RE.test(tokens[0]))return fail('里程无效：请输入数字（如 500）','dist');
+  if(!N_RE.test(tokens[1]))return fail('百公里油耗无效：请输入数字（如 7.5）','fuel');
+  if(!N_RE.test(tokens[2]))return fail('油价无效：请输入数字（如 8.2）','price');
+  if(!(Number(tokens[0])>0))return fail('里程无效：请输入大于 0 的里程（如 500）','dist');
+  if(!(Number(tokens[1])>0))return fail('百公里油耗无效：请输入大于 0 的数值（如 7.5）','fuel');
+  if(Number(tokens[2])<0)return fail('油价无效：请输入非负数字（如 8.2）','price');
+  const rawOut=mileage(tokens[0]+','+tokens[1]+','+tokens[2]);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','dist');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','dist');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RMW'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYMileageLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function mileage(s){const p=s.trim().split(/[\s,]+/).map(Number);if(p.length<3)return '格式：500,7.5,8.2（里程km,百公里油耗L,油价元/L）';const [d,l,pr]=p;const liters=d/100*l;return `里程 ${d} km\n耗油 ${liters.toFixed(1)} L\n油费 ${(liters*pr).toFixed(2)} 元\n每公里 ${(liters*pr/d).toFixed(3)} 元`}
 function costPerKmUnitWrap(s){
   const LIMITS={input:1000,output:10000};
@@ -283,6 +311,6 @@ function roomShare(s){
   return '需要 '+rooms+' 间\n'+(left?('其中 '+left+' 间少 1 人'):'刚好住满');
 }
 
-const GEN={ tzdiff:tzDiff,flighttime:flightTimeUnitWrap,mileage:mileage,costperkm:costPerKmUnitWrap,splitbill:splitBill,luggage:luggage,jetlag:jetlag,staydays:stayDays,visastay:visaStay,pace:pace,rate:rate,packing:packing,taxrefund:taxRefund,baggagefee:baggageFeeUnitWrap,roadtrip:roadToll,cashsplit:cashSplitUnitWrap,flightcarbon:flightCarbonUnitWrap,arrival:arrivalUnitWrap,tripbudget:tripBudget,splitnights:splitNights,drivetime:driveTimeUnitWrap,roomshare:roomShare };
+const GEN={ tzdiff:tzDiff,flighttime:flightTimeUnitWrap,mileage:mileageUnitWrap,costperkm:costPerKmUnitWrap,splitbill:splitBill,luggage:luggage,jetlag:jetlag,staydays:stayDays,visastay:visaStay,pace:pace,rate:rate,packing:packing,taxrefund:taxRefund,baggagefee:baggageFeeUnitWrap,roadtrip:roadToll,cashsplit:cashSplitUnitWrap,flightcarbon:flightCarbonUnitWrap,arrival:arrivalUnitWrap,tripbudget:tripBudget,splitnights:splitNights,drivetime:driveTimeUnitWrap,roomshare:roomShare };
 
 window.TOOLSET_GEN=GEN;

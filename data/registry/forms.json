@@ -69242,6 +69242,91 @@
      }
     }
    ]
+  },
+  "travel::mileage": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "dist",
+     "type": "number",
+     "label": "里程（km）",
+     "default": "500",
+     "step": "any",
+     "placeholder": "例如 500"
+    },
+    {
+     "id": "fuel",
+     "type": "number",
+     "label": "百公里油耗（L）",
+     "default": "7.5",
+     "step": "any",
+     "placeholder": "例如 7.5"
+    },
+    {
+     "id": "price",
+     "type": "number",
+     "label": "油价（元/L）",
+     "default": "8.2",
+     "step": "any",
+     "placeholder": "例如 8.2"
+    }
+   ],
+   "compose": "{dist},{fuel},{price}",
+   "example": "500,7.5,8.2",
+   "submitLabel": "查询",
+   "hint": "油耗与油费：填写里程、百公里油耗与油价后点击「查询」得到耗油量、油费与每公里油费；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 mileage 统计 TSV。",
+   "empty": "填写里程、百公里油耗与油价后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "油耗与油费 结果",
+    "tag": "mileage · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-mileage-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-mileage-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "500 km 7.5L 8.2元",
+     "values": {
+      "dist": "500",
+      "fuel": "7.5",
+      "price": "8.2"
+     }
+    },
+    {
+     "label": "1000 km 8L 7.5元",
+     "values": {
+      "dist": "1000",
+      "fuel": "8",
+      "price": "7.5"
+     }
+    },
+    {
+     "label": "300 km 6L 8元",
+     "values": {
+      "dist": "300",
+      "fuel": "6",
+      "price": "8"
+     }
+    },
+    {
+     "label": "120 km 9.5L 8.5元",
+     "values": {
+      "dist": "120",
+      "fuel": "9.5",
+      "price": "8.5"
+     }
+    }
+   ]
   }
  }
 }
