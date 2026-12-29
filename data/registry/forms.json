@@ -68938,6 +68938,79 @@
      }
     }
    ]
+  },
+  "travel::costperkm": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "cost",
+     "type": "number",
+     "label": "总花费（元）",
+     "default": "300",
+     "step": "any",
+     "placeholder": "例如 300"
+    },
+    {
+     "id": "dist",
+     "type": "number",
+     "label": "里程（km）",
+     "default": "420",
+     "step": "any",
+     "placeholder": "例如 420"
+    }
+   ],
+   "compose": "{cost},{dist}",
+   "example": "300,420",
+   "submitLabel": "查询",
+   "hint": "每公里成本：填写总花费与里程后点击「查询」得到每公里与每百公里成本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 costperkm 统计 TSV。",
+   "empty": "填写总花费与里程后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "每公里成本 结果",
+    "tag": "costperkm · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-costperkm-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-costperkm-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "300 元 420 km",
+     "values": {
+      "cost": "300",
+      "dist": "420"
+     }
+    },
+    {
+     "label": "500 元 1000 km",
+     "values": {
+      "cost": "500",
+      "dist": "1000"
+     }
+    },
+    {
+     "label": "120 元 150 km",
+     "values": {
+      "cost": "120",
+      "dist": "150"
+     }
+    },
+    {
+     "label": "45.5 元 13 km",
+     "values": {
+      "cost": "45.5",
+      "dist": "13"
+     }
+    }
+   ]
   }
  }
 }
