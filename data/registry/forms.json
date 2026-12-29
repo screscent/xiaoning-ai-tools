@@ -67054,6 +67054,91 @@
      }
     }
    ]
+  },
+  "salary::sickpay": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "wage",
+     "type": "number",
+     "label": "月薪（元）",
+     "default": "8000",
+     "step": "any",
+     "placeholder": "例如 8000"
+    },
+    {
+     "id": "rate",
+     "type": "number",
+     "label": "病假系数（%）",
+     "default": "70",
+     "step": "any",
+     "placeholder": "例如 70"
+    },
+    {
+     "id": "days",
+     "type": "number",
+     "label": "病假天数",
+     "default": "5",
+     "step": "any",
+     "placeholder": "例如 5"
+    }
+   ],
+   "compose": "{wage},{rate},{days}",
+   "example": "8000,70,5",
+   "submitLabel": "计算",
+   "hint": "病假工资计算：输入月薪、病假系数与天数后点击「计算」得到病假工资；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 sickpay 统计 TSV。",
+   "empty": "请输入月薪、病假系数与天数：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "病假工资计算 结果",
+    "tag": "sickpay · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-sickpay-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-sickpay-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "8000 70 5",
+     "values": {
+      "wage": "8000",
+      "rate": "70",
+      "days": "5"
+     }
+    },
+    {
+     "label": "10000 80 10",
+     "values": {
+      "wage": "10000",
+      "rate": "80",
+      "days": "10"
+     }
+    },
+    {
+     "label": "6000 60 3",
+     "values": {
+      "wage": "6000",
+      "rate": "60",
+      "days": "3"
+     }
+    },
+    {
+     "label": "12000 100 22",
+     "values": {
+      "wage": "12000",
+      "rate": "100",
+      "days": "22"
+     }
+    }
+   ]
   }
  }
 }
