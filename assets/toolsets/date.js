@@ -3851,6 +3851,32 @@ function dateSpan(s){
   return '两区间重叠\n交集 '+iso(start)+' ~ '+iso(end)+'（'+days+' 天）\n'+
     '区间1 '+iso(s1)+' ~ '+iso(e1)+'\n区间2 '+iso(s2)+' ~ '+iso(e2);
 }
+function ageCalcUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'birth';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('请输入出生日期与参考日期：点击「计算」','birth');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('请输入出生日期与参考日期：点击「计算」','birth');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','birth');
+  const tokens=t.split(/[,\s]+/).filter(function(x){return x!==''});
+  if(tokens.length!==2)return fail('格式：出生日期,参考日期（如 1990-08-15,2026-11-15）',tokens.length===0?'birth':'ref');
+  const parseD=function(ds){const m=ds.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return null;const y=+m[1],mo=+m[2],d=+m[3];const md=[31,((y%4===0&&y%100!==0)||y%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];if(mo<1||mo>12||d<1||d>md[mo-1])return null;return [y,mo,d];};
+  const b=parseD(tokens[0]); if(!b)return fail('出生日期无效：请输入真实日期（YYYY-MM-DD）','birth');
+  const r=parseD(tokens[1]); if(!r)return fail('参考日期无效：请输入真实日期（YYYY-MM-DD）','ref');
+  const cmp=function(a,c){if(a[0]!==c[0])return a[0]-c[0];if(a[1]!==c[1])return a[1]-c[1];return a[2]-c[2];};
+  if(cmp(b,r)>0)return fail('出生日期晚于参考日期','birth');
+  const rawOut=ageCalc(tokens[0]+','+tokens[1]);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','birth');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','birth');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RLX'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDateAgeLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function ageCalc(s){
   const p=String(s).split(/[\s,，]+/).map(x=>x.trim()).filter(Boolean);
   if(!p.length)return '请输入 出生日期[,参考日期]，如 1990-08-15,2026-11-15';
@@ -6328,6 +6354,6 @@ function mdList(s){
 }
 
 
-const GEN={ ts:dateTs,diff:dateDiff2,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTs,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmt,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCal,zodiac:zodiacInfo,nthworkday:nthWorkday,workdayadd:workdayShift,cndate:cnDate,span:dateSpan,age:ageCalc,duration:durationFmt,monthdiff:dateMonthDiff,worklist:dateWorkdayList,zones:dateZoneGrid };
+const GEN={ ts:dateTs,diff:dateDiff2,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTs,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmt,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCal,zodiac:zodiacInfo,nthworkday:nthWorkday,workdayadd:workdayShift,cndate:cnDate,span:dateSpan,age:ageCalcUnitWrap,duration:durationFmt,monthdiff:dateMonthDiff,worklist:dateWorkdayList,zones:dateZoneGrid };
 
 window.TOOLSET_GEN=GEN;

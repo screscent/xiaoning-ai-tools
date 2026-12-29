@@ -67889,6 +67889,75 @@
      }
     }
    ]
+  },
+  "date::age": {
+   "toolset": "date",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "birth",
+     "type": "date",
+     "label": "出生日期",
+     "default": "1990-08-15"
+    },
+    {
+     "id": "ref",
+     "type": "date",
+     "label": "参考日期",
+     "default": "2026-11-15"
+    }
+   ],
+   "compose": "{birth},{ref}",
+   "example": "1990-08-15,2026-11-15",
+   "submitLabel": "计算",
+   "hint": "精确年龄计算：选择出生日期与参考日期后点击「计算」得到岁/月/天、累计天数与下次生日；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 age 统计 TSV。",
+   "empty": "请输入出生日期与参考日期：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "精确年龄计算 结果",
+    "tag": "age · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "date-age-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "date-age-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "36岁 · 1990-08-15",
+     "values": {
+      "birth": "1990-08-15",
+      "ref": "2026-11-15"
+     }
+    },
+    {
+     "label": "26岁 · 2000-01-01",
+     "values": {
+      "birth": "2000-01-01",
+      "ref": "2026-12-07"
+     }
+    },
+    {
+     "label": "41岁 · 1985-06-20",
+     "values": {
+      "birth": "1985-06-20",
+      "ref": "2026-11-15"
+     }
+    },
+    {
+     "label": "16岁 · 2010-05-10",
+     "values": {
+      "birth": "2010-05-10",
+      "ref": "2026-11-15"
+     }
+    }
+   ]
   }
  }
 }
