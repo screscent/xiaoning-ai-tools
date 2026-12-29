@@ -389,6 +389,33 @@ function maskSecrets(s){
   });
   return (n?'已脱敏 '+n+' 处敏感信息':'未发现常见密钥/令牌模式')+'\n\n'+out;
 }
+function fakeidUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'area';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写地区码与生日后点击「生成」','area');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('填写地区码与生日后点击「生成」','area');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','area');
+  const tokens=t.split(/[,，]/).map(function(x){return x.trim()});
+  if(tokens.length!==2&&tokens.length!==3)return fail('格式：地区码,生日,顺序码（如 110101,19900101,123；顺序码留空则随机）','seq');
+  const area=tokens[0],birth=tokens[1],seq=(tokens.length===3?tokens[2]:'');
+  if(!/^[0-9]{6}$/.test(area))return fail('地区码无效：请输入 6 位数字（如 110101）','area');
+  if(!/^[0-9]{8}$/.test(birth))return fail('生日无效：请输入 8 位数字（如 19900101）','birth');
+  const by=Number(birth.slice(0,4)),bm=Number(birth.slice(4,6)),bd=Number(birth.slice(6,8));
+  const dim=[31,((by%4===0&&by%100!==0)||by%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];
+  if(bm<1||bm>12||bd<1||bd>dim[bm-1])return fail('生日无效：请输入有效日期 YYYYMMDD（如 19900101）','birth');
+  if(seq!==''&&!/^[0-9]{3}$/.test(seq))return fail('顺序码无效：请输入 3 位数字（留空则随机生成）（如 123）','seq');
+  const rawOut=fakeId(area+','+birth+','+seq);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','area');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RPQ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYFakeidLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function fakeId(s){
   const p=String(s).trim().split(/[,，\s]+/);
   const area=/^\d{6}$/.test(p[0]||'')?p[0]:'110101';
@@ -7146,6 +7173,6 @@ function mdTableSort(s){
 
 
 const GEN={ pw:pwGen,pin:pinGen,uuid:uuid4,rand:randStr,score:pwScore,batch:secbatchUnitWrap,phrase:pwPhrase,weak:pwWeak,entropy:secentropyUnitWrap,policy:pwPolicy,maskall:maskAll,uuidinfo:uuidInfo,secretscan:secretScan,token:randomToken,
- pwdvariant:pwdVariant,pwdpolicy:pwdPolicyGen,pinbatch:pinBatch,jsonmask:jsonMask,masksecrets:maskSecrets,fakeid:fakeId,fakecard:fakecardUnitWrap,totp:totpCode,otpuri:otpUri,strengthbatch:strengthBatch };
+ pwdvariant:pwdVariant,pwdpolicy:pwdPolicyGen,pinbatch:pinBatch,jsonmask:jsonMask,masksecrets:maskSecrets,fakeid:fakeidUnitWrap,fakecard:fakecardUnitWrap,totp:totpCode,otpuri:otpUri,strengthbatch:strengthBatch };
 
 window.TOOLSET_GEN=GEN;

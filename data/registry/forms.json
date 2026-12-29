@@ -70635,6 +70635,88 @@
      }
     }
    ]
+  },
+  "sec::fakeid": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "area",
+     "type": "text",
+     "label": "地区码（6 位数字）",
+     "default": "110101",
+     "placeholder": "例如 110101"
+    },
+    {
+     "id": "birth",
+     "type": "text",
+     "label": "生日（YYYYMMDD）",
+     "default": "19900101",
+     "placeholder": "例如 19900101"
+    },
+    {
+     "id": "seq",
+     "type": "text",
+     "label": "顺序码（3 位，可留空随机）",
+     "default": "",
+     "placeholder": "留空随机（如 123）"
+    }
+   ],
+   "compose": "{area},{birth},{seq}",
+   "example": "110101,19900101,123",
+   "submitLabel": "生成",
+   "hint": "测试身份证：填写地区码与生日后点击「生成」得到带校验位的 18 位测试号码；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 fakeid 统计 TSV。",
+   "empty": "填写地区码与生日后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "测试身份证 结果",
+    "tag": "fakeid · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-fakeid-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-fakeid-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认（随机顺序码）",
+     "values": {
+      "area": "110101",
+      "birth": "19900101",
+      "seq": ""
+     }
+    },
+    {
+     "label": "北京 1990-05-20 · 123",
+     "values": {
+      "area": "110101",
+      "birth": "19900520",
+      "seq": "123"
+     }
+    },
+    {
+     "label": "上海 1988-12-31 · 888",
+     "values": {
+      "area": "310101",
+      "birth": "19881231",
+      "seq": "888"
+     }
+    },
+    {
+     "label": "广州 2000-02-29 · 007",
+     "values": {
+      "area": "440101",
+      "birth": "20000229",
+      "seq": "007"
+     }
+    }
+   ]
   }
  }
 }
