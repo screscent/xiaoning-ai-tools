@@ -67404,6 +67404,91 @@
      }
     }
    ]
+  },
+  "salary::socialtotal": {
+   "toolset": "salary",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "base",
+     "type": "number",
+     "label": "缴费基数（元）",
+     "default": "10000",
+     "step": "any",
+     "placeholder": "例如 10000"
+    },
+    {
+     "id": "own",
+     "type": "number",
+     "label": "个人合计比例（%）",
+     "default": "10.5",
+     "step": "any",
+     "placeholder": "例如 10.5"
+    },
+    {
+     "id": "corp",
+     "type": "number",
+     "label": "单位合计比例（%）",
+     "default": "27.5",
+     "step": "any",
+     "placeholder": "例如 27.5"
+    }
+   ],
+   "compose": "{base},{own},{corp}",
+   "example": "10000,10.5,27.5",
+   "submitLabel": "计算",
+   "hint": "社保总成本：输入缴费基数、个人合计比例与单位合计比例后点击「计算」得到双方金额与企业成本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 socialtotal 统计 TSV。",
+   "empty": "请输入缴费基数、个人合计比例与单位合计比例：点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "社保总成本 结果",
+    "tag": "socialtotal · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "salary-socialtotal-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "salary-socialtotal-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "10000 10.5 27.5",
+     "values": {
+      "base": "10000",
+      "own": "10.5",
+      "corp": "27.5"
+     }
+    },
+    {
+     "label": "8000 10.5 27.5",
+     "values": {
+      "base": "8000",
+      "own": "10.5",
+      "corp": "27.5"
+     }
+    },
+    {
+     "label": "15000 10.5 27.5",
+     "values": {
+      "base": "15000",
+      "own": "10.5",
+      "corp": "27.5"
+     }
+    },
+    {
+     "label": "20000 10.5 27.5",
+     "values": {
+      "base": "20000",
+      "own": "10.5",
+      "corp": "27.5"
+     }
+    }
+   ]
   }
  }
 }
