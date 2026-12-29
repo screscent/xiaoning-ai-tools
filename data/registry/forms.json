@@ -70903,6 +70903,88 @@
      }
     }
    ]
+  },
+  "sec::otpuri": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "secret",
+     "type": "text",
+     "label": "Base32 密钥",
+     "default": "JBSWY3DPEHPK3PXP",
+     "placeholder": "例如 JBSWY3DPEHPK3PXP"
+    },
+    {
+     "id": "issuer",
+     "type": "text",
+     "label": "发行方",
+     "default": "XiaoNing",
+     "placeholder": "例如 XiaoNing"
+    },
+    {
+     "id": "account",
+     "type": "text",
+     "label": "账号",
+     "default": "user@example.com",
+     "placeholder": "例如 user@example.com"
+    }
+   ],
+   "compose": "{secret},{issuer},{account}",
+   "example": "JBSWY3DPEHPK3PXP,XiaoNing,user@example.com",
+   "submitLabel": "生成",
+   "hint": "验证器 URI：输入 Base32 密钥/发行方/账号后点击「生成」得到 otpauth 绑定链接；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 otpuri 统计 TSV。",
+   "empty": "填写 Base32 密钥后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "验证器 URI 结果",
+    "tag": "otpuri · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-otpuri-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-otpuri-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认示例",
+     "values": {
+      "secret": "JBSWY3DPEHPK3PXP",
+      "issuer": "XiaoNing",
+      "account": "user@example.com"
+     }
+    },
+    {
+     "label": "GitHub 账号",
+     "values": {
+      "secret": "GEZDGNBVGY3TQOJQ",
+      "issuer": "GitHub",
+      "account": "alice@example.com"
+     }
+    },
+    {
+     "label": "中文发行方",
+     "values": {
+      "secret": "JBSWY3DPEHPK3PXP",
+      "issuer": "我的公司",
+      "account": "张三@example.com"
+     }
+    },
+    {
+     "label": "小写与填充",
+     "values": {
+      "secret": "jbswy3dpehpk3pxp====",
+      "issuer": "Acme",
+      "account": "ops@acme.io"
+     }
+    }
+   ]
   }
  }
 }
