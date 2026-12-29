@@ -3,6 +3,32 @@ const TOOLS=[{"key": "tzdiff", "name": "时差换算", "desc": "城市 A 时间 
 
 const TZMAP={北京:8,上海:8,东京:9,首尔:9,新加坡:8,曼谷:7,迪拜:4,伦敦:0,巴黎:1,柏林:1,纽约:-5,洛杉矶:-8,悉尼:11,莫斯科:3};
 function tzDiff(s){const p=s.trim().split(/[,，]/).map(x=>x.trim());if(p.length<3)return '格式：北京,东京,10:00\n可选城市：'+Object.keys(TZMAP).join('/');const a=TZMAP[p[0]],b=TZMAP[p[1]];if(a===undefined||b===undefined)return '(未收录城市)'+p[0]+' / '+p[1];const m=p[2].match(/^(\d{1,2}):(\d{2})$/);if(!m)return '时间格式：10:00';const d=b-a;const t=new Date(2000,0,1,+m[1],+m[2]);t.setHours(t.getHours()+d);return `${p[0]} ${p[2]} → ${p[1]} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}\n时差 ${d>=0?'+':''}${d} 小时`}
+function flightTimeUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'dist';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写距离与巡航速度后点击「查询」','dist');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('填写距离与巡航速度后点击「查询」','dist');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','dist');
+  const tokens=t.split(/[,，]/).map(function(x){return x.trim()});
+  if(tokens.length!==2)return fail('格式：距离,巡航速度（如 2100,800）','speed');
+  const N_RE=/^[+-]?\d+(?:\.\d+)?$/;
+  if(!N_RE.test(tokens[0]))return fail('距离无效：请输入数字（如 2100）','dist');
+  if(!N_RE.test(tokens[1]))return fail('巡航速度无效：请输入数字（如 800）','speed');
+  if(Number(tokens[0])<0)return fail('距离无效：请输入非负数字（如 2100）','dist');
+  if(!(Number(tokens[1])>0))return fail('巡航速度无效：请输入大于 0 的速度（如 800）','speed');
+  const rawOut=flightTime(tokens[0]+','+tokens[1]);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','dist');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','dist');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RMV'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYFlighttimeLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function flightTime(s){const p=s.trim().split(/[\s,]+/).map(Number);if(p.length<2)return '格式：2100,800（距离km,巡航km/h）';const [d,v]=p;if(!(v>0))return '(速度需大于 0)';const h=d/v+0.6;return `距离 ${d} km｜巡航 ${v} km/h\n空中 ${(d/v).toFixed(1)} h\n含起降滑行约 ${h.toFixed(1)} h（${Math.floor(h)} 小时 ${Math.round(h%1*60)} 分）`}
 function mileage(s){const p=s.trim().split(/[\s,]+/).map(Number);if(p.length<3)return '格式：500,7.5,8.2（里程km,百公里油耗L,油价元/L）';const [d,l,pr]=p;const liters=d/100*l;return `里程 ${d} km\n耗油 ${liters.toFixed(1)} L\n油费 ${(liters*pr).toFixed(2)} 元\n每公里 ${(liters*pr/d).toFixed(3)} 元`}
 function costPerKmUnitWrap(s){
@@ -257,6 +283,6 @@ function roomShare(s){
   return '需要 '+rooms+' 间\n'+(left?('其中 '+left+' 间少 1 人'):'刚好住满');
 }
 
-const GEN={ tzdiff:tzDiff,flighttime:flightTime,mileage:mileage,costperkm:costPerKmUnitWrap,splitbill:splitBill,luggage:luggage,jetlag:jetlag,staydays:stayDays,visastay:visaStay,pace:pace,rate:rate,packing:packing,taxrefund:taxRefund,baggagefee:baggageFeeUnitWrap,roadtrip:roadToll,cashsplit:cashSplitUnitWrap,flightcarbon:flightCarbonUnitWrap,arrival:arrivalUnitWrap,tripbudget:tripBudget,splitnights:splitNights,drivetime:driveTimeUnitWrap,roomshare:roomShare };
+const GEN={ tzdiff:tzDiff,flighttime:flightTimeUnitWrap,mileage:mileage,costperkm:costPerKmUnitWrap,splitbill:splitBill,luggage:luggage,jetlag:jetlag,staydays:stayDays,visastay:visaStay,pace:pace,rate:rate,packing:packing,taxrefund:taxRefund,baggagefee:baggageFeeUnitWrap,roadtrip:roadToll,cashsplit:cashSplitUnitWrap,flightcarbon:flightCarbonUnitWrap,arrival:arrivalUnitWrap,tripbudget:tripBudget,splitnights:splitNights,drivetime:driveTimeUnitWrap,roomshare:roomShare };
 
 window.TOOLSET_GEN=GEN;

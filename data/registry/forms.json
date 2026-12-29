@@ -69169,6 +69169,79 @@
      }
     }
    ]
+  },
+  "travel::flighttime": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "dist",
+     "type": "number",
+     "label": "距离（km）",
+     "default": "2100",
+     "step": "any",
+     "placeholder": "例如 2100"
+    },
+    {
+     "id": "speed",
+     "type": "number",
+     "label": "巡航速度（km/h）",
+     "default": "800",
+     "step": "any",
+     "placeholder": "例如 800"
+    }
+   ],
+   "compose": "{dist},{speed}",
+   "example": "2100,800",
+   "submitLabel": "查询",
+   "hint": "飞行时长估算：填写距离与巡航速度后点击「查询」得到空中时长与含起降滑行时长；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 flighttime 统计 TSV。",
+   "empty": "填写距离与巡航速度后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "飞行时长估算 结果",
+    "tag": "flighttime · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-flighttime-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-flighttime-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "2100 km 800 km/h",
+     "values": {
+      "dist": "2100",
+      "speed": "800"
+     }
+    },
+    {
+     "label": "1500 km 900 km/h",
+     "values": {
+      "dist": "1500",
+      "speed": "900"
+     }
+    },
+    {
+     "label": "800 km 750 km/h",
+     "values": {
+      "dist": "800",
+      "speed": "750"
+     }
+    },
+    {
+     "label": "12000 km 900 km/h",
+     "values": {
+      "dist": "12000",
+      "speed": "900"
+     }
+    }
+   ]
   }
  }
 }
