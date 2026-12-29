@@ -69983,6 +69983,77 @@
      }
     }
    ]
+  },
+  "travel::staydays": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "start",
+     "type": "date",
+     "label": "入境日期",
+     "default": "2026-12-01",
+     "placeholder": "例如 2026-12-01"
+    },
+    {
+     "id": "end",
+     "type": "date",
+     "label": "离境日期",
+     "default": "2026-12-10",
+     "placeholder": "例如 2026-12-10"
+    }
+   ],
+   "compose": "{start},{end}",
+   "example": "2026-12-01,2026-12-10",
+   "submitLabel": "查询",
+   "hint": "停留天数：填写入境日期与离境日期后点击「查询」得到相差天数、住宿晚数与含首尾天数；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 staydays 统计 TSV。",
+   "empty": "填写入境日期与离境日期后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "停留天数 结果",
+    "tag": "staydays · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-staydays-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-staydays-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "12-01 → 12-10",
+     "values": {
+      "start": "2026-12-01",
+      "end": "2026-12-10"
+     }
+    },
+    {
+     "label": "12-01 → 12-02",
+     "values": {
+      "start": "2026-12-01",
+      "end": "2026-12-02"
+     }
+    },
+    {
+     "label": "12-01 → 12-31",
+     "values": {
+      "start": "2026-12-01",
+      "end": "2026-12-31"
+     }
+    },
+    {
+     "label": "12-01 → 12-01",
+     "values": {
+      "start": "2026-12-01",
+      "end": "2026-12-01"
+     }
+    }
+   ]
   }
  }
 }
