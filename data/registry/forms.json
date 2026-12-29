@@ -68079,6 +68079,75 @@
      }
     }
    ]
+  },
+  "date::diff": {
+   "toolset": "date",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "start",
+     "type": "date",
+     "label": "开始日期",
+     "default": "2026-01-01"
+    },
+    {
+     "id": "end",
+     "type": "date",
+     "label": "结束日期",
+     "default": "2026-12-31"
+    }
+   ],
+   "compose": "{start},{end}",
+   "example": "2026-01-01,2026-12-31",
+   "submitLabel": "计算",
+   "hint": "日期相差：选择开始与结束日期后点击「计算」得到天数、周数与含首尾天数；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 diff 统计 TSV。",
+   "empty": "选择开始与结束日期后点击「计算」",
+   "result": {
+    "view": "rv06",
+    "title": "日期相差 结果",
+    "tag": "diff · 统计账本",
+    "primaryIndex": 1
+   },
+   "shape": "date-diff-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "date-diff-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "全年 365 天",
+     "values": {
+      "start": "2026-01-01",
+      "end": "2026-12-31"
+     }
+    },
+    {
+     "label": "整月 31 天",
+     "values": {
+      "start": "2026-11-01",
+      "end": "2026-12-01"
+     }
+    },
+    {
+     "label": "倒序 -30 天",
+     "values": {
+      "start": "2026-12-01",
+      "end": "2026-11-01"
+     }
+    },
+    {
+     "label": "闰年 367 天",
+     "values": {
+      "start": "2020-01-01",
+      "end": "2021-01-01"
+     }
+    }
+   ]
   }
  }
 }

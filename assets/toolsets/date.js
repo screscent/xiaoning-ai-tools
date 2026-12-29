@@ -1409,6 +1409,32 @@ function lineMatch(s){
 }
 
 function dateTs(s){const t=s.trim();if(!t)return '请输入时间戳（秒或毫秒）';const n=/^-?\d+$/.test(t)?Number(t):NaN;if(!isNaN(n)){const ms=Math.abs(n)>=1e12?n:n*1000;const d=new Date(ms);return 'ISO: '+d.toISOString()+'\n本地: '+d.toLocaleString('zh-CN')+'\n秒: '+Math.floor(ms/1000)+'\n毫秒: '+ms}const d=new Date(t);if(isNaN(d))return '参数无效：无法解析（可输入秒/毫秒时间戳或日期时间）';return 'ISO: '+d.toISOString()+'\n本地: '+d.toLocaleString('zh-CN')+'\n秒: '+Math.floor(d.getTime()/1000)+'\n毫秒: '+d.getTime()}
+function dateDiffUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'start';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('选择开始与结束日期后点击「计算」','start');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('选择开始与结束日期后点击「计算」','start');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','start');
+  const tokens=t.split(/[\s,，]+/).filter(function(x){return x!==''});
+  if(tokens.length!==2)return fail('格式：开始日期,结束日期（如 2026-01-01,2026-12-31）','end');
+  const D_RE=/^(\d{4})-(\d{2})-(\d{2})$/;
+  const dim=function(y,m){return [31,((y%4===0&&y%100!==0)||y%400===0)?29:28,31,30,31,30,31,31,30,31,30,31][m-1]};
+  const okDate=function(ds){const m=ds.match(D_RE);if(!m)return false;const y=+m[1],mo=+m[2],d=+m[3];return mo>=1&&mo<=12&&d>=1&&d<=dim(y,mo);};
+  if(!okDate(tokens[0]))return fail('开始日期无效：请输入真实日期（YYYY-MM-DD）','start');
+  if(!okDate(tokens[1]))return fail('结束日期无效：请输入真实日期（YYYY-MM-DD）','end');
+  const rawOut=dateDiff2(tokens[0]+','+tokens[1]);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','start');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','start');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RMD'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDateDiffLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function dateDiff2(s){const p=s.trim().split(/[\s,，]+/).filter(Boolean);if(p.length<2)return '请输入 开始日期,结束日期（如 2026-01-01,2026-12-31）';const a=new Date(p[0]),b=new Date(p[1]);if(isNaN(a)||isNaN(b))return '参数无效：日期无效';const d=Math.round((b-a)/86400000);return p[0]+' → '+p[1]+'\n相差 '+d+' 天｜'+(Math.abs(d)/7).toFixed(1)+' 周\n含首尾 '+(Math.abs(d)+1)+' 天'}
 function dateAdd(s){
   const m=s.trim().match(/^(\d{4}-\d{2}-\d{2})\s*[,，]?\s*([+-]?\d+)$/);
@@ -6424,6 +6450,6 @@ function mdList(s){
 }
 
 
-const GEN={ ts:dateTs,diff:dateDiff2,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmt,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCal,zodiac:zodiacInfo,nthworkday:nthWorkday,workdayadd:workdayShift,cndate:cnDateUnitWrap,span:dateSpan,age:ageCalcUnitWrap,duration:durationFmt,monthdiff:dateMonthDiff,worklist:dateWorkdayList,zones:dateZoneGrid };
+const GEN={ ts:dateTs,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmt,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCal,zodiac:zodiacInfo,nthworkday:nthWorkday,workdayadd:workdayShift,cndate:cnDateUnitWrap,span:dateSpan,age:ageCalcUnitWrap,duration:durationFmt,monthdiff:dateMonthDiff,worklist:dateWorkdayList,zones:dateZoneGrid };
 
 window.TOOLSET_GEN=GEN;
