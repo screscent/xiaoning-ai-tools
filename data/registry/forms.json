@@ -69898,6 +69898,91 @@
      }
     }
    ]
+  },
+  "travel::splitnights": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "total",
+     "type": "number",
+     "label": "住宿总价（元）",
+     "default": "1200",
+     "step": "any",
+     "placeholder": "例如 1200"
+    },
+    {
+     "id": "nights",
+     "type": "number",
+     "label": "晚数",
+     "default": "3",
+     "step": "any",
+     "placeholder": "例如 3"
+    },
+    {
+     "id": "people",
+     "type": "number",
+     "label": "人数",
+     "default": "2",
+     "step": "any",
+     "placeholder": "例如 2"
+    }
+   ],
+   "compose": "{total},{nights},{people}",
+   "example": "1200,3,2",
+   "submitLabel": "查询",
+   "hint": "住宿费用分摊：填写住宿总价、晚数、人数后点击「查询」得到每人每晚与每人合计；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 splitnights 统计 TSV。",
+   "empty": "填写住宿总价、晚数、人数后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "住宿费用分摊 结果",
+    "tag": "splitnights · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-splitnights-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-splitnights-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "1200 元 3 晚 2 人",
+     "values": {
+      "total": "1200",
+      "nights": "3",
+      "people": "2"
+     }
+    },
+    {
+     "label": "900 元 2 晚 3 人",
+     "values": {
+      "total": "900",
+      "nights": "2",
+      "people": "3"
+     }
+    },
+    {
+     "label": "2400 元 5 晚 4 人",
+     "values": {
+      "total": "2400",
+      "nights": "5",
+      "people": "4"
+     }
+    },
+    {
+     "label": "600 元 4 晚 2 人",
+     "values": {
+      "total": "600",
+      "nights": "4",
+      "people": "2"
+     }
+    }
+   ]
   }
  }
 }

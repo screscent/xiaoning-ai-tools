@@ -436,6 +436,35 @@ function tripBudget(s){
   const h=total*hotel,f=total*food,o=total-h-f;
   return '总预算 '+total+'｜天数 '+days+'\n住宿 '+fmtT(h)+'（每晚 '+fmtT(h/days)+'）\n餐饮 '+fmtT(f)+'（每天 '+fmtT(f/days)+'）\n其他 '+fmtT(o)+'（每天 '+fmtT(o/days)+'）';
 }
+function splitnightsUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'total';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写住宿总价、晚数、人数后点击「查询」','total');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('填写住宿总价、晚数、人数后点击「查询」','total');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','total');
+  const tokens=t.split(/[,，]/).map(function(x){return x.trim()});
+  if(tokens.length!==3)return fail('格式：住宿总价,晚数,人数（如 1200,3,2）','people');
+  const N_RE=/^[+-]?\d+(?:\.\d+)?$/;
+  if(!N_RE.test(tokens[0]))return fail('住宿总价无效：请输入数字（如 1200）','total');
+  if(!N_RE.test(tokens[1]))return fail('晚数无效：请输入数字（如 3）','nights');
+  if(!N_RE.test(tokens[2]))return fail('人数无效：请输入数字（如 2）','people');
+  if(!isFinite(Number(tokens[0]))||!isFinite(Number(tokens[1]))||!isFinite(Number(tokens[2])))return fail('数值超出范围：请输入有限数值','total');
+  if(Number(tokens[0])<0)return fail('住宿总价无效：请输入非负数字（如 1200）','total');
+  if(!(Number(tokens[1])>0))return fail('晚数无效：请输入大于 0 的数字（如 3）','nights');
+  if(!(Number(tokens[2])>0))return fail('人数无效：请输入大于 0 的数字（如 2）','people');
+  const rawOut=splitNights(tokens[0]+','+tokens[1]+','+tokens[2]);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','total');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','total');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RNU'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSplitnightsLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function splitNights(s){
   const p=String(s).split(/[,，\s]+/).map(Number);
   if(p.length<3||p.some(x=>!isFinite(x)))return '参数：住宿总价, 晚数, 人数';
@@ -516,6 +545,6 @@ function roomShare(s){
   return '需要 '+rooms+' 间\n'+(left?('其中 '+left+' 间少 1 人'):'刚好住满');
 }
 
-const GEN={ tzdiff:tzDiff,flighttime:flightTimeUnitWrap,mileage:mileageUnitWrap,costperkm:costPerKmUnitWrap,splitbill:splitbillUnitWrap,luggage:luggageUnitWrap,jetlag:jetLagUnitWrap,staydays:stayDays,visastay:visaStay,pace:paceUnitWrap,rate:travelRateUnitWrap,packing:packingUnitWrap,taxrefund:taxRefund,baggagefee:baggageFeeUnitWrap,roadtrip:roadtripUnitWrap,cashsplit:cashSplitUnitWrap,flightcarbon:flightCarbonUnitWrap,arrival:arrivalUnitWrap,tripbudget:tripBudget,splitnights:splitNights,drivetime:driveTimeUnitWrap,roomshare:roomshareUnitWrap };
+const GEN={ tzdiff:tzDiff,flighttime:flightTimeUnitWrap,mileage:mileageUnitWrap,costperkm:costPerKmUnitWrap,splitbill:splitbillUnitWrap,luggage:luggageUnitWrap,jetlag:jetLagUnitWrap,staydays:stayDays,visastay:visaStay,pace:paceUnitWrap,rate:travelRateUnitWrap,packing:packingUnitWrap,taxrefund:taxRefund,baggagefee:baggageFeeUnitWrap,roadtrip:roadtripUnitWrap,cashsplit:cashSplitUnitWrap,flightcarbon:flightCarbonUnitWrap,arrival:arrivalUnitWrap,tripbudget:tripBudget,splitnights:splitnightsUnitWrap,drivetime:driveTimeUnitWrap,roomshare:roomshareUnitWrap };
 
 window.TOOLSET_GEN=GEN;
