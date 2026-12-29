@@ -69667,6 +69667,79 @@
      }
     }
    ]
+  },
+  "travel::roadtrip": {
+   "toolset": "travel",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "km",
+     "type": "number",
+     "label": "里程（km）",
+     "default": "100",
+     "step": "any",
+     "placeholder": "例如 100"
+    },
+    {
+     "id": "per",
+     "type": "number",
+     "label": "每公里过路费（元）",
+     "default": "0.5",
+     "step": "any",
+     "placeholder": "例如 0.5"
+    }
+   ],
+   "compose": "{km},{per}",
+   "example": "100,0.5",
+   "submitLabel": "查询",
+   "hint": "自驾过路费：填写里程与每公里过路费后点击「查询」得到预估费用与往返提示；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 roadtrip 统计 TSV。",
+   "empty": "填写里程与每公里过路费后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "自驾过路费 结果",
+    "tag": "roadtrip · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "travel-roadtrip-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "travel-roadtrip-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "100 km 0.5 元",
+     "values": {
+      "km": "100",
+      "per": "0.5"
+     }
+    },
+    {
+     "label": "300 km 0.6 元",
+     "values": {
+      "km": "300",
+      "per": "0.6"
+     }
+    },
+    {
+     "label": "1200 km 0.45 元",
+     "values": {
+      "km": "1200",
+      "per": "0.45"
+     }
+    },
+    {
+     "label": "50 km 0.6 元",
+     "values": {
+      "km": "50",
+      "per": "0.6"
+     }
+    }
+   ]
   }
  }
 }

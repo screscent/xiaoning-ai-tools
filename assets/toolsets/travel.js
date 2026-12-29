@@ -255,6 +255,33 @@ function baggageFee(s){
   const [kg,price]=p;
   return '超重 '+kg+' kg × '+price+' = '+fmtT(kg*price)+'\n（以航司实际计费为准）';
 }
+function roadtripUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'km';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写里程与每公里过路费后点击「查询」','km');
+  if(t.replace(/[\s,，;；]+/g,'')==='')return fail('填写里程与每公里过路费后点击「查询」','km');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','km');
+  const tokens=t.split(/[,，]/).map(function(x){return x.trim()});
+  if(tokens.length!==2)return fail('格式：里程,每公里过路费（如 100,0.5）','per');
+  const N_RE=/^[+-]?\d+(?:\.\d+)?$/;
+  if(!N_RE.test(tokens[0]))return fail('里程无效：请输入数字（如 100）','km');
+  if(!N_RE.test(tokens[1]))return fail('每公里过路费无效：请输入数字（如 0.5）','per');
+  if(!isFinite(Number(tokens[0]))||!isFinite(Number(tokens[1])))return fail('数值超出范围：请输入有限数值','km');
+  if(Number(tokens[0])<0)return fail('里程无效：请输入非负数字（如 100）','km');
+  if(Number(tokens[1])<0)return fail('每公里过路费无效：请输入非负数字（如 0.5）','per');
+  const rawOut=roadToll(tokens[0]+','+tokens[1]);
+  if(rawOut.indexOf('—')>=0||rawOut.indexOf('Infinity')>=0||rawOut.indexOf('NaN')>=0||rawOut.indexOf('undefined')>=0)return fail('数值超出范围：请输入有限数值','km');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','km');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RNJ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYRoadtripLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function roadToll(s){
   const p=String(s).split(/[,，\s]+/).map(Number);
   if(p.length<2||p.some(x=>!isFinite(x)))return '参数：里程 km, 每公里过路费';
@@ -433,6 +460,6 @@ function roomShare(s){
   return '需要 '+rooms+' 间\n'+(left?('其中 '+left+' 间少 1 人'):'刚好住满');
 }
 
-const GEN={ tzdiff:tzDiff,flighttime:flightTimeUnitWrap,mileage:mileageUnitWrap,costperkm:costPerKmUnitWrap,splitbill:splitBill,luggage:luggageUnitWrap,jetlag:jetLagUnitWrap,staydays:stayDays,visastay:visaStay,pace:paceUnitWrap,rate:travelRateUnitWrap,packing:packingUnitWrap,taxrefund:taxRefund,baggagefee:baggageFeeUnitWrap,roadtrip:roadToll,cashsplit:cashSplitUnitWrap,flightcarbon:flightCarbonUnitWrap,arrival:arrivalUnitWrap,tripbudget:tripBudget,splitnights:splitNights,drivetime:driveTimeUnitWrap,roomshare:roomShare };
+const GEN={ tzdiff:tzDiff,flighttime:flightTimeUnitWrap,mileage:mileageUnitWrap,costperkm:costPerKmUnitWrap,splitbill:splitBill,luggage:luggageUnitWrap,jetlag:jetLagUnitWrap,staydays:stayDays,visastay:visaStay,pace:paceUnitWrap,rate:travelRateUnitWrap,packing:packingUnitWrap,taxrefund:taxRefund,baggagefee:baggageFeeUnitWrap,roadtrip:roadtripUnitWrap,cashsplit:cashSplitUnitWrap,flightcarbon:flightCarbonUnitWrap,arrival:arrivalUnitWrap,tripbudget:tripBudget,splitnights:splitNights,drivetime:driveTimeUnitWrap,roomshare:roomShare };
 
 window.TOOLSET_GEN=GEN;
