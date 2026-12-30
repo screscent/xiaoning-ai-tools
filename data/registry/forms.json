@@ -73351,6 +73351,68 @@
      }
     }
    ]
+  },
+  "privacy::anonymize": {
+   "toolset": "privacy",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "条目列表",
+     "default": "张三\n李四\n王五",
+     "placeholder": "每行一个条目，如 张三 / 李四 / 王五"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "张三\n李四\n王五",
+   "submitLabel": "校验",
+   "hint": "批量匿名编号：填写逐行条目后点击「校验」按行生成 ID-0001 序号与账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 anonymize 统计 TSV。",
+   "empty": "填写条目后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "批量匿名编号 结果",
+    "tag": "anonymize · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "privacy-anonymize-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "privacy-anonymize-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 张三/李四/王五",
+     "values": {
+      "spec": "张三\n李四\n王五"
+     }
+    },
+    {
+     "label": "两行 王五/赵六",
+     "values": {
+      "spec": "王五\n赵六"
+     }
+    },
+    {
+     "label": "含空行 张三/李四/王五",
+     "values": {
+      "spec": "张三\n\n李四\n  \n王五"
+     }
+    },
+    {
+     "label": "五行 甲/乙/丙/丁/戊",
+     "values": {
+      "spec": "甲\n乙\n丙\n丁\n戊"
+     }
+    }
+   ]
   }
  }
 }
