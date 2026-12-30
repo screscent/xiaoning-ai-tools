@@ -5,6 +5,26 @@ function pwdClasses(s){let n=0;if(/[a-z]/.test(s))n++;if(/[A-Z]/.test(s))n++;if(
 function pwdPool(s){let p=0;if(/[a-z]/.test(s))p+=26;if(/[A-Z]/.test(s))p+=26;if(/\d/.test(s))p+=10;if(/[^a-zA-Z0-9]/.test(s))p+=32;return p||1}
 function pwdStrength(s){const t=s.trim();if(!t)return '请输入待检测的密码';const L=t.length,C=pwdClasses(t),P=pwdPool(t);const bits=Math.round(L*Math.log2(P));const weak=/^(?:\d+|[a-z]+|[A-Z]+)$/.test(t);const common=['123456','password','qwerty','111111','abc123','admin','letmein'].includes(t.toLowerCase());const score=common||weak?1:L<8?2:bits<50?2:bits<70?3:bits<90?4:5;return `长度 ${L}｜字符类 ${C}/4｜字符池 ${P}\n熵 ${bits} bits\n评级 ${['','极弱','弱','中','强','很强'][score]}\n${common?'⚠ 命中常见弱口令':weak?'⚠ 单一字符类型':'建议 ≥12 位并混合四类字符'}`}
 function pwdGen(s){const n=Math.min(Math.max(parseInt(s.trim())||16,4),128);const cs='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%^&*-_=+';let r='';const buf=new Uint32Array(n);(crypto.getRandomValues?crypto.getRandomValues(buf):buf.forEach((_,i)=>buf[i]=Math.random()*4294967296));for(let i=0;i<n;i++)r+=cs[buf[i]%cs.length];return `长度 ${n}\n${r}\n含小写/大写/数字/符号，已去除易混字符 0O1lI`}
+function passphraseUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写词数后点击「生成」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  if(!/^[0-9]+$/.test(t))return fail('词数无效：请输入 3 到 8 的整数（如 4）','spec');
+  const n=parseInt(t,10);
+  if(n<3||n>8)return fail('词数超出范围：请输入 3 到 8 的整数（如 4）','spec');
+  const rawOut=passphrase(String(n));
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RHX'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPassphraseLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function passphrase(s){const n=Math.min(Math.max(parseInt(s.trim())||4,3),8);const W=['amber','breeze','cobalt','delta','ember','fjord','glide','harbor','indigo','jasper','kite','lunar','maple','nectar','onyx','pearl','quartz','river','solar','tundra','umber','violet','willow','xenon','yonder','zephyr','anchor','bloom','cedar','drift','echo','frost'];const pick=[];const buf=new Uint32Array(n);(crypto.getRandomValues?crypto.getRandomValues(buf):buf.forEach((_,i)=>buf[i]=Math.random()*4294967296));for(let i=0;i<n;i++)pick.push(W[buf[i]%W.length]);const p=pick.join('-');return `词数 ${n}\n${p}\n熵约 ${Math.round(n*Math.log2(W.length))} bits（易记型）`}
 function maskphoneUnitWrap(s){
   const LIMITS={input:1000,output:10000};
@@ -323,6 +343,6 @@ function maskPassport(s){
   return t.slice(0,1)+'****'+t.slice(-4);
 }
 
-const GEN={ pwdstrength:pwdStrength,pwdgen:pwdGen,passphrase:passphrase,maskphone:maskphoneUnitWrap,maskid:maskidUnitWrap,maskemail:maskemailUnitWrap,maskcard:maskcardUnitWrap,maskname:masknameUnitWrap,urlstrip:urlStrip,pinstrength:pinStrength,entropy:privacyEntropyUnitWrap,privacyscan:privacyScan,maskip:maskipUnitWrap,maskaddr:maskaddrUnitWrap,masksocial:masksocialUnitWrap,maskplate:maskplateUnitWrap,redact:redactText,anonymize:anonymizeUnitWrap,weaklist:weakList,emailalias:emailaliasUnitWrap,secretcheck:secretCheck,maskpassport:maskpassportUnitWrap };
+const GEN={ pwdstrength:pwdStrength,pwdgen:pwdGen,passphrase:passphraseUnitWrap,maskphone:maskphoneUnitWrap,maskid:maskidUnitWrap,maskemail:maskemailUnitWrap,maskcard:maskcardUnitWrap,maskname:masknameUnitWrap,urlstrip:urlStrip,pinstrength:pinStrength,entropy:privacyEntropyUnitWrap,privacyscan:privacyScan,maskip:maskipUnitWrap,maskaddr:maskaddrUnitWrap,masksocial:masksocialUnitWrap,maskplate:maskplateUnitWrap,redact:redactText,anonymize:anonymizeUnitWrap,weaklist:weakList,emailalias:emailaliasUnitWrap,secretcheck:secretCheck,maskpassport:maskpassportUnitWrap };
 
 window.TOOLSET_GEN=GEN;

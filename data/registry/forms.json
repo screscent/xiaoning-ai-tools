@@ -74133,6 +74133,66 @@
      }
     }
    ]
+  },
+  "privacy::passphrase": {
+   "toolset": "privacy",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "词数（3–8）",
+     "default": "4",
+     "placeholder": "例如 4"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "4",
+   "submitLabel": "生成",
+   "hint": "口令短语生成：填写词数（3~8）后点击「生成」得到对应词数的易记短语（32 词词表随机抽取）与熵估算；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 passphrase 统计 TSV。",
+   "empty": "填写词数后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "口令短语 结果",
+    "tag": "passphrase · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "privacy-passphrase-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "privacy-passphrase-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 4 词",
+     "values": {
+      "spec": "4"
+     }
+    },
+    {
+     "label": "6 词",
+     "values": {
+      "spec": "6"
+     }
+    },
+    {
+     "label": "3 词",
+     "values": {
+      "spec": "3"
+     }
+    },
+    {
+     "label": "8 词",
+     "values": {
+      "spec": "8"
+     }
+    }
+   ]
   }
  }
 }
