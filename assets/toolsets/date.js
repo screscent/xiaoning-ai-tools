@@ -3847,6 +3847,24 @@ function cronNext(s){
   return '分['+[...mi].sort((a,b)=>a-b).join(',')+'] 时['+[...ho].sort((a,b)=>a-b).join(',')+']'+
     '\n接下来 '+res.length+' 次（本地时区）:\n'+(res.length?res.map(fmt).join('\n'):'(搜索上限内无匹配)');
 }
+function dateTzabbrUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'abbr';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写时区缩写后点击「查询」','abbr');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','abbr');
+  const rawOut=tzAbbr(sval);
+  if(rawOut.indexOf('未收录：')===0)return fail('未收录：请检查时区缩写（如 CST / EST / JST；可试 CST / EST / EDT / PST / PDT / GMT / UTC / JST / KST / BST / CET / CEST / IST / AEST / AEDT / MSK / SGT / HKT）','abbr');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','abbr');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RII'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDateTzabbrLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function tzAbbr(s){
   const t=String(s).trim().toUpperCase();
   const MAP={CST:['Asia/Shanghai','America/Chicago'],EST:['America/New_York'],EDT:['America/New_York'],PST:['America/Los_Angeles'],PDT:['America/Los_Angeles'],GMT:['Etc/GMT'],UTC:['UTC'],JST:['Asia/Tokyo'],KST:['Asia/Seoul'],BST:['Europe/London'],CET:['Europe/Paris'],CEST:['Europe/Paris'],IST:['Asia/Kolkata'],AEST:['Australia/Sydney'],AEDT:['Australia/Sydney'],MSK:['Europe/Moscow'],SGT:['Asia/Singapore'],HKT:['Asia/Hong_Kong']};
@@ -6662,6 +6680,6 @@ function mdList(s){
 }
 
 
-const GEN={ ts:dateTsUnitWrap,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:workdays,tz:dateTzUnitWrap,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmtUnitWrap,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCalUnitWrap,zodiac:zodiacInfo,nthworkday:nthWorkdayUnitWrap,workdayadd:workdayShift,cndate:cnDateUnitWrap,span:dateSpanUnitWrap,age:ageCalcUnitWrap,duration:durationUnitWrap,monthdiff:monthDiffUnitWrap,worklist:dateWorkdayList,zones:dateZoneGrid };
+const GEN={ ts:dateTsUnitWrap,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:workdays,tz:dateTzUnitWrap,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmtUnitWrap,cron:cronNext,tzabbr:dateTzabbrUnitWrap,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCalUnitWrap,zodiac:zodiacInfo,nthworkday:nthWorkdayUnitWrap,workdayadd:workdayShift,cndate:cnDateUnitWrap,span:dateSpanUnitWrap,age:ageCalcUnitWrap,duration:durationUnitWrap,monthdiff:monthDiffUnitWrap,worklist:dateWorkdayList,zones:dateZoneGrid };
 
 window.TOOLSET_GEN=GEN;

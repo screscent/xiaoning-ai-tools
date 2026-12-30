@@ -74880,6 +74880,66 @@
      }
     }
    ]
+  },
+  "date::tzabbr": {
+   "toolset": "date",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "abbr",
+     "type": "text",
+     "label": "时区缩写",
+     "default": "JST",
+     "placeholder": "例如 CST / EST / JST"
+    }
+   ],
+   "compose": "{abbr}",
+   "example": "JST",
+   "submitLabel": "查询",
+   "hint": "时区缩写速查：填写时区缩写（如 CST / EST / JST）后点击「查询」得到对应 IANA 时区与当前偏移；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 tzabbr 统计 TSV。",
+   "empty": "填写时区缩写后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "时区缩写速查 结果",
+    "tag": "tzabbr · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "date-tzabbr-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "date-tzabbr-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "JST 日本",
+     "values": {
+      "abbr": "JST"
+     }
+    },
+    {
+     "label": "UTC 协调世界时",
+     "values": {
+      "abbr": "UTC"
+     }
+    },
+    {
+     "label": "CST 多义（中/美）",
+     "values": {
+      "abbr": "CST"
+     }
+    },
+    {
+     "label": "HKT 香港",
+     "values": {
+      "abbr": "HKT"
+     }
+    }
+   ]
   }
  }
 }
