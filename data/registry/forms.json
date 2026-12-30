@@ -73473,6 +73473,66 @@
      }
     }
    ]
+  },
+  "privacy::entropy": {
+   "toolset": "privacy",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "密码或口令",
+     "default": "Password123!",
+     "placeholder": "例如 Password123!"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "Password123!",
+   "submitLabel": "校验",
+   "hint": "口令熵与破解时间：填写密码或口令后点击「校验」得到字符池、熵 bits、组合数与按 100 亿次/秒 估算破解时长及账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 entropy 统计 TSV。",
+   "empty": "填写密码或口令后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "口令熵与破解时间 结果",
+    "tag": "entropy · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "privacy-entropy-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "privacy-entropy-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 Password123!",
+     "values": {
+      "spec": "Password123!"
+     }
+    },
+    {
+     "label": "短语 correct horse",
+     "values": {
+      "spec": "correct horse battery staple"
+     }
+    },
+    {
+     "label": "弱口令 123456",
+     "values": {
+      "spec": "123456"
+     }
+    },
+    {
+     "label": "全字符类 Tr0ub4dor&3",
+     "values": {
+      "spec": "Tr0ub4dor&3"
+     }
+    }
+   ]
   }
  }
 }
