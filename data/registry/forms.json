@@ -72809,6 +72809,66 @@
      }
     }
    ]
+  },
+  "verify::passport": {
+   "toolset": "verify",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "证件号码",
+     "default": "E12345678",
+     "placeholder": "例如 E12345678"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "E12345678",
+   "submitLabel": "校验",
+   "hint": "护照/通行证校验：填写证件号码后点击「校验」识别中国普通护照、公务/因公护照、往来港澳/台湾通行证、港澳居民来往内地通行证与台湾居民来往大陆通行证及账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 passport 统计 TSV。",
+   "empty": "填写护照/通行证号码后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "护照/通行证校验 结果",
+    "tag": "passport · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "verify-passport-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "verify-passport-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 E12345678",
+     "values": {
+      "spec": "E12345678"
+     }
+    },
+    {
+     "label": "公务 G12345678",
+     "values": {
+      "spec": "G12345678"
+     }
+    },
+    {
+     "label": "往来港澳 C12345678",
+     "values": {
+      "spec": "C12345678"
+     }
+    },
+    {
+     "label": "港澳居民 H12345678",
+     "values": {
+      "spec": "H12345678"
+     }
+    }
+   ]
   }
  }
 }
