@@ -73773,6 +73773,66 @@
      }
     }
    ]
+  },
+  "privacy::maskip": {
+   "toolset": "privacy",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "IPv4 地址",
+     "default": "192.168.1.100",
+     "placeholder": "例如 192.168.1.100"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "192.168.1.100",
+   "submitLabel": "校验",
+   "hint": "IP 脱敏：填写 IPv4 地址后点击「校验」保留前两段、后两段替换为星号（如 192.168.*.*）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 maskip 统计 TSV。",
+   "empty": "填写 IPv4 地址后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "IP 脱敏 结果",
+    "tag": "maskip · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "privacy-maskip-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "privacy-maskip-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 192.168.1.100",
+     "values": {
+      "spec": "192.168.1.100"
+     }
+    },
+    {
+     "label": "内网 10.0.0.1",
+     "values": {
+      "spec": "10.0.0.1"
+     }
+    },
+    {
+     "label": "B 类 172.16.31.255",
+     "values": {
+      "spec": "172.16.31.255"
+     }
+    },
+    {
+     "label": "本机 127.0.0.1",
+     "values": {
+      "spec": "127.0.0.1"
+     }
+    }
+   ]
   }
  }
 }

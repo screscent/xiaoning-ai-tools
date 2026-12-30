@@ -92,6 +92,25 @@ function privacyScan(s){const t=s.trim();if(!t)return '粘贴一段文本，自�
 // ===== 出行旅行（时差 / 费用 / 行程 / 清单）=====
 
 // ===== R1612 隐私补充（IP/地址/社交号/车牌/护照 / 打码 / 匿名编号 / 密钥检测）=====
+function maskipUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写 IPv4 地址后点击「校验」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  const rawOut=maskIp(sval);
+  if(rawOut.indexOf('请输入 IPv4')===0)return fail('IPv4 格式无效：需为 4 段 1~3 位数字、以点分隔（如 192.168.1.100）','spec');
+  if(rawOut.indexOf('IPv4 段需在 0–255')===0)return fail('IPv4 格式无效：每段需在 0–255 之间','spec');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RHR'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYMaskipLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function maskIp(s){
   const t=String(s).trim();
   if(!/^(\d{1,3}\.){3}\d{1,3}$/.test(t))return '请输入 IPv4，如 192.168.1.100';
@@ -214,6 +233,6 @@ function maskPassport(s){
   return t.slice(0,1)+'****'+t.slice(-4);
 }
 
-const GEN={ pwdstrength:pwdStrength,pwdgen:pwdGen,passphrase:passphrase,maskphone:maskPhone,maskid:maskidUnitWrap,maskemail:maskemailUnitWrap,maskcard:maskcardUnitWrap,maskname:maskName,urlstrip:urlStrip,pinstrength:pinStrength,entropy:privacyEntropyUnitWrap,privacyscan:privacyScan,maskip:maskIp,maskaddr:maskaddrUnitWrap,masksocial:maskSocial,maskplate:maskPlate,redact:redactText,anonymize:anonymizeUnitWrap,weaklist:weakList,emailalias:emailaliasUnitWrap,secretcheck:secretCheck,maskpassport:maskPassport };
+const GEN={ pwdstrength:pwdStrength,pwdgen:pwdGen,passphrase:passphrase,maskphone:maskPhone,maskid:maskidUnitWrap,maskemail:maskemailUnitWrap,maskcard:maskcardUnitWrap,maskname:maskName,urlstrip:urlStrip,pinstrength:pinStrength,entropy:privacyEntropyUnitWrap,privacyscan:privacyScan,maskip:maskipUnitWrap,maskaddr:maskaddrUnitWrap,masksocial:maskSocial,maskplate:maskPlate,redact:redactText,anonymize:anonymizeUnitWrap,weaklist:weakList,emailalias:emailaliasUnitWrap,secretcheck:secretCheck,maskpassport:maskPassport };
 
 window.TOOLSET_GEN=GEN;
