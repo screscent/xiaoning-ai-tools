@@ -457,6 +457,30 @@ function secretScan(s){
   });
   return hits.length?'发现敏感信息 '+hits.length+' 类\n'+hits.join('\n'):'未发现常见密钥/令牌模式';
 }
+function sectokenUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写字节数与编码后点击「生成」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  const toks=t.split(/[,，\s]+/);
+  if(toks.length>2)return fail('参数过多：仅支持「字节数 编码」（如 32 hex）','spec');
+  if(!/^[0-9]+$/.test(toks[0]))return fail('字节数无效：请输入 8 到 128 的整数（如 32）','spec');
+  const n=parseInt(toks[0],10);
+  if(n<8||n>128)return fail('字节数超出范围：请输入 8 到 128 的整数（如 32）','spec');
+  const mode=(toks[1]||'hex').toLowerCase();
+  if(mode!=='hex'&&mode!=='base64url'&&mode!=='b64')return fail('编码无效：仅支持 hex 或 base64url（如 32 base64url）','spec');
+  const rawOut=randomToken(String(n)+' '+mode);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RQH'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSectokenLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function randomToken(s){
   const p=String(s).trim().split(/[,，\s]+/);
   const len=Math.min(128,Math.max(8,Number(p[0])||32));
@@ -7453,7 +7477,7 @@ function mdTableSort(s){
 }
 
 
-const GEN={ pw:secpwUnitWrap,pin:pinUnitWrap,uuid:uuid4,rand:secrandUnitWrap,score:secscoreUnitWrap,batch:secbatchUnitWrap,phrase:phraseUnitWrap,weak:pwWeak,entropy:secentropyUnitWrap,policy:policyUnitWrap,maskall:maskallUnitWrap,uuidinfo:uuidInfo,secretscan:secsecretscanUnitWrap,token:randomToken,
+const GEN={ pw:secpwUnitWrap,pin:pinUnitWrap,uuid:uuid4,rand:secrandUnitWrap,score:secscoreUnitWrap,batch:secbatchUnitWrap,phrase:phraseUnitWrap,weak:pwWeak,entropy:secentropyUnitWrap,policy:policyUnitWrap,maskall:maskallUnitWrap,uuidinfo:uuidInfo,secretscan:secsecretscanUnitWrap,token:sectokenUnitWrap,
  pwdvariant:secpwdvariantUnitWrap,pwdpolicy:secpwdpolicyUnitWrap,pinbatch:pinbatchUnitWrap,jsonmask:jsonmaskUnitWrap,masksecrets:masksecretsUnitWrap,fakeid:fakeidUnitWrap,fakecard:fakecardUnitWrap,totp:totpCode,otpuri:otpuriUnitWrap,strengthbatch:secstrengthbatchUnitWrap };
 
 window.TOOLSET_GEN=GEN;

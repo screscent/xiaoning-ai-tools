@@ -71665,6 +71665,66 @@
      }
     }
    ]
+  },
+  "sec::token": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "字节数与编码",
+     "default": "32 hex",
+     "placeholder": "例如 32 hex 或 32 base64url"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "32 hex",
+   "submitLabel": "生成",
+   "hint": "随机令牌：填写字节数与编码后点击「生成」得到 API 令牌与统计账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 token 统计 TSV。",
+   "empty": "填写字节数与编码后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "随机令牌 结果",
+    "tag": "token · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-token-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-token-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 32 hex",
+     "values": {
+      "spec": "32 hex"
+     }
+    },
+    {
+     "label": "16 hex",
+     "values": {
+      "spec": "16 hex"
+     }
+    },
+    {
+     "label": "32 base64url",
+     "values": {
+      "spec": "32 base64url"
+     }
+    },
+    {
+     "label": "128 base64url",
+     "values": {
+      "spec": "128 base64url"
+     }
+    }
+   ]
   }
  }
 }
