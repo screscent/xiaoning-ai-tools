@@ -72147,6 +72147,66 @@
      }
     }
    ]
+  },
+  "verify::domain": {
+   "toolset": "verify",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "域名",
+     "default": "example.com",
+     "placeholder": "例如 example.com 或 sub.example.com"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "example.com",
+   "submitLabel": "校验",
+   "hint": "域名校验：填写域名后点击「校验」得到标签数、顶级域与长度；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 domain 统计 TSV。",
+   "empty": "填写域名后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "域名校验 结果",
+    "tag": "domain · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "verify-domain-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "verify-domain-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 example.com",
+     "values": {
+      "spec": "example.com"
+     }
+    },
+    {
+     "label": "子域名 sub.example.com",
+     "values": {
+      "spec": "sub.example.com"
+     }
+    },
+    {
+     "label": "多级 example.co.uk",
+     "values": {
+      "spec": "example.co.uk"
+     }
+    },
+    {
+     "label": "连字符 a-b.example.com",
+     "values": {
+      "spec": "a-b.example.com"
+     }
+    }
+   ]
   }
  }
 }
