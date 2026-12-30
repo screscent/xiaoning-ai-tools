@@ -72025,6 +72025,66 @@
      }
     }
    ]
+  },
+  "verify::cardbrand": {
+   "toolset": "verify",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "银行卡号",
+     "default": "4111111111111111",
+     "placeholder": "例如 4111 1111 1111 1111 或 6222021234567890003"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "4111111111111111",
+   "submitLabel": "识别",
+   "hint": "卡组织识别：填写银行卡号后点击「识别」得到卡组织与 Luhn 结果；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 cardbrand 统计 TSV。",
+   "empty": "填写银行卡号后点击「识别」",
+   "result": {
+    "view": "rv06",
+    "title": "卡组织识别 结果",
+    "tag": "cardbrand · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "verify-cardbrand-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "verify-cardbrand-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 Visa 4111111111111111",
+     "values": {
+      "spec": "4111111111111111"
+     }
+    },
+    {
+     "label": "万事达 5555555555554444",
+     "values": {
+      "spec": "5555555555554444"
+     }
+    },
+    {
+     "label": "银联 6222021234567890003",
+     "values": {
+      "spec": "6222021234567890003"
+     }
+    },
+    {
+     "label": "大来卡 30569309025904",
+     "values": {
+      "spec": "30569309025904"
+     }
+    }
+   ]
   }
  }
 }
