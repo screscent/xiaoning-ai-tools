@@ -71725,6 +71725,66 @@
      }
     }
    ]
+  },
+  "sec::totp": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "Base32 密钥与时间戳",
+     "default": "JBSWY3DPEHPK3PXP 1700000000",
+     "placeholder": "例如 JBSWY3DPEHPK3PXP 1700000000"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "JBSWY3DPEHPK3PXP 1700000000",
+   "submitLabel": "生成",
+   "hint": "TOTP 验证码：填写 Base32 密钥与时间戳后点击「生成」得到 6 位动态码与统计账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 totp 统计 TSV。",
+   "empty": "填写 Base32 密钥与时间戳后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "TOTP 验证码 结果",
+    "tag": "totp · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-totp-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-totp-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 RFC 示例",
+     "values": {
+      "spec": "JBSWY3DPEHPK3PXP 1700000000"
+     }
+    },
+    {
+     "label": "59 秒边界",
+     "values": {
+      "spec": "JBSWY3DPEHPK3PXP 59"
+     }
+    },
+    {
+     "label": "20 字节密钥",
+     "values": {
+      "spec": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ 1700000000"
+     }
+    },
+    {
+     "label": "另一时间戳",
+     "values": {
+      "spec": "MFRGGZDFMZTWQ2LK 1234567890"
+     }
+    }
+   ]
   }
  }
 }

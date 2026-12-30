@@ -795,6 +795,30 @@ function base32Dec(s){
   }
   return new Uint8Array(out);
 }
+function sectotpUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写 Base32 密钥与时间戳后点击「生成」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  const toks=t.split(/[,，\s]+/);
+  if(toks.length>2)return fail('参数过多：仅支持「Base32 密钥 时间戳」（如 JBSWY3DPEHPK3PXP 1700000000）','spec');
+  const key=base32Dec(toks[0]);
+  if(!key||!key.length)return fail('密钥无效：请输入 Base32 密钥（A-Z2-7，至少 2 位）','spec');
+  if(toks.length<2||!/^[0-9]+$/.test(toks[1]))return fail('时间戳无效：请输入 0 到 9999999999 的整数秒（如 1700000000）','spec');
+  const ts=parseInt(toks[1],10);
+  if(ts>9999999999)return fail('时间戳超出范围：请输入 0 到 9999999999 的整数秒（如 1700000000）','spec');
+  const rawOut=totpCode(toks[0]+' '+String(ts));
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RQI'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSectotpLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function totpCode(s){
   const p=String(s).trim().split(/[,，\s]+/);
   const key=base32Dec(p[0]||'');
@@ -7478,6 +7502,6 @@ function mdTableSort(s){
 
 
 const GEN={ pw:secpwUnitWrap,pin:pinUnitWrap,uuid:uuid4,rand:secrandUnitWrap,score:secscoreUnitWrap,batch:secbatchUnitWrap,phrase:phraseUnitWrap,weak:pwWeak,entropy:secentropyUnitWrap,policy:policyUnitWrap,maskall:maskallUnitWrap,uuidinfo:uuidInfo,secretscan:secsecretscanUnitWrap,token:sectokenUnitWrap,
- pwdvariant:secpwdvariantUnitWrap,pwdpolicy:secpwdpolicyUnitWrap,pinbatch:pinbatchUnitWrap,jsonmask:jsonmaskUnitWrap,masksecrets:masksecretsUnitWrap,fakeid:fakeidUnitWrap,fakecard:fakecardUnitWrap,totp:totpCode,otpuri:otpuriUnitWrap,strengthbatch:secstrengthbatchUnitWrap };
+ pwdvariant:secpwdvariantUnitWrap,pwdpolicy:secpwdpolicyUnitWrap,pinbatch:pinbatchUnitWrap,jsonmask:jsonmaskUnitWrap,masksecrets:masksecretsUnitWrap,fakeid:fakeidUnitWrap,fakecard:fakecardUnitWrap,totp:sectotpUnitWrap,otpuri:otpuriUnitWrap,strengthbatch:secstrengthbatchUnitWrap };
 
 window.TOOLSET_GEN=GEN;
