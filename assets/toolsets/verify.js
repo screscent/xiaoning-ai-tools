@@ -7151,6 +7151,25 @@ function cardbrandUnitWrap(s){
 }
 
 function cardbrandCheck(s){const t=String(s).replace(/[\s-]/g,'');if(!/^\d{12,19}$/.test(t))return '请输入 12~19 位卡号';let brand='未知';const p2=Number(t.slice(0,2)),p4=Number(t.slice(0,4));if(/^4/.test(t))brand='Visa';else if((p2>=51&&p2<=55)||(p4>=2221&&p4<=2720))brand='MasterCard';else if(p2===34||p2===37)brand='American Express';else if(/^62/.test(t))brand='UnionPay';else if(p4>=3528&&p4<=3589)brand='JCB';else if(/^(6011|65)/.test(t))brand='Discover';else if(/^3(0[0-5]|[68])/.test(t))brand='Diners Club';const d=t.split('').reverse();let sum=0;for(let i=0;i<d.length;i++){let n=Number(d[i]);if(i%2===1){n*=2;if(n>9)n-=9}sum+=n}return '卡组织：'+brand+'\nLuhn：'+(sum%10===0?'通过':'未通过')+'\n长度：'+t.length}
+function issnUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写 8 位 ISSN 后点击「校验」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  const norm=t.replace(/[\s-]/g,'').toUpperCase();
+  if(!/^\d{7}[\dX]$/.test(norm))return fail('ISSN 格式无效：需为 7 位数字 + 1 位校验位（0-9 或 X，可含空格或短横，如 0378-5955）','spec');
+  const rawOut=issnCheck(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RQZ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYIssnLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function issnCheck(s){const t=String(s).replace(/[\s-]/g,'').toUpperCase();if(!/^\d{7}[\dX]$/.test(t))return 'ISSN 应为 7 位数字 + 1 位校验（0-9 或 X）';let sum=0;for(let i=0;i<7;i++)sum+=Number(t[i])*(8-i);const c=sum%11;const chk=c===0?'0':(11-c===10?'X':String(11-c));return (chk===t[7]?'合法 ISSN':'ISSN 校验位应为 '+chk)+'\n标准写法 '+t.slice(0,4)+'-'+t.slice(4)}
 function domainUnitWrap(s){
   const LIMITS={input:1000,output:10000};
@@ -7173,6 +7192,6 @@ function domainUnitWrap(s){
 function domainCheck(s){const t=String(s).trim().toLowerCase();if(t.length>253)return '域名过长（>253）';const labels=t.split('.');if(labels.length<2)return '域名至少需要两段（如 example.com）';for(const l of labels){if(!l.length||l.length>63)return '标签长度不合法：'+(l||'(空)');if(!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(l))return '标签不合法：'+l}const tld=labels[labels.length-1];if(!/^[a-z]{2,}$/.test(tld))return '顶级域不合法：'+tld;return '合法域名\n标签数 '+labels.length+'\n顶级域 .'+tld+'\n长度 '+t.length}
 function macCheck(s){const raw=String(s).trim();if(!/^[0-9a-fA-F:\-.]+$/.test(raw)||!/^[0-9a-fA-F]{12}$/.test(raw.replace(/[:\-.]/g,'')))return '不是合法的 MAC 地址（12 位十六进制，可用 : - . 分隔）';const t=raw.replace(/[:\-.]/g,'').toUpperCase();const b=t.match(/.{2}/g);const first=parseInt(t.slice(0,2),16);const kind=(first&1)?'组播':'单播';const scope=(first&2)?'本地管理':'全局唯一';return '合法 MAC\n标准格式 '+b.join(':')+'\n类型 '+kind+' / '+scope+'\nOUI '+b.slice(0,3).join(':')}
 
-const GEN={ idcard:idcardUnitWrap,bankcard:bankcardUnitWrap,uscc:usccCheck,imei:imeiUnitWrap,contacts:contactsUnitWrap,isbn:isbnUnitWrap,vin:vinCheck,orgcode:orgCodeCheck,phone:phoneInfo,plate:plateCheck,postcode:postcodeCheck,passport:passportCheck,email:emailUnitWrap,phonenorm:phoneNormBatch,ipv4check:ipv4checkUnitWrap,ipv6check:ipv6checkUnitWrap,uuidcheck:uuidCheck,isin:isinUnitWrap,iban:ibanUnitWrap,swiftcheck:swiftCheck,cardbrand:cardbrandUnitWrap,issn:issnCheck,domain:domainUnitWrap,macheck:macCheck };
+const GEN={ idcard:idcardUnitWrap,bankcard:bankcardUnitWrap,uscc:usccCheck,imei:imeiUnitWrap,contacts:contactsUnitWrap,isbn:isbnUnitWrap,vin:vinCheck,orgcode:orgCodeCheck,phone:phoneInfo,plate:plateCheck,postcode:postcodeCheck,passport:passportCheck,email:emailUnitWrap,phonenorm:phoneNormBatch,ipv4check:ipv4checkUnitWrap,ipv6check:ipv6checkUnitWrap,uuidcheck:uuidCheck,isin:isinUnitWrap,iban:ibanUnitWrap,swiftcheck:swiftCheck,cardbrand:cardbrandUnitWrap,issn:issnUnitWrap,domain:domainUnitWrap,macheck:macCheck };
 
 window.TOOLSET_GEN=GEN;
