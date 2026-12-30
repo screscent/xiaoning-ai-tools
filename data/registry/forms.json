@@ -72629,6 +72629,66 @@
      }
     }
    ]
+  },
+  "verify::ipv6check": {
+   "toolset": "verify",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "IPv6",
+     "default": "2001:db8::1",
+     "placeholder": "例如 2001:db8::1"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "2001:db8::1",
+   "submitLabel": "校验",
+   "hint": "IPv6 校验：填写 IPv6 地址后点击「校验」得到合法性与显式段数/展开及账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 ipv6check 统计 TSV。",
+   "empty": "填写 IPv6 地址后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "IPv6 校验 结果",
+    "tag": "ipv6check · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "verify-ipv6check-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "verify-ipv6check-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 2001:db8::1",
+     "values": {
+      "spec": "2001:db8::1"
+     }
+    },
+    {
+     "label": "完整 2001:0db8:85a3:0000:0000:8a2e:0370:7334",
+     "values": {
+      "spec": "2001:0db8:85a3:0000:0000:8a2e:0370:7334"
+     }
+    },
+    {
+     "label": "回环 ::1",
+     "values": {
+      "spec": "::1"
+     }
+    },
+    {
+     "label": "链路本地 fe80::1",
+     "values": {
+      "spec": "fe80::1"
+     }
+    }
+   ]
   }
  }
 }
