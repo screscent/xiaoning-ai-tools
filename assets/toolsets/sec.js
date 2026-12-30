@@ -423,6 +423,24 @@ function maskAll(s){
   return '脱敏 '+n+' 条\n\n'+out.join('\n');
 }
 // ===== 安全补充（UUID 解析 / 敏感信息扫描 / 随机令牌）=====
+function secuuidinfoUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写 UUID 后点击「解析」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(t.toLowerCase()))return fail('UUID 格式无效：需为 8-4-4-4-12 十六进制（如 550e8400-e29b-41d4-a716-446655440000）','spec');
+  const rawOut=uuidInfo(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RQL'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSecuuidinfoLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function uuidInfo(s){
   const t=String(s).trim().toLowerCase();
   const m=t.match(/^([0-9a-f]{8})-([0-9a-f]{4})-([0-9a-f]{4})-([0-9a-f]{4})-([0-9a-f]{12})$/);
@@ -7522,7 +7540,7 @@ function mdTableSort(s){
 }
 
 
-const GEN={ pw:secpwUnitWrap,pin:pinUnitWrap,uuid:secuuidUnitWrap,rand:secrandUnitWrap,score:secscoreUnitWrap,batch:secbatchUnitWrap,phrase:phraseUnitWrap,weak:pwWeak,entropy:secentropyUnitWrap,policy:policyUnitWrap,maskall:maskallUnitWrap,uuidinfo:uuidInfo,secretscan:secsecretscanUnitWrap,token:sectokenUnitWrap,
+const GEN={ pw:secpwUnitWrap,pin:pinUnitWrap,uuid:secuuidUnitWrap,rand:secrandUnitWrap,score:secscoreUnitWrap,batch:secbatchUnitWrap,phrase:phraseUnitWrap,weak:pwWeak,entropy:secentropyUnitWrap,policy:policyUnitWrap,maskall:maskallUnitWrap,uuidinfo:secuuidinfoUnitWrap,secretscan:secsecretscanUnitWrap,token:sectokenUnitWrap,
  pwdvariant:secpwdvariantUnitWrap,pwdpolicy:secpwdpolicyUnitWrap,pinbatch:pinbatchUnitWrap,jsonmask:jsonmaskUnitWrap,masksecrets:masksecretsUnitWrap,fakeid:fakeidUnitWrap,fakecard:fakecardUnitWrap,totp:sectotpUnitWrap,otpuri:otpuriUnitWrap,strengthbatch:secstrengthbatchUnitWrap };
 
 window.TOOLSET_GEN=GEN;

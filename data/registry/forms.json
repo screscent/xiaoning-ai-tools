@@ -71845,6 +71845,66 @@
      }
     }
    ]
+  },
+  "sec::uuidinfo": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "UUID 字符串",
+     "default": "550e8400-e29b-41d4-a716-446655440000",
+     "placeholder": "例如 550e8400-e29b-41d4-a716-446655440000"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "550e8400-e29b-41d4-a716-446655440000",
+   "submitLabel": "解析",
+   "hint": "UUID 结构解析：填写 UUID 后点击「解析」得到版本/变体/生成时间与统计账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 uuidinfo 统计 TSV。",
+   "empty": "填写 UUID 后点击「解析」",
+   "result": {
+    "view": "rv06",
+    "title": "UUID 结构解析 结果",
+    "tag": "uuidinfo · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-uuidinfo-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-uuidinfo-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 v4 示例",
+     "values": {
+      "spec": "550e8400-e29b-41d4-a716-446655440000"
+     }
+    },
+    {
+     "label": "v1 时间示例",
+     "values": {
+      "spec": "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
+     }
+    },
+    {
+     "label": "大写 V4",
+     "values": {
+      "spec": "550E8400-E29B-41D4-A716-446655440000"
+     }
+    },
+    {
+     "label": "微软变体",
+     "values": {
+      "spec": "550e8400-e29b-41d4-c716-446655440000"
+     }
+    }
+   ]
   }
  }
 }
