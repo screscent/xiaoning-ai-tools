@@ -74619,6 +74619,66 @@
      }
     }
    ]
+  },
+  "privacy::weaklist": {
+   "toolset": "privacy",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "待检测口令",
+     "default": "123456",
+     "placeholder": "例如 123456"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "123456",
+   "submitLabel": "检测",
+   "hint": "弱口令检测：填写口令后点击「检测」判断是否命中常见弱口令列表（18 项，大小写不敏感），并检测全同数字重复（如 1111）或包含连续串（123456/abcdef/qwerty/asdf）的连续/重复模式；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 weaklist 统计 TSV。",
+   "empty": "填写口令后点击「检测」",
+   "result": {
+    "view": "rv06",
+    "title": "弱口令检测 结果",
+    "tag": "weaklist · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "privacy-weaklist-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "privacy-weaklist-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 123456",
+     "values": {
+      "spec": "123456"
+     }
+    },
+    {
+     "label": "password",
+     "values": {
+      "spec": "password"
+     }
+    },
+    {
+     "label": "强口令 MyPassword",
+     "values": {
+      "spec": "MyPassword"
+     }
+    },
+    {
+     "label": "重复 1111",
+     "values": {
+      "spec": "1111"
+     }
+    }
+   ]
   }
  }
 }
