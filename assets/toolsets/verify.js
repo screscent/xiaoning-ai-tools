@@ -1830,6 +1830,25 @@ function cardOrg(t){
   if(/^62/.test(t))return '银联 UnionPay';
   return '未识别（按 Luhn 判定）';
 }
+function bankcardUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写银行卡号后点击「校验」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  const norm=t.replace(/[\s-]/g,'');
+  if(!/^\d{12,19}$/.test(norm))return fail('银行卡号格式无效：需为 12~19 位数字（可含空格或短横，如 4111 1111 1111 1111）','spec');
+  const rawOut=bankcardCheck(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RQN'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYBankcardLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function bankcardCheck(s){
   const t=s.trim().replace(/[\s-]/g,'');
   if(!/^\d{12,19}$/.test(t))return '格式：12~19 位卡号（可含空格/短横）';
@@ -6951,6 +6970,6 @@ function issnCheck(s){const t=String(s).replace(/[\s-]/g,'').toUpperCase();if(!/
 function domainCheck(s){const t=String(s).trim().toLowerCase();if(t.length>253)return '域名过长（>253）';const labels=t.split('.');if(labels.length<2)return '域名至少需要两段（如 example.com）';for(const l of labels){if(!l.length||l.length>63)return '标签长度不合法：'+(l||'(空)');if(!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(l))return '标签不合法：'+l}const tld=labels[labels.length-1];if(!/^[a-z]{2,}$/.test(tld))return '顶级域不合法：'+tld;return '合法域名\n标签数 '+labels.length+'\n顶级域 .'+tld+'\n长度 '+t.length}
 function macCheck(s){const raw=String(s).trim();if(!/^[0-9a-fA-F:\-.]+$/.test(raw)||!/^[0-9a-fA-F]{12}$/.test(raw.replace(/[:\-.]/g,'')))return '不是合法的 MAC 地址（12 位十六进制，可用 : - . 分隔）';const t=raw.replace(/[:\-.]/g,'').toUpperCase();const b=t.match(/.{2}/g);const first=parseInt(t.slice(0,2),16);const kind=(first&1)?'组播':'单播';const scope=(first&2)?'本地管理':'全局唯一';return '合法 MAC\n标准格式 '+b.join(':')+'\n类型 '+kind+' / '+scope+'\nOUI '+b.slice(0,3).join(':')}
 
-const GEN={ idcard:idcardCheck,bankcard:bankcardCheck,uscc:usccCheck,imei:imeiCheck,contacts:contactsCheck,isbn:isbnCheck,vin:vinCheck,orgcode:orgCodeCheck,phone:phoneInfo,plate:plateCheck,postcode:postcodeCheck,passport:passportCheck,email:emailCheck,phonenorm:phoneNormBatch,ipv4check:ipv4Check,ipv6check:ipv6Check,uuidcheck:uuidCheck,isin:isinCheck,iban:ibanCheck,swiftcheck:swiftCheck,cardbrand:cardbrandCheck,issn:issnCheck,domain:domainCheck,macheck:macCheck };
+const GEN={ idcard:idcardCheck,bankcard:bankcardUnitWrap,uscc:usccCheck,imei:imeiCheck,contacts:contactsCheck,isbn:isbnCheck,vin:vinCheck,orgcode:orgCodeCheck,phone:phoneInfo,plate:plateCheck,postcode:postcodeCheck,passport:passportCheck,email:emailCheck,phonenorm:phoneNormBatch,ipv4check:ipv4Check,ipv6check:ipv6Check,uuidcheck:uuidCheck,isin:isinCheck,iban:ibanCheck,swiftcheck:swiftCheck,cardbrand:cardbrandCheck,issn:issnCheck,domain:domainCheck,macheck:macCheck };
 
 window.TOOLSET_GEN=GEN;
