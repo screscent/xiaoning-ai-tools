@@ -74013,6 +74013,66 @@
      }
     }
    ]
+  },
+  "privacy::maskplate": {
+   "toolset": "privacy",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "车牌号",
+     "default": "京A12345",
+     "placeholder": "例如 京A12345"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "京A12345",
+   "submitLabel": "校验",
+   "hint": "车牌脱敏：填写车牌后点击「校验」保留汉字省份简称与字母、末 2 位，中间 3 位以星号遮挡（字母自动转大写）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 maskplate 统计 TSV。",
+   "empty": "填写车牌后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "车牌脱敏 结果",
+    "tag": "maskplate · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "privacy-maskplate-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "privacy-maskplate-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 京A12345",
+     "values": {
+      "spec": "京A12345"
+     }
+    },
+    {
+     "label": "沪B12345",
+     "values": {
+      "spec": "沪B12345"
+     }
+    },
+    {
+     "label": "8 位 京A123456",
+     "values": {
+      "spec": "京A123456"
+     }
+    },
+    {
+     "label": "小写 京a12345",
+     "values": {
+      "spec": "京a12345"
+     }
+    }
+   ]
   }
  }
 }
