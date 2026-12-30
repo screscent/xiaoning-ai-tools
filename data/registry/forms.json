@@ -71603,6 +71603,68 @@
      }
     }
    ]
+  },
+  "sec::strengthbatch": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "label": "待评估密码（每行一条）",
+     "default": "Passw0rd!\n123456\nAbcdef12\nStr0ng!Passw0rd",
+     "placeholder": "例如每行一条密码，如 Passw0rd!",
+     "multiline": true,
+     "rows": 4
+    }
+   ],
+   "compose": "{source}",
+   "example": "Passw0rd!\n123456\nAbcdef12\nStr0ng!Passw0rd",
+   "submitLabel": "评估",
+   "hint": "批量强度评估：填写待评估密码后点击「评估」得到每行长度/得分/等级与统计账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 strengthbatch 统计 TSV。",
+   "empty": "填写待评估密码后点击「评估」",
+   "result": {
+    "view": "rv06",
+    "title": "批量强度评估 结果",
+    "tag": "strengthbatch · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-strengthbatch-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-strengthbatch-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 4 行",
+     "values": {
+      "source": "Passw0rd!\n123456\nAbcdef12\nStr0ng!Passw0rd"
+     }
+    },
+    {
+     "label": "单行强密码",
+     "values": {
+      "source": "P@ssw0rd2024!"
+     }
+    },
+    {
+     "label": "多行混合",
+     "values": {
+      "source": "123456\nabcdefgh\nAbcd1234!\n密码abc123"
+     }
+    },
+    {
+     "label": "短密码",
+     "values": {
+      "source": "a\nab\nabc\nabcd\nabcde"
+     }
+    }
+   ]
   }
  }
 }

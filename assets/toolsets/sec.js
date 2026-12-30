@@ -814,6 +814,23 @@ function otpUri(s){
   return 'otpauth://totp/'+encodeURIComponent(issuer)+':'+encodeURIComponent(account)+
     '?secret='+secret+'&issuer='+encodeURIComponent(issuer)+'&algorithm=SHA1&digits=6&period=30';
 }
+function secstrengthbatchUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写待评估密码后点击「评估」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const rawOut=strengthBatch(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RQG'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSecstrengthbatchLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function strengthBatch(s){
   const lines=String(s).split(/\r?\n/).filter(x=>x.trim());
   if(!lines.length)return '每行输入一条待评估密码';
@@ -7437,6 +7454,6 @@ function mdTableSort(s){
 
 
 const GEN={ pw:secpwUnitWrap,pin:pinUnitWrap,uuid:uuid4,rand:secrandUnitWrap,score:secscoreUnitWrap,batch:secbatchUnitWrap,phrase:phraseUnitWrap,weak:pwWeak,entropy:secentropyUnitWrap,policy:policyUnitWrap,maskall:maskallUnitWrap,uuidinfo:uuidInfo,secretscan:secsecretscanUnitWrap,token:randomToken,
- pwdvariant:secpwdvariantUnitWrap,pwdpolicy:secpwdpolicyUnitWrap,pinbatch:pinbatchUnitWrap,jsonmask:jsonmaskUnitWrap,masksecrets:masksecretsUnitWrap,fakeid:fakeidUnitWrap,fakecard:fakecardUnitWrap,totp:totpCode,otpuri:otpuriUnitWrap,strengthbatch:strengthBatch };
+ pwdvariant:secpwdvariantUnitWrap,pwdpolicy:secpwdpolicyUnitWrap,pinbatch:pinbatchUnitWrap,jsonmask:jsonmaskUnitWrap,masksecrets:masksecretsUnitWrap,fakeid:fakeidUnitWrap,fakecard:fakecardUnitWrap,totp:totpCode,otpuri:otpuriUnitWrap,strengthbatch:secstrengthbatchUnitWrap };
 
 window.TOOLSET_GEN=GEN;
