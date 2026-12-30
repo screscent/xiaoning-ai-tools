@@ -311,6 +311,23 @@ function pwPhrase(s){
   const phrase=w.join('-');
   return phrase+'\n\n词数 '+n+'｜字符 '+phrase.length+'\n提示：词数越多越易记且组合空间大';
 }
+function secweakUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写待检测密码后点击「检测」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  const rawOut=pwWeak(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RQM'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSecweakLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function pwWeak(s){
   const t=String(s);if(!t)return '输入密码检测弱模式';
   const hits=[];
@@ -7540,7 +7557,7 @@ function mdTableSort(s){
 }
 
 
-const GEN={ pw:secpwUnitWrap,pin:pinUnitWrap,uuid:secuuidUnitWrap,rand:secrandUnitWrap,score:secscoreUnitWrap,batch:secbatchUnitWrap,phrase:phraseUnitWrap,weak:pwWeak,entropy:secentropyUnitWrap,policy:policyUnitWrap,maskall:maskallUnitWrap,uuidinfo:secuuidinfoUnitWrap,secretscan:secsecretscanUnitWrap,token:sectokenUnitWrap,
+const GEN={ pw:secpwUnitWrap,pin:pinUnitWrap,uuid:secuuidUnitWrap,rand:secrandUnitWrap,score:secscoreUnitWrap,batch:secbatchUnitWrap,phrase:phraseUnitWrap,weak:secweakUnitWrap,entropy:secentropyUnitWrap,policy:policyUnitWrap,maskall:maskallUnitWrap,uuidinfo:secuuidinfoUnitWrap,secretscan:secsecretscanUnitWrap,token:sectokenUnitWrap,
  pwdvariant:secpwdvariantUnitWrap,pwdpolicy:secpwdpolicyUnitWrap,pinbatch:pinbatchUnitWrap,jsonmask:jsonmaskUnitWrap,masksecrets:masksecretsUnitWrap,fakeid:fakeidUnitWrap,fakecard:fakecardUnitWrap,totp:sectotpUnitWrap,otpuri:otpuriUnitWrap,strengthbatch:secstrengthbatchUnitWrap };
 
 window.TOOLSET_GEN=GEN;

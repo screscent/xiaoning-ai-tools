@@ -71905,6 +71905,66 @@
      }
     }
    ]
+  },
+  "sec::weak": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "待检测密码",
+     "default": "qwerty123",
+     "placeholder": "例如 qwerty123 或 Str0ng!Pass"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "qwerty123",
+   "submitLabel": "检测",
+   "hint": "弱密码检测：填写待检测密码后点击「检测」得到命中项与统计账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 weak 统计 TSV。",
+   "empty": "填写待检测密码后点击「检测」",
+   "result": {
+    "view": "rv06",
+    "title": "弱密码检测 结果",
+    "tag": "weak · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-weak-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-weak-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 qwerty123",
+     "values": {
+      "spec": "qwerty123"
+     }
+    },
+    {
+     "label": "123456",
+     "values": {
+      "spec": "123456"
+     }
+    },
+    {
+     "label": "重复字符 Aa1!aaaa",
+     "values": {
+      "spec": "Aa1!aaaa"
+     }
+    },
+    {
+     "label": "强密码 Str0ng!Pass",
+     "values": {
+      "spec": "Str0ng!Pass"
+     }
+    }
+   ]
   }
  }
 }
