@@ -73231,6 +73231,66 @@
      }
     }
    ]
+  },
+  "verify::uuidcheck": {
+   "toolset": "verify",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "UUID",
+     "default": "123e4567-e89b-12d3-a456-426614174000",
+     "placeholder": "例如 123e4567-e89b-12d3-a456-426614174000"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "123e4567-e89b-12d3-a456-426614174000",
+   "submitLabel": "校验",
+   "hint": "UUID 校验：填写 8-4-4-4-12 十六进制 UUID 后点击「校验」识别格式、版本与变体及账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 uuidcheck 统计 TSV。",
+   "empty": "填写 UUID 后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "UUID 校验 结果",
+    "tag": "uuidcheck · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "verify-uuidcheck-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "verify-uuidcheck-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 v1 123e4567",
+     "values": {
+      "spec": "123e4567-e89b-12d3-a456-426614174000"
+     }
+    },
+    {
+     "label": "示例 v4 550e8400",
+     "values": {
+      "spec": "550e8400-e29b-41d4-a716-446655440000"
+     }
+    },
+    {
+     "label": "已知 v1 6ba7b810",
+     "values": {
+      "spec": "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
+     }
+    },
+    {
+     "label": "大写 v4 F47AC10B",
+     "values": {
+      "spec": "F47AC10B-58CC-4372-A567-0E02B2C3D479"
+     }
+    }
+   ]
   }
  }
 }

@@ -7197,6 +7197,24 @@ function ipv6checkUnitWrap(s){
 }
 
 function ipv6Check(s){const t=String(s).trim();if(!t)return '请输入 IPv6 地址';const bad=()=>'不是合法的 IPv6 地址';if(t.includes('::')){if(t.indexOf('::')!==t.lastIndexOf('::'))return bad()}else if(t.split(':').length!==8)return bad();const parts=t.split('::');const head=parts[0]?parts[0].split(':'):[],tail=parts[1]!==undefined&&parts[1]?parts[1].split(':'):[];const groups=[...head,...tail];if(groups.some(g=>!/^[0-9a-fA-F]{1,4}$/.test(g)))return bad();if(parts.length===1){if(groups.length!==8)return bad()}else if(groups.length>=8)return bad();const zip=parts.length===2?8-groups.length:0;return '合法 IPv6\n显式段数：'+groups.length+(zip?'（:: 压缩 '+zip+' 段）':'')+'\n展开：'+[...head,...Array(zip).fill('0'),...tail].map(g=>g.toLowerCase().padStart(4,'0')).join(':')}
+function uuidcheckUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写 UUID 后点击「校验」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  const rawOut=uuidCheck(sval);
+  if(rawOut.indexOf('不是合法的 UUID')===0)return fail('UUID 格式无效：需为 8-4-4-4-12 十六进制（版本位 1 位十六进制，变体位 8/9/a/b，如 550e8400-e29b-41d4-a716-446655440000）','spec');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RHI'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYUuidcheckLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function uuidCheck(s){const t=String(s).trim();const m=/^[0-9a-f]{8}-[0-9a-f]{4}-([0-9a-f])[0-9a-f]{3}-([89ab])[0-9a-f]{3}-[0-9a-f]{12}$/i.exec(t);if(!m)return '不是合法的 UUID（应为 8-4-4-4-12 十六进制）';return '合法 UUID\n版本：v'+m[1]+'\n变体：RFC 4122'}
 function isinUnitWrap(s){
   const LIMITS={input:1000,output:10000};
@@ -7336,6 +7354,6 @@ function macUnitWrap(s){
 
 function macCheck(s){const raw=String(s).trim();if(!/^[0-9a-fA-F:\-.]+$/.test(raw)||!/^[0-9a-fA-F]{12}$/.test(raw.replace(/[:\-.]/g,'')))return '不是合法的 MAC 地址（12 位十六进制，可用 : - . 分隔）';const t=raw.replace(/[:\-.]/g,'').toUpperCase();const b=t.match(/.{2}/g);const first=parseInt(t.slice(0,2),16);const kind=(first&1)?'组播':'单播';const scope=(first&2)?'本地管理':'全局唯一';return '合法 MAC\n标准格式 '+b.join(':')+'\n类型 '+kind+' / '+scope+'\nOUI '+b.slice(0,3).join(':')}
 
-const GEN={ idcard:idcardUnitWrap,bankcard:bankcardUnitWrap,uscc:usccUnitWrap,imei:imeiUnitWrap,contacts:contactsUnitWrap,isbn:isbnUnitWrap,vin:vinCheck,orgcode:orgCodeCheck,phone:phoneUnitWrap,plate:plateUnitWrap,postcode:postcodeUnitWrap,passport:passportUnitWrap,email:emailUnitWrap,phonenorm:phonenormUnitWrap,ipv4check:ipv4checkUnitWrap,ipv6check:ipv6checkUnitWrap,uuidcheck:uuidCheck,isin:isinUnitWrap,iban:ibanUnitWrap,swiftcheck:swiftcheckUnitWrap,cardbrand:cardbrandUnitWrap,issn:issnUnitWrap,domain:domainUnitWrap,macheck:macUnitWrap };
+const GEN={ idcard:idcardUnitWrap,bankcard:bankcardUnitWrap,uscc:usccUnitWrap,imei:imeiUnitWrap,contacts:contactsUnitWrap,isbn:isbnUnitWrap,vin:vinCheck,orgcode:orgCodeCheck,phone:phoneUnitWrap,plate:plateUnitWrap,postcode:postcodeUnitWrap,passport:passportUnitWrap,email:emailUnitWrap,phonenorm:phonenormUnitWrap,ipv4check:ipv4checkUnitWrap,ipv6check:ipv6checkUnitWrap,uuidcheck:uuidcheckUnitWrap,isin:isinUnitWrap,iban:ibanUnitWrap,swiftcheck:swiftcheckUnitWrap,cardbrand:cardbrandUnitWrap,issn:issnUnitWrap,domain:domainUnitWrap,macheck:macUnitWrap };
 
 window.TOOLSET_GEN=GEN;
