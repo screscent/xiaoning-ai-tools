@@ -72869,6 +72869,66 @@
      }
     }
    ]
+  },
+  "verify::phone": {
+   "toolset": "verify",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "手机号",
+     "default": "13800138000",
+     "placeholder": "例如 13800138000"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "13800138000",
+   "submitLabel": "校验",
+   "hint": "手机号解析：填写 11 位大陆手机号（可含 +86/空格/短横）后点击「校验」得到归一号码、号段、运营商与 3-4-4 格式化及账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 phone 统计 TSV。",
+   "empty": "填写手机号后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "手机号解析 结果",
+    "tag": "phone · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "verify-phone-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "verify-phone-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 13800138000",
+     "values": {
+      "spec": "13800138000"
+     }
+    },
+    {
+     "label": "带 +86 空格 +86 138-0013-8000",
+     "values": {
+      "spec": "+86 138-0013-8000"
+     }
+    },
+    {
+     "label": "移动 13912345678",
+     "values": {
+      "spec": "13912345678"
+     }
+    },
+    {
+     "label": "联通 18612345678",
+     "values": {
+      "spec": "18612345678"
+     }
+    }
+   ]
   }
  }
 }
