@@ -74253,6 +74253,68 @@
      }
     }
    ]
+  },
+  "privacy::privacyscan": {
+   "toolset": "privacy",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "待扫描文本",
+     "default": "张三 13812345678\n李四 lisi@example.com\n身份证 110101199001011234",
+     "placeholder": "粘贴文本，扫描手机号 / 身份证 / 邮箱 / 卡号"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "张三 13812345678\n李四 lisi@example.com\n身份证 110101199001011234",
+   "submitLabel": "扫描",
+   "hint": "文本隐私扫描：粘贴文本后点击「扫描」检查手机号、身份证、邮箱与疑似卡号，命中时列出类别数量与样本并建议脱敏，未命中时提示人工复核姓名、地址、工号；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 privacyscan 统计 TSV。",
+   "empty": "粘贴文本后点击「扫描」",
+   "result": {
+    "view": "rv06",
+    "title": "文本隐私扫描 结果",
+    "tag": "privacyscan · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "privacy-privacyscan-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "privacy-privacyscan-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认多行样例",
+     "values": {
+      "spec": "张三 13812345678\n李四 lisi@example.com\n身份证 110101199001011234"
+     }
+    },
+    {
+     "label": "单个手机号",
+     "values": {
+      "spec": "13812345678"
+     }
+    },
+    {
+     "label": "单个邮箱",
+     "values": {
+      "spec": "wang@example.com"
+     }
+    },
+    {
+     "label": "单个卡号",
+     "values": {
+      "spec": "6222021234567890123"
+     }
+    }
+   ]
   }
  }
 }
