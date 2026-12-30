@@ -73291,6 +73291,66 @@
      }
     }
    ]
+  },
+  "verify::vin": {
+   "toolset": "verify",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "VIN 车架号",
+     "default": "LSVAM4188C2000001",
+     "placeholder": "例如 LSVAM4188C2000001"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "LSVAM4188C2000001",
+   "submitLabel": "校验",
+   "hint": "VIN 车架号校验：填写 17 位 VIN 后点击「校验」识别校验位、WMI 产地、年份代码推断与账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 vin 统计 TSV。",
+   "empty": "填写 VIN 后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "VIN 车架号校验 结果",
+    "tag": "vin · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "verify-vin-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "verify-vin-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 LSVAM4188C2000001",
+     "values": {
+      "spec": "LSVAM4188C2000001"
+     }
+    },
+    {
+     "label": "德国 WBA3A5C55CN123456",
+     "values": {
+      "spec": "WBA3A5C55CN123456"
+     }
+    },
+    {
+     "label": "日本 JHMCM56587C123456",
+     "values": {
+      "spec": "JHMCM56587C123456"
+     }
+    },
+    {
+     "label": "北美 1HGCM82673A123456",
+     "values": {
+      "spec": "1HGCM82673A123456"
+     }
+    }
+   ]
   }
  }
 }
