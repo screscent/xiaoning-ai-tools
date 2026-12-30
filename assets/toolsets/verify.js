@@ -6998,6 +6998,25 @@ function ipv4Check(s){const t=String(s).trim();const p=t.split('.');if(p.length!
 function ipv6Check(s){const t=String(s).trim();if(!t)return '请输入 IPv6 地址';const bad=()=>'不是合法的 IPv6 地址';if(t.includes('::')){if(t.indexOf('::')!==t.lastIndexOf('::'))return bad()}else if(t.split(':').length!==8)return bad();const parts=t.split('::');const head=parts[0]?parts[0].split(':'):[],tail=parts[1]!==undefined&&parts[1]?parts[1].split(':'):[];const groups=[...head,...tail];if(groups.some(g=>!/^[0-9a-fA-F]{1,4}$/.test(g)))return bad();if(parts.length===1){if(groups.length!==8)return bad()}else if(groups.length>=8)return bad();const zip=parts.length===2?8-groups.length:0;return '合法 IPv6\n显式段数：'+groups.length+(zip?'（:: 压缩 '+zip+' 段）':'')+'\n展开：'+[...head,...Array(zip).fill('0'),...tail].map(g=>g.toLowerCase().padStart(4,'0')).join(':')}
 function uuidCheck(s){const t=String(s).trim();const m=/^[0-9a-f]{8}-[0-9a-f]{4}-([0-9a-f])[0-9a-f]{3}-([89ab])[0-9a-f]{3}-[0-9a-f]{12}$/i.exec(t);if(!m)return '不是合法的 UUID（应为 8-4-4-4-12 十六进制）';return '合法 UUID\n版本：v'+m[1]+'\n变体：RFC 4122'}
 function isinCheck(s){const t=String(s).trim().toUpperCase();if(!/^[A-Z]{2}[A-Z0-9]{9}\d$/.test(t))return '不是合法的 ISIN（2 字母国家码 + 9 位字母数字 + 1 位校验）';let digits='';for(const c of t)digits+=/[A-Z]/.test(c)?(c.charCodeAt(0)-55):c;const d=digits.split('').reverse();let sum=0;for(let i=0;i<d.length;i++){let n=Number(d[i]);if(i%2===1){n*=2;if(n>9)n-=9}sum+=n}return (sum%10===0?'合法 ISIN':'ISIN 校验位不匹配')+'\n国家码 '+t.slice(0,2)+'\n校验位 '+t.slice(-1)}
+function ibanUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写 IBAN 后点击「校验」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  const norm=t.replace(/\s+/g,'').toUpperCase();
+  if(!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(norm))return fail('IBAN 格式无效：需为 2 位字母 + 2 位数字 + 11~30 位字母数字（如 GB82 WEST 1234 5698 7654 32）','spec');
+  const rawOut=ibanCheck(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RQS'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYIbanLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function ibanCheck(s){const t=String(s).replace(/\s+/g,'').toUpperCase();if(!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(t))return 'IBAN 格式不合法（2 字母 + 2 数字 + 11~30 位）';const rot=t.slice(4)+t.slice(0,4);let rem=0;for(const c of rot){const v=/[A-Z]/.test(c)?String(c.charCodeAt(0)-55):c;for(const d of v)rem=(rem*10+Number(d))%97}return (rem===1?'合法 IBAN':'IBAN 校验失败（mod 97 = '+rem+'）')+'\n国家码 '+t.slice(0,2)+'｜长度 '+t.length}
 function swiftCheck(s){const t=String(s).replace(/\s+/g,'').toUpperCase();const m=/^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$/.exec(t);if(!m)return '不是合法的 SWIFT/BIC（8 或 11 位：4 字母银行 + 2 字母国家 + 2 位位置 + 3 位可选分行）';return '合法 SWIFT/BIC\n银行码 '+t.slice(0,4)+'\n国家 '+t.slice(4,6)+'\n位置 '+t.slice(6,8)+(m[1]?'\n分行 '+m[1]:'\n（8 位，默认总行）')}
 function cardbrandUnitWrap(s){
@@ -7042,6 +7061,6 @@ function domainUnitWrap(s){
 function domainCheck(s){const t=String(s).trim().toLowerCase();if(t.length>253)return '域名过长（>253）';const labels=t.split('.');if(labels.length<2)return '域名至少需要两段（如 example.com）';for(const l of labels){if(!l.length||l.length>63)return '标签长度不合法：'+(l||'(空)');if(!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(l))return '标签不合法：'+l}const tld=labels[labels.length-1];if(!/^[a-z]{2,}$/.test(tld))return '顶级域不合法：'+tld;return '合法域名\n标签数 '+labels.length+'\n顶级域 .'+tld+'\n长度 '+t.length}
 function macCheck(s){const raw=String(s).trim();if(!/^[0-9a-fA-F:\-.]+$/.test(raw)||!/^[0-9a-fA-F]{12}$/.test(raw.replace(/[:\-.]/g,'')))return '不是合法的 MAC 地址（12 位十六进制，可用 : - . 分隔）';const t=raw.replace(/[:\-.]/g,'').toUpperCase();const b=t.match(/.{2}/g);const first=parseInt(t.slice(0,2),16);const kind=(first&1)?'组播':'单播';const scope=(first&2)?'本地管理':'全局唯一';return '合法 MAC\n标准格式 '+b.join(':')+'\n类型 '+kind+' / '+scope+'\nOUI '+b.slice(0,3).join(':')}
 
-const GEN={ idcard:idcardCheck,bankcard:bankcardUnitWrap,uscc:usccCheck,imei:imeiCheck,contacts:contactsUnitWrap,isbn:isbnCheck,vin:vinCheck,orgcode:orgCodeCheck,phone:phoneInfo,plate:plateCheck,postcode:postcodeCheck,passport:passportCheck,email:emailUnitWrap,phonenorm:phoneNormBatch,ipv4check:ipv4Check,ipv6check:ipv6Check,uuidcheck:uuidCheck,isin:isinCheck,iban:ibanCheck,swiftcheck:swiftCheck,cardbrand:cardbrandUnitWrap,issn:issnCheck,domain:domainUnitWrap,macheck:macCheck };
+const GEN={ idcard:idcardCheck,bankcard:bankcardUnitWrap,uscc:usccCheck,imei:imeiCheck,contacts:contactsUnitWrap,isbn:isbnCheck,vin:vinCheck,orgcode:orgCodeCheck,phone:phoneInfo,plate:plateCheck,postcode:postcodeCheck,passport:passportCheck,email:emailUnitWrap,phonenorm:phoneNormBatch,ipv4check:ipv4Check,ipv6check:ipv6Check,uuidcheck:uuidCheck,isin:isinCheck,iban:ibanUnitWrap,swiftcheck:swiftCheck,cardbrand:cardbrandUnitWrap,issn:issnCheck,domain:domainUnitWrap,macheck:macCheck };
 
 window.TOOLSET_GEN=GEN;
