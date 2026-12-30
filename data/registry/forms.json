@@ -73413,6 +73413,66 @@
      }
     }
    ]
+  },
+  "privacy::emailalias": {
+   "toolset": "privacy",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "邮箱",
+     "default": "name@example.com",
+     "placeholder": "例如 name@example.com"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "name@example.com",
+   "submitLabel": "校验",
+   "hint": "邮箱别名生成：填写邮箱后点击「校验」生成 +tag/+news/+shop 三个别名与账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 emailalias 统计 TSV。",
+   "empty": "填写邮箱后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "邮箱别名生成 结果",
+    "tag": "emailalias · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "privacy-emailalias-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "privacy-emailalias-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 name@example.com",
+     "values": {
+      "spec": "name@example.com"
+     }
+    },
+    {
+     "label": "Gmail zhangsan@gmail.com",
+     "values": {
+      "spec": "zhangsan@gmail.com"
+     }
+    },
+    {
+     "label": "多级域名 user.name+work",
+     "values": {
+      "spec": "user.name+work@company.co.uk"
+     }
+    },
+    {
+     "label": "最短 a@b.co",
+     "values": {
+      "spec": "a@b.co"
+     }
+    }
+   ]
   }
  }
 }
