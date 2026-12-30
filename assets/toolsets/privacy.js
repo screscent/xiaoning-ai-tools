@@ -245,12 +245,30 @@ function secretCheck(s){
   for(const p of pats){const m=t.match(p[1]);if(m)hits.push(p[0]+' × '+m.length)}
   return hits.length?'发现疑似密钥 '+hits.length+' 类：\n'+hits.join('\n')+'\n\n请勿外传，建议立即轮换':'未发现常见密钥样式 ✓';
 }
+function maskpassportUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写护照号后点击「校验」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  const rawOut=maskPassport(sval);
+  if(rawOut.indexOf('请输入护照号，如 E12345678')===0)return fail('护照号格式无效：需为 1 位字母 + 7~8 位数字，或 2 位字母 + 7 位数字（如 E12345678）','spec');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RHT'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYMaskpassportLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function maskPassport(s){
   const t=String(s).trim().toUpperCase();
   if(!/^[A-Z][0-9]{7,8}$|^[A-Z]{2}[0-9]{7}$/.test(t))return '请输入护照号，如 E12345678';
   return t.slice(0,1)+'****'+t.slice(-4);
 }
 
-const GEN={ pwdstrength:pwdStrength,pwdgen:pwdGen,passphrase:passphrase,maskphone:maskPhone,maskid:maskidUnitWrap,maskemail:maskemailUnitWrap,maskcard:maskcardUnitWrap,maskname:masknameUnitWrap,urlstrip:urlStrip,pinstrength:pinStrength,entropy:privacyEntropyUnitWrap,privacyscan:privacyScan,maskip:maskipUnitWrap,maskaddr:maskaddrUnitWrap,masksocial:maskSocial,maskplate:maskPlate,redact:redactText,anonymize:anonymizeUnitWrap,weaklist:weakList,emailalias:emailaliasUnitWrap,secretcheck:secretCheck,maskpassport:maskPassport };
+const GEN={ pwdstrength:pwdStrength,pwdgen:pwdGen,passphrase:passphrase,maskphone:maskPhone,maskid:maskidUnitWrap,maskemail:maskemailUnitWrap,maskcard:maskcardUnitWrap,maskname:masknameUnitWrap,urlstrip:urlStrip,pinstrength:pinStrength,entropy:privacyEntropyUnitWrap,privacyscan:privacyScan,maskip:maskipUnitWrap,maskaddr:maskaddrUnitWrap,masksocial:maskSocial,maskplate:maskPlate,redact:redactText,anonymize:anonymizeUnitWrap,weaklist:weakList,emailalias:emailaliasUnitWrap,secretcheck:secretCheck,maskpassport:maskpassportUnitWrap };
 
 window.TOOLSET_GEN=GEN;

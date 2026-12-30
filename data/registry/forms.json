@@ -73893,6 +73893,66 @@
      }
     }
    ]
+  },
+  "privacy::maskpassport": {
+   "toolset": "privacy",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "护照号",
+     "default": "E12345678",
+     "placeholder": "例如 E12345678"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "E12345678",
+   "submitLabel": "校验",
+   "hint": "护照号脱敏：填写护照号后点击「校验」保留首字与末 4 位、中间 4 位以星号遮挡（字母自动转大写）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 maskpassport 统计 TSV。",
+   "empty": "填写护照号后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "护照号脱敏 结果",
+    "tag": "maskpassport · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "privacy-maskpassport-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "privacy-maskpassport-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 E12345678",
+     "values": {
+      "spec": "E12345678"
+     }
+    },
+    {
+     "label": "双字母 EA1234567",
+     "values": {
+      "spec": "EA1234567"
+     }
+    },
+    {
+     "label": "小写 e1234567",
+     "values": {
+      "spec": "e1234567"
+     }
+    },
+    {
+     "label": "七位 G1234567",
+     "values": {
+      "spec": "G1234567"
+     }
+    }
+   ]
   }
  }
 }
