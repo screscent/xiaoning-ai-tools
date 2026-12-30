@@ -1408,6 +1408,26 @@ function lineMatch(s){
   return '匹配 '+rows.filter(x=>!x.includes('无匹配')).length+' / '+rows.length+' 行（阈值 40%）\n'+rows.slice(0,30).join('\n');
 }
 
+function dateTsUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'ts';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写时间戳后点击「查询」','ts');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','ts');
+  let rawOut;
+  try{rawOut=dateTs(sval);}catch(e){return fail('时间戳超出范围：请输入有效时间戳（毫秒范围 ±8640000000000000）','ts');}
+  if(rawOut.indexOf('请输入时间戳（秒或毫秒）')===0)return fail('填写时间戳后点击「查询」','ts');
+  if(rawOut.indexOf('参数无效：')===0)return fail('无法解析：请输入秒/毫秒整数时间戳或有效日期时间（如 2026-01-01 或 2026-01-01T00:00:00Z）','ts');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','ts');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RIG'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDateTsLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function dateTs(s){const t=s.trim();if(!t)return '请输入时间戳（秒或毫秒）';const n=/^-?\d+$/.test(t)?Number(t):NaN;if(!isNaN(n)){const ms=Math.abs(n)>=1e12?n:n*1000;const d=new Date(ms);return 'ISO: '+d.toISOString()+'\n本地: '+d.toLocaleString('zh-CN')+'\n秒: '+Math.floor(ms/1000)+'\n毫秒: '+ms}const d=new Date(t);if(isNaN(d))return '参数无效：无法解析（可输入秒/毫秒时间戳或日期时间）';return 'ISO: '+d.toISOString()+'\n本地: '+d.toLocaleString('zh-CN')+'\n秒: '+Math.floor(d.getTime()/1000)+'\n毫秒: '+d.getTime()}
 function dateDiffUnitWrap(s){
   const LIMITS={input:1000,output:10000};
@@ -6618,6 +6638,6 @@ function mdList(s){
 }
 
 
-const GEN={ ts:dateTs,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmtUnitWrap,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCalUnitWrap,zodiac:zodiacInfo,nthworkday:nthWorkdayUnitWrap,workdayadd:workdayShift,cndate:cnDateUnitWrap,span:dateSpanUnitWrap,age:ageCalcUnitWrap,duration:durationUnitWrap,monthdiff:monthDiffUnitWrap,worklist:dateWorkdayList,zones:dateZoneGrid };
+const GEN={ ts:dateTsUnitWrap,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmtUnitWrap,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCalUnitWrap,zodiac:zodiacInfo,nthworkday:nthWorkdayUnitWrap,workdayadd:workdayShift,cndate:cnDateUnitWrap,span:dateSpanUnitWrap,age:ageCalcUnitWrap,duration:durationUnitWrap,monthdiff:monthDiffUnitWrap,worklist:dateWorkdayList,zones:dateZoneGrid };
 
 window.TOOLSET_GEN=GEN;
