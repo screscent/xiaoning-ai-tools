@@ -73653,6 +73653,66 @@
      }
     }
    ]
+  },
+  "privacy::maskemail": {
+   "toolset": "privacy",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "邮箱",
+     "default": "name@example.com",
+     "placeholder": "例如 name@example.com"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "name@example.com",
+   "submitLabel": "校验",
+   "hint": "邮箱脱敏：填写邮箱后点击「校验」保留 @ 后域名并把本地部分打码为 n**e 样式；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 maskemail 统计 TSV。",
+   "empty": "填写邮箱后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "邮箱脱敏 结果",
+    "tag": "maskemail · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "privacy-maskemail-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "privacy-maskemail-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 name@example.com",
+     "values": {
+      "spec": "name@example.com"
+     }
+    },
+    {
+     "label": "长邮箱 zhangsan@example.com",
+     "values": {
+      "spec": "zhangsan@example.com"
+     }
+    },
+    {
+     "label": "两字符 ab@example.com",
+     "values": {
+      "spec": "ab@example.com"
+     }
+    },
+    {
+     "label": "单字符 a@example.com",
+     "values": {
+      "spec": "a@example.com"
+     }
+    }
+   ]
   }
  }
 }
