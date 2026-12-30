@@ -72085,6 +72085,68 @@
      }
     }
    ]
+  },
+  "verify::contacts": {
+   "toolset": "verify",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "multiline": true,
+     "rows": 8,
+     "label": "联系方式（每行一条）",
+     "default": "13800138000\nalice@example.com\nnot-a-contact\n13912345678",
+     "placeholder": "每行一条手机号或邮箱，如 13800138000"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "13800138000\nalice@example.com\nnot-a-contact\n13912345678",
+   "submitLabel": "清洗",
+   "hint": "批量联系方式清洗：每行填写一个手机号或邮箱后点击「清洗」得到分类统计与账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 contacts 统计 TSV。",
+   "empty": "每行填写一个手机号或邮箱后点击「清洗」",
+   "result": {
+    "view": "rv06",
+    "title": "批量联系方式清洗 结果",
+    "tag": "contacts · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "verify-contacts-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "verify-contacts-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 混合示例",
+     "values": {
+      "spec": "13800138000\nalice@example.com\nnot-a-contact\n13912345678"
+     }
+    },
+    {
+     "label": "仅手机号",
+     "values": {
+      "spec": "13800138000\n13912345678\n15012345678"
+     }
+    },
+    {
+     "label": "仅邮箱",
+     "values": {
+      "spec": "alice@example.com\nbob.smith+tag@example.co.uk"
+     }
+    },
+    {
+     "label": "全部无效",
+     "values": {
+      "spec": "abc\n12345\nfoo@bar"
+     }
+    }
+   ]
   }
  }
 }
