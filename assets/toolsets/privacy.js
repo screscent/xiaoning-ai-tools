@@ -45,6 +45,24 @@ function maskIp(s){
   if(p.some(x=>+x>255))return 'IPv4 段需在 0–255';
   return p[0]+'.'+p[1]+'.*.*';
 }
+function maskaddrUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写地址后点击「校验」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  const rawOut=maskAddr(sval);
+  if(rawOut.indexOf('粘贴地址，保留前 6 个字')===0)return fail('地址格式无效：请填写至少 1 个非空白字符（如 北京市朝阳区建国路88号）','spec');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RHN'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYMaskaddrLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function maskAddr(s){
   const t=String(s).trim();
   if(!t)return '粘贴地址，保留前 6 个字';
@@ -142,6 +160,6 @@ function maskPassport(s){
   return t.slice(0,1)+'****'+t.slice(-4);
 }
 
-const GEN={ pwdstrength:pwdStrength,pwdgen:pwdGen,passphrase:passphrase,maskphone:maskPhone,maskid:maskId,maskemail:maskEmail,maskcard:maskCard,maskname:maskName,urlstrip:urlStrip,pinstrength:pinStrength,entropy:privacyEntropyUnitWrap,privacyscan:privacyScan,maskip:maskIp,maskaddr:maskAddr,masksocial:maskSocial,maskplate:maskPlate,redact:redactText,anonymize:anonymizeUnitWrap,weaklist:weakList,emailalias:emailaliasUnitWrap,secretcheck:secretCheck,maskpassport:maskPassport };
+const GEN={ pwdstrength:pwdStrength,pwdgen:pwdGen,passphrase:passphrase,maskphone:maskPhone,maskid:maskId,maskemail:maskEmail,maskcard:maskCard,maskname:maskName,urlstrip:urlStrip,pinstrength:pinStrength,entropy:privacyEntropyUnitWrap,privacyscan:privacyScan,maskip:maskIp,maskaddr:maskaddrUnitWrap,masksocial:maskSocial,maskplate:maskPlate,redact:redactText,anonymize:anonymizeUnitWrap,weaklist:weakList,emailalias:emailaliasUnitWrap,secretcheck:secretCheck,maskpassport:maskPassport };
 
 window.TOOLSET_GEN=GEN;
