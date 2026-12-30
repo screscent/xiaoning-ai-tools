@@ -147,6 +147,26 @@ function numStd(s){
     '\n样本标准差 '+Math.sqrt(v/(n-1)).toFixed(4)+'\n方差（总体）'+(v/n).toFixed(4);
 }
 function rnd(n){const a=new Uint32Array(n);crypto.getRandomValues(a);return a}
+function secpwUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'length';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写位数后点击「生成」','length');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','length');
+  if(!/^[0-9]+$/.test(t))return fail('位数无效：请输入 4 到 64 的整数（如 16）','length');
+  const n=parseInt(t,10);
+  if(n<4||n>64)return fail('位数超出范围：请输入 4 到 64 的整数（如 16）','length');
+  const rawOut=pwGen(String(n));
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','length');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RPZ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSecpwLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function pwGen(s){const n=Math.max(4,Math.min(64,Number(s)||16));const cs='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*';return [...rnd(n)].map(x=>cs[x%cs.length]).join('')}
 function pinUnitWrap(s){
   const LIMITS={input:1000,output:10000};
@@ -7325,7 +7345,7 @@ function mdTableSort(s){
 }
 
 
-const GEN={ pw:pwGen,pin:pinUnitWrap,uuid:uuid4,rand:randStr,score:pwScore,batch:secbatchUnitWrap,phrase:phraseUnitWrap,weak:pwWeak,entropy:secentropyUnitWrap,policy:policyUnitWrap,maskall:maskallUnitWrap,uuidinfo:uuidInfo,secretscan:secretScan,token:randomToken,
+const GEN={ pw:secpwUnitWrap,pin:pinUnitWrap,uuid:uuid4,rand:randStr,score:pwScore,batch:secbatchUnitWrap,phrase:phraseUnitWrap,weak:pwWeak,entropy:secentropyUnitWrap,policy:policyUnitWrap,maskall:maskallUnitWrap,uuidinfo:uuidInfo,secretscan:secretScan,token:randomToken,
  pwdvariant:pwdVariant,pwdpolicy:pwdPolicyGen,pinbatch:pinbatchUnitWrap,jsonmask:jsonmaskUnitWrap,masksecrets:masksecretsUnitWrap,fakeid:fakeidUnitWrap,fakecard:fakecardUnitWrap,totp:totpCode,otpuri:otpuriUnitWrap,strengthbatch:strengthBatch };
 
 window.TOOLSET_GEN=GEN;
