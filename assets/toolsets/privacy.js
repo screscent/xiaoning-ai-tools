@@ -3,6 +3,24 @@ const TOOLS=[{"key": "pwdstrength", "name": "密码强度评分", "desc": "长�
 
 function pwdClasses(s){let n=0;if(/[a-z]/.test(s))n++;if(/[A-Z]/.test(s))n++;if(/\d/.test(s))n++;if(/[^a-zA-Z0-9]/.test(s))n++;return n}
 function pwdPool(s){let p=0;if(/[a-z]/.test(s))p+=26;if(/[A-Z]/.test(s))p+=26;if(/\d/.test(s))p+=10;if(/[^a-zA-Z0-9]/.test(s))p+=32;return p||1}
+function pwdstrengthUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写待检测的密码后点击「评分」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  const rawOut=pwdStrength(sval);
+  if(rawOut.indexOf('请输入待检测的密码')===0)return fail('密码无效：请填写至少 1 个非空白字符','spec');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RIB'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPwdstrengthLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function pwdStrength(s){const t=s.trim();if(!t)return '请输入待检测的密码';const L=t.length,C=pwdClasses(t),P=pwdPool(t);const bits=Math.round(L*Math.log2(P));const weak=/^(?:\d+|[a-z]+|[A-Z]+)$/.test(t);const common=['123456','password','qwerty','111111','abc123','admin','letmein'].includes(t.toLowerCase());const score=common||weak?1:L<8?2:bits<50?2:bits<70?3:bits<90?4:5;return `长度 ${L}｜字符类 ${C}/4｜字符池 ${P}\n熵 ${bits} bits\n评级 ${['','极弱','弱','中','强','很强'][score]}\n${common?'⚠ 命中常见弱口令':weak?'⚠ 单一字符类型':'建议 ≥12 位并混合四类字符'}`}
 function pwdgenUnitWrap(s){
   const LIMITS={input:1000,output:10000};
@@ -397,6 +415,6 @@ function maskPassport(s){
   return t.slice(0,1)+'****'+t.slice(-4);
 }
 
-const GEN={ pwdstrength:pwdStrength,pwdgen:pwdgenUnitWrap,passphrase:passphraseUnitWrap,maskphone:maskphoneUnitWrap,maskid:maskidUnitWrap,maskemail:maskemailUnitWrap,maskcard:maskcardUnitWrap,maskname:masknameUnitWrap,urlstrip:urlStrip,pinstrength:pinstrengthUnitWrap,entropy:privacyEntropyUnitWrap,privacyscan:privacyscanUnitWrap,maskip:maskipUnitWrap,maskaddr:maskaddrUnitWrap,masksocial:masksocialUnitWrap,maskplate:maskplateUnitWrap,redact:redactText,anonymize:anonymizeUnitWrap,weaklist:weakList,emailalias:emailaliasUnitWrap,secretcheck:secretCheck,maskpassport:maskpassportUnitWrap };
+const GEN={ pwdstrength:pwdstrengthUnitWrap,pwdgen:pwdgenUnitWrap,passphrase:passphraseUnitWrap,maskphone:maskphoneUnitWrap,maskid:maskidUnitWrap,maskemail:maskemailUnitWrap,maskcard:maskcardUnitWrap,maskname:masknameUnitWrap,urlstrip:urlStrip,pinstrength:pinstrengthUnitWrap,entropy:privacyEntropyUnitWrap,privacyscan:privacyscanUnitWrap,maskip:maskipUnitWrap,maskaddr:maskaddrUnitWrap,masksocial:masksocialUnitWrap,maskplate:maskplateUnitWrap,redact:redactText,anonymize:anonymizeUnitWrap,weaklist:weakList,emailalias:emailaliasUnitWrap,secretcheck:secretCheck,maskpassport:maskpassportUnitWrap };
 
 window.TOOLSET_GEN=GEN;

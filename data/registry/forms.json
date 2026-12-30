@@ -74375,6 +74375,66 @@
      }
     }
    ]
+  },
+  "privacy::pwdstrength": {
+   "toolset": "privacy",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "待检测密码",
+     "default": "Password123!",
+     "placeholder": "例如 Password123!"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "Password123!",
+   "submitLabel": "评分",
+   "hint": "密码强度评分：填写待检测密码后点击「评分」统计长度、字符类、字符池与熵（bits），给出五级评级与风险提示；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 pwdstrength 统计 TSV。",
+   "empty": "填写待检测的密码后点击「评分」",
+   "result": {
+    "view": "rv06",
+    "title": "密码强度评分 结果",
+    "tag": "pwdstrength · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "privacy-pwdstrength-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "privacy-pwdstrength-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 Password123!",
+     "values": {
+      "spec": "Password123!"
+     }
+    },
+    {
+     "label": "常见 abc123",
+     "values": {
+      "spec": "abc123"
+     }
+    },
+    {
+     "label": "常见 123456",
+     "values": {
+      "spec": "123456"
+     }
+    },
+    {
+     "label": "强 Qwerty!2024",
+     "values": {
+      "spec": "Qwerty!2024"
+     }
+    }
+   ]
   }
  }
 }
