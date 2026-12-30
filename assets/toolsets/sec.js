@@ -401,6 +401,30 @@ function pwdPolicyGen(s){
   const p=chars.join('');
   return '合规密码（'+n+' 位）\n'+p+'\n\n小写✓ 大写✓ 数字✓ 符号✓｜长度 '+p.length;
 }
+function pinbatchUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'count';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写条数与位数后点击「生成」','count');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','count');
+  const toks=t.split(/[\s,，]+/);
+  if(toks.length!==2)return fail('格式：条数,位数（如 5,6）','length');
+  if(!/^[0-9]+$/.test(toks[0]))return fail('条数无效：请输入 1 到 50 的整数（如 5）','count');
+  if(!/^[0-9]+$/.test(toks[1]))return fail('位数无效：请输入 3 到 12 的整数（如 6）','length');
+  const n=parseInt(toks[0],10),len=parseInt(toks[1],10);
+  if(n<1||n>50)return fail('条数超出范围：请输入 1 到 50 的整数（如 5）','count');
+  if(len<3||len>12)return fail('位数超出范围：请输入 3 到 12 的整数（如 6）','length');
+  const rawOut=pinBatch(String(n)+','+String(len));
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','count');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RPX'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPinbatchLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function pinBatch(s){
   const p=String(s).trim().split(/[\s,，]+/);
   const n=Math.max(1,Math.min(50,+p[0]||5)),len=Math.max(3,Math.min(12,+p[1]||6));
@@ -7286,6 +7310,6 @@ function mdTableSort(s){
 
 
 const GEN={ pw:pwGen,pin:pinUnitWrap,uuid:uuid4,rand:randStr,score:pwScore,batch:secbatchUnitWrap,phrase:phraseUnitWrap,weak:pwWeak,entropy:secentropyUnitWrap,policy:pwPolicy,maskall:maskallUnitWrap,uuidinfo:uuidInfo,secretscan:secretScan,token:randomToken,
- pwdvariant:pwdVariant,pwdpolicy:pwdPolicyGen,pinbatch:pinBatch,jsonmask:jsonmaskUnitWrap,masksecrets:masksecretsUnitWrap,fakeid:fakeidUnitWrap,fakecard:fakecardUnitWrap,totp:totpCode,otpuri:otpuriUnitWrap,strengthbatch:strengthBatch };
+ pwdvariant:pwdVariant,pwdpolicy:pwdPolicyGen,pinbatch:pinbatchUnitWrap,jsonmask:jsonmaskUnitWrap,masksecrets:masksecretsUnitWrap,fakeid:fakeidUnitWrap,fakecard:fakecardUnitWrap,totp:totpCode,otpuri:otpuriUnitWrap,strengthbatch:strengthBatch };
 
 window.TOOLSET_GEN=GEN;

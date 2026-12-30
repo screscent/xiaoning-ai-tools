@@ -71107,6 +71107,79 @@
      }
     }
    ]
+  },
+  "sec::pinbatch": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "count",
+     "type": "number",
+     "label": "条数（1–50）",
+     "default": "5",
+     "step": "1",
+     "placeholder": "例如 5"
+    },
+    {
+     "id": "length",
+     "type": "number",
+     "label": "位数（3–12）",
+     "default": "6",
+     "step": "1",
+     "placeholder": "例如 6"
+    }
+   ],
+   "compose": "{count},{length}",
+   "example": "5,6",
+   "submitLabel": "生成",
+   "hint": "批量 PIN：填写条数与位数后点击「生成」得到多条数字 PIN 与统计账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 pinbatch 统计 TSV。",
+   "empty": "填写条数与位数后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "批量 PIN 结果",
+    "tag": "pinbatch · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-pinbatch-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-pinbatch-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 5 条 × 6 位",
+     "values": {
+      "count": "5",
+      "length": "6"
+     }
+    },
+    {
+     "label": "3 条 × 4 位",
+     "values": {
+      "count": "3",
+      "length": "4"
+     }
+    },
+    {
+     "label": "10 条 × 8 位",
+     "values": {
+      "count": "10",
+      "length": "8"
+     }
+    },
+    {
+     "label": "1 条 × 12 位",
+     "values": {
+      "count": "1",
+      "length": "12"
+     }
+    }
+   ]
   }
  }
 }
