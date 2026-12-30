@@ -123,6 +123,24 @@ function masknameUnitWrap(s){
 
 function maskName(s){const t=s.trim();if(!t)return '请输入姓名';if(t.length===1)return t;if(t.length===2)return t[0]+'*';return t[0]+'*'.repeat(t.length-1)}
 function urlStrip(s){const t=s.trim();if(!/^https?:\/\//.test(t))return '格式：https://a.com/path?token=abc&id=1';const SENS=/^(token|key|apikey|access_token|secret|password|pwd|sig|signature|session|sid|auth|code)$/i;const u=new URL(t);let n=0;const keep=[];u.searchParams.forEach((v,k)=>{if(SENS.test(k)){keep.push(`${k}=***`);n++}else keep.push(`${k}=${v}`)});return `${u.origin}${u.pathname}${keep.length?'?'+keep.join('&'):''}\n已遮盖 ${n} 个敏感参数`}
+function pinstrengthUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写 PIN 后点击「检测」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  const rawOut=pinStrength(sval);
+  if(rawOut.indexOf('格式：1234（4~8 位数字）')===0)return fail('PIN 格式无效：需为 4~8 位数字（如 1234）','spec');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RHY'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPinstrengthLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function pinStrength(s){const t=s.trim();if(!/^\d{4,8}$/.test(t))return '格式：1234（4~8 位数字）';const seq='0123456789', rev='9876543210';const rep=/^(\d)\1+$/.test(t);const asc=seq.includes(t), desc=rev.includes(t);const common=['1234','0000','1111','2580','0852','1212','1122'].includes(t);const bad=rep||asc||desc||common;return `长度 ${t.length}\n${bad?'⚠ 弱 PIN':'✓ 未命中常见模式'}\n检查：重复 ${rep?'是':'否'}｜连续 ${asc||desc?'是':'否'}｜常见 ${common?'是':'否'}\n建议：避免生日、连号、重复数字`}
 function privacyEntropyUnitWrap(s){
   const LIMITS={input:1000,output:10000};
@@ -343,6 +361,6 @@ function maskPassport(s){
   return t.slice(0,1)+'****'+t.slice(-4);
 }
 
-const GEN={ pwdstrength:pwdStrength,pwdgen:pwdGen,passphrase:passphraseUnitWrap,maskphone:maskphoneUnitWrap,maskid:maskidUnitWrap,maskemail:maskemailUnitWrap,maskcard:maskcardUnitWrap,maskname:masknameUnitWrap,urlstrip:urlStrip,pinstrength:pinStrength,entropy:privacyEntropyUnitWrap,privacyscan:privacyScan,maskip:maskipUnitWrap,maskaddr:maskaddrUnitWrap,masksocial:masksocialUnitWrap,maskplate:maskplateUnitWrap,redact:redactText,anonymize:anonymizeUnitWrap,weaklist:weakList,emailalias:emailaliasUnitWrap,secretcheck:secretCheck,maskpassport:maskpassportUnitWrap };
+const GEN={ pwdstrength:pwdStrength,pwdgen:pwdGen,passphrase:passphraseUnitWrap,maskphone:maskphoneUnitWrap,maskid:maskidUnitWrap,maskemail:maskemailUnitWrap,maskcard:maskcardUnitWrap,maskname:masknameUnitWrap,urlstrip:urlStrip,pinstrength:pinstrengthUnitWrap,entropy:privacyEntropyUnitWrap,privacyscan:privacyScan,maskip:maskipUnitWrap,maskaddr:maskaddrUnitWrap,masksocial:masksocialUnitWrap,maskplate:maskplateUnitWrap,redact:redactText,anonymize:anonymizeUnitWrap,weaklist:weakList,emailalias:emailaliasUnitWrap,secretcheck:secretCheck,maskpassport:maskpassportUnitWrap };
 
 window.TOOLSET_GEN=GEN;

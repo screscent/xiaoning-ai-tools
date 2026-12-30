@@ -74193,6 +74193,66 @@
      }
     }
    ]
+  },
+  "privacy::pinstrength": {
+   "toolset": "privacy",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "PIN（4–8 位数字）",
+     "default": "1234",
+     "placeholder": "例如 1234"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "1234",
+   "submitLabel": "检测",
+   "hint": "PIN 强度检测：填写 PIN 后点击「检测」检查重复数字、顺序/倒序连号与常见 PIN（1234、0000、1111、2580、0852、1212、1122），给出 4 行结果与建议；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 pinstrength 统计 TSV。",
+   "empty": "填写 PIN 后点击「检测」",
+   "result": {
+    "view": "rv06",
+    "title": "PIN 强度 结果",
+    "tag": "pinstrength · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "privacy-pinstrength-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "privacy-pinstrength-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 1234",
+     "values": {
+      "spec": "1234"
+     }
+    },
+    {
+     "label": "常见 2580",
+     "values": {
+      "spec": "2580"
+     }
+    },
+    {
+     "label": "较强 8362",
+     "values": {
+      "spec": "8362"
+     }
+    },
+    {
+     "label": "8 位 11111111",
+     "values": {
+      "spec": "11111111"
+     }
+    }
+   ]
   }
  }
 }
