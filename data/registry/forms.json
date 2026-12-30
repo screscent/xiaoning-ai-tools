@@ -74497,6 +74497,68 @@
      }
     }
    ]
+  },
+  "privacy::secretcheck": {
+   "toolset": "privacy",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "待检测文本",
+     "default": "配置示例：\nAWS=AKIAIOSFODNN7EXAMPLE\nOpenAI=sk-abcdefghij1234567890ABCD",
+     "placeholder": "粘贴文本，检测 AWS / OpenAI / GitHub / Google / 私钥块 / JWT 等密钥样式"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "配置示例：\nAWS=AKIAIOSFODNN7EXAMPLE\nOpenAI=sk-abcdefghij1234567890ABCD",
+   "submitLabel": "检测",
+   "hint": "密钥样式检测：粘贴文本后点击「检测」扫描 AWS / OpenAI / GitHub / Google / 私钥块 / JWT 六类密钥样式，命中列出类别与数量并提示立即轮换，未命中提示未发现；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 secretcheck 统计 TSV。",
+   "empty": "填写待检测文本后点击「检测」",
+   "result": {
+    "view": "rv06",
+    "title": "密钥样式检测 结果",
+    "tag": "secretcheck · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "privacy-secretcheck-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "privacy-secretcheck-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认样例",
+     "values": {
+      "spec": "配置示例：\nAWS=AKIAIOSFODNN7EXAMPLE\nOpenAI=sk-abcdefghij1234567890ABCD"
+     }
+    },
+    {
+     "label": "GitHub Token",
+     "values": {
+      "spec": "ghp_abcdefghij1234567890"
+     }
+    },
+    {
+     "label": "私钥块",
+     "values": {
+      "spec": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEA示例正文"
+     }
+    },
+    {
+     "label": "JWT",
+     "values": {
+      "spec": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abcdefghij1234567890"
+     }
+    }
+   ]
   }
  }
 }
