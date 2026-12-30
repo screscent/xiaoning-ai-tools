@@ -418,6 +418,23 @@ function uuidInfo(s){
     (ts?'\n生成时间 '+new Date((ts-122192928000000000)/10000).toISOString():'')+
     '\n大写 '+t.toUpperCase();
 }
+function secsecretscanUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写待扫描文本后点击「扫描」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const rawOut=secretScan(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RQE'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSecsecretscanLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function secretScan(s){
   const t=String(s);
   const rules=[
@@ -7419,7 +7436,7 @@ function mdTableSort(s){
 }
 
 
-const GEN={ pw:secpwUnitWrap,pin:pinUnitWrap,uuid:uuid4,rand:secrandUnitWrap,score:secscoreUnitWrap,batch:secbatchUnitWrap,phrase:phraseUnitWrap,weak:pwWeak,entropy:secentropyUnitWrap,policy:policyUnitWrap,maskall:maskallUnitWrap,uuidinfo:uuidInfo,secretscan:secretScan,token:randomToken,
+const GEN={ pw:secpwUnitWrap,pin:pinUnitWrap,uuid:uuid4,rand:secrandUnitWrap,score:secscoreUnitWrap,batch:secbatchUnitWrap,phrase:phraseUnitWrap,weak:pwWeak,entropy:secentropyUnitWrap,policy:policyUnitWrap,maskall:maskallUnitWrap,uuidinfo:uuidInfo,secretscan:secsecretscanUnitWrap,token:randomToken,
  pwdvariant:secpwdvariantUnitWrap,pwdpolicy:secpwdpolicyUnitWrap,pinbatch:pinbatchUnitWrap,jsonmask:jsonmaskUnitWrap,masksecrets:masksecretsUnitWrap,fakeid:fakeidUnitWrap,fakecard:fakecardUnitWrap,totp:totpCode,otpuri:otpuriUnitWrap,strengthbatch:strengthBatch };
 
 window.TOOLSET_GEN=GEN;

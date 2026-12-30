@@ -71543,6 +71543,66 @@
      }
     }
    ]
+  },
+  "sec::secretscan": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "label": "待扫描文本",
+     "default": "AKIAIOSFODNN7EXAMPLE password=Passw0rd!",
+     "placeholder": "例如粘贴包含 AKIA... 的文本"
+    }
+   ],
+   "compose": "{source}",
+   "example": "AKIAIOSFODNN7EXAMPLE password=Passw0rd!",
+   "submitLabel": "扫描",
+   "hint": "敏感信息扫描：填写待扫描文本后点击「扫描」得到命中类别与统计账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 secretscan 统计 TSV。",
+   "empty": "填写待扫描文本后点击「扫描」",
+   "result": {
+    "view": "rv06",
+    "title": "敏感信息扫描 结果",
+    "tag": "secretscan · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-secretscan-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-secretscan-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 AKIA 示例",
+     "values": {
+      "source": "AKIAIOSFODNN7EXAMPLE password=Passw0rd!"
+     }
+    },
+    {
+     "label": "GitHub 令牌",
+     "values": {
+      "source": "ghp_ABCDEFGHIJKLMNOPQRST123456"
+     }
+    },
+    {
+     "label": "JWT 示例",
+     "values": {
+      "source": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+     }
+    },
+    {
+     "label": "无敏感信息",
+     "values": {
+      "source": "hello world, nothing secret here"
+     }
+    }
+   ]
   }
  }
 }
