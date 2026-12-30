@@ -73833,6 +73833,66 @@
      }
     }
    ]
+  },
+  "privacy::maskname": {
+   "toolset": "privacy",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "姓名",
+     "default": "张三丰",
+     "placeholder": "例如 张三丰"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "张三丰",
+   "submitLabel": "校验",
+   "hint": "姓名脱敏：填写姓名后点击「校验」保留首字、其余替换为星号（单字姓名原样保留）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 maskname 统计 TSV。",
+   "empty": "填写姓名后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "姓名脱敏 结果",
+    "tag": "maskname · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "privacy-maskname-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "privacy-maskname-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 张三丰",
+     "values": {
+      "spec": "张三丰"
+     }
+    },
+    {
+     "label": "复姓 欧阳修",
+     "values": {
+      "spec": "欧阳修"
+     }
+    },
+    {
+     "label": "两字 李四",
+     "values": {
+      "spec": "李四"
+     }
+    },
+    {
+     "label": "单字 王",
+     "values": {
+      "spec": "王"
+     }
+    }
+   ]
   }
  }
 }
