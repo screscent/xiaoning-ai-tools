@@ -72509,6 +72509,66 @@
      }
     }
    ]
+  },
+  "verify::isin": {
+   "toolset": "verify",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "ISIN",
+     "default": "US0378331005",
+     "placeholder": "例如 US0378331005"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "US0378331005",
+   "submitLabel": "校验",
+   "hint": "ISIN 校验：填写 12 位 ISIN 后点击「校验」得到校验结果、国家码与校验位及账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 isin 统计 TSV。",
+   "empty": "填写 12 位 ISIN 后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "ISIN 校验 结果",
+    "tag": "isin · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "verify-isin-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "verify-isin-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 US0378331005",
+     "values": {
+      "spec": "US0378331005"
+     }
+    },
+    {
+     "label": "小写 us0378331005",
+     "values": {
+      "spec": "us0378331005"
+     }
+    },
+    {
+     "label": "德国 DE0007164600",
+     "values": {
+      "spec": "DE0007164600"
+     }
+    },
+    {
+     "label": "校验位不匹配 US0378331004",
+     "values": {
+      "spec": "US0378331004"
+     }
+    }
+   ]
   }
  }
 }
