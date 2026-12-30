@@ -74073,6 +74073,66 @@
      }
     }
    ]
+  },
+  "privacy::masksocial": {
+   "toolset": "privacy",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "社交号",
+     "default": "12345678",
+     "placeholder": "例如 12345678 或 wxid_abc123"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "12345678",
+   "submitLabel": "校验",
+   "hint": "社交号脱敏：填写 QQ 号或微信号后点击「校验」，5~12 位数字按 QQ 号保留前 2 后 2 位（输出 12 字符），字母开头的 6~20 位微信号保留前 2 后 1 位（输出 11 字符），中间以星号遮挡；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 masksocial 统计 TSV。",
+   "empty": "填写社交号后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "社交号脱敏 结果",
+    "tag": "masksocial · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "privacy-masksocial-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "privacy-masksocial-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 QQ 12345678",
+     "values": {
+      "spec": "12345678"
+     }
+    },
+    {
+     "label": "微信号 wxid_abc123",
+     "values": {
+      "spec": "wxid_abc123"
+     }
+    },
+    {
+     "label": "5 位 QQ 12345",
+     "values": {
+      "spec": "12345"
+     }
+    },
+    {
+     "label": "6 位微信 a12345",
+     "values": {
+      "spec": "a12345"
+     }
+    }
+   ]
   }
  }
 }
