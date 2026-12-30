@@ -74559,6 +74559,66 @@
      }
     }
    ]
+  },
+  "privacy::urlstrip": {
+   "toolset": "privacy",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "URL",
+     "default": "https://a.com/path?token=abc&id=1",
+     "placeholder": "例如 https://a.com/path?token=abc&id=1"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "https://a.com/path?token=abc&id=1",
+   "submitLabel": "遮盖",
+   "hint": "URL 敏感参数遮盖：填写 URL 后点击「遮盖」，把 token / key / apikey / access_token / secret / password / pwd / sig / signature / session / sid / auth / code 等敏感参数值替换为 *** 并给出遮盖数量；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 urlstrip 统计 TSV。",
+   "empty": "填写 URL 后点击「遮盖」",
+   "result": {
+    "view": "rv06",
+    "title": "URL 敏感参数遮盖 结果",
+    "tag": "urlstrip · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "privacy-urlstrip-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "privacy-urlstrip-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认样例",
+     "values": {
+      "spec": "https://a.com/path?token=abc&id=1"
+     }
+    },
+    {
+     "label": "多敏感参数",
+     "values": {
+      "spec": "https://a.com/?token=abc&key=def&signature=ghi"
+     }
+    },
+    {
+     "label": "无参数",
+     "values": {
+      "spec": "https://a.com/path"
+     }
+    },
+    {
+     "label": "普通参数",
+     "values": {
+      "spec": "https://a.com/?id=1&page=2"
+     }
+    }
+   ]
   }
  }
 }

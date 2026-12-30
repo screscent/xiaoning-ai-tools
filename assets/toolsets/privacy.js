@@ -158,6 +158,25 @@ function masknameUnitWrap(s){
 }
 
 function maskName(s){const t=s.trim();if(!t)return '请输入姓名';if(t.length===1)return t;if(t.length===2)return t[0]+'*';return t[0]+'*'.repeat(t.length-1)}
+function urlstripUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写 URL 后点击「遮盖」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  let rawOut;
+  try{rawOut=urlStrip(sval);}catch(e){return fail('URL 无效：请检查协议与主机（如 https://a.com/path?token=abc）','spec');}
+  if(rawOut.indexOf('格式：')===0)return fail('URL 格式无效：需以 http:// 或 https:// 开头（如 https://a.com/path?token=abc）','spec');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RIE'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYUrlstripLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function urlStrip(s){const t=s.trim();if(!/^https?:\/\//.test(t))return '格式：https://a.com/path?token=abc&id=1';const SENS=/^(token|key|apikey|access_token|secret|password|pwd|sig|signature|session|sid|auth|code)$/i;const u=new URL(t);let n=0;const keep=[];u.searchParams.forEach((v,k)=>{if(SENS.test(k)){keep.push(`${k}=***`);n++}else keep.push(`${k}=${v}`)});return `${u.origin}${u.pathname}${keep.length?'?'+keep.join('&'):''}\n已遮盖 ${n} 个敏感参数`}
 function pinstrengthUnitWrap(s){
   const LIMITS={input:1000,output:10000};
@@ -452,6 +471,6 @@ function maskPassport(s){
   return t.slice(0,1)+'****'+t.slice(-4);
 }
 
-const GEN={ pwdstrength:pwdstrengthUnitWrap,pwdgen:pwdgenUnitWrap,passphrase:passphraseUnitWrap,maskphone:maskphoneUnitWrap,maskid:maskidUnitWrap,maskemail:maskemailUnitWrap,maskcard:maskcardUnitWrap,maskname:masknameUnitWrap,urlstrip:urlStrip,pinstrength:pinstrengthUnitWrap,entropy:privacyEntropyUnitWrap,privacyscan:privacyscanUnitWrap,maskip:maskipUnitWrap,maskaddr:maskaddrUnitWrap,masksocial:masksocialUnitWrap,maskplate:maskplateUnitWrap,redact:redactUnitWrap,anonymize:anonymizeUnitWrap,weaklist:weakList,emailalias:emailaliasUnitWrap,secretcheck:secretcheckUnitWrap,maskpassport:maskpassportUnitWrap };
+const GEN={ pwdstrength:pwdstrengthUnitWrap,pwdgen:pwdgenUnitWrap,passphrase:passphraseUnitWrap,maskphone:maskphoneUnitWrap,maskid:maskidUnitWrap,maskemail:maskemailUnitWrap,maskcard:maskcardUnitWrap,maskname:masknameUnitWrap,urlstrip:urlstripUnitWrap,pinstrength:pinstrengthUnitWrap,entropy:privacyEntropyUnitWrap,privacyscan:privacyscanUnitWrap,maskip:maskipUnitWrap,maskaddr:maskaddrUnitWrap,masksocial:masksocialUnitWrap,maskplate:maskplateUnitWrap,redact:redactUnitWrap,anonymize:anonymizeUnitWrap,weaklist:weakList,emailalias:emailaliasUnitWrap,secretcheck:secretcheckUnitWrap,maskpassport:maskpassportUnitWrap };
 
 window.TOOLSET_GEN=GEN;
