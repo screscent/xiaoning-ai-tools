@@ -71483,6 +71483,66 @@
      }
     }
    ]
+  },
+  "sec::score": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "password",
+     "type": "text",
+     "label": "密码（待评分）",
+     "default": "Passw0rd!",
+     "placeholder": "例如 Passw0rd!"
+    }
+   ],
+   "compose": "{password}",
+   "example": "Passw0rd!",
+   "submitLabel": "评分",
+   "hint": "密码强度：填写密码后点击「评分」得到长度/得分/等级与统计账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 score 统计 TSV。",
+   "empty": "填写密码后点击「评分」",
+   "result": {
+    "view": "rv06",
+    "title": "密码强度 结果",
+    "tag": "score · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-score-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-score-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 Passw0rd!",
+     "values": {
+      "password": "Passw0rd!"
+     }
+    },
+    {
+     "label": "弱密码 123456",
+     "values": {
+      "password": "123456"
+     }
+    },
+    {
+     "label": "强密码 Abcdef12",
+     "values": {
+      "password": "Abcdef12"
+     }
+    },
+    {
+     "label": "很强 Str0ng!Passw0rd",
+     "values": {
+      "password": "Str0ng!Passw0rd"
+     }
+    }
+   ]
   }
  }
 }
