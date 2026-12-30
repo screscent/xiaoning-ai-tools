@@ -71785,6 +71785,66 @@
      }
     }
    ]
+  },
+  "sec::uuid": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "UUID 版本",
+     "default": "v4",
+     "placeholder": "例如 v4 或 uuid4"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "v4",
+   "submitLabel": "生成",
+   "hint": "UUID v4：填写 UUID 版本后点击「生成」得到一个 UUID v4 与统计账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 uuid 统计 TSV。",
+   "empty": "填写 UUID 版本（v4）后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "UUID v4 结果",
+    "tag": "uuid · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-uuid-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-uuid-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 v4",
+     "values": {
+      "spec": "v4"
+     }
+    },
+    {
+     "label": "uuid4",
+     "values": {
+      "spec": "uuid4"
+     }
+    },
+    {
+     "label": "UUID",
+     "values": {
+      "spec": "UUID"
+     }
+    },
+    {
+     "label": "4",
+     "values": {
+      "spec": "4"
+     }
+    }
+   ]
   }
  }
 }

@@ -189,6 +189,27 @@ function pinUnitWrap(s){
 }
 
 function pinGen(s){const n=Math.max(3,Math.min(12,Number(s)||6));return [...rnd(n)].map(x=>String(x%10)).join('')}
+function secuuidUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写 UUID 版本（v4）后点击「生成」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  const toks=t.split(/[,，\s]+/);
+  if(toks.length>1)return fail('参数过多：仅支持一个版本参数（如 v4）','spec');
+  const ver=toks[0].toLowerCase();
+  if(ver!=='v4'&&ver!=='4'&&ver!=='uuid'&&ver!=='uuid4')return fail('版本无效：仅支持 UUID v4（可填 v4、4、uuid、uuid4）','spec');
+  const rawOut=uuid4();
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RQK'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSecuuidLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function uuid4(){const b=rnd(4);const h=[...b].map(x=>x.toString(16).padStart(8,'0')).join('');const y=(((parseInt(h.slice(16,20),16)&0x3fff)|0x8000).toString(16)).padStart(4,'0');return h.slice(0,8)+'-'+h.slice(8,12)+'-4'+h.slice(13,16)+'-'+y+'-'+h.slice(20,32)}
 function secrandUnitWrap(s){
   const LIMITS={input:1000,output:10000};
@@ -7501,7 +7522,7 @@ function mdTableSort(s){
 }
 
 
-const GEN={ pw:secpwUnitWrap,pin:pinUnitWrap,uuid:uuid4,rand:secrandUnitWrap,score:secscoreUnitWrap,batch:secbatchUnitWrap,phrase:phraseUnitWrap,weak:pwWeak,entropy:secentropyUnitWrap,policy:policyUnitWrap,maskall:maskallUnitWrap,uuidinfo:uuidInfo,secretscan:secsecretscanUnitWrap,token:sectokenUnitWrap,
+const GEN={ pw:secpwUnitWrap,pin:pinUnitWrap,uuid:secuuidUnitWrap,rand:secrandUnitWrap,score:secscoreUnitWrap,batch:secbatchUnitWrap,phrase:phraseUnitWrap,weak:pwWeak,entropy:secentropyUnitWrap,policy:policyUnitWrap,maskall:maskallUnitWrap,uuidinfo:uuidInfo,secretscan:secsecretscanUnitWrap,token:sectokenUnitWrap,
  pwdvariant:secpwdvariantUnitWrap,pwdpolicy:secpwdpolicyUnitWrap,pinbatch:pinbatchUnitWrap,jsonmask:jsonmaskUnitWrap,masksecrets:masksecretsUnitWrap,fakeid:fakeidUnitWrap,fakecard:fakecardUnitWrap,totp:sectotpUnitWrap,otpuri:otpuriUnitWrap,strengthbatch:secstrengthbatchUnitWrap };
 
 window.TOOLSET_GEN=GEN;
