@@ -72749,6 +72749,66 @@
      }
     }
    ]
+  },
+  "verify::macheck": {
+   "toolset": "verify",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "MAC",
+     "default": "00:1A:2B:3C:4D:5E",
+     "placeholder": "例如 00:1A:2B:3C:4D:5E"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "00:1A:2B:3C:4D:5E",
+   "submitLabel": "校验",
+   "hint": "MAC 地址校验：填写 12 位十六进制 MAC 后点击「校验」得到标准格式、单播/组播、全局/本地与 OUI 及账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 mac 统计 TSV。",
+   "empty": "填写 MAC 地址后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "MAC 地址校验 结果",
+    "tag": "mac · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "verify-mac-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "verify-mac-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 00:1A:2B:3C:4D:5E",
+     "values": {
+      "spec": "00:1A:2B:3C:4D:5E"
+     }
+    },
+    {
+     "label": "短横 00-1A-2B-3C-4D-5E",
+     "values": {
+      "spec": "00-1A-2B-3C-4D-5E"
+     }
+    },
+    {
+     "label": "点分 001A.2B3C.4D5E",
+     "values": {
+      "spec": "001A.2B3C.4D5E"
+     }
+    },
+    {
+     "label": "组播 01:00:5E:00:00:01",
+     "values": {
+      "spec": "01:00:5E:00:00:01"
+     }
+    }
+   ]
   }
  }
 }

@@ -7190,8 +7190,26 @@ function domainUnitWrap(s){
 }
 
 function domainCheck(s){const t=String(s).trim().toLowerCase();if(t.length>253)return '域名过长（>253）';const labels=t.split('.');if(labels.length<2)return '域名至少需要两段（如 example.com）';for(const l of labels){if(!l.length||l.length>63)return '标签长度不合法：'+(l||'(空)');if(!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(l))return '标签不合法：'+l}const tld=labels[labels.length-1];if(!/^[a-z]{2,}$/.test(tld))return '顶级域不合法：'+tld;return '合法域名\n标签数 '+labels.length+'\n顶级域 .'+tld+'\n长度 '+t.length}
+function macUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写 MAC 地址后点击「校验」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  const rawOut=macCheck(sval);
+  if(rawOut.indexOf('不是合法的 MAC 地址')===0)return fail('MAC 格式无效：需为 12 位十六进制（可用 : - . 分隔，如 00:1A:2B:3C:4D:5E）','spec');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RHA'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYMacLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function macCheck(s){const raw=String(s).trim();if(!/^[0-9a-fA-F:\-.]+$/.test(raw)||!/^[0-9a-fA-F]{12}$/.test(raw.replace(/[:\-.]/g,'')))return '不是合法的 MAC 地址（12 位十六进制，可用 : - . 分隔）';const t=raw.replace(/[:\-.]/g,'').toUpperCase();const b=t.match(/.{2}/g);const first=parseInt(t.slice(0,2),16);const kind=(first&1)?'组播':'单播';const scope=(first&2)?'本地管理':'全局唯一';return '合法 MAC\n标准格式 '+b.join(':')+'\n类型 '+kind+' / '+scope+'\nOUI '+b.slice(0,3).join(':')}
 
-const GEN={ idcard:idcardUnitWrap,bankcard:bankcardUnitWrap,uscc:usccCheck,imei:imeiUnitWrap,contacts:contactsUnitWrap,isbn:isbnUnitWrap,vin:vinCheck,orgcode:orgCodeCheck,phone:phoneInfo,plate:plateCheck,postcode:postcodeCheck,passport:passportCheck,email:emailUnitWrap,phonenorm:phoneNormBatch,ipv4check:ipv4checkUnitWrap,ipv6check:ipv6checkUnitWrap,uuidcheck:uuidCheck,isin:isinUnitWrap,iban:ibanUnitWrap,swiftcheck:swiftCheck,cardbrand:cardbrandUnitWrap,issn:issnUnitWrap,domain:domainUnitWrap,macheck:macCheck };
+const GEN={ idcard:idcardUnitWrap,bankcard:bankcardUnitWrap,uscc:usccCheck,imei:imeiUnitWrap,contacts:contactsUnitWrap,isbn:isbnUnitWrap,vin:vinCheck,orgcode:orgCodeCheck,phone:phoneInfo,plate:plateCheck,postcode:postcodeCheck,passport:passportCheck,email:emailUnitWrap,phonenorm:phoneNormBatch,ipv4check:ipv4checkUnitWrap,ipv6check:ipv6checkUnitWrap,uuidcheck:uuidCheck,isin:isinUnitWrap,iban:ibanUnitWrap,swiftcheck:swiftCheck,cardbrand:cardbrandUnitWrap,issn:issnUnitWrap,domain:domainUnitWrap,macheck:macUnitWrap };
 
 window.TOOLSET_GEN=GEN;
