@@ -72991,6 +72991,66 @@
      }
     }
    ]
+  },
+  "verify::plate": {
+   "toolset": "verify",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "车牌号",
+     "default": "京A12345",
+     "placeholder": "例如 京A12345 或 粤B12345D"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "京A12345",
+   "submitLabel": "校验",
+   "hint": "车牌号校验：填写车牌号后点击「校验」识别普通 7 位 / 新能源 8 位格式与省份简称、发牌机关及账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 plate 统计 TSV。",
+   "empty": "填写车牌号后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "车牌号校验 结果",
+    "tag": "plate · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "verify-plate-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "verify-plate-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 京A12345",
+     "values": {
+      "spec": "京A12345"
+     }
+    },
+    {
+     "label": "新能源 粤B12345D",
+     "values": {
+      "spec": "粤B12345D"
+     }
+    },
+    {
+     "label": "挂车 京A1234挂",
+     "values": {
+      "spec": "京A1234挂"
+     }
+    },
+    {
+     "label": "学车 沪A1234学",
+     "values": {
+      "spec": "沪A1234学"
+     }
+    }
+   ]
   }
  }
 }

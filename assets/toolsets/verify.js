@@ -2052,6 +2052,24 @@ const PLATE_PROV={'京':'北京','津':'天津','沪':'上海','渝':'重庆','�
  '辽':'辽宁','黑':'黑龙江','湘':'湖南','皖':'安徽','鲁':'山东','新':'新疆','苏':'江苏','浙':'浙江',
  '赣':'江西','鄂':'湖北','桂':'广西','甘':'甘肃','晋':'山西','蒙':'内蒙古','陕':'陕西','吉':'吉林',
  '闽':'福建','贵':'贵州','粤':'广东','青':'青海','藏':'西藏','川':'四川','宁':'宁夏','琼':'海南'};
+function plateUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写车牌号后点击「校验」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  const rawOut=plateCheck(sval);
+  if(rawOut.indexOf('✗ ')===0||rawOut.indexOf('格式：')===0)return fail('车牌号格式无效：需为省份简称 + 字母 + 5~6 位序号（普通 7 位 / 新能源 8 位，字母不含 I/O，如 京A12345、粤B12345D）','spec');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RHE'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPlateLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function plateCheck(s){
   const t=String(s).trim().toUpperCase().replace(/\s/g,'');
   if(!t)return '格式：京A12345 / 粤B12345D（普通 7 位 / 新能源 8 位）';
@@ -7264,6 +7282,6 @@ function macUnitWrap(s){
 
 function macCheck(s){const raw=String(s).trim();if(!/^[0-9a-fA-F:\-.]+$/.test(raw)||!/^[0-9a-fA-F]{12}$/.test(raw.replace(/[:\-.]/g,'')))return '不是合法的 MAC 地址（12 位十六进制，可用 : - . 分隔）';const t=raw.replace(/[:\-.]/g,'').toUpperCase();const b=t.match(/.{2}/g);const first=parseInt(t.slice(0,2),16);const kind=(first&1)?'组播':'单播';const scope=(first&2)?'本地管理':'全局唯一';return '合法 MAC\n标准格式 '+b.join(':')+'\n类型 '+kind+' / '+scope+'\nOUI '+b.slice(0,3).join(':')}
 
-const GEN={ idcard:idcardUnitWrap,bankcard:bankcardUnitWrap,uscc:usccCheck,imei:imeiUnitWrap,contacts:contactsUnitWrap,isbn:isbnUnitWrap,vin:vinCheck,orgcode:orgCodeCheck,phone:phoneUnitWrap,plate:plateCheck,postcode:postcodeCheck,passport:passportUnitWrap,email:emailUnitWrap,phonenorm:phonenormUnitWrap,ipv4check:ipv4checkUnitWrap,ipv6check:ipv6checkUnitWrap,uuidcheck:uuidCheck,isin:isinUnitWrap,iban:ibanUnitWrap,swiftcheck:swiftCheck,cardbrand:cardbrandUnitWrap,issn:issnUnitWrap,domain:domainUnitWrap,macheck:macUnitWrap };
+const GEN={ idcard:idcardUnitWrap,bankcard:bankcardUnitWrap,uscc:usccCheck,imei:imeiUnitWrap,contacts:contactsUnitWrap,isbn:isbnUnitWrap,vin:vinCheck,orgcode:orgCodeCheck,phone:phoneUnitWrap,plate:plateUnitWrap,postcode:postcodeCheck,passport:passportUnitWrap,email:emailUnitWrap,phonenorm:phonenormUnitWrap,ipv4check:ipv4checkUnitWrap,ipv6check:ipv6checkUnitWrap,uuidcheck:uuidCheck,isin:isinUnitWrap,iban:ibanUnitWrap,swiftcheck:swiftCheck,cardbrand:cardbrandUnitWrap,issn:issnUnitWrap,domain:domainUnitWrap,macheck:macUnitWrap };
 
 window.TOOLSET_GEN=GEN;
