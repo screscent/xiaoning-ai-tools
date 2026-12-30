@@ -1878,6 +1878,24 @@ function bankcardCheck(s){
 }
 const USCC_C='0123456789ABCDEFGHJKLMNPQRTUWXY';
 const USCC_W=[1,3,9,27,19,26,16,17,20,29,25,13,8,24,10,30,28];
+function usccUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写统一社会信用代码后点击「校验」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  const rawOut=usccCheck(sval);
+  if(rawOut.indexOf('格式：')===0)return fail('统一社会信用代码格式无效：需为 18 位（数字与大写字母，不含 I O S V Z，如 91350100M000100Y43）','spec');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RHH'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYUsccLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function usccCheck(s){
   const t=s.trim().toUpperCase();
   if(!/^[0-9A-HJ-NPQRTUWXY]{18}$/.test(t))return '格式：18 位统一社会信用代码（不含 I O S V Z）';
@@ -7318,6 +7336,6 @@ function macUnitWrap(s){
 
 function macCheck(s){const raw=String(s).trim();if(!/^[0-9a-fA-F:\-.]+$/.test(raw)||!/^[0-9a-fA-F]{12}$/.test(raw.replace(/[:\-.]/g,'')))return '不是合法的 MAC 地址（12 位十六进制，可用 : - . 分隔）';const t=raw.replace(/[:\-.]/g,'').toUpperCase();const b=t.match(/.{2}/g);const first=parseInt(t.slice(0,2),16);const kind=(first&1)?'组播':'单播';const scope=(first&2)?'本地管理':'全局唯一';return '合法 MAC\n标准格式 '+b.join(':')+'\n类型 '+kind+' / '+scope+'\nOUI '+b.slice(0,3).join(':')}
 
-const GEN={ idcard:idcardUnitWrap,bankcard:bankcardUnitWrap,uscc:usccCheck,imei:imeiUnitWrap,contacts:contactsUnitWrap,isbn:isbnUnitWrap,vin:vinCheck,orgcode:orgCodeCheck,phone:phoneUnitWrap,plate:plateUnitWrap,postcode:postcodeUnitWrap,passport:passportUnitWrap,email:emailUnitWrap,phonenorm:phonenormUnitWrap,ipv4check:ipv4checkUnitWrap,ipv6check:ipv6checkUnitWrap,uuidcheck:uuidCheck,isin:isinUnitWrap,iban:ibanUnitWrap,swiftcheck:swiftcheckUnitWrap,cardbrand:cardbrandUnitWrap,issn:issnUnitWrap,domain:domainUnitWrap,macheck:macUnitWrap };
+const GEN={ idcard:idcardUnitWrap,bankcard:bankcardUnitWrap,uscc:usccUnitWrap,imei:imeiUnitWrap,contacts:contactsUnitWrap,isbn:isbnUnitWrap,vin:vinCheck,orgcode:orgCodeCheck,phone:phoneUnitWrap,plate:plateUnitWrap,postcode:postcodeUnitWrap,passport:passportUnitWrap,email:emailUnitWrap,phonenorm:phonenormUnitWrap,ipv4check:ipv4checkUnitWrap,ipv6check:ipv6checkUnitWrap,uuidcheck:uuidCheck,isin:isinUnitWrap,iban:ibanUnitWrap,swiftcheck:swiftcheckUnitWrap,cardbrand:cardbrandUnitWrap,issn:issnUnitWrap,domain:domainUnitWrap,macheck:macUnitWrap };
 
 window.TOOLSET_GEN=GEN;

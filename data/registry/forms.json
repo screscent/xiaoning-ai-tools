@@ -73171,6 +73171,66 @@
      }
     }
    ]
+  },
+  "verify::uscc": {
+   "toolset": "verify",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "统一社会信用代码",
+     "default": "91350100M000100Y43",
+     "placeholder": "例如 91350100M000100Y43"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "91350100M000100Y43",
+   "submitLabel": "校验",
+   "hint": "统一社会信用代码校验：填写 18 位代码后点击「校验」识别 GB 32100 校验位、登记管理部门、机构类别、行政区划与主体标识码及账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 uscc 统计 TSV。",
+   "empty": "填写统一社会信用代码后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "统一社会信用代码 结果",
+    "tag": "uscc · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "verify-uscc-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "verify-uscc-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 91350100M000100Y43",
+     "values": {
+      "spec": "91350100M000100Y43"
+     }
+    },
+    {
+     "label": "北京 91110000710926112Y",
+     "values": {
+      "spec": "91110000710926112Y"
+     }
+    },
+    {
+     "label": "校验位不匹配 91350100M000100Y44",
+     "values": {
+      "spec": "91350100M000100Y44"
+     }
+    },
+    {
+     "label": "深圳 91440300MA5D12345W",
+     "values": {
+      "spec": "91440300MA5D12345W"
+     }
+    }
+   ]
   }
  }
 }
