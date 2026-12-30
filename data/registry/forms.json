@@ -73051,6 +73051,66 @@
      }
     }
    ]
+  },
+  "verify::postcode": {
+   "toolset": "verify",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "邮编",
+     "default": "100000",
+     "placeholder": "例如 100000"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "100000",
+   "submitLabel": "校验",
+   "hint": "邮编校验：填写 6 位邮编后点击「校验」识别格式、前 2 位省级区域粗分与账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 postcode 统计 TSV。",
+   "empty": "填写邮编后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "邮编校验 结果",
+    "tag": "postcode · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "verify-postcode-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "verify-postcode-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 100000",
+     "values": {
+      "spec": "100000"
+     }
+    },
+    {
+     "label": "上海 200000",
+     "values": {
+      "spec": "200000"
+     }
+    },
+    {
+     "label": "广东 510000",
+     "values": {
+      "spec": "510000"
+     }
+    },
+    {
+     "label": "未收录 700000",
+     "values": {
+      "spec": "700000"
+     }
+    }
+   ]
   }
  }
 }
