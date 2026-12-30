@@ -74315,6 +74315,66 @@
      }
     }
    ]
+  },
+  "privacy::pwdgen": {
+   "toolset": "privacy",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "密码长度（4–128）",
+     "default": "16",
+     "placeholder": "例如 16"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "16",
+   "submitLabel": "生成",
+   "hint": "随机密码生成：填写长度（4~128）后点击「生成」得到四类字符随机密码（已去除易混字符 0O1lI），超出范围自动夹取到 4~128；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 pwdgen 统计 TSV。",
+   "empty": "填写长度后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "随机密码生成 结果",
+    "tag": "pwdgen · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "privacy-pwdgen-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "privacy-pwdgen-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 16",
+     "values": {
+      "spec": "16"
+     }
+    },
+    {
+     "label": "长度 8",
+     "values": {
+      "spec": "8"
+     }
+    },
+    {
+     "label": "长度 24",
+     "values": {
+      "spec": "24"
+     }
+    },
+    {
+     "label": "长度 32",
+     "values": {
+      "spec": "32"
+     }
+    }
+   ]
   }
  }
 }
