@@ -7220,6 +7220,24 @@ function ibanUnitWrap(s){
 }
 
 function ibanCheck(s){const t=String(s).replace(/\s+/g,'').toUpperCase();if(!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(t))return 'IBAN 格式不合法（2 字母 + 2 数字 + 11~30 位）';const rot=t.slice(4)+t.slice(0,4);let rem=0;for(const c of rot){const v=/[A-Z]/.test(c)?String(c.charCodeAt(0)-55):c;for(const d of v)rem=(rem*10+Number(d))%97}return (rem===1?'合法 IBAN':'IBAN 校验失败（mod 97 = '+rem+'）')+'\n国家码 '+t.slice(0,2)+'｜长度 '+t.length}
+function swiftcheckUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'spec';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写 SWIFT/BIC 代码后点击「校验」','spec');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','spec');
+  const rawOut=swiftCheck(sval);
+  if(rawOut.indexOf('不是合法的 SWIFT/BIC')===0)return fail('SWIFT/BIC 格式无效：需为 8 或 11 位（4 字母银行 + 2 字母国家 + 2 位位置 + 3 位可选分行，如 DEUTDEFF 或 DEUTDEFF500）','spec');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','spec');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RHG'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYSwiftcheckLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function swiftCheck(s){const t=String(s).replace(/\s+/g,'').toUpperCase();const m=/^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$/.exec(t);if(!m)return '不是合法的 SWIFT/BIC（8 或 11 位：4 字母银行 + 2 字母国家 + 2 位位置 + 3 位可选分行）';return '合法 SWIFT/BIC\n银行码 '+t.slice(0,4)+'\n国家 '+t.slice(4,6)+'\n位置 '+t.slice(6,8)+(m[1]?'\n分行 '+m[1]:'\n（8 位，默认总行）')}
 function cardbrandUnitWrap(s){
   const LIMITS={input:1000,output:10000};
@@ -7300,6 +7318,6 @@ function macUnitWrap(s){
 
 function macCheck(s){const raw=String(s).trim();if(!/^[0-9a-fA-F:\-.]+$/.test(raw)||!/^[0-9a-fA-F]{12}$/.test(raw.replace(/[:\-.]/g,'')))return '不是合法的 MAC 地址（12 位十六进制，可用 : - . 分隔）';const t=raw.replace(/[:\-.]/g,'').toUpperCase();const b=t.match(/.{2}/g);const first=parseInt(t.slice(0,2),16);const kind=(first&1)?'组播':'单播';const scope=(first&2)?'本地管理':'全局唯一';return '合法 MAC\n标准格式 '+b.join(':')+'\n类型 '+kind+' / '+scope+'\nOUI '+b.slice(0,3).join(':')}
 
-const GEN={ idcard:idcardUnitWrap,bankcard:bankcardUnitWrap,uscc:usccCheck,imei:imeiUnitWrap,contacts:contactsUnitWrap,isbn:isbnUnitWrap,vin:vinCheck,orgcode:orgCodeCheck,phone:phoneUnitWrap,plate:plateUnitWrap,postcode:postcodeUnitWrap,passport:passportUnitWrap,email:emailUnitWrap,phonenorm:phonenormUnitWrap,ipv4check:ipv4checkUnitWrap,ipv6check:ipv6checkUnitWrap,uuidcheck:uuidCheck,isin:isinUnitWrap,iban:ibanUnitWrap,swiftcheck:swiftCheck,cardbrand:cardbrandUnitWrap,issn:issnUnitWrap,domain:domainUnitWrap,macheck:macUnitWrap };
+const GEN={ idcard:idcardUnitWrap,bankcard:bankcardUnitWrap,uscc:usccCheck,imei:imeiUnitWrap,contacts:contactsUnitWrap,isbn:isbnUnitWrap,vin:vinCheck,orgcode:orgCodeCheck,phone:phoneUnitWrap,plate:plateUnitWrap,postcode:postcodeUnitWrap,passport:passportUnitWrap,email:emailUnitWrap,phonenorm:phonenormUnitWrap,ipv4check:ipv4checkUnitWrap,ipv6check:ipv6checkUnitWrap,uuidcheck:uuidCheck,isin:isinUnitWrap,iban:ibanUnitWrap,swiftcheck:swiftcheckUnitWrap,cardbrand:cardbrandUnitWrap,issn:issnUnitWrap,domain:domainUnitWrap,macheck:macUnitWrap };
 
 window.TOOLSET_GEN=GEN;
