@@ -1508,6 +1508,30 @@ function workdays(s){
   let n=0;for(let d=1;d<=days;d++){const wd=new Date(Date.UTC(y,mo,d)).getUTCDay();if(wd>=1&&wd<=5)n++}
   return y+'-'+mm+'\n工作日 '+n+' 天\n（周一~周五，未扣法定节假日）';
 }
+function dateTzUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'date';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('选择日期时间与时区后点击「换算」','date');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','date');
+  const rawOut=tzConv(sval);
+  if(rawOut.indexOf('请输入 日期 时间 源时区 目标时区')===0)return fail('格式无效：请按 日期 时间 源时区 目标时区 填写（如 2026-01-01 12:00 +08:00 -05:00）','date');
+  if(rawOut.indexOf('参数无效：')===0){
+    const mm=t.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})(?::(\d{2}))?\s*([+-]\d{2}:?\d{2})\s*([+-]\d{2}:?\d{2})$/);
+    const offv=function(v){const sign=v[0]==='-'?-1:1;return sign*((+v.slice(1,3))*60+(+v.slice(-2)))};
+    const f=(mm&&Math.abs(offv(mm[4]))>14*60)?'src':'dst';
+    return fail('时区偏移无效：需在 ±14:00 内',f);
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','date');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RIH'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDateTzLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function tzConv(s){
   const m=s.trim().match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})(?::(\d{2}))?\s*([+-]\d{2}:?\d{2})\s*([+-]\d{2}:?\d{2})$/);
   if(!m)return '请输入 日期 时间 源时区 目标时区（如 2026-01-01 12:00 +08:00 -05:00）';
@@ -6638,6 +6662,6 @@ function mdList(s){
 }
 
 
-const GEN={ ts:dateTsUnitWrap,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:workdays,tz:tzConv,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmtUnitWrap,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCalUnitWrap,zodiac:zodiacInfo,nthworkday:nthWorkdayUnitWrap,workdayadd:workdayShift,cndate:cnDateUnitWrap,span:dateSpanUnitWrap,age:ageCalcUnitWrap,duration:durationUnitWrap,monthdiff:monthDiffUnitWrap,worklist:dateWorkdayList,zones:dateZoneGrid };
+const GEN={ ts:dateTsUnitWrap,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:workdays,tz:dateTzUnitWrap,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:tzBatch,fmt:dateFmtUnitWrap,cron:cronNext,tzabbr:tzAbbr,week:weekInfo,isoweek:isoWeekToDate,monthCal:monthCalUnitWrap,zodiac:zodiacInfo,nthworkday:nthWorkdayUnitWrap,workdayadd:workdayShift,cndate:cnDateUnitWrap,span:dateSpanUnitWrap,age:ageCalcUnitWrap,duration:durationUnitWrap,monthdiff:monthDiffUnitWrap,worklist:dateWorkdayList,zones:dateZoneGrid };
 
 window.TOOLSET_GEN=GEN;
