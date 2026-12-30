@@ -73713,6 +73713,66 @@
      }
     }
    ]
+  },
+  "privacy::maskid": {
+   "toolset": "privacy",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "身份证号",
+     "default": "110101199001011234",
+     "placeholder": "例如 110101199001011234"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "110101199001011234",
+   "submitLabel": "校验",
+   "hint": "身份证脱敏：填写身份证号后点击「校验」保留前 6 位与后 4 位、中间 8 位以星号遮挡（末位 x 自动转大写 X）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 maskid 统计 TSV。",
+   "empty": "填写身份证号后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "身份证脱敏 结果",
+    "tag": "maskid · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "privacy-maskid-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "privacy-maskid-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 110101199001011234",
+     "values": {
+      "spec": "110101199001011234"
+     }
+    },
+    {
+     "label": "末位 X 11010119900101123X",
+     "values": {
+      "spec": "11010119900101123X"
+     }
+    },
+    {
+     "label": "小写 x 11010119900101123x",
+     "values": {
+      "spec": "11010119900101123x"
+     }
+    },
+    {
+     "label": "上海 310101199202023456",
+     "values": {
+      "spec": "310101199202023456"
+     }
+    }
+   ]
   }
  }
 }
