@@ -75074,6 +75074,65 @@
      }
     }
    ]
+  },
+  "date::week": {
+   "toolset": "date",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "weekDate",
+     "type": "date",
+     "label": "日期",
+     "default": "2026-11-14"
+    }
+   ],
+   "compose": "{weekDate}",
+   "example": "2026-11-14",
+   "submitLabel": "查询",
+   "hint": "周与季度信息：填写日期（如 2026-11-14）后点击「查询」得到 ISO 周号、本周起止、星期、季度与年内天数；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 week 统计 TSV。",
+   "empty": "填写日期后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "周与季度信息 结果",
+    "tag": "week · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "date-week-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "date-week-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "2026-11-14 示例",
+     "values": {
+      "weekDate": "2026-11-14"
+     }
+    },
+    {
+     "label": "2026-01-01 年初",
+     "values": {
+      "weekDate": "2026-01-01"
+     }
+    },
+    {
+     "label": "2024-02-29 闰日",
+     "values": {
+      "weekDate": "2024-02-29"
+     }
+    },
+    {
+     "label": "2025-12-31 跨年周",
+     "values": {
+      "weekDate": "2025-12-31"
+     }
+    }
+   ]
   }
  }
 }
