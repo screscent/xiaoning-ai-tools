@@ -72929,6 +72929,68 @@
      }
     }
    ]
+  },
+  "verify::phonenorm": {
+   "toolset": "verify",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "multiline": true,
+     "rows": 6,
+     "label": "手机号列表",
+     "default": "13800138000\n13912345678",
+     "placeholder": "每行一个或用逗号/分号分隔，如 13800138000\n13912345678"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "13800138000\n13912345678",
+   "submitLabel": "校验",
+   "hint": "手机号批量归一：粘贴多行或用逗号/分号分隔的手机号后点击「校验」得到去重归一列表与输入/有效/重复/无效统计及账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 phonenorm 统计 TSV。",
+   "empty": "填写手机号列表后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "手机号批量归一 结果",
+    "tag": "phonenorm · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "verify-phonenorm-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "verify-phonenorm-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认两行",
+     "values": {
+      "spec": "13800138000\n13912345678"
+     }
+    },
+    {
+     "label": "逗号分隔",
+     "values": {
+      "spec": "13800138000,13912345678"
+     }
+    },
+    {
+     "label": "含重复",
+     "values": {
+      "spec": "13800138000\n13800138000"
+     }
+    },
+    {
+     "label": "含无效项",
+     "values": {
+      "spec": "abc\n13800138000\n12800138000"
+     }
+    }
+   ]
   }
  }
 }
