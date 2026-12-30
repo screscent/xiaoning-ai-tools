@@ -71180,6 +71180,66 @@
      }
     }
    ]
+  },
+  "sec::policy": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "password",
+     "type": "text",
+     "label": "口令",
+     "default": "XiaoNing@2026!",
+     "placeholder": "例如 XiaoNing@2026!"
+    }
+   ],
+   "compose": "{password}",
+   "example": "XiaoNing@2026!",
+   "submitLabel": "生成",
+   "hint": "口令策略检查：填写口令后点击「生成」逐条判定 7 项规则并给出统计账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 policy 统计 TSV。",
+   "empty": "填写口令后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "口令策略检查 结果",
+    "tag": "policy · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-policy-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-policy-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认强口令",
+     "values": {
+      "password": "XiaoNing@2026!"
+     }
+    },
+    {
+     "label": "长度不足",
+     "values": {
+      "password": "abc123"
+     }
+    },
+    {
+     "label": "含弱词与重复",
+     "values": {
+      "password": "Admin@123456aaa"
+     }
+    },
+    {
+     "label": "长口令全满足",
+     "values": {
+      "password": "Tr0ub4dor&3-LongPass!"
+     }
+    }
+   ]
   }
  }
 }
