@@ -71362,6 +71362,66 @@
      }
     }
    ]
+  },
+  "sec::pwdvariant": {
+   "toolset": "sec",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "word",
+     "type": "text",
+     "label": "基础单词",
+     "default": "password",
+     "placeholder": "例如 password"
+    }
+   ],
+   "compose": "{word}",
+   "example": "password",
+   "submitLabel": "生成",
+   "hint": "弱口令变体：填写基础单词后点击「生成」得到常见弱口令变体清单与统计账本；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 pwdvariant 统计 TSV。",
+   "empty": "填写基础单词后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "弱口令变体 结果",
+    "tag": "pwdvariant · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "sec-pwdvariant-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "sec-pwdvariant-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 password",
+     "values": {
+      "word": "password"
+     }
+    },
+    {
+     "label": "admin",
+     "values": {
+      "word": "admin"
+     }
+    },
+    {
+     "label": "iloveyou",
+     "values": {
+      "word": "iloveyou"
+     }
+    },
+    {
+     "label": "SuperAdmin",
+     "values": {
+      "word": "SuperAdmin"
+     }
+    }
+   ]
   }
  }
 }

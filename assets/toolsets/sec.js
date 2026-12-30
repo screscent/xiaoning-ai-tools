@@ -419,6 +419,23 @@ function randomToken(s){
   return '随机令牌 '+len+' 字节（hex）\n'+[...bytes].map(b=>b.toString(16).padStart(2,'0')).join('');
 }
 // ===== 安全增强（R1630：弱口令变体 / 合规生成 / 批量 PIN / 脱敏 / 测试号 / TOTP / OTP URI / 批量强度）=====
+function secpwdvariantUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'word';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写基础单词后点击「生成」','word');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','word');
+  const rawOut=pwdVariant(sval);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','word');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RQB'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYPwdvariantLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function pwdVariant(s){
   const w=String(s).trim();
   if(!w)return '输入基础单词（如 password），生成常见弱口令变体';
@@ -7366,6 +7383,6 @@ function mdTableSort(s){
 
 
 const GEN={ pw:secpwUnitWrap,pin:pinUnitWrap,uuid:uuid4,rand:randStr,score:pwScore,batch:secbatchUnitWrap,phrase:phraseUnitWrap,weak:pwWeak,entropy:secentropyUnitWrap,policy:policyUnitWrap,maskall:maskallUnitWrap,uuidinfo:uuidInfo,secretscan:secretScan,token:randomToken,
- pwdvariant:pwdVariant,pwdpolicy:secpwdpolicyUnitWrap,pinbatch:pinbatchUnitWrap,jsonmask:jsonmaskUnitWrap,masksecrets:masksecretsUnitWrap,fakeid:fakeidUnitWrap,fakecard:fakecardUnitWrap,totp:totpCode,otpuri:otpuriUnitWrap,strengthbatch:strengthBatch };
+ pwdvariant:secpwdvariantUnitWrap,pwdpolicy:secpwdpolicyUnitWrap,pinbatch:pinbatchUnitWrap,jsonmask:jsonmaskUnitWrap,masksecrets:masksecretsUnitWrap,fakeid:fakeidUnitWrap,fakecard:fakecardUnitWrap,totp:totpCode,otpuri:otpuriUnitWrap,strengthbatch:strengthBatch };
 
 window.TOOLSET_GEN=GEN;
