@@ -73593,6 +73593,66 @@
      }
     }
    ]
+  },
+  "privacy::maskcard": {
+   "toolset": "privacy",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "spec",
+     "type": "text",
+     "label": "银行卡号",
+     "default": "6222021234567890123",
+     "placeholder": "例如 6222021234567890123"
+    }
+   ],
+   "compose": "{spec}",
+   "example": "6222021234567890123",
+   "submitLabel": "校验",
+   "hint": "银行卡脱敏：填写银行卡号后点击「校验」保留前 4 位与后 4 位并给出 Luhn 校验；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 maskcard 统计 TSV。",
+   "empty": "填写银行卡号后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "银行卡脱敏 结果",
+    "tag": "maskcard · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "privacy-maskcard-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "privacy-maskcard-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "默认 6222021234567890123",
+     "values": {
+      "spec": "6222021234567890123"
+     }
+    },
+    {
+     "label": "16位 Visa 4539578763621486",
+     "values": {
+      "spec": "4539578763621486"
+     }
+    },
+    {
+     "label": "带分隔 6222 0212 3456 7890 128",
+     "values": {
+      "spec": "6222 0212 3456 7890 128"
+     }
+    },
+    {
+     "label": "带连字符 4539-5787-6362-1486",
+     "values": {
+      "spec": "4539-5787-6362-1486"
+     }
+    }
+   ]
   }
  }
 }
