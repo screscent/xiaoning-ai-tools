@@ -187,6 +187,26 @@ function quarterly(s){
   const remain=total-idx;
   return y+' 年第 '+q+' 季度（'+(q*3-2)+'–'+(q*3)+' 月）\n季度第 '+idx+' 天 / 共 '+total+' 天\n距季度结束 '+remain+' 天';
 }
+function timeLeapyearUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'year';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('选择年份后点击「查询」','year');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','year');
+  if(!/^[+-]?\d+$/.test(t))return fail('格式无效：请输入年份（1–9999 的整数，如 2026）','year');
+  const y=Number(t);
+  if(!Number.isInteger(y)||y<1||y>9999)return fail('年份超出范围：请输入 1–9999 之间的年份','year');
+  const rawOut=leapYear(t);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','year');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RJD'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTimeLeapyearLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function leapYear(s){
   const y=Number(String(s).trim());
   if(!Number.isInteger(y)||y<1||y>9999)return '请输入年份，如 2026';
@@ -320,6 +340,6 @@ function zodiacSign(s){
   return '生肖 '+animal+'\n星座 '+sign;
 }
 
-const GEN={ ts2iso:ts2iso,date2ts:timeDate2tsUnitWrap,daysbetween:timeDaysbetweenUnitWrap,adddays:timeAdddaysUnitWrap,weekno:weekNo,weekday:weekday,age:timeAgeUnitWrap,countdown:timeCountdownUnitWrap,workdays:workdays,duration:timeDurationUnitWrap,tz:tz,monthdays:monthdays,weeksbetween:weeksBetween,monthadd:monthAdd,quarterly:quarterly,leapyear:leapYear,nthweekday:nthWeekday,nextworkday:nextWorkday,businessdays:timeBusinessdaysUnitWrap,easter:timeEasterUnitWrap,fmtconvert:timeFmtconvertUnitWrap,zodiacsign:zodiacSign };
+const GEN={ ts2iso:ts2iso,date2ts:timeDate2tsUnitWrap,daysbetween:timeDaysbetweenUnitWrap,adddays:timeAdddaysUnitWrap,weekno:weekNo,weekday:weekday,age:timeAgeUnitWrap,countdown:timeCountdownUnitWrap,workdays:workdays,duration:timeDurationUnitWrap,tz:tz,monthdays:monthdays,weeksbetween:weeksBetween,monthadd:monthAdd,quarterly:quarterly,leapyear:timeLeapyearUnitWrap,nthweekday:nthWeekday,nextworkday:nextWorkday,businessdays:timeBusinessdaysUnitWrap,easter:timeEasterUnitWrap,fmtconvert:timeFmtconvertUnitWrap,zodiacsign:zodiacSign };
 
 window.TOOLSET_GEN=GEN;
