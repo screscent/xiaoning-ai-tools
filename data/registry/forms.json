@@ -76773,6 +76773,68 @@
      }
     }
    ]
+  },
+  "netcalc::ipv6int": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "IPv6 / 128 位整数",
+     "default": "2001:db8::1",
+     "placeholder": "输入 IPv6 地址或 128 位整数（支持 0x），如 2001:db8::1"
+    }
+   ],
+   "compose": "{source}",
+   "example": "2001:db8::1",
+   "submitLabel": "转换",
+   "hint": "输入 IPv6 地址或 128 位整数后点击「转换」得到 IPv6／整数／HEX（及分组）视图；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴 IPv6 或 128 位整数后点击「转换」",
+   "result": {
+    "view": "rv06",
+    "title": "IPv6 整数互转结果",
+    "tag": "ipv6int · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-ipv6int-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-ipv6int-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "IPv6 2001:db8::1",
+     "values": {
+      "source": "2001:db8::1"
+     }
+    },
+    {
+     "label": "IPv6 ::1",
+     "values": {
+      "source": "::1"
+     }
+    },
+    {
+     "label": "整数 1",
+     "values": {
+      "source": "1"
+     }
+    },
+    {
+     "label": "最大 2^128-1",
+     "values": {
+      "source": "0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+     }
+    }
+   ]
   }
  }
 }
