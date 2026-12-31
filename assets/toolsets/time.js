@@ -120,6 +120,33 @@ function nextWorkday(s){
   while(left>0){cur.setUTCDate(cur.getUTCDate()+dir);const wd=cur.getUTCDay();if(wd!==0&&wd!==6)left--}
   return isoD(cur)+' '+['周日','周一','周二','周三','周四','周五','周六'][cur.getUTCDay()]+'（'+(dir>0?'之后':'之前')+' '+n+' 个工作日）';
 }
+function timeBusinessdaysUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'start';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('选择起始与结束日期后点击「计算」','start');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','start');
+  const pre=t.split(/[,，\s]+/).filter(Boolean);
+  if(pre.length>=2){const da=dtOf(pre[0]),db=dtOf(pre[1]);if(da&&db){const span=Math.abs(db-da)/86400000+1;if(span>36600)return fail('区间过大：请控制在 36600 天内','end');}}
+  const rawOut=businessDays(t);
+  if(rawOut.indexOf('请输入起始日期与结束日期')===0){
+    const p=t.split(/[,，\s]+/).filter(Boolean);
+    return fail('格式无效：请填写起始日期与结束日期（如 2026-01-01, 2026-12-31）',(p.length>=1&&/^\d{4}-\d{1,2}-\d{1,2}$/.test(p[0]))?'end':'start');
+  }
+  if(rawOut.indexOf('参数无效：日期无效')===0){
+    const p=t.split(/[,，\s]+/).filter(Boolean);
+    return fail('日期无效：请填写真实存在的公历日期（如 2026-01-01）',dtOf(p[0]||'')?'end':'start');
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','start');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RIW'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTimeBusinessdaysLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function businessDays(s){
   const p=String(s).split(/[,，\s]+/).filter(Boolean);
   if(p.length<2)return '请输入起始日期与结束日期';
@@ -154,6 +181,6 @@ function zodiacSign(s){
   return '生肖 '+animal+'\n星座 '+sign;
 }
 
-const GEN={ ts2iso:ts2iso,date2ts:date2ts,daysbetween:daysBetween,adddays:timeAdddaysUnitWrap,weekno:weekNo,weekday:weekday,age:timeAgeUnitWrap,countdown:countdown,workdays:workdays,duration:duration,tz:tz,monthdays:monthdays,weeksbetween:weeksBetween,monthadd:monthAdd,quarterly:quarterly,leapyear:leapYear,nthweekday:nthWeekday,nextworkday:nextWorkday,businessdays:businessDays,easter:easter,fmtconvert:fmtConvert,zodiacsign:zodiacSign };
+const GEN={ ts2iso:ts2iso,date2ts:date2ts,daysbetween:daysBetween,adddays:timeAdddaysUnitWrap,weekno:weekNo,weekday:weekday,age:timeAgeUnitWrap,countdown:countdown,workdays:workdays,duration:duration,tz:tz,monthdays:monthdays,weeksbetween:weeksBetween,monthadd:monthAdd,quarterly:quarterly,leapyear:leapYear,nthweekday:nthWeekday,nextworkday:nextWorkday,businessdays:timeBusinessdaysUnitWrap,easter:easter,fmtconvert:fmtConvert,zodiacsign:zodiacSign };
 
 window.TOOLSET_GEN=GEN;

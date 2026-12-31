@@ -10447,6 +10447,7 @@
   },
   "time::businessdays": {
    "toolset": "time",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "start",
@@ -10464,10 +10465,23 @@
    "compose": "{start}, {end}",
    "example": "2026-01-01, 2026-12-31",
    "submitLabel": "计算",
-   "hint": "选择起始与结束日期，点击计算工作日天数结果。",
+   "hint": "工作日天数：选择起始与结束日期后点击「计算」，统计区间内周一至周五天数（含首尾，自动排序，区间上限 36600 天，未扣节假日）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 businessdays 统计 TSV。",
    "empty": "选择起始与结束日期后点击「计算」",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "工作日天数 结果",
+    "tag": "businessdays · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "time-businessdays-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "time-businessdays-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
