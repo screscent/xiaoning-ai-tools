@@ -6707,6 +6707,24 @@ function portInfo(s){
   const range=num<=1023?'系统端口（0–1023）':num<=49151?'注册端口（1024–49151）':'动态/私有端口（49152–65535）';
   return '端口 '+num+(name?'｜'+name:'')+'\n'+range+(num<=1023?'\n提示：系统端口通常需要特权或 root 才能监听':'');
 }
+function netcalcPortrangeUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('粘贴端口范围或列表后点击「转换」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const rawOut=portRange(t);
+  if(rawOut==='输入端口范围或列表，如 8000-8010'||rawOut==='端口需在 0–65535 且起始不大于结束'||rawOut==='端口需为 0–65535 的整数')return fail('格式无效：请输入 0~65535 的端口范围（如 8000-8010）或逗号/空格分隔的端口列表','source');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RKH'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYNetcalcportrangeLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function portRange(s){
   const t=String(s).trim();
   if(!t)return '输入端口范围或列表，如 8000-8010';
@@ -6963,6 +6981,6 @@ function ipChecksum(s){
 }
 
 const GEN={ subnet:ipSubnet,mask:netcalcMaskUnitWrap,int:netcalcIntUnitWrap,classify:netcalcClassifyUnitWrap,range:ipRangeCheck,v6:ipv6Norm,split:ipSplit,mac:netcalcMacUnitWrap,hosts:netcalcHostsUnitWrap,check:netcalcCheckUnitWrap,v4v6:ipv4MappedV6,sortip:ipSortList,neighbor:netcalcNeighborUnitWrap,capacity:netcalcCapacityUnitWrap,cidrmerge:netcalcCidrmergeUnitWrap,v6prefix:ipv6Prefix,range2cidr:range2cidr,
- portinfo:netcalcPortinfoUnitWrap,portrange:portRange,supernet:supernet,ipv6int:netcalcIpv6intUnitWrap,ipv6subnet:netcalcIpv6subnetUnitWrap,host2prefix:netcalcHost2prefixUnitWrap,vlsm:vlsm,eui64:netcalcEui64UnitWrap,hostport:netcalcHostportUnitWrap,ipchecksum:ipChecksum };
+ portinfo:netcalcPortinfoUnitWrap,portrange:netcalcPortrangeUnitWrap,supernet:supernet,ipv6int:netcalcIpv6intUnitWrap,ipv6subnet:netcalcIpv6subnetUnitWrap,host2prefix:netcalcHost2prefixUnitWrap,vlsm:vlsm,eui64:netcalcEui64UnitWrap,hostport:netcalcHostportUnitWrap,ipchecksum:ipChecksum };
 
 window.TOOLSET_GEN=GEN;

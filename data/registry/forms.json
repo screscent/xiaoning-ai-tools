@@ -77145,6 +77145,68 @@
      }
     }
    ]
+  },
+  "netcalc::portrange": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "端口范围或列表",
+     "default": "8000-8010",
+     "placeholder": "输入端口范围或列表，如 8000-8010"
+    }
+   ],
+   "compose": "{source}",
+   "example": "8000-8010",
+   "submitLabel": "转换",
+   "hint": "输入端口范围或列表后点击「转换」得到端口个数与展开结果（超过 32 个显示首 32 … 尾 4）；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴端口范围或列表后点击「转换」",
+   "result": {
+    "view": "rv06",
+    "title": "端口范围展开结果",
+    "tag": "portrange · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-portrange-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-portrange-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "8000-8010",
+     "values": {
+      "source": "8000-8010"
+     }
+    },
+    {
+     "label": "80,443,8080",
+     "values": {
+      "source": "80,443,8080"
+     }
+    },
+    {
+     "label": "443 80 443 22",
+     "values": {
+      "source": "443 80 443 22"
+     }
+    },
+    {
+     "label": "0-5",
+     "values": {
+      "source": "0-5"
+     }
+    }
+   ]
   }
  }
 }
