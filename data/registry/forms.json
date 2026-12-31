@@ -10215,6 +10215,7 @@
   },
   "time::quarterly": {
    "toolset": "time",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "date",
@@ -10226,10 +10227,23 @@
    "compose": "{date}",
    "example": "2026-01-01",
    "submitLabel": "查询",
-   "hint": "选择日期，点击查询季度信息结果。",
+   "hint": "季度信息：选择日期后点击「查询」，输出第几季度、季度第几天/共几天与距季度结束天数 3 行（YYYY-MM-DD，支持 0100–9999 年）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 quarterly 统计 TSV。",
    "empty": "选择日期后点击「查询」",
    "result": {
+    "view": "rv06",
+    "title": "季度信息 结果",
+    "tag": "quarterly · 统计账本",
     "primaryIndex": 0
+   },
+   "shape": "time-quarterly-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "time-quarterly-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
