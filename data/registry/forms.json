@@ -76463,6 +76463,68 @@
      }
     }
    ]
+  },
+  "netcalc::eui64": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "MAC 地址",
+     "default": "00:11:22:33:44:55",
+     "placeholder": "输入 48 位 MAC 地址，如 00:11:22:33:44:55"
+    }
+   ],
+   "compose": "{source}",
+   "example": "00:11:22:33:44:55",
+   "submitLabel": "生成",
+   "hint": "输入 MAC 地址后点击「生成」得到修改后 EUI-64 与链路本地地址；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴 MAC 地址后点击「生成」",
+   "result": {
+    "view": "rv06",
+    "title": "EUI-64 接口标识结果",
+    "tag": "eui64 · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-eui64-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-eui64-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "常见 MAC",
+     "values": {
+      "source": "00:11:22:33:44:55"
+     }
+    },
+    {
+     "label": "全零 MAC",
+     "values": {
+      "source": "00:00:00:00:00:00"
+     }
+    },
+    {
+     "label": "本地管理位",
+     "values": {
+      "source": "02:00:00:00:00:01"
+     }
+    },
+    {
+     "label": "组播位",
+     "values": {
+      "source": "01:00:5e:00:00:fb"
+     }
+    }
+   ]
   }
  }
 }
