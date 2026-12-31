@@ -77703,6 +77703,68 @@
      }
     }
    ]
+  },
+  "netcalc::v6prefix": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "IPv6 前缀（CIDR）",
+     "default": "2001:db8::/64",
+     "placeholder": "输入 IPv6 前缀（如 2001:db8::/64）"
+    }
+   ],
+   "compose": "{source}",
+   "example": "2001:db8::/64",
+   "submitLabel": "转换",
+   "hint": "输入 IPv6 前缀（如 2001:db8::/64）后点击「转换」计算网络地址、前缀位/主机位与地址总数；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴 IPv6 前缀后点击「转换」",
+   "result": {
+    "view": "rv06",
+    "title": "IPv6 前缀计算结果",
+    "tag": "v6prefix · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-v6prefix-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-v6prefix-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "2001:db8::/64",
+     "values": {
+      "source": "2001:db8::/64"
+     }
+    },
+    {
+     "label": "2001:db8::/32",
+     "values": {
+      "source": "2001:db8::/32"
+     }
+    },
+    {
+     "label": "fe80::/10",
+     "values": {
+      "source": "fe80::/10"
+     }
+    },
+    {
+     "label": "::1/128",
+     "values": {
+      "source": "::1/128"
+     }
+    }
+   ]
   }
  }
 }
