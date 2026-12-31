@@ -76401,6 +76401,68 @@
      }
     }
    ]
+  },
+  "netcalc::classify": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "IPv4 地址",
+     "default": "192.168.1.1",
+     "placeholder": "输入单个 IPv4 地址，如 192.168.1.1（可带 /前缀）"
+    }
+   ],
+   "compose": "{source}",
+   "example": "192.168.1.1",
+   "submitLabel": "分类",
+   "hint": "输入 IPv4 地址后点击「分类」得到地址类型与网段归类；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴 IPv4 地址后点击「分类」",
+   "result": {
+    "view": "rv06",
+    "title": "IP 地址分类结果",
+    "tag": "classify · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-classify-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-classify-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "私有 192.168",
+     "values": {
+      "source": "192.168.1.1"
+     }
+    },
+    {
+     "label": "回环 127/8",
+     "values": {
+      "source": "127.0.0.1"
+     }
+    },
+    {
+     "label": "组播 224/4",
+     "values": {
+      "source": "224.0.0.1"
+     }
+    },
+    {
+     "label": "公网 8.8.8.8",
+     "values": {
+      "source": "8.8.8.8"
+     }
+    }
+   ]
   }
  }
 }
