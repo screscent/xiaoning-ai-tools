@@ -9582,6 +9582,7 @@
   },
   "time::countdown": {
    "toolset": "time",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "tdate",
@@ -9605,10 +9606,23 @@
    "compose": "{tdate} {ttime}, {rdate} 00:00",
    "example": "2026-12-25 18:00, 2026-12-07 00:00",
    "submitLabel": "计算",
-   "hint": "选择目标与参考日期时间，点击计算倒计时结果。",
+   "hint": "倒计时：选择目标日期与时间、参考日期后点击「计算」，得到目标相对参考的剩余时间（X 天 Y 小时；目标早于参考时显示「已过」；小时向下取整）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 countdown 统计 TSV。",
    "empty": "选择目标与参考日期后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "倒计时 结果",
+    "tag": "countdown · 统计账本",
     "primaryIndex": 0
+   },
+   "shape": "time-countdown-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "time-countdown-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
