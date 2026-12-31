@@ -77517,6 +77517,68 @@
      }
     }
    ]
+  },
+  "netcalc::supernet": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "CIDR 网段",
+     "default": "192.168.1.0/24",
+     "placeholder": "输入 CIDR，如 192.168.1.0/24"
+    }
+   ],
+   "compose": "{source}",
+   "example": "192.168.1.0/24",
+   "submitLabel": "转换",
+   "hint": "输入 IPv4 CIDR 后点击「转换」得到上一级汇总超网、地址范围与地址总数；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴 CIDR 后点击「转换」",
+   "result": {
+    "view": "rv06",
+    "title": "超网汇总结果",
+    "tag": "supernet · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-supernet-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-supernet-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "192.168.1.0/24",
+     "values": {
+      "source": "192.168.1.0/24"
+     }
+    },
+    {
+     "label": "10.0.0.0/8",
+     "values": {
+      "source": "10.0.0.0/8"
+     }
+    },
+    {
+     "label": "172.16.0.0/16",
+     "values": {
+      "source": "172.16.0.0/16"
+     }
+    },
+    {
+     "label": "192.168.1.128/25",
+     "values": {
+      "source": "192.168.1.128/25"
+     }
+    }
+   ]
   }
  }
 }
