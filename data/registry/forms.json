@@ -75471,6 +75471,65 @@
      }
     }
    ]
+  },
+  "date::zodiac": {
+   "toolset": "date",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "date",
+     "type": "date",
+     "label": "日期",
+     "default": "2026-11-14"
+    }
+   ],
+   "compose": "{date}",
+   "example": "2026-11-14",
+   "submitLabel": "查询",
+   "hint": "星座与生肖：填写日期（YYYY-MM-DD，如 2026-11-14）或年份（YYYY，如 2026）后点击「查询」，得到日期对应的星座与生肖（或年份对应的生肖）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 zodiac 统计 TSV。",
+   "empty": "填写日期后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "星座与生肖 结果",
+    "tag": "zodiac · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "date-zodiac-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "date-zodiac-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "2026-11-14 示例",
+     "values": {
+      "date": "2026-11-14"
+     }
+    },
+    {
+     "label": "2026-01-20 星座交界",
+     "values": {
+      "date": "2026-01-20"
+     }
+    },
+    {
+     "label": "2024-02-29 闰日",
+     "values": {
+      "date": "2024-02-29"
+     }
+    },
+    {
+     "label": "2026-08-08 年中",
+     "values": {
+      "date": "2026-08-08"
+     }
+    }
+   ]
   }
  }
 }

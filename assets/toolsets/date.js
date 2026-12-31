@@ -4020,6 +4020,25 @@ function monthCal(s){
   return y+'-'+String(mo).padStart(2,'0')+' 月历｜共 '+days+' 天｜月首星期'+'一二三四五六日'[start]+'\n\n'+out.replace(/\n$/,'');
 }
 const ZODIAC_SIGNS=[[1,20,'水瓶座'],[2,19,'双鱼座'],[3,21,'白羊座'],[4,20,'金牛座'],[5,21,'双子座'],[6,21,'巨蟹座'],[7,23,'狮子座'],[8,23,'处女座'],[9,23,'天秤座'],[10,24,'天蝎座'],[11,23,'射手座'],[12,22,'摩羯座']];
+function dateZodiacUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'date';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写日期后点击「查询」','date');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','date');
+  const rawOut=zodiacInfo(t);
+  if(rawOut.indexOf('格式：')===0)return fail('格式无效：请按 YYYY-MM-DD 日期（如 2026-11-14）或 YYYY 年份（如 2026）填写','date');
+  if(rawOut.indexOf('参数无效：日期无效')===0)return fail('日期无效：请填写 01~12 月、01~31 日的日期（如 2026-11-14）','date');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','date');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RIR'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDateZodiacLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function zodiacInfo(s){
   const t=String(s).trim();
   const m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
@@ -6827,6 +6846,6 @@ function mdList(s){
 }
 
 
-const GEN={ ts:dateTsUnitWrap,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:dateWorkdaysUnitWrap,tz:dateTzUnitWrap,batchts:batchTsUnitWrap,workrange:dateWorkrangeUnitWrap,addbatch:addBatchUnitWrap,tzbatch:dateTzbatchUnitWrap,fmt:dateFmtUnitWrap,cron:cronNext,tzabbr:dateTzabbrUnitWrap,week:dateWeekUnitWrap,isoweek:isoWeekToDate,monthCal:monthCalUnitWrap,zodiac:zodiacInfo,nthworkday:nthWorkdayUnitWrap,workdayadd:dateWorkdayaddUnitWrap,cndate:cnDateUnitWrap,span:dateSpanUnitWrap,age:ageCalcUnitWrap,duration:durationUnitWrap,monthdiff:monthDiffUnitWrap,worklist:dateWorklistUnitWrap,zones:dateZoneGrid };
+const GEN={ ts:dateTsUnitWrap,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:dateWorkdaysUnitWrap,tz:dateTzUnitWrap,batchts:batchTsUnitWrap,workrange:dateWorkrangeUnitWrap,addbatch:addBatchUnitWrap,tzbatch:dateTzbatchUnitWrap,fmt:dateFmtUnitWrap,cron:cronNext,tzabbr:dateTzabbrUnitWrap,week:dateWeekUnitWrap,isoweek:isoWeekToDate,monthCal:monthCalUnitWrap,zodiac:dateZodiacUnitWrap,nthworkday:nthWorkdayUnitWrap,workdayadd:dateWorkdayaddUnitWrap,cndate:cnDateUnitWrap,span:dateSpanUnitWrap,age:ageCalcUnitWrap,duration:durationUnitWrap,monthdiff:monthDiffUnitWrap,worklist:dateWorklistUnitWrap,zones:dateZoneGrid };
 
 window.TOOLSET_GEN=GEN;
