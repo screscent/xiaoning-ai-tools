@@ -10610,6 +10610,7 @@
   },
   "time::fmtconvert": {
    "toolset": "time",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "date",
@@ -10621,10 +10622,23 @@
    "compose": "{date}",
    "example": "2026-01-01",
    "submitLabel": "转换",
-   "hint": "选择日期，点击转换日期格式转换结果。",
+   "hint": "日期格式转换：选择日期后点击「转换」，输出斜杠/短横/中文/紧凑与星期 5 行格式（YYYY-MM-DD，支持 0100–9999 年）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 fmtconvert 统计 TSV。",
    "empty": "选择日期后点击「转换」",
    "result": {
+    "view": "rv06",
+    "title": "日期格式转换 结果",
+    "tag": "fmtconvert · 统计账本",
     "primaryIndex": 0
+   },
+   "shape": "time-fmtconvert-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "time-fmtconvert-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
