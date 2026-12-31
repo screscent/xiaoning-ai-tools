@@ -76959,6 +76959,68 @@
      }
     }
    ]
+  },
+  "netcalc::mask": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "前缀或掩码",
+     "default": "24",
+     "placeholder": "输入前缀位数或点分掩码，如 24 或 255.255.255.0"
+    }
+   ],
+   "compose": "{source}",
+   "example": "24",
+   "submitLabel": "转换",
+   "hint": "输入前缀位数或点分掩码后点击「转换」得到掩码、通配符与地址数；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴前缀位数或掩码后点击「转换」",
+   "result": {
+    "view": "rv06",
+    "title": "掩码与前缀互转结果",
+    "tag": "mask · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-mask-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-mask-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "24",
+     "values": {
+      "source": "24"
+     }
+    },
+    {
+     "label": "255.255.255.0",
+     "values": {
+      "source": "255.255.255.0"
+     }
+    },
+    {
+     "label": "0",
+     "values": {
+      "source": "0"
+     }
+    },
+    {
+     "label": "255.255.255.255",
+     "values": {
+      "source": "255.255.255.255"
+     }
+    }
+   ]
   }
  }
 }
