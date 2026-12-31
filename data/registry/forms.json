@@ -76835,6 +76835,68 @@
      }
     }
    ]
+  },
+  "netcalc::ipv6subnet": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "IPv6 CIDR 与新前缀",
+     "default": "2001:db8::/64 96",
+     "placeholder": "输入 IPv6 CIDR 与新前缀，如 2001:db8::/64 96"
+    }
+   ],
+   "compose": "{source}",
+   "example": "2001:db8::/64 96",
+   "submitLabel": "拆分",
+   "hint": "输入 IPv6 CIDR 与新前缀后点击「拆分」得到基础网段、子网个数与前 8 个子网；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴 IPv6 CIDR 与新前缀后点击「拆分」",
+   "result": {
+    "view": "rv06",
+    "title": "IPv6 前缀拆分结果",
+    "tag": "ipv6subnet · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-ipv6subnet-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-ipv6subnet-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "2001:db8::/64 → /96",
+     "values": {
+      "source": "2001:db8::/64 96"
+     }
+    },
+    {
+     "label": "/64 → /68",
+     "values": {
+      "source": "2001:db8::/64 68"
+     }
+    },
+    {
+     "label": "不拆分",
+     "values": {
+      "source": "2001:db8::/64"
+     }
+    },
+    {
+     "label": "→ /66（4 子网）",
+     "values": {
+      "source": "2001:db8::/64 66"
+     }
+    }
+   ]
   }
  }
 }
