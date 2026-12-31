@@ -10128,6 +10128,7 @@
   },
   "time::monthadd": {
    "toolset": "time",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "date",
@@ -10149,10 +10150,23 @@
    "compose": "{date} {months}",
    "example": "2026-01-31 1",
    "submitLabel": "计算",
-   "hint": "选择基准日期并填写月数，点击计算月份加减结果。",
+   "hint": "月份加减：选择基准日期并填写月数（负数为向前），点击「计算」得到新日期并自动月末对齐；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 monthadd 统计 TSV。",
    "empty": "选择基准日期与月数后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "月份加减 结果",
+    "tag": "monthadd · 统计账本",
     "primaryIndex": 0
+   },
+   "shape": "time-monthadd-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "time-monthadd-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {

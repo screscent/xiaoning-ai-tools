@@ -170,6 +170,32 @@ function weeksBetween(s){
   const days=Math.round((b-a)/86400000);
   return '相差 '+Math.floor(days/7)+' 周 '+(((days%7)+7)%7)+' 天（共 '+Math.abs(days)+' 天）';
 }
+function timeMonthaddUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'date';return out};
+  const okDate=function(v){const m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return false;const y=+m[1];if(y<100)return false;const mo=+m[2],da=+m[3];const md=[31,((y%4===0&&y%100!==0)||y%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];return mo>=1&&mo<=12&&da>=1&&da<=md[mo-1];};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('选择基准日期与月数后点击「计算」','date');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','date');
+  const p=t.split(/[\s,，]+/).filter(Boolean);
+  if(p.length<2)return fail('格式无效：请填写日期与月数（如 2026-01-31 1）',/^\d{4}-\d{2}-\d{2}$/.test(p[0]||'')?'months':'date');
+  if(p.length>2)return fail('格式无效：请按 日期 月数 填写（如 2026-01-31 1 或 2026-01-31 -2）',/^\d{4}-\d{2}-\d{2}$/.test(p[0])?'months':'date');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(p[0]))return fail('格式无效：请按 日期 月数 填写（如 2026-01-31 1 或 2026-01-31 -2）','date');
+  if(!okDate(p[0]))return fail('日期无效：请填写真实存在的公历日期（如 2026-01-31）','date');
+  if(!/^[+-]?\d+$/.test(p[1]))return fail('月数无效：请输入 -1200~1200 之间的整数（如 1）','months');
+  const n=Number(p[1]);
+  if(!Number.isInteger(n)||n<-1200||n>1200)return fail('月数超出范围：请输入 -1200~1200 之间的整数','months');
+  const rawOut=monthAdd(p[0]+' '+p[1]);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','date');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RJE'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTimeMonthaddLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function monthAdd(s){
   const p=String(s).split(/[,，\s]+/).filter(Boolean);
   if(p.length<2)return '请输入日期与月数（如 2026-01-31 1）';
@@ -340,6 +366,6 @@ function zodiacSign(s){
   return '生肖 '+animal+'\n星座 '+sign;
 }
 
-const GEN={ ts2iso:ts2iso,date2ts:timeDate2tsUnitWrap,daysbetween:timeDaysbetweenUnitWrap,adddays:timeAdddaysUnitWrap,weekno:weekNo,weekday:weekday,age:timeAgeUnitWrap,countdown:timeCountdownUnitWrap,workdays:workdays,duration:timeDurationUnitWrap,tz:tz,monthdays:monthdays,weeksbetween:weeksBetween,monthadd:monthAdd,quarterly:quarterly,leapyear:timeLeapyearUnitWrap,nthweekday:nthWeekday,nextworkday:nextWorkday,businessdays:timeBusinessdaysUnitWrap,easter:timeEasterUnitWrap,fmtconvert:timeFmtconvertUnitWrap,zodiacsign:zodiacSign };
+const GEN={ ts2iso:ts2iso,date2ts:timeDate2tsUnitWrap,daysbetween:timeDaysbetweenUnitWrap,adddays:timeAdddaysUnitWrap,weekno:weekNo,weekday:weekday,age:timeAgeUnitWrap,countdown:timeCountdownUnitWrap,workdays:workdays,duration:timeDurationUnitWrap,tz:tz,monthdays:monthdays,weeksbetween:weeksBetween,monthadd:timeMonthaddUnitWrap,quarterly:quarterly,leapyear:timeLeapyearUnitWrap,nthweekday:nthWeekday,nextworkday:nextWorkday,businessdays:timeBusinessdaysUnitWrap,easter:timeEasterUnitWrap,fmtconvert:timeFmtconvertUnitWrap,zodiacsign:zodiacSign };
 
 window.TOOLSET_GEN=GEN;
