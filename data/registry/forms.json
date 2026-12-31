@@ -10544,6 +10544,7 @@
   },
   "time::easter": {
    "toolset": "time",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "year",
@@ -10562,10 +10563,23 @@
    "compose": "{year}",
    "example": "2026",
    "submitLabel": "查询",
-   "hint": "选择年份，点击查询复活节日期结果。",
+   "hint": "复活节日期：选择年份后点击「查询」，输出该年的西方复活节日期（YYYY-MM-DD；支持 1583–4099 年）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 easter 统计 TSV。",
    "empty": "选择年份后点击「查询」",
    "result": {
+    "view": "rv06",
+    "title": "复活节日期 结果",
+    "tag": "easter · 统计账本",
     "primaryIndex": 0
+   },
+   "shape": "time-easter-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "time-easter-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
