@@ -76711,6 +76711,68 @@
      }
     }
    ]
+  },
+  "netcalc::int": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "IP / 整数 / 十六进制",
+     "default": "192.168.1.1",
+     "placeholder": "输入点分 IP、整数或 0x 十六进制，如 192.168.1.1"
+    }
+   ],
+   "compose": "{source}",
+   "example": "192.168.1.1",
+   "submitLabel": "转换",
+   "hint": "输入点分 IP、整数或 0x 十六进制后点击「转换」得到点分／整数／十六进制／二进制四视图；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴 IP、整数或 0x 十六进制后点击「转换」",
+   "result": {
+    "view": "rv06",
+    "title": "IP 与整数互转结果",
+    "tag": "int · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-int-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-int-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "点分 192.168.1.1",
+     "values": {
+      "source": "192.168.1.1"
+     }
+    },
+    {
+     "label": "整数 0",
+     "values": {
+      "source": "0.0.0.0"
+     }
+    },
+    {
+     "label": "整数 4294967295",
+     "values": {
+      "source": "4294967295"
+     }
+    },
+    {
+     "label": "十六进制 0x7F000001",
+     "values": {
+      "source": "0x7F000001"
+     }
+    }
+   ]
   }
  }
 }
