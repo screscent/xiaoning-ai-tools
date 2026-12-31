@@ -76055,6 +76055,65 @@
      }
     }
    ]
+  },
+  "time::weekday": {
+   "toolset": "time",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "date",
+     "type": "date",
+     "label": "日期",
+     "default": "2026-01-01"
+    }
+   ],
+   "compose": "{date}",
+   "example": "2026-01-01",
+   "submitLabel": "查询",
+   "hint": "星期几：选择日期后点击「查询」，输出该日期的周几 1 行（周日/周一/…/周六，按 UTC 公历，支持 0100–9999 年）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 weekday 统计 TSV。",
+   "empty": "选择日期后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "星期几 结果",
+    "tag": "weekday · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "time-weekday-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "time-weekday-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "元旦 2026-01-01",
+     "values": {
+      "date": "2026-01-01"
+     }
+    },
+    {
+     "label": "年中 6/15",
+     "values": {
+      "date": "2026-06-15"
+     }
+    },
+    {
+     "label": "年末 12/31",
+     "values": {
+      "date": "2026-12-31"
+     }
+    },
+    {
+     "label": "情人节 2/14",
+     "values": {
+      "date": "2026-02-14"
+     }
+    }
+   ]
   }
  }
 }
