@@ -75714,6 +75714,75 @@
      }
     }
    ]
+  },
+  "time::date2ts": {
+   "toolset": "time",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "date",
+     "type": "date",
+     "label": "日期",
+     "default": "2026-11-14"
+    },
+    {
+     "id": "time",
+     "type": "time",
+     "label": "时间（HH:mm）",
+     "default": "10:00"
+    }
+   ],
+   "compose": "{date} {time}",
+   "example": "2026-11-14 10:00",
+   "submitLabel": "转换",
+   "hint": "日期转时间戳：选择日期与时间后点击「转换」，输出该时刻的秒与毫秒时间戳（按本地时区解释）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 date2ts 统计 TSV。",
+   "empty": "选择日期与时间后点击「转换」",
+   "result": {
+    "view": "rv06",
+    "title": "日期转时间戳 结果",
+    "tag": "date2ts · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "time-date2ts-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "time-date2ts-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "2026-11-14 10:00",
+     "values": {
+      "date": "2026-11-14",
+      "time": "10:00"
+     }
+    },
+    {
+     "label": "2026-01-01 00:00",
+     "values": {
+      "date": "2026-01-01",
+      "time": "00:00"
+     }
+    },
+    {
+     "label": "2026-12-31 23:59",
+     "values": {
+      "date": "2026-12-31",
+      "time": "23:59"
+     }
+    },
+    {
+     "label": "2025-06-01 08:30",
+     "values": {
+      "date": "2025-06-01",
+      "time": "08:30"
+     }
+    }
+   ]
   }
  }
 }
