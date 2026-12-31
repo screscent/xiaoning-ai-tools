@@ -76339,6 +76339,68 @@
      }
     }
    ]
+  },
+  "netcalc::cidrmerge": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "CIDR 列表",
+     "default": "192.168.0.0/25\n192.168.0.128/25",
+     "placeholder": "每行一个 CIDR，如 192.168.0.0/25"
+    }
+   ],
+   "compose": "{source}",
+   "example": "192.168.0.0/25\n192.168.0.128/25",
+   "submitLabel": "合并",
+   "hint": "粘贴 CIDR 后点击「合并」得到合并后的最小 CIDR 集合；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴 CIDR 后点击「合并」",
+   "result": {
+    "view": "rv06",
+    "title": "CIDR 网段合并结果",
+    "tag": "cidrmerge · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-cidrmerge-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-cidrmerge-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "相邻 /25",
+     "values": {
+      "source": "192.168.0.0/25\n192.168.0.128/25"
+     }
+    },
+    {
+     "label": "重叠网段",
+     "values": {
+      "source": "10.0.0.0/8\n10.1.0.0/16"
+     }
+    },
+    {
+     "label": "无需合并",
+     "values": {
+      "source": "10.0.0.0/24\n192.168.0.0/24"
+     }
+    },
+    {
+     "label": "三段合并",
+     "values": {
+      "source": "10.0.0.0/24\n10.0.1.0/24\n10.0.2.0/24"
+     }
+    }
+   ]
   }
  }
 }
