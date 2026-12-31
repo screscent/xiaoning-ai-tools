@@ -76897,6 +76897,68 @@
      }
     }
    ]
+  },
+  "netcalc::mac": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "MAC 地址",
+     "default": "AA:BB:CC:DD:EE:FF",
+     "placeholder": "输入 MAC 地址，如 AA:BB:CC:DD:EE:FF"
+    }
+   ],
+   "compose": "{source}",
+   "example": "AA:BB:CC:DD:EE:FF",
+   "submitLabel": "转换",
+   "hint": "输入 MAC 地址后点击「转换」得到冒号／短横／点分／大写四视图与 OUI、管理位、组播位；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴 MAC 地址后点击「转换」",
+   "result": {
+    "view": "rv06",
+    "title": "MAC 地址格式转换结果",
+    "tag": "mac · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-mac-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-mac-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "AA:BB:CC:DD:EE:FF",
+     "values": {
+      "source": "AA:BB:CC:DD:EE:FF"
+     }
+    },
+    {
+     "label": "00:11:22:33:44:55",
+     "values": {
+      "source": "00:11:22:33:44:55"
+     }
+    },
+    {
+     "label": "组播 01:00:5E",
+     "values": {
+      "source": "01:00:5E:00:00:01"
+     }
+    },
+    {
+     "label": "点分 AABB.CCDD.EE00",
+     "values": {
+      "source": "AABB.CCDD.EE00"
+     }
+    }
+   ]
   }
  }
 }
