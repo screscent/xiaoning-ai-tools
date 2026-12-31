@@ -76649,6 +76649,68 @@
      }
     }
    ]
+  },
+  "netcalc::hosts": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "CIDR",
+     "default": "192.168.1.0/29",
+     "placeholder": "输入 CIDR，如 192.168.1.0/29"
+    }
+   ],
+   "compose": "{source}",
+   "example": "192.168.1.0/29",
+   "submitLabel": "列出",
+   "hint": "输入 CIDR 后点击「列出」得到网段、可用主机总数与可用 IP 列表（最多列前 64 个）；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴 CIDR 后点击「列出」",
+   "result": {
+    "view": "rv06",
+    "title": "网段可用主机清单结果",
+    "tag": "hosts · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-hosts-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-hosts-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "/29 小网段",
+     "values": {
+      "source": "192.168.1.0/29"
+     }
+    },
+    {
+     "label": "/30 两点",
+     "values": {
+      "source": "10.0.0.0/30"
+     }
+    },
+    {
+     "label": "/31 点对点",
+     "values": {
+      "source": "192.168.1.0/31"
+     }
+    },
+    {
+     "label": "/32 单主机",
+     "values": {
+      "source": "192.168.1.5/32"
+     }
+    }
+   ]
   }
  }
 }
