@@ -33,6 +33,27 @@ function timeAdddaysUnitWrap(s){
 function addDays(s){const t=String(s).trim();if(!t)return '请输入日期与天数（如 2026-01-01 +30）';if(/^\d{4}-\d{2}-\d{2}$/.test(t)||/^[+-]?\d+$/.test(t))return '请输入日期与天数（如 2026-01-01 +30）';const m=t.match(/^(\d{4}-\d{2}-\d{2})\s*([+-]?\d+)$/);if(!m)return '参数无效：格式应为 日期 天数（如 2026-01-01 +30）';const p=m[1].match(/^(\d{4})-(\d{2})-(\d{2})$/);const d=new Date(Date.UTC(+p[1],+p[2]-1,+p[3]));if(d.getUTCFullYear()!==+p[1]||d.getUTCMonth()!==+p[2]-1||d.getUTCDate()!==+p[3])return '参数无效：日期无效';d.setUTCDate(d.getUTCDate()+Number(m[2]));return d.toISOString().slice(0,10)+' '+'周'+'日一二三四五六'[d.getUTCDay()]}
 function weekNo(s){const t=String(s).trim();if(!t)return '请输入日期';const m=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return '参数无效：日期需为 YYYY-MM-DD';const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));if(d.getUTCFullYear()!==+m[1]||d.getUTCMonth()!==+m[2]-1||d.getUTCDate()!==+m[3])return '参数无效：日期无效';const day=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-day);const y0=new Date(Date.UTC(d.getUTCFullYear(),0,1));return 'ISO 周数：'+Math.ceil(((d-y0)/86400000+1)/7)}
 function weekday(s){const t=String(s).trim();if(!t)return '请输入日期';const m=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return '参数无效：日期需为 YYYY-MM-DD';const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));if(d.getUTCFullYear()!==+m[1]||d.getUTCMonth()!==+m[2]-1||d.getUTCDate()!==+m[3])return '参数无效：日期无效';return ['周日','周一','周二','周三','周四','周五','周六'][d.getUTCDay()]}
+function timeAgeUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'birth';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('选择出生日期与参考日期后点击「计算」','birth');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','birth');
+  const rawOut=age(t);
+  if(rawOut.indexOf('请输入出生日期与参考日期')===0)return fail('格式无效：请填写出生日期与参考日期（如 1990-01-01, 2026-12-07）','birth');
+  if(rawOut.indexOf('参数无效：出生日期无效')===0)return fail('出生日期无效：请填写真实存在的公历日期（如 1990-01-01）','birth');
+  if(rawOut.indexOf('参数无效：参考日期无效')===0)return fail('参考日期无效：请填写真实存在的公历日期（如 2026-12-07）','ref');
+  if(rawOut.indexOf('参数无效：参考日期早于出生日期')===0)return fail('参考日期不能早于出生日期','ref');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','birth');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RIU'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTimeAgeLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function age(s){const p=String(s).split(/[,，]/);const b=(p[0]||'').trim(),r=(p[1]||'').trim();if(!b)return '请输入出生日期与参考日期';const mk=t=>{const m=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return null;const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));if(d.getUTCFullYear()!==+m[1]||d.getUTCMonth()!==+m[2]-1||d.getUTCDate()!==+m[3])return null;return d};const bd=mk(b);if(!bd)return '参数无效：出生日期无效';let rd;if(!r){const n=new Date();rd=new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))}else{rd=mk(r);if(!rd)return '参数无效：参考日期无效'}if(rd<bd)return '参数无效：参考日期早于出生日期';let y=rd.getUTCFullYear()-bd.getUTCFullYear();const mo=rd.getUTCMonth()-bd.getUTCMonth();if(mo<0||(mo===0&&rd.getUTCDate()<bd.getUTCDate()))y--;const days=Math.floor((rd-bd)/86400000);return `年龄：${y} 岁\n累计天数：${days}`}
 function countdown(s){const p=String(s).split(/[,，]/);const t=(p[0]||'').trim(),r=(p[1]||'').trim();if(!t)return '请输入目标时间（YYYY-MM-DD HH:mm）';if(/^\d{2}:\d{2}$/.test(t))return '请输入目标日期';if(/^\d{2}:\d{2}$/.test(r))return '请输入参考日期';const mk=v=>{const m=v.match(/^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}))?$/);if(!m)return null;const hh=m[4]==null?0:+m[4],mm=m[5]==null?0:+m[5];const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],hh,mm));if(d.getUTCFullYear()!==+m[1]||d.getUTCMonth()!==+m[2]-1||d.getUTCDate()!==+m[3]||d.getUTCHours()!==hh||d.getUTCMinutes()!==mm)return null;return d};const td=mk(t);if(!td)return '参数无效：目标时间无效';let rd;if(!r){const n=new Date();rd=new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate(),n.getHours(),n.getMinutes()))}else{rd=mk(r);if(!rd)return '参数无效：参考时间无效'}let ms=td-rd;const sign=ms<0?'已过 ':'';ms=Math.abs(ms);const dd=Math.floor(ms/86400000);const hh=Math.floor(ms%86400000/3600000);return `${sign}${dd} 天 ${hh} 小时`}
 function duration(s){const t=String(s).trim();if(!t)return '请输入秒数';const n=Number(t);if(isNaN(n))return '参数无效：秒数需为数字';if(n<0)return '参数无效：秒数不能小于 0';const v=Math.floor(n);const h=Math.floor(v/3600),m=Math.floor(v%3600/60),sec=v%60;return `${h} 小时 ${m} 分 ${sec} 秒`}
@@ -133,6 +154,6 @@ function zodiacSign(s){
   return '生肖 '+animal+'\n星座 '+sign;
 }
 
-const GEN={ ts2iso:ts2iso,date2ts:date2ts,daysbetween:daysBetween,adddays:timeAdddaysUnitWrap,weekno:weekNo,weekday:weekday,age:age,countdown:countdown,workdays:workdays,duration:duration,tz:tz,monthdays:monthdays,weeksbetween:weeksBetween,monthadd:monthAdd,quarterly:quarterly,leapyear:leapYear,nthweekday:nthWeekday,nextworkday:nextWorkday,businessdays:businessDays,easter:easter,fmtconvert:fmtConvert,zodiacsign:zodiacSign };
+const GEN={ ts2iso:ts2iso,date2ts:date2ts,daysbetween:daysBetween,adddays:timeAdddaysUnitWrap,weekno:weekNo,weekday:weekday,age:timeAgeUnitWrap,countdown:countdown,workdays:workdays,duration:duration,tz:tz,monthdays:monthdays,weeksbetween:weeksBetween,monthadd:monthAdd,quarterly:quarterly,leapyear:leapYear,nthweekday:nthWeekday,nextworkday:nextWorkday,businessdays:businessDays,easter:easter,fmtconvert:fmtConvert,zodiacsign:zodiacSign };
 
 window.TOOLSET_GEN=GEN;

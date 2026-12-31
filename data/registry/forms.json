@@ -9513,6 +9513,7 @@
   },
   "time::age": {
    "toolset": "time",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "birth",
@@ -9530,10 +9531,23 @@
    "compose": "{birth}, {ref}",
    "example": "1990-01-01, 2026-12-07",
    "submitLabel": "计算",
-   "hint": "选择出生日期与参考日期，点击计算精确年龄结果。",
+   "hint": "精确年龄：选择出生日期与参考日期后点击「计算」，输出精确年龄（周岁）与累计天数（参考日期留空时按当天计算）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 age 统计 TSV。",
    "empty": "选择出生日期与参考日期后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "精确年龄 结果",
+    "tag": "age · 统计账本",
     "primaryIndex": 0
+   },
+   "shape": "time-age-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "time-age-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
