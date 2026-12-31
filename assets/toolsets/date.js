@@ -4345,6 +4345,34 @@ function dateMonthDiff(s){
   return '相差 '+(sign<0?'-':'')+months+' 个月 '+days+' 天（合计 '+
     Math.round((y-x)/86400000)+' 天）\n'+p[0]+' → '+p[1];
 }
+function dateWorklistUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'start';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写起止日期后点击「查询」','start');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','start');
+  const rawOut=dateWorkdayList(sval);
+  if(rawOut.indexOf('格式：')===0)return fail('格式无效：请按 起始日期,结束日期 填写（如 2026-11-02,2026-11-06）','start');
+  if(rawOut.indexOf('请输入两个日期')===0){
+    const p=String(sval).split(/[,，]/).map(function(x){return x.trim()});
+    return fail('请填写两个日期（起始与结束，如 2026-11-02,2026-11-06）',(p[0]||'')===''?'start':'end');
+  }
+  if(rawOut.indexOf('参数无效：日期无效')===0){
+    const p=String(sval).split(/[,，]/).map(function(x){return x.trim()});
+    const ok=function(v){return !isNaN(new Date(v+'T00:00:00Z'))};
+    return fail('日期无效：请填写真实存在的公历日期',ok(p[0]||'')?'end':'start');
+  }
+  if(rawOut.indexOf('参数无效：区间过大')===0)return fail('区间过大：请控制在 62 天内','end');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','start');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RIP'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDateWorklistLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function dateWorkdayList(s){
   const p=String(s).split(/[,，]/).map(x=>x.trim());
   if(p.length<2)return '格式：2026-11-02,2026-11-06';
@@ -6769,6 +6797,6 @@ function mdList(s){
 }
 
 
-const GEN={ ts:dateTsUnitWrap,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:dateWorkdaysUnitWrap,tz:dateTzUnitWrap,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:dateTzbatchUnitWrap,fmt:dateFmtUnitWrap,cron:cronNext,tzabbr:dateTzabbrUnitWrap,week:dateWeekUnitWrap,isoweek:isoWeekToDate,monthCal:monthCalUnitWrap,zodiac:zodiacInfo,nthworkday:nthWorkdayUnitWrap,workdayadd:dateWorkdayaddUnitWrap,cndate:cnDateUnitWrap,span:dateSpanUnitWrap,age:ageCalcUnitWrap,duration:durationUnitWrap,monthdiff:monthDiffUnitWrap,worklist:dateWorkdayList,zones:dateZoneGrid };
+const GEN={ ts:dateTsUnitWrap,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:dateWorkdaysUnitWrap,tz:dateTzUnitWrap,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:dateTzbatchUnitWrap,fmt:dateFmtUnitWrap,cron:cronNext,tzabbr:dateTzabbrUnitWrap,week:dateWeekUnitWrap,isoweek:isoWeekToDate,monthCal:monthCalUnitWrap,zodiac:zodiacInfo,nthworkday:nthWorkdayUnitWrap,workdayadd:dateWorkdayaddUnitWrap,cndate:cnDateUnitWrap,span:dateSpanUnitWrap,age:ageCalcUnitWrap,duration:durationUnitWrap,monthdiff:monthDiffUnitWrap,worklist:dateWorklistUnitWrap,zones:dateZoneGrid };
 
 window.TOOLSET_GEN=GEN;

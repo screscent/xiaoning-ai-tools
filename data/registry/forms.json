@@ -75333,6 +75333,75 @@
      }
     }
    ]
+  },
+  "date::worklist": {
+   "toolset": "date",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "start",
+     "type": "date",
+     "label": "起始日期",
+     "default": "2026-11-02"
+    },
+    {
+     "id": "end",
+     "type": "date",
+     "label": "结束日期",
+     "default": "2026-11-06"
+    }
+   ],
+   "compose": "{start},{end}",
+   "example": "2026-11-02,2026-11-06",
+   "submitLabel": "查询",
+   "hint": "工作日列举：填写起止日期后点击「查询」，列出区间内所有工作日日期（YYYY-MM-DD 周X，区间上限 62 天）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 worklist 统计 TSV。",
+   "empty": "填写起止日期后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "工作日列举 结果",
+    "tag": "worklist · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "date-worklist-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "date-worklist-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "2026-11 一周",
+     "values": {
+      "start": "2026-11-02",
+      "end": "2026-11-06"
+     }
+    },
+    {
+     "label": "2026-11 双周",
+     "values": {
+      "start": "2026-11-02",
+      "end": "2026-11-13"
+     }
+    },
+    {
+     "label": "2026-10 国庆周",
+     "values": {
+      "start": "2026-10-01",
+      "end": "2026-10-07"
+     }
+    },
+    {
+     "label": "2026-12 跨年",
+     "values": {
+      "start": "2026-12-28",
+      "end": "2027-01-03"
+     }
+    }
+   ]
   }
  }
 }
