@@ -9661,6 +9661,7 @@
   },
   "time::workdays": {
    "toolset": "time",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "year",
@@ -9734,10 +9735,23 @@
    "compose": "{year}-{month}",
    "example": "2026-01",
    "submitLabel": "计算",
-   "hint": "选择年份与月份，点击计算月度工作日结果。",
+   "hint": "月度工作日：选择年份与月份后点击「计算」，输出当月工作日天数 1 行（周一~周五，未扣法定节假日，年份 1970~2100）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 workdays 统计 TSV。",
    "empty": "选择年份与月份后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "月度工作日 结果",
+    "tag": "workdays · 统计账本",
     "primaryIndex": 0
+   },
+   "shape": "time-workdays-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "time-workdays-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
