@@ -154,6 +154,28 @@ function timeDurationUnitWrap(s){
 }
 
 function duration(s){const t=String(s).trim();if(!t)return '请输入秒数';const n=Number(t);if(isNaN(n))return '参数无效：秒数需为数字';if(n<0)return '参数无效：秒数不能小于 0';const v=Math.floor(n);const h=Math.floor(v/3600),m=Math.floor(v%3600/60),sec=v%60;return `${h} 小时 ${m} 分 ${sec} 秒`}
+function timeMonthdaysUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'year';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('选择年份与月份后点击「查询」','year');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','year');
+  const m=t.match(/^(\d{4})-(\d{2})$/);
+  if(!m)return fail('格式无效：请输入年月（YYYY-MM，如 2026-01）',/^\d{4}(-|$)/.test(t)?'month':'year');
+  const y=+m[1],mo=+m[2];
+  if(y<1970||y>2100)return fail('年份超出范围：请输入 1970~2100 之间的年份','year');
+  if(mo<1||mo>12)return fail('月份超出范围：请输入 01~12 之间的月份','month');
+  const rawOut=monthdays(t);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','year');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RJF'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTimeMonthdaysLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function monthdays(s){const t=String(s).trim();if(!t)return '请选择年月';const m=t.match(/^(\d{4})-(\d{1,2})$/);if(!m)return '参数无效：格式应为 YYYY-MM';const y=+m[1],mo=+m[2];if(y<1970||y>2100)return '参数无效：年份需为 1970~2100';if(mo<1||mo>12)return '参数无效：月份需为 01~12';const n=new Date(Date.UTC(y,mo,0)).getUTCDate();return `${m[1]}-${String(mo).padStart(2,'0')} 共 ${n} 天`}
 function tz(s){const p=String(s).split(/[,，]/).map(x=>x.trim());if(p.length<3||!p[0])return '请输入日期时间与源/目标偏移';const m=p[0].match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/);if(!m)return '参数无效：格式应为 日期时间, 源偏移, 目标偏移';const wall=Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5]);const wd=new Date(wall);if(wd.getUTCFullYear()!==+m[1]||wd.getUTCMonth()!==+m[2]-1||wd.getUTCDate()!==+m[3]||wd.getUTCHours()!==+m[4]||wd.getUTCMinutes()!==+m[5])return '参数无效：日期时间无效';const off=v=>{const mm=v.match(/^([+-]?)(\d{1,2})(?::?(\d{2}))?$/);if(!mm)return null;const sign=mm[1]==='-'?-1:1;const h=+mm[2],mi=mm[3]?+mm[3]:0;if(h>14||mi>59||(h===14&&mi>0))return null;return sign*(h*60+mi)};const a=off(p[1]),b=off(p[2]);if(a==null||b==null)return '参数无效：偏移需在 ±14 内';const inst=wall-a*60000,tw=inst+b*60000;const z=n=>String(n).padStart(2,'0');const f=ms=>{const d=new Date(ms);return d.getUTCFullYear()+'-'+z(d.getUTCMonth()+1)+'-'+z(d.getUTCDate())+' '+z(d.getUTCHours())+':'+z(d.getUTCMinutes())};const lab=v=>{const sign=v>=0?'+':'-',ab=Math.abs(v),h=Math.floor(ab/60),mi=ab%60;return 'UTC'+sign+h+(mi?':'+z(mi):'')};return `源：${f(wall)} (${lab(a)})\n目标：${f(tw)} (${lab(b)})`}
 
@@ -366,6 +388,6 @@ function zodiacSign(s){
   return '生肖 '+animal+'\n星座 '+sign;
 }
 
-const GEN={ ts2iso:ts2iso,date2ts:timeDate2tsUnitWrap,daysbetween:timeDaysbetweenUnitWrap,adddays:timeAdddaysUnitWrap,weekno:weekNo,weekday:weekday,age:timeAgeUnitWrap,countdown:timeCountdownUnitWrap,workdays:workdays,duration:timeDurationUnitWrap,tz:tz,monthdays:monthdays,weeksbetween:weeksBetween,monthadd:timeMonthaddUnitWrap,quarterly:quarterly,leapyear:timeLeapyearUnitWrap,nthweekday:nthWeekday,nextworkday:nextWorkday,businessdays:timeBusinessdaysUnitWrap,easter:timeEasterUnitWrap,fmtconvert:timeFmtconvertUnitWrap,zodiacsign:zodiacSign };
+const GEN={ ts2iso:ts2iso,date2ts:timeDate2tsUnitWrap,daysbetween:timeDaysbetweenUnitWrap,adddays:timeAdddaysUnitWrap,weekno:weekNo,weekday:weekday,age:timeAgeUnitWrap,countdown:timeCountdownUnitWrap,workdays:workdays,duration:timeDurationUnitWrap,tz:tz,monthdays:timeMonthdaysUnitWrap,weeksbetween:weeksBetween,monthadd:timeMonthaddUnitWrap,quarterly:quarterly,leapyear:timeLeapyearUnitWrap,nthweekday:nthWeekday,nextworkday:nextWorkday,businessdays:timeBusinessdaysUnitWrap,easter:timeEasterUnitWrap,fmtconvert:timeFmtconvertUnitWrap,zodiacsign:zodiacSign };
 
 window.TOOLSET_GEN=GEN;
