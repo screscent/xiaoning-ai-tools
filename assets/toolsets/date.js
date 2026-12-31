@@ -4438,6 +4438,33 @@ function dateWorkdayList(s){
   }
   return '工作日 '+out.length+' 天｜周末 '+(total-out.length)+' 天（共 '+total+' 天）\n'+out.join('\n');
 }
+function dateZonesUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'date';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写日期与时间后点击「查询」','date');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','date');
+  const rawOut=dateZoneGrid(t);
+  if(rawOut.indexOf('请输入日期与时间')===0)return fail('格式无效：请填写日期与时间（如 2026-11-15 10:00）',/^\d{4}-\d{1,2}-\d{1,2}$/.test(t)?'time':'date');
+  if(rawOut.indexOf('参数无效：日期时间格式')===0){
+    const p=t.split(/\s+/);
+    return fail('格式无效：日期时间格式应为 YYYY-MM-DD HH:MM（如 2026-11-15 10:00）',/^\d{4}-\d{1,2}-\d{1,2}$/.test(p[0]||'')?'time':'date');
+  }
+  if(rawOut.indexOf('参数无效：无法解析')===0){
+    const p=t.split(/\s+/);
+    const okDate=function(v){const m=String(v||'').match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(!m)return false;const y=+m[1],mo=+m[2],d=+m[3];const md=[31,((y%4===0&&y%100!==0)||y%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];return mo>=1&&mo<=12&&d>=1&&d<=md[mo-1];};
+    return fail('日期时间无效：请填写真实存在的日期与 00~23 时、00~59 分的时间',/^\d+$/.test(t)?'date':(okDate(p[0]||'')?'time':'date'));
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','date');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RIS'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDateZonesLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function dateZoneGrid(s){
   const t=String(s).trim();
   if(!t)return '请输入日期与时间（如 2026-11-15 10:00）';
@@ -6846,6 +6873,6 @@ function mdList(s){
 }
 
 
-const GEN={ ts:dateTsUnitWrap,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:dateWorkdaysUnitWrap,tz:dateTzUnitWrap,batchts:batchTsUnitWrap,workrange:dateWorkrangeUnitWrap,addbatch:addBatchUnitWrap,tzbatch:dateTzbatchUnitWrap,fmt:dateFmtUnitWrap,cron:cronNext,tzabbr:dateTzabbrUnitWrap,week:dateWeekUnitWrap,isoweek:isoWeekToDate,monthCal:monthCalUnitWrap,zodiac:dateZodiacUnitWrap,nthworkday:nthWorkdayUnitWrap,workdayadd:dateWorkdayaddUnitWrap,cndate:cnDateUnitWrap,span:dateSpanUnitWrap,age:ageCalcUnitWrap,duration:durationUnitWrap,monthdiff:monthDiffUnitWrap,worklist:dateWorklistUnitWrap,zones:dateZoneGrid };
+const GEN={ ts:dateTsUnitWrap,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:dateWorkdaysUnitWrap,tz:dateTzUnitWrap,batchts:batchTsUnitWrap,workrange:dateWorkrangeUnitWrap,addbatch:addBatchUnitWrap,tzbatch:dateTzbatchUnitWrap,fmt:dateFmtUnitWrap,cron:cronNext,tzabbr:dateTzabbrUnitWrap,week:dateWeekUnitWrap,isoweek:isoWeekToDate,monthCal:monthCalUnitWrap,zodiac:dateZodiacUnitWrap,nthworkday:nthWorkdayUnitWrap,workdayadd:dateWorkdayaddUnitWrap,cndate:cnDateUnitWrap,span:dateSpanUnitWrap,age:ageCalcUnitWrap,duration:durationUnitWrap,monthdiff:monthDiffUnitWrap,worklist:dateWorklistUnitWrap,zones:dateZonesUnitWrap };
 
 window.TOOLSET_GEN=GEN;

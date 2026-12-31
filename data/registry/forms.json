@@ -75530,6 +75530,75 @@
      }
     }
    ]
+  },
+  "date::zones": {
+   "toolset": "date",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "date",
+     "type": "date",
+     "label": "日期",
+     "default": "2026-11-15"
+    },
+    {
+     "id": "time",
+     "type": "time",
+     "label": "时间",
+     "default": "10:00"
+    }
+   ],
+   "compose": "{date} {time}",
+   "example": "2026-11-15 10:00",
+   "submitLabel": "查询",
+   "hint": "多时区对照：填写日期与时间（如 2026-11-15 10:00）或时间戳后点击「查询」，得到同一时刻在 UTC/北京/东京/伦敦/纽约/洛杉矶的当地时间；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 zones 统计 TSV。",
+   "empty": "填写日期与时间后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "多时区对照 结果",
+    "tag": "zones · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "date-zones-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "date-zones-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "2026-11-15 10:00 示例",
+     "values": {
+      "date": "2026-11-15",
+      "time": "10:00"
+     }
+    },
+    {
+     "label": "2026-01-01 00:00 年初",
+     "values": {
+      "date": "2026-01-01",
+      "time": "00:00"
+     }
+    },
+    {
+     "label": "2026-12-31 23:59 年末",
+     "values": {
+      "date": "2026-12-31",
+      "time": "23:59"
+     }
+    },
+    {
+     "label": "2026-06-15 12:00 年中",
+     "values": {
+      "date": "2026-06-15",
+      "time": "12:00"
+     }
+    }
+   ]
   }
  }
 }
