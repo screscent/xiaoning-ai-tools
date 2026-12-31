@@ -77269,6 +77269,68 @@
      }
     }
    ]
+  },
+  "netcalc::range2cidr": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "起止 IPv4",
+     "default": "192.168.0.10,192.168.0.20",
+     "placeholder": "输入起止 IPv4，如 192.168.0.10, 192.168.0.20"
+    }
+   ],
+   "compose": "{source}",
+   "example": "192.168.0.10,192.168.0.20",
+   "submitLabel": "转换",
+   "hint": "输入起止 IPv4 后点击「转换」得到覆盖该区间的最小 CIDR 网段列表；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴起止 IPv4 后点击「转换」",
+   "result": {
+    "view": "rv06",
+    "title": "区间转 CIDR 结果",
+    "tag": "range2cidr · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-range2cidr-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-range2cidr-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "192.168.0.10,192.168.0.20",
+     "values": {
+      "source": "192.168.0.10,192.168.0.20"
+     }
+    },
+    {
+     "label": "192.168.1.0,192.168.1.255",
+     "values": {
+      "source": "192.168.1.0,192.168.1.255"
+     }
+    },
+    {
+     "label": "10.0.0.0,10.0.0.255",
+     "values": {
+      "source": "10.0.0.0,10.0.0.255"
+     }
+    },
+    {
+     "label": "172.16.0.1,172.16.0.2",
+     "values": {
+      "source": "172.16.0.1,172.16.0.2"
+     }
+    }
+   ]
   }
  }
 }
