@@ -77579,6 +77579,68 @@
      }
     }
    ]
+  },
+  "netcalc::v4v6": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "IPv4 或映射地址",
+     "default": "192.168.1.1",
+     "placeholder": "输入 IPv4（如 192.168.1.1）或映射地址（如 ::ffff:192.168.1.1）"
+    }
+   ],
+   "compose": "{source}",
+   "example": "192.168.1.1",
+   "submitLabel": "转换",
+   "hint": "输入 IPv4 或 ::ffff: 映射地址后点击「转换」双向互转并给出展开地址与整数；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴 IPv4 或映射地址后点击「转换」",
+   "result": {
+    "view": "rv06",
+    "title": "IPv4 映射 IPv6 结果",
+    "tag": "v4v6 · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-v4v6-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-v4v6-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "192.168.1.1",
+     "values": {
+      "source": "192.168.1.1"
+     }
+    },
+    {
+     "label": "::ffff:192.168.1.1",
+     "values": {
+      "source": "::ffff:192.168.1.1"
+     }
+    },
+    {
+     "label": "10.0.0.1",
+     "values": {
+      "source": "10.0.0.1"
+     }
+    },
+    {
+     "label": "0.0.0.0",
+     "values": {
+      "source": "0.0.0.0"
+     }
+    }
+   ]
   }
  }
 }

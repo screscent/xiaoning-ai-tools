@@ -6467,6 +6467,24 @@ function ipv4Check(s){
     :(/^127\./.test(t)?'回环地址':(/^169\.254\./.test(t)?'链路本地':'公网/其他'));
   return '✓ 有效：'+t+'\n整数: '+n+'\n十六进制: 0x'+n.toString(16).toUpperCase()+'\n类型: '+kind;
 }
+function netcalcV4v6UnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('粘贴 IPv4 或映射地址后点击「转换」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const rawOut=ipv4MappedV6(t);
+  if(rawOut==='IPv4 部分无效'||rawOut==='输入 IPv4（192.168.1.1）或映射地址（::ffff:192.168.1.1）')return fail('格式无效：请输入 IPv4（如 192.168.1.1）或 IPv4 映射地址（如 ::ffff:192.168.1.1）','source');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RKO'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYNetcalcv4v6Ledger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function ipv4MappedV6(s){
   const t=String(s).trim().toLowerCase();
   const m=t.match(/^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/);
@@ -7088,7 +7106,7 @@ function ipChecksum(s){
   return '校验和 0x'+ck.toString(16).toUpperCase().padStart(4,'0')+'\n字（16 位）'+(hex.length/4)+'\n校验：sum + 校验和 = 0x'+((sum+ck)&0xffff).toString(16).toUpperCase()+'（0xFFFF 表示正确）';
 }
 
-const GEN={ subnet:netcalcSubnetUnitWrap,mask:netcalcMaskUnitWrap,int:netcalcIntUnitWrap,classify:netcalcClassifyUnitWrap,range:netcalcRangeUnitWrap,v6:ipv6Norm,split:netcalcSplitUnitWrap,mac:netcalcMacUnitWrap,hosts:netcalcHostsUnitWrap,check:netcalcCheckUnitWrap,v4v6:ipv4MappedV6,sortip:netcalcSortipUnitWrap,neighbor:netcalcNeighborUnitWrap,capacity:netcalcCapacityUnitWrap,cidrmerge:netcalcCidrmergeUnitWrap,v6prefix:ipv6Prefix,range2cidr:netcalcRange2cidrUnitWrap,
+const GEN={ subnet:netcalcSubnetUnitWrap,mask:netcalcMaskUnitWrap,int:netcalcIntUnitWrap,classify:netcalcClassifyUnitWrap,range:netcalcRangeUnitWrap,v6:ipv6Norm,split:netcalcSplitUnitWrap,mac:netcalcMacUnitWrap,hosts:netcalcHostsUnitWrap,check:netcalcCheckUnitWrap,v4v6:netcalcV4v6UnitWrap,sortip:netcalcSortipUnitWrap,neighbor:netcalcNeighborUnitWrap,capacity:netcalcCapacityUnitWrap,cidrmerge:netcalcCidrmergeUnitWrap,v6prefix:ipv6Prefix,range2cidr:netcalcRange2cidrUnitWrap,
  portinfo:netcalcPortinfoUnitWrap,portrange:netcalcPortrangeUnitWrap,supernet:netcalcSupernetUnitWrap,ipv6int:netcalcIpv6intUnitWrap,ipv6subnet:netcalcIpv6subnetUnitWrap,host2prefix:netcalcHost2prefixUnitWrap,vlsm:vlsm,eui64:netcalcEui64UnitWrap,hostport:netcalcHostportUnitWrap,ipchecksum:ipChecksum };
 
 window.TOOLSET_GEN=GEN;
