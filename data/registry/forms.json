@@ -10795,6 +10795,7 @@
   },
   "time::zodiacsign": {
    "toolset": "time",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "date",
@@ -10806,10 +10807,23 @@
    "compose": "{date}",
    "example": "1990-01-01",
    "submitLabel": "查询",
-   "hint": "选择日期，点击查询生肖星座结果。",
+   "hint": "生肖与星座：选择日期后点击「查询」，输出该日期的生肖与星座 2 行（生肖按 (年-4) mod 12；星座按西历月日阈值，摩羯座为跨年默认；年份 0100~9999）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 zodiacsign 统计 TSV。",
    "empty": "选择日期后点击「查询」",
    "result": {
+    "view": "rv06",
+    "title": "生肖与星座 结果",
+    "tag": "zodiacsign · 统计账本",
     "primaryIndex": 0
+   },
+   "shape": "time-zodiacsign-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "time-zodiacsign-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
