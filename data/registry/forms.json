@@ -76525,6 +76525,68 @@
      }
     }
    ]
+  },
+  "netcalc::host2prefix": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "可用主机数",
+     "default": "100",
+     "placeholder": "输入需要的可用主机数，如 100"
+    }
+   ],
+   "compose": "{source}",
+   "example": "100",
+   "submitLabel": "反推",
+   "hint": "输入可用主机数后点击「反推」得到最小前缀、子网掩码、地址总数与可用数；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴主机数后点击「反推」",
+   "result": {
+    "view": "rv06",
+    "title": "主机数反推前缀结果",
+    "tag": "host2prefix · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-host2prefix-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-host2prefix-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "100 台",
+     "values": {
+      "source": "100"
+     }
+    },
+    {
+     "label": "2 台（/31）",
+     "values": {
+      "source": "2"
+     }
+    },
+    {
+     "label": "500 台",
+     "values": {
+      "source": "500"
+     }
+    },
+    {
+     "label": "最大容量",
+     "values": {
+      "source": "1073741822"
+     }
+    }
+   ]
   }
  }
 }

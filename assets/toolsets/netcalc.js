@@ -6624,6 +6624,24 @@ function supernet(s){
   const net=Math.floor(c.net/size)*size;
   return '原网段 '+ipStr(c.net)+'/'+c.bits+'\n超网 '+ipStr(net)+'/'+bits+'\n范围 '+ipStr(net)+' - '+ipStr(net+size-1)+'\n地址总数 '+size;
 }
+function netcalcHost2prefixUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('粘贴主机数后点击「反推」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const rawOut=host2prefix(t);
+  if(rawOut==='输入需要的可用主机数，如 100'||rawOut==='主机数至少为 1'||rawOut==='超出 IPv4 单网段容量')return fail('格式无效：请输入 1~1073741822 的可用主机数（如 100）','source');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RJW'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYNetcalchost2prefixLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function host2prefix(s){
   const raw=String(s).trim();
   if(!/^\d+$/.test(raw))return '输入需要的可用主机数，如 100';
@@ -6783,6 +6801,6 @@ function ipChecksum(s){
 }
 
 const GEN={ subnet:ipSubnet,mask:ipMaskConv,int:ipIntConv,classify:netcalcClassifyUnitWrap,range:ipRangeCheck,v6:ipv6Norm,split:ipSplit,mac:macNorm,hosts:ipHosts,check:netcalcCheckUnitWrap,v4v6:ipv4MappedV6,sortip:ipSortList,neighbor:ipNeighbor,capacity:netcalcCapacityUnitWrap,cidrmerge:netcalcCidrmergeUnitWrap,v6prefix:ipv6Prefix,range2cidr:range2cidr,
- portinfo:portInfo,portrange:portRange,supernet:supernet,ipv6int:ipv6Int,ipv6subnet:ipv6Subnet,host2prefix:host2prefix,vlsm:vlsm,eui64:netcalcEui64UnitWrap,hostport:hostPort,ipchecksum:ipChecksum };
+ portinfo:portInfo,portrange:portRange,supernet:supernet,ipv6int:ipv6Int,ipv6subnet:ipv6Subnet,host2prefix:netcalcHost2prefixUnitWrap,vlsm:vlsm,eui64:netcalcEui64UnitWrap,hostport:hostPort,ipchecksum:ipChecksum };
 
 window.TOOLSET_GEN=GEN;
