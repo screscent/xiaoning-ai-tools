@@ -10326,6 +10326,7 @@
   },
   "time::nthweekday": {
    "toolset": "time",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "year",
@@ -10412,10 +10413,23 @@
    "compose": "{year}-{month}, {nth}, {wd}",
    "example": "2026-11, 4, 4",
    "submitLabel": "计算",
-   "hint": "选择年月、序号与周几，点击计算第N个周几结果。",
+   "hint": "当月第 N 个周几：选择年月、序号与周几，点击「计算」得到该月第 N 个周几的具体日期；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 nthweekday 统计 TSV。",
    "empty": "选择年月、序号与周几后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "当月第 N 个周几 结果",
+    "tag": "nthweekday · 统计账本",
     "primaryIndex": 0
+   },
+   "shape": "time-nthweekday-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "time-nthweekday-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {

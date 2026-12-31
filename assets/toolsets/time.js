@@ -261,6 +261,35 @@ function leapYear(s){
   const leap=(y%4===0&&y%100!==0)||y%400===0;
   return y+' 年：'+(leap?'闰年（366 天，2 月 29 天）':'平年（365 天，2 月 28 天）');
 }
+function timeNthweekdayUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'year';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('选择年月、序号与周几后点击「计算」','year');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','year');
+  const p=t.split(/[\s,，]+/).filter(Boolean);
+  if(p.length<3){const fld=(!p.length||!/^\d{4}-\d{2}$/.test(p[0]||''))?'year':(p.length<2?'nth':'wd');return fail('格式无效：请选择年月、序号与周几（如 2026-01, 1, 4）',fld);}
+  if(p.length>3)return fail('格式无效：请按 年月, 序号, 周几 填写（如 2026-01, 1, 4）',/^\d{4}-\d{2}$/.test(p[0])?'wd':'year');
+  if(!/^\d{4}-\d{2}$/.test(p[0]))return fail('格式无效：请按 年月, 序号, 周几 填写（如 2026-01, 1, 4）','year');
+  const m=p[0].match(/^(\d{4})-(\d{2})$/);const y=+m[1],mo=+m[2];
+  if(y<1970||y>2100||mo<1||mo>12)return fail('年月无效：请输入 1970~2100 年与 01~12 月（如 2026-01）','year');
+  if(!/^[+-]?\d+$/.test(p[1]))return fail('序号或周几无效：请输入序号 1~5、周几 1~7','nth');
+  if(!/^[+-]?\d+$/.test(p[2]))return fail('序号或周几无效：请输入序号 1~5、周几 1~7','wd');
+  const n=+p[1],wd=+p[2];
+  if(n<1||n>5)return fail('序号或周几无效：请输入序号 1~5、周几 1~7','nth');
+  if(wd<1||wd>7)return fail('序号或周几无效：请输入序号 1~5、周几 1~7','wd');
+  const rawOut=nthWeekday(p[0]+', '+p[1]+', '+p[2]);
+  if(rawOut.indexOf('参数无效：')===0)return fail('日期不存在：该年月没有第 N 个周X（请调整序号）','nth');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','year');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RJH'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTimeNthweekdayLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function nthWeekday(s){
   const p=String(s).split(/[,，\s]+/).filter(Boolean);
   if(p.length<3)return '请选择年月、序号与周几';
@@ -414,6 +443,6 @@ function zodiacSign(s){
   return '生肖 '+animal+'\n星座 '+sign;
 }
 
-const GEN={ ts2iso:ts2iso,date2ts:timeDate2tsUnitWrap,daysbetween:timeDaysbetweenUnitWrap,adddays:timeAdddaysUnitWrap,weekno:weekNo,weekday:weekday,age:timeAgeUnitWrap,countdown:timeCountdownUnitWrap,workdays:workdays,duration:timeDurationUnitWrap,tz:tz,monthdays:timeMonthdaysUnitWrap,weeksbetween:weeksBetween,monthadd:timeMonthaddUnitWrap,quarterly:quarterly,leapyear:timeLeapyearUnitWrap,nthweekday:nthWeekday,nextworkday:timeNextworkdayUnitWrap,businessdays:timeBusinessdaysUnitWrap,easter:timeEasterUnitWrap,fmtconvert:timeFmtconvertUnitWrap,zodiacsign:zodiacSign };
+const GEN={ ts2iso:ts2iso,date2ts:timeDate2tsUnitWrap,daysbetween:timeDaysbetweenUnitWrap,adddays:timeAdddaysUnitWrap,weekno:weekNo,weekday:weekday,age:timeAgeUnitWrap,countdown:timeCountdownUnitWrap,workdays:workdays,duration:timeDurationUnitWrap,tz:tz,monthdays:timeMonthdaysUnitWrap,weeksbetween:weeksBetween,monthadd:timeMonthaddUnitWrap,quarterly:quarterly,leapyear:timeLeapyearUnitWrap,nthweekday:timeNthweekdayUnitWrap,nextworkday:timeNextworkdayUnitWrap,businessdays:timeBusinessdaysUnitWrap,easter:timeEasterUnitWrap,fmtconvert:timeFmtconvertUnitWrap,zodiacsign:zodiacSign };
 
 window.TOOLSET_GEN=GEN;
