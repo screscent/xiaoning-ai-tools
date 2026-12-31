@@ -10458,6 +10458,7 @@
   },
   "time::nextworkday": {
    "toolset": "time",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "date",
@@ -10479,10 +10480,23 @@
    "compose": "{date} {workdays}",
    "example": "2026-12-04 1",
    "submitLabel": "计算",
-   "hint": "选择起始日期并填写工作日数，点击计算N个工作日后结果。",
+   "hint": "N 个工作日后：选择起始日期并填写工作日数（负数为向前，0 表示当天），点击「计算」得到跳过周末后的新日期；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 nextworkday 统计 TSV。",
    "empty": "选择起始日期与工作日数后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "N 个工作日后 结果",
+    "tag": "nextworkday · 统计账本",
     "primaryIndex": 0
+   },
+   "shape": "time-nextworkday-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "time-nextworkday-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
