@@ -1498,6 +1498,29 @@ function dateAddUnitWrap(s){
   const outObj=new String(rawOut);outObj.__xnYDateAddLedger={stats:stats,rows:rowsOut};return outObj;
 }
 
+function dateWorkdaysUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'year';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('选择年份与月份后点击「计算」','year');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','year');
+  const rawOut=workdays(sval);
+  if(rawOut.indexOf('请输入 年份-月份')===0)return fail('格式无效：请按 YYYY-MM 填写年月（如 2026-11）','year');
+  if(rawOut.indexOf('参数无效：')===0){
+    const mm=t.match(/^([0-9]{4})-([0-9]{2})$/);
+    const yv=mm?+mm[1]:0;
+    return fail('年份需在 1900~2200，月份需在 01~12',(mm&&yv>=1900&&yv<=2200)?'month':'year');
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','year');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RIO'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYDateWorkdaysLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function workdays(s){
   const m=s.trim().match(/^(\d{4})-(\d{2})$/);
   if(!m)return '请输入 年份-月份（如 2026-11）';
@@ -6746,6 +6769,6 @@ function mdList(s){
 }
 
 
-const GEN={ ts:dateTsUnitWrap,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:workdays,tz:dateTzUnitWrap,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:dateTzbatchUnitWrap,fmt:dateFmtUnitWrap,cron:cronNext,tzabbr:dateTzabbrUnitWrap,week:dateWeekUnitWrap,isoweek:isoWeekToDate,monthCal:monthCalUnitWrap,zodiac:zodiacInfo,nthworkday:nthWorkdayUnitWrap,workdayadd:dateWorkdayaddUnitWrap,cndate:cnDateUnitWrap,span:dateSpanUnitWrap,age:ageCalcUnitWrap,duration:durationUnitWrap,monthdiff:monthDiffUnitWrap,worklist:dateWorkdayList,zones:dateZoneGrid };
+const GEN={ ts:dateTsUnitWrap,diff:dateDiffUnitWrap,add:dateAddUnitWrap,workdays:dateWorkdaysUnitWrap,tz:dateTzUnitWrap,batchts:batchTsUnitWrap,workrange:workdaysBetween,addbatch:addBatchUnitWrap,tzbatch:dateTzbatchUnitWrap,fmt:dateFmtUnitWrap,cron:cronNext,tzabbr:dateTzabbrUnitWrap,week:dateWeekUnitWrap,isoweek:isoWeekToDate,monthCal:monthCalUnitWrap,zodiac:zodiacInfo,nthworkday:nthWorkdayUnitWrap,workdayadd:dateWorkdayaddUnitWrap,cndate:cnDateUnitWrap,span:dateSpanUnitWrap,age:ageCalcUnitWrap,duration:durationUnitWrap,monthdiff:monthDiffUnitWrap,worklist:dateWorkdayList,zones:dateZoneGrid };
 
 window.TOOLSET_GEN=GEN;
