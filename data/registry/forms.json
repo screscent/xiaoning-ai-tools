@@ -75402,6 +75402,75 @@
      }
     }
    ]
+  },
+  "date::workrange": {
+   "toolset": "date",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "start",
+     "type": "date",
+     "label": "起始日期",
+     "default": "2026-01-01"
+    },
+    {
+     "id": "end",
+     "type": "date",
+     "label": "结束日期",
+     "default": "2026-12-31"
+    }
+   ],
+   "compose": "{start},{end}",
+   "example": "2026-01-01,2026-12-31",
+   "submitLabel": "查询",
+   "hint": "区间工作日：填写起止日期后点击「查询」，统计区间内总天数、工作日（周一至周五）与周末天数（未扣法定节假日，区间上限 36600 天）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 workrange 统计 TSV。",
+   "empty": "填写起止日期后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "区间工作日 结果",
+    "tag": "workrange · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "date-workrange-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "date-workrange-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "2026 全年",
+     "values": {
+      "start": "2026-01-01",
+      "end": "2026-12-31"
+     }
+    },
+    {
+     "label": "2026-11 一周",
+     "values": {
+      "start": "2026-11-02",
+      "end": "2026-11-06"
+     }
+    },
+    {
+     "label": "2026-12 跨年",
+     "values": {
+      "start": "2026-12-28",
+      "end": "2027-01-03"
+     }
+    },
+    {
+     "label": "反向示例（2026-11-06→11-02）",
+     "values": {
+      "start": "2026-11-06",
+      "end": "2026-11-02"
+     }
+    }
+   ]
   }
  }
 }
