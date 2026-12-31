@@ -9835,6 +9835,7 @@
   },
   "time::tz": {
    "toolset": "time",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "date",
@@ -9916,10 +9917,23 @@
    "compose": "{date} {time}, {src}, {dst}",
    "example": "2026-12-07 10:00, +08:00, -05:00",
    "submitLabel": "换算",
-   "hint": "选择时间与源/目标时区，点击换算时区换算结果。",
+   "hint": "时区换算：选择日期、时间与源/目标时区后点击「换算」，输出源时间与目标时间 2 行（各带 UTC±H[:MM] 标签；偏移范围 -14:00~+14:00）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 tz 统计 TSV。",
    "empty": "选择时间与源/目标时区后点击「换算」",
    "result": {
-    "primaryIndex": 1
+    "view": "rv06",
+    "title": "时区换算 结果",
+    "tag": "tz · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "time-tz-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "time-tz-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
