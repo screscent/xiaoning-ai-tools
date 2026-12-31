@@ -6247,6 +6247,28 @@ function ipHosts(s){
   return '网段 '+ipStr(c.net)+'/'+c.bits+'\n可用主机 '+total+' 个'+
     (total>64?'（仅列前 64 个）':'')+'\n'+list.join('\n');
 }
+function netcalcCheckUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('粘贴 IPv4 地址后点击「校验」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const rawOut=ipv4Check(t);
+  if(rawOut.indexOf('✗')===0){
+    const lines=rawOut.split('\n');
+    const reasons=lines.slice(1).map(function(x){return x.replace(/^- /,'')}).join('；');
+    return fail('格式无效：'+reasons,'source');
+  }
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RJS'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYNetcalccheckLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function ipv4Check(s){
   const t=String(s).trim();
   if(!t)return '输入 IPv4 地址，如 192.168.1.1';
@@ -6705,7 +6727,7 @@ function ipChecksum(s){
   return '校验和 0x'+ck.toString(16).toUpperCase().padStart(4,'0')+'\n字（16 位）'+(hex.length/4)+'\n校验：sum + 校验和 = 0x'+((sum+ck)&0xffff).toString(16).toUpperCase()+'（0xFFFF 表示正确）';
 }
 
-const GEN={ subnet:ipSubnet,mask:ipMaskConv,int:ipIntConv,classify:ipClassify,range:ipRangeCheck,v6:ipv6Norm,split:ipSplit,mac:macNorm,hosts:ipHosts,check:ipv4Check,v4v6:ipv4MappedV6,sortip:ipSortList,neighbor:ipNeighbor,capacity:netcalcCapacityUnitWrap,cidrmerge:cidrMerge,v6prefix:ipv6Prefix,range2cidr:range2cidr,
+const GEN={ subnet:ipSubnet,mask:ipMaskConv,int:ipIntConv,classify:ipClassify,range:ipRangeCheck,v6:ipv6Norm,split:ipSplit,mac:macNorm,hosts:ipHosts,check:netcalcCheckUnitWrap,v4v6:ipv4MappedV6,sortip:ipSortList,neighbor:ipNeighbor,capacity:netcalcCapacityUnitWrap,cidrmerge:cidrMerge,v6prefix:ipv6Prefix,range2cidr:range2cidr,
  portinfo:portInfo,portrange:portRange,supernet:supernet,ipv6int:ipv6Int,ipv6subnet:ipv6Subnet,host2prefix:host2prefix,vlsm:vlsm,eui64:eui64,hostport:hostPort,ipchecksum:ipChecksum };
 
 window.TOOLSET_GEN=GEN;

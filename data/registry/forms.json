@@ -76277,6 +76277,68 @@
      }
     }
    ]
+  },
+  "netcalc::check": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "IPv4 地址",
+     "default": "192.168.1.1",
+     "placeholder": "输入单个 IPv4 地址，如 192.168.1.1"
+    }
+   ],
+   "compose": "{source}",
+   "example": "192.168.1.1",
+   "submitLabel": "校验",
+   "hint": "输入 IPv4 地址后点击「校验」得到有效性、整数、十六进制与地址类型；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴 IPv4 地址后点击「校验」",
+   "result": {
+    "view": "rv06",
+    "title": "IPv4 地址校验结果",
+    "tag": "check · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-check-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-check-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "私有地址",
+     "values": {
+      "source": "192.168.1.1"
+     }
+    },
+    {
+     "label": "回环地址",
+     "values": {
+      "source": "127.0.0.1"
+     }
+    },
+    {
+     "label": "链路本地",
+     "values": {
+      "source": "169.254.1.10"
+     }
+    },
+    {
+     "label": "公网地址",
+     "values": {
+      "source": "8.8.8.8"
+     }
+    }
+   ]
   }
  }
 }
