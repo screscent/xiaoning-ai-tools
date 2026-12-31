@@ -32,6 +32,28 @@ function timeDate2tsUnitWrap(s){
 }
 
 function date2ts(s){const t=String(s).trim();if(!t)return '请输入日期与时间（YYYY-MM-DD HH:mm）';if(/^\d{4}-\d{2}-\d{2}$/.test(t))return '请输入时间（HH:mm）';if(/^\d{2}:\d{2}$/.test(t))return '请输入日期（YYYY-MM-DD）';const m=t.match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/);if(!m)return '参数无效：日期时间格式应为 YYYY-MM-DD HH:mm';const d=new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]);if(d.getFullYear()!==+m[1]||d.getMonth()!==+m[2]-1||d.getDate()!==+m[3]||d.getHours()!==+m[4]||d.getMinutes()!==+m[5])return '参数无效：日期时间无效';return `秒: ${Math.floor(d.getTime()/1000)}\n毫秒: ${d.getTime()}`}
+function timeDaysbetweenUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'start';return out};
+  const okDate=function(v){const m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return false;const y=+m[1];if(y<100)return false;const mo=+m[2],da=+m[3];const md=[31,((y%4===0&&y%100!==0)||y%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];return mo>=1&&mo<=12&&da>=1&&da<=md[mo-1];};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('选择起始与结束日期后点击「计算」','start');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','start');
+  const p=t.split(/[,，]/);
+  const r1=p.length>0?p[0].trim():'', r2=p.length>1?p[1].trim():'';
+  if(p.length<2||!r1||!r2)return fail('格式无效：请填写起始日期与结束日期（如 2026-01-01, 2026-12-31）',okDate(r1)?'end':'start');
+  if(!okDate(r1)||!okDate(r2))return fail('日期无效：请填写真实存在的公历日期（如 2026-01-01）',okDate(r1)?'end':'start');
+  const rawOut=daysBetween(t);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','start');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RIZ'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTimeDaysbetweenLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function daysBetween(s){const p=String(s).split(/[,，]/);const bad='请输入两个日期（如 2026-01-01,2026-12-31）';if(p.length<2)return bad;const r1=p[0].trim(),r2=p[1].trim();if(!r1||!r2)return bad;const mk=t=>{const m=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m){const d=new Date(+m[1],+m[2]-1,+m[3]);return (d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3])?d:null}const d=new Date(t);return isNaN(d.getTime())?null:d};const a=mk(r1),b=mk(r2);if(!a||!b)return '参数无效：日期无效';return `相差 ${Math.round((b-a)/86400000)} 天`}
 function timeAdddaysUnitWrap(s){
   const LIMITS={input:1000,output:10000};
@@ -236,6 +258,6 @@ function zodiacSign(s){
   return '生肖 '+animal+'\n星座 '+sign;
 }
 
-const GEN={ ts2iso:ts2iso,date2ts:timeDate2tsUnitWrap,daysbetween:daysBetween,adddays:timeAdddaysUnitWrap,weekno:weekNo,weekday:weekday,age:timeAgeUnitWrap,countdown:timeCountdownUnitWrap,workdays:workdays,duration:duration,tz:tz,monthdays:monthdays,weeksbetween:weeksBetween,monthadd:monthAdd,quarterly:quarterly,leapyear:leapYear,nthweekday:nthWeekday,nextworkday:nextWorkday,businessdays:timeBusinessdaysUnitWrap,easter:easter,fmtconvert:fmtConvert,zodiacsign:zodiacSign };
+const GEN={ ts2iso:ts2iso,date2ts:timeDate2tsUnitWrap,daysbetween:timeDaysbetweenUnitWrap,adddays:timeAdddaysUnitWrap,weekno:weekNo,weekday:weekday,age:timeAgeUnitWrap,countdown:timeCountdownUnitWrap,workdays:workdays,duration:duration,tz:tz,monthdays:monthdays,weeksbetween:weeksBetween,monthadd:monthAdd,quarterly:quarterly,leapyear:leapYear,nthweekday:nthWeekday,nextworkday:nextWorkday,businessdays:timeBusinessdaysUnitWrap,easter:easter,fmtconvert:fmtConvert,zodiacsign:zodiacSign };
 
 window.TOOLSET_GEN=GEN;
