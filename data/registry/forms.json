@@ -75978,6 +75978,69 @@
      }
     }
    ]
+  },
+  "time::ts2iso": {
+   "toolset": "time",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "ts",
+     "type": "number",
+     "label": "时间戳（秒或毫秒）",
+     "default": "1763000000",
+     "min": 0,
+     "max": 99999999999999,
+     "step": 1,
+     "placeholder": "例如 1763000000"
+    }
+   ],
+   "compose": "{ts}",
+   "example": "1763000000",
+   "submitLabel": "转换",
+   "hint": "时间戳转日期：填写秒/毫秒时间戳后点击「转换」，输出 ISO 时间、本地时间与秒级时间戳 3 行（长度 ≥13 位按毫秒、否则按秒；本地时间为 UTC+8）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 ts2iso 统计 TSV。",
+   "empty": "填写时间戳后点击「转换」",
+   "result": {
+    "view": "rv06",
+    "title": "时间戳转日期 结果",
+    "tag": "ts2iso · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "time-ts2iso-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "time-ts2iso-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "秒级 1763000000",
+     "values": {
+      "ts": "1763000000"
+     }
+    },
+    {
+     "label": "毫秒级 1763000000000",
+     "values": {
+      "ts": "1763000000000"
+     }
+    },
+    {
+     "label": "0（1970）",
+     "values": {
+      "ts": "0"
+     }
+    },
+    {
+     "label": "2023-11-14（1700000000）",
+     "values": {
+      "ts": "1700000000"
+     }
+    }
+   ]
   }
  }
 }

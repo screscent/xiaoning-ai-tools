@@ -1,6 +1,26 @@
 
 const TOOLS=[{"key": "ts2iso", "name": "时间戳转日期", "desc": "秒/毫秒时间戳或日期 → ISO/本地/秒", "impl": "ts2iso"}, {"key": "date2ts", "name": "日期转时间戳", "desc": "日期时间 → 秒/毫秒时间戳", "impl": "date2ts"}, {"key": "daysbetween", "name": "日期相差", "desc": "选择起始与结束日期，计算相差天数", "impl": "daysBetween"}, {"key": "adddays", "name": "日期加减", "desc": "选择基准日期与增减天数，输出新日期与星期", "impl": "addDays"}, {"key": "weekno", "name": "ISO 周数", "desc": "日期 → ISO 周数", "impl": "weekNo"}, {"key": "weekday", "name": "星期几", "desc": "日期 → 周几", "impl": "weekday"}, {"key": "age", "name": "精确年龄", "desc": "生日 → 年龄与累计天数", "impl": "age"}, {"key": "countdown", "name": "倒计时", "desc": "目标日期 → 剩余天/小时", "impl": "countdown"}, {"key": "workdays", "name": "月度工作日", "desc": "选择年月，统计工作日数", "impl": "workdays"}, {"key": "duration", "name": "时长格式化", "desc": "秒 → 时/分/秒", "impl": "duration"}, {"key": "tz", "name": "时区换算", "desc": "选择时间与源/目标时区，换算目标时间", "impl": "tz"}, {"key": "monthdays", "name": "月度天数", "desc": "选择年月，查看当月天数", "impl": "monthdays"}, {"key": "weeksbetween", "name": "周数相差", "desc": "两个日期 → 相差周数与余天", "impl": "weeksBetween"}, {"key": "monthadd", "name": "月份加减", "desc": "基准日期 + 月数 → 新日期（自动月末对齐）", "impl": "monthAdd"}, {"key": "quarterly", "name": "季度信息", "desc": "日期 → 第几季度与季度进度", "impl": "quarterly"}, {"key": "leapyear", "name": "闰年判断", "desc": "年份 → 是否闰年与 2 月天数", "impl": "leapYear"}, {"key": "nthweekday", "name": "当月第 N 个周几", "desc": "年月 + 序号 + 周几 → 具体日期", "impl": "nthWeekday"}, {"key": "nextworkday", "name": "N 个工作日后", "desc": "起始日期 + 工作日数 → 新日期（跳过周末）", "impl": "nextWorkday"}, {"key": "businessdays", "name": "工作日天数", "desc": "两个日期 → 区间工作日数（含首尾）", "impl": "businessDays"}, {"key": "easter", "name": "复活节日期", "desc": "年份 → 西方复活节日期", "impl": "easter"}, {"key": "fmtconvert", "name": "日期格式转换", "desc": "日期 → 斜杠/短横/中文/紧凑多格式", "impl": "fmtConvert"}, {"key": "zodiacsign", "name": "生肖与星座", "desc": "出生日期 → 生肖与星座", "impl": "zodiacSign"}];
 
+function timeTs2isoUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'ts';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('填写时间戳后点击「转换」','ts');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','ts');
+  if(!/^\d+$/.test(t))return fail('格式无效：请输入非负整数时间戳（秒或毫秒，如 1763000000）','ts');
+  const nv=Number(t);
+  if(!Number.isFinite(nv)||nv>99999999999999)return fail('时间戳超出范围：请输入 0~99999999999999 之间的整数','ts');
+  const rawOut=ts2iso(t);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','ts');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RJK'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTimeTs2isoLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function ts2iso(s){const t=String(s).trim();if(!t)return '请输入时间戳（秒或毫秒）';const n=/^\d+$/.test(t)?Number(t):NaN;const d=isNaN(n)?new Date(t):new Date(t.length>=13?n:n*1000);if(isNaN(d))return '参数无效：无法解析（可输入秒/毫秒时间戳或日期时间）';return `ISO: ${d.toISOString()}\n本地: ${d.toLocaleString('zh-CN')}\n秒: ${Math.floor(d.getTime()/1000)}`}
 function timeDate2tsUnitWrap(s){
   const LIMITS={input:1000,output:10000};
@@ -465,6 +485,6 @@ function zodiacSign(s){
   return '生肖 '+animal+'\n星座 '+sign;
 }
 
-const GEN={ ts2iso:ts2iso,date2ts:timeDate2tsUnitWrap,daysbetween:timeDaysbetweenUnitWrap,adddays:timeAdddaysUnitWrap,weekno:weekNo,weekday:weekday,age:timeAgeUnitWrap,countdown:timeCountdownUnitWrap,workdays:workdays,duration:timeDurationUnitWrap,tz:tz,monthdays:timeMonthdaysUnitWrap,weeksbetween:weeksBetween,monthadd:timeMonthaddUnitWrap,quarterly:timeQuarterlyUnitWrap,leapyear:timeLeapyearUnitWrap,nthweekday:timeNthweekdayUnitWrap,nextworkday:timeNextworkdayUnitWrap,businessdays:timeBusinessdaysUnitWrap,easter:timeEasterUnitWrap,fmtconvert:timeFmtconvertUnitWrap,zodiacsign:zodiacSign };
+const GEN={ ts2iso:timeTs2isoUnitWrap,date2ts:timeDate2tsUnitWrap,daysbetween:timeDaysbetweenUnitWrap,adddays:timeAdddaysUnitWrap,weekno:weekNo,weekday:weekday,age:timeAgeUnitWrap,countdown:timeCountdownUnitWrap,workdays:workdays,duration:timeDurationUnitWrap,tz:tz,monthdays:timeMonthdaysUnitWrap,weeksbetween:weeksBetween,monthadd:timeMonthaddUnitWrap,quarterly:timeQuarterlyUnitWrap,leapyear:timeLeapyearUnitWrap,nthweekday:timeNthweekdayUnitWrap,nextworkday:timeNextworkdayUnitWrap,businessdays:timeBusinessdaysUnitWrap,easter:timeEasterUnitWrap,fmtconvert:timeFmtconvertUnitWrap,zodiacsign:zodiacSign };
 
 window.TOOLSET_GEN=GEN;
