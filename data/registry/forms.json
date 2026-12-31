@@ -77083,6 +77083,68 @@
      }
     }
    ]
+  },
+  "netcalc::portinfo": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "端口或服务名",
+     "default": "443",
+     "placeholder": "输入端口号或服务名，如 443 或 ssh"
+    }
+   ],
+   "compose": "{source}",
+   "example": "443",
+   "submitLabel": "转换",
+   "hint": "输入端口号或服务名后点击「转换」得到端口用途与端口区间（系统端口附特权提示）；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴端口号或服务名后点击「转换」",
+   "result": {
+    "view": "rv06",
+    "title": "端口说明结果",
+    "tag": "portinfo · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-portinfo-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-portinfo-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "443",
+     "values": {
+      "source": "443"
+     }
+    },
+    {
+     "label": "22",
+     "values": {
+      "source": "22"
+     }
+    },
+    {
+     "label": "80",
+     "values": {
+      "source": "80"
+     }
+    },
+    {
+     "label": "8080",
+     "values": {
+      "source": "8080"
+     }
+    }
+   ]
   }
  }
 }
