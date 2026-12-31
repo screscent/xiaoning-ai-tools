@@ -77641,6 +77641,68 @@
      }
     }
    ]
+  },
+  "netcalc::v6": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "IPv6 地址",
+     "default": "2001:db8::1",
+     "placeholder": "输入 IPv6（如 2001:db8::1）"
+    }
+   ],
+   "compose": "{source}",
+   "example": "2001:db8::1",
+   "submitLabel": "转换",
+   "hint": "输入 IPv6 地址后点击「转换」补齐 8 组完整展开并按 RFC 5952 压缩最长连续零段；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴 IPv6 地址后点击「转换」",
+   "result": {
+    "view": "rv06",
+    "title": "IPv6 规范化结果",
+    "tag": "v6 · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-v6-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-v6-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "2001:db8::1",
+     "values": {
+      "source": "2001:db8::1"
+     }
+    },
+    {
+     "label": "::1",
+     "values": {
+      "source": "::1"
+     }
+    },
+    {
+     "label": "fe80::1",
+     "values": {
+      "source": "fe80::1"
+     }
+    },
+    {
+     "label": "::ffff:192.168.1.1",
+     "values": {
+      "source": "::ffff:192.168.1.1"
+     }
+    }
+   ]
   }
  }
 }
