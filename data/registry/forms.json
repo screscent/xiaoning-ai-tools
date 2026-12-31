@@ -10101,6 +10101,7 @@
   },
   "time::weeksbetween": {
    "toolset": "time",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "start",
@@ -10118,10 +10119,23 @@
    "compose": "{start}, {end}",
    "example": "2026-01-01, 2026-12-31",
    "submitLabel": "计算",
-   "hint": "选择起始与结束日期，点击计算周数相差结果。",
+   "hint": "周数相差：选择起始与结束日期后点击「计算」，输出相差周数、余天数与总天数 1 行（反向为负，余天 0~6）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 weeksbetween 统计 TSV。",
    "empty": "选择起始与结束日期后点击「计算」",
    "result": {
+    "view": "rv06",
+    "title": "周数相差 结果",
+    "tag": "weeksbetween · 统计账本",
     "primaryIndex": 0
+   },
+   "shape": "time-weeksbetween-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "time-weeksbetween-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
