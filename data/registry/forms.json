@@ -9772,6 +9772,7 @@
   },
   "time::duration": {
    "toolset": "time",
+   "composeMode": "raw",
    "fields": [
     {
      "id": "sec",
@@ -9787,10 +9788,23 @@
    "compose": "{sec}",
    "example": "3661",
    "submitLabel": "换算",
-   "hint": "填写秒数，点击换算时长格式化结果。",
+   "hint": "时长格式化：填写秒数后点击「换算」，把秒数换算为 时/分/秒（向下取整；支持 0~99999999 秒）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 duration 统计 TSV。",
    "empty": "填写秒数后点击「换算」",
    "result": {
+    "view": "rv06",
+    "title": "时长格式化 结果",
+    "tag": "duration · 统计账本",
     "primaryIndex": 0
+   },
+   "shape": "time-duration-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "time-duration-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
    },
    "presets": [
     {
