@@ -6769,6 +6769,24 @@ function eui64(s){
   const g=[0xfe80,0,0,0,(e[0]<<8)|e[1],(e[2]<<8)|e[3],(e[4]<<8)|e[5],(e[6]<<8)|e[7]];
   return 'EUI-64 '+id+'\n链路本地 fe80::/64 '+v6Compress(g)+'\n说明：U/L 位已翻转（第 1 字节 XOR 0x02）';
 }
+function netcalcHostportUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('粘贴 主机:端口 后点击「解析」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const rawOut=hostPort(t);
+  if(rawOut==='输入 主机:端口，如 example.com:443 或 [2001:db8::1]:443'||rawOut==='IPv6 需用方括号，如 [2001:db8::1]:443'||rawOut==='端口需在 0–65535 之间')return fail('格式无效：请输入 主机:端口（如 example.com:443 或 [2001:db8::1]:443，端口 0~65535）','source');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RJX'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYNetcalchostportLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function hostPort(s){
   const t=String(s).trim();
   if(!t)return '输入 主机:端口，如 example.com:443 或 [2001:db8::1]:443';
@@ -6801,6 +6819,6 @@ function ipChecksum(s){
 }
 
 const GEN={ subnet:ipSubnet,mask:ipMaskConv,int:ipIntConv,classify:netcalcClassifyUnitWrap,range:ipRangeCheck,v6:ipv6Norm,split:ipSplit,mac:macNorm,hosts:ipHosts,check:netcalcCheckUnitWrap,v4v6:ipv4MappedV6,sortip:ipSortList,neighbor:ipNeighbor,capacity:netcalcCapacityUnitWrap,cidrmerge:netcalcCidrmergeUnitWrap,v6prefix:ipv6Prefix,range2cidr:range2cidr,
- portinfo:portInfo,portrange:portRange,supernet:supernet,ipv6int:ipv6Int,ipv6subnet:ipv6Subnet,host2prefix:netcalcHost2prefixUnitWrap,vlsm:vlsm,eui64:netcalcEui64UnitWrap,hostport:hostPort,ipchecksum:ipChecksum };
+ portinfo:portInfo,portrange:portRange,supernet:supernet,ipv6int:ipv6Int,ipv6subnet:ipv6Subnet,host2prefix:netcalcHost2prefixUnitWrap,vlsm:vlsm,eui64:netcalcEui64UnitWrap,hostport:netcalcHostportUnitWrap,ipchecksum:ipChecksum };
 
 window.TOOLSET_GEN=GEN;

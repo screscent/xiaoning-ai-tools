@@ -76587,6 +76587,68 @@
      }
     }
    ]
+  },
+  "netcalc::hostport": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "主机:端口",
+     "default": "example.com:443",
+     "placeholder": "输入 主机:端口，如 example.com:443 或 [2001:db8::1]:443"
+    }
+   ],
+   "compose": "{source}",
+   "example": "example.com:443",
+   "submitLabel": "解析",
+   "hint": "输入 主机:端口 后点击「解析」得到主机、端口、端口类型与地址类型；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴 主机:端口 后点击「解析」",
+   "result": {
+    "view": "rv06",
+    "title": "主机端口解析结果",
+    "tag": "hostport · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-hostport-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-hostport-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "HTTPS 443",
+     "values": {
+      "source": "example.com:443"
+     }
+    },
+    {
+     "label": "HTTP 80",
+     "values": {
+      "source": "example.com:80"
+     }
+    },
+    {
+     "label": "IPv6 方括号",
+     "values": {
+      "source": "[2001:db8::1]:443"
+     }
+    },
+    {
+     "label": "IPv4 端口 22",
+     "values": {
+      "source": "192.168.1.1:22"
+     }
+    }
+   ]
   }
  }
 }
