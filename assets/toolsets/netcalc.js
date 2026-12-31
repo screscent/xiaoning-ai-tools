@@ -6299,6 +6299,27 @@ function ipNeighbor(s){
   return '当前 '+ipStr(c.net)+'/'+c.bits+'\n上一个 '+fmt(c.net-size)+
     '\n下一个 '+fmt(c.net+size)+'\n每段地址数 '+size;
 }
+function netcalcCapacityUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('粘贴 CIDR 后点击「汇总」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const rows=t.split(/[\s,，]+/).filter(function(x){return x!==''});
+  let valid=0;
+  for(const r of rows){if(ipParseCidr(r))valid++;}
+  if(valid===0)return fail('格式无效：未识别到有效 CIDR（每行一个，如 10.0.0.0/8）','source');
+  const rawOut=ipCapacity(t);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RJR'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYNetcalccapacityLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function ipCapacity(s){
   const rows=String(s).split(/[\s,，\n]+/).map(x=>x.trim()).filter(Boolean);
   if(!rows.length)return '每行一个 CIDR，如 10.0.0.0/8';
@@ -6684,7 +6705,7 @@ function ipChecksum(s){
   return '校验和 0x'+ck.toString(16).toUpperCase().padStart(4,'0')+'\n字（16 位）'+(hex.length/4)+'\n校验：sum + 校验和 = 0x'+((sum+ck)&0xffff).toString(16).toUpperCase()+'（0xFFFF 表示正确）';
 }
 
-const GEN={ subnet:ipSubnet,mask:ipMaskConv,int:ipIntConv,classify:ipClassify,range:ipRangeCheck,v6:ipv6Norm,split:ipSplit,mac:macNorm,hosts:ipHosts,check:ipv4Check,v4v6:ipv4MappedV6,sortip:ipSortList,neighbor:ipNeighbor,capacity:ipCapacity,cidrmerge:cidrMerge,v6prefix:ipv6Prefix,range2cidr:range2cidr,
+const GEN={ subnet:ipSubnet,mask:ipMaskConv,int:ipIntConv,classify:ipClassify,range:ipRangeCheck,v6:ipv6Norm,split:ipSplit,mac:macNorm,hosts:ipHosts,check:ipv4Check,v4v6:ipv4MappedV6,sortip:ipSortList,neighbor:ipNeighbor,capacity:netcalcCapacityUnitWrap,cidrmerge:cidrMerge,v6prefix:ipv6Prefix,range2cidr:range2cidr,
  portinfo:portInfo,portrange:portRange,supernet:supernet,ipv6int:ipv6Int,ipv6subnet:ipv6Subnet,host2prefix:host2prefix,vlsm:vlsm,eui64:eui64,hostport:hostPort,ipchecksum:ipChecksum };
 
 window.TOOLSET_GEN=GEN;

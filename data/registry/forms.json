@@ -76215,6 +76215,68 @@
      }
     }
    ]
+  },
+  "netcalc::capacity": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "CIDR 列表",
+     "default": "10.0.0.0/8\n192.168.0.0/16",
+     "placeholder": "每行一个 CIDR，如 10.0.0.0/8"
+    }
+   ],
+   "compose": "{source}",
+   "example": "10.0.0.0/8\n192.168.0.0/16",
+   "submitLabel": "汇总",
+   "hint": "粘贴 CIDR 后点击「汇总」得到网段数、地址总数与可用主机合计；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴 CIDR 后点击「汇总」",
+   "result": {
+    "view": "rv06",
+    "title": "多网段容量汇总结果",
+    "tag": "capacity · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-capacity-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-capacity-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "10/8 大网段",
+     "values": {
+      "source": "10.0.0.0/8\n192.168.0.0/16"
+     }
+    },
+    {
+     "label": "三段内网",
+     "values": {
+      "source": "10.0.0.0/8\n172.16.0.0/12\n192.168.0.0/16"
+     }
+    },
+    {
+     "label": "单主机与 /31",
+     "values": {
+      "source": "1.1.1.1/32\n2.2.2.0/31\n10.0.0.0/30"
+     }
+    },
+    {
+     "label": "混合无效",
+     "values": {
+      "source": "10.0.0.0/8\nbad-cidr\n192.168.1.0/24"
+     }
+    }
+   ]
   }
  }
 }
