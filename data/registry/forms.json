@@ -77207,6 +77207,68 @@
      }
     }
    ]
+  },
+  "netcalc::range": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "网段与 IP/网段",
+     "default": "192.168.1.0/24, 192.168.1.5",
+     "placeholder": "输入「网段,IP」或「网段1,网段2」，如 192.168.1.0/24, 192.168.1.5"
+    }
+   ],
+   "compose": "{source}",
+   "example": "192.168.1.0/24, 192.168.1.5",
+   "submitLabel": "转换",
+   "hint": "输入「网段,IP」或「网段1,网段2」后点击「转换」判断 IP 是否在网段内，或两个网段是否重叠（重叠时给出交集范围）；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴网段与 IP 或两个网段后点击「转换」",
+   "result": {
+    "view": "rv06",
+    "title": "网段包含与重叠结果",
+    "tag": "range · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-range-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-range-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "192.168.1.0/24, 192.168.1.5",
+     "values": {
+      "source": "192.168.1.0/24, 192.168.1.5"
+     }
+    },
+    {
+     "label": "192.168.1.0/24, 10.0.0.5",
+     "values": {
+      "source": "192.168.1.0/24, 10.0.0.5"
+     }
+    },
+    {
+     "label": "192.168.1.0/24, 192.168.1.128/25",
+     "values": {
+      "source": "192.168.1.0/24, 192.168.1.128/25"
+     }
+    },
+    {
+     "label": "192.168.1.0/24, 192.168.2.0/24",
+     "values": {
+      "source": "192.168.1.0/24, 192.168.2.0/24"
+     }
+    }
+   ]
   }
  }
 }
