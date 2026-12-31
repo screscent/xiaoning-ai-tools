@@ -6318,6 +6318,24 @@ function ipv6Norm(s){
   const comp=best.i>=0?norm.slice(0,best.i).join(':')+'::'+norm.slice(best.i+best.len).join(':'):norm.join(':');
   return '完整展开: '+groups.map(g=>g.padStart(4,'0')).join(':')+'\n压缩形式: '+comp+'\n零组 '+norm.filter(g=>g==='0').length+' / 8';
 }
+function netcalcSplitUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('粘贴「网段/前缀 新前缀」后点击「转换」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const rawOut=ipSplit(t);
+  if(rawOut==='格式：192.168.0.0/24 26（按 /26 拆分）'||rawOut==='参数无效（掩码 0~32）'||rawOut==='新前缀需大于原前缀（如 /24 → /26）'||rawOut==='一次最多拆 1024 个（新前缀 - 原前缀 ≤ 10）'||rawOut==='CIDR 无效')return fail('格式无效：请输入「网段/前缀 新前缀」（如 192.168.0.0/24 26），前缀 0~32 且新前缀大于原前缀、差值 ≤ 10','source');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RKL'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYNetcalcsplitLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function ipSplit(s){
   const m=String(s).trim().match(/^(\d{1,3}(?:\.\d{1,3}){3})\/(\d{1,2})\s+(\d{1,2})$/);
   if(!m)return '格式：192.168.0.0/24 26（按 /26 拆分）';
@@ -7034,7 +7052,7 @@ function ipChecksum(s){
   return '校验和 0x'+ck.toString(16).toUpperCase().padStart(4,'0')+'\n字（16 位）'+(hex.length/4)+'\n校验：sum + 校验和 = 0x'+((sum+ck)&0xffff).toString(16).toUpperCase()+'（0xFFFF 表示正确）';
 }
 
-const GEN={ subnet:ipSubnet,mask:netcalcMaskUnitWrap,int:netcalcIntUnitWrap,classify:netcalcClassifyUnitWrap,range:netcalcRangeUnitWrap,v6:ipv6Norm,split:ipSplit,mac:netcalcMacUnitWrap,hosts:netcalcHostsUnitWrap,check:netcalcCheckUnitWrap,v4v6:ipv4MappedV6,sortip:netcalcSortipUnitWrap,neighbor:netcalcNeighborUnitWrap,capacity:netcalcCapacityUnitWrap,cidrmerge:netcalcCidrmergeUnitWrap,v6prefix:ipv6Prefix,range2cidr:netcalcRange2cidrUnitWrap,
+const GEN={ subnet:ipSubnet,mask:netcalcMaskUnitWrap,int:netcalcIntUnitWrap,classify:netcalcClassifyUnitWrap,range:netcalcRangeUnitWrap,v6:ipv6Norm,split:netcalcSplitUnitWrap,mac:netcalcMacUnitWrap,hosts:netcalcHostsUnitWrap,check:netcalcCheckUnitWrap,v4v6:ipv4MappedV6,sortip:netcalcSortipUnitWrap,neighbor:netcalcNeighborUnitWrap,capacity:netcalcCapacityUnitWrap,cidrmerge:netcalcCidrmergeUnitWrap,v6prefix:ipv6Prefix,range2cidr:netcalcRange2cidrUnitWrap,
  portinfo:netcalcPortinfoUnitWrap,portrange:netcalcPortrangeUnitWrap,supernet:supernet,ipv6int:netcalcIpv6intUnitWrap,ipv6subnet:netcalcIpv6subnetUnitWrap,host2prefix:netcalcHost2prefixUnitWrap,vlsm:vlsm,eui64:netcalcEui64UnitWrap,hostport:netcalcHostportUnitWrap,ipchecksum:ipChecksum };
 
 window.TOOLSET_GEN=GEN;

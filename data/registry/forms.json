@@ -77393,6 +77393,68 @@
      }
     }
    ]
+  },
+  "netcalc::split": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "网段与新前缀",
+     "default": "192.168.0.0/24 26",
+     "placeholder": "输入「网段/前缀 新前缀」，如 192.168.0.0/24 26"
+    }
+   ],
+   "compose": "{source}",
+   "example": "192.168.0.0/24 26",
+   "submitLabel": "转换",
+   "hint": "输入「网段/前缀 新前缀」后点击「转换」得到按新前缀拆分的子网列表（最多 1024 个）；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴「网段/前缀 新前缀」后点击「转换」",
+   "result": {
+    "view": "rv06",
+    "title": "网段按新掩码拆分结果",
+    "tag": "split · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-split-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-split-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "192.168.0.0/24 26",
+     "values": {
+      "source": "192.168.0.0/24 26"
+     }
+    },
+    {
+     "label": "10.0.0.0/8 10",
+     "values": {
+      "source": "10.0.0.0/8 10"
+     }
+    },
+    {
+     "label": "172.16.0.0/16 20",
+     "values": {
+      "source": "172.16.0.0/16 20"
+     }
+    },
+    {
+     "label": "192.168.1.0/24 25",
+     "values": {
+      "source": "192.168.1.0/24 25"
+     }
+    }
+   ]
   }
  }
 }
