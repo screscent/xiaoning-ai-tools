@@ -102,6 +102,28 @@ function timeAdddaysUnitWrap(s){
 }
 
 function addDays(s){const t=String(s).trim();if(!t)return '请输入日期与天数（如 2026-01-01 +30）';if(/^\d{4}-\d{2}-\d{2}$/.test(t)||/^[+-]?\d+$/.test(t))return '请输入日期与天数（如 2026-01-01 +30）';const m=t.match(/^(\d{4}-\d{2}-\d{2})\s*([+-]?\d+)$/);if(!m)return '参数无效：格式应为 日期 天数（如 2026-01-01 +30）';const p=m[1].match(/^(\d{4})-(\d{2})-(\d{2})$/);const d=new Date(Date.UTC(+p[1],+p[2]-1,+p[3]));if(d.getUTCFullYear()!==+p[1]||d.getUTCMonth()!==+p[2]-1||d.getUTCDate()!==+p[3])return '参数无效：日期无效';d.setUTCDate(d.getUTCDate()+Number(m[2]));return d.toISOString().slice(0,10)+' '+'周'+'日一二三四五六'[d.getUTCDay()]}
+function timeWeeknoUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'date';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('选择日期后点击「查询」','date');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','date');
+  const m=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(!m)return fail('格式无效：请输入日期（YYYY-MM-DD，如 2026-01-01）','date');
+  const y=+m[1],mo=+m[2],da=+m[3];
+  const md=[31,((y%4===0&&y%100!==0)||y%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];
+  if(y<100||mo<1||mo>12||da<1||da>md[mo-1])return fail('日期无效：请填写真实存在的公历日期（如 2026-01-01）','date');
+  const rawOut=weekNo(t);
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','date');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RJN'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYTimeWeeknoLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function weekNo(s){const t=String(s).trim();if(!t)return '请输入日期';const m=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return '参数无效：日期需为 YYYY-MM-DD';const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));if(d.getUTCFullYear()!==+m[1]||d.getUTCMonth()!==+m[2]-1||d.getUTCDate()!==+m[3])return '参数无效：日期无效';const day=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-day);const y0=new Date(Date.UTC(d.getUTCFullYear(),0,1));return 'ISO 周数：'+Math.ceil(((d-y0)/86400000+1)/7)}
 function timeWeekdayUnitWrap(s){
   const LIMITS={input:1000,output:10000};
@@ -536,6 +558,6 @@ function zodiacSign(s){
   return '生肖 '+animal+'\n星座 '+sign;
 }
 
-const GEN={ ts2iso:timeTs2isoUnitWrap,date2ts:timeDate2tsUnitWrap,daysbetween:timeDaysbetweenUnitWrap,adddays:timeAdddaysUnitWrap,weekno:weekNo,weekday:timeWeekdayUnitWrap,age:timeAgeUnitWrap,countdown:timeCountdownUnitWrap,workdays:workdays,duration:timeDurationUnitWrap,tz:timeTzUnitWrap,monthdays:timeMonthdaysUnitWrap,weeksbetween:weeksBetween,monthadd:timeMonthaddUnitWrap,quarterly:timeQuarterlyUnitWrap,leapyear:timeLeapyearUnitWrap,nthweekday:timeNthweekdayUnitWrap,nextworkday:timeNextworkdayUnitWrap,businessdays:timeBusinessdaysUnitWrap,easter:timeEasterUnitWrap,fmtconvert:timeFmtconvertUnitWrap,zodiacsign:zodiacSign };
+const GEN={ ts2iso:timeTs2isoUnitWrap,date2ts:timeDate2tsUnitWrap,daysbetween:timeDaysbetweenUnitWrap,adddays:timeAdddaysUnitWrap,weekno:timeWeeknoUnitWrap,weekday:timeWeekdayUnitWrap,age:timeAgeUnitWrap,countdown:timeCountdownUnitWrap,workdays:workdays,duration:timeDurationUnitWrap,tz:timeTzUnitWrap,monthdays:timeMonthdaysUnitWrap,weeksbetween:weeksBetween,monthadd:timeMonthaddUnitWrap,quarterly:timeQuarterlyUnitWrap,leapyear:timeLeapyearUnitWrap,nthweekday:timeNthweekdayUnitWrap,nextworkday:timeNextworkdayUnitWrap,businessdays:timeBusinessdaysUnitWrap,easter:timeEasterUnitWrap,fmtconvert:timeFmtconvertUnitWrap,zodiacsign:zodiacSign };
 
 window.TOOLSET_GEN=GEN;

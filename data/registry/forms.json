@@ -76114,6 +76114,65 @@
      }
     }
    ]
+  },
+  "time::weekno": {
+   "toolset": "time",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "date",
+     "type": "date",
+     "label": "日期",
+     "default": "2026-01-01"
+    }
+   ],
+   "compose": "{date}",
+   "example": "2026-01-01",
+   "submitLabel": "查询",
+   "hint": "ISO 周数：选择日期后点击「查询」，输出该日期的 ISO 周数 1 行（按 ISO-8601 周四所在年计算，支持 0100–9999 年）；下方统计账本比较输入字符、UTF-8 字节与输出字符数（占比条），可复制单行或导出 weekno 统计 TSV。",
+   "empty": "选择日期后点击「查询」",
+   "result": {
+    "view": "rv06",
+    "title": "ISO 周数 结果",
+    "tag": "weekno · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "time-weekno-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "time-weekno-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "2026 年初",
+     "values": {
+      "date": "2026-01-01"
+     }
+    },
+    {
+     "label": "年中 6/15",
+     "values": {
+      "date": "2026-06-15"
+     }
+    },
+    {
+     "label": "2026 年末",
+     "values": {
+      "date": "2026-12-31"
+     }
+    },
+    {
+     "label": "跨年周 2025-12-29",
+     "values": {
+      "date": "2025-12-29"
+     }
+    }
+   ]
   }
  }
 }
