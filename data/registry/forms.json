@@ -77765,6 +77765,68 @@
      }
     }
    ]
+  },
+  "netcalc::vlsm": {
+   "toolset": "netcalc",
+   "composeMode": "raw",
+   "fields": [
+    {
+     "id": "source",
+     "type": "text",
+     "multiline": true,
+     "rows": 5,
+     "label": "基础 CIDR 与主机需求",
+     "default": "192.168.1.0/24\n100\n50",
+     "placeholder": "首行基础 CIDR（如 192.168.1.0/24），其后每行一个主机数（如 100）"
+    }
+   ],
+   "compose": "{source}",
+   "example": "192.168.1.0/24\n100\n50",
+   "submitLabel": "转换",
+   "hint": "首行输入基础 CIDR（如 192.168.1.0/24），其后每行一个主机数；点击「转换」按需求顺序分配子网并给出剩余地址；并给出输入字符、UTF-8 字节与输出字符统计账本与 TSV。",
+   "empty": "粘贴基础 CIDR 与主机需求后点击「转换」",
+   "result": {
+    "view": "rv06",
+    "title": "VLSM 子网划分结果",
+    "tag": "vlsm · 统计账本",
+    "primaryIndex": 0
+   },
+   "shape": "netcalc-vlsm-ledger",
+   "workspace": {
+    "model": "W-05",
+    "relation": "R4",
+    "layout": "netcalc-vlsm-ledger",
+    "result": "rv06",
+    "initialRun": true,
+    "presetToggle": true,
+    "copyRaw": true
+   },
+   "presets": [
+    {
+     "label": "192.168.1.0/24 + 100 + 50",
+     "values": {
+      "source": "192.168.1.0/24\n100\n50"
+     }
+    },
+    {
+     "label": "10.0.0.0/8 + 1000 + 500 + 200",
+     "values": {
+      "source": "10.0.0.0/8\n1000\n500\n200"
+     }
+    },
+    {
+     "label": "172.16.0.0/16 + 2 + 1",
+     "values": {
+      "source": "172.16.0.0/16\n2\n1"
+     }
+    },
+    {
+     "label": "192.168.0.0/24 + 120 + 60 + 30",
+     "values": {
+      "source": "192.168.0.0/24\n120\n60\n30"
+     }
+    }
+   ]
   }
  }
 }

@@ -6943,6 +6943,24 @@ function host2prefix(s){
   const usable=bits>=31?2:size-2;
   return '需要主机 '+hosts+' 台\n最小前缀 /'+bits+'\n子网掩码 '+ipStr(ipMaskBits(bits))+'\n地址总数 '+size+'｜可用 '+usable+'\n示例 10.0.0.0/'+bits;
 }
+function netcalcVlsmUnitWrap(s){
+  const LIMITS={input:1000,output:10000};
+  const fail=(msg,field)=>{const out=new String(msg);out.__xnError=1;out.__xnField=field||'source';return out};
+  const sval=String(s==null?'':s);
+  const t=sval.trim();
+  if(!t)return fail('粘贴基础 CIDR 与主机需求后点击「转换」','source');
+  if(sval.length>LIMITS.input)return fail('输入过长：最多支持 1000 个输入字符','source');
+  const rawOut=vlsm(t);
+  if(rawOut.charAt(0)==='第')return fail('格式无效：请输入「基础 CIDR + 每行主机数」（如 192.168.1.0/24 换行 100 换行 50）','source');
+  if(rawOut.length>LIMITS.output)return fail('输出过长：最多支持 10000 个输出字符','source');
+  const inputChars=sval.length,inputBytes=new TextEncoder().encode(sval).length,outputChars=rawOut.length,outputLines=rawOut.split('\n').length;
+  const itemsArr=[['输入字符',inputChars],['UTF-8 字节',inputBytes],['输出字符',outputChars]];
+  const maxVol=Math.max.apply(null,itemsArr.map(function(x){return x[1]}));
+  const rowsOut=itemsArr.map(function(it,k){return {rowId:'RKR'+String(k+1).padStart(5,'0'),name:it[0],vol:String(it[1]),pct:maxVol>0?Math.round(it[1]/maxVol*100):0};});
+  const stats={status:'ok',mode:'stats',inputChars:inputChars,inputBytes:inputBytes,outputChars:outputChars,outputLines:outputLines,items:rowsOut.length,limits:{input:LIMITS.input,output:LIMITS.output}};
+  const outObj=new String(rawOut);outObj.__xnYNetcalcvlsmLedger={stats:stats,rows:rowsOut};return outObj;
+}
+
 function vlsm(s){
   const lines=String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
   if(lines.length<2)return '第一行基础 CIDR，其后每行一个主机需求，如\n192.168.1.0/24\n100\n50';
@@ -7143,6 +7161,6 @@ function ipChecksum(s){
 }
 
 const GEN={ subnet:netcalcSubnetUnitWrap,mask:netcalcMaskUnitWrap,int:netcalcIntUnitWrap,classify:netcalcClassifyUnitWrap,range:netcalcRangeUnitWrap,v6:netcalcV6UnitWrap,split:netcalcSplitUnitWrap,mac:netcalcMacUnitWrap,hosts:netcalcHostsUnitWrap,check:netcalcCheckUnitWrap,v4v6:netcalcV4v6UnitWrap,sortip:netcalcSortipUnitWrap,neighbor:netcalcNeighborUnitWrap,capacity:netcalcCapacityUnitWrap,cidrmerge:netcalcCidrmergeUnitWrap,v6prefix:netcalcV6prefixUnitWrap,range2cidr:netcalcRange2cidrUnitWrap,
- portinfo:netcalcPortinfoUnitWrap,portrange:netcalcPortrangeUnitWrap,supernet:netcalcSupernetUnitWrap,ipv6int:netcalcIpv6intUnitWrap,ipv6subnet:netcalcIpv6subnetUnitWrap,host2prefix:netcalcHost2prefixUnitWrap,vlsm:vlsm,eui64:netcalcEui64UnitWrap,hostport:netcalcHostportUnitWrap,ipchecksum:ipChecksum };
+ portinfo:netcalcPortinfoUnitWrap,portrange:netcalcPortrangeUnitWrap,supernet:netcalcSupernetUnitWrap,ipv6int:netcalcIpv6intUnitWrap,ipv6subnet:netcalcIpv6subnetUnitWrap,host2prefix:netcalcHost2prefixUnitWrap,vlsm:netcalcVlsmUnitWrap,eui64:netcalcEui64UnitWrap,hostport:netcalcHostportUnitWrap,ipchecksum:ipChecksum };
 
 window.TOOLSET_GEN=GEN;
